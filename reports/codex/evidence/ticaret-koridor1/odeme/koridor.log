@@ -1,0 +1,10 @@
+✓ Ticaret paktı tek başına haritayı açmaz, mevcut iki sensör maddesi kendi görüşleriyle koridoru açar
+KANIT {"paid":9,"quantity":16,"before":[18,600,510,40],"loaded":[18,584,501,49],"after":[34,584,501,49],"eta":17,"deadline":30,"buyerValue":11.172000000000002,"sellerValue":0.41800000000000015,"receipt":1}
+✓ Takas yokken AI gerçek Etkiyle zamanında gelen gıda alır, ödeme ve makbuz tektir
+✓ Yedek kargo zinciri geç teslim kapısında durur
+✓ Yedek kargo zinciri Etki rezervi kapısında durur
+✓ Yedek kargo zinciri güvensiz güzergâh kapısında durur
+✓ Yedek kargo zinciri yolda ithalat kapısında durur
+✓ Yedek kargo zinciri erken yerli üretim kapısında durur
+✓ Atomik ret Etkiyi ve yükü iade eder, Save8/RNG aynı kalır
+GEÇEN: 8 KALAN: 0
