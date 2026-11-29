@@ -71,16 +71,16 @@ Yerel üretim relay'i, TLS vekili, Chromium ve host + iki misafir gerçek sayfal
 | Denetim | Sonuç | Doğrulanan yol |
 |---|---|---|
 | T + CT1/CT2 | 10/0 PASS | Gerçek sensör anlaşması, uzak insanın onayı öncesi ödeme ve görüş yok, üçüncü misafirin yanlış yanıtı reddedildi, 45 Etki tek kez, ikinci kabul reddedildi. |
-| CT1–CT4, yalıtılmış Chromium | 5/0 PASS | Fiziksel temas sonrası uzak insanın gerçek pakt ve kargo kartı. İki yönlü tekil teslim, taraf olmayan misafirde sözleşme yok. Kabul edilen iki yük 8 enerji ve 6 mineraldi. Aynı senaryonun önceki adayda Node negatif kontrolü yalnız pakt adımında başarısız oldu. |
+| CT1–CT5, yalıtılmış Chromium | 6/0 PASS | Fiziksel temas sonrası uzak insanın gerçek pakt ve kargo kartı. İki yönlü tekil teslim, taraf olmayan misafirde sözleşme yok. Kabul edilen iki yük 8 enerji ve 6 mineraldi. C kopukken host ilerledi. Save8 ve relay yeniden başlatma sonrası iki misafir kendi devletine döndü; temas, sensör, pakt, RNG, stok ve makbuzlar aynı kaldı. Önceki teklifin tekrar kabulü reddedildi. Aynı senaryonun önceki adayda Node negatif kontrolü yalnız pakt adımında başarısız oldu. |
 | TZ | 9/0 PASS | İki insanlı transit onayı, kısmi onayda ödeme yok, kopma ve relay yeniden başlatma, izin yenileme, yeni oda ve tek teslim. |
 | TR / TL | 6/0 ve 5/0 PASS | Yoldaki konvoy Save8 ve yeni odada tek teslim, misafirler arası izin, ret/karşı teklif/geri alma/süre sonu. |
 | J / FA | 5/0 ve 5/0 PASS | Ayna/emir ve federasyon testleri. |
-| I100 / I500 | 4/0 ve 4/0 PASS | 8 ve 15 dakika, harita ilerlemesi, filo hareketi, gerçek B → C sensör olayı, yakın özel alan ve Save8 sonrası ilgili aynalar. |
+| I100 / I500 | 4/0 ve 4/0 PASS | 8 ve 15 dakika, harita ilerlemesi, filo hareketi, gerçek B → C sensör olayı, yakın özel alan ve Save8 sonrası ilgili aynalar. Son kaynakta sırasıyla 318 ve 582 örnek, eşik üstünde beklenmeyen takılma 0. |
 | TA 500 birleşik alt set | 3/0 PASS | Devam eden fiziksel kargo ve filo emri aynı galaksi ilerlemesinde, uygun misafir aynası. Diğer TA maddeleri bu seçili koşuda NOT RUN. |
 | Tek uzun oturumda bütün yeni işlevler | NOT RUN | Uzun I görüş ve yeniden bağlantıyı, ek TA aynı anda kargo/filoyu, TZ ve TR relay/kayıt/teslimi birlikte sınadı. Yeni AI fiziksel teması → insan ticaret teklifi → kargo zinciri kısa yalıtılmış Chromium koşusunda izlendi. |
 | Fiziksel Android, LAN, uzak internet, canlı Render | NOT RUN | Yerel otomasyon kapsamı. |
 
-Geçmiş üç gerçek düzeltme adayda tekrar doğrulandı. Filo defteri geri alma 534/0; bozuk diplomatik teklif mineral aktarmadı ve kayıt/RNG değişmedi; muharebe raporu Chromium dokunuşuyla kapanıp kayıtta korundu, filo ve RNG değişmedi. Eski p53 Save8 ve MP paket 4 örneği iki yoldaki yükle açıldı, teslimler tek kez yazıldı. Son kaynakta T+CT1/CT2 10/0, ayrı CT1–CT4 5/0 yeniden geçti. Önceki birleşik çalıştırmada T6 yeni oda ve buna bağlı T7 zaman aşımı kaydetti; B sayfasında `Commerce is not defined` de görüldü. Bu önceki günlük arşivde duruyor. [Chromium günlükleri](evidence/ticaret-temas0/mp/) · [Node ve eski kayıt kanıtları](evidence/ticaret-temas0/node/)
+Geçmiş üç gerçek düzeltme adayda tekrar doğrulandı. Filo defteri geri alma 534/0; bozuk diplomatik teklif mineral aktarmadı ve kayıt/RNG değişmedi; muharebe raporu Chromium dokunuşuyla kapanıp kayıtta korundu, filo ve RNG değişmedi. Eski p53 Save8 ve MP paket 4 örneği iki yoldaki yükle açıldı, teslimler tek kez yazıldı. Son kaynakta T+CT1/CT2 10/0, ayrı CT1–CT5 6/0 yeniden geçti. Önceki birleşik çalıştırmada T6 yeni oda ve buna bağlı T7 zaman aşımı kaydetti; B sayfasında `Commerce is not defined` de görüldü. Bu önceki günlük arşivde duruyor. [Chromium günlükleri](evidence/ticaret-temas0/mp/) · [Node ve eski kayıt kanıtları](evidence/ticaret-temas0/node/)
 
 ## Save8, RNG ve performans
 

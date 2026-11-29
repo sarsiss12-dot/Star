@@ -3,7 +3,8 @@
 const assert=require('node:assert/strict');
 const {sharedTradeWorld,sharedTradeMonth}=require('./ticaret-temas0-trade-fixture.cjs');
 
-module.exports=async ({test,pg,metrics,wait,tap,settle,cmd})=>{
+module.exports=async ({test,pg,metrics,wait,tap,settle,cmd,origin,open,ctx,startRelay,stopRelay,
+  getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS,lanes})=>{
   const H=pg.H,B=pg.B;
   const b=await B.evaluate(()=>MP1Join.empireId);
   const c=await pg.C.evaluate(()=>MP1Join.empireId);
@@ -129,5 +130,59 @@ module.exports=async ({test,pg,metrics,wait,tap,settle,cmd})=>{
     assert(result.receipts.every(([status,id,amount])=>status==='delivered'&&id>0&&amount>0));
     assert.deepEqual(result.amount,[before[0]-offer.give[0].v,before[1]-offer.want[0].v]);
     probe.firstDelivery={offer:offer.id,before,result};
+  });
+
+  await test('CT5 Temas ve kargo misafir kopması, Save8 ve relay yeniden başladıktan sonra aynı',async()=>{
+    const a=probe.fixture.a;
+    const state=page=>page.evaluate(({a,b,c})=>({
+      day:G.day,rng:RND_STATE,name:G.emps[a].name,contact:!!G.emps[a].contact[c]&&!!G.emps[c].contact[a],
+      shared:!!G.emps[a].visionFrom?.[b],pact:!!G.emps[a].pact?.[c]&&!!G.emps[c].pact?.[a],
+      cargo:G.commerce.convoys.map(v=>[v.receipt,v.delivered,v.status]),
+      stocks:[G.emps[a].res.ene,G.emps[a].res.min,G.emps[c].res.ene,G.emps[c].res.min],
+    }),{a,b,c});
+    const disconnectedAt=await H.evaluate(()=>G.day);
+    await lanes.C.down();
+    await H.evaluate(()=>{G.day+=.5;Commerce.tick(.5);MP1Host.host.publish();});
+    const before=await state(H);
+    assert(before.contact&&before.shared&&before.pact);
+    assert.equal(before.day,disconnectedAt+.5);
+    await H.evaluate(()=>MP1Host.mp4.saveNow('manual'));
+    await wait(H,()=>MP1Host.lastSave?.ok);
+    for(const profile of Object.values(ctx))await profile.close();
+    await stopRelay();await startRelay();await lanes.C.up();
+    const host=await open('H');await host.addInitScript(TIMERS);await host.goto(origin.H+'/');
+    await wait(host,()=>typeof setupGame==='function'&&document.getElementById('mp1Btn'));
+    await tap(host,'#mp1Btn');await wait(host,()=>MP1Host.screen==='menu');
+    await tap(host,'[data-m="saves"][data-mode="resume"]');
+    await tap(host,'#mp1 [data-save] [data-m="resume"]');await tap(host,'#mp1Sheet [data-m="sheetOk"]');
+    await wait(host,()=>MP1Host.lobby?.phase==='resume');
+    const code=await host.evaluate(()=>MP1Host.code);
+    assert.notEqual(code,getCode());setCode(code);
+    await host.evaluate(CANON);await host.evaluate(HOSTLIB);
+    await tap(host,'[data-m="resumeGo"]');await tap(host,'#mp1Sheet [data-m="sheetOk"]');
+    await wait(host,()=>MP1Host.started&&MP1Host.host.lobby.phase==='ingame');
+    await host.evaluate(()=>MP1Host.host.local({kind:'speed',value:0}));
+    for(const [name,id] of [['B',b],['C',c]]){
+      const guest=await open(name);await guest.addInitScript(TIMERS);await guest.goto(origin[name]+'/mp/play?code='+code);
+      await wait(guest,()=>window.MP1Join&&document.getElementById('jName'));
+      if(await guest.evaluate(()=>!MP1Join.ws))await tap(guest,'[data-j="go"]');
+      await wait(guest,id=>window.MP6Stars?.S.started&&MP1Join.empireId===id,id,60000);
+      await guest.evaluate(CANON+GUESTLIB);
+    }
+    await settle('temas-kargosu-yeni-oda');
+    const after=await state(host);
+    assert.deepEqual(after,before);
+    const mirror=await pg.C.evaluate(name=>({
+      contact:G.emps.some(e=>e.name===name&&G.p.contact[e.id]),
+      cargo:G.commerce.convoys.map(v=>[v.receipt,v.delivered,v.status]),
+    }),before.name);
+    assert.deepEqual(mirror,{contact:true,cargo:before.cargo});
+    assert.equal(await pg.B.evaluate(()=>G.commerce.contracts.length),0);
+    const retry=await cmd('C',{kind:'respond',offer:probe.firstDelivery.offer,action:'accept'});
+    assert.notEqual(retry.status,'ok');
+    await host.evaluate(()=>{G.day+=.5;Commerce.tick(.5);MP1Host.host.publish();});
+    const advanced=await state(host);
+    assert.deepEqual(advanced,{...after,day:after.day+.5});
+    probe.resume={before,after,mirror,retry,advanced};
   });
 };
