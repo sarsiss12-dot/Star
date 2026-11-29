@@ -27,8 +27,9 @@ function evaluateAudit({day,from,to}){
 {
   const original=Commerce.aiTick;
   Commerce.aiTick=function(){
-    if(G.day===2940&&!T.portCausal){
-      T.portCausal=JSON.parse(probeAudit(serialize(),JSON.stringify({day:G.day,from:1,to:16})));
+    if(typeof probeAudit==='function'&&G.day===2940&&!T.portCausal){
+      T.portSource=serialize();
+      T.portCausal=JSON.parse(probeAudit(T.portSource,JSON.stringify({day:G.day,from:1,to:16})));
     }
     return original.apply(this,arguments);
   };

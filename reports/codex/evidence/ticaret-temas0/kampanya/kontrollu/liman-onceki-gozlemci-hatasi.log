@@ -1,0 +1,17 @@
+/tmp/stars-ticaret-temas/liman-tekrar/gozlem.js:148
+      T.portCausal=JSON.parse(probeAudit(serialize(),JSON.stringify({day:G.day,from:1,to:16})));
+                        ^
+
+ReferenceError: probeAudit is not defined
+    at Commerce.aiTick (/tmp/stars-ticaret-temas/liman-tekrar/gozlem.js:148:25)
+    at evaluateAudit (/tmp/stars-ticaret-temas/liman-tekrar/gozlem.js:136:16)
+    at evalmachine.<anonymous>:1:81
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-temas/tests/helpers/runtime.js:116:29)
+    at h.sb.probeAudit (/workspace/Star-ticaret-temas/research/ticaret-kok-neden0/campaign.cjs:75:16)
+    at Commerce.aiTick (/tmp/stars-ticaret-temas/liman-tekrar/gozlem.js:148:31)
+    at tradeFlowTick (economy.js:1418:12)
+    at monthTick (main.js:9927:3)
+
+Node.js v24.22.1

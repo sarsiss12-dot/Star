@@ -30,3 +30,17 @@ STARS_AUDIT_PAIR=12:13 node research/ticaret-temas0/rota-kapisi.cjs <açılmış
 ```
 
 `kampanya/ozet.json` içindeki `sharedContactMatchedPairs` aynı devlet çiftinin kontrol temasını, paktını, imzasını ve teslimatını gösterir. Böylece adayın gözlem yöntemi, yeni veya daha erken teması tek başına kanıtlamaz. Ham `.json.gz` dosyalarını açıp aynı betikle yeniden özetleyebilirsin.
+
+500/16 tohum 23'ün 2.940. gün kararını yeni kampanya çalıştırmadan, arşivlenen aynı Save8 üzerinde iki liman tanıma kuralıyla yeniden oynat:
+
+```bash
+node - <<'JS'
+const fs=require('node:fs');
+const zlib=require('node:zlib');
+const {runtime}=require('./tests/helpers/runtime');
+const h=runtime();
+h.sb.raw=zlib.gunzipSync(fs.readFileSync('reports/codex/evidence/ticaret-temas0/kampanya/kontrollu/liman-karar-2940.save.gz')).toString();
+h.run(fs.readFileSync('research/ticaret-temas0/liman-tekrar.js','utf8'));
+console.log(h.run('if(!deserialize(raw))throw Error("Save8");JSON.stringify(evaluateAudit({day:2940,from:1,to:16}),null,2)'));
+JS
+```
