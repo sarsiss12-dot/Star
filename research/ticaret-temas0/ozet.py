@@ -63,6 +63,19 @@ def summarize(data, months=None):
     }
 
 
+def pair_history(data, key, cutoff):
+    def same(row, a, b):
+        return row['day'] <= cutoff and pair(row[a], row[b]) == key
+
+    obs = data['contactAudit']
+    return {
+        'contacts': [x for x in obs['contacts'] if same(x, 'a', 'b')],
+        'pacts': [x for x in obs['pacts'] if same(x, 'from', 'to')],
+        'contracts': [x for x in data['deals'] if x.get('id') is not None and same(x, 'from', 'to')],
+        'deliveries': [x for x in data['receipts'] if x['status'] == 'delivered' and same(x, 'from', 'to')],
+    }
+
+
 def compare(directory):
     result = []
     for control in sorted(directory.glob('kontrol-*.json')):
@@ -74,11 +87,16 @@ def compare(directory):
         if not n:
             continue
         rng = next((x['day'] for x,y in zip(a['months'], b['months']) if x['rng']!=y['rng']), None)
+        control_summary, candidate_summary = summarize(a, n), summarize(b, n)
+        cutoff = min(a['months'][n-1]['day'], b['months'][n-1]['day'])
+        shared_pairs = sorted({pair(x['a'], x['b']) for x in candidate_summary['sharedContacts']})
         result.append({'size': a['size'], 'seed': a['seed'], 'commonMonths': n,
                        'rngFirstDivergence': rng,
                        'controlMonth': len(a['months']), 'candidateMonth': len(b['months']),
                        'controlEnd': a['endReason'], 'candidateEnd': b['endReason'],
-                       'control': summarize(a,n), 'candidate': summarize(b,n)})
+                       'control': control_summary, 'candidate': candidate_summary,
+                       'sharedContactMatchedPairs': {k: {'control': pair_history(a, k, cutoff),
+                                                         'candidate': pair_history(b, k, cutoff)} for k in shared_pairs}})
     return result
 
 

@@ -1513,6 +1513,37 @@
       },
       "rng": -542463573,
       "save": "de9e9777152ec4625c3eb8573f8db56e4f232c32999aa6eec85ba777440f8cf4"
+    },
+    "sharedContactMatchedPairs": {
+      "12:13": {
+        "control": {
+          "contacts": [],
+          "pacts": [],
+          "contracts": [],
+          "deliveries": []
+        },
+        "candidate": {
+          "contacts": [
+            {
+              "day": 3212,
+              "a": 13,
+              "b": 12,
+              "system": 233,
+              "fleet": 920,
+              "method": "paylasimli-fiziksel"
+            }
+          ],
+          "pacts": [
+            {
+              "day": 3240,
+              "from": 12,
+              "to": 13
+            }
+          ],
+          "contracts": [],
+          "deliveries": []
+        }
+      }
     }
   },
   {
@@ -3253,6 +3284,286 @@
       },
       "rng": 1752757905,
       "save": "7523201b81039cf8147d124da6c7b8ea393cbc5e94f4e68dc188c5387918b228"
+    },
+    "sharedContactMatchedPairs": {
+      "1:16": {
+        "control": {
+          "contacts": [
+            {
+              "day": 612,
+              "a": 1,
+              "b": 16,
+              "system": 358,
+              "fleet": 5,
+              "method": "bilim-fiziksel"
+            }
+          ],
+          "pacts": [
+            {
+              "day": 690,
+              "from": 16,
+              "to": 1
+            }
+          ],
+          "contracts": [
+            {
+              "day": 3480,
+              "from": 1,
+              "to": 16,
+              "pact": 690,
+              "id": 8,
+              "give": [
+                {
+                  "t": "freight",
+                  "r": "ala",
+                  "v": 16,
+                  "source": 224,
+                  "target": 118,
+                  "every": 90,
+                  "months": 12
+                }
+              ],
+              "want": [
+                {
+                  "t": "freight",
+                  "r": "min",
+                  "v": 12.2,
+                  "source": 118,
+                  "target": 224,
+                  "every": 90,
+                  "months": 12
+                }
+              ],
+              "en": 47570.451338171086,
+              "critical": [
+                [],
+                []
+              ]
+            }
+          ],
+          "deliveries": [
+            {
+              "day": 3551,
+              "id": 51,
+              "status": "delivered",
+              "contract": 8,
+              "cycle": 1,
+              "from": 1,
+              "to": 16,
+              "r": "ala",
+              "loaded": 16,
+              "delivered": 16,
+              "lost": 0,
+              "before": 54.89033033638953,
+              "inc": 17.500925417365107,
+              "hops": 3,
+              "valueSource": 6.08,
+              "valueReceiver": 9.728000000000002
+            }
+          ]
+        },
+        "candidate": {
+          "contacts": [
+            {
+              "day": 612,
+              "a": 1,
+              "b": 16,
+              "system": 358,
+              "fleet": 5,
+              "method": "paylasimli-fiziksel"
+            }
+          ],
+          "pacts": [
+            {
+              "day": 690,
+              "from": 16,
+              "to": 1
+            }
+          ],
+          "contracts": [
+            {
+              "day": 2940,
+              "from": 1,
+              "to": 16,
+              "pact": 690,
+              "id": 5,
+              "give": [
+                {
+                  "t": "freight",
+                  "r": "ene",
+                  "v": 16,
+                  "source": 224,
+                  "target": 118,
+                  "every": 90,
+                  "months": 12
+                }
+              ],
+              "want": [
+                {
+                  "t": "freight",
+                  "r": "min",
+                  "v": 9.6,
+                  "source": 118,
+                  "target": 224,
+                  "every": 90,
+                  "months": 12
+                }
+              ],
+              "en": 29364.40342764905,
+              "critical": [
+                [],
+                []
+              ]
+            }
+          ],
+          "deliveries": [
+            {
+              "day": 3011,
+              "id": 27,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 1,
+              "from": 1,
+              "to": 16,
+              "r": "ene",
+              "loaded": 16,
+              "delivered": 16,
+              "lost": 0,
+              "before": 23753.87115043034,
+              "inc": 732.7285106551619,
+              "hops": 3,
+              "valueSource": 6.08,
+              "valueReceiver": 6.08
+            },
+            {
+              "day": 3011,
+              "id": 28,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 1,
+              "from": 16,
+              "to": 1,
+              "r": "min",
+              "loaded": 9.6,
+              "delivered": 9.6,
+              "lost": 0,
+              "before": 214.09884251783768,
+              "inc": 81.05647872015959,
+              "hops": 3,
+              "valueSource": 5.8368,
+              "valueReceiver": 5.8368
+            },
+            {
+              "day": 3101,
+              "id": 31,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 2,
+              "from": 1,
+              "to": 16,
+              "r": "ene",
+              "loaded": 16,
+              "delivered": 16,
+              "lost": 0,
+              "before": 25930.875311536445,
+              "inc": 767.9415430110823,
+              "hops": 3,
+              "valueSource": 6.08,
+              "valueReceiver": 6.08
+            },
+            {
+              "day": 3101,
+              "id": 32,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 2,
+              "from": 16,
+              "to": 1,
+              "r": "min",
+              "loaded": 9.6,
+              "delivered": 9.6,
+              "lost": 0,
+              "before": 101.8930696867704,
+              "inc": 85.36729991461657,
+              "hops": 3,
+              "valueSource": 5.8368,
+              "valueReceiver": 5.8368
+            },
+            {
+              "day": 3191,
+              "id": 35,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 3,
+              "from": 1,
+              "to": 16,
+              "r": "ene",
+              "loaded": 16,
+              "delivered": 16,
+              "lost": 0,
+              "before": 28288.01134070565,
+              "inc": 822.8740948943066,
+              "hops": 3,
+              "valueSource": 6.08,
+              "valueReceiver": 6.08
+            },
+            {
+              "day": 3191,
+              "id": 36,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 3,
+              "from": 16,
+              "to": 1,
+              "r": "min",
+              "loaded": 9.6,
+              "delivered": 9.6,
+              "lost": 0,
+              "before": 6.183030828857568,
+              "inc": 89.77962928556593,
+              "hops": 3,
+              "valueSource": 5.8368,
+              "valueReceiver": 5.8368
+            },
+            {
+              "day": 3311,
+              "id": 39,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 4,
+              "from": 1,
+              "to": 16,
+              "r": "ene",
+              "loaded": 16,
+              "delivered": 16,
+              "lost": 0,
+              "before": 31793.230530710884,
+              "inc": 949.0984162021558,
+              "hops": 3,
+              "valueSource": 6.08,
+              "valueReceiver": 6.08
+            },
+            {
+              "day": 3311,
+              "id": 40,
+              "status": "delivered",
+              "contract": 5,
+              "cycle": 4,
+              "from": 16,
+              "to": 1,
+              "r": "min",
+              "loaded": 9.6,
+              "delivered": 9.6,
+              "lost": 0,
+              "before": 11.003292993491243,
+              "inc": 102.87632540473935,
+              "hops": 3,
+              "valueSource": 5.8368,
+              "valueReceiver": 5.8368
+            }
+          ]
+        }
+      }
     }
   },
   {
@@ -4794,7 +5105,8 @@
       },
       "rng": -2134659824,
       "save": "7f04de649001cb1804c68716bb09666ce37a25675eb1b73394c21332e289d855"
-    }
+    },
+    "sharedContactMatchedPairs": {}
   },
   {
     "size": "ulu",
@@ -5727,6 +6039,40 @@
       },
       "rng": -2048664736,
       "save": "07bf79a346dcb9ba4e2369a8041b27ec85248a280b8bc22b889fd2937728ae97"
+    },
+    "sharedContactMatchedPairs": {
+      "1:4": {
+        "control": {
+          "contacts": [
+            {
+              "day": 4761,
+              "a": 1,
+              "b": 4,
+              "system": 40,
+              "fleet": 5,
+              "method": "bilim-fiziksel"
+            }
+          ],
+          "pacts": [],
+          "contracts": [],
+          "deliveries": []
+        },
+        "candidate": {
+          "contacts": [
+            {
+              "day": 5706.5,
+              "a": 4,
+              "b": 1,
+              "system": 27,
+              "fleet": 635,
+              "method": "paylasimli-fiziksel"
+            }
+          ],
+          "pacts": [],
+          "contracts": [],
+          "deliveries": []
+        }
+      }
     }
   },
   {
@@ -6811,7 +7157,8 @@
       },
       "rng": 2097659535,
       "save": "f9617955d028c9c46dd919f44becaf2b22640bd482c0b7054934e5426c5e91f3"
-    }
+    },
+    "sharedContactMatchedPairs": {}
   },
   {
     "size": "ulu",
@@ -7704,6 +8051,7 @@
       },
       "rng": -1763093116,
       "save": null
-    }
+    },
+    "sharedContactMatchedPairs": {}
   }
 ]

@@ -1532,6 +1532,52 @@
       },
       "rng": 1582420501,
       "save": null
+    },
+    "sharedContactMatchedPairs": {
+      "12:13": {
+        "control": {
+          "contacts": [
+            {
+              "day": 3831,
+              "a": 12,
+              "b": 13,
+              "system": 169,
+              "fleet": 122,
+              "method": "bilim-fiziksel"
+            }
+          ],
+          "pacts": [
+            {
+              "day": 3840,
+              "from": 12,
+              "to": 13
+            }
+          ],
+          "contracts": [],
+          "deliveries": []
+        },
+        "candidate": {
+          "contacts": [
+            {
+              "day": 3212,
+              "a": 13,
+              "b": 12,
+              "system": 233,
+              "fleet": 920,
+              "method": "paylasimli-fiziksel"
+            }
+          ],
+          "pacts": [
+            {
+              "day": 3240,
+              "from": 12,
+              "to": 13
+            }
+          ],
+          "contracts": [],
+          "deliveries": []
+        }
+      }
     }
   }
 ]

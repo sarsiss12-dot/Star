@@ -1,8 +1,9 @@
 # CODEX-TİCARET-TEMAS.0 devir
 
 - Taban PR #84, `ec0fa3b72c65b2a2a7cd1f8143da6e99fbd4cb28`, oynanabilir kaynak `320bb9c853f058384922a8b97a9fbc3ce6959c27`.
-- Deneme dalı `codex/stars-ticaret-temas0`, [taslak PR #85](https://github.com/sarsiss12-dot/Star/pull/85).
-- `aaa407ef` güvenli fiziksel hedef kanıtı, `5df6423c` harita kökeni, insan onayı ve liman tanıma, `78e710d6` Chromium fikstürü ve çalışma zamanı manifesti, `aefbc43e` kayıt tekrarları.
-- Kontrollü karşılaştırmada 124. günde karşılıklı temas, kontrolde 170. güne dek temas yok. Gerçek pakt ve iki yönlü dört fiziksel makbuz. Fiziksel rota kapanınca temas oluşmaz. Eski sahipsiz harita kaynağı başkasına aktarılmaz.
-- Doğal kampanya ile kontrollü deney ayrıdır. İlk 500/16 tohum 11 sonucunda 42→56 kurucu çift, 0→1 fiziksel imza, m120’de 0→0 teslim. Paylaşımlı temastan sonra 12–13 çiftinin baskın kapısı arz-talep eşleşmesi. 2–3 sözleşmesi ayrı bir çifttir.
-- Yayın kararı kampanya, tam Node ve ABBA/A/A kapılarına bağlıdır. [Yeniden üretim](../../research/ticaret-temas0/README.md)
+- Kaynak dalı `codex/stars-ticaret-temas0`. Ürün commit'leri `aaa407ef`, `5df6423c`, `1c93cd35`. [Taslak PR #85](https://github.com/sarsiss12-dot/Star/pull/85)
+- Aynı Save8 ile aday 124. günde karşılıklı fiziksel temas kurdu. Kontrol 170. güne kadar kuramadı. Gerçek ticaret paktı ve iki yönlü dört makbuz PASS. Çoklu sensör paylaşımında üçüncü tarafın bilgisi zincirlenmedi.
+- Uzak insan koltuğu için gerçek sensör, pakt ve fiziksel kargo kabulü Chromium'da ayrı bir fikstürle çalıştı. Tek oyunculu üç Save8 girdisinde misafir ticareti düzeltmesi tam ay sonuçlarını/RNG'yi değiştirmedi. [Ham MP günlükleri](evidence/ticaret-temas0/mp/) · [Eşdeğerlik](evidence/ticaret-temas0/node/sp-misafir-esdeger.json)
+- 500/11 paylaşımla ek 12–13 teması ve pakt var, kargo yok. Sonraki kapı karşılıklı arz ve talep. Tam farklı 2–3 hattı ilk iki teslimi gün 3.606'da yapıyor. 500/23 1–16 çifti adayda sekiz teslim yaptı; p57 aynı çiftle aynı gün fiziksel temas açmıştı. 100/11 etiketli temas p57'den geç. [Eşleşen çiftler ve devlet kırılımı](evidence/ticaret-temas0/kampanya/ozet.json)
+- **YAYIN BLOKE.** Taslak p57'de kalsın. Ana dal ya da dağıtım değişikliği gerekli değil. Doğal büyük galaksi net değer göstergesi düştü; daha fazla temas toplam teslimat kazancı sağlamadı.
+- Devam noktası yetkili görüş/insan onayı düzeltmesinin ekonomik keşif değişikliğinden ayrı kabulü. Daha dar keşif adayı aynı kontrollü kontakta çalıştı; doğal dengeye etkisi doğrulanmadan çalışma zamanına alınmadı. 96 rota sınırını büyütmeden önce mevcut ekonomik ve siyasi kapılar için aynı kayıt tekrarını kullan. [Sonuç raporu](CODEX-TICARET-TEMAS0-SONUC.md) · [Yeniden üretim](../../research/ticaret-temas0/README.md)
