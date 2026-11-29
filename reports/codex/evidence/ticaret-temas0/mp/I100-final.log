@@ -1,0 +1,26 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":298,"buildMs":441,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":753,"buildMs":911,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":13.1,"p95":20,"max":20},"longtask":{"n":56,"med":71,"p95":92,"max":161},"heapMB":18,"dom":713,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":5,"med":44.2,"p95":195.2,"max":195.2},"refresh":{"n":0},"longtask":{"n":17,"med":59,"p95":77,"max":77},"builds":5,"deltas":4,"resyncs":0,"minGap":600,"heapMB":20,"dom":640,"intervals":3,"timeouts":2,"notes":0,"results":3,"packets":43,"joinErrors":0},"C":{"build":{"n":4,"med":43.6,"p95":123.7,"max":123.7},"refresh":{"n":1,"med":4.7,"p95":4.7,"max":4.7},"longtask":{"n":16,"med":73,"p95":88,"max":88},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":714,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0}}}
+PASS I0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 404; misafir gerçek STARS arayüzünde
+  OLAY {"kind":"speed","who":"B","t":21,"spd":4,"ok":true,"note":4}
+  OLAY {"kind":"window","who":"B","t":51,"modal":true,"pill":"ÇOK OYUNCULU · Pencere açık — dünya, kapanınca güncellenir · ▸▸▸▸ 4×","note":"Pencere açık — dünya, kapanınca güncellenir","catch":{"who":"B","label":"pencere","ok":true,"ms":395,"hostDay":693.8}}
+  OLAY {"kind":"background","who":"B","t":81,"catch":{"who":"B","label":"arka plan","ok":true,"ms":145,"hostDay":715.1}}
+  OLAY {"kind":"cut","who":"B","t":111,"catch":{"who":"B","label":"kopma","ok":true,"ms":771,"hostDay":724}}
+  OLAY {"kind":"order","who":"B","t":142,"move":"ok","ship":"ok","shipSeen":true,"reflectMs":276}
+  OLAY {"kind":"speed","who":"C","t":172,"spd":4,"ok":true,"note":6}
+  OLAY {"kind":"window","who":"C","t":202,"modal":true,"pill":"ÇOK OYUNCULU · Pencere açık — dünya, kapanınca güncellenir · ▸▸▸▸ 4×","note":"Pencere açık — dünya, kapanınca güncellenir","catch":{"who":"C","label":"pencere","ok":true,"ms":596,"hostDay":1096.1}}
+  OLAY {"kind":"background","who":"C","t":232,"catch":{"who":"C","label":"arka plan","ok":true,"ms":856,"hostDay":1297}}
+  OLAY {"kind":"cut","who":"C","t":262,"catch":{"who":"C","label":"kopma","ok":true,"ms":1085,"hostDay":1386.3}}
+  OLAY {"kind":"order","who":"C","t":293,"move":"ok","ship":"ok","shipSeen":true,"reflectMs":606}
+  OLAY {"kind":"speed","who":"B","t":323,"spd":2,"ok":true,"note":9}
+  OLAY {"kind":"window","who":"B","t":353,"modal":true,"pill":"ÇOK OYUNCULU · Pencere açık — dünya, kapanınca güncellenir · ▸▸ 2×","note":"Pencere açık — dünya, kapanınca güncellenir","catch":{"who":"B","label":"pencere","ok":true,"ms":508,"hostDay":1693.2}}
+  OLAY {"kind":"background","who":"B","t":383,"catch":{"who":"B","label":"arka plan","ok":true,"ms":107,"hostDay":1740.6}}
+  OLAY {"kind":"cut","who":"B","t":413,"catch":{"who":"B","label":"kopma","ok":true,"ms":972,"hostDay":1759.8}}
+  OLAY {"kind":"order","who":"B","t":444,"move":"ok","ship":"ok","shipSeen":true,"reflectMs":766}
+  OLAY {"kind":"speed","who":"C","t":474,"spd":4,"ok":true,"note":11}
+  örnek 318 · olay 16 · kapalı-pencere donma 0 · açık-pencere bekleme 3 · en büyük gün farkı 7.4
+PASS I1 uzun oturum 8 dk (ulu / 9 AI / host + 2 misafir): hız değişimi, açık pencere → kapatma, arka plan → dönüş, kısa kopma, emirler; pencere KAPALIYKEN misafir dünyası 20 sn'den uzun durmaz; açık pencere bekletmesinin nedeni pencere üstünde görünür
+  I2 {"B":{"fleets":71,"seen":38,"seenMiss":0,"seenExtra":0,"hab":7,"habDiff":[],"ownDiff":[],"diff":{"route":[],"hp":[],"combat":[]}},"C":{"fleets":71,"seen":29,"seenMiss":0,"seenExtra":0,"hab":5,"habDiff":[],"ownDiff":[],"diff":{"route":[],"hp":[],"combat":[]}}}
+PASS I2 görsel tutarlılık: rota, keşfedilen sistemler, bilinen kolonileştirilebilir işaretler, görünür sınırlar ve can oranı host ile aynı; çatışan yabancı filo misafir haritasında da çatışmada (halka + can çubuğu)
+PASS I3 yalıtılmış sensör olayı: B → C; yeni görüş ve keşif, özel alan, host ve iki ayna, Save8 sonrası
+GEÇEN: 4 KALAN: 0

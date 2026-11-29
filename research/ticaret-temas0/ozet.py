@@ -6,6 +6,12 @@ from pathlib import Path
 
 RESOURCES = ('ene', 'min', 'yiy', 'ala', 'tuk')
 FLOOR = (80, 60, 40, 60, 40)
+AFTER_FORWARD_ROUTE = {
+    'trade-pact-agreed', 'trade-pact-rejected', 'trade-pact-unavailable',
+    'trade-no-barter-candidates', 'trade-no-fair-ratio', 'trade-volume-below-minimum',
+    'trade-no-positive-value', 'trade-quote-rejected', 'trade-signed',
+    'trade-negotiation-rejected', 'trade-alt-port',
+}
 
 
 def pair(a, b):
@@ -28,6 +34,9 @@ def summarize(data, months=None):
     new_links = [x for x in delivery if pair(x['from'], x['to']) in contacts
                  and contacts[pair(x['from'], x['to'])]['day'] <= x['day']]
     freight = [x for x in data['deals'] if x['day'] <= cutoff and x.get('id') is not None]
+    notes = [x for x in data['notes'] if x[0] <= cutoff]
+    known_partners = {pair(a, b) for _, a, b, code, _ in notes
+                      if a and b and code in AFTER_FORWARD_ROUTE}
     stock_short = Counter()
     by_state = {}
     cargo = Counter()
@@ -47,6 +56,7 @@ def summarize(data, months=None):
         'sharedPairs': len({pair(x[0], x[1]) for row in active for x in row['grants']}),
         'activeDirections': len(state['grants']), 'tradePactsSigned': len(pacts), 'activeTradePactsPerAI': sum(x['pacts'] for x in state['empires'])/len(state['empires']),
         'contactsPerAI': sum(x['contacts'] for x in state['empires'])/len(state['empires']),
+        'observedForwardRoutePairs': len(known_partners),
         'signatures': len(freight), 'loads': sum(x['day'] <= cutoff for x in data['loads']), 'deliveries': len(delivery),
         'losses': len(receipts)-len(delivery), 'firstDelivery': delivery[0]['day'] if delivery else None,
         'throughNewSharedContact': new_links, 'valueProxy': sum(x['valueReceiver']-x['valueSource'] for x in receipts),
@@ -59,7 +69,7 @@ def summarize(data, months=None):
         'lastStates': [{**e, **next((x for x in state['empires'] if x['id']==e['id']), {})} for e in rows[-1]['states']],
         'largestFederationShare': state['biggest'], 'federations': rows[-1]['feds'], 'warDegree': sum(x['wars'] for x in state['empires']),
         'scienceLosses': sum(x['day'] <= cutoff for x in observation['scienceLosses']),
-        'funnel': Counter(x[3] for x in data['notes'] if x[0] <= cutoff), 'rng': rows[-1]['rng'], 'save': rows[-1].get('save'),
+        'funnel': Counter(x[3] for x in notes), 'rng': rows[-1]['rng'], 'save': rows[-1].get('save'),
     }
 
 
