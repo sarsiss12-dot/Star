@@ -1,0 +1,124 @@
+{
+  "day": 2940,
+  "from": 1,
+  "to": 16,
+  "results": {
+    "onceki-tanima": {
+      "rngBefore": 923679783,
+      "rngAfter": 923679783,
+      "events": [
+        {
+          "code": "trade-signed",
+          "from": 1,
+          "to": 16,
+          "detail": ""
+        },
+        {
+          "code": "trade-agreed",
+          "from": 1,
+          "to": 16
+        }
+      ],
+      "signed": [
+        {
+          "id": 5,
+          "a": 1,
+          "b": 16,
+          "signature": "[1,16,[{\"t\":\"freight\",\"source\":224,\"target\":118,\"every\":90,\"months\":12,\"r\":\"ene\",\"v\":16}],[{\"t\":\"freight\",\"source\":118,\"target\":224,\"every\":90,\"months\":12,\"r\":\"min\",\"v\":9.6}]]",
+          "legs": [
+            {
+              "t": "freight",
+              "source": 224,
+              "target": 118,
+              "every": 90,
+              "months": 12,
+              "r": "ene",
+              "v": 16,
+              "e": 1,
+              "to": 16
+            },
+            {
+              "t": "freight",
+              "source": 118,
+              "target": 224,
+              "every": 90,
+              "months": 12,
+              "r": "min",
+              "v": 9.6,
+              "e": 16,
+              "to": 1
+            }
+          ],
+          "born": 2940,
+          "until": 3300,
+          "next": 2942,
+          "cycle": 0,
+          "status": "active",
+          "reason": "İmzalandı · ilk yükleme bekleniyor",
+          "delivered": {},
+          "lost": {},
+          "lastDelivery": null
+        }
+      ]
+    },
+    "aday-tanima": {
+      "rngBefore": 923679783,
+      "rngAfter": 923679783,
+      "events": [
+        {
+          "code": "trade-signed",
+          "from": 1,
+          "to": 16,
+          "detail": ""
+        },
+        {
+          "code": "trade-agreed",
+          "from": 1,
+          "to": 16
+        }
+      ],
+      "signed": [
+        {
+          "id": 5,
+          "a": 1,
+          "b": 16,
+          "signature": "[1,16,[{\"t\":\"freight\",\"source\":224,\"target\":118,\"every\":90,\"months\":12,\"r\":\"ene\",\"v\":16}],[{\"t\":\"freight\",\"source\":118,\"target\":224,\"every\":90,\"months\":12,\"r\":\"min\",\"v\":9.6}]]",
+          "legs": [
+            {
+              "t": "freight",
+              "source": 224,
+              "target": 118,
+              "every": 90,
+              "months": 12,
+              "r": "ene",
+              "v": 16,
+              "e": 1,
+              "to": 16
+            },
+            {
+              "t": "freight",
+              "source": 118,
+              "target": 224,
+              "every": 90,
+              "months": 12,
+              "r": "min",
+              "v": 9.6,
+              "e": 16,
+              "to": 1
+            }
+          ],
+          "born": 2940,
+          "until": 3300,
+          "next": 2942,
+          "cycle": 0,
+          "status": "active",
+          "reason": "İmzalandı · ilk yükleme bekleniyor",
+          "delivered": {},
+          "lost": {},
+          "lastDelivery": null
+        }
+      ]
+    }
+  },
+  "inputSha256": "76f1d6b5cfdf7cb2bbe1b0d29e13a5c5e28abe6dbaf8b7711c16c4fb760fbf66"
+}

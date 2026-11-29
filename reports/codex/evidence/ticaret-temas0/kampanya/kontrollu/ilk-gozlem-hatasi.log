@@ -1,0 +1,17 @@
+/tmp/stars-ticaret-temas/observer.js:109
+      pacts:alive.filter(o=>o!==e&&e.pact[o.id]&&o.pact[e.id]).length,
+                                         ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at /tmp/stars-ticaret-temas/observer.js:109:42
+    at Array.filter (<anonymous>)
+    at /tmp/stars-ticaret-temas/observer.js:109:19
+    at Array.map (<anonymous>)
+    at observe (/tmp/stars-ticaret-temas/observer.js:108:36)
+    at advance (evalmachine.<anonymous>:53:48)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInThisContext (node:vm:137:12)
+    at Object.runInThisContext (node:vm:317:38)
+    at Object.run (/workspace/Star-ticaret-temas/tests/helpers/runtime.js:112:29)
+
+Node.js v24.22.1

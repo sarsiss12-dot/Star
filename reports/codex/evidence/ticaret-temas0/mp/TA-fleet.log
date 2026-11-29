@@ -1,0 +1,14 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":194,"buildMs":225,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":374,"buildMs":481,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":4,"med":8.2,"p95":16,"max":16},"longtask":{"n":28,"med":57,"p95":76,"max":80},"heapMB":25,"dom":705,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":101.7,"p95":146.5,"max":146.5},"refresh":{"n":1,"med":6,"p95":6,"max":6},"longtask":{"n":9,"med":61,"p95":73,"max":73},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":28,"dom":640,"intervals":3,"timeouts":2,"notes":0,"results":3,"packets":39,"joinErrors":0},"C":{"build":{"n":3,"med":72.3,"p95":78,"max":78},"refresh":{"n":1,"med":0.8,"p95":0.8,"max":0.8},"longtask":{"n":10,"med":53,"p95":57,"max":57},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":27,"dom":695,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0}}}
+PASS TA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 22; misafir gerçek STARS arayüzünde
+PASS A0 fikstür (host): limanlar, host ↔ B hiperhat, kapasite, kaynak, temas
+NOT RUN A1 B (800×360) gerçek masa: 100 mineral + "Fiziksel Kargo ile Gönder" → host gelen kutusundan KABUL; dört aşama ayrı
+NOT RUN A2 yükleme B'den düşer, varışta host'a bir kez yazılır, B aynası teslimi görür; ikinci teslim / ikinci kabul yok
+NOT RUN A3 C varsayılan "Anlık Kaynak Takası" ile 40 enerji hediye teklifi → host KABUL → anlık; sözleşme / konvoy yok
+NOT RUN A4 gizlilik: C aynasında B'nin sözleşmesi / konvoyu yok
+NOT RUN A5 host → B kaynak teklifi, B karttan kabul, tek aktarım
+NOT RUN A6 B → C kaynak teklifi, C karttan kabul, tek aktarım
+NOT RUN A7 insan ↔ AI, AI kaynağı karttan kabul edilince aktarılır
+PASS A8 yük, filo emri ve ayna aynı galaksi ilerlemesinde
+GEÇEN: 3 KALAN: 0

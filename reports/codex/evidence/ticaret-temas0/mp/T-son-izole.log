@@ -1,0 +1,16 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":316,"buildMs":406,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":534,"buildMs":635,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":8.1,"p95":8.4,"max":8.4},"longtask":{"n":8,"med":60,"p95":72,"max":72},"heapMB":17,"dom":728,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":23.8,"p95":85.3,"max":85.3},"refresh":{"n":1,"med":2.1,"p95":2.1,"max":2.1},"longtask":{"n":5,"med":57,"p95":65,"max":65},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":720,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0},"C":{"build":{"n":3,"med":51,"p95":78.8,"max":78.8},"refresh":{"n":1,"med":1.1,"p95":1.1,"max":1.1},"longtask":{"n":8,"med":64,"p95":71,"max":71},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":729,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0}}}
+PASS T0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS CT1 AI sensör teklifi misafirin gerçek onayını bekler
+PASS CT2 Misafir kabulü iki yönü ve yalnız yetkili görüşü açar
+PASS CT3 Paylaşılan görüş fiziksel temasa ve uzak insanın pakt kararına gider
+PASS CT4 Yeni temasın yükü gerçek misafir kararıyla tek kez taşınır
+NOT RUN T1 C gerçek masada teknoloji verir + B'den lüks ister (host listesi, İZLENİYOR); özet; B karşı teklif; C kabul → B'de teknoloji, C'de erişim kaydı
+NOT RUN T2 istihbaratı yetmeyen B: "İstiyorum" teknoloji / lüks pasif + görünür neden; host listesi dönmez
+NOT RUN T3 birleşik teklif (teknoloji + kaynak) beklerken veren teknolojiyi kaybeder → geçersiz (iki tarafta neden), kabul işlenmez, hiçbir madde uygulanmaz
+NOT RUN T4 C'nin lüks teklifini B iki kez kabul eder + hat donar / kopar → tek erişim kaydı, tek ödeme
+NOT RUN T5 👁 İstihbarat: C gerçek masada B'den görüş ister → B kabul → B filosu yeni sisteme → C haritasında görünür; host ve B haritasında değil (paylaşım yönü)
+NOT RUN T6 kaydet → host kapanır → YENİ oda → misafirler döner → teknoloji, erişim kayıtları ve sensör paylaşımı aynı
+NOT RUN T7 insan → AI: C gerçek masada AI'ya teknoloji verir; sonuç motorun aiRespond kararı; kabulde AI'da teknoloji
+GEÇEN: 5 KALAN: 0

@@ -1,0 +1,35 @@
+[
+  {
+    "input": "ulu-11-m120.save.gz",
+    "before": {
+      "save": "d79a3cb5234724a688fbb5ae60b348faec28c2a89b2aeae1074146f355d902ac",
+      "rng": 2061039509
+    },
+    "after": {
+      "save": "d79a3cb5234724a688fbb5ae60b348faec28c2a89b2aeae1074146f355d902ac",
+      "rng": 2061039509
+    }
+  },
+  {
+    "input": "s500-11-m120.save.gz",
+    "before": {
+      "save": "bf4a82f71f9e981beac3bd113d29c66be87e84c41148a88e58ce98c556a0a6ab",
+      "rng": 885142249
+    },
+    "after": {
+      "save": "bf4a82f71f9e981beac3bd113d29c66be87e84c41148a88e58ce98c556a0a6ab",
+      "rng": 885142249
+    }
+  },
+  {
+    "input": "s500-11-m180.save.gz",
+    "before": {
+      "save": "4e7cfb388ee866ee4429909943d286e7923795fb044f2550706c8e8ceceae1a8",
+      "rng": -277501198
+    },
+    "after": {
+      "save": "4e7cfb388ee866ee4429909943d286e7923795fb044f2550706c8e8ceceae1a8",
+      "rng": -277501198
+    }
+  }
+]

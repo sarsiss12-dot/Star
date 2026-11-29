@@ -1,0 +1,1585 @@
+[
+  {
+    "size": "s500",
+    "seed": 11,
+    "commonMonths": 132,
+    "rngFirstDivergence": 660,
+    "controlMonth": 132,
+    "candidateMonth": 132,
+    "controlEnd": null,
+    "candidateEnd": null,
+    "control": {
+      "source": "ec0fa3b72c65b2a2a7cd1f8143da6e99fbd4cb28",
+      "months": 132,
+      "endReason": null,
+      "founderPairs": 51,
+      "physicalContacts": {
+        "bilim-fiziksel": 46,
+        "diger-fiziksel": 5
+      },
+      "sharedTargets": 0,
+      "sharedContacts": [],
+      "mappedSystems": 4647,
+      "sharedPairs": 19,
+      "activeDirections": 36,
+      "tradePactsSigned": 41,
+      "activeTradePactsPerAI": 5.0,
+      "contactsPerAI": 6.5,
+      "observedForwardRoutePairs": 1,
+      "signatures": 0,
+      "loads": 0,
+      "deliveries": 0,
+      "losses": 0,
+      "firstDelivery": null,
+      "throughNewSharedContact": [],
+      "valueProxy": 0,
+      "distinctPartners": 0,
+      "cargoByResource": {},
+      "shortageResourceMonths": {
+        "min": 4,
+        "ene": 4
+      },
+      "shortageByState": {
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {},
+        "10": {},
+        "11": {},
+        "12": {},
+        "13": {},
+        "14": {
+          "ene": 4
+        },
+        "15": {
+          "min": 4
+        },
+        "16": {}
+      },
+      "colonies": 97,
+      "ships": 726,
+      "scienceFleets": 29,
+      "openContracts": 0,
+      "lastStates": [
+        {
+          "id": 1,
+          "ports": [
+            25
+          ],
+          "colonies": 4,
+          "ships": 28,
+          "techs": 16,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            4280.551809492497,
+            94.24873813078977,
+            4412.993442836711,
+            2834.9712381703107,
+            877.5428581700855
+          ],
+          "inc": [
+            -22.801617782058685,
+            62.452123425763666,
+            18.146407830019385,
+            18.656075738309283,
+            -4.312856014447419
+          ],
+          "buildings": {
+            "santral": 10,
+            "maden": 5,
+            "ciftlik": 5,
+            "dokum": 3,
+            "fabrika": 3,
+            "liman": 3
+          },
+          "contacts": 1,
+          "pacts": 0,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 2,
+          "ports": [
+            136,
+            443,
+            489
+          ],
+          "colonies": 8,
+          "ships": 48,
+          "techs": 12,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            20446.044555709814,
+            113.52332770616324,
+            2946.0772731065645,
+            46.38134716005959,
+            1041.7130491448127
+          ],
+          "inc": [
+            517.8947964167578,
+            96.08758239635894,
+            17.198981436673463,
+            10.057084244248223,
+            -3.274595998668616
+          ],
+          "buildings": {
+            "santral": 11,
+            "maden": 10,
+            "ciftlik": 9,
+            "dokum": 3,
+            "fabrika": 4,
+            "liman": 6
+          },
+          "contacts": 8,
+          "pacts": 7,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 3,
+          "ports": [
+            211,
+            62,
+            369,
+            253
+          ],
+          "colonies": 4,
+          "ships": 48,
+          "techs": 11,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            11675.888292589927,
+            7476.963089991581,
+            7668.532745591635,
+            90.73433018313852,
+            1428.9173438652058
+          ],
+          "inc": [
+            256.8069835729555,
+            353.8765451267578,
+            70.52449575678712,
+            40.01982394240878,
+            10.223778273963077
+          ],
+          "buildings": {
+            "santral": 8,
+            "maden": 24,
+            "ciftlik": 5,
+            "dokum": 6,
+            "fabrika": 5,
+            "liman": 4
+          },
+          "contacts": 10,
+          "pacts": 7,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 4,
+          "ports": [
+            268,
+            59,
+            396,
+            227,
+            458,
+            96,
+            423,
+            357
+          ],
+          "colonies": 8,
+          "ships": 61,
+          "techs": 11,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            14729.73286459125,
+            10284.898211229378,
+            4089.2187549718005,
+            64.02681884412408,
+            2269.022207943197
+          ],
+          "inc": [
+            712.6064303585118,
+            603.2574992,
+            16.036986790000014,
+            58.313517087499925,
+            120.92481117599999
+          ],
+          "buildings": {
+            "santral": 23,
+            "maden": 26,
+            "ciftlik": 9,
+            "dokum": 7,
+            "fabrika": 14,
+            "liman": 11
+          },
+          "contacts": 6,
+          "pacts": 5,
+          "sciences": 2,
+          "wars": 1,
+          "open": 0
+        },
+        {
+          "id": 5,
+          "ports": [
+            243,
+            91,
+            420,
+            294,
+            21,
+            172
+          ],
+          "colonies": 9,
+          "ships": 57,
+          "techs": 9,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            11192.747948349432,
+            5276.229680113895,
+            4634.616277605585,
+            129.30378037225037,
+            1582.061873693072
+          ],
+          "inc": [
+            371.3583774449462,
+            254.19851592788464,
+            17.65280722356993,
+            61.115964774999966,
+            17.75697799787999
+          ],
+          "buildings": {
+            "santral": 11,
+            "maden": 20,
+            "ciftlik": 10,
+            "dokum": 6,
+            "fabrika": 8,
+            "liman": 10
+          },
+          "contacts": 9,
+          "pacts": 8,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 6,
+          "ports": [
+            293,
+            347,
+            166,
+            390,
+            326
+          ],
+          "colonies": 7,
+          "ships": 64,
+          "techs": 10,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            2942.119507808735,
+            12808.520979694931,
+            180,
+            134.42015614417193,
+            1718.1320872139995
+          ],
+          "inc": [
+            -39.68961821238065,
+            459.18031831538457,
+            0,
+            98.51885362499992,
+            20.08770792
+          ],
+          "buildings": {
+            "santral": 28,
+            "maden": 26,
+            "ciftlik": 4,
+            "dokum": 9,
+            "fabrika": 4,
+            "liman": 14
+          },
+          "contacts": 2,
+          "pacts": 0,
+          "sciences": 2,
+          "wars": 2,
+          "open": 0
+        },
+        {
+          "id": 7,
+          "ports": [
+            260,
+            142,
+            26
+          ],
+          "colonies": 3,
+          "ships": 46,
+          "techs": 15,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            18775.261332020295,
+            11.221777737223874,
+            180,
+            76.93008602112673,
+            1028.1985873471526
+          ],
+          "inc": [
+            372.1705145048889,
+            27.347671128776568,
+            0,
+            5.450143349999965,
+            11.135497772688032
+          ],
+          "buildings": {
+            "santral": 10,
+            "maden": 5,
+            "ciftlik": 4,
+            "dokum": 3,
+            "fabrika": 4,
+            "liman": 3
+          },
+          "contacts": 9,
+          "pacts": 8,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 8,
+          "ports": [
+            435,
+            295,
+            131,
+            163,
+            460,
+            128
+          ],
+          "colonies": 10,
+          "ships": 58,
+          "techs": 12,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            5687.286107502305,
+            11913.529301201437,
+            2006.3944869685658,
+            174.56276322954756,
+            3081.567063672646
+          ],
+          "inc": [
+            162.53566197579465,
+            480.3021991429999,
+            47.41431188266668,
+            80.10696067499997,
+            25.65342772343998
+          ],
+          "buildings": {
+            "santral": 13,
+            "maden": 26,
+            "ciftlik": 13,
+            "dokum": 9,
+            "fabrika": 5,
+            "liman": 9
+          },
+          "contacts": 10,
+          "pacts": 9,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 9,
+          "ports": [
+            315,
+            138
+          ],
+          "colonies": 2,
+          "ships": 16,
+          "techs": 8,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            5761.398987663207,
+            159.23250816380653,
+            7350.751983142294,
+            1254.157673637112,
+            1480.9201199576307
+          ],
+          "inc": [
+            5.741102533355928,
+            25.830777437921952,
+            58.37196076617421,
+            30.338992121996945,
+            10.807257687098566
+          ],
+          "buildings": {
+            "santral": 11,
+            "maden": 3,
+            "ciftlik": 3,
+            "dokum": 3,
+            "fabrika": 2,
+            "liman": 2
+          },
+          "contacts": 1,
+          "pacts": 0,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 10,
+          "ports": [
+            398,
+            111,
+            249,
+            231,
+            289,
+            483,
+            361,
+            123,
+            271
+          ],
+          "colonies": 9,
+          "ships": 57,
+          "techs": 12,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            39965.84061205543,
+            3674.989841197512,
+            9420.876694347342,
+            88.02181819809525,
+            2687.316385701148
+          ],
+          "inc": [
+            1431.6956192253915,
+            634.4968573801094,
+            182.86303525053586,
+            38.60606222915649,
+            15.534483825271849
+          ],
+          "buildings": {
+            "santral": 13,
+            "maden": 35,
+            "ciftlik": 10,
+            "dokum": 5,
+            "fabrika": 7,
+            "liman": 24
+          },
+          "contacts": 3,
+          "pacts": 3,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 11,
+          "ports": [
+            266,
+            92,
+            66,
+            485
+          ],
+          "colonies": 4,
+          "ships": 50,
+          "techs": 7,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            10070.275042379842,
+            3114.943075107335,
+            2542.6010172267656,
+            18.04373956660355,
+            1073.8769937660438
+          ],
+          "inc": [
+            220.66884086087873,
+            97.13493993962534,
+            35.99716814498713,
+            13.343302825278798,
+            14.237628290297181
+          ],
+          "buildings": {
+            "santral": 8,
+            "maden": 11,
+            "ciftlik": 7,
+            "dokum": 4,
+            "fabrika": 6,
+            "liman": 4
+          },
+          "contacts": 8,
+          "pacts": 7,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 12,
+          "ports": [
+            113,
+            40,
+            206,
+            109,
+            233,
+            104
+          ],
+          "colonies": 7,
+          "ships": 64,
+          "techs": 16,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            19616.917610297973,
+            4188.5388683734745,
+            4280.264591594171,
+            120.8706420575067,
+            1677.354533914705
+          ],
+          "inc": [
+            514.4989222558685,
+            543.6663481599999,
+            8.602217800000005,
+            84.55135184999993,
+            4.852758451199989
+          ],
+          "buildings": {
+            "santral": 17,
+            "maden": 33,
+            "ciftlik": 8,
+            "dokum": 9,
+            "fabrika": 6,
+            "liman": 7
+          },
+          "contacts": 8,
+          "pacts": 7,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 13,
+          "ports": [
+            410,
+            152,
+            168,
+            38,
+            42,
+            88,
+            491,
+            236
+          ],
+          "colonies": 10,
+          "ships": 45,
+          "techs": 15,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            18035.756385995133,
+            2848.0528539318716,
+            3838.8637030633686,
+            193.51277526898232,
+            1257.0170596821818
+          ],
+          "inc": [
+            525.4072072968172,
+            316.4317885566552,
+            9.205925064387987,
+            82.40267267541,
+            -24.93342909576124
+          ],
+          "buildings": {
+            "santral": 14,
+            "maden": 25,
+            "ciftlik": 13,
+            "dokum": 8,
+            "fabrika": 6,
+            "liman": 11
+          },
+          "contacts": 10,
+          "pacts": 9,
+          "sciences": 2,
+          "wars": 1,
+          "open": 0
+        },
+        {
+          "id": 14,
+          "ports": [
+            284,
+            153,
+            403,
+            238
+          ],
+          "colonies": 8,
+          "ships": 42,
+          "techs": 16,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            5857.041005922771,
+            29.081425270305232,
+            180,
+            91.22279595940623,
+            2160.9615856340247
+          ],
+          "inc": [
+            -236.17265753645745,
+            163.39820374952842,
+            0,
+            54.695641999999985,
+            49.92759876567581
+          ],
+          "buildings": {
+            "santral": 32,
+            "maden": 9,
+            "ciftlik": 8,
+            "dokum": 5,
+            "fabrika": 6,
+            "liman": 7
+          },
+          "contacts": 7,
+          "pacts": 0,
+          "sciences": 0,
+          "wars": 2,
+          "open": 0
+        },
+        {
+          "id": 15,
+          "ports": [
+            348,
+            232
+          ],
+          "colonies": 2,
+          "ships": 34,
+          "techs": 19,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            15938.623417734621,
+            479.5363310550619,
+            180,
+            73.44640250903142,
+            1577.8737713956275
+          ],
+          "inc": [
+            116.58445703801132,
+            40.62352424628658,
+            0,
+            42.58528600384616,
+            12.157120368908126
+          ],
+          "buildings": {
+            "santral": 4,
+            "maden": 4,
+            "ciftlik": 2,
+            "dokum": 4,
+            "fabrika": 3,
+            "liman": 2
+          },
+          "contacts": 10,
+          "pacts": 9,
+          "sciences": 2,
+          "wars": 1,
+          "open": 0
+        },
+        {
+          "id": 16,
+          "ports": [
+            262,
+            306
+          ],
+          "colonies": 2,
+          "ships": 8,
+          "techs": 11,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            5619.650978896437,
+            5547.502031873845,
+            2966.9234551286113,
+            113.5046508925964,
+            1305.4634302543552
+          ],
+          "inc": [
+            99.47570821218753,
+            81.01542114964583,
+            11.603482743999997,
+            29.848122984999996,
+            6.729934574339467
+          ],
+          "buildings": {
+            "santral": 6,
+            "maden": 7,
+            "ciftlik": 2,
+            "dokum": 3,
+            "fabrika": 2,
+            "liman": 2
+          },
+          "contacts": 2,
+          "pacts": 1,
+          "sciences": 1,
+          "wars": 1,
+          "open": 0
+        }
+      ],
+      "largestFederationShare": 0.11764705882352941,
+      "federations": [
+        [
+          "ticaret",
+          2,
+          true
+        ],
+        [
+          "bilimsel",
+          2,
+          true
+        ],
+        [
+          "ticaret",
+          2,
+          true
+        ]
+      ],
+      "warDegree": 8,
+      "scienceLosses": 22,
+      "funnel": {
+        "trade-no-contact": 14783,
+        "trade-political": 685,
+        "trade-no-safe-route": 727,
+        "trade-no-port": 132,
+        "trade-no-supply-demand": 303,
+        "trade-route-budget": 1264,
+        "trade-route-not-exhausted": 56,
+        "trade-no-fair-ratio": 1,
+        "trade-cooldown": 1
+      },
+      "rng": -767336482,
+      "save": null
+    },
+    "candidate": {
+      "source": "aefbc43e5b65c79781b19c9c50692a7c8c49ef3d",
+      "months": 132,
+      "endReason": null,
+      "founderPairs": 59,
+      "physicalContacts": {
+        "bilim-fiziksel": 38,
+        "diger-fiziksel": 7,
+        "paylasimli-fiziksel": 1
+      },
+      "sharedTargets": 3,
+      "sharedContacts": [
+        {
+          "day": 3212,
+          "a": 13,
+          "b": 12,
+          "system": 233,
+          "fleet": 920,
+          "method": "paylasimli-fiziksel"
+        }
+      ],
+      "mappedSystems": 2480,
+      "sharedPairs": 17,
+      "activeDirections": 34,
+      "tradePactsSigned": 44,
+      "activeTradePactsPerAI": 5.25,
+      "contactsPerAI": 7.5625,
+      "observedForwardRoutePairs": 1,
+      "signatures": 2,
+      "loads": 8,
+      "deliveries": 8,
+      "losses": 0,
+      "firstDelivery": 3606,
+      "throughNewSharedContact": [],
+      "valueProxy": 7.068,
+      "distinctPartners": 1,
+      "cargoByResource": {
+        "ala": 62.0,
+        "ene": 63.6
+      },
+      "shortageResourceMonths": {
+        "min": 4,
+        "ene": 4
+      },
+      "shortageByState": {
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {},
+        "10": {},
+        "11": {},
+        "12": {},
+        "13": {},
+        "14": {
+          "ene": 4
+        },
+        "15": {
+          "min": 4
+        },
+        "16": {}
+      },
+      "colonies": 84,
+      "ships": 601,
+      "scienceFleets": 28,
+      "openContracts": 1,
+      "lastStates": [
+        {
+          "id": 1,
+          "ports": [
+            25,
+            333
+          ],
+          "colonies": 4,
+          "ships": 37,
+          "techs": 17,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            3086.4420738387707,
+            6.489019847011207,
+            5647.565426497449,
+            2485.6418751498422,
+            776.4894650101993
+          ],
+          "inc": [
+            74.41636051623965,
+            86.91570884895525,
+            47.460360793442035,
+            12.049627656871245,
+            -3.0525918636391864
+          ],
+          "buildings": {
+            "santral": 13,
+            "maden": 5,
+            "ciftlik": 5,
+            "dokum": 3,
+            "fabrika": 3,
+            "liman": 5
+          },
+          "contacts": 2,
+          "pacts": 1,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 2,
+          "ports": [
+            136,
+            443,
+            489
+          ],
+          "colonies": 5,
+          "ships": 23,
+          "techs": 10,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            24941.11761845153,
+            1.441461227328091,
+            2342.9756943688976,
+            157.60393668407602,
+            1404.0977976761665
+          ],
+          "inc": [
+            742.7103180690523,
+            140.41278636242245,
+            15.30900703990922,
+            62.09050609809858,
+            4.4304046963308
+          ],
+          "buildings": {
+            "santral": 8,
+            "maden": 8,
+            "ciftlik": 6,
+            "dokum": 5,
+            "fabrika": 4,
+            "liman": 8
+          },
+          "contacts": 9,
+          "pacts": 8,
+          "sciences": 2,
+          "wars": 1,
+          "open": 1
+        },
+        {
+          "id": 3,
+          "ports": [
+            211,
+            62,
+            369,
+            253,
+            327,
+            33,
+            216,
+            215
+          ],
+          "colonies": 9,
+          "ships": 49,
+          "techs": 11,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            12936.552008037277,
+            3291.2062546260313,
+            7113.511038482968,
+            82.05853166031572,
+            1824.9109728630676
+          ],
+          "inc": [
+            461.69809520460444,
+            731.1806057364025,
+            96.91297060100534,
+            37.20016910366455,
+            5.478427156955917
+          ],
+          "buildings": {
+            "santral": 14,
+            "maden": 44,
+            "ciftlik": 10,
+            "dokum": 6,
+            "fabrika": 8,
+            "liman": 12
+          },
+          "contacts": 9,
+          "pacts": 6,
+          "sciences": 2,
+          "wars": 0,
+          "open": 1
+        },
+        {
+          "id": 4,
+          "ports": [
+            268,
+            59,
+            396,
+            458,
+            96,
+            423,
+            357
+          ],
+          "colonies": 9,
+          "ships": 70,
+          "techs": 10,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            4066.8146057732465,
+            8235.23478729796,
+            4087.82984048967,
+            120.25693603088575,
+            2963.9590831962064
+          ],
+          "inc": [
+            -13.932340358046531,
+            426.69853239618595,
+            27.79455821287819,
+            74.98535529299997,
+            56.14932222240001
+          ],
+          "buildings": {
+            "santral": 23,
+            "maden": 23,
+            "ciftlik": 10,
+            "dokum": 8,
+            "fabrika": 7,
+            "liman": 7
+          },
+          "contacts": 5,
+          "pacts": 3,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 5,
+          "ports": [
+            243,
+            91,
+            420
+          ],
+          "colonies": 3,
+          "ships": 42,
+          "techs": 13,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            14744.158395083194,
+            3870.2776281189563,
+            4743.237368288106,
+            105.5919209346397,
+            2198.765158998703
+          ],
+          "inc": [
+            285.0136867905072,
+            111.2458670400647,
+            33.29388079785182,
+            40.853816245000026,
+            17.290746445417394
+          ],
+          "buildings": {
+            "santral": 7,
+            "maden": 7,
+            "ciftlik": 4,
+            "dokum": 5,
+            "fabrika": 3,
+            "liman": 4
+          },
+          "contacts": 10,
+          "pacts": 9,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 6,
+          "ports": [
+            293,
+            347
+          ],
+          "colonies": 8,
+          "ships": 22,
+          "techs": 10,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            552.6003963309579,
+            10423.072940845594,
+            180,
+            1751.2065545769221,
+            2134.0708603932003
+          ],
+          "inc": [
+            -10.448364942762765,
+            269.1488584294872,
+            0,
+            154.84726099999997,
+            6.125750399999994
+          ],
+          "buildings": {
+            "santral": 23,
+            "maden": 20,
+            "ciftlik": 6,
+            "dokum": 10,
+            "fabrika": 2,
+            "liman": 6
+          },
+          "contacts": 4,
+          "pacts": 0,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 7,
+          "ports": [
+            260,
+            142
+          ],
+          "colonies": 2,
+          "ships": 43,
+          "techs": 17,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            10954.02172709214,
+            694.6137090498854,
+            180,
+            52.76548386800899,
+            1183.5594434613713
+          ],
+          "inc": [
+            147.5051136677884,
+            20.00650025860559,
+            0,
+            6.297168717813154,
+            20.34259450717519
+          ],
+          "buildings": {
+            "santral": 8,
+            "maden": 4,
+            "ciftlik": 2,
+            "dokum": 3,
+            "fabrika": 3,
+            "liman": 2
+          },
+          "contacts": 10,
+          "pacts": 7,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 8,
+          "ports": [
+            435,
+            295,
+            163,
+            131,
+            460
+          ],
+          "colonies": 6,
+          "ships": 53,
+          "techs": 12,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            5345.178183017229,
+            6029.957127851823,
+            3346.3405018780804,
+            99.3515226333279,
+            1582.8720291027416
+          ],
+          "inc": [
+            117.64912177025894,
+            382.3165071001499,
+            23.456809376000013,
+            36.546727762499984,
+            1.0268336470899344
+          ],
+          "buildings": {
+            "santral": 10,
+            "maden": 17,
+            "ciftlik": 8,
+            "dokum": 5,
+            "fabrika": 3,
+            "liman": 8
+          },
+          "contacts": 8,
+          "pacts": 7,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 9,
+          "ports": [
+            315,
+            138
+          ],
+          "colonies": 2,
+          "ships": 18,
+          "techs": 10,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            2569.0478364404785,
+            158.3952656395707,
+            7301.76980883714,
+            930.882146307892,
+            1471.6654503160216
+          ],
+          "inc": [
+            83.11827772813658,
+            31.45099481888535,
+            57.578478496306076,
+            13.466022242923506,
+            10.763053119881011
+          ],
+          "buildings": {
+            "santral": 10,
+            "maden": 3,
+            "ciftlik": 3,
+            "dokum": 2,
+            "fabrika": 2,
+            "liman": 2
+          },
+          "contacts": 2,
+          "pacts": 1,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 10,
+          "ports": [
+            398,
+            111,
+            249,
+            231
+          ],
+          "colonies": 4,
+          "ships": 36,
+          "techs": 13,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            21779.44148079833,
+            7495.49305451226,
+            9655.951868285123,
+            126.51007412184674,
+            2679.7942390526496
+          ],
+          "inc": [
+            562.9056962949629,
+            286.48250809395813,
+            127.20261079626854,
+            70.44082050473222,
+            19.365251481461925
+          ],
+          "buildings": {
+            "santral": 7,
+            "maden": 19,
+            "ciftlik": 5,
+            "dokum": 6,
+            "fabrika": 5,
+            "liman": 9
+          },
+          "contacts": 16,
+          "pacts": 8,
+          "sciences": 0,
+          "wars": 1,
+          "open": 0
+        },
+        {
+          "id": 11,
+          "ports": [
+            266,
+            92,
+            123,
+            66
+          ],
+          "colonies": 4,
+          "ships": 65,
+          "techs": 8,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            6704.389861752596,
+            15.097441213278444,
+            1149.2102043622854,
+            99.71817966385595,
+            1036.0603806706338
+          ],
+          "inc": [
+            59.8231292442502,
+            60.92437552624855,
+            14.674206018461561,
+            77.2607776153846,
+            12.682249911422502
+          ],
+          "buildings": {
+            "santral": 10,
+            "maden": 13,
+            "ciftlik": 6,
+            "dokum": 13,
+            "fabrika": 6,
+            "liman": 4
+          },
+          "contacts": 6,
+          "pacts": 5,
+          "sciences": 1,
+          "wars": 1,
+          "open": 0
+        },
+        {
+          "id": 12,
+          "ports": [
+            113,
+            40,
+            206,
+            109,
+            233,
+            273
+          ],
+          "colonies": 8,
+          "ships": 73,
+          "techs": 17,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            11089.360933571932,
+            18483.952269771722,
+            4315.899741111817,
+            122.63494603519828,
+            1467.73107105529
+          ],
+          "inc": [
+            67.78209233808559,
+            535.7621345942629,
+            5.8947077540576975,
+            62.81480930499999,
+            40.441056004800004
+          ],
+          "buildings": {
+            "santral": 16,
+            "maden": 33,
+            "ciftlik": 9,
+            "dokum": 8,
+            "fabrika": 8,
+            "liman": 8
+          },
+          "contacts": 7,
+          "pacts": 6,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        },
+        {
+          "id": 13,
+          "ports": [
+            410,
+            152,
+            38,
+            42,
+            88,
+            491,
+            236,
+            95
+          ],
+          "colonies": 8,
+          "ships": 11,
+          "techs": 13,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            15386.899704761441,
+            712.8007531070848,
+            2479.9261680508894,
+            85.24451548250903,
+            1478.6115987849726
+          ],
+          "inc": [
+            600.9267134602316,
+            383.8942451382051,
+            13.04374227860801,
+            76.311438215,
+            16.498032167053474
+          ],
+          "buildings": {
+            "santral": 13,
+            "maden": 25,
+            "ciftlik": 11,
+            "dokum": 5,
+            "fabrika": 8,
+            "liman": 10
+          },
+          "contacts": 10,
+          "pacts": 9,
+          "sciences": 2,
+          "wars": 1,
+          "open": 0
+        },
+        {
+          "id": 14,
+          "ports": [
+            284,
+            153,
+            403,
+            238
+          ],
+          "colonies": 7,
+          "ships": 23,
+          "techs": 13,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            2186.945777983458,
+            77.03919435447642,
+            180,
+            445.48760853548345,
+            1914.8184663857526
+          ],
+          "inc": [
+            -42.92023209554094,
+            125.71769544589746,
+            0,
+            50.11068817884616,
+            36.04156522375384
+          ],
+          "buildings": {
+            "santral": 36,
+            "maden": 8,
+            "ciftlik": 8,
+            "dokum": 5,
+            "fabrika": 5,
+            "liman": 5
+          },
+          "contacts": 7,
+          "pacts": 0,
+          "sciences": 2,
+          "wars": 3,
+          "open": 0
+        },
+        {
+          "id": 15,
+          "ports": [
+            348,
+            232
+          ],
+          "colonies": 2,
+          "ships": 8,
+          "techs": 15,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            12881.055621843394,
+            93.19011751743773,
+            180,
+            1373.953716869938,
+            2786.474500188179
+          ],
+          "inc": [
+            450.7717405527151,
+            20.2516730310586,
+            0,
+            47.72148446153845,
+            34.04663208887009
+          ],
+          "buildings": {
+            "santral": 7,
+            "maden": 4,
+            "ciftlik": 3,
+            "dokum": 3,
+            "fabrika": 4,
+            "liman": 2
+          },
+          "contacts": 10,
+          "pacts": 9,
+          "sciences": 1,
+          "wars": 1,
+          "open": 0
+        },
+        {
+          "id": 16,
+          "ports": [
+            262,
+            306,
+            170
+          ],
+          "colonies": 3,
+          "ships": 28,
+          "techs": 7,
+          "crisis": null,
+          "shortage": false,
+          "stocks": [
+            7672.572328698199,
+            894.736920125828,
+            3156.2122040883087,
+            24.01842791574535,
+            1427.7774491212679
+          ],
+          "inc": [
+            206.594996909508,
+            97.13326448532388,
+            28.635215136,
+            21.357774627006947,
+            47.62050178391052
+          ],
+          "buildings": {
+            "santral": 7,
+            "maden": 7,
+            "ciftlik": 4,
+            "dokum": 3,
+            "fabrika": 5,
+            "liman": 4
+          },
+          "contacts": 6,
+          "pacts": 5,
+          "sciences": 2,
+          "wars": 0,
+          "open": 0
+        }
+      ],
+      "largestFederationShare": 0.17647058823529413,
+      "federations": [
+        [
+          "ticaret",
+          2,
+          true
+        ],
+        [
+          "bilimsel",
+          3,
+          true
+        ],
+        [
+          "ticaret",
+          2,
+          true
+        ],
+        [
+          "ticaret",
+          2,
+          true
+        ]
+      ],
+      "warDegree": 8,
+      "scienceLosses": 30,
+      "funnel": {
+        "trade-no-contact": 14515,
+        "trade-political": 752,
+        "trade-no-safe-route": 782,
+        "trade-no-port": 239,
+        "trade-no-supply-demand": 366,
+        "trade-route-budget": 1192,
+        "trade-route-not-exhausted": 65,
+        "trade-signed": 2,
+        "trade-agreed": 2,
+        "trade-existing": 11
+      },
+      "rng": 1582420501,
+      "save": null
+    },
+    "sharedContactMatchedPairs": {
+      "12:13": {
+        "control": {
+          "contacts": [
+            {
+              "day": 3831,
+              "a": 12,
+              "b": 13,
+              "system": 169,
+              "fleet": 122,
+              "method": "bilim-fiziksel"
+            }
+          ],
+          "pacts": [
+            {
+              "day": 3840,
+              "from": 12,
+              "to": 13
+            }
+          ],
+          "contracts": [],
+          "deliveries": []
+        },
+        "candidate": {
+          "contacts": [
+            {
+              "day": 3212,
+              "a": 13,
+              "b": 12,
+              "system": 233,
+              "fleet": 920,
+              "method": "paylasimli-fiziksel"
+            }
+          ],
+          "pacts": [
+            {
+              "day": 3240,
+              "from": 12,
+              "to": 13
+            }
+          ],
+          "contracts": [],
+          "deliveries": []
+        }
+      }
+    }
+  }
+]

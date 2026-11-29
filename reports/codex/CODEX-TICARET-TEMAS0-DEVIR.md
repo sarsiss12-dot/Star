@@ -1,0 +1,10 @@
+# CODEX-TİCARET-TEMAS.0 devir
+
+- Taban PR #84, `ec0fa3b72c65b2a2a7cd1f8143da6e99fbd4cb28`, oynanabilir kaynak `320bb9c853f058384922a8b97a9fbc3ce6959c27`.
+- Kaynak dalı `codex/stars-ticaret-temas0`. Ürün commit'leri `aaa407ef`, `5df6423c`, `1c93cd35`. [Taslak PR #85](https://github.com/sarsiss12-dot/Star/pull/85)
+- Aynı Save8 ile aday 124. günde karşılıklı fiziksel temas kurdu. Kontrol 170. güne kadar kuramadı. Gerçek ticaret paktı ve iki yönlü dört makbuz PASS. Çoklu sensör paylaşımında üçüncü tarafın bilgisi zincirlenmedi.
+- Uzak insan koltuğu için sensör, pakt ve fiziksel kargo kabulü ile relay yeniden başlatma Chromium’da 6/0 geçti. I100 ve I500 son kaynakta 4/0 ve 4/0. Tek oyunculu üç Save8 girdisinde misafir ticareti düzeltmesi tam ay sonuçlarını/RNG'yi değiştirmedi. [Ham MP günlükleri](evidence/ticaret-temas0/mp/) · [Eşdeğerlik](evidence/ticaret-temas0/node/sp-misafir-esdeger.json)
+- 500/11 paylaşımla ek 12–13 teması ve pakt var, kargo yok. Sonraki kapı karşılıklı arz ve talep. Tam farklı 2–3 hattı ilk iki teslimi gün 3.606'da yapıyor. 500/23 1–16 çifti adayda sekiz teslim yaptı; p57 aynı çiftle aynı gün fiziksel temas açmıştı. 100/11 etiketli temas p57'den geç. [Eşleşen çiftler ve devlet kırılımı](evidence/ticaret-temas0/kampanya/ozet.json)
+- Son ham Node 257 paket, 6.885 PASS / 48 FAIL. PR #84’teki paket sonuçları aynı, yeni temas paketi 5/0. [Tam Node özeti](evidence/ticaret-temas0/node/summary-final.json)
+- **YAYIN BLOKE.** Taslak p57'de kalsın. Ana dal ya da dağıtım değişikliği gerekli değil. Doğal büyük galaksi net değer göstergesi düştü; daha fazla temas toplam teslimat kazancı sağlamadı.
+- Devam noktası yetkili görüş/insan onayı düzeltmesinin ekonomik keşif değişikliğinden ayrı kabulü. Daha dar keşif adayı aynı kontrollü kontakta çalıştı; doğal dengeye etkisi doğrulanmadan çalışma zamanına alınmadı. 96 rota sınırını büyütmeden önce mevcut ekonomik ve siyasi kapılar için aynı kayıt tekrarını kullan. [Sonuç raporu](CODEX-TICARET-TEMAS0-SONUC.md) · [Yeniden üretim](../../research/ticaret-temas0/README.md)

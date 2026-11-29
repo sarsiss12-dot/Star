@@ -1,0 +1,16 @@
+✓ Tek yönlü ve karşılıklı sensör kayıtları canlı ve kalıcı bilgiyi zincirlemez
+✓ Eski kaydın kaynağı belirsiz haritası sahibinde kalır, sonraki alıcıya geçmez
+✓ Paylaşılmış liman için karşılıklı temas ve güncel görüş gerekir
+✓ AI uzak insanın sensörünü imzadan önce kullanamaz ve masraf doğmaz
+✗ Fiziksel temastan sonra AI uzak insana pakt ve kargo teklif eder — AssertionError [ERR_ASSERTION]: Gerçek ticaret kararı misafire pakt açar
+    at /tmp/stars-ticaret-temas/onceki-aday/tests/ticaret_temas0_test.js:89:3
+    at test (/tmp/stars-ticaret-temas/onceki-aday/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/tmp/stars-ticaret-temas/onceki-aday/tests/ticaret_temas0_test.js:77:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+GEÇEN: 4 KALAN: 1
