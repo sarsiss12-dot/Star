@@ -21,7 +21,6 @@ function sharedTradeWorld({a,b,c}){
   port(seeker,systems[0]);port(provider,systems[3]);port(recipient,systems[4]);
   G.fleets=G.fleets.filter(f=>f.e!==a);
   const fleet=newFleet(seeker,systems[0].id,[{c:'bil'}],'Temas Koridoru');
-  fleet.auto=true;
   newFleet(provider,systems[1].id,[{c:'bil'}],'Koridor Görüşü');
   seeker.contact={[b]:true};provider.contact[a]=provider.contact[c]=recipient.contact[b]=true;
   delete recipient.contact[a];delete seeker.pact?.[c];delete recipient.pact?.[a];
@@ -38,8 +37,13 @@ function sharedTradeWorld({a,b,c}){
   }
   seeker.aiTalk={['commerce:'+b]:{until:G.day+2000}};
   const before=Commerce.pairGate(seeker,recipient);
-  autoExploreTick(a);
-  const planned=fleet.explore?.target;
+  // Keep the consent and freight regression tied to a genuine physical arrival.
+  // Strategic auto-scout choice is evaluated independently on its pinned campaign.
+  visionTick();
+  const target=systems[4].id;
+  const path=explorationRoute(seeker,fleet,G.sys[target]);
+  if(!path||!orderMove(fleet,target,false,false,path))throw Error('Paylaşılan haritada güvenli keşif rotası yok');
+  const planned=fleet.path.at(-1);
   for(let i=0;i<120&&!seeker.contact[c];i++){
     G.day+=.5;stepFleets(.5);
   }
