@@ -85,25 +85,29 @@ if(process.argv[2]==='worker'){
     return [key,{median:quantile(a,.5),p95:quantile(a,.95)}];
   }));
   async function check(){
-    const workers=[make(control),make(candidate),make(control),make(control,true),make(candidate,true)];
+    const workers=[make(control),make(candidate),make(control),make(control),make(control,true),make(candidate,true)];
     const data={};
     try{
       for(const file of files){
-        for(let warm=0;warm<4;warm++)for(const w of workers.slice(0,3))await run(w,file);
-        for(const w of workers.slice(3))await run(w,file);
-        const rules={ab:[0,1],aa:[0,2]};
+        for(let warm=0;warm<4;warm++)for(const w of workers.slice(0,4))await run(w,file);
+        for(const w of workers.slice(4))await run(w,file);
+        const rules={ab:[0,1],aa:[2,3]};
+        const samples={ab:[[],[]],aa:[[],[]]};
+        // Interleave comparisons so all four workers stay equally warm.
+        for(let rep=0;rep<repeats/2;rep++){
+          const order=rep%2?[1,0,0,1]:[0,1,1,0];
+          for(const name of rep%2?['aa','ab']:['ab','aa'])
+            for(const j of order)samples[name][j].push(await run(workers[rules[name][j]],file));
+        }
         const row={input:sha(fs.readFileSync(file)),profiles:[]};
-        for(const [name,ids] of Object.entries(rules)){
-          const arms=[[],[]];
-          for(let rep=0;rep<repeats/2;rep++)for(const j of rep%2?[1,0,0,1]:[0,1,1,0])
-            arms[j].push(await run(workers[ids[j]],file));
+        for(const [name,arms] of Object.entries(samples)){
           for(const arm of arms)assert(arm.every(s=>s.save===arm[0].save&&s.rng===arm[0].rng),name+' determinism');
           const [a,b]=arms.map(metrics);
           row[name]={arms,a,b,p95CPUChange:100*(b.cpuMs.p95/a.cpuMs.p95-1),sameSave:arms[0][0].save===arms[1][0].save};
         }
         assert(row.aa.sameSave);
         for(let i=0;i<2;i++){
-          const profile=await run(workers[i+3],file,true);
+          const profile=await run(workers[i+4],file,true);
           assert.equal(profile.save,row.ab.arms[i][0].save,'Profil davranışı değiştirdi');
           row.profiles.push(profile);
         }

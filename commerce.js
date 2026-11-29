@@ -378,7 +378,7 @@ const Commerce={
  aiAltPorts(a,b,A,B,ports,budget){
   for(const alt of (ports?.alts||[]).slice(0,3)){
    if(budget.routes<1)return null;budget.routes--;
-   const terms=b.id===0?this.aiPlayerTerms(a,A,alt):this.aiTerms(a,b,A,B,alt);if(!terms)continue;
+   const terms=b.id===0||!b.ai?this.aiPlayerTerms(a,A,alt,b):this.aiTerms(a,b,A,B,alt);if(!terms)continue;
    const quote=dealQuote(terms);if(quote.ok){AIDiagnostics.note('trade-alt-port',a,b,ports.target+' → '+alt.target);return {ports:alt,terms,quote};}
   }
   return null;
@@ -689,13 +689,17 @@ const Commerce={
   const n=best.n,receiver=this.aiValue(b,n),owner=this.aiValue(a,{from:b.id,to:a.id,give:n.want,want:n.give});
   return receiver.net>0&&owner.net>0?n:null;
  },
- aiPlayerTerms(a,A,ports){
+ aiPlayerTerms(a,A,ports,b=G.p){
   // No reading player stocks/net to infer a hidden need. The player alone decides.
   const r=this.resources.filter(r=>A[r].export>=2).sort((x,y)=>A[y].export-A[x].export)[0];
   const q=this.resources.filter(q=>q!==r&&A[q].need>0).sort((x,y)=>A[y].need-A[x].need)[0];if(!r||!q)return null;
-  const cap=Math.min(routeVolume(a,ports.source,ports.target),routeVolume(G.p,ports.target,ports.source)),v=Math.floor(Math.min(8,cap,A[r].export)),w=Math.min(6,cap,v);
-  if(v<1||w<1)return null;const n={from:a.id,to:0,give:[{t:'freight',r,v,source:ports.source,target:ports.target,every:30,months:12}],want:[{t:'freight',r:q,v:w,source:ports.target,target:ports.source,every:30,months:12}]};
-  return this.aiValue(a,{from:0,to:a.id,give:n.want,want:n.give}).net>0?n:null;
+  const cap=Math.min(routeVolume(a,ports.source,ports.target),routeVolume(b,ports.target,ports.source)),v=Math.floor(Math.min(8,cap,A[r].export)),w=Math.min(6,cap,v);
+  if(v<1||w<1)return null;const n={from:a.id,to:b.id,give:[{t:'freight',r,v,source:ports.source,target:ports.target,every:30,months:12}],want:[{t:'freight',r:q,v:w,source:ports.target,target:ports.source,every:30,months:12}]};
+  return this.aiValue(a,{from:b.id,to:a.id,give:n.want,want:n.give}).net>0?n:null;
+ },
+ aiHumanOffer(a,b,offer){
+  if(b.id===0)return UI.aiOffer(offer);
+  return aiNegotiate(a,b,offer.give,offer.want,true).tur===1;
  },
  aiTick(){
   this._aiPortSensors={actors:new Map(),providers:new Map()};
@@ -738,11 +742,13 @@ const Commerce={
    }
    this.aiPermitRenew(a);   // TİCARET-SON-EKSİKLER.0
    if(created>=4)break;
-   const partners=G.emps.slice().sort((x,y)=>Number(x.id===0)-Number(y.id===0)||x.id-y.id);
+   const partners=G.emps.slice().sort((x,y)=>Number(x.id===0||!x.ai)-Number(y.id===0||!y.ai)||x.id-y.id);
    const offers=this.aiPartnerOffers(a,partners,balances,budget);
    if(offers.size)partners.sort((x,y)=>(offers.get(y.id)?.score||0)-(offers.get(x.id)?.score||0));
    for(const b of partners){
-    if(!normal(b)||b===a||b.id!==0&&(!b.ai||a.id>b.id))continue;
+    const human=b.id===0||!b.ai;
+    if(!normal(b)||b===a||!human&&a.id>b.id)continue;
+    if(human&&b.id!==0&&(typeof __mpHumanVoter!=='function'||!__mpHumanVoter(b.id)))continue;
     const note=(code,why)=>AIDiagnostics.note(code,a,b,why);
     if(!a.contact[b.id]||!b.contact[a.id]){note('trade-no-contact');continue;}
     if(st.contracts.some(c=>!this.closed(c)&&[c.a,c.b].includes(a.id)&&[c.a,c.b].includes(b.id))){note('trade-existing');continue;}
@@ -753,23 +759,23 @@ const Commerce={
      if(!political&&b.ai&&this.aiPortInvestment(a,b,A,B,budget)){created++;break;}
      note('trade-no-port');continue;
     }
-    if(b.id!==0&&!this.resources.some(r=>A[r].export>=1&&B[r].need>0||B[r].export>=1&&A[r].need>0)){note('trade-no-supply-demand');continue;}
+    if(!human&&!this.resources.some(r=>A[r].export>=1&&B[r].need>0||B[r].export>=1&&A[r].need>0)){note('trade-no-supply-demand');continue;}
     let ports=offers.get(b.id)?.ports||this.aiPorts(a,b,budget);if(!ports){if(!political&&b.ai&&(this.aiTransitRequest(a,b,A,B,budget)||this.aiPortInvestment(a,b,A,B,budget))){created++;break;}note(budget.lastScan?.exhausted?'trade-route-budget':budget.lastScan?.limited?'trade-route-not-exhausted':'trade-no-safe-route',JSON.stringify(budget.lastScan));continue;}
-    let n=offers.get(b.id)?.terms||(b.id===0?this.aiPlayerTerms(a,A,ports):this.aiTerms(a,b,A,B,ports));
+    let n=offers.get(b.id)?.terms||(human?this.aiPlayerTerms(a,A,ports,b):this.aiTerms(a,b,A,B,ports));
     if(!n&&!political){const alt=this.aiAltPorts(a,b,A,B,ports,budget);if(alt){ports=alt.ports;n=alt.terms;}}
     const cool=(reason,days=120)=>{(a.aiTalk||(a.aiTalk={}))['commerce:'+b.id]={until:G.day+days,reason};note(reason);};
-    if(!n){const scan=b.id===0?null:this._aiTermsScan;cool(b.id===0?'trade-player-no-supply':!scan?.pairs?'trade-no-barter-candidates':!scan.ratios?'trade-no-fair-ratio':!scan.amounts?'trade-volume-below-minimum':'trade-no-positive-value',60);continue;}
+    if(!n){const scan=this._aiTermsScan;cool(human?'trade-player-no-supply':!scan?.pairs?'trade-no-barter-candidates':!scan.ratios?'trade-no-fair-ratio':!scan.amounts?'trade-volume-below-minimum':'trade-no-positive-value',60);continue;}
     if(political){
      if(!canPact(a,b)){cool('trade-pact-unavailable');continue;}
      const terms=aiProposeTerms(a,b,'pact');
-     if(b.id===0){if(UI.aiOffer({from:a.id,to:0,...terms}))created++;cool('trade-pact-player-pending',180);}
+     if(human){if(this.aiHumanOffer(a,b,{from:a.id,to:b.id,...terms}))created++;cool('trade-pact-player-pending',180);}
      else{const result=aiNegotiate(a,b,terms.give,terms.want,true);if(result.uygulandi)created++;cool(result.uygulandi?'trade-pact-agreed':'trade-pact-rejected');}
      break;
     }
     let quote=dealQuote(n);
     if(!quote.ok){const alt=this.aiAltPorts(a,b,A,B,ports,budget);if(alt){ports=alt.ports;n=alt.terms;quote=alt.quote;}}
     if(!quote.ok){cool('trade-quote-rejected');note('trade-quote-reason',quote.reasons[0]);continue;}
-    if(b.id===0){if(UI.aiOffer(n)){created++;cool('trade-player-pending',180);break;}cool('trade-player-wait',180);continue;}
+    if(human){if(this.aiHumanOffer(a,b,n)){created++;cool('trade-player-pending',180);break;}cool('trade-player-wait',180);continue;}
     const result=aiNegotiate(a,b,n.give,n.want,true);note(result.uygulandi?'trade-signed':'trade-negotiation-rejected',result.why);
     cool(result.uygulandi?'trade-agreed':'trade-retry-wait');if(result.uygulandi){balances.set(a.id,this.aiBalance(a));balances.set(b.id,this.aiBalance(b));created++;break;}
    }

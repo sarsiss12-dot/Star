@@ -1,6 +1,7 @@
 'use strict';
 
 const assert=require('node:assert/strict');
+const {sharedTradeWorld,sharedTradeMonth}=require('./ticaret-temas0-trade-fixture.cjs');
 
 module.exports=async ({test,pg,metrics,wait,tap,settle,cmd})=>{
   const H=pg.H,B=pg.B;
@@ -65,5 +66,68 @@ module.exports=async ({test,pg,metrics,wait,tap,settle,cmd})=>{
     assert.notEqual(repeat.status,'ok');
     assert.equal(await H.evaluate(a=>G.emps[a].res.etk,a),955);
     probe.after=after;
+  });
+
+  if(process.env.MP8_TEMAS0_TRADE!=='1')return;
+  const getOffer=async type=>H.evaluate(({a,c,type})=>MP1Host.host.dip.offers.find(o=>
+    o.from===a&&o.to===c&&o.status==='pending'&&o.give.some(i=>i.t===type)),{a:probe.fixture.a,c,type});
+  async function acceptTrade(id,label){
+    const guest=pg.C;
+    await wait(guest,id=>{
+      MP71Dip.tick();
+      return DiplomaticInbox.state().records.some(r=>r.mp===id&&r.status==='pending');
+    },id);
+    await guest.evaluate(id=>ArchiveUI.record(DiplomaticInbox.state().records.find(r=>r.mp===id).id),id);
+    await tap(guest,'#inboxYes');
+    await wait(H,id=>MP1Host.host.dip.offers.some(o=>o.id===id&&o.status==='accepted'),id);
+    await settle(label);
+  }
+  const month=day=>H.evaluate(sharedTradeMonth,{a:probe.fixture.a,day});
+  await test('CT3 Paylaşılan görüş fiziksel temasa ve uzak insanın pakt kararına gider',async()=>{
+    const a=probe.fixture.a;
+    const contact=await H.evaluate(sharedTradeWorld,{a,b,c});
+    assert.equal(contact.before,'Diplomatik temas kapalı');
+    assert.equal(contact.planned,contact.target,JSON.stringify(contact));
+    assert(contact.contact,JSON.stringify(contact));
+    probe.firstContact=contact;
+    await month(120);
+    await settle('ilk-temas');
+    const pact=await getOffer('pact');
+    assert(pact,'İnsan misafire bekleyen ticaret paktı');
+    assert.equal(await H.evaluate(({a,c})=>!!G.emps[a].pact?.[c],{a,c}),false);
+    await acceptTrade(pact.id,'ilk-temas-pakt');
+    assert(await H.evaluate(({a,c})=>G.emps[a].pact?.[c]&&G.emps[c].pact?.[a],{a,c}));
+  });
+  await test('CT4 Yeni temasın yükü gerçek misafir kararıyla tek kez taşınır',async()=>{
+    const a=probe.fixture.a;
+    await month(330);
+    await settle('ilk-temas-yuk-teklifi');
+    const offer=await getOffer('freight');
+    assert(offer,'İnsan misafire bekleyen iki yönlü kargo');
+    const stocks=()=>H.evaluate(({a,c})=>[G.emps[a].res.ene,G.emps[c].res.min],{a,c});
+    const before=await stocks();
+    assert.equal(await H.evaluate(()=>Commerce.state().contracts.length),0);
+    assert.notEqual((await cmd('B',{kind:'respond',offer:offer.id,action:'accept'})).status,'ok');
+    await acceptTrade(offer.id,'ilk-temas-yuk-onay');
+    assert.deepEqual(await stocks(),before,'İmza stok düşürmez');
+    assert.notEqual((await cmd('C',{kind:'respond',offer:offer.id,action:'accept'})).status,'ok');
+    await H.evaluate(()=>{
+      for(let i=0;i<53;i++){G.day+=.5;Commerce.tick(.5);}
+      MP1Host.host.publish();
+    });
+    await settle('ilk-temas-yuk-varis');
+    const result=await H.evaluate(({a,b,c})=>{
+      const {contracts,convoys}=Commerce.state();
+      return {contracts:contracts.length,receipts:convoys.map(v=>[v.status,v.receipt,v.delivered]),
+        b:StarsMirror.build(b).commerce.contracts.length,c:StarsMirror.build(c).commerce.contracts.length,
+        amount:[G.emps[a].res.ene,G.emps[c].res.min]};
+    },{a,b,c});
+    assert.equal(result.contracts,1);
+    assert.equal(result.b,0);assert.equal(result.c,1);
+    assert.equal(result.receipts.length,2);
+    assert.equal(new Set(result.receipts.map(x=>x[1])).size,2);
+    assert(result.receipts.every(([status,id,amount])=>status==='delivered'&&id>0&&amount>0));
+    assert.deepEqual(result.amount,[before[0]-offer.give[0].v,before[1]-offer.want[0].v]);
+    probe.firstDelivery={offer:offer.id,before,result};
   });
 };
