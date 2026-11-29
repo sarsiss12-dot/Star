@@ -65,8 +65,14 @@ if(process.argv[2]==='worker'){
   }
   function run(worker,file,profile=false){
     return new Promise((resolve,reject)=>{
-      worker.once('message',r=>r.error?reject(Error(r.error)):resolve(r));
-      worker.once('error',reject);
+      const failed=error=>{worker.off('message',received);reject(error);};
+      const received=row=>{
+        worker.off('error',failed);
+        if(row.error)reject(Error(row.error));
+        else resolve(row);
+      };
+      worker.once('message',received);
+      worker.once('error',failed);
       worker.send({file,profile});
     });
   }
@@ -83,7 +89,8 @@ if(process.argv[2]==='worker'){
     const data={};
     try{
       for(const file of files){
-        for(const w of workers)await run(w,file);
+        for(let warm=0;warm<4;warm++)for(const w of workers.slice(0,3))await run(w,file);
+        for(const w of workers.slice(3))await run(w,file);
         const rules={ab:[0,1],aa:[0,2]};
         const row={input:sha(fs.readFileSync(file)),profiles:[]};
         for(const [name,ids] of Object.entries(rules)){

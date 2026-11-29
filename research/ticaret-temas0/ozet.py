@@ -29,14 +29,17 @@ def summarize(data, months=None):
                  and contacts[pair(x['from'], x['to'])]['day'] <= x['day']]
     freight = [x for x in data['deals'] if x['day'] <= cutoff and x.get('id') is not None]
     stock_short = Counter()
+    by_state = {}
     cargo = Counter()
     for x in delivery:
         cargo[x['r']] += x['delivered']
     for row in rows:
         for e in row['states']:
+            shortages = by_state.setdefault(e['id'], Counter())
             for r, stock, inc, floor in zip(RESOURCES, e['stocks'], e['inc'], FLOOR):
                 if stock < floor and inc < 0:
                     stock_short[r] += 1
+                    shortages[r] += 1
     return {
         'source': data['source'], 'months': len(rows), 'endReason': data['endReason'] if len(rows) == len(data['months']) else None,
         'founderPairs': len(state['pairs']), 'physicalContacts': Counter(x['method'] for x in events),
@@ -48,7 +51,12 @@ def summarize(data, months=None):
         'losses': len(receipts)-len(delivery), 'firstDelivery': delivery[0]['day'] if delivery else None,
         'throughNewSharedContact': new_links, 'valueProxy': sum(x['valueReceiver']-x['valueSource'] for x in receipts),
         'distinctPartners': len({pair(x['from'], x['to']) for x in delivery}),
-        'cargoByResource': cargo, 'shortageResourceMonths': stock_short, 'colonies': sum(e['colonies'] for e in rows[-1]['states']),
+        'cargoByResource': cargo, 'shortageResourceMonths': stock_short, 'shortageByState': by_state,
+        'colonies': sum(e['colonies'] for e in rows[-1]['states']),
+        'ships': sum(e['ships'] for e in rows[-1]['states']),
+        'scienceFleets': sum(x['sciences'] for x in state['empires']),
+        'openContracts': rows[-1]['open'],
+        'lastStates': [{**e, **next((x for x in state['empires'] if x['id']==e['id']), {})} for e in rows[-1]['states']],
         'largestFederationShare': state['biggest'], 'federations': rows[-1]['feds'], 'warDegree': sum(x['wars'] for x in state['empires']),
         'scienceLosses': sum(x['day'] <= cutoff for x in observation['scienceLosses']),
         'funnel': Counter(x[3] for x in data['notes'] if x[0] <= cutoff), 'rng': rows[-1]['rng'], 'save': rows[-1].get('save'),

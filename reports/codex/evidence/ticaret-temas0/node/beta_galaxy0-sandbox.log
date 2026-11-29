@@ -1,0 +1,21 @@
+PASS G1 yeni şekiller × 2 tohum × (30 sistem/8 AI, 500 sistem/16 AI) + yıldız kapısı kapalı: tek bileşen, her başkentten bütün sistem ve gezegenler, belirlenimci
+FAIL G2 eski üç şekil (sarmal/halka/küme) kontrol d64af78 ile Save8 + RNG eşdeğer; yeni harita kökeni yalnız başlangıç görüşünü kaydeder
+Error: spawnSync git EPERM
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at Object.execFileSync (node:child_process:972:15)
+    at /workspace/Star-ticaret-temas/tests/beta_galaxy0_test.js:26:189
+    at test (/workspace/Star-ticaret-temas/tests/beta_galaxy0_test.js:6:42)
+    at Object.<anonymous> (/workspace/Star-ticaret-temas/tests/beta_galaxy0_test.js:24:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+PASS G3 bilerek kopuk harita: denetim yakalar (birden çok bileşen, tek yönlü + geçersiz hat), onarım en az hatla birleştirir, düzeltilmiş rotada GERÇEK gemi emri (orderMove + dailyTick) hedefe varır
+PASS G4 onarım başarısızsa oyun başlamaz: setupGame açık RangeError + galaxyRoute özeti (MP host generate aynı istisnayı ok:false yapar)
+PASS G5 gezegen çarpanı: 3 tohum × 0,5/1/2 (+ uçlar 0,25/3): konum, hat, başkent aynı; normal aday sayısı ölçeklenir; başkent/nadir dünyalar korunur; 1× bayt-bayt aynı
+PASS G6 çarpan kayıt/yükleme: cfg.planetMul Save8'de kalır, yükleme galaksiyi yeniden üretmez; çarpansız eski kayıt 1× sayılır
+PASS G7 uçlarda AI kolonizasyonu (0,25× / 3×, 24 ay): koloni gemisi hedefleri gerçek normal adaylar, AI koloni kurar, hata yok
+PASS G8 MP: lobi configure şekil + çarpanı kabul eder (geçersizi reddeder), paket ayarına yalnız ≠1 çarpan yazılır ve doğrulanır, misafir host'un doğrulanmış galaksisini alır
+PASS G9 Rakip Doktrinler (#41): sabit sayı ve min–maks aralığı tohumla tutarlı; militarist/kriminal/fanatik toplamı aralıkta, aynı tohum aynı dağılım
+GEÇEN: 8 KALAN: 1

@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[CODEX-TİCARET-TEMAS.0 · sensör kaynağı, fiziksel temas ve ticarete dönüşüm, yayın kararı](reports/codex/CODEX-TICARET-TEMAS0-SONUC.md)
+
 [CODEX-TİCARET-AI-SONKABUL.0 · p57 ticaret ekonomisi, teslimat zamanı ve multiplayer kabulü](reports/codex/CODEX-TICARET-AI-SONKABUL0-SONUC.md)
 
 [CODEX-TEST-FAIL-KÖK.0 · p57 test envanteri, üç oyun kusuru ve karşılaştırmalı kabul](reports/codex/CODEX-TEST-FAIL-KOK0-SONUC.md)

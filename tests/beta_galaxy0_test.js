@@ -21,12 +21,18 @@ test('G1 yeni şekiller × 2 tohum × (30 sistem/8 AI, 500 sistem/16 AI) + yıld
   fs.writeFileSync(path.join(out,'sekil-rota.json'),JSON.stringify(rows.shapes,null,1));
 });
 
-test('G2 eski üç şekil (sarmal/halka/küme) kontrol d64af78 ile ham Save8 + RNG birebir (çarpan 1×, rota denetimi işlem yapmaz)',()=>{
+test('G2 eski üç şekil (sarmal/halka/küme) kontrol d64af78 ile Save8 + RNG eşdeğer; yeni harita kökeni yalnız başlangıç görüşünü kaydeder',()=>{
   const ctl=fs.mkdtempSync(path.join(os.tmpdir(),'galaxy0-ctl-'));
   try{for(const f of Object.keys(JSON.parse(fs.readFileSync('RELEASE-MANIFEST.json')).files)){const d=path.join(ctl,f);fs.mkdirSync(path.dirname(d),{recursive:true});fs.writeFileSync(d,cp.execFileSync('git',['show','d64af78:'+f],{maxBuffer:8*1024*1024}));}
     let n=0;for(const shape of ['sarmal','halka','kume'])for(const seed of [11,23,404])for(const size of ['kucuk','orta']){
       const a=runtime({root:ctl}),b=runtime(),c=`setupGame({...CFG,seed:${seed},size:'${size}',shape:'${shape}'});G.autoSave=false;`;a.run(c);b.run(c);
-      assert.equal(b.run('serialize()'),a.run('serialize()'),shape+' '+seed+' '+size);assert.equal(b.run('RND_STATE'),a.run('RND_STATE'));n++;}
+      const before=a.run('serialize()'),candidate=J(b,'JSON.parse(serialize())'),historical=JSON.parse(before);
+      for(const [i,s] of candidate.sys.entries()){
+        const {se,sv}=historical.sys[i];
+        assert.deepEqual([...(s.nc||[])].sort((x,y)=>x-y),se.filter(id=>!sv.includes(id)).sort((x,y)=>x-y),'başlangıç görüşünün kaynağı '+i);
+        delete s.nc;
+      }
+      assert.equal(JSON.stringify(candidate),before,shape+' '+seed+' '+size);assert.equal(b.run('RND_STATE'),a.run('RND_STATE'));n++;}
     assert.equal(n,18);
   }finally{fs.rmSync(ctl,{recursive:true,force:true});}
 });
