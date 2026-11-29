@@ -1,0 +1,2167 @@
+{
+  "day": 2700,
+  "inputSha256": "ca749ec69e19c90e8a3d69f83c8423a95c28993a783048e517aaf2b602878a94",
+  "rows": [
+    {
+      "mark": "canlı",
+      "day": 3209,
+      "rng": -1050334325,
+      "pact": false,
+      "gate": "Diplomatik temas kapalı",
+      "actors": [
+        {
+          "id": 12,
+          "influence": 489.61286709487183,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "13": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {
+              "7": true
+            }
+          },
+          "surveys": [
+            {
+              "id": 113,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                10,
+                11,
+                2,
+                13,
+                15
+              ],
+              "origin": [
+                17,
+                8
+              ],
+              "survey": [
+                12,
+                8
+              ]
+            },
+            {
+              "id": 40,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                11,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                8,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                11
+              ]
+            },
+            {
+              "id": 206,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                17,
+                8,
+                5,
+                7,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            },
+            {
+              "id": 109,
+              "known": [
+                12,
+                8,
+                11,
+                5,
+                7,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                11,
+                8
+              ],
+              "survey": [
+                12,
+                11,
+                8
+              ]
+            },
+            {
+              "id": 233,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                8,
+                7,
+                5,
+                11,
+                13
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 410,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 152,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 38,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 42,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 88,
+              "known": true,
+              "identified": false
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "influence": 527.4451546507695,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "12": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {}
+          },
+          "surveys": [
+            {
+              "id": 410,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                14,
+                12,
+                3
+              ],
+              "origin": [
+                15,
+                2,
+                5,
+                14,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                14,
+                7
+              ]
+            },
+            {
+              "id": 152,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 38,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                7,
+                5
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                7,
+                5
+              ]
+            },
+            {
+              "id": 42,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                14,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 88,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 113,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 40,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 206,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 109,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 233,
+              "known": true,
+              "identified": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mark": "canlı",
+      "day": 3212,
+      "rng": -65156673,
+      "pact": false,
+      "gate": "Genel ticaret anlaşması yok",
+      "actors": [
+        {
+          "id": 12,
+          "influence": 505.08440309487185,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "13": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {
+              "7": true
+            }
+          },
+          "surveys": [
+            {
+              "id": 113,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                10,
+                11,
+                2,
+                13,
+                15
+              ],
+              "origin": [
+                17,
+                8
+              ],
+              "survey": [
+                12,
+                8
+              ]
+            },
+            {
+              "id": 40,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                11,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                8,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                11
+              ]
+            },
+            {
+              "id": 206,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                17,
+                8,
+                5,
+                7,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            },
+            {
+              "id": 109,
+              "known": [
+                12,
+                8,
+                11,
+                5,
+                7,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                11,
+                8
+              ],
+              "survey": [
+                12,
+                11,
+                8
+              ]
+            },
+            {
+              "id": 233,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                8,
+                7,
+                5,
+                11,
+                13
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 410,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 152,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 38,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 42,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 88,
+              "known": true,
+              "identified": true
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "influence": 544.0282719841028,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "12": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {}
+          },
+          "surveys": [
+            {
+              "id": 410,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                14,
+                12,
+                3
+              ],
+              "origin": [
+                15,
+                2,
+                5,
+                14,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                14,
+                7
+              ]
+            },
+            {
+              "id": 152,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 38,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                7,
+                5
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                7,
+                5
+              ]
+            },
+            {
+              "id": 42,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                14,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 88,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 113,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 40,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 206,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 109,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 233,
+              "known": true,
+              "identified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mark": "canlı",
+      "day": 3240,
+      "rng": 2119751122,
+      "pact": true,
+      "gate": null,
+      "actors": [
+        {
+          "id": 12,
+          "influence": 492.55593909487186,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "13": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {
+              "7": true
+            }
+          },
+          "surveys": [
+            {
+              "id": 113,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                10,
+                11,
+                2,
+                13,
+                15
+              ],
+              "origin": [
+                17,
+                8
+              ],
+              "survey": [
+                12,
+                8
+              ]
+            },
+            {
+              "id": 40,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                11,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                8,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                11
+              ]
+            },
+            {
+              "id": 206,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                17,
+                8,
+                5,
+                7,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            },
+            {
+              "id": 109,
+              "known": [
+                12,
+                8,
+                11,
+                5,
+                7,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                11,
+                8
+              ],
+              "survey": [
+                12,
+                11,
+                8
+              ]
+            },
+            {
+              "id": 233,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                8,
+                7,
+                5,
+                11,
+                13
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 410,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 152,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 38,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 42,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 88,
+              "known": true,
+              "identified": false
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "influence": 560.6539226507695,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "12": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {}
+          },
+          "surveys": [
+            {
+              "id": 410,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                14,
+                12,
+                3
+              ],
+              "origin": [
+                15,
+                2,
+                5,
+                14,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                14,
+                7
+              ]
+            },
+            {
+              "id": 152,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 38,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                7,
+                5
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                7,
+                5
+              ]
+            },
+            {
+              "id": 42,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                14,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 88,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 113,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 40,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 206,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 109,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 233,
+              "known": true,
+              "identified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mark": "mevcut",
+      "day": 3240,
+      "rng": 2119751122,
+      "pact": true,
+      "gate": null,
+      "actors": [
+        {
+          "id": 12,
+          "influence": 492.55593909487186,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "13": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {
+              "7": true
+            }
+          },
+          "surveys": [
+            {
+              "id": 113,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                10,
+                11,
+                2,
+                13,
+                15
+              ],
+              "origin": [
+                17,
+                8
+              ],
+              "survey": [
+                12,
+                8
+              ]
+            },
+            {
+              "id": 40,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                11,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                8,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                11
+              ]
+            },
+            {
+              "id": 206,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                17,
+                8,
+                5,
+                7,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            },
+            {
+              "id": 109,
+              "known": [
+                12,
+                8,
+                11,
+                5,
+                7,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                11,
+                8
+              ],
+              "survey": [
+                12,
+                11,
+                8
+              ]
+            },
+            {
+              "id": 233,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                8,
+                7,
+                5,
+                11,
+                13
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 410,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 152,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 38,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 42,
+              "known": true,
+              "identified": false
+            },
+            {
+              "id": 88,
+              "known": true,
+              "identified": false
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "influence": 560.6539226507695,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "12": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {}
+          },
+          "surveys": [
+            {
+              "id": 410,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                14,
+                12,
+                3
+              ],
+              "origin": [
+                15,
+                2,
+                5,
+                14,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                14,
+                7
+              ]
+            },
+            {
+              "id": 152,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 38,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                7,
+                5
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                7,
+                5
+              ]
+            },
+            {
+              "id": 42,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                14,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 88,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 113,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 40,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 206,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 109,
+              "known": false,
+              "identified": false
+            },
+            {
+              "id": 233,
+              "known": true,
+              "identified": true
+            }
+          ]
+        }
+      ],
+      "balance": [
+        {
+          "ene": {
+            "stock": 9049.03556948566,
+            "net": 72.4957980139198,
+            "reserve": 80,
+            "incoming": 0,
+            "export": 780.0427398967356,
+            "need": 0
+          },
+          "min": {
+            "stock": 10342.24688075354,
+            "net": 522.5443482399999,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 1091.9988634374618,
+            "need": 0
+          },
+          "yiy": {
+            "stock": 3757.536758799078,
+            "net": 37.68178224800001,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 326.7515319115232,
+            "need": 0
+          },
+          "ala": {
+            "stock": 140.53738470784972,
+            "net": 127.24231960999997,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 63.97049255015413,
+            "need": 0
+          },
+          "tuk": {
+            "stock": 1319.0832226256773,
+            "net": 4.923599411280013,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 108.80588828721578,
+            "need": 0
+          }
+        },
+        {
+          "ene": {
+            "stock": 7831.189162932058,
+            "net": 229.27783759494284,
+            "reserve": 80,
+            "incoming": 0,
+            "export": 749.1074571620625,
+            "need": 0
+          },
+          "min": {
+            "stock": 678.7417882841103,
+            "net": 240.59949999999998,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 159.83159069034252,
+            "need": 0
+          },
+          "yiy": {
+            "stock": 2126.2300852627313,
+            "net": 13.391744728532226,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 179.87879223306712,
+            "need": 0
+          },
+          "ala": {
+            "stock": 124.36163219258515,
+            "net": 85.02364470535383,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 43.62410946679132,
+            "need": 0
+          },
+          "tuk": {
+            "stock": 1188.0734311964923,
+            "net": 10.633195540000024,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 100.45772392604104,
+            "need": 0
+          }
+        }
+      ],
+      "paths": []
+    },
+    {
+      "mark": "mevcut müzakere",
+      "day": 3240,
+      "rng": 2119751122,
+      "pact": true,
+      "gate": null,
+      "actors": [
+        {
+          "id": 12,
+          "influence": 461.55593909487186,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "13": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {
+              "7": true
+            }
+          },
+          "surveys": [
+            {
+              "id": 113,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                10,
+                11,
+                2,
+                13,
+                15
+              ],
+              "origin": [
+                17,
+                8
+              ],
+              "survey": [
+                12,
+                8
+              ]
+            },
+            {
+              "id": 40,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                11,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                8,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                11
+              ]
+            },
+            {
+              "id": 206,
+              "known": [
+                12,
+                8,
+                17,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                17,
+                8,
+                5,
+                7,
+                11
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            },
+            {
+              "id": 109,
+              "known": [
+                12,
+                8,
+                11,
+                5,
+                7,
+                10,
+                13
+              ],
+              "origin": [
+                12,
+                11,
+                8
+              ],
+              "survey": [
+                12,
+                11,
+                8
+              ]
+            },
+            {
+              "id": 233,
+              "known": [
+                12,
+                8,
+                5,
+                7,
+                2,
+                11,
+                10,
+                13,
+                15
+              ],
+              "origin": [
+                12,
+                8,
+                7,
+                5,
+                11,
+                13
+              ],
+              "survey": [
+                12,
+                8,
+                7,
+                5,
+                11
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 410,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 152,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 38,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 42,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 88,
+              "known": true,
+              "identified": true
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "influence": 560.6539226507695,
+          "rights": {
+            "war": {
+              "0": false,
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false,
+              "12": false,
+              "14": false,
+              "15": false,
+              "16": false,
+              "17": false
+            },
+            "portTransit": {},
+            "embargo": {}
+          },
+          "surveys": [
+            {
+              "id": 410,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                14,
+                12,
+                3
+              ],
+              "origin": [
+                15,
+                2,
+                5,
+                14,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                14,
+                7
+              ]
+            },
+            {
+              "id": 152,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 38,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                7,
+                5
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                7,
+                5
+              ]
+            },
+            {
+              "id": 42,
+              "known": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                17,
+                2,
+                14,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                14,
+                2,
+                5,
+                7
+              ]
+            },
+            {
+              "id": 88,
+              "known": [
+                13,
+                15,
+                2,
+                5,
+                7,
+                8,
+                12,
+                3
+              ],
+              "origin": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ],
+              "survey": [
+                13,
+                15,
+                2,
+                5,
+                7
+              ]
+            }
+          ],
+          "other": [
+            {
+              "id": 113,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 40,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 206,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 109,
+              "known": true,
+              "identified": true
+            },
+            {
+              "id": 233,
+              "known": true,
+              "identified": true
+            }
+          ]
+        }
+      ],
+      "balance": [
+        {
+          "ene": {
+            "stock": 9049.03556948566,
+            "net": 72.4957980139198,
+            "reserve": 80,
+            "incoming": 0,
+            "export": 780.0427398967356,
+            "need": 0
+          },
+          "min": {
+            "stock": 10342.24688075354,
+            "net": 522.5443482399999,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 1091.9988634374618,
+            "need": 0
+          },
+          "yiy": {
+            "stock": 3757.536758799078,
+            "net": 37.68178224800001,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 326.7515319115232,
+            "need": 0
+          },
+          "ala": {
+            "stock": 140.53738470784972,
+            "net": 127.24231960999997,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 63.97049255015413,
+            "need": 0
+          },
+          "tuk": {
+            "stock": 1319.0832226256773,
+            "net": 4.923599411280013,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 108.80588828721578,
+            "need": 0
+          }
+        },
+        {
+          "ene": {
+            "stock": 7831.189162932058,
+            "net": 229.27783759494284,
+            "reserve": 80,
+            "incoming": 0,
+            "export": 749.1074571620625,
+            "need": 0
+          },
+          "min": {
+            "stock": 678.7417882841103,
+            "net": 240.59949999999998,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 159.83159069034252,
+            "need": 0
+          },
+          "yiy": {
+            "stock": 2126.2300852627313,
+            "net": 13.391744728532226,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 179.87879223306712,
+            "need": 0
+          },
+          "ala": {
+            "stock": 124.36163219258515,
+            "net": 85.02364470535383,
+            "reserve": 60,
+            "incoming": 0,
+            "export": 43.62410946679132,
+            "need": 0
+          },
+          "tuk": {
+            "stock": 1188.0734311964923,
+            "net": 10.633195540000024,
+            "reserve": 40,
+            "incoming": 0,
+            "export": 100.45772392604104,
+            "need": 0
+          }
+        }
+      ],
+      "paths": []
+    }
+  ],
+  "invitation": {
+    "quote": true,
+    "reasons": [],
+    "negotiation": {
+      "tur": 1,
+      "karar": "kabul",
+      "uygulandi": true,
+      "why": "",
+      "karsi": null
+    },
+    "rngStable": false
+  }
+}
