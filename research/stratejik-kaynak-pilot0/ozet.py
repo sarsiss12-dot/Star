@@ -2,6 +2,7 @@
 from collections import Counter
 import gzip
 import json
+from math import ceil
 from pathlib import Path
 import sys
 
@@ -12,6 +13,8 @@ RARE = {'nul', 'aet'}
 
 
 def load(path):
+    if not path.exists() and path.suffix == '.json':
+        path = path.with_suffix('.json.gz')
     with (gzip.open(path, 'rt') if path.suffix == '.gz' else path.open()) as src:
         return json.load(src)
 
@@ -19,7 +22,7 @@ def load(path):
 def summarize(run, through):
     months = run['months'][:through]
     last = months[-1]
-    seen = {r: {k: {} for k in ('known', 'extract', 'apply', 'mines', 'made', 'stock')} for r in RARE}
+    seen = {r: {k: {} for k in ('known', 'extract', 'apply', 'mines', 'made', 'stock')} for r in ('nul', 'aet')}
     for month in months:
         for e in month['states']:
             for row in e.get('strategic', []):
@@ -44,6 +47,40 @@ def summarize(run, through):
                 portalBlocks=dict(Counter(x[3] for x in run['notes'] if x[0]<=last['day'])))
 
 
+def sampled_supply(run):
+    """Monthly upper bounds; the trace does not prove willingness, live intel or a route."""
+    result = {}
+    for key, required in [('nul', 4), ('aet', 3)]:
+        counts = dict(producerMonths=0, producerMonthsWithOrderStock=0,
+                      externalBuyerPairMonths=0, externalBuyerPairMonthsWithPorts=0,
+                      externalBuyerPairMonthsWithRecordedPact=0)
+        for month in run['months']:
+            states = [(e, next(r for r in e['strategic'] if r['key'] == key))
+                      for e in month['states'] if e['id'] != 0]
+            for seller, stock in states:
+                if not stock['mines']:
+                    continue
+                counts['producerMonths'] += 1
+                if stock['stock'] < 1:
+                    continue
+                counts['producerMonthsWithOrderStock'] += stock['stock'] >= required
+                for buyer, demand in states:
+                    missing = ceil(required - demand['stock'])
+                    if seller['id'] == buyer['id'] or demand['mines'] or not demand['apply']:
+                        continue
+                    if not 0 < missing <= stock['stock']:
+                        continue
+                    counts['externalBuyerPairMonths'] += 1
+                    if not seller['ports'] or not buyer['ports']:
+                        continue
+                    counts['externalBuyerPairMonthsWithPorts'] += 1
+                    pair = '_'.join(map(str, sorted((seller['id'], buyer['id']))))
+                    if run['pairDates'].get(pair, float('inf')) <= month['day']:
+                        counts['externalBuyerPairMonthsWithRecordedPact'] += 1
+        result[key] = counts
+    return result
+
+
 rows=[]
 for size, seed in [('ulu', 11), ('ulu', 99), ('ulu', 404), ('s500', 11), ('s500', 23), ('s500', 404)]:
     prefix=f'{size}-{seed}'
@@ -54,7 +91,9 @@ for size, seed in [('ulu', 11), ('ulu', 99), ('ulu', 404), ('s500', 11), ('s500'
     classicThrough=min(n,len(old['months']))
     rows.append(dict(size=size,seed=seed,source=on['source'],deposits=on['deposits'],common=n,
                      off=summarize(off,n), on=summarize(on,n), onNatural=summarize(on,len(on['months'])),
+                     naturalSupply=sampled_supply(on),
                      classicCommon=classicThrough, p57=summarize(old,classicThrough), onVsP57=summarize(on,classicThrough),
+                     firstSampledSaveDifference=next((a['day'] for a,b in zip(off['months'],on['months']) if a.get('save')!=b.get('save')),None),
                      firstRng=next((a['day'] for a,b in zip(off['months'],on['months']) if a['rng']!=b['rng']),None),
                      sameEnd=off['end']==on['end']))
 print(json.dumps(rows,ensure_ascii=False,indent=2))

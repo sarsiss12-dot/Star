@@ -33,6 +33,22 @@
       "endDays": 198,
       "naturalEnd": "Son kolonin de düştü. Hanedanın sona erdi.",
       "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 90,
+            "6": 120,
+            "2": 600,
+            "8": 630,
+            "4": 2220,
+            "5": 4920,
+            "9": 5700
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
         "aet": {
           "known": {
             "2": 60,
@@ -43,22 +59,6 @@
             "9": 4680,
             "1": 5700,
             "7": 5820
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
-        "nul": {
-          "known": {
-            "1": 90,
-            "6": 120,
-            "2": 600,
-            "8": 630,
-            "4": 2220,
-            "5": 4920,
-            "9": 5700
           },
           "extract": {},
           "apply": {},
@@ -109,23 +109,6 @@
       "endDays": 240,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "2": 60,
-            "8": 90,
-            "6": 240,
-            "4": 1950,
-            "5": 4590,
-            "9": 4680,
-            "1": 5700,
-            "7": 5820
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "1": 90,
@@ -139,6 +122,23 @@
           "extract": {
             "1": 5640
           },
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 60,
+            "8": 90,
+            "6": 240,
+            "4": 1950,
+            "5": 4590,
+            "9": 4680,
+            "1": 5700,
+            "7": 5820
+          },
+          "extract": {},
           "apply": {},
           "mines": {},
           "made": {},
@@ -187,33 +187,6 @@
       "endDays": 240,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "2": 60,
-            "8": 90,
-            "6": 240,
-            "4": 1950,
-            "5": 4590,
-            "9": 4680,
-            "1": 5700,
-            "7": 5820,
-            "3": 6030,
-            "11": 6030
-          },
-          "extract": {
-            "8": 6150
-          },
-          "apply": {
-            "8": 7170
-          },
-          "mines": {
-            "8": 6300
-          },
-          "made": {},
-          "stock": {
-            "8": 6300
-          }
-        },
         "nul": {
           "known": {
             "1": 90,
@@ -239,6 +212,33 @@
           "made": {},
           "stock": {
             "6": 7200
+          }
+        },
+        "aet": {
+          "known": {
+            "2": 60,
+            "8": 90,
+            "6": 240,
+            "4": 1950,
+            "5": 4590,
+            "9": 4680,
+            "1": 5700,
+            "7": 5820,
+            "3": 6030,
+            "11": 6030
+          },
+          "extract": {
+            "8": 6150
+          },
+          "apply": {
+            "8": 7170
+          },
+          "mines": {
+            "8": 6300
+          },
+          "made": {},
+          "stock": {
+            "8": 6300
           }
         }
       },
@@ -280,6 +280,22 @@
         "trade-pact-agreed": 1
       }
     },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 1,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 17,
+        "producerMonthsWithOrderStock": 15,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
     "classicCommon": 198,
     "p57": {
       "day": 5940,
@@ -288,7 +304,7 @@
       "endDays": 240,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
+        "nul": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -296,7 +312,7 @@
           "made": {},
           "stock": {}
         },
-        "nul": {
+        "aet": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -351,23 +367,6 @@
       "endDays": 240,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "2": 60,
-            "8": 90,
-            "6": 240,
-            "4": 1950,
-            "5": 4590,
-            "9": 4680,
-            "1": 5700,
-            "7": 5820
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "1": 90,
@@ -381,6 +380,23 @@
           "extract": {
             "1": 5640
           },
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 60,
+            "8": 90,
+            "6": 240,
+            "4": 1950,
+            "5": 4590,
+            "9": 4680,
+            "1": 5700,
+            "7": 5820
+          },
+          "extract": {},
           "apply": {},
           "mines": {},
           "made": {},
@@ -422,6 +438,7 @@
         "trade-route-not-exhausted": 48
       }
     },
+    "firstSampledSaveDifference": 4500,
     "firstRng": 5640,
     "sameEnd": false
   },
@@ -459,22 +476,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "4": 150,
-            "2": 300,
-            "7": 300,
-            "3": 510,
-            "6": 1770,
-            "8": 1800,
-            "9": 3510
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "5": 90,
@@ -484,6 +485,22 @@
             "7": 2580,
             "2": 3180,
             "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
           },
           "extract": {},
           "apply": {},
@@ -535,22 +552,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "4": 150,
-            "2": 300,
-            "7": 300,
-            "3": 510,
-            "6": 1770,
-            "8": 1800,
-            "9": 3510
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "5": 90,
@@ -560,6 +561,22 @@
             "7": 2580,
             "2": 3180,
             "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
           },
           "extract": {},
           "apply": {},
@@ -611,22 +628,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "4": 150,
-            "2": 300,
-            "7": 300,
-            "3": 510,
-            "6": 1770,
-            "8": 1800,
-            "9": 3510
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "5": 90,
@@ -636,6 +637,22 @@
             "7": 2580,
             "2": 3180,
             "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
           },
           "extract": {},
           "apply": {},
@@ -680,6 +697,22 @@
         "trade-existing": 5
       }
     },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
     "classicCommon": 120,
     "p57": {
       "day": 3600,
@@ -688,7 +721,7 @@
       "endDays": 198,
       "naturalEnd": "Son kolonin de düştü. Hanedanın sona erdi.",
       "firstByResource": {
-        "aet": {
+        "nul": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -696,7 +729,7 @@
           "made": {},
           "stock": {}
         },
-        "nul": {
+        "aet": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -748,22 +781,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "4": 150,
-            "2": 300,
-            "7": 300,
-            "3": 510,
-            "6": 1770,
-            "8": 1800,
-            "9": 3510
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "5": 90,
@@ -773,6 +790,22 @@
             "7": 2580,
             "2": 3180,
             "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
           },
           "extract": {},
           "apply": {},
@@ -817,6 +850,7 @@
         "trade-existing": 5
       }
     },
+    "firstSampledSaveDifference": null,
     "firstRng": null,
     "sameEnd": true
   },
@@ -854,22 +888,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "2": 90,
-            "1": 300,
-            "4": 360,
-            "3": 420,
-            "9": 720,
-            "7": 810,
-            "5": 2070
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "8": 330,
@@ -879,6 +897,22 @@
             "1": 2970,
             "2": 3000,
             "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
           },
           "extract": {},
           "apply": {},
@@ -933,22 +967,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "2": 90,
-            "1": 300,
-            "4": 360,
-            "3": 420,
-            "9": 720,
-            "7": 810,
-            "5": 2070
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "8": 330,
@@ -958,6 +976,22 @@
             "1": 2970,
             "2": 3000,
             "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
           },
           "extract": {},
           "apply": {},
@@ -1012,22 +1046,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "2": 90,
-            "1": 300,
-            "4": 360,
-            "3": 420,
-            "9": 720,
-            "7": 810,
-            "5": 2070
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "8": 330,
@@ -1037,6 +1055,22 @@
             "1": 2970,
             "2": 3000,
             "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
           },
           "extract": {},
           "apply": {},
@@ -1084,6 +1118,22 @@
         "trade-cooldown": 6
       }
     },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
     "classicCommon": 120,
     "p57": {
       "day": 3600,
@@ -1092,7 +1142,7 @@
       "endDays": 183,
       "naturalEnd": "Son kolonin de düştü. Hanedanın sona erdi.",
       "firstByResource": {
-        "aet": {
+        "nul": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -1100,7 +1150,7 @@
           "made": {},
           "stock": {}
         },
-        "nul": {
+        "aet": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -1155,22 +1205,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "2": 90,
-            "1": 300,
-            "4": 360,
-            "3": 420,
-            "9": 720,
-            "7": 810,
-            "5": 2070
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "8": 330,
@@ -1180,6 +1214,22 @@
             "1": 2970,
             "2": 3000,
             "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
           },
           "extract": {},
           "apply": {},
@@ -1227,6 +1277,7 @@
         "trade-cooldown": 6
       }
     },
+    "firstSampledSaveDifference": null,
     "firstRng": null,
     "sameEnd": true
   },
@@ -1354,28 +1405,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "7": 210,
-            "5": 270,
-            "2": 300,
-            "10": 330,
-            "16": 390,
-            "13": 420,
-            "3": 450,
-            "4": 450,
-            "12": 720,
-            "11": 810,
-            "8": 900,
-            "15": 930,
-            "14": 1200
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "6": 90,
@@ -1391,6 +1420,28 @@
             "7": 2250,
             "5": 2430,
             "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
           },
           "extract": {},
           "apply": {},
@@ -1441,28 +1492,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "7": 210,
-            "5": 270,
-            "2": 300,
-            "10": 330,
-            "16": 390,
-            "13": 420,
-            "3": 450,
-            "4": 450,
-            "12": 720,
-            "11": 810,
-            "8": 900,
-            "15": 930,
-            "14": 1200
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "6": 90,
@@ -1478,6 +1507,28 @@
             "7": 2250,
             "5": 2430,
             "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
           },
           "extract": {},
           "apply": {},
@@ -1528,28 +1579,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "7": 210,
-            "5": 270,
-            "2": 300,
-            "10": 330,
-            "16": 390,
-            "13": 420,
-            "3": 450,
-            "4": 450,
-            "12": 720,
-            "11": 810,
-            "8": 900,
-            "15": 930,
-            "14": 1200
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "6": 90,
@@ -1565,6 +1594,28 @@
             "7": 2250,
             "5": 2430,
             "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
           },
           "extract": {},
           "apply": {},
@@ -1608,6 +1659,22 @@
         "trade-route-not-exhausted": 12
       }
     },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
     "classicCommon": 120,
     "p57": {
       "day": 3600,
@@ -1616,7 +1683,7 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
+        "nul": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -1624,7 +1691,7 @@
           "made": {},
           "stock": {}
         },
-        "nul": {
+        "aet": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -1674,28 +1741,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "7": 210,
-            "5": 270,
-            "2": 300,
-            "10": 330,
-            "16": 390,
-            "13": 420,
-            "3": 450,
-            "4": 450,
-            "12": 720,
-            "11": 810,
-            "8": 900,
-            "15": 930,
-            "14": 1200
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "6": 90,
@@ -1711,6 +1756,28 @@
             "7": 2250,
             "5": 2430,
             "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
           },
           "extract": {},
           "apply": {},
@@ -1754,6 +1821,7 @@
         "trade-route-not-exhausted": 12
       }
     },
+    "firstSampledSaveDifference": 1800,
     "firstRng": null,
     "sameEnd": false
   },
@@ -1881,27 +1949,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "11": 60,
-            "1": 90,
-            "6": 90,
-            "10": 360,
-            "15": 390,
-            "7": 420,
-            "9": 600,
-            "5": 750,
-            "16": 810,
-            "4": 840,
-            "13": 1230,
-            "3": 2160
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "1": 180,
@@ -1916,6 +1963,27 @@
             "13": 1710,
             "3": 2130,
             "11": 2430
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
           },
           "extract": {},
           "apply": {},
@@ -1968,27 +2036,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "11": 60,
-            "1": 90,
-            "6": 90,
-            "10": 360,
-            "15": 390,
-            "7": 420,
-            "9": 600,
-            "5": 750,
-            "16": 810,
-            "4": 840,
-            "13": 1230,
-            "3": 2160
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "1": 180,
@@ -2015,6 +2062,27 @@
           "stock": {
             "6": 3000
           }
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
         }
       },
       "loads": [],
@@ -2061,27 +2129,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "11": 60,
-            "1": 90,
-            "6": 90,
-            "10": 360,
-            "15": 390,
-            "7": 420,
-            "9": 600,
-            "5": 750,
-            "16": 810,
-            "4": 840,
-            "13": 1230,
-            "3": 2160
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "1": 180,
@@ -2108,6 +2155,27 @@
           "stock": {
             "6": 3000
           }
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
         }
       },
       "loads": [],
@@ -2147,6 +2215,22 @@
         "trade-route-not-exhausted": 7
       }
     },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 21,
+        "producerMonthsWithOrderStock": 18,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
     "classicCommon": 120,
     "p57": {
       "day": 3600,
@@ -2155,7 +2239,7 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
+        "nul": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -2163,7 +2247,7 @@
           "made": {},
           "stock": {}
         },
-        "nul": {
+        "aet": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -2216,27 +2300,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "11": 60,
-            "1": 90,
-            "6": 90,
-            "10": 360,
-            "15": 390,
-            "7": 420,
-            "9": 600,
-            "5": 750,
-            "16": 810,
-            "4": 840,
-            "13": 1230,
-            "3": 2160
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "1": 180,
@@ -2263,6 +2326,27 @@
           "stock": {
             "6": 3000
           }
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
         }
       },
       "loads": [],
@@ -2302,6 +2386,7 @@
         "trade-route-not-exhausted": 7
       }
     },
+    "firstSampledSaveDifference": 2700,
     "firstRng": 2760,
     "sameEnd": false
   },
@@ -2429,6 +2514,28 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
+        "nul": {
+          "known": {
+            "12": 120,
+            "15": 120,
+            "13": 150,
+            "2": 180,
+            "9": 240,
+            "6": 360,
+            "1": 480,
+            "4": 480,
+            "3": 570,
+            "11": 780,
+            "7": 1140,
+            "10": 2610,
+            "16": 2610
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
         "aet": {
           "known": {
             "1": 60,
@@ -2446,28 +2553,6 @@
             "7": 3030,
             "10": 3090,
             "18": 3090
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
-        "nul": {
-          "known": {
-            "12": 120,
-            "15": 120,
-            "13": 150,
-            "2": 180,
-            "9": 240,
-            "6": 360,
-            "1": 480,
-            "4": 480,
-            "3": 570,
-            "11": 780,
-            "7": 1140,
-            "10": 2610,
-            "16": 2610
           },
           "extract": {},
           "apply": {},
@@ -2521,30 +2606,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "1": 60,
-            "8": 180,
-            "11": 180,
-            "12": 240,
-            "16": 270,
-            "3": 420,
-            "13": 420,
-            "14": 450,
-            "6": 570,
-            "5": 960,
-            "2": 1380,
-            "9": 3000,
-            "7": 3030,
-            "10": 3090,
-            "18": 3090
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "12": 120,
@@ -2573,6 +2634,30 @@
           "stock": {
             "13": 3300
           }
+        },
+        "aet": {
+          "known": {
+            "1": 60,
+            "8": 180,
+            "11": 180,
+            "12": 240,
+            "16": 270,
+            "3": 420,
+            "13": 420,
+            "14": 450,
+            "6": 570,
+            "5": 960,
+            "2": 1380,
+            "9": 3000,
+            "7": 3030,
+            "10": 3090,
+            "18": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
         }
       },
       "loads": [],
@@ -2620,30 +2705,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "1": 60,
-            "8": 180,
-            "11": 180,
-            "12": 240,
-            "16": 270,
-            "3": 420,
-            "13": 420,
-            "14": 450,
-            "6": 570,
-            "5": 960,
-            "2": 1380,
-            "9": 3000,
-            "7": 3030,
-            "10": 3090,
-            "18": 3090
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "12": 120,
@@ -2672,6 +2733,30 @@
           "stock": {
             "13": 3300
           }
+        },
+        "aet": {
+          "known": {
+            "1": 60,
+            "8": 180,
+            "11": 180,
+            "12": 240,
+            "16": 270,
+            "3": 420,
+            "13": 420,
+            "14": 450,
+            "6": 570,
+            "5": 960,
+            "2": 1380,
+            "9": 3000,
+            "7": 3030,
+            "10": 3090,
+            "18": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
         }
       },
       "loads": [],
@@ -2712,6 +2797,22 @@
         "trade-pact-rejected": 1
       }
     },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 11,
+        "producerMonthsWithOrderStock": 8,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
     "classicCommon": 120,
     "p57": {
       "day": 3600,
@@ -2720,7 +2821,7 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
+        "nul": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -2728,7 +2829,7 @@
           "made": {},
           "stock": {}
         },
-        "nul": {
+        "aet": {
           "known": {},
           "extract": {},
           "apply": {},
@@ -2781,30 +2882,6 @@
       "endDays": 120,
       "naturalEnd": null,
       "firstByResource": {
-        "aet": {
-          "known": {
-            "1": 60,
-            "8": 180,
-            "11": 180,
-            "12": 240,
-            "16": 270,
-            "3": 420,
-            "13": 420,
-            "14": 450,
-            "6": 570,
-            "5": 960,
-            "2": 1380,
-            "9": 3000,
-            "7": 3030,
-            "10": 3090,
-            "18": 3090
-          },
-          "extract": {},
-          "apply": {},
-          "mines": {},
-          "made": {},
-          "stock": {}
-        },
         "nul": {
           "known": {
             "12": 120,
@@ -2833,6 +2910,30 @@
           "stock": {
             "13": 3300
           }
+        },
+        "aet": {
+          "known": {
+            "1": 60,
+            "8": 180,
+            "11": 180,
+            "12": 240,
+            "16": 270,
+            "3": 420,
+            "13": 420,
+            "14": 450,
+            "6": 570,
+            "5": 960,
+            "2": 1380,
+            "9": 3000,
+            "7": 3030,
+            "10": 3090,
+            "18": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
         }
       },
       "loads": [],
@@ -2873,6 +2974,7 @@
         "trade-pact-rejected": 1
       }
     },
+    "firstSampledSaveDifference": 2700,
     "firstRng": 2940,
     "sameEnd": false
   }
