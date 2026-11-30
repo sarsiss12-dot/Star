@@ -24,6 +24,36 @@ const readings=h.run(`JSON.stringify((()=>{
           identified:Commerce.identifiedPort(e,G.sys[id],e===a?b:a)}))}))};
     if(full){
       result.balance=policy().map(e=>Commerce.aiBalance(e));
+      result.knownGraph=policy().map(carrier=>{
+        const peer=carrier===a?b:a,targets=new Set(tradeHubs(peer));
+        const starts=tradeHubs(carrier).filter(id=>Commerce.known(peer,G.sys[id]));
+        function distances(origins){
+          const queue=origins.slice(),seen=new Map(origins.map(id=>[id,0]));
+          for(let i=0;i<queue.length;i++)for(const next of G.sys[queue[i]].lanes)
+            if(!seen.has(next)&&Commerce.openEdge(carrier,peer,queue[i],next)){
+              seen.set(next,seen.get(queue[i])+1);queue.push(next);
+            }
+          return seen;
+        }
+        const reach=distances(starts);
+        const nearest=[...targets].reduce((n,id)=>Math.min(n,reach.get(id)??Infinity),Infinity);
+        const relays=[...reach.keys()].filter(id=>Commerce.relay(carrier,G.sys[id]));
+        const stops=[...new Set(relays.concat(starts))];
+        const gap=new Map(starts.map(id=>[id,0])),visited=new Set();
+        let narrowest=Infinity;
+        while(visited.size<stops.length){
+          const origin=stops.filter(id=>!visited.has(id)&&gap.has(id)).sort((x,y)=>gap.get(x)-gap.get(y))[0];
+          if(origin===undefined)break;
+          visited.add(origin);
+          const legs=distances([origin]);
+          for(const target of targets)if(legs.has(target))narrowest=Math.min(narrowest,Math.max(gap.get(origin),legs.get(target)));
+          for(const stop of stops)if(legs.has(stop)){
+            const maxLeg=Math.max(gap.get(origin),legs.get(stop));
+            if(maxLeg<(gap.get(stop)??Infinity))gap.set(stop,maxLeg);
+          }
+        }
+        return {carrier:carrier.id,starts,nearest,reached:reach.size,relays,narrowest};
+      });
       result.paths=[];
       for(const [carrier,peer] of [[a,b],[b,a]])for(const source of tradeHubs(carrier))for(const target of tradeHubs(peer)){
         const path=Commerce.route(carrier,peer,source,target,{avoidObserved:true});

@@ -575,6 +575,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='T'&&process.env.MP8_TEMAS0==='1')await require('./helpers/ticaret-temas0-mp.cjs')({
     test,pg,metrics,wait,tap,settle,cmd,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,
     setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS,lanes});
+  if(SCEN==='T'&&process.env.MP8_KORIDOR1==='1')await require('./helpers/ticaret-koridor1-mp.cjs')({test,pg,metrics,wait,tap,settle,cmd,lanes});
   if(SCEN==='T')await require('./helpers/mp-techlux0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},
     CANON,HOSTLIB,GUESTLIB,TIMERS,settle,cmd,advance});
   if(SCEN==='V')await require('./helpers/mp-waron0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},
