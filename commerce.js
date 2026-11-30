@@ -30,16 +30,8 @@ const Commerce={
   return !!(f?.laws?.ticaret&&f.members.includes(owner.id));
  },
  identifiedPort(viewer,s,owner){
-  if(viewer===owner)return true;
-  if(!owner||!this.known(viewer,s))return false;
-  if(intelOf(viewer,owner.id)>=2)return true;
-  if(viewer===G.p)return pVis(s);
-  if(aiView(viewer).ctx.visible.has(s.id))return true;
-  if(!viewer.contact?.[owner.id]||!owner.contact?.[viewer.id])return false;
-  const scope=this._aiPortSensors;
-  if(!scope)return !!sharedSensorCoverage(viewer)?.has(s.id);
-  if(!scope.actors.has(viewer.id))scope.actors.set(viewer.id,sharedSensorCoverage(viewer,scope.providers));
-  return !!scope.actors.get(viewer.id)?.has(s.id);
+  return viewer===owner||!!owner&&this.known(viewer,s)&&(intelOf(viewer,owner.id)>=2||
+   (viewer===G.p?pVis(s):aiView(viewer).ctx.visible.has(s.id)));
  },
  relay(a,s,grants){
   return !(s.cr>0)&&s.planets.some(p=>p.col?.b?.liman>0&&this.identifiedPort(a,s,G.emps[p.owner])&&this.portRight(G.emps[p.owner],a,grants));
@@ -689,44 +681,6 @@ const Commerce={
   const n=best.n,receiver=this.aiValue(b,n),owner=this.aiValue(a,{from:b.id,to:a.id,give:n.want,want:n.give});
   return receiver.net>0&&owner.net>0?n:null;
  },
- aiUrgentCargo(buyer,seller,buy,sell,budget){
-  // A paid one-off shipment can bridge an urgent deficit when there is no useful barter.
-  if(buyer.res.etk<=80)return null;
-  const state=this.state();
-  const needs=this.resources.filter(r=>buy[r].net<0&&buy[r].stock>0&&buy[r].stock<=-2*buy[r].net&&
-    !buy[r].incoming&&sell[r].net>=0&&sell[r].export>=1);
-  needs.sort((x,y)=>buy[x].stock/-buy[x].net-buy[y].stock/-buy[y].net);
-  for(const r of needs){
-   if(state.convoys.some(v=>v.to===buyer.id&&v.r===r&&!this.terminal(v)))continue;
-   const deadline=30*buy[r].stock/-buy[r].net;
-   const quantity=Math.floor(Math.min(16,sell[r].export,sell[r].stock-sell[r].reserve,Math.max(4,-buy[r].net)));
-   if(quantity<Math.min(4,-buy[r].net))continue;
-   const terms=(v,price)=>({from:buyer.id,to:seller.id,give:[{t:'res',r:'etk',v:price}],want:[{t:'cargo',r,v}]});
-   const unit=terms(1,1);
-   const sellValue=this.aiValue(seller,unit);
-   const buyValue=this.aiValue(buyer,{from:seller.id,to:buyer.id,give:unit.want,want:unit.give});
-   if(sellValue.hardLock||buyValue.hardLock||!(sellValue.gain>0&&sellValue.rawGain>0&&buyValue.cost>0&&buyValue.rawCost>0))continue;
-   const low=Math.max(sellValue.cost/sellValue.gain,sellValue.rawCost/sellValue.rawGain);
-   const high=Math.min(buyValue.gain/buyValue.cost,buyValue.rawGain/buyValue.rawCost);
-   const price=Math.floor(low*quantity)+1;
-   if(price>=high*quantity||price>buyer.res.etk-80)continue;
-   const cost=6*tradeHubs(buyer).length*tradeHubs(seller).length+4;
-   if(budget.routes<cost)return null;
-   budget.routes-=cost; // Preview, diplomacy checks and execution use the same shared monthly budget.
-   const offer=terms(quantity,price),plan=this.freightPlan(offer),leg=plan.legs?.[0];
-   if(!leg)continue;
-   const path=this.route(seller,buyer,leg.source,leg.target,{avoidObserved:true,volume:quantity});
-   if(!path)continue;
-   const days=this.prepareDays+path.slice(1).reduce((sum,id,i)=>sum+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0);
-   if(days+2>=deadline)continue;
-   const production=buyer.colonies.some(c=>{
-    const s=G.sys[c.s],p=s.planets[c.p],job=p.col?.q?.[0];
-    return job&&!job.dem&&job.left<=days&&aiBuildingDelta(buyer,s,p,job.key,true)[r]>0;
-   });
-   if(!production)return {offer,days,deadline};
-  }
-  return null;
- },
  aiPlayerTerms(a,A,ports,b=G.p){
   // No reading player stocks/net to infer a hidden need. The player alone decides.
   const r=this.resources.filter(r=>A[r].export>=2).sort((x,y)=>A[y].export-A[x].export)[0];
@@ -740,13 +694,10 @@ const Commerce={
   return aiNegotiate(a,b,offer.give,offer.want,true).tur===1;
  },
  aiTick(){
-  this._aiPortSensors={actors:new Map(),providers:new Map()};
-  try{
-   const signature=this.aiRouteSignature(),old=this._aiRouteMemo;
-   if(!old||old.world!==G.sys||old.signature!==signature)this._aiRouteMemo={world:G.sys,signature,paths:new Map()};
-   this._aiRouteScope=this._aiRouteMemo;this._aiHazardScope=new Map();
-   return this.aiOpportunityTick();
-  }finally{this._aiRouteScope=null;this._aiHazardScope=null;this._aiPortSensors=null;}
+  const signature=this.aiRouteSignature(),old=this._aiRouteMemo;
+  if(!old||old.world!==G.sys||old.signature!==signature)this._aiRouteMemo={world:G.sys,signature,paths:new Map()};
+  this._aiRouteScope=this._aiRouteMemo;this._aiHazardScope=new Map();
+  try{return this.aiOpportunityTick();}finally{this._aiRouteScope=null;this._aiHazardScope=null;}
  },
  aiPartnerOffers(a,partners,balances,budget){
   const A=balances.get(a.id),quotes=new Map();
@@ -802,18 +753,6 @@ const Commerce={
     let n=offers.get(b.id)?.terms||(human?this.aiPlayerTerms(a,A,ports,b):this.aiTerms(a,b,A,B,ports));
     if(!n&&!political){const alt=this.aiAltPorts(a,b,A,B,ports,budget);if(alt){ports=alt.ports;n=alt.terms;}}
     const cool=(reason,days=120)=>{(a.aiTalk||(a.aiTalk={}))['commerce:'+b.id]={until:G.day+days,reason};note(reason);};
-    if(!n&&!human&&!political){
-     const cargo=this.aiUrgentCargo(a,b,A,B,budget)||this.aiUrgentCargo(b,a,B,A,budget);
-     if(cargo){
-      const o=cargo.offer,result=aiNegotiate(G.emps[o.from],G.emps[o.to],o.give,o.want,true);
-      if(result.uygulandi){
-       note('trade-urgent-cargo',JSON.stringify(cargo));
-       cool('trade-urgent-ordered',60);
-       balances.set(a.id,this.aiBalance(a));balances.set(b.id,this.aiBalance(b));
-       created++;break;
-      }
-     }
-    }
     if(!n){const scan=this._aiTermsScan;cool(human?'trade-player-no-supply':!scan?.pairs?'trade-no-barter-candidates':!scan.ratios?'trade-no-fair-ratio':!scan.amounts?'trade-volume-below-minimum':'trade-no-positive-value',60);continue;}
     if(political){
      if(!canPact(a,b)){cool('trade-pact-unavailable');continue;}

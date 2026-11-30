@@ -1,9 +1,9 @@
 'use strict';
 
 const assert=require('node:assert/strict');
-const {fresh}=require('./helpers/dispatch-fixture');
-const {setup}=require('./helpers/96a-fixture');
-const {harness}=require('./helpers/95e-fixture');
+const {fresh}=require('../../tests/helpers/dispatch-fixture');
+const {setup}=require('../../tests/helpers/96a-fixture');
+const {harness}=require('../../tests/helpers/95e-fixture');
 const {test,end}=harness();
 const J=(h,s)=>JSON.parse(h.run('JSON.stringify('+s+')'));
 

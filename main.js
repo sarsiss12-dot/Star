@@ -4295,18 +4295,6 @@ function nativeSensorVision(e){
   }
   return visible;
 }
-function sharedSensorCoverage(e, cache){
-  if(!e.visionFrom&&!e.shareVis)return null;
-  let shared=null;
-  for(const id of new Set([...Object.keys(e.visionFrom||{}),...Object.keys(e.shareVis||{})])){
-    const giver=G.emps[id];if(!sensorShareActive(e,giver))continue;
-    let view=cache?.get(giver.id);
-    if(!view){view=nativeSensorVision(giver);cache?.set(giver.id,view);}
-    shared||=new Set();
-    for(const sid of view)shared.add(sid);
-  }
-  return shared;
-}
 // A recipient may retain the chart, but may only pass on systems it mapped itself.
 function nativeChartKnown(s,id){
   return s.surv.includes(id)||!!s.nativeChart?.includes(id);
