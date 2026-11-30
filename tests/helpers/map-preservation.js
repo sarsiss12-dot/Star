@@ -9,6 +9,9 @@ const {createHash}=require('crypto');
 // and native raster tests cover the authorized behavior changes.
 // Historical referans-sha.json remains intact. Arbitrary changes still fail.
 function isMapInfrastructurePreserved(source){
+  // The pilot's shield variant reuses the exact battleship sprite.
+  source=source.replace("    const art = ART_MAP[cls==='hzir'?'zir':cls] || ART_MAP.kor;",
+    '    const art = ART_MAP[cls] || ART_MAP.kor;');
   const helpers=source.indexOf('// 91D: Harita ve sistem paneli');
   const start=source.indexOf('  init(){');
   const regions=source.indexOf('  // Yalnız keşfedilmiş sistemlerin');

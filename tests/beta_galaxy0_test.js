@@ -25,7 +25,7 @@ test('G2 eski üç şekil (sarmal/halka/küme) kontrol d64af78 ile Save8 + RNG e
   const ctl=fs.mkdtempSync(path.join(os.tmpdir(),'galaxy0-ctl-'));
   try{for(const f of Object.keys(JSON.parse(fs.readFileSync('RELEASE-MANIFEST.json')).files)){const d=path.join(ctl,f);fs.mkdirSync(path.dirname(d),{recursive:true});fs.writeFileSync(d,cp.execFileSync('git',['show','d64af78:'+f],{maxBuffer:8*1024*1024}));}
     let n=0;for(const shape of ['sarmal','halka','kume'])for(const seed of [11,23,404])for(const size of ['kucuk','orta']){
-      const a=runtime({root:ctl}),b=runtime(),c=`setupGame({...CFG,seed:${seed},size:'${size}',shape:'${shape}'});G.autoSave=false;`;a.run(c);b.run(c);
+      const a=runtime({root:ctl}),b=runtime(),c=`setupGame({...CFG,seed:${seed},size:'${size}',shape:'${shape}',strategic:false});G.autoSave=false;`;a.run(c);b.run(c);
       const before=a.run('serialize()'),candidate=J(b,'JSON.parse(serialize())'),historical=JSON.parse(before);
       for(const [i,s] of candidate.sys.entries()){
         const {se,sv}=historical.sys[i];
