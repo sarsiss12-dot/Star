@@ -224,7 +224,7 @@ const ART = (() => {
     scale = scale || 1;
     const key = 'v'+cls+'_'+colr+'_'+scale;
     if (cache.has(key)) return cache.get(key);
-    const art = ART_MAP[cls] || ART_MAP.kor;
+    const art = ART_MAP[cls==='hzir'?'zir':cls] || ART_MAP.kor;
     const w = art[0].length, h = art.length;
     const {c,g} = cv(w*scale, h*scale);
     const base = hex(colr);

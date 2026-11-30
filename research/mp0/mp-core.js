@@ -652,9 +652,10 @@ function createHost(opts){
       check:c=>typeof c.key==='string'&&/^[a-z_]{2,16}$/.test(c.key)&&has(BUILDINGS,c.key),
       why(e,{sys,pl},c){const B=BUILDINGS[c.key],col=pl.col;
         if(B.tech&&!e.techs[B.tech])return 'tech';
+        if(B.deposit&&pl.strategic!==B.deposit)return {code:'access',detail:['Bu konumda gerekli stratejik yatak yok']};
         if((col.b[c.key]||0)+colonyQueuedOf(col,c.key)>=B.max)return 'max';
         if(colonyUsed(col)+colonyQueued(col)>=colonySlots(col,e,pl))return 'slots';
-        const cost=buildingCost(e,c.key);for(const r in cost)if(e.res[r]<cost[r])return 'resources';return null;},
+        const r=missingStock(e,buildingCost(e,c.key));return r?(isStrategicResource(r)?{code:'access',detail:[RES[r].n+' yetersiz']}: 'resources'):null;},
       roots:(e,{pl})=>[e.res,pl.col],
       apply:(e,{sys,pl},c)=>queueBuilding(e,sys,pl,c.key)},
     focus:{keys:['kind','sys','planet','key'],
@@ -704,7 +705,7 @@ function createHost(opts){
       locate(e,c){const sys=G.sys[c.sys];return sys.owner===e.id?{sys}:{err:'not-owner'};},
       why(e,{sys},c){const a=shipBuildAccess(e,c.key);if(!a.ok)return {code:'access',detail:[String(a.why||'').slice(0,160)]};
         if(!hasYard(sys))return 'no-yard';if(sys.yardLock&&sys.yardLock>(G.memAge||0))return 'yard-locked';
-        const cost=shipCost(e,c.key);for(const r in cost)if(e.res[r]<cost[r])return 'resources';return null;},
+        const r=missingStock(e,shipCost(e,c.key));return r?(isStrategicResource(r)?{code:'access',detail:[RES[r].n+' yetersiz']}: 'resources'):null;},
       roots:(e,{sys})=>[e.res,sys],
       apply:(e,{sys},c)=>queueShip(e,sys,c.key)},
     demolish:{say:'actor',keys:['kind','sys','planet','key'],

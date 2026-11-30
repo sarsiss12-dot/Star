@@ -78,4 +78,23 @@ test('K4 · 12 ay çıkarma, kapalı tesis, enerji bakımı, devralan ve Save8',
   assert.equal(h.run(`(()=>{const bad=JSON.parse(serialize());bad.emps[0].res.nul=-1;return deserialize(JSON.stringify(bad));})()`),false);
 });
 
+test('K5 · iki tasarım ayrı araştırma ve stok ister, sipariş / iptal / teslim tek ödemeli',()=>{
+  const h=miningWorld();
+  h.run('delete E.techs.f_hiperkalkan;delete E.techs.f_aether;E.techs.m_zirhli=true;');
+  assert.equal(h.run('queueShip(E,home,"hzir")'),false);
+  assert.equal(h.run('queueBuilding(E,home,deposit,"aether_reaktor")'),false);
+  h.run('E.techs.f_hiperkalkan=E.techs.f_aether=true;var before=E.res.ala;');
+  assert.equal(h.run('queueShip(E,home,"hzir")'),false);
+  assert.equal(h.run('queueBuilding(E,home,deposit,"aether_reaktor")'),false);
+  assert(h.run('E.res.ala===before&&canBuildShip(E,"zir")'));
+  h.run(`E.res.nul=4;E.res.aet=3;var cost=shipCost(E,'hzir').ala;
+    if(!queueShip(E,home,'hzir')||!queueBuilding(E,home,deposit,'aether_reaktor'))throw Error('Ücretli emir');`);
+  assert(h.run('!E.res.nul&&!E.res.aet&&E.res.ala===before-cost-45'));
+  h.run(`var job=home.queue[0];if(!cancelShipOrders(E,home,[job]).ok)throw Error('İade');
+    if(!queueShip(E,home,'hzir'))throw Error('Tekrar emir');
+    G.day+=.5;dailyTick(200);colonyBuildTick(200);`);
+  assert(h.run('deposit.col.b.aether_reaktor===1&&E.res.aet===0&&E.res.nul===0'));
+  assert(h.run('SHIPS.hzir.sh>SHIPS.zir.sh&&G.fleets.some(f=>f.e===E.id&&f.ships.some(s=>s.c==="hzir"&&s.h>0))'));
+});
+
 end();

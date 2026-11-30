@@ -207,6 +207,7 @@ const SHIPS = {
   muh:{n:'Muhrip',      ab:'MHR', rng:1, hull:155, sh:48,  dmg:35,  spd:2.7, cost:{ala:72},           up:15.9, upA:1.68, rol:'sav', sz:2, tech:'m_muhrip'},
   kru:{n:'Kruvazör',    ab:'KRV2',rng:2, hull:340, sh:115, dmg:76,  spd:2.2, cost:{ala:155},          up:35.8, upA:3.64, rol:'sav', sz:3, tech:'m_kruvazor'},
   zir:{n:'Zırhlı',      ab:'ZRH', rng:3, hull:740, sh:270, dmg:168, spd:1.7, cost:{ala:330},          up:78.3, upA:7.84, rol:'sav', sz:4, tech:'m_zirhli'},
+  hzir:{n:'Hiperkalkan Zırhlısı',ab:'HZR',rng:3,hull:740,sh:335,dmg:168,spd:1.7,cost:{ala:330,nul:4},up:83.5,upA:7.84,rol:'sav',sz:4,tech:'f_hiperkalkan',strategic:true},
   bil:{n:'Bilim Gemisi',ab:'BLM', rng:0, hull:45,  sh:0,   dmg:0,   spd:3.7, cost:{ala:24},           up:2.6, rol:'bilim',sz:1},
   kol:{n:'Koloni Gemisi',ab:'KLN',rng:0, hull:60,  sh:0,   dmg:0,   spd:2.2, cost:{ala:60,min:265},   up:0,  rol:'koloni',sz:2},
   ins:{n:'İnşaat Gemisi',ab:'İNŞ',rng:0, hull:55,  sh:0,   dmg:0,   spd:2.4, cost:{ala:45,min:90},    up:1.4, rol:'insaat',sz:1},
@@ -281,7 +282,8 @@ const BUILDINGS = {
            d:'Nüfusun ihtiyaç duyduğu tüketim mallarını üretir.'},
   liman  :{n:'Ticaret Limanı',     c:{min:180}, up:0, g:{ene:4,etk:.4}, max:3, d:'Enerji ve etki üretir, ticaret ağı kapasitesini +2 artırır.'},
   nullit_ocagi:{n:'Nulllit Ocağı',c:{min:180,ala:30},up:2,g:{},max:1,tech:'m_nullit',deposit:'nul',d:'Nulllit yatağında ayda 1 birim. İşgücüne göre azalır.'},
-  aether_ayirici:{n:'Aether Ayırıcısı',c:{min:220,ala:35},up:3,g:{},max:1,tech:'m_aether',deposit:'aet',d:'Aether yatağında ayda 1,25 birim. İşgücüne göre azalır.'}
+  aether_ayirici:{n:'Aether Ayırıcısı',c:{min:220,ala:35},up:3,g:{},max:1,tech:'m_aether',deposit:'aet',d:'Aether yatağında ayda 1,25 birim. İşgücüne göre azalır.'},
+  aether_reaktor:{n:'Aether Reaktörü',c:{min:240,ala:45,aet:3},up:1,g:{ene:12,ara:4},max:1,tech:'f_aether',strategic:true,d:'Ayda 12 enerji ve 4 araştırma üretir. İnşa sırasında 3 Aether Gazı tüketir.'}
 };
 
 /* ---------- teknoloji ---------- */
@@ -351,6 +353,8 @@ const BASE_TECH_IDS = Object.freeze(Object.keys(TECHS));
 Object.assign(TECHS, {
  m_nullit:{b:'muh',t:2,n:'Sıfır Noktası Malzeme Bilimi',c:960,r:['m_robot'],e:{},strategic:true,d:'Nulllit yatağında çıkarma tesisi kurmayı açar.'},
  m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar. Gaz devinde yörünge habitatı gerekir.'},
+ f_hiperkalkan:{b:'fiz',t:4,n:'Hiperkalkan Mühendisliği',c:4100,r:['m_zirhli','f_kalkan1'],e:{},strategic:true,d:'4 Nulllit ile 335 taban kalkanlı Hiperkalkan Zırhlısı üretilebilir.'},
+ f_aether:{b:'fiz',t:3,n:'Gelişmiş Reaktör Katalizörleri',c:2400,r:['f_sensor'],e:{},strategic:true,d:'3 Aether Gazı tüketen Aether Reaktörü binasını açar.'},
  x_assault:{b:'muh',t:3,n:'Taarruz Eskortu',c:2600,r:['m_muhrip','t_doktrin'],e:{},unlock:'esk',d:'Taarruz Eskortu sınıfını açar.',requirements:[{kind:'ethic',key:'mil',sign:1}],origin:{kind:'ethic'}},
  x_shelter:{b:'fiz',t:3,n:'Sivil Savunma Ağı',c:2300,r:['f_kalkan1'],e:{defFlat:80},d:'Sistem savunması +80.',requirements:[{kind:'ethic',key:'mil',sign:-1}],origin:{kind:'ethic'}},
  x_automation:{b:'muh',t:3,n:'Deney Otomasyonu',c:2500,r:['m_robot','f_sensor'],e:{},d:'Otomasyon Laboratuvarı açılır.',requirements:[{kind:'ethic',key:'mat',sign:1}],origin:{kind:'ethic'}},

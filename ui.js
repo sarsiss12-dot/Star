@@ -2502,6 +2502,10 @@ const UI = {
       }
       h += `<div class="bt"><span>${pl.col?'':esc(pl.name)}${sym}</span>${!pl.col&&pl.owner>=0?`<span class="flag" style="background:${G.emps[pl.owner].col}"></span>`:''}</div>`;
       h += `<div class="bd">${def.n}${def.k==='hab'?` · yaşanabilirlik <b style="color:${hab>=60?'#65e08a':hab>=35?'#ff9b3d':'#ff5f6d'}">%${hab}</b>`:''}${pl.sz?` · boyut ${pl.sz}`:''}</div>`;
+      if(strategicDepositKnown(e,s,pl)){
+        const ore=STRATEGIC[pl.strategic];
+        h+=`<div class="mini" style="color:${ore.c}">${ore.ico} ${ore.n} yatağı · ${ore.rate}/ay, tam işgücü · ${esc(TECHS[ore.extract].n)}</div>`;
+      }
       if(typeof ColonyUI!=='undefined')h+=ColonyUI.planet(e,s,pl);
       if(pl.col){
         const colonyOwner=territoryOwnerInfo(pl.owner);
@@ -2716,6 +2720,7 @@ const UI = {
           h += `<div class="act2 buildingGrid">`;
           for (const k in BUILDINGS){
             const B = BUILDINGS[k], n = c.b[k]||0;
+            if(B.deposit&&pl.strategic!==B.deposit||B.strategic&&!G.cfg.strategic)continue;
             const queued=colonyQueuedOf(c,k);
             const full = (B.tech&&!e.techs[B.tech]) || n+queued >= B.max || colonyUsed(c)+colonyQueued(c) >= colonySlots(c, e, pl);
             const cost=buildingCost(e,k),afford=Object.keys(cost).every(r=>e.res[r]>=cost[r]);
@@ -2923,13 +2928,14 @@ const UI = {
       if(shipments.length)h+='<details class="dcDetails"><summary>Bu tersanenin sevkiyatları · '+shipments.length+'</summary>'+shipments.map(f=>this.shipmentRow(f)).join('')+'</details>';
       h += `<div class="act2">`;
       for (const k in SHIPS){
-        if (SHIPS[k].crisisOnly) continue;      // FAZ 34: organik sürü gemileri gizli
+        if (SHIPS[k].crisisOnly||SHIPS[k].strategic&&!G.cfg.strategic) continue;
         const d = SHIPS[k];
         const access = shipBuildAccess(e, k);
         const locked = !access.ok;
         const cost = shipCost(e,k);
         const afford = Object.keys(cost).every(r=>e.res[r]>=cost[r]);
-        h += `<button class="abtn ${locked||!afford?'dis':''}" ${locked||!afford?'disabled':''} data-a="ship" data-hold="ship:${k}" data-x="${s.id}:${k}" title="${esc(locked?access.why:d.n)}">${d.ab}<br>` +
+        const missing=d.strategic&&missingStock(e,cost);
+        h += `<button class="abtn ${locked||!afford?'dis':''}" ${locked||!afford?'disabled':''} data-a="ship" data-hold="ship:${k}" data-x="${s.id}:${k}" title="${esc(locked?access.why:missing?RES[missing].n+' yetersiz':d.n)}">${d.ab}<br>` +
              `<span style="font-size:9px">${locked?'<span style="color:#7d90ad">KİLİTLİ</span>':
                Object.entries(cost).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ')}</span></button>`;
       }
@@ -7314,7 +7320,7 @@ const UI = {
       const gun = (typeof buildDays === 'function') ? buildDays(G.p, k) : 0;
       say(BUILDINGS[k].n + ' kuyruğa alındı — ' + pl.name +
           ' · ~' + Math.ceil(gun / 30) + ' ay');
-    }
+    }else if(BUILDINGS[k]?.strategic){const r=missingStock(G.p,buildingCost(G.p,k));if(r)say(RES[r].n+' yetersiz','war');}
     this.keepScroll = true; this.refresh();
   },
   demolish(x){
@@ -7353,6 +7359,7 @@ const UI = {
        %90'ı aştığında oyuncuyu uyar — inşa yine de yapılabilir,
        ama körlemesine değil. */
     const e = G.p;
+    if(SHIPS[k].strategic){const r=missingStock(e,shipCost(e,k));if(r){say(RES[r].n+' yetersiz','war');return;}}
     const kul = (typeof fleetUsage === 'function') ? fleetUsage(e) : 0;
     const kap = Math.max(1, Math.round(e.cap || 1));
     const doluluk = kul / kap;

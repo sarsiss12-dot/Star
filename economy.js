@@ -955,6 +955,7 @@ function shipBuildAccess(e, cls){
   if (!e || e.dead) return {ok:false, why:'Üretici devlet geçersiz'};
   const d = Object.prototype.hasOwnProperty.call(SHIPS, cls) && SHIPS[cls];
   if (!d) return {ok:false, why:'Bilinmeyen gemi'};
+  if(d.strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik üretim içermiyor'};
   if (d.crisisOnly && !e.crisisSide) return {ok:false, why:'Yalnız kriz tarafı üretebilir'};
   if (d.tech && !(e.techs && e.techs[d.tech]))
     return {ok:false, why:'Araştırma gerekli: ' + (TECHS[d.tech] ? TECHS[d.tech].n : d.tech)};
@@ -964,16 +965,15 @@ function shipBuildAccess(e, cls){
 }
 function canBuildShip(e, cls){
   if (!shipBuildAccess(e, cls).ok) return false;
-  const d = SHIPS[cls];
-  for (const r in d.cost) if (e.res[r] < shipCost(e,cls)[r]) return false;
-  return true;
+  return !missingStock(e,shipCost(e,cls));
 }
+function missingStock(e,cost){return Object.keys(cost).find(r=>(e.res[r]??0)<cost[r]);}
 function shipCost(e, cls){
   const d = SHIPS[cls], out = {};
   let disc = (cls === 'kol') ? (1 + e.mods.colCost) : 1;
   /* FAZ 54: Kriz Hazırlığı tasarısı gemi maliyetini düşürür */
   disc *= (1 + ((e.mods && e.mods.shipCost) || 0));
-  for (const r in d.cost) out[r] = Math.max(1, Math.round(d.cost[r]*disc));
+  for (const r in d.cost) out[r] = isStrategicResource(r)?d.cost[r]:Math.max(1,Math.round(d.cost[r]*disc));
   return out;
 }
 function hasYard(sys){
@@ -1031,7 +1031,7 @@ function queueShip(e, sys, cls, oto){
   }
   if (!hasYard(sys) || sys.owner !== e.id) return false;
   const c = shipCost(e, cls);
-  for (const r in c) if (e.res[r] < c[r]) return false;
+  if(missingStock(e,c))return false;
   for (const r in c) e.res[r] -= c[r];
   const days = shipProductionDays(e,cls);
   sys.queue.push({cls, e:e.id, left:days, tot:days, paid:{...c}});
@@ -1139,11 +1139,12 @@ function buildingOrderCost(e, pl, key){
   const B = BUILDINGS[key], col = pl.col;
   if (!B || !col || pl.owner !== e.id || (B.tech&&!e.techs[B.tech])) return null;
   if(B.deposit&&(!G.cfg.strategic||pl.strategic!==B.deposit))return null;
+  if(B.strategic&&!G.cfg.strategic)return null;
   /* Kuyruktakiler de sayılır: aynı binadan max'ı aşacak sipariş verilemez */
   if ((col.b[key]||0) + colonyQueuedOf(col, key) >= B.max) return null;
   if (colonyUsed(col) + colonyQueued(col) >= colonySlots(col, e, pl)) return null;
   const cost=buildingCost(e,key);
-  for (const r in cost) if (e.res[r] < cost[r]) return null;
+  if(missingStock(e,cost))return null;
 
   return cost;
 }
