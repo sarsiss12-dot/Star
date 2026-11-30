@@ -133,10 +133,12 @@ const warItemOk=it=>it.t==='fedPeace'?onlyKeys(it,['t']):it.t==='vassal'?onlyKey
 const warGoalOpts=c=>Array.isArray(c.targets)?{targets:c.targets.slice()}:typeof c.vtype==='string'?{vtype:c.vtype,war:c.war}:null;
 const warGoalArgs=c=>(c.targets===undefined||Array.isArray(c.targets)&&c.targets.length>=1&&c.targets.length<=256&&c.targets.every(n=>int(n,0,4095)))&&(c.vtype===undefined||WAR_VTYPE.includes(c.vtype))&&(c.war===undefined||c.vtype!==undefined&&WAR_VWAR.includes(c.war))&&!(c.targets!==undefined&&c.vtype!==undefined);
 const RES_K=['min','ene','yiy','ala','tuk','ara','etk'];
+const PILOT_CARGO=['nul','aet'];
 function pkgItem(it){if(!plain(it)||!ITEM_T.includes(it.t)||Object.keys(it).length>8)return 'items';
   for(const [k,v] of Object.entries(it))if(!['number','string','boolean'].includes(typeof v)||typeof v==='number'&&!Number.isFinite(v)||typeof v==='string'&&v.length>40)return 'items';
   if(!warItemOk(it))return 'items';
   if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan'])||!int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
+  if(it.t==='cargo'&&PILOT_CARGO.includes(it.r))return onlyKeys(it,['t','r','v'])&&int(it.v,1,12)?null:'amount';
   if((it.t==='res'||it.t==='cargo')&&(!RES_K.includes(it.r)||!Number.isFinite(it.v)||it.v<=0||it.v>1e7))return 'amount';return null;}
 /* Paketi doğrula (yan etkisiz). Metin ya da nesne alır. Önce boyut ve bütünlük, sonra şema. */
 const SQ_LIFE=180;   // MP.6.2 statüko teklifinin ömrü (gün)
@@ -1197,7 +1199,7 @@ function createHost(opts){
     if(!Array.isArray(list)||list.length>8)return null;const out=[];
     for(const it of list){if(!plain(it))return null;
       if(it.t==='res'&&onlyKeys(it,['t','r','v'])&&DIP_RES.includes(it.r)&&int(it.v,1,10000000))out.push({t:'res',r:it.r,v:it.v});
-      else if(it.t==='cargo'&&onlyKeys(it,['t','r','v'])&&['ene','min','yiy','ala','tuk'].includes(it.r)&&int(it.v,1,10000000))out.push({t:'cargo',r:it.r,v:it.v});   /* TİCARET-AĞ.1: açık fiziksel kargo */
+      else if(it.t==='cargo'&&onlyKeys(it,['t','r','v'])&&Commerce.cargoResource(it.r)&&int(it.v,1,PILOT_CARGO.includes(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v});
       else if(it.t==='warJoin'&&onlyKeys(it,['t','target','front','plan'])&&int(it.target,0,63)&&((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front'))))out.push({t:'warJoin',target:it.target,...(it.plan?{plan:it.plan}:{front:it.front})});
       else if(it.t==='freight'&&onlyKeys(it,['t','r','v','source','target','every','months'])&&['ene','min','yiy','ala','tuk'].includes(it.r)&&int(it.v,1,1000)&&int(it.source,0,100000)&&int(it.target,0,100000)&&int(it.every,30,180)&&int(it.months,3,120))out.push({...it});
       else if(DIP_TREATY.includes(it.t)&&onlyKeys(it,['t']))out.push({t:it.t});   // MP.6.2: barış + antlaşmalar (motorun dealQuote / executeDeal'i)

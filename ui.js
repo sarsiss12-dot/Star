@@ -5711,7 +5711,7 @@ const UI = {
   },
   drawDeal(){
     {const d0=this.deal;if(d0){if(d0.cargoMode===undefined)d0.cargoMode=d0.give.concat(d0.want).some(i=>i.t==='cargo');   /* TİCARET-AĞ.1: seçilen teslim yöntemi maddelere yansır */
-      for(const it of d0.give.concat(d0.want)){if(d0.cargoMode&&it.t==='res'&&Commerce.resources.includes(it.r))it.t='cargo';else if(!d0.cargoMode&&it.t==='cargo')it.t='res';}}}
+      for(const it of d0.give.concat(d0.want)){if(d0.cargoMode&&it.t==='res'&&Commerce.resources.includes(it.r))it.t='cargo';else if(!d0.cargoMode&&it.t==='cargo'&&!isStrategicResource(it.r))it.t='res';}}}
     this.ensureDiploWorld();
     const d = this.deal;
     if (!d) return;
@@ -5743,7 +5743,7 @@ const UI = {
       const plan=Commerce.freightPlan(qd.norm);
       h+='<div class="mini">Tek seferlik kargo · İmza sevkiyatı açar. Mal yüklemede çıkar, varışta teslim edilir.</div>';
       for(const l of plan.legs||[]){const a=G.emps[l.e],b=G.emps[l.to];
-        h+='<p class="mini">'+esc(l.v+' '+RES[l.r].n+' · '+CommerceUI.routeText(a,b,l.source,l.target,Commerce.route(a,b,l.source,l.target)))+'</p>';}
+        h+='<p class="mini">'+esc(l.v+' '+RES[l.r].n+' · '+CommerceUI.routeText(a,b,l.source,l.target,Commerce.route(a,b,l.source,l.target,{extended:!!l.extended}))+(l.fuel?' · Yüklemede '+l.fuel+' enerji yakıt':''))+'</p>';}
     }
     const meCan   = !qd || qd.giveFail.length === 0;
     const themCan = !qd || qd.wantFail.length === 0;
@@ -5778,6 +5778,7 @@ const UI = {
       : `<div class="mini">— boş —</div>`;
     h += `<div class="act2">
       <button class="abtn" data-a="dealAdd" data-x="give:res">${RES.min.ico} Kaynak</button>
+      ${G.cfg.strategic?'<button class="abtn" data-a="dealAdd" data-x="give:cargo">✧ Stratejik kargo</button>':''}
       <button class="abtn" data-a="dealAdd" data-x="give:tech">✦ Teknoloji</button>
       <button class="abtn" data-a="dealAdd" data-x="give:sys">★ Sistem</button>
       <button class="abtn" data-a="dealAdd" data-x="give:tribute">⏳ Haraç</button>
@@ -5799,6 +5800,7 @@ const UI = {
       : `<div class="mini">— boş —</div>`;
     h += `<div class="act2">
       <button class="abtn" data-a="dealAdd" data-x="want:res">${RES.min.ico} Kaynak</button>
+      ${G.cfg.strategic?'<button class="abtn" data-a="dealAdd" data-x="want:cargo">✧ Stratejik kargo</button>':''}
       <button class="abtn" data-a="dealAdd" data-x="want:tech" ${intelOf(e,o.id)<2?'disabled title="İZLENİYOR istihbaratı gerekir"':''}>✦ Teknoloji</button>
       <button class="abtn" data-a="dealAdd" data-x="want:sys">★ Sistem</button>
       <button class="abtn" data-a="dealAdd" data-x="want:tribute">⏳ Haraç</button>
@@ -5905,9 +5907,9 @@ const UI = {
       if (G.p!==e || this.deal!==d || !this.diploKnown(d.to)) return;
       fn(i);
     });
-    if (kind === 'res' || kind === 'tribute'){
-      const opts = ['min','ene','yiy','ala','tuk','etk'].map(r=>({
-        lbl: RES[r].ico + ' ' + RES[r].n + ((own||lvl>=3)?' ('+fmt(src.res[r]||0)+')':' (stok bilinmiyor)'), r}));
+    if (kind === 'res' || kind === 'tribute' || kind==='cargo'&&G.cfg.strategic){
+      const opts = (kind==='cargo'?STRATEGIC_IDS:['min','ene','yiy','ala','tuk','etk']).map(r=>({
+        lbl: RES[r].ico + ' ' + RES[r].n + ((own||kind!=='cargo'&&lvl>=3)?' ('+fmt(src.res[r]||0)+')':' (stok bilinmiyor)'), r}));
       choose('Hangi kaynak?', opts.map(x2=>x2.lbl), i=>{
         const r = opts[i].r;
         this.dealAmount(d,side,kind,r);
@@ -5972,30 +5974,33 @@ const UI = {
   },
   dealAmount(d,side,kind,r){
     const world=G.sys,player=G.p,src=side==='give'?player:G.emps[d.to];
-    if(!src||!RES[r]||!['res','tribute'].includes(kind))return;
-    const known=side==='give'||intelOf(player,d.to)>=3;
-    const limit=known?Math.floor(kind==='res'?Math.min(DEAL_AMOUNT_LIMIT,src.res[r]||0):dealMonthlyCapacity(src,r)):DEAL_AMOUNT_LIMIT;
-    const presets=[10,25,50,100,250,500,1000,5000].filter(v=>v<=limit);   // TİCARET-TAMAMLAMA.0: 25 eklendi
+    if(!src||!RES[r]||!['res','tribute','cargo'].includes(kind))return;
+    const rare=kind==='cargo',known=side==='give'||!rare&&intelOf(player,d.to)>=3;
+    const max=rare?12:DEAL_AMOUNT_LIMIT;
+    const currentLimit=()=>known?Math.floor(kind==='tribute'?dealMonthlyCapacity(src,r):Math.min(max,src.res[r]||0)):max;
+    const limit=currentLimit();
+    const small=rare?1:10,large=rare?4:100;
+    const presets=(rare?[1,3,4,8,12]:[10,25,50,100,250,500,1000,5000]).filter(v=>v<=limit);
     const token={};this._amountToken=token;
     const alive=()=>this._amountToken===token&&G.sys===world&&G.p===player&&this.deal===d;
-    this.openModal(`<div class="mhd">${kind==='res'?'Tek seferlik teslimat':'Aylık ödeme · 10 yıl'} · ${esc(RES[r].n)}</div>
+    this.openModal(`<div class="mhd">${rare?'Fiziksel stratejik kargo':kind==='res'?'Tek seferlik teslimat':'Aylık ödeme · 10 yıl'} · ${esc(RES[r].n)}</div>
       <div class="mbd"><div class="mini">${known?'Mevcut üst sınır: '+limit:'Karşı tarafın stoku / geliri bilinmiyor; uygulanabilirlik teklif sunulurken doğrulanır.'}
       ${kind==='tribute'?' Mevcut aylık yükümlülükler hesaba katılır; stok biterse yalnız mevcut kaynak ödenir.':' İmzalama Etkisi ve taslaktaki diğer teslimatlar da son kontrolde hesaba katılır.'}</div>
       <label for="dealAmountInput">${kind==='tribute'?'Her ay':'Bir kez'} verilecek miktar</label>
-      <div class="amountControls"><button class="abtn" data-a="amountDown100" aria-label="Miktarı 100 azalt">−100</button><button class="abtn" data-a="amountDown" aria-label="Miktarı 10 azalt">−10</button>
+      <div class="amountControls"><button class="abtn" data-a="amountDown100" aria-label="Miktarı ${large} azalt">−${large}</button><button class="abtn" data-a="amountDown" aria-label="Miktarı ${small} azalt">−${small}</button>
       <input id="dealAmountInput" type="number" inputmode="numeric" min="1" max="${Math.max(0,limit)}" step="1" value="${presets[0]||1}" aria-label="Kaynak miktarı">
-      <button class="abtn" data-a="amountUp" aria-label="Miktarı 10 artır">+10</button><button class="abtn" data-a="amountUp100" aria-label="Miktarı 100 artır">+100</button>${known&&limit>=1?'<button class="abtn" data-a="amountMax" aria-label="Üst sınır">MAKS</button>':''}</div>
+      <button class="abtn" data-a="amountUp" aria-label="Miktarı ${small} artır">+${small}</button><button class="abtn" data-a="amountUp100" aria-label="Miktarı ${large} artır">+${large}</button>${known&&limit>=1?'<button class="abtn" data-a="amountMax" aria-label="Üst sınır">MAKS</button>':''}</div>
       <div class="act2">${presets.map(v=>`<button class="abtn" data-a="amountPreset" data-x="${v}">${v.toLocaleString('tr-TR')}</button>`).join('')}</div>
       <div id="dealAmountError" class="mini" role="status"></div></div><div class="mft">
       <button class="ch" data-a="amountApply" ${limit<1?'disabled':''}>TASLAĞA EKLE</button><button class="ch" data-a="closem">VAZGEÇ</button></div>`);
     this._amountToken=token;
     const adjust=delta=>{if(!alive())return;const input=$('dealAmountInput');input.value=String(clamp((Number(input.value)||0)+delta,1,Math.max(1,limit)));};
-    this._hook('amountDown',()=>adjust(-10));this._hook('amountUp',()=>adjust(10));
-    this._hook('amountDown100',()=>adjust(-100));this._hook('amountUp100',()=>adjust(100));this._hook('amountMax',()=>{if(alive())$('dealAmountInput').value=String(Math.max(1,limit));});
+    this._hook('amountDown',()=>adjust(-small));this._hook('amountUp',()=>adjust(small));
+    this._hook('amountDown100',()=>adjust(-large));this._hook('amountUp100',()=>adjust(large));this._hook('amountMax',()=>{if(alive())$('dealAmountInput').value=String(Math.max(1,limit));});
     this._hook('amountPreset',v=>{if(alive()&&v>0&&v<=limit)$('dealAmountInput').value=String(v);});
     this._hook('amountApply',()=>{
       if(!alive())return;const v=Number($('dealAmountInput').value);
-      const current=known?Math.floor(kind==='res'?Math.min(DEAL_AMOUNT_LIMIT,src.res[r]||0):dealMonthlyCapacity(src,r)):DEAL_AMOUNT_LIMIT;
+      const current=currentLimit();
       if(!Number.isSafeInteger(v)||v<1||v>current){$('dealAmountError').textContent='Pozitif tam sayı gerekli; güncel üst sınır '+current+'.';return;}
       d[side].push({t:kind,r,v});this._amountToken=null;this.closeModal();this.drawDeal();
     });

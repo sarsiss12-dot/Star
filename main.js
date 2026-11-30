@@ -8627,6 +8627,7 @@ function validSaveEnvelope(d){
   /* 90RC.1: temel zarfın içindeki bozuk değerler de atamalardan önce
      reddedilir. Eski negatif stoklar burada düzeltilmez veya silinmez. */
   if (!Number.isFinite(d.day) || d.day < 0) return loadReject('envelope', 'day', 'day');
+  if(d.cfg.strategic!==undefined&&typeof d.cfg.strategic!=='boolean')return loadReject('envelope','strategic','cfg.strategic');
   if (!Number.isInteger(d.year) ||
       !Number.isInteger(d.month) || d.month < 1 || d.month > 12) return loadReject('envelope', 'date', 'year/month');
   const badSys = d.sys.findIndex((s,i) => !(s && Number.isInteger(s.i) && s.i === i &&

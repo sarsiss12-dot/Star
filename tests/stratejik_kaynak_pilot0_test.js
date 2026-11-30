@@ -6,6 +6,7 @@ const {fresh}=require('./helpers/dispatch-fixture');
 const {harness}=require('./helpers/95e-fixture');
 const {test,end}=harness();
 const J=(h,expression)=>JSON.parse(h.run(`JSON.stringify(${expression})`));
+const {strategicCorridor}=require('./helpers/stratejik-kaynak-pilot.cjs');
 
 test('K1 · yatak, lüks, harita ve RNG aynı tohumda kararlı, eski kayıtta yatak yok',()=>{
   const h=runtime();
@@ -95,6 +96,46 @@ test('K5 · iki tasarım ayrı araştırma ve stok ister, sipariş / iptal / tes
     G.day+=.5;dailyTick(200);colonyBuildTick(200);`);
   assert(h.run('deposit.col.b.aether_reaktor===1&&E.res.aet===0&&E.res.nul===0'));
   assert(h.run('SHIPS.hzir.sh>SHIPS.zir.sh&&G.fleets.some(f=>f.e===E.id&&f.ships.some(s=>s.c==="hzir"&&s.h>0))'));
+});
+
+test('K6 · 18 sıçrama ve altı açık ayak, yakıt ve fiziksel teslimat kayıttan tek kez',()=>{
+  const h=fresh();h.run(strategicCorridor);
+  h.run(`seller.techs.m_nullit=true;buyer.techs.m_zirhli=buyer.techs.f_hiperkalkan=true;
+    for(let i=0;i<4;i++){G.day+=30;economyTick(false);EconomyLedger.closeMonth();}
+    var paidOffer={from:seller.id,to:buyer.id,give:[{t:'cargo',r:'nul',v:4}],want:[]};`);
+  assert(h.run('seller.res.nul===4&&!buyer.res.nul'));
+  assert.equal(h.run(`dealQuote({...paidOffer,give:[{t:'res',r:'nul',v:4}]}).ok`),false);
+  assert.equal(h.run('Commerce.route(seller,buyer,0,18)'),null);
+  h.run(`delete buyer.techs.t_lojistik;`);
+  assert.equal(h.run('dealQuote(paidOffer).ok'),false);
+  h.run('buyer.techs.t_lojistik=true;var oldEnergy=seller.res.ene;');
+  assert(h.run('dealQuote(paidOffer).ok'),h.run('JSON.stringify(dealQuote(paidOffer).reasons)'));
+  assert(h.run('executeDeal(paidOffer)'));
+  assert(h.run('seller.res.nul===4&&!buyer.res.nul&&seller.res.ene===oldEnergy'));
+  h.run(`sailHalf(21);var cargo=G.commerce.convoys[0];var saved=serialize();`);
+  assert(h.run('cargo.route.length===19&&cargo.fuel===48&&seller.res.ene===oldEnergy-48&&!seller.res.nul&&!buyer.res.nul'));
+  h.run(`sailHalf(180);var receipt=G.commerce.convoys[0].receipt;var done=JSON.stringify(G.commerce);var rng=RND_STATE;`);
+  assert(h.run('buyer.res.nul===4&&receipt===1'));
+  h.run(`if(!deserialize(saved))throw Error(JSON.stringify(saveLoadReject()));seller=G.emps[1];buyer=G.emps[0];sailHalf(180);`);
+  assert(h.run('buyer.res.nul===4&&RND_STATE===rng&&JSON.stringify(G.commerce)===done'));
+  assert(h.run('queueShip(buyer,G.sys[18],"hzir")'));
+  assert(h.run('buyer.res.nul===0&&G.sys[18].queue[0].paid.nul===4'));
+  console.log('KANIT '+h.run('JSON.stringify({hops:cargo.route.length-1,fuel:cargo.fuel,receipt,elapsed:G.commerce.convoys[0].finished-G.commerce.convoys[0].started})'));
+});
+
+test('K7 · iptal edilen yabancı ikmal hakkı ve savaş yükü durdurur, geri alma bütçeyi korur',()=>{
+  const h=fresh();h.run(strategicCorridor);
+  h.run(`seller.techs.m_nullit=true;for(let i=0;i<4;i++)strategicExtraction(seller);
+    var cargoOffer={from:seller.id,to:buyer.id,give:[{t:'cargo',r:'nul',v:4}],want:[{t:'res',r:'etk',v:12}]};
+    var pre=serialize();G._dealFailInject=where=>{if(where==='after:items')throw Error('test');};`);
+  assert.equal(h.run('executeDeal(cargoOffer)'),false);
+  h.run('delete G._dealFailInject;');
+  assert(h.run('serialize()===pre'));
+  assert(h.run('executeDeal(cargoOffer)'));
+  h.run('delete G.emps[2].portTransit[seller.id];sailHalf(30)');
+  assert(h.run('G.commerce.convoys[0].status==="blocked"&&!buyer.res.nul&&!seller.res.nul'));
+  h.run('G.emps[2].portTransit[seller.id]=10000;buyer.war[seller.id]=seller.war[buyer.id]=true;sailHalf(365)');
+  assert(h.run('G.commerce.convoys[0].status==="destroyed"&&G.commerce.convoys[0].lost===4&&!buyer.res.nul'));
 });
 
 end();

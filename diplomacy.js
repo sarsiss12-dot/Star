@@ -1281,7 +1281,13 @@ function itemValue(e, it, other){
     return m;
   };
   switch(it.t){
-    case 'res': case 'cargo': return it.v * .38 * need(it.r);
+    case 'cargo':
+      if(isStrategicResource(it.r)){
+        const usable=e.techs?.[STRATEGIC[it.r].apply],stock=e.res[it.r]||0;
+        return it.v*(usable&&stock<6?18:6);
+      }
+      return it.v * .38 * need(it.r);
+    case 'res': return it.v * .38 * need(it.r);
     case 'freight': return it.v*.38*need(it.r)*Math.min(24,it.months*30/it.every);
     case 'tribute': return it.v * 16 * need(it.r);         // 10 yıllık akış
     case 'sys': {
@@ -1809,7 +1815,10 @@ function normalizeDeal(offer){
           errors.push(it.t + ': eksik kaynak veya miktar'); continue; }
         if (!Object.hasOwn(RES,it.r)){
           errors.push(it.t + ': bilinmeyen kaynak "' + String(it.r) + '"'); continue; }
-        if (it.t==='cargo' && !Commerce.resources.includes(it.r)){
+        if(isStrategicResource(it.r)&&it.t!=='cargo'){
+          errors.push('Stratejik hammadde yalnız fiziksel kargoyla taşınır');continue;
+        }
+        if (it.t==='cargo' && !Commerce.cargoResource(it.r)){
           errors.push('Fiziksel kargo yalnız taşınabilir mal içindir'); continue; }
       }
       if (it.t === 'sys'){
@@ -1946,7 +1955,7 @@ function dealValidity(offer){
       const stok = veren.res[r] || 0;
       if (stok < resTop[r]){
         const m = (RES[r] ? RES[r].n : r) + ': toplam ' + Math.round(resTop[r]) +
-                  ' gerekiyor, stok ' + Math.round(stok);
+                  ' gerekiyor'+(isStrategicResource(r)?', stok yetersiz':', stok '+Math.round(stok));
         fail.push(m); reasons.push(veren.name + ' → ' + m);
       }
       if(!Number.isFinite(stok) || Math.abs((alan.res[r]||0)+resTop[r])>Number.MAX_SAFE_INTEGER){
