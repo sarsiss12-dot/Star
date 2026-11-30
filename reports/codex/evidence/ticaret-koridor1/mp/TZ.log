@@ -1,0 +1,13 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":405,"buildMs":512,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":774,"buildMs":977,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":14.2,"p95":43.2,"max":43.2},"longtask":{"n":60,"med":63,"p95":93,"max":96},"heapMB":20,"dom":727,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":5,"med":37.3,"p95":222.4,"max":222.4},"refresh":{"n":1,"med":9.3,"p95":9.3,"max":9.3},"longtask":{"n":18,"med":76,"p95":141,"max":141},"builds":5,"deltas":5,"resyncs":0,"minGap":600,"heapMB":17,"dom":640,"intervals":3,"timeouts":2,"notes":0,"results":3,"packets":48,"joinErrors":0},"C":{"build":{"n":4,"med":28.1,"p95":222.1,"max":222.1},"refresh":{"n":1,"med":4.5,"p95":4.5,"max":4.5},"longtask":{"n":17,"med":67,"p95":141,"max":141},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":17,"dom":729,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":39,"joinErrors":0}}}
+PASS TZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS Z0 fikstür: yalıtılmış 10 sistemlik zincir; host + X s0, C s3, B s6, Y s9; izinsiz X → Y ve host → B rotası yok
+PASS Z1 AI koridoru iki misafir limanından: iki misafirde kart; B ONAYLA (dokunuş) → host'ta B onayladı, izin / ödeme yok, B'de bekleme
+PASS Z2 B hattı kopar → döner: bekleyen talep ve B'nin onayı korunur; aynı onayın tekrarı reddedilir, ödeme yok
+PASS Z2b B onayından sonra Save8 ve relay yeniden başlatma: kısmi oy iki aynada korunur, ödeme yok
+PASS Z3 C ONAYLA (dokunuş) → tek işlem: dört izin, sahiplere +72, X–Y sözleşmesi; iki misafir aynası Uygulandı, kart kalkar
+PASS Z4 host ↔ B koridoru C limanından: host talep eder, C REDDET (dokunuş) → reddedildi; kısmi izin / ödeme yok, B kartı kalkar
+PASS Z5 izin yenileme MP: C → B izni 40 gün; B YENİLEME İSTE → masa (izin + 36 ◈) → C KABUL → bitişten +360; host / B / C aynı bitiş
+PASS Z6 kayıt → kapanış → relay yeniden → yeni oda → misafirler döner: transit kayıtları ve X–Y konvoyu birebir; kargo bir kez teslim
+GEÇEN: 9 KALAN: 0

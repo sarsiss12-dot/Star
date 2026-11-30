@@ -1,0 +1,15 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":753,"buildMs":965,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1104,"buildMs":1377,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":4,"med":31.3,"p95":73.7,"max":73.7},"longtask":{"n":68,"med":77,"p95":118,"max":165},"heapMB":30,"dom":705,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":5,"med":49.9,"p95":244.5,"max":244.5},"refresh":{"n":1,"med":52.1,"p95":52.1,"max":52.1},"longtask":{"n":28,"med":76,"p95":145,"max":155},"builds":5,"deltas":5,"resyncs":0,"minGap":600,"heapMB":14,"dom":640,"intervals":3,"timeouts":2,"notes":0,"results":3,"packets":50,"joinErrors":0},"C":{"build":{"n":3,"med":108,"p95":307.3,"max":307.3},"refresh":{"n":1,"med":7.1,"p95":7.1,"max":7.1},"longtask":{"n":30,"med":93,"p95":136,"max":143},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":24,"dom":695,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":41,"joinErrors":0}}}
+PASS TA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 22; misafir gerçek STARS arayüzünde
+PASS A0 fikstür (host): limanlar, host ↔ B hiperhat, kapasite, kaynak, temas
+  A1q {"ok":true,"reasons":[],"dis":false}
+PASS A1 B (800×360) gerçek masa: 100 mineral + "Fiziksel Kargo ile Gönder" → host gelen kutusundan KABUL; dört aşama ayrı
+PASS A2 yükleme B'den düşer, varışta host'a bir kez yazılır, B aynası teslimi görür; ikinci teslim / ikinci kabul yok
+PASS A3 C varsayılan "Anlık Kaynak Takası" ile 40 enerji hediye teklifi → host KABUL → anlık; sözleşme / konvoy yok
+PASS A4 gizlilik: C aynasında B'nin sözleşmesi / konvoyu yok
+PASS A5 host → B kaynak teklifi, B karttan kabul, tek aktarım
+PASS A6 B → C kaynak teklifi, C karttan kabul, tek aktarım
+PASS A7 insan ↔ AI, AI kaynağı karttan kabul edilince aktarılır
+PASS A8 yük, filo emri ve ayna aynı galaksi ilerlemesinde
+GEÇEN: 10 KALAN: 0

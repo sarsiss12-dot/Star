@@ -1,0 +1,17 @@
+main.js:4469
+        const key=f.e+':'+(f.explore.sharedContact?1:0);
+                                     ^
+
+TypeError: Cannot read properties of undefined (reading 'sharedContact')
+    at stepFleets (main.js:4469:38)
+    at EconomyLedger.observe.sy.system (economic-ledger.js:59:521)
+    at Object.observe (economic-ledger.js:25:14)
+    at obj.<computed> (economic-ledger.js:59:494)
+    at dailyTick (main.js:4891:3)
+    at EconomyLedger.observe.sy.system (economic-ledger.js:59:521)
+    at Object.observe (economic-ledger.js:25:14)
+    at obj.<computed> (economic-ledger.js:59:494)
+    at dailyTick (/tmp/stars-ticaret-koridor1/kampanya/dar/gozlem.js:9:26)
+    at advance (evalmachine.<anonymous>:51:57)
+
+Node.js v24.22.1

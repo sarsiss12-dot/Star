@@ -1,0 +1,110 @@
+{
+  "input": "cf3ea900cb1b4326bd9cf41e6584d47aa869377d76dc160535d1efa93dc3b5e4",
+  "traces": [
+    {
+      "root": "/workspace/Star-ticaret-sonkabul",
+      "entries": [
+        {
+          "day": 3630,
+          "rng": 2061039509,
+          "save": "de632f8a12be3ce0d2fde61b36f18635938af81b0db658638dc4c8ddd76352aa"
+        },
+        {
+          "day": 3660,
+          "rng": -1327843932,
+          "save": "48ef13e5f7d3e1f52301302054ca4dae691ce86544b052c5d8924fb9bdf7ea9c"
+        },
+        {
+          "day": 3690,
+          "rng": 1488899533,
+          "save": "6ca3975a24312f30d14c28e9b6a9c8d7ea42f3c17af064c8af9fbcec7199f216"
+        },
+        {
+          "day": 3720,
+          "rng": 465840381,
+          "save": "607bd9f64a29cdb9df0189953930f096d6f7d1fac23a9f9b6f29481c6f8dc47d"
+        },
+        {
+          "day": 3750,
+          "rng": 172194093,
+          "save": "c5acf868758164657df6227332ca83ee7c138a8e2d32160a744e1a92c5957950"
+        },
+        {
+          "day": 3780,
+          "rng": 1446772530,
+          "save": "55d9d5eecd4f0512c63ab377b8038855724b1948ac4b310b35ed26ec072b6ae7"
+        }
+      ]
+    },
+    {
+      "root": "/tmp/stars-ticaret-koridor1/liman",
+      "entries": [
+        {
+          "day": 3630,
+          "rng": 2061039509,
+          "save": "e3a026da47e8c078a96a93b25926a2f13d76987c4252d3b4c6cbc0f1b28b9797"
+        },
+        {
+          "day": 3660,
+          "rng": -1327843932,
+          "save": "2308a1f6fcc4331686cb1df94ab3b60c5b0e1bb79207cb308640de6a8e0f75b5"
+        },
+        {
+          "day": 3690,
+          "rng": 1488899533,
+          "save": "f6bee8d6c161248c27e4c873f2bf4b1ac1829b74023b4c79b06ffe8d6aa53815"
+        },
+        {
+          "day": 3720,
+          "rng": 465840381,
+          "save": "4f1f8a7f0e4d17f6792df890c74d7431b319bc1661cb7e223f7c48a395fcd21e"
+        },
+        {
+          "day": 3750,
+          "rng": 172194093,
+          "save": "2df94d5a5e825280f332296a2a79e77bf705cdfb35f66ebbb2b61e0920e08d28"
+        },
+        {
+          "day": 3780,
+          "rng": 1446772530,
+          "save": "dc430e3007038471cec8d81bb04d4eb4d9b60ef6ce664f43c8627481d22a05ec"
+        }
+      ]
+    },
+    {
+      "root": ".",
+      "entries": [
+        {
+          "day": 3630,
+          "rng": 2061039509,
+          "save": "e3a026da47e8c078a96a93b25926a2f13d76987c4252d3b4c6cbc0f1b28b9797"
+        },
+        {
+          "day": 3660,
+          "rng": -1327843932,
+          "save": "2308a1f6fcc4331686cb1df94ab3b60c5b0e1bb79207cb308640de6a8e0f75b5"
+        },
+        {
+          "day": 3690,
+          "rng": 1488899533,
+          "save": "f6bee8d6c161248c27e4c873f2bf4b1ac1829b74023b4c79b06ffe8d6aa53815"
+        },
+        {
+          "day": 3720,
+          "rng": 465840381,
+          "save": "4f1f8a7f0e4d17f6792df890c74d7431b319bc1661cb7e223f7c48a395fcd21e"
+        },
+        {
+          "day": 3750,
+          "rng": 172194093,
+          "save": "2df94d5a5e825280f332296a2a79e77bf705cdfb35f66ebbb2b61e0920e08d28"
+        },
+        {
+          "day": 3780,
+          "rng": 1446772530,
+          "save": "dc430e3007038471cec8d81bb04d4eb4d9b60ef6ce664f43c8627481d22a05ec"
+        }
+      ]
+    }
+  ]
+}

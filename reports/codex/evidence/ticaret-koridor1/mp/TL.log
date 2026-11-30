@@ -1,0 +1,9 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":591,"buildMs":807,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1081,"buildMs":1240,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":16.6,"p95":56,"max":56},"longtask":{"n":71,"med":82,"p95":150,"max":179},"heapMB":21,"dom":741,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":5,"med":64.8,"p95":232,"max":232},"refresh":{"n":1,"med":0.8,"p95":0.8,"max":0.8},"longtask":{"n":26,"med":73,"p95":93,"max":100},"builds":5,"deltas":5,"resyncs":0,"minGap":600,"heapMB":20,"dom":647,"intervals":3,"timeouts":2,"notes":0,"results":3,"packets":48,"joinErrors":0},"C":{"build":{"n":5,"med":50.4,"p95":199.8,"max":199.8},"refresh":{"n":1,"med":1.1,"p95":1.1,"max":1.1},"longtask":{"n":25,"med":82,"p95":137,"max":164},"builds":5,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":719,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":39,"joinErrors":0}}}
+PASS TL0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS TL1 B liman izni verir, C reddeder ve hiçbir hak oluşmaz
+PASS TL2 C izin ister, B kabul eder, iki misafir aynı yön ve süreyi görür
+PASS TL3 izni veren misafir masadan geri alır
+PASS TL4 karşı teklif, kayıtlı izin ve süre sonu
+GEÇEN: 5 KALAN: 0

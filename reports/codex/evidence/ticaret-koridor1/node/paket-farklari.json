@@ -1,0 +1,54 @@
+{
+  "totals": {
+    "suites": 257,
+    "pass": 6885,
+    "fail": 48
+  },
+  "after": {
+    "suites": 258,
+    "pass": 6894,
+    "fail": 47
+  },
+  "changes": {
+    "faz86c_3_ai_negotiation_test.js": {
+      "before": {
+        "pass": 89,
+        "fail": 1,
+        "exit": 1,
+        "durationMs": 153589,
+        "signal": null,
+        "timeout": false,
+        "firstError": "✗ tek transaction makul sürede (< 20 ms) — 29.18 ms",
+        "errors": [
+          "✗ tek transaction makul sürede (< 20 ms) — 29.18 ms"
+        ],
+        "inboxReference": false
+      },
+      "after": {
+        "pass": 90,
+        "fail": 0,
+        "exit": 0,
+        "durationMs": 115001,
+        "signal": null,
+        "timeout": false,
+        "firstError": null,
+        "errors": [],
+        "inboxReference": false
+      }
+    },
+    "ticaret_koridor1_test.js": {
+      "before": null,
+      "after": {
+        "pass": 8,
+        "fail": 0,
+        "exit": 0,
+        "durationMs": 5336,
+        "signal": null,
+        "timeout": false,
+        "firstError": null,
+        "errors": [],
+        "inboxReference": false
+      }
+    }
+  }
+}

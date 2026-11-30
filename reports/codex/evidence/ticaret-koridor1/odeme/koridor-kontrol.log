@@ -1,0 +1,107 @@
+✓ Ticaret paktı tek başına haritayı açmaz, mevcut iki sensör maddesi kendi görüşleriyle koridoru açar
+✗ Takas yokken AI gerçek Etkiyle zamanında gelen gıda alır, ödeme ve makbuz tektir — evalmachine.<anonymous>:22
+    function offer(){return Commerce.aiUrgentCargo(buyer,seller,Commerce.aiBalance(buyer),Commerce.aiBalance(seller),{routes:96});}
+                                     ^
+
+TypeError: Commerce.aiUrgentCargo is not a function
+    at offer (evalmachine.<anonymous>:22:38)
+    at evalmachine.<anonymous>:1:33
+    at evalmachine.<anonymous>:3:93
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-koridor1/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:8:29)
+    at /workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:63:16
+    at test (/workspace/Star-ticaret-koridor1/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:60:1)
+✗ Yedek kargo zinciri geç teslim kapısında durur — evalmachine.<anonymous>:22
+    function offer(){return Commerce.aiUrgentCargo(buyer,seller,Commerce.aiBalance(buyer),Commerce.aiBalance(seller),{routes:96});}
+                                     ^
+
+TypeError: Commerce.aiUrgentCargo is not a function
+    at offer (evalmachine.<anonymous>:22:38)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-koridor1/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:104:20
+    at test (/workspace/Star-ticaret-koridor1/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:101:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+✗ Yedek kargo zinciri Etki rezervi kapısında durur — evalmachine.<anonymous>:22
+    function offer(){return Commerce.aiUrgentCargo(buyer,seller,Commerce.aiBalance(buyer),Commerce.aiBalance(seller),{routes:96});}
+                                     ^
+
+TypeError: Commerce.aiUrgentCargo is not a function
+    at offer (evalmachine.<anonymous>:22:38)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-koridor1/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:104:20
+    at test (/workspace/Star-ticaret-koridor1/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:101:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+✗ Yedek kargo zinciri güvensiz güzergâh kapısında durur — evalmachine.<anonymous>:22
+    function offer(){return Commerce.aiUrgentCargo(buyer,seller,Commerce.aiBalance(buyer),Commerce.aiBalance(seller),{routes:96});}
+                                     ^
+
+TypeError: Commerce.aiUrgentCargo is not a function
+    at offer (evalmachine.<anonymous>:22:38)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-koridor1/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:104:20
+    at test (/workspace/Star-ticaret-koridor1/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:101:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+✗ Yedek kargo zinciri yolda ithalat kapısında durur — evalmachine.<anonymous>:22
+    function offer(){return Commerce.aiUrgentCargo(buyer,seller,Commerce.aiBalance(buyer),Commerce.aiBalance(seller),{routes:96});}
+                                     ^
+
+TypeError: Commerce.aiUrgentCargo is not a function
+    at offer (evalmachine.<anonymous>:22:38)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-koridor1/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:104:20
+    at test (/workspace/Star-ticaret-koridor1/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:101:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+✗ Yedek kargo zinciri erken yerli üretim kapısında durur — evalmachine.<anonymous>:22
+    function offer(){return Commerce.aiUrgentCargo(buyer,seller,Commerce.aiBalance(buyer),Commerce.aiBalance(seller),{routes:96});}
+                                     ^
+
+TypeError: Commerce.aiUrgentCargo is not a function
+    at offer (evalmachine.<anonymous>:22:38)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-koridor1/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:104:20
+    at test (/workspace/Star-ticaret-koridor1/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:101:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+✗ Atomik ret Etkiyi ve yükü iade eder, Save8/RNG aynı kalır — evalmachine.<anonymous>:22
+    function offer(){return Commerce.aiUrgentCargo(buyer,seller,Commerce.aiBalance(buyer),Commerce.aiBalance(seller),{routes:96});}
+                                     ^
+
+TypeError: Commerce.aiUrgentCargo is not a function
+    at offer (evalmachine.<anonymous>:22:38)
+    at evalmachine.<anonymous>:1:12
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-ticaret-koridor1/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:111:5
+    at test (/workspace/Star-ticaret-koridor1/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-ticaret-koridor1/tests/ticaret_koridor1_test.js:109:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+GEÇEN: 1 KALAN: 7

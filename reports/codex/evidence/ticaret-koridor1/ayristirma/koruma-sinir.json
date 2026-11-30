@@ -1,0 +1,12 @@
+{
+  "before": {
+    "directRecipient": true,
+    "thirdParty": true,
+    "unauthorizedLive": false
+  },
+  "after": {
+    "directRecipient": true,
+    "thirdParty": false,
+    "unauthorizedLive": false
+  }
+}
