@@ -1,0 +1,1581 @@
+{
+  "sha256": "de9e9777152ec4625c3eb8573f8db56e4f232c32999aa6eec85ba777440f8cf4",
+  "rows": [
+    {
+      "root": "/tmp/stars-ticaret-koridor1/abak",
+      "day": 3600,
+      "systems": 500,
+      "counts": {
+        "trade-no-contact": 77,
+        "trade-political": 16,
+        "trade-no-port": 3,
+        "trade-existing": 1,
+        "trade-no-safe-route": 3,
+        "trade-route-not-exhausted": 1,
+        "trade-no-supply-demand": 6,
+        "trade-route-budget": 29
+      },
+      "reads": [
+        {
+          "code": "trade-route-budget",
+          "a": 2,
+          "b": 16,
+          "detail": "{\"total\":9,\"tried\":1,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 9,
+            "tried": 9,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 5,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 7,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 15,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 16,
+          "detail": "{\"total\":24,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 24,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 4,
+          "b": 16,
+          "detail": "{\"total\":12,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 12,
+            "tried": 12,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 10,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 11,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "karşılıklı teklif yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 12,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 13,
+          "detail": "{\"total\":25,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 25,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 13,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        }
+      ]
+    },
+    {
+      "root": "/tmp/stars-ticaret-koridor1/koruma",
+      "day": 3600,
+      "systems": 500,
+      "counts": {
+        "trade-no-contact": 77,
+        "trade-political": 16,
+        "trade-no-port": 3,
+        "trade-existing": 1,
+        "trade-no-safe-route": 3,
+        "trade-route-not-exhausted": 1,
+        "trade-no-supply-demand": 6,
+        "trade-route-budget": 29
+      },
+      "reads": [
+        {
+          "code": "trade-route-budget",
+          "a": 2,
+          "b": 16,
+          "detail": "{\"total\":9,\"tried\":1,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 9,
+            "tried": 9,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 5,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 7,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 15,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 16,
+          "detail": "{\"total\":24,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 24,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 4,
+          "b": 16,
+          "detail": "{\"total\":12,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 12,
+            "tried": 12,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 10,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 11,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "karşılıklı teklif yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 12,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 13,
+          "detail": "{\"total\":25,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 25,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 13,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        }
+      ]
+    },
+    {
+      "root": "/tmp/stars-ticaret-koridor1/liman",
+      "day": 3600,
+      "systems": 500,
+      "counts": {
+        "trade-no-contact": 77,
+        "trade-political": 16,
+        "trade-no-port": 3,
+        "trade-existing": 1,
+        "trade-no-safe-route": 3,
+        "trade-route-not-exhausted": 1,
+        "trade-no-supply-demand": 6,
+        "trade-route-budget": 29
+      },
+      "reads": [
+        {
+          "code": "trade-route-budget",
+          "a": 2,
+          "b": 16,
+          "detail": "{\"total\":9,\"tried\":1,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 9,
+            "tried": 9,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 5,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 7,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 15,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 16,
+          "detail": "{\"total\":24,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 24,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 4,
+          "b": 16,
+          "detail": "{\"total\":12,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 12,
+            "tried": 12,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 10,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 11,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "karşılıklı teklif yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 12,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 13,
+          "detail": "{\"total\":25,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 25,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 13,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        }
+      ]
+    },
+    {
+      "root": "/tmp/stars-ticaret-koridor1/dar",
+      "day": 3600,
+      "systems": 500,
+      "counts": {
+        "trade-no-contact": 77,
+        "trade-political": 16,
+        "trade-no-port": 3,
+        "trade-existing": 1,
+        "trade-no-safe-route": 3,
+        "trade-route-not-exhausted": 1,
+        "trade-no-supply-demand": 6,
+        "trade-route-budget": 29
+      },
+      "reads": [
+        {
+          "code": "trade-route-budget",
+          "a": 2,
+          "b": 16,
+          "detail": "{\"total\":9,\"tried\":1,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 9,
+            "tried": 9,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 5,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 7,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 15,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 3,
+          "b": 16,
+          "detail": "{\"total\":24,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 24,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 4,
+          "b": 16,
+          "detail": "{\"total\":12,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 12,
+            "tried": 12,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 5,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 8,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 7,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 10,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 11,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 12,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 13,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 8,
+          "b": 15,
+          "detail": "{\"total\":4,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 4,
+            "tried": 4,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 11,
+          "detail": "{\"total\":16,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 16,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "karşılıklı teklif yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 10,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 12,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 13,
+          "detail": "{\"total\":20,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 20,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 11,
+          "b": 15,
+          "detail": "{\"total\":8,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 8,
+            "tried": 8,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 13,
+          "detail": "{\"total\":25,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 25,
+            "tried": 12,
+            "exhausted": false,
+            "limited": true
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 12,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        },
+        {
+          "code": "trade-route-budget",
+          "a": 13,
+          "b": 15,
+          "detail": "{\"total\":10,\"tried\":0,\"exhausted\":true,\"limited\":true}",
+          "scan": {
+            "total": 10,
+            "tried": 10,
+            "exhausted": false,
+            "limited": false
+          },
+          "outcome": "güvenli rota yok"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[CODEX-TİCARET-KORİDOR.1 · çift yönlü harita, gerçek ücretli kargo ve kabul](reports/codex/CODEX-TICARET-KORIDOR1-SONUC.md)
+
 [CODEX-TİCARET-TEMAS.0 · sensör kaynağı, fiziksel temas ve ticarete dönüşüm, yayın kararı](reports/codex/CODEX-TICARET-TEMAS0-SONUC.md)
 
 [CODEX-TİCARET-AI-SONKABUL.0 · p57 ticaret ekonomisi, teslimat zamanı ve multiplayer kabulü](reports/codex/CODEX-TICARET-AI-SONKABUL0-SONUC.md)
