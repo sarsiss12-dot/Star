@@ -84,6 +84,21 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     const r=await page.evaluate(o=>({until:G.p.portTransit?.[o],day:G.day,others:Object.keys(G.p.portTransit||{}).filter(k=>+k!==o).length}),fx.O);
     await page.screenshot({path:path.join(out,view+'-u5-transit.png')});await page.evaluate(()=>{try{UI.act('closeDiplo');}catch{}});await closeAll();
     assert.ok(r.until>r.day+300,'izin verildi '+JSON.stringify(r));assert.equal(r.others,0,'başka devlete izin yok');return r;});
+  if(process.env.SP_STRATEGIC==='1')await test(view+' U6 stratejik kargo: eksik stok, +1/+4 ve rotasız ret',async()=>{
+    await closeAll();await page.evaluate(o=>{G.cfg.strategic=true;G.p.res.nul=0;UI.forgetDeal(o);UI.openDeal(o);},fx.O);
+    const open=async()=>{await tap('[data-a="dealAdd"][data-x="give:cargo"]');await tap('#modal [data-a="pickOne"][data-x="0"]');};
+    await open();assert(await page.locator('#modal [data-a="amountApply"]').isDisabled());
+    await tap('#modal [data-a="closem"]');await page.evaluate(()=>{G.p.res.nul=9;});
+    await open();await tap('#modal [data-a="amountUp"]');await tap('#modal [data-a="amountUp100"]');
+    const selected=await page.locator('#dealAmountInput').inputValue(),layout=await overflow();
+    assert.equal(Number(selected),6);assert(!await kb());assert.equal(layout.hScroll,false);assert.deepEqual(layout.offscreen,[]);
+    await tap('#modal [data-a="amountApply"]');
+    assert.deepEqual(await page.evaluate(()=>UI.deal.give),[{t:'cargo',r:'nul',v:6}]);
+    await page.evaluate(port=>{G.sys[port].planets[0].col.b.liman=0;UI.drawDeal();},fx.port);
+    assert(await page.locator('[data-a="dealSend"]').isDisabled());
+    assert.match(await page.locator('#diploPane').innerText(),/açık ve izinli liman hattı yok/);
+    return {selected,layout};
+  });
   if(errors.length)results.push({name:view+' sayfa hataları',status:'INFO',errors:errors.slice(0,5)});await ctx.close();}
  }finally{await browser.close();srv.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({root,results},null,1));console.log(`GEÇEN: ${pass} KALAN: ${fail}`);process.exitCode=fail?1:0;}
 })();

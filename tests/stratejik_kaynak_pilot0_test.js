@@ -13,7 +13,7 @@ test('K1 · yatak, lüks, harita ve RNG aynı tohumda kararlı, eski kayıtta ya
   h.run(`function generate(size,ai,seed,strategic){setupGame({...CFG,size,aiCount:ai,seed,strategic});}
     function classic(){return {rng:RND_STATE,map:G.sys.map(s=>[s.x,s.y,s.lanes,s.planets.map(p=>p.lux)]),homes:G.emps.map(e=>e.home)};}
     function deposits(){return G.sys.flatMap(s=>s.planets.filter(p=>p.strategic).map(p=>[s.id,p.i,p.strategic,p.owner]));}`);
-  for(const [size,ai,seed,count] of [['ulu',9,11,2],['s500',16,404,11]]){
+  for(const [size,ai,seed,count] of [['ulu',9,11,2],['ulu',9,404,2],['s500',16,404,11]]){
     h.run(`generate('${size}',${ai},${seed},false)`);
     const baseline=J(h,'classic()');
     assert.deepEqual(J(h,'deposits()'),[]);

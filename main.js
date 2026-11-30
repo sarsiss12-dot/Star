@@ -77,7 +77,7 @@ const RES = {
 const BASE_RESOURCE_IDS = Object.freeze(Object.keys(RES));
 const STRATEGIC = Object.freeze({
   nul:{n:'Nulllit',k:'NUL',c:'#9bb7ff',ico:'✧',terrain:'hab',mine:'nullit_ocagi',extract:'m_nullit',apply:'f_hiperkalkan',rate:1},
-  aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',mine:'aether_ayirici',extract:'m_aether',apply:'f_aether',rate:1.25}
+  aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',fallback:'olu',mine:'aether_ayirici',extract:'m_aether',apply:'f_aether',rate:1.25}
 });
 const STRATEGIC_IDS = Object.freeze(Object.keys(STRATEGIC));
 Object.assign(RES,STRATEGIC);
@@ -2314,16 +2314,19 @@ function assignStrategicDeposits(seed){
   const rnd=mulberry32(seed^0x61c09fea),used=new Set();
   const count=Math.max(2,Math.round(G.sys.length/45));
   for(const key of STRATEGIC_IDS){
-    const terrain=STRATEGIC[key].terrain;
-    const sites=G.sys.filter(s=>s.owner<0&&s.planets.some(p=>!p.col&&PLANETS[p.t].k===terrain));
-    shuffle(rnd,sites);
     let remaining=count;
-    for(const s of sites){
-      if(used.has(s.id))continue;
-      const planets=s.planets.filter(p=>!p.col&&PLANETS[p.t].k===terrain);
-      planets[Math.floor(rnd()*planets.length)].strategic=key;
-      used.add(s.id);
-      if(--remaining===0)break;
+    const material=STRATEGIC[key];
+    for(const terrain of [material.terrain,material.fallback]){
+      if(!terrain||remaining===0)break;
+      const sites=G.sys.filter(s=>s.owner<0&&s.planets.some(p=>!p.col&&PLANETS[p.t].k===terrain));
+      shuffle(rnd,sites);
+      for(const s of sites){
+        if(used.has(s.id))continue;
+        const planets=s.planets.filter(p=>!p.col&&PLANETS[p.t].k===terrain);
+        planets[Math.floor(rnd()*planets.length)].strategic=key;
+        used.add(s.id);
+        if(--remaining===0)break;
+      }
     }
   }
 }
