@@ -772,7 +772,7 @@ function researchTick(e){
       const shifted=applySway(e,id);
       if(hasCivic(e,'noStock')){
         e.techMul=e.techMul||{};
-        for(const k in TECHS)if(!e.techs[k])e.techMul[k]=(e.techMul[k]||1)*.92;
+        for(const k in TECHS)if(!e.techs[k]&&(!TECHS[k].strategic||G.cfg.strategic))e.techMul[k]=(e.techMul[k]||1)*.92;
         e.rp[b]=0; // Existing civic trade-off: completion surplus is spent on discounts.
       }
       recalcMods(e);if(typeof facEvent==='function')facEvent(e,'tech');
@@ -883,6 +883,8 @@ function autoResearch(e, branch, plan){
   const planned=researchPlannedNext(e,branch,plan);
   if(planned){setResearchCurrent(e,branch,planned);return;}
   if(researchMode(e)==='manual'){setResearchCurrent(e,branch,null);return;}
+  const strategic=aiStrategicResearch(e,branch);
+  if(strategic){setResearchCurrent(e,branch,strategic);return;}
   const av = availTechs(e, branch).filter(id=>!TECHS[id].strategic);
   if (!av.length){ setResearchCurrent(e,branch,null); return; }
   if (e.ai || researchMode(e)!=='manual'){

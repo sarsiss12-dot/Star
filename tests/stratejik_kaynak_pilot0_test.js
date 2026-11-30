@@ -138,4 +138,39 @@ test('K7 · iptal edilen yabancı ikmal hakkı ve savaş yükü durdurur, geri a
   assert(h.run('G.commerce.convoys[0].status==="destroyed"&&G.commerce.convoys[0].lost===4&&!buyer.res.nul'));
 });
 
+test('K8/K9 · iki gerçek AI araştırır, sıfırdan çıkarır, satın alır ve reaktör üretir',()=>{
+  const h=fresh();
+  h.run(strategicCorridor.replace('buyer=G.emps[0]','buyer=G.emps[3]'));
+  h.run(`mine.t='gaz';mine.hab=true;mine.strategic='aet';delete mine.col.b.nullit_ocagi;
+    delete seller.techs.m_aether;delete buyer.techs.f_aether;
+    seller.techs.m_robot=buyer.techs.f_sensor=true;
+    for(const e of [seller,buyer]){e.inc.ene=20;e.crisis=null;e.shortage=false;e.rq={};e.rp={fiz:0,top:0,muh:0};e.res.ara=0;}
+    var legacy=Commerce.aiStrategicTrade(buyer,{routes:96});
+    autoResearch(seller,'muh');var chosen=seller.rq.muh;
+    seller.rp.muh=techCost(seller,chosen)-1;seller.res.ara=3;researchTick(seller);`);
+  assert(h.run('!legacy&&chosen==="m_aether"&&seller.techs.m_aether&&!(seller.res.aet||buyer.res.aet)'));
+  h.run('aiTurn(seller);');
+  assert(h.run('mine.col.q.some(q=>q.key==="aether_ayirici")'));
+  h.run(`for(let i=0;i<6;i++){G.day+=30;colonyBuildTick(30);}
+    for(let i=0;i<4;i++){G.day+=30;economyTick(false);EconomyLedger.closeMonth();}
+    G.sys[0].anom=false;G.sys[0].surv=G.sys[0].surv.filter(id=>id!==buyer.id);
+    var blind=aiStrategicSuppliers(buyer,'aet').length;
+    var scout=newFleet(buyer,0,[{c:'bil'}]);doSurvey(scout,G.sys[0]);
+    autoResearch(buyer,'fiz');var intended=buyer.rq.fiz;
+    buyer.rp.fiz=techCost(buyer,intended)-1;buyer.res.ara=3;researchTick(buyer);`);
+  assert(h.run('blind===0&&intended==="f_aether"&&buyer.techs.f_aether&&seller.res.aet>=3&&!buyer.res.aet'),
+    h.run('JSON.stringify({blind,intended,eligible:aiStrategicEconomyReady(buyer),buyerIncome:buyer.inc,buyerTech:buyer.techs.f_aether,sellerStock:seller.res.aet,mine:mine.col.b,seen:G.sys[0].surv,visible:aiView(buyer).ctx.visible.has(0),gate:Commerce.pairGate(seller,buyer)})'));
+  assert(h.run('canBuildShip(buyer,"kor")'));
+  h.run(`var bank=buyer.res.etk;buyer.res.etk=159;var tooCostly=Commerce.aiStrategicTrade(buyer,{routes:96});buyer.res.etk=bank;
+    delete relayOwner.portTransit[seller.id];var noRoute=Commerce.aiStrategicTrade(buyer,{routes:96});
+    relayOwner.portTransit[seller.id]=12000;delete buyer.aiTalk['strategic:'+seller.id+':aet'];
+    G.commerce.aiAt={};Commerce.aiTick();`);
+  assert(h.run('!tooCostly&&!noRoute&&!buyer.res.aet'));
+  assert(h.run('G.commerce.convoys.some(v=>v.r==="aet"&&v.to===buyer.id&&v.loaded===3)'),
+    h.run('JSON.stringify({need:aiStrategicNeed(buyer,"aet"),suppliers:aiStrategicSuppliers(buyer,"aet").map(e=>e.id),balances:[buyer.res,seller.res],eligible:aiStrategicEconomyReady(buyer),talk:buyer.aiTalk})'));
+  h.run(`sailHalf(196);var acquired=buyer.res.aet;aiTurn(buyer);colonyBuildTick(400);`);
+  assert(h.run('acquired===3&&buyer.res.aet===0&&G.sys[18].planets[0].col.b.aether_reaktor===1'));
+  console.log('AI KANIT '+h.run('JSON.stringify({seller:seller.id,buyer:buyer.id,stock:seller.res.aet,received:acquired,receipt:G.commerce.convoys.find(v=>v.r==="aet").receipt,reactor:G.sys[18].planets[0].col.b.aether_reaktor})'));
+});
+
 end();

@@ -729,6 +729,53 @@ const Commerce={
   if(b.id===0)return UI.aiOffer(offer);
   return aiNegotiate(a,b,offer.give,offer.want,true).tur===1;
  },
+ aiStrategicTrade(buyer,budget){
+  if(!aiStrategicEconomyReady(buyer)||buyer.res.etk<160||!tradeHubs(buyer).length)return false;
+  for(const key of STRATEGIC_IDS){
+   const material=STRATEGIC[key],qty=aiStrategicNeed(buyer,key);
+   if(!qty||!buyer.techs[material.apply]||aiStrategicSites(buyer,key).some(x=>x.p.col.b[material.mine]||x.p.col.q?.some(q=>q.key===material.mine&&!q.dem)))continue;
+   const st=this.state();
+   if(st.convoys.some(v=>v.to===buyer.id&&v.r===key&&!this.terminal(v))||
+      st.contracts.some(c=>!this.closed(c)&&c.legs.some(l=>l.to===buyer.id&&l.r===key)))continue;
+   for(const seller of aiStrategicSuppliers(buyer,key).slice(0,3)){
+    const wait='strategic:'+seller.id+':'+key;
+    if(buyer.aiTalk?.[wait]?.until>G.day)continue;
+    const calls=6*tradeHubs(buyer).length*tradeHubs(seller).length+6;
+    if(!tradeHubs(seller).length||budget.routes<calls)continue;
+    budget.routes-=calls;
+    const give=[{t:'res',r:'etk',v:qty*20}],want=[{t:'cargo',r:key,v:qty}];
+    const plan=this.freightPlan({from:buyer.id,to:seller.id,give,want},{proposal:true});
+    const l=plan.legs?.[0];
+    if(!l){(buyer.aiTalk||={})[wait]={until:G.day+120};continue;}
+    const path=this.route(seller,buyer,l.source,l.target,{avoidObserved:true,volume:qty,extended:!!l.extended});
+    const eta=path?path.slice(1).reduce((sum,id,i)=>sum+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),2*this.prepareDays):Infinity;
+    const value=this.aiValue(buyer,{from:seller.id,to:buyer.id,give:want,want:give});
+    if(eta>150||value.hardLock||value.net*(1-eta/400)<12)continue;
+    const result=aiNegotiate(buyer,seller,give,want,true);
+    (buyer.aiTalk||={})[wait]={until:G.day+120};
+    if(result.uygulandi){AIDiagnostics.note('trade-strategic-signed',buyer,seller,JSON.stringify({key,qty,price:give[0].v,eta,hops:path.length-1,fuel:l.fuel||0}));return true;}
+   }
+  }
+  return false;
+ },
+ aiStrategicPlayerOffer(seller,budget){
+  if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return false;
+  const key=STRATEGIC_IDS.find(k=>seller.res[k]>=(k==='nul'?8:6));
+  if(!key)return false;
+  for(const human of G.emps){
+   if(human.ai||human.dead||(human.id!==0&&(typeof __mpHumanVoter!=='function'||!__mpHumanVoter(human.id)))||this.pairGate(seller,human))continue;
+   const wait='strategic-human:'+human.id+':'+key;
+   if(seller.aiTalk?.[wait]?.until>G.day||!tradeHubs(human).length)continue;
+   const cost=6*tradeHubs(seller).length*tradeHubs(human).length+6;
+   if(budget.routes<cost)continue;
+   budget.routes-=cost;
+   const qty=key==='nul'?4:3,give=[{t:'cargo',r:key,v:qty}],want=[{t:'res',r:'etk',v:qty*20}];
+   // This proposal leaves the human's funds, research and consent to the normal offer path.
+   (seller.aiTalk||={})[wait]={until:G.day+360};
+   return !!this.aiHumanOffer(seller,human,{from:seller.id,to:human.id,give,want});
+  }
+  return false;
+ },
  aiTick(){
   const signature=this.aiRouteSignature(),old=this._aiRouteMemo;
   if(!old||old.world!==G.sys||old.signature!==signature)this._aiRouteMemo={world:G.sys,signature,paths:new Map()};
@@ -767,6 +814,7 @@ const Commerce={
    }
    this.aiPermitRenew(a);   // TİCARET-SON-EKSİKLER.0
    if(created>=4)break;
+   if(G.cfg.strategic&&(this.aiStrategicTrade(a,budget)||this.aiStrategicPlayerOffer(a,budget))){created++;continue;}
    const partners=G.emps.slice().sort((x,y)=>Number(x.id===0||!x.ai)-Number(y.id===0||!y.ai)||x.id-y.id);
    const offers=this.aiPartnerOffers(a,partners,balances,budget);
    if(offers.size)partners.sort((x,y)=>(offers.get(y.id)?.score||0)-(offers.get(x.id)?.score||0));
