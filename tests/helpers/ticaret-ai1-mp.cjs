@@ -121,8 +121,8 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,cmd,o
    const args=await H().evaluate(({yard,b})=>{
      const ai=G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide&&!isPurifier(e));
      const guest=G.emps[b],port=G.sys[yard],s=G.sys[port.lanes[0]],p=s.planets[0];
-     ai.contact={[b]:true};guest.contact[ai.id]=true;ai.pact[b]=guest.pact[ai.id]=true;
-     ai.war[b]=guest.war[ai.id]=false;ai.rel[b]=guest.rel[ai.id]=85;ai.intel[b]=guest.intel[ai.id]=3;
+     ai.contact={[b]:true};guest.contact[ai.id]=true;(ai.pact||={})[b]=(guest.pact||={})[ai.id]=true;
+     ai.war[b]=guest.war[ai.id]=false;ai.rel[b]=guest.rel[ai.id]=85;(ai.intel||={})[b]=(guest.intel||={})[ai.id]=3;
      ai.res.min=1000;ai.res.ene=1000;ai.inc.ene=60;ai.crisis=null;ai.shortage=false;
      delete s.nest;delete s.ruin;s.cr=0;
      territoryOwnerSet(s,ai.id);territoryOwnerSet(p,ai.id);p.strategic='nul';
@@ -145,7 +145,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,cmd,o
      await wait(H(),({id,choice})=>MP1Host.host.dip.offers.some(o=>o.id===id&&o.status===choice),{id,choice});
    };
    const initial=await balances();await decide(await offer(),'rejected');assert.deepEqual(await balances(),initial);
-   await H().evaluate(()=>G.day+=370);
+   await H().evaluate(()=>G.day+=PLAYER_OFFER_REFUSAL_DAYS+1);
    const id=await offer();await decide(id,'accepted');
    const paid=await balances();assert.equal(paid[0],initial[0]-4);assert.equal(paid[1],initial[1]);assert.equal(paid[2],initial[2]-80);
    assert.notEqual((await cmd('B',{kind:'respond',offer:id,action:'accept'})).status,'ok');

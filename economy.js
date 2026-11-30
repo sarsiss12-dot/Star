@@ -961,6 +961,7 @@ function shipBuildAccess(e, cls){
   if (d.crisisOnly && !e.crisisSide) return {ok:false, why:'Yalnız kriz tarafı üretebilir'};
   if (d.tech && !(e.techs && e.techs[d.tech]))
     return {ok:false, why:'Araştırma gerekli: ' + (TECHS[d.tech] ? TECHS[d.tech].n : d.tech)};
+  if(cls==='hzir'&&!e.techs.m_zirhli)return {ok:false,why:'Araştırma gerekli: '+TECHS.m_zirhli.n};
   if (cls === 'col_s' && councilExists() && G.council.laws.colYasak && inCouncil(e))
     return {ok:false, why:'Süper Silah Yasağı yürürlükte'};
   return {ok:true};

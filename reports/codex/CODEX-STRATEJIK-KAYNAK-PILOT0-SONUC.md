@@ -1,0 +1,51 @@
+# CODEX-STRATEJİK-KAYNAK-PİLOT.0 sonuç raporu
+
+**KISMEN.** İki kaynak çıkarılabiliyor, fiziksel olarak taşınabiliyor ve araştırılmış tasarımlarda tüketiliyor. Sıfır stratejik stokla başlayan iki AI’ın kontrollü ticaret ve reaktör zinciri geçti. Altı doğal kampanyada stratejik yükleme ve teslimat oluşmadı. Doğal ekonomi kabulü açık olduğu için p58, yeni yayın ZIP’i ve dağıtım yok. [Görev](../../STRATEJIK-KAYNAK-PILOT0.md) · [Taslak PR #87](https://github.com/sarsiss12-dot/Star/pull/87)
+
+## Kaynak ve oynanış
+
+Görev HEAD’i `9fe380f93b2f1528df93fccf7358951e96beff8e`. Dayandığı #86 HEAD’i `5d630465ecf2e3f819d7afbcdbc61b4c28b77fbe`. Kanonik oynanabilir p57 `320bb9c853f058384922a8b97a9fbc3ce6959c27`. Ürün tabanında #85/#86’nın harita kökeni ve gerçek insan onayı düzeltmeleri tutuldu. Geniş keşif önceliği, paylaşılan görüşten liman açan deney ve sıradan mallar için acil Etki kargosu ürün tabanına alınmadı. Geliştirme dalı `codex/stars-stratejik-kaynak-pilot0`. Save8 v8, MP paket 4, protokol 1. [P0 tasarımı](../../research/stratejik-kaynak-pilot0/TASARIM.md)
+
+| Malzeme | Yatak, teknoloji ve çıkarma | Uygulama ve peşin maliyet |
+|---|---|---|
+| Nulllit | Yaşanabilir gezegende koloni. Sıfır Noktası Malzeme Bilimi ve Nulllit Ocağı. Ocak 180 mineral, 30 alaşım, tam işgücünde ayda 1 Nulllit, olağan kuralla 3,2 enerji bakım. | Hiperkalkan Mühendisliği ve Zırhlı Gövdesi. Hiperkalkan Zırhlısı tabanda 330 alaşım + 4 Nulllit. Kalkan 270 → 335, enerji bakımı 78,3 → 83,5. |
+| Aether Gazı | Gaz devi ve yörünge habitatı. Egzotik Akışkan Mühendisliği ve Aether Ayırıcısı. Ayırıcı 220 mineral, 35 alaşım, tam işgücünde ayda 1,25 gaz, 4,8 enerji bakım. Gaz devi sayısı yetersizse yaşanamaz dünyadaki anormal yatak kullanılır. | Gelişmiş Reaktör Katalizörleri. Reaktör 240 mineral, 45 alaşım, 3 Aether Gazı. Ayda taban 12 enerji ve 4 araştırma üretir, 1,6 enerji bakım. |
+
+Yataklar ayrı bir tohum akışıyla, başlangıç kolonileri dışında ve farklı sistemlere dağıtılıyor. Klasik dünya, lüks konumları ve başlangıç RNG’si eşit kaldı. 100 sistemde 2’şer, 500 sistemde 11’er yatak hedefi. 100/404 ilk üretiminde gaz devi 0 olduğu için Aether çıkmadı. Anormal yatak kuralıyla aynı tohumda 2 Aether ve 2 Nulllit oluştu. Yatağın türünü doğrudan tarayan veya gezegene sahip oyuncu görüyor. Paylaşılan harita tek başına tarama sayılmıyor. Tesisin çıktısı sahibine ve işgücüne bağlı. Enerji ödenemediğinde ve muharebe sisteminde çıkarma duruyor. Fetih eldeki eski stoğu devretmiyor. Yeni sahibin araştırması varsa ayakta kalan tesis çalışıyor. Sekiz lüks eski bonus düzeninde. Yeni ikili ise fiziksel stok, peşin maliyet ve varış makbuzu kullanıyor. Standart gemi ve binalar stratejik madde gerektirmiyor. [Node kanıtı](evidence/stratejik-kaynak-pilot0/odak/stratejik_kaynak_pilot0.log.gz)
+
+## Fiziksel lojistik ve kontrollü AI
+
+- Yerel yük klasik üç sıçramalı ayak ve liman kuralını kullanıyor. Araştırılmış uzak seferde iki tarafın Galaktik Lojistik araştırması gerekiyor. Ticaret İstasyonu, yalnız stratejik konvoyun yetkili ikmal düğümü olabiliyor. Her iki taraf rotayı bilmeli. Yabancı ikmal için taşıyıcının geçerli liman hakkı olmalı. Normal mal, anlık stratejik takas ve rotasız sevkiyat uzun yola geçemiyor.
+- 18 sıçramada 4 Nulllit, **48 enerji** yakıt ve yüklemeden makbuza **92,5 gün**. 500 sistemde 30 sıçrama, **72 enerji** ve **152,5 gün**. Eksik istasyon olmadan ikinci hat kurulamadı. Oyuncu inşaat gemisiyle gerçek yapım yolunda **270 mineral ve 58 alaşım** ödedi. Tamamlanınca hat açıldı. Uzun hat yakıtı yüklemede kesildi. Savaş, izin iptali, ambargo, korsan ganimeti, işlem geri alma ve tekrar teslim olmaması hedefli testlerde doğrulandı.
+- AI devlet 1 çıkarma araştırmasını seçti, tesisi ödedi ve sıfırdan 5 Aether üretti. AI devlet 3 taramadan önce bu tedarikçiyi seçemedi. Tarama sonrası kullanım araştırmasını tamamladı ve 3 Aether için **60 Etki** ödedi. Satıcıda 2 Aether kaldı. Alıcı tek makbuzdan önce stratejik stok almadı ve teslimde aldığı üçünü reaktöre harcadı. Rotasız ve Etki rezervi altındaki teklifler reddedildi. Normal korvet kullanılabilir kaldı. [Hedefli 9 test ve ham miktarlar](evidence/stratejik-kaynak-pilot0/odak/stratejik_kaynak_pilot0.log.gz)
+
+## Doğal kampanya
+
+Karşılaştırma aynı yeni galaksi ve başlangıç Save8’iyle. `kapalı` kolunda yalnız pilot AI kararları kapalı. 100/11 kapalı kol doğal olarak 198. ayda bitti ve açık kol 240 ayı tamamladı. Diğer çiftler 120 ayı tamamladı. P57 arşivi ayrı klasik regresyon referansıdır. P57 ile farklar, ortak kabul edilen A+B tabanı ve diğer oyun olaylarını da içerir.
+
+| Sistem / tohum | Ortak ay | Klasik teslimat, kapalı → açık | Koloni | Gemi | Pilot AI ile ilk RNG ayrışması |
+|---|---:|---:|---:|---:|---:|
+| 100 / 11 | 198 | 380 → 380 | 53 → 54 | 520 → 513 | gün 5.640 |
+| 100 / 99 | 120 | 2 → 2 | 26 → 26 | 245 → 245 | yok |
+| 100 / 404 | 120 | 125 → 125 | 40 → 40 | 252 → 252 | yok |
+| 500 / 11 | 120 | 8 → 8 | 64 → 64 | 626 → 626 | yok |
+| 500 / 23 | 120 | 54 → 50 | 78 → 88 | 581 → 596 | gün 2.760 |
+| 500 / 404 | 120 | 12 → 12 | 78 → 76 | 565 → 619 | gün 2.940 |
+
+500/23 devlet 6 ve 500/404 devlet 13 kendi Nulllit ocaklarını çalıştırdı. Bu iki koşuda uygulama araştırmasını tamamlayan AI görülmedi. 100/11’de devlet 8 Aether çıkarma gün 6.300 ve uygulama gün 7.170 aşamalarına ulaştı. Başka bir AI’a satış veya özel bina bitişi gözlenmedi. Gözlenen doğal stratejik imza, yükleme, teslim ve özel tasarım çıktısı sıfır. Bu sonuç, yeni sistemde askerî üstünlük veya bir tedarik tekelinin dengesi hakkında hüküm vermeye yetmiyor. İlk uygun pencereyi bulmak için tedarikçi üretimi, karşı tarafın araştırması, açık rota ve fiyat aynı ayda birlikte izlenmeli. [Kampanyalar, devlet başına ilk olaylar ve klasik ekonomi](evidence/stratejik-kaynak-pilot0/kampanya/ozet.json)
+
+## Multiplayer, Save8 ve performans
+
+İlk Chromium kanıtı, host ve iki misafirle transit, miktar seçimi, bir kez yükleme, canlı konvoyla relay yeniden başlatma, yeni odaya dönüş, bir kez teslim ve tersane harcaması. İlk AI→misafir ek kabul denemesinde kurulmamış `pact`/`intel` sözlüğü fikstürü durdurdu. Ham başarısız koşu korundu ve test düzeneği düzeltilerek yeniden sıraya alındı. Üç yatay dokunmatik Chromium boyutunda 18/0, bunun üçü stratejik miktar, eksik stok ve rotasız teklif senaryosu. Fiziksel Android, LAN, uzak internet ve canlı Render **NOT RUN**. [Chromium günlükleri](evidence/stratejik-kaynak-pilot0/mp/)
+
+p53 ve p57 Save8/MP4 paketleri mevcut konvoyla açıldı. Rota ve makbuzlar, klasik kaynak stok hareketi ve RNG eski motorla aynı. 18 sıçramalık yeni Save8 iki kez yüklenip devam ettirildi ve birebir aynı kayıt/RNG verdi. Yeni pilot kayıtlarının eski p57 çalışma zamanına geri yüklenmesi desteklenmiyor. Sürüm p57 kimliklerinde geliştirme kaynağı; yeni yayın paketi yok. [Eski paketler](evidence/stratejik-kaynak-pilot0/eski-kayit.json) · [Kaynak manifesti](evidence/stratejik-kaynak-pilot0/manifest.log)
+
+| Eski Save8 | CPU medyan p57 → pilot, ms | CPU p95 p57 → pilot, ms | ABBA p95 | A/A p95 |
+|---|---:|---:|---:|---:|
+| 100/9 ay 120 | 245,80 → 238,62 | 290,66 → 288,45 | −%0,76 | +%2,49 |
+| 500/16 ay 120 | 1.210,14 → 1.203,30 | 1.595,55 → 1.605,61 | +%0,63 | +%0,52 |
+| 500/16 ay 180 | 3.136,39 → 3.117,04 | 3.917,71 → 3.843,59 | −%1,89 | +%7,31 |
+
+Her kolda 16 örnek, ısınma ve aynı girdi. Üç girdide p57 ile RNG aynı. Tam Save8 baytları değiştiğinden p57 ile bayt eşitliği iddia edilmedi. Ay 180 ilk A/A sonucu gürültü sınırını aştı. [Ham ABBA/A/A](evidence/stratejik-kaynak-pilot0/perf/abba.json)
+
+Tam Node taraması sürüyor. İlk başlatıcı alt süreçte `spawnSync git EPERM` ve boş Node çıktıları verdi. Bu, çalışan ikinci koşunun ham sayacından hariç. Pilot 9/0, klasik kargo 36/0, transit MP 11/0, sensör/temas 5/0 ve işlem güvenliği 534/0 hedefli koşularda. [İlk ortam hatası](evidence/stratejik-kaynak-pilot0/odak/node-ortam-ilk.log) · [Hedefli testler](evidence/stratejik-kaynak-pilot0/odak/)

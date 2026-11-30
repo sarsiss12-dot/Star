@@ -1,0 +1,58 @@
+[
+  {
+    "build": "96h10p53",
+    "saveSha256": "9115168f6ffe1f900ab5fead3ec9a4c8bd5f2be0fe81bd161104d0019b7a05f7",
+    "packSha256": "1fe7366732172aec41b00379bed125872fe904d9ce542d7ca62535111bfdcc4b",
+    "rng": -951432214,
+    "receipts": [
+      {
+        "resource": "min",
+        "amount": 12,
+        "receipt": 1
+      },
+      {
+        "resource": "ene",
+        "amount": 8,
+        "receipt": 2
+      },
+      {
+        "resource": "min",
+        "amount": 12,
+        "receipt": 3
+      },
+      {
+        "resource": "ene",
+        "amount": 8,
+        "receipt": 4
+      }
+    ]
+  },
+  {
+    "build": "96h10p57",
+    "saveSha256": "9115168f6ffe1f900ab5fead3ec9a4c8bd5f2be0fe81bd161104d0019b7a05f7",
+    "packSha256": "3c879398dd78324730e029a1cd33b6ce2e216e294fcfe87aa31a682ae7c2a449",
+    "rng": -951432214,
+    "receipts": [
+      {
+        "resource": "min",
+        "amount": 12,
+        "receipt": 1
+      },
+      {
+        "resource": "ene",
+        "amount": 8,
+        "receipt": 2
+      },
+      {
+        "resource": "min",
+        "amount": 12,
+        "receipt": 3
+      },
+      {
+        "resource": "ene",
+        "amount": 8,
+        "receipt": 4
+      }
+    ]
+  }
+]

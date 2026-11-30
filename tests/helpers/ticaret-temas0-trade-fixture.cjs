@@ -47,6 +47,11 @@ function sharedTradeWorld({a,b,c}){
   for(let i=0;i<120&&!seeker.contact[c];i++){
     G.day+=.5;stepFleets(.5);
   }
+  // Ordinary commerce needs recognized ports. The consent fixture starts that
+  // phase with legitimate bilateral intelligence after the physical contact.
+  if(seeker.contact[c]&&recipient.contact[a]){
+    (seeker.intel||={})[c]=(recipient.intel||={})[a]=2;seeker.intel[b]=2;
+  }
   return {before,planned,target:systems[4].id,contact:!!seeker.contact[c]&&!!recipient.contact[a],arrival:G.day,explore:fleet.explore};
 }
 

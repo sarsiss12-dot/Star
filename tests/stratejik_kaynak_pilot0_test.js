@@ -118,6 +118,8 @@ test('K6 · 18 sıçrama ve altı açık ayak, yakıt ve fiziksel teslimat kayı
   assert(h.run('buyer.res.nul===4&&receipt===1'));
   h.run(`if(!deserialize(saved))throw Error(JSON.stringify(saveLoadReject()));seller=G.emps[1];buyer=G.emps[0];sailHalf(180);`);
   assert(h.run('buyer.res.nul===4&&RND_STATE===rng&&JSON.stringify(G.commerce)===done'));
+  h.run(`var resultSave=serialize();if(!deserialize(saved))throw Error('İkinci devam');seller=G.emps[1];buyer=G.emps[0];sailHalf(180);`);
+  assert(h.run('serialize()===resultSave&&RND_STATE===rng'));
   assert(h.run('queueShip(buyer,G.sys[18],"hzir")'));
   assert(h.run('buyer.res.nul===0&&G.sys[18].queue[0].paid.nul===4'));
   console.log('KANIT '+h.run('JSON.stringify({hops:cargo.route.length-1,fuel:cargo.fuel,receipt,elapsed:G.commerce.convoys[0].finished-G.commerce.convoys[0].started})'));
@@ -171,6 +173,42 @@ test('K8/K9 · iki gerçek AI araştırır, sıfırdan çıkarır, satın alır 
   h.run(`sailHalf(196);var acquired=buyer.res.aet;aiTurn(buyer);colonyBuildTick(400);`);
   assert(h.run('acquired===3&&buyer.res.aet===0&&G.sys[18].planets[0].col.b.aether_reaktor===1'));
   console.log('AI KANIT '+h.run('JSON.stringify({seller:seller.id,buyer:buyer.id,stock:seller.res.aet,received:acquired,receipt:G.commerce.convoys.find(v=>v.r==="aet").receipt,reactor:G.sys[18].planets[0].col.b.aether_reaktor})'));
+});
+
+test('K6 · 500 sistemde 30 sıçrama; bir eksik istasyon gerçek inşa bedeliyle kapanır',()=>{
+  const h=fresh();
+  h.run(`setupGame({...CFG,seed:23,size:'s500',aiCount:16});G.autoSave=false;
+    template=JSON.parse(JSON.stringify(G.sys.flatMap(s=>s.planets).find(p=>p.col).col));`);
+  h.run(strategicCorridor.replaceAll('18','30'));
+  h.run(`seller.techs.m_nullit=true;seller.res.min=2000;seller.res.ala=1000;seller.res.ene=2000;
+    delete G.sys[3].built.tic_ist;seller.techs.t_lojistik=buyer.techs.t_lojistik=true;
+    for(let n=0;n<4;n++)strategicExtraction(seller);
+    var shipment={from:seller.id,to:buyer.id,give:[{t:'cargo',r:'nul',v:4}],want:[]};`);
+  assert.equal(h.run('dealQuote(shipment).ok'),false);
+  h.run(`var builder=newFleet(seller,3,[{c:'ins'}]);var cost=structCost(seller,'tic_ist');
+    var stocked=[seller.res.min,seller.res.ala];
+    var contracted=startStruct(seller,G.sys[3],'tic_ist',builder);`);
+  assert(h.run('contracted&&seller.res.min===stocked[0]-cost.min&&seller.res.ala===stocked[1]-cost.ala'));
+  h.run('structTick(360)');
+  assert(h.run('dealQuote(shipment).ok&&executeDeal(shipment)'),h.run('JSON.stringify(dealQuote(shipment).reasons)'));
+  h.run('sailHalf(340)');
+  assert(h.run('buyer.res.nul===4&&G.commerce.convoys[0].route.length===31&&G.commerce.convoys[0].fuel===72'));
+  console.log('500 KANIT '+h.run('JSON.stringify({systems:G.sys.length,station:cost,hops:30,fuel:72,elapsed:G.commerce.convoys[0].finished-G.commerce.convoys[0].started})'));
+});
+
+test('K7 · ambargo ve gerçek korsan yağması stratejik stoku çoğaltmaz',()=>{
+  const h=fresh();h.run(strategicCorridor);
+  h.run(`seller.techs.m_nullit=true;for(let n=0;n<4;n++)strategicExtraction(seller);
+    var shipment={from:seller.id,to:buyer.id,give:[{t:'cargo',r:'nul',v:4}],want:[]};
+    seller.embargo[buyer.id]=true;`);
+  assert.equal(h.run('executeDeal(shipment)'),false);
+  assert(h.run('seller.res.nul===4&&!buyer.res.nul'));
+  h.run(`delete seller.embargo[buyer.id];if(!executeDeal(shipment))throw Error('Geçerli yük');
+    sailHalf(24);var active=G.commerce.convoys[0];G.cfg.pirates=true;
+    var corsair=G.emps[4];corsair.wild=true;
+    var pirate=newFleet(corsair,active.at,[{c:'muh'},{c:'muh'}]);var hit=Commerce.attack(active,pirate);`);
+  assert(h.run('hit&&active.status==="raided"&&active.amount===0&&active.lost===4&&!seller.res.nul&&!buyer.res.nul&&corsair.res.nul===1.6'));
+  assert.equal(h.run('Commerce.finish(active,"delivered","tekrar")'),false);
 });
 
 end();
