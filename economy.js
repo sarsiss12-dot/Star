@@ -535,6 +535,7 @@ function economyTick(init){
     if (init) continue;
     for (const k in inc) e.res[k] += inc[k];
     if(typeof EconomyLedger!=='undefined')EconomyLedger.sync('Aylık tekrarlanan net üretim','production');
+    if(G.cfg.strategic)strategicExtraction(e);
     if (inc.etk > 0) e.etkTotal = (e.etkTotal||0) + inc.etk;
 
     // negatif kaynak cezaları
@@ -625,6 +626,7 @@ function researchConditions(id){
 }
 function researchAccess(e,id){
  if(!e||!TECHS[id])return {ok:false,why:'Geçersiz teknoloji'};
+ if(TECHS[id].strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik yataklar içermiyor'};
  if(e.techs&&e.techs[id])return {ok:true,why:''};
  const req=TECHS[id].requirements||[],labels=researchConditions(id);
  const failed=req.map((q,i)=>{
@@ -881,7 +883,7 @@ function autoResearch(e, branch, plan){
   const planned=researchPlannedNext(e,branch,plan);
   if(planned){setResearchCurrent(e,branch,planned);return;}
   if(researchMode(e)==='manual'){setResearchCurrent(e,branch,null);return;}
-  const av = availTechs(e, branch);
+  const av = availTechs(e, branch).filter(id=>!TECHS[id].strategic);
   if (!av.length){ setResearchCurrent(e,branch,null); return; }
   if (e.ai || researchMode(e)!=='manual'){
     const race = RACES[e.race];
@@ -1119,9 +1121,24 @@ function buildDays(e, key){
 }
 
 function buildingCost(e,key){const B=BUILDINGS[key],factor=key==='kale'&&hasCivic(e,'fortress')?.60:1;return Object.fromEntries(Object.entries(B?.c||{}).map(([k,v])=>[k,Math.round(v*factor)]));}
+function strategicExtraction(e){
+  if(e.wild||e.crisisSide||e.res.ene<0)return;
+  let extracted=false;
+  for(const site of e.colonies){
+    const sys=G.sys[site.s],pl=sys?.planets[site.p],key=pl?.strategic;
+    if(!key||pl.owner!==e.id||!pl.col||sys.cr>0)continue;
+    const material=STRATEGIC[key];
+    if(!pl.col.b[material.mine]||!e.techs[material.extract])continue;
+    const yieldAmount=material.rate*colonyStaffing(pl.col);
+    e.res[key]=Math.min(Number.MAX_SAFE_INTEGER,(e.res[key]??0)+yieldAmount);
+    extracted=true;
+  }
+  if(extracted&&typeof EconomyLedger!=='undefined')EconomyLedger.sync('Stratejik hammadde çıkarma','production');
+}
 function buildingOrderCost(e, pl, key){
   const B = BUILDINGS[key], col = pl.col;
   if (!B || !col || pl.owner !== e.id || (B.tech&&!e.techs[B.tech])) return null;
+  if(B.deposit&&(!G.cfg.strategic||pl.strategic!==B.deposit))return null;
   /* Kuyruktakiler de sayılır: aynı binadan max'ı aşacak sipariş verilemez */
   if ((col.b[key]||0) + colonyQueuedOf(col, key) >= B.max) return null;
   if (colonyUsed(col) + colonyQueued(col) >= colonySlots(col, e, pl)) return null;

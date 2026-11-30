@@ -37,6 +37,7 @@ function build(meId,o={}){
       an:surv?!!s.anom:false,ak:surv?s.anomK:'sinyal',d:v||mine?(s.def||0):0,pu:k?!!s.pulsar:false,nb:k?!!s.nebulaS:false};   // gizli alanlar motorun varsayılan biçiminde
     if(surv||mine)x.p=s.planets.map(p=>{
       const q={i:p.i,t:p.t,dep:p.dep,sz:p.sz,seed:p.seed,name:p.name,owner:-1};if(p.lux)q.lux=p.lux;   /* MP-TECHLUX.0: lüks mal kaynağı gezegen türüyle aynı kural (taranmış / kendi); misafir luxOwn'unu bundan hesaplar */
+      if(p.strategic&&strategicDepositKnown(me,s,p))q.strategic=p.strategic;
       if(v||mine){q.owner=piN(p.owner);if(p.col){
         if(p.owner===meId){for(const k of ['martial_law','recent_conquest'])if(Number.isFinite(p[k]))q[k]=p[k];q.col=J(p.col);if(q.col.crisisPolicy)q.col.crisisPolicy.owner=piN(q.col.crisisPolicy.owner);if(q.col.internalWarning)q.col.internalWarning.owner=piN(q.col.internalWarning.owner);delete q.col.inciteBy;if(q.col.unrest)delete q.col.unrest.by;if(Number.isInteger(q.col.secessionNotice))q.col.secessionNotice=piN(q.col.secessionNotice);if(q.col.conflictNotice&&Number.isInteger(q.col.conflictNotice.owner))q.col.conflictNotice.owner=piN(q.col.conflictNotice.owner);}
         else q.col={...(me.war[p.owner]&&G.fleets.some(f=>f.e===meId&&f.sys===s.id&&!f.mv)?{siege:p.col.siege||0,...(p.col.truce!==undefined?{truce:p.col.truce,truceAge:p.col.truceAge||0}:{}),...((p.col.reinforced||0)>0?{reinforced:p.col.reinforced}:{})}:{}),...(typeof siegeEndView==='function'?siegeEndView(meId,s,p):{}),pop:Math.round(p.col.pop||0),stab:0,grow:0,b:v&&p.col.b?.liman>0?{liman:p.col.b.liman}:{},cap:p.col.cap||0,name:p.col.name||p.name,f:null,fcd:0,shield:p.col.shield||0,
@@ -49,7 +50,7 @@ function build(meId,o={}){
     return x;});
   /* ---- devletler ---- */
   const shell=e=>{
-    const c=contacted(e.id),r={};for(const k of Object.keys(e.res))r[k]=0;
+    const c=contacted(e.id),r={};for(const k of Object.keys(e.res))if(!G.cfg.strategic||!isStrategicResource(k))r[k]=0;
     const cols=e.colonies.filter(c=>visible.has(c.s)&&G.sys[c.s].surv.includes(meId)).map(c=>({s:c.s,p:c.p}));   // gezegeni aynada olan koloniler
     const s={id:pi(e.id),race:c?e.race:'insan',name:c?e.name:'Bilinmeyen devlet',ai:true,col:c?e.col:UNKNOWN_COL,traits:c?J(e.traits):[],
       res:r,inc:{},techs:{},rq:{},rp:{},colonies:cols,mods:{},cap:0,dead:!!e.dead,rel:{},war:{},ally:{},nap:{},pact:{},contact:{},

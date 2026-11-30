@@ -74,6 +74,17 @@ const RES = {
   tuk:{n:'Tüketim Malı', k:'TÜK', c:'#e0a8ff', ico:'❖'},
   etk:{n:'Etki',      k:'ETK', c:'#6ff2c8', ico:'◈'}
 };
+const BASE_RESOURCE_IDS = Object.freeze(Object.keys(RES));
+const STRATEGIC = Object.freeze({
+  nul:{n:'Nulllit',k:'NUL',c:'#9bb7ff',ico:'✧',terrain:'hab',mine:'nullit_ocagi',extract:'m_nullit',apply:'f_hiperkalkan',rate:1},
+  aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',mine:'aether_ayirici',extract:'m_aether',apply:'f_aether',rate:1.25}
+});
+const STRATEGIC_IDS = Object.freeze(Object.keys(STRATEGIC));
+Object.assign(RES,STRATEGIC);
+function isStrategicResource(key){return Object.hasOwn(STRATEGIC,key);}
+function strategicDepositKnown(e,sys,pl){
+  return !!pl.strategic && (pl.owner===e.id || sys.surv.includes(e.id));
+}
 /* kaynak rozeti — her yerde aynı görünsün */
 function resTag(r, v){
   const d = RES[r];
@@ -268,7 +279,9 @@ const BUILDINGS = {
            d:'Yaşanamaz bir dünyanın yörüngesinde küçük bir yerleşim açar.'},
   fabrika:{n:'Tüketim Fabrikası', c:{min:170}, up:2, g:{tuk:6}, u:{min:4}, max:5,
            d:'Nüfusun ihtiyaç duyduğu tüketim mallarını üretir.'},
-  liman  :{n:'Ticaret Limanı',     c:{min:180}, up:0, g:{ene:4,etk:.4}, max:3, d:'Enerji ve etki üretir, ticaret ağı kapasitesini +2 artırır.'}
+  liman  :{n:'Ticaret Limanı',     c:{min:180}, up:0, g:{ene:4,etk:.4}, max:3, d:'Enerji ve etki üretir, ticaret ağı kapasitesini +2 artırır.'},
+  nullit_ocagi:{n:'Nulllit Ocağı',c:{min:180,ala:30},up:2,g:{},max:1,tech:'m_nullit',deposit:'nul',d:'Nulllit yatağında ayda 1 birim. İşgücüne göre azalır.'},
+  aether_ayirici:{n:'Aether Ayırıcısı',c:{min:220,ala:35},up:3,g:{},max:1,tech:'m_aether',deposit:'aet',d:'Aether yatağında ayda 1,25 birim. İşgücüne göre azalır.'}
 };
 
 /* ---------- teknoloji ---------- */
@@ -336,6 +349,8 @@ const TECHS = {
 // 93E: the original forty remain the science-victory contract.
 const BASE_TECH_IDS = Object.freeze(Object.keys(TECHS));
 Object.assign(TECHS, {
+ m_nullit:{b:'muh',t:2,n:'Sıfır Noktası Malzeme Bilimi',c:960,r:['m_robot'],e:{},strategic:true,d:'Nulllit yatağında çıkarma tesisi kurmayı açar.'},
+ m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar. Gaz devinde yörünge habitatı gerekir.'},
  x_assault:{b:'muh',t:3,n:'Taarruz Eskortu',c:2600,r:['m_muhrip','t_doktrin'],e:{},unlock:'esk',d:'Taarruz Eskortu sınıfını açar.',requirements:[{kind:'ethic',key:'mil',sign:1}],origin:{kind:'ethic'}},
  x_shelter:{b:'fiz',t:3,n:'Sivil Savunma Ağı',c:2300,r:['f_kalkan1'],e:{defFlat:80},d:'Sistem savunması +80.',requirements:[{kind:'ethic',key:'mil',sign:-1}],origin:{kind:'ethic'}},
  x_automation:{b:'muh',t:3,n:'Deney Otomasyonu',c:2500,r:['m_robot','f_sensor'],e:{},d:'Otomasyon Laboratuvarı açılır.',requirements:[{kind:'ethic',key:'mat',sign:1}],origin:{kind:'ethic'}},
@@ -2290,6 +2305,25 @@ function generateGalaxy(cfg){
   return rnd;
 }
 
+function assignStrategicDeposits(seed){
+  // An independent stream leaves the galaxy, luxuries and simulation RNG intact.
+  const rnd=mulberry32(seed^0x61c09fea),used=new Set();
+  const count=Math.max(2,Math.round(G.sys.length/45));
+  for(const key of STRATEGIC_IDS){
+    const terrain=STRATEGIC[key].terrain;
+    const sites=G.sys.filter(s=>s.owner<0&&s.planets.some(p=>!p.col&&PLANETS[p.t].k===terrain));
+    shuffle(rnd,sites);
+    let remaining=count;
+    for(const s of sites){
+      if(used.has(s.id))continue;
+      const planets=s.planets.filter(p=>!p.col&&PLANETS[p.t].k===terrain);
+      planets[Math.floor(rnd()*planets.length)].strategic=key;
+      used.add(s.id);
+      if(--remaining===0)break;
+    }
+  }
+}
+
 /* ═══ BETA-GALAXY.0: YAPISAL ROTA DENETİMİ ═══
    Esas, rota motorunun (findPath) kullandığı hat grafiğidir: G.sys[u].lanes. Kapılar, sis, kapalı sınır, savaş ve geçiş izni
    OYUN İÇİ kısıtlardır; burada yalnız yapısal grafik denetlenir (yıldız kapısı yokken de galaksi bağlı olmalı).
@@ -2811,7 +2845,7 @@ function setupGame(cfg){
   if(typeof RemoteConstruction!=='undefined')G.construction=RemoteConstruction.empty();
   if(typeof Commerce!=='undefined')G.commerce=Commerce.empty();
   if(cfg.anomalies==='normal')delete cfg.anomalies;   /* SAHA-ENTEGRE.0: varsayılan kayda yazılmaz (Save8 aynı) */
-  G.cfg = cfg;
+  G.cfg = cfg.strategic===false?cfg:{...cfg,strategic:true};
   G.warLedger = warLedgerEmpty();
   G.settlements = settlementEmpty();
   G.jointOps = jointEmpty();
@@ -3154,6 +3188,7 @@ function setupGame(cfg){
   });
 
   applyPlanetMultiplier(cfg, homes);
+  if(G.cfg.strategic)assignStrategicDeposits(cfg.seed);
   // ilk araştırmalar
   G.emps.forEach(e => {
     ['fiz','top','muh'].forEach(b => autoResearch(e,b));
@@ -8595,11 +8630,15 @@ function validSaveEnvelope(d){
       Array.isArray(s.p) && s.p.every(record) && Array.isArray(s.l)));
   if (badSys >= 0) return loadReject('envelope', 'system', 'sys[' + badSys + ']');
   const badEmp = d.emps.findIndex((e,i) => !(e && Number.isInteger(e.id) && e.id === i &&
-      record(e.res) && Object.keys(RES).every(k => Number.isFinite(e.res[k])) &&
+      record(e.res) && BASE_RESOURCE_IDS.every(k => Number.isFinite(e.res[k])) &&
+      STRATEGIC_IDS.every(k=>!Object.hasOwn(e.res,k)||(d.cfg.strategic===true&&Number.isFinite(e.res[k])&&e.res[k]>=0&&e.res[k]<=Number.MAX_SAFE_INTEGER)) &&
       Array.isArray(e.colonies)));
   if (badEmp >= 0) return loadReject('envelope', 'empire', 'emps[' + badEmp + ']');
   if (!validInternalWarnings(d)) return loadReject('envelope', 'internalWarning', '');
   for (const s of d.sys) for (let j = 0; j < s.p.length; j++){
+    const deposit=s.p[j].strategic;
+    if(deposit!==undefined&&(!isStrategicResource(deposit)||d.cfg.strategic!==true))
+      return loadReject('envelope','strategicDeposit','sys['+s.i+'].p['+j+']');
     const issue = internalPolicyIssue(s.p[j].col?.crisisPolicy, d.emps.length);
     if (issue) return loadReject('envelope', 'crisisPolicy.' + issue, 'sys[' + s.i + '].p[' + j + '].col.crisisPolicy');
   }
