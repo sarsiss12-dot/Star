@@ -40,6 +40,6 @@ for(const f of saves){h.sb.S=fs.readFileSync(f,'utf8');
      const resp=aiRespond(s,{from:b.id,to:s.id,give,want});x.resp=resp.v;x.why=resp.why;
      x.step=resp.v==='kabul'?'7-KABUL':'7-satici:'+resp.v;}
     row.step=row.sellers.map(x=>x.step).join('|');}}});
-  return {day:G.day,same:serialize()===before,rows:out};})()`));
+  return JSON.stringify({day:G.day,same:serialize()===before,rows:out});})()`));
  const tally={};for(const x of r.rows)for(const s of String(x.step).split('|'))tally[x.key+' '+s.split(':')[0]]=(tally[x.key+' '+s.split(':')[0]]||0)+1;
  console.log(JSON.stringify({save:path.basename(f),day:Math.round(r.day),pure:r.same,tally,rows:r.rows.filter(x=>!/^0-/.test(x.step))}));}
