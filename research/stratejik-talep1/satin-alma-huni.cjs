@@ -7,7 +7,8 @@
    Dünya kopyası üzerinde: her kayıt ayrı yüklenir, yazılar atılır (önizleme aiRespond yalnız okur; aiTalk / Save8 değişmez denetlenir). */
 const fs=require('fs'),path=require('path'),{runtime}=require('../../tests/helpers/runtime');
 const [root,...saves]=process.argv.slice(2);const h=runtime({root:path.resolve(root)});
-h.sb.SKIP=process.env.STT_SKIP_ECON==='1';   /* varsayımsal: ekonomi kapısını kaydet ama sonraki adımları da ölç (karar değil, tanı) */
+h.sb.SKIP=process.env.STT_SKIP_ECON==='1';
+if(process.env.STT_NEAR)h.run('Commerce.strategicNear='+(+process.env.STT_NEAR));   /* varsayımsal yakın çift sayısı (0 = tüm çiftler) */   /* varsayımsal: ekonomi kapısını kaydet ama sonraki adımları da ölç (karar değil, tanı) */
 for(const f of saves){h.sb.S=fs.readFileSync(f,'utf8');
  const r=JSON.parse(h.run(`(()=>{if(!deserialize(S))throw Error('kayıt');const before=serialize();const out=[];
   const why=e=>e.crisis?'kriz':e.shortage?'kitlik':e.res.ene<160?'ene':e.res.min<320?'min':(e.inc?.ene||0)<0?'ene-gelir':'?';
