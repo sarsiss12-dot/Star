@@ -10,13 +10,15 @@ function sttCost(e,ids){return (ids||[]).reduce((n,k)=>n+techCost(e,k),0);}
 observe=function(){
  const rows=sttObserve(),day=G.day;
  for(const e of G.emps.filter(ai)){
-  const row={d:Math.floor(day),id:e.id,ready:aiStrategicEconomyReady(e),etk:Math.round(e.res.etk||0),ara:+(e.inc?.ara||0).toFixed(1),
+  const nr=e.crisis?'kriz':e.shortage?'kitlik':e.res.ene<160?'ene':e.res.min<320?'min':(e.inc?.ene||0)<0?'ene-gelir':null;   /* aiStrategicEconomyReady'nin ilk kapanan koşulu */
+  const row={d:Math.floor(day),id:e.id,ready:aiStrategicEconomyReady(e),nr,etk:Math.round(e.res.etk||0),ara:+(e.inc?.ara||0).toFixed(1),
    rq:{fiz:e.rq.fiz||null,muh:e.rq.muh||null,top:e.rq.top||null},ports:tradeHubs(e).length,k:{}};
   for(const key of STRATEGIC_IDS){const m=STRATEGIC[key],miss=sttMissing(e,m.apply);
    row.k[key]={ex:!!e.techs[m.extract],ap:!!e.techs[m.apply],miss:miss?miss.length:-1,cost:miss?sttCost(e,miss):-1,
     stock:e.res[key]||0,mines:aiStrategicSites(e,key).reduce((n,x)=>n+(x.p.col.b[m.mine]||0),0),
     known:T.deposits.filter(([s,p,r])=>r===key&&strategicDepositKnown(e,G.sys[s],G.sys[s].planets[p])).length,
-    chain:STT_CHAIN[key].filter(t=>e.techs[t]).length};}
+    chain:STT_CHAIN[key].filter(t=>e.techs[t]).length,
+    sites:aiStrategicSites(e,key).length,exReady:researchReady(e,m.extract),exMiss:(sttMissing(e,m.extract)||[]).length,apReady:researchReady(e,m.apply)};}
   T.stt.push(row);
  }
  // üretici × alıcı çiftleri (alıcı: o maldan tesisi ve tam sipariş stoğu yok)
