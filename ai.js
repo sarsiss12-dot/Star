@@ -1773,12 +1773,12 @@ function aiStrategicPrerequisitePure(e,branch){
  const ara=Math.max(0,e.inc?.ara||0);
  for(const key of STRATEGIC_IDS){
   const apply=STRATEGIC[key].apply;
-  if(e.techs[apply]||researchReady(e,apply)||!aiStrategicUse(e,key))continue;
+  if(e.techs[apply]||researchReady(e,apply))continue;
   const route=researchRoute(e,apply);if(!route.ok)continue;
   const missing=route.order.filter(k=>!e.techs[k]);
   if(missing.reduce((n,k)=>n+techCost(e,k),0)>STRATEGIC_PLAN_MONTHS*ara)continue;
   const next=missing.find(k=>TECHS[k].b===branch&&researchReady(e,k));
-  if(next)return next;
+  if(next&&aiStrategicUse(e,key))return next;   /* pahalı bilgi denetimi (aiView) en son */
  }
  return null;
 }
