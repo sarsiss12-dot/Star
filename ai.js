@@ -1706,7 +1706,7 @@ function aiUrgentReplacement(e,wanted,atWar,plan){
 let STRATEGIC_AI_ENABLED=true;
 function aiStrategicEconomyReady(e){
  return STRATEGIC_AI_ENABLED&&G.cfg.strategic&&e.ai&&e.id!==0&&!e.dead&&!e.wild&&!e.crisisSide&&
-  !e.crisis&&!e.shortage&&e.res.ene>=160&&e.res.min>=320&&(e.inc.ene||0)>=0;
+  !e.crisis&&!e.shortage&&e.res.ene>=160&&e.res.min+6*Math.max(0,e.inc?.min||0)>=320&&(e.inc.ene||0)>=0;   /* STRATEJİK-TALEP.1: stok + 6 aylık mineral geliri */
 }
 function aiStrategicNeed(e,key){
  const amount=key==='nul'?4:3;

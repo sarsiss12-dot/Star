@@ -1,7 +1,7 @@
 'use strict';
 /* Physical shipments share one loading, movement, loss and delivery ledger. */
 const Commerce={
- resources:['ene','min','yiy','ala','tuk'],maxContracts:128,maxPerEmpire:12,maxConvoys:256,historyLimit:256,speed:18,prepareDays:2,waitLimit:180,
+ resources:['ene','min','yiy','ala','tuk'],strategicNear:2,maxContracts:128,maxPerEmpire:12,maxConvoys:256,historyLimit:256,speed:18,prepareDays:2,waitLimit:180,
  cargoResources(){return G.cfg.strategic?this.resources.concat(STRATEGIC_IDS):this.resources;},
  cargoResource(r){return this.resources.includes(r)||G.cfg.strategic&&isStrategicResource(r);},
  strategicLogistics(a,b){return G.cfg.strategic&&a.techs.t_lojistik&&b.techs.t_lojistik;},
@@ -108,7 +108,7 @@ const Commerce={
  },
  signature(n){return JSON.stringify([n.from,n.to,n.give,n.want]);},
  // Produce the same transport obligations for preview and commit. Project only rights in this offer.
- freightPlan(n,{proposal=false}={}){
+ freightPlan(n,{proposal=false,near=0}={}){
   const a=G.emps[n.from],b=G.emps[n.to],st=this.state(),legs=[],grants=new Set();
   const sides=[[a,b,n.effectiveGive||n.give],[b,a,n.effectiveWant||n.want]];
   const all=sides.flatMap(x=>x[2]),once=!all.some(i=>i.t==='freight');
@@ -120,8 +120,11 @@ const Commerce={
    if(!once){for(const it of goods)legs.push({...it,e:from.id,to:to.id});continue;}
    const gate=this.pairGate(from,to,true);if(gate)return {why:gate};
    const amount=goods.reduce((sum,i)=>sum+i.v,0),rare=goods.every(i=>isStrategicResource(i.r));
-   let best=null;
-   for(const source of tradeHubs(from))for(const target of tradeHubs(to)){
+   let best=null,S=tradeHubs(from),D=tradeHubs(to);
+   /* STRATEJİK-TALEP.1: near>0 (yalnız AI stratejik alım önizlemesi) her yanda karşı tarafa düz çizgide en yakın near liman; verilmezse tüm çiftler aynen */
+   if(near>0){const gap=(id,set)=>Math.min(...set.map(o=>dist(G.sys[id],G.sys[o])));
+    const S0=S.slice().sort((x,y)=>gap(x,D)-gap(y,D)||x-y).slice(0,near);D=D.slice().sort((x,y)=>gap(x,S0)-gap(y,S0)||x-y).slice(0,near);S=S0;}
+   for(const source of S)for(const target of D){
     if(source===target||G.sys[source].cr>0||G.sys[target].cr>0||amount>routeVolume(from,source,target))continue;
     const options={grants,volume:amount,avoidObserved:rare};
     const local=this.route(from,to,source,target,options);
@@ -740,11 +743,13 @@ const Commerce={
    for(const seller of aiStrategicSuppliers(buyer,key).slice(0,3)){
     const wait='strategic:'+seller.id+':'+key;
     if(buyer.aiTalk?.[wait]?.until>G.day)continue;
-    const calls=6*tradeHubs(buyer).length*tradeHubs(seller).length+6;
+    /* STRATEJİK-TALEP.1: önizleme her yanda en yakın STRATEGIC_NEAR liman çiftini rotalar (500 sistemde 9×7 limanlı çift 384 çağrı
+       tahminiyle aylık 96'lık bütçeye hiç sığmıyordu); bağlayıcı sözleşme dealQuote / executeDeal'de tüm çiftlerle yeniden planlanır. */
+    const near=this.strategicNear,calls=6*Math.min(near,tradeHubs(buyer).length)*Math.min(near,tradeHubs(seller).length)+6;
     if(!tradeHubs(seller).length||budget.routes<calls)continue;
     budget.routes-=calls;
     const give=[{t:'res',r:'etk',v:qty*20}],want=[{t:'cargo',r:key,v:qty}];
-    const plan=this.freightPlan({from:buyer.id,to:seller.id,give,want},{proposal:true});
+    const plan=this.freightPlan({from:buyer.id,to:seller.id,give,want},{proposal:true,near});
     const l=plan.legs?.[0];
     if(!l){(buyer.aiTalk||={})[wait]={until:G.day+120};continue;}
     const path=this.route(seller,buyer,l.source,l.target,{avoidObserved:true,volume:qty,extended:!!l.extended});

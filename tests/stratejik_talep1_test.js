@@ -255,4 +255,28 @@ test('T9 · uçtan uca: satıcı çıkarır ve ilan eder, alıcı zinciri araşt
   assert.equal(L.konvoy,3,'gerçek yükleme');assert.equal(L.varis,3,'fiziksel varış');
   assert.equal(L.reaktor,1,'özel bina');assert.equal(L.kalan,0,'malzeme bir kez tüketildi');});
 
+/* ---- Faz D (P3): mineral ufku ve yakın liman çifti ---- */
+test('D1 · ekonomik kapı: mineral stoğu düşük ama 6 aylık gelirle 320 karşılanıyorsa hazır; gelir yoksa değil; kriz / enerji aynen',()=>{
+  const h=aetherWorld();
+  const r=J(h,`(()=>{const out={};const t=(min,inc)=>{buyer.res.min=min;buyer.inc.min=inc;return aiStrategicEconomyReady(buyer);};
+    out.rich=t(90,367);out.poor=t(90,10);out.neg=t(90,-50);out.stock=t(320,0);out.edge=t(20,50);out.edge2=t(19,50);
+    buyer.res.min=90;buyer.inc.min=367;buyer.crisis='enerji';out.crisis=aiStrategicEconomyReady(buyer);buyer.crisis=null;
+    buyer.res.ene=100;out.ene=aiStrategicEconomyReady(buyer);buyer.res.ene=400;
+    buyer.inc.ene=-1;out.eneInc=aiStrategicEconomyReady(buyer);buyer.inc.ene=20;
+    return out;})()`);
+  assert.deepEqual(r,{rich:true,poor:false,neg:false,stock:true,edge:true,edge2:false,crisis:false,ene:false,eneInc:false});});
+
+test('D2 · freightPlan near: verilmezse tüm liman çiftleri aynen; near=2 yalnız karşı tarafa en yakın çiftleri rotalar',()=>{
+  const h=aetherWorld();
+  const r=J(h,`(()=>{for(const id of [3,9,12]){const pl=G.sys[id].planets[0];pl.owner=seller.id;pl.col=JSON.parse(JSON.stringify(template));pl.col.pop=30;pl.col.b={liman:1};pl.col.q=[];pl.col.e=seller.id;seller.colonies.push({s:id,p:0});}
+    const n={from:buyer.id,to:seller.id,give:[{t:'res',r:'etk',v:60}],want:[{t:'cargo',r:'aet',v:3}]};
+    let calls=0;const R=Commerce.route;Commerce.route=function(){calls++;return R.apply(this,arguments);};
+    const full=Commerce.freightPlan(n,{proposal:true}),fc=calls;calls=0;
+    const near=Commerce.freightPlan(n,{proposal:true,near:2}),nc=calls;Commerce.route=R;
+    return {hubs:tradeHubs(seller).length,full:full.legs&&full.legs[0].source,fc,near:near.legs&&near.legs[0].source,nc,ref:Commerce.strategicNear};})()`);
+  assert.ok(r.hubs>=3,JSON.stringify(r));
+  assert.ok(r.nc<r.fc,'daha az rota çağrısı '+JSON.stringify(r));
+  assert.equal(r.near,r.full,'en yakın çift en iyi çifti kapsıyor');
+  assert.equal(r.ref,2);});
+
 end();
