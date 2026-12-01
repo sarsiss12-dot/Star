@@ -1,0 +1,7 @@
+Tam koşu (HEAD 5a7749dd46f6c27e26ee15ea21a1b9e9e3ede1bc) sonrası paket farkları ve düzeltme:
+- perf1_equivalence_test.js 3/1 → 4/0: tests/helpers/stratejik-talep1-reviewed.json (economy.js tam metin hunk + pilot bayt özeti), zincirin başında.
+- mp1_relay_test.js 13/1 → GEÇEN: 14 KALAN: 0
+- mp11_online_test.js 6/3 → GEÇEN: 9 KALAN: 0   (RELEASE-MANIFEST: ai.js / commerce.js / economy.js SHA-256, build 96h10p57 aynı)
+- faz95d_identity_test.js 20/3: P0 kökünde aynı Node v22 ile de 20/3 (bilinen ortam farkı; pilot Node 24'te 23/0).
+- perf1_equivalence_test.js: GEÇEN: 4 KALAN: 0
+- python3 tools/verify-release.py: DOĞRULANDI: 19 dosya; oyun build 96h10p57.

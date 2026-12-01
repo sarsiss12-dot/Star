@@ -9,9 +9,21 @@ const fs=require('fs'),os=require('os'),path=require('path'),crypto=require('cry
 const {runtime}=require('./helpers/runtime'),{harness}=require('./helpers/95e-fixture'),P=require('./helpers/perf1-preservation');
 const stripSetup=require('./helpers/beta-setup0-preservation.cjs').stripReviewedSetup0;
 const pilotEconomy=require('./helpers/strategic-pilot-economy-reviewed.json');
+const talep1=require('./helpers/stratejik-talep1-reviewed.json');
 const {test,end}=harness(),root=path.resolve(__dirname,'..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+/* STRATEJİK-TALEP.1: zincirin başında; tam metin hunk + pilot baytları özeti (yalnız economy.js). */
+function stripTalep1(name,source){
+  const reviewed=talep1[name];if(!reviewed)return source;
+  for(const hunk of reviewed.hunks){
+    assert.equal(source.split(hunk.after).length,2,name+' exact reviewed STRATEJİK-TALEP.1 hunk');
+    source=source.replace(hunk.after,()=>hunk.before);
+  }
+  assert.equal(sha(source),reviewed.beforeSha256,name+' exact source before the strategic pilot (STRATEJİK-TALEP.1 katmanı özeti)');
+  return source;
+}
 function stripPilot(name,source){
+  source=stripTalep1(name,source);
   const reviewed=pilotEconomy[name];
   for(const hunk of reviewed.hunks){
     assert.equal(source.split(hunk.after).length,2,name+' exact reviewed strategic pilot hunk');
