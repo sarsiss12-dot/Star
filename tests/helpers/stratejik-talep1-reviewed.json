@@ -1,0 +1,12 @@
+{
+ "economy.js": {
+  "note": "STRATEJİK-TALEP.1 (Claude): syncResearchPlan aiStrategicRefocus satırı; çıkarınca PR #87 pilot baytları",
+  "beforeSha256": "2f5286496478ba9ba35abbe28b375d85e4de740837364dd538f8f3f6fb38ee71",
+  "hunks": [
+   {
+    "before": "    else if(force || !researchReady(e,e.rq[b]) || TECHS[e.rq[b]].b!==b)autoResearch(e,b,plan);\n",
+    "after": "    else if(force || !researchReady(e,e.rq[b]) || TECHS[e.rq[b]].b!==b)autoResearch(e,b,plan);\n    else if(e.ai&&typeof aiStrategicRefocus==='function')aiStrategicRefocus(e,b);   // STRATEJİK-TALEP.1\n"
+   }
+  ]
+ }
+}

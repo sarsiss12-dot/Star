@@ -1,0 +1,21 @@
+[
+ {
+  "paket": "faz95d_identity_test.js",
+  "pilot": "PASS 23/0",
+  "bu": "FAIL 20/3"
+ },
+ {
+  "paket": "stratejik_talep1_equivalence_test.js",
+  "yeni": true,
+  "durum": "NOT RUN",
+  "pass": 0,
+  "fail": 0
+ },
+ {
+  "paket": "stratejik_talep1_test.js",
+  "yeni": true,
+  "durum": "PASS",
+  "pass": 14,
+  "fail": 0
+ }
+]

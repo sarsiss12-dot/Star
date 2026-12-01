@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[STRATEJİK-TALEP.1 (Claude, p57 kimliği, yayın yok) · AI önkoşul araştırması, satıcı ilanı, yakın liman çifti ve mineral ufku; iki doğal 500/16 tohumunda AI–AI Nulllit teslimi ve Hiperkalkan üretimi, KISMEN](reports/codex/STRATEJIK-TALEP1-SONUC.md)
+
 [CODEX-STRATEJİK-KAYNAK-PİLOT.0 · iki fiziksel hammadde, araştırılmış üretim ve kabul](reports/codex/CODEX-STRATEJIK-KAYNAK-PILOT0-SONUC.md)
 
 [CODEX-TİCARET-KORİDOR.1 · çift yönlü harita, gerçek ücretli kargo ve kabul](reports/codex/CODEX-TICARET-KORIDOR1-SONUC.md)

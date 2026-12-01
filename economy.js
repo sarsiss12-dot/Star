@@ -702,6 +702,7 @@ function syncResearchPlan(e,force=false){
     if(planned)setResearchCurrent(e,b,planned);
     else if(researchMode(e)==='manual')setResearchCurrent(e,b,null);
     else if(force || !researchReady(e,e.rq[b]) || TECHS[e.rq[b]].b!==b)autoResearch(e,b,plan);
+    else if(e.ai&&typeof aiStrategicRefocus==='function')aiStrategicRefocus(e,b);   // STRATEJİK-TALEP.1
   }
   return plan;
 }

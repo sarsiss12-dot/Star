@@ -1,7 +1,7 @@
 'use strict';
 /* Physical shipments share one loading, movement, loss and delivery ledger. */
 const Commerce={
- resources:['ene','min','yiy','ala','tuk'],maxContracts:128,maxPerEmpire:12,maxConvoys:256,historyLimit:256,speed:18,prepareDays:2,waitLimit:180,
+ resources:['ene','min','yiy','ala','tuk'],strategicNear:2,maxContracts:128,maxPerEmpire:12,maxConvoys:256,historyLimit:256,speed:18,prepareDays:2,waitLimit:180,
  cargoResources(){return G.cfg.strategic?this.resources.concat(STRATEGIC_IDS):this.resources;},
  cargoResource(r){return this.resources.includes(r)||G.cfg.strategic&&isStrategicResource(r);},
  strategicLogistics(a,b){return G.cfg.strategic&&a.techs.t_lojistik&&b.techs.t_lojistik;},
@@ -108,7 +108,7 @@ const Commerce={
  },
  signature(n){return JSON.stringify([n.from,n.to,n.give,n.want]);},
  // Produce the same transport obligations for preview and commit. Project only rights in this offer.
- freightPlan(n,{proposal=false}={}){
+ freightPlan(n,{proposal=false,near=0}={}){
   const a=G.emps[n.from],b=G.emps[n.to],st=this.state(),legs=[],grants=new Set();
   const sides=[[a,b,n.effectiveGive||n.give],[b,a,n.effectiveWant||n.want]];
   const all=sides.flatMap(x=>x[2]),once=!all.some(i=>i.t==='freight');
@@ -120,8 +120,11 @@ const Commerce={
    if(!once){for(const it of goods)legs.push({...it,e:from.id,to:to.id});continue;}
    const gate=this.pairGate(from,to,true);if(gate)return {why:gate};
    const amount=goods.reduce((sum,i)=>sum+i.v,0),rare=goods.every(i=>isStrategicResource(i.r));
-   let best=null;
-   for(const source of tradeHubs(from))for(const target of tradeHubs(to)){
+   let best=null,S=tradeHubs(from),D=tradeHubs(to);
+   /* STRATEJİK-TALEP.1: near>0 (yalnız AI stratejik alım önizlemesi) her yanda karşı tarafa düz çizgide en yakın near liman; verilmezse tüm çiftler aynen */
+   if(near>0){const gap=(id,set)=>Math.min(...set.map(o=>dist(G.sys[id],G.sys[o])));
+    const S0=S.slice().sort((x,y)=>gap(x,D)-gap(y,D)||x-y).slice(0,near);D=D.slice().sort((x,y)=>gap(x,S0)-gap(y,S0)||x-y).slice(0,near);S=S0;}
+   for(const source of S)for(const target of D){
     if(source===target||G.sys[source].cr>0||G.sys[target].cr>0||amount>routeVolume(from,source,target))continue;
     const options={grants,volume:amount,avoidObserved:rare};
     const local=this.route(from,to,source,target,options);
@@ -740,11 +743,13 @@ const Commerce={
    for(const seller of aiStrategicSuppliers(buyer,key).slice(0,3)){
     const wait='strategic:'+seller.id+':'+key;
     if(buyer.aiTalk?.[wait]?.until>G.day)continue;
-    const calls=6*tradeHubs(buyer).length*tradeHubs(seller).length+6;
+    /* STRATEJİK-TALEP.1: önizleme her yanda en yakın STRATEGIC_NEAR liman çiftini rotalar (500 sistemde 9×7 limanlı çift 384 çağrı
+       tahminiyle aylık 96'lık bütçeye hiç sığmıyordu); bağlayıcı sözleşme dealQuote / executeDeal'de tüm çiftlerle yeniden planlanır. */
+    const near=this.strategicNear,calls=6*Math.min(near,tradeHubs(buyer).length)*Math.min(near,tradeHubs(seller).length)+6;
     if(!tradeHubs(seller).length||budget.routes<calls)continue;
     budget.routes-=calls;
     const give=[{t:'res',r:'etk',v:qty*20}],want=[{t:'cargo',r:key,v:qty}];
-    const plan=this.freightPlan({from:buyer.id,to:seller.id,give,want},{proposal:true});
+    const plan=this.freightPlan({from:buyer.id,to:seller.id,give,want},{proposal:true,near});
     const l=plan.legs?.[0];
     if(!l){(buyer.aiTalk||={})[wait]={until:G.day+120};continue;}
     const path=this.route(seller,buyer,l.source,l.target,{avoidObserved:true,volume:qty,extended:!!l.extended});
@@ -757,6 +762,29 @@ const Commerce={
    }
   }
   return false;
+ },
+ /* STRATEJİK-TALEP.1: satıcının meşru ticari ilanı. Satıcı AI yalnız KENDİ fazlasını (uygulama teknolojisi varsa bir siparişi
+    kendine ayırır) temaslı, ticaret anlaşmalı (pairGate açık) ve limanlı AI ortaklarına duyurur. Stok miktarı, tesis ya da üretim
+    verisi gitmez; yalnız satıcının limanını zaten tanıyan (identifiedPort) alıcıya; alıcıda aiTalk içinde 180 gün geçerli kayıt kalır (misafir aynası aiTalk'ı ayıklar). İnsana ilan yok: insanın
+    yolu aiStrategicPlayerOffer + kendi onayı. Rota hesabı yok; RNG yok. */
+ aiStrategicAnnounce(seller){
+  if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return 0;
+  return aiWithPreservedPowerCache(()=>this.aiStrategicAnnounce0(seller));   /* identifiedPort → aiView: Save8 güç önbelleği değişmez */
+ },
+ aiStrategicAnnounce0(seller){
+  let told=0;
+  for(const key of STRATEGIC_IDS){
+   const order=key==='nul'?4:3,keep=seller.techs[STRATEGIC[key].apply]?order:0,out='strategic-ilan-out:'+key;
+   if((seller.res[key]||0)<order+keep||seller.aiTalk?.[out]?.until>G.day)continue;
+   let n=0;
+   for(const b of G.emps){
+    if(b===seller||!b.ai||b.id===0||b.dead||b.wild||b.crisisSide||!seller.contact[b.id]||!b.contact[seller.id]||this.pairGate(seller,b)||!tradeHubs(b).length||
+     !tradeHubs(seller).some(id=>this.identifiedPort(b,G.sys[id],seller)))continue;   /* alıcı satıcının limanını tanımıyorsa ilan işe yaramaz */
+    (b.aiTalk||={})['strategic-ilan:'+seller.id+':'+key]={until:G.day+180};n++;
+   }
+   if(n){(seller.aiTalk||={})[out]={until:G.day+90};told+=n;}   /* alıcısız ayda kayıt izi yok */
+  }
+  return told;
  },
  aiStrategicPlayerOffer(seller,budget){
   if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return false;
@@ -813,6 +841,7 @@ const Commerce={
     }
    }
    this.aiPermitRenew(a);   // TİCARET-SON-EKSİKLER.0
+   if(G.cfg.strategic)this.aiStrategicAnnounce(a);   // STRATEJİK-TALEP.1
    if(created>=4)break;
    if(G.cfg.strategic&&(this.aiStrategicTrade(a,budget)||this.aiStrategicPlayerOffer(a,budget))){created++;continue;}
    const partners=G.emps.slice().sort((x,y)=>Number(x.id===0||!x.ai)-Number(y.id===0||!y.ai)||x.id-y.id);

@@ -1706,7 +1706,7 @@ function aiUrgentReplacement(e,wanted,atWar,plan){
 let STRATEGIC_AI_ENABLED=true;
 function aiStrategicEconomyReady(e){
  return STRATEGIC_AI_ENABLED&&G.cfg.strategic&&e.ai&&e.id!==0&&!e.dead&&!e.wild&&!e.crisisSide&&
-  !e.crisis&&!e.shortage&&e.res.ene>=160&&e.res.min>=320&&(e.inc.ene||0)>=0;
+  !e.crisis&&!e.shortage&&e.res.ene>=160&&e.res.min+6*Math.max(0,e.inc?.min||0)>=320&&(e.inc.ene||0)>=0;   /* STRATEJİK-TALEP.1: stok + 6 aylık mineral geliri */
 }
 function aiStrategicNeed(e,key){
  const amount=key==='nul'?4:3;
@@ -1735,6 +1735,12 @@ function aiStrategicSuppliers(e,key){
    if(owner?.ai&&owner!==e&&p.strategic===key&&p.col?.b?.[STRATEGIC[key].mine]&&!Commerce.pairGate(owner,e))ids.add(owner.id);
   }
  }
+ // STRATEJİK-TALEP.1: satıcının geçerli ticari ilanı (Commerce.aiStrategicAnnounce); ilişki kapısı bugün yeniden denetlenir.
+ for(const [k,v] of Object.entries(e.aiTalk||{})){
+  if(!k.startsWith('strategic-ilan:')||!(v?.until>G.day))continue;
+  const [,sid,r]=k.split(':'),o=G.emps[+sid];
+  if(r===key&&o?.ai&&o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&!Commerce.pairGate(o,e))ids.add(o.id);
+ }
  return [...ids].sort((a,b)=>a-b).map(id=>G.emps[id]);
 }
 function aiStrategicResearch(e,branch){
@@ -1745,7 +1751,43 @@ function aiStrategicResearch(e,branch){
   const local=aiStrategicSites(e,key);
   if(branch==='muh'?local.length||key==='aet'&&aiStrategicHabitat(e):local.some(x=>x.p.col.b[material.mine])||!aiStrategicNeed(e,key)||tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return id;
  }
+ return aiStrategicPrerequisite(e,branch);
+}
+/* STRATEJİK-TALEP.1: uygulama teknolojisi henüz researchReady değilken önkoşul zinciri. Yalnız somut ve meşru bir kullanım
+   fırsatı varsa (kendi çalışan tesisi, elde tam sipariş stoğu ya da canlı görülen limanlı üretici), savaş / savunma odağında
+   değilken ve eksik zincirin toplam bedeli mevcut aylık araştırma gelirinin STRATEGIC_PLAN_MONTHS katını aşmıyorsa: rotanın
+   (researchRoute) bu daldaki ilk hazır halkası. Yalnız Nulllit var diye pahalı Zırhlı ağacı zorlanmaz; RNG ve yeni kayıt alanı yok. */
+const STRATEGIC_PLAN_MONTHS=36;
+function aiStrategicUse(e,key){
+ const material=STRATEGIC[key];
+ if(aiStrategicSites(e,key).some(x=>x.p.col.b[material.mine]))return 'own-mine';
+ if(!aiStrategicNeed(e,key))return 'stock';
+ if(tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return 'supplier';
  return null;
+}
+function aiStrategicPrerequisite(e,branch){
+ if(['war','defend'].includes(e.aiStrategy?.goal))return null;
+ return aiWithPreservedPowerCache(()=>aiStrategicPrerequisitePure(e,branch));   /* aiView güç önbelleğini (Save8 _powC/_press) değiştirmez */
+}
+function aiStrategicPrerequisitePure(e,branch){
+ const ara=Math.max(0,e.inc?.ara||0);
+ for(const key of STRATEGIC_IDS){
+  const apply=STRATEGIC[key].apply;
+  if(e.techs[apply]||researchReady(e,apply))continue;
+  const route=researchRoute(e,apply);if(!route.ok)continue;
+  const missing=route.order.filter(k=>!e.techs[k]);
+  if(missing.reduce((n,k)=>n+techCost(e,k),0)>STRATEGIC_PLAN_MONTHS*ara)continue;
+  const next=missing.find(k=>TECHS[k].b===branch&&researchReady(e,k));
+  if(next&&aiStrategicUse(e,key))return next;   /* pahalı bilgi denetimi (aiView) en son */
+ }
+ return null;
+}
+/* STRATEJİK-TALEP.1: dalı uzun bir klasik araştırma tutarken gerekçeli stratejik seçim beklemez. setResearchCurrent eski
+   ilerlemeyi bankaya yazar (kayıp yok); seçilen stratejik halka zaten sürüyorsa dokunulmaz. syncResearchPlan'dan çağrılır. */
+function aiStrategicRefocus(e,branch){
+ if(!e.ai||!G.cfg.strategic||branch==='top')return false;
+ const pick=aiStrategicResearch(e,branch);
+ return !!pick&&pick!==e.rq[branch]&&setResearchCurrent(e,branch,pick);
 }
 function aiStrategicBuild(e){
  if(!aiStrategicEconomyReady(e))return;

@@ -1,0 +1,36 @@
+[
+ {
+  "paket": "faz95d_identity_test.js",
+  "pilot": "PASS 23/0",
+  "bu": "FAIL 20/3"
+ },
+ {
+  "paket": "mp1_relay_test.js",
+  "pilot": "PASS 14/0",
+  "bu": "FAIL 13/1"
+ },
+ {
+  "paket": "mp11_online_test.js",
+  "pilot": "PASS 9/0",
+  "bu": "FAIL 6/3"
+ },
+ {
+  "paket": "perf1_equivalence_test.js",
+  "pilot": "PASS 4/0",
+  "bu": "FAIL 3/1"
+ },
+ {
+  "paket": "stratejik_talep1_equivalence_test.js",
+  "yeni": true,
+  "durum": "NOT RUN",
+  "pass": 0,
+  "fail": 0
+ },
+ {
+  "paket": "stratejik_talep1_test.js",
+  "yeni": true,
+  "durum": "PASS",
+  "pass": 14,
+  "fail": 0
+ }
+]
