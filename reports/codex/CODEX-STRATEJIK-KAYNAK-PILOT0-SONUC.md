@@ -79,6 +79,18 @@ Ek ölçümde 500/23 ay 120 yeni pilot Save8’i kullanıldı. Girdi gerçek Nul
 
 ## Node regresyonu
 
-İlk bütünleşik tarama 258 paket, **6.887 PASS / 62 FAIL** verdi. Başlangıç arşivi 258 paket, **6.894 PASS / 47 FAIL**. Üç erken pakette eski harita kaynak kilidi ve klasik galaksi fikstürü vardı. Sonraki ayrışmalar, yeni teknoloji ve binaları eski katalog sayılarıyla karşılaştıran testler ve tarihsel PERF.1 kaynak parmak izleriydi. Klasik bina paneli testinde pilot kapalı dünya ayrı karşılaştırıldı. Dört pilot teknolojisi eksiksiz ve tekil çizim testine alındı. PERF.1 testi yalnız incelenen değişiklikleri geri aldı ve rastgele kaynak değişikliğiyle negatif kontrolü korudu. Tarihsel `faz96h31` `ai.js` kaynak kilidi, önceki taramada olduğu gibi 14/1 kaldı. Tam koşu ile doğrudan tekrarlar ayrı saklandı. [İlk ham özet](evidence/stratejik-kaynak-pilot0/node/ilk-ozet.json) · [Hedefli tekrarlar](evidence/stratejik-kaynak-pilot0/odak/)
+| Bütünleşik koşu | Paket | Assertion PASS | Assertion FAIL |
+|---|---:|---:|---:|
+| #86 arşiv referansı | 258 | 6.894 | 47 |
+| İlk pilot taraması | 258 | 6.887 | 62 |
+| Son pilot taraması | 258 | **6.903** | **46** |
+
+Son tarama `2d3ceb58bac4c886908223860940bd82face2d8a` üzerinde Node 24.22.1, bir işçi ve paket başına 180 saniye sınırıyla çalıştı. 236 paket PASS. 12 paketteki 46 FAIL, #86 referansındaki aynı paket ve iddialardı. #86’da zaman aşımına düşen donanma paketi 8/0 tamamlandı. Ayrı sabit eski kaynak kökleri gerektiren on tarihsel eşdeğerlik paketi iki taramada da **NOT RUN**. [Son ham özet](evidence/stratejik-kaynak-pilot0/node/son-ozet.json) · [Paket farkları](evidence/stratejik-kaynak-pilot0/node/paket-farki.json) · [Ham paket günlükleri](evidence/stratejik-kaynak-pilot0/node/son-paketler.tar.gz)
+
+İlk koşuda görülen 16 yeni test hatası eski harita kilidi, klasik galaksi ve bina paneli fikstürü, katalog boyutu ve PERF.1 kaynak sabitlemesiyle ilgiliydi. Klasik panel aynı pilot kapalı dünyada tam eylem ve fiyat eşitliğiyle tekrarlandı. Dört pilot teknolojisi tekil çizim testine alındı. PERF.1 koruması yalnız incelenen değişiklikleri tersine çevirdi ve kaynak mutasyonunu reddetmeye devam etti. `faz96h31` içindeki tarihsel `ai.js` kilidi referansla aynı 14/1 kaldı. Ürün dışında tutulan #86 normal Etki kargosu testleri, kendi sabit kaynak kökünde ayrıca 8/0 geçti. [İlk ham özet](evidence/stratejik-kaynak-pilot0/node/ilk-ozet.json) · [Hedefli tekrarlar](evidence/stratejik-kaynak-pilot0/odak/)
 
 Pilot **9/0**, klasik kargo **36/0**, transit MP **11/0**, sensör/temas **5/0**, işlem güvenliği **534/0** hedefli koşularda. İlk başlatıcıda `spawnSync git EPERM` nedeniyle oluşan yarım koşu bütünleşik sayaca dahil edilmedi. [İlk ortam hatası](evidence/stratejik-kaynak-pilot0/odak/node-ortam-ilk.log)
+
+## Teslim ve yayın kararı
+
+**KISMEN.** İki stratejik malzeme ve ücretli üretim pilotu geliştirici dalında, taslak PR #87’de teslim edildi. Geliştirme kaynağının 19 manifest girdisi doğrulandı. Yayın kimlikleri `96h10p57 / MP.8.9b56` olarak kaldı. Doğal uzak ithalat ve kullanım eşiğine ulaşılamadığı için yeni sürüm, ZIP, ZIP SHA-256/CRC32 ve dağıtım hazırlanmadı. Açık kanıtlar, doğal alıcı talebi, art arda çoklu stratejik konvoy yükü ve raporda listelenen fiziksel saha koşulları. [Taslak PR #87](https://github.com/sarsiss12-dot/Star/pull/87) · [Devir](CODEX-STRATEJIK-KAYNAK-PILOT0-DEVIR.md)

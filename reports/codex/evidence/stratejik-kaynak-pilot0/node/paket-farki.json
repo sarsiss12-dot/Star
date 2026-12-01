@@ -1,0 +1,279 @@
+{
+  "reference": {
+    "suites": 258,
+    "pass": 6894,
+    "fail": 47,
+    "concurrency": 2,
+    "timeoutMs": 180000
+  },
+  "initial": {
+    "suites": 258,
+    "pass": 6887,
+    "fail": 62,
+    "concurrency": 1,
+    "timeoutMs": 180000
+  },
+  "final": {
+    "suites": 258,
+    "pass": 6903,
+    "fail": 46,
+    "concurrency": 1,
+    "timeoutMs": 180000
+  },
+  "finalStatuses": {
+    "PASS": 236,
+    "FAIL": 12,
+    "NOT RUN": 10
+  },
+  "changes": [
+    {
+      "name": "beta_galaxy0_test.js",
+      "reference": {
+        "name": "beta_galaxy0_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 9,
+        "fail": 0,
+        "timedOut": false
+      },
+      "initial": {
+        "name": "beta_galaxy0_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 8,
+        "fail": 1,
+        "timedOut": false
+      },
+      "final": {
+        "name": "beta_galaxy0_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 9,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "faz83_2_brand_test.js",
+      "reference": {
+        "name": "faz83_2_brand_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 71,
+        "fail": 0,
+        "timedOut": false
+      },
+      "initial": {
+        "name": "faz83_2_brand_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 70,
+        "fail": 1,
+        "timedOut": false
+      },
+      "final": {
+        "name": "faz83_2_brand_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 71,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "faz85a_political_save_integrity_test.js",
+      "reference": {
+        "name": "faz85a_political_save_integrity_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 177,
+        "fail": 0,
+        "timedOut": false
+      },
+      "initial": {
+        "name": "faz85a_political_save_integrity_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 176,
+        "fail": 1,
+        "timedOut": false
+      },
+      "final": {
+        "name": "faz85a_political_save_integrity_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 177,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "faz93d1_navy_campaign_test.js",
+      "reference": {
+        "name": "faz93d1_navy_campaign_test.js",
+        "status": "TIMEOUT",
+        "exit": 1,
+        "pass": 0,
+        "fail": 1,
+        "timedOut": true
+      },
+      "initial": {
+        "name": "faz93d1_navy_campaign_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 8,
+        "fail": 0,
+        "timedOut": false
+      },
+      "final": {
+        "name": "faz93d1_navy_campaign_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 8,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "faz93d_science_ui_test.js",
+      "reference": {
+        "name": "faz93d_science_ui_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 20,
+        "fail": 0,
+        "timedOut": false
+      },
+      "initial": {
+        "name": "faz93d_science_ui_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 18,
+        "fail": 2,
+        "timedOut": false
+      },
+      "final": {
+        "name": "faz93d_science_ui_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 20,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "faz93e_specialization_test.js",
+      "reference": {
+        "name": "faz93e_specialization_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 34,
+        "fail": 0,
+        "timedOut": false
+      },
+      "initial": {
+        "name": "faz93e_specialization_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 32,
+        "fail": 2,
+        "timedOut": false
+      },
+      "final": {
+        "name": "faz93e_specialization_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 34,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "faz96h31_compact_construction_test.js",
+      "reference": {
+        "name": "faz96h31_compact_construction_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 14,
+        "fail": 1,
+        "timedOut": false
+      },
+      "initial": {
+        "name": "faz96h31_compact_construction_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 6,
+        "fail": 9,
+        "timedOut": false
+      },
+      "final": {
+        "name": "faz96h31_compact_construction_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 14,
+        "fail": 1,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "perf1_equivalence_test.js",
+      "reference": {
+        "name": "perf1_equivalence_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 4,
+        "fail": 0,
+        "timedOut": false
+      },
+      "initial": {
+        "name": "perf1_equivalence_test.js",
+        "status": "FAIL",
+        "exit": 1,
+        "pass": 3,
+        "fail": 1,
+        "timedOut": false
+      },
+      "final": {
+        "name": "perf1_equivalence_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 4,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "stratejik_kaynak_pilot0_test.js",
+      "reference": null,
+      "initial": {
+        "name": "stratejik_kaynak_pilot0_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 9,
+        "fail": 0,
+        "timedOut": false
+      },
+      "final": {
+        "name": "stratejik_kaynak_pilot0_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 9,
+        "fail": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "name": "ticaret_koridor1_test.js",
+      "reference": {
+        "name": "ticaret_koridor1_test.js",
+        "status": "PASS",
+        "exit": 0,
+        "pass": 8,
+        "fail": 0,
+        "timedOut": false
+      },
+      "initial": null,
+      "final": null
+    }
+  ]
+}
