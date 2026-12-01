@@ -7,25 +7,41 @@
    EconomyLedger'in ara nesnesiz stock/snapshot/changedSince'i eski ifadelerle aynı sonucu verir. */
 const fs=require('fs'),os=require('os'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
 const {runtime}=require('./helpers/runtime'),{harness}=require('./helpers/95e-fixture'),P=require('./helpers/perf1-preservation');
-const originalStrip=P.stripReviewedP1,stripSetup=require('./helpers/beta-setup0-preservation.cjs').stripReviewedSetup0;P.stripReviewedP1=(f,s)=>originalStrip(f,stripSetup(f,s));
+const stripSetup=require('./helpers/beta-setup0-preservation.cjs').stripReviewedSetup0;
+const pilotEconomy=require('./helpers/strategic-pilot-economy-reviewed.json');
 const {test,end}=harness(),root=path.resolve(__dirname,'..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+function stripPilot(name,source){
+  const reviewed=pilotEconomy[name];
+  for(const hunk of reviewed.hunks){
+    assert.equal(source.split(hunk.after).length,2,name+' exact reviewed strategic pilot hunk');
+    source=source.replace(hunk.after,()=>hunk.before);
+  }
+  assert.equal(sha(source),reviewed.beforeSha256,name+' exact source before the strategic pilot');
+  return source;
+}
 const SAVE=fs.readFileSync(path.join(__dirname,'fixtures/96h10/seed11-month228-occupied-colony.save'),'utf8');
 const FILES=['main.js','map.js','combat.js','ai.js','diplomacy.js','economy.js','commerce.js','news.js','inbox.js','construction.js','ui.js','archive-ui.js','commerce-ui.js','economic-ledger.js','economy-ui.js','audio.js'];
 // Keep current gameplay/diagnostics in both worlds; remove only the PERF.1 optimization.
 // Historical full-source restoration remains asserted separately below (same approach as PERF.2).
 function controlRoot(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'perf1-control-'));
-  for(const f of FILES)fs.writeFileSync(path.join(dir,f),originalStrip(f,fs.readFileSync(path.join(root,f),'utf8')));
+  for(const f of FILES)fs.writeFileSync(path.join(dir,f),P.stripReviewedP1(f,fs.readFileSync(path.join(root,f),'utf8')));
   return dir;
 }
 const STEP=`G.autoSave=false;function __step(){const b=Math.floor(G.day/30);for(let i=0;i<60;i++){G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();if(Math.floor(G.day/30)>b){monthTick();break;}}}`;
 function world(r){const h=runtime({root:r});h.sb.__s=SAVE;assert.equal(h.run('deserialize(__s)'),true);h.run(STEP);return h;}
 
 test('arındırılmış kaynaklar PERF.1 öncesi baytların kendisi: economy.js 96H.9/96H.10 özeti, economic-ledger.js MP.6.4 özeti',()=>{
-  assert.equal(sha(P.stripReviewedP1('economy.js',fs.readFileSync(path.join(root,'economy.js'),'utf8'))),'5d412d488760ae2b7193b13822b747788130b63ed782e62bfbd3223154b69d22');
-  assert.equal(sha(P.stripReviewedP1('economic-ledger.js',fs.readFileSync(path.join(root,'economic-ledger.js'),'utf8'))),'67d07f3ee4777cd7c246c8b37dda7cf1577cf86c19a6edeba68945a5d3063501');
-  for(const f of ['economy.js','economic-ledger.js'])assert.notEqual(P.stripReviewedP1(f,fs.readFileSync(path.join(root,f),'utf8')),fs.readFileSync(path.join(root,f),'utf8'),f+' carries the reviewed PERF.1 block');
+  const expected={'economy.js':'5d412d488760ae2b7193b13822b747788130b63ed782e62bfbd3223154b69d22','economic-ledger.js':'67d07f3ee4777cd7c246c8b37dda7cf1577cf86c19a6edeba68945a5d3063501'};
+  for(const [file,hash] of Object.entries(expected)){
+    const source=fs.readFileSync(path.join(root,file),'utf8');
+    const beforePerf=stripSetup(file,stripPilot(file,source));
+    const restored=P.stripReviewedP1(file,beforePerf);
+    assert.equal(sha(restored),hash);
+    assert.notEqual(restored,beforePerf,file+' carries the reviewed PERF.1 block');
+    assert.throws(()=>stripPilot(file,source+'\n'),/exact source before the strategic pilot/);
+  }
 });
 test('kontrol ve aday aynı geç oyun Save8\'inden 3 ay: her ay Save8 ve RNG birebir; aday ticaret rotasını yeniden hesaplamaz',()=>{
   const dir=controlRoot();try{

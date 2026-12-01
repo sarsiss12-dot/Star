@@ -6,6 +6,7 @@ const path=require('node:path');
 const {createHash}=require('node:crypto');
 const {fresh}=require('../../tests/helpers/dispatch-fixture');
 const {setup}=require('../../tests/helpers/96a-fixture');
+const {strategicCorridor}=require('../../tests/helpers/stratejik-kaynak-pilot.cjs');
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const [candidate,...baselines]=process.argv.slice(2).map(p=>path.resolve(p));
@@ -38,4 +39,18 @@ for(const root of baselines){
   outputs.push({build:raw.pkg.build,saveSha256:sha(raw.pkg.save8),packSha256:sha(JSON.stringify(raw.pkg)),
     rng:h.run('RND_STATE'),receipts:J(h,'G.commerce.convoys.map(v=>({resource:v.r,amount:v.delivered,receipt:v.receipt}))')});
 }
-console.log(JSON.stringify(outputs,null,2));
+const pilot=fresh(0,candidate);
+pilot.run(strategicCorridor);
+pilot.run(`seller.techs.m_nullit=true;
+  for(let i=0;i<4;i++)strategicExtraction(seller);
+  if(!executeDeal({from:seller.id,to:buyer.id,give:[{t:'cargo',r:'nul',v:4}],want:[]}))throw Error('Stratejik sefer kurulamadı');
+  sailHalf(6);`);
+assert(pilot.run('G.commerce.convoys[0].loaded===4&&G.commerce.convoys[0].receipt===null'));
+const old=fresh(0,baselines.at(-1));
+old.sb.pilotSave=pilot.run('serialize()');
+const before=old.run('serialize()');
+const resumed=old.run('deserialize(pilotSave)');
+assert.equal(resumed,false);
+const downgrade={build:outputs.at(-1).build,resumed,reason:J(old,'saveLoadReject()'),worldSame:old.run('serialize()')===before};
+assert(downgrade.worldSame);
+console.log(JSON.stringify({upgrade:outputs,downgrade},null,2));
