@@ -30,3 +30,5 @@ python tools/verify-release.py
 ```
 
 Üç performans ve Save8 girdisi `reports/codex/evidence/p56-kabul0/perf/girdi/` altında. Girdi adları `ulu-11-m120.save.gz`, `s500-11-m120.save.gz` ve `s500-11-m180.save.gz`. [Kanıtlar](evidence/stratejik-kaynak-pilot0/)
+
+Aktif pilot için `etkin-s500-23-m120.save.gz` kullanılır. Kontrol kökü adayın geçici kopyasıdır. Bu kopyanın `ai.js` dosyasındaki `STRATEGIC_AI_ENABLED` başlangıç değeri `false` yapılır. İlk koşu `SAMPLES=16`, tekrar `SAMPLES=24` ile yapılır. [Girdi ve çıktılar](evidence/stratejik-kaynak-pilot0/perf/)

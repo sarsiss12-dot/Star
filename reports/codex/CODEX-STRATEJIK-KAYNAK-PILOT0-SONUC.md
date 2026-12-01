@@ -20,6 +20,8 @@ Yataklar ayrı bir tohum akışıyla, başlangıç kolonileri dışında ve fark
 - AI devlet 1 çıkarma araştırmasını seçti, tesisi ödedi ve sıfırdan 5 Aether üretti. AI devlet 3 taramadan önce bu tedarikçiyi seçemedi. Tarama sonrası kullanım araştırmasını tamamladı ve 3 Aether için **60 Etki** ödedi. Satıcıda 2 Aether kaldı. Alıcı tek makbuzdan önce stratejik stok almadı ve teslimde aldığı üçünü reaktöre harcadı. Rotasız ve Etki rezervi altındaki teklifler reddedildi. Normal korvet kullanılabilir kaldı. [Hedefli 9 test ve ham miktarlar](evidence/stratejik-kaynak-pilot0/odak/stratejik_kaynak_pilot0.log.gz)
 - İki rakip AI aynı Nulllit tesisini sırayla gerçek `captureSystem` yoluyla ele geçirdi. İlk fetihte satıcıda 4, araştırmasız yeni sahibinde 0 kaldı. Yeni sahip araştırmayı açınca 1 üretti. Sistem geri alındığında önceki stoklarda transfer olmadı ve yeni aylık birim tekrar ilk sahibine yazıldı. [Fetih kanıtı](evidence/stratejik-kaynak-pilot0/fetih.json)
 
+AI satın alma denemesi birim başına 20 Etki, en çok 150 günlük tahmini varış, mevcut ortak rota bütçesi ve ekonomik emniyet kapıları kullanıyor. Yerleşik üretici, açık tesis emri veya yoldaki ithalat ikinci siparişi önlüyor. 30 sıçrama insan taraflı kontrollü lojistik kanıtıdır. AI’ın uçtan uca uzak alışı ve kullanımı 18 sıçramada doğrulandı.
+
 ## Doğal kampanya
 
 Karşılaştırma aynı yeni galaksi ve başlangıç Save8’iyle. `kapalı` kolunda yalnız pilot AI kararları kapalı. 100/11 kapalı kol doğal olarak 198. ayda bitti ve açık kol 240 ayı tamamladı. Diğer çiftler 120 ayı tamamladı. P57 arşivi ayrı klasik regresyon referansıdır. P57 ile farklar, ortak kabul edilen A+B tabanı ve diğer oyun olaylarını da içerir.
@@ -62,7 +64,7 @@ Stok oluşan 500/23 ve 500/404 kampanyaları gözlemciyle tekrarlandı. Başlang
 
 İlk AI→misafir denemesi `pact`/`intel` sözlüğü kurulmadan başladığı için fikstürde durdu (7/1). Aynı iddia, düzeltilen önkoşulla yeniden test edildi (8/0). Fiziksel Android, LAN, uzak internet ve canlı Render **NOT RUN**. [Chromium günlükleri ve ayna verileri](evidence/stratejik-kaynak-pilot0/mp/)
 
-p53 (`1dec7046fa843203e94fb74ab2733e7e04bf3738`) ve p57 (`ec0fa3b72c65b2a2a7cd1f8143da6e99fbd4cb28`) Save8/MP4 paketleri mevcut konvoyla açıldı. Rota, makbuz, klasik kaynak hareketi ve RNG eski motorla aynı. P0 kontrolüyle aynı eski Save8’ler üçer ay ilerletildi. 100/120, 500/120 ve 500/180 girdilerinde dokuz kontrolün tamamı Save8 baytı ve RNG olarak eşit. 18 sıçramalık yeni Save8 iki kez yüklenip devam ettirildi ve yine birebir aynı kayıt/RNG verdi. Stratejik konvoy taşıyan yeni kayıt eski p57’de reddedildi ve açık dünya bayt olarak korundu. Pilot istemciler kendi geliştirme kaynağıyla eşlenir. [Eski paketler ve geri yükleme reddi](evidence/stratejik-kaynak-pilot0/eski-kayit.json) · [P0 eşdeğerlik izleri](evidence/stratejik-kaynak-pilot0/save8/) · [Kaynak manifesti](evidence/stratejik-kaynak-pilot0/manifest.log)
+p53 (`1dec7046fa843203e94fb74ab2733e7e04bf3738`) ve p57 (`ec0fa3b72c65b2a2a7cd1f8143da6e99fbd4cb28`) Save8/MP4 paketleri mevcut konvoyla açıldı. Rota, makbuz, klasik kaynak hareketi ve RNG eski motorla aynı. P0 kontrolüyle aynı eski Save8’ler üçer ay ilerletildi. 100/120, 500/120 ve 500/180 girdilerinde dokuz kontrolün tamamı Save8 baytı ve RNG olarak eşit. 18 sıçramalık yeni Save8 iki kez yüklenip devam ettirildi ve yine birebir aynı kayıt/RNG verdi. Stratejik konvoy taşıyan yeni kayıt eski p57’de reddedildi ve açık dünya bayt olarak korundu. Chromium oturumlarında bütün istemciler aynı pilot kaynağını kullandı. Karışık p57–pilot istemci oturumu **NOT RUN**. [Eski paketler ve geri yükleme reddi](evidence/stratejik-kaynak-pilot0/eski-kayit.json) · [P0 eşdeğerlik izleri](evidence/stratejik-kaynak-pilot0/save8/) · [Kaynak manifesti](evidence/stratejik-kaynak-pilot0/manifest.log)
 
 | Eski Save8 | CPU medyan p57 → pilot, ms | CPU p95 p57 → pilot, ms | ABBA p95 | A/A p95 |
 |---|---:|---:|---:|---:|
@@ -72,6 +74,8 @@ p53 (`1dec7046fa843203e94fb74ab2733e7e04bf3738`) ve p57 (`ec0fa3b72c65b2a2a7cd1f
 | 500/16 ay 180 tekrar | 2.867,81 → 3.078,39 | 3.332,29 → 3.423,91 | +%2,75 | −%1,61 |
 
 Her kolda 16 örnek, ısınma ve aynı girdi. Üç girdide p57 ile RNG aynı. Bayt eşdeğerliği yukarıdaki P0 kontrolüne ait. Ay 180 ilk A/A sonucu gürültü sınırını aştı. Tekrarda medyan yaklaşık %7,34 arttı ve p95 +%2,75 ile %5 sınırının altında kaldı. Ölçümler eski Save8’lerle normal simülasyonun CPU maliyetini kapsıyor. [İlk ABBA/A/A](evidence/stratejik-kaynak-pilot0/perf/abba.json) · [Ay 180 tekrarı](evidence/stratejik-kaynak-pilot0/perf/abba-m180-tekrar.json)
+
+Ek ölçümde 500/23 ay 120 yeni pilot Save8’i kullanıldı. Girdi gerçek Nulllit üretimi içeriyor. Kontrolde yalnız stratejik AI kararları kapalıydı. İlk 16 örnekte p95 +%8,94, A/A +%11,58. 24 örnekli tekrarda p95 −%3,17, A/A +%3,04 ve medyan +%0,81. İki deneyde Save8 ve RNG eşit kaldı. Bu ölçümde %5 üzeri bir gerileme tekrarlanmadı. Çok sayıda eşzamanlı stratejik konvoyla CPU stres testi **NOT RUN**. [Yeni pilot girdisi](evidence/stratejik-kaynak-pilot0/perf/etkin-s500-23-m120.save.gz) · [İlk ölçüm](evidence/stratejik-kaynak-pilot0/perf/abba-etkin.json) · [Tekrar](evidence/stratejik-kaynak-pilot0/perf/abba-etkin-tekrar.json)
 
 ## Node regresyonu
 
