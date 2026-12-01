@@ -760,7 +760,7 @@ const Commerce={
  },
  /* STRATEJİK-TALEP.1: satıcının meşru ticari ilanı. Satıcı AI yalnız KENDİ fazlasını (uygulama teknolojisi varsa bir siparişi
     kendine ayırır) temaslı, ticaret anlaşmalı (pairGate açık) ve limanlı AI ortaklarına duyurur. Stok miktarı, tesis ya da üretim
-    verisi gitmez; alıcıda aiTalk içinde 180 gün geçerli kayıt kalır (misafir aynası aiTalk'ı ayıklar). İnsana ilan yok: insanın
+    verisi gitmez; yalnız satıcının limanını zaten tanıyan (identifiedPort) alıcıya; alıcıda aiTalk içinde 180 gün geçerli kayıt kalır (misafir aynası aiTalk'ı ayıklar). İnsana ilan yok: insanın
     yolu aiStrategicPlayerOffer + kendi onayı. Rota hesabı yok; RNG yok. */
  aiStrategicAnnounce(seller){
   if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return 0;
@@ -770,7 +770,8 @@ const Commerce={
    if((seller.res[key]||0)<order+keep||seller.aiTalk?.[out]?.until>G.day)continue;
    (seller.aiTalk||={})[out]={until:G.day+90};
    for(const b of G.emps){
-    if(b===seller||!b.ai||b.id===0||b.dead||b.wild||b.crisisSide||!seller.contact[b.id]||!b.contact[seller.id]||this.pairGate(seller,b)||!tradeHubs(b).length)continue;
+    if(b===seller||!b.ai||b.id===0||b.dead||b.wild||b.crisisSide||!seller.contact[b.id]||!b.contact[seller.id]||this.pairGate(seller,b)||!tradeHubs(b).length||
+     !tradeHubs(seller).some(id=>this.identifiedPort(b,G.sys[id],seller)))continue;   /* alıcı satıcının limanını tanımıyorsa ilan işe yaramaz */
     (b.aiTalk||={})['strategic-ilan:'+seller.id+':'+key]={until:G.day+180};told++;
    }
   }

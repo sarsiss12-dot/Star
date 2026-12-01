@@ -109,10 +109,10 @@ test('T1b · uzun klasik araştırma dalı tutarken gerekçeli halka araya girer
   assert.ok(r.progress>=500,'banka geri geldi');});
 
 /* ---- Faz C: satıcının meşru ticari ilanı (Commerce.aiStrategicAnnounce) ---- */
-/* Satıcı canlı görülmüyor (alıcının gözcüsü yok, yüzey taraması da yok); yalnız ilan bilgi kanalıdır. */
+/* Satıcı canlı görülmüyor (alıcının gözcüsü yok) ve yatağı taranmadı; alıcı sistemi / limanı geçmişten tanıyor. Bilgi kanalı yalnız ilan. */
 function ilanWorld(){
   const h=aetherWorld();
-  h.run(`hide();G.sys[0].surv=G.sys[0].surv.filter(id=>id!==buyer.id);G.sys[0].seen=G.sys[0].seen.filter(id=>id!==buyer.id);`);
+  h.run(`hide();G.sys[0].surv=G.sys[0].surv.filter(id=>id!==buyer.id);`);
   return h;
 }
 
@@ -132,7 +132,7 @@ test('C1 · ilan: görülmeyen satıcı ilanla tedarikçi olur, alıcı önkoşu
   assert.deepEqual(Object.keys(r.rec[0][1]),['until'],'yalnız geçerlilik süresi; miktar / tesis / üretim yok');
   assert.equal(r.again,0,'satıcı 90 gün içinde yeniden duyurmaz');});
 
-test('C2 · ilan kapıları: fazla yok, uygulama teknolojisi varken kendi siparişini ayırır, ticaret anlaşmasız / limansız / insan alıcıya yok',()=>{
+test('C2 · ilan kapıları: fazla yok, uygulama teknolojisi varken kendi siparişini ayırır, ticaret anlaşmasız / limansız / liman tanınmıyor / insan alıcıya yok',()=>{
   const h=ilanWorld();
   const r=J(h,`(()=>{const out={};const clear=()=>{for(const e of G.emps)for(const k of Object.keys(e.aiTalk||{}))if(k.startsWith('strategic-ilan'))delete e.aiTalk[k];};
     seller.res.aet=2;out.low=Commerce.aiStrategicAnnounce(seller);clear();
@@ -140,6 +140,7 @@ test('C2 · ilan kapıları: fazla yok, uygulama teknolojisi varken kendi sipari
     seller.res.aet=6;out.keepOk=Commerce.aiStrategicAnnounce(seller);clear();delete seller.techs.f_aether;
     delete seller.pact[buyer.id];out.noPact=Commerce.aiStrategicAnnounce(seller);clear();seller.pact[buyer.id]=true;
     const port=G.sys[18].planets[0].col.b.liman;delete G.sys[18].planets[0].col.b.liman;out.noPort=Commerce.aiStrategicAnnounce(seller);clear();G.sys[18].planets[0].col.b.liman=port;
+    const seen=G.sys[0].seen.slice();G.sys[0].seen=seen.filter(id=>id!==buyer.id);out.unknownPort=Commerce.aiStrategicAnnounce(seller);clear();G.sys[0].seen=seen;
     buyer.ai=false;out.human=Commerce.aiStrategicAnnounce(seller);out.humanRec=Object.keys(buyer.aiTalk).filter(k=>k.startsWith('strategic-ilan:')).length;clear();buyer.ai=true;
     seller.crisis='enerji';out.crisis=Commerce.aiStrategicAnnounce(seller);seller.crisis=null;clear();
     out.ok=Commerce.aiStrategicAnnounce(seller);
@@ -149,6 +150,7 @@ test('C2 · ilan kapıları: fazla yok, uygulama teknolojisi varken kendi sipari
   assert.ok(r.keepOk>=1,'iki sipariş varsa duyurur');
   assert.equal(r.noPact,0,'ticaret anlaşması yok');
   assert.equal(r.noPort,0,'alıcıda liman yok');
+  assert.equal(r.unknownPort,0,'alıcı satıcının limanını tanımıyor');
   assert.equal(r.human,0);assert.equal(r.humanRec,0,'insana ilan kaydı yazılmaz');
   assert.equal(r.crisis,0,'satıcı krizde');
   assert.ok(r.ok>=1,'pozitif kontrol');});
@@ -190,5 +192,67 @@ test('C5 · gizlilik: ilan aiTalk içinde; misafir aynası aiTalk ayıklar (STRI
     return {same:a===JSON.stringify(buyer.aiTalk),has11:a.includes('11')};})()`);
   assert.equal(r.same,true,'kayıt stok miktarından bağımsız');
   assert.equal(r.has11,false);});
+
+/* ---- T6: 150 gün sınırı — karar ETA'sı ile gerçek varış ayrı ölçülür (sınır DEĞİŞTİRİLMEDİ) ---- */
+test('T6 · 149 / 149,5 / 150 / 151 / 152,5 gün: karar ETA, kabul ve gerçek varış günü',()=>{
+  const rows=[];
+  for(const gap of [145,145.5,146,147,148.5]){
+    const h=fresh(0,ROOT);
+    h.run(strategicCorridor.replace('buyer=G.emps[0]','buyer=G.emps[3]'));
+    h.run(`for(let i=0;i<=18;i++)G.sys[i].x=1000+${gap}*i;
+      mine.t='gaz';mine.hab=true;mine.strategic='aet';delete mine.col.b.nullit_ocagi;mine.col.b.aether_ayirici=1;
+      seller.techs.m_aether=true;seller.res.aet=6;
+      for(const e of [seller,buyer]){e.inc.ene=20;e.crisis=null;e.shortage=false;e.res.ene=Math.max(e.res.ene,400);e.res.min=Math.max(e.res.min,600);e.res.etk=400;e.aiStrategy=null;}
+      buyer.techs.f_reaktor=buyer.techs.f_sensor=buyer.techs.f_aether=true;newFleet(buyer,0,[{c:'bil'}]);
+      var path=[...Array(19).keys()];
+      var eta=path.slice(1).reduce((sum,id,i)=>sum+Math.max(1,dist(G.sys[path[i]],G.sys[id])/Commerce.speed),2*Commerce.prepareDays);
+      var etk0=buyer.res.etk,ok=Commerce.aiStrategicTrade(buyer,{routes:96}),d0=G.day,arr=null;
+      for(let i=0;i<480&&arr===null;i++){G.day+=.5;Commerce.tick(.5);if(buyer.res.aet>=3)arr=G.day-d0;}`);
+    rows.push(J(h,`({gap:${gap},eta,ok,arr,paid:etk0-buyer.res.etk,aet:buyer.res.aet||0,sellerAet:seller.res.aet})`));
+  }
+  console.log('T6 '+JSON.stringify(rows));
+  const [a,b,c,d,e]=rows;
+  assert.ok(Math.abs(a.eta-149)<1e-9&&Math.abs(b.eta-149.5)<1e-9&&Math.abs(c.eta-150)<1e-9&&Math.abs(d.eta-151)<1e-9&&Math.abs(e.eta-152.5)<1e-9);
+  for(const r of [a,b]){assert.equal(r.ok,true,JSON.stringify(r));assert.equal(r.aet,3);assert.equal(r.paid,60,'Etki bir kez');
+    assert.ok(r.arr<r.eta&&r.eta-r.arr<=2,'gerçek varış karar ETA\'sından en çok 2 gün önce '+JSON.stringify(r));}
+  /* 150 gün: kayan nokta toplamı 150,000…03 → mevcut "eta>150" kuralı reddeder (bulgu; kural değiştirilmedi). */
+  for(const r of [c,d,e]){assert.equal(r.ok,false,JSON.stringify(r));assert.equal(r.aet,0);assert.equal(r.paid,0);assert.equal(r.sellerAet,6,'stok kopyası / kaybı yok');}});
+
+/* ---- T9: sıfır stoktan gerçek AI kararlarıyla araştırma → ilan → satın alma → yükleme → varış → reaktör ---- */
+test('T9 · uçtan uca: satıcı çıkarır ve ilan eder, alıcı zinciri araştırır, satın alır, kargo varır, Aether reaktörü kurulur',()=>{
+  const h=fresh(0,ROOT);
+  h.run(strategicCorridor.replace('buyer=G.emps[0]','buyer=G.emps[3]'));
+  h.run(`mine.t='gaz';mine.hab=true;mine.strategic='aet';delete mine.col.b.nullit_ocagi;
+    delete seller.techs.m_aether;seller.techs.m_robot=true;
+    buyer.techs.f_reaktor=true;delete buyer.techs.f_sensor;delete buyer.techs.f_aether;
+    for(const e of [seller,buyer]){e.inc.ene=20;e.inc.ara=400;e.crisis=null;e.shortage=false;e.rq={};e.rp={fiz:0,top:0,muh:0};e.res.ara=0;e.aiStrategy=null;
+      e.res.ene=Math.max(e.res.ene,600);e.res.min=Math.max(e.res.min,900);e.res.etk=Math.max(e.res.etk,400);e.res.ala=Math.max(e.res.ala,400);}
+    G.sys[0].surv=G.sys[0].surv.filter(id=>id!==buyer.id);   /* alıcı sistemi tanıyor ama yatağı taramadı ve canlı görmüyor */
+    var log=[];var step=(e,b)=>{e.rq[b]=null;autoResearch(e,b);const id=e.rq[b];if(id){e.rp[b]=techCost(e,id);e.res.ara=0;researchTick(e);}return id;};
+    log.push(['satici-muh',step(seller,'muh')]);
+    aiTurn(seller);log.push(['tesis-sirada',mine.col.q.some(q=>q.key==='aether_ayirici')]);
+    for(let i=0;i<6;i++){G.day+=30;colonyBuildTick(30);}
+    for(let i=0;i<6&&(seller.res.aet||0)<6;i++){G.day+=30;economyTick(false);EconomyLedger.closeMonth();}
+    log.push(['satici-stok',seller.res.aet]);
+    log.push(['alici-ara-dusuk',(buyer.rq.fiz=null,autoResearch(buyer,'fiz'),buyer.rq.fiz)]);   /* fikstür kolonisi ~24 ara/ay: 36 ay ufku zinciri karşılamaz */
+    buyer.inc.ara=400;buyer.rq.fiz=null;
+    log.push(['ilan-oncesi-alici',step(buyer,'fiz')]);buyer.rq.fiz=null;buyer.techs.f_sensor=false;delete buyer.techs.f_sensor;
+    G.commerce.aiAt={};Commerce.aiTick();
+    log.push(['ilan',Object.keys(buyer.aiTalk).filter(k=>k.startsWith('strategic-ilan:'))]);
+    log.push(['alici-1',step(buyer,'fiz')]);log.push(['alici-2',step(buyer,'fiz')]);
+    G.commerce.aiAt={};Commerce.aiTick();
+    var conv=G.commerce.convoys.find(v=>v.r==='aet'&&v.to===buyer.id);log.push(['konvoy',conv&&conv.loaded]);
+    sailHalf(260);log.push(['varis',buyer.res.aet||0]);
+    aiTurn(buyer);colonyBuildTick(400);
+    log.push(['reaktor',G.sys[18].planets[0].col.b.aether_reaktor||0],['kalan',buyer.res.aet||0]);`);
+  const L=Object.fromEntries(J(h,'log'));
+  console.log('T9 '+JSON.stringify(L));
+  assert.notEqual(L['alici-ara-dusuk'],'f_sensor','düşük araştırma gelirinde plan yok');
+  assert.equal(L['satici-muh'],'m_aether');assert.equal(L['tesis-sirada'],true);assert.ok(L['satici-stok']>=6,JSON.stringify(L));
+  assert.notEqual(L['ilan-oncesi-alici'],'f_sensor','ilan / görüş yokken plan yok');
+  assert.deepEqual(L.ilan,['strategic-ilan:1:aet']);
+  assert.equal(L['alici-1'],'f_sensor');assert.equal(L['alici-2'],'f_aether');
+  assert.equal(L.konvoy,3,'gerçek yükleme');assert.equal(L.varis,3,'fiziksel varış');
+  assert.equal(L.reaktor,1,'özel bina');assert.equal(L.kalan,0,'malzeme bir kez tüketildi');});
 
 end();
