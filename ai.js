@@ -1745,7 +1745,40 @@ function aiStrategicResearch(e,branch){
   const local=aiStrategicSites(e,key);
   if(branch==='muh'?local.length||key==='aet'&&aiStrategicHabitat(e):local.some(x=>x.p.col.b[material.mine])||!aiStrategicNeed(e,key)||tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return id;
  }
+ return aiStrategicPrerequisite(e,branch);
+}
+/* STRATEJİK-TALEP.1: uygulama teknolojisi henüz researchReady değilken önkoşul zinciri. Yalnız somut ve meşru bir kullanım
+   fırsatı varsa (kendi çalışan tesisi, elde tam sipariş stoğu ya da canlı görülen limanlı üretici), savaş / savunma odağında
+   değilken ve eksik zincirin toplam bedeli mevcut aylık araştırma gelirinin STRATEGIC_PLAN_MONTHS katını aşmıyorsa: rotanın
+   (researchRoute) bu daldaki ilk hazır halkası. Yalnız Nulllit var diye pahalı Zırhlı ağacı zorlanmaz; RNG ve yeni kayıt alanı yok. */
+const STRATEGIC_PLAN_MONTHS=36;
+function aiStrategicUse(e,key){
+ const material=STRATEGIC[key];
+ if(aiStrategicSites(e,key).some(x=>x.p.col.b[material.mine]))return 'own-mine';
+ if(!aiStrategicNeed(e,key))return 'stock';
+ if(tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return 'supplier';
  return null;
+}
+function aiStrategicPrerequisite(e,branch){
+ if(['war','defend'].includes(e.aiStrategy?.goal))return null;
+ const ara=Math.max(0,e.inc?.ara||0);
+ for(const key of STRATEGIC_IDS){
+  const apply=STRATEGIC[key].apply;
+  if(e.techs[apply]||researchReady(e,apply)||!aiStrategicUse(e,key))continue;
+  const route=researchRoute(e,apply);if(!route.ok)continue;
+  const missing=route.order.filter(k=>!e.techs[k]);
+  if(missing.reduce((n,k)=>n+techCost(e,k),0)>STRATEGIC_PLAN_MONTHS*ara)continue;
+  const next=missing.find(k=>TECHS[k].b===branch&&researchReady(e,k));
+  if(next)return next;
+ }
+ return null;
+}
+/* STRATEJİK-TALEP.1: dalı uzun bir klasik araştırma tutarken gerekçeli stratejik seçim beklemez. setResearchCurrent eski
+   ilerlemeyi bankaya yazar (kayıp yok); seçilen stratejik halka zaten sürüyorsa dokunulmaz. syncResearchPlan'dan çağrılır. */
+function aiStrategicRefocus(e,branch){
+ if(!e.ai||!G.cfg.strategic||branch==='top')return false;
+ const pick=aiStrategicResearch(e,branch);
+ return !!pick&&pick!==e.rq[branch]&&setResearchCurrent(e,branch,pick);
 }
 function aiStrategicBuild(e){
  if(!aiStrategicEconomyReady(e))return;
