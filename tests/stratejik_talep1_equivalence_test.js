@@ -2,8 +2,9 @@
 /* STRATEJİK-TALEP.1 — tek oyunculu eşdeğerlik (kontrol = PR87 pilotu, STARS_CONTROL_ROOT = git archive 0e0a854; yoksa NOT RUN).
    Aynı tohumdan yeni oyun, kontrol ve aday aynı gerçek gün adımlarıyla; her ay Save8 SHA-256 + RNG.
    (1) Stratejik kaynaklar KAPALI (cfg.strategic=false; eski p53/p57 dünyaları gibi): yeni kod hiç çalışmaz → 48 ay birebir.
-   (2) Stratejik AÇIK: bu faz BİLEREK üç AI kararını değiştirir — aiStrategicPrerequisite (önkoşul halkası), aiStrategicRefocus
-       (dalı gerekçeli halkaya çevirir), Commerce.aiStrategicAnnounce (ilan yazar). İlk tetikten ÖNCEKİ her ay iki kol birebir.
+   (2) Stratejik AÇIK: bu faz BİLEREK beş AI kararını değiştirir — aiStrategicPrerequisite (önkoşul halkası), aiStrategicRefocus
+       (dalı gerekçeli halkaya çevirir), Commerce.aiStrategicAnnounce (ilan yazar), mineral ufku (stok <320 iken hazır) ve stratejik
+       alım önizlemesinde yakın liman çifti (freightPlan near). İlk tetikten ÖNCEKİ her ay iki kol birebir.
    (3) Eski kayıt: kontrolde 60 ay oynanmış stratejik Save8 adayda açılır, yükle → kaydet bayt bayt aynı. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),fs=require('fs'),{runtime}=require('./helpers/runtime');
 const CTL=process.env.STARS_CONTROL_ROOT;let pass=0,fail=0;const ROOT=path.resolve(__dirname,'..');
@@ -12,7 +13,9 @@ const STEP=`var __step=()=>{const m0=Math.floor(G.day/30);let g=0;while(Math.flo
 const TRIG=`var TRIG=null;const T=k=>{if(TRIG===null)TRIG={d:G.day,k};};
 {const f=aiStrategicPrerequisite;aiStrategicPrerequisite=function(){const r=f.apply(this,arguments);if(r)T('prerequisite:'+r);return r;};}
 {const f=aiStrategicRefocus;aiStrategicRefocus=function(){const r=f.apply(this,arguments);if(r)T('refocus');return r;};}
-{const f=Commerce.aiStrategicAnnounce;Commerce.aiStrategicAnnounce=function(){const r=f.apply(this,arguments);if(r)T('ilan');return r;};}`;
+{const f=Commerce.aiStrategicAnnounce;Commerce.aiStrategicAnnounce=function(){const r=f.apply(this,arguments);if(r)T('ilan');return r;};}
+{const f=aiStrategicEconomyReady;aiStrategicEconomyReady=function(e){const r=f.apply(this,arguments);if(r&&e.res.min<320)T('mineral-ufku');return r;};}
+{const f=Commerce.freightPlan;Commerce.freightPlan=function(n,o){if(o&&o.near>0)T('yakin-liman');return f.apply(this,arguments);};}`;
 function run(root,seed,size,ais,months,strategic,cand){const h=runtime({root});
   h.run(`resetSetupNaming();Object.assign(CFG,{seed:${seed},size:'${size}',aiCount:${ais}});setupGame({...CFG${strategic?'':',strategic:false'}});G.autoSave=false;`+STEP+(cand?TRIG:'var TRIG=null;'));
   const out=[];for(let m=0;m<months;m++){h.run('__step()');out.push(sha(h.run('serialize()'))+':'+h.run('RND_STATE'));}
