@@ -2,7 +2,13 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — FED-AI-SİYASET.0 (p56 / MP.8.9b55, 25 Kasım 2026)
+## Son teslim — STRATEJİK-TALEP.1 (p57 kimliği, yayın yok; 1 Aralık 2026)
+
+- Ayrıntı: `reports/codex/STRATEJIK-TALEP1-SONUC.md` (§13 yanıtları), devir `STRATEJIK-TALEP1-DEVIR.md`, kanıt `reports/codex/evidence/stratejik-talep1/`. Dal `claude/stars-stratejik-talep1` (taban görev dalı `0e0a854` = PR #87 pilotu + görev). Karar KISMEN: 96h10p57 / MP.8.9b56 aynı, ZIP yok; manifest yalnız SHA (pilot deseni).
+- `ai.js`: `aiStrategicPrerequisite` (36 × araştırma geliri ufku, ucuz denetim önce, `aiStrategicUse` en son), `aiStrategicRefocus` (`economy.js syncResearchPlan`), ilanlı tedarikçi, mineral ufku `res.min+6·inc.min≥320`. `commerce.js`: `aiStrategicAnnounce` (yalnız limanını tanıyan AI ortağa, `aiTalk`), `freightPlan near` (`strategicNear:2`). Yeni bilgi yolunda `aiView` → `aiWithPreservedPowerCache` şart (Save8 `_powC/_press`).
+- Doğal: P3 500/23 ve 500/404 240 ayda AI–AI Nulllit teslimi + Hiperkalkan; P0 / P2c 0. 500 sistemde eski stratejik alım rota bütçesine (6·hb·hs+6 > 96) hiç sığmıyordu. Test `stratejik_talep1_test.js` (14), `STARS_CONTROL_ROOT=<git archive 0e0a854> stratejik_talep1_equivalence_test.js` (6), araçlar `research/stratejik-talep1/` (huni, satın alma hunisi, kalite, plasebo, stres). Tam Node 260 / 6.914 / 49 (faz95d Node v22).
+
+## Önceki teslim — FED-AI-SİYASET.0 (p56 / MP.8.9b55, 25 Kasım 2026)
 
 - Ayrıntı: `reports/claude/FED-AI-SIYASET0-SONUC.md` (24 bölüm, 20 soru), devir `FED-AI-SIYASET0-DEVIR.md`, kanıt `reports/claude/evidence/fed-ai-siyaset0/`. Dal `claude/stars-fed-ai-siyaset0`, taslak PR #81 (taban p55 `914c003`). ZIP `releases/stars-faz96h10p56.zip`, kayıt `RELEASE-FED-AI-SIYASET0.json`. p56 paket yükleyicisi p41–p55 kabul eder. Save8 şeması değişmedi. Otomatik kabul; Android / internet / Render NOT RUN.
 - Yalnız `ai.js`. Federasyon üye sesi + çıkışı: `aiFedMismatch` (tür uyumu farkı ≥0,35, destek, reddedilmiş/kilitli reform), `aiFedMemberReform` (mevcut `proposeFedMotion('reform')`, `_fedReformAsk` 4 yıl), `aiFedStayReview` çözülemeyen uyumsuzluğu çatışmaya katar (p55'te doymuş ilişki yüzünden ayrılış ölü koddu), reform oyunda iyi niyet ≤ +0,1. Tek katılım kapısı `aiFedWilling` → `aiFedLeftRecently` + `aiFedDoctrineBar` (başvuru, davet, kabul oyu sonrası AI kabulü, `aiStrategicDiplomacy`, yaşayabilir alternatif). Yeni AI katılım yolu bu kapıyı çağırmalı.

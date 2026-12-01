@@ -1,6 +1,6 @@
 # STRATEJİK-TALEP.1 sonuç raporu
 
-**KARAR: __KARAR__.** Doğal 500 sistem / 16 AI kampanyasında iki farklı tohumda (23 ve 404) AI–AI stratejik Nulllit sözleşmesi, gerçek fiziksel konvoy, makbuzlu teslim ve teslimden sonra alıcının **Hiperkalkan Zırhlısı** üretmesi görüldü. Aynı başlangıç Save8'inden koşan PR #87 kontrolü (P0) aynı dünyalarda 240 ayda **sıfır** sözleşme verdi. Sürüm kimliği değişmedi (96h10p57 / MP.8.9b56), yeni ZIP yok. [Görev](../../STRATEJIK-TALEP1.md) · [Devir](STRATEJIK-TALEP1-DEVIR.md) · [Kanıt](evidence/stratejik-talep1/) · Taslak PR __PR__
+**KARAR: KISMEN** (geliştirme hedefi doğal kanıtla karşılandı; yayın yapılmadı). Doğal 500 sistem / 16 AI kampanyasında iki farklı tohumda (23 ve 404) AI–AI stratejik Nulllit sözleşmesi, gerçek fiziksel konvoy, makbuzlu teslim ve teslimden sonra alıcının **Hiperkalkan Zırhlısı** üretmesi görüldü. Aynı başlangıç Save8'inden koşan PR #87 kontrolü (P0) aynı dünyalarda 240 ayda **sıfır** sözleşme verdi. Sürüm kimliği değişmedi (96h10p57 / MP.8.9b56), yeni ZIP yok. [Görev](../../STRATEJIK-TALEP1.md) · [Devir](STRATEJIK-TALEP1-DEVIR.md) · [Kanıt](evidence/stratejik-talep1/) · Taslak PR __PR__
 
 ## Kaynak
 
@@ -109,11 +109,28 @@ p95 gerilemesi hiçbir girdide %5'i aşmadı. 100/9 medyanı +%5,08 A/A gürült
 
 ## Node regresyonu
 
-__NODE__
+`STARS_TEST_WORKERS=1 STARS_TEST_TIMEOUT_MS=180000 node tests/run-all.js`, Node v22.23.5, son HEAD `990ff3c`:
+
+| Tarama | Paket | PASS | FAIL | NOT RUN |
+|---|---:|---:|---:|---:|
+| PR #87 pilot son taraması (Node 24) | 258 | 6.903 | 46 | 10 |
+| İlk tam koşu (manifest / koruma güncellenmeden) | 260 | 6.909 | 54 | 11 |
+| **Son tam koşu** | **260** | **6.914** | **49** | **11** |
+
+Son koşuda pilota göre paket farkı yalnız: yeni `stratejik_talep1_test` 14/0, yeni `stratejik_talep1_equivalence_test` NOT RUN (kontrol kökü verilmeden; P0 köküyle ayrıca 6/0), `faz95d_identity` 23/0 → 20/3. Bu üç coğrafya vakası P0 kökünde aynı Node v22 ile de 20/3 (CLAUDE.md'deki bilinen Node v22 kayan nokta farkı; pilot Node 24'te koştu). Diğer 12 FAIL paketi ve iddiaları pilotla aynı; yeni deterministik regresyon yok. İlk koşudaki üç ek fark düzeltildi: `perf1_equivalence` koruma zinciri economy.js'nin pilot baytlarını geri üretemiyordu → `tests/helpers/stratejik-talep1-reviewed.json` (tam metin hunk + pilot özeti, zincirin başında; 4/0); `mp1_relay` / `mp11_online` çalışma zamanı ↔ `RELEASE-MANIFEST` bayt sözleşmesi → ai.js / commerce.js / economy.js SHA-256 güncellendi (pilot deseni; build 96h10p57, PWA önbelleği, Save8 aynı; ZIP yok), 14/0 ve 9/0; `tools/verify-release.py` DOĞRULANDI. [Son özet](evidence/stratejik-talep1/node/son-ozet.json) · [Paket farkı](evidence/stratejik-talep1/node/son-paket-farki.json) · [Ham günlükler](evidence/stratejik-talep1/node/son-paketler.tar.gz)
 
 ## Multiplayer
 
-__MP__
+Yerel Chromium (`/opt/pw-browsers/chromium`), üretim relay süreci + TLS vekili, oyuncu başına ayrı hat, host + iki misafir, gerçek STARS misafir arayüzü; sırayla, makinede başka iş yokken. Bütün istemciler aynı aday kaynağı.
+
+| Senaryo | Sonuç | Kapsam |
+|---|---:|---|
+| `MP8_SCEN=TR MP8_STRATEGIC=1` | **8 / 0** | Transit İzni, misafir gerçek masadan ▣ 4 Nulllit kargo → host KABUL, yoldaki konvoyla kayıt → relay yeniden → yeni oda → DEVAM ET (sözleşme / konvoy / makbuz birebir), misafirler kendi devletine, tek teslim (+4), 60 gün sonra ikinci teslim yok, Nulllit tüketen gemi yalnız sahibinin tersane düğmesinden, AI stratejik teklifine misafir gerçek ret ve kabul |
+| `MP8_SCEN=I` 100/9, 8 dk | **4 / 0** | hız, açık / kapalı pencere, arka plan, kısa kopma, emirler; kapalı pencerede misafir dünyası 20 sn'den uzun durmaz; görsel tutarlılık; sensör olayı Save8 sonrası |
+| `MP8_SCEN=I` 500/16, 15 dk | **4 / 0** | aynı, 3 insan + 16 AI |
+| `TZ` / `H` / `J` | **8 / 0**, **3 / 0**, **5 / 0** | çok taraflı transit onayı, misafir aynası, kayıt → yeni oda, yinelenen emirde tek ödeme |
+
+Host tek yetkili; yeni AI ilanı (`aiTalk`) misafir aynasına gitmez (`STRIP_ME`), insana ilan yazılmaz; misafir başkasının stratejik stokunu, araştırma hedefini veya taranmamış yatağını görmez (pilot gizlilik kuralları değişmedi). Yatay dokunmatik çözünürlük testleri koşulmadı (arayüz değişmedi): **NOT RUN**. Fiziksel Android, LAN, uzak internet ve canlı Render: **NOT RUN**. [MP günlükleri](evidence/stratejik-talep1/mp/)
 
 ## Yanıtlar (§13)
 
@@ -125,8 +142,8 @@ __MP__
 6. **150 gün:** ölçüldü (T6), değiştirilmedi; kayan nokta kenarı bulgu olarak yazıldı.
 7. **Erken ikinci tarif:** gerekli olmadı; P3 mevcut Nulllit / Aether tasarımlarıyla doğal kullanımı üretti. Ayrı tarif kolu koşulmadı.
 8. **Zarar:** 500/23 bant içinde; 500/404'te gemi −%5,6 ve bir fazla savaş çifti (tek tohum, 180. ayda ters yönde). Kriz, kıtlık, yaşayan AI, federasyon ve klasik ticaret bant içinde.
-9. **MP / Save8 / Node / perf:** yukarıdaki bölümler.
-10. **Karar:** __KARAR10__
+9. **MP / Save8 / Node / perf:** MP 32 / 0 (TR stratejik 8/0, I100 4/0, I500 4/0, TZ 8/0, H 3/0, J 5/0); Save8 eşdeğerlik 6/0, p53 / p57 paketleri açılır; gizli bilgi sızıntısı yok (ilan misafire gitmez, insana yazılmaz); Android görünüm NOT RUN (arayüz değişmedi); Node 260 / 6.914 / 49, yeni deterministik regresyon yok; perf p95 en kötü +%3,80 (aktif), 12 eşzamanlı konvoy stresi P0 ile aynı.
+10. **Karar:** **KISMEN.** Görevin ekonomik hedefi doğal kanıtla karşılandı (birinci ve güçlü başarı: iki doğal 500/16 tohumunda AI–AI stratejik teslim + özel üretim), Node / MP / Save8 / perf kapıları geçti. Kanonik sürüm yükseltmesi (p58) ve ZIP **yapılmadı**: taban PR #87 pilotu da kabul / yayın bekliyor, Aether AI–AI ticareti doğal olarak görülmedi, doğal ticaret yalnız 200. aydan sonra ve 500/404'te küçük askerî sapma tek tohumda. p57 (`320bb9c`) oynanabilir sürüm olarak kalır; çalışma kimliği 96h10p57 / MP.8.9b56. Son HEAD ve PR: aşağıdaki son commit, taslak PR __PR__; geliştirici dalı `claude/stars-stratejik-talep1`; ZIP yok.
 
 ## Açık sınırlar
 
