@@ -1735,6 +1735,12 @@ function aiStrategicSuppliers(e,key){
    if(owner?.ai&&owner!==e&&p.strategic===key&&p.col?.b?.[STRATEGIC[key].mine]&&!Commerce.pairGate(owner,e))ids.add(owner.id);
   }
  }
+ // STRATEJİK-TALEP.1: satıcının geçerli ticari ilanı (Commerce.aiStrategicAnnounce); ilişki kapısı bugün yeniden denetlenir.
+ for(const [k,v] of Object.entries(e.aiTalk||{})){
+  if(!k.startsWith('strategic-ilan:')||!(v?.until>G.day))continue;
+  const [,sid,r]=k.split(':'),o=G.emps[+sid];
+  if(r===key&&o?.ai&&o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&!Commerce.pairGate(o,e))ids.add(o.id);
+ }
  return [...ids].sort((a,b)=>a-b).map(id=>G.emps[id]);
 }
 function aiStrategicResearch(e,branch){

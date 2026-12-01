@@ -758,6 +758,24 @@ const Commerce={
   }
   return false;
  },
+ /* STRATEJİK-TALEP.1: satıcının meşru ticari ilanı. Satıcı AI yalnız KENDİ fazlasını (uygulama teknolojisi varsa bir siparişi
+    kendine ayırır) temaslı, ticaret anlaşmalı (pairGate açık) ve limanlı AI ortaklarına duyurur. Stok miktarı, tesis ya da üretim
+    verisi gitmez; alıcıda aiTalk içinde 180 gün geçerli kayıt kalır (misafir aynası aiTalk'ı ayıklar). İnsana ilan yok: insanın
+    yolu aiStrategicPlayerOffer + kendi onayı. Rota hesabı yok; RNG yok. */
+ aiStrategicAnnounce(seller){
+  if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return 0;
+  let told=0;
+  for(const key of STRATEGIC_IDS){
+   const order=key==='nul'?4:3,keep=seller.techs[STRATEGIC[key].apply]?order:0,out='strategic-ilan-out:'+key;
+   if((seller.res[key]||0)<order+keep||seller.aiTalk?.[out]?.until>G.day)continue;
+   (seller.aiTalk||={})[out]={until:G.day+90};
+   for(const b of G.emps){
+    if(b===seller||!b.ai||b.id===0||b.dead||b.wild||b.crisisSide||!seller.contact[b.id]||!b.contact[seller.id]||this.pairGate(seller,b)||!tradeHubs(b).length)continue;
+    (b.aiTalk||={})['strategic-ilan:'+seller.id+':'+key]={until:G.day+180};told++;
+   }
+  }
+  return told;
+ },
  aiStrategicPlayerOffer(seller,budget){
   if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return false;
   const key=STRATEGIC_IDS.find(k=>seller.res[k]>=(k==='nul'?8:6));
@@ -813,6 +831,7 @@ const Commerce={
     }
    }
    this.aiPermitRenew(a);   // TİCARET-SON-EKSİKLER.0
+   if(G.cfg.strategic)this.aiStrategicAnnounce(a);   // STRATEJİK-TALEP.1
    if(created>=4)break;
    if(G.cfg.strategic&&(this.aiStrategicTrade(a,budget)||this.aiStrategicPlayerOffer(a,budget))){created++;continue;}
    const partners=G.emps.slice().sort((x,y)=>Number(x.id===0||!x.ai)-Number(y.id===0||!y.ai)||x.id-y.id);

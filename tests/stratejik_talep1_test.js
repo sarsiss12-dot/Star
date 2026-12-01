@@ -6,7 +6,8 @@
    T2  bilgi (canlı tedarikçi) yok ya da araştırma geliri zinciri karşılamıyor → plan yok, klasik araştırma
    T8  kriz / savaş odağı → plan yok; Nulllit için Zırhlı zinciri yalnız gelir ufku içindeyse
    STARS_ROOT=<p0 kökü> ile eski pilot kaynağı koşar (negatif kontrol: T1 / T1b FAIL beklenir).
-   T1b uzun klasik araştırma dalı tutarken gerekçeli stratejik halka araya girer, eski ilerleme bankada kalır ve geri döner */
+   T1b uzun klasik araştırma dalı tutarken gerekçeli stratejik halka araya girer, eski ilerleme bankada kalır ve geri döner
+   C1–C5 satıcı ilanı (Commerce.aiStrategicAnnounce): bilgi kanalı, kapılar, bugünkü ilişki denetimi, çift sayım yok, gizlilik */
 const assert=require('node:assert/strict'),path=require('node:path');
 const {fresh}=require('./helpers/dispatch-fixture');
 const {harness}=require('./helpers/95e-fixture');
@@ -106,5 +107,88 @@ test('T1b · uzun klasik araştırma dalı tutarken gerekçeli halka araya girer
   assert.equal(r.ap,true);
   assert.equal(r.after,r.classic,'zincirden sonra klasik araştırmaya döner');
   assert.ok(r.progress>=500,'banka geri geldi');});
+
+/* ---- Faz C: satıcının meşru ticari ilanı (Commerce.aiStrategicAnnounce) ---- */
+/* Satıcı canlı görülmüyor (alıcının gözcüsü yok, yüzey taraması da yok); yalnız ilan bilgi kanalıdır. */
+function ilanWorld(){
+  const h=aetherWorld();
+  h.run(`hide();G.sys[0].surv=G.sys[0].surv.filter(id=>id!==buyer.id);G.sys[0].seen=G.sys[0].seen.filter(id=>id!==buyer.id);`);
+  return h;
+}
+
+test('C1 · ilan: görülmeyen satıcı ilanla tedarikçi olur, alıcı önkoşulu planlar; kayıtta stok / tesis yok',()=>{
+  const h=ilanWorld();
+  const r=J(h,`(()=>{const before=aiStrategicSuppliers(buyer,'aet').length,plan0=pick('fiz');
+    const told=Commerce.aiStrategicAnnounce(seller);const after=aiStrategicSuppliers(buyer,'aet').map(e=>e.id),plan1=pick('fiz');
+    const rec=Object.entries(buyer.aiTalk).filter(([k])=>k.startsWith('strategic-ilan:'));
+    return {before,plan0,told,after,plan1,rec,again:Commerce.aiStrategicAnnounce(seller)};})()`);
+  assert.equal(r.before,0,'ilan yokken tedarikçi bilinmiyor');
+  assert.notEqual(r.plan0,'f_sensor','ilan yokken plan yok');
+  assert.ok(r.told>=1,JSON.stringify(r));
+  assert.deepEqual(r.after,[1]);
+  assert.equal(r.plan1,'f_sensor','ilan sonrası önkoşul planı');
+  assert.equal(r.rec.length,1);
+  assert.equal(r.rec[0][0],'strategic-ilan:1:aet');
+  assert.deepEqual(Object.keys(r.rec[0][1]),['until'],'yalnız geçerlilik süresi; miktar / tesis / üretim yok');
+  assert.equal(r.again,0,'satıcı 90 gün içinde yeniden duyurmaz');});
+
+test('C2 · ilan kapıları: fazla yok, uygulama teknolojisi varken kendi siparişini ayırır, ticaret anlaşmasız / limansız / insan alıcıya yok',()=>{
+  const h=ilanWorld();
+  const r=J(h,`(()=>{const out={};const clear=()=>{for(const e of G.emps)for(const k of Object.keys(e.aiTalk||{}))if(k.startsWith('strategic-ilan'))delete e.aiTalk[k];};
+    seller.res.aet=2;out.low=Commerce.aiStrategicAnnounce(seller);clear();
+    seller.res.aet=5;seller.techs.f_aether=true;out.keep=Commerce.aiStrategicAnnounce(seller);clear();
+    seller.res.aet=6;out.keepOk=Commerce.aiStrategicAnnounce(seller);clear();delete seller.techs.f_aether;
+    delete seller.pact[buyer.id];out.noPact=Commerce.aiStrategicAnnounce(seller);clear();seller.pact[buyer.id]=true;
+    const port=G.sys[18].planets[0].col.b.liman;delete G.sys[18].planets[0].col.b.liman;out.noPort=Commerce.aiStrategicAnnounce(seller);clear();G.sys[18].planets[0].col.b.liman=port;
+    buyer.ai=false;out.human=Commerce.aiStrategicAnnounce(seller);out.humanRec=Object.keys(buyer.aiTalk).filter(k=>k.startsWith('strategic-ilan:')).length;clear();buyer.ai=true;
+    seller.crisis='enerji';out.crisis=Commerce.aiStrategicAnnounce(seller);seller.crisis=null;clear();
+    out.ok=Commerce.aiStrategicAnnounce(seller);
+    return out;})()`);
+  assert.equal(r.low,0,'sipariş altı stok duyurulmaz '+JSON.stringify(r));
+  assert.equal(r.keep,0,'kendi siparişi ayrılınca fazla yok');
+  assert.ok(r.keepOk>=1,'iki sipariş varsa duyurur');
+  assert.equal(r.noPact,0,'ticaret anlaşması yok');
+  assert.equal(r.noPort,0,'alıcıda liman yok');
+  assert.equal(r.human,0);assert.equal(r.humanRec,0,'insana ilan kaydı yazılmaz');
+  assert.equal(r.crisis,0,'satıcı krizde');
+  assert.ok(r.ok>=1,'pozitif kontrol');});
+
+test('C3 · ilan sonrası ilişki bugün yeniden denetlenir: savaş / ambargo / anlaşma kaybı / süre sonu tedarikçiyi düşürür',()=>{
+  const h=ilanWorld();
+  const r=J(h,`(()=>{Commerce.aiStrategicAnnounce(seller);const n=()=>aiStrategicSuppliers(buyer,'aet').length,out={base:n()};
+    buyer.war[seller.id]=seller.war[buyer.id]=true;out.war=n();delete buyer.war[seller.id];delete seller.war[buyer.id];
+    buyer.embargo[seller.id]=true;out.embargo=n();delete buyer.embargo[seller.id];
+    delete buyer.pact[seller.id];out.pact=n();buyer.pact[seller.id]=true;
+    seller.dead=true;out.dead=n();seller.dead=false;
+    out.back=n();const d=G.day;G.day=d+181;out.expired=n();G.day=d;
+    out.nul=aiStrategicSuppliers(buyer,'nul').length;
+    return out;})()`);
+  assert.equal(r.base,1,JSON.stringify(r));
+  for(const k of ['war','embargo','pact','dead','expired'])assert.equal(r[k],0,k+' '+JSON.stringify(r));
+  assert.equal(r.back,1);
+  assert.equal(r.nul,0,'ilan yalnız duyurulan malzeme için');});
+
+test('C4 · çift sayım yok: hem canlı görülen hem ilanlı satıcı tek tedarikçi; aiStrategicTrade tek sözleşme',()=>{
+  const h=aetherWorld();
+  const r=J(h,`(()=>{Commerce.aiStrategicAnnounce(seller);const ids=aiStrategicSuppliers(buyer,'aet').map(e=>e.id);
+    buyer.techs.f_sensor=buyer.techs.f_aether=true;buyer.res.etk=400;
+    const budget={routes:96};const first=Commerce.aiStrategicTrade(buyer,budget);const second=Commerce.aiStrategicTrade(buyer,{routes:96});
+    const st=Commerce.state();
+    return {ids,first,second,legs:st.contracts.filter(c=>c.legs.some(l=>l.to===buyer.id&&l.r==='aet')).length};})()`);
+  assert.deepEqual(r.ids,[1]);
+  assert.equal(r.first,true,'ilanlı satıcıyla gerçek sözleşme '+JSON.stringify(r));
+  assert.equal(r.second,false,'aynı malzeme için ikinci sözleşme yok '+JSON.stringify(r));
+  assert.equal(r.legs,1,JSON.stringify(r));});
+
+test('C5 · gizlilik: ilan aiTalk içinde; misafir aynası aiTalk ayıklar (STRIP_ME), satıcı stoğu alıcı kaydına girmez',()=>{
+  const fs=require('node:fs');
+  const src=fs.readFileSync(path.join(ROOT,'research/mp6/mirror.js'),'utf8');
+  assert.match(src,/STRIP_ME=\[[^\]]*'aiTalk'/,'aiTalk misafir aynasından ayıklanır');
+  const h=ilanWorld();
+  const r=J(h,`(()=>{seller.res.aet=11;Commerce.aiStrategicAnnounce(seller);const a=JSON.stringify(buyer.aiTalk);
+    for(const k of Object.keys(buyer.aiTalk))delete buyer.aiTalk[k];seller.aiTalk={};seller.res.aet=6;Commerce.aiStrategicAnnounce(seller);
+    return {same:a===JSON.stringify(buyer.aiTalk),has11:a.includes('11')};})()`);
+  assert.equal(r.same,true,'kayıt stok miktarından bağımsız');
+  assert.equal(r.has11,false);});
 
 end();
