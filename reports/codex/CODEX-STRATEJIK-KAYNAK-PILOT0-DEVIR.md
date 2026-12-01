@@ -12,11 +12,16 @@ Komutlar depo kökünden, Node 24 ve yerel Chromium ile çalıştırılır. `STA
 ```sh
 node tests/stratejik_kaynak_pilot0_test.js
 node research/stratejik-kaynak-pilot0/eski-kayit.cjs . <p53> <p57>
+node research/stratejik-kaynak-pilot0/fetih.cjs
 node research/ticaret-koridor1/iz.cjs <girdi.save.gz> 3 <p0> .
 bash research/stratejik-kaynak-pilot0/kampanyalar.sh <çıktı>
 python research/stratejik-kaynak-pilot0/ozet.py <çıktı>
+cat research/stratejik-kaynak-pilot0/{gozlem,tedarik-gozlemi}.js > /tmp/stars-tedarik-gozlemi.js
+STARS_FAST_CAMPAIGN=1 STARS_OBSERVER=/tmp/stars-tedarik-gozlemi.js node research/ticaret-kok-neden0/campaign.cjs 23 120 /tmp/stars-tedarik-23.json . s500 16
 STARS_TEST_WORKERS=1 STARS_TEST_TIMEOUT_MS=180000 STARS_TEST_LOGS=/tmp/stars-node-pilot node tests/run-all.js
 MP8_SCEN=TR MP8_STRATEGIC=1 STARS_OUTPUT=/tmp/stars-mp-tr node tests/browser-mp8.cjs
+# Klasik transit, ayna ve yeniden bağlantı. Sırayla TZ, H, J.
+MP8_SCEN=TZ STARS_OUTPUT=/tmp/stars-mp-reg node tests/browser-mp8.cjs
 SP_STRATEGIC=1 STARS_OUTPUT=/tmp/stars-mp-mobil node tests/browser-ticaret-tamamlama0-sp.cjs
 MP8_SCEN=I MP8_I_MIN=8 SCALE0_MP='{"size":"ulu","ai":9}' STARS_OUTPUT=/tmp/stars-mp-i100 node tests/browser-mp8.cjs
 MP8_SCEN=I MP8_I_MIN=15 SCALE0_MP='{"size":"s500","ai":16}' STARS_OUTPUT=/tmp/stars-mp-i500 node tests/browser-mp8.cjs

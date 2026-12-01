@@ -1,0 +1,42 @@
+[
+  {
+    "seed": 23,
+    "size": 500,
+    "aiCount": 16,
+    "months": 120,
+    "source": "2d3ceb58bac4c886908223860940bd82face2d8a",
+    "start": "c4eba370df5a076eb0bdef135c88cd1e8c131f8fba5924b12718b6e61ea50db7",
+    "end": "f2799e8c467e5107718a82275d40c591cc97b305f844f668b1b3d569e19c8774",
+    "sameSave": true,
+    "observedPairMonths": 311,
+    "missingPrerequisites": {
+      "m_zirhli": 207,
+      "m_zirhli,f_kalkan1": 104
+    },
+    "withEconomy": 114,
+    "withPorts": 306,
+    "withDiplomaticAccess": 54,
+    "withObservableSupply": 1,
+    "withApplication": 0
+  },
+  {
+    "seed": 404,
+    "size": 500,
+    "aiCount": 16,
+    "months": 120,
+    "source": "2d3ceb58bac4c886908223860940bd82face2d8a",
+    "start": "04b5fcf1d643e5b0b86a578e711981431a815fc75218f77bffd3e9b332d354df",
+    "end": "a205b4ac4e626a8a7577ee18f6b1781c455b2a8f2fa47504b04d6e1bc04edcbc",
+    "sameSave": true,
+    "observedPairMonths": 128,
+    "missingPrerequisites": {
+      "m_zirhli,f_kalkan1": 32,
+      "m_zirhli": 96
+    },
+    "withEconomy": 64,
+    "withPorts": 128,
+    "withDiplomaticAccess": 32,
+    "withObservableSupply": 0,
+    "withApplication": 0
+  }
+]

@@ -4,7 +4,7 @@
 
 ## Kaynak ve oynanış
 
-Görev HEAD’i `9fe380f93b2f1528df93fccf7358951e96beff8e`. Dayandığı #86 HEAD’i `5d630465ecf2e3f819d7afbcdbc61b4c28b77fbe`. Kanonik oynanabilir p57 `320bb9c853f058384922a8b97a9fbc3ce6959c27`. Ürün tabanında #85/#86’nın harita kökeni ve gerçek insan onayı düzeltmeleri tutuldu. Geniş keşif önceliği, paylaşılan görüşten liman açan deney ve sıradan mallar için acil Etki kargosu ürün tabanına alınmadı. Geliştirme dalı `codex/stars-stratejik-kaynak-pilot0`. Save8 v8, MP paket 4, protokol 1. [P0 tasarımı](../../research/stratejik-kaynak-pilot0/TASARIM.md)
+Görev HEAD’i `9fe380f93b2f1528df93fccf7358951e96beff8e`. Dayandığı #86 HEAD’i `5d630465ecf2e3f819d7afbcdbc61b4c28b77fbe`. Kanonik oynanabilir p57 `320bb9c853f058384922a8b97a9fbc3ce6959c27`. P0 kontrolü `11a3056688e899dd24d874ad1b3d13aea5baab92`. Ürün tabanında #85/#86’nın harita kökeni ve gerçek insan onayı düzeltmeleri tutuldu. Geniş keşif önceliği, paylaşılan görüşten liman açan deney ve sıradan mallar için acil Etki kargosu ürün tabanı dışında. Geliştirme dalı `codex/stars-stratejik-kaynak-pilot0`, son çalışma zamanı commit’i `595d9e9af86ac8817ba096dfd64073d81bb35b86`. Save8 v8, MP paket 4, protokol 1. [P0 tasarımı](../../research/stratejik-kaynak-pilot0/TASARIM.md)
 
 | Malzeme | Yatak, teknoloji ve çıkarma | Uygulama ve peşin maliyet |
 |---|---|---|
@@ -18,6 +18,7 @@ Yataklar ayrı bir tohum akışıyla, başlangıç kolonileri dışında ve fark
 - Yerel yük klasik üç sıçramalı ayak ve liman kuralını kullanıyor. Araştırılmış uzak seferde iki tarafın Galaktik Lojistik araştırması gerekiyor. Ticaret İstasyonu, yalnız stratejik konvoyun yetkili ikmal düğümü olabiliyor. Her iki taraf rotayı bilmeli. Yabancı ikmal için taşıyıcının geçerli liman hakkı olmalı. Normal mal, anlık stratejik takas ve rotasız sevkiyat uzun yola geçemiyor.
 - 18 sıçramada 4 Nulllit, **48 enerji** yakıt ve yüklemeden makbuza **92,5 gün**. 500 sistemde 30 sıçrama, **72 enerji** ve **152,5 gün**. Eksik istasyon tamamlanana kadar ikinci hat kapalı kaldı. Oyuncu inşaat gemisiyle **270 mineral ve 58 alaşım** ödedi. Uzun hat yakıtı yüklemede kesildi. Savaş, izin iptali, ambargo, korsan ganimeti, işlem geri alma ve tekrar teslimin reddi hedefli testlerde doğrulandı.
 - AI devlet 1 çıkarma araştırmasını seçti, tesisi ödedi ve sıfırdan 5 Aether üretti. AI devlet 3 taramadan önce bu tedarikçiyi seçemedi. Tarama sonrası kullanım araştırmasını tamamladı ve 3 Aether için **60 Etki** ödedi. Satıcıda 2 Aether kaldı. Alıcı tek makbuzdan önce stratejik stok almadı ve teslimde aldığı üçünü reaktöre harcadı. Rotasız ve Etki rezervi altındaki teklifler reddedildi. Normal korvet kullanılabilir kaldı. [Hedefli 9 test ve ham miktarlar](evidence/stratejik-kaynak-pilot0/odak/stratejik_kaynak_pilot0.log.gz)
+- İki rakip AI aynı Nulllit tesisini sırayla gerçek `captureSystem` yoluyla ele geçirdi. İlk fetihte satıcıda 4, araştırmasız yeni sahibinde 0 kaldı. Yeni sahip araştırmayı açınca 1 üretti. Sistem geri alındığında önceki stoklarda transfer olmadı ve yeni aylık birim tekrar ilk sahibine yazıldı. [Fetih kanıtı](evidence/stratejik-kaynak-pilot0/fetih.json)
 
 ## Doğal kampanya
 
@@ -38,6 +39,17 @@ Karşılaştırma aynı yeni galaksi ve başlangıç Save8’iyle. `kapalı` kol
 
 Eşlenmiş pilot kollarında yaşayan devlet sayısı, federasyon türlerinin dağılımı, savaş tarafı ve kaynak krizi devlet-ay sayısı altı tohumda aynı kaldı. 500/23’te toplam araştırma 198 → 200, 500/404’te 182 → 181. Aynı iki tohumda toplam mineral stoku sırasıyla yaklaşık 6.381 arttı ve 2.192 azaldı. İki koşuda da stratejik alışveriş gerçekleşmediği için bu farkları ticaret getirisi olarak saymadım. Ayrı p57 arşivine göre klasik teslimatlar 100 sistem tohumlarında `556 → 380`, `34 → 2`, `164 → 125`, 500 sistemde `0 → 8`, `53 → 50`, `6 → 12`. P0’da tutulan A+B güvenlik değişikliklerini de içeren bu karşılaştırma pilot AI’ın tek başına etkisini ölçmüyor. [Özdeş ay ve p57 özetleri](evidence/stratejik-kaynak-pilot0/kampanya/ozet.json)
 
+### Büyük galakside talep neden açılmadı?
+
+Stok oluşan 500/23 ve 500/404 kampanyaları gözlemciyle tekrarlandı. Başlangıç ve bitiş Save8 özetleri önceki koşuyla birebir eşleşti. Tam siparişlik stok bulunan aylarda, kendi ocağı ve dört Nulllit’i olmayan diğer AI’lar incelendi. Aşağıdaki çift-aylar aynı çiftin farklı aylardaki kararlarını içeriyor.
+
+| Tohum | Çift-ay | İki tarafta liman | Diplomatik kapı açık | AI tedarikçiyi meşru olarak görebiliyor | Hiperkalkan araştırması tamam |
+|---|---:|---:|---:|---:|---:|
+| 23 | 311 | 306 | 54 | 1 | 0 |
+| 404 | 128 | 128 | 32 | 0 | 0 |
+
+439 çift-ayın tamamında alıcıda Zırhlı ön araştırması eksikti. 136 çift-ayda Kalkan ön araştırması da eksikti. Tek görünür eşleşme 500/23’te gün 3.180, satıcı 6 ve alıcı 10. Alıcı o ay ekonomik emniyet kapısını da geçemedi. Rotayı veya fiyatı gevşetmek bu eşleşmelerde tek başına talep oluşturamazdı. Sonraki dar deney, ön araştırmalar ve bütçe meşru biçimde hazır olduğunda bilinen tedarikçinin kaç ay boyunca açık kaldığını ölçmeli. [Gözlemci](../../research/stratejik-kaynak-pilot0/tedarik-gozlemi.js) · [Kampanya kanıtı](evidence/stratejik-kaynak-pilot0/kampanya/tedarik-ozet.json)
+
 ## Multiplayer, Save8 ve performans
 
 | Chromium | Geçen / kalan | Kanıt |
@@ -46,10 +58,11 @@ Eşlenmiş pilot kollarında yaşayan devlet sayısı, federasyon türlerinin da
 | 100/9, 8 dakika | **4 / 0** | 310 örnek, kapalı pencerede donma 0. Bağlantı kaybı, harita ve sensör aynası. Normal ticaret dünyasında çalıştı. |
 | 500/16, 15 dakika | **4 / 0** | 568 örnek, kapalı pencerede donma 0. Kontrollü dört Nulllit sevkiyatı bir makbuzla geldi, misafirin gemi siparişi kabul edildi ve stok sıfıra döndü. |
 | Yatay dokunmatik 800×360, 844×390, 901×411 | **18 / 0** | Üç boyutta +1/+4 miktar seçimi, klavye açılmadan işlem, eksik stok ve rotasız ret. |
+| Klasik `TZ`, `H`, `J` | **8 / 0**, **3 / 0**, **5 / 0** | İki liman sahibinin onayı, kısmi onayda ödeme olmaması, izin yenileme, relay ve yeni oda, misafir aynası ve yinelenen emir sonrası tek ödeme. |
 
 İlk AI→misafir denemesi `pact`/`intel` sözlüğü kurulmadan başladığı için fikstürde durdu (7/1). Aynı iddia, düzeltilen önkoşulla yeniden test edildi (8/0). Fiziksel Android, LAN, uzak internet ve canlı Render **NOT RUN**. [Chromium günlükleri ve ayna verileri](evidence/stratejik-kaynak-pilot0/mp/)
 
-p53 ve p57 Save8/MP4 paketleri mevcut konvoyla açıldı. Rota, makbuz, klasik kaynak hareketi ve RNG eski motorla aynı. P0 kontrolüyle aynı eski Save8’ler üçer ay ilerletildi. 100/120, 500/120 ve 500/180 girdilerinde dokuz kontrolün tamamı Save8 baytı ve RNG olarak eşit. 18 sıçramalık yeni Save8 iki kez yüklenip devam ettirildi ve yine birebir aynı kayıt/RNG verdi. Stratejik konvoy taşıyan yeni kayıt eski p57’de reddedildi ve açık dünya bayt olarak korundu. Pilot istemciler kendi geliştirme kaynağıyla eşlenir. [Eski paketler ve geri yükleme reddi](evidence/stratejik-kaynak-pilot0/eski-kayit.json) · [P0 eşdeğerlik izleri](evidence/stratejik-kaynak-pilot0/save8/) · [Kaynak manifesti](evidence/stratejik-kaynak-pilot0/manifest.log)
+p53 (`1dec7046fa843203e94fb74ab2733e7e04bf3738`) ve p57 (`ec0fa3b72c65b2a2a7cd1f8143da6e99fbd4cb28`) Save8/MP4 paketleri mevcut konvoyla açıldı. Rota, makbuz, klasik kaynak hareketi ve RNG eski motorla aynı. P0 kontrolüyle aynı eski Save8’ler üçer ay ilerletildi. 100/120, 500/120 ve 500/180 girdilerinde dokuz kontrolün tamamı Save8 baytı ve RNG olarak eşit. 18 sıçramalık yeni Save8 iki kez yüklenip devam ettirildi ve yine birebir aynı kayıt/RNG verdi. Stratejik konvoy taşıyan yeni kayıt eski p57’de reddedildi ve açık dünya bayt olarak korundu. Pilot istemciler kendi geliştirme kaynağıyla eşlenir. [Eski paketler ve geri yükleme reddi](evidence/stratejik-kaynak-pilot0/eski-kayit.json) · [P0 eşdeğerlik izleri](evidence/stratejik-kaynak-pilot0/save8/) · [Kaynak manifesti](evidence/stratejik-kaynak-pilot0/manifest.log)
 
 | Eski Save8 | CPU medyan p57 → pilot, ms | CPU p95 p57 → pilot, ms | ABBA p95 | A/A p95 |
 |---|---:|---:|---:|---:|

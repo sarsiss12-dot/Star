@@ -1,0 +1,18 @@
+{
+  "contestedSystem": 0,
+  "seller": 1,
+  "buyer": 3,
+  "originalStock": 4,
+  "firstCapture": {
+    "owner": 3,
+    "seller": 4,
+    "buyer": 0
+  },
+  "recapturedBy": 1,
+  "deposits": "nul",
+  "stocks": {
+    "seller": 5,
+    "buyer": 1
+  },
+  "facility": 1
+}
