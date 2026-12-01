@@ -1767,6 +1767,9 @@ function aiStrategicUse(e,key){
 }
 function aiStrategicPrerequisite(e,branch){
  if(['war','defend'].includes(e.aiStrategy?.goal))return null;
+ return aiWithPreservedPowerCache(()=>aiStrategicPrerequisitePure(e,branch));   /* aiView güç önbelleğini (Save8 _powC/_press) değiştirmez */
+}
+function aiStrategicPrerequisitePure(e,branch){
  const ara=Math.max(0,e.inc?.ara||0);
  for(const key of STRATEGIC_IDS){
   const apply=STRATEGIC[key].apply;

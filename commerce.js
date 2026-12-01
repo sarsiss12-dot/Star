@@ -764,16 +764,20 @@ const Commerce={
     yolu aiStrategicPlayerOffer + kendi onayı. Rota hesabı yok; RNG yok. */
  aiStrategicAnnounce(seller){
   if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return 0;
+  return aiWithPreservedPowerCache(()=>this.aiStrategicAnnounce0(seller));   /* identifiedPort → aiView: Save8 güç önbelleği değişmez */
+ },
+ aiStrategicAnnounce0(seller){
   let told=0;
   for(const key of STRATEGIC_IDS){
    const order=key==='nul'?4:3,keep=seller.techs[STRATEGIC[key].apply]?order:0,out='strategic-ilan-out:'+key;
    if((seller.res[key]||0)<order+keep||seller.aiTalk?.[out]?.until>G.day)continue;
-   (seller.aiTalk||={})[out]={until:G.day+90};
+   let n=0;
    for(const b of G.emps){
     if(b===seller||!b.ai||b.id===0||b.dead||b.wild||b.crisisSide||!seller.contact[b.id]||!b.contact[seller.id]||this.pairGate(seller,b)||!tradeHubs(b).length||
      !tradeHubs(seller).some(id=>this.identifiedPort(b,G.sys[id],seller)))continue;   /* alıcı satıcının limanını tanımıyorsa ilan işe yaramaz */
-    (b.aiTalk||={})['strategic-ilan:'+seller.id+':'+key]={until:G.day+180};told++;
+    (b.aiTalk||={})['strategic-ilan:'+seller.id+':'+key]={until:G.day+180};n++;
    }
+   if(n){(seller.aiTalk||={})[out]={until:G.day+90};told+=n;}   /* alıcısız ayda kayıt izi yok */
   }
   return told;
  },
