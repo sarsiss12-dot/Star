@@ -11,11 +11,11 @@ const counts=(process.argv.slice(3).length?process.argv.slice(3):['0','12','24']
 const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return +s[Math.min(s.length-1,Math.floor(p*(s.length-1)))].toFixed(4);};
 const rows=[];
 for(const n of counts){
-  const h=fresh(0,root);h.sb.__now=()=>Number(process.hrtime.bigint())/1e6;
+  const h=fresh(0,root);h.sb.TICKS=+(process.env.TICKS||400);h.sb.__now=()=>Number(process.hrtime.bigint())/1e6;
   h.run(`setupGame({...CFG,seed:23,size:'s500',aiCount:16});G.autoSave=false;
     template=JSON.parse(JSON.stringify(G.sys.flatMap(s=>s.planets).find(p=>p.col).col));`);
   h.run(strategicCorridor.replaceAll('18','30'));
-  h.run(`seller.techs.t_lojistik=true;seller.res.nul=200;seller.res.aet=200;
+  h.run(`seller.techs.t_lojistik=true;seller.res.nul=200;seller.res.aet=200;seller.res.ene=20000;
     var buyers=[buyer];
     for(let j=1;j<12;j++){const b=G.emps[2+j];if(!b||b===seller)continue;const id=30-2*j,s=G.sys[id],pl=s.planets[0];
       b.colonies=[];b.war={};b.embargo={};b.contact={};b.pact={};b.portTransit={};b.intel={};b.aiTalk={};
@@ -26,15 +26,15 @@ for(const n of counts){
       for(let i=0;i<=30;i++)if(!G.sys[i].seen.includes(b.id))G.sys[i].seen.push(b.id);
       relayOwner.portTransit[b.id]=relayOwner.portTransit[seller.id];buyers.push(b);}
     var signed=0,refused=[];const want=${n};
-    for(let k=0;signed<want&&k<want*6;k++){const b=buyers[k%buyers.length],r=k%2?'aet':'nul',v=r==='nul'?4:3;
+    for(let k=0;signed<want&&k<want*6;k++){const b=buyers[k%buyers.length],r=k%2?'aet':'nul',v=(r==='nul'?4:3)+Math.floor(k/buyers.length);
       const deal={from:seller.id,to:b.id,give:[{t:'cargo',r,v}],want:[]};const qq=dealQuote(deal);
       if(qq.ok&&executeDeal(deal))signed++;else refused.push(qq.reasons&&qq.reasons[0]);}
     var stock0={nul:seller.res.nul,aet:seller.res.aet},got0=buyers.map(b=>[b.res.nul||0,b.res.aet||0]);
-    var times=[];for(let i=0;i<400;i++){G.day+=.5;const t=__now();Commerce.tick(.5);times.push(__now()-t);}`);
+    var PEAK=0,times=[];for(let i=0;i<(+(typeof TICKS!=="undefined"?TICKS:400));i++){G.day+=.5;const t=__now();Commerce.tick(.5);times.push(__now()-t);PEAK=Math.max(PEAK,G.commerce.convoys.filter(v=>!Commerce.terminal(v)).length);}`);
   const r=JSON.parse(h.run(`JSON.stringify({signed,refused:[...new Set(refused)].slice(0,3),buyers:buyers.length,
-    convoys:G.commerce.convoys.length,delivered:G.commerce.convoys.filter(v=>v.status==='delivered').length,
+    contracts:G.commerce.contracts.length,convoys:G.commerce.convoys.length,peak:PEAK,delivered:G.commerce.convoys.filter(v=>v.status==='delivered').length,
     loaded:G.commerce.convoys.reduce((s,v)=>s+(v.loaded||0),0),got:buyers.reduce((s,b,i)=>s+(b.res.nul||0)-got0[i][0]+(b.res.aet||0)-got0[i][1],0),
-    lost:G.commerce.convoys.reduce((s,v)=>s+(v.lost||0),0),sellerDebit:${'stock0.nul+stock0.aet'},times})`));
+    lost:G.commerce.convoys.reduce((s,v)=>s+(v.lost||0),0),reasons:[...new Set(G.commerce.contracts.filter(c=>!G.commerce.convoys.some(v=>v.contract===c.id)).map(c=>c.status+": "+c.reason))].slice(0,4),sellerDebit:${'stock0.nul+stock0.aet'},times})`));
   const t=r.times;delete r.times;
   r.tickMs={n:t.length,med:q(t,.5),p95:q(t,.95),max:q(t,1),sum:+t.reduce((a,b)=>a+b,0).toFixed(2)};
   r.conserved=Math.abs(r.got+r.lost-r.loaded)<1e-9;
