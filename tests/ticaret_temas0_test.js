@@ -37,7 +37,7 @@ test('Eski kaydın kaynağı belirsiz haritası sahibinde kalır, sonraki alıc�
   assert(h.run('pSeen(G.sys[16])'));
 });
 
-test('Paylaşılmış liman için karşılıklı temas ve güncel görüş gerekir',()=>{
+test('Paylaşılan harita tek başına limanı açmaz; meşru istihbarat kapısı çalışır',()=>{
   const h=sensorWorld();
   h.run(`var a=G.emps[1],b=G.emps[2],c=G.emps[3],port=G.sys[10];
     port.owner=c.id;port.planets[0].owner=c.id;
@@ -48,8 +48,10 @@ test('Paylaşılmış liman için karşılıklı temas ve güncel görüş gerek
   assert(h.run('port.seen.includes(a.id)'));
   assert.equal(h.run('Commerce.identifiedPort(a,port,c)'),false);
   h.run('a.contact[c.id]=c.contact[a.id]=true;');
+  assert.equal(h.run('Commerce.identifiedPort(a,port,c)'),false);
+  h.run('a.intel[c.id]=2;');
   assert(h.run('Commerce.identifiedPort(a,port,c)'));
-  h.run('delete a.visionFrom[b.id];');
+  h.run('delete a.visionFrom[b.id];a.intel[c.id]=0;');
   assert(h.run('port.seen.includes(a.id)'));
   assert.equal(h.run('Commerce.identifiedPort(a,port,c)'),false);
 });

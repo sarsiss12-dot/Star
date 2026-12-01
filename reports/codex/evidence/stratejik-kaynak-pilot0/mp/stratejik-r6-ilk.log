@@ -1,0 +1,20 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":1035,"buildMs":1163,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1450,"buildMs":1717,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":33.5,"p95":33.5,"max":33.5},"longtask":{"n":44,"med":78,"p95":120,"max":180},"heapMB":17,"dom":740,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":72.6,"p95":158.9,"max":158.9},"refresh":{"n":2,"med":11.7,"p95":11.7,"max":11.7},"longtask":{"n":45,"med":66,"p95":116,"max":159},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0},"C":{"build":{"n":3,"med":58.8,"p95":164.6,"max":164.6},"refresh":{"n":1,"med":20.9,"p95":20.9,"max":20.9},"longtask":{"n":38,"med":88,"p95":173,"max":195},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0}}}
+PASS TR0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS R0 TB fikstürü + C → B Transit İzni (MP komutu); izinle B → host rotası açık
+PASS R1 B gerçek masadan ▣ kargo → host gelen kutusundan KABUL; konvoy yolda (yüklendi, teslim edilmedi), B'den bir kez düştü
+PASS R2 host kaydeder → kapanış → relay yeniden → YENİ oda → DEVAM ET: ticaret durumu (sözleşme / konvoy / makbuz) ve stoklar kayıt öncesiyle birebir
+PASS R3 B ana menü ODAYA KATIL + yeni kod, C davet bağlantısı → kendi devletleri; B aynasında konvoy host ile aynı
+PASS R4 oyun ilerler: kargo BİR kez teslim (host +4 nul, B yeniden ödemez); 60 gün sonra ikinci teslim yok
+PASS R5 Nulllit tüketen gemi emri yalnız sahibinin gerçek tersane düğmesinden
+FAIL R6 AI stratejik teklifinde misafir gerçek ret ve kabul verir, etki ve yük yalnız kabulde
+page.evaluate: TypeError: Cannot set properties of undefined (setting '3')
+    at eval (eval at evaluate (:311:30), <anonymous>:4:82)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/Star-stratejik-kaynak-pilot0/tests/helpers/ticaret-ai1-mp.cjs:121:25
+    at test (/workspace/Star-stratejik-kaynak-pilot0/tests/browser-mp8.cjs:71:168)
+    at module.exports (/workspace/Star-stratejik-kaynak-pilot0/tests/helpers/ticaret-ai1-mp.cjs:120:16)
+    at async /workspace/Star-stratejik-kaynak-pilot0/tests/browser-mp8.cjs:565:18
+GEÇEN: 7 KALAN: 1

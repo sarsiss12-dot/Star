@@ -1702,6 +1702,75 @@ function aiUrgentReplacement(e,wanted,atWar,plan){
   return row.net<0&&row.months<6;
 }
 
+// Research and trade use the same visible extraction sites, with no partner stock read.
+let STRATEGIC_AI_ENABLED=true;
+function aiStrategicEconomyReady(e){
+ return STRATEGIC_AI_ENABLED&&G.cfg.strategic&&e.ai&&e.id!==0&&!e.dead&&!e.wild&&!e.crisisSide&&
+  !e.crisis&&!e.shortage&&e.res.ene>=160&&e.res.min>=320&&(e.inc.ene||0)>=0;
+}
+function aiStrategicNeed(e,key){
+ const amount=key==='nul'?4:3;
+ return Math.max(0,Math.ceil(amount-(e.res[key]||0)));
+}
+function aiStrategicSites(e,key){
+ return e.colonies.map(c=>({s:G.sys[c.s],p:G.sys[c.s]?.planets[c.p]})).filter(x=>x.p?.owner===e.id&&x.p.col&&x.p.strategic===key);
+}
+function aiStrategicHabitat(e){
+ if(!e.techs.t_habitat||e.res.min<750||e.res.ala<240)return null;
+ for(const id of new Set(e.colonies.map(c=>c.s))){
+  const s=G.sys[id];
+  if(s.owner!==e.id||s.cr>0||!s.surv.includes(e.id))continue;
+  const p=s.planets.find(p=>p.strategic==='aet'&&canHabitat(e,s,p));
+  if(p)return {s,p};
+ }
+ return null;
+}
+function aiStrategicSuppliers(e,key){
+ const visible=aiView(e).ctx.visible,ids=new Set();
+ for(const id of visible){
+  const s=G.sys[id];
+  if(!s.surv.includes(e.id)||s.cr>0)continue;
+  for(const p of s.planets){
+   const owner=G.emps[p.owner];
+   if(owner?.ai&&owner!==e&&p.strategic===key&&p.col?.b?.[STRATEGIC[key].mine]&&!Commerce.pairGate(owner,e))ids.add(owner.id);
+  }
+ }
+ return [...ids].sort((a,b)=>a-b).map(id=>G.emps[id]);
+}
+function aiStrategicResearch(e,branch){
+ if(!aiStrategicEconomyReady(e)||branch==='top')return null;
+ for(const key of STRATEGIC_IDS){
+  const material=STRATEGIC[key],id=branch==='muh'?material.extract:material.apply;
+  if(!researchReady(e,id))continue;
+  const local=aiStrategicSites(e,key);
+  if(branch==='muh'?local.length||key==='aet'&&aiStrategicHabitat(e):local.some(x=>x.p.col.b[material.mine])||!aiStrategicNeed(e,key)||tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return id;
+ }
+ return null;
+}
+function aiStrategicBuild(e){
+ if(!aiStrategicEconomyReady(e))return;
+ for(const key of STRATEGIC_IDS){
+  const material=STRATEGIC[key];
+  if(!e.techs[material.extract]||(e.res[key]||0)>=12)continue;
+  const site=aiStrategicSites(e,key).find(x=>!x.s.cr&&!x.p.col.q?.length&&colonyStaffing(x.p.col)>=.65&&buildingOrderCost(e,x.p,material.mine));
+  if(site&&e.res.ala>=100&&e.res.min-buildingCost(e,material.mine).min>=250&&queueBuilding(e,site.s,site.p,material.mine))return;
+ }
+ if(e.techs.m_aether&&(e.res.aet||0)<6&&!aiStrategicSites(e,'aet').length){
+  const site=aiStrategicHabitat(e);
+  if(site&&buildHabitat(e,site.s,site.p))return;
+ }
+ if(e.techs.f_aether&&!aiStrategicNeed(e,'aet')&&e.res.ala>=120&&e.res.min>=520){
+  for(const c of e.colonies){
+   const s=G.sys[c.s],p=s.planets[c.p];
+   if(p.owner===e.id&&!s.cr&&!p.col?.q?.length&&queueBuilding(e,s,p,'aether_reaktor'))return;
+  }
+ }
+ if(e.techs.f_hiperkalkan&&!aiStrategicNeed(e,'nul')&&e.res.ala>=500&&e.inc.ene>=SHIPS.hzir.up&&fleetUsage(e)+SHIPS.hzir.sz<=e.cap*.9){
+  const yard=e.colonies.map(c=>G.sys[c.s]).find(s=>s.owner===e.id&&!s.cr&&!s.queue.length&&hasYard(s));
+  if(yard)queueShip(e,yard,'hzir',true);
+ }
+}
+
 function aiTurn(e){
   if (e.dead) return;
   if (e.crisisSide){ crisisFleetTurn(e); return; }
@@ -1724,6 +1793,7 @@ function aiTurn(e){
   }
 
   aiRecoverEconomy(e);
+  aiStrategicBuild(e);
 
   /* --- 0. koloni odakları --- */
   const atWarNow = Object.keys(e.war).some(k => e.war[k]);

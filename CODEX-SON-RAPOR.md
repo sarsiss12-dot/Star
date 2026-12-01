@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[CODEX-STRATEJİK-KAYNAK-PİLOT.0 · iki fiziksel hammadde, araştırılmış üretim ve kabul](reports/codex/CODEX-STRATEJIK-KAYNAK-PILOT0-SONUC.md)
+
 [CODEX-TİCARET-KORİDOR.1 · çift yönlü harita, gerçek ücretli kargo ve kabul](reports/codex/CODEX-TICARET-KORIDOR1-SONUC.md)
 
 [CODEX-TİCARET-TEMAS.0 · sensör kaynağı, fiziksel temas ve ticarete dönüşüm, yayın kararı](reports/codex/CODEX-TICARET-TEMAS0-SONUC.md)

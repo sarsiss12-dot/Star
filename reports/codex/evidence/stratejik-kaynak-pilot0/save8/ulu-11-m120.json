@@ -1,0 +1,45 @@
+{
+  "input": "cf3ea900cb1b4326bd9cf41e6584d47aa869377d76dc160535d1efa93dc3b5e4",
+  "traces": [
+    {
+      "root": "/tmp/stars-stratejik-pilot/p0",
+      "entries": [
+        {
+          "day": 3630,
+          "rng": 2061039509,
+          "save": "e3a026da47e8c078a96a93b25926a2f13d76987c4252d3b4c6cbc0f1b28b9797"
+        },
+        {
+          "day": 3660,
+          "rng": -1327843932,
+          "save": "2308a1f6fcc4331686cb1df94ab3b60c5b0e1bb79207cb308640de6a8e0f75b5"
+        },
+        {
+          "day": 3690,
+          "rng": 1488899533,
+          "save": "f6bee8d6c161248c27e4c873f2bf4b1ac1829b74023b4c79b06ffe8d6aa53815"
+        }
+      ]
+    },
+    {
+      "root": ".",
+      "entries": [
+        {
+          "day": 3630,
+          "rng": 2061039509,
+          "save": "e3a026da47e8c078a96a93b25926a2f13d76987c4252d3b4c6cbc0f1b28b9797"
+        },
+        {
+          "day": 3660,
+          "rng": -1327843932,
+          "save": "2308a1f6fcc4331686cb1df94ab3b60c5b0e1bb79207cb308640de6a8e0f75b5"
+        },
+        {
+          "day": 3690,
+          "rng": 1488899533,
+          "save": "f6bee8d6c161248c27e4c873f2bf4b1ac1829b74023b4c79b06ffe8d6aa53815"
+        }
+      ]
+    }
+  ]
+}

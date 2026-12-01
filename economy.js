@@ -535,6 +535,7 @@ function economyTick(init){
     if (init) continue;
     for (const k in inc) e.res[k] += inc[k];
     if(typeof EconomyLedger!=='undefined')EconomyLedger.sync('Aylık tekrarlanan net üretim','production');
+    if(G.cfg.strategic)strategicExtraction(e);
     if (inc.etk > 0) e.etkTotal = (e.etkTotal||0) + inc.etk;
 
     // negatif kaynak cezaları
@@ -625,6 +626,7 @@ function researchConditions(id){
 }
 function researchAccess(e,id){
  if(!e||!TECHS[id])return {ok:false,why:'Geçersiz teknoloji'};
+ if(TECHS[id].strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik yataklar içermiyor'};
  if(e.techs&&e.techs[id])return {ok:true,why:''};
  const req=TECHS[id].requirements||[],labels=researchConditions(id);
  const failed=req.map((q,i)=>{
@@ -770,7 +772,7 @@ function researchTick(e){
       const shifted=applySway(e,id);
       if(hasCivic(e,'noStock')){
         e.techMul=e.techMul||{};
-        for(const k in TECHS)if(!e.techs[k])e.techMul[k]=(e.techMul[k]||1)*.92;
+        for(const k in TECHS)if(!e.techs[k]&&(!TECHS[k].strategic||G.cfg.strategic))e.techMul[k]=(e.techMul[k]||1)*.92;
         e.rp[b]=0; // Existing civic trade-off: completion surplus is spent on discounts.
       }
       recalcMods(e);if(typeof facEvent==='function')facEvent(e,'tech');
@@ -881,7 +883,9 @@ function autoResearch(e, branch, plan){
   const planned=researchPlannedNext(e,branch,plan);
   if(planned){setResearchCurrent(e,branch,planned);return;}
   if(researchMode(e)==='manual'){setResearchCurrent(e,branch,null);return;}
-  const av = availTechs(e, branch);
+  const strategic=aiStrategicResearch(e,branch);
+  if(strategic){setResearchCurrent(e,branch,strategic);return;}
+  const av = availTechs(e, branch).filter(id=>!TECHS[id].strategic);
   if (!av.length){ setResearchCurrent(e,branch,null); return; }
   if (e.ai || researchMode(e)!=='manual'){
     const race = RACES[e.race];
@@ -953,25 +957,26 @@ function shipBuildAccess(e, cls){
   if (!e || e.dead) return {ok:false, why:'Üretici devlet geçersiz'};
   const d = Object.prototype.hasOwnProperty.call(SHIPS, cls) && SHIPS[cls];
   if (!d) return {ok:false, why:'Bilinmeyen gemi'};
+  if(d.strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik üretim içermiyor'};
   if (d.crisisOnly && !e.crisisSide) return {ok:false, why:'Yalnız kriz tarafı üretebilir'};
   if (d.tech && !(e.techs && e.techs[d.tech]))
     return {ok:false, why:'Araştırma gerekli: ' + (TECHS[d.tech] ? TECHS[d.tech].n : d.tech)};
+  if(cls==='hzir'&&!e.techs.m_zirhli)return {ok:false,why:'Araştırma gerekli: '+TECHS.m_zirhli.n};
   if (cls === 'col_s' && councilExists() && G.council.laws.colYasak && inCouncil(e))
     return {ok:false, why:'Süper Silah Yasağı yürürlükte'};
   return {ok:true};
 }
 function canBuildShip(e, cls){
   if (!shipBuildAccess(e, cls).ok) return false;
-  const d = SHIPS[cls];
-  for (const r in d.cost) if (e.res[r] < shipCost(e,cls)[r]) return false;
-  return true;
+  return !missingStock(e,shipCost(e,cls));
 }
+function missingStock(e,cost){return Object.keys(cost).find(r=>(e.res[r]??0)<cost[r]);}
 function shipCost(e, cls){
   const d = SHIPS[cls], out = {};
   let disc = (cls === 'kol') ? (1 + e.mods.colCost) : 1;
   /* FAZ 54: Kriz Hazırlığı tasarısı gemi maliyetini düşürür */
   disc *= (1 + ((e.mods && e.mods.shipCost) || 0));
-  for (const r in d.cost) out[r] = Math.max(1, Math.round(d.cost[r]*disc));
+  for (const r in d.cost) out[r] = isStrategicResource(r)?d.cost[r]:Math.max(1,Math.round(d.cost[r]*disc));
   return out;
 }
 function hasYard(sys){
@@ -1029,7 +1034,7 @@ function queueShip(e, sys, cls, oto){
   }
   if (!hasYard(sys) || sys.owner !== e.id) return false;
   const c = shipCost(e, cls);
-  for (const r in c) if (e.res[r] < c[r]) return false;
+  if(missingStock(e,c))return false;
   for (const r in c) e.res[r] -= c[r];
   const days = shipProductionDays(e,cls);
   sys.queue.push({cls, e:e.id, left:days, tot:days, paid:{...c}});
@@ -1119,14 +1124,30 @@ function buildDays(e, key){
 }
 
 function buildingCost(e,key){const B=BUILDINGS[key],factor=key==='kale'&&hasCivic(e,'fortress')?.60:1;return Object.fromEntries(Object.entries(B?.c||{}).map(([k,v])=>[k,Math.round(v*factor)]));}
+function strategicExtraction(e){
+  if(e.wild||e.crisisSide||e.res.ene<0)return;
+  let extracted=false;
+  for(const site of e.colonies){
+    const sys=G.sys[site.s],pl=sys?.planets[site.p],key=pl?.strategic;
+    if(!key||pl.owner!==e.id||!pl.col||sys.cr>0)continue;
+    const material=STRATEGIC[key];
+    if(!pl.col.b[material.mine]||!e.techs[material.extract])continue;
+    const yieldAmount=material.rate*colonyStaffing(pl.col);
+    e.res[key]=Math.min(Number.MAX_SAFE_INTEGER,(e.res[key]??0)+yieldAmount);
+    extracted=true;
+  }
+  if(extracted&&typeof EconomyLedger!=='undefined')EconomyLedger.sync('Stratejik hammadde çıkarma','production');
+}
 function buildingOrderCost(e, pl, key){
   const B = BUILDINGS[key], col = pl.col;
   if (!B || !col || pl.owner !== e.id || (B.tech&&!e.techs[B.tech])) return null;
+  if(B.deposit&&(!G.cfg.strategic||pl.strategic!==B.deposit))return null;
+  if(B.strategic&&!G.cfg.strategic)return null;
   /* Kuyruktakiler de sayılır: aynı binadan max'ı aşacak sipariş verilemez */
   if ((col.b[key]||0) + colonyQueuedOf(col, key) >= B.max) return null;
   if (colonyUsed(col) + colonyQueued(col) >= colonySlots(col, e, pl)) return null;
   const cost=buildingCost(e,key);
-  for (const r in cost) if (e.res[r] < cost[r]) return null;
+  if(missingStock(e,cost))return null;
 
   return cost;
 }

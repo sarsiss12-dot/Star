@@ -1,7 +1,9 @@
 'use strict';
 /* 96B observer. No resource setter, RNG call, economic decision or payment lives here. */
 const EconomyLedger={
- keys:['ene','min','yiy','ala','tuk','ara','etk'],eventLimit:192,monthLimit:12,stack:[],muted:0,atomic:0,freightDepth:0,colonyDepth:0,
+ basicKeys:['ene','min','yiy','ala','tuk','ara','etk'],pilotKeys:['ene','min','yiy','ala','tuk','ara','etk','nul','aet'],
+ get keys(){return G.cfg?.strategic?this.pilotKeys:this.basicKeys;},
+ eventLimit:192,monthLimit:12,stack:[],muted:0,atomic:0,freightDepth:0,colonyDepth:0,
  clean(n){return Number.isFinite(n)?n:0;},
  stock(e){const res=e.res,o={};for(const k of this.keys)o[k]=this.clean(res?.[k]);return o;},   // PERF.1: aynı nesne, ara dizi yok
  zero(){return Object.fromEntries(this.keys.map(k=>[k,0]));},

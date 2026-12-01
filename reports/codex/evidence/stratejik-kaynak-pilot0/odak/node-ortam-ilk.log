@@ -1,0 +1,29 @@
+beta_fed_fleet0_compat_test.js: 0/1 (exit 1) FAIL
+<ref *1> Error: spawnSync git EPERM
+beta_fed_fleet0_mp_test.js: 0/1 (exit 0) FAIL
+beta_fed_fleet0_test.js: 0/1 (exit 0) FAIL
+beta_fed_found0_compat_test.js: 0/1 (exit 1) FAIL
+<ref *1> Error: spawnSync git EPERM
+beta_fed_found0_core_test.js: 0/1 (exit 0) FAIL
+beta_fed_found0_events_test.js: 0/1 (exit 1) FAIL
+beta_fed_found0_mp_test.js: 0/1 (exit 0) FAIL
+beta_galaxy0_fedfleet_test.js: 0/1 (exit 0) FAIL
+beta_galaxy0_test.js: 0/1 (exit 1) FAIL
+beta_p01_ballot_test.js: 0/1 (exit 0) FAIL
+beta_p01_compat_test.js: 0/1 (exit 0) FAIL
+beta_p01_embargo_test.js: 0/1 (exit 0) FAIL
+beta_p01_mirror_test.js: 0/1 (exit 0) FAIL
+beta_p01_news_test.js: 0/1 (exit 0) FAIL
+beta_p01_war_end_test.js: 0/1 (exit 0) FAIL
+beta_p02_news_return_test.js: 0/1 (exit 0) FAIL
+beta_p02_news_test.js: 0/1 (exit 0) FAIL
+beta_rival_blocs0_build_test.js: 0/1 (exit 0) FAIL
+beta_rival_blocs0_mp_test.js: 0/1 (exit 0) FAIL
+beta_rival_blocs0_setup_test.js: 0/1 (exit 0) FAIL
+beta_rival_blocs0_test.js: 0/1 (exit 0) FAIL
+beta_war_goals0_mp_test.js: 0/1 (exit 0) FAIL
+beta_war_goals0_test.js: 0/1 (exit 0) FAIL
+faz83_2_brand_test.js: 0/1 (exit 1) FAIL
+faz83_3_render_recovery_test.js: 0/1 (exit 0) FAIL
+faz83_4_redraw_leaders_test.js: 0/1 (exit 0) FAIL
+faz84a_intel_dedup_test.js: 0/1 (exit 0) FAIL

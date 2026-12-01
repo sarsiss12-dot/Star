@@ -7,8 +7,8 @@ python research/ticaret-koridor1/kollar.py /tmp/koridor1
 bash research/ticaret-koridor1/matris.sh /tmp/koridor1/koruma /tmp/koridor1/kampanya/koruma '12d42a2e+A+B' \
   's500 11 132 16' 's500 23 120 16' 's500 404 120 16' 'ulu 11 240 9' 'ulu 99 240 9' 'ulu 404 240 9'
 python research/ticaret-koridor1/ozet.py /tmp/koridor1/kampanya
-node tests/ticaret_koridor1_test.js
-STARS_ROOT=<PR85-kökü> node tests/ticaret_koridor1_test.js
+node research/ticaret-koridor1/odeme-deneyi.cjs
+STARS_ROOT=<PR85-kökü> node research/ticaret-koridor1/odeme-deneyi.cjs
 node research/ticaret-koridor1/koruma.cjs <p57-kontrol-kökü> /tmp/koridor1/koruma
 node research/ticaret-koridor1/vaka.cjs <PR85-kökü> reports/codex/evidence/ticaret-koridor1/vaka/s500-11-90-pr85.save.gz
 node research/ticaret-koridor1/vaka.cjs <PR85-kökü> reports/codex/evidence/ticaret-temas0/kampanya/kontrollu/s500-11-120-aday.save.gz

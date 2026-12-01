@@ -38,7 +38,28 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
  const catchUp=async(n,label,t0)=>{const h=await hostRev(E[n]);const ok=await pg[n].waitForFunction(d=>G.day>=d-1.5,h.day,{timeout:30000,polling:250}).then(()=>true,()=>false);const r={who:n,label,ok,ms:Date.now()-t0,hostDay:Math.round(h.day*10)/10};I.catchups.push(r);return r;};
 
  await test('I1 uzun oturum '+MIN+' dk ('+metrics.conf.size+' / '+metrics.conf.ai+' AI / host + 2 misafir): hız değişimi, açık pencere → kapatma, arka plan → dönüş, kısa kopma, emirler; pencere KAPALIYKEN misafir dünyası '+(STALL/1000)+' sn\'den uzun durmaz; açık pencere bekletmesinin nedeni pencere üstünde görünür',async()=>{
-   const t0=Date.now();for(let m=0;m<FF;m++)await H().evaluate(()=>MP1Host.advance(30));I.ffSeconds=Math.round((Date.now()-t0)/1000);await settle('i-ff');
+   const t0=Date.now();for(let m=0;m<FF;m++)await H().evaluate(()=>MP1Host.advance(30));I.ffSeconds=Math.round((Date.now()-t0)/1000);
+   I.strategic=await H().evaluate(([b,c])=>{
+     if(!G.cfg.strategic||G.sys.length!==500)return null;
+     const buyer=G.emps[b],seller=G.emps[c],source=G.sys[seller.home];
+     const target=source.lanes.map(id=>G.sys[id]).find(s=>s.owner<0&&!s.cr&&!s.nest&&!s.ruin&&s.planets.length&&!s.planets.some(p=>p.col));
+     if(!target)throw Error('Pilot dayanıklılık deneyi için yerel liman yok');
+     const mine=source.planets.find(p=>p.owner===c&&p.col),port=target.planets[0];
+     mine.col.b.liman=1;mine.col.b.nullit_ocagi=1;mine.strategic='nul';seller.techs.m_nullit=true;
+     territoryOwnerSet(target,b);territoryOwnerSet(port,b);port.col=JSON.parse(JSON.stringify(mine.col));
+     port.col.b={liman:1,tersane:1};port.col.q=[];port.col.e=b;port.col.pop=12;delete port.strategic;
+     buyer.colonies.push({s:target.id,p:port.i});buyer.techs.m_zirhli=buyer.techs.f_hiperkalkan=true;buyer.res.ala=Math.max(1000,buyer.res.ala);
+     for(const [a,o] of [[buyer,seller],[seller,buyer]]){
+       a.contact[o.id]=true;a.war[o.id]=false;(a.pact||={})[o.id]=true;(a.intel||={})[o.id]=3;
+       for(const s of [source,target])for(const field of ['seen','surv'])if(!s[field].includes(a.id))s[field].push(a.id);
+     }
+     updateVision();for(let i=0;i<8;i++)strategicExtraction(seller);
+     const stock=buyer.res.nul||0;
+     const order={from:c,to:b,give:[{t:'cargo',r:'nul',v:4}],want:[]};
+     if(!executeDeal(order))throw Error(dealQuote(order).reasons.join(' · '));
+     MP1Host.host.publish();return {contract:G.commerce.contracts.at(-1).id,stock,yard:target.id};
+   },[E.B,E.C]);
+   await settle('i-ff');
    const MX=await maxSpd();const speeds=[2,4,MX];let si=0;await setSpd(speeds[0]);
    const start=Date.now(),end=start+MIN*60000;const last={};for(const n of G2)last[n]={day:-1,moveAt:Date.now(),hostDayAtMove:0,busyUntil:0};
    let nextEv=Date.now()+20000,evI=0,nextSample=0;
@@ -59,6 +80,9 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
        }catch(e){ev.err=String(e&&e.message||e).slice(0,160);}
        I.events.push(ev);console.log('  OLAY '+JSON.stringify(ev).slice(0,300));for(const k of G2){last[k].moveAt=Date.now();last[k].day=-1;}}
      await sleep(400);if(Date.now()<nextSample)continue;nextSample=Date.now()+2000;
+     if(I.strategic&&!I.strategic.order&&await pg.B.evaluate(stock=>(G.p.res.nul||0)>=stock+4,I.strategic.stock)){
+       I.strategic.order=await cmd1('B',{kind:'ship',sys:I.strategic.yard,key:'hzir'});
+     }
      for(const n of G2){const h=await hostRev(E[n]),g=await gdiag(n);if(g.err)continue;const L=last[n];
        I.samples.push({t:Math.round((Date.now()-start)/1000),who:n,hd:Math.round(h.day*10)/10,gd:Math.round(g.day*10)/10,mrev:h.mrev,grev:g.rev,gapp:g.applied,mo:g.modal?1:0,note:g.note.slice(0,40)});
        if(g.day!==L.day){L.day=g.day;L.moveAt=Date.now();L.hostDayAtMove=h.day;continue;}
@@ -72,7 +96,11 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
            await sleep(15000);const g2=await gdiag(n);s.selfRecovered=g2.day!==g.day;s.later=g2;}
          L.moveAt=Date.now();L.day=-1;}}
    }
-   await setSpd(0);fs.writeFileSync(path.join(out,'i1-soak.json'),JSON.stringify(I,null,1));
+   await setSpd(0);
+   if(I.strategic)I.strategic.end=await H().evaluate(({b,contract})=>({stock:G.emps[b].res.nul||0,
+     receipts:G.commerce.convoys.filter(v=>v.contract===contract&&v.status==='delivered').map(v=>v.receipt)}),{b:E.B,contract:I.strategic.contract});
+   fs.writeFileSync(path.join(out,'i1-soak.json'),JSON.stringify(I,null,1));
+   if(I.strategic){assert.equal(I.strategic.order?.status,'ok');assert.equal(I.strategic.end.receipts.length,1);assert.equal(I.strategic.end.stock,I.strategic.stock);}
    const lag=Math.max(0,...I.samples.map(s=>s.hd-s.gd));I.maxLagDays=Math.round(lag*10)/10;
    console.log('  örnek '+I.samples.length+' · olay '+I.events.length+' · kapalı-pencere donma '+I.stalls.length+' · açık-pencere bekleme '+I.holds.length+' · en büyük gün farkı '+I.maxLagDays);
    assert.equal(I.stalls.filter(s=>!s.selfRecovered).length,0,'pencere kapalıyken kalıcı donma: '+JSON.stringify(I.stalls[0]||{}).slice(0,700));

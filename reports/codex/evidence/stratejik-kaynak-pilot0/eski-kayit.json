@@ -1,0 +1,70 @@
+{
+  "upgrade": [
+    {
+      "build": "96h10p53",
+      "saveSha256": "9115168f6ffe1f900ab5fead3ec9a4c8bd5f2be0fe81bd161104d0019b7a05f7",
+      "packSha256": "eda7704737e29e13b6fcadaab620f600b05abb2c18fbd6f6553afa100b85c314",
+      "rng": -951432214,
+      "receipts": [
+        {
+          "resource": "min",
+          "amount": 12,
+          "receipt": 1
+        },
+        {
+          "resource": "ene",
+          "amount": 8,
+          "receipt": 2
+        },
+        {
+          "resource": "min",
+          "amount": 12,
+          "receipt": 3
+        },
+        {
+          "resource": "ene",
+          "amount": 8,
+          "receipt": 4
+        }
+      ]
+    },
+    {
+      "build": "96h10p57",
+      "saveSha256": "9115168f6ffe1f900ab5fead3ec9a4c8bd5f2be0fe81bd161104d0019b7a05f7",
+      "packSha256": "e10480dda7e2dee592d7bdb2355d192dd9e03b56691f04337245875bfa949918",
+      "rng": -951432214,
+      "receipts": [
+        {
+          "resource": "min",
+          "amount": 12,
+          "receipt": 1
+        },
+        {
+          "resource": "ene",
+          "amount": 8,
+          "receipt": 2
+        },
+        {
+          "resource": "min",
+          "amount": 12,
+          "receipt": 3
+        },
+        {
+          "resource": "ene",
+          "amount": 8,
+          "receipt": 4
+        }
+      ]
+    }
+  ],
+  "downgrade": {
+    "build": "96h10p57",
+    "resumed": false,
+    "reason": {
+      "stage": "apply",
+      "code": "exception",
+      "path": "Bozuk sözleşme yükü"
+    },
+    "worldSame": true
+  }
+}

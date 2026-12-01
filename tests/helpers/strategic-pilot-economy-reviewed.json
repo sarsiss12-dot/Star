@@ -1,0 +1,52 @@
+{
+  "economy.js": {
+    "beforeSha256": "ca9b6429fdce59e88559b84a7985cb7a610f846f3db7faca6c809c85fab66c76",
+    "hunks": [
+      {
+        "after": "    for (const k in inc) e.res[k] += inc[k];\n    if(typeof EconomyLedger!=='undefined')EconomyLedger.sync('Aylık tekrarlanan net üretim','production');\n    if(G.cfg.strategic)strategicExtraction(e);\n    if (inc.etk > 0) e.etkTotal = (e.etkTotal||0) + inc.etk;\n\n",
+        "before": "    for (const k in inc) e.res[k] += inc[k];\n    if(typeof EconomyLedger!=='undefined')EconomyLedger.sync('Aylık tekrarlanan net üretim','production');\n    if (inc.etk > 0) e.etkTotal = (e.etkTotal||0) + inc.etk;\n\n"
+      },
+      {
+        "after": "function researchAccess(e,id){\n if(!e||!TECHS[id])return {ok:false,why:'Geçersiz teknoloji'};\n if(TECHS[id].strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik yataklar içermiyor'};\n if(e.techs&&e.techs[id])return {ok:true,why:''};\n const req=TECHS[id].requirements||[],labels=researchConditions(id);\n",
+        "before": "function researchAccess(e,id){\n if(!e||!TECHS[id])return {ok:false,why:'Geçersiz teknoloji'};\n if(e.techs&&e.techs[id])return {ok:true,why:''};\n const req=TECHS[id].requirements||[],labels=researchConditions(id);\n"
+      },
+      {
+        "after": "      if(hasCivic(e,'noStock')){\n        e.techMul=e.techMul||{};\n        for(const k in TECHS)if(!e.techs[k]&&(!TECHS[k].strategic||G.cfg.strategic))e.techMul[k]=(e.techMul[k]||1)*.92;\n        e.rp[b]=0; // Existing civic trade-off: completion surplus is spent on discounts.\n      }\n",
+        "before": "      if(hasCivic(e,'noStock')){\n        e.techMul=e.techMul||{};\n        for(const k in TECHS)if(!e.techs[k])e.techMul[k]=(e.techMul[k]||1)*.92;\n        e.rp[b]=0; // Existing civic trade-off: completion surplus is spent on discounts.\n      }\n"
+      },
+      {
+        "after": "  if(planned){setResearchCurrent(e,branch,planned);return;}\n  if(researchMode(e)==='manual'){setResearchCurrent(e,branch,null);return;}\n  const strategic=aiStrategicResearch(e,branch);\n  if(strategic){setResearchCurrent(e,branch,strategic);return;}\n  const av = availTechs(e, branch).filter(id=>!TECHS[id].strategic);\n  if (!av.length){ setResearchCurrent(e,branch,null); return; }\n  if (e.ai || researchMode(e)!=='manual'){\n",
+        "before": "  if(planned){setResearchCurrent(e,branch,planned);return;}\n  if(researchMode(e)==='manual'){setResearchCurrent(e,branch,null);return;}\n  const av = availTechs(e, branch);\n  if (!av.length){ setResearchCurrent(e,branch,null); return; }\n  if (e.ai || researchMode(e)!=='manual'){\n"
+      },
+      {
+        "after": "  const d = Object.prototype.hasOwnProperty.call(SHIPS, cls) && SHIPS[cls];\n  if (!d) return {ok:false, why:'Bilinmeyen gemi'};\n  if(d.strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik üretim içermiyor'};\n  if (d.crisisOnly && !e.crisisSide) return {ok:false, why:'Yalnız kriz tarafı üretebilir'};\n  if (d.tech && !(e.techs && e.techs[d.tech]))\n    return {ok:false, why:'Araştırma gerekli: ' + (TECHS[d.tech] ? TECHS[d.tech].n : d.tech)};\n  if(cls==='hzir'&&!e.techs.m_zirhli)return {ok:false,why:'Araştırma gerekli: '+TECHS.m_zirhli.n};\n  if (cls === 'col_s' && councilExists() && G.council.laws.colYasak && inCouncil(e))\n    return {ok:false, why:'Süper Silah Yasağı yürürlükte'};\n",
+        "before": "  const d = Object.prototype.hasOwnProperty.call(SHIPS, cls) && SHIPS[cls];\n  if (!d) return {ok:false, why:'Bilinmeyen gemi'};\n  if (d.crisisOnly && !e.crisisSide) return {ok:false, why:'Yalnız kriz tarafı üretebilir'};\n  if (d.tech && !(e.techs && e.techs[d.tech]))\n    return {ok:false, why:'Araştırma gerekli: ' + (TECHS[d.tech] ? TECHS[d.tech].n : d.tech)};\n  if (cls === 'col_s' && councilExists() && G.council.laws.colYasak && inCouncil(e))\n    return {ok:false, why:'Süper Silah Yasağı yürürlükte'};\n"
+      },
+      {
+        "after": "function canBuildShip(e, cls){\n  if (!shipBuildAccess(e, cls).ok) return false;\n  return !missingStock(e,shipCost(e,cls));\n}\nfunction missingStock(e,cost){return Object.keys(cost).find(r=>(e.res[r]??0)<cost[r]);}\nfunction shipCost(e, cls){\n  const d = SHIPS[cls], out = {};\n",
+        "before": "function canBuildShip(e, cls){\n  if (!shipBuildAccess(e, cls).ok) return false;\n  const d = SHIPS[cls];\n  for (const r in d.cost) if (e.res[r] < shipCost(e,cls)[r]) return false;\n  return true;\n}\nfunction shipCost(e, cls){\n  const d = SHIPS[cls], out = {};\n"
+      },
+      {
+        "after": "  /* FAZ 54: Kriz Hazırlığı tasarısı gemi maliyetini düşürür */\n  disc *= (1 + ((e.mods && e.mods.shipCost) || 0));\n  for (const r in d.cost) out[r] = isStrategicResource(r)?d.cost[r]:Math.max(1,Math.round(d.cost[r]*disc));\n  return out;\n}\n",
+        "before": "  /* FAZ 54: Kriz Hazırlığı tasarısı gemi maliyetini düşürür */\n  disc *= (1 + ((e.mods && e.mods.shipCost) || 0));\n  for (const r in d.cost) out[r] = Math.max(1, Math.round(d.cost[r]*disc));\n  return out;\n}\n"
+      },
+      {
+        "after": "  if (!hasYard(sys) || sys.owner !== e.id) return false;\n  const c = shipCost(e, cls);\n  if(missingStock(e,c))return false;\n  for (const r in c) e.res[r] -= c[r];\n  const days = shipProductionDays(e,cls);\n",
+        "before": "  if (!hasYard(sys) || sys.owner !== e.id) return false;\n  const c = shipCost(e, cls);\n  for (const r in c) if (e.res[r] < c[r]) return false;\n  for (const r in c) e.res[r] -= c[r];\n  const days = shipProductionDays(e,cls);\n"
+      },
+      {
+        "after": "\nfunction buildingCost(e,key){const B=BUILDINGS[key],factor=key==='kale'&&hasCivic(e,'fortress')?.60:1;return Object.fromEntries(Object.entries(B?.c||{}).map(([k,v])=>[k,Math.round(v*factor)]));}\nfunction strategicExtraction(e){\n  if(e.wild||e.crisisSide||e.res.ene<0)return;\n  let extracted=false;\n  for(const site of e.colonies){\n    const sys=G.sys[site.s],pl=sys?.planets[site.p],key=pl?.strategic;\n    if(!key||pl.owner!==e.id||!pl.col||sys.cr>0)continue;\n    const material=STRATEGIC[key];\n    if(!pl.col.b[material.mine]||!e.techs[material.extract])continue;\n    const yieldAmount=material.rate*colonyStaffing(pl.col);\n    e.res[key]=Math.min(Number.MAX_SAFE_INTEGER,(e.res[key]??0)+yieldAmount);\n    extracted=true;\n  }\n  if(extracted&&typeof EconomyLedger!=='undefined')EconomyLedger.sync('Stratejik hammadde çıkarma','production');\n}\nfunction buildingOrderCost(e, pl, key){\n  const B = BUILDINGS[key], col = pl.col;\n  if (!B || !col || pl.owner !== e.id || (B.tech&&!e.techs[B.tech])) return null;\n  if(B.deposit&&(!G.cfg.strategic||pl.strategic!==B.deposit))return null;\n  if(B.strategic&&!G.cfg.strategic)return null;\n  /* Kuyruktakiler de sayılır: aynı binadan max'ı aşacak sipariş verilemez */\n  if ((col.b[key]||0) + colonyQueuedOf(col, key) >= B.max) return null;\n  if (colonyUsed(col) + colonyQueued(col) >= colonySlots(col, e, pl)) return null;\n  const cost=buildingCost(e,key);\n  if(missingStock(e,cost))return null;\n\n  return cost;\n",
+        "before": "\nfunction buildingCost(e,key){const B=BUILDINGS[key],factor=key==='kale'&&hasCivic(e,'fortress')?.60:1;return Object.fromEntries(Object.entries(B?.c||{}).map(([k,v])=>[k,Math.round(v*factor)]));}\nfunction buildingOrderCost(e, pl, key){\n  const B = BUILDINGS[key], col = pl.col;\n  if (!B || !col || pl.owner !== e.id || (B.tech&&!e.techs[B.tech])) return null;\n  /* Kuyruktakiler de sayılır: aynı binadan max'ı aşacak sipariş verilemez */\n  if ((col.b[key]||0) + colonyQueuedOf(col, key) >= B.max) return null;\n  if (colonyUsed(col) + colonyQueued(col) >= colonySlots(col, e, pl)) return null;\n  const cost=buildingCost(e,key);\n  for (const r in cost) if (e.res[r] < cost[r]) return null;\n\n  return cost;\n"
+      }
+    ]
+  },
+  "economic-ledger.js": {
+    "beforeSha256": "309837d46e3d533f17d0ecb76a5c531474662cb57e05802ca52ffa904d5c5c3c",
+    "hunks": [
+      {
+        "after": "/* 96B observer. No resource setter, RNG call, economic decision or payment lives here. */\nconst EconomyLedger={\n basicKeys:['ene','min','yiy','ala','tuk','ara','etk'],pilotKeys:['ene','min','yiy','ala','tuk','ara','etk','nul','aet'],\n get keys(){return G.cfg?.strategic?this.pilotKeys:this.basicKeys;},\n eventLimit:192,monthLimit:12,stack:[],muted:0,atomic:0,freightDepth:0,colonyDepth:0,\n clean(n){return Number.isFinite(n)?n:0;},\n stock(e){const res=e.res,o={};for(const k of this.keys)o[k]=this.clean(res?.[k]);return o;},   // PERF.1: aynı nesne, ara dizi yok\n",
+        "before": "/* 96B observer. No resource setter, RNG call, economic decision or payment lives here. */\nconst EconomyLedger={\n keys:['ene','min','yiy','ala','tuk','ara','etk'],eventLimit:192,monthLimit:12,stack:[],muted:0,atomic:0,freightDepth:0,colonyDepth:0,\n clean(n){return Number.isFinite(n)?n:0;},\n stock(e){const res=e.res,o={};for(const k of this.keys)o[k]=this.clean(res?.[k]);return o;},   // PERF.1: aynı nesne, ara dizi yok\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2981 @@
+[
+  {
+    "size": "ulu",
+    "seed": 11,
+    "source": "7651fa6d32f2a7ffbe42bfc4d6a435a48f0fcfc6",
+    "deposits": [
+      [
+        15,
+        1,
+        "aet"
+      ],
+      [
+        39,
+        1,
+        "aet"
+      ],
+      [
+        49,
+        0,
+        "nul"
+      ],
+      [
+        96,
+        2,
+        "nul"
+      ]
+    ],
+    "common": 198,
+    "off": {
+      "day": 5940,
+      "months": 198,
+      "rng": -850745157,
+      "endDays": 198,
+      "naturalEnd": "Son kolonin de düştü. Hanedanın sona erdi.",
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 90,
+            "6": 120,
+            "2": 600,
+            "8": 630,
+            "4": 2220,
+            "5": 4920,
+            "9": 5700
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 60,
+            "8": 90,
+            "6": 240,
+            "4": 1950,
+            "5": 4590,
+            "9": 4680,
+            "1": 5700,
+            "7": 5820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 384,
+      "classicDeliveries": 380,
+      "colonies": 53,
+      "ships": 520,
+      "technology": 155,
+      "reserves": {
+        "ene": 183168.58,
+        "min": 132211.05,
+        "yiy": 41594.16,
+        "ala": 9608.67,
+        "tuk": 43895.4
+      },
+      "wars": 6,
+      "federalTypes": {
+        "ticaret": 2
+      },
+      "alive": 10,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 5309,
+        "trade-no-port": 756,
+        "trade-political": 669,
+        "trade-no-safe-route": 666,
+        "trade-signed": 39,
+        "trade-agreed": 39,
+        "trade-existing": 406,
+        "trade-review-cancel": 2,
+        "trade-no-supply-demand": 283,
+        "trade-route-budget": 931,
+        "trade-route-not-exhausted": 48
+      }
+    },
+    "on": {
+      "day": 5940,
+      "months": 198,
+      "rng": -1571925667,
+      "endDays": 240,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 90,
+            "6": 120,
+            "2": 600,
+            "8": 630,
+            "4": 2220,
+            "5": 4920,
+            "9": 5700
+          },
+          "extract": {
+            "1": 5640
+          },
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 60,
+            "8": 90,
+            "6": 240,
+            "4": 1950,
+            "5": 4590,
+            "9": 4680,
+            "1": 5700,
+            "7": 5820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 384,
+      "classicDeliveries": 380,
+      "colonies": 54,
+      "ships": 513,
+      "technology": 157,
+      "reserves": {
+        "ene": 184592.46,
+        "min": 131176.07,
+        "yiy": 41562.62,
+        "ala": 10183.52,
+        "tuk": 43889.4
+      },
+      "wars": 6,
+      "federalTypes": {
+        "ticaret": 2
+      },
+      "alive": 10,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 5308,
+        "trade-no-port": 757,
+        "trade-political": 682,
+        "trade-no-safe-route": 656,
+        "trade-signed": 39,
+        "trade-agreed": 39,
+        "trade-existing": 406,
+        "trade-review-cancel": 2,
+        "trade-no-supply-demand": 291,
+        "trade-route-budget": 920,
+        "trade-route-not-exhausted": 48
+      }
+    },
+    "onNatural": {
+      "day": 7200,
+      "months": 240,
+      "rng": 1169502727,
+      "endDays": 240,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 90,
+            "6": 120,
+            "2": 600,
+            "8": 630,
+            "4": 2220,
+            "5": 4920,
+            "9": 5700,
+            "7": 6060,
+            "11": 6420,
+            "13": 6480,
+            "3": 7140
+          },
+          "extract": {
+            "1": 5640,
+            "6": 6930
+          },
+          "apply": {},
+          "mines": {
+            "6": 7200
+          },
+          "made": {},
+          "stock": {
+            "6": 7200
+          }
+        },
+        "aet": {
+          "known": {
+            "2": 60,
+            "8": 90,
+            "6": 240,
+            "4": 1950,
+            "5": 4590,
+            "9": 4680,
+            "1": 5700,
+            "7": 5820,
+            "3": 6030,
+            "11": 6030
+          },
+          "extract": {
+            "8": 6150
+          },
+          "apply": {
+            "8": 7170
+          },
+          "mines": {
+            "8": 6300
+          },
+          "made": {},
+          "stock": {
+            "8": 6300
+          }
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 576,
+      "classicDeliveries": 562,
+      "colonies": 63,
+      "ships": 487,
+      "technology": 186,
+      "reserves": {
+        "ene": 267233.38,
+        "min": 193036.91,
+        "yiy": 47364.61,
+        "ala": 11378.49,
+        "tuk": 55595.13
+      },
+      "wars": 6,
+      "federalTypes": {
+        "ticaret": 1
+      },
+      "alive": 9,
+      "shortageMonths": 6,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 5319,
+        "trade-no-port": 1073,
+        "trade-political": 1245,
+        "trade-no-safe-route": 890,
+        "trade-signed": 64,
+        "trade-agreed": 64,
+        "trade-existing": 619,
+        "trade-review-cancel": 2,
+        "trade-no-supply-demand": 635,
+        "trade-route-budget": 1193,
+        "trade-route-not-exhausted": 60,
+        "trade-no-fair-ratio": 4,
+        "trade-cooldown": 7,
+        "trade-pact-agreed": 1
+      }
+    },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 1,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 17,
+        "producerMonthsWithOrderStock": 15,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
+    "classicCommon": 198,
+    "p57": {
+      "day": 5940,
+      "months": 198,
+      "rng": -1503619065,
+      "endDays": 240,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 560,
+      "classicDeliveries": 556,
+      "colonies": 52,
+      "ships": 387,
+      "technology": 133,
+      "reserves": {
+        "ene": 181573.68,
+        "min": 117263.59,
+        "yiy": 42667.25,
+        "ala": 1825.07,
+        "tuk": 36536.91
+      },
+      "wars": null,
+      "federalTypes": {
+        "bilimsel": 1,
+        "ticaret": 1
+      },
+      "alive": 8,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 5657,
+        "trade-no-port": 505,
+        "trade-political": 590,
+        "trade-no-safe-route": 560,
+        "trade-signed": 53,
+        "trade-agreed": 53,
+        "trade-existing": 537,
+        "trade-no-supply-demand": 207,
+        "trade-route-not-exhausted": 43,
+        "trade-route-budget": 47,
+        "trade-transit-refused": 5,
+        "trade-no-fair-ratio": 6,
+        "trade-cooldown": 6,
+        "trade-review-cancel": 1
+      }
+    },
+    "onVsP57": {
+      "day": 5940,
+      "months": 198,
+      "rng": -1571925667,
+      "endDays": 240,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 90,
+            "6": 120,
+            "2": 600,
+            "8": 630,
+            "4": 2220,
+            "5": 4920,
+            "9": 5700
+          },
+          "extract": {
+            "1": 5640
+          },
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 60,
+            "8": 90,
+            "6": 240,
+            "4": 1950,
+            "5": 4590,
+            "9": 4680,
+            "1": 5700,
+            "7": 5820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 384,
+      "classicDeliveries": 380,
+      "colonies": 54,
+      "ships": 513,
+      "technology": 157,
+      "reserves": {
+        "ene": 184592.46,
+        "min": 131176.07,
+        "yiy": 41562.62,
+        "ala": 10183.52,
+        "tuk": 43889.4
+      },
+      "wars": 6,
+      "federalTypes": {
+        "ticaret": 2
+      },
+      "alive": 10,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 5308,
+        "trade-no-port": 757,
+        "trade-political": 682,
+        "trade-no-safe-route": 656,
+        "trade-signed": 39,
+        "trade-agreed": 39,
+        "trade-existing": 406,
+        "trade-review-cancel": 2,
+        "trade-no-supply-demand": 291,
+        "trade-route-budget": 920,
+        "trade-route-not-exhausted": 48
+      }
+    },
+    "firstSampledSaveDifference": 4500,
+    "firstRng": 5640,
+    "sameEnd": false
+  },
+  {
+    "size": "ulu",
+    "seed": 99,
+    "source": "7651fa6d32f2a7ffbe42bfc4d6a435a48f0fcfc6",
+    "deposits": [
+      [
+        13,
+        3,
+        "aet"
+      ],
+      [
+        37,
+        0,
+        "nul"
+      ],
+      [
+        40,
+        0,
+        "nul"
+      ],
+      [
+        86,
+        1,
+        "aet"
+      ]
+    ],
+    "common": 120,
+    "off": {
+      "day": 3600,
+      "months": 120,
+      "rng": -1663289108,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "5": 90,
+            "9": 210,
+            "6": 750,
+            "8": 810,
+            "7": 2580,
+            "2": 3180,
+            "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 4,
+      "classicDeliveries": 2,
+      "colonies": 26,
+      "ships": 245,
+      "technology": 77,
+      "reserves": {
+        "ene": 88864.44,
+        "min": 30936.4,
+        "yiy": 28446.01,
+        "ala": 1272.69,
+        "tuk": 15778.73
+      },
+      "wars": 4,
+      "federalTypes": {
+        "ticaret": 1,
+        "bilimsel": 1
+      },
+      "alive": 9,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 3506,
+        "trade-political": 130,
+        "trade-no-port": 317,
+        "trade-no-safe-route": 1121,
+        "trade-no-supply-demand": 120,
+        "trade-no-fair-ratio": 23,
+        "trade-cooldown": 23,
+        "trade-route-budget": 148,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-existing": 5
+      }
+    },
+    "on": {
+      "day": 3600,
+      "months": 120,
+      "rng": -1663289108,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "5": 90,
+            "9": 210,
+            "6": 750,
+            "8": 810,
+            "7": 2580,
+            "2": 3180,
+            "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 4,
+      "classicDeliveries": 2,
+      "colonies": 26,
+      "ships": 245,
+      "technology": 77,
+      "reserves": {
+        "ene": 88864.44,
+        "min": 30936.4,
+        "yiy": 28446.01,
+        "ala": 1272.69,
+        "tuk": 15778.73
+      },
+      "wars": 4,
+      "federalTypes": {
+        "ticaret": 1,
+        "bilimsel": 1
+      },
+      "alive": 9,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 3506,
+        "trade-political": 130,
+        "trade-no-port": 317,
+        "trade-no-safe-route": 1121,
+        "trade-no-supply-demand": 120,
+        "trade-no-fair-ratio": 23,
+        "trade-cooldown": 23,
+        "trade-route-budget": 148,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-existing": 5
+      }
+    },
+    "onNatural": {
+      "day": 3600,
+      "months": 120,
+      "rng": -1663289108,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "5": 90,
+            "9": 210,
+            "6": 750,
+            "8": 810,
+            "7": 2580,
+            "2": 3180,
+            "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 4,
+      "classicDeliveries": 2,
+      "colonies": 26,
+      "ships": 245,
+      "technology": 77,
+      "reserves": {
+        "ene": 88864.44,
+        "min": 30936.4,
+        "yiy": 28446.01,
+        "ala": 1272.69,
+        "tuk": 15778.73
+      },
+      "wars": 4,
+      "federalTypes": {
+        "ticaret": 1,
+        "bilimsel": 1
+      },
+      "alive": 9,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 3506,
+        "trade-political": 130,
+        "trade-no-port": 317,
+        "trade-no-safe-route": 1121,
+        "trade-no-supply-demand": 120,
+        "trade-no-fair-ratio": 23,
+        "trade-cooldown": 23,
+        "trade-route-budget": 148,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-existing": 5
+      }
+    },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
+    "classicCommon": 120,
+    "p57": {
+      "day": 3600,
+      "months": 120,
+      "rng": 2083181818,
+      "endDays": 198,
+      "naturalEnd": "Son kolonin de düştü. Hanedanın sona erdi.",
+      "firstByResource": {
+        "nul": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 36,
+      "classicDeliveries": 34,
+      "colonies": 30,
+      "ships": 333,
+      "technology": 83,
+      "reserves": {
+        "ene": 96546.71,
+        "min": 26886.43,
+        "yiy": 28471.27,
+        "ala": 2529.64,
+        "tuk": 15947.82
+      },
+      "wars": null,
+      "federalTypes": {
+        "ticaret": 2,
+        "bilimsel": 1
+      },
+      "alive": 9,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 3316,
+        "trade-political": 177,
+        "trade-no-port": 311,
+        "trade-no-safe-route": 1059,
+        "trade-no-supply-demand": 155,
+        "trade-no-fair-ratio": 15,
+        "trade-cooldown": 14,
+        "trade-route-budget": 297,
+        "trade-signed": 4,
+        "trade-agreed": 4,
+        "trade-existing": 36
+      }
+    },
+    "onVsP57": {
+      "day": 3600,
+      "months": 120,
+      "rng": -1663289108,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "5": 90,
+            "9": 210,
+            "6": 750,
+            "8": 810,
+            "7": 2580,
+            "2": 3180,
+            "4": 3180
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "4": 150,
+            "2": 300,
+            "7": 300,
+            "3": 510,
+            "6": 1770,
+            "8": 1800,
+            "9": 3510
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 4,
+      "classicDeliveries": 2,
+      "colonies": 26,
+      "ships": 245,
+      "technology": 77,
+      "reserves": {
+        "ene": 88864.44,
+        "min": 30936.4,
+        "yiy": 28446.01,
+        "ala": 1272.69,
+        "tuk": 15778.73
+      },
+      "wars": 4,
+      "federalTypes": {
+        "ticaret": 1,
+        "bilimsel": 1
+      },
+      "alive": 9,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 3506,
+        "trade-political": 130,
+        "trade-no-port": 317,
+        "trade-no-safe-route": 1121,
+        "trade-no-supply-demand": 120,
+        "trade-no-fair-ratio": 23,
+        "trade-cooldown": 23,
+        "trade-route-budget": 148,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-existing": 5
+      }
+    },
+    "firstSampledSaveDifference": null,
+    "firstRng": null,
+    "sameEnd": true
+  },
+  {
+    "size": "ulu",
+    "seed": 404,
+    "source": "eb68d298fa106cad243f1ac2b06ebc2ef2ca42a7",
+    "deposits": [
+      [
+        11,
+        1,
+        "aet"
+      ],
+      [
+        41,
+        0,
+        "nul"
+      ],
+      [
+        78,
+        1,
+        "nul"
+      ],
+      [
+        92,
+        0,
+        "aet"
+      ]
+    ],
+    "common": 120,
+    "off": {
+      "day": 3600,
+      "months": 120,
+      "rng": 1026158661,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "8": 330,
+            "12": 2550,
+            "4": 2940,
+            "5": 2940,
+            "1": 2970,
+            "2": 3000,
+            "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 126,
+      "classicDeliveries": 125,
+      "colonies": 40,
+      "ships": 252,
+      "technology": 84,
+      "reserves": {
+        "ene": 155415.37,
+        "min": 21409.82,
+        "yiy": 24922.32,
+        "ala": 2000.76,
+        "tuk": 14884.85
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 1,
+        "ticaret": 1
+      },
+      "alive": 10,
+      "shortageMonths": 73,
+      "crisisMonths": {
+        "yiyecek": 7
+      },
+      "portalBlocks": {
+        "trade-no-contact": 3552,
+        "trade-no-port": 671,
+        "trade-political": 333,
+        "trade-no-safe-route": 385,
+        "trade-no-supply-demand": 63,
+        "trade-signed": 10,
+        "trade-agreed": 10,
+        "trade-existing": 105,
+        "trade-route-not-exhausted": 98,
+        "trade-route-budget": 455,
+        "trade-no-fair-ratio": 6,
+        "trade-cooldown": 6
+      }
+    },
+    "on": {
+      "day": 3600,
+      "months": 120,
+      "rng": 1026158661,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "8": 330,
+            "12": 2550,
+            "4": 2940,
+            "5": 2940,
+            "1": 2970,
+            "2": 3000,
+            "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 126,
+      "classicDeliveries": 125,
+      "colonies": 40,
+      "ships": 252,
+      "technology": 84,
+      "reserves": {
+        "ene": 155415.37,
+        "min": 21409.82,
+        "yiy": 24922.32,
+        "ala": 2000.76,
+        "tuk": 14884.85
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 1,
+        "ticaret": 1
+      },
+      "alive": 10,
+      "shortageMonths": 73,
+      "crisisMonths": {
+        "yiyecek": 7
+      },
+      "portalBlocks": {
+        "trade-no-contact": 3552,
+        "trade-no-port": 671,
+        "trade-political": 333,
+        "trade-no-safe-route": 385,
+        "trade-no-supply-demand": 63,
+        "trade-signed": 10,
+        "trade-agreed": 10,
+        "trade-existing": 105,
+        "trade-route-not-exhausted": 98,
+        "trade-route-budget": 455,
+        "trade-no-fair-ratio": 6,
+        "trade-cooldown": 6
+      }
+    },
+    "onNatural": {
+      "day": 3600,
+      "months": 120,
+      "rng": 1026158661,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "8": 330,
+            "12": 2550,
+            "4": 2940,
+            "5": 2940,
+            "1": 2970,
+            "2": 3000,
+            "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 126,
+      "classicDeliveries": 125,
+      "colonies": 40,
+      "ships": 252,
+      "technology": 84,
+      "reserves": {
+        "ene": 155415.37,
+        "min": 21409.82,
+        "yiy": 24922.32,
+        "ala": 2000.76,
+        "tuk": 14884.85
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 1,
+        "ticaret": 1
+      },
+      "alive": 10,
+      "shortageMonths": 73,
+      "crisisMonths": {
+        "yiyecek": 7
+      },
+      "portalBlocks": {
+        "trade-no-contact": 3552,
+        "trade-no-port": 671,
+        "trade-political": 333,
+        "trade-no-safe-route": 385,
+        "trade-no-supply-demand": 63,
+        "trade-signed": 10,
+        "trade-agreed": 10,
+        "trade-existing": 105,
+        "trade-route-not-exhausted": 98,
+        "trade-route-budget": 455,
+        "trade-no-fair-ratio": 6,
+        "trade-cooldown": 6
+      }
+    },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
+    "classicCommon": 120,
+    "p57": {
+      "day": 3600,
+      "months": 120,
+      "rng": -1600262598,
+      "endDays": 183,
+      "naturalEnd": "Son kolonin de düştü. Hanedanın sona erdi.",
+      "firstByResource": {
+        "nul": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 164,
+      "classicDeliveries": 164,
+      "colonies": 37,
+      "ships": 250,
+      "technology": 82,
+      "reserves": {
+        "ene": 108838.23,
+        "min": 31842.37,
+        "yiy": 22758.27,
+        "ala": 1762.07,
+        "tuk": 18327.77
+      },
+      "wars": null,
+      "federalTypes": {
+        "bilimsel": 1,
+        "ticaret": 1
+      },
+      "alive": 10,
+      "shortageMonths": 81,
+      "crisisMonths": {
+        "yiyecek": 24
+      },
+      "portalBlocks": {
+        "trade-no-contact": 3480,
+        "trade-no-port": 583,
+        "trade-political": 576,
+        "trade-no-safe-route": 378,
+        "trade-no-fair-ratio": 34,
+        "trade-cooldown": 32,
+        "trade-signed": 11,
+        "trade-agreed": 11,
+        "trade-existing": 117,
+        "trade-no-supply-demand": 56,
+        "trade-route-not-exhausted": 50,
+        "trade-route-budget": 140
+      }
+    },
+    "onVsP57": {
+      "day": 3600,
+      "months": 120,
+      "rng": 1026158661,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "8": 330,
+            "12": 2550,
+            "4": 2940,
+            "5": 2940,
+            "1": 2970,
+            "2": 3000,
+            "9": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "2": 90,
+            "1": 300,
+            "4": 360,
+            "3": 420,
+            "9": 720,
+            "7": 810,
+            "5": 2070
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 126,
+      "classicDeliveries": 125,
+      "colonies": 40,
+      "ships": 252,
+      "technology": 84,
+      "reserves": {
+        "ene": 155415.37,
+        "min": 21409.82,
+        "yiy": 24922.32,
+        "ala": 2000.76,
+        "tuk": 14884.85
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 1,
+        "ticaret": 1
+      },
+      "alive": 10,
+      "shortageMonths": 73,
+      "crisisMonths": {
+        "yiyecek": 7
+      },
+      "portalBlocks": {
+        "trade-no-contact": 3552,
+        "trade-no-port": 671,
+        "trade-political": 333,
+        "trade-no-safe-route": 385,
+        "trade-no-supply-demand": 63,
+        "trade-signed": 10,
+        "trade-agreed": 10,
+        "trade-existing": 105,
+        "trade-route-not-exhausted": 98,
+        "trade-route-budget": 455,
+        "trade-no-fair-ratio": 6,
+        "trade-cooldown": 6
+      }
+    },
+    "firstSampledSaveDifference": null,
+    "firstRng": null,
+    "sameEnd": true
+  },
+  {
+    "size": "s500",
+    "seed": 11,
+    "source": "7651fa6d32f2a7ffbe42bfc4d6a435a48f0fcfc6",
+    "deposits": [
+      [
+        0,
+        1,
+        "nul"
+      ],
+      [
+        14,
+        0,
+        "aet"
+      ],
+      [
+        27,
+        1,
+        "aet"
+      ],
+      [
+        34,
+        0,
+        "nul"
+      ],
+      [
+        43,
+        1,
+        "aet"
+      ],
+      [
+        68,
+        0,
+        "nul"
+      ],
+      [
+        93,
+        1,
+        "aet"
+      ],
+      [
+        114,
+        3,
+        "nul"
+      ],
+      [
+        143,
+        2,
+        "nul"
+      ],
+      [
+        217,
+        0,
+        "aet"
+      ],
+      [
+        219,
+        2,
+        "nul"
+      ],
+      [
+        253,
+        1,
+        "nul"
+      ],
+      [
+        279,
+        1,
+        "nul"
+      ],
+      [
+        287,
+        1,
+        "aet"
+      ],
+      [
+        305,
+        2,
+        "aet"
+      ],
+      [
+        332,
+        2,
+        "aet"
+      ],
+      [
+        355,
+        0,
+        "nul"
+      ],
+      [
+        380,
+        2,
+        "aet"
+      ],
+      [
+        381,
+        1,
+        "aet"
+      ],
+      [
+        393,
+        1,
+        "nul"
+      ],
+      [
+        419,
+        2,
+        "nul"
+      ],
+      [
+        449,
+        1,
+        "aet"
+      ]
+    ],
+    "common": 120,
+    "off": {
+      "day": 3600,
+      "months": 120,
+      "rng": -85469482,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "6": 90,
+            "16": 120,
+            "3": 150,
+            "11": 180,
+            "14": 210,
+            "10": 270,
+            "1": 330,
+            "2": 1320,
+            "13": 1530,
+            "15": 1620,
+            "7": 2250,
+            "5": 2430,
+            "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 8,
+      "classicDeliveries": 8,
+      "colonies": 64,
+      "ships": 626,
+      "technology": 178,
+      "reserves": {
+        "ene": 143639.56,
+        "min": 41962.34,
+        "yiy": 50224.71,
+        "ala": 7063.56,
+        "tuk": 24918.72
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 13566,
+        "trade-political": 676,
+        "trade-no-safe-route": 807,
+        "trade-no-port": 156,
+        "trade-no-supply-demand": 260,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-route-budget": 978,
+        "trade-existing": 11,
+        "trade-route-not-exhausted": 12
+      }
+    },
+    "on": {
+      "day": 3600,
+      "months": 120,
+      "rng": -85469482,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "6": 90,
+            "16": 120,
+            "3": 150,
+            "11": 180,
+            "14": 210,
+            "10": 270,
+            "1": 330,
+            "2": 1320,
+            "13": 1530,
+            "15": 1620,
+            "7": 2250,
+            "5": 2430,
+            "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 8,
+      "classicDeliveries": 8,
+      "colonies": 64,
+      "ships": 626,
+      "technology": 178,
+      "reserves": {
+        "ene": 143639.56,
+        "min": 41962.34,
+        "yiy": 50224.71,
+        "ala": 7063.56,
+        "tuk": 24918.72
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 13566,
+        "trade-political": 676,
+        "trade-no-safe-route": 807,
+        "trade-no-port": 156,
+        "trade-no-supply-demand": 260,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-route-budget": 978,
+        "trade-existing": 11,
+        "trade-route-not-exhausted": 12
+      }
+    },
+    "onNatural": {
+      "day": 3600,
+      "months": 120,
+      "rng": -85469482,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "6": 90,
+            "16": 120,
+            "3": 150,
+            "11": 180,
+            "14": 210,
+            "10": 270,
+            "1": 330,
+            "2": 1320,
+            "13": 1530,
+            "15": 1620,
+            "7": 2250,
+            "5": 2430,
+            "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 8,
+      "classicDeliveries": 8,
+      "colonies": 64,
+      "ships": 626,
+      "technology": 178,
+      "reserves": {
+        "ene": 143639.56,
+        "min": 41962.34,
+        "yiy": 50224.71,
+        "ala": 7063.56,
+        "tuk": 24918.72
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 13566,
+        "trade-political": 676,
+        "trade-no-safe-route": 807,
+        "trade-no-port": 156,
+        "trade-no-supply-demand": 260,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-route-budget": 978,
+        "trade-existing": 11,
+        "trade-route-not-exhausted": 12
+      }
+    },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
+    "classicCommon": 120,
+    "p57": {
+      "day": 3600,
+      "months": 120,
+      "rng": 2072463910,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 0,
+      "classicDeliveries": 0,
+      "colonies": 76,
+      "ships": 636,
+      "technology": 175,
+      "reserves": {
+        "ene": 164763.77,
+        "min": 54872.93,
+        "yiy": 50866.94,
+        "ala": 5142.19,
+        "tuk": 23900.44
+      },
+      "wars": null,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 16,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 13724,
+        "trade-political": 567,
+        "trade-no-safe-route": 697,
+        "trade-no-port": 114,
+        "trade-no-supply-demand": 220,
+        "trade-route-budget": 954,
+        "trade-route-not-exhausted": 42,
+        "trade-no-fair-ratio": 1,
+        "trade-cooldown": 1
+      }
+    },
+    "onVsP57": {
+      "day": 3600,
+      "months": 120,
+      "rng": -85469482,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "6": 90,
+            "16": 120,
+            "3": 150,
+            "11": 180,
+            "14": 210,
+            "10": 270,
+            "1": 330,
+            "2": 1320,
+            "13": 1530,
+            "15": 1620,
+            "7": 2250,
+            "5": 2430,
+            "8": 2820
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "7": 210,
+            "5": 270,
+            "2": 300,
+            "10": 330,
+            "16": 390,
+            "13": 420,
+            "3": 450,
+            "4": 450,
+            "12": 720,
+            "11": 810,
+            "8": 900,
+            "15": 930,
+            "14": 1200
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 8,
+      "classicDeliveries": 8,
+      "colonies": 64,
+      "ships": 626,
+      "technology": 178,
+      "reserves": {
+        "ene": 143639.56,
+        "min": 41962.34,
+        "yiy": 50224.71,
+        "ala": 7063.56,
+        "tuk": 24918.72
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 13566,
+        "trade-political": 676,
+        "trade-no-safe-route": 807,
+        "trade-no-port": 156,
+        "trade-no-supply-demand": 260,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-route-budget": 978,
+        "trade-existing": 11,
+        "trade-route-not-exhausted": 12
+      }
+    },
+    "firstSampledSaveDifference": 1800,
+    "firstRng": null,
+    "sameEnd": false
+  },
+  {
+    "size": "s500",
+    "seed": 23,
+    "source": "7651fa6d32f2a7ffbe42bfc4d6a435a48f0fcfc6",
+    "deposits": [
+      [
+        7,
+        2,
+        "aet"
+      ],
+      [
+        25,
+        2,
+        "aet"
+      ],
+      [
+        64,
+        1,
+        "aet"
+      ],
+      [
+        73,
+        2,
+        "nul"
+      ],
+      [
+        95,
+        3,
+        "nul"
+      ],
+      [
+        108,
+        1,
+        "nul"
+      ],
+      [
+        125,
+        1,
+        "aet"
+      ],
+      [
+        128,
+        1,
+        "aet"
+      ],
+      [
+        144,
+        1,
+        "aet"
+      ],
+      [
+        145,
+        1,
+        "nul"
+      ],
+      [
+        157,
+        2,
+        "aet"
+      ],
+      [
+        161,
+        0,
+        "nul"
+      ],
+      [
+        213,
+        2,
+        "nul"
+      ],
+      [
+        242,
+        1,
+        "nul"
+      ],
+      [
+        251,
+        0,
+        "nul"
+      ],
+      [
+        256,
+        0,
+        "aet"
+      ],
+      [
+        290,
+        2,
+        "aet"
+      ],
+      [
+        356,
+        3,
+        "aet"
+      ],
+      [
+        362,
+        2,
+        "aet"
+      ],
+      [
+        442,
+        3,
+        "nul"
+      ],
+      [
+        465,
+        0,
+        "nul"
+      ],
+      [
+        469,
+        0,
+        "nul"
+      ]
+    ],
+    "common": 120,
+    "off": {
+      "day": 3600,
+      "months": 120,
+      "rng": -983390378,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 180,
+            "7": 330,
+            "15": 360,
+            "16": 540,
+            "6": 600,
+            "9": 660,
+            "10": 1050,
+            "4": 1380,
+            "5": 1530,
+            "13": 1710,
+            "3": 2130,
+            "11": 2430
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 58,
+      "classicDeliveries": 54,
+      "colonies": 78,
+      "ships": 581,
+      "technology": 198,
+      "reserves": {
+        "ene": 179188.19,
+        "min": 41093.6,
+        "yiy": 37405.87,
+        "ala": 8231.53,
+        "tuk": 26876.84
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 2,
+        "ticaret": 2
+      },
+      "alive": 19,
+      "shortageMonths": 0,
+      "crisisMonths": {
+        "enerji": 2
+      },
+      "portalBlocks": {
+        "trade-no-contact": 13761,
+        "trade-no-port": 192,
+        "trade-no-safe-route": 900,
+        "trade-no-supply-demand": 455,
+        "trade-route-budget": 1676,
+        "trade-political": 450,
+        "trade-signed": 8,
+        "trade-agreed": 8,
+        "trade-existing": 79,
+        "trade-route-not-exhausted": 6
+      }
+    },
+    "on": {
+      "day": 3600,
+      "months": 120,
+      "rng": 866658832,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 180,
+            "7": 330,
+            "15": 360,
+            "16": 540,
+            "6": 600,
+            "9": 660,
+            "10": 1050,
+            "4": 1380,
+            "5": 1530,
+            "13": 1710,
+            "3": 2130,
+            "11": 2430
+          },
+          "extract": {
+            "6": 2520
+          },
+          "apply": {},
+          "mines": {
+            "6": 3000
+          },
+          "made": {},
+          "stock": {
+            "6": 3000
+          }
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 52,
+      "classicDeliveries": 50,
+      "colonies": 88,
+      "ships": 596,
+      "technology": 200,
+      "reserves": {
+        "ene": 180543.99,
+        "min": 47474.13,
+        "yiy": 38261.3,
+        "ala": 9451.76,
+        "tuk": 28184.7
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 2,
+        "ticaret": 2
+      },
+      "alive": 19,
+      "shortageMonths": 0,
+      "crisisMonths": {
+        "enerji": 2
+      },
+      "portalBlocks": {
+        "trade-no-contact": 13794,
+        "trade-no-port": 193,
+        "trade-no-safe-route": 983,
+        "trade-no-supply-demand": 597,
+        "trade-route-budget": 1454,
+        "trade-political": 424,
+        "trade-signed": 7,
+        "trade-agreed": 7,
+        "trade-existing": 73,
+        "trade-route-not-exhausted": 7
+      }
+    },
+    "onNatural": {
+      "day": 3600,
+      "months": 120,
+      "rng": 866658832,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 180,
+            "7": 330,
+            "15": 360,
+            "16": 540,
+            "6": 600,
+            "9": 660,
+            "10": 1050,
+            "4": 1380,
+            "5": 1530,
+            "13": 1710,
+            "3": 2130,
+            "11": 2430
+          },
+          "extract": {
+            "6": 2520
+          },
+          "apply": {},
+          "mines": {
+            "6": 3000
+          },
+          "made": {},
+          "stock": {
+            "6": 3000
+          }
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 52,
+      "classicDeliveries": 50,
+      "colonies": 88,
+      "ships": 596,
+      "technology": 200,
+      "reserves": {
+        "ene": 180543.99,
+        "min": 47474.13,
+        "yiy": 38261.3,
+        "ala": 9451.76,
+        "tuk": 28184.7
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 2,
+        "ticaret": 2
+      },
+      "alive": 19,
+      "shortageMonths": 0,
+      "crisisMonths": {
+        "enerji": 2
+      },
+      "portalBlocks": {
+        "trade-no-contact": 13794,
+        "trade-no-port": 193,
+        "trade-no-safe-route": 983,
+        "trade-no-supply-demand": 597,
+        "trade-route-budget": 1454,
+        "trade-political": 424,
+        "trade-signed": 7,
+        "trade-agreed": 7,
+        "trade-existing": 73,
+        "trade-route-not-exhausted": 7
+      }
+    },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 21,
+        "producerMonthsWithOrderStock": 18,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
+    "classicCommon": 120,
+    "p57": {
+      "day": 3600,
+      "months": 120,
+      "rng": -706398075,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 54,
+      "classicDeliveries": 53,
+      "colonies": 78,
+      "ships": 555,
+      "technology": 196,
+      "reserves": {
+        "ene": 182445.57,
+        "min": 29616.49,
+        "yiy": 39335.77,
+        "ala": 8407.6,
+        "tuk": 27301.09
+      },
+      "wars": null,
+      "federalTypes": {
+        "bilimsel": 2,
+        "askeri": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {
+        "enerji": 54
+      },
+      "portalBlocks": {
+        "trade-no-contact": 13724,
+        "trade-no-port": 54,
+        "trade-no-safe-route": 763,
+        "trade-no-supply-demand": 584,
+        "trade-signed": 8,
+        "trade-agreed": 8,
+        "trade-existing": 79,
+        "trade-political": 525,
+        "trade-route-budget": 876,
+        "trade-route-not-exhausted": 50
+      }
+    },
+    "onVsP57": {
+      "day": 3600,
+      "months": 120,
+      "rng": 866658832,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "1": 180,
+            "7": 330,
+            "15": 360,
+            "16": 540,
+            "6": 600,
+            "9": 660,
+            "10": 1050,
+            "4": 1380,
+            "5": 1530,
+            "13": 1710,
+            "3": 2130,
+            "11": 2430
+          },
+          "extract": {
+            "6": 2520
+          },
+          "apply": {},
+          "mines": {
+            "6": 3000
+          },
+          "made": {},
+          "stock": {
+            "6": 3000
+          }
+        },
+        "aet": {
+          "known": {
+            "11": 60,
+            "1": 90,
+            "6": 90,
+            "10": 360,
+            "15": 390,
+            "7": 420,
+            "9": 600,
+            "5": 750,
+            "16": 810,
+            "4": 840,
+            "13": 1230,
+            "3": 2160
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 52,
+      "classicDeliveries": 50,
+      "colonies": 88,
+      "ships": 596,
+      "technology": 200,
+      "reserves": {
+        "ene": 180543.99,
+        "min": 47474.13,
+        "yiy": 38261.3,
+        "ala": 9451.76,
+        "tuk": 28184.7
+      },
+      "wars": 0,
+      "federalTypes": {
+        "bilimsel": 2,
+        "ticaret": 2
+      },
+      "alive": 19,
+      "shortageMonths": 0,
+      "crisisMonths": {
+        "enerji": 2
+      },
+      "portalBlocks": {
+        "trade-no-contact": 13794,
+        "trade-no-port": 193,
+        "trade-no-safe-route": 983,
+        "trade-no-supply-demand": 597,
+        "trade-route-budget": 1454,
+        "trade-political": 424,
+        "trade-signed": 7,
+        "trade-agreed": 7,
+        "trade-existing": 73,
+        "trade-route-not-exhausted": 7
+      }
+    },
+    "firstSampledSaveDifference": 2700,
+    "firstRng": 2760,
+    "sameEnd": false
+  },
+  {
+    "size": "s500",
+    "seed": 404,
+    "source": "7651fa6d32f2a7ffbe42bfc4d6a435a48f0fcfc6",
+    "deposits": [
+      [
+        36,
+        2,
+        "aet"
+      ],
+      [
+        45,
+        1,
+        "aet"
+      ],
+      [
+        81,
+        3,
+        "aet"
+      ],
+      [
+        95,
+        1,
+        "aet"
+      ],
+      [
+        113,
+        0,
+        "nul"
+      ],
+      [
+        169,
+        0,
+        "nul"
+      ],
+      [
+        192,
+        0,
+        "aet"
+      ],
+      [
+        239,
+        2,
+        "nul"
+      ],
+      [
+        270,
+        0,
+        "nul"
+      ],
+      [
+        279,
+        2,
+        "aet"
+      ],
+      [
+        309,
+        1,
+        "aet"
+      ],
+      [
+        316,
+        1,
+        "nul"
+      ],
+      [
+        318,
+        1,
+        "aet"
+      ],
+      [
+        340,
+        4,
+        "aet"
+      ],
+      [
+        350,
+        2,
+        "nul"
+      ],
+      [
+        357,
+        0,
+        "nul"
+      ],
+      [
+        361,
+        0,
+        "aet"
+      ],
+      [
+        382,
+        1,
+        "nul"
+      ],
+      [
+        429,
+        2,
+        "nul"
+      ],
+      [
+        437,
+        1,
+        "aet"
+      ],
+      [
+        449,
+        1,
+        "nul"
+      ],
+      [
+        470,
+        0,
+        "nul"
+      ]
+    ],
+    "common": 120,
+    "off": {
+      "day": 3600,
+      "months": 120,
+      "rng": 338147371,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "12": 120,
+            "15": 120,
+            "13": 150,
+            "2": 180,
+            "9": 240,
+            "6": 360,
+            "1": 480,
+            "4": 480,
+            "3": 570,
+            "11": 780,
+            "7": 1140,
+            "10": 2610,
+            "16": 2610
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {
+            "1": 60,
+            "8": 180,
+            "11": 180,
+            "12": 240,
+            "16": 270,
+            "3": 420,
+            "13": 420,
+            "14": 450,
+            "6": 570,
+            "5": 960,
+            "2": 1380,
+            "9": 3000,
+            "7": 3030,
+            "10": 3090,
+            "18": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 12,
+      "classicDeliveries": 12,
+      "colonies": 78,
+      "ships": 565,
+      "technology": 182,
+      "reserves": {
+        "ene": 192295.08,
+        "min": 58480.91,
+        "yiy": 44993.67,
+        "ala": 7776.59,
+        "tuk": 29827.83
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 14187,
+        "trade-no-port": 58,
+        "trade-no-safe-route": 725,
+        "trade-no-supply-demand": 312,
+        "trade-political": 365,
+        "trade-route-budget": 1205,
+        "trade-signed": 2,
+        "trade-agreed": 2,
+        "trade-existing": 22,
+        "trade-route-not-exhausted": 24,
+        "trade-no-fair-ratio": 3,
+        "trade-cooldown": 6,
+        "trade-pact-rejected": 1
+      }
+    },
+    "on": {
+      "day": 3600,
+      "months": 120,
+      "rng": 1184535532,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "12": 120,
+            "15": 120,
+            "13": 150,
+            "2": 180,
+            "9": 240,
+            "6": 360,
+            "1": 480,
+            "4": 480,
+            "3": 570,
+            "11": 780,
+            "7": 1140,
+            "10": 2610,
+            "16": 2610,
+            "18": 3480
+          },
+          "extract": {
+            "13": 2910
+          },
+          "apply": {},
+          "mines": {
+            "13": 3300
+          },
+          "made": {},
+          "stock": {
+            "13": 3300
+          }
+        },
+        "aet": {
+          "known": {
+            "1": 60,
+            "8": 180,
+            "11": 180,
+            "12": 240,
+            "16": 270,
+            "3": 420,
+            "13": 420,
+            "14": 450,
+            "6": 570,
+            "5": 960,
+            "2": 1380,
+            "9": 3000,
+            "7": 3030,
+            "10": 3090,
+            "18": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 12,
+      "classicDeliveries": 12,
+      "colonies": 76,
+      "ships": 619,
+      "technology": 181,
+      "reserves": {
+        "ene": 191598.7,
+        "min": 56288.59,
+        "yiy": 44594.83,
+        "ala": 6055.73,
+        "tuk": 30246.96
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 14164,
+        "trade-no-port": 58,
+        "trade-no-safe-route": 740,
+        "trade-no-supply-demand": 245,
+        "trade-political": 362,
+        "trade-route-budget": 1288,
+        "trade-signed": 2,
+        "trade-agreed": 2,
+        "trade-existing": 22,
+        "trade-route-not-exhausted": 21,
+        "trade-no-fair-ratio": 2,
+        "trade-cooldown": 5,
+        "trade-pact-rejected": 1
+      }
+    },
+    "onNatural": {
+      "day": 3600,
+      "months": 120,
+      "rng": 1184535532,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "12": 120,
+            "15": 120,
+            "13": 150,
+            "2": 180,
+            "9": 240,
+            "6": 360,
+            "1": 480,
+            "4": 480,
+            "3": 570,
+            "11": 780,
+            "7": 1140,
+            "10": 2610,
+            "16": 2610,
+            "18": 3480
+          },
+          "extract": {
+            "13": 2910
+          },
+          "apply": {},
+          "mines": {
+            "13": 3300
+          },
+          "made": {},
+          "stock": {
+            "13": 3300
+          }
+        },
+        "aet": {
+          "known": {
+            "1": 60,
+            "8": 180,
+            "11": 180,
+            "12": 240,
+            "16": 270,
+            "3": 420,
+            "13": 420,
+            "14": 450,
+            "6": 570,
+            "5": 960,
+            "2": 1380,
+            "9": 3000,
+            "7": 3030,
+            "10": 3090,
+            "18": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 12,
+      "classicDeliveries": 12,
+      "colonies": 76,
+      "ships": 619,
+      "technology": 181,
+      "reserves": {
+        "ene": 191598.7,
+        "min": 56288.59,
+        "yiy": 44594.83,
+        "ala": 6055.73,
+        "tuk": 30246.96
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 14164,
+        "trade-no-port": 58,
+        "trade-no-safe-route": 740,
+        "trade-no-supply-demand": 245,
+        "trade-political": 362,
+        "trade-route-budget": 1288,
+        "trade-signed": 2,
+        "trade-agreed": 2,
+        "trade-existing": 22,
+        "trade-route-not-exhausted": 21,
+        "trade-no-fair-ratio": 2,
+        "trade-cooldown": 5,
+        "trade-pact-rejected": 1
+      }
+    },
+    "naturalSupply": {
+      "nul": {
+        "producerMonths": 11,
+        "producerMonthsWithOrderStock": 8,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      },
+      "aet": {
+        "producerMonths": 0,
+        "producerMonthsWithOrderStock": 0,
+        "externalBuyerPairMonths": 0,
+        "externalBuyerPairMonthsWithPorts": 0,
+        "externalBuyerPairMonthsWithRecordedPact": 0
+      }
+    },
+    "classicCommon": 120,
+    "p57": {
+      "day": 3600,
+      "months": 120,
+      "rng": -2024346121,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        },
+        "aet": {
+          "known": {},
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 6,
+      "classicDeliveries": 6,
+      "colonies": 60,
+      "ships": 573,
+      "technology": 175,
+      "reserves": {
+        "ene": 162703.97,
+        "min": 49154.92,
+        "yiy": 46455.17,
+        "ala": 8204.89,
+        "tuk": 26503.03
+      },
+      "wars": null,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 16,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 14127,
+        "trade-no-port": 22,
+        "trade-no-safe-route": 781,
+        "trade-no-supply-demand": 263,
+        "trade-political": 359,
+        "trade-route-budget": 740,
+        "trade-signed": 1,
+        "trade-agreed": 1,
+        "trade-existing": 11,
+        "trade-no-fair-ratio": 2,
+        "trade-cooldown": 2,
+        "trade-route-not-exhausted": 1
+      }
+    },
+    "onVsP57": {
+      "day": 3600,
+      "months": 120,
+      "rng": 1184535532,
+      "endDays": 120,
+      "naturalEnd": null,
+      "firstByResource": {
+        "nul": {
+          "known": {
+            "12": 120,
+            "15": 120,
+            "13": 150,
+            "2": 180,
+            "9": 240,
+            "6": 360,
+            "1": 480,
+            "4": 480,
+            "3": 570,
+            "11": 780,
+            "7": 1140,
+            "10": 2610,
+            "16": 2610,
+            "18": 3480
+          },
+          "extract": {
+            "13": 2910
+          },
+          "apply": {},
+          "mines": {
+            "13": 3300
+          },
+          "made": {},
+          "stock": {
+            "13": 3300
+          }
+        },
+        "aet": {
+          "known": {
+            "1": 60,
+            "8": 180,
+            "11": 180,
+            "12": 240,
+            "16": 270,
+            "3": 420,
+            "13": 420,
+            "14": 450,
+            "6": 570,
+            "5": 960,
+            "2": 1380,
+            "9": 3000,
+            "7": 3030,
+            "10": 3090,
+            "18": 3090
+          },
+          "extract": {},
+          "apply": {},
+          "mines": {},
+          "made": {},
+          "stock": {}
+        }
+      },
+      "loads": [],
+      "receipts": [],
+      "classicLoads": 12,
+      "classicDeliveries": 12,
+      "colonies": 76,
+      "ships": 619,
+      "technology": 181,
+      "reserves": {
+        "ene": 191598.7,
+        "min": 56288.59,
+        "yiy": 44594.83,
+        "ala": 6055.73,
+        "tuk": 30246.96
+      },
+      "wars": 0,
+      "federalTypes": {
+        "ticaret": 3,
+        "bilimsel": 1
+      },
+      "alive": 17,
+      "shortageMonths": 0,
+      "crisisMonths": {},
+      "portalBlocks": {
+        "trade-no-contact": 14164,
+        "trade-no-port": 58,
+        "trade-no-safe-route": 740,
+        "trade-no-supply-demand": 245,
+        "trade-political": 362,
+        "trade-route-budget": 1288,
+        "trade-signed": 2,
+        "trade-agreed": 2,
+        "trade-existing": 22,
+        "trade-route-not-exhausted": 21,
+        "trade-no-fair-ratio": 2,
+        "trade-cooldown": 5,
+        "trade-pact-rejected": 1
+      }
+    },
+    "firstSampledSaveDifference": 2700,
+    "firstRng": 2940,
+    "sameEnd": false
+  }
+]
