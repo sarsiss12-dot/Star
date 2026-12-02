@@ -146,7 +146,7 @@ const Commerce={
   const active=st.contracts.filter(c=>!this.closed(c));
   if(active.length>=this.maxContracts||[a,b].some(e=>active.filter(c=>c.a===e.id||c.b===e.id).length>=this.maxPerEmpire))return {why:'Aktif sözleşme sınırı dolu'};
   for(const l of legs){
-   const from=G.emps[l.e],why=this.legGate(from,G.emps[l.to],l,{stock:!proposal,once,grants,pact:all.some(i=>i.t==='pact')});if(why)return {why};
+   const from=G.emps[l.e],why=this.legGate(from,G.emps[l.to],l,{stock:!proposal,once,grants,pact:all.some(i=>i.t==='pact')||this.boardSignRight()});if(why)return {why};
    const onLine=i=>i.e===l.e&&i.source===l.source&&i.target===l.target;
    const used=active.flatMap(c=>c.legs).concat(legs).filter(onLine).reduce((sum,i)=>sum+i.v*30/i.every,0);
    if(used>routeVolume(from,l.source,l.target)+1e-7)return {why:'Aylık hat kapasitesi dolu'};
@@ -202,6 +202,8 @@ const Commerce={
    born:G.day,until:G.day+(once?180:legs[0].months*30),next:G.day+this.prepareDays,cycle:0,status:'active',
    reason:'İmzalandı · ilk yükleme bekleniyor',delivered:{},lost:{},lastDelivery:null};
   if(once){c.once=true;if([n.give,n.want].some(items=>!items.length)&&n.give.concat(n.want).every(i=>i.t==='cargo'))c.gift=true;}
+  if(this._borsa)c.borsa=this._borsa;   /* P59: Galaktik Borsa ilanından doğan sözleşme (borsa ticaret hakkı) */
+  if(this._gift&&c.gift)c.giftDo=1;     /* P59: HEDİYE düğmesi — ilişki kazancı eski hediye kuralıyla, yalnız varışta */
   st.contracts.push(c);return c;
  },
  cancel(id,actor){const c=this.state().contracts.find(c=>c.id===+id);if(!c||![c.a,c.b].includes(actor?.id)||this.closed(c))return {ok:false,why:'Sözleşme yok veya yetkin yok'};c.status='cancelled';c.reason='Yeni sefer yok; yoldaki yük geçerli limana teslim edilir. Anlaşma/liman kapalıysa en çok 180 gün bekler.';return {ok:true};},
@@ -213,7 +215,7 @@ const Commerce={
   if(st.convoys.filter(v=>!this.terminal(v)).length+c.legs.length>this.maxConvoys){c.status='waiting';c.reason='256 aktif konvoy sınırı; yük depoda, sevkiyat bekliyor';return false;}
   const legs=[];
   for(const l of c.legs){
-   const a=G.emps[l.e],b=G.emps[l.to],why=this.legGate(a,b,l,{stock:true,once:c.once});
+   const a=G.emps[l.e],b=G.emps[l.to],why=this.legGate(a,b,l,{stock:true,once:c.once,pact:this.boardContractRight(c)});
    if(why){c.status='blocked';c.reason=why;return false;}
    const sameLine=i=>i.e===l.e&&i.source===l.source&&i.target===l.target;
    const used=st.convoys.filter(v=>sameLine(v)&&v.started>G.day-30).reduce((sum,v)=>sum+v.loaded,0);
@@ -235,6 +237,7 @@ const Commerce={
   for(let i=0;i<legs.length;i++){
    const l=legs[i],sy=G.sys[l.source],v={id:st.nextConvoy++,contract:c.id,cycle:c.cycle,leg:i,e:l.e,to:l.to,source:l.source,target:l.target,r:l.r,loaded:l.v,amount:l.v,delivered:0,lost:0,plundered:0,route:l.route,step:0,t:0,at:l.source,x:sy.x,y:sy.y,status:'preparing',reason:'Yük ayrıldı; alıcıya henüz eklenmedi',depart:G.day+this.prepareDays,started:G.day,updated:G.day,blockedSince:null,retryAt:G.day,riskAt:-1,attackers:[],receipt:null,history:[]};
    if(l.extended){v.extended=true;v.fuel=l.fuel;}
+   if(c.borsa)v.borsa=c.borsa;
    if(c.once)v.once=true;st.convoys.push(v);this.add(v.e,'loaded',v.r,v.loaded);this.note(v,'loaded');
   }
   if(c.once){c.status='expired';c.reason='Tek seferlik yük depodan çıktı · konvoy varışı bekleniyor';}
@@ -242,13 +245,16 @@ const Commerce={
  },
  finish(v,status,reason){if(this.terminal(v))return false;const c=this.state().contracts.find(c=>c.id===v.contract),n=v.amount;
   if(status==='delivered'){
-   if(v.at!==v.target||v.route[v.step]!==v.target||!this.port(G.emps[v.to],v.target)||this.pairGate(G.emps[v.e],G.emps[v.to],c?.once))return false;
+   if(v.at!==v.target||v.route[v.step]!==v.target||!this.port(G.emps[v.to],v.target)||this.pairGate(G.emps[v.e],G.emps[v.to],c?.once||this.boardContractRight(c)))return false;
    const to=G.emps[v.to];if(!to||to.dead)return this.finish(v,'destroyed','Alıcı devlet yok oldu; kargo kaybedildi');
    const stock=to.res[v.r]??(isStrategicResource(v.r)?0:NaN);
    if(!Number.isFinite(stock)||stock+n>Number.MAX_SAFE_INTEGER){v.status='blocked';v.reason='Alıcı depo sayı sınırı';return false;}
    to.res[v.r]=stock+n;v.delivered+=n;this.add(v.e,'sent',v.r,n);this.add(v.to,'received',v.r,n);const s=this.stats(v.e);s.deliveries++;s.lastDay=G.day;
    if(c){c.delivered[v.r]=(c.delivered[v.r]||0)+n;c.lastDelivery=G.day;}
-   if(c?.gift&&!giftOnCooldown(G.emps[v.e],to)){
+   if(c?.giftDo){const donor=G.emps[v.e];if(donor&&!donor.dead){const base=itemValue(to,{t:'res',r:v.r,v:n},donor),gain=clamp(Math.round(base*.10*(1+(donor.mods?.dipMul||0))),3,45);
+     donor.rel[to.id]=clamp(donor.rel[to.id]+gain,-100,100);to.rel[donor.id]=clamp(to.rel[donor.id]+gain,-100,100);
+     if(v.e===0||v.to===0)recordNews({category:'diplomacy',empires:[v.e,v.to],scope:'player',key:'gift:'+v.id,title:'Hediye ulaştı',text:to.name+' '+n.toFixed(0)+' '+RES[v.r].n+' hediyesini aldı (+'+gain+' ilişki)'});}}
+   else if(c?.gift&&!giftOnCooldown(G.emps[v.e],to)){
     const donor=G.emps[v.e],reward=dealGoodwill(to,donor,{from:v.e,to:v.to,give:[{t:'res',r:v.r,v:n}],want:[]});
     if(reward>0){to.rel[v.e]=clamp(to.rel[v.e]+reward,-100,100);(donor.giftAt||={})[v.to]=G.memAge||0;}
    }
@@ -285,13 +291,13 @@ const Commerce={
   dt=st.clock===null?dt:Math.max(0,Math.min(dt,G.day-st.clock));st.clock=G.day;
   // Dispatch and route retries run once per simulation day, not once per paint.
   const newDay=Math.floor(G.day)!==st.dispatchDay;
-  if(newDay){st.dispatchDay=Math.floor(G.day);for(const c of st.contracts){if(!this.closed(c)&&(G.emps[c.a]?.dead||G.emps[c.b]?.dead)){c.status='expired';c.reason='Taraf devlet yok oldu; yeni yükleme yok';}if(G.day>=c.until&&!this.closed(c)){c.status='expired';c.reason='Süre doldu; yeni yükleme yok';}if(!this.closed(c)&&G.day>=c.next){this.dispatch(c);if(c.status==='blocked')c.next=G.day+10;}}this.raidTick();}
+  if(newDay){st.dispatchDay=Math.floor(G.day);for(const c of st.contracts){if(!this.closed(c)&&(G.emps[c.a]?.dead||G.emps[c.b]?.dead)){c.status='expired';c.reason='Taraf devlet yok oldu; yeni yükleme yok';}if(G.day>=c.until&&!this.closed(c)){c.status='expired';c.reason='Süre doldu; yeni yükleme yok';}if(!this.closed(c)&&G.day>=c.next){this.dispatch(c);if(c.status==='blocked')c.next=G.day+10;}}this.raidTick();if(G.market?.board)this.boardTick();}
   let armedAtArrival=null;
   for(const v of st.convoys){
    if(this.terminal(v))continue;const a=G.emps[v.e],b=G.emps[v.to];
    if(!a||a.dead||!b||b.dead){this.finish(v,'destroyed','Taraflardan biri yok oldu');continue;}
    const extended=!!v.extended;
-   const why=this.pairGate(a,b,v.once)||(extended&&!this.strategicLogistics(a,b)?'Stratejik lojistik yetkisi yok':null)||(G.sys[v.at]?.cr>0?'Konvoy sistemi muharebe ablukasında':null);
+   const why=this.pairGate(a,b,v.once||!!v.borsa&&this.boardOpen())||(extended&&!this.strategicLogistics(a,b)?'Stratejik lojistik yetkisi yok':null)||(G.sys[v.at]?.cr>0?'Konvoy sistemi muharebe ablukasında':null);
    if(why){this.block(v,why);continue;}
    if(v.status==='attacked'&&G.day<v.depart)continue;
    if(v.status==='preparing'&&G.day<v.depart)continue;
@@ -841,6 +847,7 @@ const Commerce={
     }
    }
    this.aiPermitRenew(a);   // TİCARET-SON-EKSİKLER.0
+   if(G.market?.board||this.boardOpen())this.boardAiTick(a,budget);   // P59-BORSA-İLAN.0 (borsa kapalıyken iş yok)
    if(G.cfg.strategic)this.aiStrategicAnnounce(a);   // STRATEJİK-TALEP.1
    if(created>=4)break;
    if(G.cfg.strategic&&(this.aiStrategicTrade(a,budget)||this.aiStrategicPlayerOffer(a,budget))){created++;continue;}
@@ -897,8 +904,8 @@ const Commerce={
   if(st.convoys.some(v=>!v||!validMode(v)||isStrategicResource(v.r)&&(!v.once||!Number.isInteger(v.loaded)||v.loaded>12))||
      st.contracts.some(c=>!Array.isArray(c?.legs)||c.legs.some(l=>!l||!validMode(l)||isStrategicResource(l.r)&&(!c.once||!Number.isInteger(l.v)||l.v>12))))
     throw Error('Bozuk stratejik kargo kaydı');
-  for(const c of st.contracts){if(!Number.isSafeInteger(c.id)||cids.has(c.id)||!Array.isArray(c.legs)||(c.once?c.legs.length<1||c.legs.length>10:c.legs.length!==2)||!num(c.next)||!num(c.until)||!num(c.cycle)||!this.labels[c.status])throw Error('Bozuk sözleşme');cids.add(c.id);for(const l of c.legs)if(!this.cargoResource(l.r)||!num(l.v)||l.v<=0||!G.emps[l.e]||!G.emps[l.to]||!G.sys[l.source]||!G.sys[l.target])throw Error('Bozuk sözleşme yükü');}
-  for(const v of st.convoys){if(!Number.isSafeInteger(v.id)||ids.has(v.id)||!cids.has(v.contract)||!G.emps[v.e]||!G.emps[v.to]||!this.cargoResource(v.r)||!Array.isArray(v.route)||v.route.length>G.sys.length||new Set(v.route).size!==v.route.length||v.legSource!==undefined&&(!Number.isInteger(v.legSource)||!G.sys[v.legSource])||v.hops!==undefined&&(!Number.isInteger(v.hops)||v.hops<0||v.hops>3)||!v.route.length||v.route.some(id=>!G.sys[id])||!Number.isInteger(v.step)||v.step<0||v.step>=v.route.length||!num(v.t)||v.t>1||!['loaded','amount','delivered','lost','plundered','x','y','started','depart','riskAt'].filter(k=>!['x','y','riskAt'].includes(k)).every(k=>num(v[k]))||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!this.labels[v.status]||Math.abs(v.loaded-v.amount-v.delivered-v.lost)>1e-6||this.terminal(v)&&v.amount!==0)throw Error('Bozuk konvoy / kargo muhasebesi');ids.add(v.id);}
+  for(const c of st.contracts){if(!Number.isSafeInteger(c.id)||cids.has(c.id)||!Array.isArray(c.legs)||(c.once?c.legs.length<1||c.legs.length>10:c.legs.length!==2)||!num(c.next)||!num(c.until)||!num(c.cycle)||!this.labels[c.status])throw Error('Bozuk sözleşme');cids.add(c.id);if(c.borsa!==undefined&&(!Number.isSafeInteger(c.borsa)||c.borsa<1)||c.giftDo!==undefined&&(c.giftDo!==1||!c.gift))throw Error('Bozuk borsa / hediye sözleşmesi');for(const l of c.legs)if(!this.cargoResource(l.r)||!num(l.v)||l.v<=0||!G.emps[l.e]||!G.emps[l.to]||!G.sys[l.source]||!G.sys[l.target])throw Error('Bozuk sözleşme yükü');}
+  for(const v of st.convoys){if(v.borsa!==undefined&&(!Number.isSafeInteger(v.borsa)||v.borsa<1))throw Error('Bozuk borsa konvoyu');if(!Number.isSafeInteger(v.id)||ids.has(v.id)||!cids.has(v.contract)||!G.emps[v.e]||!G.emps[v.to]||!this.cargoResource(v.r)||!Array.isArray(v.route)||v.route.length>G.sys.length||new Set(v.route).size!==v.route.length||v.legSource!==undefined&&(!Number.isInteger(v.legSource)||!G.sys[v.legSource])||v.hops!==undefined&&(!Number.isInteger(v.hops)||v.hops<0||v.hops>3)||!v.route.length||v.route.some(id=>!G.sys[id])||!Number.isInteger(v.step)||v.step<0||v.step>=v.route.length||!num(v.t)||v.t>1||!['loaded','amount','delivered','lost','plundered','x','y','started','depart','riskAt'].filter(k=>!['x','y','riskAt'].includes(k)).every(k=>num(v[k]))||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!this.labels[v.status]||Math.abs(v.loaded-v.amount-v.delivered-v.lost)>1e-6||this.terminal(v)&&v.amount!==0)throw Error('Bozuk konvoy / kargo muhasebesi');ids.add(v.id);}
   for(const [id,stats] of Object.entries(st.stats||{})){if(!G.emps[id]||!stats||!Number.isSafeInteger(stats.deliveries)||stats.deliveries<0)throw Error('Bozuk ticaret sayacı');for(const key of ['loaded','sent','received','lost','destroyed','plundered','lootReceived']){if(!stats[key]||typeof stats[key]!=='object'||Array.isArray(stats[key])||Object.entries(stats[key]).some(([r,n])=>!this.cargoResource(r)||!num(n)))throw Error('Bozuk kargo toplamı');}}
   if(st.clock!==null&&!num(st.clock))throw Error('Bozuk ticaret saati');
   if(st.convoys.some(v=>v.at!==v.route[v.step]||!Array.isArray(v.attackers)||v.attackers.some(id=>!Number.isSafeInteger(id))||this.terminal(v)&&v.receipt!==v.id))throw Error('Bozuk konum / teslimat makbuzu');
@@ -922,6 +929,351 @@ const Commerce={
   G.commerce=st; // No dispatch, payment, arrival, history synthesis or RNG during loading.
  },
 };
+/* ═══ P59-BORSA-İLAN.0 — GALAKTİK BORSA İLAN DEFTERİ ═══
+   Galaktik Konsey borsaKur yasasını çıkardıktan sonra açılır. Borsa artık kaynak dönüştürücü değil (marketTrade kapalı): devletler
+   ilan verir, karşı taraflar teklif verir, ilan sahibi karşı teklif yapabilir ve SON ONAYI verir. Kabul edilen eşleşme mevcut
+   diplomasi yolundan (dealQuote → executeDeal) Commerce sözleşmesine dönüşür: tek seferlik → 'cargo' konvoyu, aylık → iki yönlü
+   'freight' sözleşmesi. Normal kaynak hiçbir aşamada anlık aktarılmaz; Etki (◈) ödemesi siyasi para olarak anlıktır.
+   R2: ilan ve teklif hiçbir şey ayırmaz / garanti etmez; her yükleme gerçek stok ve kapasiteyle Commerce.dispatch'te denetlenir.
+   R3: AI yalnız kendi adına teklif verir / seçer; insanın ilanı yalnız insanın açık son onayıyla eşleşir. Onaysız teklif hiçbir
+   şey tüketmez. Kayıt yalnız kullanıldığında G.market.board içinde (Save8 v8, isteğe bağlı alan; boardRestore sınırlar / temizler).
+   Borsa ticaret hakkı: ilan sözleşmesi borsa yasası yürürlükteyken genel ticaret anlaşması (pact) yerine geçer; savaş, ambargo,
+   temas, liman, transit izni, rota ve ikmal kuralları AYNEN geçerlidir (pairGate / legGate / route). */
+Object.assign(Commerce,{
+ /* P59 R1: HEDİYE düğmesi (SP / MP host) — tek yönlü fiziksel kargo; executeDeal tek işlem, ilişki varışta. */
+ sendGift(e,o,r,v){
+  const n={from:e.id,to:o.id,give:[{t:'cargo',r,v}],want:[]},q=dealQuote(n);if(!q.ok)return {ok:false,why:q.reasons[0]||'Liman / rota yok'};
+  const old=this._gift;this._gift=true;let ok=false;try{ok=executeDeal(n);}finally{this._gift=old;}
+  return ok?{ok:true}:{ok:false,why:'Hediye kargosu imzalanamadı'};
+ },
+ boardCfg:{days:180,minDays:30,maxDays:360,open:64,perEmpire:4,perAi:2,bids:8,bidsPerEmpire:6,rounds:3,history:48,maxEtk:2000},
+ boardStates:{open:'Açık',matched:'Anlaşıldı',cancelled:'İptal edildi',expired:'Süresi doldu',invalid:'Geçersiz'},
+ bidStates:{pending:'Bekliyor',countered:'Karşı teklif',agreed:'Son onay bekliyor',accepted:'Kabul edildi',rejected:'Reddedildi',withdrawn:'Geri çekildi',closed:'Kapandı',invalid:'Geçersiz'},
+ boardOpen(){return typeof marketOpen==='function'&&marketOpen();},
+ boardSignRight(){return !!this._borsa&&this.boardOpen();},
+ boardContractRight(c){return !!c?.borsa&&!c.once&&this.boardOpen();},
+ boardFee(){return Math.round((typeof marketFeeNow==='function'?marketFeeNow():.08)*100);},   /* piyasaReg: 8 → 3 Etki ilan ücreti */
+ boardState(create=false){const m=G.market||(create&&typeof marketInit==='function'?marketInit():null);if(!m)return null;if(!m.board&&create)m.board={v:1,next:1,nextBid:1,list:[]};return m.board||null;},
+ boardGet(id){return this.boardState()?.list.find(l=>l.id===+id)||null;},
+ boardLive(L){return !!L&&L.st==='open';},
+ bidLive(B){return !!B&&['pending','countered','agreed'].includes(B.st);},
+ boardGoods(r,mode){return this.resources.includes(r)||mode==='once'&&!!G.cfg.strategic&&isStrategicResource(r);},
+ boardPayRes(r,mode){return r==='etk'&&mode==='once'||this.boardGoods(r,mode);},
+ boardQty(r,v){if(!Number.isInteger(v)||v<1)return false;if(r==='etk')return v<=this.boardCfg.maxEtk;return isStrategicResource(r)?v<=12:v<=1000;},
+ boardName(r){return r==='etk'?'Etki':(RES[r]?.n||r);},
+ boardTerms(x){return x?x.v+' '+this.boardName(x.r):'?';},
+ boardActor(e){return !!e&&!e.dead&&!e.wild&&!e.crisisSide&&!(typeof isPurifier==='function'&&isPurifier(e));},
+ boardSees(viewer,L){return !!viewer&&!!L&&(L.by===viewer.id||!!viewer.contact?.[L.by]&&!!G.emps[L.by]?.contact?.[viewer.id]||L.bids.some(B=>B.by===viewer.id));},
+ boardNorm(spec){
+  const s=spec||{},n=x=>typeof x==='string'&&x.trim()!==''?Number(x):x;
+  const out={side:s.side,r:s.r,v:n(s.v),mode:s.mode||'once',days:n(s.days??this.boardCfg.days),price:null};
+  if(out.mode==='monthly'){out.every=n(s.every??30);out.months=n(s.months??12);}
+  if(s.price&&s.price!=='?'&&s.price.r!==undefined)out.price={r:s.price.r,v:n(s.price.v)};
+  return out;
+ },
+ boardSpecIssue(e,s){
+  const C=this.boardCfg;
+  if(!this.boardOpen())return 'Galaktik Konsey henüz Galaktik Borsayı kurmadı';
+  if(!this.boardActor(e))return 'Bu devlet borsaya ilan veremez';
+  if(!['sell','buy'].includes(s.side))return 'İlan yönü: Satıyorum ya da Alıyorum';
+  if(!['once','monthly'].includes(s.mode))return 'Teslim biçimi: tek seferlik ya da aylık';
+  if(!this.boardGoods(s.r,s.mode))return s.mode==='monthly'&&isStrategicResource(s.r)?'Stratejik malzeme yalnız tek seferlik kargoyla':'Bu kaynak ilana konamaz';
+  if(!this.boardQty(s.r,s.v))return 'Miktar geçersiz ('+(isStrategicResource(s.r)?'1–12 birim':'1–1000')+')';
+  if(s.mode==='monthly'&&(!Number.isInteger(s.every)||s.every<30||s.every>180||!Number.isInteger(s.months)||s.months<3||s.months>120))return 'Aylık ilan: sıklık 30–180 gün, süre 3–120 ay';
+  if(s.price){if(!this.boardPayRes(s.price.r,s.mode))return s.mode==='monthly'?'Aylık karşılık yalnız normal kaynak (sefer başına)':'Karşılık kaynağı geçersiz';
+   if(s.price.r===s.r)return 'Karşılık aynı kaynak olamaz';if(!this.boardQty(s.price.r,s.price.v))return 'Karşılık miktarı geçersiz';}
+  if(!Number.isInteger(s.days)||s.days<C.minDays||s.days>C.maxDays)return 'İlan süresi '+C.minDays+'–'+C.maxDays+' gün';
+  if(!tradeHubs(e).length)return 'İlan için en az bir Ticaret Limanın olmalı';
+  const st=this.boardState(),open=(st?.list||[]).filter(L=>this.boardLive(L));
+  if(open.length>=C.open)return 'Borsa ilan defteri dolu ('+C.open+')';
+  if(open.filter(L=>L.by===e.id).length>=(e.ai?C.perAi:C.perEmpire))return 'Açık ilan sınırın dolu ('+(e.ai?C.perAi:C.perEmpire)+')';
+  const give=s.side==='sell'?{r:s.r,v:s.v}:s.price;
+  if(give&&!((e.res[give.r]||0)>=give.v))return 'Depoda yeterli '+this.boardName(give.r)+' yok (yükleme anında yeniden denetlenir)';
+  if(!((e.res.etk||0)>=this.boardFee()+(give?.r==='etk'?give.v:0)))return 'İlan ücreti için Etki yetersiz ('+this.boardFee()+' ◈)';
+  return null;
+ },
+ boardPost(e,spec){
+  const s=this.boardNorm(spec),why=this.boardSpecIssue(e,s);if(why)return {ok:false,why};
+  const st=this.boardState(true),fee=this.boardFee();e.res.etk-=fee;
+  const L={id:st.next++,by:e.id,side:s.side,r:s.r,v:s.v,mode:s.mode,price:s.price?{r:s.price.r,v:s.price.v}:null,born:G.day,until:G.day+s.days,st:'open',rev:1,bids:[]};
+  if(s.mode==='monthly'){L.every=s.every;L.months=s.months;}
+  st.list.push(L);this.boardTrim();this.boardTell([e.id],'💱 İlan #'+L.id+' borsada: '+this.boardLine(L),'sci',L.id);
+  return {ok:true,id:L.id,fee};
+ },
+ boardLine(L){const dir=L.side==='sell'?'Satılık':'Aranıyor',per=L.mode==='monthly'?' / '+L.every+' gün · '+L.months+' ay':'';
+  return dir+' '+L.v+' '+this.boardName(L.r)+per+' ⇄ '+(L.price?this.boardTerms(L.price)+per:'? (teklif bekleniyor)');},
+ /* Eşleşme anlaşması: A ilan sahibi, B teklif sahibi. Aylık ilanda iki yön aynı liman çiftini ters yönde kullanır. */
+ boardDeal(L,bidder,pay,ports){
+  const goods={r:L.r,v:L.v},aGives=L.side==='sell'?goods:pay,bGives=L.side==='sell'?pay:goods;
+  const item=(x,fromOwner)=>x.r==='etk'?{t:'res',r:'etk',v:x.v}:L.mode==='once'?{t:'cargo',r:x.r,v:x.v}:
+   {t:'freight',r:x.r,v:x.v,source:fromOwner?ports.source:ports.target,target:fromOwner?ports.target:ports.source,every:L.every,months:L.months};
+  return {from:L.by,to:bidder,give:[item(aGives,true)],want:[item(bGives,false)]};
+ },
+ boardWith(L,fn){const old=this._borsa;this._borsa=L.id;try{return fn();}finally{this._borsa=old;}},
+ boardTermsOf(L,B){return B.st==='agreed'&&B.ctr?B.ctr:L.price||{r:B.r,v:B.v};},
+ /* Bir eşleşmenin uygulanabilir planı (salt okunur). full=false: teklif anında yalnız rota / liman / kapasite + teklif verenin kendi
+   stoğu (ilan sahibinin stoğu sızmaz). full=true: son onayda tam dealQuote (iki tarafın stoğu, diplomasi, kapasite). */
+ boardPlan(L,bidder,pay,{full=false,budget=null}={}){
+  const a=G.emps[L.by],b=G.emps[bidder];
+  const gate=this.pairGate(a,b,true);if(gate)return {why:gate};
+  const try1=ports=>{const n=this.boardDeal(L,bidder,pay,ports);
+   return this.boardWith(L,()=>{if(full){const q=dealQuote(n);return q.ok?{n,q}:{why:q.reasons[0]||'Anlaşma geçersiz'};}
+    const p=this.freightPlan(n,{proposal:true});if(p.why)return {why:p.why};
+    const give=L.side==='sell'?pay:{r:L.r,v:L.v};if(give.r==='etk'?!((b.res.etk||0)>=give.v):!((b.res[give.r]||0)>=give.v))return {why:'Depoda yeterli '+this.boardName(give.r)+' yok'};
+    return {n};});};
+  if(L.mode==='once')return try1(null);
+  const pairs=tradeHubs(a).flatMap(source=>tradeHubs(b).map(target=>({source,target,d:dist(G.sys[source],G.sys[target])}))).sort((x,y)=>x.d-y.d||x.source-y.source||x.target-y.target).slice(0,6);
+  let last={why:'Ortak liman hattı yok'};
+  for(const ports of pairs){if(budget){if(budget.routes<1)return {why:'Rota bütçesi'};budget.routes--;}const r=try1(ports);if(!r.why)return r;last=r;}
+  return last;
+ },
+ boardBidIssue(e,L,pay,rev){
+  const C=this.boardCfg;
+  if(!this.boardOpen())return 'Borsa kapalı';
+  if(!this.boardLive(L))return L?'İlan sonuçlandı: '+this.boardStates[L.st]:'İlan bulunamadı';
+  if(G.day>=L.until)return 'İlanın süresi doldu';
+  if(rev!==undefined&&rev!==null&&+rev!==L.rev)return 'İlan değişti; yeniden bak (stale)';
+  if(!this.boardActor(e))return 'Bu devlet teklif veremez';
+  if(e.id===L.by)return 'Kendi ilanına teklif veremezsin';
+  if(!this.boardSees(e,L))return 'İlan sahibiyle temas yok';
+  if(L.bids.some(B=>B.by===e.id&&this.bidLive(B)))return 'Bu ilanda açık teklifin var; önce geri çek';
+  if(L.bids.filter(B=>this.bidLive(B)).length>=C.bids)return 'İlanın teklif sınırı dolu ('+C.bids+')';
+  const mine=(this.boardState()?.list||[]).reduce((n,X)=>n+X.bids.filter(B=>B.by===e.id&&this.bidLive(B)).length,0);
+  if(mine>=C.bidsPerEmpire)return 'Açık teklif sınırın dolu ('+C.bidsPerEmpire+')';
+  if(!pay||!this.boardPayRes(pay.r,L.mode)||pay.r===L.r||!this.boardQty(pay.r,pay.v))return L.mode==='monthly'?'Karşılık: başka bir normal kaynak, sefer başına':'Karşılık kaynağı / miktarı geçersiz';
+  if(L.price&&(pay.r!==L.price.r||pay.v!==L.price.v))return 'Sabit fiyatlı ilan: karşılık '+this.boardTerms(L.price);
+  if(!tradeHubs(e).length)return 'Teklif için Ticaret Limanı gerekir';
+  return null;
+ },
+ boardBid(e,id,offer,rev){
+  const L=this.boardGet(id),given=offer&&{r:offer.r,v:typeof offer.v==='string'?Number(offer.v):offer.v},pay=L?.price?(given||{...L.price}):given;
+  const why=this.boardBidIssue(e,L,pay,rev);if(why)return {ok:false,why};
+  const plan=this.boardPlan(L,e.id,pay);if(plan.why)return {ok:false,why:plan.why};
+  const st=this.boardState(true),B={id:st.nextBid++,by:e.id,r:pay.r,v:pay.v,born:G.day,st:'pending',rounds:0};
+  L.bids.push(B);L.rev++;this.boardTell([L.by],'💱 İlan #'+L.id+': '+e.name+' teklif verdi — '+this.boardTerms(pay),'sci',L.id);
+  return {ok:true,id:B.id,rev:L.rev};
+ },
+ boardBidOf(L,bid){return L?.bids.find(B=>B.id===+bid)||null;},
+ boardOwnerIssue(e,L,B,rev){
+  if(!L)return 'İlan bulunamadı';if(!e||L.by!==e.id)return 'Bu ilanın sahibi değilsin';
+  if(!this.boardLive(L))return 'İlan sonuçlandı: '+this.boardStates[L.st];
+  if(G.day>=L.until)return 'İlanın süresi doldu';
+  if(rev!==undefined&&rev!==null&&+rev!==L.rev)return 'İlan değişti; yeniden bak (stale)';
+  if(!B)return 'Teklif bulunamadı';return null;
+ },
+ boardCounter(e,id,bid,offer,rev){
+  const L=this.boardGet(id),B=this.boardBidOf(L,bid),why=this.boardOwnerIssue(e,L,B,rev);if(why)return {ok:false,why};
+  if(!['pending','agreed'].includes(B.st))return {ok:false,why:'Bu teklife karşı teklif yapılamaz ('+this.bidStates[B.st]+')'};
+  if(B.rounds>=this.boardCfg.rounds)return {ok:false,why:'Karşı teklif tur sınırı ('+this.boardCfg.rounds+')'};
+  const pay={r:offer?.r,v:typeof offer?.v==='string'?Number(offer.v):offer?.v};
+  if(!this.boardPayRes(pay.r,L.mode)||pay.r===L.r||!this.boardQty(pay.r,pay.v))return {ok:false,why:'Karşı teklif kaynağı / miktarı geçersiz'};
+  B.ctr=pay;B.st='countered';B.rounds++;B.at=G.day;L.rev++;
+  this.boardTell([B.by],'💱 İlan #'+L.id+': '+G.emps[L.by].name+' karşı teklif yaptı — '+this.boardTerms(pay),'sci',L.id);
+  return {ok:true,rev:L.rev};
+ },
+ /* Teklif sahibinin karşı teklife yanıtı: 'accept' → ilan sahibinin son onayına; 'reject' → teklif geri çekilir; {r,v} → yeni teklif. */
+ boardReply(e,id,bid,answer,rev){
+  const L=this.boardGet(id),B=this.boardBidOf(L,bid);
+  if(!L||!B)return {ok:false,why:'Teklif bulunamadı'};if(!e||B.by!==e.id)return {ok:false,why:'Bu teklif senin değil'};
+  if(!this.boardLive(L))return {ok:false,why:'İlan sonuçlandı: '+this.boardStates[L.st]};
+  if(rev!==undefined&&rev!==null&&+rev!==L.rev)return {ok:false,why:'İlan değişti; yeniden bak (stale)'};
+  if(B.st!=='countered')return {ok:false,why:'Yanıt bekleyen karşı teklif yok'};
+  if(answer==='reject'){B.st='withdrawn';B.why='Karşı teklif reddedildi';L.rev++;this.boardTell([L.by],'💱 İlan #'+L.id+': '+e.name+' karşı teklifi reddetti','war',L.id);return {ok:true,rev:L.rev};}
+  if(answer==='accept'){const plan=this.boardPlan(L,e.id,B.ctr);if(plan.why)return {ok:false,why:plan.why};
+   B.st='agreed';L.rev++;this.boardTell([L.by],'💱 İlan #'+L.id+': '+e.name+' karşı teklifini kabul etti — son onay senin','win',L.id);return {ok:true,rev:L.rev};}
+  if(B.rounds>=this.boardCfg.rounds)return {ok:false,why:'Karşı teklif tur sınırı ('+this.boardCfg.rounds+')'};
+  if(L.price)return {ok:false,why:'Sabit fiyatlı ilanda yeni karşılık önerilemez'};
+  const pay={r:answer?.r,v:typeof answer?.v==='string'?Number(answer.v):answer?.v};
+  if(!this.boardPayRes(pay.r,L.mode)||pay.r===L.r||!this.boardQty(pay.r,pay.v))return {ok:false,why:'Karşılık kaynağı / miktarı geçersiz'};
+  const plan=this.boardPlan(L,e.id,pay);if(plan.why)return {ok:false,why:plan.why};
+  B.r=pay.r;B.v=pay.v;delete B.ctr;B.st='pending';B.rounds++;B.at=G.day;L.rev++;
+  this.boardTell([L.by],'💱 İlan #'+L.id+': '+e.name+' yeni karşılık önerdi — '+this.boardTerms(pay),'sci',L.id);return {ok:true,rev:L.rev};
+ },
+ boardWithdraw(e,id,bid){
+  const L=this.boardGet(id),B=this.boardBidOf(L,bid);
+  if(!B||!e||B.by!==e.id)return {ok:false,why:'Geri çekilebilecek teklif yok'};if(!this.bidLive(B))return {ok:false,why:'Teklif sonuçlandı: '+this.bidStates[B.st]};
+  B.st='withdrawn';B.why='Teklif sahibi geri çekti';L.rev++;return {ok:true,rev:L.rev};
+ },
+ boardReject(e,id,bid,rev){
+  const L=this.boardGet(id),B=this.boardBidOf(L,bid),why=this.boardOwnerIssue(e,L,B,rev);if(why)return {ok:false,why};
+  if(!this.bidLive(B))return {ok:false,why:'Teklif sonuçlandı: '+this.bidStates[B.st]};
+  B.st='rejected';B.why='İlan sahibi reddetti';L.rev++;this.boardTell([B.by],'💱 İlan #'+L.id+': teklifin reddedildi','war',L.id);return {ok:true,rev:L.rev};
+ },
+ boardCancel(e,id){
+  const L=this.boardGet(id);if(!L||!e||L.by!==e.id)return {ok:false,why:'İptal edilebilecek ilan yok'};
+  if(!this.boardLive(L))return {ok:false,why:'İlan sonuçlandı: '+this.boardStates[L.st]};
+  this.boardClose(L,'cancelled','İlan sahibi iptal etti');return {ok:true};
+ },
+ boardClose(L,st,why){
+  L.st=st;L.why=why;L.fin=G.day;L.rev++;
+  const notify=[];for(const B of L.bids)if(this.bidLive(B)){B.st='closed';B.why='İlan kapandı: '+why;notify.push(B.by);}
+  if(notify.length)this.boardTell(notify,'💱 İlan #'+L.id+' kapandı — '+why,'war',L.id);
+ },
+ /* SON ONAY (ilan sahibi). Tek kabul: ilan açık değilse ret; tüm denetimler uygulama anında yeniden; executeDeal tek işlem (rollback). */
+ boardAccept(e,id,bid,rev){
+  const L=this.boardGet(id),B=this.boardBidOf(L,bid),why=this.boardOwnerIssue(e,L,B,rev);if(why)return {ok:false,why};
+  if(!['pending','agreed'].includes(B.st))return {ok:false,why:B.st==='countered'?'Karşı teklifin teklif sahibinin yanıtını bekliyor':'Teklif sonuçlandı: '+this.bidStates[B.st]};
+  const bidder=G.emps[B.by];if(!this.boardActor(bidder))return this.boardBidFail(L,B,'Teklif veren devlet artık geçerli değil');
+  if(bidder.ai&&bidder.id!==0&&!this.boardAiWould(bidder,L,B))return this.boardBidFail(L,B,bidder.name+' teklifini artık sürdürmüyor');
+  const pay=this.boardTermsOf(L,B),own=this.boardAiGives(L,true,pay);
+  /* ilan sahibinin kendi stoğu yetmiyorsa teklif geçersiz SAYILMAZ (teklif verene ilan sahibinin stoğu sızmaz); ilan ve teklif bekler */
+  if(!((e.res[own.r]||0)>=own.v))return {ok:false,why:'Depoda yeterli '+this.boardName(own.r)+' yok — teklif bekliyor (yükleme anında yeniden denetlenir)'};
+  const plan=this.boardPlan(L,B.by,pay,{full:true});if(plan.why)return this.boardBidFail(L,B,plan.why);
+  const st=this.state(),before=st.nextContract;
+  const ok=this.boardWith(L,()=>executeDeal(plan.n));
+  if(!ok)return this.boardBidFail(L,B,'Anlaşma uygulanamadı (koşullar değişti)');
+  const c=st.contracts.find(c=>c.id>=before&&c.borsa===L.id);
+  B.st='accepted';L.win=B.id;L.contract=c?c.id:null;L.terms=pay;this.boardClose(L,'matched','Teklif #'+B.id+' kabul edildi');
+  const msg='💱 İlan #'+L.id+' anlaşıldı: '+G.emps[L.by].name+' ⇄ '+bidder.name+' · '+this.boardLine({...L,price:pay})+(c?' · sözleşme #'+c.id+(L.mode==='once'?' — konvoy varışında teslim':' — her sefer ayrı teslim'):'');
+  this.boardTell([L.by,B.by],msg,'win',L.id);
+  return {ok:true,contract:c?c.id:null,rev:L.rev};
+ },
+ boardBidFail(L,B,why){B.st='invalid';B.why=why;L.rev++;this.boardTell([B.by],'💱 İlan #'+L.id+': teklif geçersiz — '+why,'war',L.id);return {ok:false,why,rev:L.rev};},
+ boardTick(){
+  const st=this.boardState();if(!st)return;const open=this.boardOpen();
+  for(const L of st.list){if(!this.boardLive(L))continue;
+   const a=G.emps[L.by];
+   if(!open)this.boardClose(L,'cancelled','Galaktik Borsa kapandı');
+   else if(!this.boardActor(a))this.boardClose(L,'invalid','İlan sahibi artık geçerli değil');
+   else if(G.day>=L.until)this.boardClose(L,'expired','İlan süresi doldu');
+   else for(const B of L.bids)if(this.bidLive(B)&&!this.boardActor(G.emps[B.by])){B.st='invalid';B.why='Teklif veren devlet artık geçerli değil';L.rev++;}
+  }
+  this.boardTrim();
+ },
+ boardTrim(){const st=this.boardState();if(!st)return;const done=st.list.filter(L=>!this.boardLive(L));
+  if(done.length>this.boardCfg.history){const drop=new Set(done.slice(0,done.length-this.boardCfg.history).map(L=>L.id));st.list=st.list.filter(L=>!drop.has(L.id));}},
+ boardTell(ids,text,cls,id){if(typeof boardNote==='function')boardNote(ids,text,cls,id);return text;},
+ /* Görünüm (UI / MP aynası): ilanlar yalnız temaslı devletlere; teklifler yalnız ilan sahibine ve teklif verene. */
+ boardView(viewer){
+  const st=this.boardState();if(!viewer||!st)return [];
+  return st.list.filter(L=>this.boardSees(viewer,L)&&(this.boardLive(L)||L.by===viewer.id||L.bids.some(B=>B.by===viewer.id))).map(L=>{
+   const own=L.by===viewer.id,bids=L.bids.filter(B=>own||B.by===viewer.id).map(B=>({...B,...(B.ctr?{ctr:{...B.ctr}}:{})}));
+   return {id:L.id,by:L.by,side:L.side,r:L.r,v:L.v,mode:L.mode,every:L.every,months:L.months,price:L.price?{...L.price}:null,born:L.born,until:L.until,st:L.st,why:L.why,rev:L.rev,fin:L.fin,
+    contract:own||bids.some(B=>B.st==='accepted')?L.contract:undefined,terms:own||bids.some(B=>B.st==='accepted')?L.terms:undefined,bids,live:own?L.bids.filter(B=>this.bidLive(B)).length:undefined};});
+ },
+ /* Kayıt: sınırlı ve temizlenmiş. Bozuk ilan / teklif atılır (yükleme reddedilmez); kimlik sayaçları tekrar etmez. */
+ boardRestore(raw){
+  if(!raw||typeof raw!=='object'||!Array.isArray(raw.list))return undefined;
+  const num=x=>typeof x==='number'&&Number.isFinite(x),C=this.boardCfg,ids=new Set(),bidIds=new Set(),list=[];
+  const res=(r,mode)=>this.resources.includes(r)||mode==='once'&&(isStrategicResource(r)||r==='etk');
+  const order=(src,v)=>{const o={};for(const k of Object.keys(src))if(Object.hasOwn(v,k))o[k]=v[k];for(const k of Object.keys(v))if(!Object.hasOwn(o,k))o[k]=v[k];return o;};   /* kayıt baytları: özgün anahtar sırası */
+  const qty=(r,v)=>Number.isInteger(v)&&v>=1&&v<=(r==='etk'?C.maxEtk:isStrategicResource(r)?12:1000);
+  for(const L of raw.list.slice(-(C.open+C.history))){
+   if(!L||!Number.isSafeInteger(L.id)||L.id<1||ids.has(L.id)||!G.emps[L.by]||!['sell','buy'].includes(L.side)||!['once','monthly'].includes(L.mode)||!this.boardStates[L.st]||
+    !res(L.r,L.mode)||L.r==='etk'||!qty(L.r,L.v)||!num(L.born)||!num(L.until)||L.until<L.born||!Number.isSafeInteger(L.rev)||!Array.isArray(L.bids)||
+    L.mode==='monthly'&&(!Number.isInteger(L.every)||L.every<30||L.every>180||!Number.isInteger(L.months)||L.months<3||L.months>120)||
+    L.price!==null&&(!L.price||!res(L.price.r,L.mode)||L.price.r===L.r||!qty(L.price.r,L.price.v)))continue;
+   const v={id:L.id,by:L.by,side:L.side,r:L.r,v:L.v,mode:L.mode,price:L.price?{r:L.price.r,v:L.price.v}:null,born:L.born,until:L.until,st:L.st,rev:L.rev,bids:[]};
+   if(L.mode==='monthly'){v.every=L.every;v.months=L.months;}
+   if(typeof L.why==='string')v.why=L.why.slice(0,200);if(num(L.fin))v.fin=L.fin;if(Number.isSafeInteger(L.win))v.win=L.win;
+   if(Number.isSafeInteger(L.contract)||L.contract===null)v.contract=L.contract;if(L.terms&&res(L.terms.r,L.mode)&&qty(L.terms.r,L.terms.v))v.terms={r:L.terms.r,v:L.terms.v};
+   const out=order(L,v);
+   for(const B of L.bids.slice(0,C.bids*4)){
+    if(!B||!Number.isSafeInteger(B.id)||B.id<1||bidIds.has(B.id)||!G.emps[B.by]||B.by===L.by||!this.bidStates[B.st]||!res(B.r,L.mode)||B.r===L.r||!qty(B.r,B.v)||!num(B.born)||!Number.isInteger(B.rounds)||B.rounds<0||B.rounds>C.rounds)continue;
+    if(B.ctr!==undefined&&(!B.ctr||!res(B.ctr.r,L.mode)||B.ctr.r===L.r||!qty(B.ctr.r,B.ctr.v)))continue;
+    if((B.st==='countered'||B.st==='agreed')&&!B.ctr)continue;
+    const w={id:B.id,by:B.by,r:B.r,v:B.v,born:B.born,st:out.st==='open'||!this.bidLive(B)?B.st:'closed',rounds:B.rounds};
+    if(B.ctr)w.ctr={r:B.ctr.r,v:B.ctr.v};if(typeof B.why==='string')w.why=B.why.slice(0,200);if(num(B.at))w.at=B.at;
+    bidIds.add(w.id);out.bids.push(order(B,w));}
+   ids.add(out.id);list.push(out);}
+  const next=Number.isSafeInteger(raw.next)?raw.next:1,nextBid=Number.isSafeInteger(raw.nextBid)?raw.nextBid:1;
+  return {v:1,next:Math.max(next,1+Math.max(0,...ids)),nextBid:Math.max(nextBid,1+Math.max(0,...bidIds)),list};
+ },
+});
+/* P59 Aşama D — AI borsa kullanımı. Yalnız kendi bilgisi: aiBalance (kendi stok / gelir / sözleşme), Commerce.aiValue (evalOffer; RNG
+   yok), görebildiği ilanlar. Başkasının stoğunu okumaz. Ay başına AI başına bir tur (Commerce.aiOpportunityTick içinde, aynı rota
+   bütçesiyle); tur başına en çok bir yeni ilan ve iki yeni teklif. Karar sırası kimliğe göre deterministik. */
+Object.assign(Commerce,{
+ boardAiCfg:{bids:3,scan:8,tries:2,margin:1.08,ask:1.15,offer:.85},
+ /* e'nin bakışından eşleşmenin değeri: owner ise ilan sahibi, değilse teklif veren. Dönüş {net,gain,cost,lock}. */
+ boardValue(e,L,bidder,pay){
+  const owner=e.id===L.by,a=G.emps[L.by],b=G.emps[bidder];if(!a||!b)return {net:-1e9,gain:0,cost:1,lock:true};
+  const ports={source:tradeHubs(a)[0]??0,target:tradeHubs(b)[0]??0},n=this.boardDeal(L,bidder,pay,ports);
+  const v=owner?this.aiValue(e,{from:bidder,to:L.by,give:n.want,want:n.give}):this.aiValue(e,n);
+  return {net:v.net,gain:v.gain||0,cost:v.cost||0,lock:!!v.hardLock};
+ },
+ /* Kendi rezervini koruma: verdiği kaynak kendi aiBalance fazlasından (tek sefer) ya da aylık ihracat payından karşılanmalı. */
+ boardAiCanGive(e,A,x,L){
+  if(!x)return false;
+  if(x.r==='etk')return (e.res.etk||0)-x.v>=60;
+  if(isStrategicResource(x.r)){const keep=STRATEGIC[x.r]&&e.techs[STRATEGIC[x.r].apply]?(x.r==='nul'?4:3):0;return (e.res[x.r]||0)-keep>=x.v;}
+  const row=A[x.r];if(!row)return false;
+  return L.mode==='monthly'?x.v*30/L.every<=row.export+1e-9&&row.stock-row.reserve>=x.v:row.stock-row.reserve>=x.v;
+ },
+ boardAiGives(L,asOwner,pay){const goods={r:L.r,v:L.v};return (L.side==='sell')===asOwner?goods:pay;},
+ boardAiWould(e,L,B){const A=this.aiBalance(e),pay=this.boardTermsOf(L,B);
+  if(!this.boardAiCanGive(e,A,this.boardAiGives(L,false,pay),L))return false;const v=this.boardValue(e,L,e.id,pay);return !v.lock&&v.net>0;},
+ boardAiWants(e,A,r){
+  if(r==='etk')return false;
+  if(isStrategicResource(r))return typeof aiStrategicNeed==='function'&&aiStrategicNeed(e,r)>0;
+  const row=A[r];return !!row&&(row.need>0||row.stock<row.reserve*1.5);
+ },
+ boardAiTick(a,budget){
+  if(!this.boardOpen()||!this.boardActor(a)||!a.ai||a.id===0||!tradeHubs(a).length)return 0;
+  const C=this.boardCfg,K=this.boardAiCfg,A=this.aiBalance(a);let acts=0;
+  const list=()=>this.boardState()?.list||[];
+  /* 1) Kendi ilanları: en iyi olumlu teklifi kabul et (son onay); olmazsa en yakın '?' teklifine karşı teklif; 30 günlük eksi teklifleri reddet. */
+  for(const L of list().filter(L=>L.by===a.id&&this.boardLive(L))){
+   const rows=L.bids.filter(B=>['pending','agreed'].includes(B.st)).map(B=>{const pay=this.boardTermsOf(L,B);
+    return {B,pay,v:this.boardValue(a,L,B.by,pay),can:this.boardAiCanGive(a,A,this.boardAiGives(L,true,pay),L)};});
+   const ok=rows.filter(x=>x.can&&!x.v.lock&&x.v.net>0).sort((x,y)=>y.v.net-x.v.net||x.B.id-y.B.id);
+   let done=false;
+   for(const x of ok.slice(0,K.tries)){const r=this.boardAccept(a,L.id,x.B.id);if(r.ok){acts++;done=true;AIDiagnostics.note('borsa-accept',a,G.emps[x.B.by],'#'+L.id);break;}}
+   if(done)continue;
+   if(!L.price){const near=rows.filter(x=>x.B.st==='pending'&&x.B.rounds<C.rounds&&!x.v.lock&&x.v.gain>0&&x.v.net<=0).sort((x,y)=>y.v.net-x.v.net||x.B.id-y.B.id)[0];
+    if(near){/* ilan sahibi alıyorsa karşılığı azalt, satıyorsa artır: değer doğrusal kabul edilir (ölçülü oran, en çok %60) */
+     const sell=L.side==='sell',ratio=sell?near.v.cost/near.v.gain*K.margin:near.v.gain/near.v.cost/K.margin;
+     const w=sell?Math.ceil(near.pay.v*ratio):Math.floor(near.pay.v*ratio);
+     if(Number.isFinite(w)&&w>=1&&(sell?w<=near.pay.v*1.6:w>=near.pay.v*.6)&&w!==near.pay.v&&this.boardQty(near.pay.r,w)){
+      const r=this.boardCounter(a,L.id,near.B.id,{r:near.pay.r,v:w});if(r.ok){acts++;AIDiagnostics.note('borsa-counter',a,G.emps[near.B.by],'#'+L.id+' '+w);}}}}
+   for(const x of rows)if(this.bidLive(x.B)&&x.B.st==='pending'&&G.day-(x.B.at??x.B.born)>=30&&!(x.can&&x.v.net>0))this.boardReject(a,L.id,x.B.id);
+  }
+  /* 2) Kendi tekliflerine gelen karşı teklifler: olumluysa kabul (ilan sahibinin son onayına), değilse geri çek. */
+  for(const L of list())for(const B of L.bids)if(B.by===a.id&&B.st==='countered'&&this.boardLive(L)){
+   const can=this.boardAiCanGive(a,A,this.boardAiGives(L,false,B.ctr),L),v=this.boardValue(a,L,a.id,B.ctr);
+   const r=this.boardReply(a,L.id,B.id,can&&!v.lock&&v.net>0?'accept':'reject');if(r.ok)acts++;}
+  /* 3) Yeni ilan: kendi fazlası (serbest fiyat '?', tek sefer) ya da kendi açığı (alış ilanı '?'). Aylık: hem fazla hem açık varsa. */
+  const mine=list().filter(L=>L.by===a.id&&this.boardLive(L));
+  if(mine.length<C.perAi&&(a.res.etk||0)>=this.boardFee()+80){
+   const exp=this.resources.filter(r=>A[r].export>=2&&A[r].stock-A[r].reserve>=60&&!mine.some(L=>L.r===r)).sort((x,y)=>A[y].export-A[x].export||x.localeCompare(y))[0];
+   const need=this.resources.filter(r=>A[r].need>=1&&!mine.some(L=>L.r===r)).sort((x,y)=>A[y].need-A[x].need||x.localeCompare(y))[0];
+   let spec=null;
+   if(exp&&need&&exp!==need&&!mine.some(L=>L.mode==='monthly')&&A[exp].export>=4)spec={side:'sell',r:exp,v:Math.max(1,Math.min(16,Math.floor(A[exp].export*.8))),mode:'monthly',every:30,months:12,price:null,days:120};
+   else if(exp)spec={side:'sell',r:exp,v:Math.floor(Math.min(400,(A[exp].stock-A[exp].reserve)*.5)),mode:'once',price:null,days:120};
+   else if(need)spec={side:'buy',r:need,v:Math.floor(Math.min(300,Math.max(40,A[need].need*8))),mode:'once',price:null,days:120};
+   if(spec&&spec.v>=(spec.mode==='monthly'?1:40)){const r=this.boardPost(a,spec);if(r.ok){acts++;AIDiagnostics.note('borsa-post',a,null,this.boardLine(this.boardGet(r.id)));}}
+  }
+  /* 4) Başkalarının ilanlarına teklif (görebildiği, temaslı, açık ilanlar; kimliğe göre sıra). */
+  let bids=list().reduce((n,L)=>n+L.bids.filter(B=>B.by===a.id&&this.bidLive(B)).length,0),tries=0;
+  for(const L of list()){
+   if(bids>=K.bids||tries>=K.scan||budget&&budget.routes<2)break;
+   if(!this.boardLive(L)||L.by===a.id||G.day>=L.until||!this.boardSees(a,L)||L.bids.some(B=>B.by===a.id)||this.pairGate(a,G.emps[L.by],true))continue;
+   const sell=L.side==='sell';   /* sell: a malı alır, karşılık öder; buy: a malı verir, karşılık alır */
+   if(sell?!this.boardAiWants(a,A,L.r):!this.boardAiCanGive(a,A,{r:L.r,v:L.v},L))continue;
+   tries++;let pay=L.price;
+   if(!pay){
+    const opts=sell?this.resources.filter(r=>r!==L.r&&A[r].export>=1).concat(L.mode==='once'&&(a.res.etk||0)>=200?['etk']:[])
+                   :this.resources.filter(r=>r!==L.r&&this.boardAiWants(a,A,r)).concat(L.mode==='once'?['etk']:[]);
+    let best=null;
+    for(const r of opts){const probe={r,v:L.v},v=this.boardValue(a,L,a.id,probe);if(v.lock||v.gain<=0||v.cost<=0)continue;
+     const w=sell?Math.floor(L.v*v.gain/v.cost*K.offer):Math.ceil(L.v*v.cost/v.gain*K.ask);
+     const x={r,v:w};if(!this.boardQty(r,w)||sell&&!this.boardAiCanGive(a,A,x,L))continue;
+     const vv=this.boardValue(a,L,a.id,x);if(vv.lock||vv.net<=0)continue;if(!best||vv.net>best.net)best={pay:x,net:vv.net};}
+    if(!best)continue;pay=best.pay;
+   }else{if(sell&&!this.boardAiCanGive(a,A,pay,L))continue;const v=this.boardValue(a,L,a.id,pay);if(v.lock||v.net<=0)continue;}
+   if(budget)budget.routes--;
+   const r=this.boardBid(a,L.id,pay,L.rev);if(r.ok){bids++;acts++;AIDiagnostics.note('borsa-bid',a,G.emps[L.by],'#'+L.id+' '+this.boardTerms(pay));}
+  }
+  return acts;
+ },
+});
+/* İlan bildirimleri: tek oyunculuda / host'ta oyuncunun bildirim kartı (karar Borsa penceresinde); MP host'u bu işlevi sarar ve uzak insan
+   taraflara aynı metni iletir. AI'ya bildirim gitmez (AI defteri kendi turunda okur). */
+function boardNote(ids,text,cls,id){
+  if(typeof G!=='undefined'&&G.p&&G.p.ai===false&&Array.isArray(ids)&&ids.includes(G.p.id)&&typeof UI!=='undefined'&&typeof UI.notify==='function')
+    UI.notify({kind:'borsa',data:Number.isSafeInteger(+id)?+id:0,key:'borsa:'+(+id||0)+':'+String(text).slice(0,80),ico:'💱',cls:cls||'sci',title:String(text).slice(0,90),sub:String(text).slice(0,300)});
+  return text;
+}
 /* TİCARET-SON-EKSİKLER.0: transit onayı / izin süresi bildirimleri. Tek oyunculuda ve host'ta oyuncunun bildirim kartı (Gelen kutusu
    kaydı değil; karar TİCARET → Liman izinleri bölümünde); MP host'u bu işlevi sarar ve uzak insan taraflara aynı metni iletir. */
 function transitNote(ids,text,cls,id){

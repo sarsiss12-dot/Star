@@ -1498,6 +1498,24 @@ function evalOffer(ai, offer){
 /* --------------------------------------------------------------------
    UYGULAMA — anlaşma kabul edilince maddeleri yürürlüğe koy
    -------------------------------------------------------------------- */
+/* ═══ P59-BORSA-İLAN.0 — R1: GERÇEK MAL, GERÇEK YOL ═══
+   Normal ticari mal (enerji, mineral, yiyecek, alaşım, tüketim malı) bir devletten ötekine yalnız fiziksel Commerce
+   sevkiyatıyla (cargo / freight) geçer. Anlık `res` ve aylık `tribute` maddesi yalnız SİYASİ yükümlülük bağlamında kalır:
+   barış (savaş tazminatı), üçüncü tarafla barış, federasyonlar arası barış, vasallık teslimi, savaşa destek, savaş sözü,
+   toprak vaadi. Ticaret anlaşması / ittifak / saldırmazlık / sensör / geçiş / liman izni / teknoloji / lüks / sistem
+   paketleri siyasi yükümlülük sayılmaz (gönüllü takas). Etki (`etk`) ve araştırma puanı (`ara`) mal değildir: diplomatik
+   ödeme olarak anlık kalır. Stratejik Nulllit / Aether zaten yalnız fiziksel kargoyla. */
+const DEAL_NORMAL_GOODS=['ene','min','yiy','ala','tuk'];
+const DEAL_POLITICAL_KINDS=['peace','peaceWith','fedPeace','vassal','warJoin','warOn','landPromise'];
+function dealPolitical(items){return (items||[]).some(it=>DEAL_POLITICAL_KINDS.includes(it?.t));}
+function dealInstantGoodsIssue(items){
+  if(dealPolitical(items))return null;
+  if((items||[]).some(it=>it?.t==='res'&&DEAL_NORMAL_GOODS.includes(it.r)))
+    return 'Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo ya da ▱ Kaynak Kargo Sözleşmesi kullan (Etki ödemesi serbest)';
+  if((items||[]).some(it=>it?.t==='tribute'))
+    return 'Aylık ödeme yalnız barış / vasallık / savaş desteği yükümlülüğünde: ticari aylık akış için ▱ Kaynak Kargo Sözleşmesi kullan';
+  return null;
+}
 function applyItems(giver, taker, items){
   /* FAZ 86C: hata enjeksiyonu kancası — üretimde tanımsız, yalnız
      atomiklik testleri bunu geçici olarak atar. */
@@ -2032,6 +2050,7 @@ function dealValidity(offer){
      sırası sonucu değiştirmez: "peace + nap" ile "nap + peace" aynı
      geçerli sonucu verir; savaş sürerken YALNIZ nap geçersizdir. */
   const hepsi = n.effectiveGive.concat(n.effectiveWant);
+  {const why=dealInstantGoodsIssue(hepsi);if(why)reasons.push(why);}   /* P59-BORSA-İLAN.0 R1: normal mal anlık aktarılmaz */
   if(hepsi.some(it=>it.t==='freight'||it.t==='cargo')){const why=Commerce.quote(n);if(why)reasons.push(why);}   /* TİCARET-AĞ.1: yalnız açık kargo maddeleri liman/rota ister; düz kaynak maddesi p49 gibi anlık */
   const plan = {
     savas: !!a.war[b.id],
@@ -2423,7 +2442,7 @@ function executeDeal(offer, inboxKey=null){
     applyItems(a, b, n.effectiveGive);
     applyItems(b, a, n.effectiveWant);
 
-    if(cargo)for(const l of cargo.legs){const why=Commerce.legGate(G.emps[l.e],G.emps[l.to],l,{stock:true,once:cargo.once,live:true});if(why)throw Error(why);}
+    if(cargo)for(const l of cargo.legs){const why=Commerce.legGate(G.emps[l.e],G.emps[l.to],l,{stock:true,once:cargo.once,live:true,pact:Commerce.boardContractRight(cargo)});if(why)throw Error(why);}
     // A physical price for an immediately effective clause must leave the payer's control in the same transaction.
     const mixed=cargo?.once&&n.effectiveGive.concat(n.effectiveWant).some(it=>it.t!=='cargo');
     if(mixed&&!Commerce.dispatch(cargo))throw Error(cargo.reason);

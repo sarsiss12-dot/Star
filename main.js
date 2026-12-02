@@ -7806,9 +7806,12 @@ function validMarket(m){
   }
   /* Mevcut 40 kayıt sınırı korunur — en yeniler tutulur. */
   const kirp = hist.length > 40 ? hist.slice(hist.length - 40) : hist;
-  return {mul:{ene:say(mul.ene), min:say(mul.min), ala:say(mul.ala)},
+  const out = {mul:{ene:say(mul.ene), min:say(mul.min), ala:say(mul.ala)},
           hist:kirp,
           acildi:(typeof m.acildi === 'number' && isFinite(m.acildi)) ? m.acildi : 0};
+  /* P59-BORSA-İLAN.0: ilan defteri yalnız kullanıldığında vardır; sınırlanır ve temizlenir (bozuk ilan / teklif atılır). */
+  if (m.board !== undefined && typeof Commerce !== 'undefined'){ const b = Commerce.boardRestore(m.board); if (b) out.board = b; }
+  return out;
 }
 /* chainQueue yalnız sade {id, at} girdileri taşır. Geçerli aynı-id
    girdileri KÖRLEMESİNE tekilleştirilmez; sıra ve içerik korunur. */

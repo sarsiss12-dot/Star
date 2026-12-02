@@ -811,12 +811,12 @@ function createHost(opts){
       roots:()=>[],
       apply(e,at,c){if(!setEmbargo(e,G.emps[c.target],c.on,c.on?'kararın':undefined))return false;G.emps.forEach(z=>{if(!z.dead)recalcMods(z);});return true;}},
     gift:{say:'actor',keys:['kind','target','r','v'],check:c=>int(c.target,0,63)&&['min','ene','ala','tuk','yiy'].includes(c.r)&&int(c.v,1,10000000),locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},
-      why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';return (e.res[c.r]||0)<c.v?'resources':null;},
-      roots:(e,{o})=>[e.res,e.rel,o.res,o.rel],
-      apply(e,at,c){const o=G.emps[c.target],r=c.r,amt=c.v;e.res[r]-=amt;o.res[r]=(o.res[r]||0)+amt;
-        const base=itemValue(o,{t:'res',r,v:amt},e),gain=clamp(Math.round(base*.10*(1+e.mods.dipMul)),3,45);
-        e.rel[o.id]=clamp(e.rel[o.id]+gain,-100,100);o.rel[e.id]=clamp(o.rel[e.id]+gain,-100,100);say(o.name+' hediyeyi kabul etti (+'+gain+' ilişki)','win');
-        if(remoteHuman(o))note(o.id,'Hediye — '+e.name+': '+amt+' '+RES[r].n,'win');return true;}},
+      /* P59-BORSA-İLAN.0 R1: hediye tek yönlü fiziksel kargo (Commerce; ilişki varışta), anlık aktarım yok */
+      why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';if((e.res[c.r]||0)<c.v)return 'resources';const q=dealQuote({from:e.id,to:o.id,give:[{t:'cargo',r:c.r,v:c.v}],want:[]});return q.ok?null:{code:'rules',detail:[String(q.reasons[0]||'route')]};},
+      roots:()=>[],
+      apply(e,at,c){const o=G.emps[c.target],ok=Commerce.sendGift(e,o,c.r,c.v).ok;if(!ok)return false;
+        say('🎁 '+c.v+' '+RES[c.r].n+' hediye kargosu yola çıkacak · ilişki varışta','win');
+        if(remoteHuman(o))note(o.id,'Hediye kargosu — '+e.name+': '+c.v+' '+RES[c.r].n+' (varışta)','win');return true;}},
     /* statüko barışı: AI hedefe tek oyunculu 'statuko' gibi doğrudan (canStatusQuo kapısı); İNSAN hedefe teklif olur ve
        kararı o insan verir (statusQuoReply). AI'nın uzak insana teklifi de buraya düşer (installGuards). */
     statusQuo:{say:'actor',keys:['kind','target'],check:c=>int(c.target,0,63),locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},

@@ -1827,14 +1827,10 @@ const UI = {
         const o = G.emps[+id], e = G.p;
         const amt = +v;
         if ((e.res[r]||0) < amt){ say('Yetersiz ' + RES[r].n); break; }
-        e.res[r] -= amt;
-        o.res[r] = (o.res[r]||0) + amt;
-        // değer ve ihtiyaç ilişkiyi belirler
-        const base = itemValue(o, {t:'res', r, v:amt}, e);
-        const gain = clamp(Math.round(base * .10 * (1 + e.mods.dipMul)), 3, 45);
-        e.rel[o.id] = clamp(e.rel[o.id] + gain, -100, 100);
-        o.rel[e.id] = clamp(o.rel[e.id] + gain, -100, 100);
-        say(o.name + ' hediyeyi kabul etti (+' + gain + ' ilişki)', 'win');
+        /* P59-BORSA-İLAN.0 R1: hediye anlık aktarım değil, tek yönlü fiziksel kargo; ilişki kazancı yalnız varışta (Commerce.finish gift) */
+        const sent=Commerce.sendGift(e,o,r,amt);
+        if(!sent.ok){say('Hediye gönderilemedi: '+sent.why,'war');break;}
+        say('🎁 '+amt+' '+RES[r].n+' hediye kargosu yola çıkacak · ilişki varışta artar','win');
         this.closeModal();
         this.openDiplo();
         break;
@@ -5711,6 +5707,7 @@ const UI = {
   },
   drawDeal(){
     {const d0=this.deal;if(d0){if(d0.cargoMode===undefined)d0.cargoMode=d0.give.concat(d0.want).some(i=>i.t==='cargo');   /* TİCARET-AĞ.1: seçilen teslim yöntemi maddelere yansır */
+      if(typeof dealPolitical==='function'&&!dealPolitical(d0.give.concat(d0.want)))d0.cargoMode=true;   /* P59-BORSA-İLAN.0 R1: siyasi yükümlülük yoksa normal mal yalnız fiziksel */
       for(const it of d0.give.concat(d0.want)){if(d0.cargoMode&&it.t==='res'&&Commerce.resources.includes(it.r))it.t='cargo';else if(!d0.cargoMode&&it.t==='cargo'&&!isStrategicResource(it.r))it.t='res';}}}
     this.ensureDiploWorld();
     const d = this.deal;
@@ -5733,11 +5730,12 @@ const UI = {
                    born:d.born, expires:d.expires}) : null;
     /* TİCARET-AĞ.1: iki ayrı teslim yöntemi — anlık kaynak takası (p49 diplomasisi) / fiziksel kargo (liman + rota) */
     if(d.give.concat(d.want).some(it=>(it.t==='res'||it.t==='cargo')&&Commerce.resources.includes(it.r))){
-      const cm=!!d.cargoMode;
+      const cm=!!d.cargoMode,pol=typeof dealPolitical==='function'&&dealPolitical(d.give.concat(d.want));   /* P59 R1: anlık ödeme yalnız siyasi yükümlülükte */
       h+=`<div class="dealCargoMode" data-mode="${cm?'cargo':'instant'}"><span class="mini">Mal teslimi:</span>
-        <button class="abtn ${cm?'':'pri'}" data-a="dealCargoMode" data-x="off">Anlık Kaynak Takası</button>
+        ${pol?`<button class="abtn ${cm?'':'pri'}" data-a="dealCargoMode" data-x="off">Anlık Ödeme (siyasi yükümlülük)</button>`:''}
         <button class="abtn ${cm?'pri':''}" data-a="dealCargoMode" data-x="on">▣ Fiziksel Kargo ile Gönder</button>
-        <p class="mini">${cm?'Liman ve açık rota gerekir. Mal yüklemede verenin deposundan çıkar, yalnız varışta alıcıya yazılır; yolda kaybolabilir.':'Kabulde iki tarafın stoğu doğrulanır ve kaynaklar anında aktarılır; liman gerekmez.'}</p></div>`;
+        ${pol?'':'<p class="mini">Normal mal (enerji, mineral, yiyecek, alaşım, tüketim malı) devletler arasında yalnız fiziksel kargo / kargo sözleşmesiyle el değiştirir. Anlık ödeme yalnız barış, vasallık ve savaş desteği yükümlülüklerinde; Etki her zaman anlık.</p>'}
+        <p class="mini">${cm?'Liman ve açık rota gerekir. Mal yüklemede verenin deposundan çıkar, yalnız varışta alıcıya yazılır; yolda kaybolabilir.':'Siyasi yükümlülük ödemesi: kabulde iki tarafın stoğu doğrulanır ve anında aktarılır.'}</p></div>`;
     }
     if(qd?.norm&&d.give.concat(d.want).some(it=>it.t==='cargo')){
       const plan=Commerce.freightPlan(qd.norm);
@@ -6125,8 +6123,8 @@ const UI = {
   giftMenu(id){
     const e = G.p, o = G.emps[id];
     let h = `<div class="mhd"><span>🎁 HEDİYE · ${esc(o.name)}</span></div>
-      <div class="mbd"><div class="lead">Hediyenin değeri, karşı tarafın o kaynağa ne kadar
-      ihtiyaç duyduğuna göre değişir. Sıkıntı çektiği kaynak çok daha fazla ilişki kazandırır.</div>`;
+      <div class="mbd"><div class="lead">Hediye gerçek kargo konvoyuyla gider (liman ve açık rota gerekir); ilişki varışta artar.
+      Değeri karşı tarafın o kaynağa ne kadar ihtiyaç duyduğuna göre değişir.</div>`;
     // AI'nın neye ihtiyacı var?
     const needs = ['min','ene','ala','tuk','yiy'].map(r=>({
       r, inc:(o.inc && o.inc[r]) || 0, stock:o.res[r]||0
