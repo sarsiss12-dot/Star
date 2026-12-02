@@ -29,7 +29,7 @@ PR #87 ve #88 bütünüyle (pilotun #85/#86'dan kabul ettiği harita kökeni ve 
 
 **Eski kayıt / paket.** p53 (`1dec704`) ve p57 (`ec0fa3b`) Save8 + MP4 paketleri p58'de açılır; ticaret durumu ve RNG eski motorla eşit (100 yarım gün sonra da); yoldaki stratejik konvoylu p58 kaydı p57'de reddedilir, açık dünya bayt eşit kalır. `mp-core` p58 paket yükleyicisi p41–p57 kabul eder; p57 istemcisi p58 paketini `build` nedeniyle reddeder.
 
-**Save8 / RNG.** `STARS_CONTROL_ROOT=<PR #87 0e0a854> stratejik_talep1_equivalence_test` p58 kodunda **6 / 0** (stratejik kapalı ve açık dünyada 48 ay Save8 + RNG birebir, kontrol Save8 yükle → kaydet bayt eşit; [günlük](evidence/p58-uzak-ticaret0/node/esdegerlik.log)). A1 yalnız yüklemede çalışır: PR #88 → p58 aktif stratejik kayıtlarda (perf ABBA) Save8 iki kolda eşit. 500/23 ve 500/404 240 aylık doğal kampanyanın p58 ile yeniden üretimi: __REPRO__
+**Save8 / RNG.** `STARS_CONTROL_ROOT=<PR #87 0e0a854> stratejik_talep1_equivalence_test` p58 kodunda **6 / 0** (stratejik kapalı ve açık dünyada 48 ay Save8 + RNG birebir, kontrol Save8 yükle → kaydet bayt eşit; [günlük](evidence/p58-uzak-ticaret0/node/esdegerlik.log)). A1 yalnız yüklemede çalışır: PR #88 → p58 aktif stratejik kayıtlarda (perf ABBA) Save8 iki kolda eşit. 500/23 ve 500/404 240 aylık doğal kampanyanın p58 ile yeniden üretimi: PR #88 koşusuyla 240 ay boyunca **RNG birebir ve son Save8 hash'i eşit** ([özet](evidence/p58-uzak-ticaret0/kampanya/)).
 
 **Doğal sonuçlar ve kalite (500 sistem / 16 AI, 240 ay; P0 = PR #87 kontrolü, bant = P0 + plasebolar).**
 
@@ -102,7 +102,7 @@ Kopya dünyada tek tek gevşetme (`rota-gevset.cjs`): iki tarafa `t_lojistik`, b
 1. **Taban:** p57 `320bb9c`, PR #87 `4631475` / `595d9e9`, PR #88 `f00c784` bütünüyle; pilotun dışarıda bıraktığı #85/#86 deneyleri dışarıda. Bu fazda ürüne giren tek ek kod A1; riskli KAPI B deneyi ürüne girmedi.
 2. **KAPI A:** yukarıdaki test tablosuyla geçti. ZIP SHA-256 `cf66cefa8e78ef948625aaba7bc48319226cad95d2b8be9fe345f67e3db9a4f2`, CRC32 `15FBBA21`, BUILD_ID `96h10p58`, MP `MP.8.9b57`; HEAD aşağıda.
 3. **Nulllit / Aether:** p58 (96h10p58) paketinde; üretim, stok, tek kargo, Hiperkalkan Zırhlısı ve Aether Reaktörü.
-4. **6 sözleşme / 5 teslim / 4 gemi:** __Q4__
+4. **6 sözleşme / 5 teslim / 4 gemi:** korunuyor — p58 yeniden üretimi PR #88 ile 240 ay RNG ve son hash eşit; 500/23 AI 1 (gün 6.870) ve AI 5 (7.140), 500/404 AI 11 (6.690, 7.050) Hiperkalkan.
 5. **500/404 askerî sapma:** ek tohumlarda sistematik değil (gemi 42'de +%17, savaş 42'de −3); p58'i riske atmıyor.
 6. **Meşru uzak fırsatlar:** tabloda; ilk engel lojistik / ikmal, asıl bağlayıcı ikmal ağı + ETA (10+ sıçrama 214–991 gün).
 7. **`t_lojistik` planı:** AI planlamıyor ve bu fazda eklenmedi (tek başına fayda yok); AI liman / ikmal bedeli ödemiyor (L2 yok). Kontrollü 24 sıçramalık koridor sistemleri 0→24, istasyonlar her 3 sıçramada.

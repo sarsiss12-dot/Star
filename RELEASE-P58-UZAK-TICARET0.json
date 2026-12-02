@@ -1,0 +1,142 @@
+{
+  "file": "releases/stars-faz96h10p58.zip",
+  "build": "96h10p58",
+  "mpBuild": "MP.8.9b57",
+  "controlCommit": "0e0a85413ca456a69974ccf46c73d0515af4ee4a",
+  "parentCommit": "320bb9c853f058384922a8b97a9fbc3ce6959c27",
+  "sourceCommit": "(bu kaydı içeren commit; ZIP çalışma zamanı = 9cf9cfc6 + a208a1c7 sonrası ağaç)",
+  "pwaCache": "stars-v96h10p58",
+  "saveVersion": 8,
+  "mpPackVersion": 4,
+  "protocol": 1,
+  "bytes": 981845,
+  "sha256": "cf66cefa8e78ef948625aaba7bc48319226cad95d2b8be9fe345f67e3db9a4f2",
+  "crc32": "15FBBA21",
+  "manifestSha256": "dbd817cc812830edf0200805131c33ac76ad6de401d4297c582e54ce207973a8",
+  "crc32VerifiedEntries": 20,
+  "manifestVerifiedRuntimeFiles": 19,
+  "twoPackagesEqual": true,
+  "status": "yayın adayı; kullanıcı kabulü, main merge ve Render dağıtımı yok",
+  "members": [
+    {
+      "name": "RELEASE-MANIFEST.json",
+      "bytes": 2324,
+      "crc32": "BB9974F4",
+      "sha256": "dbd817cc812830edf0200805131c33ac76ad6de401d4297c582e54ce207973a8"
+    },
+    {
+      "name": "ai.js",
+      "bytes": 328259,
+      "crc32": "A0EA4564",
+      "sha256": "ea5b91c51f26b2a16430caf94c01359ee529180598c4fcd82d049ab99c34313c"
+    },
+    {
+      "name": "archive-ui.js",
+      "bytes": 51166,
+      "crc32": "30B9D38F",
+      "sha256": "ef7e3dc5288f8951008905dca273eef7b29fb8c711513bc33fca3bcb7b79766a"
+    },
+    {
+      "name": "audio.js",
+      "bytes": 20197,
+      "crc32": "8E4EBBB4",
+      "sha256": "6ddf6e388fa404394fee6220c2bfeeb3d1f9601c51a35ccdfe3181a8781942f7"
+    },
+    {
+      "name": "combat.js",
+      "bytes": 17493,
+      "crc32": "208C2F6B",
+      "sha256": "08971a0bd1b67f6d3dab1a24a0c3dc9d0bcb045c00c29c01735be9fd083be2d6"
+    },
+    {
+      "name": "commerce-ui.js",
+      "bytes": 19953,
+      "crc32": "81F48ECB",
+      "sha256": "ee6f1385c2cdfdfa1108625c5818676624b0233fcbcfd574d4511ff4d8888941"
+    },
+    {
+      "name": "commerce.js",
+      "bytes": 76953,
+      "crc32": "A6E8EAD5",
+      "sha256": "a8af3562f7b3b2c7022b8648f9d637e05c5dd3f0270bb4682768b9512b41069e"
+    },
+    {
+      "name": "construction.js",
+      "bytes": 12099,
+      "crc32": "4563CF0E",
+      "sha256": "920d6122c3d3e65ef2650c94a9a5a804c3d67b65411627e23184f0e1d5d60e08"
+    },
+    {
+      "name": "diplomacy.js",
+      "bytes": 675994,
+      "crc32": "D09C5195",
+      "sha256": "ad06105a7d39cc596db5357c513ebdbc779c52c43add85fa7a05e7cda3297cb3"
+    },
+    {
+      "name": "economic-ledger.js",
+      "bytes": 19087,
+      "crc32": "31799593",
+      "sha256": "7c14f266119a82f49449ef0115c30a41f318b95f7c61dbe6a951bc12602a331f"
+    },
+    {
+      "name": "economy-ui.js",
+      "bytes": 36378,
+      "crc32": "C8FEC05D",
+      "sha256": "68025b1bb388188435a51cca2319e92e7eb9ec6517b4e3c8437f335e2916763f"
+    },
+    {
+      "name": "economy.js",
+      "bytes": 233627,
+      "crc32": "024116E2",
+      "sha256": "955996f3af0d6400eb59fde26a6ee18825fdea8b28a18f5b074f6b1a0a433b3a"
+    },
+    {
+      "name": "inbox.js",
+      "bytes": 13623,
+      "crc32": "6236371E",
+      "sha256": "9d1f0688aac18d1b9db00fad41ef66e30080467783dd69cd52160e5d19ee51b7"
+    },
+    {
+      "name": "index.html",
+      "bytes": 105803,
+      "crc32": "CA745EF9",
+      "sha256": "64f786fd5a1c50cc4b61bad85a4e4b40c8c42d50a7679e2b8f63d174ae60ba47"
+    },
+    {
+      "name": "main.js",
+      "bytes": 549562,
+      "crc32": "F6F3FD0F",
+      "sha256": "9bdae690f8391f046377c281fbf7911f17cce8d1be191b697c01c7ecb83be668"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 1922,
+      "crc32": "641AE79B",
+      "sha256": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310"
+    },
+    {
+      "name": "map.js",
+      "bytes": 157366,
+      "crc32": "1649C5B6",
+      "sha256": "b19531c5107db1cf20f11fcd8835eb9890d7bec1c90857149d2f0803dc78aa3f"
+    },
+    {
+      "name": "news.js",
+      "bytes": 6039,
+      "crc32": "A13FF379",
+      "sha256": "a1c1bc37f18b69979bc1a7c27ab80597579d13af0ad833a8897a8c0acb474646"
+    },
+    {
+      "name": "sw.js",
+      "bytes": 3284,
+      "crc32": "E4DFC8A7",
+      "sha256": "ed5ef0888147a7e03e37d479bd9aea83783bf9e6294e8cf6ec12a2851bcd24ab"
+    },
+    {
+      "name": "ui.js",
+      "bytes": 725582,
+      "crc32": "56BA7ECD",
+      "sha256": "20f5610826157b7960edf39c2ecb12f4b874559b17ca8bec4bb4ae2356e06d70"
+    }
+  ]
+}
