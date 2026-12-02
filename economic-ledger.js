@@ -35,8 +35,20 @@ const EconomyLedger={
   }s.lastClosed=G.day;
  },
  view(e){const r=this.state()?.empires[e.id],stock=this.stock(e);if(!r)return {stock,months:[],events:[],unexplained:this.zero(),last:null};return {stock,months:r.months,events:r.events,unexplained:Object.fromEntries(this.keys.map(k=>[k,stock[k]-r.balance[k]])),last:r.months.at(-1)||null};},
+ /* P58: stratejik dünya p57'ye düşürülüp orada kaydedilirse defter vektörlerinde nul/aet anahtarı HİÇ yoktur (p57 yalnız temel
+    anahtarları yazar). Yalnız iki anahtar da yoksa 0 eklenir; var olan değer, bozuk değer ya da stok değişmez (defter yalnız gözlemcidir). */
+ legacyStrategic(raw){
+  if(!G.cfg?.strategic||!raw?.empires||typeof raw.empires!=='object')return raw;
+  const old=o=>o&&typeof o==='object'&&!Array.isArray(o)&&!Object.hasOwn(o,'nul')&&!Object.hasOwn(o,'aet');
+  const vecs=r=>!r||typeof r!=='object'?[]:['balance','opening','in','out'].map(k=>r[k]).concat((Array.isArray(r.months)?r.months:[]).flatMap(m=>m&&typeof m==='object'?['opening','closing','delta','in','out','net'].map(k=>m[k]):[]));
+  if(!Object.values(raw.empires).some(r=>vecs(r).some(old)))return raw;
+  const copy=JSON.parse(JSON.stringify(raw));
+  for(const r of Object.values(copy.empires))for(const o of vecs(r))if(old(o)){o.nul=0;o.aet=0;}
+  return copy;
+ },
  restore(raw){
   if(!raw){this.start();return;}
+  raw=this.legacyStrategic(raw);
   const number=n=>Number.isFinite(n)&&Math.abs(n)<=Number.MAX_SAFE_INTEGER,vector=o=>o&&typeof o==='object'&&!Array.isArray(o)&&this.keys.every(k=>number(o[k]));
   if(raw.lastClosed!==null&&!number(raw.lastClosed))throw Error('Bozuk ekonomi dönem tarihi');
   if(raw.v!==1||!Number.isSafeInteger(raw.next)||raw.next<1||!number(raw.started)||!raw.empires||typeof raw.empires!=='object'||Array.isArray(raw.empires)||Object.keys(raw.empires).length>128)throw Error('Geçersiz ekonomi geçmişi');

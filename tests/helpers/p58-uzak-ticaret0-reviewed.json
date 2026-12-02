@@ -1,0 +1,12 @@
+{
+ "economic-ledger.js": {
+  "note": "P58-UZAK-TİCARET.0 (Claude): p57'de yeniden kaydedilen stratejik dünyada eksik nul/aet defter anahtarları; çıkarınca PR #88 baytları",
+  "beforeSha256": "497031c83d1cd4136a61a94ffcafbb2a3b5a3bd9f0367f971eeca95a82793860",
+  "hunks": [
+   {
+    "before": " restore(raw){\n  if(!raw){this.start();return;}\n",
+    "after": " /* P58: stratejik dünya p57'ye düşürülüp orada kaydedilirse defter vektörlerinde nul/aet anahtarı HİÇ yoktur (p57 yalnız temel\n    anahtarları yazar). Yalnız iki anahtar da yoksa 0 eklenir; var olan değer, bozuk değer ya da stok değişmez (defter yalnız gözlemcidir). */\n legacyStrategic(raw){\n  if(!G.cfg?.strategic||!raw?.empires||typeof raw.empires!=='object')return raw;\n  const old=o=>o&&typeof o==='object'&&!Array.isArray(o)&&!Object.hasOwn(o,'nul')&&!Object.hasOwn(o,'aet');\n  const vecs=r=>!r||typeof r!=='object'?[]:['balance','opening','in','out'].map(k=>r[k]).concat((Array.isArray(r.months)?r.months:[]).flatMap(m=>m&&typeof m==='object'?['opening','closing','delta','in','out','net'].map(k=>m[k]):[]));\n  if(!Object.values(raw.empires).some(r=>vecs(r).some(old)))return raw;\n  const copy=JSON.parse(JSON.stringify(raw));\n  for(const r of Object.values(copy.empires))for(const o of vecs(r))if(old(o)){o.nul=0;o.aet=0;}\n  return copy;\n },\n restore(raw){\n  if(!raw){this.start();return;}\n  raw=this.legacyStrategic(raw);\n"
+   }
+  ]
+ }
+}

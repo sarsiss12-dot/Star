@@ -1,5 +1,5 @@
 {
-  "phase": "STRATEJİK-TALEP.1 (geliştirme; PR #87 pilotu üstünde)",
+  "phase": "P58-UZAK-TİCARET.0 (geliştirme; PR #88 üstünde)",
   "build": "96h10p57",
   "scope": "github-runtime-only",
   "save_version": 8,
@@ -16,7 +16,7 @@
     "commerce.js": "a8af3562f7b3b2c7022b8648f9d637e05c5dd3f0270bb4682768b9512b41069e",
     "construction.js": "920d6122c3d3e65ef2650c94a9a5a804c3d67b65411627e23184f0e1d5d60e08",
     "diplomacy.js": "ad06105a7d39cc596db5357c513ebdbc779c52c43add85fa7a05e7cda3297cb3",
-    "economic-ledger.js": "497031c83d1cd4136a61a94ffcafbb2a3b5a3bd9f0367f971eeca95a82793860",
+    "economic-ledger.js": "7c14f266119a82f49449ef0115c30a41f318b95f7c61dbe6a951bc12602a331f",
     "economy-ui.js": "68025b1bb388188435a51cca2319e92e7eb9ec6517b4e3c8437f335e2916763f",
     "economy.js": "955996f3af0d6400eb59fde26a6ee18825fdea8b28a18f5b074f6b1a0a433b3a",
     "inbox.js": "9d1f0688aac18d1b9db00fad41ef66e30080467783dd69cd52160e5d19ee51b7",
