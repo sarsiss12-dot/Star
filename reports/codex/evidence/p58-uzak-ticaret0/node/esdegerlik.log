@@ -1,0 +1,8 @@
+PASS kapalı seed 11 orta/6 48 ay Save8 + RNG birebir, yeni yol tetiklenmedi
+PASS kapalı seed 404 ulu/9 48 ay Save8 + RNG birebir, yeni yol tetiklenmedi
+PASS açık seed 11 orta/6 48 ay · 48 ay birebir (yeni yol çağrıldı ama dünyayı değiştirmedi: mineral-ufku gün 30)
+PASS açık seed 22 orta/6 48 ay · 48 ay birebir (yeni yol çağrıldı ama dünyayı değiştirmedi: mineral-ufku gün 480)
+PASS açık seed 404 ulu/9 48 ay · 48 ay birebir (yeni yol çağrıldı ama dünyayı değiştirmedi: mineral-ufku gün 90)
+PASS kontrol Save8 (60 ay, stratejik açık) adayda açılır ve yeniden kayıt bayt bayt aynı; 2 ay devam birebir
+GEÇEN: 6 KALAN: 0
+DONE

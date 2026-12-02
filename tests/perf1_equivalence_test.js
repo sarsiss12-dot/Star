@@ -10,10 +10,22 @@ const {runtime}=require('./helpers/runtime'),{harness}=require('./helpers/95e-fi
 const stripSetup=require('./helpers/beta-setup0-preservation.cjs').stripReviewedSetup0;
 const pilotEconomy=require('./helpers/strategic-pilot-economy-reviewed.json');
 const talep1=require('./helpers/stratejik-talep1-reviewed.json');
+const p58=require('./helpers/p58-uzak-ticaret0-reviewed.json');
 const {test,end}=harness(),root=path.resolve(__dirname,'..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 /* STRATEJİK-TALEP.1: zincirin başında; tam metin hunk + pilot baytları özeti (yalnız economy.js). */
+/* P58-UZAK-TİCARET.0: zincirin en başında (yalnız economic-ledger.js). */
+function stripP58(name,source){
+  const reviewed=p58[name];if(!reviewed)return source;
+  for(const hunk of reviewed.hunks){
+    assert.equal(source.split(hunk.after).length,2,name+' exact reviewed P58 hunk');
+    source=source.replace(hunk.after,()=>hunk.before);
+  }
+  assert.equal(sha(source),reviewed.beforeSha256,name+' exact source before the strategic pilot (P58 katmanı özeti)');
+  return source;
+}
 function stripTalep1(name,source){
+  source=stripP58(name,source);
   const reviewed=talep1[name];if(!reviewed)return source;
   for(const hunk of reviewed.hunks){
     assert.equal(source.split(hunk.after).length,2,name+' exact reviewed STRATEJİK-TALEP.1 hunk');

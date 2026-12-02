@@ -1,0 +1,3 @@
+{"save":"s500-23-240.save","cand":{"strategic":true,"nul":260.249494949495,"aet":7.9999999999999964,"mines":6,"deposits":22,"convoys":0},"p57":{"loaded":false,"reject":{"stage":"apply","code":"exception","path":"Cannot read properties of undefined (reading 'rol')"},"worldKept":true,"after":null}}
+{"save":"s500-404-120.save","cand":{"strategic":true,"nul":11,"aet":0,"mines":1,"deposits":22,"convoys":0},"p57":{"loaded":false,"reject":{"stage":"apply","code":"exception","path":"Bozuk ekonomi olayı"},"worldKept":true,"after":null}}
+{"save":"ulu-11-120.save","cand":{"strategic":true,"nul":0,"aet":0,"mines":0,"deposits":4,"convoys":0},"p57":{"loaded":true,"reject":null,"worldKept":null,"after":{"nul":0,"deposits":4,"mines":0,"build":"96h10p57"}}}

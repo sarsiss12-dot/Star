@@ -2,7 +2,13 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — STRATEJİK-TALEP.1 (p57 kimliği, yayın yok; 1 Aralık 2026)
+## Son teslim — P58-UZAK-TİCARET.0 (p58 / MP.8.9b57 yayın adayı; 2 Aralık 2026)
+
+- Ayrıntı: `reports/codex/P58-UZAK-TICARET0-SONUC.md` (§13), devir `P58-UZAK-TICARET0-DEVIR.md`, kanıt `reports/codex/evidence/p58-uzak-ticaret0/`. Dal `claude/stars-p58-uzak-ticaret0` (görev `c2657265` = PR #88 + görev). ZIP `releases/stars-faz96h10p58.zip`, kayıt `RELEASE-P58-UZAK-TICARET0.json`; p58 paket yükleyicisi p41–p57. Save8 v8 / paket 4 / protokol 1.
+- KAPI A TAMAM: p57 + PR #87 + PR #88 + `EconomyLedger.legacyStrategic` (p57'de yeniden kaydedilen stratejik dünya; nul VE aet yoksa 0). Koruma `tests/helpers/p58-uzak-ticaret0-reviewed.json` perf1 zincirinin başında. Test `p58_kabul_test.js` (3), `p58_uzak_test.js` (3). Node 262 / 6.920 / 49 / 11; p58 500/23–404 PR #88 ile hash eşit.
+- KAPI B KISMEN: doğal 10+ sıçrama yok — engel ikmal ağı + süre (10+ sıçrama 214–991 gün > 150). L1/L3 uygulanmadı (fayda yok). Araçlar `research/p58-uzak-ticaret0/` (uzak-firsat, rota-gevset). Açık: AI kullanamayacağı Nulllit'i satın alıyor (U3).
+
+## Önceki teslim — STRATEJİK-TALEP.1 (p57 kimliği, yayın yok; 1 Aralık 2026)
 
 - Ayrıntı: `reports/codex/STRATEJIK-TALEP1-SONUC.md` (§13 yanıtları), devir `STRATEJIK-TALEP1-DEVIR.md`, kanıt `reports/codex/evidence/stratejik-talep1/`. Dal `claude/stars-stratejik-talep1` (taban görev dalı `0e0a854` = PR #87 pilotu + görev). Karar KISMEN: 96h10p57 / MP.8.9b56 aynı, ZIP yok; manifest yalnız SHA (pilot deseni).
 - `ai.js`: `aiStrategicPrerequisite` (36 × araştırma geliri ufku, ucuz denetim önce, `aiStrategicUse` en son), `aiStrategicRefocus` (`economy.js syncResearchPlan`), ilanlı tedarikçi, mineral ufku `res.min+6·inc.min≥320`. `commerce.js`: `aiStrategicAnnounce` (yalnız limanını tanıyan AI ortağa, `aiTalk`), `freightPlan near` (`strategicNear:2`). Yeni bilgi yolunda `aiView` → `aiWithPreservedPowerCache` şart (Save8 `_powC/_press`).

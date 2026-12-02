@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[P58-UZAK-TİCARET.0 (Claude, p58 / MP.8.9b57 yayın adayı) · KAPI A TAMAM: stratejik kaynak + AI talebi tek pakette, p57 geri dönüş kaydı düzeltmesi, Node 262 / 6.920 / 49, MP 32/0, mobil 18/0; KAPI B KISMEN: doğal 10+ sıçrama ikmal + ETA yüzünden yok, kontrollü 24 sıçrama AI ticareti](reports/codex/P58-UZAK-TICARET0-SONUC.md)
+
 [STRATEJİK-TALEP.1 (Claude, p57 kimliği, yayın yok) · AI önkoşul araştırması, satıcı ilanı, yakın liman çifti ve mineral ufku; iki doğal 500/16 tohumunda AI–AI Nulllit teslimi ve Hiperkalkan üretimi, KISMEN](reports/codex/STRATEJIK-TALEP1-SONUC.md)
 
 [CODEX-STRATEJİK-KAYNAK-PİLOT.0 · iki fiziksel hammadde, araştırılmış üretim ve kabul](reports/codex/CODEX-STRATEJIK-KAYNAK-PILOT0-SONUC.md)
