@@ -1,0 +1,16 @@
+[
+ {
+  "paket": "p58_kabul_test.js",
+  "yeni": true,
+  "durum": "PASS",
+  "pass": 3,
+  "fail": 0
+ },
+ {
+  "paket": "p58_uzak_test.js",
+  "yeni": true,
+  "durum": "PASS",
+  "pass": 3,
+  "fail": 0
+ }
+]
