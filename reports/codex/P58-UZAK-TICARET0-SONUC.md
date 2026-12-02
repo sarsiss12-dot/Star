@@ -1,6 +1,6 @@
 # P58-UZAK-TİCARET.0 sonuç raporu
 
-**KAPI A p58: TAMAM** (yayın adayı; kullanıcı kabulü, main merge ve Render dağıtımı yok). **KAPI B uzak AI: KISMEN** (kontrollü 24 sıçramalık AI ticareti çalışıyor; doğal galakside 10+ sıçramalık yasal hat ikmal ağı ve 150 günlük AI sınırı yüzünden yok; ürün kodu değişmedi). [Görev](../../P58-UZAK-TICARET0.md) · [Devir](P58-UZAK-TICARET0-DEVIR.md) · [Kanıt](evidence/p58-uzak-ticaret0/) · Taslak PR __PR__
+**KAPI A p58: TAMAM** (yayın adayı; kullanıcı kabulü, main merge ve Render dağıtımı yok). **KAPI B uzak AI: KISMEN** (kontrollü 24 sıçramalık AI ticareti çalışıyor; doğal galakside 10+ sıçramalık yasal hat ikmal ağı ve 150 günlük AI sınırı yüzünden yok; ürün kodu değişmedi). [Görev](../../P58-UZAK-TICARET0.md) · [Devir](P58-UZAK-TICARET0-DEVIR.md) · [Kanıt](evidence/p58-uzak-ticaret0/) · [Taslak PR #89](https://github.com/sarsiss12-dot/Star/pull/89)
 
 ## 1. Kaynak ve kabul tabanı (A0)
 
@@ -110,4 +110,4 @@ Kopya dünyada tek tek gevşetme (`rota-gevset.cjs`): iki tarafa `t_lojistik`, b
 9. **Ekonomi / risk:** uzak hat yalnız fikstürde; yakın doğal ticaret 80 Etki / 4 Nulllit, kayıp 0. Kalite bandı yukarıda; klasik ticaret ve federasyon tohuma göre karışık. Kullanılamayan alım bulgusu (B-K4) açık.
 10. **Node / MP / Save8 / mobil / perf:** tablo 2.
 11. **NOT RUN:** fiziksel Android, LAN, uzak internet, canlı Render; karışık p57–p58 istemcili MP oturumu; 300 aylık kampanya; tarihsel 10 eşdeğerlik paketi (eski kökler).
-12. **Kararlar:** **KAPI A p58: TAMAM** (yayın adayı). **KAPI B uzak AI: KISMEN**. PR __PR__; çalışma HEAD ve A2 temiz ref: bu raporun commit'i (son yanıtta).
+12. **Kararlar:** **KAPI A p58: TAMAM** (yayın adayı). **KAPI B uzak AI: KISMEN**. [PR #89](https://github.com/sarsiss12-dot/Star/pull/89); çalışma HEAD ve A2 temiz ref: bu raporun commit'i (son yanıtta).
