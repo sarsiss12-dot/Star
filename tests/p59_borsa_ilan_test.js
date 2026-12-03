@@ -158,6 +158,17 @@ test('B9 · AI ilan ücretini yalnız uygulanabilir ilana öder: ortak yoksa ila
   assert.ok(r.L,'ortak varken ilan açılır');assert.equal(r.L.side,'sell');assert.equal(r.fee,Math.round(.08*100),'tek ilan ücreti');
   if(r.L.mode==='once')assert.ok(r.L.v<=Math.floor(.9*r.vol),'tek seferlik miktar hat hacmine iner: '+r.L.v+' ≤ '+r.vol);});
 
+test('B10 · gerçek açığı olan AI satılabilir malı olsa da önce alış ilanı açar (§6.1 devamlı ihtiyaç); açık yoksa fazlasını satar',()=>{
+  const h=world();
+  const r=J(h,`(()=>{const a=G.emps[1];a.res.ene=3000;a.inc.ene=60;a.res.etk=400;
+    const A0=Commerce.aiBalance(a);const need0=Commerce.resources.filter(x=>A0[x].need>=1);
+    a.res.ala=0;a.inc.ala=-8;const A=Commerce.aiBalance(a);const need=Commerce.resources.filter(x=>A[x].need>=1);
+    Commerce.boardAiTick(a,{routes:96});const L=(G.market?.board?.list||[]).filter(L=>L.by===a.id).map(L=>({side:L.side,r:L.r,v:L.v,mode:L.mode}));
+    return {need0,need,L};})()`);
+  console.log('B10 '+JSON.stringify(r));
+  assert.ok(r.need.length>0,'fikstür: açık var');assert.ok(r.L.length>=1,'ilan açıldı');
+  assert.equal(r.L[0].side,'buy','önce açık için alış ilanı: '+JSON.stringify(r.L));assert.ok(r.need.includes(r.L[0].r),'ilan açık olan mal için');});
+
 test('B4 · ret durumları ve onaysız teklifin hiçbir şey tüketmemesi',()=>{
   const h=world(false);
   const r=J(h,`(()=>{const out={};out.closed=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:40,mode:'once',price:null}).why;G.council=COUNCIL;

@@ -1260,17 +1260,22 @@ Object.assign(Commerce,{
    const exp=this.resources.filter(r=>A[r].export>=2&&A[r].stock-A[r].reserve>=60&&!mine.some(L=>L.r===r)).sort((x,y)=>A[y].export-A[x].export||x.localeCompare(y))[0];
    const need=this.resources.filter(r=>A[r].need>=1&&!mine.some(L=>L.r===r)).sort((x,y)=>A[y].need-A[x].need||x.localeCompare(y))[0];
    const cool=r=>a.aiTalk?.['borsa:'+r]?.until>G.day;
-   let spec=null;
-   if(exp&&need&&exp!==need&&!cool(exp)&&!mine.some(L=>L.mode==='monthly')&&A[exp].export>=4)spec={side:'sell',r:exp,v:Math.max(1,Math.min(16,Math.floor(A[exp].export*.8))),mode:'monthly',every:30,months:12,price:null,days:120};
-   else if(exp&&!cool(exp))spec={side:'sell',r:exp,v:Math.floor(Math.min(400,(A[exp].stock-A[exp].reserve)*.5)),mode:'once',price:null,days:120};
-   else if(need&&!cool(need))spec={side:'buy',r:need,v:Math.floor(Math.min(300,Math.max(40,A[need].need*8))),mode:'once',price:null,days:120};
-   /* Ücret yalnız uygulanabilir ilana: en yakın üç temaslı, limanlı, ticarete açık devletten biriyle rota / kapasite planı olmalı;
-      tek seferlik miktar o hattın taşıma hacmine (routeVolume) indirilir. Uygulanamazsa ücret ödenmez, aynı mal 90 gün yeniden denenmez. */
-   if(spec&&spec.v>=(spec.mode==='monthly'?1:20)){
+   /* Aday sırası: aylık (fazla + açık birlikte) → gerçek açık için alış → fazla satışı. Gerçek açık fazladan önce: satılabilir malı olan AI da
+      açığını borsada arar. Bir turda en çok K.tries uygulanabilirlik denemesi; uygulanamayan mal 90 gün yeniden denenmez.
+      Ücret yalnız uygulanabilir ilana: en yakın üç temaslı, limanlı, ticarete açık devletten biriyle rota / kapasite planı olmalı;
+      tek seferlik miktar o hattın taşıma hacmine (routeVolume) indirilir. */
+   const specs=[];
+   if(exp&&need&&exp!==need&&!cool(exp)&&!mine.some(L=>L.mode==='monthly')&&A[exp].export>=4)specs.push({side:'sell',r:exp,v:Math.max(1,Math.min(16,Math.floor(A[exp].export*.8))),mode:'monthly',every:30,months:12,price:null,days:120});
+   if(need&&!cool(need))specs.push({side:'buy',r:need,v:Math.floor(Math.min(300,Math.max(40,A[need].need*8))),mode:'once',price:null,days:120});
+   if(exp)specs.push({side:'sell',r:exp,v:Math.floor(Math.min(400,(A[exp].stock-A[exp].reserve)*.5)),mode:'once',price:null,days:120});
+   let tried=0;
+   for(const spec of specs){
+    if(tried>=K.tries||cool(spec.r)||spec.v<(spec.mode==='monthly'?1:20))continue;tried++;
     const fit=this.boardAiFeasible(a,spec,budget);
     if(fit&&(spec.mode==='monthly'||(spec.v=fit.v)>=20)){const r=this.boardPost(a,spec);
-     if(r.ok){acts++;(a.aiTalk||={})['borsa:'+spec.r]={until:G.day+spec.days+90,reason:'Borsa ilanı'};AIDiagnostics.note('borsa-post',a,null,this.boardLine(this.boardGet(r.id)));}}
+     if(r.ok){acts++;(a.aiTalk||={})['borsa:'+spec.r]={until:G.day+spec.days+90,reason:'Borsa ilanı'};AIDiagnostics.note('borsa-post',a,null,this.boardLine(this.boardGet(r.id)));break;}}
     else if(!budget||budget.routes>0)(a.aiTalk||={})['borsa:'+spec.r]={until:G.day+90,reason:'Borsa ilanı uygulanamaz'};
+    if(budget&&budget.routes<1)break;
    }
   }
   /* 4) Başkalarının ilanlarına teklif (görebildiği, temaslı, açık ilanlar; kimliğe göre sıra). */
