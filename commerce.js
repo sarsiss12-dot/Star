@@ -1216,6 +1216,13 @@ Object.assign(Commerce,{
   }
   return null;
  },
+ /* Tek seferlik ilan için görünür üst sınır (yalnız bilgi): kendi limanlarından temaslı devletlerin TANINAN limanlarına en yüksek hat hacmi
+    (freightPlan'ın routeVolume sınırı). Ortak yoksa 0. Salt okunur. */
+ boardOnceCap(e){
+  let best=0;const S=tradeHubs(e);
+  for(const o of G.emps)if(o!==e&&!o.dead&&!o.wild&&e.contact?.[o.id]&&o.contact?.[e.id])for(const t of tradeHubs(o))if(this.identifiedPort(e,G.sys[t],o))for(const s of S)best=Math.max(best,routeVolume(e,s,t));
+  return best;
+ },
  boardAiWould(e,L,B){const A=this.aiBalance(e),pay=this.boardTermsOf(L,B);
   if(!this.boardAiCanGive(e,A,this.boardAiGives(L,false,pay),L))return false;const v=this.boardValue(e,L,e.id,pay);return !v.lock&&v.net>0;},
  boardAiWants(e,A,r){

@@ -20,7 +20,7 @@
  const oldD=Commerce.dispatch;Commerce.dispatch=function(c){const n0=(G.commerce?.convoys||[]).length,y=oldD.apply(this,arguments);if(y&&c.borsa)for(const v of (G.commerce?.convoys||[]).slice(n0)){P.loads.n++;P.loads.amt[v.r]=(P.loads.amt[v.r]||0)+(v.loaded||0);}return y;};
  const oldF=Commerce.finish;Commerce.finish=function(v,status){const ok=oldF.apply(this,arguments);if(ok&&v.borsa){if(status==='delivered'){P.rec.delivered++;P.rec.amt[v.r]=(P.rec.amt[v.r]||0)+(v.delivered||0);}else{P.rec.lost++;P.rec.lostAmt+=(v.lost||v.loaded||0);}}return ok;};
  const oldX=executeDeal;executeDeal=function(o){const items=(o.give||[]).concat(o.want||[]),r=oldX.apply(this,arguments);
-  if(r&&items.some(i=>i.t==='res'&&['ene','min','yiy','ala','tuk'].includes(i.r))){if(dealPolitical(items))P.instantPolitical++;else P.instantGoods++;}return r;};
+  if(r&&items.some(i=>i.t==='res'&&['ene','min','yiy','ala','tuk'].includes(i.r))){if(typeof dealPolitical==="function"&&dealPolitical(items))P.instantPolitical++;else P.instantGoods++;}return r;};
  const oldM=marketTrade;marketTrade=function(){const r=oldM.apply(this,arguments);if(r?.ok)P.marketOk++;return r;};
  const force=+(typeof process!=='undefined'&&process.env?.P59_FORCE_BORSA||0);
  const oldA=advance;advance=function(){oldA.apply(this,arguments);
