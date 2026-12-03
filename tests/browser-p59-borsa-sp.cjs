@@ -2,6 +2,7 @@
 /* P59-BORSA-İLAN.0 — tek oyunculu gerçek Chromium, dokunmatik (isMobile + hasTouch), yatay 800×360 / 844×390 / 915×412.
    STARS_ROOT=<kök> ile eski sürüm aynı vakalarla koşar (p58'de ilan panosu yok → U1–U3 FAIL beklenir).
    U0 borsa kurulmadan panel kilitli: "BORSA KAPALI", ilan sekmesi / İLAN VER yok.
+   U5 hızlı ilanlar: "300 Yiyecek · ?" ve "20 Enerji/ay al · 15 Mineral/ay ver" dokunuşla (görev §7 akışları).
    U1 İlan Oluştur: yalnız gerçek dokunuşla sekme → TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye yok, yatay taşma yok;
       ilan defterde, ücret bir kez, stok ayrılmaz.
    U2 AI teklifi → Bana Gelen Teklifler → KABUL (son onay) dokunuşla → tek borsa sözleşmesi; imzada mineral alıcıya yazılmaz.
@@ -81,6 +82,21 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     assert.ok(s1.B&&s1.B.st==='pending'&&s1.B.r==='etk','bekleyen teklif '+JSON.stringify(s1));assert.equal(s1.min,s0.min);assert.equal(s1.etk,s0.etk,'teklif bir şey tüketmez');
     assert.equal(keyboard,false);assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));assert.deepEqual(ov.offscreen,[]);
     await page.evaluate(()=>UI.act('closeMarket'));return {s0,s1,ov};});
+  await test(view+' U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz',async()=>{
+    await page.evaluate(()=>{G.p.res.yiy=Math.max(G.p.res.yiy||0,600);G.p.res.etk=Math.max(G.p.res.etk||0,200);UI.act('marketPane');});await page.waitForTimeout(200);
+    const got=[];
+    for(const q of ['free','monthly']){
+      await tap('#diploPane [data-a="mktTab"][data-x="new"]');await tap(`#diploPane [data-a="mktQuick"][data-x="${q}"]`);
+      const ov=await overflow(),keyboard=await kb();await page.screenshot({path:path.join(out,view+'-u5-hizli-'+q+'.png')});
+      const s0=await page.evaluate(()=>({etk:G.p.res.etk,yiy:G.p.res.yiy,min:G.p.res.min,ene:G.p.res.ene}));
+      await tap('#diploPane [data-a="mktPost"]');
+      const s1=await page.evaluate(()=>{const L=(G.market.board?.list||[]).filter(L=>L.by===G.p.id).at(-1);return {etk:G.p.res.etk,yiy:G.p.res.yiy,min:G.p.res.min,ene:G.p.res.ene,L:L&&{side:L.side,r:L.r,v:L.v,mode:L.mode,every:L.every,price:L.price}};});
+      assert.equal(keyboard,false,'klavye açılmadı');assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));assert.deepEqual(ov.offscreen,[],'ekran dışı düğme yok');
+      assert.equal(s0.etk-s1.etk,8,q+': ücret 8 ◈ bir kez');for(const k of ['yiy','min','ene'])assert.equal(s1[k],s0[k],q+': stok ayrılmaz ('+k+')');
+      if(q==='free')assert.deepEqual([s1.L.side,s1.L.r,s1.L.v,s1.L.mode,s1.L.price],['sell','yiy',300,'once',null]);
+      else assert.deepEqual([s1.L.side,s1.L.r,s1.L.v,s1.L.mode,s1.L.every,s1.L.price&&s1.L.price.r,s1.L.price&&s1.L.price.v],['buy','ene',20,'monthly',30,'min',15]);
+      got.push(s1.L);}
+    await page.evaluate(()=>UI.act('closeMarket'));return got;});
   await test(view+' U4 sayfa hatası yok',async()=>{assert.deepEqual(errors,[]);});
   await ctx.close();}
  }finally{await browser.close();srv.close();}

@@ -426,7 +426,7 @@ const UI = {
       case 'mktStep': { const [alan,d]=x.split(':'),M=this.boardUi();M[alan]=(+M[alan]||0)+(+d);this.boardFix();this.openMarket();break; }
       case 'mktQuick': { const M=this.boardUi();
         if(x==='free')Object.assign(M,{tab:'new',side:'sell',r:'yiy',v:300,mode:'once',pmode:'free',days:180});
-        else Object.assign(M,{tab:'new',side:'sell',r:'ene',v:20,mode:'monthly',every:30,months:12,pmode:'fixed',pr:'min',pv:15,days:180});
+        else Object.assign(M,{tab:'new',side:'buy',r:'ene',v:20,mode:'monthly',every:30,months:12,pmode:'fixed',pr:'min',pv:15,days:180});   /* görev §7: "20 enerji/ay alıyorum, 15 mineral/ay veriyorum" */
         this.boardFix();this.openMarket();break; }
       case 'mktPost': this.boardDo('post',{spec:this.boardSpec()});break;
       case 'mktBidOpen': { const M=this.boardUi(),[id,r,v]=x.split(':');M.bidFor=+id;if(r){M.br=r;M.bv=+v;}this.boardFix();this.openMarket();break; }
@@ -8821,7 +8821,7 @@ const UI = {
         h+=`</div>`;}
     }else if(M.tab==='new'){
       const spec=this.boardSpec(),why=C.boardSpecIssue(e,C.boardNorm(spec));
-      h+=`<div class="act2"><button class="abtn" data-a="mktQuick" data-x="free">Hızlı: 300 Yiyecek · ?</button><button class="abtn" data-a="mktQuick" data-x="monthly">Hızlı: 20 Enerji/ay ⇄ 15 Mineral/ay</button></div>`;
+      h+=`<div class="act2"><button class="abtn" data-a="mktQuick" data-x="free">Hızlı: 300 Yiyecek · ?</button><button class="abtn" data-a="mktQuick" data-x="monthly">Hızlı: 20 Enerji/ay al · 15 Mineral/ay ver</button></div>`;
       h+=`<div class="mini">YÖN</div><div class="act2"><button class="abtn ${M.side==='sell'?'pri':''}" data-a="mktSel" data-x="side:sell">SATIYORUM</button><button class="abtn ${M.side==='buy'?'pri':''}" data-a="mktSel" data-x="side:buy">ALIYORUM</button></div>`;
       h+=`<div class="mini">TESLİM</div><div class="act2"><button class="abtn ${M.mode==='once'?'pri':''}" data-a="mktSel" data-x="mode:once">TEK SEFER (kargo)</button><button class="abtn ${M.mode==='monthly'?'pri':''}" data-a="mktSel" data-x="mode:monthly">AYLIK (sözleşme)</button></div>`;
       h+=`<div class="mini">KAYNAK</div>${this.boardPick('r',M.r,this.boardResList(M.mode,false))}<div class="act2">${this.boardStep('v',M.v,[1,10,100])}<span class="mini"> stok ${Math.round(e.res[M.r]||0)}</span></div>`;
