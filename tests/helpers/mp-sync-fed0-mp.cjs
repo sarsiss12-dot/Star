@@ -101,13 +101,13 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
 
  await test('O6 aynı odaya yeniden katılma (sayfa yenileme): aynı devlet; emir zinciri; insan → insan teklif kartı ve kabul bir kez',async()=>{
    await B().reload();await ready(B(),E.B,60000);await settle('o6');await chain('B','O6-dönüş');
-   const n0=await H().evaluate(()=>MP1Host.host.dip.offers.length);const r=await cmd('B',{kind:'offer',to:E.C,give:[{t:'res',r:'min',v:11}],want:[]});assert.equal(r.status,'ok');
+   const n0=await H().evaluate(()=>MP1Host.host.dip.offers.length);const r=await cmd('B',{kind:'offer',to:E.C,give:[{t:'res',r:'etk',v:11}],want:[]});/* P59-BORSA-İLAN.0 R1: siyasi yükümlülük olmadan normal mal anlık gidemez → Etki (eski: 11 mineral) */assert.equal(r.status,'ok',JSON.stringify(r));
    const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);await settle('o6-o');
    const rid=await waitv(C(),id=>{try{MP71Dip.tick();}catch{}const r=DiplomaticInbox.state().records.find(r=>r.mp===id&&r.status==='pending');return r?r.id:null;},oid,20000);
-   const cmin0=await H().evaluate(c=>G.emps[c].res.min,E.C);await lanes.C.freeze();await C().evaluate(id=>{DiplomaticInbox.resolve(id,true,undefined,G.emps);DiplomaticInbox.resolve(id,true,undefined,G.emps);},rid);
+   const cmin0=await H().evaluate(c=>G.emps[c].res.etk,E.C);await lanes.C.freeze();await C().evaluate(id=>{DiplomaticInbox.resolve(id,true,undefined,G.emps);DiplomaticInbox.resolve(id,true,undefined,G.emps);},rid);
    await lanes.C.down();await sleep(2000);await lanes.C.up();await relink('C');await settle('o6-k');
    let st=await H().evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id).status,oid);if(st==='pending'){const c2=await cmd('C',{kind:'respond',offer:oid,action:'accept'});st=c2.status==='ok'?'accepted':st;}
-   const got=await H().evaluate(c=>G.emps[c].res.min,E.C)-cmin0;M.o6={st,got,n:(await H().evaluate(()=>MP1Host.host.dip.offers.length))-n0};assert.equal(st,'accepted');assert.equal(got,11,'tek ödeme');});
+   const got=Math.round(await H().evaluate(c=>G.emps[c].res.etk,E.C)-cmin0);M.o6={st,got,n:(await H().evaluate(()=>MP1Host.host.dip.offers.length))-n0};assert.equal(st,'accepted');assert.equal(got,11,'tek ödeme');});
 
  await test('O7 misafirde açık pencere: ayna bekletilir, hız bildirimi gelir; misafir nedeni görür (sıkışık çubukta da) ve pencere kapanınca yetişir',async()=>{
    await closeUI(B());await B().evaluate(()=>{UI.act('topStatus');});await wait(B(),()=>!document.getElementById('modal').classList.contains('hidden'));
