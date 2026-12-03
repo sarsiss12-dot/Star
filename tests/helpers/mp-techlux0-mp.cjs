@@ -47,7 +47,9 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
    assert(lbl.includes(fx.nC),'kart teknolojiyi okur');assert(lbl.includes(fx.L0),'kart lüks malı okur');
    await closeUI(B());await B().evaluate(id=>{const r=DiplomaticInbox.state().records.find(r=>r.id===id);UI.aiDealOpen(r.note?.data||r.data);},rid);await tap(B(),'#modal [data-a="offCounter"]');
    await wait(B(),()=>document.querySelector('[data-a="dealSend"]')&&UI.deal.give.some(i=>i.t==='lux'));
-   await tap(B(),'[data-a="dealAdd"][data-x="want:res"]');await wait(B(),()=>document.querySelector('#modal [data-a="pickOne"]'));await tap(B(),'#modal [data-a="pickOne"][data-x="0"]');
+   /* P59-BORSA-İLAN.0 R1: teknoloji + lüks paketi siyasi değil → normal mal anlık gidemez; karşılık Etki (eski: listenin ilk kaynağı) */
+   await tap(B(),'[data-a="dealAdd"][data-x="want:res"]');await wait(B(),()=>document.querySelector('#modal [data-a="pickOne"]'));
+   {const ei=await B().evaluate(()=>[...document.querySelectorAll('#modal [data-a="pickOne"]')].findIndex(b=>/Etki/.test(b.innerText)));assert.ok(ei>=0,'Etki seçeneği');await tap(B(),'#modal [data-a="pickOne"][data-x="'+ei+'"]');}
    await wait(B(),()=>document.getElementById('dealAmountInput'));await B().fill('#dealAmountInput','15');await tap(B(),'#modal [data-a="amountApply"]');await wait(B(),()=>UI.deal.want.some(i=>i.t==='res'));await shot(B(),'t1-b-karsi');
    const n1=await offersN();await tap(B(),'[data-a="dealSend"]');await wait(H(),n=>MP1Host.host.dip.offers.length>n,n1,20000);
    const o2=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1));M.t1.o2={id:o2.id,from:o2.from,give:o2.give,want:o2.want};assert.equal(o2.from,E.B);
@@ -64,25 +66,25 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
    assert.equal(ex.intel,false);assert.equal(ex.tech,undefined);await closeUI(B());});
 
  await test('T3 birleşik teklif (teknoloji + kaynak) beklerken veren teknolojiyi kaybeder → geçersiz (iki tarafta neden), kabul işlenmez, hiçbir madde uygulanmaz',async()=>{
-   const r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'tech',id:fx.tC2},{t:'res',r:'ala',v:40}],want:[]});assert.equal(r.status,'ok',JSON.stringify(r));
-   const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);const pre=await H().evaluate(([b,c,t])=>({bt:!!G.emps[b].techs[t],ala:[G.emps[b].res.ala,G.emps[c].res.ala]}),[E.B,E.C,fx.tC2]);
+   const r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'tech',id:fx.tC2},{t:'res',r:'etk',v:40}],want:[]});/* P59 R1: siyasi olmayan pakette kaynak Etki (eski: 40 alaşım) */assert.equal(r.status,'ok',JSON.stringify(r));
+   const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);const pre=await H().evaluate(([b,c,t])=>({bt:!!G.emps[b].techs[t],etk:[G.emps[b].res.etk,G.emps[c].res.etk]}),[E.B,E.C,fx.tC2]);
    await H().evaluate(([c,t])=>{delete G.emps[c].techs[t];MP1Host.host.publish();},[E.C,fx.tC2]);await settle('t3');
    const st=await H().evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id),oid);M.t3={status:st.status,why:st.why};assert.equal(st.status,'invalid');assert.match(st.why,/Teknoloji/);
    const views={B:await B().evaluate(()=>MP6Stars.S.J.game.view.dip.offers.slice(-3).map(o=>[o.status,o.why])),C:await C().evaluate(()=>MP6Stars.S.J.game.view.dip.offers.slice(-3).map(o=>[o.status,o.why]))};M.t3.views=views;
    for(const n of ['B','C'])assert(views[n].some(([s,w])=>s==='invalid'&&/Teknoloji/.test(w)),n+' nedeni görür');
    const acc=await cmd('B',{kind:'respond',offer:oid,action:'accept'});assert.notEqual(acc.status,'ok');
-   const post=await H().evaluate(([b,c,t])=>({bt:!!G.emps[b].techs[t],ala:[G.emps[b].res.ala,G.emps[c].res.ala]}),[E.B,E.C,fx.tC2]);assert.deepEqual(post,pre,'hiçbir madde uygulanmadı');});
+   const post=await H().evaluate(([b,c,t])=>({bt:!!G.emps[b].techs[t],etk:[G.emps[b].res.etk,G.emps[c].res.etk]}),[E.B,E.C,fx.tC2]);assert.deepEqual(post,pre,'hiçbir madde uygulanmadı');});
 
  await test('T4 C\'nin lüks teklifini B iki kez kabul eder + hat donar / kopar → tek erişim kaydı, tek ödeme',async()=>{
-   const r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'lux',k:fx.K1}],want:[{t:'res',r:'min',v:25}]});assert.equal(r.status,'ok',JSON.stringify(r));
-   const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);await settle('t4-o');const rid=await rec(B(),oid);const min0=await H().evaluate(b=>G.emps[b].res.min,E.B);
+   const r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'lux',k:fx.K1}],want:[{t:'res',r:'etk',v:25}]});/* P59 R1: lüks erişimi karşılığı Etki (eski: 25 mineral) */assert.equal(r.status,'ok',JSON.stringify(r));
+   const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);await settle('t4-o');const rid=await rec(B(),oid);const min0=await H().evaluate(b=>G.emps[b].res.etk,E.B);
    lanes.B.freeze();const a1=await accept(B(),rid),a2=await accept(B(),rid);M.t4={a1,a2};
    await lanes.B.down();await sleep(2500);await lanes.B.up();await wait(B(),()=>MP1Join.hostOnline&&MP1Join.ws&&MP1Join.ws.readyState===1,undefined,40000);await ready(B(),E.B);await settle('t4-geri');
    let st=await H().evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id).status,oid);
    if(st==='pending'){const rid2=await rec(B(),oid);M.t4.retry=await accept(B(),rid2);await wait(H(),id=>MP1Host.host.dip.offers.find(o=>o.id===id).status==='accepted',oid,20000);}
    const again=await cmd('B',{kind:'respond',offer:oid,action:'accept'});assert.notEqual(again.status,'ok');
-   const h=await H().evaluate(([b,k,id])=>({g:(G.emps[b].luxGrant||{})[k],min:G.emps[b].res.min,st:MP1Host.host.dip.offers.find(o=>o.id===id).status}),[E.B,fx.K1,oid]);M.t4.host={...h,min0};
-   assert.equal(h.st,'accepted');assert.equal(h.g,E.C);assert.equal(min0-h.min,25,'tek ödeme');});
+   const h=await H().evaluate(([b,k,id])=>({g:(G.emps[b].luxGrant||{})[k],min:G.emps[b].res.etk,st:MP1Host.host.dip.offers.find(o=>o.id===id).status}),[E.B,fx.K1,oid]);M.t4.host={...h,min0};
+   assert.equal(h.st,'accepted');assert.equal(h.g,E.C);assert.equal(Math.round(min0-h.min),25,'tek ödeme (Etki)');});
 
  await test('T5 👁 İstihbarat: C gerçek masada B\'den görüş ister → B kabul → B filosu yeni sisteme → C haritasında görünür; host ve B haritasında değil (paylaşım yönü)',async()=>{
    const bC=await lid(C(),E.B);await openDeal(C(),bC);await tap(C(),'[data-a="dealAdd"][data-x="want:intel"]');await wait(C(),()=>UI.deal.want.some(i=>i.t==='intel'));
