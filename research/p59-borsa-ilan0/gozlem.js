@@ -3,7 +3,9 @@
    borsa sözleşmeleri ve konvoyları (yüklenen / teslim / kayıp), ilan ücreti, anlık normal mal denetimi (siyasi olmayan
    executeDeal'de normal mal res maddesi ve başarılı marketTrade — ikisi de 0 olmalı).
    P59_FORCE_BORSA=<ay> KONTROLLÜ kol: o ayın sonunda Konsey yoksa test fikstürüyle kurulur ve borsaKur yasası açılır
-   (doğal değildir; raporda ayrı yazılır). */
+   (doğal değildir; raporda ayrı yazılır).
+   P59_PLACEBO_MONTH=<ay> PLASEBO kolu (yalnız kontrol kökünde ekonomi farkı bandı için): o ayın sonunda TEK rnd() çekilir
+   (dünyaya başka yazım yok). Bu kolda gözlemci salt okunur DEĞİLDİR; raporda ayrı yazılır. */
 (function(){
  const P={council:null,borsa:null,forced:null,posts:[],bids:0,counters:0,replies:0,accepts:[],rejects:0,cancels:0,acceptFail:{},postFail:{},bidFail:{},
   contracts:0,loads:{n:0,amt:{}},rec:{delivered:0,amt:{},lost:0,lostAmt:0},fee:0,instantGoods:0,instantPolitical:0,marketOk:0,monthly:[]};
@@ -22,9 +24,11 @@
  const oldX=executeDeal;executeDeal=function(o){const items=(o.give||[]).concat(o.want||[]),r=oldX.apply(this,arguments);
   if(r&&items.some(i=>i.t==='res'&&['ene','min','yiy','ala','tuk'].includes(i.r))){if(typeof dealPolitical==="function"&&dealPolitical(items))P.instantPolitical++;else P.instantGoods++;}return r;};
  const oldM=marketTrade;marketTrade=function(){const r=oldM.apply(this,arguments);if(r?.ok)P.marketOk++;return r;};
+ const placebo=+(typeof process!=='undefined'&&process.env?.P59_PLACEBO_MONTH||0);
  const force=+(typeof process!=='undefined'&&process.env?.P59_FORCE_BORSA||0);
  const oldA=advance;advance=function(){oldA.apply(this,arguments);
   const m=T.months.length;
+  if(placebo&&m===placebo){rnd();P.placebo=G.day;}
   if(force&&m===force&&!marketOpen()){
    if(!councilExists())G.council={name:typeof councilName==='function'?councilName():'Konsey',founder:G.emps.find(e=>!e.dead&&!e.wild).id,members:G.emps.filter(e=>!e.dead&&!e.wild&&!e.crisisSide).map(e=>e.id),laws:{},targeted:{},treasury:0,president:G.emps.find(e=>!e.dead&&!e.wild).id,termStart:G.day,terms:{},voteIn:12,vote:null,dead:false};
    G.council.laws.borsaKur=true;marketInit();P.forced=G.day;}
