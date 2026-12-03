@@ -7979,7 +7979,7 @@ const NOTE_CODEC = {
 /* Kimliği bir imparatorluğa bağlı, sade sayısal payload'lar */
 const NOTE_EMP_KINDS  = ['peace','cncnew','wardec','sqOffer'];
 /* Serbest sayısal payload (imparatorluk referansı DEĞİL) */
-const NOTE_NUM_KINDS  = ['fedagenda','fedfound','fedfoundResult','crisis','criswarn','fedvote','crisend','transit'];   // TİCARET-SON-EKSİKLER.0: +transit
+const NOTE_NUM_KINDS  = ['fedagenda','fedfound','fedfoundResult','crisis','criswarn','fedvote','crisend','transit','borsa'];   // TİCARET-SON-EKSİKLER.0: +transit · P59: +borsa (ilan kimliği)
 /* Sade dize payload */
 const NOTE_STR_KINDS  = ['cncvote','facdem','faccoup'];
 

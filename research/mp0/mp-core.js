@@ -391,7 +391,7 @@ function createHost(opts){
       let st,why='';
       if(e.techs[id])st='d';else{const a=researchAccess(e,id);if(!a.ok){st='x';why=a.why;}else if(researchReady(e,id))st='r';else{const rt=researchRoute(e,id);st=rt.ok?'l':'x';why=rt.ok?'':rt.why;}}
       tech[id]={n:T.n,b:T.b,t:T.t,r:(T.r||[]).slice(),d:T.d||'',c:Math.round(techCost(e,id)),s:st,...(why?{w:why}:{})};}
-    return {me,sys,lanes,cols,fleets,emps,catalog,sci,tech,log:(notes.get(e.id)||[]).slice(),dip:dipView(e),pol:polView(e),settle:settleView(e),mkt:mktView(),joint:jointMpView(e)};
+    return {me,sys,lanes,cols,fleets,emps,catalog,sci,tech,log:(notes.get(e.id)||[]).slice(),dip:dipView(e),pol:polView(e),settle:settleView(e),mkt:mktView(e),joint:jointMpView(e)};
   }
   function clock(){return {day:Math.floor(G.day),y:G.year,m:G.month,spd:G.speed|0};}
   const KEYED=['sys','cols','fleets','emps','tech'];
@@ -487,8 +487,10 @@ function createHost(opts){
     spyPrimed=true;
   }
   /* MP.6.4: borsa durumu (herkese açık fiyat çarpanları ve komisyon; kimin ne takas ettiği yok) */
-  function mktView(){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
-    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null};}
+  function mktView(e){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
+    /* P59: ilan defteri izleyicinin bakışıyla (Commerce.boardView: ilanlar temaslı devletlere, teklifler yalnız ilan sahibine / teklif verene) */
+    const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?Commerce.boardView(e):null;
+    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null,...(board?{board}:{})};}
   /* MP.6.4 oyuncuya özel haberler: motorun GalacticNews.visibility kuralının adımları, devlet 0 / host görüşü yerine o oyuncunun
      kendi teması, keşfi (s.seen) ve görüşüyle (actorVision). Paylaşılan sensörün "keşif" yolu dahil edilmez (daha az gösterir,
      asla daha fazla değil). Bilgi olay anında donar (motor gibi). Oturumda tutulur, oyuncu başına en çok NEWS_MAX kayıt. */
@@ -1040,9 +1042,23 @@ function createHost(opts){
     /* ═══ MP.6.4 — Galaktik Borsa: motorun anlık takası (marketTrade). Motor bekleyen emir tutmaz: emir yönetimi/iptali yok.
        Fiyat host'ta, işlem anında; misafirin gördüğü sonuç (expect) host'unkinden farklıysa 'stale' + güncel teklif (yeniden onay).
        Eşzamanlı istekler host'un sırasıyla; her işlem kendi anındaki fiyatla ve motorun bakiye denetimiyle → çoğaltma yok. */
+    /* P59-BORSA-İLAN.0: Galaktik Borsa ilan defteri. Karar veren devlet her zaman oturum koltuğunun devletidir; ilan / teklif kimlikleri
+       genel (devlet kimliği değil). Motorun Commerce.board* işlevleri bütün kuralları uygulama anında yeniden denetler (rev ile eski
+       görünüm 'stale'); tekrar edilen cid sonuç önbelleğinden döner, aynı kabulün ikincisi motorda reddedilir (ilan sonuçlandı). */
+    board:{say:'actor',keys:['kind','op','id','bid','rev','spec','offer','answer'],
+      check:c=>['post','bid','counter','reply','withdraw','reject','accept','cancel'].includes(c.op)&&(c.op==='post'?c.spec&&typeof c.spec==='object'&&!Array.isArray(c.spec)&&
+          Object.keys(c.spec).every(k=>['side','r','v','mode','every','months','days','price'].includes(k))&&(c.spec.price===null||c.spec.price===undefined||c.spec.price&&typeof c.spec.price==='object'&&onlyKeys(c.spec.price,['r','v'])):int(c.id,1,2147483647))&&
+        (c.bid===undefined||int(c.bid,1,2147483647))&&(c.rev===undefined||int(c.rev,0,2147483647))&&
+        (c.offer===undefined||c.offer===null||typeof c.offer==='object'&&onlyKeys(c.offer,['r','v']))&&(c.answer===undefined||['accept','reject'].includes(c.answer)||typeof c.answer==='object'&&c.answer&&onlyKeys(c.answer,['r','v'])),
+      locate:()=>({}),why:()=>null,roots:()=>[],
+      apply(e,at,c){const C=Commerce;switch(c.op){
+        case 'post':return C.boardPost(e,c.spec);case 'bid':return C.boardBid(e,c.id,c.offer||null,c.rev);case 'counter':return C.boardCounter(e,c.id,c.bid,c.offer,c.rev);
+        case 'reply':return C.boardReply(e,c.id,c.bid,c.answer,c.rev);case 'withdraw':return C.boardWithdraw(e,c.id,c.bid);case 'reject':return C.boardReject(e,c.id,c.bid,c.rev);
+        case 'accept':{const r=C.boardAccept(e,c.id,c.bid,c.rev);return r.ok?{ok:true,extra:{contract:r.contract}}:r;}case 'cancel':return C.boardCancel(e,c.id);}return false;}},
     market:{keys:['kind','sat','al','amount','expect'],check:c=>typeof MARKET_RES!=='undefined'&&MARKET_RES.includes(c.sat)&&MARKET_RES.includes(c.al)&&c.sat!==c.al&&int(c.amount,1,1000000)&&
         (c.expect===undefined||typeof c.expect==='number'&&Number.isFinite(c.expect)&&c.expect>=0),locate:()=>({}),
       why(e,at,c){if(!marketOpen())return {code:'market',detail:['Galaktik Borsa henüz kurulmadı — konseyin karar vermesi gerekiyor']};
+        if(typeof MARKET_INSTANT_CLOSED==='string')return {code:'market',detail:[MARKET_INSTANT_CLOSED]};   /* P59 R1: anlık takas kapalı (eski istemci); motor kapısı da reddeder */
         if(typeof isPurifier==='function'&&isPurifier(e))return {code:'market',detail:['Fanatik Arındırıcılar Galaktik Borsayı kullanamaz']};
         const q=marketQuote(c.sat,c.al,c.amount);if(!q.ok)return {code:'market',detail:[String(q.why)]};
         if((e.res[c.sat]||0)<c.amount)return {code:'market',detail:['Yeterli '+(RES[c.sat]?RES[c.sat].n:c.sat)+' yok']};
@@ -1816,6 +1832,7 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
     /* MP-DEAL-SYS.0: haraç eksik ödeme / sona erme bildirimi uzak insan tarafa da (motorun metniyle; tek oyunculu oyuncu yolu aynen) */
     /* MP-WARON.0: savaş sözü bildirimleri uzak insan taraflara (motorun metniyle) */
     /* TİCARET-SON-EKSİKLER.0: transit onayı / izin süresi bildirimleri uzak insan taraflara (motorun metniyle; oturumda, dünyaya yazmaz) */
+    if(typeof root.boardNote==='function'&&!root.boardNote.__mp){const f0=root.boardNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'sci');}return m;};w.__mp=true;root.boardNote=w;}   /* P59 */
     if(typeof root.transitNote==='function'&&!root.transitNote.__mp){const f0=root.transitNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'sci');}return m;};w.__mp=true;root.transitNote=w;}
     if(typeof root.warPledgeNote==='function'&&!root.warPledgeNote.__mp){const f0=root.warPledgeNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'war');}return m;};w.__mp=true;root.warPledgeNote=w;}
     /* SAHA-GÜVENCE.1: muharebe sonucu (ZAFER / YENİLGİ, kayıplar) motor yalnız devlet 0'a söylüyordu; uzak insan taraf filosunu sessizce kaybediyordu.

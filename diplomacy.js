@@ -4719,11 +4719,12 @@ const RESOLUTIONS = {
      pazara ihtiyaç duyduğuna konseyin karar vermesi gerekiyor —
      ekonomik bütünleşme siyasi bir tercih olsun. */
   borsaKur  :{n:'Galaktik Borsayı Kur', ico:'💱',
-    d:'Ortak bir takas merkezi açılır. Tüm devletler Enerji, Mineral ' +
-      've Alaşım arasında serbestçe alışveriş yapabilir. Kurlar arz ve ' +
-      'talebe göre dalgalanır.'},
+    d:'Galaktik Borsa ilan panosu açılır: devletler kaynak ilanı verir ' +
+      '(sabit fiyat, aylık sözleşme ya da serbest "?" fiyat), teklifler ' +
+      'toplanır, ilan sahibi seçer. Teslimat gerçek ticaret konvoyuyla; ' +
+      'ilan sözleşmesi genel ticaret anlaşması yerine geçer.'},
   piyasaReg :{n:'Piyasa Regülasyonu', ico:'⚖',
-    d:'Galaktik Piyasa komisyonu %8 → %3 iner. Ticaret ucuzlar, ' +
+    d:'Galaktik Borsa ilan ücreti 8 → 3 Etki iner. Ticaret ucuzlar, ' +
       'spekülasyon zorlaşır.'},
   casusSeffaf:{n:'Casusluk Şeffaflığı', ico:'🔍',
     d:'Tüm galakside operasyon başarı şansı kalıcı olarak −%18. ' +

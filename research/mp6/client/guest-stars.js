@@ -117,6 +117,8 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalTerms','coal
   'internalColonyGo','internalRisk','crisisManage','internalPolicyAsk','internalPolicyGo','spyTargetSet','intelCategory','spy','spySel','spyOpen','spyClear','ops','opDone','runop','opAsk','opGo','saboPick','saboCancel','saboGo','incite','deepInv','ffTarget','ffPatsy','ffGo','stealTech',
   /* MP.6.4 — Galaktik Borsa (seçim görünüm, TAKAS ET → 'market') */
   'mktTrade',
+  /* P59-BORSA-İLAN.0 — ilan panosu: sekme / form / ± görünüm; karar düğmeleri UI.boardDo sarmalayıcısıyla 'board' host komutuna iner */
+  'mktTab','mktStep','mktQuick','mktBidOpen','mktCtrOpen','mktPost','mktBid','mktCounter','mktAccept','mktReject','mktReply','mktWithdraw','mktCancel',
   /* MP.6.4 — kalan filo / koloni işlemleri (motor işlevi MP komutuna iner) */
   'fleetRecovery','fleetRecoveryDo','reinf','shipmentMenu','shipmentApply','shipmentRetryAll','shipCancel','shipCancelAll','shipCancelConfirm','rallySysSet','rallySysClear','rallySysCancel','terraform','habitat','ldrAssign','ldrHire',
   /* MP.7.1 — Ekonomi Merkezi görünüm eylemleri (runtime economy-ui.js UI.act sarmalayıcısında; kaynak seçimi, süzgeç, kendi sistemine / filosuna git) */
@@ -463,6 +465,17 @@ function gate(){
     if(!cid)return {ok:false,why:'Host bağlı değil; takas gönderilmedi.'};
     waits[cid]=res=>{toast(res.status==='ok'?'Takas host\'ta uygulandı: '+Math.round(res.extra.alinan)+' '+(RES[al]?RES[al].n:al):'Host reddetti: '+why(res),res.status!=='ok');try{if(doc.getElementById('diploPane').classList.contains('show'))UI.openMarket();}catch{}};
     return {ok:true};});
+  /* P59-BORSA-İLAN.0 — ilan defteri host görünümünden (devlet kimlikleri misafir bakışına çevrilir); karar → 'board' komutu, sonuç yalnız
+     host yanıtıyla (iyimser durum yok). Teklif / ilan kimlikleri geneldir (çevrilmez). */
+  UI.boardRows=function(){const m=mv();const b=m&&Array.isArray(m.board)?m.board:[];
+    return b.map(L=>({...L,by:real(L.by),bids:(L.bids||[]).map(B=>({...B,by:real(B.by)}))}));};
+  const boardDo0=UI.boardDo;
+  UI.boardDo=function(op,a){if(!S.on||S.building)return boardDo0.call(this,op,a);
+    const c={kind:'board',op};for(const k of ['id','bid','rev','spec','offer','answer'])if(a&&a[k]!==undefined)c[k]=a[k];
+    const cid=send(c);if(!cid){toast('Host bağlı değil; borsa işlemi gönderilmedi.',true);return {ok:false};}
+    waits[cid]=res=>{toast(res.status==='ok'?'💱 Host işledi'+(op==='accept'?' — anlaşma imzalandı, teslim konvoy varışında':''):'💱 Host reddetti: '+why(res),res.status!=='ok');
+      if(res.status==='ok'&&op==='post')UI.boardUi().tab='mine';try{if(doc.getElementById('diploPane').classList.contains('show'))UI.openMarket();}catch{}};
+    return {ok:true,pending:true};};
   /* MP.6.2 — ittifakı sonlandır, ticaret anlaşmasını feshet, ambargo: gerçek onay pencereleri → komut */
   wrap('endAlliance',(o,e,other)=>mine(e)&&other?r({kind:'endAlliance',target:real(other.id)}):NOT_MP);
   wrap('breakPact',(o,a,b)=>{if(!mine(a)||!b)return o(a,b);send({kind:'unpact',target:real(b.id)});});
