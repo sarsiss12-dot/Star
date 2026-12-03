@@ -1,0 +1,660 @@
+{
+ "results": [
+  {
+   "name": "Z0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10666
+  },
+  {
+   "name": "Z1 katılım yolları: B ana menü ÇOK OYUNCULU → ODAYA KATIL, C eski /mp/join?code= bağlantısı → ikisi de tam STARS arayüzü (/mp/play), oda kodu korunur, kendi devleti",
+   "status": "PASS",
+   "ms": 7100
+  },
+  {
+   "name": "Z2 katılım başarısızlığında aşama ekranda: yanlış kod → ODA BULUNAMADI; bağlantı yok → BAĞLANTI KESİLDİ (X: ayrı profil, bu odada kimliği yok)",
+   "status": "PASS",
+   "ms": 3722
+  },
+  {
+   "name": "Z3 canlı MP olay şeridi: B kartı FAREYLE, sonra DOKUNARAK kaydırır → kart kalkar, karar ☰ listesinde; host ayna yeniler, bağlantı kopup döner, sayfa yenilenir → kart geri gelmez; sonraki olay görünür; karar host'ta bir kez",
+   "status": "PASS",
+   "ms": 12183
+  },
+  {
+   "name": "Z4 takviye sevkiyatındaki filoyu birleştirme: host kuralı geçerli (ret), gerekçe Türkçe, art arda aynı uyarı tek satırda birleşir; karar kartları etkilenmez",
+   "status": "PASS",
+   "ms": 3660
+  },
+  {
+   "name": "Z5 kaydet → host ve misafirler kapanır → relay yeniden başlar → host kaydı YENİ odada açar ve misafir yokken devam eder: bekleyen / gizlenen olay doğru, tarih ilerlerken yeni olay ve anomali şeritte ve listede",
+   "status": "PASS",
+   "ms": 5565
+  },
+  {
+   "name": "Z6 misafirler yeni odaya döner: B ana menü ODAYA KATIL + yeni kod, C eski /mp/join bağlantısı → aynı devletler; tarih ve bekleyen kararlar korunur; kaydırılan kart geri gelmez; kimliksiz X \"OYUNCU KİMLİĞİ DOĞRULANAMADI\"",
+   "status": "PASS",
+   "ms": 9746
+  },
+  {
+   "name": "Z7 Fetih hedef seçimi: tek sistemli hedefte 0/0 + neden + pasif düğme + Vasallaştırmaya dön; pencere AÇIKKEN keşfedilen sistem listeye girer; başkent dışı hedefle seçim → önizleme → onay → gerçek savaş (misafir); host'ta aynı kural",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\\(0\\/0\\)/. Input:\n\n'Talep edilecek sistemleri seç (0/1 bilinen). İlk 5 hedef bedelsiz; sonrası artan Etki bedeli öder. Başkent hedeflenebilir (+60 Etki); son sistemi düşen devlet ortadan kalkar.'\n\n    at /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp2.cjs:82:11\n    at async test (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:71:162)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp2.cjs:56:2)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp.cjs:102:2)\n    at async /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:557:17"
+  },
+  {
+   "name": "Z8 müzakere masası: genel Savaş sözü MP'de son tarihli söz (etkin) + açıklama; Savaşa Destek İste → B'nin aktif cephesi; C ret → yeniden teklif → C karşı teklif → B kabul → C savaşta (tek kez); host → B daveti kabul; kapanan savaşa gecikmiş kabul işlenmez",
+   "status": "FAIL",
+   "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'id')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:28)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp2.cjs:104:22\n    at async test (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:71:162)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp2.cjs:102:2)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp.cjs:102:2)\n    at async /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:557:17"
+  },
+  {
+   "name": "Z9 dünya ilerler ve emirler uygulanır: B gerçek komut yolundan filo emri verir; host günleri ilerler; emir host dünyasında, misafir aynası host ile aynı",
+   "status": "PASS",
+   "ms": 1467
+  },
+  {
+   "name": "Z10 dönen misafir B: olay kartına dokunup karar verir (host'ta bir kez, kart kalkar); filo emri gerçek motor işlevinden → host uygular, B haritasında aynı",
+   "status": "PASS",
+   "ms": 4326
+  },
+  {
+   "name": "Z11 Q6 toprak vaadi + destek teklifi: gerçek masada dokunuşla taslak; canlı dünyada taslak korunur; hat donunca gönderim kaybolsa da taslak + \"yanıt bekleniyor\"; tekrar basış ve yeniden bağlanma ÇİFT KAYIT üretmez; host'ta tek kayıt doğru cephe/sistemle, host gelen kutusunda",
+   "status": "FAIL",
+   "error": "TypeError: Cannot read properties of undefined (reading 'F')\n    at /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-verify0-mp3.cjs:49:22\n    at async test (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:71:162)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-verify0-mp3.cjs:47:2)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp.cjs:103:34)\n    at async /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:557:17"
+  },
+  {
+   "name": "Z12 ret ve bağlantı hatası taslağı korur; karşı teklif + kabul vaadi TEK kez yazar; savaş kapanınca gecikmiş kabul işlenmez",
+   "status": "FAIL",
+   "error": "TypeError: Cannot read properties of undefined (reading 'F')\n    at /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-verify0-mp3.cjs:88:35\n    at async test (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:71:162)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-verify0-mp3.cjs:87:2)\n    at async module.exports (/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/helpers/mp-field-fix0-mp.cjs:103:34)\n    at async /tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58/tests/browser-mp8.cjs:557:17"
+  },
+  {
+   "name": "Z13 ikinci kayıt/devam: DAVET PAYLAŞ bağlantısı (B) + aynı profilde ikinci sekme (yeni sekme alır, eski sekme nedenini gösterir, KATIL ile geri alır) + eski oda kodu (host yok → oda aşaması, kod düzenlenebilir) + C ana menüden; DEVAM ET; aynı odada C kopar/döner → aynı devlet, tarih ilerler, C filo emri host'ta ve C haritasında",
+   "status": "PASS",
+   "ms": 26010
+  }
+ ],
+ "metrics": {
+  "scen": "Z",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 721,
+    "buildMs": 776,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 860,
+    "buildMs": 928,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 27.1,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "longtask": {
+      "n": 1,
+      "med": 55,
+      "p95": 55,
+      "max": 55
+     },
+     "heapMB": 17,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 52.9,
+       "p95": 52.9,
+       "max": 52.9
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.3,
+       "p95": 3.3,
+       "max": 3.3
+      },
+      "longtask": {
+       "n": 1,
+       "med": 51,
+       "p95": 51,
+       "max": 51
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 50.7,
+       "p95": 50.7,
+       "max": 50.7
+      },
+      "refresh": {
+       "n": 1,
+       "med": 2.7,
+       "p95": 2.7,
+       "max": 2.7
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 15,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 12556,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "field": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "menuJoin": {
+    "path": "/mp/play",
+    "search": "",
+    "full": true,
+    "basic": false,
+    "started": false,
+    "e": null,
+    "stage": null,
+    "status": "Kodu girip KATIL'a dokun."
+   },
+   "oldLink": {
+    "path": "/mp/play",
+    "search": "?code=HNDVP",
+    "full": true,
+    "basic": false,
+    "started": true,
+    "e": 2,
+    "stage": null,
+    "status": ""
+   },
+   "after": {
+    "B": {
+     "path": "/mp/play",
+     "search": "?code=HNDVP",
+     "full": true,
+     "basic": false,
+     "started": true,
+     "e": 1,
+     "stage": null,
+     "status": ""
+    },
+    "C": {
+     "path": "/mp/play",
+     "search": "?code=HNDVP",
+     "full": true,
+     "basic": false,
+     "started": true,
+     "e": 2,
+     "stage": null,
+     "status": ""
+    }
+   },
+   "badCode": {
+    "path": "/mp/play",
+    "search": "?code=ZZZZZ",
+    "full": true,
+    "basic": false,
+    "started": false,
+    "e": null,
+    "stage": "oda",
+    "status": "ODA BULUNAMADI · Oda kodu geçersiz ya da oda yok."
+   },
+   "offline": {
+    "path": "/mp/play",
+    "search": "?code=HNDVP",
+    "full": true,
+    "basic": false,
+    "started": false,
+    "e": null,
+    "stage": "baglanti",
+    "status": "BAĞLANTI KESİLDİ · Sunucuya bağlanılamadı. İnternet bağlantını ve davet adresini kontrol et."
+   },
+   "events": {
+    "enq": {
+     "r1": {
+      "ok": true,
+      "id": 1
+     },
+     "r2": {
+      "ok": true,
+      "id": 2
+     },
+     "pending": [
+      {
+       "id": 1,
+       "kind": "event"
+      },
+      {
+       "id": 2,
+       "kind": "anomaly"
+      }
+     ]
+    },
+    "cards0": [
+     {
+      "uid": null,
+      "t": "TÜMÜNÜ KENARA AL · 2",
+      "kind": null
+     },
+     {
+      "uid": 1,
+      "t": "Kayıp Sonda",
+      "kind": "event"
+     },
+     {
+      "uid": 2,
+      "t": "Terk Edilmiş İstasyon",
+      "kind": "anomaly"
+     }
+    ],
+    "afterMouse": [
+     {
+      "uid": 2,
+      "t": "Terk Edilmiş İstasyon",
+      "kind": "anomaly"
+     }
+    ],
+    "afterTouch": [],
+    "statusList": "Savaşlar, olaylar ve durumlar\n⚔ Savaş Merkezi · 0 düşman\n▣ Kayıp Sonda\n▣ Terk Edilmiş İstasyon\n📰 Galaktik Haber Ağı\nVazgeç",
+    "afterReload": [],
+    "next": [
+     {
+      "uid": 7,
+      "t": "Bilim Konseyi Talebi",
+      "kind": "event"
+     }
+    ],
+    "resolved": {
+     "before": "pending",
+     "after": {
+      "st": "resolved",
+      "done": 0
+     }
+    },
+    "again": {
+     "status": "rejected",
+     "code": "rules:engine",
+     "ms": 21,
+     "cid": "j1_2_h8utx3k3ts"
+    }
+   },
+   "ship": {
+    "fx": {
+     "a": 28,
+     "t": 29,
+     "sys": 5,
+     "has": true
+    },
+    "direct": {
+     "status": "rejected",
+     "code": "rules:shipment",
+     "ms": 42,
+     "cid": "j1_3_kna8zqip2u"
+    },
+    "alerts": [
+     "Host reddetti: Bu filo sevkiyatta (takviye / toplanma rotasında). Birleştirmeden önce sevkiyatı iptal et.",
+     "Önce sevkiyatı iptal et (×3)"
+    ]
+   },
+   "code1": "K46HZ",
+   "hostAlone": {
+    "saved": {
+     "a": "Bilim Konseyi Talebi",
+     "b": "Göçmen Filosu",
+     "keys": [
+      [
+       "ev:e1",
+       false
+      ],
+      [
+       "ev:e2",
+       true
+      ]
+     ]
+    },
+    "after": {
+     "day": 4,
+     "keys": [
+      [
+       "ev:e1",
+       false
+      ],
+      [
+       "ev:e2",
+       true
+      ]
+     ]
+    },
+    "cards": [
+     "Bilim Konseyi Talebi"
+    ],
+    "list": "Savaşlar, olaylar ve durumlar\n⚔ Savaş Merkezi · 0 düşman\n▣ Bilim Konseyi Talebi\n▣ Göçmen Filosu\n📰 Galaktik Haber Ağı\nVazgeç",
+    "newer": {
+     "neu": {
+      "ev": "Alaşım Grevi",
+      "an": "Anomali — Ithkrim-95",
+      "day": 7
+     },
+     "cards": [
+      "TÜMÜNÜ KENARA AL · 3",
+      "Bilim Konseyi Talebi",
+      "Alaşım Grevi",
+      "Anomali — Ithkrim-95"
+     ],
+     "list": "Savaşlar, olaylar ve durumlar\n⚔ Savaş Merkezi · 0 düşman\n▣ Bilim Konseyi Talebi\n▣ Göçmen Filosu\n▣ Alaşım Grevi\n▣ Anomali — Ithkrim-95\n📰 Galaktik Haber Ağı\nVazgeç"
+    }
+   },
+   "visitor": {
+    "path": "/mp/play",
+    "search": "?code=K46HZ",
+    "full": true,
+    "basic": false,
+    "started": false,
+    "e": null,
+    "stage": "kimlik",
+    "status": "OYUNCU KİMLİĞİ DOĞRULANAMADI · Oyun kayıttan devam ediyor ve bu cihazda bu kayda ait oyuncu kimliği yok. Host'tan kimliğini kurtarmasını iste."
+   },
+   "rejoin": {
+    "g": {
+     "day": 15,
+     "pending": [
+      2,
+      3
+     ],
+     "inbox": [
+      [
+       "personal:2",
+       true
+      ],
+      [
+       "personal:3",
+       false
+      ]
+     ],
+     "swiped": [
+      "personal:1",
+      "personal:2"
+     ]
+    },
+    "hd": 15,
+    "saved": {
+     "pending": [
+      2,
+      3
+     ],
+     "swiped": [
+      "personal:1",
+      "personal:2"
+     ]
+    }
+   },
+   "fetih": {
+    "fx": {
+     "t1": 3,
+     "t2": 4,
+     "t3": 5,
+     "s2": 25,
+     "s3": 0
+    },
+    "t1": {
+     "lead": "Talep edilecek sistemleri seç (0/1 bilinen). İlk 5 hedef bedelsiz; sonrası artan Etki bedeli öder. Başkent hedeflenebilir (+60 Etki); son sistemi düşen devlet ortadan kalkar.",
+     "why": [],
+     "n": 1,
+     "ids": [
+      44
+     ],
+     "off": true,
+     "op": 0.38,
+     "vas": false,
+     "live": true
+    }
+   },
+   "world": {
+    "mv": {
+     "fleet": 4,
+     "to": 37
+    },
+    "h": {
+     "day": 20.16008,
+     "at": 37,
+     "mv": null,
+     "path": []
+    },
+    "settle": {
+     "B": {
+      "e": 1,
+      "rev": 13,
+      "revMs": 653,
+      "buildMs": 699
+     },
+     "C": {
+      "e": 2,
+      "rev": 8,
+      "revMs": 790,
+      "buildMs": 897
+     }
+    }
+   },
+   "verify": {
+    "decision": {
+     "q": {
+      "id": 5,
+      "k": "e2"
+     },
+     "after": {
+      "card": false,
+      "modal": false
+     },
+     "again": {
+      "status": "rejected",
+      "code": "rules:engine",
+      "ms": 22,
+      "cid": "j1_7_ee74bx27e8"
+     }
+    },
+    "move": {
+     "mv": {
+      "fleet": 4,
+      "from": 37,
+      "to": 5
+     },
+     "h": {
+      "sys": -1,
+      "mv": 5,
+      "path": [
+       5
+      ]
+     },
+     "g": {
+      "sys": -1,
+      "mv": 5,
+      "path": [
+       5
+      ]
+     }
+    },
+    "rejoin2": {
+     "old": "K46HZ",
+     "code2": "MHAC8",
+     "oldTab": {
+      "path": "/mp/play",
+      "search": "?code=K46HZ",
+      "full": true,
+      "basic": false,
+      "started": true,
+      "e": 2,
+      "stage": null,
+      "status": ""
+     },
+     "share": {
+      "title": "STARS odası",
+      "text": "STARS oda kodu: MHAC8",
+      "url": "https://localhost:39877/mp/play?code=MHAC8"
+     },
+     "bLobby": {
+      "path": "/mp/play",
+      "search": "?code=MHAC8",
+      "full": true,
+      "basic": false,
+      "started": false,
+      "e": 1,
+      "stage": null,
+      "status": ""
+     },
+     "secondTab": {
+      "path": "/mp/play",
+      "search": "?code=MHAC8",
+      "full": true,
+      "basic": false,
+      "started": false,
+      "e": 1,
+      "stage": null,
+      "status": ""
+     },
+     "firstTab": {
+      "path": "/mp/play",
+      "search": "?code=MHAC8",
+      "full": true,
+      "basic": false,
+      "started": false,
+      "e": 1,
+      "stage": "kimlik",
+      "status": "OYUNCU KİMLİĞİ DOĞRULANAMADI · Bu oyuncu başka bir sekmede açıldı."
+     },
+     "firstBack": {
+      "path": "/mp/play",
+      "search": "?code=MHAC8",
+      "full": true,
+      "basic": false,
+      "started": false,
+      "e": 1,
+      "stage": null,
+      "status": "Bağlanıyor…"
+     },
+     "oldCode": {
+      "path": "/mp/play",
+      "search": "?code=K46HZ",
+      "full": true,
+      "basic": false,
+      "started": false,
+      "e": null,
+      "stage": "oda",
+      "status": "ODA BULUNAMADI · Bu odada host yok. Host oyunu kayıttan yeni bir odada açtıysa YENİ kodu gir; aynı odaya dönecekse biraz sonra KATIL'a yeniden dokun.",
+      "inputs": {
+       "code": true,
+       "go": true
+      }
+     },
+     "move": {
+      "mv": {
+       "fleet": 7,
+       "from": 32,
+       "to": 2
+      },
+      "h": {
+       "sys": -1,
+       "mv": 2,
+       "path": [
+        2
+       ]
+      },
+      "g": {
+       "sys": -1,
+       "mv": 2,
+       "path": [
+        2
+       ]
+      }
+     }
+    }
+   }
+  },
+  "relayPid2": 13201,
+  "errors": []
+ }
+}

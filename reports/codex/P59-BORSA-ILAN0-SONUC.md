@@ -141,7 +141,24 @@ Doğal kol, AI devletlerin toplamı (insan 0 hariç), p59 (`n59`) ↔ p58 bandı
 
 ## 9. Chromium ve MP
 
-⟪MP⟫
+Bütün MP koşuları: üretim kipindeki relay süreci + TLS vekili + oyuncu başına kesilebilir hat, host + 2 misafir (ayrı Chromium, gerçek STARS misafir arayüzü, dokunma olayları). Karşılaştırma kökü p58 = `git archive 9b2da075`.
+
+| Senaryo | p59 son | p58 | İlk p59 koşusu / not |
+|---|---|---|---|
+| `BI` ilan panosu (bu faz) | **7 / 0** | — (senaryo yok) | [kanıt](evidence/p59-borsa-ilan0/mp8-BI/) |
+| `TA` Ticaret Ağı (A3 R1'e göre bilinçli) | **6 / 0** | — | [kanıt](evidence/p59-borsa-ilan0/mp8-TA/) |
+| `TA` + `MP8_TRADE_FINAL=1` | **9 / 0** | 9 / 0 | ilk 6 / 3: A5–A7 iki insan / insan–AI arasında anlık enerji aktarımı bekliyordu (R1 ile kapalı) → Etki ödemesine güncellendi (`ticaret-ai-sonkabul0-mp.cjs`) |
+| `O` kopma / yeniden katılma / ayna | **11 / 0** | 11 / 0 | ilk 6 / 5: koşu sırasında `ui.js` düzenlendi, relay'in başlangıçta hesapladığı betik `integrity` özeti tuttu → misafir yeniden yüklemede "UI is not defined" (test ortamı). İkinci 10 / 1: O6 insan → insan anlık 11 mineral (R1) → Etki |
+| `T` Teknoloji / Lüks | **8 / 0** | 8 / 0 | ilk 4 / 4: T1 karşı teklif / T3 / T4 anlık normal mal (R1) → Etki (`mp-techlux0-mp.cjs`) |
+| `SG`, `U`, `Y`, `V` | 5 / 0, 8 / 0, 6 / 0, 7 / 0 | — | U / Y R1'e göre Etki (önceki commit) |
+| `SE`, `Q`, `TB`, `TR` | 8 / 0, 8 / 0, 6 / 0, 6 / 0 | — | regresyon yok |
+| `Z` saha doğrulaması | 10 / 4 | 10 / 4 | Z7 / Z8 / Z11 / Z12 iki kökte aynı (eski, bayat beklenti) |
+
+- MP Node `tests/p59_borsa_ilan_mp_test.js` **6 / 0**.
+- Tek oyunculu Chromium `tests/browser-p59-borsa-sp.cjs` 800×360 / 844×390 / 915×412: ⟪SPU5⟫ (p58 kökünde 2 / 3 FAIL = negatif kontrol, kilitli panel dışında borsa yok).
+- PWA `tests/browser-96h10.cjs` **27 / 0** ([kanıt](evidence/p59-borsa-ilan0/tarayici/)).
+- Ham günlükler: [mp8-kuyruk](evidence/p59-borsa-ilan0/mp8-kuyruk/) (her koşunun konsolu + metrik JSON; ilk FAIL günlükleri silinmedi).
+- R1 nedeniyle bilinçli güncellenen MP yardımcıları: `mp-diplo5-mp`, `mp-deal-sys0-mp`, `ticaret-ag1-mp`, `mp-techlux0-mp`, `ticaret-ai-sonkabul0-mp`, `mp-sync-fed0-mp`. **Çalıştırılmayan eski Chromium paketleri** (`browser-mp3/4/5/6/61/74`, `browser-96h52/61/71/8/9`, `browser-mp-diplo5-sp`, `MP8_SCEN=A/B/C/R/N/I/J/W/K/L/S/F/E/D/G/P/M/X`) bu fazda koşulmadı (NOT RUN); bazıları siyasi bağlam dışında anlık normal mal teklifi içeriyor, R1 nedeniyle FAIL vermeleri beklenir ve aynı Etki desenine güncellenmeleri gerekir.
 
 ## 10. CPU
 

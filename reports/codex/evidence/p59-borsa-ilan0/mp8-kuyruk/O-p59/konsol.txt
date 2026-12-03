@@ -1,0 +1,51 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":723,"buildMs":779,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":877,"buildMs":949,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":5.9,"p95":17.4,"max":17.4},"longtask":{"n":0},"heapMB":18,"dom":741,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":65.3,"p95":65.3,"max":65.3},"refresh":{"n":1,"med":2.4,"p95":2.4,"max":2.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":70.1,"p95":70.1,"max":70.1},"refresh":{"n":1,"med":3.2,"p95":3.2,"max":3.2},"longtask":{"n":1,"med":51,"p95":51,"max":51},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":15,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS O0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS O1 kısa kopma (3 sn): kopukken emir yerel reddedilir; dönüşte filo + tersane + bina emri host'ta bir kez, misafirde yansır
+PASS O2 açık görünüp veri taşımayan hat (30 sn donma, oyun akarken): algılanır, kurtarılır; donmada verilen emir bir kez uygulanır
+PASS O3 kayıp dünya güncellemesi (ayna 12 sn düşer, hız / nabız geçer): misafir eksik algılar, yeniden ister, harita ilerler
+PASS O4 kayıp host yanıtı: tersane siparişi host'ta bir kez, misafir sırada görür; ikinci gemi / ödeme yok
+PASS O5 arka planda bekleyip öne dönme (sayfa 20 sn dondurulur, oyun akar) → dünya yetişir, emir zinciri çalışır
+FAIL O6 aynı odaya yeniden katılma (sayfa yenileme): aynı devlet; emir zinciri; insan → insan teklif kartı ve kabul bir kez
+page.waitForFunction: Timeout 60000ms exceeded.
+    at wait (/home/user/Star/tests/browser-mp8.cjs:78:40)
+    at ready (/home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:19:29)
+    at /home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:103:29
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:102:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:17
+FAIL O7 misafirde açık pencere: ayna bekletilir, hız bildirimi gelir; misafir nedeni görür (sıkışık çubukta da) ve pencere kapanınca yetişir
+page.evaluate: ReferenceError: UI is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:6)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:113:33
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:112:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:17
+FAIL O8 federasyon oyu: B'nin oyu yanıt kaybı ve kopmayla bir kez sayılır; ikinci basış ikinci oy değil; sonuç misafir panelinde
+Error: o8: host has no mirror for B
+    at settle (/home/user/Star/tests/browser-mp8.cjs:260:159)
+    at async /home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:135:4
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:125:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:17
+FAIL O10 harita görünümü: kendi hareket eden filonun rotası host ile aynı, konum aynalar arasında akıcı ilerler; görünür sistem sahipliği (sınırlar) host gerçeğiyle aynı — kopma, yeni ayna ve açık panelden sonra da
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:148:67
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:146:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:17
+FAIL O9 harita tutarlılığı: dönüşten ve yeni dünya güncellemesinden sonra kendi filo rotası / konumu ve görülebilir sistem sahipliği host ile aynı
+Error: o9: host has no mirror for B
+    at settle (/home/user/Star/tests/browser-mp8.cjs:260:159)
+    at async /home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:168:48
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-sync-fed0-mp.cjs:167:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:17
+SAYFA HATALARI ["B: UI is not defined","B: UI is not defined","B: UI is not defined","B: Cannot read properties of null (reading 'classList')"]
+GEÇEN: 6 KALAN: 5

@@ -1,0 +1,39 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":1004,"buildMs":1087,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":1145,"buildMs":1192,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":11,"p95":12.4,"max":12.4},"longtask":{"n":0},"heapMB":16,"dom":741,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":44.9,"p95":44.9,"max":44.9},"refresh":{"n":1,"med":5.3,"p95":5.3,"max":5.3},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":47.2,"p95":47.2,"max":47.2},"refresh":{"n":1,"med":10.1,"p95":10.1,"max":10.1},"longtask":{"n":1,"med":52,"p95":52,"max":52},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS T0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+FAIL T1 C gerçek masada teknoloji verir + B'den lüks ister (host listesi, İZLENİYOR); özet; B karşı teklif; C kabul → B'de teknoloji, C'de erişim kaydı
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/home/user/Star/tests/browser-mp8.cjs:78:40)
+    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:51:160
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:38:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:582:17
+PASS T2 istihbaratı yetmeyen B: "İstiyorum" teknoloji / lüks pasif + görünür neden; host listesi dönmez
+FAIL T3 birleşik teklif (teknoloji + kaynak) beklerken veren teknolojiyi kaybeder → geçersiz (iki tarafta neden), kabul işlenmez, hiçbir madde uygulanmaz
+AssertionError [ERR_ASSERTION]: {"status":"rejected","code":"rules:quote","ms":39,"cid":"j1_5_ie8h4gfng2"}
+
+'rejected' !== 'ok'
+
+    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:67:115
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:66:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:582:17
+FAIL T4 C'nin lüks teklifini B iki kez kabul eder + hat donar / kopar → tek erişim kaydı, tek ödeme
+AssertionError [ERR_ASSERTION]: {"status":"rejected","code":"rules:quote","ms":24,"cid":"j1_6_dpajwk71ea"}
+
+'rejected' !== 'ok'
+
+    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:77:111
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:76:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:582:17
+PASS T5 👁 İstihbarat: C gerçek masada B'den görüş ister → B kabul → B filosu yeni sisteme → C haritasında görünür; host ve B haritasında değil (paylaşım yönü)
+FAIL T6 kaydet → host kapanır → YENİ oda → misafirler döner → teknoloji, erişim kayıtları ve sensör paylaşımı aynı
+AssertionError [ERR_ASSERTION]: yeni odada C erişim kaydı
+    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:110:163
+    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)
+    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:99:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:582:17
+PASS T7 insan → AI: C gerçek masada AI'ya teknoloji verir; sonuç motorun aiRespond kararı; kabulde AI'da teknoloji
+GEÇEN: 4 KALAN: 4

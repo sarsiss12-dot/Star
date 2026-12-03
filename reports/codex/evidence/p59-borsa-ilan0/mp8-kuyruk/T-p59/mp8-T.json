@@ -1,0 +1,268 @@
+{
+ "results": [
+  {
+   "name": "T0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11002
+  },
+  {
+   "name": "T1 C gerçek masada teknoloji verir + B'den lüks ister (host listesi, İZLENİYOR); özet; B karşı teklif; C kabul → B'de teknoloji, C'de erişim kaydı",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:78:40)\n    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:51:160\n    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)\n    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:38:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:582:17"
+  },
+  {
+   "name": "T2 istihbaratı yetmeyen B: \"İstiyorum\" teknoloji / lüks pasif + görünür neden; host listesi dönmez",
+   "status": "PASS",
+   "ms": 694
+  },
+  {
+   "name": "T3 birleşik teklif (teknoloji + kaynak) beklerken veren teknolojiyi kaybeder → geçersiz (iki tarafta neden), kabul işlenmez, hiçbir madde uygulanmaz",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: {\"status\":\"rejected\",\"code\":\"rules:quote\",\"ms\":39,\"cid\":\"j1_5_ie8h4gfng2\"}\n\n'rejected' !== 'ok'\n\n    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:67:115\n    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)\n    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:66:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:582:17"
+  },
+  {
+   "name": "T4 C'nin lüks teklifini B iki kez kabul eder + hat donar / kopar → tek erişim kaydı, tek ödeme",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: {\"status\":\"rejected\",\"code\":\"rules:quote\",\"ms\":24,\"cid\":\"j1_6_dpajwk71ea\"}\n\n'rejected' !== 'ok'\n\n    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:77:111\n    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)\n    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:76:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:582:17"
+  },
+  {
+   "name": "T5 👁 İstihbarat: C gerçek masada B'den görüş ister → B kabul → B filosu yeni sisteme → C haritasında görünür; host ve B haritasında değil (paylaşım yönü)",
+   "status": "PASS",
+   "ms": 4248
+  },
+  {
+   "name": "T6 kaydet → host kapanır → YENİ oda → misafirler döner → teknoloji, erişim kayıtları ve sensör paylaşımı aynı",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: yeni odada C erişim kaydı\n    at /home/user/Star/tests/helpers/mp-techlux0-mp.cjs:110:163\n    at async test (/home/user/Star/tests/browser-mp8.cjs:73:162)\n    at async module.exports (/home/user/Star/tests/helpers/mp-techlux0-mp.cjs:99:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:582:17"
+  },
+  {
+   "name": "T7 insan → AI: C gerçek masada AI'ya teknoloji verir; sonuç motorun aiRespond kararı; kabulde AI'da teknoloji",
+   "status": "PASS",
+   "ms": 2531
+  }
+ ],
+ "metrics": {
+  "scen": "T",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 1004,
+    "buildMs": 1087,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 1145,
+    "buildMs": 1192,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 11,
+      "p95": 12.4,
+      "max": 12.4
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 16,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 44.9,
+       "p95": 44.9,
+       "max": 44.9
+      },
+      "refresh": {
+       "n": 1,
+       "med": 5.3,
+       "p95": 5.3,
+       "max": 5.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 47.2,
+       "p95": 47.2,
+       "max": 47.2
+      },
+      "refresh": {
+       "n": 1,
+       "med": 10.1,
+       "p95": 10.1,
+       "max": 10.1
+      },
+      "longtask": {
+       "n": 1,
+       "med": 52,
+       "p95": 52,
+       "max": 52
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 14574,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "techlux": {
+   "fx": {
+    "tC": "f_reaktor",
+    "tC2": "f_lazer1",
+    "tB": "f_kalkan1",
+    "nC": "Verimli Reaktörler",
+    "nC2": "Lazer Bataryaları",
+    "K0": "zerrin",
+    "K1": "kristal",
+    "L0": "Zerrin Baharatı",
+    "L1": "Canlı Kristal",
+    "X": 1,
+    "AI": 3
+   },
+   "t1": {
+    "sum": "✦ Teknoloji: Verimli Reaktörler · Sen → Saf Akıl Ağı · kabul anında alıcının araştırmasına eklenir (verende kalır) · sağladığı: Enerji +%15 | ❖ Lüks mal erişimi: ✿ Zerrin Baharatı · Saf Akıl Ağı → Sen · kabulde alıcıda Halk mutlu: tüm kolonilerde +9 istikrar bonusu açılır · veren malı kaybetmez, kendi kolonisinden sağlamalı (ithal mal hak olarak verilemez) · savaşta hak biter; ambargo ya da verenin kaynağını kaybetmesi hakkı askıya alır ⛔ veren bu malın kendi kaynağına sahip değil",
+    "o1": {
+     "id": 1,
+     "give": [
+      {
+       "t": "tech",
+       "id": "f_reaktor"
+      }
+     ],
+     "want": [
+      {
+       "t": "lux",
+       "k": "zerrin"
+      }
+     ]
+    },
+    "bCard": "✦ Verimli Reaktörler | ✿ Zerrin Baharatı erişimi"
+   },
+   "t2": {
+    "ui": {
+     "tech": true,
+     "lux": true,
+     "why": "✦ Teknoloji / ❖ Lüks mal istemek için İZLENİYOR istihbaratı gerekir"
+    },
+    "ro": {
+     "status": "ok",
+     "code": null,
+     "ms": 23,
+     "cid": "j1_3_zshd6f3pg3"
+    },
+    "extra": {
+     "intel": false,
+     "why": "İZLENİYOR istihbaratı gerekir"
+    }
+   },
+   "t5": {
+    "before": false,
+    "after": true,
+    "hostSees": false,
+    "bDir": false
+   },
+   "t6": {
+    "before": "{\"bt\":[\"f_kalkan1\"],\"cg\":{},\"cv\":{\"1\":true}}",
+    "after": "{\"bt\":[\"f_kalkan1\"],\"cg\":{},\"cv\":{\"1\":true}}",
+    "c": {
+     "vis": true
+    }
+   },
+   "t7": {
+    "status": "accepted",
+    "by": "human",
+    "has": true
+   }
+  },
+  "errors": []
+ }
+}
