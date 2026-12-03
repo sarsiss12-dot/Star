@@ -115,6 +115,17 @@
    }
   ]
  },
+ "inbox.js": {
+  "note": "P59-BORSA-İLAN.0 (Claude): anlık normal mal aktarımı kapandı + Galaktik Borsa ilan defteri; hunk geri alınınca p58 baytları",
+  "beforeSha256": "9d1f0688aac18d1b9db00fad41ef66e30080467783dd69cd52160e5d19ee51b7",
+  "afterSha256": "ec77d9f69c10bfe9fc82e6f2442ed1d72ff31a315f3389f99ae1f17ee1003d5e",
+  "hunks": [
+   {
+    "before": "      if((r.kind==='peace'||r.kind==='sqOffer')&&G.emps[r.from]&&(!G.p.war[r.from]||this.state().records.some(x=>x!==r&&x.kind===r.kind&&x.from===r.from&&x.status==='pending'&&x.born>r.born))){\n        r.status='invalid';r.why=G.p.war[r.from]?'Aynı devletten daha yeni teklif geldi':'Savaş sona erdi';r.finished=G.day;G.inbox=(G.inbox||[]).filter(n=>n.uid!==r.note?.uid);continue;}\n      /* END MP.7.5 INBOX */\n      if(this.deal(r))continue; // quote only on inspection/commit, not every daily tick\n      const gate=this.gate(r);if(gate.terminal){r.status=gate.status||'invalid';r.why=gate.why;r.finished=G.day;}\n    }\n",
+    "after": "      if((r.kind==='peace'||r.kind==='sqOffer')&&G.emps[r.from]&&(!G.p.war[r.from]||this.state().records.some(x=>x!==r&&x.kind===r.kind&&x.from===r.from&&x.status==='pending'&&x.born>r.born))){\n        r.status='invalid';r.why=G.p.war[r.from]?'Aynı devletten daha yeni teklif geldi':'Savaş sona erdi';r.finished=G.day;G.inbox=(G.inbox||[]).filter(n=>n.uid!==r.note?.uid);continue;}\n      /* END MP.7.5 INBOX */\n      /* P59-BORSA-İLAN.0 R1: eski kayıttan gelen bekleyen anlaşmada siyasi bağlam dışı anlık normal mal / ticari haraç kalıcı olarak\n         uygulanamaz → kayıt gerekçesiyle geçersiz, kart kalkar (stok aktarımı ya da sessiz yeniden yazım yok). Ucuz madde denetimi; quote yok. */\n      {const dd=this.deal(r),why=dd&&typeof dealInstantGoodsIssue==='function'?dealInstantGoodsIssue((dd.give||[]).concat(dd.want||[])):null;\n       if(why){r.status='invalid';r.why=why;r.finished=G.day;G.inbox=(G.inbox||[]).filter(n=>n.uid!==r.note?.uid);continue;}}\n      if(this.deal(r))continue; // quote only on inspection/commit, not every daily tick\n      const gate=this.gate(r);if(gate.terminal){r.status=gate.status||'invalid';r.why=gate.why;r.finished=G.day;}\n    }\n"
+   }
+  ]
+ },
  "index.html": {
   "note": "P59-BORSA-İLAN.0 (Claude): anlık normal mal aktarımı kapandı + Galaktik Borsa ilan defteri; hunk geri alınınca p58 baytları",
   "beforeSha256": "64f786fd5a1c50cc4b61bad85a4e4b40c8c42d50a7679e2b8f63d174ae60ba47",

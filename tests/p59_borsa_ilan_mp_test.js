@@ -6,7 +6,9 @@
       aynı cid tekrarı önbellekten; farklı cid ile ikinci kabul / A'nın teklifinin kabulü reddedilir (yarış: tek kabul).
    M3 C sahte bilgiyle başkasının ilanını iptal edemez / B'nin teklifini geri çekemez; eski rev 'stale'; sözleşme mal teslimini konvoyla yapar.
    M4 eski anlık 'market' komutu ve 'gift' anlık aktarımı kapalı: hediye yalnız konvoy (varışta).
-   M5 MP paketi → yeni host: defter birebir; yeni host'ta kabul bir kez uygulanır. */
+   M5 MP paketi → yeni host: defter birebir; yeni host'ta kabul bir kez uygulanır.
+   M6 eski MP paketinden gelen bekleyen insan–insan teklifi anlık normal mal içeriyorsa host süpürmesi (dipSweep) onu gerekçeyle
+      geçersiz kılar; respond ile kabul edilemez, stok değişmez; Etki maddeli teklif bekler. */
 const assert=require('assert/strict'),fs=require('fs'),path=require('path'),crypto=require('crypto');const {runtime}=require('./helpers/runtime');
 const ROOT=process.env.STARS_ROOT?path.resolve(process.env.STARS_ROOT):path.resolve(__dirname,'..');let pass=0,fail=0;
 function test(n,fn){try{fn();pass++;console.log('✓ '+n);}catch(e){fail++;console.log('✗ '+n+' — '+String(e&&e.message||e).split('\n')[0]);}}
@@ -84,5 +86,15 @@ test('M5 MP paketi → yeni host: defter birebir; kabul yeni host\'ta bir kez',(
   assert.equal(g.run('JSON.stringify(G.market.board)'),h.run('JSON.stringify(G.market.board)'),'defter birebir');
   const r=J(g,'(()=>{const a=Commerce.boardAccept(G.emps[1],1,2),b=Commerce.boardAccept(G.emps[1],1,2);return {a:a.ok,b:b.ok,c:Commerce.state().contracts.filter(c=>c.borsa===1).length};})()');
   assert.deepEqual(r,{a:true,b:false,c:1});});
+
+test('M6 eski bekleyen anlık normal mal teklifi host süpürmesinde geçersiz (gerekçe), kabul edilemez, stok aynı; Etki teklifi bekler',()=>{
+  const h=mpWorld();
+  h.run(`MP.dip.offers.push({id:MP.dip.next++,from:1,to:3,give:[{t:'res',r:'min',v:30}],want:[],born:G.day,expires:G.day+180,round:1,prev:null,status:'pending',why:'',by:1,cost:0});
+    MP.dip.offers.push({id:MP.dip.next++,from:1,to:3,give:[{t:'res',r:'etk',v:10}],want:[],born:G.day,expires:G.day+180,round:1,prev:null,status:'pending',why:'',by:1,cost:0});`);
+  const s0=J(h,'[B.res.min,C.res.min,B.res.etk,C.res.etk]');h.run('MP.publish()');
+  const r=J(h,'MP.dip.offers.slice(-2).map(o=>({st:o.status,why:o.why}))');
+  assert.equal(r[0].st,'invalid',JSON.stringify(r));assert.match(r[0].why,/anlık aktarılamaz/);assert.equal(r[1].st,'pending','Etki teklifi süpürülmez');
+  const id=J(h,'MP.dip.offers.at(-2).id'),y=cmd(h,'C',{kind:'respond',id,accept:true});assert.notEqual(y&&y.status,'ok','geçersiz teklif kabul edilemez');
+  assert.deepEqual(J(h,'[B.res.min,C.res.min,B.res.etk,C.res.etk]'),s0,'stok değişmez');});
 
 console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;

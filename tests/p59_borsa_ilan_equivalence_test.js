@@ -5,6 +5,8 @@
        açığı kapatma sırası), anlık borsa takası yok, Galaktik Borsa ilanları (yalnız borsaKur açıkken). Tetik = ilk dealPolitical(...)=false
        değerlendirmesi, aiSweetEtk, marketTrade ya da ilan defteri işlemi. Tetikten ÖNCEKİ her ay iki kol birebir olmalı.
    (2) Eski kayıt: kontrolde 60 ay oynanmış Save8 adayda açılır, yükle → kaydet bayt bayt aynı (kullanılmayan ilan defteri kayda yazılmaz).
+   (4) Eski kayıtta bekleyen anlık mineral teklifi (p58 UI.aiOffer) p59'da DiplomaticInbox.sync ile geçersiz (gerekçe kayıtlı, kart kalkar);
+       kabul edilemez, stok değişmez.
    (3) Aday kendi içinde belirlenimci: aynı tohum iki ayrı süreçte 36 ay Save8 + RNG birebir. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),fs=require('fs'),{runtime}=require('./helpers/runtime');
 const CTL=process.env.STARS_CONTROL_ROOT;let pass=0,fail=0;const ROOT=path.resolve(__dirname,'..');
@@ -34,6 +36,18 @@ else{
    assert.equal(b.run('!!(G.market&&G.market.board)'),false,'eski kayıtta ilan defteri yok');
    pass++;console.log('PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt bayt bayt aynı, ilan defteri eklenmez');}
   catch(e){fail++;console.log('FAIL eski kayıt uyumu\n'+(e&&e.stack||e).slice(0,1500));}
+ try{const a=runtime({root:CTL});a.run(`resetSetupNaming();Object.assign(CFG,{seed:11,size:'orta',aiCount:6});setupGame({...CFG});G.autoSave=false;G.feds=[];
+     const o=G.emps.find(e=>e.ai&&!e.dead&&!e.wild);o.contact[0]=G.p.contact[o.id]=true;o.war[0]=G.p.war[o.id]=false;o.res.min=Math.max(o.res.min,500);
+     UI.aiOffer({from:o.id,to:0,give:[{t:'res',r:'min',v:25}],want:[],born:G.day,expires:G.day+180});`);
+   const n=JSON.parse(a.run('JSON.stringify({rec:(G.diplomaticInbox?.records||[]).filter(r=>r.status==="pending").length})'));assert.ok(n.rec>=1,'p58 bekleyen anlık mineral teklifi kaydı');
+   const save=a.run('serialize()');const b=runtime({root:ROOT});b.sb.S=save;assert.equal(b.run('deserialize(S)'),true,'p58 kaydı açıldı');
+   const r=JSON.parse(b.run(`(()=>{DiplomaticInbox.sync();const rec=G.diplomaticInbox.records.filter(r=>r.kind==='aideal').at(-1);const m0=G.p.res.min,o=G.emps[rec.from],om=o?o.res.min:null;
+     const res=DiplomaticInbox.resolve(rec.id,true);return JSON.stringify({ok:!!(res&&res.ok),dm:G.p.res.min-m0,dom:o?o.res.min-om:null,status:rec.status,why:rec.why||null,card:(G.inbox||[]).some(n=>n.uid===rec.note?.uid)});})()`));
+   rows.push({oldPendingInstant:r});
+   assert.equal(r.status,'invalid','yüklemede kayıt geçersiz '+JSON.stringify(r));assert.match(String(r.why),/anlık aktarılamaz/,'gerekçe kayıtlı');assert.equal(r.card,false,'kart kalktı');
+   assert.equal(r.ok,false,'eski anlık mal teklifi kabul edilmez');assert.equal(r.dm,0,'oyuncuya mineral yazılmaz');assert.ok(r.dom===null||r.dom===0,'verenden düşülmez');
+   pass++;console.log('PASS eski kayıttaki bekleyen anlık mineral teklifi p59\'da yüklemede geçersiz (gerekçe kayıtlı, kart kalkar), kabul edilemez, stok değişmez');}
+  catch(e){fail++;console.log('FAIL eski bekleyen anlık teklif\n'+(e&&e.stack||e).slice(0,1500));}
  try{const x=run(ROOT,23,'orta',6,36,false),y=run(ROOT,23,'orta',6,36,false);const d=x.out.findIndex((v,k)=>v!==y.out[k]);
    assert.equal(d,-1,'aday kendi içinde '+(d+1)+'. ay ayrıştı');pass++;console.log('PASS aday belirlenimci: seed 23 orta/6 36 ay iki koşu Save8 + RNG birebir');}
   catch(e){fail++;console.log('FAIL belirlenimcilik\n'+(e&&e.stack||e).slice(0,1500));}

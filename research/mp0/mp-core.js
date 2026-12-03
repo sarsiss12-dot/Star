@@ -1393,6 +1393,8 @@ function createHost(opts){
       if(G.day>r.expires){r.status='expired';r.finished=G.day;r.why='Süre doldu';dipNotify(r.from,'Teklif süresi doldu — '+(b?b.name:''));dipNotify(r.to,'Teklif süresi doldu — '+(a?a.name:''));}
       else if(!dipParty(a)||!dipParty(b)||!a.contact[b.id]||!b.contact[a.id]){r.status='invalid';r.finished=G.day;r.why='Taraflardan biri artık anlaşma yapamaz';
         dipNotify(r.from,'Teklif geçersizleşti');dipNotify(r.to,'Teklif geçersizleşti');}
+      else if(typeof dealInstantGoodsIssue==='function'&&dealInstantGoodsIssue(r.give.concat(r.want))){r.status='invalid';r.finished=G.day;r.why=dealInstantGoodsIssue(r.give.concat(r.want));   /* P59-BORSA-İLAN.0 R1: eski paketteki anlık normal mal / ticari haraç */
+        dipNotify(r.from,'Teklif geçersizleşti — '+r.why,'war');dipNotify(r.to,'Teklif geçersizleşti — '+r.why,'war');}
       else if([[a,b,r.give],[b,a,r.want]].some(([giver,taker,items])=>items.some(it=>it.t==='warJoin'&&!warSupportGate(giver,taker,it).ok))){r.status='invalid';r.finished=G.day;r.why='Hedef savaş veya katılım koşulları değişti';dipNotify(r.from,r.why);dipNotify(r.to,r.why);}
       else if([[a,b,r.give],[b,a,r.want]].some(([giver,taker,items])=>items.some(it=>it.t==='sys'&&dealSysIssues(giver,taker,it.id).length))){r.status='invalid';r.finished=G.day;r.why='Sistem Devri artık uygulanamıyor (devredilecek sistemin durumu değişti)';   /* MP-DEAL-SYS.0 */
         for(const [giver,taker,items] of [[a,b,r.give],[b,a,r.want]])for(const it of items)if(it.t==='sys'){const x=dealSysIssues(giver,taker,it.id);if(x.length){dipNotify(giver.id,'Teklif geçersizleşti — Sistem Devri: '+x[0],'war');dipNotify(taker.id,'Teklif geçersizleşti — '+r.why,'war');}}}
