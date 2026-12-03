@@ -14,6 +14,7 @@ function loadBrowserScripts(root, run) {
     if (!/^[\w-]+\.js$/.test(file)) throw new Error(`Desteklenmeyen oyun betiği: ${file}`);
     run(fs.readFileSync(path.join(root, file), 'utf8'), {filename: file});
   }
+  require('./p59-legacy-instant').applyLegacyInstant(run);
 }
 
 module.exports = {loadBrowserScripts};

@@ -131,6 +131,23 @@ test('B3 · AI–AI karşı teklif: düşük teklif → karşı teklif → kabul
   assert.equal(r.s2,'agreed','teklif veren AI kabul eder');assert.equal(r.L.st,'matched');assert.deepEqual(r.L.terms,r.c1.ctr,'karşı teklif şartları');
   assert.equal(r.L.bid,'accepted');assert.equal(r.got,90,'varışta 60 yiyecek');});
 
+test('B9 · AI ilan ücretini yalnız uygulanabilir ilana öder: ortak yoksa ilan / ücret yok (90 gün bekler); varsa tek seferlik miktar hat hacmine iner',()=>{
+  const h=world();
+  const r=J(h,`(()=>{const a=G.emps[1];a.res.ene=3000;a.inc.ene=60;a.res.etk=400;
+    const hubs=G.emps.filter(e=>e!==a).map(e=>[e,tradeHubs(e).map(id=>[id,G.sys[id].planets.find(p=>p.col&&p.owner===e.id&&p.col.b.liman)])]);
+    for(const [e,list] of hubs)for(const [id,p] of list)if(p)p.col.b.liman=0;
+    const e0=a.res.etk,n0=(G.market?.board?.list||[]).length;Commerce.boardAiTick(a,{routes:96});
+    const none={posted:(G.market?.board?.list||[]).length-n0,etk:e0-a.res.etk,cool:a.aiTalk?.['borsa:ene']?.until-G.day};
+    for(const [e,list] of hubs)for(const [id,p] of list)if(p)p.col.b.liman=1;
+    delete a.aiTalk['borsa:ene'];const e1=a.res.etk;Commerce.boardAiTick(a,{routes:96});
+    const L=(G.market?.board?.list||[]).find(L=>L.by===a.id&&L.r==='ene');
+    const vol=L?Math.max(...tradeHubs(a).flatMap(s=>G.emps.filter(e=>e!==a&&tradeHubs(e).length).flatMap(e=>tradeHubs(e).map(t=>routeVolume(a,s,t))))):0;
+    return {none,L:L&&{side:L.side,v:L.v,mode:L.mode,price:L.price},fee:e1-a.res.etk,vol};})()`);
+  console.log('B9 '+JSON.stringify(r));
+  assert.equal(r.none.posted,0,'ortak yokken ilan yok');assert.equal(r.none.etk,0,'ücret ödenmez');assert.equal(r.none.cool,90,'aynı mal 90 gün denenmez');
+  assert.ok(r.L,'ortak varken ilan açılır');assert.equal(r.L.side,'sell');assert.equal(r.fee,Math.round(.08*100),'tek ilan ücreti');
+  if(r.L.mode==='once')assert.ok(r.L.v<=Math.floor(.9*r.vol),'tek seferlik miktar hat hacmine iner: '+r.L.v+' ≤ '+r.vol);});
+
 test('B4 · ret durumları ve onaysız teklifin hiçbir şey tüketmemesi',()=>{
   const h=world(false);
   const r=J(h,`(()=>{const out={};out.closed=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:40,mode:'once',price:null}).why;G.council=COUNCIL;

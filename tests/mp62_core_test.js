@@ -126,8 +126,13 @@ test('ittifakı sonlandır, ticaret anlaşmasını feshet, ambargo, hediye: moto
   assert.deepEqual(J(h,`[!!G.emps[${A}].pact[${B}],G.emps[${A}].rel[${B}]]`),[false,rel0-10]);assert.equal(cmd(h,A,{kind:'unpact',target:B}).code,'rules:no-pact');
   assert.equal(cmd(h,A,{kind:'embargo',target:B,on:true}).status,'ok');assert.equal(J(h,`!!G.emps[${A}].embargo[${B}]`),true);
   assert.equal(cmd(h,A,{kind:'embargo',target:B,on:true}).code,'rules:same');assert.equal(cmd(h,A,{kind:'embargo',target:B,on:false}).status,'ok');
-  const m0=J(h,`[G.emps[${A}].res.min,G.emps[${B}].res.min]`);assert.equal(cmd(h,A,{kind:'gift',target:B,r:'min',v:100}).status,'ok');
-  assert.deepEqual(J(h,`[G.emps[${A}].res.min,G.emps[${B}].res.min]`),[m0[0]-100,m0[1]+100]);
+  /* P59-BORSA-İLAN.0 R1 (bilinçli): hediye artık tek yönlü fiziksel kargo. Limansız → rota gerekçesiyle red, hiçbir şey değişmez;
+     iki tarafa Ticaret Limanı verilince kabul: stok imzada aynı (yükleme konvoyda), alıcıya yalnız varışta yazılır, uzak insana bildirim. */
+  const m0=J(h,`[G.emps[${A}].res.min,G.emps[${B}].res.min]`);{const r=cmd(h,A,{kind:'gift',target:B,r:'min',v:100});assert.equal(r.code,'rules:rules');assert.deepEqual(J(h,`[G.emps[${A}].res.min,G.emps[${B}].res.min]`),m0);}
+  h.run(`{const a=G.emps[${A}],b=G.emps[${B}],c=a.colonies[0],sa=G.sys[c.s];G.sys[c.s].planets[c.p].col.b.liman=1;const s=G.sys[sa.lanes.find(l=>G.sys[l].planets.length&&G.sys[l].owner<0)??sa.lanes[0]],p=s.planets[0],tpl=G.sys[b.colonies[0].s].planets[b.colonies[0].p].col;p.owner=b.id;p.col=JSON.parse(JSON.stringify(tpl));p.col.e=b.id;p.col.b={liman:1};p.col.q=[];b.colonies.push({s:s.id,p:0});s.owner=b.id;for(const [x,y,z] of [[a,b,s],[b,a,sa]]){z.seen=[...new Set([...(z.seen||[]),x.id,y.id])];x.intel=x.intel||{};x.intel[y.id]=Math.max(x.intel[y.id]||0,2);}}`);/* fikstür (A ve B birbirinin limanını tanır): B'ye A başkentine komşu limanlı koloni */
+  {const r=cmd(h,A,{kind:'gift',target:B,r:'min',v:20});assert.equal(r.status,'ok',JSON.stringify(r));}/* hat kapasitesi 26 */
+  assert.deepEqual(J(h,`[G.emps[${A}].res.min,G.emps[${B}].res.min]`),m0,'imzada stok aynı: mal konvoyla gider');
+  assert.equal(J(h,`G.commerce.contracts.filter(c=>c.giftDo===1&&c.a===${A}&&c.b===${B}).length`),1,'tek hediye kargosu');
   h.run('MP.publish()');assert(lastView(h,B).log.some(n=>/Hediye/.test(n.m)));
   assert.equal(cmd(h,A,{kind:'gift',target:B,r:'min',v:99999999}).code,'bad-params');assert.equal(cmd(h,A,{kind:'gift',target:B,r:'etk',v:5}).code,'bad-params');
   assert.equal(cmd(h,A,{kind:'gift',target:C,r:'min',v:5}).code,'no-target');

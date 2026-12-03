@@ -1,10 +1,7 @@
 'use strict';
 /* TİCARET-AĞ.1 — anlık diplomatik kaynak takası (p49 anlamı) ile fiziksel kargonun ('cargo' maddesi) ayrımı.
    Fikstür: Codex'in tests/helpers/96a-fixture.js cargoWorld (çalışma ağacı); p49 karşılaştırması tam Node koşusuyla yapılır.
-   A1 limansız iki devlet arasında düz kaynak takası anlık: iki stok kabulde değişir, sözleşme / konvoy yok, ikinci yürütme ikinci ödeme üretmez.
-   A2 ittifak + kaynak, savaşa katılım (cephe) + kaynak: kaynak anlık, liman gerekmez.
-   A3 MP: misafir düz kaynak teklifi → host kabulü → anlık; 'cargo' maddesi MP doğrulamasından geçer, bilinmeyen anahtar reddedilir.
-   A4 hediye (giftDo) p49 gibi anlık + ilişki.
+   A1–A4 P59-BORSA-İLAN.0 R1 ile güncellendi (normal mal anlık aktarılamaz; siyasi yükümlülük + Etki istisna; hediye konvoyla).
    K1 fiziksel kargo imzada alıcıya yazılmaz, yüklemede verenden düşer, varışta tek makbuzla teslim; yüklenen = teslim + kayıp + yolda.
    K2 karma teklif (ittifak + kargo) rota yoksa BÜTÜNÜYLE reddedilir: ittifak kurulmaz, stok/dünya aynı.
    K3 aynı kargo teklifi ikinci kez yürütülemez (tek ödeme); teklif hazırlığı (dealQuote) dünyayı değiştirmez.
@@ -31,17 +28,19 @@ function world(){
 }
 const ST=`(()=>({min0:G.p.res.min,ene0:G.p.res.ene,min1:G.emps[1].res.min,ene1:G.emps[1].res.ene,contracts:(G.commerce?.contracts||[]).length,convoys:(G.commerce?.convoys||[]).length}))()`;
 
-test('A1 limansız düz kaynak takası anlık; sözleşme / konvoy yok; ikinci yürütme ikinci ödeme üretmez',()=>{
+/* P59-BORSA-İLAN.0 R1 (bilinçli değişiklik): A1–A4 p49'un ANLIK normal mal anlamını sınıyordu. P59'da normal mal yalnız
+   konvoyla taşınır; siyasi yükümlülük paketleri (savaşa katılım, barış, vasallık…) ve Etki istisnadır. Testler bu kurala çevrildi;
+   fiziksel yol K1–K4 ve tests/p59_borsa_ilan_test.js A1–A5 ile sınanır. */
+test('A1 limansız düz kaynak takası REDDEDİLİR (P59 R1); sözleşme / konvoy / stok değişmez',()=>{
   const h=world();h.run('for(const s of G.sys)for(const p of s.planets)if(p.col&&p.col.b)p.col.b.liman=0');   /* hiçbir liman yok */
-  const a=J(h,ST),ok=h.run('executeDeal(plain)'),b=J(h,ST);
-  assert.equal(ok,true,'p49 gibi kabul');assert.equal(a.min0-b.min0,100);assert.equal(b.min1-a.min1,100);assert.equal(a.ene1-b.ene1,50);assert.equal(b.ene0-a.ene0,50);
-  assert.equal(b.contracts,a.contracts,'sözleşme yok');assert.equal(b.convoys,a.convoys,'konvoy yok');
-  h.run('var arch=DiplomaticInbox.findDeal?DiplomaticInbox.findDeal(plain):null');const c=J(h,ST);assert.equal(c.min1,b.min1,'yeni kayıt olmadan kendiliğinden ikinci ödeme yok');});
+  const a=J(h,ST),q=J(h,'dealQuote(plain)'),ok=h.run('executeDeal(plain)'),b=J(h,ST);
+  assert.equal(q.ok,false);assert.ok(q.reasons.some(x=>/Normal kaynak anlık aktarılamaz/.test(x)),JSON.stringify(q.reasons));
+  assert.equal(ok,false,'anlık takas yok');assert.deepEqual(b,a,'stok / sözleşme / konvoy aynı');});
 
-test('A2 ittifak + kaynak ve cepheye katılım + kaynak: kaynak anlık, liman gerekmez',()=>{
+test('A2 ittifak + kaynak reddedilir (ticari ödeme); cepheye katılım + kaynak siyasi yükümlülük olarak anlık kalır',()=>{
   const h=world();h.run('for(const s of G.sys)for(const p of s.planets)if(p.col&&p.col.b)p.col.b.liman=0;for(const [a,b] of [[0,1],[1,0]]){G.emps[a].rel[b]=90;}');
   const a=J(h,ST);const ok=h.run(`executeDeal({from:0,to:1,give:[{t:'ally'},{t:'res',r:'min',v:40}],want:[]})`);const b=J(h,ST);
-  assert.equal(ok,true,'ittifak + kaynak uygulandı');assert.equal(h.run('!!G.p.ally[1]&&!!G.emps[1].ally[0]'),true);assert.equal(b.min1-a.min1,40,'kaynak anlık');assert.equal(b.contracts,a.contracts);
+  assert.equal(ok,false,'ittifak + anlık mal reddedildi');assert.equal(h.run('!!G.p.ally[1]||!!G.emps[1].ally[0]'),false,'atomik: ittifak kurulmadı');assert.deepEqual(b,a);
   const war=J(h,`(()=>{const X=G.emps[2];for(const e of [G.p,G.emps[1],X])for(const o of [G.p,G.emps[1],X])if(e!==o){e.contact[o.id]=true;}
     G.emps[1].ally[2]=G.emps[2].ally[1]=false;G.p.ally[2]=G.emps[2].ally[0]=false;if(G.p.nap)delete G.p.nap[2];if(G.emps[2].nap)delete G.emps[2].nap[0];
     warAuthorize(X,G.p,{n:'Test'});declareWar(X,G.p);warAuthClear();const f=warLedgerFind(2,0);return {front:f&&f.id};})()`);
@@ -50,17 +49,18 @@ test('A2 ittifak + kaynak ve cepheye katılım + kaynak: kaynak anlık, liman ge
     return {ok,reasons:q.reasons,dB:G.emps[1].res.min-m0,dA:a0-G.p.res.min,war:!!G.emps[1].war[2]};})()`);
   assert.equal(r.ok,true,'savaşa yardım: '+JSON.stringify(r.reasons));assert.equal(r.war,true);assert.equal(r.dB,30,'katılan bir kez alır');assert.equal(r.dA,30,'ödeyen bir kez öder');});
 
-test('A3 MP: düz kaynak maddesi dipItems ile anlık kalır; cargo maddesi doğrulamadan geçer, fazla anahtar reddedilir',()=>{
+test('A3 MP: dipItems cargo maddesini kabul eder; hediye komutu Commerce.sendGift (konvoy) kullanır, anlık stok yazmaz',()=>{
   const src=fs.readFileSync(path.join(ROOT,'research/mp0/mp-core.js'),'utf8');
   assert.ok(/it\.t==='cargo'&&onlyKeys\(it,\['t','r','v'\]\)/.test(src),'MP dipItems cargo maddesini {t,r,v} ile kabul eder');
   assert.ok(/const ITEM_T=\['res','cargo'/.test(src),'paket öğe türleri cargo içerir');
   const gift=src.slice(src.indexOf("    gift:{say:'actor'"),src.indexOf("    /* statüko barışı"));
-  assert.ok(/e\.res\[r\]-=amt;o\.res\[r\]=\(o\.res\[r\]\|\|0\)\+amt;/.test(gift),'MP hediye komutu p49 gibi anlık');});
+  assert.ok(/Commerce\.sendGift\(e,o,c\.r,c\.v\)/.test(gift),'MP hediye komutu konvoyla');
+  assert.ok(!/e\.res\[r\]-=amt;o\.res\[r\]=\(o\.res\[r\]\|\|0\)\+amt;/.test(gift),'anlık stok yazımı yok');});
 
-test('A4 hediye (giftDo) p49 gibi anlık + ilişki artışı; sözleşme açılmaz',()=>{
+test('A4 hediye (giftDo) limansız gönderilemez: stok, ilişki, sözleşme aynı (konvoylu yol p59 A4)',()=>{
   const h=world();h.run('for(const s of G.sys)for(const p of s.planets)if(p.col&&p.col.b)p.col.b.liman=0;UI.closeModal=()=>{};UI.openDiplo=()=>{};');
   const a=J(h,ST),rel0=h.run('G.emps[1].rel[0]');h.run(`UI.act('giftDo','1:min:25')`);const b=J(h,ST);
-  assert.equal(a.min0-b.min0,25);assert.equal(b.min1-a.min1,25);assert.ok(h.run('G.emps[1].rel[0]')>rel0,'ilişki arttı');assert.equal(b.contracts,a.contracts,'sözleşme yok');});
+  assert.deepEqual(b,a,'anlık aktarım yok');assert.equal(h.run('G.emps[1].rel[0]'),rel0,'ilişki değişmedi');});
 
 test('K1 fiziksel kargo: imzada alıcıya yazılmaz, yüklemede verenden düşer, varışta tek teslim; yüklenen = teslim + kayıp + yolda',()=>{
   const h=world();h.run('capacity();rights()');const a=J(h,ST);const ok=h.run('executeDeal(cargo)');const b=J(h,ST);
@@ -90,12 +90,14 @@ test('K4 Save8: yoldaki kargo ve kayıt → yükleme sonrası aynı; yükleme ik
   g.run('sail(200)');h.run('sail(200)');assert.deepEqual(J(g,ST),J(h,ST),'yüklenen ve devam eden dünya aynı sonuca varır');
   assert.equal(J(g,ST).min1-a.min1,100,'tek teslim');});
 
-test('M1 MP host otoritesi: misafirin rotasız fiziksel kargo teklifi host\'ta gerekçeyle reddedilir, bekleyen teklif oluşmaz; aynı düz kaynak teklifi kabul edilir',()=>{
+test('M1 MP host otoritesi: misafirin rotasız fiziksel kargo teklifi host\'ta gerekçeyle reddedilir, bekleyen teklif oluşmaz; aynı düz kaynak teklifi de (P59 R1) reddedilir, Etki teklifi kabul edilir',()=>{
   const src=fs.readFileSync(path.join(ROOT,'tests/saha_guvence1_war_test.js'),'utf8');const {runtime}=require('./helpers/runtime');
   const fn=new Function('fs','path','crypto','runtime','ROOT','J',src.slice(src.indexOf('function mpWorld'),src.indexOf('const offerHelp'))+';return {mpWorld,cmd};');
   const {mpWorld,cmd}=fn(fs,path,crypto,runtime,ROOT,J);const h=mpWorld();h.run('for(const s of G.sys)for(const p of s.planets)if(p.col&&p.col.b)p.col.b.liman=0');
   const r=cmd(h,'B',{kind:'offer',to:3,give:[{t:'cargo',r:'min',v:50}],want:[]});const pend=h.run('MP.dip.offers.filter(o=>o.status==="pending").length');
   assert.equal(r.status,'rejected','host reddeder: '+JSON.stringify(r).slice(0,200));assert.ok(/liman|hat/i.test(JSON.stringify(r.detail||r)),'gerekçe görünür');assert.equal(pend,0,'bekleyen teklif yok');
-  const ok=cmd(h,'B',{kind:'offer',to:3,give:[{t:'res',r:'min',v:50}],want:[]});assert.equal(ok.status,'ok','düz kaynak teklifi kabul: '+JSON.stringify(ok).slice(0,200));});
+  const no=cmd(h,'B',{kind:'offer',to:3,give:[{t:'res',r:'min',v:50}],want:[]});assert.equal(no.code,'rules:quote','düz kaynak teklifi R1 ile reddedilir: '+JSON.stringify(no).slice(0,200));assert.ok(/Normal kaynak anlık aktarılamaz/.test(JSON.stringify(no.detail)));
+  assert.equal(h.run('MP.dip.offers.filter(o=>o.status==="pending").length'),0,'bekleyen teklif yok');
+  const ok=cmd(h,'B',{kind:'offer',to:3,give:[{t:'res',r:'etk',v:20}],want:[]});assert.equal(ok.status,'ok','Etki teklifi kabul: '+JSON.stringify(ok).slice(0,200));});
 
 console.log(`GEÇEN: ${pass} KALAN: ${fail}`);process.exitCode=fail?1:0;
