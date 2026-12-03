@@ -1,0 +1,502 @@
+[
+ {
+  "file": "s500-23.json",
+  "month": 120,
+  "A": {
+   "states": 19,
+   "colonies": 88,
+   "ships": 588,
+   "techs": 203,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 3384,
+   "incMin": 3319,
+   "incYiy": 462,
+   "incAla": 738
+  },
+  "B": {
+   "states": 18,
+   "colonies": 96,
+   "ships": 539,
+   "techs": 185,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 6155,
+   "incMin": 3554,
+   "incYiy": 501,
+   "incAla": 730
+  }
+ },
+ {
+  "file": "s500-23.json",
+  "month": 180,
+  "A": {
+   "states": 18,
+   "colonies": 182,
+   "ships": 1048,
+   "techs": 315,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 14320,
+   "incMin": 7967,
+   "incYiy": 692,
+   "incAla": 824
+  },
+  "B": {
+   "states": 20,
+   "colonies": 145,
+   "ships": 869,
+   "techs": 308,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 14184,
+   "incMin": 5464,
+   "incYiy": 1215,
+   "incAla": 1122
+  }
+ },
+ {
+  "file": "s500-23.json",
+  "month": 240,
+  "A": null,
+  "B": null
+ },
+ {
+  "file": "s500-404.json",
+  "month": 120,
+  "A": {
+   "states": 17,
+   "colonies": 76,
+   "ships": 619,
+   "techs": 181,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 3342,
+   "incMin": 3340,
+   "incYiy": 484,
+   "incAla": 785
+  },
+  "B": {
+   "states": 17,
+   "colonies": 75,
+   "ships": 740,
+   "techs": 183,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 3133,
+   "incMin": 3346,
+   "incYiy": 611,
+   "incAla": 751
+  }
+ },
+ {
+  "file": "s500-404.json",
+  "month": 180,
+  "A": {
+   "states": 17,
+   "colonies": 121,
+   "ships": 837,
+   "techs": 304,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 8238,
+   "incMin": 5930,
+   "incYiy": 786,
+   "incAla": 1251
+  },
+  "B": null
+ },
+ {
+  "file": "s500-404.json",
+  "month": 240,
+  "A": null,
+  "B": null
+ },
+ {
+  "file": "ulu-11.json",
+  "month": 120,
+  "A": {
+   "states": 9,
+   "colonies": 37,
+   "ships": 214,
+   "techs": 76,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1461,
+   "incMin": 1850,
+   "incYiy": 193,
+   "incAla": 442
+  },
+  "B": {
+   "states": 9,
+   "colonies": 39,
+   "ships": 200,
+   "techs": 77,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 833,
+   "incMin": 1869,
+   "incYiy": 168,
+   "incAla": 450
+  }
+ },
+ {
+  "file": "ulu-11.json",
+  "month": 180,
+  "A": {
+   "states": 11,
+   "colonies": 54,
+   "ships": 499,
+   "techs": 135,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1344,
+   "incMin": 2689,
+   "incYiy": 336,
+   "incAla": 574
+  },
+  "B": {
+   "states": 9,
+   "colonies": 56,
+   "ships": 418,
+   "techs": 132,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1554,
+   "incMin": 3101,
+   "incYiy": 254,
+   "incAla": 668
+  }
+ },
+ {
+  "file": "ulu-11.json",
+  "month": 240,
+  "A": null,
+  "B": {
+   "states": 9,
+   "colonies": 69,
+   "ships": 464,
+   "techs": 185,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 2697,
+   "incMin": 4602,
+   "incYiy": 230,
+   "incAla": 771
+  }
+ },
+ {
+  "file": "ulu-123.json",
+  "month": 120,
+  "A": {
+   "states": 10,
+   "colonies": 41,
+   "ships": 346,
+   "techs": 93,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 3072,
+   "incMin": 2069,
+   "incYiy": 234,
+   "incAla": 450
+  },
+  "B": {
+   "states": 9,
+   "colonies": 39,
+   "ships": 360,
+   "techs": 103,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 2880,
+   "incMin": 1945,
+   "incYiy": 387,
+   "incAla": 466
+  }
+ },
+ {
+  "file": "ulu-123.json",
+  "month": 180,
+  "A": {
+   "states": 9,
+   "colonies": 59,
+   "ships": 450,
+   "techs": 168,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 5591,
+   "incMin": 2481,
+   "incYiy": 404,
+   "incAla": 823
+  },
+  "B": {
+   "states": 9,
+   "colonies": 59,
+   "ships": 533,
+   "techs": 179,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 7201,
+   "incMin": 3026,
+   "incYiy": 396,
+   "incAla": 746
+  }
+ },
+ {
+  "file": "ulu-123.json",
+  "month": 240,
+  "A": {
+   "states": 10,
+   "colonies": 70,
+   "ships": 692,
+   "techs": 236,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 9625,
+   "incMin": 3657,
+   "incYiy": 601,
+   "incAla": 1203
+  },
+  "B": {
+   "states": 9,
+   "colonies": 72,
+   "ships": 698,
+   "techs": 237,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 8915,
+   "incMin": 3016,
+   "incYiy": 640,
+   "incAla": 781
+  }
+ },
+ {
+  "file": "ulu-23.json",
+  "month": 120,
+  "A": {
+   "states": 9,
+   "colonies": 27,
+   "ships": 157,
+   "techs": 68,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1262,
+   "incMin": 1140,
+   "incYiy": 132,
+   "incAla": 352
+  },
+  "B": {
+   "states": 9,
+   "colonies": 31,
+   "ships": 165,
+   "techs": 76,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1081,
+   "incMin": 790,
+   "incYiy": 151,
+   "incAla": 311
+  }
+ },
+ {
+  "file": "ulu-23.json",
+  "month": 180,
+  "A": {
+   "states": 9,
+   "colonies": 38,
+   "ships": 279,
+   "techs": 117,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1891,
+   "incMin": 1314,
+   "incYiy": 134,
+   "incAla": 362
+  },
+  "B": {
+   "states": 9,
+   "colonies": 40,
+   "ships": 372,
+   "techs": 132,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 274,
+   "incMin": 1100,
+   "incYiy": 93,
+   "incAla": 413
+  }
+ },
+ {
+  "file": "ulu-23.json",
+  "month": 240,
+  "A": {
+   "states": 8,
+   "colonies": 45,
+   "ships": 390,
+   "techs": 151,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1175,
+   "incMin": 1516,
+   "incYiy": 180,
+   "incAla": 413
+  },
+  "B": {
+   "states": 8,
+   "colonies": 46,
+   "ships": 430,
+   "techs": 166,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1472,
+   "incMin": 1964,
+   "incYiy": 215,
+   "incAla": 389
+  }
+ },
+ {
+  "file": "ulu-404.json",
+  "month": 120,
+  "A": {
+   "states": 10,
+   "colonies": 40,
+   "ships": 252,
+   "techs": 84,
+   "crisis": 2,
+   "shortage": 2,
+   "incEne": 4229,
+   "incMin": 2111,
+   "incYiy": 579,
+   "incAla": 322
+  },
+  "B": {
+   "states": 10,
+   "colonies": 38,
+   "ships": 280,
+   "techs": 83,
+   "crisis": 1,
+   "shortage": 1,
+   "incEne": 1090,
+   "incMin": 1206,
+   "incYiy": 151,
+   "incAla": 444
+  }
+ },
+ {
+  "file": "ulu-404.json",
+  "month": 180,
+  "A": {
+   "states": 9,
+   "colonies": 52,
+   "ships": 441,
+   "techs": 157,
+   "crisis": 0,
+   "shortage": 1,
+   "incEne": 7398,
+   "incMin": 2373,
+   "incYiy": 652,
+   "incAla": 303
+  },
+  "B": null
+ },
+ {
+  "file": "ulu-404.json",
+  "month": 240,
+  "A": {
+   "states": 9,
+   "colonies": 62,
+   "ships": 633,
+   "techs": 208,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 11249,
+   "incMin": 2147,
+   "incYiy": 1043,
+   "incAla": 516
+  },
+  "B": null
+ },
+ {
+  "file": "ulu-42.json",
+  "month": 120,
+  "A": {
+   "states": 9,
+   "colonies": 34,
+   "ships": 391,
+   "techs": 97,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 2519,
+   "incMin": 1244,
+   "incYiy": 180,
+   "incAla": 434
+  },
+  "B": {
+   "states": 9,
+   "colonies": 28,
+   "ships": 358,
+   "techs": 98,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 1448,
+   "incMin": 1480,
+   "incYiy": 230,
+   "incAla": 326
+  }
+ },
+ {
+  "file": "ulu-42.json",
+  "month": 180,
+  "A": {
+   "states": 9,
+   "colonies": 54,
+   "ships": 458,
+   "techs": 165,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 6390,
+   "incMin": 2460,
+   "incYiy": 201,
+   "incAla": 432
+  },
+  "B": {
+   "states": 9,
+   "colonies": 43,
+   "ships": 632,
+   "techs": 153,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 2707,
+   "incMin": 1153,
+   "incYiy": 221,
+   "incAla": 413
+  }
+ },
+ {
+  "file": "ulu-42.json",
+  "month": 240,
+  "A": {
+   "states": 9,
+   "colonies": 68,
+   "ships": 593,
+   "techs": 231,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 14754,
+   "incMin": 3476,
+   "incYiy": 424,
+   "incAla": 665
+  },
+  "B": {
+   "states": 9,
+   "colonies": 52,
+   "ships": 726,
+   "techs": 205,
+   "crisis": 0,
+   "shortage": 0,
+   "incEne": 6985,
+   "incMin": 2112,
+   "incYiy": 326,
+   "incAla": 591
+  }
+ }
+]

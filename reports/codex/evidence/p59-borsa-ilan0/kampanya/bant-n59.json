@@ -1,0 +1,1174 @@
+{
+ "rows": [
+  {
+   "file": "s500-23.json",
+   "month": 120,
+   "n": 3,
+   "cand": {
+    "colonies": 96,
+    "ships": 539,
+    "techs": 185,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 6155,
+    "incYiy": 501,
+    "incAla": 730
+   },
+   "band": {
+    "colonies": [
+     88,
+     97
+    ],
+    "ships": [
+     536,
+     588
+    ],
+    "techs": [
+     187,
+     203
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     3384,
+     6440
+    ],
+    "incYiy": [
+     357,
+     575
+    ],
+    "incAla": [
+     564,
+     738
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "ALT",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "içinde",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "s500-23.json",
+   "month": 180,
+   "n": 3,
+   "cand": {
+    "colonies": 145,
+    "ships": 869,
+    "techs": 308,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 14184,
+    "incYiy": 1215,
+    "incAla": 1122
+   },
+   "band": {
+    "colonies": [
+     171,
+     187
+    ],
+    "ships": [
+     993,
+     1048
+    ],
+    "techs": [
+     315,
+     329
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     14320,
+     20004
+    ],
+    "incYiy": [
+     692,
+     1070
+    ],
+    "incAla": [
+     824,
+     1456
+    ]
+   },
+   "pos": {
+    "colonies": "ALT",
+    "ships": "ALT",
+    "techs": "ALT",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ALT",
+    "incYiy": "ÜST",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "s500-23.json",
+   "month": 240,
+   "n": 0,
+   "cand": null,
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "crisis": null,
+    "shortage": null,
+    "incEne": null,
+    "incYiy": null,
+    "incAla": null
+   },
+   "pos": {}
+  },
+  {
+   "file": "s500-404.json",
+   "month": 120,
+   "n": 3,
+   "cand": {
+    "colonies": 75,
+    "ships": 740,
+    "techs": 183,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 3133,
+    "incYiy": 611,
+    "incAla": 751
+   },
+   "band": {
+    "colonies": [
+     57,
+     78
+    ],
+    "ships": [
+     515,
+     619
+    ],
+    "techs": [
+     170,
+     181
+    ],
+    "crisis": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     1
+    ],
+    "incEne": [
+     2490,
+     5096
+    ],
+    "incYiy": [
+     484,
+     535
+    ],
+    "incAla": [
+     632,
+     785
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "ÜST",
+    "techs": "ÜST",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "ÜST",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "s500-404.json",
+   "month": 180,
+   "n": 3,
+   "cand": null,
+   "band": {
+    "colonies": [
+     110,
+     123
+    ],
+    "ships": [
+     747,
+     913
+    ],
+    "techs": [
+     285,
+     311
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     7654,
+     10662
+    ],
+    "incYiy": [
+     786,
+     904
+    ],
+    "incAla": [
+     898,
+     1251
+    ]
+   },
+   "pos": {
+    "colonies": "-",
+    "ships": "-",
+    "techs": "-",
+    "crisis": "-",
+    "shortage": "-",
+    "incEne": "-",
+    "incYiy": "-",
+    "incAla": "-"
+   }
+  },
+  {
+   "file": "s500-404.json",
+   "month": 240,
+   "n": 0,
+   "cand": null,
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "crisis": null,
+    "shortage": null,
+    "incEne": null,
+    "incYiy": null,
+    "incAla": null
+   },
+   "pos": {}
+  },
+  {
+   "file": "ulu-11.json",
+   "month": 120,
+   "n": 3,
+   "cand": {
+    "colonies": 39,
+    "ships": 200,
+    "techs": 77,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 833,
+    "incYiy": 168,
+    "incAla": 450
+   },
+   "band": {
+    "colonies": [
+     29,
+     38
+    ],
+    "ships": [
+     214,
+     302
+    ],
+    "techs": [
+     67,
+     76
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     994,
+     1461
+    ],
+    "incYiy": [
+     146,
+     256
+    ],
+    "incAla": [
+     382,
+     477
+    ]
+   },
+   "pos": {
+    "colonies": "ÜST",
+    "ships": "ALT",
+    "techs": "ÜST",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ALT",
+    "incYiy": "içinde",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "ulu-11.json",
+   "month": 180,
+   "n": 3,
+   "cand": {
+    "colonies": 56,
+    "ships": 418,
+    "techs": 132,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 1554,
+    "incYiy": 254,
+    "incAla": 668
+   },
+   "band": {
+    "colonies": [
+     46,
+     54
+    ],
+    "ships": [
+     493,
+     506
+    ],
+    "techs": [
+     123,
+     135
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     1344,
+     3086
+    ],
+    "incYiy": [
+     336,
+     405
+    ],
+    "incAla": [
+     478,
+     574
+    ]
+   },
+   "pos": {
+    "colonies": "ÜST",
+    "ships": "ALT",
+    "techs": "içinde",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "ALT",
+    "incAla": "ÜST"
+   }
+  },
+  {
+   "file": "ulu-11.json",
+   "month": 240,
+   "n": 2,
+   "cand": {
+    "colonies": 69,
+    "ships": 464,
+    "techs": 185,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 2697,
+    "incYiy": 230,
+    "incAla": 771
+   },
+   "band": {
+    "colonies": [
+     64,
+     68
+    ],
+    "ships": [
+     510,
+     602
+    ],
+    "techs": [
+     181,
+     193
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     6283,
+     7620
+    ],
+    "incYiy": [
+     187,
+     380
+    ],
+    "incAla": [
+     573,
+     719
+    ]
+   },
+   "pos": {
+    "colonies": "ÜST",
+    "ships": "ALT",
+    "techs": "içinde",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ALT",
+    "incYiy": "içinde",
+    "incAla": "ÜST"
+   }
+  },
+  {
+   "file": "ulu-123.json",
+   "month": 120,
+   "n": 3,
+   "cand": {
+    "colonies": 39,
+    "ships": 360,
+    "techs": 103,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 2880,
+    "incYiy": 387,
+    "incAla": 466
+   },
+   "band": {
+    "colonies": [
+     38,
+     41
+    ],
+    "ships": [
+     334,
+     413
+    ],
+    "techs": [
+     93,
+     99
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     1469,
+     3123
+    ],
+    "incYiy": [
+     234,
+     454
+    ],
+    "incAla": [
+     419,
+     486
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "ÜST",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "içinde",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "ulu-123.json",
+   "month": 180,
+   "n": 3,
+   "cand": {
+    "colonies": 59,
+    "ships": 533,
+    "techs": 179,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 7201,
+    "incYiy": 396,
+    "incAla": 746
+   },
+   "band": {
+    "colonies": [
+     52,
+     59
+    ],
+    "ships": [
+     450,
+     579
+    ],
+    "techs": [
+     166,
+     168
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     5245,
+     5591
+    ],
+    "incYiy": [
+     395,
+     474
+    ],
+    "incAla": [
+     573,
+     823
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "ÜST",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ÜST",
+    "incYiy": "içinde",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "ulu-123.json",
+   "month": 240,
+   "n": 3,
+   "cand": {
+    "colonies": 72,
+    "ships": 698,
+    "techs": 237,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 8915,
+    "incYiy": 640,
+    "incAla": 781
+   },
+   "band": {
+    "colonies": [
+     65,
+     71
+    ],
+    "ships": [
+     621,
+     692
+    ],
+    "techs": [
+     231,
+     236
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     9625,
+     11185
+    ],
+    "incYiy": [
+     414,
+     757
+    ],
+    "incAla": [
+     783,
+     1203
+    ]
+   },
+   "pos": {
+    "colonies": "ÜST",
+    "ships": "ÜST",
+    "techs": "ÜST",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ALT",
+    "incYiy": "içinde",
+    "incAla": "ALT"
+   }
+  },
+  {
+   "file": "ulu-23.json",
+   "month": 120,
+   "n": 3,
+   "cand": {
+    "colonies": 31,
+    "ships": 165,
+    "techs": 76,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 1081,
+    "incYiy": 151,
+    "incAla": 311
+   },
+   "band": {
+    "colonies": [
+     26,
+     27
+    ],
+    "ships": [
+     144,
+     225
+    ],
+    "techs": [
+     68,
+     76
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     323,
+     1262
+    ],
+    "incYiy": [
+     132,
+     173
+    ],
+    "incAla": [
+     255,
+     352
+    ]
+   },
+   "pos": {
+    "colonies": "ÜST",
+    "ships": "içinde",
+    "techs": "içinde",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "içinde",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "ulu-23.json",
+   "month": 180,
+   "n": 3,
+   "cand": {
+    "colonies": 40,
+    "ships": 372,
+    "techs": 132,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 274,
+    "incYiy": 93,
+    "incAla": 413
+   },
+   "band": {
+    "colonies": [
+     36,
+     39
+    ],
+    "ships": [
+     279,
+     378
+    ],
+    "techs": [
+     115,
+     118
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     814,
+     2699
+    ],
+    "incYiy": [
+     100,
+     244
+    ],
+    "incAla": [
+     235,
+     362
+    ]
+   },
+   "pos": {
+    "colonies": "ÜST",
+    "ships": "içinde",
+    "techs": "ÜST",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ALT",
+    "incYiy": "ALT",
+    "incAla": "ÜST"
+   }
+  },
+  {
+   "file": "ulu-23.json",
+   "month": 240,
+   "n": 3,
+   "cand": {
+    "colonies": 46,
+    "ships": 430,
+    "techs": 166,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 1472,
+    "incYiy": 215,
+    "incAla": 389
+   },
+   "band": {
+    "colonies": [
+     40,
+     46
+    ],
+    "ships": [
+     328,
+     538
+    ],
+    "techs": [
+     144,
+     154
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     1175,
+     2633
+    ],
+    "incYiy": [
+     144,
+     319
+    ],
+    "incAla": [
+     358,
+     506
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "ÜST",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "içinde",
+    "incAla": "içinde"
+   }
+  },
+  {
+   "file": "ulu-404.json",
+   "month": 120,
+   "n": 3,
+   "cand": {
+    "colonies": 38,
+    "ships": 280,
+    "techs": 83,
+    "crisis": 1,
+    "shortage": 1,
+    "incEne": 1090,
+    "incYiy": 151,
+    "incAla": 444
+   },
+   "band": {
+    "colonies": [
+     37,
+     40
+    ],
+    "ships": [
+     233,
+     293
+    ],
+    "techs": [
+     83,
+     89
+    ],
+    "crisis": [
+     2,
+     2
+    ],
+    "shortage": [
+     1,
+     2
+    ],
+    "incEne": [
+     555,
+     4229
+    ],
+    "incYiy": [
+     111,
+     579
+    ],
+    "incAla": [
+     322,
+     440
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "crisis": "ALT",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "içinde",
+    "incAla": "ÜST"
+   }
+  },
+  {
+   "file": "ulu-404.json",
+   "month": 180,
+   "n": 2,
+   "cand": null,
+   "band": {
+    "colonies": [
+     48,
+     52
+    ],
+    "ships": [
+     422,
+     441
+    ],
+    "techs": [
+     144,
+     157
+    ],
+    "crisis": [
+     0,
+     1
+    ],
+    "shortage": [
+     1,
+     1
+    ],
+    "incEne": [
+     1746,
+     7398
+    ],
+    "incYiy": [
+     359,
+     652
+    ],
+    "incAla": [
+     303,
+     512
+    ]
+   },
+   "pos": {
+    "colonies": "-",
+    "ships": "-",
+    "techs": "-",
+    "crisis": "-",
+    "shortage": "-",
+    "incEne": "-",
+    "incYiy": "-",
+    "incAla": "-"
+   }
+  },
+  {
+   "file": "ulu-404.json",
+   "month": 240,
+   "n": 1,
+   "cand": null,
+   "band": {
+    "colonies": [
+     62,
+     62
+    ],
+    "ships": [
+     633,
+     633
+    ],
+    "techs": [
+     208,
+     208
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     11249,
+     11249
+    ],
+    "incYiy": [
+     1043,
+     1043
+    ],
+    "incAla": [
+     516,
+     516
+    ]
+   },
+   "pos": {
+    "colonies": "-",
+    "ships": "-",
+    "techs": "-",
+    "crisis": "-",
+    "shortage": "-",
+    "incEne": "-",
+    "incYiy": "-",
+    "incAla": "-"
+   }
+  },
+  {
+   "file": "ulu-42.json",
+   "month": 120,
+   "n": 3,
+   "cand": {
+    "colonies": 28,
+    "ships": 358,
+    "techs": 98,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 1448,
+    "incYiy": 230,
+    "incAla": 326
+   },
+   "band": {
+    "colonies": [
+     28,
+     35
+    ],
+    "ships": [
+     341,
+     406
+    ],
+    "techs": [
+     91,
+     102
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     1957,
+     3687
+    ],
+    "incYiy": [
+     168,
+     180
+    ],
+    "incAla": [
+     399,
+     434
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ALT",
+    "incYiy": "ÜST",
+    "incAla": "ALT"
+   }
+  },
+  {
+   "file": "ulu-42.json",
+   "month": 180,
+   "n": 3,
+   "cand": {
+    "colonies": 43,
+    "ships": 632,
+    "techs": 153,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 2707,
+    "incYiy": 221,
+    "incAla": 413
+   },
+   "band": {
+    "colonies": [
+     43,
+     58
+    ],
+    "ships": [
+     458,
+     611
+    ],
+    "techs": [
+     153,
+     165
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     3023,
+     6390
+    ],
+    "incYiy": [
+     119,
+     238
+    ],
+    "incAla": [
+     432,
+     486
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "ÜST",
+    "techs": "içinde",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "ALT",
+    "incYiy": "içinde",
+    "incAla": "ALT"
+   }
+  },
+  {
+   "file": "ulu-42.json",
+   "month": 240,
+   "n": 3,
+   "cand": {
+    "colonies": 52,
+    "ships": 726,
+    "techs": 205,
+    "crisis": 0,
+    "shortage": 0,
+    "incEne": 6985,
+    "incYiy": 326,
+    "incAla": 591
+   },
+   "band": {
+    "colonies": [
+     50,
+     76
+    ],
+    "ships": [
+     506,
+     593
+    ],
+    "techs": [
+     213,
+     231
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "incEne": [
+     5072,
+     14754
+    ],
+    "incYiy": [
+     114,
+     424
+    ],
+    "incAla": [
+     602,
+     797
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "ÜST",
+    "techs": "ALT",
+    "crisis": "içinde",
+    "shortage": "içinde",
+    "incEne": "içinde",
+    "incYiy": "içinde",
+    "incAla": "ALT"
+   }
+  }
+ ],
+ "tally": {
+  "colonies": {
+   "içinde": 9,
+   "ALT": 1,
+   "ÜST": 6
+  },
+  "ships": {
+   "içinde": 8,
+   "ALT": 4,
+   "ÜST": 4
+  },
+  "techs": {
+   "içinde": 6,
+   "ALT": 3,
+   "ÜST": 7
+  },
+  "crisis": {
+   "içinde": 15,
+   "ALT": 1,
+   "ÜST": 0
+  },
+  "shortage": {
+   "içinde": 16,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "incEne": {
+   "içinde": 8,
+   "ALT": 7,
+   "ÜST": 1
+  },
+  "incYiy": {
+   "içinde": 11,
+   "ALT": 2,
+   "ÜST": 3
+  },
+  "incAla": {
+   "içinde": 8,
+   "ALT": 4,
+   "ÜST": 4
+  }
+ }
+}
