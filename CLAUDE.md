@@ -2,7 +2,16 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — P58-UZAK-TİCARET.0 (p58 / MP.8.9b57 yayın adayı; 2 Aralık 2026)
+## Son teslim — P59-BORSA-İLAN.0 (p58 kimliği, yayın yok; 3 Aralık 2026)
+
+- Ayrıntı: `reports/codex/P59-BORSA-ILAN0-SONUC.md` (§11 kapılar), devir `P59-BORSA-ILAN0-DEVIR.md`, kanıt `reports/codex/evidence/p59-borsa-ilan0/`. Dal `claude/stars-p59-borsa-ilan0` (görev dalı `claude/stars-p59-borsa-ilan0-gorev` @ `9b2da075`). Kapılar A KISMEN / B TAMAM / C KISMEN / D KISMEN → 96h10p58 / MP.8.9b57 aynı, ZIP yok, manifest yalnız SHA.
+- R1: normal mal (ene/min/yiy/ala/tuk) devletler arası yalnız Commerce konvoyuyla. Tek kapı `diplomacy.js dealInstantGoodsIssue(items)` (siyasi madde `DEAL_POLITICAL_KINDS` yoksa `res` / `tribute` red; etk / ara anlık); `dealQuote` / `executeDeal` / MP `dipGate` çağırır, yeni anlaşma yolu da çağırmalı. `marketTrade` → `MARKET_INSTANT_CLOSED`. HEDİYE fiziksel kargo. Eski kayıt / MP paketindeki bekleyen anlık mal teklifi `DiplomaticInbox.sync` / `dipSweep` ile `invalid`.
+- İlan defteri `commerce.js board*` (`G.market.board` yalnız kullanıldığında; `boardCfg`, ücret 8 / 3 Etki), teklif `pending → countered → agreed → accepted` (son onay ilan sahibi), kabul → `borsa:<ilan>` sözleşmesi. AI `boardAiTick` (`boardAiCfg`, `boardAiFeasible`, bekleme `aiTalk['borsa:'+r]`). Borsa yalnız Konsey borsaKur ile açılır; AI borsaKur önermiyor (`agendaDesire` 0,25 < 0,45) → doğal oyunda borsa kapalı (p58'de de).
+- Eski paket adaptörü `tests/helpers/p59-legacy-instant.js` (34 paket; `STARS_P59_LEGACY_OFF=1`); listeyi büyütme, yeni test R1'e göre yazılır. MP yardımcılarında anlık mal → Etki deseni (U / Y / T / TA / O6). Koruma `tests/helpers/p59-borsa-ilan0-reviewed.json` (`node tools/p59-reviewed-gen.cjs 9b2da075 …`).
+- MP testi koşarken çalışma zamanı dosyasını düzenlemeyin: relay betik `integrity` özetini başlarken hesaplar, misafir yeniden yüklemede "UI is not defined" alır.
+- Test: `p59_borsa_ilan_test.js` (16), `_mp_test.js` (6), `p59_legacy_instant_guard_test.js` (3), `STARS_CONTROL_ROOT=<git archive 9b2da075> p59_borsa_ilan_equivalence_test.js` (6), `browser-p59-borsa-sp.cjs`, `MP8_SCEN=BI`. Kampanya `research/p59-borsa-ilan0/kampanya.sh` (`P59_FORCE_BORSA`, `P59_PLACEBO_MONTH`), perf `research/ticaret-teslim-degeri0/perf-abba.cjs`.
+
+## Önceki teslim — P58-UZAK-TİCARET.0 (p58 / MP.8.9b57 yayın adayı; 2 Aralık 2026)
 
 - Ayrıntı: `reports/codex/P58-UZAK-TICARET0-SONUC.md` (§13), devir `P58-UZAK-TICARET0-DEVIR.md`, kanıt `reports/codex/evidence/p58-uzak-ticaret0/`. Dal `claude/stars-p58-uzak-ticaret0` (görev `c2657265` = PR #88 + görev). ZIP `releases/stars-faz96h10p58.zip`, kayıt `RELEASE-P58-UZAK-TICARET0.json`; p58 paket yükleyicisi p41–p57. Save8 v8 / paket 4 / protokol 1.
 - KAPI A TAMAM: p57 + PR #87 + PR #88 + `EconomyLedger.legacyStrategic` (p57'de yeniden kaydedilen stratejik dünya; nul VE aet yoksa 0). Koruma `tests/helpers/p58-uzak-ticaret0-reviewed.json` perf1 zincirinin başında. Test `p58_kabul_test.js` (3), `p58_uzak_test.js` (3). Node 262 / 6.920 / 49 / 11; p58 500/23–404 PR #88 ile hash eşit.

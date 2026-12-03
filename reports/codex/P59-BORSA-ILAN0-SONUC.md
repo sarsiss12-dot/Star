@@ -1,6 +1,6 @@
 # P59-BORSA-İLAN.0 sonuç raporu
 
-**Karar: p59 yayın adayı DEĞİL; ürün kimliği 96h10p58 / MP.8.9b57 korunur, PR taslak kalır.** KAPI A ⟪A⟫ · KAPI B ⟪B⟫ · KAPI C ⟪C⟫ · KAPI D ⟪D⟫. Kullanıcı kabulü, main merge ve Render dağıtımı yok. [Görev](../../P59-BORSA-ILAN0.md) (görev dalında) · [Devir](P59-BORSA-ILAN0-DEVIR.md) · [Kanıt](evidence/p59-borsa-ilan0/)
+**Karar: p59 yayın adayı DEĞİL; ürün kimliği 96h10p58 / MP.8.9b57 korunur, PR taslak kalır.** KAPI A **KISMEN** · KAPI B **TAMAM** · KAPI C **KISMEN** · KAPI D **KISMEN**. Kullanıcı kabulü, main merge ve Render dağıtımı yok. [Görev](../../P59-BORSA-ILAN0.md) (görev dalında) · [Devir](P59-BORSA-ILAN0-DEVIR.md) · [Kanıt](evidence/p59-borsa-ilan0/)
 
 ## 1. Kaynak, dal ve HEAD
 
@@ -19,9 +19,13 @@
 | `cef46ef2` | F: masada zorunlu kargo kalıcı kilit değil (`dealCargoEff`, MP SG/U kök nedeni) + A6; p58 eşdeğerlik testi; U1/U5/Y3 R1'e göre Etki ödemesi |
 | `86102106` | F: PWA gelen kutusu vakası Etki ödemesi; SP Chromium + p58 negatif kontrol; perf kontrol noktası aracı |
 | `41ca12a0` | F: eski kayıttaki bekleyen anlık normal mal teklifi geçersiz (gelen kutusu `sync` + MP `dipSweep`), eşdeğerlik (4), MP M6, p58 geri dönüş aracı |
-| ⟪SON⟫ | kanıt, rapor, devir, plasebo seçeneği, ekonomi aracı |
+| `400629ac`, `b227c089` | F: tam Node kanıtı, adaptörsüz karşılaştırma, geri dönüş ölçümü, plasebo seçeneği, ekonomi aracı; eşdeğerlik (2) §8'e göre |
+| `bc12c31a` | D: AI ilan adayları sırası (aylık → açık için alış → fazla satışı), B10 |
+| `3625dca6` | E: hızlı aylık ilan görev §7 ifadesiyle (alış 20 enerji/ay ↔ 15 mineral/ay), Chromium U5, plasebo bant aracı |
+| `a370dde7`, `94dd8296`, `55bc930b` | F: MP T / TA / O yardımcıları R1'e göre (Etki ödemesi) |
+| `e504c18b`, `7d2ca65f`, son | R: rapor, devir, kampanya / MP / perf / Node kanıtı, CODEX-SON-RAPOR, CLAUDE.md |
 
-**Değişen dosyalar (görev dalına göre, kanıt PNG/JSON hariç).** Çalışma zamanı (7 / 19): `ai.js` (+22/−), `commerce.js` (+398), `diplomacy.js` (+30), `economy.js` (+6), `inbox.js` (+4), `index.html` (+8), `main.js` (+7), `ui.js` (+214/−), `RELEASE-MANIFEST.json` (yalnız 8 dosya SHA'sı; `build` 96h10p58 aynı). MP: `research/mp0/mp-core.js`, `research/mp6/client/guest-stars.js`. Testler: `tests/p59_borsa_ilan_test.js` (yeni, 15), `tests/p59_borsa_ilan_mp_test.js` (yeni, 6), `tests/p59_borsa_ilan_equivalence_test.js` (yeni, 6), `tests/p59_legacy_instant_guard_test.js` (yeni, 3), `tests/browser-p59-borsa-sp.cjs` (yeni), `tests/helpers/p59-borsa-ilan0-mp.cjs` (yeni, `MP8_SCEN=BI`), `tests/helpers/p59-legacy-instant.js` (yeni), `tests/helpers/p59-borsa-ilan0-reviewed.json` (yeni), `tests/browser-mp8.cjs`, `tests/browser-96h10.cjs`, `tests/helpers/{ticaret-ag1-mp,mp-diplo5-mp,mp-deal-sys0-mp}.cjs`, `tests/helpers/{runtime,browser-scripts,ui-preservation}.js`, `tests/{mp62_core,mp64_market,ticaret_ag1,faz96b_accounting,faz96h5_doctrine_engine,perf1_equivalence}_test.js`. Araçlar: `tools/p59-reviewed-gen.cjs`, `research/p59-borsa-ilan0/{gozlem.js,kampanya.sh,ozet.cjs,ekonomi.cjs,legacy-off.cjs,perf-kayit.cjs,geri-donus.cjs}`. Tam liste: `git diff --stat 9b2da075 HEAD`.
+**Değişen dosyalar (görev dalına göre, kanıt PNG/JSON hariç).** Çalışma zamanı (7 / 19): `ai.js` (+22/−), `commerce.js` (+398), `diplomacy.js` (+30), `economy.js` (+6), `inbox.js` (+4), `index.html` (+8), `main.js` (+7), `ui.js` (+214/−), `RELEASE-MANIFEST.json` (yalnız 8 dosya SHA'sı; `build` 96h10p58 aynı). MP: `research/mp0/mp-core.js`, `research/mp6/client/guest-stars.js`. Testler: `tests/p59_borsa_ilan_test.js` (yeni, 16), `tests/p59_borsa_ilan_mp_test.js` (yeni, 6), `tests/p59_borsa_ilan_equivalence_test.js` (yeni, 6), `tests/p59_legacy_instant_guard_test.js` (yeni, 3), `tests/browser-p59-borsa-sp.cjs` (yeni), `tests/helpers/p59-borsa-ilan0-mp.cjs` (yeni, `MP8_SCEN=BI`), `tests/helpers/p59-legacy-instant.js` (yeni), `tests/helpers/p59-borsa-ilan0-reviewed.json` (yeni), `tests/browser-mp8.cjs`, `tests/browser-96h10.cjs`, `tests/helpers/{ticaret-ag1-mp,mp-diplo5-mp,mp-deal-sys0-mp,mp-techlux0-mp,ticaret-ai-sonkabul0-mp,mp-sync-fed0-mp}.cjs`, `tests/helpers/{runtime,browser-scripts,ui-preservation}.js`, `tests/{mp62_core,mp64_market,ticaret_ag1,faz96b_accounting,faz96h5_doctrine_engine,perf1_equivalence}_test.js`. Araçlar: `tools/p59-reviewed-gen.cjs`, `research/p59-borsa-ilan0/{gozlem.js,kampanya.sh,ozet.cjs,ekonomi.cjs,bant.cjs,legacy-off.cjs,perf-kayit.cjs,geri-donus.cjs}`. Tam liste: `git diff --stat 9b2da075 HEAD`.
 
 ## 2. Eski ve yeni ticaret
 
@@ -162,11 +166,30 @@ Bütün MP koşuları: üretim kipindeki relay süreci + TLS vekili + oyuncu ba�
 
 ## 10. CPU
 
-⟪PERF⟫
+`research/ticaret-teslim-degeri0/perf-abba.cjs <p58 kök> <p59 kök> <kayıt>`: aynı Node sürecinde iki ayrı vm çalışma zamanı, her örnek aynı Save8'den bir oyun ayı (gerçek saat, `process.hrtime`), ABBA sırası, ısınma, örnek başına Save8 SHA. Kayıtlar p59 kodunda 120 ay oynatıldı (`perf-kayit.cjs`); "borsa" kayıtları 24. ayda Konsey + borsaKur fikstürüyle açılmış borsa içerir (ulu: 26 ilan geçmişi, 8 borsa sözleşmesi). 4 çekirdekli kapsayıcı; MP / Node kuyruğu dururken koşuldu. Δ = (p59 − p58) / p58.
+
+| Kayıt | N / kol | p58 p95 (ms/ay) | p59 p95 | **Δ p95** | Δ p50 | Δ ortalama | A/A Δ p95 / p50 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 100 sistem / 9 AI (`ulu-11`, ay 120) | 16 | 439,4 | 437,5 | **−0,43 %** | +9,84 % | +5,87 % | −2,91 % / +6,03 % |
+| 100 / 9, borsa açık | 16 | 628,9 | 589,8 | **−6,21 %** | +0,36 % | −4,14 % | — |
+| 500 sistem / 16 AI (`s500-23`, ay 120) | 12 | 2.603,4 | 2.548,9 | **−2,09 %** | −0,09 % | −3,11 % | −0,76 % / −4,09 % |
+| 500 / 16, borsa açık | 12 | 1.440,8 | 1.420,2 | **−1,43 %** | +2,91 % | +0,51 % | — |
+
+- **Kapı (p95 ≤ +%5): dört kayıtta da geçti.** Ölçüm gürültüsü A/A ile ±%3 (p95) / ±%6 (p50).
+- Dikkat: 100 sistemde p50 +%9,84, A/A p50 bandından (+%6,03) biraz büyük. p95 ve ortalama bant içinde. `Commerce.aiOpportunityTick` + `aiTick` payı ayda ~7–8 ms (p58) → ~7,3 ms (p59); borsa açıkken 17,8 → 19,8 ms (+2 ms/ay: `boardAiTick`). p50 farkı Commerce dışında, R1 ile ayrışan AI kararlarının (farklı oyun durumu) maliyeti olabilir; ayrıştırılmadı.
+- Save8 SHA'ları AB kollarında farklı (beklenen: p59 AI kararı bilinçli farklı); A/A kollarında aynı.
+- Ham: [perf](evidence/p59-borsa-ilan0/perf/) (`ab-*.json/.out`, `aa-*.json/.out`).
 
 ## 11. Kapı kararları
 
-⟪KAPILAR⟫
+| Kapı | Karar | Gerekçe |
+|---|---|---|
+| **A** anlık aktarım kapalı, istisnalar sağlam, ekonomi korunmuş | **KISMEN** | Kapalı: doğal 7 kampanyada siyasi olmayan anlık normal mal 0 (p58: 42–131), başarılı `marketTrade` 0, UI / MP / AI / eski kayıt yolları kapalı (A1–A6, M5–M6, eşdeğerlik 4). İstisnalar sağlam (savaş tazminatı, barış, vasallık, savaş desteği, Etki / Araştırma, stratejik fiziksel ticaret). **Ekonomi korunmuş kanıtlanamadı:** kriz / kıtlık artmadı, büyüme metrikleri karışık, ama net enerji gelirinde 8 bant dışı vakanın 7'si altta ve 500/23 180. ay koloni / gemi / teknoloji bandın altında (n = 3 plasebo, §6). |
+| **B** kontrollü uçtan uca | **TAMAM** | B1 aylık 20 enerji ↔ 15 mineral, B2 "300 yiyecek ↔ ?" çok AI teklifi + insan son onayı, AI–AI açık karşı teklif, ≥2 konvoy teslimi; MP host + 2 misafir `BI` 7 / 0; SP Chromium 3 çözünürlük; onaysız teklif hiçbir şey tüketmez; çift kabul / ödeme / yükleme / teslim yok. |
+| **C** AI doğal kanıt | **KISMEN** | Doğal oyunda borsa hiç açılmıyor (AI `borsaKur` önermiyor; p58 ile aynı) → doğal ilan 0. Borsa açıkken (kontrollü kol) 100/9 tohumlarının **5 / 5**'inde AI–AI ilan → teklif → karşı teklif → kabul → gerçek konvoy teslimi (30 sözleşme, 33 teslim, 1.383 birim; 2–8 farklı AI ilan veren); 500/16'da 0 sözleşme (rota / ikmal / temas). AI aylık ve sabit fiyatlı ilan kullanmıyor. |
+| **D** Save8 / MP / Android / PWA / perf / ekonomi | **KISMEN** | PASS: Save8 / RNG eşdeğerliği 6 / 0, eski kayıt, MP 14 senaryo (O / T / TA p58 ile eşit), PWA 27 / 0, perf p95 dört kayıtta ≤ +%5, Node ⟪NODEK⟫. Eksik: fiziksel Android NOT RUN, p58'e geri dönüş güvenli ama ret değil, ekonomi riski (A), çok sayıda eski Chromium paketi koşulmadı. |
+
+**Sonuç: dört kapı birlikte geçmediği için p59 yayını YOK.** Ürün kimliği 96h10p58 / MP.8.9b57, ZIP üretilmedi, `RELEASE-MANIFEST.json` yalnız değişen çalışma zamanı dosyalarının SHA'sını taşır (`python3 tools/verify-release.py` DOĞRULANDI, build 96h10p58). PR taslak kalır.
 
 ## 12. Doğrulanan hatalar ve açık riskler
 
@@ -192,8 +215,21 @@ Bütün MP koşuları: üretim kipindeki relay süreci + TLS vekili + oyuncu ba�
 ## 13. NOT RUN
 
 - Fiziksel Android cihaz, LAN, gerçek internet, canlı Render: NOT RUN (Chromium yatay telefon görünümleri yalnız masaüstü öykünmesi).
-⟪NOTRUN⟫
+- Doğal kampanya 300 ay: koşulmadı (120 / 180 / 240 ay koşuldu).
+- 500 / 16 doğal kampanya 23 ve 404 dışındaki tohumlar (11 / 42 / 123): koşulmadı (görev 5 tohum × iki boyut; 500/16'da 2 tohum).
+- Ortalama ETA (kampanya): ölçülmedi (gözlemci kaydetmiyor).
+- Eski Chromium paketleri `browser-mp3/4/5/6/61/74`, `browser-96h52/61/71/8/9`, `browser-mp-diplo5-sp`, `MP8_SCEN` A / B / C / R / N / I / J / W / K / L / S / F / E / D / G / P / M / X: bu fazda koşulmadı.
+- `RELEASE-<faz>.json`, ZIP, sürüm yükseltmesi: kapılar geçmediği için yapılmadı (bilinçli).
 
 ## 14. Ham ölçüm yolları
 
-⟪YOLLAR⟫
+Kanıt kökü `reports/codex/evidence/p59-borsa-ilan0/`:
+
+- `node/` — tam Node konsolu (`konsol.log.gz`), paket sonuçları (`paketler.tar.gz`), ortam, adaptörsüz karşılaştırma (`eski-paket-adaptorsuz.json`), eşdeğerlik (`esdegerlik.log/json`); son tam koşu `node-son/`.
+- `kampanya/` — `ozet.tsv/json` (doğal + kontrollü kollar), `bant-n59.tsv/json` (plasebo bandı), `ekonomi-n58-n59.tsv/json`, `p59-gozlem.json.gz` (42 koşunun ham gözlemi: n58 / n59 / pl58-6 / pl58-12 / f59 / f59b).
+- `perf/` — ABBA ve A/A JSON + çıktı, kayıt üretim günlükleri.
+- `mp8-BI/`, `mp8-TA/`, `mp8-kuyruk/` (O / T / TA / Z p58 karşılaştırmalı, SE / Q / TB / TR; ilk FAIL günlükleri dahil).
+- `browser-sp/`, `browser-sp-p58/` (negatif kontrol), `tarayici/` (PWA).
+- `geri-donus.json` (p58'e geri dönüş).
+
+Araçlar: `research/p59-borsa-ilan0/{gozlem.js, kampanya.sh, ozet.cjs, ekonomi.cjs, bant.cjs, legacy-off.cjs, perf-kayit.cjs, geri-donus.cjs}`, `tools/p59-reviewed-gen.cjs`.
