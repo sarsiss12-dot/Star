@@ -4,7 +4,8 @@
    (1) Bu faz BİLEREK AI kararını değiştirir (R1): siyasi yükümlülük içermeyen pakette normal mal yerine Etki (aiSweetEtk, masraf payı,
        açığı kapatma sırası), anlık borsa takası yok, Galaktik Borsa ilanları (yalnız borsaKur açıkken). Tetik = ilk dealPolitical(...)=false
        değerlendirmesi, aiSweetEtk, marketTrade ya da ilan defteri işlemi. Tetikten ÖNCEKİ her ay iki kol birebir olmalı.
-   (2) Eski kayıt: kontrolde 60 ay oynanmış Save8 adayda açılır, yükle → kaydet bayt bayt aynı (kullanılmayan ilan defteri kayda yazılmaz).
+   (2) Eski kayıt: kontrolde 60 ay oynanmış Save8 adayda açılır, yükle → kaydet bayt bayt aynı (kullanılmayan ilan defteri kayda yazılmaz);
+       tek istisna §8: kayıtta bekleyen anlık normal mal teklifi yüklemede gerekçeyle geçersizleşir (yalnız bu kayıtlar ayıklanıp karşılaştırılır).
    (4) Eski kayıtta bekleyen anlık mineral teklifi (p58 UI.aiOffer) p59'da DiplomaticInbox.sync ile geçersiz (gerekçe kayıtlı, kart kalkar);
        kabul edilemez, stok değişmez.
    (3) Aday kendi içinde belirlenimci: aynı tohum iki ayrı süreçte 36 ay Save8 + RNG birebir. */
@@ -32,9 +33,16 @@ else{
  try{const a=runtime({root:CTL});a.run(`resetSetupNaming();Object.assign(CFG,{seed:11,size:'ulu',aiCount:9});setupGame({...CFG});G.autoSave=false;`+STEP);
    for(let m=0;m<60;m++)a.run('__step()');const save=a.run('serialize()');
    const b=runtime({root:ROOT});b.sb.S=save;assert.equal(b.run('deserialize(S)'),true,'kontrol kaydı açıldı');
-   const c=runtime({root:CTL});c.sb.S=save;c.run('deserialize(S)');assert.equal(b.run('serialize()'),c.run('serialize()'),'yükle → kaydet: aday = kontrol bayt bayt');
-   assert.equal(b.run('!!(G.market&&G.market.board)'),false,'eski kayıtta ilan defteri yok');
-   pass++;console.log('PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt bayt bayt aynı, ilan defteri eklenmez');}
+   const c=runtime({root:CTL});c.sb.S=save;c.run('deserialize(S)');
+   /* R1 (§8): kayıttaki bekleyen anlık normal mal teklifi yüklemede gerekçeyle geçersizleşir; başka her bayt kontrolle aynı olmalı. */
+   const inv=JSON.parse(b.run(`JSON.stringify((G.diplomaticInbox?.records||[]).filter(r=>r.status==='invalid'&&r.finished===G.day&&/anlık aktarılamaz|Aylık ödeme yalnız/.test(r.why||'')).map(r=>({id:r.id,uid:r.note?.uid??null,items:(()=>{const d=DiplomaticInbox.deal(r);return d?(d.give||[]).concat(d.want||[]):null;})()})))`));
+   for(const x of inv)assert.ok(x.items&&b.run(`dealInstantGoodsIssue(${JSON.stringify(x.items)})`),'geçersizleşen kayıt gerçekten anlık mal içeriyor: '+JSON.stringify(x));
+   const strip=s=>{const o=JSON.parse(s),ids=new Set(inv.map(x=>x.id)),uids=new Set(inv.map(x=>x.uid).filter(u=>u!==null));
+     if(o.diplomaticInbox)o.diplomaticInbox.records=o.diplomaticInbox.records.filter(r=>!ids.has(r.id));if(Array.isArray(o.inbox))o.inbox=o.inbox.filter(n=>!uids.has(n.uid));return JSON.stringify(o);};
+   const sb=b.run('serialize()'),sc=c.run('serialize()');
+   if(!inv.length)assert.equal(sb,sc,'yükle → kaydet: aday = kontrol bayt bayt');else assert.equal(strip(sb),strip(sc),'yükle → kaydet: R1 ile geçersizleşen '+inv.length+' kayıt dışında aday = kontrol');
+   assert.equal(b.run('!!(G.market&&G.market.board)'),false,'eski kayıtta ilan defteri yok');rows.push({oldSaveInvalidated:inv.map(x=>({id:x.id,items:x.items}))});
+   pass++;console.log('PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt '+(inv.length?'R1 ile geçersizleşen '+inv.length+' bekleyen anlık mal teklifi dışında ':'')+'bayt bayt aynı, ilan defteri eklenmez');}
   catch(e){fail++;console.log('FAIL eski kayıt uyumu\n'+(e&&e.stack||e).slice(0,1500));}
  try{const a=runtime({root:CTL});a.run(`resetSetupNaming();Object.assign(CFG,{seed:11,size:'orta',aiCount:6});setupGame({...CFG});G.autoSave=false;G.feds=[];
      const o=G.emps.find(e=>e.ai&&!e.dead&&!e.wild);o.contact[0]=G.p.contact[o.id]=true;o.war[0]=G.p.war[o.id]=false;o.res.min=Math.max(o.res.min,500);
