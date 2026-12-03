@@ -20,6 +20,10 @@
 const path = require('node:path');
 
 const LEGACY_INSTANT_SUITES = new Set([
+  'faz95e_news_test.js',
+  'faz95c1_diplomacy_test.js',
+  'faz86e_diplomacy_center_test.js',
+  'faz85e_event_inbox_continuity_test.js',
   'faz86b_deal_engine_test.js',
   'faz86c_1_quote_effective_plan_test.js',
   'faz86c_2_transaction_test.js',
@@ -64,6 +68,7 @@ const LEGACY_INSTANT_SOURCE =
 // Bu paketlerde sandbox içinde her paket "siyasi" sayılır: algoritmanın eski
 // para birimiyle davranışı korunur, Etki dalı burada sınanmaz.
 const LEGACY_POLITICAL_SUITES = new Set([
+  'faz86e_diplomacy_center_test.js',   // masa önizlemesi / AI karşı teklif içeriği (UI R1 kargo dönüşümü + Etki karşılığı)
   'faz86c_3_ai_negotiation_test.js',
   'faz86c_4_reciprocal_offers_test.js',
   'faz86c_strict_deal_ai_test.js',

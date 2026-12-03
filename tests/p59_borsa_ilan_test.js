@@ -8,6 +8,7 @@
    A3  siyasi istisna: savaş tazminatı (barış + res) ve Etki (◈) ödemesi geçer; Etki + fiziksel kargo karışığında mal konvoyla gider.
    A4  hediye tek yönlü fiziksel kargo: alıcıya yalnız varışta yazılır; ilişki kazancı varışta.
    A5  AI'nın ticari teklif terimleri (aiProposeTerms) normal kaynak istemez; siyasi barış tazminatı aynen.
+   A6  masa: boş masada zorunlu kargo kalıcı kilit değil (MP SG/U'da bulunan kusur): siyasi madde eklenince anlık ödeme seçilebilir.
    B1  sabit fiyatlı aylık ilan (20 Enerji / 30 gün ⇄ 15 Mineral / 30 gün, 12 ay): teklif, son onay, iki yönlü borsa sözleşmesi, imzada
        stok değişmez, her sefer gerçek konvoyla; ikinci kabul / ikinci teklif reddi.
    B2  serbest fiyat ('?'): 60 Yiyecek satılık; üç AI kendi turunda farklı karşılık önerir; AI turu insanın ilanını KABUL ETMEZ;
@@ -82,6 +83,15 @@ test('A5 · AI ticari teklif terimleri normal kaynak istemez; siyasi tazminat yo
   const r=J(h,`(()=>{const out=[];for(const b of [0,2,3]){const t=aiProposeTerms(G.emps[1],G.emps[b],'pact');out.push(t.give.concat(t.want).filter(i=>i.t==='res'||i.t==='tribute').map(i=>i.t+':'+i.r));}
     return {out,pol:typeof dealPolitical==='function'&&dealPolitical([{t:'peace'}])};})()`);
   assert.ok(r.out.flat().every(k=>k==='res:etk'),'yalnız Etki '+JSON.stringify(r.out));assert.equal(r.pol,true);});
+
+test('A6 · masa: boş masada zorunlu kargo kalıcı kilit değildir — siyasi madde eklenince anlık ödeme seçilebilir, çıkarılınca yine kargo',()=>{
+  const h=world();
+  const r=J(h,`(()=>{const o=[];const t=()=>UI.deal.give.map(i=>i.t).join(','),off=()=>['modal','diploPane','dpBody'].some(id=>(document.getElementById(id)?.innerHTML||'').includes('data-a="dealCargoMode" data-x="off"'));UI.openDeal(1);UI.drawDeal();o.push(UI.dealCargoEff(UI.deal));
+    UI.deal.give.push({t:'res',r:'min',v:50});UI.drawDeal();o.push(t());
+    UI.deal.want.push({t:'peace'});UI.drawDeal();o.push(t(),off());
+    UI.act('dealCargoMode','on');o.push(t());UI.act('dealCargoMode','off');o.push(t());
+    UI.deal.want=[];UI.drawDeal();o.push(t(),off());return o;})()`);
+  assert.deepEqual(r,[true,'cargo','res',true,'cargo','res','cargo',false],'etkin teslim yöntemi '+JSON.stringify(r));});
 
 test('B1 · sabit fiyatlı aylık ilan: teklif, son onay, iki yönlü borsa sözleşmesi, imzada stok aynı, her sefer konvoyla',()=>{
   const h=world();

@@ -5714,10 +5714,13 @@ const UI = {
     this.dealCounter=saved?saved.counter:null;this.dealMsg=saved?saved.msg:'';
     this.drawDeal();
   },
+  /* P59-BORSA-İLAN.0 R1: etkin teslim yöntemi. Siyasi yükümlülük (barış, vasallık, savaşa destek…) varken oyuncunun seçimi; yoksa
+     normal mal her zaman fiziksel kargo. Boş masada verilen "siyasi değil" kararı sonradan eklenen siyasi maddeyi kilitlemez. */
+  dealCargoEff(d){if(!d)return false;return typeof dealPolitical==='function'&&!dealPolitical(d.give.concat(d.want))?true:!!d.cargoMode;},
   drawDeal(){
     {const d0=this.deal;if(d0){if(d0.cargoMode===undefined)d0.cargoMode=d0.give.concat(d0.want).some(i=>i.t==='cargo');   /* TİCARET-AĞ.1: seçilen teslim yöntemi maddelere yansır */
-      if(typeof dealPolitical==='function'&&!dealPolitical(d0.give.concat(d0.want)))d0.cargoMode=true;   /* P59-BORSA-İLAN.0 R1: siyasi yükümlülük yoksa normal mal yalnız fiziksel */
-      for(const it of d0.give.concat(d0.want)){if(d0.cargoMode&&it.t==='res'&&Commerce.resources.includes(it.r))it.t='cargo';else if(!d0.cargoMode&&it.t==='cargo'&&!isStrategicResource(it.r))it.t='res';}}}
+      const cm0=this.dealCargoEff(d0);   /* P59-BORSA-İLAN.0 R1: siyasi yükümlülük yoksa normal mal yalnız fiziksel (her çizimde; seçim kalıcı ezilmez) */
+      for(const it of d0.give.concat(d0.want)){if(cm0&&it.t==='res'&&Commerce.resources.includes(it.r))it.t='cargo';else if(!cm0&&it.t==='cargo'&&!isStrategicResource(it.r))it.t='res';}}}
     this.ensureDiploWorld();
     const d = this.deal;
     if (!d) return;
@@ -5739,7 +5742,7 @@ const UI = {
                    born:d.born, expires:d.expires}) : null;
     /* TİCARET-AĞ.1: iki ayrı teslim yöntemi — anlık kaynak takası (p49 diplomasisi) / fiziksel kargo (liman + rota) */
     if(d.give.concat(d.want).some(it=>(it.t==='res'||it.t==='cargo')&&Commerce.resources.includes(it.r))){
-      const cm=!!d.cargoMode,pol=typeof dealPolitical==='function'&&dealPolitical(d.give.concat(d.want));   /* P59 R1: anlık ödeme yalnız siyasi yükümlülükte */
+      const cm=this.dealCargoEff(d),pol=typeof dealPolitical==='function'&&dealPolitical(d.give.concat(d.want));   /* P59 R1: anlık ödeme yalnız siyasi yükümlülükte */
       h+=`<div class="dealCargoMode" data-mode="${cm?'cargo':'instant'}"><span class="mini">Mal teslimi:</span>
         ${pol?`<button class="abtn ${cm?'':'pri'}" data-a="dealCargoMode" data-x="off">Anlık Ödeme (siyasi yükümlülük)</button>`:''}
         <button class="abtn ${cm?'pri':''}" data-a="dealCargoMode" data-x="on">▣ Fiziksel Kargo ile Gönder</button>

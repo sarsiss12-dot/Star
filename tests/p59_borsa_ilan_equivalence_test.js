@@ -1,0 +1,41 @@
+'use strict';
+/* P59-BORSA-İLAN.0 — tek oyunculu eşdeğerlik (kontrol = p58 görev tabanı, STARS_CONTROL_ROOT = git archive 9b2da075; yoksa NOT RUN).
+   Aynı tohumdan yeni oyun, kontrol ve aday aynı gerçek gün adımlarıyla; her ay Save8 SHA-256 + RNG.
+   (1) Bu faz BİLEREK AI kararını değiştirir (R1): siyasi yükümlülük içermeyen pakette normal mal yerine Etki (aiSweetEtk, masraf payı,
+       açığı kapatma sırası), anlık borsa takası yok, Galaktik Borsa ilanları (yalnız borsaKur açıkken). Tetik = ilk dealPolitical(...)=false
+       değerlendirmesi, aiSweetEtk, marketTrade ya da ilan defteri işlemi. Tetikten ÖNCEKİ her ay iki kol birebir olmalı.
+   (2) Eski kayıt: kontrolde 60 ay oynanmış Save8 adayda açılır, yükle → kaydet bayt bayt aynı (kullanılmayan ilan defteri kayda yazılmaz).
+   (3) Aday kendi içinde belirlenimci: aynı tohum iki ayrı süreçte 36 ay Save8 + RNG birebir. */
+const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),fs=require('fs'),{runtime}=require('./helpers/runtime');
+const CTL=process.env.STARS_CONTROL_ROOT;let pass=0,fail=0;const ROOT=path.resolve(__dirname,'..');
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const STEP=`var __step=()=>{const m0=Math.floor(G.day/30);let g=0;while(Math.floor(G.day/30)<m0+1&&g++<20000){const pm=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);if(Math.floor(G.day/30)>pm)monthTick();}};`;
+const TRIG=`var TRIG=null;const T=k=>{if(TRIG===null)TRIG={d:G.day,k};};
+{const f=dealPolitical;dealPolitical=function(){const r=f.apply(this,arguments);if(!r)T('dealPolitical=false');return r;};}
+{const f=aiSweetEtk;aiSweetEtk=function(){T('aiSweetEtk');return f.apply(this,arguments);};}
+{const f=marketTrade;marketTrade=function(){T('marketTrade');return f.apply(this,arguments);};}
+for(const k of ['boardPost','boardBid','boardAccept','boardCounter'])if(Commerce[k]){const f=Commerce[k];Commerce[k]=function(){T(k);return f.apply(this,arguments);};}`;
+function run(root,seed,size,ais,months,cand){const h=runtime({root});
+  h.run(`resetSetupNaming();Object.assign(CFG,{seed:${seed},size:'${size}',aiCount:${ais}});setupGame({...CFG});G.autoSave=false;`+STEP+(cand?TRIG:'var TRIG=null;'));
+  const out=[];for(let m=0;m<months;m++){h.run('__step()');out.push(sha(h.run('serialize()'))+':'+h.run('RND_STATE'));}
+  return {out,trig:JSON.parse(h.run('JSON.stringify(TRIG)'))};}
+const rows=[];
+if(!CTL||!fs.existsSync(path.join(CTL,'ai.js'))){console.log('NOT RUN: STARS_CONTROL_ROOT (p58 görev tabanı sabit kopya kökü, git archive 9b2da075) verilmedi');console.log('GEÇEN: 0 KALAN: 0');}
+else{
+ for(const [seed,size,ais] of [[11,'orta',6],[22,'orta',6],[404,'ulu',9]])try{const a=run(CTL,seed,size,ais,48,false),b=run(ROOT,seed,size,ais,48,true);
+   const diff=b.out.findIndex((x,k)=>x!==a.out[k]),tm=b.trig?Math.floor(b.trig.d/30):null;rows.push({seed,size,ais,firstDiffMonth:diff<0?null:diff+1,trigger:b.trig});
+   if(diff>=0)assert.ok(tm!==null&&diff>=tm-1,'seed '+seed+': ayrışma '+(diff+1)+'. ay, tetik '+(b.trig?b.trig.k+' gün '+Math.floor(b.trig.d):'yok'));
+   pass++;console.log('PASS seed '+seed+' '+size+'/'+ais+' 48 ay · '+(diff<0?'48 ay birebir':'tetikten önce birebir; ilk ayrışma '+(diff+1)+'. ay')+' · tetik '+(b.trig?b.trig.k+' gün '+Math.floor(b.trig.d):'yok'));}
+  catch(e){fail++;console.log('FAIL seed '+seed+'\n'+(e&&e.stack||e).slice(0,1500));}
+ try{const a=runtime({root:CTL});a.run(`resetSetupNaming();Object.assign(CFG,{seed:11,size:'ulu',aiCount:9});setupGame({...CFG});G.autoSave=false;`+STEP);
+   for(let m=0;m<60;m++)a.run('__step()');const save=a.run('serialize()');
+   const b=runtime({root:ROOT});b.sb.S=save;assert.equal(b.run('deserialize(S)'),true,'kontrol kaydı açıldı');
+   const c=runtime({root:CTL});c.sb.S=save;c.run('deserialize(S)');assert.equal(b.run('serialize()'),c.run('serialize()'),'yükle → kaydet: aday = kontrol bayt bayt');
+   assert.equal(b.run('!!(G.market&&G.market.board)'),false,'eski kayıtta ilan defteri yok');
+   pass++;console.log('PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt bayt bayt aynı, ilan defteri eklenmez');}
+  catch(e){fail++;console.log('FAIL eski kayıt uyumu\n'+(e&&e.stack||e).slice(0,1500));}
+ try{const x=run(ROOT,23,'orta',6,36,false),y=run(ROOT,23,'orta',6,36,false);const d=x.out.findIndex((v,k)=>v!==y.out[k]);
+   assert.equal(d,-1,'aday kendi içinde '+(d+1)+'. ay ayrıştı');pass++;console.log('PASS aday belirlenimci: seed 23 orta/6 36 ay iki koşu Save8 + RNG birebir');}
+  catch(e){fail++;console.log('FAIL belirlenimcilik\n'+(e&&e.stack||e).slice(0,1500));}
+ if(process.env.STARS_EQ_OUT)fs.writeFileSync(process.env.STARS_EQ_OUT,JSON.stringify(rows,null,1)+'\n');
+ console.log(`GEÇEN: ${pass} KALAN: ${fail}`);if(fail)process.exitCode=1;}
