@@ -8,6 +8,7 @@
    K3  openResolutions: Savunma Paktı yalnız krizde açık (startCouncilVote ile aynı kapı; eski tıkanma).
    K5  hedefli yasa (Savaş Yasağı …) yalnız hedef değişecekse yeniden oylanır (aynı hedefe yeniden oylama Konsey oturumunu harcıyordu).
    K4  borsaKur oylaması: AI uzak / yerel insan adına oy yazmaz (insan oyu bekler); muhalefet çoğunluğunda yasa geçmez, borsa kapalı.
+   K6  reddedilmiş parya oylaması aynı adaya 36 ay içinde yeniden açılmaz (mevcut lastVote; yeni alan yok).
    F1  ücret eşleşmede: ilan / iptal / süre dolumu ücretsiz; başarılı son onayda tek kanonik kayıt; ikinci kabulde ikinci ücret yok.
    F2  son onayda ücret için Etki yetmezse eşleşme olmaz, teklif bekler, hiçbir şey tüketilmez; Etki gelince aynı teklif onaylanır.
    F3  insanın tek seferlik ilanı hat hacmini aşarsa açık neden ("en fazla N"); miktar gizlice değişmez; N ile ilan açılır.
@@ -87,6 +88,17 @@ test('K5 · hedefli yasa yalnız hedef değişecekse yeniden oylanır: yürürl�
     return {t,a,same,changed,cache:before===after};})()`);
   assert.equal(Number.isInteger(r.t),true);assert.equal(r.a,true,'hiç hedeflenmemiş: açık');assert.equal(r.same,false,'aynı hedefe yeniden oylama yok');
   assert.equal(r.changed,true,'hedef değişecekse açık');assert.equal(r.cache,true,'güç önbelleği korunur');});
+
+test('K6 · reddedilmiş parya oylaması aynı adaya 36 ay içinde yeniden açılmaz; aday değişince / süre dolunca / arada başka oylama olunca açık',()=>{
+  const h=world(false);h.run(`G.council=Object.assign({},COUNCIL,{laws:{}});pariahCandidate=()=>G.emps[2];`);
+  const r=J(h,`(()=>{const c=G.council,o=()=>openResolutions().includes('parya');const a=o();
+    c.lastVote={key:'parya',appliedTarget:2,passed:false,ended:G.day};const same=o();
+    c.lastVote.appliedTarget=3;const other=o();c.lastVote.appliedTarget=2;c.lastVote.ended=G.day-1080;const old=o();
+    c.lastVote={key:'savasYasak',appliedTarget:2,passed:false,ended:G.day};const between=o();
+    c.lastVote={key:'parya',appliedTarget:2,passed:false,ended:G.day};prepareCouncilVote();return {a,same,other,old,between,camp:c.campaign&&c.campaign.key};})()`);
+  console.log('K6 '+JSON.stringify(r));
+  assert.equal(r.a,true);assert.equal(r.same,false,'aynı adaya yeniden parya yok');assert.equal(r.other,true);assert.equal(r.old,true);assert.equal(r.between,true);
+  assert.notEqual(r.camp,'parya','kampanya parya ile açılmadı');});
 
 test('K4 · borsaKur oylaması: insan oyu AI tarafından yazılmaz; muhalefet çoğunluğunda yasa geçmez, borsa kapalı kalır',()=>{
   const h=world(false);h.run(COUNCIL_ONLY_BORSA);

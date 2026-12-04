@@ -5069,7 +5069,7 @@ function startCouncilVote(kampanya){
       /* FAZ 37: çoklu parya — aday zaten parya değilse önerilebilir */
       if (!paryaAday) return false;
       const map = (typeof pariahMap === 'function') ? pariahMap() : {};
-      return !map[paryaAday.id];
+      return !map[paryaAday.id] && !paryaRejectedRecently(paryaAday.id);
     }
     if (k === 'birlesme') return krizVar && !c.laws.birlesme;
     if (k === 'savunmaPakti') return krizVar && !c.laws.savunmaPakti;
@@ -7805,6 +7805,13 @@ function borsaKurNeed(e){
   return out;
 }
 /* Son Konsey oylaması borsaKur'u 3 yıl içinde reddettiyse (kamu kaydı c.lastVote; yeni kayıt alanı yok). */
+/* P60: aynı adaya karşı reddedilmiş parya oylaması 36 ay içinde yeniden açılmaz (yalnız mevcut kamu lastVote kaydı; yeni Save8 alanı yok).
+   500/23 doğal kolda Konsey aynı devlete karşı üç oturum üst üste parya reddetti (200/218/236. ay; p59 ulu-11'de de üç ret): her oturum boşa
+   gidiyor, gündemdeki diğer yasalar (borsaKur dahil) masaya gelemiyordu. Aday değişirse ya da arada başka bir oylama olursa kapı kalkar. */
+function paryaRejectedRecently(id){
+  const v = G.council && G.council.lastVote;
+  return !!(v && v.key === 'parya' && !v.passed && v.appliedTarget === id && Number.isFinite(v.ended) && G.day - v.ended < 1080);
+}
 function borsaKurRejectedRecently(){
   const v = G.council && G.council.lastVote;
   return !!(v && v.key === 'borsaKur' && !v.passed && Number.isFinite(v.ended) && G.day - v.ended < 1080);
@@ -7865,7 +7872,7 @@ function openResolutions(){
       /* FAZ 37: çoklu parya — aday zaten parya değilse önerilebilir */
       if (!paryaAday) return false;
       const map = (typeof pariahMap === 'function') ? pariahMap() : {};
-      return !map[paryaAday.id];
+      return !map[paryaAday.id] && !paryaRejectedRecently(paryaAday.id);   /* P60: startCouncilVote ile aynı kapı */
     }
     if (k === 'birlesme') return krizVar && !c.laws.birlesme;
     /* P60: startCouncilVote ile aynı kriz kapısı. Eskiden kriz yokken de açık sayılıyordu: Pasifist AI'ların gündeme koyduğu
