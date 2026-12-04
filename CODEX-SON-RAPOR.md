@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[P61-KONSEY-BORSA-ÖNCELİK.0 · Konsey kampanyası doğru teklife bağlanır, destekçi tek oy kullanır ve geçerli olağan gündem sıra alır. Doğal borsa 1/10 → 2/10, 286 gerçek teslimat. Yayın beklemede.](reports/codex/P61-KONSEY-BORSA-ONCELIK0-SONUC.md)
+
 [P60-BORSA-DOĞAL-KABUL.0 (Claude, p58 kimliği korunur, yayın yok) · Konsey borsayı AI'nın kendi ekonomik ihtiyacıyla öneriyor (eşik aynı; boşa giden oturumlar: kriz dışı Savunma Paktı, aynı hedefe yeniden oylama, reddedilmiş parya); doğal 10 galaksinin 1'inde borsa açıldı (500/123, 153. ay: 341 AI–AI teslim); ilan ücreti yalnız eşleşmede; 500/16 kontrollü 5/5 tohumda AI–AI teslim; AI aylık / sabit fiyatlı ilan; KAPI 0 / A / B / C TAMAM, D KISMEN (savaş üst kenarı), E KISMEN (perf sınırda, Android NOT RUN)](reports/codex/P60-BORSA-DOGAL-KABUL0-SONUC.md)
 
 [P59-BORSA-İLAN.0 (Claude, p58 kimliği korunur, yayın yok) · anlık normal kaynak aktarımı kapandı (doğal kampanyada 42–131 → 0), Galaktik Borsa ilan defteri (sabit / aylık / "?", çok teklif, karşı teklif, sahibin son onayı, teslim yalnız konvoyla), MP BI 7/0, perf p95 ≤ +%5; KAPI A KISMEN (enerji geliri riski), B TAMAM, C KISMEN (doğal borsa açılmıyor, 500/16 teslim 0), D KISMEN](reports/codex/P59-BORSA-ILAN0-SONUC.md)

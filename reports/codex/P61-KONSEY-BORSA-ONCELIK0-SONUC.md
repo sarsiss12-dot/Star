@@ -20,7 +20,7 @@ Değişiklik öncesi sabit P60 kopyasında altı test paketi **20/0, 16/0, 6/0, 
 - İlk yasa ve aktif birleşme önceliği korunuyor. Parya, bir önceki oturum parya olmadığında önce geliyor. İki geçerli destekçisiyle bir normal oturum aralığı bekleyen olağan yasa, ardışık parya veya daha yeni bir ağırlık lideri önünde sıraya girebiliyor. İlk oyda kazanma şartı değişmedi.
 - Yaş teklifin kuyruğa girişinden ilerliyor. Destekli olağan teklif seyrek ayarda en çok iki oturum aralığı ve kampanya penceresi kadar korunuyor. Az destekli teklif 36 ayda düşüyor. Kuyruk altı, sponsor üyelik kontrolü ve tekil oy korunuyor.
 - Borsa teklifinde P60 ekonomik ihtiyaç hesabı aynı. Limansız tüccar, yalnız doktrin puanıyla otomatik öneri üretmiyor. Önerilmiş bekleyen borsa için güncel destek aranıyor. Desteksiz rastgele seçim veya borsa bayrağını değiştiren yeni yol yok.
-- Gündem seçiminde yeni RNG çağrısı yok. Önceden oy kaydı olan destekçiye ikinci oy yazılmıyor. Karar ve konuşma zarının çağrı sırası aynı. Mevcut normal ticaret, ekonomi ve MP çalışma zamanı dosyaları aynı.
+- Gündem seçiminde yeni RNG çağrısı yok. Önceden oy kaydı olan destekçiye ikinci oy yazılmıyor. Karar ve konuşma zarının çağrı sırası aynı. Bu fazın çalışma zamanı değişikliği Konsey hazırlığı, gündem ve oylama işlevlerinde. [Oylama uygulaması](../../diplomacy.js#L5064) · [Gündem uygulaması](../../diplomacy.js#L7822)
 
 ## İlk doğrulamalar
 
@@ -87,15 +87,15 @@ Sekiz eş süreli dünyanın son ayında net enerjisi negatif AI sayısı 3 → 
 
 ## Save8, RNG ve tarayıcı
 
-Aynı eski 500/123 kaydı P60 ve adayda eşit Save8 SHA ile açıldı. Ay 60–67 boyunca bayt ve RNG eşitliği var. İlk SHA farkı ay 68'de Savaş Yasağı teklifinin tekrar desteklenince P60'da yaşı sıfırlanırken adayda 1 kalması. İlk RNG farkı ay 81'de Ticaret Standardı oylamasında ilişkisiz sponsorun artık taşınmamasından sonra oluşuyor. Her iki kolda da bu ilk yasa geçti. Ay 96'daki ilk yasa seçimi farkı P60'da Serbest, adayda Savaş Yasağı. Adayın aynı girdiden yinelenen izi ay 105'e kadar SHA ve RNG eşitliğiyle tekrarlandı. Hedefli testte adayın aktif kampanyası Save8 yüklemesinden sonra aynı karar ve harcamasız devam üretti. Tanı anlık görüntüsünün kendisi iki çalışma zamanında tam Save8 ve RNG'yi değiştirmedi. [Aylık tekrar izleri](evidence/p61-konsey-borsa-oncelik0/iz/) · [Gözlemci yan etki kontrolü](evidence/p61-konsey-borsa-oncelik0/tani/salt-okunur.json)
+Konsey kurulmadan önce alınmış aynı 500/123 60. ay kaydı P60 ve adayda eşit Save8 SHA ile açıldı. Ay 60–67 boyunca bayt ve RNG eşitliği var. İlk SHA farkı ay 68'de Savaş Yasağı teklifinin tekrar desteklenince P60'da yaşı sıfırlanırken adayda 1 kalması. İlk RNG farkı ay 81'de Ticaret Standardı oylamasında ilişkisiz sponsorun artık taşınmamasından sonra oluşuyor. Her iki kolda da bu ilk yasa geçti. Ay 96'daki ilk yasa seçimi farkı P60'da Serbest, adayda Savaş Yasağı. Adayın aynı girdiden yinelenen izi ay 105'e kadar SHA ve RNG eşitliğiyle tekrarlandı. Hedefli testte adayın aktif kampanyası Save8 yüklemesinden sonra aynı karar ve harcamasız devam üretti. Tanı anlık görüntüsünün kendisi iki çalışma zamanında tam Save8 ve RNG'yi değiştirmedi. [Aylık tekrar izleri](evidence/p61-konsey-borsa-oncelik0/iz/) · [Gözlemci yan etki kontrolü](evidence/p61-konsey-borsa-oncelik0/tani/salt-okunur.json)
 
 | Denetim | Sonuç |
 |---|---|
 | Hedefli P61 Node | **PASS 7 / FAIL 0**. İlk yasa, kriz, parya, iki oturum bekleyen olağan teklif, ret, geçersiz kampanya, insan oyu, Save8 ve kuyruk. |
 | Yerel relay, gerçek Chromium, host ve iki misafir | **PASS 3 / FAIL 0** son kaynakta. İki misafir karşıt oy kullandı. Host son oyu verdikten sonra üç ayna aynı kanunu ve borsa durumunu gösterdi. |
-| Mevcut Chromium MP kabulü | **PASS 86 / FAIL 0**. BI, TA, O, T, SG, U, Y, V, SE, Q, TB ve TR. |
-| Yatay Chromium, 800×360 / 844×390 / 915×412 | **PASS 18 / FAIL 0**. |
-| Chromium PWA | **PASS 27 / FAIL 0**. |
+| Mevcut Chromium MP kabulü | **PASS 86 / FAIL 0**. BI, TA, O, T, SG, U, Y, V, SE, Q, TB ve TR. Çalışma zamanı `b470fd4e`. |
+| Yatay Chromium, 800×360 / 844×390 / 915×412 | **PASS 18 / FAIL 0**. Çalışma zamanı `b470fd4e`. |
+| Chromium PWA | **PASS 27 / FAIL 0**. Çalışma zamanı `b470fd4e`. |
 | Fiziksel Android, LAN, uzak internet ve canlı Render | **NOT RUN**. |
 
 Save8 v8, MP paket 4 ve protokol 1. Eski p58'e dönüldüğünde bazı borsa sözleşmelerinin `waiting` durumunda kalabilmesi P60'tan devreden risktir. [Ham tarayıcı çıktıları](evidence/p61-konsey-borsa-oncelik0/tarayici/) · [Hedefli Node günlükleri](evidence/p61-konsey-borsa-oncelik0/odak/)

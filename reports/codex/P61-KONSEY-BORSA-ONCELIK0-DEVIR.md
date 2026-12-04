@@ -32,3 +32,5 @@ SAMPLES=24 node research/ticaret-temas0/performans.cjs <p60> <aday> <çıktı.js
 node research/p61-konsey-borsa0/stres.cjs <p60> <aday> <girdi.save> <çıktı.json>
 python research/p61-konsey-borsa0/ozet.py reports/codex/evidence/p61-konsey-borsa-oncelik0/dogal
 ```
+
+Beş plasebo için aynı 500/123 ay 60 girdisinde `iz.cjs` son ayı 180 ve çekim ayını ayrı ayrı `72 84 96 108 120` alır. Çekimsiz P60 ve adayda çekim ayı `0`. Girdi ve rapordaki 120/180. ay performans girdileri ortak kanıt klasöründe sıkıştırılmıştır. `iz.cjs` ile stres aracına vermeden önce `gzip -dc` ile açın. Doğal tabloda 100/11 ve 100/42 son çalışma zamanında baştan koşuldu. Diğer sekiz koşuda son değişikliğin dalına ulaşılmadığı, kapanan her kampanyanın kendi yasasını oylamasıyla doğrulandı. İki kaynak kimliği ham JSON'da kayıtlıdır.
