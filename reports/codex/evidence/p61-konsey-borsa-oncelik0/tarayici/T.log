@@ -1,0 +1,12 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":740,"buildMs":1056,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1474,"buildMs":1950,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":17.6,"p95":72.7,"max":72.7},"longtask":{"n":42,"med":100,"p95":148,"max":182},"heapMB":17,"dom":740,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":80.8,"p95":365.2,"max":365.2},"refresh":{"n":2,"med":23.3,"p95":23.3,"max":23.3},"longtask":{"n":37,"med":97,"p95":146,"max":155},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":40,"joinErrors":0},"C":{"build":{"n":4,"med":65.6,"p95":224.9,"max":224.9},"refresh":{"n":2,"med":15.2,"p95":15.2,"max":15.2},"longtask":{"n":30,"med":108,"p95":166,"max":176},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":17,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0}}}
+PASS T0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS T1 C gerçek masada teknoloji verir + B'den lüks ister (host listesi, İZLENİYOR); özet; B karşı teklif; C kabul → B'de teknoloji, C'de erişim kaydı
+PASS T2 istihbaratı yetmeyen B: "İstiyorum" teknoloji / lüks pasif + görünür neden; host listesi dönmez
+PASS T3 birleşik teklif (teknoloji + kaynak) beklerken veren teknolojiyi kaybeder → geçersiz (iki tarafta neden), kabul işlenmez, hiçbir madde uygulanmaz
+PASS T4 C'nin lüks teklifini B iki kez kabul eder + hat donar / kopar → tek erişim kaydı, tek ödeme
+PASS T5 👁 İstihbarat: C gerçek masada B'den görüş ister → B kabul → B filosu yeni sisteme → C haritasında görünür; host ve B haritasında değil (paylaşım yönü)
+PASS T6 kaydet → host kapanır → YENİ oda → misafirler döner → teknoloji, erişim kayıtları ve sensör paylaşımı aynı
+PASS T7 insan → AI: C gerçek masada AI'ya teknoloji verir; sonuç motorun aiRespond kararı; kabulde AI'da teknoloji
+GEÇEN: 8 KALAN: 0

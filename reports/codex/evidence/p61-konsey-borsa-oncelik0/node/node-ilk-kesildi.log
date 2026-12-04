@@ -1,0 +1,21 @@
+beta_fed_fleet0_compat_test.js: 3/0 (exit 0) PASS
+beta_fed_fleet0_mp_test.js: 7/0 (exit 0) PASS
+beta_fed_fleet0_test.js: 11/0 (exit 0) PASS
+beta_fed_found0_compat_test.js: 6/0 (exit 0) PASS
+beta_fed_found0_core_test.js: 10/0 (exit 0) PASS
+beta_fed_found0_events_test.js: 10/1 (exit 1) FAIL
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+beta_fed_found0_mp_test.js: 11/0 (exit 0) PASS
+beta_galaxy0_fedfleet_test.js: 6/0 (exit 0) PASS
+beta_galaxy0_test.js: 9/0 (exit 0) PASS
+beta_p01_ballot_test.js: 3/0 (exit 0) PASS
+beta_p01_compat_test.js: 4/0 (exit 0) PASS
+beta_p01_embargo_test.js: 5/0 (exit 0) PASS
+beta_p01_mirror_test.js: 3/0 (exit 0) PASS
+beta_p01_news_test.js: 4/0 (exit 0) PASS
+beta_p01_war_end_test.js: 5/0 (exit 0) PASS
+beta_p02_news_return_test.js: 3/0 (exit 0) PASS
+beta_p02_news_test.js: 8/0 (exit 0) PASS
+beta_rival_blocs0_build_test.js: 7/0 (exit 0) PASS
+beta_rival_blocs0_mp_test.js: 3/0 (exit 0) PASS
+beta_rival_blocs0_setup_test.js: 5/0 (exit 0) PASS

@@ -1,0 +1,13 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":1587,"buildMs":2019,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":2389,"buildMs":2902,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"D","e":3,"rev":[5,5],"mirrorEq":true,"revMs":3491,"buildMs":3910,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":167.4,"p95":167.4,"max":167.4},"longtask":{"n":58,"med":155,"p95":249,"max":498},"heapMB":17,"dom":740,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":146.6,"p95":405.1,"max":405.1},"refresh":{"n":2,"med":55.1,"p95":55.1,"max":55.1},"longtask":{"n":59,"med":139,"p95":212,"max":604},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":17,"dom":708,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":55,"joinErrors":0},"C":{"build":{"n":3,"med":177.7,"p95":616.8,"max":616.8},"refresh":{"n":2,"med":37.4,"p95":37.4,"max":37.4},"longtask":{"n":52,"med":166,"p95":331,"max":453},"builds":3,"deltas":4,"resyncs":0,"minGap":711,"heapMB":17,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":50,"joinErrors":0},"D":{"build":{"n":3,"med":149.8,"p95":492.7,"max":492.7},"refresh":{"n":1,"med":0.9,"p95":0.9,"max":0.9},"longtask":{"n":54,"med":146,"p95":276,"max":461},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":16,"dom":736,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":44,"joinErrors":0}}}
+PASS U0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 4 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS U1 NF-2b: C lüks ister → B kabul → C'de bonus host ve misafir dünyasında aynı; D hak bilgisini görmez
+PASS U2 NF-3: B Casusluk Ağı önerir (İKİ YÖNLÜ); C çift kabul + hat donar / kopar → tek ağ, bedel bir kez; havuz C haritasında; D'ye sızmaz
+PASS U3 NF-6: C Barıştırma (yalnız bilinen savaş, Cephe #) → B kabul → mediating → kayıt → YENİ oda → D onaylar → barış + karşılık bir kez
+PASS U4 NF-4: B İLİŞKİ → C'ye tek dokunuş Saldırmazlık (çift dokunuş); sayfa yenilenir → "Bekliyor" sürer, ikinci teklif yok; C kabul → "Kabul edildi"
+PASS U5 birleşik teklif (lüks + kaynak) gönderilirken C hattı kopar → taslak korunur, tek kayıt; kabul anında lüks geçersizse hiçbir şey uygulanmaz
+PASS U7 S1: C lüks + Barıştırma ister → B kabul (mediating) → C'nin B üzerindeki istihbaratı düşer → D gerçek karttan onaylar → hiçbir şey uygulanmaz; D'ye ayrıntı yok
+PASS U6 NF-5: insan → AI son tarihsiz Savaş Sözü — erişimsiz hedefte AI gerekçeyle reddeder
+GEÇEN: 8 KALAN: 0

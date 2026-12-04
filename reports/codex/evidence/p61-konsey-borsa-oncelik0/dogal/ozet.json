@@ -1,0 +1,6872 @@
+[
+  {
+    "case": "ulu-11",
+    "source": "e5eae13ceead43a159d56059e5c2333045d6b0d8",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 1890,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2340,
+          "ticaretStd",
+          8,
+          [
+            8,
+            6,
+            2,
+            5
+          ],
+          [],
+          1,
+          48.9,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          2880,
+          "parya",
+          6,
+          [
+            6,
+            2,
+            8,
+            5,
+            4,
+            3
+          ],
+          [],
+          1,
+          74.2,
+          0,
+          1,
+          null,
+          0
+        ],
+        [
+          3420,
+          "parya",
+          8,
+          [
+            8,
+            6,
+            2,
+            5,
+            4
+          ],
+          [
+            3
+          ],
+          1,
+          62.5,
+          9.8,
+          3,
+          1,
+          0
+        ],
+        [
+          3960,
+          "savasYasak",
+          8,
+          [
+            8,
+            5,
+            6,
+            2,
+            4
+          ],
+          [
+            6,
+            5,
+            3
+          ],
+          1,
+          63.5,
+          43.6,
+          9,
+          null,
+          0
+        ],
+        [
+          4500,
+          "colYasak",
+          6,
+          [
+            6,
+            5,
+            8,
+            2,
+            8,
+            5
+          ],
+          [
+            4,
+            3
+          ],
+          1,
+          94.8,
+          24.7,
+          null,
+          null,
+          0
+        ],
+        [
+          5040,
+          "serbest",
+          6,
+          [
+            6,
+            8,
+            2,
+            8,
+            4,
+            3
+          ],
+          [
+            5
+          ],
+          1,
+          86.2,
+          18.1,
+          null,
+          null,
+          0
+        ],
+        [
+          5580,
+          "birlesme",
+          5,
+          [
+            5,
+            6,
+            2,
+            8,
+            4,
+            7
+          ],
+          [],
+          1,
+          81,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          6120,
+          "savunmaPakti",
+          6,
+          [
+            6,
+            5,
+            8,
+            2,
+            8,
+            5,
+            4,
+            3
+          ],
+          [],
+          1,
+          131,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          6660,
+          "savasYasak",
+          6,
+          [
+            6,
+            5,
+            8,
+            2,
+            8,
+            5
+          ],
+          [
+            4,
+            3
+          ],
+          1,
+          111,
+          38.8,
+          3,
+          9,
+          1
+        ],
+        [
+          7200,
+          "parya",
+          2,
+          [
+            2
+          ],
+          [
+            8,
+            5,
+            4,
+            3
+          ],
+          0,
+          6.5,
+          66.4,
+          4,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          1
+        ],
+        "savasYasak": [
+          2,
+          0
+        ],
+        "colYasak": [
+          1,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "savunmaPakti": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 12
+    },
+    "p61": {
+      "councilDay": 1890,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2340,
+          "ticaretStd",
+          null,
+          [
+            6,
+            2,
+            8,
+            5
+          ],
+          [],
+          1,
+          48.9,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          2970,
+          "savasYasak",
+          8,
+          [
+            8,
+            6,
+            5,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          1,
+          56,
+          25.2,
+          9,
+          null,
+          0
+        ],
+        [
+          3420,
+          "gocSerbest",
+          2,
+          [
+            2,
+            6,
+            8,
+            4,
+            3
+          ],
+          [
+            5
+          ],
+          1,
+          64.8,
+          16,
+          null,
+          null,
+          0
+        ],
+        [
+          3960,
+          "parya",
+          null,
+          [
+            6,
+            2,
+            8,
+            5,
+            4,
+            3
+          ],
+          [],
+          1,
+          84.9,
+          0,
+          1,
+          null,
+          0
+        ],
+        [
+          4500,
+          "parya",
+          null,
+          [
+            6,
+            2,
+            8,
+            5,
+            4
+          ],
+          [
+            3
+          ],
+          1,
+          72.5,
+          6.1,
+          3,
+          1,
+          0
+        ],
+        [
+          5040,
+          "savasYasak",
+          8,
+          [
+            8,
+            6,
+            5,
+            2
+          ],
+          [
+            3
+          ],
+          1,
+          66.9,
+          10.5,
+          3,
+          9,
+          1
+        ],
+        [
+          5580,
+          "birlesme",
+          null,
+          [
+            6,
+            2,
+            8,
+            5,
+            3
+          ],
+          [],
+          1,
+          88,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          6120,
+          "colYasak",
+          5,
+          [
+            5,
+            8,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          1,
+          54.5,
+          41.6,
+          null,
+          null,
+          0
+        ],
+        [
+          6660,
+          "serbest",
+          5,
+          [
+            5,
+            6,
+            8,
+            3
+          ],
+          [
+            2
+          ],
+          1,
+          104.3,
+          7.3,
+          null,
+          null,
+          0
+        ],
+        [
+          7200,
+          "madenTekel",
+          6,
+          [
+            6,
+            2,
+            8,
+            5,
+            3
+          ],
+          [],
+          1,
+          114.8,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          2,
+          0
+        ],
+        "gocSerbest": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "colYasak": [
+          1,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "madenTekel": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 5
+    },
+    "p61Natural": {
+      "councilDay": 1890,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2340,
+          "ticaretStd",
+          null,
+          [
+            6,
+            2,
+            8,
+            5
+          ],
+          [],
+          1,
+          48.9,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          2970,
+          "savasYasak",
+          8,
+          [
+            8,
+            6,
+            5,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          1,
+          56,
+          25.2,
+          9,
+          null,
+          0
+        ],
+        [
+          3420,
+          "gocSerbest",
+          2,
+          [
+            2,
+            6,
+            8,
+            4,
+            3
+          ],
+          [
+            5
+          ],
+          1,
+          64.8,
+          16,
+          null,
+          null,
+          0
+        ],
+        [
+          3960,
+          "parya",
+          null,
+          [
+            6,
+            2,
+            8,
+            5,
+            4,
+            3
+          ],
+          [],
+          1,
+          84.9,
+          0,
+          1,
+          null,
+          0
+        ],
+        [
+          4500,
+          "parya",
+          null,
+          [
+            6,
+            2,
+            8,
+            5,
+            4
+          ],
+          [
+            3
+          ],
+          1,
+          72.5,
+          6.1,
+          3,
+          1,
+          0
+        ],
+        [
+          5040,
+          "savasYasak",
+          8,
+          [
+            8,
+            6,
+            5,
+            2
+          ],
+          [
+            3
+          ],
+          1,
+          66.9,
+          10.5,
+          3,
+          9,
+          1
+        ],
+        [
+          5580,
+          "birlesme",
+          null,
+          [
+            6,
+            2,
+            8,
+            5,
+            3
+          ],
+          [],
+          1,
+          88,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          6120,
+          "colYasak",
+          5,
+          [
+            5,
+            8,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          1,
+          54.5,
+          41.6,
+          null,
+          null,
+          0
+        ],
+        [
+          6660,
+          "serbest",
+          5,
+          [
+            5,
+            6,
+            8,
+            3
+          ],
+          [
+            2
+          ],
+          1,
+          104.3,
+          7.3,
+          null,
+          null,
+          0
+        ],
+        [
+          7200,
+          "madenTekel",
+          6,
+          [
+            6,
+            2,
+            8,
+            5,
+            3
+          ],
+          [],
+          1,
+          114.8,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          2,
+          0
+        ],
+        "gocSerbest": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "colYasak": [
+          1,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "madenTekel": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 5
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 454.36,
+          "netAlloys": 255.84,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 123,
+          "colonies": 22,
+          "techs": 26
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 454.36,
+          "netAlloys": 255.84,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 123,
+          "colonies": 22,
+          "techs": 26
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 832.6,
+          "netAlloys": 450.37,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 200,
+          "colonies": 39,
+          "techs": 77
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 1399.29,
+          "netAlloys": 392.01,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 224,
+          "colonies": 40,
+          "techs": 66
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 2412.05,
+          "netAlloys": 581.4,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 512,
+          "colonies": 61,
+          "techs": 129
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 2104.77,
+          "netAlloys": 500.37,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 461,
+          "colonies": 50,
+          "techs": 131
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 5884.7,
+          "netAlloys": 1314.32,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 575,
+          "colonies": 70,
+          "techs": 188
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 8038.43,
+          "netAlloys": 826.18,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 594,
+          "colonies": 73,
+          "techs": 192
+        }
+      }
+    ]
+  },
+  {
+    "case": "ulu-23",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          4,
+          [
+            4,
+            5,
+            2,
+            6,
+            7,
+            1,
+            8
+          ],
+          [
+            9,
+            3
+          ],
+          1,
+          68.9,
+          15.5,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          8,
+          [
+            8,
+            4,
+            5,
+            2,
+            7,
+            3
+          ],
+          [
+            9,
+            6
+          ],
+          1,
+          78.4,
+          18.2,
+          6,
+          null,
+          0
+        ],
+        [
+          6420,
+          "birlesme",
+          7,
+          [
+            7,
+            4,
+            2,
+            6,
+            8
+          ],
+          [
+            9
+          ],
+          1,
+          76.8,
+          9,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 6
+    },
+    "p61": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          null,
+          [
+            4,
+            5,
+            9,
+            2,
+            6,
+            7,
+            1,
+            8
+          ],
+          [
+            3
+          ],
+          1,
+          80.6,
+          9.8,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          null,
+          [
+            5,
+            2,
+            7,
+            3,
+            8
+          ],
+          [
+            4,
+            9,
+            6
+          ],
+          1,
+          54.1,
+          30.8,
+          9,
+          null,
+          0
+        ],
+        [
+          6420,
+          "birlesme",
+          null,
+          [
+            4,
+            5,
+            9,
+            2,
+            6,
+            7,
+            3,
+            1,
+            8
+          ],
+          [],
+          1,
+          106.9,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 7
+    },
+    "p61Natural": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          null,
+          [
+            4,
+            5,
+            9,
+            2,
+            6,
+            7,
+            1,
+            8
+          ],
+          [
+            3
+          ],
+          1,
+          80.6,
+          9.8,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          null,
+          [
+            5,
+            2,
+            7,
+            3,
+            8
+          ],
+          [
+            4,
+            9,
+            6
+          ],
+          1,
+          54.1,
+          30.8,
+          9,
+          null,
+          0
+        ],
+        [
+          6420,
+          "birlesme",
+          null,
+          [
+            4,
+            5,
+            9,
+            2,
+            6,
+            7,
+            3,
+            1,
+            8
+          ],
+          [],
+          1,
+          106.9,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 7
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 668.02,
+          "netAlloys": 223.27,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 101,
+          "colonies": 17,
+          "techs": 30
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 668.02,
+          "netAlloys": 223.27,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 101,
+          "colonies": 17,
+          "techs": 30
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 1080.62,
+          "netAlloys": 311.24,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 165,
+          "colonies": 31,
+          "techs": 76
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 1146.82,
+          "netAlloys": 318.88,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 157,
+          "colonies": 31,
+          "techs": 76
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 273.73,
+          "netAlloys": 413.19,
+          "energyDeficit": 3,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 372,
+          "colonies": 40,
+          "techs": 132
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 539.36,
+          "netAlloys": 395.04,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 348,
+          "colonies": 35,
+          "techs": 118
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 1472.33,
+          "netAlloys": 389.44,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 430,
+          "colonies": 46,
+          "techs": 166
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 3764.02,
+          "netAlloys": 456.72,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 380,
+          "colonies": 52,
+          "techs": 154
+        }
+      }
+    ]
+  },
+  {
+    "case": "ulu-42",
+    "source": "e5eae13ceead43a159d56059e5c2333045d6b0d8",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 2280,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3480,
+          "ticaretStd",
+          8,
+          [
+            8,
+            3,
+            7,
+            2,
+            9
+          ],
+          [
+            1
+          ],
+          1,
+          51.4,
+          19.6,
+          null,
+          null,
+          0
+        ],
+        [
+          4740,
+          "parya",
+          8,
+          [
+            8,
+            1,
+            3,
+            7,
+            5,
+            6
+          ],
+          [
+            2
+          ],
+          1,
+          112.5,
+          5.2,
+          2,
+          null,
+          0
+        ],
+        [
+          6000,
+          "birlesme",
+          1,
+          [
+            1,
+            8,
+            7,
+            2,
+            5,
+            6
+          ],
+          [],
+          1,
+          118.4,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 0
+    },
+    "p61": {
+      "councilDay": 2280,
+      "marketDay": 4830,
+      "marketVoteDays": [
+        4830
+      ],
+      "votes": [
+        [
+          3480,
+          "ticaretStd",
+          null,
+          [
+            8,
+            3,
+            7,
+            2,
+            9
+          ],
+          [
+            1
+          ],
+          1,
+          53.9,
+          22.9,
+          null,
+          null,
+          0
+        ],
+        [
+          4830,
+          "borsaKur",
+          5,
+          [
+            5,
+            7,
+            1
+          ],
+          [
+            8,
+            3,
+            2
+          ],
+          1,
+          62.6,
+          34.9,
+          null,
+          null,
+          0
+        ],
+        [
+          6000,
+          "birlesme",
+          null,
+          [
+            1,
+            8,
+            3,
+            7,
+            5
+          ],
+          [
+            2
+          ],
+          1,
+          109.9,
+          6.4,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "borsaKur": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 25,
+      "firstPost": 4830,
+      "firstAcceptedAiAi": 4980,
+      "firstLoadWithResult": 4982,
+      "firstDelivery": 5118,
+      "delivered": 284,
+      "lost": 2,
+      "resources": {
+        "ene": 1471,
+        "min": 257,
+        "yiy": 618,
+        "ala": 257,
+        "tuk": 214
+      },
+      "wars": 0
+    },
+    "p61Natural": {
+      "councilDay": 2280,
+      "marketDay": 4830,
+      "marketVoteDays": [
+        4830
+      ],
+      "votes": [
+        [
+          3480,
+          "ticaretStd",
+          null,
+          [
+            8,
+            3,
+            7,
+            2,
+            9
+          ],
+          [
+            1
+          ],
+          1,
+          53.9,
+          22.9,
+          null,
+          null,
+          0
+        ],
+        [
+          4830,
+          "borsaKur",
+          5,
+          [
+            5,
+            7,
+            1
+          ],
+          [
+            8,
+            3,
+            2
+          ],
+          1,
+          62.6,
+          34.9,
+          null,
+          null,
+          0
+        ],
+        [
+          6000,
+          "birlesme",
+          null,
+          [
+            1,
+            8,
+            3,
+            7,
+            5
+          ],
+          [
+            2
+          ],
+          1,
+          109.9,
+          6.4,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "borsaKur": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 25,
+      "firstPost": 4830,
+      "firstAcceptedAiAi": 4980,
+      "firstLoadWithResult": 4982,
+      "firstDelivery": 5118,
+      "delivered": 284,
+      "lost": 2,
+      "resources": {
+        "ene": 1471,
+        "min": 257,
+        "yiy": 618,
+        "ala": 257,
+        "tuk": 214
+      },
+      "wars": 0
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 821.51,
+          "netAlloys": 273.9,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 171,
+          "colonies": 22,
+          "techs": 42
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 821.51,
+          "netAlloys": 273.9,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 171,
+          "colonies": 22,
+          "techs": 42
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 1447.95,
+          "netAlloys": 325.9,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 358,
+          "colonies": 28,
+          "techs": 98
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 2240.44,
+          "netAlloys": 343.17,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 360,
+          "colonies": 28,
+          "techs": 97
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 2706.73,
+          "netAlloys": 412.78,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 632,
+          "colonies": 43,
+          "techs": 153
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 3401.91,
+          "netAlloys": 462.6,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 640,
+          "colonies": 49,
+          "techs": 152
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 6984.57,
+          "netAlloys": 591.42,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 726,
+          "colonies": 52,
+          "techs": 205
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 7732.99,
+          "netAlloys": 626.08,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 701,
+          "colonies": 55,
+          "techs": 218
+        }
+      }
+    ]
+  },
+  {
+    "case": "ulu-123",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 1950,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3150,
+          "ticaretStd",
+          9,
+          [
+            9,
+            2,
+            4,
+            6,
+            8,
+            1,
+            5
+          ],
+          [],
+          1,
+          90.1,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          4410,
+          "parya",
+          6,
+          [
+            6,
+            1,
+            5
+          ],
+          [
+            2,
+            4,
+            9,
+            8
+          ],
+          0,
+          36.9,
+          55.1,
+          7,
+          null,
+          0
+        ],
+        [
+          5670,
+          "serbest",
+          6,
+          [
+            6,
+            9,
+            4,
+            5,
+            2,
+            4,
+            7,
+            9,
+            1
+          ],
+          [
+            5
+          ],
+          1,
+          133.4,
+          7.1,
+          null,
+          null,
+          0
+        ],
+        [
+          6930,
+          "birlesme",
+          2,
+          [
+            2,
+            4,
+            7,
+            9,
+            6,
+            1,
+            5
+          ],
+          [],
+          1,
+          118.7,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          0,
+          1
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 4
+    },
+    "p61": {
+      "councilDay": 1950,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3150,
+          "ticaretStd",
+          null,
+          [
+            2,
+            4,
+            6,
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          1,
+          64,
+          21.8,
+          null,
+          null,
+          0
+        ],
+        [
+          4410,
+          "serbest",
+          6,
+          [
+            6,
+            9,
+            4,
+            8
+          ],
+          [
+            2,
+            1,
+            5
+          ],
+          0,
+          42.3,
+          43,
+          null,
+          null,
+          0
+        ],
+        [
+          5670,
+          "parya",
+          null,
+          [
+            7
+          ],
+          [
+            2,
+            4,
+            9,
+            6,
+            8,
+            1,
+            5
+          ],
+          0,
+          4.4,
+          102.6,
+          9,
+          null,
+          0
+        ],
+        [
+          6930,
+          "birlesme",
+          null,
+          [
+            2,
+            4,
+            7,
+            9,
+            6,
+            8,
+            1,
+            5
+          ],
+          [],
+          1,
+          139,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "serbest": [
+          0,
+          1
+        ],
+        "parya": [
+          0,
+          1
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 2
+    },
+    "p61Natural": {
+      "councilDay": 1950,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3150,
+          "ticaretStd",
+          null,
+          [
+            2,
+            4,
+            6,
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          1,
+          64,
+          21.8,
+          null,
+          null,
+          0
+        ],
+        [
+          4410,
+          "serbest",
+          6,
+          [
+            6,
+            9,
+            4,
+            8
+          ],
+          [
+            2,
+            1,
+            5
+          ],
+          0,
+          42.3,
+          43,
+          null,
+          null,
+          0
+        ],
+        [
+          5670,
+          "parya",
+          null,
+          [
+            7
+          ],
+          [
+            2,
+            4,
+            9,
+            6,
+            8,
+            1,
+            5
+          ],
+          0,
+          4.4,
+          102.6,
+          9,
+          null,
+          0
+        ],
+        [
+          6930,
+          "birlesme",
+          null,
+          [
+            2,
+            4,
+            7,
+            9,
+            6,
+            8,
+            1,
+            5
+          ],
+          [],
+          1,
+          139,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "serbest": [
+          0,
+          1
+        ],
+        "parya": [
+          0,
+          1
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 2
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 1014.91,
+          "netAlloys": 358.37,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 209,
+          "colonies": 23,
+          "techs": 30
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 1014.91,
+          "netAlloys": 358.37,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 209,
+          "colonies": 23,
+          "techs": 30
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 2879.51,
+          "netAlloys": 466.04,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 360,
+          "colonies": 39,
+          "techs": 103
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 2745.46,
+          "netAlloys": 449.44,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 350,
+          "colonies": 38,
+          "techs": 93
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 7061.16,
+          "netAlloys": 731.93,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 503,
+          "colonies": 60,
+          "techs": 178
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 4833.52,
+          "netAlloys": 651.25,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 395,
+          "colonies": 51,
+          "techs": 164
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 10374.49,
+          "netAlloys": 805.68,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 725,
+          "colonies": 70,
+          "techs": 235
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 9505.09,
+          "netAlloys": 709.03,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 634,
+          "colonies": 69,
+          "techs": 228
+        }
+      }
+    ]
+  },
+  {
+    "case": "ulu-404",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      175,
+      240
+    ],
+    "endReason": [
+      "Son kolonin de düştü. Hanedanın sona erdi.",
+      null
+    ],
+    "commonMonth": 175,
+    "p60": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          5,
+          [
+            5,
+            3,
+            6,
+            4,
+            1,
+            2,
+            9,
+            11
+          ],
+          [
+            8,
+            7
+          ],
+          1,
+          69.5,
+          22.4,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          5,
+          [
+            5,
+            4,
+            2,
+            9,
+            11
+          ],
+          [
+            8,
+            3,
+            6,
+            7
+          ],
+          0,
+          49.9,
+          55,
+          1,
+          7,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          0,
+          1
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 2
+    },
+    "p61": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          null,
+          [
+            3,
+            6,
+            4,
+            1,
+            2,
+            9,
+            5
+          ],
+          [
+            8,
+            7,
+            11
+          ],
+          1,
+          70.2,
+          28.8,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          null,
+          [
+            8,
+            4,
+            2,
+            11
+          ],
+          [
+            3,
+            6,
+            7,
+            5
+          ],
+          0,
+          46.4,
+          48.9,
+          1,
+          3,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          0,
+          1
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 4
+    },
+    "p61Natural": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          null,
+          [
+            3,
+            6,
+            4,
+            1,
+            2,
+            9,
+            5
+          ],
+          [
+            8,
+            7,
+            11
+          ],
+          1,
+          70.2,
+          28.8,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          null,
+          [
+            8,
+            4,
+            2,
+            11
+          ],
+          [
+            3,
+            6,
+            7,
+            5
+          ],
+          0,
+          46.4,
+          48.9,
+          1,
+          3,
+          0
+        ],
+        [
+          6420,
+          "birlesme",
+          null,
+          [
+            8,
+            6,
+            4,
+            1,
+            7,
+            5
+          ],
+          [],
+          1,
+          90.1,
+          0,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          0,
+          1
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 15
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 680.69,
+          "netAlloys": 266.04,
+          "energyDeficit": 0,
+          "shortages": 1,
+          "crises": 0,
+          "ships": 155,
+          "colonies": 25,
+          "techs": 38
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 680.69,
+          "netAlloys": 266.04,
+          "energyDeficit": 0,
+          "shortages": 1,
+          "crises": 0,
+          "ships": 155,
+          "colonies": 25,
+          "techs": 38
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 1089.86,
+          "netAlloys": 444.25,
+          "energyDeficit": 2,
+          "shortages": 1,
+          "crises": 1,
+          "ships": 280,
+          "colonies": 38,
+          "techs": 83
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 1438.39,
+          "netAlloys": 400.92,
+          "energyDeficit": 2,
+          "shortages": 1,
+          "crises": 1,
+          "ships": 310,
+          "colonies": 39,
+          "techs": 82
+        }
+      }
+    ]
+  },
+  {
+    "case": "s500-11",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 2010,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2460,
+          "ticaretStd",
+          5,
+          [
+            5,
+            15,
+            9,
+            13,
+            10,
+            3,
+            16
+          ],
+          [
+            7,
+            8,
+            14
+          ],
+          1,
+          92.9,
+          32.2,
+          null,
+          null,
+          0
+        ],
+        [
+          3000,
+          "savasYasak",
+          13,
+          [
+            13,
+            16,
+            5,
+            8,
+            5,
+            7,
+            15,
+            10,
+            16
+          ],
+          [
+            8,
+            9,
+            14,
+            3,
+            2
+          ],
+          1,
+          127.3,
+          66.6,
+          12,
+          null,
+          0
+        ],
+        [
+          3540,
+          "parya",
+          8,
+          [
+            8,
+            5,
+            7,
+            15,
+            9,
+            13,
+            10,
+            16,
+            2
+          ],
+          [
+            14,
+            3,
+            6
+          ],
+          1,
+          126.4,
+          36.2,
+          6,
+          null,
+          0
+        ],
+        [
+          4080,
+          "colYasak",
+          16,
+          [
+            16,
+            13,
+            5,
+            5,
+            15,
+            8,
+            13,
+            10,
+            2,
+            1
+          ],
+          [
+            7,
+            9,
+            14,
+            3,
+            6
+          ],
+          1,
+          162.5,
+          55.3,
+          null,
+          null,
+          0
+        ],
+        [
+          4620,
+          "gocSerbest",
+          9,
+          [
+            9,
+            1,
+            8,
+            5,
+            7,
+            15,
+            8,
+            13,
+            14,
+            10,
+            16,
+            2,
+            6,
+            1,
+            18
+          ],
+          [
+            3
+          ],
+          1,
+          223.7,
+          11.2,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          5,
+          [
+            5,
+            9,
+            14,
+            10,
+            3,
+            2,
+            6,
+            1,
+            18
+          ],
+          [
+            7,
+            15,
+            8,
+            13,
+            16
+          ],
+          1,
+          144.1,
+          70.8,
+          7,
+          6,
+          0
+        ],
+        [
+          5700,
+          "birlesme",
+          8,
+          [
+            8,
+            5,
+            16,
+            5,
+            7,
+            15,
+            9,
+            13,
+            14,
+            10,
+            3,
+            16,
+            2,
+            6,
+            1,
+            18
+          ],
+          [],
+          1,
+          288.4,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          6240,
+          "serbest",
+          5,
+          [
+            5,
+            10,
+            15,
+            1,
+            2,
+            8,
+            9,
+            13,
+            10,
+            16,
+            2,
+            6,
+            1
+          ],
+          [
+            7,
+            15,
+            14,
+            3,
+            18
+          ],
+          1,
+          270.3,
+          36.9,
+          null,
+          null,
+          0
+        ],
+        [
+          6780,
+          "parya",
+          9,
+          [
+            9,
+            7,
+            14,
+            10,
+            3
+          ],
+          [
+            5,
+            15,
+            8,
+            13,
+            16,
+            2,
+            6,
+            1,
+            18
+          ],
+          0,
+          69,
+          172.5,
+          15,
+          7,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          1
+        ],
+        "colYasak": [
+          1,
+          0
+        ],
+        "gocSerbest": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 18
+    },
+    "p61": {
+      "councilDay": 2010,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2460,
+          "ticaretStd",
+          null,
+          [
+            5,
+            7,
+            8,
+            9,
+            13,
+            10,
+            16
+          ],
+          [
+            15,
+            14,
+            3
+          ],
+          1,
+          86.4,
+          38.8,
+          null,
+          null,
+          0
+        ],
+        [
+          3000,
+          "parya",
+          null,
+          [
+            5,
+            7,
+            15,
+            8,
+            9,
+            13,
+            10,
+            2,
+            1
+          ],
+          [
+            14,
+            3,
+            16
+          ],
+          1,
+          115,
+          33.1,
+          4,
+          null,
+          0
+        ],
+        [
+          3540,
+          "muhafiz",
+          3,
+          [
+            3,
+            14,
+            5,
+            7,
+            15,
+            13,
+            16,
+            2,
+            1,
+            6
+          ],
+          [
+            8,
+            9,
+            10
+          ],
+          1,
+          116.4,
+          39.2,
+          null,
+          null,
+          0
+        ],
+        [
+          4080,
+          "parya",
+          null,
+          [
+            7,
+            15,
+            8,
+            13,
+            14,
+            10,
+            3,
+            16,
+            2,
+            1
+          ],
+          [
+            5,
+            9,
+            6
+          ],
+          1,
+          121.3,
+          49,
+          6,
+          4,
+          0
+        ],
+        [
+          4620,
+          "savasYasak",
+          8,
+          [
+            8,
+            13,
+            5,
+            16,
+            7,
+            15,
+            9,
+            10,
+            2,
+            1
+          ],
+          [
+            14,
+            3,
+            6
+          ],
+          1,
+          150.8,
+          30.8,
+          14,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          null,
+          [
+            7,
+            8,
+            9,
+            14,
+            10,
+            1,
+            6
+          ],
+          [
+            5,
+            15,
+            13,
+            3,
+            16,
+            2
+          ],
+          0,
+          94.3,
+          95.2,
+          3,
+          6,
+          0
+        ],
+        [
+          5700,
+          "birlesme",
+          null,
+          [
+            5,
+            7,
+            15,
+            8,
+            9,
+            13,
+            14,
+            10,
+            16,
+            2,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          1,
+          191.3,
+          19.9,
+          null,
+          null,
+          0
+        ],
+        [
+          6240,
+          "savasYasak",
+          5,
+          [
+            5,
+            13,
+            15,
+            9,
+            16,
+            2,
+            6
+          ],
+          [
+            7,
+            8,
+            14,
+            10,
+            3,
+            1
+          ],
+          1,
+          142.5,
+          95.2,
+          12,
+          14,
+          1
+        ],
+        [
+          6780,
+          "parya",
+          null,
+          [
+            7,
+            15,
+            9,
+            13,
+            14,
+            10,
+            1,
+            6
+          ],
+          [
+            5,
+            8,
+            3,
+            16,
+            2
+          ],
+          1,
+          136.9,
+          105.2,
+          3,
+          6,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          3,
+          1
+        ],
+        "muhafiz": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          2,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 17
+    },
+    "p61Natural": {
+      "councilDay": 2010,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2460,
+          "ticaretStd",
+          null,
+          [
+            5,
+            7,
+            8,
+            9,
+            13,
+            10,
+            16
+          ],
+          [
+            15,
+            14,
+            3
+          ],
+          1,
+          86.4,
+          38.8,
+          null,
+          null,
+          0
+        ],
+        [
+          3000,
+          "parya",
+          null,
+          [
+            5,
+            7,
+            15,
+            8,
+            9,
+            13,
+            10,
+            2,
+            1
+          ],
+          [
+            14,
+            3,
+            16
+          ],
+          1,
+          115,
+          33.1,
+          4,
+          null,
+          0
+        ],
+        [
+          3540,
+          "muhafiz",
+          3,
+          [
+            3,
+            14,
+            5,
+            7,
+            15,
+            13,
+            16,
+            2,
+            1,
+            6
+          ],
+          [
+            8,
+            9,
+            10
+          ],
+          1,
+          116.4,
+          39.2,
+          null,
+          null,
+          0
+        ],
+        [
+          4080,
+          "parya",
+          null,
+          [
+            7,
+            15,
+            8,
+            13,
+            14,
+            10,
+            3,
+            16,
+            2,
+            1
+          ],
+          [
+            5,
+            9,
+            6
+          ],
+          1,
+          121.3,
+          49,
+          6,
+          4,
+          0
+        ],
+        [
+          4620,
+          "savasYasak",
+          8,
+          [
+            8,
+            13,
+            5,
+            16,
+            7,
+            15,
+            9,
+            10,
+            2,
+            1
+          ],
+          [
+            14,
+            3,
+            6
+          ],
+          1,
+          150.8,
+          30.8,
+          14,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          null,
+          [
+            7,
+            8,
+            9,
+            14,
+            10,
+            1,
+            6
+          ],
+          [
+            5,
+            15,
+            13,
+            3,
+            16,
+            2
+          ],
+          0,
+          94.3,
+          95.2,
+          3,
+          6,
+          0
+        ],
+        [
+          5700,
+          "birlesme",
+          null,
+          [
+            5,
+            7,
+            15,
+            8,
+            9,
+            13,
+            14,
+            10,
+            16,
+            2,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          1,
+          191.3,
+          19.9,
+          null,
+          null,
+          0
+        ],
+        [
+          6240,
+          "savasYasak",
+          5,
+          [
+            5,
+            13,
+            15,
+            9,
+            16,
+            2,
+            6
+          ],
+          [
+            7,
+            8,
+            14,
+            10,
+            3,
+            1
+          ],
+          1,
+          142.5,
+          95.2,
+          12,
+          14,
+          1
+        ],
+        [
+          6780,
+          "parya",
+          null,
+          [
+            7,
+            15,
+            9,
+            13,
+            14,
+            10,
+            1,
+            6
+          ],
+          [
+            5,
+            8,
+            3,
+            16,
+            2
+          ],
+          1,
+          136.9,
+          105.2,
+          3,
+          6,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          3,
+          1
+        ],
+        "muhafiz": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          2,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 17
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 784.06,
+          "netAlloys": 495.48,
+          "energyDeficit": 3,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 279,
+          "colonies": 43,
+          "techs": 87
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 784.06,
+          "netAlloys": 495.48,
+          "energyDeficit": 3,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 279,
+          "colonies": 43,
+          "techs": 87
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 3756.45,
+          "netAlloys": 737.53,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 693,
+          "colonies": 85,
+          "techs": 170
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 3373.67,
+          "netAlloys": 571.86,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 596,
+          "colonies": 85,
+          "techs": 171
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 10606.34,
+          "netAlloys": 1169.71,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 1,
+          "ships": 1056,
+          "colonies": 163,
+          "techs": 302
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 10435.56,
+          "netAlloys": 1024.12,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 837,
+          "colonies": 140,
+          "techs": 289
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 28223.38,
+          "netAlloys": 2184.44,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1147,
+          "colonies": 238,
+          "techs": 448
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 24372.61,
+          "netAlloys": 2270.71,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 932,
+          "colonies": 205,
+          "techs": 412
+        }
+      }
+    ]
+  },
+  {
+    "case": "s500-23",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 2850,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3300,
+          "ticaretStd",
+          9,
+          [
+            9,
+            16,
+            8,
+            7,
+            1,
+            4,
+            7,
+            15,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12
+          ],
+          [],
+          1,
+          204.4,
+          0,
+          null,
+          null,
+          0
+        ],
+        [
+          3840,
+          "parya",
+          1,
+          [
+            1,
+            4,
+            7,
+            9,
+            15,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12
+          ],
+          [
+            11
+          ],
+          1,
+          183.5,
+          6.3,
+          11,
+          null,
+          0
+        ],
+        [
+          4380,
+          "parya",
+          9,
+          [
+            9,
+            1,
+            4,
+            7,
+            15,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12,
+            2,
+            20
+          ],
+          [
+            11
+          ],
+          1,
+          189.2,
+          5.7,
+          10,
+          3,
+          0
+        ],
+        [
+          4920,
+          "savasYasak",
+          4,
+          [
+            4,
+            13,
+            1,
+            5,
+            12,
+            1,
+            7,
+            9,
+            15,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12,
+            2,
+            11,
+            20
+          ],
+          [
+            3,
+            10
+          ],
+          1,
+          277,
+          14.8,
+          10,
+          null,
+          0
+        ],
+        [
+          5460,
+          "birlesme",
+          18,
+          [
+            18,
+            1,
+            4,
+            7,
+            9,
+            15,
+            16,
+            8,
+            5,
+            13,
+            2,
+            11,
+            3
+          ],
+          [
+            12,
+            20,
+            10
+          ],
+          1,
+          210.4,
+          24.2,
+          null,
+          null,
+          0
+        ],
+        [
+          6000,
+          "parya",
+          16,
+          [
+            16,
+            4,
+            18,
+            11,
+            20,
+            3,
+            10,
+            21
+          ],
+          [
+            1,
+            7,
+            9,
+            15,
+            8,
+            5,
+            13,
+            12,
+            2
+          ],
+          0,
+          103.2,
+          166.5,
+          2,
+          10,
+          0
+        ],
+        [
+          6540,
+          "casusInfaz",
+          12,
+          [
+            12,
+            11,
+            3,
+            7,
+            20,
+            21,
+            1,
+            4,
+            7,
+            9,
+            16,
+            8,
+            5,
+            13,
+            2,
+            11,
+            10
+          ],
+          [
+            15,
+            18,
+            20,
+            3,
+            21
+          ],
+          1,
+          286.2,
+          45.5,
+          null,
+          null,
+          0
+        ],
+        [
+          7080,
+          "parya",
+          1,
+          [
+            1,
+            4,
+            7,
+            18,
+            20,
+            3,
+            21
+          ],
+          [
+            9,
+            15,
+            16,
+            8,
+            5,
+            13,
+            12,
+            2,
+            11,
+            10
+          ],
+          0,
+          99.2,
+          199.7,
+          2,
+          10,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          2
+        ],
+        "savasYasak": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "casusInfaz": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 10
+    },
+    "p61": {
+      "councilDay": 2850,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3300,
+          "ticaretStd",
+          null,
+          [
+            1,
+            4,
+            7,
+            9,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12
+          ],
+          [
+            15
+          ],
+          1,
+          146.8,
+          14.4,
+          null,
+          null,
+          0
+        ],
+        [
+          3840,
+          "parya",
+          null,
+          [
+            4,
+            9,
+            15,
+            16,
+            18,
+            8,
+            13
+          ],
+          [
+            1,
+            7,
+            5,
+            12,
+            3
+          ],
+          1,
+          115.7,
+          76.6,
+          11,
+          null,
+          0
+        ],
+        [
+          4380,
+          "serbest",
+          16,
+          [
+            16,
+            8,
+            9,
+            7,
+            1,
+            15,
+            13,
+            3,
+            2
+          ],
+          [
+            4,
+            18,
+            5,
+            12
+          ],
+          1,
+          144.9,
+          56.8,
+          null,
+          null,
+          0
+        ],
+        [
+          4920,
+          "parya",
+          null,
+          [
+            1,
+            4,
+            7,
+            9,
+            15,
+            16,
+            18,
+            8,
+            13,
+            3
+          ],
+          [
+            5,
+            12,
+            2,
+            20
+          ],
+          1,
+          182.1,
+          44,
+          2,
+          11,
+          0
+        ],
+        [
+          5460,
+          "birlesme",
+          null,
+          [
+            1,
+            4,
+            7,
+            9,
+            15,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12,
+            3,
+            20
+          ],
+          [
+            2
+          ],
+          1,
+          241.9,
+          1.7,
+          null,
+          null,
+          0
+        ],
+        [
+          6000,
+          "casusInfaz",
+          7,
+          [
+            7,
+            20,
+            4,
+            9,
+            15,
+            18,
+            8,
+            5,
+            13,
+            12,
+            24
+          ],
+          [
+            1,
+            16,
+            3,
+            2
+          ],
+          1,
+          194.7,
+          67,
+          null,
+          null,
+          0
+        ],
+        [
+          6540,
+          "bilim",
+          9,
+          [
+            9,
+            7,
+            1,
+            4,
+            15,
+            16,
+            18,
+            5,
+            12,
+            3,
+            20
+          ],
+          [
+            8,
+            13,
+            2,
+            24,
+            10
+          ],
+          1,
+          210.4,
+          89.2,
+          null,
+          null,
+          0
+        ],
+        [
+          7080,
+          "savasYasak",
+          5,
+          [
+            5,
+            1,
+            18,
+            4,
+            12,
+            13,
+            7,
+            9,
+            15,
+            8,
+            20,
+            24,
+            10
+          ],
+          [
+            16,
+            3,
+            2,
+            11
+          ],
+          1,
+          258.2,
+          52.4,
+          3,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "casusInfaz": [
+          1,
+          0
+        ],
+        "bilim": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 5
+    },
+    "p61Natural": {
+      "councilDay": 2850,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3300,
+          "ticaretStd",
+          null,
+          [
+            1,
+            4,
+            7,
+            9,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12
+          ],
+          [
+            15
+          ],
+          1,
+          146.8,
+          14.4,
+          null,
+          null,
+          0
+        ],
+        [
+          3840,
+          "parya",
+          null,
+          [
+            4,
+            9,
+            15,
+            16,
+            18,
+            8,
+            13
+          ],
+          [
+            1,
+            7,
+            5,
+            12,
+            3
+          ],
+          1,
+          115.7,
+          76.6,
+          11,
+          null,
+          0
+        ],
+        [
+          4380,
+          "serbest",
+          16,
+          [
+            16,
+            8,
+            9,
+            7,
+            1,
+            15,
+            13,
+            3,
+            2
+          ],
+          [
+            4,
+            18,
+            5,
+            12
+          ],
+          1,
+          144.9,
+          56.8,
+          null,
+          null,
+          0
+        ],
+        [
+          4920,
+          "parya",
+          null,
+          [
+            1,
+            4,
+            7,
+            9,
+            15,
+            16,
+            18,
+            8,
+            13,
+            3
+          ],
+          [
+            5,
+            12,
+            2,
+            20
+          ],
+          1,
+          182.1,
+          44,
+          2,
+          11,
+          0
+        ],
+        [
+          5460,
+          "birlesme",
+          null,
+          [
+            1,
+            4,
+            7,
+            9,
+            15,
+            16,
+            18,
+            8,
+            5,
+            13,
+            12,
+            3,
+            20
+          ],
+          [
+            2
+          ],
+          1,
+          241.9,
+          1.7,
+          null,
+          null,
+          0
+        ],
+        [
+          6000,
+          "casusInfaz",
+          7,
+          [
+            7,
+            20,
+            4,
+            9,
+            15,
+            18,
+            8,
+            5,
+            13,
+            12,
+            24
+          ],
+          [
+            1,
+            16,
+            3,
+            2
+          ],
+          1,
+          194.7,
+          67,
+          null,
+          null,
+          0
+        ],
+        [
+          6540,
+          "bilim",
+          9,
+          [
+            9,
+            7,
+            1,
+            4,
+            15,
+            16,
+            18,
+            5,
+            12,
+            3,
+            20
+          ],
+          [
+            8,
+            13,
+            2,
+            24,
+            10
+          ],
+          1,
+          210.4,
+          89.2,
+          null,
+          null,
+          0
+        ],
+        [
+          7080,
+          "savasYasak",
+          5,
+          [
+            5,
+            1,
+            18,
+            4,
+            12,
+            13,
+            7,
+            9,
+            15,
+            8,
+            20,
+            24,
+            10
+          ],
+          [
+            16,
+            3,
+            2,
+            11
+          ],
+          1,
+          258.2,
+          52.4,
+          3,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "casusInfaz": [
+          1,
+          0
+        ],
+        "bilim": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 5
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 1237.56,
+          "netAlloys": 516.17,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 318,
+          "colonies": 45,
+          "techs": 89
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 1237.56,
+          "netAlloys": 516.17,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 318,
+          "colonies": 45,
+          "techs": 89
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 6155.35,
+          "netAlloys": 729.87,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 539,
+          "colonies": 96,
+          "techs": 185
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 6460.01,
+          "netAlloys": 698.54,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 569,
+          "colonies": 96,
+          "techs": 184
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 14456.09,
+          "netAlloys": 1094.78,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 901,
+          "colonies": 147,
+          "techs": 308
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 16744.26,
+          "netAlloys": 1240.59,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 929,
+          "colonies": 147,
+          "techs": 317
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 31128.98,
+          "netAlloys": 1978.0,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1526,
+          "colonies": 234,
+          "techs": 455
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 38633.26,
+          "netAlloys": 1887.55,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 1,
+          "ships": 1539,
+          "colonies": 252,
+          "techs": 473
+        }
+      }
+    ]
+  },
+  {
+    "case": "s500-42",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          6,
+          [
+            6,
+            16,
+            13,
+            5,
+            8,
+            1,
+            16,
+            11,
+            14,
+            10,
+            12,
+            2
+          ],
+          [
+            9,
+            7,
+            15
+          ],
+          1,
+          150.4,
+          43.5,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "parya",
+          8,
+          [
+            8,
+            5,
+            9,
+            16,
+            6,
+            11,
+            14,
+            10,
+            12
+          ],
+          [
+            13,
+            1,
+            7,
+            15,
+            2
+          ],
+          0,
+          83.9,
+          85.9,
+          2,
+          null,
+          0
+        ],
+        [
+          6420,
+          "birlesme",
+          5,
+          [
+            5,
+            13,
+            13,
+            9,
+            8,
+            1,
+            16,
+            11,
+            14,
+            12
+          ],
+          [
+            7,
+            10,
+            15,
+            2
+          ],
+          1,
+          208.6,
+          52,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          0,
+          1
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 12
+    },
+    "p61": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          null,
+          [
+            13,
+            5,
+            8,
+            1,
+            16,
+            6,
+            11,
+            14,
+            10,
+            12,
+            2
+          ],
+          [
+            9,
+            7,
+            15
+          ],
+          1,
+          133.3,
+          45.2,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "casusInfaz",
+          15,
+          [
+            15,
+            7,
+            13,
+            9,
+            16,
+            14,
+            12
+          ],
+          [
+            5,
+            8,
+            11,
+            10,
+            2
+          ],
+          1,
+          91.4,
+          52.5,
+          null,
+          null,
+          0
+        ],
+        [
+          6420,
+          "birlesme",
+          null,
+          [
+            13,
+            5,
+            9,
+            8,
+            16,
+            7,
+            11,
+            14,
+            12,
+            15
+          ],
+          [
+            10,
+            2
+          ],
+          1,
+          198.5,
+          13.2,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "casusInfaz": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 12
+    },
+    "p61Natural": {
+      "councilDay": 3000,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          3900,
+          "ticaretStd",
+          null,
+          [
+            13,
+            5,
+            8,
+            1,
+            16,
+            6,
+            11,
+            14,
+            10,
+            12,
+            2
+          ],
+          [
+            9,
+            7,
+            15
+          ],
+          1,
+          133.3,
+          45.2,
+          null,
+          null,
+          0
+        ],
+        [
+          5160,
+          "casusInfaz",
+          15,
+          [
+            15,
+            7,
+            13,
+            9,
+            16,
+            14,
+            12
+          ],
+          [
+            5,
+            8,
+            11,
+            10,
+            2
+          ],
+          1,
+          91.4,
+          52.5,
+          null,
+          null,
+          0
+        ],
+        [
+          6420,
+          "birlesme",
+          null,
+          [
+            13,
+            5,
+            9,
+            8,
+            16,
+            7,
+            11,
+            14,
+            12,
+            15
+          ],
+          [
+            10,
+            2
+          ],
+          1,
+          198.5,
+          13.2,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "casusInfaz": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 12
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 1173.89,
+          "netAlloys": 587.26,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 416,
+          "colonies": 61,
+          "techs": 99
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 1173.89,
+          "netAlloys": 587.26,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 416,
+          "colonies": 61,
+          "techs": 99
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 9288.1,
+          "netAlloys": 740.42,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 701,
+          "colonies": 102,
+          "techs": 198
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 7181.18,
+          "netAlloys": 779.54,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 691,
+          "colonies": 102,
+          "techs": 196
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 20040.7,
+          "netAlloys": 1188.98,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1015,
+          "colonies": 152,
+          "techs": 309
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 17424.25,
+          "netAlloys": 1117.63,
+          "energyDeficit": 2,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1156,
+          "colonies": 176,
+          "techs": 293
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 26155.73,
+          "netAlloys": 2417.91,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1486,
+          "colonies": 210,
+          "techs": 421
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 33454.73,
+          "netAlloys": 1807.59,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1565,
+          "colonies": 237,
+          "techs": 417
+        }
+      }
+    ]
+  },
+  {
+    "case": "s500-123",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      240,
+      240
+    ],
+    "endReason": [
+      null,
+      null
+    ],
+    "commonMonth": 240,
+    "p60": {
+      "councilDay": 1980,
+      "marketDay": 4590,
+      "marketVoteDays": [
+        4590
+      ],
+      "votes": [
+        [
+          2430,
+          "ticaretStd",
+          14,
+          [
+            14,
+            7,
+            15,
+            6,
+            12,
+            9,
+            8,
+            1,
+            10
+          ],
+          [
+            16,
+            13
+          ],
+          1,
+          100.9,
+          20.8,
+          null,
+          null,
+          0
+        ],
+        [
+          2970,
+          "serbest",
+          10,
+          [
+            10,
+            2,
+            7,
+            7,
+            16,
+            15,
+            6,
+            8,
+            1,
+            2,
+            4,
+            18,
+            19
+          ],
+          [
+            14,
+            12,
+            9,
+            13
+          ],
+          1,
+          151.3,
+          49.1,
+          null,
+          null,
+          0
+        ],
+        [
+          3510,
+          "parya",
+          15,
+          [
+            15,
+            14,
+            16,
+            6,
+            12,
+            9,
+            8,
+            10,
+            2,
+            4,
+            18,
+            19
+          ],
+          [
+            7,
+            13,
+            1
+          ],
+          1,
+          154.4,
+          43.7,
+          5,
+          null,
+          0
+        ],
+        [
+          4050,
+          "muhafiz",
+          19,
+          [
+            19,
+            16,
+            13,
+            16,
+            15,
+            12,
+            13,
+            8,
+            1,
+            18,
+            5
+          ],
+          [
+            14,
+            7,
+            6,
+            9,
+            10,
+            2,
+            4
+          ],
+          1,
+          120,
+          111.9,
+          null,
+          null,
+          0
+        ],
+        [
+          4590,
+          "borsaKur",
+          7,
+          [
+            7,
+            5,
+            2,
+            13,
+            10,
+            15,
+            6,
+            12,
+            13,
+            8,
+            10,
+            2,
+            18,
+            19,
+            5
+          ],
+          [
+            14,
+            16,
+            9,
+            1,
+            4
+          ],
+          1,
+          190.9,
+          73.4,
+          null,
+          null,
+          0
+        ],
+        [
+          5130,
+          "parya",
+          14,
+          [
+            14,
+            7,
+            16,
+            15,
+            6,
+            12,
+            9,
+            13,
+            8,
+            1,
+            10,
+            2,
+            4,
+            18,
+            19,
+            5
+          ],
+          [
+            20,
+            21
+          ],
+          1,
+          217,
+          5.9,
+          11,
+          5,
+          0
+        ],
+        [
+          5670,
+          "birlesme",
+          16,
+          [
+            16,
+            14,
+            7,
+            15,
+            6,
+            12,
+            9,
+            13,
+            8,
+            1,
+            10,
+            2,
+            4,
+            18,
+            5,
+            20,
+            21
+          ],
+          [
+            19
+          ],
+          1,
+          220.1,
+          6.7,
+          null,
+          null,
+          0
+        ],
+        [
+          6210,
+          "parya",
+          12,
+          [
+            12,
+            14,
+            7,
+            6,
+            9,
+            8,
+            1,
+            10,
+            2,
+            4,
+            18,
+            20,
+            21
+          ],
+          [
+            16,
+            15,
+            13,
+            5
+          ],
+          1,
+          193,
+          41.8,
+          16,
+          11,
+          0
+        ],
+        [
+          6750,
+          "savunmaPakti",
+          6,
+          [
+            6,
+            12,
+            18,
+            14,
+            4,
+            7,
+            16,
+            15,
+            12,
+            9,
+            13,
+            8,
+            1,
+            10,
+            2,
+            4,
+            18,
+            5,
+            20,
+            21
+          ],
+          [
+            14
+          ],
+          1,
+          289.9,
+          26.2,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "parya": [
+          3,
+          0
+        ],
+        "muhafiz": [
+          1,
+          0
+        ],
+        "borsaKur": [
+          1,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "savunmaPakti": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 25,
+      "firstPost": 4590,
+      "firstAcceptedAiAi": 4620,
+      "firstLoadWithResult": 4622,
+      "firstDelivery": 4666.5,
+      "delivered": 341,
+      "lost": 14,
+      "resources": {
+        "ene": 1826,
+        "min": 276,
+        "yiy": 222,
+        "ala": 726,
+        "tuk": 194
+      },
+      "wars": 16
+    },
+    "p61": {
+      "councilDay": 1980,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2430,
+          "ticaretStd",
+          null,
+          [
+            14,
+            7,
+            15,
+            6,
+            12,
+            9,
+            13,
+            8,
+            1,
+            10
+          ],
+          [
+            16
+          ],
+          1,
+          112.2,
+          9.5,
+          null,
+          null,
+          0
+        ],
+        [
+          2970,
+          "savasYasak",
+          14,
+          [
+            14,
+            6,
+            4,
+            7,
+            15,
+            12,
+            9,
+            13,
+            1,
+            2,
+            19,
+            18
+          ],
+          [
+            16,
+            8,
+            10
+          ],
+          1,
+          147.1,
+          37,
+          3,
+          null,
+          0
+        ],
+        [
+          3510,
+          "serbest",
+          10,
+          [
+            10,
+            2,
+            7,
+            16,
+            15,
+            6,
+            12,
+            8,
+            4,
+            19,
+            18,
+            5
+          ],
+          [
+            14,
+            9,
+            13,
+            1
+          ],
+          1,
+          141.7,
+          60.6,
+          null,
+          null,
+          0
+        ],
+        [
+          4050,
+          "colYasak",
+          6,
+          [
+            6,
+            14,
+            4,
+            7,
+            15,
+            12,
+            9,
+            10,
+            2,
+            18,
+            5
+          ],
+          [
+            16,
+            13,
+            8,
+            1,
+            19
+          ],
+          1,
+          151,
+          62.9,
+          null,
+          null,
+          0
+        ],
+        [
+          4590,
+          "bilim",
+          9,
+          [
+            9,
+            2,
+            10,
+            14,
+            7,
+            15,
+            8,
+            1,
+            4,
+            19,
+            18
+          ],
+          [
+            16,
+            6,
+            12,
+            13,
+            5
+          ],
+          1,
+          167.4,
+          58.9,
+          null,
+          null,
+          0
+        ],
+        [
+          5130,
+          "parya",
+          null,
+          [
+            7,
+            16,
+            15,
+            6,
+            12,
+            13,
+            1,
+            2,
+            18
+          ],
+          [
+            14,
+            9,
+            8,
+            10,
+            4,
+            5
+          ],
+          1,
+          115.1,
+          100.8,
+          5,
+          null,
+          0
+        ],
+        [
+          5670,
+          "birlesme",
+          null,
+          [
+            14,
+            7,
+            16,
+            15,
+            6,
+            12,
+            9,
+            13,
+            8,
+            1,
+            10,
+            2,
+            4
+          ],
+          [
+            18,
+            20
+          ],
+          1,
+          208.9,
+          10.5,
+          null,
+          null,
+          0
+        ],
+        [
+          6210,
+          "parya",
+          null,
+          [
+            14,
+            7,
+            15,
+            6,
+            12,
+            9,
+            8,
+            1,
+            10,
+            2,
+            4,
+            18,
+            20
+          ],
+          [
+            16,
+            13
+          ],
+          1,
+          219.6,
+          18.4,
+          16,
+          null,
+          0
+        ],
+        [
+          6750,
+          "gocSerbest",
+          1,
+          [
+            1,
+            14,
+            6,
+            8,
+            7,
+            12,
+            9,
+            13,
+            10,
+            4,
+            18
+          ],
+          [
+            15,
+            2
+          ],
+          1,
+          208.9,
+          36.6,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          1,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "colYasak": [
+          1,
+          0
+        ],
+        "bilim": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "gocSerbest": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 6
+    },
+    "p61Natural": {
+      "councilDay": 1980,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2430,
+          "ticaretStd",
+          null,
+          [
+            14,
+            7,
+            15,
+            6,
+            12,
+            9,
+            13,
+            8,
+            1,
+            10
+          ],
+          [
+            16
+          ],
+          1,
+          112.2,
+          9.5,
+          null,
+          null,
+          0
+        ],
+        [
+          2970,
+          "savasYasak",
+          14,
+          [
+            14,
+            6,
+            4,
+            7,
+            15,
+            12,
+            9,
+            13,
+            1,
+            2,
+            19,
+            18
+          ],
+          [
+            16,
+            8,
+            10
+          ],
+          1,
+          147.1,
+          37,
+          3,
+          null,
+          0
+        ],
+        [
+          3510,
+          "serbest",
+          10,
+          [
+            10,
+            2,
+            7,
+            16,
+            15,
+            6,
+            12,
+            8,
+            4,
+            19,
+            18,
+            5
+          ],
+          [
+            14,
+            9,
+            13,
+            1
+          ],
+          1,
+          141.7,
+          60.6,
+          null,
+          null,
+          0
+        ],
+        [
+          4050,
+          "colYasak",
+          6,
+          [
+            6,
+            14,
+            4,
+            7,
+            15,
+            12,
+            9,
+            10,
+            2,
+            18,
+            5
+          ],
+          [
+            16,
+            13,
+            8,
+            1,
+            19
+          ],
+          1,
+          151,
+          62.9,
+          null,
+          null,
+          0
+        ],
+        [
+          4590,
+          "bilim",
+          9,
+          [
+            9,
+            2,
+            10,
+            14,
+            7,
+            15,
+            8,
+            1,
+            4,
+            19,
+            18
+          ],
+          [
+            16,
+            6,
+            12,
+            13,
+            5
+          ],
+          1,
+          167.4,
+          58.9,
+          null,
+          null,
+          0
+        ],
+        [
+          5130,
+          "parya",
+          null,
+          [
+            7,
+            16,
+            15,
+            6,
+            12,
+            13,
+            1,
+            2,
+            18
+          ],
+          [
+            14,
+            9,
+            8,
+            10,
+            4,
+            5
+          ],
+          1,
+          115.1,
+          100.8,
+          5,
+          null,
+          0
+        ],
+        [
+          5670,
+          "birlesme",
+          null,
+          [
+            14,
+            7,
+            16,
+            15,
+            6,
+            12,
+            9,
+            13,
+            8,
+            1,
+            10,
+            2,
+            4
+          ],
+          [
+            18,
+            20
+          ],
+          1,
+          208.9,
+          10.5,
+          null,
+          null,
+          0
+        ],
+        [
+          6210,
+          "parya",
+          null,
+          [
+            14,
+            7,
+            15,
+            6,
+            12,
+            9,
+            8,
+            1,
+            10,
+            2,
+            4,
+            18,
+            20
+          ],
+          [
+            16,
+            13
+          ],
+          1,
+          219.6,
+          18.4,
+          16,
+          null,
+          0
+        ],
+        [
+          6750,
+          "gocSerbest",
+          1,
+          [
+            1,
+            14,
+            6,
+            8,
+            7,
+            12,
+            9,
+            13,
+            10,
+            4,
+            18
+          ],
+          [
+            15,
+            2
+          ],
+          1,
+          208.9,
+          36.6,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "savasYasak": [
+          1,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "colYasak": [
+          1,
+          0
+        ],
+        "bilim": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "birlesme": [
+          1,
+          0
+        ],
+        "gocSerbest": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 6
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 1381.63,
+          "netAlloys": 474.74,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 380,
+          "colonies": 47,
+          "techs": 75
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 1381.63,
+          "netAlloys": 474.74,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 380,
+          "colonies": 47,
+          "techs": 75
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 6922.03,
+          "netAlloys": 771.54,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 2,
+          "ships": 772,
+          "colonies": 96,
+          "techs": 176
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 7803.11,
+          "netAlloys": 801.93,
+          "energyDeficit": 1,
+          "shortages": 1,
+          "crises": 1,
+          "ships": 722,
+          "colonies": 100,
+          "techs": 181
+        }
+      },
+      {
+        "month": 180,
+        "p60": {
+          "day": 5400,
+          "netEnergy": 11549.66,
+          "netAlloys": 1658.8,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 983,
+          "colonies": 152,
+          "techs": 311
+        },
+        "p61": {
+          "day": 5400,
+          "netEnergy": 20430.0,
+          "netAlloys": 1792.03,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1004,
+          "colonies": 160,
+          "techs": 335
+        }
+      },
+      {
+        "month": 240,
+        "p60": {
+          "day": 7200,
+          "netEnergy": 28193.28,
+          "netAlloys": 2427.54,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1232,
+          "colonies": 198,
+          "techs": 448
+        },
+        "p61": {
+          "day": 7200,
+          "netEnergy": 28808.41,
+          "netAlloys": 3751.91,
+          "energyDeficit": 1,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 1450,
+          "colonies": 225,
+          "techs": 452
+        }
+      }
+    ]
+  },
+  {
+    "case": "s500-404",
+    "source": "b470fd4e2402d519035e82f1240b5ef23f3399b6",
+    "months": [
+      171,
+      170
+    ],
+    "endReason": [
+      "Son kolonin de düştü. Hanedanın sona erdi.",
+      "Son kolonin de düştü. Hanedanın sona erdi."
+    ],
+    "commonMonth": 170,
+    "p60": {
+      "councilDay": 1800,
+      "marketDay": null,
+      "marketVoteDays": [],
+      "votes": [
+        [
+          2250,
+          "ticaretStd",
+          6,
+          [
+            6,
+            9,
+            11,
+            10,
+            3,
+            14
+          ],
+          [
+            4,
+            12
+          ],
+          1,
+          63.9,
+          11.7,
+          null,
+          null,
+          0
+        ],
+        [
+          2790,
+          "parya",
+          6,
+          [
+            6,
+            12,
+            11,
+            10,
+            3,
+            14,
+            7,
+            1,
+            2
+          ],
+          [
+            4,
+            9,
+            8
+          ],
+          1,
+          100.2,
+          25.3,
+          4,
+          null,
+          0
+        ],
+        [
+          3330,
+          "parya",
+          3,
+          [
+            3,
+            6,
+            4,
+            9,
+            11,
+            10,
+            14,
+            7,
+            1,
+            2,
+            8,
+            16
+          ],
+          [
+            12,
+            15
+          ],
+          1,
+          145.5,
+          18.4,
+          12,
+          4,
+          0
+        ],
+        [
+          3870,
+          "parya",
+          10,
+          [
+            10,
+            6,
+            4,
+            12,
+            11,
+            3,
+            1,
+            8,
+            15,
+            18
+          ],
+          [
+            9,
+            14,
+            7,
+            2,
+            16
+          ],
+          1,
+          114.3,
+          60.6,
+          7,
+          12,
+          0
+        ],
+        [
+          4410,
+          "savasYasak",
+          16,
+          [
+            16,
+            10,
+            11,
+            19,
+            6,
+            3,
+            6,
+            12,
+            9,
+            11,
+            10,
+            3,
+            1,
+            2,
+            8,
+            15
+          ],
+          [
+            4,
+            14,
+            7,
+            18,
+            19
+          ],
+          1,
+          222.4,
+          47,
+          5,
+          null,
+          0
+        ],
+        [
+          4950,
+          "colYasak",
+          6,
+          [
+            6,
+            10,
+            11,
+            3,
+            4,
+            9,
+            11,
+            10,
+            3,
+            14,
+            1,
+            2,
+            8,
+            16,
+            18
+          ],
+          [
+            12,
+            7,
+            15,
+            19
+          ],
+          1,
+          218,
+          38.1,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          3,
+          0
+        ],
+        "savasYasak": [
+          1,
+          0
+        ],
+        "colYasak": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 0,
+      "firstPost": null,
+      "firstAcceptedAiAi": null,
+      "firstLoadWithResult": null,
+      "firstDelivery": null,
+      "delivered": 0,
+      "lost": 0,
+      "resources": {
+        "ene": 0,
+        "min": 0,
+        "yiy": 0,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 5
+    },
+    "p61": {
+      "councilDay": 1800,
+      "marketDay": 4950,
+      "marketVoteDays": [
+        4950
+      ],
+      "votes": [
+        [
+          2250,
+          "ticaretStd",
+          null,
+          [
+            6,
+            9,
+            11,
+            10,
+            3
+          ],
+          [
+            4,
+            12,
+            14
+          ],
+          1,
+          52.4,
+          23.2,
+          null,
+          null,
+          0
+        ],
+        [
+          2790,
+          "parya",
+          null,
+          [
+            6,
+            12,
+            9,
+            11,
+            10,
+            3,
+            2,
+            7,
+            8,
+            1
+          ],
+          [
+            4,
+            14
+          ],
+          1,
+          104.5,
+          18.9,
+          4,
+          null,
+          0
+        ],
+        [
+          3330,
+          "serbest",
+          2,
+          [
+            2,
+            1,
+            9,
+            6,
+            11,
+            3,
+            7,
+            8,
+            15
+          ],
+          [
+            4,
+            12,
+            10,
+            14,
+            16
+          ],
+          1,
+          97.1,
+          58.8,
+          null,
+          null,
+          0
+        ],
+        [
+          3870,
+          "parya",
+          null,
+          [
+            4,
+            12,
+            9,
+            11,
+            10,
+            3,
+            14,
+            2,
+            8,
+            1,
+            16,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          1,
+          149.5,
+          12.4,
+          6,
+          4,
+          0
+        ],
+        [
+          4410,
+          "muhafiz",
+          7,
+          [
+            7,
+            15,
+            12,
+            4,
+            9,
+            11,
+            3,
+            14,
+            2,
+            8,
+            1,
+            16
+          ],
+          [
+            6,
+            10
+          ],
+          1,
+          145.4,
+          21.5,
+          null,
+          null,
+          0
+        ],
+        [
+          4950,
+          "borsaKur",
+          1,
+          [
+            1,
+            8,
+            2,
+            9,
+            6,
+            4,
+            11,
+            3,
+            14,
+            7,
+            16
+          ],
+          [
+            12,
+            10,
+            15
+          ],
+          1,
+          129.6,
+          42.7,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "muhafiz": [
+          1,
+          0
+        ],
+        "borsaKur": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 2,
+      "firstPost": 4950,
+      "firstAcceptedAiAi": 5010,
+      "firstLoadWithResult": 5012,
+      "firstDelivery": 5066,
+      "delivered": 2,
+      "lost": 0,
+      "resources": {
+        "ene": 11,
+        "min": 0,
+        "yiy": 11,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 10
+    },
+    "p61Natural": {
+      "councilDay": 1800,
+      "marketDay": 4950,
+      "marketVoteDays": [
+        4950
+      ],
+      "votes": [
+        [
+          2250,
+          "ticaretStd",
+          null,
+          [
+            6,
+            9,
+            11,
+            10,
+            3
+          ],
+          [
+            4,
+            12,
+            14
+          ],
+          1,
+          52.4,
+          23.2,
+          null,
+          null,
+          0
+        ],
+        [
+          2790,
+          "parya",
+          null,
+          [
+            6,
+            12,
+            9,
+            11,
+            10,
+            3,
+            2,
+            7,
+            8,
+            1
+          ],
+          [
+            4,
+            14
+          ],
+          1,
+          104.5,
+          18.9,
+          4,
+          null,
+          0
+        ],
+        [
+          3330,
+          "serbest",
+          2,
+          [
+            2,
+            1,
+            9,
+            6,
+            11,
+            3,
+            7,
+            8,
+            15
+          ],
+          [
+            4,
+            12,
+            10,
+            14,
+            16
+          ],
+          1,
+          97.1,
+          58.8,
+          null,
+          null,
+          0
+        ],
+        [
+          3870,
+          "parya",
+          null,
+          [
+            4,
+            12,
+            9,
+            11,
+            10,
+            3,
+            14,
+            2,
+            8,
+            1,
+            16,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          1,
+          149.5,
+          12.4,
+          6,
+          4,
+          0
+        ],
+        [
+          4410,
+          "muhafiz",
+          7,
+          [
+            7,
+            15,
+            12,
+            4,
+            9,
+            11,
+            3,
+            14,
+            2,
+            8,
+            1,
+            16
+          ],
+          [
+            6,
+            10
+          ],
+          1,
+          145.4,
+          21.5,
+          null,
+          null,
+          0
+        ],
+        [
+          4950,
+          "borsaKur",
+          1,
+          [
+            1,
+            8,
+            2,
+            9,
+            6,
+            4,
+            11,
+            3,
+            14,
+            7,
+            16
+          ],
+          [
+            12,
+            10,
+            15
+          ],
+          1,
+          129.6,
+          42.7,
+          null,
+          null,
+          0
+        ]
+      ],
+      "byLawPassReject": {
+        "ticaretStd": [
+          1,
+          0
+        ],
+        "parya": [
+          2,
+          0
+        ],
+        "serbest": [
+          1,
+          0
+        ],
+        "muhafiz": [
+          1,
+          0
+        ],
+        "borsaKur": [
+          1,
+          0
+        ]
+      },
+      "signedAiAi": 2,
+      "firstPost": 4950,
+      "firstAcceptedAiAi": 5010,
+      "firstLoadWithResult": 5012,
+      "firstDelivery": 5066,
+      "delivered": 2,
+      "lost": 0,
+      "resources": {
+        "ene": 11,
+        "min": 0,
+        "yiy": 11,
+        "ala": 0,
+        "tuk": 0
+      },
+      "wars": 10
+    },
+    "p61UnrelatedRemovals": 0,
+    "p61DuplicateVotes": 0,
+    "economy": [
+      {
+        "month": 60,
+        "p60": {
+          "day": 1800,
+          "netEnergy": 1433.58,
+          "netAlloys": 442.64,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 274,
+          "colonies": 49,
+          "techs": 85
+        },
+        "p61": {
+          "day": 1800,
+          "netEnergy": 1433.58,
+          "netAlloys": 442.64,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 274,
+          "colonies": 49,
+          "techs": 85
+        }
+      },
+      {
+        "month": 120,
+        "p60": {
+          "day": 3600,
+          "netEnergy": 3133.21,
+          "netAlloys": 751.35,
+          "energyDeficit": 3,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 740,
+          "colonies": 75,
+          "techs": 183
+        },
+        "p61": {
+          "day": 3600,
+          "netEnergy": 5225.5,
+          "netAlloys": 738.93,
+          "energyDeficit": 0,
+          "shortages": 0,
+          "crises": 0,
+          "ships": 738,
+          "colonies": 74,
+          "techs": 185
+        }
+      }
+    ]
+  }
+]

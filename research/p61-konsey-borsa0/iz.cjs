@@ -15,11 +15,20 @@ assert(plot.run('deserialize(p61Input)'));
 const start = plot.run('serialize()');
 plot.run(`
   G.autoSave=false;
-  var p61Wars=[],p61Draws=[];
+  var p61Wars=[],p61Draws=[],p61Deliveries=[];
   const p61War=declareWar;
   declareWar=function(a,b){
     const prior=!!a?.war?.[b?.id], result=p61War.apply(this,arguments);
     if(a?.ai&&!prior&&a.war?.[b?.id])p61Wars.push([G.day,a.id,b.id]);
+    return result;
+  };
+  const p61Finish=Commerce.finish;
+  Commerce.finish=function(convoy,status){
+    const result=p61Finish.apply(this,arguments);
+    if(result&&convoy?.borsa&&convoy.status==='delivered')p61Deliveries.push({
+      day:G.day, id:convoy.id, contract:convoy.contract, source:convoy.e, recipient:convoy.to,
+      resource:convoy.r, amount:convoy.delivered
+    });
     return result;
   };
   function p61Step(){
@@ -49,5 +58,6 @@ while(plot.run('Math.floor(G.day/30)')<Number(end)&&!plot.run('G.over')){
 }
 fs.writeFileSync(out,JSON.stringify({input:sha(raw),loaded:sha(start),rows,
   draws:JSON.parse(plot.run('JSON.stringify(p61Draws)')),
-  wars:JSON.parse(plot.run('JSON.stringify(p61Wars)')),end:plot.run('G.over?.txt||null')},null,2)+'\n');
+  wars:JSON.parse(plot.run('JSON.stringify(p61Wars)')),
+  deliveries:JSON.parse(plot.run('JSON.stringify(p61Deliveries)')),end:plot.run('G.over?.txt||null')},null,2)+'\n');
 if(saveOut)fs.writeFileSync(saveOut,plot.run('serialize()'));
