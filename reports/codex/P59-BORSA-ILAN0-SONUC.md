@@ -1,6 +1,6 @@
 # P59-BORSA-İLAN.0 sonuç raporu
 
-**Karar: p59 yayın adayı DEĞİL; ürün kimliği 96h10p58 / MP.8.9b57 korunur, PR taslak kalır.** KAPI A **KISMEN** · KAPI B **TAMAM** · KAPI C **KISMEN** · KAPI D **KISMEN**. Kullanıcı kabulü, main merge ve Render dağıtımı yok. [Görev](../../P59-BORSA-ILAN0.md) (görev dalında) · [Devir](P59-BORSA-ILAN0-DEVIR.md) · [Kanıt](evidence/p59-borsa-ilan0/)
+**Karar: p59 yayın adayı DEĞİL; ürün kimliği 96h10p58 / MP.8.9b57 korunur, PR taslak kalır (#90).** KAPI A **KISMEN** · KAPI B **TAMAM** · KAPI C **KISMEN** · KAPI D **KISMEN**. Kullanıcı kabulü, main merge ve Render dağıtımı yok. [Görev](../../P59-BORSA-ILAN0.md) (görev dalında) · [Devir](P59-BORSA-ILAN0-DEVIR.md) · [Kanıt](evidence/p59-borsa-ilan0/)
 
 ## 1. Kaynak, dal ve HEAD
 

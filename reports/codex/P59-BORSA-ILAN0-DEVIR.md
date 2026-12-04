@@ -1,6 +1,6 @@
 # P59-BORSA-İLAN.0 devir
 
-Sonuç: [P59-BORSA-ILAN0-SONUC.md](P59-BORSA-ILAN0-SONUC.md). Dal `claude/stars-p59-borsa-ilan0` (görev dalı `claude/stars-p59-borsa-ilan0-gorev` = p58 `6c0ffc2f` + görev belgesi, `9b2da075`). **Sürüm yükseltilmedi:** ürün kimliği 96h10p58 / MP.8.9b57, ZIP yok; `RELEASE-MANIFEST.json` yalnız değişen çalışma zamanı dosyalarının SHA'sını taşır (`python3 tools/verify-release.py` → DOĞRULANDI 19 dosya). Save8 v8 / paket 4 / protokol 1.
+Sonuç: [P59-BORSA-ILAN0-SONUC.md](P59-BORSA-ILAN0-SONUC.md). Dal `claude/stars-p59-borsa-ilan0`, taslak PR #90 (görev dalı `claude/stars-p59-borsa-ilan0-gorev` = p58 `6c0ffc2f` + görev belgesi, `9b2da075`). **Sürüm yükseltilmedi:** ürün kimliği 96h10p58 / MP.8.9b57, ZIP yok; `RELEASE-MANIFEST.json` yalnız değişen çalışma zamanı dosyalarının SHA'sını taşır (`python3 tools/verify-release.py` → DOĞRULANDI 19 dosya). Save8 v8 / paket 4 / protokol 1.
 
 ## Kod
 
