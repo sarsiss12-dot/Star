@@ -7,7 +7,7 @@
 | Ref | Commit |
 |---|---|
 | Görev dalı `claude/stars-p59-borsa-ilan0-gorev` (başlangıç HEAD = p58 `6c0ffc2f` + görev belgesi) | `9b2da075f70c400250aa95191110e5414a874979` |
-| Geliştirme dalı `claude/stars-p59-borsa-ilan0` (son HEAD) | ⟪HEAD⟫ |
+| Geliştirme dalı `claude/stars-p59-borsa-ilan0` (son HEAD) | `8d53ce5fe3b3a48a2892f8c7dfc41c48c10a9d40` (son kod + kanıt; bu raporu güncelleyen commit bunun hemen üstündedir) |
 
 | Commit | İçerik |
 |---|---|
@@ -23,7 +23,8 @@
 | `bc12c31a` | D: AI ilan adayları sırası (aylık → açık için alış → fazla satışı), B10 |
 | `3625dca6` | E: hızlı aylık ilan görev §7 ifadesiyle (alış 20 enerji/ay ↔ 15 mineral/ay), Chromium U5, plasebo bant aracı |
 | `a370dde7`, `94dd8296`, `55bc930b` | F: MP T / TA / O yardımcıları R1'e göre (Etki ödemesi) |
-| `e504c18b`, `7d2ca65f`, son | R: rapor, devir, kampanya / MP / perf / Node kanıtı, CODEX-SON-RAPOR, CLAUDE.md |
+| `8d53ce5f` | F: SP Chromium dokunuş zamanlaması (U2 / U3), son Node / Chromium kanıtı |
+| `e504c18b`, `7d2ca65f`, `dd0b5fbc`, son | R: rapor, devir, kampanya / MP / perf / Node kanıtı, CODEX-SON-RAPOR, CLAUDE.md |
 
 **Değişen dosyalar (görev dalına göre, kanıt PNG/JSON hariç).** Çalışma zamanı (7 / 19): `ai.js` (+22/−), `commerce.js` (+398), `diplomacy.js` (+30), `economy.js` (+6), `inbox.js` (+4), `index.html` (+8), `main.js` (+7), `ui.js` (+214/−), `RELEASE-MANIFEST.json` (yalnız 8 dosya SHA'sı; `build` 96h10p58 aynı). MP: `research/mp0/mp-core.js`, `research/mp6/client/guest-stars.js`. Testler: `tests/p59_borsa_ilan_test.js` (yeni, 16), `tests/p59_borsa_ilan_mp_test.js` (yeni, 6), `tests/p59_borsa_ilan_equivalence_test.js` (yeni, 6), `tests/p59_legacy_instant_guard_test.js` (yeni, 3), `tests/browser-p59-borsa-sp.cjs` (yeni), `tests/helpers/p59-borsa-ilan0-mp.cjs` (yeni, `MP8_SCEN=BI`), `tests/helpers/p59-legacy-instant.js` (yeni), `tests/helpers/p59-borsa-ilan0-reviewed.json` (yeni), `tests/browser-mp8.cjs`, `tests/browser-96h10.cjs`, `tests/helpers/{ticaret-ag1-mp,mp-diplo5-mp,mp-deal-sys0-mp,mp-techlux0-mp,ticaret-ai-sonkabul0-mp,mp-sync-fed0-mp}.cjs`, `tests/helpers/{runtime,browser-scripts,ui-preservation}.js`, `tests/{mp62_core,mp64_market,ticaret_ag1,faz96b_accounting,faz96h5_doctrine_engine,perf1_equivalence}_test.js`. Araçlar: `tools/p59-reviewed-gen.cjs`, `research/p59-borsa-ilan0/{gozlem.js,kampanya.sh,ozet.cjs,ekonomi.cjs,bant.cjs,legacy-off.cjs,perf-kayit.cjs,geri-donus.cjs}`. Tam liste: `git diff --stat 9b2da075 HEAD`.
 
@@ -68,7 +69,7 @@
 | Save8 kayıt / yükleme, bozuk ilan / teklif temizliği | PASS | B6 |
 | MP host + 2 misafir: misafir ilanı dokunuşla, ikinci misafir + host teklifi, gizlilik, karşı teklif → kabul → son onay, iki konvoy tam bir kez teslim, ikinci kabul ret, ham `market` / anlık `res` komutu ret | PASS 7/0 | `MP8_SCEN=BI` [kanıt](evidence/p59-borsa-ilan0/mp8-BI/) |
 | MP Node: yarışta tek kabul, aynı cid önbellekten, yetki / sahte alan / eski rev, paket → yeni host defter birebir, eski bekleyen anlık teklif süpürmesi | PASS 6/0 | `tests/p59_borsa_ilan_mp_test.js` |
-| SP Chromium 800×360 / 844×390 / 915×412: kilitli panel, yalnız dokunuşla ilan, AI teklifi kabul, AI ilanına Etki teklifi; klavye / taşma yok | PASS 15/0 (p58 kökünde 2/3 FAIL = negatif kontrol) | [browser-sp](evidence/p59-borsa-ilan0/browser-sp/), [p58](evidence/p59-borsa-ilan0/browser-sp-p58/) |
+| SP Chromium 800×360 / 844×390 / 915×412: kilitli panel, yalnız dokunuşla ilan, AI teklifi kabul, AI ilanına Etki teklifi, iki hızlı ilan (U5); klavye / taşma yok | PASS 18/0 (p58 kökünde 6/12 = negatif kontrol) | [browser-sp](evidence/p59-borsa-ilan0/browser-sp/), [p58](evidence/p59-borsa-ilan0/browser-sp-p58/) |
 
 ## 5. AI ve doğal kampanyalar (KAPI C)
 
@@ -138,10 +139,10 @@ Doğal kol, AI devletlerin toplamı (insan 0 hariç), p59 (`n59`) ↔ p58 bandı
 
 ## 8. Node
 
-`STARS_TEST_WORKERS=4 node tests/run-all.js` (Node v22.23.5): **SUITES 266 · GEÇEN 6.944 · KALAN 49** · NOT RUN 12. p58 kanıtı: 262 / 6.920 / 49, NOT RUN 11.
+`STARS_TEST_WORKERS=4 node tests/run-all.js` (Node v22.23.5): **SUITES 266 · GEÇEN 6.944 · KALAN 49** · NOT RUN 12 (son koşu 6.945, aşağıda). p58 kanıtı: 262 / 6.920 / 49, NOT RUN 11.
 - Ortak 262 pakette geçen / kalan sayıları **paket paket p58 ile aynı** (aynı 49 FAIL; ör. faz85e 125/26, faz95c1_diplomacy 25/7, faz95d_identity 20/3 Node v22 kayan nokta). Yeni 4 paket +24 geçen (p59_borsa_ilan 15 — son kodda B10 ile 16 —, mp 6, legacy guard 3; eşdeğerlik kontrol kökü ister → run-all içinde NOT RUN, ayrıca 6/0).
 - **Eski paket adaptörü** (`tests/helpers/p59-legacy-instant.js`, yalnız test): 34 eski paket anlık normal mal fikstürüne dayanır. Adaptörsüz (`STARS_P59_LEGACY_OFF=1`) hepsi FAIL verir ([karşılaştırma](evidence/p59-borsa-ilan0/node/eski-paket-adaptorsuz.json)); adaptörle p58 ile aynı. Adaptör ürün koduna dokunmaz (G1–G3: yalnız iki işlevi nötrler, üründe atlama bayrağı yok, liste dışında R1 gerçek motorda reddeder). Bilinçli güncellenen eski testler: `mp62_core`, `mp64_market`, `ticaret_ag1`, `faz96b_accounting`, `faz96h5_doctrine_engine` (R1'e göre beklenti; dosya başlıklarında yazılı).
-- `bc12c31a` (AI ilan sırası) sonrası tam koşu tekrarlanmadı; ticaret / p58 / p59 / stratejik filtreleri 18 paket 131 / 0, `perf1_equivalence` 4/0, `mp64_market` 5/0.
+- **Son tam koşu (`3625dca6` + test yardımcıları, ui.js hızlı ilan dahil): SUITES 266 · GEÇEN 6.945 · KALAN 49 · NOT RUN 12.** Önceki tam koşuyla tek fark `p59_borsa_ilan_test` 15 → 16 (B10); 49 FAIL paket paket aynı ([kanıt](evidence/p59-borsa-ilan0/node-son/)).
 
 ## 9. Chromium ve MP
 
@@ -159,7 +160,7 @@ Bütün MP koşuları: üretim kipindeki relay süreci + TLS vekili + oyuncu ba�
 | `Z` saha doğrulaması | 10 / 4 | 10 / 4 | Z7 / Z8 / Z11 / Z12 iki kökte aynı (eski, bayat beklenti) |
 
 - MP Node `tests/p59_borsa_ilan_mp_test.js` **6 / 0**.
-- Tek oyunculu Chromium `tests/browser-p59-borsa-sp.cjs` 800×360 / 844×390 / 915×412: ⟪SPU5⟫ (p58 kökünde 2 / 3 FAIL = negatif kontrol, kilitli panel dışında borsa yok).
+- Tek oyunculu Chromium `tests/browser-p59-borsa-sp.cjs` 800×360 / 844×390 / 915×412: **18 / 0** iki ardışık koşu (U0–U5 × 3; U5 iki hızlı ilan: "300 Yiyecek · ?" ve "20 Enerji/ay al · 15 Mineral/ay ver"). İlk koşu 16 / 2 ve tanı koşusu 14 / 4: U2 / U3 dokunuşu `UI.openMarket()` sonrası panel kayarak açılırken ölçülüyordu (`elementFromPoint` görünür alan dışı = boş) → `tap` kutu iki ölçümde sabit ve görünür olana dek ≤3 sn bekler (test zamanlaması; ürün değişmedi). p58 kökünde 6 / 12 (U1–U3, U5 FAIL = negatif kontrol) [kanıt](evidence/p59-borsa-ilan0/browser-sp-son/) (ilk FAIL günlükleri `ilk-FAIL/`) (p58 kökünde 2 / 3 FAIL = negatif kontrol, kilitli panel dışında borsa yok).
 - PWA `tests/browser-96h10.cjs` **27 / 0** ([kanıt](evidence/p59-borsa-ilan0/tarayici/)).
 - Ham günlükler: [mp8-kuyruk](evidence/p59-borsa-ilan0/mp8-kuyruk/) (her koşunun konsolu + metrik JSON; ilk FAIL günlükleri silinmedi).
 - R1 nedeniyle bilinçli güncellenen MP yardımcıları: `mp-diplo5-mp`, `mp-deal-sys0-mp`, `ticaret-ag1-mp`, `mp-techlux0-mp`, `ticaret-ai-sonkabul0-mp`, `mp-sync-fed0-mp`. **Çalıştırılmayan eski Chromium paketleri** (`browser-mp3/4/5/6/61/74`, `browser-96h52/61/71/8/9`, `browser-mp-diplo5-sp`, `MP8_SCEN=A/B/C/R/N/I/J/W/K/L/S/F/E/D/G/P/M/X`) bu fazda koşulmadı (NOT RUN); bazıları siyasi bağlam dışında anlık normal mal teklifi içeriyor, R1 nedeniyle FAIL vermeleri beklenir ve aynı Etki desenine güncellenmeleri gerekir.
@@ -187,7 +188,7 @@ Bütün MP koşuları: üretim kipindeki relay süreci + TLS vekili + oyuncu ba�
 | **A** anlık aktarım kapalı, istisnalar sağlam, ekonomi korunmuş | **KISMEN** | Kapalı: doğal 7 kampanyada siyasi olmayan anlık normal mal 0 (p58: 42–131), başarılı `marketTrade` 0, UI / MP / AI / eski kayıt yolları kapalı (A1–A6, M5–M6, eşdeğerlik 4). İstisnalar sağlam (savaş tazminatı, barış, vasallık, savaş desteği, Etki / Araştırma, stratejik fiziksel ticaret). **Ekonomi korunmuş kanıtlanamadı:** kriz / kıtlık artmadı, büyüme metrikleri karışık, ama net enerji gelirinde 8 bant dışı vakanın 7'si altta ve 500/23 180. ay koloni / gemi / teknoloji bandın altında (n = 3 plasebo, §6). |
 | **B** kontrollü uçtan uca | **TAMAM** | B1 aylık 20 enerji ↔ 15 mineral, B2 "300 yiyecek ↔ ?" çok AI teklifi + insan son onayı, AI–AI açık karşı teklif, ≥2 konvoy teslimi; MP host + 2 misafir `BI` 7 / 0; SP Chromium 3 çözünürlük; onaysız teklif hiçbir şey tüketmez; çift kabul / ödeme / yükleme / teslim yok. |
 | **C** AI doğal kanıt | **KISMEN** | Doğal oyunda borsa hiç açılmıyor (AI `borsaKur` önermiyor; p58 ile aynı) → doğal ilan 0. Borsa açıkken (kontrollü kol) 100/9 tohumlarının **5 / 5**'inde AI–AI ilan → teklif → karşı teklif → kabul → gerçek konvoy teslimi (30 sözleşme, 33 teslim, 1.383 birim; 2–8 farklı AI ilan veren); 500/16'da 0 sözleşme (rota / ikmal / temas). AI aylık ve sabit fiyatlı ilan kullanmıyor. |
-| **D** Save8 / MP / Android / PWA / perf / ekonomi | **KISMEN** | PASS: Save8 / RNG eşdeğerliği 6 / 0, eski kayıt, MP 14 senaryo (O / T / TA p58 ile eşit), PWA 27 / 0, perf p95 dört kayıtta ≤ +%5, Node ⟪NODEK⟫. Eksik: fiziksel Android NOT RUN, p58'e geri dönüş güvenli ama ret değil, ekonomi riski (A), çok sayıda eski Chromium paketi koşulmadı. |
+| **D** Save8 / MP / Android / PWA / perf / ekonomi | **KISMEN** | PASS: Save8 / RNG eşdeğerliği 6 / 0, eski kayıt, MP 14 senaryo (O / T / TA p58 ile eşit), PWA 27 / 0, perf p95 dört kayıtta ≤ +%5, Node 266 / 6.945 / 49 (paket paket önceki koşu + B10). Eksik: fiziksel Android NOT RUN, p58'e geri dönüş güvenli ama ret değil, ekonomi riski (A), çok sayıda eski Chromium paketi koşulmadı. |
 
 **Sonuç: dört kapı birlikte geçmediği için p59 yayını YOK.** Ürün kimliği 96h10p58 / MP.8.9b57, ZIP üretilmedi, `RELEASE-MANIFEST.json` yalnız değişen çalışma zamanı dosyalarının SHA'sını taşır (`python3 tools/verify-release.py` DOĞRULANDI, build 96h10p58). PR taslak kalır.
 
