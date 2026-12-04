@@ -7,7 +7,9 @@
    B3 B C'nin teklifine KARŞI TEKLİF (dokunuş); C KARŞI TEKLİFİ KABUL (dokunuş); B SON ONAY · KABUL (dokunuş) → tek borsa sözleşmesi (iki fiziksel kargo bacağı),
       imzada mal yazılmaz; host'un teklifi kapanır.
    B4 konvoylar: mineral B'den yüklemede düşer, C'ye yalnız varışta bir kez; karşılık enerji C'den B'ye bir kez. İkinci kabul (ham komut) reddedilir, ikinci teslim yok.
-   B5 R1 kapıları MP'de: ham 'market' komutu (anlık borsa) ve B → C ham 'res' teklifi host'ta reddedilir, stok değişmez. */
+   B5 R1 kapıları MP'de: ham 'market' komutu (anlık borsa) ve B → C ham 'res' teklifi host'ta reddedilir, stok değişmez.
+   P60-BORSA-DOĞAL-KABUL.0 (bilinçli güncelleme): ilan ücreti ilan anında değil, B'nin SON ONAYINDA (eşleşme) host'ta bir kez alınır:
+   B1 ilan anında 0 ◈, B3 son onayda 8 ◈ (B'nin misafir görünümünde "İlan ücreti ödendi: 8 ◈"). */
 const assert=require('assert/strict');
 module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
  const M=metrics.p59={};const H=pg.H,B=pg.B,C=pg.C;
@@ -49,7 +51,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
    const seenC=await wait(C,id=>UI.boardRows().some(L=>L.id===id),L.id,20000).then(()=>true).catch(()=>false);
    const cBy=await C.evaluate(id=>UI.boardRows().find(L=>L.id===id)?.by,L.id),cExpect=await C.evaluate(b=>{const me=MP1Join.empireId;return b===me?0:b===0?me:b;},EB);
    M.lid=L.id;M.b1={v,L,s0,s1,seenB,seenC,cBy,cExpect};
-   assert.deepEqual([L.r,L.v,L.mode,L.price],['min',v,'once',null]);assert.equal(s1.n,s0.n+1,'tek ilan');assert.equal(s0.etk-s1.etk,8,'ücret 8 ◈ bir kez');assert.equal(s1.min,s0.min,'stok ayrılmaz');
+   assert.deepEqual([L.r,L.v,L.mode,L.price],['min',v,'once',null]);assert.equal(s1.n,s0.n+1,'tek ilan');assert.equal(s0.etk-s1.etk,0,'P60: ilan anında ücret yok (eşleşmede)');assert.equal(s1.min,s0.min,'stok ayrılmaz');
    assert.equal(seenB,true,'B aynası kendi ilanını görüyor');assert.equal(seenC,true,'C aynası ilanı görüyor');assert.equal(cBy,cExpect,'C bakışında ilan sahibi B (π)');});
 
  await test('B2 C dokunuşla TEKLİF (Enerji) + host kendi panelinden teklif; gizlilik ve tüketim yok',async()=>{
@@ -88,18 +90,22 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
    await H.waitForFunction(([lid,bid])=>Commerce.boardBidOf(Commerce.boardGet(lid),bid)?.st==='agreed',[lid,cb.id],{timeout:20000,polling:150});
    await H.evaluate(()=>MP1Host.host.publish());await settle('b3b');
    await wait(B,([lid,bid])=>(UI.boardRows().find(L=>L.id===lid)?.bids||[]).some(B=>B.id===bid&&B.st==='agreed'),[lid,cb.id],20000);
-   const s0=await H.evaluate(([b,c])=>({bmin:G.emps[b].res.min,cmin:G.emps[c].res.min,bene:G.emps[b].res.ene,cene:G.emps[c].res.ene,k:Commerce.state().contracts.length}),[EB,EC]);
+   const s0=await H.evaluate(([b,c])=>({bmin:G.emps[b].res.min,cmin:G.emps[c].res.min,bene:G.emps[b].res.ene,cene:G.emps[c].res.ene,betk:G.emps[b].res.etk,k:Commerce.state().contracts.length}),[EB,EC]);
    await pane(B);await tap(B,'#diploPane [data-a="mktTab"][data-x="mine"]');await shot(B,'bi-b3-son-onay');
    await tap(B,`#diploPane [data-a="mktAccept"][data-x^="${lid}:${cb.id}:"]`);
    await H.waitForFunction(lid=>Commerce.boardGet(lid).st==='matched',lid,{timeout:20000,polling:150});
    const s1=await H.evaluate(([b,c,lid])=>{const L=Commerce.boardGet(lid),cs=Commerce.state().contracts.filter(k=>k.borsa===lid);
-     return {bmin:G.emps[b].res.min,cmin:G.emps[c].res.min,bene:G.emps[b].res.ene,cene:G.emps[c].res.ene,k:Commerce.state().contracts.length,cs:cs.map(k=>({id:k.id,once:k.once,legs:k.legs.map(l=>[l.e,l.to,l.r,l.v])})),
+     return {bmin:G.emps[b].res.min,cmin:G.emps[c].res.min,bene:G.emps[b].res.ene,cene:G.emps[c].res.ene,betk:G.emps[b].res.etk,paid:L.paid??null,k:Commerce.state().contracts.length,cs:cs.map(k=>({id:k.id,once:k.once,legs:k.legs.map(l=>[l.e,l.to,l.r,l.v])})),
        bids:L.bids.map(B=>({by:B.by,st:B.st})),terms:L.terms};},[EB,EC,lid]);
    M.cid=s1.cs[0]&&s1.cs[0].id;M.b3={ctr,s0,s1};M.before=s0;
    assert.equal(s1.cs.length,1,'tek borsa sözleşmesi');assert.equal(s1.k,s0.k+1);assert.deepEqual(s1.terms,{r:'ene',v:ctr.v},'şart karşı teklif');
    assert.ok(s1.cs[0].legs.some(l=>l[0]===EB&&l[1]===EC&&l[2]==='min'&&l[3]===M.b1.v)&&s1.cs[0].legs.some(l=>l[0]===EC&&l[1]===EB&&l[2]==='ene'&&l[3]===ctr.v),'iki fiziksel bacak '+JSON.stringify(s1.cs));
    assert.deepEqual([s1.bmin,s1.cmin,s1.bene,s1.cene],[s0.bmin,s0.cmin,s0.bene,s0.cene],'imzada stok yazılmaz');
-   assert.ok(s1.bids.some(B=>B.by===0&&B.st!=='pending'),'host teklifi kapandı '+JSON.stringify(s1.bids));});
+   assert.ok(s1.bids.some(B=>B.by===0&&B.st!=='pending'),'host teklifi kapandı '+JSON.stringify(s1.bids));
+   assert.equal(s0.betk-s1.betk,8,'P60: ilan ücreti son onayda bir kez (8 ◈)');assert.equal(s1.paid,8);
+   await H.evaluate(()=>MP1Host.host.publish());await settle('b3c');
+   const fee=await wait(B,lid=>{const L=UI.boardRows().find(L=>L.id===lid);return L&&L.paid===8;},lid,20000).then(()=>true).catch(()=>false);
+   assert.equal(fee,true,'B misafir görünümünde ödenen ücret');});
 
  await test('B4 konvoy teslimi bir kez; ikinci kabul (ham komut) reddedilir, ikinci teslim yok; C aynası teslimi görür',async()=>{
    assert.ok(M.cid,'B3 sözleşmesi');let st=null;

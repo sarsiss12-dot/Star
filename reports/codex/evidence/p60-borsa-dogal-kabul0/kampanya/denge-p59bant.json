@@ -1,0 +1,2684 @@
+{
+ "rows": [
+  {
+   "file": "s500-11.json",
+   "month": 120,
+   "n": 6,
+   "cand": {
+    "colonies": 85,
+    "ships": 693,
+    "techs": 170,
+    "incEne": 3756,
+    "eneAvg": 250.4,
+    "eneNeg": 1,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 1,
+    "warShips": 20,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     76,
+     97
+    ],
+    "ships": [
+     569,
+     781
+    ],
+    "techs": [
+     167,
+     175
+    ],
+    "incEne": [
+     3149,
+     4891
+    ],
+    "eneAvg": [
+     196.8,
+     305.7
+    ],
+    "eneNeg": [
+     0,
+     2
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     1,
+     4
+    ],
+    "warShips": [
+     20,
+     45
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      64,
+      "ALT"
+     ],
+     "ships": [
+      626,
+      "içinde"
+     ],
+     "techs": [
+      178,
+      "ÜST"
+     ],
+     "incEne": [
+      2978,
+      "ALT"
+     ],
+     "eneAvg": [
+      175.2,
+      "ALT"
+     ],
+     "eneNeg": [
+      2,
+      "içinde"
+     ],
+     "eneChronic": [
+      1,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      0,
+      "ALT"
+     ],
+     "warShips": [
+      null,
+      "-"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-11.json",
+   "month": 168,
+   "n": 6,
+   "cand": {
+    "colonies": 147,
+    "ships": 999,
+    "techs": 267,
+    "incEne": 8839,
+    "eneAvg": 552.4,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 1,
+    "wars": 4,
+    "warShips": 48,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     109,
+     152
+    ],
+    "ships": [
+     687,
+     1095
+    ],
+    "techs": [
+     261,
+     287
+    ],
+    "incEne": [
+     7708,
+     10686
+    ],
+    "eneAvg": [
+     453.4,
+     667.9
+    ],
+    "eneNeg": [
+     0,
+     1
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     3,
+     20
+    ],
+    "warShips": [
+     36,
+     96
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "ÜST",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      111,
+      "içinde"
+     ],
+     "ships": [
+      899,
+      "içinde"
+     ],
+     "techs": [
+      276,
+      "içinde"
+     ],
+     "incEne": [
+      6571,
+      "ALT"
+     ],
+     "eneAvg": [
+      386.6,
+      "ALT"
+     ],
+     "eneNeg": [
+      1,
+      "içinde"
+     ],
+     "eneChronic": [
+      1,
+      "içinde"
+     ],
+     "shortage": [
+      1,
+      "ÜST"
+     ],
+     "crisis": [
+      1,
+      "ÜST"
+     ],
+     "wars": [
+      1,
+      "ALT"
+     ],
+     "warShips": [
+      54,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-11.json",
+   "month": 180,
+   "n": 6,
+   "cand": {
+    "colonies": 163,
+    "ships": 1056,
+    "techs": 302,
+    "incEne": 10606,
+    "eneAvg": 662.9,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 1,
+    "wars": 6,
+    "warShips": 68,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     130,
+     173
+    ],
+    "ships": [
+     745,
+     1204
+    ],
+    "techs": [
+     285,
+     314
+    ],
+    "incEne": [
+     8049,
+     12760
+    ],
+    "eneAvg": [
+     473.5,
+     797.5
+    ],
+    "eneNeg": [
+     0,
+     1
+    ],
+    "eneChronic": [
+     0,
+     0
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     3,
+     20
+    ],
+    "warShips": [
+     36,
+     96
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "ÜST",
+    "shortage": "içinde",
+    "crisis": "ÜST",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      127,
+      "ALT"
+     ],
+     "ships": [
+      973,
+      "içinde"
+     ],
+     "techs": [
+      301,
+      "içinde"
+     ],
+     "incEne": [
+      7651,
+      "ALT"
+     ],
+     "eneAvg": [
+      450.1,
+      "ALT"
+     ],
+     "eneNeg": [
+      1,
+      "içinde"
+     ],
+     "eneChronic": [
+      1,
+      "ÜST"
+     ],
+     "shortage": [
+      1,
+      "ÜST"
+     ],
+     "crisis": [
+      1,
+      "ÜST"
+     ],
+     "wars": [
+      1,
+      "ALT"
+     ],
+     "warShips": [
+      54,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-123.json",
+   "month": 120,
+   "n": 6,
+   "cand": {
+    "colonies": 96,
+    "ships": 772,
+    "techs": 176,
+    "incEne": 6922,
+    "eneAvg": 384.6,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 2,
+    "wars": 1,
+    "warShips": 40,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     78,
+     96
+    ],
+    "ships": [
+     638,
+     829
+    ],
+    "techs": [
+     174,
+     183
+    ],
+    "incEne": [
+     6918,
+     7913
+    ],
+    "eneAvg": [
+     384.3,
+     465.5
+    ],
+    "eneNeg": [
+     0,
+     1
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     1
+    ],
+    "crisis": [
+     0,
+     2
+    ],
+    "wars": [
+     0,
+     1
+    ],
+    "warShips": [
+     34,
+     40
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      92,
+      "içinde"
+     ],
+     "ships": [
+      747,
+      "içinde"
+     ],
+     "techs": [
+      181,
+      "içinde"
+     ],
+     "incEne": [
+      9913,
+      "ÜST"
+     ],
+     "eneAvg": [
+      521.7,
+      "ÜST"
+     ],
+     "eneNeg": [
+      1,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      2,
+      "ÜST"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      2,
+      "ÜST"
+     ],
+     "warShips": [
+      80,
+      "ÜST"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-123.json",
+   "month": 168,
+   "n": 6,
+   "cand": {
+    "colonies": 142,
+    "ships": 868,
+    "techs": 282,
+    "incEne": 14298,
+    "eneAvg": 714.9,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 4,
+    "warShips": 100,
+    "fee": 16,
+    "delivered": 17
+   },
+   "band": {
+    "colonies": [
+     129,
+     154
+    ],
+    "ships": [
+     792,
+     1000
+    ],
+    "techs": [
+     284,
+     305
+    ],
+    "incEne": [
+     11287,
+     15342
+    ],
+    "eneAvg": [
+     686.8,
+     893.9
+    ],
+    "eneNeg": [
+     0,
+     1
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     1
+    ],
+    "crisis": [
+     0,
+     1
+    ],
+    "wars": [
+     2,
+     5
+    ],
+    "warShips": [
+     76,
+     111
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "ALT",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "ÜST",
+    "delivered": "ÜST"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      141,
+      "içinde"
+     ],
+     "ships": [
+      997,
+      "içinde"
+     ],
+     "techs": [
+      303,
+      "içinde"
+     ],
+     "incEne": [
+      16938,
+      "ÜST"
+     ],
+     "eneAvg": [
+      846.9,
+      "içinde"
+     ],
+     "eneNeg": [
+      0,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      2,
+      "içinde"
+     ],
+     "warShips": [
+      80,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-123.json",
+   "month": 180,
+   "n": 6,
+   "cand": {
+    "colonies": 152,
+    "ships": 983,
+    "techs": 311,
+    "incEne": 11550,
+    "eneAvg": 577.5,
+    "eneNeg": 1,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 10,
+    "warShips": 90,
+    "fee": 24,
+    "delivered": 31
+   },
+   "band": {
+    "colonies": [
+     142,
+     170
+    ],
+    "ships": [
+     873,
+     1109
+    ],
+    "techs": [
+     317,
+     334
+    ],
+    "incEne": [
+     14273,
+     20483
+    ],
+    "eneAvg": [
+     868.9,
+     1138
+    ],
+    "eneNeg": [
+     0,
+     1
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     1
+    ],
+    "wars": [
+     2,
+     8
+    ],
+    "warShips": [
+     64,
+     111
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "ALT",
+    "incEne": "ALT",
+    "eneAvg": "ALT",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "ÜST",
+    "warShips": "içinde",
+    "fee": "ÜST",
+    "delivered": "ÜST"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      154,
+      "içinde"
+     ],
+     "ships": [
+      1061,
+      "içinde"
+     ],
+     "techs": [
+      338,
+      "ÜST"
+     ],
+     "incEne": [
+      20183,
+      "içinde"
+     ],
+     "eneAvg": [
+      1009.1,
+      "içinde"
+     ],
+     "eneNeg": [
+      0,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      2,
+      "içinde"
+     ],
+     "warShips": [
+      80,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-23.json",
+   "month": 120,
+   "n": 6,
+   "cand": {
+    "colonies": 96,
+    "ships": 539,
+    "techs": 185,
+    "incEne": 6155,
+    "eneAvg": 342,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 1,
+    "warShips": 18,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     75,
+     99
+    ],
+    "ships": [
+     513,
+     622
+    ],
+    "techs": [
+     184,
+     197
+    ],
+    "incEne": [
+     3740,
+     6155
+    ],
+    "eneAvg": [
+     207.8,
+     342
+    ],
+    "eneNeg": [
+     0,
+     1
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     0,
+     1
+    ],
+    "warShips": [
+     18,
+     30
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      88,
+      "içinde"
+     ],
+     "ships": [
+      588,
+      "içinde"
+     ],
+     "techs": [
+      203,
+      "ÜST"
+     ],
+     "incEne": [
+      3384,
+      "ALT"
+     ],
+     "eneAvg": [
+      178.1,
+      "ALT"
+     ],
+     "eneNeg": [
+      1,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      0,
+      "içinde"
+     ],
+     "warShips": [
+      null,
+      "-"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-23.json",
+   "month": 168,
+   "n": 6,
+   "cand": {
+    "colonies": 136,
+    "ships": 825,
+    "techs": 280,
+    "incEne": 11627,
+    "eneAvg": 581.3,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 8,
+    "warShips": 30,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     134,
+     159
+    ],
+    "ships": [
+     772,
+     1094
+    ],
+    "techs": [
+     280,
+     310
+    ],
+    "incEne": [
+     10893,
+     15541
+    ],
+    "eneAvg": [
+     590.4,
+     863.4
+    ],
+    "eneNeg": [
+     0,
+     2
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     0,
+     6
+    ],
+    "warShips": [
+     29,
+     66
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "ALT",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "ÜST",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      154,
+      "içinde"
+     ],
+     "ships": [
+      1037,
+      "içinde"
+     ],
+     "techs": [
+      295,
+      "içinde"
+     ],
+     "incEne": [
+      10406,
+      "ALT"
+     ],
+     "eneAvg": [
+      547.7,
+      "ALT"
+     ],
+     "eneNeg": [
+      1,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      0,
+      "içinde"
+     ],
+     "warShips": [
+      null,
+      "-"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-23.json",
+   "month": 180,
+   "n": 6,
+   "cand": {
+    "colonies": 147,
+    "ships": 901,
+    "techs": 308,
+    "incEne": 14456,
+    "eneAvg": 722.8,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 8,
+    "warShips": 30,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     145,
+     183
+    ],
+    "ships": [
+     858,
+     1078
+    ],
+    "techs": [
+     308,
+     345
+    ],
+    "incEne": [
+     12823,
+     19586
+    ],
+    "eneAvg": [
+     709.2,
+     1088.1
+    ],
+    "eneNeg": [
+     0,
+     3
+    ],
+    "eneChronic": [
+     0,
+     2
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     1,
+     7
+    ],
+    "warShips": [
+     30,
+     79
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "ÜST",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      182,
+      "içinde"
+     ],
+     "ships": [
+      1048,
+      "içinde"
+     ],
+     "techs": [
+      315,
+      "içinde"
+     ],
+     "incEne": [
+      14320,
+      "içinde"
+     ],
+     "eneAvg": [
+      795.5,
+      "içinde"
+     ],
+     "eneNeg": [
+      0,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      1,
+      "içinde"
+     ],
+     "warShips": [
+      61,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-404.json",
+   "month": 120,
+   "n": 6,
+   "cand": {
+    "colonies": 75,
+    "ships": 740,
+    "techs": 183,
+    "incEne": 3133,
+    "eneAvg": 184.3,
+    "eneNeg": 3,
+    "eneChronic": 3,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 1,
+    "warShips": 37,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     66,
+     75
+    ],
+    "ships": [
+     596,
+     740
+    ],
+    "techs": [
+     173,
+     188
+    ],
+    "incEne": [
+     1939,
+     3701
+    ],
+    "eneAvg": [
+     121.2,
+     231.3
+    ],
+    "eneNeg": [
+     0,
+     3
+    ],
+    "eneChronic": [
+     0,
+     3
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     1,
+     3
+    ],
+    "warShips": [
+     19,
+     60
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      76,
+      "ÜST"
+     ],
+     "ships": [
+      619,
+      "içinde"
+     ],
+     "techs": [
+      181,
+      "içinde"
+     ],
+     "incEne": [
+      3342,
+      "içinde"
+     ],
+     "eneAvg": [
+      196.6,
+      "içinde"
+     ],
+     "eneNeg": [
+      1,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      0,
+      "ALT"
+     ],
+     "warShips": [
+      null,
+      "-"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-404.json",
+   "month": 168,
+   "n": 6,
+   "cand": {
+    "colonies": 124,
+    "ships": 981,
+    "techs": 292,
+    "incEne": 7866,
+    "eneAvg": 437,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 5,
+    "warShips": 49,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     112,
+     124
+    ],
+    "ships": [
+     645,
+     1042
+    ],
+    "techs": [
+     262,
+     303
+    ],
+    "incEne": [
+     7535,
+     9419
+    ],
+    "eneAvg": [
+     436.8,
+     627.9
+    ],
+    "eneNeg": [
+     0,
+     2
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     2,
+     11
+    ],
+    "warShips": [
+     35,
+     67
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      112,
+      "içinde"
+     ],
+     "ships": [
+      770,
+      "içinde"
+     ],
+     "techs": [
+      282,
+      "içinde"
+     ],
+     "incEne": [
+      6774,
+      "ALT"
+     ],
+     "eneAvg": [
+      398.5,
+      "ALT"
+     ],
+     "eneNeg": [
+      0,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      2,
+      "içinde"
+     ],
+     "warShips": [
+      39,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-42.json",
+   "month": 120,
+   "n": 6,
+   "cand": {
+    "colonies": 102,
+    "ships": 701,
+    "techs": 198,
+    "incEne": 9288,
+    "eneAvg": 580.5,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 9,
+    "warShips": 28,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     77,
+     102
+    ],
+    "ships": [
+     495,
+     744
+    ],
+    "techs": [
+     182,
+     206
+    ],
+    "incEne": [
+     3568,
+     9288
+    ],
+    "eneAvg": [
+     223,
+     580.5
+    ],
+    "eneNeg": [
+     0,
+     3
+    ],
+    "eneChronic": [
+     0,
+     3
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     5,
+     11
+    ],
+    "warShips": [
+     23,
+     35
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      91,
+      "içinde"
+     ],
+     "ships": [
+      649,
+      "içinde"
+     ],
+     "techs": [
+      195,
+      "içinde"
+     ],
+     "incEne": [
+      4171,
+      "içinde"
+     ],
+     "eneAvg": [
+      231.7,
+      "içinde"
+     ],
+     "eneNeg": [
+      2,
+      "içinde"
+     ],
+     "eneChronic": [
+      0,
+      "içinde"
+     ],
+     "shortage": [
+      1,
+      "ÜST"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      6,
+      "içinde"
+     ],
+     "warShips": [
+      28,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-42.json",
+   "month": 168,
+   "n": 6,
+   "cand": {
+    "colonies": 141,
+    "ships": 1019,
+    "techs": 290,
+    "incEne": 18760,
+    "eneAvg": 1172.5,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 11,
+    "warShips": 32,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     111,
+     141
+    ],
+    "ships": [
+     681,
+     1019
+    ],
+    "techs": [
+     260,
+     302
+    ],
+    "incEne": [
+     11296,
+     18779
+    ],
+    "eneAvg": [
+     706,
+     1251.9
+    ],
+    "eneNeg": [
+     0,
+     2
+    ],
+    "eneChronic": [
+     0,
+     2
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     8,
+     17
+    ],
+    "warShips": [
+     32,
+     49
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      144,
+      "ÜST"
+     ],
+     "ships": [
+      980,
+      "içinde"
+     ],
+     "techs": [
+      279,
+      "içinde"
+     ],
+     "incEne": [
+      13431,
+      "içinde"
+     ],
+     "eneAvg": [
+      746.2,
+      "içinde"
+     ],
+     "eneNeg": [
+      1,
+      "içinde"
+     ],
+     "eneChronic": [
+      1,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      7,
+      "ALT"
+     ],
+     "warShips": [
+      29,
+      "ALT"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "s500-42.json",
+   "month": 180,
+   "n": 6,
+   "cand": {
+    "colonies": 152,
+    "ships": 1015,
+    "techs": 309,
+    "incEne": 20041,
+    "eneAvg": 1252.5,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 11,
+    "warShips": 32,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": [
+     127,
+     152
+    ],
+    "ships": [
+     791,
+     1069
+    ],
+    "techs": [
+     287,
+     325
+    ],
+    "incEne": [
+     10790,
+     20041
+    ],
+    "eneAvg": [
+     674.4,
+     1252.5
+    ],
+    "eneNeg": [
+     0,
+     2
+    ],
+    "eneChronic": [
+     0,
+     1
+    ],
+    "shortage": [
+     0,
+     0
+    ],
+    "crisis": [
+     0,
+     0
+    ],
+    "wars": [
+     8,
+     17
+    ],
+    "warShips": [
+     32,
+     48
+    ],
+    "fee": [
+     0,
+     0
+    ],
+    "delivered": [
+     0,
+     0
+    ]
+   },
+   "pos": {
+    "colonies": "içinde",
+    "ships": "içinde",
+    "techs": "içinde",
+    "incEne": "içinde",
+    "eneAvg": "içinde",
+    "eneNeg": "içinde",
+    "eneChronic": "içinde",
+    "shortage": "içinde",
+    "crisis": "içinde",
+    "wars": "içinde",
+    "warShips": "içinde",
+    "fee": "içinde",
+    "delivered": "içinde"
+   },
+   "ref": {
+    "p58": {
+     "colonies": [
+      165,
+      "ÜST"
+     ],
+     "ships": [
+      1080,
+      "ÜST"
+     ],
+     "techs": [
+      302,
+      "içinde"
+     ],
+     "incEne": [
+      14155,
+      "içinde"
+     ],
+     "eneAvg": [
+      786.4,
+      "içinde"
+     ],
+     "eneNeg": [
+      3,
+      "ÜST"
+     ],
+     "eneChronic": [
+      1,
+      "içinde"
+     ],
+     "shortage": [
+      0,
+      "içinde"
+     ],
+     "crisis": [
+      0,
+      "içinde"
+     ],
+     "wars": [
+      8,
+      "içinde"
+     ],
+     "warShips": [
+      33,
+      "içinde"
+     ],
+     "fee": [
+      0,
+      "içinde"
+     ],
+     "delivered": [
+      0,
+      "içinde"
+     ]
+    }
+   }
+  },
+  {
+   "file": "ulu-11.json",
+   "month": 120,
+   "n": 0,
+   "cand": {
+    "colonies": 39,
+    "ships": 200,
+    "techs": 77,
+    "incEne": 833,
+    "eneAvg": 92.5,
+    "eneNeg": 2,
+    "eneChronic": 2,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 1,
+    "warShips": 43,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-11.json",
+   "month": 168,
+   "n": 0,
+   "cand": {
+    "colonies": 54,
+    "ships": 440,
+    "techs": 119,
+    "incEne": 2142,
+    "eneAvg": 238,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 1,
+    "warShips": 43,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-11.json",
+   "month": 180,
+   "n": 0,
+   "cand": {
+    "colonies": 61,
+    "ships": 512,
+    "techs": 129,
+    "incEne": 2412,
+    "eneAvg": 268,
+    "eneNeg": 1,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 1,
+    "warShips": 43,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-123.json",
+   "month": 120,
+   "n": 0,
+   "cand": {
+    "colonies": 39,
+    "ships": 360,
+    "techs": 103,
+    "incEne": 2880,
+    "eneAvg": 319.9,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 0,
+    "warShips": null,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-123.json",
+   "month": 168,
+   "n": 0,
+   "cand": {
+    "colonies": 54,
+    "ships": 476,
+    "techs": 162,
+    "incEne": 5252,
+    "eneAvg": 583.5,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 2,
+    "warShips": 69,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-123.json",
+   "month": 180,
+   "n": 0,
+   "cand": {
+    "colonies": 60,
+    "ships": 503,
+    "techs": 178,
+    "incEne": 7061,
+    "eneAvg": 784.6,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 2,
+    "warShips": 69,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-23.json",
+   "month": 120,
+   "n": 0,
+   "cand": {
+    "colonies": 31,
+    "ships": 165,
+    "techs": 76,
+    "incEne": 1081,
+    "eneAvg": 120.1,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 4,
+    "warShips": 27,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-23.json",
+   "month": 168,
+   "n": 0,
+   "cand": {
+    "colonies": 33,
+    "ships": 318,
+    "techs": 120,
+    "incEne": 605,
+    "eneAvg": 67.2,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 4,
+    "warShips": 27,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-23.json",
+   "month": 180,
+   "n": 0,
+   "cand": {
+    "colonies": 40,
+    "ships": 372,
+    "techs": 132,
+    "incEne": 274,
+    "eneAvg": 30.4,
+    "eneNeg": 3,
+    "eneChronic": 3,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 4,
+    "warShips": 27,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-404.json",
+   "month": 120,
+   "n": 0,
+   "cand": {
+    "colonies": 38,
+    "ships": 280,
+    "techs": 83,
+    "incEne": 1090,
+    "eneAvg": 109,
+    "eneNeg": 2,
+    "eneChronic": 2,
+    "shortage": 1,
+    "crisis": 1,
+    "wars": 1,
+    "warShips": 28,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-404.json",
+   "month": 168,
+   "n": 0,
+   "cand": {
+    "colonies": 47,
+    "ships": 353,
+    "techs": 132,
+    "incEne": 3160,
+    "eneAvg": 316,
+    "eneNeg": 1,
+    "eneChronic": 0,
+    "shortage": 1,
+    "crisis": 0,
+    "wars": 2,
+    "warShips": 66,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-42.json",
+   "month": 120,
+   "n": 0,
+   "cand": {
+    "colonies": 28,
+    "ships": 358,
+    "techs": 98,
+    "incEne": 1448,
+    "eneAvg": 160.9,
+    "eneNeg": 0,
+    "eneChronic": 0,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 0,
+    "warShips": null,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-42.json",
+   "month": 168,
+   "n": 0,
+   "cand": {
+    "colonies": 39,
+    "ships": 583,
+    "techs": 139,
+    "incEne": 2829,
+    "eneAvg": 314.3,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 0,
+    "warShips": null,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  },
+  {
+   "file": "ulu-42.json",
+   "month": 180,
+   "n": 0,
+   "cand": {
+    "colonies": 43,
+    "ships": 632,
+    "techs": 153,
+    "incEne": 2707,
+    "eneAvg": 300.7,
+    "eneNeg": 1,
+    "eneChronic": 1,
+    "shortage": 0,
+    "crisis": 0,
+    "wars": 0,
+    "warShips": null,
+    "fee": 0,
+    "delivered": 0
+   },
+   "band": {
+    "colonies": null,
+    "ships": null,
+    "techs": null,
+    "incEne": null,
+    "eneAvg": null,
+    "eneNeg": null,
+    "eneChronic": null,
+    "shortage": null,
+    "crisis": null,
+    "wars": null,
+    "warShips": null,
+    "fee": null,
+    "delivered": null
+   },
+   "pos": {},
+   "ref": {}
+  }
+ ],
+ "tally": {
+  "aday:colonies": {
+   "içinde": 14,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "p58:colonies": {
+   "içinde": 9,
+   "ALT": 2,
+   "ÜST": 3
+  },
+  "aday:ships": {
+   "içinde": 14,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "p58:ships": {
+   "içinde": 13,
+   "ALT": 0,
+   "ÜST": 1
+  },
+  "aday:techs": {
+   "içinde": 12,
+   "ALT": 2,
+   "ÜST": 0
+  },
+  "p58:techs": {
+   "içinde": 11,
+   "ALT": 0,
+   "ÜST": 3
+  },
+  "aday:incEne": {
+   "içinde": 13,
+   "ALT": 1,
+   "ÜST": 0
+  },
+  "p58:incEne": {
+   "içinde": 6,
+   "ALT": 6,
+   "ÜST": 2
+  },
+  "aday:eneAvg": {
+   "içinde": 12,
+   "ALT": 2,
+   "ÜST": 0
+  },
+  "p58:eneAvg": {
+   "içinde": 7,
+   "ALT": 6,
+   "ÜST": 1
+  },
+  "aday:eneNeg": {
+   "içinde": 14,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "p58:eneNeg": {
+   "içinde": 13,
+   "ALT": 0,
+   "ÜST": 1
+  },
+  "aday:eneChronic": {
+   "içinde": 13,
+   "ALT": 0,
+   "ÜST": 1
+  },
+  "p58:eneChronic": {
+   "içinde": 13,
+   "ALT": 0,
+   "ÜST": 1
+  },
+  "aday:shortage": {
+   "içinde": 14,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "p58:shortage": {
+   "içinde": 10,
+   "ALT": 0,
+   "ÜST": 4
+  },
+  "aday:crisis": {
+   "içinde": 12,
+   "ALT": 0,
+   "ÜST": 2
+  },
+  "p58:crisis": {
+   "içinde": 12,
+   "ALT": 0,
+   "ÜST": 2
+  },
+  "aday:wars": {
+   "içinde": 11,
+   "ALT": 0,
+   "ÜST": 3
+  },
+  "p58:wars": {
+   "içinde": 8,
+   "ALT": 5,
+   "ÜST": 1
+  },
+  "aday:warShips": {
+   "içinde": 14,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "aday:fee": {
+   "içinde": 12,
+   "ALT": 0,
+   "ÜST": 2
+  },
+  "p58:fee": {
+   "içinde": 14,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "aday:delivered": {
+   "içinde": 12,
+   "ALT": 0,
+   "ÜST": 2
+  },
+  "p58:delivered": {
+   "içinde": 14,
+   "ALT": 0,
+   "ÜST": 0
+  },
+  "p58:warShips": {
+   "içinde": 8,
+   "ALT": 1,
+   "ÜST": 1
+  }
+ }
+}

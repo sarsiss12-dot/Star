@@ -12,12 +12,25 @@ const pilotEconomy=require('./helpers/strategic-pilot-economy-reviewed.json');
 const talep1=require('./helpers/stratejik-talep1-reviewed.json');
 const p58=require('./helpers/p58-uzak-ticaret0-reviewed.json');
 const p59=require('./helpers/p59-borsa-ilan0-reviewed.json');
+const p60=require('./helpers/p60-borsa-dogal-kabul0-reviewed.json');
 const {test,end}=harness(),root=path.resolve(__dirname,'..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 /* STRATEJİK-TALEP.1: zincirin başında; tam metin hunk + pilot baytları özeti (yalnız economy.js). */
 /* P58-UZAK-TİCARET.0: zincirin en başında (yalnız economic-ledger.js). */
 /* P59-BORSA-İLAN.0: zincirin en başında (economy.js marketTrade kapanışı); tam metin hunk + p58 özeti. */
+/* P60-BORSA-DOĞAL-KABUL.0: zincirin en başında (commerce.js / diplomacy.js / ui.js; perf1'in arındırdığı economy.js ve
+   economic-ledger.js'e dokunmaz — kayıt yoksa kaynak aynen döner); tam metin hunk + p59 özeti. */
+function stripP60(name,source){
+  const reviewed=p60[name];if(!reviewed)return source;
+  for(const hunk of reviewed.hunks){
+    assert.equal(source.split(hunk.after).length,2,name+' exact reviewed P60 hunk');
+    source=source.replace(hunk.after,()=>hunk.before);
+  }
+  assert.equal(sha(source),reviewed.beforeSha256,name+' exact source before P60 (P60 katmanı özeti)');
+  return source;
+}
 function stripP59(name,source){
+  source=stripP60(name,source);
   const reviewed=p59[name];if(!reviewed)return source;
   for(const hunk of reviewed.hunks){
     assert.equal(source.split(hunk.after).length,2,name+' exact reviewed P59 hunk');

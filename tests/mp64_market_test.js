@@ -51,9 +51,9 @@ test('geçersiz: sıfır/negatif/ondalık miktar, aynı kaynak, bilinmeyen kayna
   let r=cmd(h,B,{kind:'market',sat:'min',al:'ala',amount:999999});assert.equal(r.code,'rules:market');
   for(const bad of [{amount:0},{amount:-5},{amount:2.5},{al:'min'},{sat:'etk'},{amount:10,extra:1}])assert.equal(cmd(h,B,{kind:'market',sat:'min',al:'ala',amount:10,...bad}).code,'bad-params',JSON.stringify(bad));
   assert.deepEqual(st(h),s0,'no change for any refused order');
-  h.run(`{const c=G.emps[${B}].colonies[0];G.sys[c.s].planets[c.p].col.b.liman=1;}`);/* ilan için Ticaret Limanı şart */
-  const ok=cmd(h,B,{kind:'board',op:'post',spec:{side:'sell',r:'min',v:100,mode:'once',price:null}},'m64mdup0001');assert.equal(ok.status,'ok');const s1=st(h);
-  const d=cmd(h,B,{kind:'board',op:'post',spec:{side:'sell',r:'min',v:100,mode:'once',price:null}},'m64mdup0001');assert(d.dup);assert.deepEqual(st(h),s1,'duplicate not applied');assert.equal(J(h,`MP.viewFor(G.emps[${B}]).mkt.board.filter(L=>L.by===${B}).length`),1,'tek ilan');
+  h.run(`{const c=G.emps[${B}].colonies[0];G.sys[c.s].planets[c.p].col.b.liman=1;}`);/* ilan için Ticaret Limanı şart; P60: insanın rotasız TEK SEFERLİK ilanı açık nedenle reddedilir (fikstürde B'nin tanıdığı limanlı ortak yok) → çift cid denetimi aylık '?' ilanla */
+  const ok=cmd(h,B,{kind:'board',op:'post',spec:{side:'sell',r:'min',v:10,mode:'monthly',every:30,months:3,price:null}},'m64mdup0001');assert.equal(ok.status,'ok');const s1=st(h);
+  const d=cmd(h,B,{kind:'board',op:'post',spec:{side:'sell',r:'min',v:10,mode:'monthly',every:30,months:3,price:null}},'m64mdup0001');assert(d.dup);assert.deepEqual(st(h),s1,'duplicate not applied');assert.equal(J(h,`MP.viewFor(G.emps[${B}]).mkt.board.filter(L=>L.by===${B}).length`),1,'tek ilan');
 });
 test('MP.4: fiyat çarpanları (Save8 G.market) kayıt/yükleme sonrası aynı; görünüm yeniden kurulur',()=>{
   const h=world();h.run('G.market.mul.ala=1.07;G.market.mul.min=.94');const mul=J(h,'G.market.mul');/* P59: fiyat çarpanı artık anlık takasla kaymaz; sabit değer kaydın taşınmasını sınar */const text=JSON.stringify(J(h,'MP.snapshot({})').pkg);

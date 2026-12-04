@@ -8798,19 +8798,24 @@ const UI = {
     const C=Commerce,M=this.boardUi(),e=G.p,rows=this.boardRows(),day=G.day;
     const tabs=[['list','İlanlar'],['new','İlan Oluştur'],['offers','Bana Gelen Teklifler'],['mine','Benim İlanlarım'],['contracts','Aktif Sözleşmeler']];
     let h=`<div class="dpBox mktBoard"><div class="dpHd"><span>💱 GALAKTİK BORSA · İLAN PANOSU</span><button class="riX" data-a="closeMarket">✕</button></div><div class="dpBody">`;
-    h+=`<div class="mini">Anlık takas yok: kabul edilen her ilan gerçek ticaret konvoyuyla teslim edilir (liman, izinli rota, kapasite, stok ve güvenlik kuralları aynen). İlan ve teklif mal ayırmaz; yükleme anında yeniden denetlenir. Etki (◈) ödemesi anlıktır. İlan ücreti ${C.boardFee()} ◈.</div>`;
+    h+=`<div class="mini">Anlık takas yok: kabul edilen her ilan gerçek ticaret konvoyuyla teslim edilir (liman, izinli rota, kapasite, stok ve güvenlik kuralları aynen). İlan ve teklif mal ayırmaz; yükleme anında yeniden denetlenir. Etki (◈) ödemesi anlıktır. İlan ücreti ${C.boardFee()} ◈ yalnız ilan bir teklifle eşleşip sözleşme kurulduğunda (son onayda) bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.</div>`;
     h+=`<div class="act2 mktTabs">${tabs.map(([k,t])=>{const n=k==='offers'?rows.filter(L=>L.by===e.id&&L.st==='open').reduce((s,L)=>s+L.bids.filter(B=>B.st==='pending'||B.st==='agreed').length,0)+rows.reduce((s,L)=>s+L.bids.filter(B=>B.by===e.id&&B.st==='countered').length,0):0;
       return `<button class="abtn ${M.tab===k?'pri':''}" data-a="mktTab" data-x="${k}">${t}${n?' · '+n:''}</button>`;}).join('')}</div>`;
     const dir=L=>L.side==='sell'?'Satılık':'Aranıyor',per=L=>L.mode==='monthly'?` / ${L.every} gün · ${L.months} ay`:' · tek sefer';
     const line=L=>`<b>${dir(L)}:</b> ${L.v} ${esc(C.boardName(L.r))}${per(L)} ⇄ ${L.price?esc(C.boardTerms(L.price)):'<b>?</b> (teklif bekleniyor)'}`;
     const left=L=>Math.max(0,Math.ceil(L.until-day));
+    /* P60: gerçek yapılabilirlik (rota / izin / kapasite) + ETA — SP ve host'ta motorla; misafirde host doğrular (yerel kesinleştirme yok) */
+    const guest=typeof MP6Stars!=='undefined'&&!!MP6Stars.S?.started;
+    const route=(L,bidder,pay)=>{if(guest)return '<span class="mini mktEta">Rota ve varış süresi host tarafından doğrulanır</span>';
+      const i=C.boardRouteInfo(L,bidder,pay||C.boardProbePay(L));
+      return i.why?`<span class="mini mktEta" data-ok="0" style="color:#ff9f6d">Teslim yolu yok: ${esc(i.why)}</span>`:`<span class="mini mktEta" data-ok="1">Rota uygun · ≈${i.eta} gün · ${i.hops} sıçrama${i.eta>150?' (150 günü aşıyor)':''}</span>`;};
     const bidLine=(L,B)=>{const pay=B.ctr&&(B.st==='countered'||B.st==='agreed')?B.ctr:{r:B.r,v:B.v};return `${esc(C.boardTerms({r:B.r,v:B.v}))}${B.ctr?' · karşı teklif: '+esc(C.boardTerms(B.ctr)):''} — <i>${esc(C.bidStates[B.st]||B.st)}</i>${B.why?' · '+esc(B.why):''}`;};
     if(M.tab==='list'){
       h+=`<div class="act2">${[['all','Tümü'],['sell','Satılık'],['buy','Aranıyor'],['once','Tek sefer'],['monthly','Aylık']].map(([k,t])=>`<button class="abtn ${M.filter===k?'pri':''}" data-a="mktSel" data-x="filter:${k}">${t}</button>`).join('')}</div>`;
       const list=rows.filter(L=>L.st==='open'&&L.by!==e.id&&(M.filter==='all'||L.side===M.filter||L.mode===M.filter));
       if(!list.length)h+=`<div class="mini">Görebildiğin açık ilan yok (yalnız temas kurduğun devletlerin ilanları görünür).</div>`;
       for(const L of list){const mine=L.bids.find(B=>['pending','countered','agreed'].includes(B.st));
-        h+=`<div class="box mktRow" data-id="${L.id}"><div class="bt"><span>#${L.id} · ${this.boardWho(L.by)}</span><b>${left(L)} gün</b></div><div class="bd">${line(L)}${mine?'<br>Teklifin: '+bidLine(L,mine):''}</div><div class="act2">`;
+        h+=`<div class="box mktRow" data-id="${L.id}"><div class="bt"><span>#${L.id} · ${this.boardWho(L.by)}</span><b>${left(L)} gün</b></div><div class="bd">${line(L)}${mine?'<br>Teklifin: '+bidLine(L,mine):''}<br>${route(L,e.id,mine?{r:mine.r,v:mine.v}:L.price)}</div><div class="act2">`;
         if(mine){if(mine.st==='countered')h+=`<button class="abtn pri" data-a="mktReply" data-x="${L.id}:${mine.id}:accept:${L.rev}">KARŞI TEKLİFİ KABUL</button><button class="abtn" data-a="mktReply" data-x="${L.id}:${mine.id}:reject:${L.rev}">REDDET</button>`;
           h+=`<button class="abtn" data-a="mktWithdraw" data-x="${L.id}:${mine.id}">TEKLİFİ GERİ ÇEK</button>`;}
         else if(L.price)h+=`<button class="abtn pri" data-a="mktBid" data-x="${L.id}:${L.rev}:1">SABİT FİYATA TEKLİF VER</button>`;
@@ -8825,13 +8830,14 @@ const UI = {
       h+=`<div class="mini">YÖN</div><div class="act2"><button class="abtn ${M.side==='sell'?'pri':''}" data-a="mktSel" data-x="side:sell">SATIYORUM</button><button class="abtn ${M.side==='buy'?'pri':''}" data-a="mktSel" data-x="side:buy">ALIYORUM</button></div>`;
       h+=`<div class="mini">TESLİM</div><div class="act2"><button class="abtn ${M.mode==='once'?'pri':''}" data-a="mktSel" data-x="mode:once">TEK SEFER (kargo)</button><button class="abtn ${M.mode==='monthly'?'pri':''}" data-a="mktSel" data-x="mode:monthly">AYLIK (sözleşme)</button></div>`;
       h+=`<div class="mini">KAYNAK</div>${this.boardPick('r',M.r,this.boardResList(M.mode,false))}<div class="act2">${this.boardStep('v',M.v,[1,10,100])}<span class="mini"> stok ${Math.round(e.res[M.r]||0)}</span></div>`;
-      if(M.mode==='once'){const cap=C.boardOnceCap(e);h+=`<div class="mini mktCap">${cap?`Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ ${cap} birim.`:'Temaslı bir devletin tanıdığın Ticaret Limanı yok: tek seferlik ilan şu an teslim edilemez.'}</div>`;}
+      if(M.mode==='once'){const cap=C.boardOnceCap(e),over=C.resources.includes(M.r)&&cap>0&&M.v>cap;h+=`<div class="mini mktCap" data-over="${over?1:0}">${cap?`Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ ${cap} birim.`:'Temaslı bir devletin tanıdığın Ticaret Limanı yok: tek seferlik ilan şu an teslim edilemez.'}</div>`;
+        if(over)h+=`<div class="act2"><button class="abtn pri mktCapFix" data-a="mktSel" data-x="v:${cap}">MİKTARI ${cap} BİRİME DÜŞÜR</button></div>`;}
       if(M.mode==='monthly')h+=`<div class="mini">SIKLIK (gün) · SÜRE (ay)</div><div class="act2">${this.boardStep('every',M.every,[30])}${this.boardStep('months',M.months,[1,12])}</div>`;
       h+=`<div class="mini">KARŞILIK</div><div class="act2"><button class="abtn ${M.pmode==='free'?'pri':''}" data-a="mktSel" data-x="pmode:free">SERBEST ( ? )</button><button class="abtn ${M.pmode==='fixed'?'pri':''}" data-a="mktSel" data-x="pmode:fixed">SABİT FİYAT</button></div>`;
       if(M.pmode==='fixed')h+=`${this.boardPick('pr',M.pr,this.boardResList(M.mode,true).filter(r=>r!==M.r))}<div class="act2">${this.boardStep('pv',M.pv,[1,10,100])}</div>`;
       h+=`<div class="mini">İLAN SÜRESİ (gün)</div><div class="act2">${this.boardStep('days',M.days,[30])}</div>`;
       h+=`<div class="box" style="border-color:${why?'#ff5f6d':'#6ff2c8'}"><div class="bd">${line({side:M.side,r:M.r,v:M.v,mode:M.mode,every:M.every,months:M.months,price:spec.price})}${why?'<br><b style="color:#ff5f6d">'+esc(why)+'</b>':''}</div>
-        <div class="act2"><button class="abtn ${why?'dis':'pri'}" data-a="mktPost">💱 İLAN VER (${C.boardFee()} ◈)</button></div></div>`;
+        <div class="act2"><button class="abtn ${why?'dis':'pri'}" data-a="mktPost">💱 İLAN VER (ücret eşleşmede: ${C.boardFee()} ◈)</button></div></div>`;
     }else if(M.tab==='offers'||M.tab==='mine'){
       const own=rows.filter(L=>L.by===e.id&&(M.tab==='mine'||L.st==='open'));
       if(M.tab==='offers'){const ctr=rows.filter(L=>L.st==='open'&&L.bids.some(B=>B.by===e.id&&B.st==='countered'));
@@ -8840,9 +8846,9 @@ const UI = {
             <div class="act2"><button class="abtn pri" data-a="mktReply" data-x="${L.id}:${B.id}:accept:${L.rev}">KABUL ET</button><button class="abtn" data-a="mktReply" data-x="${L.id}:${B.id}:reject:${L.rev}">REDDET</button></div></div>`;}}
       if(!own.length&&M.tab==='mine')h+=`<div class="mini">Henüz ilanın yok. <button class="abtn" data-a="mktTab" data-x="new">İLAN OLUŞTUR</button></div>`;
       for(const L of own){const live=L.bids.filter(B=>['pending','countered','agreed'].includes(B.st));if(M.tab==='offers'&&!live.length)continue;
-        h+=`<div class="box mktRow" data-id="${L.id}"><div class="bt"><span>#${L.id} · ${esc(this.boardStateText(L))}</span><b>${L.st==='open'?left(L)+' gün':''}</b></div><div class="bd">${line(L)}${L.why&&L.st!=='open'?'<br>'+esc(L.why):''}${L.contract?'<br>Sözleşme #'+L.contract+(L.terms?' · '+esc(C.boardTerms(L.terms)):''):''}</div>`;
+        h+=`<div class="box mktRow" data-id="${L.id}"><div class="bt"><span>#${L.id} · ${esc(this.boardStateText(L))}</span><b>${L.st==='open'?left(L)+' gün':''}</b></div><div class="bd">${line(L)}${L.why&&L.st!=='open'?'<br>'+esc(L.why):''}${L.contract?'<br>Sözleşme #'+L.contract+(L.terms?' · '+esc(C.boardTerms(L.terms)):''):''}<br><span class="mini mktFee">${L.paid?'İlan ücreti ödendi: '+L.paid+' ◈':L.due&&L.st==='open'?'İlan ücreti eşleşmede alınacak: '+C.boardFee()+' ◈':L.due?'Eşleşme olmadı — ücret alınmadı':'İlan ücreti ilan anında ödenmişti (eski kayıt)'}</span></div>`;
         for(const B of (M.tab==='mine'?L.bids:live)){const act=L.st==='open'&&['pending','agreed'].includes(B.st);
-          h+=`<div class="row mktBid"><span>${this.boardWho(B.by)}: ${bidLine(L,B)}</span></div>`;
+          h+=`<div class="row mktBid"><span>${this.boardWho(B.by)}: ${bidLine(L,B)}${act?'<br>'+route(L,B.by,B.ctr&&B.st==='agreed'?B.ctr:{r:B.r,v:B.v}):''}</span></div>`;
           if(act){h+=`<div class="act2"><button class="abtn pri" data-a="mktAccept" data-x="${L.id}:${B.id}:${L.rev}">SON ONAY · KABUL</button>${B.rounds<C.boardCfg.rounds&&B.st==='pending'?`<button class="abtn" data-a="mktCtrOpen" data-x="${L.id}:${B.id}:${B.r}:${B.v}">KARŞI TEKLİF</button>`:''}<button class="abtn" data-a="mktReject" data-x="${L.id}:${B.id}:${L.rev}">REDDET</button></div>`;
             if(M.ctrFor===L.id+':'+B.id)h+=`${this.boardPick('cr',M.cr,this.boardResList(L.mode,true).filter(r=>r!==L.r))}<div class="act2">${this.boardStep('cv',M.cv,[1,10,100])}<button class="abtn pri" data-a="mktCounter" data-x="${L.id}:${B.id}:${L.rev}">${M.cv} ${esc(C.boardName(M.cr))} KARŞI TEKLİF GÖNDER</button></div>`;}}
         if(L.st==='open'&&M.tab==='mine')h+=`<div class="act2"><button class="abtn" data-a="mktCancel" data-x="${L.id}">İLANI İPTAL ET</button></div>`;

@@ -19,7 +19,7 @@
    B5  süre dolumu, borsanın kapanması ve ilan sahibinin ölümü ilanı ve açık teklifleri kapatır; yolda kaybolan konvoy mal yaratmaz.
    B6  Save8: defter kayıt → yükleme aynı; bozuk ilan / teklif temizlenir (yükleme reddedilmez); kullanılmayan defter kayda yazılmaz.
    B7  gizlilik: üçüncü taraf başkasının teklifini görmez; teklif anında ilan sahibinin stoğu gerekçeye sızmaz.
-   B8  piyasaReg ilan ücretini 8 → 3 Etki düşürür (komisyon açık ve tek).
+   B8  piyasaReg ilan ücretini 8 → 3 Etki düşürür (komisyon açık ve tek; P60: ilan anında değil eşleşmede alınır).
    STARS_ROOT=<p58 kökü> negatif kontrol: A1, A2, A4 ve B* FAIL beklenir (eski anlık yol vardı, ilan defteri yoktu). */
 const assert=require('node:assert/strict'),path=require('node:path');
 const {fresh}=require('./helpers/dispatch-fixture');
@@ -155,7 +155,8 @@ test('B9 · AI ilan ücretini yalnız uygulanabilir ilana öder: ortak yoksa ila
     return {none,L:L&&{side:L.side,v:L.v,mode:L.mode,price:L.price},fee:e1-a.res.etk,vol};})()`);
   console.log('B9 '+JSON.stringify(r));
   assert.equal(r.none.posted,0,'ortak yokken ilan yok');assert.equal(r.none.etk,0,'ücret ödenmez');assert.equal(r.none.cool,90,'aynı mal 90 gün denenmez');
-  assert.ok(r.L,'ortak varken ilan açılır');assert.equal(r.L.side,'sell');assert.equal(r.fee,Math.round(.08*100),'tek ilan ücreti');
+  /* P60-BORSA-DOĞAL-KABUL.0 (bilinçli): ilan ücreti ilan anında değil eşleşmede (boardAccept) alınır → ilan açılırken Etki düşmez. */
+  assert.ok(r.L,'ortak varken ilan açılır');assert.equal(r.L.side,'sell');assert.equal(r.fee,0,'ilan anında ücret yok (P60: eşleşmede)');
   if(r.L.mode==='once')assert.ok(r.L.v<=Math.floor(.9*r.vol),'tek seferlik miktar hat hacmine iner: '+r.L.v+' ≤ '+r.vol);});
 
 test('B10 · gerçek açığı olan AI satılabilir malı olsa da önce alış ilanı açar (§6.1 devamlı ihtiyaç); açık yoksa fazlasını satar',()=>{
@@ -225,10 +226,14 @@ test('B7 · gizlilik: üçüncü taraf başkasının teklifini görmez; teklif g
     return {b,mine:Commerce.boardView(G.p).find(L=>L.id===p.id).bids.map(B=>B.by),third:Commerce.boardView(G.emps[3]).find(L=>L.id===p.id).bids.length,owner:Commerce.boardView(G.emps[1]).find(L=>L.id===p.id).bids.length};})()`);
   assert.equal(r.b.ok,true,'ilan sahibinin stoğu teklif anında denetlenmez / sızmaz');assert.deepEqual(r.mine,[0]);assert.equal(r.third,0);assert.equal(r.owner,2);});
 
-test('B8 · piyasaReg ilan ücretini 8 → 3 Etki düşürür',()=>{
+test('B8 · piyasaReg ilan ücretini 8 → 3 Etki düşürür (P60: ücret eşleşmede, bir kez)',()=>{
   const h=world();
-  const r=J(h,`(()=>{const e0=G.p.res.etk;const a=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:40,mode:'once',price:null});const e1=G.p.res.etk;
-    G.council.laws.piyasaReg=true;const b=Commerce.boardPost(G.p,{side:'sell',r:'ene',v:40,mode:'once',price:null});return {a:e0-e1,b:e1-G.p.res.etk,fa:a.fee,fb:b.fee};})()`);
-  assert.deepEqual(r,{a:8,b:3,fa:8,fb:3});});
+  /* P60-BORSA-DOĞAL-KABUL.0 (bilinçli): ilan anında Etki düşmez; ücret son onayda (eşleşme) o anki tarifeyle bir kez alınır. */
+  const r=J(h,`(()=>{const e0=G.p.res.etk;const a=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:40,mode:'once',price:{r:'etk',v:20}});const e1=G.p.res.etk;
+    const ba=Commerce.boardBid(G.emps[1],a.id,null);const x0=G.p.res.etk;const ka=Commerce.boardAccept(G.p,a.id,ba.id);const fa=x0+20-G.p.res.etk;
+    G.council.laws.piyasaReg=true;const e2a=G.p.res.etk;const b=Commerce.boardPost(G.p,{side:'sell',r:'ene',v:40,mode:'once',price:{r:'etk',v:20}});const e2=G.p.res.etk;
+    const bb=Commerce.boardBid(G.emps[2],b.id,null);const x1=G.p.res.etk;const kb=Commerce.boardAccept(G.p,b.id,bb.id);const fb=x1+20-G.p.res.etk;
+    return {post:[e0-e1,e2a-e2],fee:[a.fee,b.fee],acc:[ka.fee,kb.fee],paid:[fa,fb]};})()`);
+  assert.deepEqual(r,{post:[0,0],fee:[8,3],acc:[8,3],paid:[8,3]},JSON.stringify(r));});
 
 end();
