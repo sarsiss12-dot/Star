@@ -1,0 +1,362 @@
+{
+ "results": [
+  {
+   "name": "TA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11168
+  },
+  {
+   "name": "A0 fikstür (host): limanlar, host ↔ B hiperhat, kapasite, kaynak, temas",
+   "status": "PASS",
+   "ms": 1082
+  },
+  {
+   "name": "A1 B (800×360) gerçek masa: 100 mineral + \"Fiziksel Kargo ile Gönder\" → host gelen kutusundan KABUL; dört aşama ayrı",
+   "status": "PASS",
+   "ms": 3847
+  },
+  {
+   "name": "A2 yükleme B'den düşer, varışta host'a bir kez yazılır, B aynası teslimi görür; ikinci teslim / ikinci kabul yok",
+   "status": "PASS",
+   "ms": 893
+  },
+  {
+   "name": "A3 R1: C'nin 40 enerjisi siyasi yükümlülük olmadan anlık gidemez — masa zorla fiziksel kargo, ham res teklifi host'ta reddedilir",
+   "status": "PASS",
+   "ms": 1082
+  },
+  {
+   "name": "A4 gizlilik: C aynasında B'nin sözleşmesi / konvoyu yok",
+   "status": "PASS",
+   "ms": 17
+  },
+  {
+   "name": "A5 host → B kaynak teklifi, B karttan kabul, tek aktarım",
+   "status": "PASS",
+   "ms": 2630
+  },
+  {
+   "name": "A6 B → C kaynak teklifi, C karttan kabul, tek aktarım",
+   "status": "PASS",
+   "ms": 2689
+  },
+  {
+   "name": "A7 insan ↔ AI, AI kaynağı karttan kabul edilince aktarılır",
+   "status": "PASS",
+   "ms": 2173
+  }
+ ],
+ "metrics": {
+  "scen": "TA",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 910,
+    "buildMs": 949,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 1018,
+    "buildMs": 1091,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 9.3,
+      "p95": 9.3,
+      "max": 9.3
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 18,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 43.2,
+       "p95": 43.2,
+       "max": 43.2
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.5,
+       "p95": 3.5,
+       "max": 3.5
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 73.1,
+       "p95": 73.1,
+       "max": 73.1
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.4,
+       "p95": 3.4,
+       "max": 3.4
+      },
+      "longtask": {
+       "n": 1,
+       "med": 50,
+       "p95": 50,
+       "max": 50
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 20594,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "ag1": {
+   "fx": {
+    "hostHome": 30,
+    "bPort": 0,
+    "route": true
+   },
+   "a1": {
+    "vis": {
+     "w": 183.359375,
+     "h": 44,
+     "in": true,
+     "top": true
+    },
+    "item": [
+     "cargo"
+    ],
+    "offer": 1,
+    "status": "accepted",
+    "contract": {
+     "id": 1,
+     "legs": [
+      [
+       1,
+       0,
+       "min",
+       100
+      ]
+     ]
+    },
+    "hostAfterSign": 3000,
+    "before": {
+     "h": 3000,
+     "b": 3000,
+     "c": 0
+    },
+    "guestSees": true
+   },
+   "a1q": {
+    "ok": true,
+    "reasons": [],
+    "dis": false
+   },
+   "cid": 1,
+   "offer": 1,
+   "before": {
+    "h": 3000,
+    "b": 3000,
+    "c": 0
+   },
+   "a2": {
+    "st": {
+     "done": true,
+     "vs": [
+      [
+       "delivered",
+       100
+      ]
+     ]
+    },
+    "after": {
+     "h": 3100,
+     "b": 2900
+    },
+    "later": {
+     "h": 3100,
+     "b": 2900
+    },
+    "guestDelivered": true,
+    "dup": "rules:closed"
+   },
+   "a3": {
+    "ui": {
+     "mode": "cargo",
+     "instantBtn": false,
+     "items": [
+      "cargo"
+     ]
+    },
+    "before": {
+     "h": 3000,
+     "c": 3000,
+     "k": 1,
+     "v": 1,
+     "o": 1
+    },
+    "res": {
+     "status": "rejected",
+     "code": "rules:no-target"
+    },
+    "mid": {
+     "h": 3000,
+     "c": 3000
+    },
+    "after": {
+     "h": 3000,
+     "c": 3000,
+     "k": 1,
+     "v": 1,
+     "o": 1
+    }
+   },
+   "a4": {
+    "k": 0,
+    "v": 0
+   }
+  },
+  "tradeFinal": {
+   "host-b": {
+    "from": 0,
+    "to": 1,
+    "id": 2,
+    "amount": 23,
+    "before": [
+     70,
+     70
+    ],
+    "after": [
+     47,
+     93
+    ],
+    "unauthorized": {
+     "status": "rejected",
+     "code": "no-offer",
+     "ms": 32,
+     "cid": "j1_3_5fgikg22bw"
+    }
+   },
+   "b-c": {
+    "from": 1,
+    "to": 2,
+    "id": 3,
+    "amount": 31,
+    "before": [
+     93,
+     70
+    ],
+    "after": [
+     62,
+     101
+    ],
+    "unauthorized": null
+   },
+   "ai-host": {
+    "x": 3,
+    "before": [
+     47,
+     500
+    ],
+    "accepted": [
+     27,
+     520
+    ],
+    "after": [
+     44,
+     503
+    ]
+   }
+  },
+  "errors": []
+ }
+}

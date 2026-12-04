@@ -5,6 +5,12 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 // block must restore the untouched canonical 93A.1/93C HTML hash.
 // Historical referans-sha.json remains intact; neither half is exempted.
 exports.isReviewedUI=source=>{
+ // P59-BORSA-İLAN.0: yalnız ilan panosu CSS bloğu; tam metin hash'iyle çıkarılınca p57/p58 HTML'i (64f786fd…) birebir döner.
+ const p59Start=source.indexOf('/* P59-BORSA-İLAN.0 —');
+ if(p59Start>=0){const marker='/* END P59-BORSA-İLAN.0 */\n',end=source.indexOf(marker,p59Start)+marker.length;
+  if(end<p59Start||hash(source.slice(p59Start,end))!=='e98a8987c54749b4d6014c98a7b467e88c4fa7cff54aa8c44601b8599097788f')return false;
+  source=source.slice(0,p59Start)+source.slice(end);
+ }
  // a8c07e18 ile doğrulanan p57 HTML'i. Önceki parça kilitleri arşiv kaynakları için geçerli.
  if(hash(source)==='64f786fd5a1c50cc4b61bad85a4e4b40c8c42d50a7679e2b8f63d174ae60ba47')return true;
  // MP.8.9: only the exact scoped scale CSS is removed; existing layout pins remain.

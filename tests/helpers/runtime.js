@@ -119,6 +119,7 @@ function runtime({root = path.resolve(__dirname, '../..'), native = false,
                     'economy.js','commerce.js','news.js','inbox.js','construction.js','ui.js','archive-ui.js','commerce-ui.js','economic-ledger.js','economy-ui.js','audio.js'])
     if(!['commerce.js','commerce-ui.js','economic-ledger.js','economy-ui.js','news.js','inbox.js','construction.js','archive-ui.js'].includes(file)||fs.existsSync(path.join(root,file)))
       run(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
+  require('./p59-legacy-instant').applyLegacyInstant(run);
   return {sb:globals,doc,win,elements,canvases,timers,raf,downloads,messages,local,
     advance(ms){clock+=ms;},
     run,

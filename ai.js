@@ -2115,7 +2115,7 @@ function aiTurn(e){
             const give = [];
             const r = (e.res.min > e.res.ene) ? 'min' : 'ene';
             const amt = Math.round(Math.min(e.res[r] * .18, 400) / 50) * 50;
-            if (amt >= 100) give.push({t:'res', r, v: amt});
+            if (amt >= 100) give.push(...aiSweetEtk(e,amt));   /* P59 R1: anlık mal yerine Etki */
             UI.aiOffer({from:e.id, to:0, give, want:[{t:'pact'}]});
           }
         } else {
@@ -2309,7 +2309,12 @@ function aiProposeTerms(e, o, treaty){
      kalır ve alıcı bunu değerlendirir). */
   const tavan = intelOf(e,o.id)>=3 ? (resources[r]||0)*.25 : hedefDeger;
   const v = Math.floor(Math.min(hedefDeger, tavan) / 10) * 10;
-  if (v >= 10) want.push({t:'res', r, v});
+  if (v >= 10){
+    /* P59-BORSA-İLAN.0 R1: antlaşma paketinde normal mal anlık aktarılamaz → masraf payı Etki (diplomatik ödeme) olarak istenir.
+       Miktar Etki maliyetinin aynı payı; alıcının bilinen Etki'sinin dörtte biriyle sınırlı, 10'un altı istenmez. */
+    if(typeof dealPolitical==='function'&&!dealPolitical(give)){const etk=Math.floor(Math.min(maliyet*pay,intelOf(e,o.id)>=3?(resources.etk||0)*.25:maliyet*pay)/5)*5;if(etk>=10)want.push({t:'res',r:'etk',v:etk});}
+    else want.push({t:'res', r, v});
+  }
   return {give, want};
 }
 
@@ -2477,7 +2482,8 @@ function aiRespond(ai, offer){
   for (const it of offer.give) if (it.t === 'res') already[it.r] = (already[it.r]||0) + it.v;
 
   const knownResources=aiKnownResources(ai,from,offer.give);
-  const order = ['ala','min','ene','tuk'];
+  /* P59-BORSA-İLAN.0 R1: siyasi yükümlülük içermeyen pakette açık yalnız Etki ile kapatılır (normal mal anlık aktarılamaz). */
+  const order = typeof dealPolitical==='function'&&!dealPolitical((offer.give||[]).concat(offer.want||[]))?['etk']:['ala','min','ene','tuk'];
   for (const r of order){
     if (gap <= 0) break;
     const have = Math.max(0, (knownResources[r]||0) - (already[r]||0));
@@ -2540,6 +2546,9 @@ function aiRespond(ai, offer){
 }
 
 /* AI'nın oyuncuya kendiliğinden teklif kurması */
+/* P59-BORSA-İLAN.0 R1: siyasi olmayan teklif paketinde AI'nın anlık mal tatlandırıcısı yerine Etki (diplomatik ödeme). Nominal mal
+   miktarının dörtte biri, AI'nın Etki stoğunun dörtte biriyle sınırlı; 20'nin altı teklif edilmez. RNG yok. */
+function aiSweetEtk(e,amt){const v=Math.floor(Math.min(amt*.25,(e.res.etk||0)*.25)/10)*10;return v>=20?[{t:'res',r:'etk',v}]:[];}
 function aiProposeTo(ai, target){
   const give = [], want = [];
   if (ai.war[target.id]){
@@ -2561,7 +2570,7 @@ function aiProposeTo(ai, target){
       want.push({t:'pact'});
       const r = 'min';
       const amt = Math.round(Math.min(ai.res[r] * .2, 400) / 50) * 50;
-      if (amt >= 100) give.push({t:'res', r, v: amt});
+      if (amt >= 100) give.push(...aiSweetEtk(ai,amt));   /* P59 R1 */
     } else if (G.emps.some(x=>ai.war[x.id]&&aiKnownWar(ai,target,x)) && !ai.ally[target.id] && canAlly(ai, target)){
       want.push({t:'ally'});
       give.push({t:'intel'});
@@ -2572,7 +2581,7 @@ function aiProposeTo(ai, target){
         want.push({t:'passage'});
         const r = 'min';
         const amt = Math.round(Math.min(ai.res[r] * .2, 400) / 50) * 50;
-        if (amt >= 100) give.push({t:'res', r, v: amt});
+        if (amt >= 100) give.push(...aiSweetEtk(ai,amt));   /* P59 R1 */
         return {from: ai.id, to: target.id, give, want};
       }
       const stuck = G.emps.find(x => !x.dead && !x.wild && x.id !== ai.id &&
@@ -4692,6 +4701,9 @@ const AI_MARKET_DAR   = 500;    // bu altı "dar"
 const AI_MARKET_DILIM = .22;    // fazlanın bu kadarı satılır
 
 function aiMarketTick(){
+  /* P59-BORSA-İLAN.0 R1: AI artık anlık borsa takası yapmaz; Galaktik Borsa ilanlarını Commerce.boardAiTick kullanır.
+     Aşağısı erişilemez eski davranış (RNG çekmezdi; kaldırılması RNG sırasını değiştirmez). */
+  return;
   if (typeof marketTrade !== 'function') return;
   if (typeof marketOpen === 'function' && !marketOpen()) return;   // FAZ 78
   for (const e of G.emps){

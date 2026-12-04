@@ -7,24 +7,27 @@ module.exports = async ({test, pg, metrics, wait, tap, settle, cmd}) => {
   const b = await B.evaluate(() => MP1Join.empireId);
   const c = await C.evaluate(() => MP1Join.empireId);
   const rows = metrics.tradeFinal = {};
-  const stocks = ids => H.evaluate(ids => ids.map(id => G.emps[id].res.ene), ids);
+  /* P59-BORSA-İLAN.0 R1: siyasi yükümlülük olmadan normal mal (ene) anlık gidemez (A3 sınar). Anlık diplomatik aktarım vakaları
+     A5–A7 artık Etki ile (U / Y / T ile aynı desen); fiziksel kargo A8 enerjiyle kalır. */
+  const stocks = (ids, r='etk') => H.evaluate(({ids,r}) => ids.map(id => G.emps[id].res[r]), {ids,r});
   const interact = async (page, target, amount, physical=false) => {
-    await page.evaluate(({target,amount}) => {
+    const r = physical ? 'ene' : 'etk';
+    await page.evaluate(({target,amount,r}) => {
       UI.closeModal();
       const to = typeof MP1Join !== 'undefined' && MP1Join.empireId && target === 0
         ? MP1Join.empireId : target;
       UI.forgetDeal(to);
       UI.openDeal(to);
-      UI.deal.give.push({t:'res',r:'ene',v:amount});
+      UI.deal.give.push({t:'res',r,v:amount});
       UI.drawDeal();
-    },{target,amount});
+    },{target,amount,r});
     if(physical)await tap(page,'[data-a="dealCargoMode"][data-x="on"]');
     await tap(page,'[data-a="dealSend"]');
   };
-  const pending = (from,to,amount,type="res") => H.waitForFunction(({from,to,amount,type}) =>
+  const pending = (from,to,amount,type="res") => H.waitForFunction(({from,to,amount,type,r}) =>
     MP1Host.host.dip.offers.find(o=>o.from===from&&o.to===to&&o.status==='pending'&&
-      o.give.some(i=>i.t===type&&i.r==='ene'&&i.v===amount))?.id,
-    {from,to,amount,type},{timeout:20000,polling:200}).then(h=>h.jsonValue());
+      o.give.some(i=>i.t===type&&i.r===r&&i.v===amount))?.id,
+    {from,to,amount,type,r:type==='cargo'?'ene':'etk'},{timeout:20000,polling:200}).then(h=>h.jsonValue());
   const accept = async (page,id) => {
     if(page===H){
       await H.evaluate(()=>{UI.closeModal();MP71Dip.sync();});
@@ -67,23 +70,23 @@ module.exports = async ({test, pg, metrics, wait, tap, settle, cmd}) => {
       G.p.contact[e.id]=e.contact[0]=true;
       G.p.war[e.id]=e.war[0]=false;
       G.p.rel[e.id]=e.rel[0]=90;
-      e.res.ene=500;
+      e.res.etk=Math.max(e.res.etk||0,500);
       MP1Host.host.publish();
       return e.id;
     });
     const before=await stocks([0,x]);
     await interact(H,x,20);
-    await wait(H,({x,before})=>G.p.res.ene===before[0]-20&&G.emps[x].res.ene===before[1]+20,{x,before});
+    await wait(H,({x,before})=>G.p.res.etk===before[0]-20&&G.emps[x].res.etk===before[1]+20,{x,before});
     const accepted=await stocks([0,x]);
     const rec=await H.evaluate(x=>{
-      if(!UI.aiOffer({from:x,to:0,give:[{t:'res',r:'ene',v:17}],want:[]}))throw Error('AI kartı gönderilemedi');
-      return G.inbox.find(n=>n.kind==='aideal'&&n.data?.from===x&&n.data?.give?.some(i=>i.r==='ene'&&i.v===17))?.uid;
+      if(!UI.aiOffer({from:x,to:0,give:[{t:'res',r:'etk',v:17}],want:[]}))throw Error('AI kartı gönderilemedi');
+      return G.inbox.find(n=>n.kind==='aideal'&&n.data?.from===x&&n.data?.give?.some(i=>i.r==='etk'&&i.v===17))?.uid;
     },x);
     assert(rec,'AI teklif kartı');
     assert.deepEqual(await stocks([0,x]),accepted,'AI imza öncesi kaynak uygulamadı');
     await tap(H,'[data-a="openNote"][data-x="'+rec+'"]');
     await tap(H,'#inboxYes');
-    await wait(H,({x,accepted})=>G.p.res.ene===accepted[0]+17&&G.emps[x].res.ene===accepted[1]-17,{x,accepted});
+    await wait(H,({x,accepted})=>G.p.res.etk===accepted[0]+17&&G.emps[x].res.etk===accepted[1]-17,{x,accepted});
     rows['ai-host']={x,before,accepted,after:await stocks([0,x])};
   });
   if(process.env.MP8_TRADE_FLEET==='1')await test('A8 yük, filo emri ve ayna aynı galaksi ilerlemesinde',async()=>{

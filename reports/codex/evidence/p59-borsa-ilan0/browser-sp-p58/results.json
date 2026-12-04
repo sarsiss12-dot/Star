@@ -1,0 +1,36 @@
+{
+ "root": "/tmp/claude-0/-home-user-Star/30c40a47-ab4d-5adc-bfe4-309db2bf6d6f/scratchpad/p59/root-p58",
+ "views": [
+  "844x390"
+ ],
+ "pass": 2,
+ "fail": 3,
+ "results": [
+  {
+   "name": "844x390 U0 borsa kurulmadan panel kilitli",
+   "status": "PASS",
+   "txt": "\n        💱 BORSA KAPALI\n          ✕\n        \n          Galaktik Borsa henüz kurulmadı\n          Ortak bir takas merkezi ancak Galaktik Konseyin\n            kararıyla açılır. Önce bir Galaktik Konsey kurulmalı.\n          🌐 KONSEY KUR\n        ",
+   "tabs": 0,
+   "post": 0
+  },
+  {
+   "name": "844x390 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz",
+   "status": "FAIL",
+   "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#diploPane [data-a=\"mktTab\"][data-x=\"new\"]').first()\u001b[22m\n\n    at tap (/home/user/Star/tests/browser-p59-borsa-sp.cjs:22:67)\n    at /home/user/Star/tests/browser-p59-borsa-sp.cjs:50:11\n    at async test (/home/user/Star/tests/browser-p59-borsa-sp.cjs:14:42)\n    at async /home/user/Star/tests/browser-p59-borsa-sp.cjs:48:3"
+  },
+  {
+   "name": "844x390 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: U1 ilanı\n    at /home/user/Star/tests/browser-p59-borsa-sp.cjs:63:12\n    at test (/home/user/Star/tests/browser-p59-borsa-sp.cjs:14:48)\n    at /home/user/Star/tests/browser-p59-borsa-sp.cjs:62:9"
+  },
+  {
+   "name": "844x390 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez",
+   "status": "FAIL",
+   "error": "page.evaluate: TypeError: Commerce.boardPost is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:40)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/user/Star/tests/browser-p59-borsa-sp.cjs:74:24\n    at test (/home/user/Star/tests/browser-p59-borsa-sp.cjs:14:48)\n    at /home/user/Star/tests/browser-p59-borsa-sp.cjs:73:9"
+  },
+  {
+   "name": "844x390 U4 sayfa hatası yok",
+   "status": "PASS"
+  }
+ ]
+}

@@ -37,7 +37,9 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
 
  await test('U1 NF-2b: C lüks ister → B kabul → C\'de bonus host ve misafir dünyasında aynı; D hak bilgisini görmez',async()=>{
    const bC=await lid(C(),E.B);await openDeal(C(),bC);await tap(C(),'[data-a="dealAdd"][data-x="want:lux"]');await pick(C(),'Vakum İpeği');await wait(C(),()=>UI.deal.want.some(i=>i.t==='lux'&&i.k==='ipek'));
-   await tap(C(),'[data-a="dealAdd"][data-x="give:res"]');await wait(C(),()=>document.querySelector('#modal [data-a="pickOne"]'));await tap(C(),'#modal [data-a="pickOne"][data-x="0"]');
+   /* P59-BORSA-İLAN.0 R1: lüks + normal mal paketi siyasi değil → normal mal anlık gidemez; karşılık Etki (diplomatik ödeme; eski: listenin ilk kaynağı) */
+   await tap(C(),'[data-a="dealAdd"][data-x="give:res"]');await wait(C(),()=>document.querySelector('#modal [data-a="pickOne"]'));
+   {const ei=await C().evaluate(()=>[...document.querySelectorAll('#modal [data-a="pickOne"]')].findIndex(b=>/Etki/.test(b.innerText)));assert.ok(ei>=0,'Etki seçeneği');await tap(C(),'#modal [data-a="pickOne"][data-x="'+ei+'"]');}
    await wait(C(),()=>document.getElementById('dealAmountInput'));await C().fill('#dealAmountInput','30');await tap(C(),'#modal [data-a="amountApply"]');await wait(C(),()=>UI.deal.give.some(i=>i.t==='res'));
    const row=await C().evaluate(()=>(document.querySelector('.dealAssetRow[data-kind="lux"]')||{}).innerText||'');M.u1={row};assert.match(row,/bonusu açılır/);await shot(C(),'u1-ozet');
    const n0=await offersN();await tap(C(),'[data-a="dealSend"]');await wait(H(),n=>MP1Host.host.dip.offers.length>n,n0,20000);const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);
@@ -103,17 +105,17 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
    M.u4.fin=fin;await shot(B(),'u4-kabul');});
 
  await test('U5 birleşik teklif (lüks + kaynak) gönderilirken C hattı kopar → taslak korunur, tek kayıt; kabul anında lüks geçersizse hiçbir şey uygulanmaz',async()=>{
-   const bC=await lid(C(),E.B);await openDeal(C(),bC);await C().evaluate(()=>{UI.deal.give=[{t:'lux',k:'kristal'},{t:'res',r:'ala',v:20}];UI.deal.want=[{t:'res',r:'min',v:10}];UI.drawDeal();});await wait(C(),()=>document.querySelector('[data-a="dealSend"]'));
+   const bC=await lid(C(),E.B);await openDeal(C(),bC);await C().evaluate(()=>{UI.deal.give=[{t:'lux',k:'kristal'},{t:'res',r:'etk',v:20}];UI.deal.want=[];/* P59 R1: siyasi olmayan pakette kaynak Etki */UI.drawDeal();});await wait(C(),()=>document.querySelector('[data-a="dealSend"]'));
    const n0=await offersN();lanes.C.freeze();await tap(C(),'[data-a="dealSend"]');await sleep(1200);const kept=await C().evaluate(()=>!!(UI.deal&&UI.deal.give.some(i=>i.t==='lux')));
    await lanes.C.down();await sleep(2500);await lanes.C.up();await relink('C');await wait(H(),n=>MP1Host.host.dip.offers.length>n,n0,40000).catch(()=>{});
    const tx=await C().evaluate(()=>MP6Stars.S.dealTrace?MP6Stars.S.dealTrace.slice(-6):[]);let n1=await offersN();
    if(n1===n0){await C().evaluate(()=>{try{MP6Stars.S.dealTxTick&&MP6Stars.S.dealTxTick();}catch{}});await wait(H(),n=>MP1Host.host.dip.offers.length>n,n0,40000);n1=await offersN();}
    M.u5={kept,added:n1-n0,trace:tx};assert.equal(kept,true,'taslak host yanıtına kadar korunur');assert.equal(n1-n0,1,'tek kayıt');
-   const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);const pre=await H().evaluate(([b,c])=>({ala:[G.emps[b].res.ala,G.emps[c].res.ala],g:JSON.stringify(G.emps[b].luxGrant||{})}),[E.B,E.C]);
+   const oid=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);const pre=await H().evaluate(([b,c])=>({etk:[G.emps[b].res.etk,G.emps[c].res.etk],g:JSON.stringify(G.emps[b].luxGrant||{})}),[E.B,E.C]);
    await H().evaluate(c=>{const e=G.emps[c];for(const cc of e.colonies){const p=G.sys[cc.s].planets[cc.p];if(p.lux==='kristal')p.lux=null;}refreshLuxury(e);MP1Host.host.publish();},E.C);await settle('u5-kayip');
    const st=await H().evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id),oid);assert.equal(st.status,'invalid',JSON.stringify(st));
    assert.notEqual((await cmd('B',{kind:'respond',offer:oid,action:'accept'})).status,'ok');
-   const post=await H().evaluate(([b,c])=>({ala:[G.emps[b].res.ala,G.emps[c].res.ala],g:JSON.stringify(G.emps[b].luxGrant||{})}),[E.B,E.C]);assert.deepEqual(post,pre,'kısmi uygulama yok');M.u5.why=st.why;});
+   const post=await H().evaluate(([b,c])=>({etk:[G.emps[b].res.etk,G.emps[c].res.etk],g:JSON.stringify(G.emps[b].luxGrant||{})}),[E.B,E.C]);assert.deepEqual(post,pre,'kısmi uygulama yok');M.u5.why=st.why;});
 
  /* MP-SYNC-FED.0 S1 — Barıştırma son onayı istihbarat kapısı (gerçek host + misafir akışı). p38'de D'nin onayı lüks + barış + ödemeyi
     uyguluyordu; aday: hiçbir şey uygulanmaz, asıl teklif tarafları gerekçeyi görür, D'nin kartı / bildirimi yalnız genel neden. */

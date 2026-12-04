@@ -1,0 +1,14 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":910,"buildMs":949,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":1018,"buildMs":1091,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":9.3,"p95":9.3,"max":9.3},"longtask":{"n":0},"heapMB":18,"dom":741,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":43.2,"p95":43.2,"max":43.2},"refresh":{"n":1,"med":3.5,"p95":3.5,"max":3.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":73.1,"p95":73.1,"max":73.1},"refresh":{"n":1,"med":3.4,"p95":3.4,"max":3.4},"longtask":{"n":1,"med":50,"p95":50,"max":50},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS TA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS A0 fikstür (host): limanlar, host ↔ B hiperhat, kapasite, kaynak, temas
+  A1q {"ok":true,"reasons":[],"dis":false}
+PASS A1 B (800×360) gerçek masa: 100 mineral + "Fiziksel Kargo ile Gönder" → host gelen kutusundan KABUL; dört aşama ayrı
+PASS A2 yükleme B'den düşer, varışta host'a bir kez yazılır, B aynası teslimi görür; ikinci teslim / ikinci kabul yok
+PASS A3 R1: C'nin 40 enerjisi siyasi yükümlülük olmadan anlık gidemez — masa zorla fiziksel kargo, ham res teklifi host'ta reddedilir
+PASS A4 gizlilik: C aynasında B'nin sözleşmesi / konvoyu yok
+PASS A5 host → B kaynak teklifi, B karttan kabul, tek aktarım
+PASS A6 B → C kaynak teklifi, C karttan kabul, tek aktarım
+PASS A7 insan ↔ AI, AI kaynağı karttan kabul edilince aktarılır
+GEÇEN: 9 KALAN: 0

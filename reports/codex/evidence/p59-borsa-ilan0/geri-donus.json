@@ -1,0 +1,141 @@
+{
+ "p59at": {
+  "board": true,
+  "open": true,
+  "contracts": [
+   {
+    "id": 1,
+    "borsa": 1,
+    "once": false,
+    "closed": false,
+    "status": "active",
+    "cycle": 3
+   }
+  ],
+  "delivered": [
+   "ene:20",
+   "min:15",
+   "ene:20",
+   "min:15"
+  ],
+  "goods": [
+   6500,
+   6500
+  ],
+  "pact": false
+ },
+ "p59": {
+  "ok": true,
+  "t0": {
+   "board": true,
+   "open": true,
+   "contracts": [
+    {
+     "id": 1,
+     "borsa": 1,
+     "once": false,
+     "closed": false,
+     "status": "active",
+     "cycle": 3
+    }
+   ],
+   "delivered": [
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15"
+   ],
+   "goods": [
+    6500,
+    6500
+   ],
+   "pact": false
+  },
+  "t1": {
+   "board": true,
+   "open": true,
+   "contracts": [
+    {
+     "id": 1,
+     "borsa": 1,
+     "once": false,
+     "closed": false,
+     "status": "active",
+     "cycle": 7
+    }
+   ],
+   "delivered": [
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15"
+   ],
+   "goods": [
+    6500,
+    6500
+   ],
+   "pact": false
+  }
+ },
+ "p58": {
+  "ok": true,
+  "t0": {
+   "board": false,
+   "open": true,
+   "contracts": [
+    {
+     "id": 1,
+     "borsa": 1,
+     "once": false,
+     "closed": false,
+     "status": "active",
+     "cycle": 3
+    }
+   ],
+   "delivered": [
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15"
+   ],
+   "goods": [
+    6500,
+    6500
+   ],
+   "pact": false
+  },
+  "t1": {
+   "board": false,
+   "open": true,
+   "contracts": [
+    {
+     "id": 1,
+     "borsa": 1,
+     "once": false,
+     "closed": false,
+     "status": "waiting",
+     "cycle": 3
+    }
+   ],
+   "delivered": [
+    "ene:20",
+    "min:15",
+    "ene:20",
+    "min:15"
+   ],
+   "goods": [
+    6500,
+    6500
+   ],
+   "pact": false
+  }
+ }
+}

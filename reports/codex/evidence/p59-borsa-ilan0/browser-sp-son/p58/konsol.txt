@@ -1,0 +1,58 @@
+PASS 800x360 U0 borsa kurulmadan panel kilitli
+FAIL 800x360 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz
+locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane [data-a="mktTab"][data-x="new"]').first()[22m
+
+FAIL 800x360 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz
+U1 ilanı
+FAIL 800x360 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez
+page.evaluate: TypeError: Commerce.boardPost is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:40)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL 800x360 U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz
+locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane [data-a="mktTab"][data-x="new"]').first()[22m
+
+PASS 800x360 U4 sayfa hatası yok
+PASS 844x390 U0 borsa kurulmadan panel kilitli
+FAIL 844x390 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz
+locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane [data-a="mktTab"][data-x="new"]').first()[22m
+
+FAIL 844x390 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz
+U1 ilanı
+FAIL 844x390 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez
+page.evaluate: TypeError: Commerce.boardPost is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:40)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL 844x390 U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz
+locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane [data-a="mktTab"][data-x="new"]').first()[22m
+
+PASS 844x390 U4 sayfa hatası yok
+PASS 915x412 U0 borsa kurulmadan panel kilitli
+FAIL 915x412 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz
+locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane [data-a="mktTab"][data-x="new"]').first()[22m
+
+FAIL 915x412 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz
+U1 ilanı
+FAIL 915x412 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez
+page.evaluate: TypeError: Commerce.boardPost is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:40)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL 915x412 U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz
+locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane [data-a="mktTab"][data-x="new"]').first()[22m
+
+PASS 915x412 U4 sayfa hatası yok
+GEÇEN: 6 KALAN: 12

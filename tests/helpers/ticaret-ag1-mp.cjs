@@ -5,7 +5,9 @@
       Dört aşama ayrı: (1) misafir komutu host'a ulaştı (bekleyen teklif, madde 'cargo') (2) host kabul etti (teklif kapandı)
       (3) dünya değişti (tek seferlik sözleşme; imzada host'a yazılmadı) (4) B aynası kendi sözleşmesini görüyor.
    A2 konvoy yüklenir (B'den düşer), host'a varışta bir kez yazılır, B aynası teslimi görür; sonra ikinci teslim yok; ikinci kabul reddedilir.
-   A3 C gerçek masadan varsayılan "Anlık Kaynak Takası" ile 40 enerji hediye teklifi gönderir → host kabul → anlık; sözleşme / konvoy yok (liman gerekmez).
+   A3 (P59-BORSA-İLAN.0 R1 ile bilinçli güncellendi; eski p49–p58 beklentisi: varsayılan "Anlık Kaynak Takası" ile 40 enerji anında aktarılırdı)
+      C gerçek masada 40 enerji ekler: siyasi yükümlülük olmadığından teslim yöntemi zorla fiziksel kargo, "Anlık" düğmesi yok;
+      ham 'offer' komutu (res maddesi, arayüzü atlayarak) host'ta reddedilir; host / C stoğu, sözleşme ve konvoy değişmez.
    A4 gizlilik: C'nin aynasında B'nin sözleşmesi / konvoyu yok. */
 const assert=require('assert/strict');
 module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
@@ -59,18 +61,20 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
    assert.equal(st&&st.done,true,'konvoy teslim: '+JSON.stringify(st));assert.equal(Math.round(after.h-M.before.h),100,'host bir kez aldı');assert.equal(Math.round(M.before.b-after.b),100,'B bir kez ödedi (yüklemede)');
    assert.equal(gs,true,'B aynası teslimi görüyor');assert.equal(later.h,after.h,'ikinci teslim yok');assert.notEqual(dup&&dup.ok,true,'ikinci kabul yok');});
 
- await test('A3 C varsayılan "Anlık Kaynak Takası" ile 40 enerji hediye teklifi → host KABUL → anlık; sözleşme / konvoy yok',async()=>{
+ await test('A3 R1: C\'nin 40 enerjisi siyasi yükümlülük olmadan anlık gidemez — masa zorla fiziksel kargo, ham res teklifi host\'ta reddedilir',async()=>{
    const host=await lid(C,0);await closeAll(C);await C.evaluate(o=>UI.act('deal',o),host);await sleep(400);
    await C.evaluate(()=>{UI.deal.give.push({t:'res',r:'ene',v:40});UI.drawDeal();});
-   const mode=await C.evaluate(()=>document.querySelector('.dealCargoMode')?.dataset.mode||null);
-   const before=await H.evaluate(c=>({h:G.p.res.ene,c:G.emps[c].res.ene,k:G.commerce.contracts.length,v:G.commerce.convoys.length}),EC);
-   await tap(C,'[data-a="dealSend"]');
-   const id=await H.waitForFunction(c=>{const o=MP1Host.host.dip.offers.find(o=>o.from===c&&o.to===0&&o.status==='pending'&&o.give.some(i=>i.t==='res'));return o?o.id:0;},EC,{timeout:20000,polling:200}).then(h=>h.jsonValue());
-   await accept(id);await H.waitForFunction(id=>MP1Host.host.dip.offers.find(o=>o.id===id)?.status!=='pending',id,{timeout:15000});
-   const after=await H.evaluate(c=>({h:G.p.res.ene,c:G.emps[c].res.ene,k:G.commerce.contracts.length,v:G.commerce.convoys.length}),EC);
-   M.a3={mode,before,after};
-   assert.equal(mode,'instant','varsayılan anlık');assert.equal(Math.round(after.h-before.h),40,'host anında aldı');assert.equal(Math.round(before.c-after.c),40,'C anında ödedi');
-   assert.equal(after.k,before.k,'sözleşme yok');assert.equal(after.v,before.v,'konvoy yok');});
+   const ui=await C.evaluate(()=>({mode:document.querySelector('.dealCargoMode')?.dataset.mode||null,instantBtn:!!document.querySelector('[data-a="dealCargoMode"][data-x="off"]'),items:UI.deal.give.map(i=>i.t)}));
+   const before=await H.evaluate(c=>({h:G.p.res.ene,c:G.emps[c].res.ene,k:G.commerce.contracts.length,v:G.commerce.convoys.length,o:MP1Host.host.dip.offers.length}),EC);
+   const sent=await C.evaluate(h=>MP1Join.cmd({kind:'offer',to:h,give:[{t:'res',r:'ene',v:40}],want:[]}),host);
+   const res=await C.waitForFunction(cid=>{const r=MP1Join.results.find(r=>r.cid===cid);return r?{status:r.status,code:r.code||r.why||null}:null;},sent.cid,{timeout:20000,polling:200}).then(h=>h.jsonValue());
+   const mid=await H.evaluate(c=>({h:G.p.res.ene,c:G.emps[c].res.ene}),EC);
+   await H.evaluate(()=>{for(let i=0;i<20;i++){G.day+=.5;dailyTick(.5);}MP1Host.host.publish();});
+   const after=await H.evaluate(c=>({h:G.p.res.ene,c:G.emps[c].res.ene,k:G.commerce.contracts.length,v:G.commerce.convoys.length,o:MP1Host.host.dip.offers.length}),EC);
+   M.a3={ui,before,res,mid,after};await closeAll(C);
+   assert.equal(ui.mode,'cargo','masa zorla fiziksel kargo');assert.equal(ui.instantBtn,false,'Anlık düğmesi yok');assert.deepEqual(ui.items,['cargo'],'madde kargoya döndü');
+   assert.notEqual(res.status,'ok','ham res teklifi reddedildi: '+JSON.stringify(res));assert.equal(after.o,before.o,'bekleyen teklif oluşmadı');
+   assert.equal(after.k,before.k,'sözleşme yok');assert.equal(after.v,before.v,'konvoy yok');assert.equal(mid.h,before.h,'host stoğu değişmedi');assert.equal(mid.c,before.c,'C stoğu değişmedi');});
 
  await test('A4 gizlilik: C aynasında B\'nin sözleşmesi / konvoyu yok',async()=>{
    const c=await C.evaluate(()=>({k:(G.commerce?.contracts||[]).length,v:(G.commerce?.convoys||[]).length}));M.a4=c;

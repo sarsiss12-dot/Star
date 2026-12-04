@@ -3246,6 +3246,11 @@ function marketQuote(sat, al, miktar){
           kurSat: marketPrice(sat), kurAl: marketPrice(al)};
 }
 
+/* P59-BORSA-İLAN.0 R1 — TEK KANONİK KAPI: borsa artık kaynak dönüştürücüsü DEĞİLDİR. marketTrade hiçbir çağrıda (UI, AI,
+   MP host komutu, eski kayıt / eski istemci) stok eksiltip başka kaynak yaratmaz; ticaret Galaktik Borsa ilan defteri
+   (MarketBoard, commerce.js) üzerinden gerçek Commerce konvoyuyla yapılır. Fiyat tablosu (marketQuote / marketTick)
+   salt okunur referans olarak kalır. */
+const MARKET_INSTANT_CLOSED='Anlık borsa takası kapalı: Galaktik Borsa ilanları gerçek konvoyla teslim edilir (İlan Oluştur)';
 function marketTrade(e, sat, al, miktar){
   /* FAZ 78: borsa kurulmadan takas yok */
   if (!marketOpen())
@@ -3255,6 +3260,7 @@ function marketTrade(e, sat, al, miktar){
      Reject before quoting: a forbidden request cannot initialize prices. */
   if (typeof isPurifier === 'function' && isPurifier(e))
     return {ok:false, why:'Fanatik Arındırıcılar Galaktik Borsayı kullanamaz'};
+  return {ok:false, why:MARKET_INSTANT_CLOSED};   /* P59 R1: aşağısı erişilemez eski anlık takas (tarih için korunur) */
   const q = marketQuote(sat, al, miktar);
   if (!q.ok) return q;
   if ((e.res[sat] || 0) < miktar)

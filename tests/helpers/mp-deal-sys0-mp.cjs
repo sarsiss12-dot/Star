@@ -72,21 +72,21 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,lanes,wait
 
  await test('Y3 teklif beklerken sahiplik değişir → geçersiz + iki tarafa neden; aynı kabul iki kez + yanıt sırasında hat donar/kopar → tek uygulama',async()=>{
    const pick=await H().evaluate(c=>G.sys.filter(s=>s.owner===c&&s.id!==G.emps[c].home).map(s=>s.id),E.C);assert(pick.length>=2,'C\'nin devredilebilir iki sistemi: '+JSON.stringify(pick));
-   let r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'sys',id:pick[0]}],want:[{t:'res',r:'min',v:5}]});assert.equal(r.status,'ok');const o1=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);
+   let r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'sys',id:pick[0]}],want:[{t:'res',r:'etk',v:5}]});/* P59 R1: Sistem Devri siyasi yükümlülük değil → karşılık Etki (eski: 5 mineral) */assert.equal(r.status,'ok');const o1=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);
    const ai=await H().evaluate(([b,c])=>G.emps.find(e=>e.ai&&!e.wild&&!e.dead&&e.id!==b&&e.id!==c).id,[E.B,E.C]);
    await H().evaluate(([s,a])=>{territoryOwnerSet(G.sys[s],a);MP1Host.host.publish();},[pick[0],ai]);await settle('y3-sahip');
    const st=await H().evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id),o1);M.y3={invalid:{status:st.status,why:st.why}};assert.equal(st.status,'invalid');assert.match(st.why,/Sistem Devri/);
    const bView=await B().evaluate(()=>MP6Stars.S.J.game.view.dip.offers.slice(-3).map(o=>[o.status,o.why]));M.y3.bView=bView;assert(bView.some(([s,w])=>s==='invalid'&&/Sistem Devri/.test(w)),'B aynı nedeni görür');
    /* çift kabul + kopma */
-   r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'sys',id:pick[1]},{t:'tribute',r:'ala',v:10}],want:[]});assert.equal(r.status,'ok');const o2=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);await settle('y3-o2');
+   r=await cmd('C',{kind:'offer',to:E.B,give:[{t:'sys',id:pick[1]},{t:'res',r:'etk',v:10}],want:[]});/* P59 R1: ticari haraç yok (yalnız barış / vasallık / savaş desteği; Y1 barışla sınar) → tek seferlik Etki ödemesi */assert.equal(r.status,'ok');const o2=await H().evaluate(()=>MP1Host.host.dip.offers.at(-1).id);await settle('y3-o2');
    const rid=await waitv(B(),id=>{try{MP71Dip.tick();}catch{}const r=DiplomaticInbox.state().records.find(r=>r.mp===id&&r.status==='pending');return r?r.id:null;},o2,20000);
-   const t0=await H().evaluate(c=>G.emps[c].tribute.length,E.C);lanes.B.freeze();const a1=await accept(B(),rid),a2=await accept(B(),rid);M.y3.frozen={a1,a2};
+   const t0=await H().evaluate(c=>G.emps[c].res.etk,E.C);lanes.B.freeze();const a1=await accept(B(),rid),a2=await accept(B(),rid);M.y3.frozen={a1,a2};
    await lanes.B.down();await sleep(2500);await lanes.B.up();await wait(B(),()=>MP1Join.hostOnline&&MP1Join.ws&&MP1Join.ws.readyState===1,undefined,40000);await ready(B(),E.B);await settle('y3-geri');
    let st2=await H().evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id).status,o2);
    if(st2==='pending'){const rid2=await waitv(B(),id=>{try{MP71Dip.tick();}catch{}const r=DiplomaticInbox.state().records.find(r=>r.mp===id&&r.status==='pending');return r?r.id:null;},o2,20000);M.y3.retry=await accept(B(),rid2);await wait(H(),id=>MP1Host.host.dip.offers.find(o=>o.id===id).status==='accepted',o2,20000);}
    const again=await cmd('B',{kind:'respond',offer:o2,action:'accept'});M.y3.again=again;assert.notEqual(again.status,'ok','üçüncü kabul işlenmez');
-   const fin=await H().evaluate(([s,b,c,id])=>({own:G.sys[s].owner,t:G.emps[c].tribute.length,status:MP1Host.host.dip.offers.find(o=>o.id===id).status}),[pick[1],E.B,E.C,o2]);M.y3.fin=fin;
-   assert.equal(fin.status,'accepted');assert.equal(fin.own,E.B);assert.equal(fin.t-t0,1,'haraç bir kez');});
+   const fin=await H().evaluate(([s,b,c,id])=>({own:G.sys[s].owner,t:G.emps[c].res.etk,status:MP1Host.host.dip.offers.find(o=>o.id===id).status}),[pick[1],E.B,E.C,o2]);M.y3.fin=fin;
+   assert.equal(fin.status,'accepted');assert.equal(fin.own,E.B);assert.equal(Math.round(t0-fin.t),10,'Etki ödemesi bir kez');});
 
  await test('Y4 Federasyon: tek dokunuş İttifak Daveti (misafir → misafir bekliyor → kabul; misafir → AI sonuç satırda; çift dokunuş tek teklif); host masaüstünde misafire; bekleyen federasyon oyu üstte',async()=>{
    await closeUI(B());await B().evaluate(()=>UI.openFed());await wait(B(),()=>document.querySelector('.allyCand'));const cB=await lid(B(),E.C);

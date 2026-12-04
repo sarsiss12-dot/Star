@@ -48,6 +48,10 @@ const DiplomaticInbox = {
       if((r.kind==='peace'||r.kind==='sqOffer')&&G.emps[r.from]&&(!G.p.war[r.from]||this.state().records.some(x=>x!==r&&x.kind===r.kind&&x.from===r.from&&x.status==='pending'&&x.born>r.born))){
         r.status='invalid';r.why=G.p.war[r.from]?'Aynı devletten daha yeni teklif geldi':'Savaş sona erdi';r.finished=G.day;G.inbox=(G.inbox||[]).filter(n=>n.uid!==r.note?.uid);continue;}
       /* END MP.7.5 INBOX */
+      /* P59-BORSA-İLAN.0 R1: eski kayıttan gelen bekleyen anlaşmada siyasi bağlam dışı anlık normal mal / ticari haraç kalıcı olarak
+         uygulanamaz → kayıt gerekçesiyle geçersiz, kart kalkar (stok aktarımı ya da sessiz yeniden yazım yok). Ucuz madde denetimi; quote yok. */
+      {const dd=this.deal(r),why=dd&&typeof dealInstantGoodsIssue==='function'?dealInstantGoodsIssue((dd.give||[]).concat(dd.want||[])):null;
+       if(why){r.status='invalid';r.why=why;r.finished=G.day;G.inbox=(G.inbox||[]).filter(n=>n.uid!==r.note?.uid);continue;}}
       if(this.deal(r))continue; // quote only on inspection/commit, not every daily tick
       const gate=this.gate(r);if(gate.terminal){r.status=gate.status||'invalid';r.why=gate.why;r.finished=G.day;}
     }
