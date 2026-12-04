@@ -5014,6 +5014,48 @@ function councilPunish(breaker){
 }
 
 /* ---------- OYLAMA ---------- */
+/* P60-BORSA-DOĞAL-KABUL.0: hedefli Konsey yasasının hedefi (startCouncilVote'tan aynen taşındı; RNG yok). Aday yoksa null.
+   totalPower / scoreCard güç önbelleği yazar: oylama dışında (gündem kapısı) aiWithPreservedPowerCache ile çağrılır. */
+function councilVoteTarget(key){
+  const c = G.council;
+  const cands = G.emps.filter(o=>!o.dead && !o.wild && !o.crisisSide &&
+    (key === 'ihrac' ? c.members.includes(o.id) : true) && o.id !== c.president);
+  if (!cands.length) return null;
+  if (key === 'ticAmbargo'){
+    /* ═══ FAZ 55: AMBARGO ZİRVEYİ HEDEFLER ═══
+       Ticaret ambargosu bir kıskançlık aracıdır: konsey, önünde
+       koşan devleti frenlemek için kullanır. Bu yüzden hedef
+       "en savaşçı" değil, SKORU EN YÜKSEK olan devlettir.
+       (Faz 54 şartnamesinde istenmişti; genel hedefleme
+        kuralına düşüyordu.) */
+    cands.sort((a,b)=>{
+      const sa = (typeof scoreCard === 'function' && scoreCard(a))
+        ? scoreCard(a).toplam : totalPower(a);
+      const sb2 = (typeof scoreCard === 'function' && scoreCard(b))
+        ? scoreCard(b).toplam : totalPower(b);
+      return sb2 - sa;
+    });
+  } else {
+    // hedef: en çok savaş açan veya en güçlü dış imparatorluk
+    cands.sort((a,b)=>{
+      const wa = Object.values(a.war||{}).filter(Boolean).length;
+      const wb = Object.values(b.war||{}).filter(Boolean).length;
+      return (wb*40 + totalPower(b)/100) - (wa*40 + totalPower(a)/100);
+    });
+  }
+  return cands[0].id;
+}
+/* P60: hedefli yasa yeniden oylanabilir — ama yalnız oylama hedefi DEĞİŞECEKSE. Eskiden yürürlükteki Savaş Yasağı / Yaptırım aynı
+   hedefe tekrar tekrar oylanıyor, her biri 18 aylık bir Konsey oturumunu etkisiz harcıyor ve kuyruktaki diğer yasaları (borsaKur dahil)
+   masadan uzak tutuyordu (P60 doğal kampanya: ulu-11 hedef 9 → 9, s500-404 hedef 5 → 5). Hiç hedeflenmemiş yasa aynen açık.
+   Güç önbelleği korunur (Save8 / RNG yok). */
+function councilTargetChanges(k){
+  const c = G.council, prev = c && c.targeted ? c.targeted[k] : undefined;
+  if (!Number.isInteger(prev)) return true;
+  const t = (typeof aiWithPreservedPowerCache === 'function') ? aiWithPreservedPowerCache(() => councilVoteTarget(k)) : councilVoteTarget(k);
+  return t !== null && t !== prev;
+}
+
 function startCouncilVote(kampanya){
   const c = G.council;
   if (!c || c.dead || c.vote) return;
@@ -5031,7 +5073,7 @@ function startCouncilVote(kampanya){
     }
     if (k === 'birlesme') return krizVar && !c.laws.birlesme;
     if (k === 'savunmaPakti') return krizVar && !c.laws.savunmaPakti;
-    if (R.hedefli) return true;                 // hedefliler tekrar önerilebilir
+    if (R.hedefli) return councilTargetChanges(k); // hedefliler tekrar önerilebilir (P60: hedef değişecekse)
     return !c.laws[k];
   });
   if (!open.length) return;
@@ -5083,32 +5125,9 @@ function startCouncilVote(kampanya){
   if (key === 'parya' && paryaAday){
     target = paryaAday.id;
   } else if (R.hedefli){
-    const cands = G.emps.filter(o=>!o.dead && !o.wild && !o.crisisSide &&
-      (key === 'ihrac' ? c.members.includes(o.id) : true) && o.id !== c.president);
-    if (!cands.length) return;
-    if (key === 'ticAmbargo'){
-      /* ═══ FAZ 55: AMBARGO ZİRVEYİ HEDEFLER ═══
-         Ticaret ambargosu bir kıskançlık aracıdır: konsey, önünde
-         koşan devleti frenlemek için kullanır. Bu yüzden hedef
-         "en savaşçı" değil, SKORU EN YÜKSEK olan devlettir.
-         (Faz 54 şartnamesinde istenmişti; genel hedefleme
-          kuralına düşüyordu.) */
-      cands.sort((a,b)=>{
-        const sa = (typeof scoreCard === 'function' && scoreCard(a))
-          ? scoreCard(a).toplam : totalPower(a);
-        const sb2 = (typeof scoreCard === 'function' && scoreCard(b))
-          ? scoreCard(b).toplam : totalPower(b);
-        return sb2 - sa;
-      });
-    } else {
-      // hedef: en çok savaş açan veya en güçlü dış imparatorluk
-      cands.sort((a,b)=>{
-        const wa = Object.values(a.war||{}).filter(Boolean).length;
-        const wb = Object.values(b.war||{}).filter(Boolean).length;
-        return (wb*40 + totalPower(b)/100) - (wa*40 + totalPower(a)/100);
-      });
-    }
-    target = cands[0].id;
+    /* P60: hedef seçimi councilVoteTarget'a taşındı (aynı aday kümesi ve sıralama; gündem kapısı da kullanır) */
+    target = councilVoteTarget(key);
+    if (target === null) return;
   }
   c.vote = {key, target, opened:G.day, yes:[], no:[], speeches:[], done:false, age:0,
             sponsor: sponsor ? sponsor.id : null};
@@ -7761,7 +7780,7 @@ function agendaDesire(e, key){
    sahibi ortağı olmayan devlet borsadan yararlanamayacağı için istemez. Dünyaya yazmaz, RNG çekmez; aiView güç önbelleği
    aiWithPreservedPowerCache ile korunur (Save8 baytları). İnsan (AI değil) için 0: oyuncunun dengesine bakılmaz. */
 function borsaKurNeed(e){
-  const out = {d:0, unmet:0, ene:0, surplus:0, partners:0, port:0};
+  const out = {d:0, unmet:0, ene:0, surplus:0, partners:0, port:0, fed:0};
   if (!e || !e.ai || e.dead || e.wild || e.crisisSide || typeof Commerce !== 'object' || !Commerce.aiBalance) return out;
   out.port = tradeHubs(e).length;
   if (!out.port) return out;
@@ -7778,8 +7797,11 @@ function borsaKurNeed(e){
   out.partners = (typeof aiWithPreservedPowerCache === 'function') ? aiWithPreservedPowerCache(look) : look();
   if (!out.partners) return out;
   /* Ölçek: diğer yasaların somut ihtiyaç terimi (+.55, ör. arastirma / madenTekel) ile aynı; enerji açığı ve satılabilir fazla
-     pazarın iki yönlü faydasını, tanınan ortak sayısı (en çok 4) erişilebilir pazarı gösterir. En çok +1.1. */
+     pazarın iki yönlü faydasını, tanınan ortak sayısı (en çok 4) erişilebilir pazarı gösterir; ticaret siyasetli federasyon +.1. En çok +1.2. */
   out.d = .55 * Math.min(1, out.unmet) + .2 * out.ene + .15 * Math.min(1, out.surplus / 2) + .05 * Math.min(4, out.partners);
+  /* Üyesi olunan federasyonun ticaret siyaseti (Ticaret Federasyonu türü ya da Ticaret Birliği yasası): dış pazar ortak siyaset */
+  const f = (typeof findFed === 'function') ? findFed(e) : null;
+  if (f && (f.type === 'ticaret' || (f.laws && f.laws.ticaret))){ out.fed = 1; out.d += .1; }
   return out;
 }
 /* Son Konsey oylaması borsaKur'u 3 yıl içinde reddettiyse (kamu kaydı c.lastVote; yeni kayıt alanı yok). */
@@ -7850,7 +7872,7 @@ function openResolutions(){
        Savunma Paktı kuyruğun başında kalıp kampanyayı kilitliyor, oylama önerenin yedek tercihine (silahsiz / savasYasak …)
        düşüyordu; kuyruktaki diğer yasalar (borsaKur dahil) masaya gelemiyordu. */
     if (k === 'savunmaPakti') return krizVar && !c.laws.savunmaPakti;
-    if (R.hedefli) return true;
+    if (R.hedefli) return councilTargetChanges(k);
     return !c.laws[k];
   });
 }

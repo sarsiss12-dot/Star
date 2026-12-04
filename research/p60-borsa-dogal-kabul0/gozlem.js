@@ -10,7 +10,10 @@
  const P={council:null,borsa:null,forced:null,posts:[],bids:0,counters:0,replies:0,accepts:[],rejects:0,cancels:0,acceptFail:{},postFail:{},bidFail:{},
   contracts:0,loads:{n:0,amt:{}},rec:{delivered:0,amt:{},lost:0,lostAmt:0},fee:0,feeAt:[],instantGoods:0,instantPolitical:0,marketOk:0,monthly:[],
   agenda:[],votes:[],desire:[],trips:[],feasible:{ok:0,no:0},pairs:{},funnel:[]};
- T.p59=P;T.p60=P;
+ P.wars=[];P.eneLow=[];T.p59=P;T.p60=P;
+ /* KAPI D: savaş başlatma (ilan eden, hedef, ilan edenin gemi sayısı ve enerji stoku / net geliri) — salt okunur */
+ if(typeof declareWar==='function'){const oldW=declareWar;declareWar=function(a,b){const was=!!(a&&b&&a.war&&a.war[b.id]);const r=oldW.apply(this,arguments);
+  if(a&&b&&!was&&a.war&&a.war[b.id])P.wars.push([G.day,a.id,b.id,a.ai?1:0,G.fleets.filter(f=>f.e===a.id).reduce((n,f)=>n+f.ships.length,0),Math.round(a.res?.ene||0),Math.round(a.inc?.ene||0)]);return r;};}
  const why=(m,k)=>{k=String(k||'?').slice(0,60);m[k]=(m[k]||0)+1;};
  const wrap=(name,fn)=>{const old=Commerce[name];if(typeof old!=='function')return;Commerce[name]=function(...a){return fn.call(this,old,a);};};
  const p60fee=typeof Commerce.boardChargeFee==='function';
@@ -33,8 +36,8 @@
  /* Konsey: gündem önerileri (yalnız borsaKur ve yeni anahtarlar) ve bütün oylamalar */
  const oldAg=agendaTick;agendaTick=function(){const c=G.council,before=new Set((c?.agenda||[]).map(a=>a.key+':'+a.by));const r=oldAg.apply(this,arguments);
   for(const a of (G.council?.agenda||[]))if(!before.has(a.key+':'+a.by)&&a.backers.length===1)P.agenda.push([G.day,a.key,a.by]);return r;};
- const oldFin=finishCouncilVote;finishCouncilVote=function(){const v=G.council?.vote;const snap=v&&!v.done?{key:v.key,sponsor:v.sponsor,yes:v.yes.slice(),no:v.no.slice(),opened:v.opened}:null;
-  const r=oldFin.apply(this,arguments);const lv=G.council?.lastVote;if(snap&&lv&&lv.key===snap.key)P.votes.push([G.day,snap.key,snap.sponsor,snap.yes,snap.no,lv.passed?1:0,+lv.weight.yes.toFixed(1),+lv.weight.no.toFixed(1)]);return r;};
+ const oldFin=finishCouncilVote;finishCouncilVote=function(){const v=G.council?.vote;const snap=v&&!v.done?{key:v.key,sponsor:v.sponsor,yes:v.yes.slice(),no:v.no.slice(),opened:v.opened,target:v.target??null,prev:G.council.targeted?.[v.key]??null,inForce:!!G.council.laws?.[v.key]}:null;
+  const r=oldFin.apply(this,arguments);const lv=G.council?.lastVote;if(snap&&lv&&lv.key===snap.key)P.votes.push([G.day,snap.key,snap.sponsor,snap.yes,snap.no,lv.passed?1:0,+lv.weight.yes.toFixed(1),+lv.weight.no.toFixed(1),snap.target,snap.prev,snap.inForce?1:0]);return r;};
  const oldPrep=prepareCouncilVote;prepareCouncilVote=function(){const had=!!G.council?.campaign;const r=oldPrep.apply(this,arguments);const k=G.council?.campaign;if(!had&&k)(P.campaigns||=[]).push([G.day,k.key,k.sponsor??null,k.agenda?k.agenda.backers.length:0]);return r;};
  const placebo=String(env.P59_PLACEBO_MONTH||'').split(',').map(Number).filter(x=>x>0);
  const force=+(env.P59_FORCE_BORSA||0),funnel=env.P60_FUNNEL==='1';

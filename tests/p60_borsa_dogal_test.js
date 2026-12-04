@@ -6,6 +6,7 @@
        İzolasyonist düşük; reddedilen borsaKur 3 yıl −0,6. Dünyaya yazmaz, RNG çekmez (Save8 + RNG aynı).
    K2  agendaTick: ihtiyaçlı AI borsaKur'u gündeme koyar; ihtiyaçsız AI koymaz (spam yok).
    K3  openResolutions: Savunma Paktı yalnız krizde açık (startCouncilVote ile aynı kapı; eski tıkanma).
+   K5  hedefli yasa (Savaş Yasağı …) yalnız hedef değişecekse yeniden oylanır (aynı hedefe yeniden oylama Konsey oturumunu harcıyordu).
    K4  borsaKur oylaması: AI uzak / yerel insan adına oy yazmaz (insan oyu bekler); muhalefet çoğunluğunda yasa geçmez, borsa kapalı.
    F1  ücret eşleşmede: ilan / iptal / süre dolumu ücretsiz; başarılı son onayda tek kanonik kayıt; ikinci kabulde ikinci ücret yok.
    F2  son onayda ücret için Etki yetmezse eşleşme olmaz, teklif bekler, hiçbir şey tüketilmez; Etki gelince aynı teklif onaylanır.
@@ -74,6 +75,16 @@ test('K3 · openResolutions: Savunma Paktı yalnız krizde gündeme açık (star
   const h=world(false);h.run(`G.council=Object.assign({},COUNCIL,{laws:{}});`);
   const r=J(h,`(()=>{const a=openResolutions().includes('savunmaPakti');const ca=crisisActive;crisisActive=()=>true;const b=openResolutions().includes('savunmaPakti');crisisActive=ca;return {a,b};})()`);
   assert.deepEqual(r,{a:false,b:true});});
+
+test('K5 · hedefli yasa yalnız hedef değişecekse yeniden oylanır: yürürlükteki Savaş Yasağı aynı hedefe gündemde açık değil; hedef değişince açık',()=>{
+  const h=world(false);h.run(`G.council=Object.assign({},COUNCIL,{laws:{}});`);
+  const r=J(h,`(()=>{const c=G.council;const s0=serialize();const t=councilVoteTarget('savasYasak');const a=openResolutions().includes('savasYasak');
+    c.targeted.savasYasak=t;c.laws.savasYasak=true;const same=openResolutions().includes('savasYasak');
+    const other=G.emps.find(e=>e.id!==t&&!e.dead&&!e.wild&&e.id!==c.president);c.targeted.savasYasak=other.id;const changed=openResolutions().includes('savasYasak');
+    c.targeted.savasYasak=t;const before=JSON.stringify(G.emps.map(e=>[e._powC,e._powAt]));openResolutions();const after=JSON.stringify(G.emps.map(e=>[e._powC,e._powAt]));
+    return {t,a,same,changed,cache:before===after};})()`);
+  assert.equal(Number.isInteger(r.t),true);assert.equal(r.a,true,'hiç hedeflenmemiş: açık');assert.equal(r.same,false,'aynı hedefe yeniden oylama yok');
+  assert.equal(r.changed,true,'hedef değişecekse açık');assert.equal(r.cache,true,'güç önbelleği korunur');});
 
 test('K4 · borsaKur oylaması: insan oyu AI tarafından yazılmaz; muhalefet çoğunluğunda yasa geçmez, borsa kapalı kalır',()=>{
   const h=world(false);h.run(COUNCIL_ONLY_BORSA);
