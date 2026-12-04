@@ -112,3 +112,12 @@ Aşağıdaki ilk seri aynı kayıt üzerinde Node tam ayı, her kolda 16 örnek,
 | 500/16, ay 180, 64 ilan | 3.206,04 / 3.042,54 / 4.304,90 | 3.317,94 / 3.266,96 / 4.164,87 | −%3,25 | −%1,31 |
 
 Her kol kendi içinde aynı sonucu tekrar üretti. Doğal açık ölçümde P60 ve aday Save8 SHA eşit. P60'ın P59'a göre +%6,24 ölçülen p95 farkı açık risk olarak duruyor. Ayrı yoğun gündem deneyinde 500/16 ve 6 teklifli kuyrukla altı oturum gözlendi. AI profil çağrısı 2.199 → 2.307, ölçülen Konsey duvar saati toplamı 1.229 → 943 ms, medyan 6,37 → 5,19 ms. Bu ölçü altı oturuma ait ve bütün motorun p95 ölçüsüyle aynı değildir. [Ham CPU, giriş kayıtları ve yoğun gündem](evidence/p61-konsey-borsa-oncelik0/perf/)
+
+500 sistemde eşiğe takılan iki girdi son çalışma zamanıyla, ayrı ABBA/A/A dizisinde ve kol başına 24 örnekle tekrarlandı.
+
+| Donmuş kayıt | P60 ort. / p50 / p95 | Aday ort. / p50 / p95 | ABBA p95 | A/A p95 |
+|---|---:|---:|---:|---:|
+| 500/16, ay 120, kapalı | 2.288,82 / 2.231,28 / 2.725,05 | 2.287,32 / 2.228,56 / 2.678,76 | −%1,70 | −%9,28 |
+| 500/16, ay 180, doğal açık | 2.443,36 / 2.413,02 / 2.678,92 | 2.495,39 / 2.473,05 / 2.752,90 | +%2,76 | −%10,67 |
+
+İlk ölçümlerdeki +%9,09 ve +%5,06 tekrarlanmadı. Son iki p95 farkı %5 içinde. Aynı motorun iki kolundaki fark yaklaşık %9–11 olduğu için kesin performans kabulü açık. A/A içinde Save8 ve RNG eşleşti. Doğal açık girdide ABBA iki kolda da eşleşti. Kapalı girdide bekleme yaşı Save8'i değiştirirken RNG eşit kaldı. [Son ABBA ve A/A ham dizisi](evidence/p61-konsey-borsa-oncelik0/perf/abba-tekrar.json)
