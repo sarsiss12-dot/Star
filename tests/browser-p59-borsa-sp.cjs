@@ -20,9 +20,14 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
  const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-gpu']});
  try{for(const view of VIEWS){const [w,hh]=view.split('x').map(Number);
   const ctx=await browser.newContext({viewport:{width:w,height:hh},isMobile:true,hasTouch:true,deviceScaleFactor:1});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const tap=async sel=>{const l=page.locator(sel).first();await l.scrollIntoViewIfNeeded();const b=await l.boundingBox();if(!b)throw Error('görünmüyor: '+sel);
-    const hit=await page.evaluate(([x,y,sel])=>{const el=document.elementFromPoint(x,y),t=document.querySelector(sel);return !!(el&&t&&(el===t||t.contains(el)));},[b.x+b.width/2,b.y+b.height/2,sel]);
-    if(!hit)throw Error('dokunma noktası başka öğede: '+sel);await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await page.waitForTimeout(200);};
+  const tap=async sel=>{const l=page.locator(sel).first();await l.scrollIntoViewIfNeeded();
+    /* panel açılış geçişi: kutu iki ölçümde aynı ve orta nokta görünür alanda olana dek (≤3 sn) bekle; sonra gerçek isabet denetimi */
+    let b=null;for(let k=0;k<30;k++){const b1=await l.boundingBox();await page.waitForTimeout(100);const b2=await l.boundingBox();
+      if(b1&&b2&&b1.x===b2.x&&b1.y===b2.y&&await page.evaluate(([x,y])=>!!document.elementFromPoint(x,y),[b2.x+b2.width/2,b2.y+b2.height/2])){b=b2;break;}}
+    if(!b)b=await l.boundingBox();if(!b)throw Error('görünmüyor: '+sel);
+    const hit=await page.evaluate(([x,y,sel])=>{const el=document.elementFromPoint(x,y),t=document.querySelector(sel);if(el&&t&&(el===t||t.contains(el)))return true;
+      const d=[];for(let e=el;e&&d.length<4;e=e.parentElement)d.push(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):''));return d.join(' < ')+' :: '+String(el&&el.innerText||'').slice(0,80);},[b.x+b.width/2,b.y+b.height/2,sel]);
+    if(hit!==true)throw Error('dokunma noktası başka öğede: '+sel+' ← '+hit);await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await page.waitForTimeout(200);};
   const closeAll=()=>page.evaluate(()=>{for(let i=0;i<6&&!document.getElementById('modal').classList.contains('hidden');i++){if(document.querySelector('#modal [data-a="advClose"]'))UI.act('advClose');else UI.closeModal();}UI.setSpeed(0);});
   const overflow=()=>page.evaluate(()=>{const m=document.querySelector('#diploPane .mktBoard')||document.querySelector('#diploPane .dpBox'),r=m.getBoundingClientRect();
     const off=[...m.querySelectorAll('button')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&(b.right>window.innerWidth+1||b.left<-1);}).map(e=>(e.dataset.a||'')+':'+(e.dataset.x||''));
