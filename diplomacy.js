@@ -5201,6 +5201,13 @@ function startCouncilVote(kampanya){
       }
     }
 
+    /* P60: Galaktik Borsa oyu kendi ekonomik ihtiyacına göre (borsaKurNeed; AI değilse 0). Tüccar ister;
+       izolasyonistin ortak standart direnci (−.30) yukarıda aynen. Zar sayısı değişmez. */
+    if (key === 'borsaKur' && typeof borsaKurNeed === 'function'){
+      want += borsaKurNeed(o).d * .6;
+      if (P && P.n === 'Tüccar') want += .2;
+    }
+
     /* FAZ 16: PARYA oylaması — tehdit puanı yüksekse kimse itiraz etmez */
     if (key === 'parya' && target !== null && G.emps[target]){
       const hedef = G.emps[target];
@@ -7736,7 +7743,49 @@ function agendaDesire(e, key){
   if (mz === 'Militarist' && key === 'silahsiz') d -= .9;
   if (mz === 'İzolasyonist' && (key === 'ticaretStd' || key === 'serbest' || key === 'gocSerbest')) d -= .8;
   if (mz === 'Yayılmacı' && key === 'gocSerbest') d += .5;
+  /* P60: Galaktik Borsa isteği ekonomik ihtiyaca bağlı (borsaKurNeed); tüccar ister, izolasyonist istemez,
+     reddedilen yasa 3 yıl ancak çok güçlü ihtiyaçla yeniden önerilir (bkz. borsaKurNeed açıklaması). */
+  if (key === 'borsaKur'){
+    d += borsaKurNeed(e).d;
+    if (mz === 'Tüccar') d += .45;
+    if (mz === 'İzolasyonist') d -= .8;
+    if (borsaKurRejectedRecently()) d -= .6;
+  }
   return d;
+}
+
+/* ═══ P60-BORSA-DOĞAL-KABUL.0 — KONSEY AI'SININ BORSA İSTEĞİ ═══
+   Yalnız AI'nın KENDİ bilgisi: Commerce.aiBalance (kendi stok / gelir / sözleşme; gelen sözleşme kargosu karşılanmış sayılır),
+   kendi Ticaret Limanı ve TANIDIĞI limanı olan, ticarete açık temaslı devletler (Commerce.identifiedPort — keşif + istihbarat /
+   görünürlük; başkasının stoğu okunmaz). Karşılanmamış açık yoksa istek eklenmez (spam yok); limansız ya da tanıdığı liman
+   sahibi ortağı olmayan devlet borsadan yararlanamayacağı için istemez. Dünyaya yazmaz, RNG çekmez; aiView güç önbelleği
+   aiWithPreservedPowerCache ile korunur (Save8 baytları). İnsan (AI değil) için 0: oyuncunun dengesine bakılmaz. */
+function borsaKurNeed(e){
+  const out = {d:0, unmet:0, ene:0, surplus:0, partners:0, port:0};
+  if (!e || !e.ai || e.dead || e.wild || e.crisisSide || typeof Commerce !== 'object' || !Commerce.aiBalance) return out;
+  out.port = tradeHubs(e).length;
+  if (!out.port) return out;
+  const A = Commerce.aiBalance(e);
+  for (const r of Commerce.resources){
+    const u = Math.max(0, A[r].need - A[r].incoming);
+    if (u > 0) out.unmet += Math.min(1, u / 12);
+  }
+  out.ene = Math.max(0, A.ene.need - A.ene.incoming) > 0 ? 1 : 0;
+  out.surplus = Commerce.resources.filter(r => A[r].export >= 2).length;
+  if (!out.unmet) return out;
+  const look = () => G.emps.filter(o => o !== e && !o.dead && !o.wild && !o.crisisSide &&
+    !Commerce.pairGate(e, o, true) && tradeHubs(o).some(t => Commerce.identifiedPort(e, G.sys[t], o))).length;
+  out.partners = (typeof aiWithPreservedPowerCache === 'function') ? aiWithPreservedPowerCache(look) : look();
+  if (!out.partners) return out;
+  /* Ölçek: diğer yasaların somut ihtiyaç terimi (+.55, ör. arastirma / madenTekel) ile aynı; enerji açığı ve satılabilir fazla
+     pazarın iki yönlü faydasını, tanınan ortak sayısı (en çok 4) erişilebilir pazarı gösterir. En çok +1.1. */
+  out.d = .55 * Math.min(1, out.unmet) + .2 * out.ene + .15 * Math.min(1, out.surplus / 2) + .05 * Math.min(4, out.partners);
+  return out;
+}
+/* Son Konsey oylaması borsaKur'u 3 yıl içinde reddettiyse (kamu kaydı c.lastVote; yeni kayıt alanı yok). */
+function borsaKurRejectedRecently(){
+  const v = G.council && G.council.lastVote;
+  return !!(v && v.key === 'borsaKur' && !v.passed && Number.isFinite(v.ended) && G.day - v.ended < 1080);
 }
 
 /* Aylık: her üye kuyruğa bir teklif koyar ya da mevcut bir teklifi
@@ -7797,6 +7846,10 @@ function openResolutions(){
       return !map[paryaAday.id];
     }
     if (k === 'birlesme') return krizVar && !c.laws.birlesme;
+    /* P60: startCouncilVote ile aynı kriz kapısı. Eskiden kriz yokken de açık sayılıyordu: Pasifist AI'ların gündeme koyduğu
+       Savunma Paktı kuyruğun başında kalıp kampanyayı kilitliyor, oylama önerenin yedek tercihine (silahsiz / savasYasak …)
+       düşüyordu; kuyruktaki diğer yasalar (borsaKur dahil) masaya gelemiyordu. */
+    if (k === 'savunmaPakti') return krizVar && !c.laws.savunmaPakti;
     if (R.hedefli) return true;
     return !c.laws[k];
   });

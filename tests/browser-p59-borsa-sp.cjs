@@ -3,6 +3,8 @@
    STARS_ROOT=<kök> ile eski sürüm aynı vakalarla koşar (p58'de ilan panosu yok → U1–U3 FAIL beklenir).
    U0 borsa kurulmadan panel kilitli: "BORSA KAPALI", ilan sekmesi / İLAN VER yok.
    U5 hızlı ilanlar: "300 Yiyecek · ?" ve "20 Enerji/ay al · 15 Mineral/ay ver" dokunuşla (görev §7 akışları).
+   P60-BORSA-DOĞAL-KABUL.0 (bilinçli güncelleme): ilan ücreti ilan anında değil eşleşmede (son onay) bir kez alınır (U1/U5 ücret 0, U2 ücret 8);
+   hat hacmini aşan "300 Yiyecek" ilanı gizlice yayınlanmaz — İLAN VER pasif, neden görünür, MİKTARI N BİRİME DÜŞÜR dokunuşla düzeltilir.
    U1 İlan Oluştur: yalnız gerçek dokunuşla sekme → TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye yok, yatay taşma yok;
       ilan defterde, ücret bir kez, stok ayrılmaz.
    U2 AI teklifi → Bana Gelen Teklifler → KABUL (son onay) dokunuşla → tek borsa sözleşmesi; imzada mineral alıcıya yazılmaz.
@@ -63,7 +65,7 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     const s1=await page.evaluate(()=>{const L=(G.market.board?.list||[]).filter(L=>L.by===G.p.id).at(-1);return {etk:G.p.res.etk,min:G.p.res.min,n:(G.market.board?.list||[]).length,L:L&&{id:L.id,side:L.side,r:L.r,v:L.v,mode:L.mode,price:L.price}};});
     assert.equal(v1,Math.max(1,v0+10-1),'adımlar');assert.ok(cap.n>0&&cap.txt.includes('≈ '+cap.n),'tek sefer üst sınırı görünür '+JSON.stringify(cap));assert.ok(v1<=cap.n,'ilan hatta sığar');assert.equal(keyboard,false,'klavye (odak) açılmadı');
     assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));assert.deepEqual(ov.offscreen,[],'ekran dışı düğme yok');
-    assert.equal(s1.n,s0.n+1,'ilan defterde');assert.equal(s0.etk-s1.etk,8,'ücret 8 ◈ bir kez');assert.equal(s1.min,s0.min,'stok ayrılmaz');
+    assert.equal(s1.n,s0.n+1,'ilan defterde');assert.equal(s0.etk-s1.etk,0,'ilan anında ücret yok (P60: eşleşmede)');assert.equal(s1.min,s0.min,'stok ayrılmaz');
     assert.deepEqual([s1.L.side,s1.L.r,s1.L.v,s1.L.mode,s1.L.price],['sell','min',v1,'once',null]);lid=s1.L.id;return {v0,v1,ov,s0,s1};});
   await test(view+' U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz',async()=>{
     assert.ok(lid,'U1 ilanı');
@@ -73,8 +75,9 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     const B=bid.bids.find(B=>B.by===fx.O);const s0=await page.evaluate(o=>({minO:G.emps[o].res.min,minP:G.p.res.min}),fx.O);
     const ov=await overflow();await page.screenshot({path:path.join(out,view+'-u2-teklifler.png')});
     await tap(`#diploPane [data-a="mktAccept"][data-x^="${lid}:${B.id}:"]`);
-    const s1=await page.evaluate(([o,lid])=>({L:Commerce.boardGet(lid).st,c:Commerce.state().contracts.filter(c=>c.borsa===lid).length,minO:G.emps[o].res.min,minP:G.p.res.min}),[fx.O,lid]);
+    const s1=await page.evaluate(([o,lid])=>({L:Commerce.boardGet(lid).st,paid:Commerce.boardGet(lid).paid,due:!!Commerce.boardGet(lid).due,c:Commerce.state().contracts.filter(c=>c.borsa===lid).length,minO:G.emps[o].res.min,minP:G.p.res.min}),[fx.O,lid]);
     assert.equal(s1.L,'matched');assert.equal(s1.c,1,'tek borsa sözleşmesi');assert.equal(s1.minO,s0.minO,'imzada alıcıya yazılmaz');
+    assert.equal(s1.paid,8,'P60: ilan ücreti eşleşmede bir kez');assert.equal(s1.due,false);
     assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));return {bid,s0,s1,ov};});
   await test(view+' U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez',async()=>{
     const L=await page.evaluate(o=>{const O=G.emps[o];const r=Commerce.boardPost(O,{side:'sell',r:'ene',v:40,mode:'once',price:null,days:120});return r.ok?r.id:JSON.stringify(r);},fx.O);
@@ -93,12 +96,18 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     for(const q of ['free','monthly']){
       await tap('#diploPane [data-a="mktTab"][data-x="new"]');await tap(`#diploPane [data-a="mktQuick"][data-x="${q}"]`);
       const ov=await overflow(),keyboard=await kb();await page.screenshot({path:path.join(out,view+'-u5-hizli-'+q+'.png')});
+      let fix=null;
+      if(q==='free'){/* P60: 300 > hat hacmi → İLAN VER pasif + neden; dokunuşla miktarı düşür */
+        fix=await page.evaluate(()=>({cap:Commerce.boardOnceCap(G.p),dis:document.querySelector('#diploPane [data-a="mktPost"]').classList.contains('dis'),txt:document.querySelector('#diploPane .mktBoard').textContent,btn:!!document.querySelector('#diploPane .mktCapFix'),n:(G.market.board?.list||[]).length}));
+        await tap('#diploPane [data-a="mktPost"]');fix.after=await page.evaluate(()=>(G.market.board?.list||[]).length);
+        assert.ok(fix.cap>0&&fix.cap<300,'fikstür: hat hacmi 300 altında '+fix.cap);assert.equal(fix.dis,true,'İLAN VER pasif');assert.ok(fix.txt.includes('en fazla '+fix.cap),'neden görünür');assert.equal(fix.btn,true,'düzeltme düğmesi');
+        assert.equal(fix.after,fix.n,'uygulanamaz ilan yayınlanmaz');await tap('#diploPane .mktCapFix');}
       const s0=await page.evaluate(()=>({etk:G.p.res.etk,yiy:G.p.res.yiy,min:G.p.res.min,ene:G.p.res.ene}));
       await tap('#diploPane [data-a="mktPost"]');
       const s1=await page.evaluate(()=>{const L=(G.market.board?.list||[]).filter(L=>L.by===G.p.id).at(-1);return {etk:G.p.res.etk,yiy:G.p.res.yiy,min:G.p.res.min,ene:G.p.res.ene,L:L&&{side:L.side,r:L.r,v:L.v,mode:L.mode,every:L.every,price:L.price}};});
       assert.equal(keyboard,false,'klavye açılmadı');assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));assert.deepEqual(ov.offscreen,[],'ekran dışı düğme yok');
-      assert.equal(s0.etk-s1.etk,8,q+': ücret 8 ◈ bir kez');for(const k of ['yiy','min','ene'])assert.equal(s1[k],s0[k],q+': stok ayrılmaz ('+k+')');
-      if(q==='free')assert.deepEqual([s1.L.side,s1.L.r,s1.L.v,s1.L.mode,s1.L.price],['sell','yiy',300,'once',null]);
+      assert.equal(s0.etk-s1.etk,0,q+': ilan anında ücret yok (P60: eşleşmede)');for(const k of ['yiy','min','ene'])assert.equal(s1[k],s0[k],q+': stok ayrılmaz ('+k+')');
+      if(q==='free')assert.deepEqual([s1.L.side,s1.L.r,s1.L.v,s1.L.mode,s1.L.price],['sell','yiy',fix.cap,'once',null]);
       else assert.deepEqual([s1.L.side,s1.L.r,s1.L.v,s1.L.mode,s1.L.every,s1.L.price&&s1.L.price.r,s1.L.price&&s1.L.price.v],['buy','ene',20,'monthly',30,'min',15]);
       got.push(s1.L);}
     await page.evaluate(()=>UI.act('closeMarket'));return got;});
