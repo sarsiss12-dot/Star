@@ -2336,9 +2336,14 @@ function txRestoreGraph(records){
 function dealTxScope(n){
   if(G._dealTxFull||typeof Commerce==='undefined'||!G.commerce||!Array.isArray(G.log))return null;
   const items=n.effectiveGive.concat(n.effectiveWant);
-  if(!items.length||!items.every(i=>i.t==='freight'||i.t==='portTransit'))return null;
+  /* P60: AI–AI borsa eşleşmesi (tek seferlik kargo + Etki / kargo + kargo) de yalnız Commerce + iki taraf + günlük yazar; ancak en az bir
+     kargo / sözleşme maddesi varken (salt Etki maddesi tam işlem). Yazma kümesi tests/ticaret_ag2_tx_test.js X1'de mekanik denetlenir. */
+  const commerceItem=i=>i.t==='freight'||i.t==='portTransit'||i.t==='cargo';
+  if(!items.length||!items.every(i=>commerceItem(i)||i.t==='res'&&i.r==='etk')||!items.some(commerceItem))return null;
   const a=G.emps[n.from],b=G.emps[n.to];
   if(!a||!b||a===b||!a.ai||!b.ai||a===G.p||b===G.p)return null;
+  /* Etki maddesi EconomyLedger gözlemiyle bütün devletlerin defter kayıtlarına (G.economyHistory) yazar → defter de kapsamda; defter yoksa tam işlem */
+  if(items.some(i=>i.t==='res')){if(!G.economyHistory||typeof G.economyHistory!=='object')return null;return [G.commerce,a,b,G.log,G.economyHistory];}
   return [G.commerce,a,b,G.log];
 }
 function dealTxBegin(scope){

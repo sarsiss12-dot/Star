@@ -17,6 +17,7 @@
    F6  boardRouteInfo gerçek rota: ETA = 2 hazırlık + yol günü, sıçrama; AI ilan sahibi 150 günü aşan teslimi kabul etmez, teklifçi teklif vermez.
    F7  AI ilan miktarı rotası olan hattın kapasitesine iner (aylık: miktar + sabit karşılık aynı oran); ilan → teklif → iki teslim.
    F8  borsa AI turu kendi rota bütçesiyle (AI başına ayda K.routes; ortak ikili ticaret bütçesinden ayrı).
+   F9  tek seferlik kabulde hattın son 30 günlük kapasitesi doluysa teklif bekler (geçersiz sayılmaz, işlem / ücret yok).
    C1  AI aylık SABİT fiyatlı alış ilanı açar (kendi değerlemesiyle); AI teklif verir, sahibi onaylar; iki ardışık aylık teslim gerçek konvoyla.
    C2  AI sabit fiyatlı tek seferlik satış ilanı: açığı olan mal karşılık; kabulde tek teslim.
    E1  ihtiyacı olmayan AI (açık yok) alış ilanı açmaz ve borsaKur istemez.
@@ -181,6 +182,25 @@ test('F6 · boardRouteInfo gerçek rota (ETA, sıçrama); 150 günü aşan tesli
   console.log('F6 '+JSON.stringify(r));
   assert.ok(!r.info.why&&r.info.eta>=4&&r.info.hops>=1,'gerçek rota bilgisi '+JSON.stringify(r.info));assert.ok(r.slow.eta>150);
   assert.equal(r.bidSlow,0,'yetişmeyecek teslime teklif yok');assert.equal(r.ownSlow,'open','yetişmeyecek teslim kabul edilmez');assert.equal(r.ownFast,'matched');});
+
+test('F9 · tek seferlik kabulde hattın son 30 günlük kapasitesi doluysa teklif GEÇERSİZ sayılmaz, bekler (işlem açılmaz, ücret yok); 30 gün sonra aynı teklif kabul edilir',()=>{
+  const h=world();
+  const r=J(h,`(()=>{const a=G.emps[1],b=G.emps[2];a.res.ene=3000;
+    const d1=Commerce.boardPost(a,{side:'sell',r:'ene',v:100,mode:'once',price:{r:'etk',v:10}});const b1=Commerce.boardBid(b,d1.id,null,Commerce.boardGet(d1.id).rev);
+    const k1=Commerce.boardAccept(a,d1.id,b1.id);const c1=Commerce.state().contracts.find(c=>c.borsa===d1.id);const l=c1.legs[0];
+    const vol=routeVolume(a,l.source,l.target),used=Commerce.state().convoys.filter(v=>v.e===l.e&&v.source===l.source&&v.target===l.target&&v.started>G.day-30).reduce((t,v)=>t+v.loaded,0);
+    const v2=Math.max(1,Math.min(Math.floor(vol),Math.ceil(vol-used+1)));
+    const d2=Commerce.boardPost(a,{side:'sell',r:'ene',v:v2,mode:'once',price:{r:'etk',v:10}});const b2=Commerce.boardBid(b,d2.id,null,Commerce.boardGet(d2.id).rev);
+    const etk0=a.res.etk,nc0=Commerce.state().contracts.length,tx0=typeof _dealTxActive!=='undefined'?_dealTxActive:null;
+    if(!b2.ok||!d2.ok)return {d2,b2,vol,used,v2};const k2=Commerce.boardAccept(a,d2.id,b2.id);const st2=Commerce.boardGet(d2.id).bids.find(B=>B.id===b2.id).st;
+    const mid={k2,st2,etk:etk0-a.res.etk,nc:Commerce.state().contracts.length-nc0,tx:tx0};
+    G.day+=31;const k3=Commerce.boardAccept(a,d2.id,b2.id);
+    return {k1:k1.ok,used,vol,v2,mid,k3:k3.ok,c2:Commerce.state().contracts.filter(c=>c.borsa===d2.id).length,L2:Commerce.boardGet(d2.id).st};})()`);
+  console.log('F9 '+JSON.stringify(r));
+  assert.equal(r.k1,true);assert.ok(r.used>0&&r.used+r.v2>r.vol,'ikinci sevk hattı aşar');
+  assert.equal(r.mid.k2.ok,false);assert.match(r.mid.k2.why,/30 günlük/);assert.equal(r.mid.st2,'pending','teklif geçersiz sayılmadı');
+  assert.equal(r.mid.etk,0,'ücret alınmadı');assert.equal(r.mid.nc,0,'sözleşme yok');
+  assert.equal(r.k3,true,'30 gün sonra kabul');assert.equal(r.c2,1);assert.equal(r.L2,'matched');});
 
 test('C1 · AI aylık SABİT fiyatlı alış ilanı; AI teklif, son onay; iki ardışık aylık teslim gerçek konvoyla',()=>{
   const h=world();

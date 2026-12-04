@@ -1,6 +1,6 @@
 'use strict';
 /* TİCARET-AĞ.2 — AI–AI düzenli ticaret sözleşmesi için daraltılmış işlem kopyası (diplomacy.js dealTxScope / dealTxBegin(scope)).
-   X1 Yazma kümesi: her biçimde (freight çifti, portTransit, freight + portTransit; pact haber + ekonomi geçmişi yazdığı için kapsam dışı → tam işlem) tam dünya yakalamasıyla
+   X1 Yazma kümesi: her biçimde (freight çifti, portTransit, freight + portTransit; P60 borsa eşleşmesi: tek seferlik kargo + Etki (kapsam + G.economyHistory), kargo + kargo; pact haber + ekonomi geçmişi yazdığı için kapsam dışı → tam işlem) tam dünya yakalamasıyla
       karşılaştırılan bütün değişen nesneler daraltılmış kapsamın yakalamasının içinde; kök ilkel alanlar değişmez.
    X2 Geri alma: her hata kancasında (before:/after: madde, after:items/cost/goodwill/recalc/log, son) işlem false, Save8 bayt-bayt aynı, RNG aynı.
    X3 Başarı eşdeğerliği: aynı dünyada daraltılmış ve tam işlem (G._dealTxFull) aynı Save8 / RNG üretir; ikinci yürütme ikinci sözleşme / ödeme üretmez.
@@ -17,7 +17,10 @@ function world(){const h=cargoWorld();
       freight:{from:2,to:3,give:[{t:'freight',r:'min',v:5,source:3,target:6,every:30,months:12}],want:[{t:'freight',r:'ene',v:5,source:6,target:3,every:30,months:12}]},
       pact:{from:2,to:3,give:[{t:'pact'}],want:[]},
       transit:{from:2,to:3,give:[{t:'portTransit'}],want:[]},
-      mixed:{from:2,to:3,give:[{t:'freight',r:'min',v:5,source:3,target:6,every:30,months:12},{t:'portTransit'}],want:[{t:'freight',r:'ene',v:5,source:6,target:3,every:30,months:12}]}};
+      mixed:{from:2,to:3,give:[{t:'freight',r:'min',v:5,source:3,target:6,every:30,months:12},{t:'portTransit'}],want:[{t:'freight',r:'ene',v:5,source:6,target:3,every:30,months:12}]},
+      /* P60: borsa eşleşme biçimleri (tek seferlik kargo + Etki, kargo + kargo) ve sözleşme + Etki */
+      cargoEtk:{from:2,to:3,give:[{t:'res',r:'etk',v:17}],want:[{t:'cargo',r:'min',v:20}]},
+      cargoCargo:{from:2,to:3,give:[{t:'cargo',r:'ene',v:20}],want:[{t:'cargo',r:'min',v:20}]}};
     function rootVals(){const v=[];for(const k of DEAL_TX_ROOTS){const d=Object.getOwnPropertyDescriptor(G,k);if(d&&'value' in d)v.push(d.value);}return v;}
     function changedOutside(off){const q=dealQuote(off);if(!q.ok)return {err:q.reasons};const scope=dealTxScope(q.norm);if(!scope)return {err:'kapsam yok'};
       const inScope=new Set(txCaptureGraph(scope).map(r=>r.obj));const before=txCaptureGraph(rootVals());const prim={};for(const k of DEAL_TX_ROOTS){const v=G[k];if(!(v&&typeof v==='object'))prim[k]=v;}
@@ -29,14 +32,14 @@ function world(){const h=cargoWorld();
       return {ok,changed,outside,primCh};}`);
   return h;}
 
-for(const shape of ['freight','transit','mixed'])test('X1 yazma kümesi ('+shape+'): değişen her nesne daraltılmış kapsamda, kök ilkel alan değişmez',()=>{
+for(const shape of ['freight','transit','mixed','cargoEtk','cargoCargo'])test('X1 yazma kümesi ('+shape+'): değişen her nesne daraltılmış kapsamda, kök ilkel alan değişmez',()=>{
   const h=world();const r=J(h,`changedOutside(SH.${shape})`);
   assert.ok(!r.err,'teklif geçerli: '+JSON.stringify(r.err));assert.equal(r.ok,true,'anlaşma uygulandı');assert.ok(r.changed>0,'gerçekten yazdı');
   assert.deepEqual(r.outside,[],'kapsam dışı değişen nesne yok');assert.deepEqual(r.primCh,[],'kök ilkel alan değişmedi');});
 
 const HOOKS=['before:freight','after:freight','before:portTransit','after:portTransit','after:items','after:cost','after:goodwill','after:recalc','after:log','son'];
-test('X2 geri alma: her hata kancasında (10 kanca × 3 biçim) işlem false, Save8 bayt-bayt ve RNG aynı',()=>{
-  const bad=[];for(const shape of ['freight','transit','mixed'])for(const hook of HOOKS){const h=world();
+test('X2 geri alma: her hata kancasında (10 kanca × 5 biçim) işlem false, Save8 bayt-bayt ve RNG aynı',()=>{
+  const bad=[];for(const shape of ['freight','transit','mixed','cargoEtk','cargoCargo'])for(const hook of HOOKS){const h=world();
     const r=J(h,`(()=>{const off=SH.${shape};const q=dealQuote(off);const scoped=!!dealTxScope(q.norm);const s0=serialize(),r0=RND_STATE;let hit=false;
       G._dealFailInject=k=>{if(k==='${hook}'){hit=true;throw Error('enjekte');}};const ok=executeDeal(off);delete G._dealFailInject;
       return {scoped,hit,ok,same:serialize()===s0,rng:RND_STATE===r0};})()`);
@@ -44,7 +47,7 @@ test('X2 geri alma: her hata kancasında (10 kanca × 3 biçim) işlem false, Sa
   assert.deepEqual(bad,[]);});
 
 test('X3 başarı eşdeğerliği: daraltılmış ve tam işlem aynı Save8 / RNG; ikinci yürütme ikinci sözleşme üretmez',()=>{
-  for(const shape of ['freight','mixed','transit']){const a=world(),b=world();b.run('G._dealTxFull=true');
+  for(const shape of ['freight','mixed','transit','cargoEtk','cargoCargo']){const a=world(),b=world();b.run('G._dealTxFull=true');
     const ra=J(a,`(()=>{const ok=executeDeal(SH.${shape});const again=executeDeal(SH.${shape});delete G._dealTxFull;return {ok,again,n:G.commerce.contracts.length,etk:G.emps[2].res.etk};})()`);
     const rb=J(b,`(()=>{const ok=executeDeal(SH.${shape});const again=executeDeal(SH.${shape});delete G._dealTxFull;return {ok,again,n:G.commerce.contracts.length,etk:G.emps[2].res.etk};})()`);
     assert.deepEqual(ra,rb,shape+' sonuç');assert.equal(a.run('serialize()'),b.run('serialize()'),shape+' Save8 aynı');assert.equal(a.run('RND_STATE'),b.run('RND_STATE'),shape+' RNG aynı');

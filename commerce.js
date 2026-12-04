@@ -1136,6 +1136,11 @@ Object.assign(Commerce,{
   const fee=L.due?this.boardFee():0;if(fee&&!((e.res.etk||0)>=fee+(own.r==='etk'?own.v:0)))return {ok:false,why:'İlan ücreti ('+fee+' ◈) için Etki yetersiz — teklif bekliyor'};
   const plan=this.boardPlan(L,B.by,pay,{full:true});if(plan.why)return this.boardBidFail(L,B,plan.why);
   const st=this.state(),before=st.nextContract;
+  /* P60: tek seferlik kargo kabulde hemen sevk edilir; aynı hattın son 30 günlük taşıma hacmi (dispatch kuralı) doluysa teklif GEÇERSİZ
+     sayılmaz, bekler (eskiden işlem açılıp geri alınıyor, teklif "koşullar değişti" ile düşüyordu). */
+  if(L.mode==='once'){const lanes=this.boardWith(L,()=>this.freightPlan(plan.q.norm).legs)||[];
+   for(const l of lanes){const used=st.convoys.filter(v=>v.e===l.e&&v.source===l.source&&v.target===l.target&&v.started>G.day-30).reduce((sum,v)=>sum+v.loaded,0);
+    if(used+l.v>routeVolume(G.emps[l.e],l.source,l.target)+1e-7)return {ok:false,why:'Hattın son 30 günlük taşıma kapasitesi dolu — teklif bekliyor (sonraki ay yeniden denenir)'};}}
   const ok=this.boardWith(L,()=>executeDeal(plan.n));
   if(!ok)return this.boardBidFail(L,B,'Anlaşma uygulanamadı (koşullar değişti)');
   const paid=this.boardChargeFee(e,L);   /* P60: ücret yalnız başarılı eşleşmede, bir kez */
