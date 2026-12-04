@@ -847,7 +847,10 @@ const Commerce={
     }
    }
    this.aiPermitRenew(a);   // TİCARET-SON-EKSİKLER.0
-   if(G.market?.board||this.boardOpen())this.boardAiTick(a,budget);   // P59-BORSA-İLAN.0 (borsa kapalıyken iş yok)
+   /* P60: borsanın KENDİ sınırlı rota bütçesi (AI başına ayda K.routes). p59'da ortak 96'lık bütçe kullanılıyordu; 500/16 doğal kolda
+      borsa turu çağrıların %94'ünde (511/543) bütçe sıfırken başlıyordu (önceki AI'ların ikili ticaret araması tüketmişti) → doğal
+      açılan borsada ilan çıkmıyordu. Ayrı bütçe ikili ticaretin 96'sına dokunmaz; borsa kapalıyken hiç çalışmaz. */
+   if(G.market?.board||this.boardOpen())this.boardAiTick(a,{routes:this.boardAiCfg.routes});   // P59-BORSA-İLAN.0 (borsa kapalıyken iş yok)
    if(G.cfg.strategic)this.aiStrategicAnnounce(a);   // STRATEJİK-TALEP.1
    if(created>=4)break;
    if(G.cfg.strategic&&(this.aiStrategicTrade(a,budget)||this.aiStrategicPlayerOffer(a,budget))){created++;continue;}
@@ -1200,7 +1203,7 @@ Object.assign(Commerce,{
    yok), görebildiği ilanlar. Başkasının stoğunu okumaz. Ay başına AI başına bir tur (Commerce.aiOpportunityTick içinde, aynı rota
    bütçesiyle); tur başına en çok bir yeni ilan ve iki yeni teklif. Karar sırası kimliğe göre deterministik. */
 Object.assign(Commerce,{
- boardAiCfg:{bids:3,scan:8,tries:2,margin:1.08,ask:1.15,offer:.85},
+ boardAiCfg:{bids:3,scan:8,tries:2,margin:1.08,ask:1.15,offer:.85,routes:16},
  /* e'nin bakışından eşleşmenin değeri: owner ise ilan sahibi, değilse teklif veren. Dönüş {net,gain,cost,lock}. */
  boardValue(e,L,bidder,pay){
   const owner=e.id===L.by,a=G.emps[L.by],b=G.emps[bidder];if(!a||!b)return {net:-1e9,gain:0,cost:1,lock:true};

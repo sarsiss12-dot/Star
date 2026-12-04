@@ -24,6 +24,9 @@
  wrap('boardReply',function(old,a){const r=old.apply(this,a);if(r?.ok)P.replies++;return r;});
  wrap('boardReject',function(old,a){const r=old.apply(this,a);if(r?.ok)P.rejects++;return r;});
  wrap('boardCancel',function(old,a){const r=old.apply(this,a);if(r?.ok)P.cancels++;return r;});
+ /* P60_FUNNEL: AI başına borsa turu öncesi / sonrası ortak rota bütçesi (aiOpportunityTick budget.routes, 96) */
+ wrap('boardAiTick',function(old,a){const b=a[1],r0=b?b.routes:null,r=old.apply(this,a);if(env.P60_FUNNEL==='1'&&b){const B=(P.budget||={calls:0,zeroIn:0,zeroOut:0,used:0,maxUsed:0});
+   B.calls++;if(r0<1)B.zeroIn++;if(b.routes<1)B.zeroOut++;B.used+=r0-b.routes;B.maxUsed=Math.max(B.maxUsed,r0-b.routes);}return r;});
  wrap('boardAiFeasible',function(old,a){const r=old.apply(this,a);if(r)P.feasible.ok++;else{P.feasible.no++;if(env.P60_FUNNEL==='1')postClass(a[0],a[1]);}return r;});
  /* P60_FUNNEL: uygulanamayan AI ilan taslağının ilk engeli (salt okunur, rota bütçesiz; boardAiFeasible ile aynı aday kümesi + tüm temaslılar) */
  function postClass(a,spec){const F=(P.postFunnel||={}),k0=spec.side+':'+spec.r+':'+spec.mode,S=tradeHubs(a);const add=k=>{F[k0+' '+k]=(F[k0+' '+k]||0)+1;};

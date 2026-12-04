@@ -15,6 +15,7 @@
    F5  yarış: aynı ilana iki son onay / eski rev → tek sonuç, tek sözleşme, tek ücret.
    F6  boardRouteInfo gerçek rota: ETA = 2 hazırlık + yol günü, sıçrama; AI ilan sahibi 150 günü aşan teslimi kabul etmez, teklifçi teklif vermez.
    F7  AI ilan miktarı rotası olan hattın kapasitesine iner (aylık: miktar + sabit karşılık aynı oran); ilan → teklif → iki teslim.
+   F8  borsa AI turu kendi rota bütçesiyle (AI başına ayda K.routes; ortak ikili ticaret bütçesinden ayrı).
    C1  AI aylık SABİT fiyatlı alış ilanı açar (kendi değerlemesiyle); AI teklif verir, sahibi onaylar; iki ardışık aylık teslim gerçek konvoyla.
    C2  AI sabit fiyatlı tek seferlik satış ilanı: açığı olan mal karşılık; kabulde tek teslim.
    E1  ihtiyacı olmayan AI (açık yok) alış ilanı açmaz ve borsaKur istemez.
@@ -206,6 +207,13 @@ test('F7 · AI ilan miktarı rotası olan hattın kapasitesine iner (500/16 kök
   console.log('F7 '+JSON.stringify(r));
   assert.ok(r.L,'kapasite düşük hatta da AI aylık ilan açtı '+JSON.stringify(r));assert.ok(r.L.v<=r.vol&&r.L.price.v<=r.vol,'sefer miktarı ve karşılık hat kapasitesinde');
   assert.equal(r.st,'matched');assert.ok(r.del>=2,'iki gerçek aylık teslim');});
+
+test('F8 · borsa AI turu kendi rota bütçesiyle çalışır (500/16 kök neden: ortak 96 bütçe %94 sıfır): her AI ayda K.routes, ikili ticaret bütçesinden ayrı',()=>{
+  const h=world();
+  const r=J(h,`(()=>{const seen=[];const f=Commerce.boardAiTick;Commerce.boardAiTick=function(a,b){seen.push([a.id,b.routes]);return f.apply(this,arguments);};
+    const st=Commerce.state();st.aiAt={};Commerce.aiOpportunityTick();Commerce.boardAiTick=f;return {seen,K:Commerce.boardAiCfg.routes};})()`);
+  console.log('F8 '+JSON.stringify(r));
+  assert.ok(r.seen.length>=2,'birden çok AI borsa turuna girdi');assert.ok(r.seen.every(x=>x[1]===r.K),'her AI tam K.routes ile başlar (önceki AI bütçeyi tüketemez)');});
 
 test('E1 · ihtiyacı olmayan AI alış ilanı açmaz ve borsaKur istemez',()=>{
   const h=world();
