@@ -5075,12 +5075,13 @@ function startCouncilVote(kampanya){
   /* ═══ FAZ 32: GÜNDEM KUYRUĞU ═══
      Rastgele sponsor kaldırıldı. Masaya, kuyrukta arkasında en çok
      diplomatik ağırlık biriken teklif gelir. Sponsor = ilk öneren. */
-  if (kampanya && !open.includes(kampanya.key)) kampanya = null;
+  /* Geçersizleşen kampanyanın yerine gelen yasa kendi kampanya süresini alır. */
+  if (kampanya && !open.includes(kampanya.key)) return prepareCouncilVote();
   const automatic = kampanya ? null : councilSessionChoice(open, paryaAday, krizVar);
   const sameBill = kampanya && kampanya.agenda?.key === kampanya.key;
   const kuyruk = automatic?.agenda ?? (sameBill
     ? c.agenda?.find(a => a.key === kampanya.key && a.by === kampanya.agenda.by) : null);
-  if (sameBill && (!kuyruk || kampanya.sponsor !== kuyruk.by || !councilAgendaMember(kuyruk.by))) return;
+  if (sameBill && (!kuyruk || kampanya.sponsor !== kuyruk.by || !councilAgendaMember(kuyruk.by))) return prepareCouncilVote();
   let sponsor = (kampanya && kampanya.sponsor !== null && kampanya.sponsor !== undefined)
     ? G.emps[kampanya.sponsor]
     : (kuyruk ? G.emps[kuyruk.by] : null);

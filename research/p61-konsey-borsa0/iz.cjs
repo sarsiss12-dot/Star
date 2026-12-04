@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {runtime} = require('../../tests/helpers/runtime');
-const [root,input,end,placebo,out] = process.argv.slice(2);
+const [root,input,end,placebo,out,saveOut] = process.argv.slice(2);
 const plot = runtime({root:path.resolve(root),processGlobal:true});
 const sha = text => createHash('sha256').update(text).digest('hex');
 const raw = fs.readFileSync(input,'utf8');
@@ -50,3 +50,4 @@ while(plot.run('Math.floor(G.day/30)')<Number(end)&&!plot.run('G.over')){
 fs.writeFileSync(out,JSON.stringify({input:sha(raw),loaded:sha(start),rows,
   draws:JSON.parse(plot.run('JSON.stringify(p61Draws)')),
   wars:JSON.parse(plot.run('JSON.stringify(p61Wars)')),end:plot.run('G.over?.txt||null')},null,2)+'\n');
+if(saveOut)fs.writeFileSync(saveOut,plot.run('serialize()'));

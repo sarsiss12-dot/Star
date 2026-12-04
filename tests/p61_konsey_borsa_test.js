@@ -70,6 +70,16 @@ test('D · Limansız tüccar ve desteksiz otomatik son seçenek borsa açmaz',()
   assert.equal(h.run('marketOpen()'),false);
 });
 
+test('E/F · Geçersizleşen parya yerine gelen yasa kendi üç aylık kampanyasını alır',()=>{
+  const h = world();
+  h.run(`G.council.agenda=[proposal('borsaKur')];G.emps[3].threat=100;`);
+  assert.equal(h.run('campaign()'),'parya');
+  h.run('G.emps[3].threat=0;');
+  assert.equal(h.run('putToVote()'),undefined);
+  assert(h.run("!G.council.vote&&!marketOpen()&&G.council.campaign.key==='borsaKur'&&G.council.campaign.left===3"));
+  assert.equal(h.run('putToVote()'),'borsaKur');
+});
+
 test('G · Destek ve yaş korunur, üye olmayanlar çift ağırlık yazamaz, geçersiz yasa masaya gelmez',()=>{
   const h = world();
   h.run(`

@@ -47,15 +47,17 @@
  };
  const start = startCouncilVote;
  startCouncilVote = function(campaign){
+  const closing = session;
+  session = null;
   const before = (G.council?.agenda||[]).map(a => a.key);
   const result = start.apply(this,arguments);
   const c = G.council;
-  if(session){
-   session.campaignEnd = G.day;
-   session.removed = before.filter(key => !(c.agenda||[]).some(a => a.key===key));
-   session.ballot = c.vote?.key??(c.lastVote?.ended===G.day?c.lastVote.key:null);
-   session.humansWaiting = c.vote ? c.members.filter(id => !G.emps[id].ai&&!c.vote.yes.includes(id)&&!c.vote.no.includes(id)) : [];
-   session = null;
+  if(closing){
+   closing.campaignEnd = G.day;
+   closing.removed = before.filter(key => !(c.agenda||[]).some(a => a.key===key));
+   closing.ballot = c.vote?.key??(c.lastVote?.ended===G.day?c.lastVote.key:null);
+   closing.replacement = c.campaign?.key??null;
+   closing.humansWaiting = c.vote ? c.members.filter(id => !G.emps[id].ai&&!c.vote.yes.includes(id)&&!c.vote.no.includes(id)) : [];
   }
   return result;
  };
