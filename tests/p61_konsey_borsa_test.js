@@ -47,6 +47,8 @@ test('B/C · Parya gerektiğinde önce gelir, tekrarında bekleyen gerçek ihtiy
   assert.equal(h.run('campaign()'),'borsaKur');
   assert.equal(h.run('putToVote()'),'borsaKur');
   assert.equal(h.run('G.council.vote.yes.includes(0)||G.council.vote.no.includes(0)'),false);
+  assert(h.run("(()=>{const v=G.council.vote,ids=v.yes.concat(v.no);return new Set(ids).size===ids.length&&v.yes.includes(2);})()"),
+    'Öneriyi destekleyen devletin tek EVET oyu var');
   h.run('G.p.res.etk=2500;G.p.civics=["council"];');
   assert(h.run('cast(false).ok'));
   assert(h.run('!G.council.lastVote.passed&&!marketOpen()&&borsaKurRejectedRecently()'));

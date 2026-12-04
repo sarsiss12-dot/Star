@@ -5294,7 +5294,10 @@ function startCouncilVote(kampanya){
     if (P && P.n === 'İzolasyonist' && (key === 'ticaretStd' || key === 'serbest')) yes = false;
     else if (target === id) yes = false;                // kimse kendini hedefleyene evet demez
     else yes = rnd() < clamp(want, .05, .95);
-    (yes ? c.vote.yes : c.vote.no).push(id);
+    /* Desteği önceden kayda giren üye ikinci oy yazmaz. Eski karar ve
+       konuşma zarı sırası aynı kalır; konuşma kaydedilen oyu yansıtır. */
+    if (c.vote.yes.includes(id)) yes = true;
+    else (yes ? c.vote.yes : c.vote.no).push(id);
     if (c.vote.speeches.length < 4 && rnd() < .6)
       c.vote.speeches.push({id, txt: aiSpeech(o), yes});
   }
