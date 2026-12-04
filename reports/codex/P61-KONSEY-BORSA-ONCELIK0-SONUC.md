@@ -1,6 +1,6 @@
 # P61-KONSEY-BORSA-ÖNCELİK.0 sonuç raporu
 
-Görev HEAD’i `413c12d1e04371f9f26d94c80f22f4f25a7f40cf`. P60 taslak PR #91 HEAD’i `8efcd52d14960c2a22788056c6d0a45e716faa3c` ile fark yalnız görev belgesi. P58 #89, P59 #90, P60 #91 taslak zinciri doğrulandı. Geliştirme dalı `codex/stars-p61-konsey-borsa0`, çalışma zamanı `b470fd4e2402d519035e82f1240b5ef23f3399b6`. [Görev](../../P61-KONSEY-BORSA-ONCELIK0.md) · [Taslak PR #92](https://github.com/sarsiss12-dot/Star/pull/92)
+Görev HEAD’i `413c12d1e04371f9f26d94c80f22f4f25a7f40cf`. P60 taslak PR #91 HEAD’i `8efcd52d14960c2a22788056c6d0a45e716faa3c` ile fark yalnız görev belgesi. P58 #89, P59 #90, P60 #91 taslak zinciri doğrulandı. Geliştirme dalı `codex/stars-p61-konsey-borsa0`, son çalışma zamanı `e5eae13ceead43a159d56059e5c2333045d6b0d8`. [Görev](../../P61-KONSEY-BORSA-ONCELIK0.md) · [Taslak PR #92](https://github.com/sarsiss12-dot/Star/pull/92)
 
 ## Kök neden
 
@@ -25,3 +25,90 @@ Değişiklik öncesi sabit P60 kopyasında altı test paketi **20/0, 16/0, 6/0, 
 ## İlk doğrulamalar
 
 Pilot Node **6/0**, yeni host ve iki misafirli Chromium Konsey senaryosu **3/0**. İki misafir farklı yönde gerçek oy kullandı, son host oyu yasayı açtı ve üç tarafta tek karar görüldü. İlk Chromium denemesinde başkent fikstürü yanlış sahiplik alanı arıyordu, bu ham koşu ayrı korundu. Yatay borsa **18/0**. Kaynak manifesti 19 dosyada doğrulandı. [Test günlükleri](evidence/p61-konsey-borsa-oncelik0/) · [Devir ve komutlar](P61-KONSEY-BORSA-ONCELIK0-DEVIR.md)
+
+## Nihai çalışma zamanı ve doğal galaksiler
+
+Son çalışma zamanı `e5eae13ceead43a159d56059e5c2333045d6b0d8`. İlk adayda P60'tan kalan ikinci bir kusur görüldü. Kampanya sırasında yasa geçersizleşirse motor başka bir yasayı hemen oylamaya alıyordu. Son kod eski kampanyayı kapatıyor ve yeni yasaya kendi üç aylık hazırlık dönemini veriyor. Eski kampanyada harcanmış Etki tekrar harcanmıyor ve ikna kayıtları yeni yasaya taşınmıyor. Bu dalı tetikleyen 100/11 ve 100/42 yeniden 240 ay çalıştırıldı. Diğer sekiz kolda kapanan bütün kampanyalar kendi kanununa ulaştı ve son düzeltmenin yürütme koşulu oluşmadı. İlk sekiz koşunun çalışma zamanı ve yeniden koşulan iki kolun kimliği ham dosyalarda ayrı ayrı kayıtlı. [Özet ve oy dizileri](evidence/p61-konsey-borsa-oncelik0/dogal/ozet.json) · [İlk adayın iki ham koşusu](evidence/p61-konsey-borsa-oncelik0/ilk/)
+
+| Sistem / AI | Tohum | P60 / aday süre, ay | P60 / aday geçen–oylanan | P60 / aday borsa açılışı, ay | P60 / aday kargo teslimi | P60 / aday savaş başlangıcı |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 / 9 | 11 | 240 / 240 | 9/10 → 10/10 | — / — | 0 → 0 | 12 → 5 |
+| 100 / 9 | 23 | 240 / 240 | 3/3 → 3/3 | — / — | 0 → 0 | 6 → 7 |
+| 100 / 9 | 42 | 240 / 240 | 3/3 → 3/3 | — / 161 | 0 → 284 | 0 → 0 |
+| 100 / 9 | 123 | 240 / 240 | 3/4 → 2/4 | — / — | 0 → 0 | 4 → 2 |
+| 100 / 9 | 404 | 175 / 240 | 1/2 → 1/2 | — / — | 0 → 0 | 2 → 4 |
+| 500 / 16 | 11 | 240 / 240 | 8/9 → 8/9 | — / — | 0 → 0 | 18 → 17 |
+| 500 / 16 | 23 | 240 / 240 | 6/8 → 8/8 | — / — | 0 → 0 | 10 → 5 |
+| 500 / 16 | 42 | 240 / 240 | 2/3 → 3/3 | — / — | 0 → 0 | 12 → 12 |
+| 500 / 16 | 123 | 240 / 240 | 9/9 → 9/9 | 153 / — | 341 → 0 | 16 → 6 |
+| 500 / 16 | 404 | 171 / 170 | 6/6 → 6/6 | — / 165 | 0 → 2 | 5 → 10 |
+| **Toplam** | | | **50/57 → 53/57** | **1/10 → 2/10** | **341 → 286** | **85 → 68** |
+
+Doğal galaksilerin tamamında Konsey kuruldu. Borsa oylamayan dünyaların koşulları farklıydı. 500/42'de bazı AI’ların isteği eşiği aşsa bile oturum başlarında bekleyen borsa teklifi yoktu. 100/11'de tek destekçi iki ardışık parya oturumunu aşamadı. 500/11'de 97. ve 223. ayda iki destekçili teklif varken ilk parya hakkı işledi. 500/23'te 179. ayda 27 aylık ve iki destekçili teklif önünde aktif krizin Birleşme kararı vardı. 100/23'te 144. ayda parya, 186. ayda kriz önce geldi. 100/123'te borsa teklifinin iki desteği ilk yasa için ayrılan oturumdaydı. 100/404'te parya ve kriz sırasında tek destekçi vardı. 500/123'te diğer bekleyen olağan yasalar ve kriz önceliği ölçülebilir biçimde öne geçti.
+
+Ortak süre her çiftte iki koldan kısa olanıyla sınırlı. 404'ün erken biten üç kolunda oyuncunun son kolonisi düştü. 100/404 adayının 175. aydan sonraki 11 ek savaş başlangıcı ortak süre toplamına girmez. “Geçen–oylanan” sütunu tamamlanan oyları gösterir. Yasa çeşitliliği 11 → 12, ret 7 → 4. P60'taki yedi reddin tümü parya, adayda üç parya ve bir serbest yasa reddedildi. Adayın hiçbir kaydında aynı devlet bir oylamada iki kez sayılmadı ve farklı bir gündem maddesi kampanya tarafından tüketilmedi. [Doğal ham kayıtlar ve ortak ay karşılaştırması](evidence/p61-konsey-borsa-oncelik0/dogal/)
+
+- **100/42.** Ay 130'daki parya kampanyası bitişte geçersizleşti. Ay 133'te devlet 5'in destekli borsa kampanyası başladı ve ay 136'da oy açıldı. Karar 161. ayda 62,6 EVET / 34,9 HAYIR ile geçti. İlk aday aynı yasayı 158. ayda açmıştı. Sonuç sayacında yalnız düzeltilmiş koşu kullanıldı.
+- **500/404.** Ay 111'de bekleyen Serbest yasa sırasını aldı, ay 129'da gerçek parya yaptırımı uygulanabildi. Ay 162'de ağırlık lideri Savaş Yasağı iken bekleyen olağan borsa teklifi kampanya aldı. Devlet 1'in teklifine sonuçta 129,6 EVET / 42,7 HAYIR geldi. İlk gerçek teslimat ile insan oyuncusunun oyun sonu arasında 24 oyun günü vardı.
+- **500/123.** P60 borsayı 153. ayda açtı. Adayda daha eski Savaş Yasağı, Serbest, bilim ve göç gündemleri ilerledi. Aktif kriz sırasında Birleşme yine öne geçti. Ay 240'ta borsa ağırlık lideriydi ve üç geçerli destekçisi vardı. Daha eski Araştırma kampanyaya girdi. P60'ın bu dünyadaki 341 teslimatlık açılışını aday ilk 240 ayda koruyamadı.
+
+| Doğal aday | İlk ilan, gün | İlk kabul, gün | İlk yükleme, gün | İlk varış, gün | AI–AI imza | Teslim / kayıp | Teslim edilen enerji / maden / yiyecek / alaşım / tüketim |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 100/42 | 4.830 | 4.980 | 4.982 | 5.118 | 25 | 284 / 2 | 1.471 / 257 / 618 / 257 / 214 |
+| 500/404 | 4.950 | 5.010 | 5.012 | 5.066 | 2 | 2 / 0 | 11 / 0 / 11 / 0 / 0 |
+
+İlk yükleme, bitiş makbuzuna bağlanabilen ilk yüklemedir. Bu iki aday galaksisinde fiziksel kargo kayıtları ayrı kanıt olarak duruyor. Ulu/42'de toplam teslimat hacmine karşı iki kayıp var. Büyük galakside ilk teslimat gösterildi, oyuncu elenmesi sözleşmelerin daha sonraki gerçekleşme oranını gözlemlemeyi kesiyor. [Makbuz, kaynak ve oy verileri](evidence/p61-konsey-borsa-oncelik0/dogal/ozet.json)
+
+Yalnız kampanya bağını onaran deney kolunda, 500/123 borsayı 171. ayda açtı ve 339 teslimat yaptı. 500/23 ile 100/123 kapalı kaldı. Bu kolun P60'a göre en net kazanımı yanlış teklif silmenin kapanmasıydı. Nihai adayın yaşı ilerleyen olağan tekliflere sıra vermesi ve tekil destekçi oyu hem gündemi hem sonraki savaş durumunu değiştirdi. Aynı tohumda eski pozitifin kaybı, daha geniş kuralın maliyetidir. Kontrollü kolun ayrı sonucu, 24. ayda yapay açılan borsada 120. aya dek 100/123'te 25 AI–AI imza ve 320 teslimat, 500/123'te 13 imza ve 156 teslimat. [Kampanya bağı deneyi](evidence/p61-konsey-borsa-oncelik0/deney/) · [Kontrollü kargolar](evidence/p61-konsey-borsa-oncelik0/kontrollu/)
+
+## Enerji, savaş ve siyasi yan etkiler
+
+| Örneklem sonu | Net enerji P60 → aday | Net alaşım P60 → aday | Filo gemisi | Koloni | Araştırılmış teknoloji | Krizli devlet |
+|---|---:|---:|---:|---:|---:|---:|
+| Ortak 240 ayı tamamlayan sekiz dünya | 138.417,46 → 154.309,54 | 12.108,75 → 12.335,77 | 7.847 → 7.795 | 1.118 → 1.168 | 2.566 → 2.546 | 0 → 1 |
+| 500/11, ay 240 | 28.223,38 → 24.372,61 | 2.184,44 → 2.270,71 | 1.147 → 932 | 238 → 205 | 448 → 412 | 0 → 0 |
+| 500/23, ay 240 | 31.128,98 → 38.633,26 | 1.978,00 → 1.887,55 | 1.526 → 1.539 | 234 → 252 | 455 → 473 | 0 → 1 |
+| Açılan 100/42, ay 240 | 6.984,57 → 7.732,99 | 591,42 → 626,08 | 726 → 701 | 52 → 55 | 205 → 218 | 0 → 0 |
+| Açılan 500/404, ortak arşiv noktası ay 120 | 3.133,21 → 5.225,50 | 751,35 → 738,93 | 740 → 738 | 75 → 74 | 183 → 185 | 0 → 0 |
+
+Sekiz eş süreli dünyanın son ayında net enerjisi negatif AI sayısı 3 → 3 ve kıtlık sayacı 0 → 0. Tablo son ay ölçüsüdür. Ham aylık kesitler devlet bazında dosyalarda yer alıyor. 100/42'de net enerji ve alaşım artışı fiziksel teslimatla birlikte görülüyor. Siyasi, askerî ve ekonomik kararlar da ayrıştığı için gelir artışının ne kadarının ticaretten doğduğu bu karşılaştırmayla ayrıştırılamadı. Benzer biçimde 500/11'deki gemi ve koloni düşüşü ile 500/404'teki savaş artışı açık kalite riskidir. [Eşleştirilmiş ekonomi kesitleri](evidence/p61-konsey-borsa-oncelik0/dogal/ozet.json)
+
+500/123'te aynı 60. ay Save8'inden 180. aya beş ayrı P60 plasebo kolu çalıştırıldı. Her kolda yalnız tek RNG çekimi, ayrı bir ayda. Çekimsiz P60 ve aday ayrı referans olarak ölçüldü.
+
+| Ölçü, 180. ay | P60 | Beş plasebo min–maks | Aday |
+|---|---:|---:|---:|
+| Devam sırasında yeni savaş | 10 | 3–8 | 6 |
+| Aylık net enerji | 11.549,66 | 12.347,36–20.385,87 | 20.430,00 |
+| Gemi | 983 | 965–1.127 | 1.004 |
+| Koloni | 152 | 146–171 | 160 |
+| Araştırılmış teknoloji | 311 | 313–352 | 335 |
+
+180. ayda yedi kolda da kıtlık ve kriz yoktu. Borsa beş plasebonun ikisinde açıldı. Adayda savaş ve gelişme ölçüleri bu tek tohumun bandına yakın, enerji üst ucun yaklaşık %0,22 üzerinde. Bu aralık bir güven aralığı sayılmaz ve diğer tohumlardaki uçları açıklamaz. [Plasebo kolları ve çekim zamanları](evidence/p61-konsey-borsa-oncelik0/plasebo/)
+
+## Save8, RNG ve tarayıcı
+
+Aynı eski 500/123 kaydı P60 ve adayda eşit Save8 SHA ile açıldı. Ay 60–67 boyunca bayt ve RNG eşitliği var. İlk SHA farkı ay 68'de Savaş Yasağı teklifinin tekrar desteklenince P60'da yaşı sıfırlanırken adayda 1 kalması. İlk RNG farkı ay 81'de Ticaret Standardı oylamasında ilişkisiz sponsorun artık taşınmamasından sonra oluşuyor. Her iki kolda da bu ilk yasa geçti. Ay 96'daki ilk yasa seçimi farkı P60'da Serbest, adayda Savaş Yasağı. Adayın aynı girdiden yinelenen izi ay 105'e kadar SHA ve RNG eşitliğiyle tekrarlandı. Hedefli testte adayın aktif kampanyası Save8 yüklemesinden sonra aynı karar ve harcamasız devam üretti. Tanı anlık görüntüsünün kendisi iki çalışma zamanında tam Save8 ve RNG'yi değiştirmedi. [Aylık tekrar izleri](evidence/p61-konsey-borsa-oncelik0/iz/) · [Gözlemci yan etki kontrolü](evidence/p61-konsey-borsa-oncelik0/tani/salt-okunur.json)
+
+| Denetim | Sonuç |
+|---|---|
+| Hedefli P61 Node | **PASS 7 / FAIL 0**. İlk yasa, kriz, parya, iki oturum bekleyen olağan teklif, ret, geçersiz kampanya, insan oyu, Save8 ve kuyruk. |
+| Yerel relay, gerçek Chromium, host ve iki misafir | **PASS 3 / FAIL 0** son kaynakta. İki misafir karşıt oy kullandı. Host son oyu verdikten sonra üç ayna aynı kanunu ve borsa durumunu gösterdi. |
+| Mevcut Chromium MP kabulü | **PASS 86 / FAIL 0**. BI, TA, O, T, SG, U, Y, V, SE, Q, TB ve TR. |
+| Yatay Chromium, 800×360 / 844×390 / 915×412 | **PASS 18 / FAIL 0**. |
+| Chromium PWA | **PASS 27 / FAIL 0**. |
+| Fiziksel Android, LAN, uzak internet ve canlı Render | **NOT RUN**. |
+
+Save8 v8, MP paket 4 ve protokol 1. Eski p58'e dönüldüğünde bazı borsa sözleşmelerinin `waiting` durumunda kalabilmesi P60'tan devreden risktir. [Ham tarayıcı çıktıları](evidence/p61-konsey-borsa-oncelik0/tarayici/) · [Hedefli Node günlükleri](evidence/p61-konsey-borsa-oncelik0/odak/)
+
+## CPU ve yoğun gündem
+
+Aşağıdaki ilk seri aynı kayıt üzerinde Node tam ayı, her kolda 16 örnek, ABBA ve A/A. Süreler CPU milisaniyesi. Farklar p95 üzerinden hesaplandı.
+
+| Donmuş kayıt | P60 ort. / p50 / p95 | Aday ort. / p50 / p95 | ABBA p95 | A/A p95 |
+|---|---:|---:|---:|---:|
+| 100/9, ay 120, kapalı | 278,17 / 261,20 / 365,91 | 283,29 / 280,46 / 343,09 | −%6,24 | +%2,57 |
+| 500/16, ay 120, kapalı | 2.246,35 / 2.213,35 / 2.493,72 | 2.311,59 / 2.245,01 / 2.720,28 | +%9,09 | +%3,81 |
+| 500/16, ay 180, doğal açık P60 kaydı | 2.575,03 / 2.518,18 / 3.127,41 | 2.758,27 / 2.730,16 / 3.285,73 | +%5,06 | −%9,50 |
+| 500/16, ay 180, 64 ilan | 3.206,04 / 3.042,54 / 4.304,90 | 3.317,94 / 3.266,96 / 4.164,87 | −%3,25 | −%1,31 |
+
+Her kol kendi içinde aynı sonucu tekrar üretti. Doğal açık ölçümde P60 ve aday Save8 SHA eşit. P60'ın P59'a göre +%6,24 ölçülen p95 farkı açık risk olarak duruyor. Ayrı yoğun gündem deneyinde 500/16 ve 6 teklifli kuyrukla altı oturum gözlendi. AI profil çağrısı 2.199 → 2.307, ölçülen Konsey duvar saati toplamı 1.229 → 943 ms, medyan 6,37 → 5,19 ms. Bu ölçü altı oturuma ait ve bütün motorun p95 ölçüsüyle aynı değildir. [Ham CPU, giriş kayıtları ve yoğun gündem](evidence/p61-konsey-borsa-oncelik0/perf/)
