@@ -14,6 +14,7 @@
    F4  spam sınırı: 30 günde en çok 6 yeni ilan (iptal edip yeniden açma dahil).
    F5  yarış: aynı ilana iki son onay / eski rev → tek sonuç, tek sözleşme, tek ücret.
    F6  boardRouteInfo gerçek rota: ETA = 2 hazırlık + yol günü, sıçrama; AI ilan sahibi 150 günü aşan teslimi kabul etmez, teklifçi teklif vermez.
+   F7  AI ilan miktarı rotası olan hattın kapasitesine iner (aylık: miktar + sabit karşılık aynı oran); ilan → teklif → iki teslim.
    C1  AI aylık SABİT fiyatlı alış ilanı açar (kendi değerlemesiyle); AI teklif verir, sahibi onaylar; iki ardışık aylık teslim gerçek konvoyla.
    C2  AI sabit fiyatlı tek seferlik satış ilanı: açığı olan mal karşılık; kabulde tek teslim.
    E1  ihtiyacı olmayan AI (açık yok) alış ilanı açmaz ve borsaKur istemez.
@@ -192,6 +193,19 @@ test('C2 · AI sabit fiyatlı tek seferlik satış ilanı (karşılık açık ol
     return L?{side:L.side,r:L.r,v:L.v,price:L.price}:null;})()`);
   console.log('C2 '+JSON.stringify(r));
   assert.ok(r,'tek seferlik ilan');assert.equal(r.side,'sell');assert.equal(r.r,'ene');assert.deepEqual(r.price&&r.price.r,'ala','karşılık açık olan mal');assert.ok(r.price.v>0);});
+
+test('F7 · AI ilan miktarı rotası olan hattın kapasitesine iner (500/16 kök neden): aylık miktar + sabit karşılık aynı oranla; ilan, teklif ve teslim gerçek',()=>{
+  const h=world();
+  const r=J(h,`(()=>{for(const id of [0,1,2,3])G.sys[id].planets[0].col.pop=8;const a=G.emps[1];a.res.ene=3000;a.inc.ene=60;needy(a);delete a.aiTalk;
+    const vol=Math.max(...tradeHubs(a).flatMap(s=>tradeHubs(G.emps[2]).map(t=>routeVolume(a,s,t))));
+    Commerce.boardAiTick(a,{routes:96});const L=(G.market?.board?.list||[]).find(L=>L.by===a.id&&L.mode==='monthly');if(!L)return {vol,L:null};
+    const s=G.emps[2];s.res.ala=3000;s.inc.ala=60;delete s.aiTalk;Commerce.boardAiTick(s,{routes:96});Commerce.boardAiTick(a,{routes:96});
+    const X=Commerce.boardGet(L.id),cid=X.contract;const ala0=a.res.ala;sail(75);
+    const del=Commerce.state().convoys.filter(v=>v.contract===cid&&v.status==='delivered'&&v.r===L.r).length;
+    return {vol,L:{v:L.v,price:L.price},st:X.st,del,ala:a.res.ala-ala0};})()`);
+  console.log('F7 '+JSON.stringify(r));
+  assert.ok(r.L,'kapasite düşük hatta da AI aylık ilan açtı '+JSON.stringify(r));assert.ok(r.L.v<=r.vol&&r.L.price.v<=r.vol,'sefer miktarı ve karşılık hat kapasitesinde');
+  assert.equal(r.st,'matched');assert.ok(r.del>=2,'iki gerçek aylık teslim');});
 
 test('E1 · ihtiyacı olmayan AI alış ilanı açmaz ve borsaKur istemez',()=>{
   const h=world();

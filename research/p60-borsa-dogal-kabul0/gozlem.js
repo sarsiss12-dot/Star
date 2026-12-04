@@ -24,7 +24,21 @@
  wrap('boardReply',function(old,a){const r=old.apply(this,a);if(r?.ok)P.replies++;return r;});
  wrap('boardReject',function(old,a){const r=old.apply(this,a);if(r?.ok)P.rejects++;return r;});
  wrap('boardCancel',function(old,a){const r=old.apply(this,a);if(r?.ok)P.cancels++;return r;});
- wrap('boardAiFeasible',function(old,a){const r=old.apply(this,a);if(r)P.feasible.ok++;else P.feasible.no++;return r;});
+ wrap('boardAiFeasible',function(old,a){const r=old.apply(this,a);if(r)P.feasible.ok++;else{P.feasible.no++;if(env.P60_FUNNEL==='1')postClass(a[0],a[1]);}return r;});
+ /* P60_FUNNEL: uygulanamayan AI ilan taslağının ilk engeli (salt okunur, rota bütçesiz; boardAiFeasible ile aynı aday kümesi + tüm temaslılar) */
+ function postClass(a,spec){const F=(P.postFunnel||={}),k0=spec.side+':'+spec.r+':'+spec.mode,S=tradeHubs(a);const add=k=>{F[k0+' '+k]=(F[k0+' '+k]||0)+1;};
+  const L={id:-1,by:a.id,side:spec.side,r:spec.r,v:spec.v,mode:spec.mode,every:spec.every,months:spec.months,price:spec.price||null,bids:[]};
+  const all=G.emps.filter(c=>c!==a&&Commerce.boardActor(c));if(!all.length)return add('aktor-yok');
+  const port=all.filter(c=>tradeHubs(c).length);if(!port.length)return add('liman-yok');
+  const sees=port.filter(c=>Commerce.boardSees(c,L));if(!sees.length)return add('gormuyor');
+  const gate=sees.filter(c=>!Commerce.pairGate(a,c,true));if(!gate.length)return add('kapi');
+  const cs=gate.map(c=>({c,d:Math.min(...S.flatMap(s=>tradeHubs(c).map(t=>dist(G.sys[s],G.sys[t]))))})).sort((x,y)=>x.d-y.d).slice(0,4);
+  let best=null;const pay=Commerce.boardProbePay(spec);
+  for(const {c} of cs){const v=spec.mode==='once'?Math.min(spec.v,Math.floor(.9*Math.max(0,...S.flatMap(s=>tradeHubs(c).map(t=>routeVolume(a,s,t)))))):spec.v;
+   let k;if(v<(spec.mode==='once'?20:1))k='hacim';else{const info=Commerce.boardRouteInfo({...L,v},c.id,pay,{});k=info.why?'rota:'+info.why.slice(0,36):info.eta>150?'eta>150':'uygun?';
+    if(!info.why&&info.eta>150)(P.etaOver||=[]).length<400&&P.etaOver.push([G.day,a.id,c.id,info.eta,info.hops]);}
+   const rank=['uygun?','eta>150','hacim'];if(best===null||(rank.indexOf(k)>=0&&(rank.indexOf(best)<0||rank.indexOf(k)<rank.indexOf(best))))best=k;}
+  add(best);}
  wrap('boardAccept',function(old,a){const L=this.boardGet(a[1]),r=old.apply(this,a);if(r?.ok){P.contracts++;const B=L.bids.find(b=>b.id===a[2]);P.accepts.push([G.day,L.id,L.by,B?.by,L.side,L.r,L.v,L.mode,B?B.r+':'+B.v:'',L.price?1:0,L.every||null,L.months||null,G.emps[L.by]?.ai?1:0,G.emps[B?.by]?.ai?1:0]);}else why(P.acceptFail,r?.why);return r;});
  const oldD=Commerce.dispatch;Commerce.dispatch=function(c){const n0=(G.commerce?.convoys||[]).length,y=oldD.apply(this,arguments);if(y&&c.borsa)for(const v of (G.commerce?.convoys||[]).slice(n0)){P.loads.n++;P.loads.amt[v.r]=(P.loads.amt[v.r]||0)+(v.loaded||0);}return y;};
  const oldF=Commerce.finish;Commerce.finish=function(v,status){const ok=oldF.apply(this,arguments);if(ok&&v.borsa){

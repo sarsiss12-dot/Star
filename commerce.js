@@ -1221,14 +1221,15 @@ Object.assign(Commerce,{
     yolu → ETA (2 hazırlık günü + yol günleri; konvoylar paralel, en uzunu) ve sıçrama sayısı. Rota bütçesi verilirse her yol 1 birim. */
  boardRouteInfo(L,bidder,pay,{budget=null}={}){
   const r=this.boardPlan(L,bidder,pay,{routeOnly:true,budget});if(r.why)return {why:r.why};
-  let eta=0,hops=0;
+  let eta=0,hops=0,cap=Infinity;   /* cap (P60): bulunan gerçek hattın sefer kapasitesi (routeVolume; legGate ile aynı ölçü) */
   for(const l of r.p?.legs||[]){
    if(budget){if(budget.routes<1)return {why:'Rota bütçesi'};budget.routes--;}
    const path=this.route(G.emps[l.e],G.emps[l.to],l.source,l.target,{volume:l.v,extended:!!l.extended,grants:undefined});
    if(!path)return {why:'Limanlar arasında üç sıçrama içinde açık ve izinli bağlantı bulunamadı'};
    eta=Math.max(eta,2*this.prepareDays+path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0));hops=Math.max(hops,path.length-1);
+   cap=Math.min(cap,routeVolume(G.emps[l.e],l.source,l.target));
   }
-  return {n:r.n,eta:Math.ceil(eta),hops};
+  return {n:r.n,eta:Math.ceil(eta),hops,cap};
  },
  /* P60: AI'nın borsa kararında ETA kuralı (stratejik alımla aynı ölçü): 150 günü aşan teslim ekonomik değil. */
  boardEtaOk(info){return !!info&&!info.why&&info.eta<=150;},
@@ -1246,17 +1247,30 @@ Object.assign(Commerce,{
   const cands=G.emps.filter(c=>c!==a&&this.boardActor(c)&&tradeHubs(c).length&&this.boardSees(c,L)&&!this.pairGate(a,c,true))
    .map(c=>({c,w:live.some(X=>X.by===c.id)?1:0,d:Math.min(...S.flatMap(s=>tradeHubs(c).map(t=>dist(G.sys[s],G.sys[t]))))})).sort((x,y)=>y.w-x.w||x.d-y.d||x.c.id-y.c.id).slice(0,4);
   const ok=[],pay=this.boardProbePay(spec);
+  /* P60 (500/16 kök neden: doğal açılan borsada 27 ayda 0 AI ilanı; uygulanamayan taslakların ilk engeli kapasite — tek seferlikte
+     "yeterli kapasiteli hat yok" 124, aylıkta "sefer miktarı yol kapasitesini aşıyor" 164): miktar, rotası OLAN liman çiftinin kapasitesine
+     göre boyutlanır. Tek sefer: en geniş çiftle denenir, kapasite yüzünden düşerse 20 birimlik yoklamanın bulduğu gerçek hattın %90'ına
+     inip bir kez yeniden denenir. Aylık: boardPlan'ın denediği en yakın 6 çiftin en geniş hattına sefer miktarı ve sabit karşılık AYNI
+     oranla iner (fiyat oranı korunur). Rota her denemede tek kanonik Commerce'den; bütçe aynen tüketilir. Sessiz miktar değişikliği yok:
+     ilan küçültülmüş miktarla yayınlanır (AI kendi ilanı). */
+  const capErr=w=>/kapasite/.test(w||'');
   for(const {c} of cands){
    if(budget&&budget.routes<1)break;
-   const v=spec.mode==='once'?Math.min(spec.v,Math.floor(.9*Math.max(0,...S.flatMap(s=>tradeHubs(c).map(t=>routeVolume(a,s,t)))))):spec.v;
+   let v=spec.mode==='once'?Math.min(spec.v,Math.floor(.9*Math.max(0,...S.flatMap(s=>tradeHubs(c).map(t=>routeVolume(a,s,t)))))):spec.v,p=pay;
+   if(spec.mode!=='once'){const vol=Math.max(0,...S.flatMap(s=>tradeHubs(c).map(t=>({s,t,d:dist(G.sys[s],G.sys[t])}))).sort((x,y)=>x.d-y.d||x.s-y.s||x.t-y.t).slice(0,6).map(x=>routeVolume(a,x.s,x.t)));
+    const top=Math.max(v,p.r==='etk'?0:p.v);if(top>vol){const k=vol/top;v=Math.floor(v*k);if(p.r!=='etk')p={r:p.r,v:Math.max(1,Math.floor(p.v*k))};}}
    if(v<(spec.mode==='once'?20:1))continue;
    if(budget)budget.routes--;
-   const info=this.boardRouteInfo({...L,v},c.id,pay,{budget});
-   if(this.boardEtaOk(info))ok.push({c,v,eta:info.eta});
+   let info=this.boardRouteInfo({...L,v,price:spec.price?p:null},c.id,p,{budget});
+   if(spec.mode==='once'&&info&&capErr(info.why)&&v>20&&(!budget||budget.routes>0)){
+    const probe=this.boardRouteInfo({...L,v:20},c.id,p,{budget});
+    if(probe&&!probe.why){const v2=Math.min(v,Math.floor(.9*probe.cap));if(v2>=20){v=v2;info=v2===20?probe:this.boardRouteInfo({...L,v:v2},c.id,p,{budget});}}
+   }
+   if(this.boardEtaOk(info))ok.push({c,v,eta:info.eta,p});
   }
   if(!ok.length)return null;
-  const vs=ok.map(x=>x.v).sort((x,y)=>y-x),v=spec.mode==='once'?(vs[1]??vs[0]):spec.v;
-  return {c:ok[0].c,v,n:ok.length,eta:Math.min(...ok.map(x=>x.eta))};
+  const vs=ok.map(x=>x.v).sort((x,y)=>y-x),v=spec.mode==='once'?(vs[1]??vs[0]):ok[0].v;
+  return {c:ok[0].c,v,n:ok.length,eta:Math.min(...ok.map(x=>x.eta)),price:spec.mode==='once'?null:ok[0].p};
  },
  /* Tek seferlik ilan için görünür üst sınır (yalnız bilgi): kendi limanlarından temaslı devletlerin TANINAN limanlarına en yüksek hat hacmi
     (freightPlan'ın routeVolume sınırı). Ortak yoksa 0. Salt okunur. */
@@ -1340,6 +1354,7 @@ Object.assign(Commerce,{
    for(const spec of specs){
     if(tried>=K.tries||cool(spec.r)||spec.v<(spec.mode==='monthly'?1:20))continue;tried++;
     const fit=this.boardAiFeasible(a,spec,budget);
+    if(fit&&spec.mode==='monthly'){spec.v=fit.v;if(spec.price&&fit.price)spec.price=fit.price;}   /* P60: hat kapasitesine inen aylık miktar (oran korunur) */
     /* sabit fiyat: verilen karşılık kendi rezervinden / aylık ihracat payından karşılanmalı ve kendi değerlemesinde olumlu olmalı */
     if(fit&&spec.price){const price=this.boardAiFixedPrice(a,A,{...spec,v:spec.mode==='once'?fit.v:spec.v},fit.c);
      if(price)spec.price=price;else spec.price=null;}   /* değersiz sabit fiyat → serbest '?' ilan (karşı teklif turu kendi değerlemesiyle) */
