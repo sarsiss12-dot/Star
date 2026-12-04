@@ -1,0 +1,3864 @@
+{
+  "input": "11188af3a60f2e159fcc320178b5ab1295726e205d30ba64a21fc2474e68db06",
+  "loaded": "71fce605c8f41f39250c9d8232745403036b136d685dcd58786c9de05bfa3c98",
+  "rows": [
+    {
+      "day": 7230,
+      "rng": -1352767887,
+      "open": false,
+      "campaign": "arastirma",
+      "lastVote": "gocSerbest",
+      "lastEnded": 6750,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          35,
+          [
+            13
+          ]
+        ],
+        [
+          "arastirma",
+          10,
+          32,
+          [
+            10,
+            1
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          25,
+          [
+            2,
+            9,
+            10
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          24,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          16,
+          [
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          11,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 29572.82559260673,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 227,
+      "techs": 457,
+      "ships": 1440,
+      "save": "d2071efff85137b0d135ba9513b7829166ce5a23a64c80753fa02b3d5e1edbe3"
+    },
+    {
+      "day": 7260,
+      "rng": 1426094078,
+      "open": false,
+      "campaign": "arastirma",
+      "lastVote": "gocSerbest",
+      "lastEnded": 6750,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          36,
+          [
+            13
+          ]
+        ],
+        [
+          "arastirma",
+          10,
+          33,
+          [
+            10,
+            1
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          26,
+          [
+            2,
+            9,
+            10
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          25,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          17,
+          [
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          12,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 29663.75939845778,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 228,
+      "techs": 461,
+      "ships": 1444,
+      "save": "182ce9e1da79342b8b002ddc46acdbb307624362443358e51be3158727bec612"
+    },
+    {
+      "day": 7290,
+      "rng": -15162959,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          27,
+          [
+            2,
+            9,
+            10
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          26,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          18,
+          [
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          13,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 29761.844308985812,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 230,
+      "techs": 465,
+      "ships": 1443,
+      "save": "b72f9af1658dd75fd90f9579cbeb4bdc54031041e66311afa8042ce7b154ceb3"
+    },
+    {
+      "day": 7320,
+      "rng": -538514338,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          28,
+          [
+            2,
+            9,
+            10
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          27,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          19,
+          [
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          14,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 30562.235415209132,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 231,
+      "techs": 465,
+      "ships": 1445,
+      "save": "4fcd405a353fbc5fe77a21b4f8f47c2717ad7eeb76a026c4fff4ec494ecf6aa0"
+    },
+    {
+      "day": 7350,
+      "rng": -870042126,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          29,
+          [
+            2,
+            9,
+            10
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          28,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          20,
+          [
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          15,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 30396.706828168244,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 232,
+      "techs": 468,
+      "ships": 1451,
+      "save": "8f731716d84f02aa3d8210f7dc18079aa7015052d3289d3d77c61b83eed7941b"
+    },
+    {
+      "day": 7380,
+      "rng": 1637902451,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          30,
+          [
+            2,
+            9,
+            10
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          29,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          21,
+          [
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          16,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 30846.89818145488,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 232,
+      "techs": 472,
+      "ships": 1458,
+      "save": "8c6504daaa9056f4df992f2de6ef3e0c901629d4dc7f11ffb1e28593a5b35fee"
+    },
+    {
+      "day": 7410,
+      "rng": -1965533481,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          31,
+          [
+            2,
+            9,
+            10
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          30,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          22,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          17,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 30983.818331441485,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 232,
+      "techs": 472,
+      "ships": 1464,
+      "save": "a02d11d353ce6b8d04c93388a2f5b122571f54d9934fc88f7441caebaa39b8d2"
+    },
+    {
+      "day": 7440,
+      "rng": 542411096,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          32,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          31,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          23,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          18,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 31240.917727594042,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 235,
+      "techs": 474,
+      "ships": 1466,
+      "save": "43859b9945c4f09b4b8a8776e2100d65c64051c3af7bdf92e2e33885cf5c19c9"
+    },
+    {
+      "day": 7470,
+      "rng": -1165517826,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          33,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          32,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          24,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          19,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 31291.205890034016,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 236,
+      "techs": 477,
+      "ships": 1475,
+      "save": "40f4721cfce4d64f0099236a8e85f28a47da0f6c64ad8a90e002b3985f712b39"
+    },
+    {
+      "day": 7500,
+      "rng": 1605767839,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          34,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          33,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          25,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          20,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 31388.682063124284,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 237,
+      "techs": 479,
+      "ships": 1484,
+      "save": "c2ca5db18b1fe691916f99f544f7e2b9bead253d847378b7b65043bf4215f9bf"
+    },
+    {
+      "day": 7530,
+      "rng": 2105475612,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          35,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          34,
+          [
+            15,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          26,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          21,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          0,
+          [
+            13
+          ]
+        ]
+      ],
+      "energy": 31509.289020195192,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 238,
+      "techs": 481,
+      "ships": 1491,
+      "save": "acf36326ee20804a7d23eb07988137ea6ba07fd99001b062f97746991ed0353b"
+    },
+    {
+      "day": 7560,
+      "rng": -490053768,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          36,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          35,
+          [
+            15,
+            7,
+            10
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          27,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          22,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          1,
+          [
+            13
+          ]
+        ]
+      ],
+      "energy": 33774.38343303687,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 241,
+      "techs": 481,
+      "ships": 1497,
+      "save": "57147f087d8d8fc8c167a397270700cdc1f0f2418dfe41cafa128ad2a35b7af6"
+    },
+    {
+      "day": 7590,
+      "rng": -366416877,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          37,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          36,
+          [
+            15,
+            7,
+            10
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          28,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          23,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          2,
+          [
+            13
+          ]
+        ]
+      ],
+      "energy": 34436.114665081404,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 241,
+      "techs": 481,
+      "ships": 1505,
+      "save": "f4ff704413e1b7507afe5a45defba0f68a4774e1c42bb112b7e82bd9d4ce4c66"
+    },
+    {
+      "day": 7620,
+      "rng": -299144883,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          38,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          37,
+          [
+            15,
+            7,
+            10
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          29,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          24,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          3,
+          [
+            13
+          ]
+        ]
+      ],
+      "energy": 34198.660069603895,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 244,
+      "techs": 484,
+      "ships": 1509,
+      "save": "2f973f1155cb2b7c526c0f37acaf1a40fa805030305c478fb966363a6505836b"
+    },
+    {
+      "day": 7650,
+      "rng": 1599692924,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          39,
+          [
+            2,
+            9,
+            10,
+            4
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          38,
+          [
+            15,
+            7,
+            10
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          30,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          25,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          4,
+          [
+            13
+          ]
+        ]
+      ],
+      "energy": 34263.17867884791,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 247,
+      "techs": 486,
+      "ships": 1512,
+      "save": "6754705fc06508db750b536dbf21f10696b00fee5c6961e14f37515be88e6339"
+    },
+    {
+      "day": 7680,
+      "rng": 1603023721,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "madenTekel",
+          15,
+          39,
+          [
+            15,
+            7,
+            10
+          ]
+        ],
+        [
+          "silahsiz",
+          18,
+          31,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          26,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          5,
+          [
+            13
+          ]
+        ]
+      ],
+      "energy": 38122.18309265822,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 249,
+      "techs": 489,
+      "ships": 1518,
+      "save": "257ba2e276d668b6ac57b73cdc637535f801c1cc57313474f53c3f45c01a0a76"
+    },
+    {
+      "day": 7710,
+      "rng": -1504035235,
+      "open": false,
+      "campaign": null,
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          32,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          27,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          6,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          0,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 38194.37700174428,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 250,
+      "techs": 491,
+      "ships": 1527,
+      "save": "f6171f89906d2f725ca616267d00c82e88cae0ff7b0b2a786a9b9dee11c6a5ab"
+    },
+    {
+      "day": 7740,
+      "rng": 1274826730,
+      "open": false,
+      "campaign": "parya",
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          33,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          28,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          7,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          1,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 38367.25838697671,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 251,
+      "techs": 496,
+      "ships": 1535,
+      "save": "9ca0080c2aa88f1eee435033fac6e43af87a90e2e917a78dc4abec14324c39ca"
+    },
+    {
+      "day": 7770,
+      "rng": 1846052000,
+      "open": false,
+      "campaign": "parya",
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          34,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          29,
+          [
+            8
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          8,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          2,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 38276.09088640512,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 253,
+      "techs": 500,
+      "ships": 1539,
+      "save": "3b4a431fb156c2e95ba1069a6dd1058fd9943db785ab0d77cd86b16e7edd8541"
+    },
+    {
+      "day": 7800,
+      "rng": 1281488324,
+      "open": false,
+      "campaign": "parya",
+      "lastVote": "arastirma",
+      "lastEnded": 7290,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          35,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          30,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          9,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          3,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 38392.56838282789,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 253,
+      "techs": 500,
+      "ships": 1547,
+      "save": "4b4cfa87889d75b7843cfab51dc5f92dde4ab821d9bc5ac4d594f7ef9c37036d"
+    },
+    {
+      "day": 7830,
+      "rng": -170675810,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          36,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          31,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          10,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          4,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 38558.61142695783,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 255,
+      "techs": 500,
+      "ships": 1550,
+      "save": "6cf7e4588c6d0802042778620dda909a60c3f7947bc8d4ed2dfd07a9d04de352"
+    },
+    {
+      "day": 7860,
+      "rng": 1344514815,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          37,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          32,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          5,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 36601.80928048973,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 255,
+      "techs": 500,
+      "ships": 1557,
+      "save": "65e2e65837723f2e702038dee474808e20e1859bd5c58ea0918e65517164a7f2"
+    },
+    {
+      "day": 7890,
+      "rng": -547661398,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          38,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          33,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          12,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          6,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 35251.31524389068,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 257,
+      "techs": 500,
+      "ships": 1566,
+      "save": "ac48ce87724673b3e46c0e5b55bca778e1c2b33c66364f0f409df65c06b7d652"
+    },
+    {
+      "day": 7920,
+      "rng": 527517148,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "silahsiz",
+          18,
+          39,
+          [
+            18,
+            12,
+            6,
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          34,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          13,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          7,
+          [
+            2
+          ]
+        ]
+      ],
+      "energy": 35149.814040327714,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 258,
+      "techs": 501,
+      "ships": 1571,
+      "save": "099f91c275e610ea4012775ff9c52ded4c3b61c943e6fcb5ce6470aa2bb538f1"
+    },
+    {
+      "day": 7950,
+      "rng": 970860024,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "casusInfaz",
+          8,
+          35,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          14,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          8,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          0,
+          [
+            15
+          ]
+        ]
+      ],
+      "energy": 35832.6481821542,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 258,
+      "techs": 502,
+      "ships": 1579,
+      "save": "cc1e0e0b6d708e598325240163348f496bd126ac282c6dc767b702019a516c55"
+    },
+    {
+      "day": 7980,
+      "rng": 214472757,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "casusInfaz",
+          8,
+          36,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          15,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          9,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          1,
+          [
+            15
+          ]
+        ]
+      ],
+      "energy": 36041.362276788874,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 259,
+      "techs": 503,
+      "ships": 1581,
+      "save": "91030b435450ba5ee5a5777a8881bb578de2b606191c553f154a0561ad4434ee"
+    },
+    {
+      "day": 8010,
+      "rng": 1289651303,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "casusInfaz",
+          8,
+          37,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          16,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          10,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          2,
+          [
+            15
+          ]
+        ]
+      ],
+      "energy": 35979.75783820731,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 260,
+      "techs": 506,
+      "ships": 1589,
+      "save": "66def49247d69f27ea7a2fa0b04cdd3c9f2210b499eb6466c298a48e8151a3ef"
+    },
+    {
+      "day": 8040,
+      "rng": -1761042756,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "casusInfaz",
+          8,
+          38,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          17,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          11,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          3,
+          [
+            15
+          ]
+        ]
+      ],
+      "energy": 37062.99769815338,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 260,
+      "techs": 507,
+      "ships": 1588,
+      "save": "d935ed7ddce623dd89bd3a1202f624d217bfed0965bc7a1760a66dc5766c60ca"
+    },
+    {
+      "day": 8070,
+      "rng": -1253758683,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "casusInfaz",
+          8,
+          39,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "muhafiz",
+          13,
+          18,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          12,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          4,
+          [
+            15
+          ]
+        ]
+      ],
+      "energy": 37537.92889321504,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 261,
+      "techs": 510,
+      "ships": 1594,
+      "save": "a73573228ec876cb1ba8f8383df3a328769e993a4bb6f2ae0e22040bdadd9857"
+    },
+    {
+      "day": 8100,
+      "rng": -1457404077,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          19,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          13,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          5,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          0,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 37490.81949912626,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 264,
+      "techs": 513,
+      "ships": 1599,
+      "save": "9df7823fa7ef1c7ba7c00ca5f1d6060a52f2e26d9c92fc1d7d29fb63721c6f38"
+    },
+    {
+      "day": 8130,
+      "rng": 689622218,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          20,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          14,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          6,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          0,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 38008.442665248294,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 265,
+      "techs": 518,
+      "ships": 1607,
+      "save": "554ee6150a7dd2acd1f81e40d20ab852987f8f81b8c4f0df9a613e7ac71268fe"
+    },
+    {
+      "day": 8160,
+      "rng": -2026213256,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          21,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          15,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          7,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          2,
+          [
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          1,
+          [
+            8,
+            2
+          ]
+        ]
+      ],
+      "energy": 38180.41353932546,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 266,
+      "techs": 521,
+      "ships": 1611,
+      "save": "61fbb9b65cbb3c0b989fa3e9ea449b710da74284278bcdd691d3e79ec6d02484"
+    },
+    {
+      "day": 8190,
+      "rng": 1256601985,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          22,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          16,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          8,
+          [
+            15,
+            10
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          3,
+          [
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          2,
+          [
+            8,
+            2
+          ]
+        ]
+      ],
+      "energy": 39105.72140047629,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 266,
+      "techs": 525,
+      "ships": 1617,
+      "save": "a3f34cbf7652423580df5871c8ce59e5edff1575229f452a469b9e1d54680fe6"
+    },
+    {
+      "day": 8220,
+      "rng": 1699944861,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          23,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          17,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          9,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          4,
+          [
+            1
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          3,
+          [
+            8,
+            2
+          ]
+        ]
+      ],
+      "energy": 39064.67073412021,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 267,
+      "techs": 527,
+      "ships": 1622,
+      "save": "3db3705fcc2586652ab8b5d8aedffbe7cd073fb16d61d599e0257b76f6faee74"
+    },
+    {
+      "day": 8250,
+      "rng": -1143773007,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          24,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          18,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          10,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          5,
+          [
+            1,
+            18
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          4,
+          [
+            8,
+            2
+          ]
+        ]
+      ],
+      "energy": 39296.85489191766,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 269,
+      "techs": 528,
+      "ships": 1624,
+      "save": "2f7c8b287315b26e2cba7df4a39e9a2f91aca83e07f1246d7f4325ccd7967551"
+    },
+    {
+      "day": 8280,
+      "rng": 1003253288,
+      "open": false,
+      "campaign": "parya",
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          25,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          19,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          11,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          6,
+          [
+            1,
+            18
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          5,
+          [
+            8,
+            2
+          ]
+        ]
+      ],
+      "energy": 39457.75411356687,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 270,
+      "techs": 530,
+      "ships": 1631,
+      "save": "b9a348327c1b81157b1207f350783a3fadf5db87d8a376772713f7509cd88c59"
+    },
+    {
+      "day": 8310,
+      "rng": 367172115,
+      "open": false,
+      "campaign": "parya",
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          26,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          12,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          7,
+          [
+            1,
+            18
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          6,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "parya",
+          14,
+          0,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 39836.048454577256,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 271,
+      "techs": 532,
+      "ships": 1640,
+      "save": "2971d8f1b03011f59326494aee753e4ba46784063086726b8d00cb0c1ff67379"
+    },
+    {
+      "day": 8340,
+      "rng": -1769861789,
+      "open": false,
+      "campaign": "parya",
+      "lastVote": "parya",
+      "lastEnded": 7830,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          27,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          21,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          13,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          8,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          7,
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          "parya",
+          14,
+          1,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 40143.53073768413,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 271,
+      "techs": 533,
+      "ships": 1641,
+      "save": "077edc588a53f3cf3ef0636cbf260c3cc42cfe5d865bd22cf4288b357aed9145"
+    },
+    {
+      "day": 8370,
+      "rng": -1838048489,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          28,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          22,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          14,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          9,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          8,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          2,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 40137.90886105372,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 273,
+      "techs": 537,
+      "ships": 1645,
+      "save": "d11b41de851c1f24832c731f0d94266509f60e5505e3e6fb7edc7d7271b943a8"
+    },
+    {
+      "day": 8400,
+      "rng": -954693534,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          29,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          23,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          15,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          10,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          9,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          3,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 38962.31773084307,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 273,
+      "techs": 537,
+      "ships": 1651,
+      "save": "8ed43449ef59131c31467a88ff036fbfe3bcc4a37242c6395ad7e271b35bbf4a"
+    },
+    {
+      "day": 8430,
+      "rng": 496555894,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          30,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          24,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          16,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          11,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          10,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          4,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 35850.278205842114,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 273,
+      "techs": 541,
+      "ships": 1660,
+      "save": "611016db6a2efe503c603c3c8c16900e150e46e90d170a8c0e47c93f2d5d3e32"
+    },
+    {
+      "day": 8460,
+      "rng": -579537358,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          31,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          25,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          17,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          12,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          11,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          5,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 36630.18770816436,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 273,
+      "techs": 544,
+      "ships": 1663,
+      "save": "140268ceeb9e6a2efd2a0f7a38c1b6491abce1444cb1d398529fa5425dec027b"
+    },
+    {
+      "day": 8490,
+      "rng": -1279559728,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          32,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          26,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          18,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          13,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          12,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          6,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 36644.032236574894,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 275,
+      "techs": 544,
+      "ships": 1665,
+      "save": "8f5c6ef95d5e4fd5ca01c57cc1e85b0d2e9741f4cc4c3d5e2f4616fc9050c78c"
+    },
+    {
+      "day": 8520,
+      "rng": -779851955,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          33,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          27,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          19,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          14,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          13,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          7,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 37158.11558529077,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 275,
+      "techs": 546,
+      "ships": 1671,
+      "save": "86e1625792c05dc734a53cffd0cd267dc3f8084f17783882f7a04d90d007791a"
+    },
+    {
+      "day": 8550,
+      "rng": 1848398716,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          34,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          28,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          20,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          15,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          14,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          8,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 37096.3468053418,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 276,
+      "techs": 546,
+      "ships": 1677,
+      "save": "d9e21b738f501c587603c0017142c54769b5297b235f585e0a305f2f3fdea9d3"
+    },
+    {
+      "day": 8580,
+      "rng": 1148376346,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          35,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          29,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          21,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          16,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          15,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          9,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 37250.52412543867,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 276,
+      "techs": 547,
+      "ships": 1680,
+      "save": "6607e223262e4f56a68cea8ab8ef78d10dbe5768d9ca64c73e89f36a29d064e7"
+    },
+    {
+      "day": 8610,
+      "rng": -119540497,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "muhafiz",
+          13,
+          36,
+          [
+            13
+          ]
+        ],
+        [
+          "borsaKur",
+          2,
+          30,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          22,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          17,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          16,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          10,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 37280.78938499501,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 277,
+      "techs": 549,
+      "ships": 1682,
+      "save": "0b6fe594c42dabbffaace465c36d5af5626fa79230b2a4906d1cbb7d23108eee"
+    },
+    {
+      "day": 8640,
+      "rng": -883504064,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          31,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          23,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          18,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          17,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          11,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 37444.2150741332,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 277,
+      "techs": 551,
+      "ships": 1685,
+      "save": "bd5678ed08123303c372210510025b0b8ab72fd1fe436680ce93f55aa3774992"
+    },
+    {
+      "day": 8670,
+      "rng": 751992655,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          32,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          24,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          19,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          18,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          12,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 38212.11996091434,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 278,
+      "techs": 553,
+      "ships": 1693,
+      "save": "248217be29df431af033b17de08952fe578df83031b4943e4d75902e994e3aff"
+    },
+    {
+      "day": 8700,
+      "rng": -899571370,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          33,
+          [
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          25,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          20,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          19,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          13,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 38383.57383368831,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 278,
+      "techs": 555,
+      "ships": 1697,
+      "save": "54bcfe6ad75e1d97f8a00a886cbf50feb463dc358cc283cc25a3b37e20f76f0e"
+    },
+    {
+      "day": 8730,
+      "rng": 1303819822,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          34,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          26,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          21,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          20,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          14,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 38282.18715392667,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 278,
+      "techs": 555,
+      "ships": 1705,
+      "save": "cfb41e1de43368afa487fce02eab66fe7f9f15f90cde62ef9df8963fffc123f3"
+    },
+    {
+      "day": 8760,
+      "rng": 125903873,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          35,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          27,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          22,
+          [
+            1,
+            18,
+            12
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          21,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          15,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 38702.405456948414,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 278,
+      "techs": 555,
+      "ships": 1706,
+      "save": "138d4459d6a7ced5ca682f9a25c8bd94e9ea36e43e7da5c61adfde42a8e372df"
+    },
+    {
+      "day": 8790,
+      "rng": 1377753410,
+      "open": false,
+      "campaign": null,
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          36,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          28,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          23,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          22,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          16,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 38535.006731894806,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 281,
+      "techs": 556,
+      "ships": 1710,
+      "save": "64a131fdbcfa57c6117414ab14a100bba4be8e9412a3da9131307be0942cbdc3"
+    },
+    {
+      "day": 8820,
+      "rng": -1977494034,
+      "open": false,
+      "campaign": "borsaKur",
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          37,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          29,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          24,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          23,
+          [
+            8,
+            2,
+            4
+          ]
+        ],
+        [
+          "parya",
+          14,
+          17,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 39978.74280595307,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 283,
+      "techs": 556,
+      "ships": 1713,
+      "save": "c6ac99ef4e253e05776585b4fbbad822128c268f030837bae9a7ccdf5548c25d"
+    },
+    {
+      "day": 8850,
+      "rng": 417720749,
+      "open": false,
+      "campaign": "borsaKur",
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          38,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          30,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          25,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          24,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "parya",
+          14,
+          18,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 41466.42570017591,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 284,
+      "techs": 558,
+      "ships": 1719,
+      "save": "0ad53295640a5db0cae54e8b034db4c9884d521b0779aec52cec45839cc1d252"
+    },
+    {
+      "day": 8880,
+      "rng": -914137291,
+      "open": false,
+      "campaign": "borsaKur",
+      "lastVote": "parya",
+      "lastEnded": 8370,
+      "agenda": [
+        [
+          "borsaKur",
+          2,
+          39,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          31,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          26,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          25,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "parya",
+          14,
+          19,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 41512.152269283935,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 284,
+      "techs": 562,
+      "ships": 1729,
+      "save": "6ffd20b7c9781f382adb012b676b2e5726521a597c92f2741bfa4fcdf7241109"
+    },
+    {
+      "day": 8910,
+      "rng": -117452433,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 8910,
+      "agenda": [
+        [
+          "madenTekel",
+          15,
+          32,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          27,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          26,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "parya",
+          14,
+          20,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 41316.9519072759,
+      "deficit": [
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 285,
+      "techs": 565,
+      "ships": 1740,
+      "save": "64130aa9a58e23512919ff59eac6fa3489cf1fa73b55336b2d5035c80731d97a"
+    },
+    {
+      "day": 8940,
+      "rng": -1513251670,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 8910,
+      "agenda": [
+        [
+          "madenTekel",
+          15,
+          33,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          28,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          27,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "parya",
+          14,
+          21,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 41409.6945709437,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 287,
+      "techs": 566,
+      "ships": 1741,
+      "save": "9660105356b612ad2059f7b0a708b8bd3f2f2b4200b3d783a1e0574a0d46a2fb"
+    },
+    {
+      "day": 8970,
+      "rng": 378009837,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 8910,
+      "agenda": [
+        [
+          "madenTekel",
+          15,
+          34,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          29,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          28,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "parya",
+          14,
+          22,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 41399.00050968672,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 290,
+      "techs": 566,
+      "ships": 1746,
+      "save": "3643006954bdd6184f00cb016dc6e85a31d7ae5dc4af84edf3c2363399cf62d9"
+    },
+    {
+      "day": 9000,
+      "rng": -570201021,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 8910,
+      "agenda": [
+        [
+          "madenTekel",
+          15,
+          35,
+          [
+            15,
+            10,
+            7
+          ]
+        ],
+        [
+          "silahsiz",
+          1,
+          30,
+          [
+            1,
+            18,
+            12,
+            6
+          ]
+        ],
+        [
+          "casusInfaz",
+          8,
+          29,
+          [
+            8,
+            2,
+            4,
+            16
+          ]
+        ],
+        [
+          "parya",
+          14,
+          23,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 41308.77389262052,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 293,
+      "techs": 568,
+      "ships": 1751,
+      "save": "8f8e2ce39252044a81f93882173e5797178f688261e2276480d023ab04a4dfc6"
+    }
+  ],
+  "draws": [],
+  "wars": [
+    [
+      9000,
+      8,
+      16
+    ],
+    [
+      9000,
+      3,
+      16
+    ],
+    [
+      9000,
+      16,
+      4
+    ],
+    [
+      9000,
+      8,
+      11
+    ],
+    [
+      9000,
+      3,
+      11
+    ],
+    [
+      9000,
+      11,
+      4
+    ],
+    [
+      9000,
+      2,
+      4
+    ],
+    [
+      9000,
+      2,
+      8
+    ],
+    [
+      9000,
+      8,
+      19
+    ],
+    [
+      9000,
+      19,
+      4
+    ]
+  ],
+  "deliveries": [
+    {
+      "day": 8964.5,
+      "id": 390,
+      "contract": 28,
+      "source": 3,
+      "recipient": 10,
+      "resource": "ene",
+      "amount": 5
+    },
+    {
+      "day": 8964.5,
+      "id": 391,
+      "contract": 28,
+      "source": 10,
+      "recipient": 3,
+      "resource": "tuk",
+      "amount": 5
+    },
+    {
+      "day": 8966.5,
+      "id": 394,
+      "contract": 30,
+      "source": 20,
+      "recipient": 6,
+      "resource": "ene",
+      "amount": 5
+    },
+    {
+      "day": 8966.5,
+      "id": 395,
+      "contract": 30,
+      "source": 6,
+      "recipient": 20,
+      "resource": "tuk",
+      "amount": 5
+    },
+    {
+      "day": 8994.5,
+      "id": 398,
+      "contract": 28,
+      "source": 3,
+      "recipient": 10,
+      "resource": "ene",
+      "amount": 5
+    },
+    {
+      "day": 8994.5,
+      "id": 399,
+      "contract": 28,
+      "source": 10,
+      "recipient": 3,
+      "resource": "tuk",
+      "amount": 5
+    },
+    {
+      "day": 8996.5,
+      "id": 400,
+      "contract": 30,
+      "source": 20,
+      "recipient": 6,
+      "resource": "ene",
+      "amount": 5
+    },
+    {
+      "day": 8996.5,
+      "id": 401,
+      "contract": 30,
+      "source": 6,
+      "recipient": 20,
+      "resource": "tuk",
+      "amount": 5
+    }
+  ],
+  "end": null
+}
