@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[P60-BORSA-DOĞAL-KABUL.0 (Claude, p58 kimliği korunur, yayın yok) · Konsey borsayı AI'nın kendi ekonomik ihtiyacıyla öneriyor (eşik aynı; boşa giden oturumlar: kriz dışı Savunma Paktı, aynı hedefe yeniden oylama, reddedilmiş parya); doğal 10 galaksinin 1'inde borsa açıldı (500/123, 153. ay: 341 AI–AI teslim); ilan ücreti yalnız eşleşmede; 500/16 kontrollü 5/5 tohumda AI–AI teslim; AI aylık / sabit fiyatlı ilan; KAPI 0 / A / B / C TAMAM, D KISMEN (savaş üst kenarı), E KISMEN (perf sınırda, Android NOT RUN)](reports/codex/P60-BORSA-DOGAL-KABUL0-SONUC.md)
+
 [P59-BORSA-İLAN.0 (Claude, p58 kimliği korunur, yayın yok) · anlık normal kaynak aktarımı kapandı (doğal kampanyada 42–131 → 0), Galaktik Borsa ilan defteri (sabit / aylık / "?", çok teklif, karşı teklif, sahibin son onayı, teslim yalnız konvoyla), MP BI 7/0, perf p95 ≤ +%5; KAPI A KISMEN (enerji geliri riski), B TAMAM, C KISMEN (doğal borsa açılmıyor, 500/16 teslim 0), D KISMEN](reports/codex/P59-BORSA-ILAN0-SONUC.md)
 
 [P58-UZAK-TİCARET.0 (Claude, p58 / MP.8.9b57 yayın adayı) · KAPI A TAMAM: stratejik kaynak + AI talebi tek pakette, p57 geri dönüş kaydı düzeltmesi, Node 262 / 6.920 / 49, MP 32/0, mobil 18/0; KAPI B KISMEN: doğal 10+ sıçrama ikmal + ETA yüzünden yok, kontrollü 24 sıçrama AI ticareti](reports/codex/P58-UZAK-TICARET0-SONUC.md)

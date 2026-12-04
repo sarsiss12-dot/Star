@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — P59-BORSA-İLAN.0 (p58 kimliği, yayın yok; 3 Aralık 2026)
+## Son teslim — P60-BORSA-DOĞAL-KABUL.0 (p58 kimliği, yayın yok; 4 Aralık 2026)
+
+- Ayrıntı: `reports/codex/P60-BORSA-DOGAL-KABUL0-SONUC.md` (§11 kapılar), devir `P60-BORSA-DOGAL-KABUL0-DEVIR.md`, kanıt `reports/codex/evidence/p60-borsa-dogal-kabul0/`. Dal `claude/stars-p60-borsa-dogal-kabul0`, taslak PR görev dalına (`claude/stars-p60-borsa-dogal-kabul0-gorev` @ `7ad51e05`). Kapılar 0 / A / B / C TAMAM, D KISMEN, E KISMEN → 96h10p58 / MP.8.9b57 aynı, ZIP yok, manifest yalnız SHA (commerce / diplomacy / ui).
+- Konsey: `agendaDesire(e,'borsaKur')` = `borsaKurNeed(e)` (karşılanmayan açık, enerji, fazla, tanınan limanlı ortak; insan 0; eşik 0,45 aynı). Boşa giden oturum düzeltmeleri: Savunma Paktı yalnız krizde gündemde, hedefli yasa yalnız hedef değişirse (`councilTargetChanges`, `aiWithPreservedPowerCache`), reddedilmiş parya aynı adaya 36 ay yok (`paryaRejectedRecently`, yalnız `lastVote`). Doğal 10 galaksinin 1'inde borsa açıldı.
+- Borsa: ücret yalnız eşleşmede (`due` / `paid`, `boardChargeFee`), 30 günde 6 yeni ilan, `boardRouteInfo` → `{n,eta,hops,cap}`, ETA ≤150. AI miktarı rotası olan hattın kapasitesine iner; borsa AI turu AI başına ayda 16 rota (`boardAiCfg.routes`, ikili ticaret bütçesinden ayrı). AI aylık sabit fiyat ilanı. Tek seferlik kabulde hattın 30 günlük hacmi doluysa teklif bekler.
+- `dealTxScope`: AI–AI kargo + Etki / kargo + kargo dar kapsam (Etki → + `G.economyHistory`). Yeni biçim önce `ticaret_ag2_tx_test` X1'e.
+- Test: `p60_borsa_dogal_test.js` (20), `STARS_CONTROL_ROOT=<git archive 7ad51e05> p60_borsa_dogal_equivalence_test.js` (6), `ticaret_ag2_tx_test.js` (8). Koruma `tests/helpers/p60-borsa-dogal-kabul0-reviewed.json` (`node tools/p60-reviewed-gen.cjs 7ad51e05 …`, perf1 zincirinin başında). Kampanya `research/p60-borsa-dogal-kabul0/kampanya.sh` (`P60_FUNNEL=1` huni, gözlemci salt okunur), denge `denge.cjs`, perf `yogun64.cjs` + `perf-abba.cjs`; ay profili `evidence/.../perf/profil-ay.cjs`.
+
+## Önceki teslim — P59-BORSA-İLAN.0 (p58 kimliği, yayın yok; 3 Aralık 2026)
 
 - Ayrıntı: `reports/codex/P59-BORSA-ILAN0-SONUC.md` (§11 kapılar), devir `P59-BORSA-ILAN0-DEVIR.md`, kanıt `reports/codex/evidence/p59-borsa-ilan0/`. Dal `claude/stars-p59-borsa-ilan0`, taslak PR #90 (görev dalı `claude/stars-p59-borsa-ilan0-gorev` @ `9b2da075`). Kapılar A KISMEN / B TAMAM / C KISMEN / D KISMEN → 96h10p58 / MP.8.9b57 aynı, ZIP yok, manifest yalnız SHA.
 - R1: normal mal (ene/min/yiy/ala/tuk) devletler arası yalnız Commerce konvoyuyla. Tek kapı `diplomacy.js dealInstantGoodsIssue(items)` (siyasi madde `DEAL_POLITICAL_KINDS` yoksa `res` / `tribute` red; etk / ara anlık); `dealQuote` / `executeDeal` / MP `dipGate` çağırır, yeni anlaşma yolu da çağırmalı. `marketTrade` → `MARKET_INSTANT_CLOSED`. HEDİYE fiziksel kargo. Eski kayıt / MP paketindeki bekleyen anlık mal teklifi `DiplomaticInbox.sync` / `dipSweep` ile `invalid`.

@@ -1,0 +1,70 @@
+dosya	ay	n	colonies	ships	techs	incEne	eneAvg	eneNeg	eneChronic	shortage	crisis	wars	warShips	fee	delivered
+s500-11.json	120	6	85 [64–77] ÜST	693 [481–644] ÜST	170 [175–185] ALT	3756 [1376–2978] ÜST	250.4 [80.9–175.2] ÜST	1 [1–4] içinde	0 [1–3] ALT	0 [0–1] içinde	0 [0–0] içinde	1 [0–5] içinde	20 [30–45] ALT	0 [0–0] içinde	0 [0–0] içinde
+  p59			88 ÜST	639 içinde	170 ALT	3904 ÜST	260.3 ÜST	2 içinde	1 içinde	0 içinde	0 içinde	1 içinde	20 ALT	0 içinde	0 içinde
+s500-11.json	168	6	147 [108–139] ÜST	999 [769–899] ÜST	267 [257–276] içinde	8839 [5270–10020] içinde	552.4 [292.8–531.6] ÜST	1 [0–2] içinde	1 [0–1] içinde	0 [0–1] içinde	1 [0–1] içinde	4 [1–7] içinde	48 [32–54] içinde	0 [0–0] içinde	0 [0–0] içinde
+  p59			137 içinde	776 içinde	273 içinde	10686 ÜST	667.9 ÜST	1 içinde	0 içinde	0 içinde	0 içinde	3 içinde	61 ÜST	0 içinde	0 içinde
+s500-11.json	180	6	163 [116–161] ÜST	1056 [844–973] ÜST	302 [276–302] içinde	10606 [6937–12166] içinde	662.9 [385.4–640.3] ÜST	1 [0–1] içinde	1 [0–1] içinde	0 [0–1] içinde	1 [0–1] içinde	6 [1–8] içinde	68 [33–54] ÜST	0 [0–0] içinde	0 [0–0] içinde
+  p59			157 içinde	882 içinde	306 ÜST	10848 içinde	678 ÜST	1 içinde	0 içinde	0 içinde	0 içinde	4 içinde	67 ÜST	0 içinde	0 içinde
+s500-123.json	120	6	96 [92–113] içinde	772 [747–848] içinde	176 [178–191] ALT	6922 [3935–10375] içinde	384.6 [218.6–576.4] içinde	1 [0–2] içinde	1 [0–1] içinde	0 [0–2] içinde	2 [0–1] ÜST	1 [0–3] içinde	40 [53–80] ALT	0 [0–0] içinde	0 [0–0] içinde
+  p59			96 içinde	772 içinde	176 ALT	6922 içinde	384.6 içinde	1 içinde	1 içinde	0 içinde	2 ÜST	1 içinde	40 ALT	0 içinde	0 içinde
+s500-123.json	168	6	142 [141–170] içinde	868 [909–1171] ALT	282 [300–316] ALT	14298 [12184–18257] içinde	714.9 [676.9–1014.3] içinde	1 [0–0] ÜST	1 [0–0] ÜST	0 [0–1] içinde	0 [0–1] içinde	4 [0–6] içinde	100 [68–114] içinde	16 [0–0] ÜST	17 [0–0] ÜST
+  p59			144 içinde	993 içinde	285 ALT	14847 içinde	742.4 içinde	1 ÜST	1 ÜST	0 içinde	0 içinde	4 içinde	90 içinde	0 içinde	0 içinde
+s500-123.json	180	6	152 [154–188] ALT	983 [965–1279] içinde	311 [334–350] ALT	11550 [16258–23132] ALT	577.5 [903.2–1285.1] ALT	1 [0–1] içinde	0 [0–1] içinde	0 [0–1] içinde	0 [0–1] içinde	10 [0–8] ÜST	90 [75–114] içinde	24 [0–0] ÜST	31 [0–0] ÜST
+  p59			160 içinde	1060 içinde	319 ALT	17379 içinde	868.9 ALT	1 içinde	1 içinde	0 içinde	0 içinde	8 içinde	64 ALT	0 içinde	0 içinde
+s500-23.json	120	6	96 [76–88] ÜST	539 [486–588] içinde	185 [192–203] ALT	6155 [2252–5187] ÜST	342 [125.1–305.1] ÜST	0 [1–2] ALT	0 [0–1] içinde	0 [0–1] içinde	0 [0–1] içinde	1 [0–0] ÜST	18	0 [0–0] içinde	0 [0–0] içinde
+  p59			96 ÜST	539 içinde	185 ALT	6155 ÜST	342 ÜST	0 ALT	0 içinde	0 içinde	0 içinde	1 ÜST	-	0 içinde	0 içinde
+s500-23.json	168	6	136 [132–154] içinde	825 [707–1037] içinde	280 [283–297] ALT	11627 [10032–17122] içinde	581.3 [547.7–1007.2] içinde	1 [0–1] içinde	1 [0–1] içinde	0 [0–0] içinde	0 [0–0] içinde	8 [0–4] ÜST	30 [36–57] ALT	0 [0–0] içinde	0 [0–0] içinde
+  p59			136 içinde	803 içinde	280 ALT	11808 içinde	590.4 içinde	1 içinde	1 içinde	0 içinde	0 içinde	6 ÜST	29 ALT	0 içinde	0 içinde
+s500-23.json	180	6	147 [142–187] içinde	901 [836–1048] içinde	308 [315–329] ALT	14456 [14192–20004] içinde	722.8 [795.5–1176.7] ALT	0 [0–1] içinde	0 [0–1] içinde	0 [0–0] içinde	0 [0–0] içinde	8 [0–4] ÜST	30 [36–61] ALT	0 [0–0] içinde	0 [0–0] içinde
+  p59			145 içinde	869 içinde	308 ALT	14184 ALT	709.2 ALT	3 ÜST	2 ÜST	0 içinde	0 içinde	7 ÜST	34 ALT	0 içinde	0 içinde
+s500-404.json	120	6	75 [66–78] içinde	740 [574–638] ÜST	183 [173–183] içinde	3133 [1906–5096] içinde	184.3 [119.2–283.1] içinde	3 [0–2] ÜST	3 [0–1] ÜST	0 [0–1] içinde	0 [0–0] içinde	1 [0–1] içinde	37 [1–52] içinde	0 [0–0] içinde	0 [0–0] içinde
+  p59			75 içinde	740 ÜST	183 içinde	3133 içinde	184.3 içinde	3 ÜST	3 ÜST	0 içinde	0 içinde	1 içinde	37 içinde	0 içinde	0 içinde
+s500-404.json	168	6	124 [110–125] içinde	981 [743–996] içinde	292 [248–289] ÜST	7866 [6774–10473] içinde	437 [398.5–603.9] içinde	1 [0–1] içinde	1 [0–1] içinde	0 [0–0] içinde	0 [0–0] içinde	5 [0–2] ÜST	49 [1–67] içinde	0 [0–0] içinde	0 [0–0] içinde
+  p59			114 içinde	826 içinde	294 ÜST	7862 içinde	436.8 içinde	0 içinde	0 içinde	0 içinde	0 içinde	5 ÜST	48 içinde	0 içinde	0 içinde
+s500-42.json	120	6	102 [84–110] içinde	701 [633–761] içinde	198 [187–206] içinde	9288 [2766–8532] ÜST	580.5 [162.7–501.9] ÜST	0 [0–4] içinde	0 [0–2] içinde	0 [0–1] içinde	0 [0–0] içinde	9 [5–10] içinde	28 [28–47] içinde	0 [0–0] içinde	0 [0–0] içinde
+  p59			102 içinde	701 içinde	198 içinde	9288 ÜST	580.5 ÜST	0 içinde	0 içinde	0 içinde	0 içinde	9 içinde	28 içinde	0 içinde	0 içinde
+s500-42.json	168	6	141 [110–144] içinde	1019 [859–1024] içinde	290 [268–298] içinde	18760 [8665–14465] ÜST	1172.5 [541.6–904.1] ÜST	0 [0–2] içinde	0 [0–1] içinde	0 [0–1] içinde	0 [0–1] içinde	11 [7–16] içinde	32 [29–56] içinde	0 [0–0] içinde	0 [0–0] içinde
+  p59			141 içinde	1019 içinde	290 içinde	18760 ÜST	1172.5 ÜST	0 içinde	0 içinde	0 içinde	0 içinde	11 içinde	32 içinde	0 içinde	0 içinde
+s500-42.json	180	6	152 [124–165] içinde	1015 [941–1098] içinde	309 [284–327] içinde	20041 [7413–14155] ÜST	1252.5 [411.8–873.7] ÜST	0 [0–3] içinde	0 [0–1] içinde	0 [0–1] içinde	0 [0–0] içinde	11 [8–16] içinde	32 [33–56] ALT	0 [0–0] içinde	0 [0–0] içinde
+  p59			152 içinde	1015 içinde	309 içinde	20041 ÜST	1252.5 ÜST	0 içinde	0 içinde	0 içinde	0 içinde	11 içinde	32 ALT	0 içinde	0 içinde
+ulu-11.json	120	0	39	200	77	833	92.5	2	2	0	0	1	43	0	0
+ulu-11.json	168	0	54	440	119	2142	238	0	0	0	0	1	43	0	0
+ulu-11.json	180	0	61	512	129	2412	268	1	0	0	0	1	43	0	0
+ulu-123.json	120	0	39	360	103	2880	319.9	0	0	0	0	0	null	0	0
+ulu-123.json	168	0	54	476	162	5252	583.5	0	0	0	0	2	69	0	0
+ulu-123.json	180	0	60	503	178	7061	784.6	0	0	0	0	2	69	0	0
+ulu-23.json	120	0	31	165	76	1081	120.1	0	0	0	0	4	27	0	0
+ulu-23.json	168	0	33	318	120	605	67.2	1	1	0	0	4	27	0	0
+ulu-23.json	180	0	40	372	132	274	30.4	3	3	0	0	4	27	0	0
+ulu-404.json	120	0	38	280	83	1090	109	2	2	1	1	1	28	0	0
+ulu-404.json	168	0	47	353	132	3160	316	1	0	1	0	2	66	0	0
+ulu-42.json	120	0	28	358	98	1448	160.9	0	0	0	0	0	null	0	0
+ulu-42.json	168	0	39	583	139	2829	314.3	1	1	0	0	0	null	0	0
+ulu-42.json	180	0	43	632	153	2707	300.7	1	1	0	0	0	null	0	0
+ÖZET
+aday:colonies {"içinde":9,"ALT":1,"ÜST":4}
+aday:crisis {"içinde":13,"ALT":0,"ÜST":1}
+aday:delivered {"içinde":12,"ALT":0,"ÜST":2}
+aday:eneAvg {"içinde":5,"ALT":2,"ÜST":7}
+aday:eneChronic {"içinde":11,"ALT":1,"ÜST":2}
+aday:eneNeg {"içinde":11,"ALT":1,"ÜST":2}
+aday:fee {"içinde":12,"ALT":0,"ÜST":2}
+aday:incEne {"içinde":8,"ALT":1,"ÜST":5}
+aday:ships {"içinde":9,"ALT":1,"ÜST":4}
+aday:shortage {"içinde":14,"ALT":0,"ÜST":0}
+aday:techs {"içinde":6,"ALT":7,"ÜST":1}
+aday:warShips {"içinde":7,"ALT":5,"ÜST":1}
+aday:wars {"içinde":9,"ALT":0,"ÜST":5}
+p59:colonies {"içinde":12,"ALT":0,"ÜST":2}
+p59:crisis {"içinde":13,"ALT":0,"ÜST":1}
+p59:delivered {"içinde":14,"ALT":0,"ÜST":0}
+p59:eneAvg {"içinde":5,"ALT":2,"ÜST":7}
+p59:eneChronic {"içinde":11,"ALT":0,"ÜST":3}
+p59:eneNeg {"içinde":10,"ALT":1,"ÜST":3}
+p59:fee {"içinde":14,"ALT":0,"ÜST":0}
+p59:incEne {"içinde":7,"ALT":1,"ÜST":6}
+p59:ships {"içinde":13,"ALT":0,"ÜST":1}
+p59:shortage {"içinde":14,"ALT":0,"ÜST":0}
+p59:techs {"içinde":5,"ALT":7,"ÜST":2}
+p59:warShips {"içinde":5,"ALT":6,"ÜST":2}
+p59:wars {"içinde":10,"ALT":0,"ÜST":4}

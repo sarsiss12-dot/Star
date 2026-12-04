@@ -1,0 +1,2 @@
+19a20
+> p60_borsa_dogal_equivalence_test.js: 0/0
