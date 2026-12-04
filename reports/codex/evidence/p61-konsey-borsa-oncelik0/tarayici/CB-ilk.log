@@ -1,0 +1,22 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":818,"buildMs":1120,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1431,"buildMs":1703,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":48.4,"p95":48.4,"max":48.4},"longtask":{"n":37,"med":102,"p95":173,"max":212},"heapMB":18,"dom":734,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":146.1,"p95":353,"max":353},"refresh":{"n":1,"med":51.8,"p95":51.8,"max":51.8},"longtask":{"n":33,"med":91,"p95":190,"max":257},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":40,"joinErrors":0},"C":{"build":{"n":3,"med":101.6,"p95":557.8,"max":557.8},"refresh":{"n":2,"med":52.7,"p95":52.7,"max":52.7},"longtask":{"n":28,"med":105,"p95":177,"max":297},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":16,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0}}}
+PASS CB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+FAIL CB1 destekli Konsey gündemi açılır, üç insanın oyunu motor bekler
+page.evaluate: Error: Başkent limanı fikstürü yok
+    at eval (eval at evaluate (:311:30), <anonymous>:8:24)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/Star-p61/tests/helpers/p61-konsey-mp.cjs:9:27
+    at test (/workspace/Star-p61/tests/browser-mp8.cjs:74:168)
+    at module.exports (/workspace/Star-p61/tests/helpers/p61-konsey-mp.cjs:8:9)
+    at async /workspace/Star-p61/tests/browser-mp8.cjs:573:18
+FAIL CB2 gerçek dokunmalar farklı oy verir; son host kararı tek borsa yasasını uygular
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/workspace/Star-p61/tests/browser-mp8.cjs:79:40)
+    at clickVote (/workspace/Star-p61/tests/helpers/p61-konsey-mp.cjs:51:13)
+    at async /workspace/Star-p61/tests/helpers/p61-konsey-mp.cjs:54:5
+    at async test (/workspace/Star-p61/tests/browser-mp8.cjs:74:162)
+    at async module.exports (/workspace/Star-p61/tests/helpers/p61-konsey-mp.cjs:47:3)
+    at async /workspace/Star-p61/tests/browser-mp8.cjs:573:18
+GEÇEN: 1 KALAN: 2

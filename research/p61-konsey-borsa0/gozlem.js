@@ -2,7 +2,7 @@
 (() => {
  const log = T.councilAudit = {sessions:[], ballots:[]};
  let session = null;
- const snapshot = () => aiWithPreservedPowerCache(() => {
+ const readSession = () => aiWithPreservedPowerCache(() => {
   const c = G.council;
   const open = openResolutions();
   const top = topAgenda();
@@ -15,9 +15,25 @@
    agenda:(c.agenda||[]).map(a => ({...a,backers:a.backers.slice(),
     weight:a.backers.reduce((sum,id) => sum+voteWeight(G.emps[id]),0)}))};
  });
+ const snapshot = () => {
+  const save = serialize(), rng = RND_STATE;
+  const fields = [[G.council,'pariahs'],...G.emps.map(e => [e,'_prof'])]
+   .map(([owner,key]) => [owner,key,Object.getOwnPropertyDescriptor(owner,key)]);
+  let data;
+  try { data = readSession(); }
+  finally {
+   for(const [owner,key,descriptor] of fields){
+    if(descriptor)Object.defineProperty(owner,key,descriptor);
+    else delete owner[key];
+   }
+  }
+  if(serialize()!==save||RND_STATE!==rng)throw Error('Konsey gözlemcisi Save8 veya RNG yazdı');
+  log.readOnlyChecks = (log.readOnlyChecks||0)+1;
+  return data;
+ };
  const prepare = prepareCouncilVote;
  prepareCouncilVote = function(){
-  if(G.council?.dead||G.council?.vote||G.council?.campaign)return prepare.apply(this,arguments);
+  if(!G.council||G.council.dead||G.council.vote||G.council.campaign)return prepare.apply(this,arguments);
   const before = snapshot();
   const result = prepare.apply(this,arguments);
   const c = G.council.campaign;

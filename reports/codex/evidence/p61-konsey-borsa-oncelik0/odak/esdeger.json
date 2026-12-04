@@ -1,0 +1,40 @@
+[
+ {
+  "seed": 11,
+  "size": "orta",
+  "ais": 6,
+  "firstDiffMonth": null,
+  "trigger": null
+ },
+ {
+  "seed": 22,
+  "size": "orta",
+  "ais": 6,
+  "firstDiffMonth": null,
+  "trigger": null
+ },
+ {
+  "seed": 404,
+  "size": "ulu",
+  "ais": 9,
+  "firstDiffMonth": null,
+  "trigger": null
+ },
+ {
+  "p59Listing": {
+   "p59PostFee": 8,
+   "due": null,
+   "bid": true,
+   "k": [
+    true,
+    0,
+    null
+   ],
+   "old": 0,
+   "nfee": [
+    true,
+    8
+   ]
+  }
+ }
+]
