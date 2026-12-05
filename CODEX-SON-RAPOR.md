@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[SAVE8-A-UYGULANABİLİRLİK.0 · Mevcut v8 tam devam için uygulanmış sınır verisini taşımıyor. 500/42 ve dört eski yükleme doğrulandı. P62 K1 yayın BLOKE.](reports/codex/SAVE8-A-UYGULANABILIRLIK0-SONUC.md)
+
 [P62-TAKİP-KAYIT-SAVAŞ-CPU.0 · Save8 devam farkı ve 500/42 Konsey ceza zinciri doğrulandı, 64 ilan CPU kabulü KISMEN, yayın BLOKE.](reports/codex/P62-TAKIP-KAYIT-SAVAS-CPU0-SONUC.md)
 
 [P62-KONSEY-DAR-KABUL.0 · P60 önceliklerini koruyan Konsey doğruluk düzeltmesi, 500/123 ay 171 ve 525 teslimat, tam Node yeni FAIL sıfır, yayın kapıları açık.](reports/codex/P62-KONSEY-DAR-KABUL0-SONUC.md)
