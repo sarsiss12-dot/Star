@@ -29,3 +29,11 @@ Geniş ve dar sıra politikaları kendi kesin beklentileriyle denendi. Paylaşı
 Gerçek Chromium Konsey paketi 3/0. Geçersizleşen parya kampanyasının ardından borsa tam üç ay bekledi. B'nin EVET oyu sırasında ağ hattı kesildi ve dönüşte oy bir kez kayıtlı kaldı. C HAYIR, host EVET verdi. Üç tarayıcı aynı yasa ve açılışı gördü. Borsa BI 7/0, fiziksel kargo ve gizlilik TA 6/0. [Ham Chromium günlükleri](evidence/p62-konsey-dar-kabul0/chromium/)
 
 Çalışma dalı `codex/stars-p62-konsey-dar-kabul0`. Son kabul bekleniyor. Oyun kimliği `96h10p58 / MP.8.9b57`. [Taslak PR #93](https://github.com/sarsiss12-dot/Star/pull/93)
+
+## İlk 500/123 ayrışması ve kayıt denetimi
+
+Üç kolda 500/123 başlangıcının Save8 SHA'sı eşleşti. Ay 78'de ilk Ticaret Standardı kampanyası sırasında ağırlık lideri Savaş Yasağı idi. K0 ilk yasayı oylarken diğer teklifi sildi. K1 ve K2 kendi kampanya maddesinden başka teklif tüketmedi. Ay 96'da K1, P60'ın ağırlık kuralıyla Serbest'i seçti. K2 daha yaşlı Savaş Yasağına öncelik verdi. Ay 114'te bu kez K0 parya, K1 Savaş Yasağı, K2 Serbest kampanyası açtı.
+
+K1 borsası 168. ayda devlet 10'un kampanyasına girdi. İki farklı destekçiyle birlikte üç geçerli ağırlık vardı. 171. ayda **119,8 EVET / 125,0 HAYIR** ile reddedildi. P61'in yalnız bağ deneyinde aynı yasa, aynı sponsor ve destekçilerle **233,0 EVET / 48,7 HAYIR** görünüyordu. Deneyin EVET listesinde devlet 1 ve 2 iki kez sayıldı. Bu iki koşunun RNG'si 169. aya kadar aynı, ilk ayrışma 170. ayda. Eski deneyin kabulüyle dar adayın reddi arasındaki bütün farkı doğrudan mükerrer ağırlığa yüklemek mümkün değil. Aynı kararı oy öncesi kayıttan tekrar ölçen deney ayrı yürütülüyor.
+
+Dört Save8 girdi türü P60, dar P62 ve geniş P61'de açıldı. İlk normalleştirme ve ikinci yazım SHA'ları K0 ile K1 arasında dört girdide de birebir. Yazar kaydının ilk yükleme sonrası ham baytları normalleşti. İkinci yazımda P58, P59 ve P61 örnekleri kararlı. Gerçek P60 500/123 ay 180 girdisinde devlet 8, 16 ve 20'nin türetilmiş net enerji alanları ikinci yüklemede değişti. Bu üç değer ve onların önce/sonrası K0 ve K1'de birebir. RNG yerinde kaldı. Bu eski yeniden hesaplama farkı kaynak veya Etki aktarımı olarak sayılmadı. Ayrı ekonomi gözlemcisi aynı Save8 ve RNG'yi korudu. [Dört girişin ham sonuçları](evidence/p62-konsey-dar-kabul0/kayit/sonuc.json)

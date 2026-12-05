@@ -1,17 +1,13 @@
 """K0, K1 ve K2 doğal koşularını ortak oyun ufkunda karşılaştır."""
 import argparse
-import importlib.util
+from runpy import run_path
+from types import SimpleNamespace
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "reports/codex/evidence"
-SPEC = importlib.util.spec_from_file_location(
-    "p61_ozet", ROOT / "research/p61-konsey-borsa0/ozet.py"
-)
-P61 = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(P61)
-
+P61 = SimpleNamespace(**run_path(str(ROOT / "research/p61-konsey-borsa0/ozet.py")))
 
 def full(path):
     if not path:
