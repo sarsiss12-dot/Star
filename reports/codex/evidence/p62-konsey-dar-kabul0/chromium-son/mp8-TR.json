@@ -1,0 +1,326 @@
+{
+ "results": [
+  {
+   "name": "TR0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 29529
+  },
+  {
+   "name": "R0 TB fikstürü + C → B Transit İzni (MP komutu); izinle B → host rotası açık",
+   "status": "PASS",
+   "ms": 2765
+  },
+  {
+   "name": "R1 B gerçek masadan ▣ kargo → host gelen kutusundan KABUL; konvoy yolda (yüklendi, teslim edilmedi), B'den bir kez düştü",
+   "status": "PASS",
+   "ms": 16893
+  },
+  {
+   "name": "R2 host kaydeder → kapanış → relay yeniden → YENİ oda → DEVAM ET: ticaret durumu (sözleşme / konvoy / makbuz) ve stoklar kayıt öncesiyle birebir",
+   "status": "PASS",
+   "ms": 44341
+  },
+  {
+   "name": "R3 B ana menü ODAYA KATIL + yeni kod, C davet bağlantısı → kendi devletleri; B aynasında konvoy host ile aynı",
+   "status": "PASS",
+   "ms": 38266
+  },
+  {
+   "name": "R4 oyun ilerler: kargo BİR kez teslim (host +80 min, B yeniden ödemez); 60 gün sonra ikinci teslim yok",
+   "status": "PASS",
+   "ms": 2243
+  }
+ ],
+ "metrics": {
+  "scen": "TR",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 694,
+    "buildMs": 1043,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 1348,
+    "buildMs": 1620,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 25.7,
+      "p95": 103.1,
+      "max": 103.1
+     },
+     "longtask": {
+      "n": 38,
+      "med": 95,
+      "p95": 161,
+      "max": 180
+     },
+     "heapMB": 18,
+     "dom": 740,
+     "intervals": 2,
+     "timeouts": 1,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 4,
+       "med": 82.4,
+       "p95": 225.1,
+       "max": 225.1
+      },
+      "refresh": {
+       "n": 2,
+       "med": 12.6,
+       "p95": 12.6,
+       "max": 12.6
+      },
+      "longtask": {
+       "n": 35,
+       "med": 88,
+       "p95": 157,
+       "max": 159
+      },
+      "builds": 4,
+      "deltas": 4,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 39,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 4,
+       "med": 97.4,
+       "p95": 224.1,
+       "max": 224.1
+      },
+      "refresh": {
+       "n": 2,
+       "med": 11.8,
+       "p95": 11.8,
+       "max": 11.8
+      },
+      "longtask": {
+       "n": 31,
+       "med": 103,
+       "p95": 175,
+       "max": 190
+      },
+      "builds": 4,
+      "deltas": 4,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 34,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 58627,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "ai1": {
+   "fx": {
+    "h": 30,
+    "n3": 25,
+    "n6": 28
+   },
+   "r0": {
+    "route": true
+   },
+   "cid": 1,
+   "r1": {
+    "s0": {
+     "h": 3000,
+     "b": 3000,
+     "c": 3000
+    },
+    "s1": {
+     "h": 3000,
+     "b": 2920,
+     "c": 3000
+    },
+    "v": {
+     "id": 1,
+     "status": "moving",
+     "at": 40,
+     "step": 1,
+     "loaded": 80,
+     "route": [
+      28,
+      40,
+      15,
+      25,
+      11,
+      6,
+      30
+     ]
+    }
+   },
+   "preSave": {
+    "stock": {
+     "h": 3000,
+     "b": 2920,
+     "c": 3000
+    },
+    "v": {
+     "id": 1,
+     "status": "moving",
+     "at": 40,
+     "step": 1,
+     "loaded": 80,
+     "route": [
+      28,
+      40,
+      15,
+      25,
+      11,
+      6,
+      30
+     ]
+    },
+    "day": 29
+   },
+   "saveId": "s-761364a76ca4ef68",
+   "code1": "QJG3Y",
+   "postLoad": {
+    "stock": {
+     "h": 3000,
+     "b": 2920,
+     "c": 3000
+    },
+    "v": {
+     "id": 1,
+     "status": "moving",
+     "at": 40,
+     "step": 1,
+     "loaded": 80,
+     "route": [
+      28,
+      40,
+      15,
+      25,
+      11,
+      6,
+      30
+     ]
+    },
+    "day": 29
+   },
+   "r3": {
+    "guest": {
+     "at": 40,
+     "step": 1,
+     "status": "moving"
+    },
+    "host": {
+     "at": 40,
+     "step": 1,
+     "status": "moving"
+    }
+   },
+   "r4": {
+    "v": {
+     "id": 1,
+     "status": "delivered",
+     "at": 30,
+     "step": 6,
+     "loaded": 80,
+     "route": [
+      28,
+      40,
+      15,
+      25,
+      11,
+      6,
+      30
+     ]
+    },
+    "s1": {
+     "h": 3080,
+     "b": 2920,
+     "c": 3000
+    },
+    "s2": {
+     "h": 3080,
+     "b": 2920,
+     "c": 3000
+    },
+    "guest": "delivered"
+   }
+  },
+  "relayPidTR": 59480,
+  "errors": []
+ }
+}

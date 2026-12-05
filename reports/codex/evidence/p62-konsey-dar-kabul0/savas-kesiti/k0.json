@@ -1,0 +1,525 @@
+{
+  "input": "acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c",
+  "loaded": "95376453eea279aa67443ec8aa4ca995f058140a1227f7084aef34ae9e8a5807",
+  "start": 5400,
+  "months": [
+    {
+      "day": 5430,
+      "rng": -134794198,
+      "save": "a784fdf8d06eca2edca5f3f0f3b01437f55b1d64c0f4ac6888efcefabffcfc67"
+    },
+    {
+      "day": 5460,
+      "rng": 861290551,
+      "save": "c934e90ec67afe3e6254978e22e257675595aaa2ad95eba2e4d95b94806505b3"
+    },
+    {
+      "day": 5490,
+      "rng": 1545245615,
+      "save": "45f373743ba959176a851b2405fc0acd069ea50263afc30ed9a8c0bfa5f879c1"
+    },
+    {
+      "day": 5520,
+      "rng": -1561813341,
+      "save": "b565b3043a6054ccb577c59b050e2fbec69357c7a8bc19b7344c4e74ca108cd1"
+    },
+    {
+      "day": 5550,
+      "rng": 660061248,
+      "save": "718075bc554e99a9a5bde75b249cd0d3a47785a30b6cd97c5081ce7266ba90ce"
+    },
+    {
+      "day": 5580,
+      "rng": -1796678641,
+      "save": "51aa0674a9bfe26441c5449c950e7c28171f020a7523a19ca6d1366b36526920"
+    },
+    {
+      "day": 5610,
+      "rng": 1726748788,
+      "save": "db90f2eddd094b1a336d4b1a2bb18f1a1bac8e642942fc9d8f96745b87282d44"
+    },
+    {
+      "day": 5640,
+      "rng": 1714926985,
+      "save": "43903fc52ab19287d2df92b5bd9fb4fe370648e21de6396bc130d9024391cf87"
+    },
+    {
+      "day": 5670,
+      "rng": 821251612,
+      "save": "6de2423ed170ac3993168aca9e6135099d974fdbf213584daeef328b7820b7e2"
+    },
+    {
+      "day": 5700,
+      "rng": 1111239076,
+      "save": "765103ea92c68ebba76b69d404ef82b2626b87f49067de81f6018a9394d6acc4"
+    },
+    {
+      "day": 5730,
+      "rng": -94565982,
+      "save": "8aee9a68304821fe01ab9f0d8edaab76959ec35b09f510d8acfb3aa3717d755a"
+    },
+    {
+      "day": 5760,
+      "rng": 1795780819,
+      "save": "27dd3e561dc41194cf7af6a3ffbf20b31ff921065abf5a26f956f71a1c012cbd"
+    },
+    {
+      "day": 5790,
+      "rng": -2055843601,
+      "save": "f3c79b09945f8cc609c0b87f5d934536f5773c512ae6c14934d9824f6cd28b76"
+    },
+    {
+      "day": 5820,
+      "rng": -412770582,
+      "save": "3b288f8643c478948040819327d7370be721693aae5d826794fc74431d9b6868"
+    },
+    {
+      "day": 5850,
+      "rng": -1928875913,
+      "save": "32e49e636022ce17eef2197cfc8f1fe15b10e90cebd2efa3230a37e10dc97469"
+    },
+    {
+      "day": 5880,
+      "rng": -981579761,
+      "save": "a627ee94b6e9e489b39f1e7590d560b6975b00356af210d69ebf7109089d35ae"
+    },
+    {
+      "day": 5910,
+      "rng": 781799352,
+      "save": "d84e512385c658d207d8b47bda7f9657f6e28d1574eadc5f891a58ee504adcaf"
+    },
+    {
+      "day": 5940,
+      "rng": 1289083425,
+      "save": "7dff986cde954a91b50205e513dbbb072e0b8bf307f46e1a57619854fd971545"
+    },
+    {
+      "day": 5970,
+      "rng": 47226279,
+      "save": "734bda00cc2eb78f3a8be6e1f1c171265db8fac9a081fdf4c54704d298d05f86"
+    },
+    {
+      "day": 6000,
+      "rng": -1314936961,
+      "save": "9242f538308cdccc240c51f529d4173e62e4472098b3cb59a2fe265a1cf1738d"
+    },
+    {
+      "day": 6030,
+      "rng": -1943441834,
+      "save": "4be91f8404b89b2ead0cd65bee20aab6961ce377fbef8c68699e9ad033dd633a"
+    },
+    {
+      "day": 6060,
+      "rng": 211160761,
+      "save": "ef9742b16d87d77a8bb105ec441ec7d1a341a6a5f28dcc68f6fec6a5d6fb1982"
+    },
+    {
+      "day": 6090,
+      "rng": -1324342673,
+      "save": "e1528ed24fcd166db47cf0696b173768081e401c2c831d3d66416224eebced39"
+    },
+    {
+      "day": 6120,
+      "rng": 1299662495,
+      "save": "96c789772c481f147bd2f9ce86ea8f67006a85e056bbda13f3deee8619a7ed48"
+    },
+    {
+      "day": 6150,
+      "rng": -1417087685,
+      "save": "9ed68536ab0e81967cdc76dc5f2ac1d25252f0c10599ec2d53c8d4e7225f40db"
+    }
+  ],
+  "charges": [
+    {
+      "day": 5640,
+      "actor": 2,
+      "target": 14,
+      "goal": "boyun",
+      "before": 734.163340654651,
+      "after": 734.163340654651,
+      "paid": 0,
+      "energy": 14093.935464124768,
+      "netEnergy": 139.21278103857463,
+      "fleetCost": 165.75000000000006
+    },
+    {
+      "day": 6030,
+      "actor": 7,
+      "target": 16,
+      "goal": "fetih",
+      "before": 3825.0000027232873,
+      "after": 3800.0000027232873,
+      "paid": 25,
+      "energy": 9913.823571966195,
+      "netEnergy": -64.32389211018767,
+      "fleetCost": 703.5391999999994
+    },
+    {
+      "day": 6030,
+      "actor": 15,
+      "target": 1,
+      "goal": "boyun",
+      "before": 1095.9319379828542,
+      "after": 1050.9319379828542,
+      "paid": 45,
+      "energy": 8874.196218341336,
+      "netEnergy": 166.8706816868057,
+      "fleetCost": 647.9899999999996
+    }
+  ],
+  "fronts": [
+    {
+      "sides": [
+        2,
+        14
+      ],
+      "opened": 5640,
+      "ended": 5730,
+      "kind": "declaration",
+      "campaign": 13,
+      "reason": "crisis|actor:2"
+    },
+    {
+      "sides": [
+        7,
+        16
+      ],
+      "opened": 6030,
+      "ended": 6090,
+      "kind": "declaration",
+      "campaign": 14,
+      "reason": "exhaustion-lock|actor:16"
+    },
+    {
+      "sides": [
+        15,
+        1
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "declaration",
+      "campaign": 15,
+      "reason": null
+    },
+    {
+      "sides": [
+        8,
+        15
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 15,
+      "reason": null
+    },
+    {
+      "sides": [
+        6,
+        15
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 15,
+      "reason": null
+    },
+    {
+      "sides": [
+        16,
+        15
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 15,
+      "reason": null
+    },
+    {
+      "sides": [
+        3,
+        15
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 15,
+      "reason": null
+    },
+    {
+      "sides": [
+        11,
+        6
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "declaration",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        16,
+        11
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        9,
+        16
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        4,
+        9
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        3,
+        9
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        10,
+        9
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        3,
+        11
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        2,
+        6
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "declaration",
+      "campaign": 27,
+      "reason": null
+    },
+    {
+      "sides": [
+        8,
+        2
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 27,
+      "reason": null
+    },
+    {
+      "sides": [
+        1,
+        2
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 27,
+      "reason": null
+    },
+    {
+      "sides": [
+        16,
+        2
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 27,
+      "reason": null
+    },
+    {
+      "sides": [
+        3,
+        2
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 27,
+      "reason": null
+    },
+    {
+      "sides": [
+        6,
+        9
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        8,
+        3
+      ],
+      "opened": 6090,
+      "ended": null,
+      "kind": "declaration",
+      "campaign": 33,
+      "reason": null
+    },
+    {
+      "sides": [
+        16,
+        8
+      ],
+      "opened": 6090,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 33,
+      "reason": null
+    },
+    {
+      "sides": [
+        6,
+        8
+      ],
+      "opened": 6090,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 33,
+      "reason": null
+    },
+    {
+      "sides": [
+        7,
+        9
+      ],
+      "opened": 6090,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 20,
+      "reason": null
+    },
+    {
+      "sides": [
+        6,
+        7
+      ],
+      "opened": 6090,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 14,
+      "reason": null
+    },
+    {
+      "sides": [
+        0,
+        3
+      ],
+      "opened": 6120,
+      "ended": null,
+      "kind": "declaration",
+      "campaign": 38,
+      "reason": null
+    },
+    {
+      "sides": [
+        4,
+        0
+      ],
+      "opened": 6120,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 38,
+      "reason": null
+    },
+    {
+      "sides": [
+        10,
+        0
+      ],
+      "opened": 6120,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 38,
+      "reason": null
+    },
+    {
+      "sides": [
+        16,
+        0
+      ],
+      "opened": 6120,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 38,
+      "reason": null
+    },
+    {
+      "sides": [
+        6,
+        0
+      ],
+      "opened": 6120,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 38,
+      "reason": null
+    },
+    {
+      "sides": [
+        7,
+        0
+      ],
+      "opened": 6150,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 38,
+      "reason": null
+    },
+    {
+      "sides": [
+        3,
+        7
+      ],
+      "opened": 6150,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 14,
+      "reason": null
+    }
+  ],
+  "end": null
+}

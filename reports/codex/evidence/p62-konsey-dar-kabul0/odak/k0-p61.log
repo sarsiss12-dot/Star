@@ -1,0 +1,101 @@
+✗ A/E · İlk Ticaret Standardı ve gerçek kriz başka teklifi tüketmez — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ {
++   age: 22,
++   backers: [
++     1,
++     2
++   ],
++   by: 1,
++   key: 'arastirma',
++   target: null
++ }
+- null
+
+    at /workspace/Star-p62/tests/p61_konsey_borsa_test.js:30:10
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p61_konsey_borsa_test.js:26:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ B/C · Parya sırası kolun kuralına uyar, borsa kararı ret ve insan oyunu korur — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'piyasaReg'
+- 'borsaKur'
+
+    at /workspace/Star-p62/tests/p61_konsey_borsa_test.js:51:12
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p61_konsey_borsa_test.js:41:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ D · Limansız tüccar ve desteksiz otomatik son seçenek borsa açmaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0.7 !== 0
+
+    at /workspace/Star-p62/tests/p61_konsey_borsa_test.js:72:10
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p61_konsey_borsa_test.js:64:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ E/F · Geçersizleşen parya yerine gelen yasa kendi üç aylık kampanyasını alır — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'borsaKur'
+- undefined
+
+    at /workspace/Star-p62/tests/p61_konsey_borsa_test.js:84:10
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p61_konsey_borsa_test.js:79:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ G · Destek ve yaş korunur, üye olmayanlar çift ağırlık yazamaz, geçersiz yasa masaya gelmez — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at /workspace/Star-p62/tests/p61_konsey_borsa_test.js:111:10
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p61_konsey_borsa_test.js:89:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ G · Aktif kampanya Save8 üzerinden aynı harcamasız kararı ve oy sırasını üretir — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(h.run("!G.council.agenda.some(a=>a.key==='arastirma')&&G.council.agenda.some(a=>a.key==='gocSerbest')"))
+
+    at /workspace/Star-p62/tests/p61_konsey_borsa_test.js:126:3
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p61_konsey_borsa_test.js:114:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✓ F · İnsan bedelli tasarı sunar, kampanya yürür ve kayıtlı EVET/HAYIR yalnız doğru belirteçle işlenir
+GEÇEN: 1 KALAN: 6

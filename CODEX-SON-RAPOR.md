@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[P62-KONSEY-DAR-KABUL.0 · P60 önceliklerini koruyan Konsey doğruluk düzeltmesi, 500/123 ay 171 ve 525 teslimat, tam Node yeni FAIL sıfır, yayın kapıları açık.](reports/codex/P62-KONSEY-DAR-KABUL0-SONUC.md)
+
 [P61-KONSEY-BORSA-ÖNCELİK.0 · Konsey kampanyası doğru teklife bağlanır, destekçi tek oy kullanır ve geçerli olağan gündem sıra alır. Doğal borsa 1/10 → 2/10, 286 gerçek teslimat. Yayın beklemede.](reports/codex/P61-KONSEY-BORSA-ONCELIK0-SONUC.md)
 
 [P60-BORSA-DOĞAL-KABUL.0 (Claude, p58 kimliği korunur, yayın yok) · Konsey borsayı AI'nın kendi ekonomik ihtiyacıyla öneriyor (eşik aynı; boşa giden oturumlar: kriz dışı Savunma Paktı, aynı hedefe yeniden oylama, reddedilmiş parya); doğal 10 galaksinin 1'inde borsa açıldı (500/123, 153. ay: 341 AI–AI teslim); ilan ücreti yalnız eşleşmede; 500/16 kontrollü 5/5 tohumda AI–AI teslim; AI aylık / sabit fiyatlı ilan; KAPI 0 / A / B / C TAMAM, D KISMEN (savaş üst kenarı), E KISMEN (perf sınırda, Android NOT RUN)](reports/codex/P60-BORSA-DOGAL-KABUL0-SONUC.md)

@@ -570,7 +570,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='X')await require('./helpers/reinf-route0-mp.cjs')({test,pg,metrics,sleep,shot,assert,wait,tap,settle,advance});
   if(SCEN==='I')await require('./helpers/mp-sync-fed1-soak.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,settle});
   if(SCEN==='TZ')await require('./helpers/ticaret-son-eksikler0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,cmd,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS,lanes});
-  if(SCEN==='CB')await require('./helpers/p61-konsey-mp.cjs')({test,pg,metrics,wait,tap,settle,cmd,shot});
+  if(SCEN==='CB')await require('./helpers/p61-konsey-mp.cjs')({test,pg,metrics,wait,tap,settle,cmd,shot,lanes});
   if(SCEN==='TL')await require('./helpers/ticaret-agi0-mp.cjs')({test,pg,tap,wait,settle,assert,cmd,shot});
   if(SCEN==='H')await require('./helpers/perf-sinir0-mp.cjs')({test,pg,metrics,out,sleep,assert,lanes,wait,tap,settle,syncCheck});
   if(SCEN==='J')await require('./helpers/mp-sync-fed1-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},

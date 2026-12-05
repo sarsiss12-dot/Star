@@ -1,0 +1,80 @@
+✗ Eski kayıt yanlış bağlanmış gündemi saklar, başka yasa bu desteği ve sponsoru kullanamaz — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(h.run("G.council.vote.key==='ticaretStd'&&G.council.vote.sponsor===null"))
+
+    at /workspace/Star-p62/tests/p62_konsey_dar_test.js:28:3
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p62_konsey_dar_test.js:22:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ Mükerrer destek ve vasal aynı ağırlığı iki kez yazamaz — AssertionError [ERR_ASSERTION]: yalnız üye 1 ve 2 destekçi oyu yazmalı
+    at /workspace/Star-p62/tests/p62_konsey_dar_test.js:37:3
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p62_konsey_dar_test.js:32:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ Geçersiz parya eski ikna ve Etkiyi yeni tasarıya taşımaz — AssertionError [ERR_ASSERTION]: sonraki oylama yeni üç ay almalı, ikna ve ödeme taşınmamalı
+    at /workspace/Star-p62/tests/p62_konsey_dar_test.js:52:3
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p62_konsey_dar_test.js:44:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ Konseyden ayrılan sponsorun tasarısı açık oya dönüşmez — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(h.run("!G.council.vote&&G.council.campaign.key!=='arastirma'&&G.council.campaign.left===3"))
+
+    at /workspace/Star-p62/tests/p62_konsey_dar_test.js:61:3
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p62_konsey_dar_test.js:57:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ Açık kampanya kuyruk yaş sınırını aşsa da yalnız kendi maddesini tüketir — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(h.run("retained&&G.council.vote?.key==='arastirma'&&G.council.agenda.some(a=>a.key==='bilim')&&G.council.agenda.some(a=>a.key==='serbest')"))
+
+    at /workspace/Star-p62/tests/p62_konsey_dar_test.js:69:3
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p62_konsey_dar_test.js:64:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ Bozuk destek listesi boş oy ağırlığı alır — diplomacy.js:7901
+    for (const b of a.backers){
+                      ^
+
+TypeError: a.backers is not iterable
+    at topAgenda (diplomacy.js:7901:23)
+    at prepareCouncilVote (diplomacy.js:7929:54)
+    at evalmachine.<anonymous>:1:71
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-p62/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-p62/tests/p62_konsey_dar_test.js:74:5
+    at test (/workspace/Star-p62/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-p62/tests/p62_konsey_dar_test.js:72:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+GEÇEN: 0 KALAN: 6

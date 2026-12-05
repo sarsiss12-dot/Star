@@ -1,0 +1,25 @@
+{
+  "changes": 8519,
+  "categories": {
+    "/emps/#/inc": 100,
+    "/emps/#/_supAt": 19,
+    "/emps/#/_gateAt": 19,
+    "/emps/#/_prof": 18,
+    "/emps/#/_trAt": 14,
+    "/emps/#/cgNeed": 8,
+    "/emps/#/foodNeed": 8,
+    "/emps/#/mods": 9,
+    "/emps/#/fleetAlloyUp": 1,
+    "/emps/#/_trCache": 4150,
+    "/emps/#/_trSig": 4,
+    "/emps/#/trade": 4150,
+    "/emps/#/fleetUp": 1,
+    "/emps/#/luxury": 3,
+    "/emps/#/luxImport": 5,
+    "/emps/#/_powC": 3,
+    "/emps/#/_press": 1,
+    "/emps/#/_powAt": 3,
+    "/emps/#/_pressAt": 2,
+    "/emps/#/emblem": 1
+  }
+}

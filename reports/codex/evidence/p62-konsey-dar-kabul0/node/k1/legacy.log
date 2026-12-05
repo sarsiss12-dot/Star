@@ -1,0 +1,34 @@
+faz85e_event_inbox_continuity_test.js        adaptörsüz GEÇEN: 118   KALAN: 33 adaptörlü GEÇEN: 125   KALAN: 26
+faz86b_deal_engine_test.js                   adaptörsüz GEÇEN: 127   KALAN: 16 adaptörlü GEÇEN: 143   KALAN: 0
+faz86c_1_quote_effective_plan_test.js        adaptörsüz GEÇEN: 97   KALAN: 5   adaptörlü GEÇEN: 102   KALAN: 0
+faz86c_2_transaction_test.js                 adaptörsüz GEÇEN: 106   KALAN: 5  adaptörlü GEÇEN: 111   KALAN: 0
+faz86c_3_ai_negotiation_test.js              adaptörsüz GEÇEN: 86   KALAN: 4   adaptörlü GEÇEN: 90   KALAN: 0
+faz86c_4_reciprocal_offers_test.js           adaptörsüz GEÇEN: 95   KALAN: 3   adaptörlü GEÇEN: 98   KALAN: 0
+faz86c_6_transaction_acceptance_test.js      adaptörsüz                        adaptörlü GEÇEN: 534 KALAN: 0
+faz86c_strict_deal_ai_test.js                adaptörsüz GEÇEN: 141   KALAN: 6  adaptörlü GEÇEN: 147   KALAN: 0
+faz86e_diplomacy_center_test.js              adaptörsüz GEÇEN: 40 KALAN: 5     adaptörlü GEÇEN: 44 KALAN: 1
+faz86f_ai_balance_test.js                    adaptörsüz GEÇEN: 22 KALAN: 3     adaptörlü GEÇEN: 25 KALAN: 0
+faz87d_offer_repetition_test.js              adaptörsüz GEÇEN: 7 KALAN: 17     adaptörlü GEÇEN: 24 KALAN: 0
+faz94c_camera_trade_test.js                  adaptörsüz GEÇEN: 31 KALAN: 1     adaptörlü GEÇEN: 32 KALAN: 0
+faz95c1_diplomacy_test.js                    adaptörsüz GEÇEN: 22 KALAN: 10    adaptörlü GEÇEN: 25 KALAN: 7
+faz95e2_regression_test.js                   adaptörsüz GEÇEN: 3 KALAN: 5      adaptörlü GEÇEN: 8 KALAN: 0
+faz95e_inbox_test.js                         adaptörsüz GEÇEN: 7 KALAN: 13     adaptörlü GEÇEN: 20 KALAN: 0
+faz95e_news_test.js                          adaptörsüz GEÇEN: 18 KALAN: 2     adaptörlü GEÇEN: 19 KALAN: 1
+faz95e_ui_save_test.js                       adaptörsüz GEÇEN: 12 KALAN: 5     adaptörlü GEÇEN: 17 KALAN: 0
+faz96b_economy_test.js                       adaptörsüz GEÇEN: 20 KALAN: 1     adaptörlü GEÇEN: 21 KALAN: 0
+faz96c3_ui_test.js                           adaptörsüz GEÇEN: 20 KALAN: 4     adaptörlü GEÇEN: 24 KALAN: 0
+faz96h52_politics_test.js                    adaptörsüz GEÇEN: 26 KALAN: 1     adaptörlü GEÇEN: 27 KALAN: 0
+mp3_core_test.js                             adaptörsüz GEÇEN: 4 KALAN: 7      adaptörlü GEÇEN: 11 KALAN: 0
+mp4_core_test.js                             adaptörsüz GEÇEN: 2 KALAN: 12     adaptörlü GEÇEN: 14 KALAN: 0
+mp71_bridge_test.js                          adaptörsüz GEÇEN: 2 KALAN: 7      adaptörlü GEÇEN: 9 KALAN: 0
+mp74_notice_test.js                          adaptörsüz GEÇEN: 2 KALAN: 4      adaptörlü GEÇEN: 6 KALAN: 0
+mp84_notice_identity_test.js                 adaptörsüz GEÇEN: 4 KALAN: 1      adaptörlü GEÇEN: 5 KALAN: 0
+mp_deal_sys0_test.js                         adaptörsüz GEÇEN: 7 KALAN: 2      adaptörlü GEÇEN: 9 KALAN: 0
+mp_diplo5_lux_mp_test.js                     adaptörsüz GEÇEN: 0 KALAN: 3      adaptörlü GEÇEN: 3 KALAN: 0
+mp_diplo5_spynet_test.js                     adaptörsüz GEÇEN: 8 KALAN: 2      adaptörlü GEÇEN: 10 KALAN: 0
+mp_emir_guvence0_test.js                     adaptörsüz                        adaptörlü GEÇEN: 13 KALAN: 0
+mp_sync_fed0_peacewith_test.js               adaptörsüz GEÇEN: 5 KALAN: 1      adaptörlü GEÇEN: 6 KALAN: 0
+mp_sync_fed0_resume_test.js                  adaptörsüz GEÇEN: 0 KALAN: 1      adaptörlü GEÇEN: 1 KALAN: 0
+mp_techlux0_intel_test.js                    adaptörsüz GEÇEN: 2 KALAN: 1      adaptörlü GEÇEN: 3 KALAN: 0
+mp_techlux0_test.js                          adaptörsüz GEÇEN: 6 KALAN: 5      adaptörlü GEÇEN: 11 KALAN: 0
+ticaret_ag2_tx_test.js                       adaptörsüz GEÇEN: 7 KALAN: 1      adaptörlü GEÇEN: 8 KALAN: 0

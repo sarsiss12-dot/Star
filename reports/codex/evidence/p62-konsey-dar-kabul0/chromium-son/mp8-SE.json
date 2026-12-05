@@ -1,0 +1,253 @@
+{
+ "results": [
+  {
+   "name": "SE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 2 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 20134
+  },
+  {
+   "name": "H0 fikstür (host): AI O ↔ AI X savaşta, B ile O müttefik; AI F B'ye savaş açar, B yorgunluğu 88; F'ye 8 bilinen sistem",
+   "status": "PASS",
+   "ms": 1329
+  },
+  {
+   "name": "H1 misafir \"Büyük armalar\" düğmesi çalışır (kapı engeli yok)",
+   "status": "PASS",
+   "ms": 7576
+  },
+  {
+   "name": "H2 lojistik: filo seçili değilken ikmal limanları + ipucu (misafir ve host)",
+   "status": "PASS",
+   "ms": 14835
+  },
+  {
+   "name": "H3 misafir Savaş Merkezi: yorgunluk %88 + %85 uyarısı (host değeri), rakip BİLİNMİYOR",
+   "status": "PASS",
+   "ms": 2171
+  },
+  {
+   "name": "H4 misafir HARİTADAN HEDEF SEÇ: 6+ sistem gerçek harita dokunuşuyla; host önizlemesi talep bedeli > 0",
+   "status": "PASS",
+   "ms": 13222
+  },
+  {
+   "name": "H5 misafir TÜMÜNÜ KENARA AL: kartlar gizlenir, karar verilmez",
+   "status": "PASS",
+   "ms": 1707
+  },
+  {
+   "name": "H6 misafir Savaşa Yardım Teklif Et: müttefik O'nun X savaşına katılım VER + 300 alaşım İSTE → host kaydı",
+   "status": "PASS",
+   "ms": 9742
+  }
+ ],
+ "metrics": {
+  "scen": "SE",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 1,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 1007,
+    "buildMs": 1174,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 11.7,
+      "p95": 11.7,
+      "max": 11.7
+     },
+     "longtask": {
+      "n": 19,
+      "med": 77,
+      "p95": 112,
+      "max": 112
+     },
+     "heapMB": 18,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 41.5,
+       "p95": 245.8,
+       "max": 245.8
+      },
+      "refresh": {
+       "n": 1,
+       "med": 10,
+       "p95": 10,
+       "max": 10
+      },
+      "longtask": {
+       "n": 16,
+       "med": 76,
+       "p95": 95,
+       "max": 95
+      },
+      "builds": 3,
+      "deltas": 3,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 29,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 56014,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 7
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   }
+  ],
+  "saha": {
+   "fx": {
+    "O": 2,
+    "X": 3,
+    "F": 4,
+    "fsys": 9,
+    "front": 1
+   },
+   "h1": {
+    "b0": false,
+    "on": true,
+    "blocked": ""
+   },
+   "h2B": {
+    "on": true,
+    "ports": 3
+   },
+   "h2H": {
+    "on": true,
+    "ports": 1
+   },
+   "h3": {
+    "ok": true,
+    "pct": true,
+    "warn": true,
+    "unk": true
+   },
+   "h4": {
+    "cands": 8,
+    "picked": 7,
+    "sel": 7,
+    "preview": true,
+    "cost": 25
+   },
+   "h5": {
+    "card": true,
+    "after": 0
+   },
+   "h6": {
+    "give": 1,
+    "before": {
+     "war": false,
+     "ala": 8000
+    },
+    "after": {
+     "war": false,
+     "ala": 8000,
+     "offers": 1
+    },
+    "trace": [
+     {
+      "tx": "0hyulw",
+      "step": "draft",
+      "at": 1796450172705,
+      "day": 2,
+      "to": 2,
+      "give": [
+       {
+        "t": "warJoin",
+        "front": 1,
+        "target": 3
+       }
+      ],
+      "want": [
+       {
+        "t": "res"
+       }
+      ]
+     },
+     {
+      "tx": "0hyulw",
+      "step": "send",
+      "at": 1796450172705,
+      "day": 2,
+      "cid": "j1_8_woos0hyulw",
+      "kind": "offer"
+     },
+     {
+      "tx": "0hyulw",
+      "step": "reply",
+      "at": 1796450172852,
+      "day": 2,
+      "status": "ok",
+      "code": null,
+      "offer": 1,
+      "dup": false
+     },
+     {
+      "tx": "0hyulw",
+      "step": "msg",
+      "at": 1796450172907,
+      "day": 2,
+      "ok": true,
+      "msg": "Tharaeth Lejyonu reddetti"
+     }
+    ]
+   }
+  },
+  "errors": []
+ }
+}

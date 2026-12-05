@@ -2,10 +2,10 @@
 
 const assert = require('node:assert/strict');
 
-module.exports = async ({test,pg,metrics,wait,tap,settle,cmd,shot}) => {
+module.exports = async ({test,pg,metrics,wait,tap,settle,cmd,shot,lanes}) => {
   const {H,B,C} = pg;
   const ids = await Promise.all([B,C].map(p => p.evaluate(() => MP1Join.empireId)));
-  await test('CB1 destekli Konsey gündemi açılır, üç insanın oyunu motor bekler',async () => {
+  await test('CB1 geçersiz kampanya yerine üç ay hazırlık alan borsa oyu üç insanı bekler',async () => {
     metrics.p61 = await H.evaluate(([b,c]) => {
       MP1Host.host.local({kind:'speed',value:0});
       const humans = [0,b,c];
@@ -28,7 +28,13 @@ module.exports = async ({test,pg,metrics,wait,tap,settle,cmd,shot}) => {
       senate.members = members;
       senate.firstLaw = null;senate.laws.ticaretStd = true;
       senate.agenda = [{key:'borsaKur',by:supporters[0].id,backers:supporters.map(e=>e.id),age:22,target:null}];
+      const target = supporters[0];
+      target.threat=100;
       prepareCouncilVote();
+      if(senate.campaign?.key !== 'parya')throw Error('Beklenen parya kampanyası açılmadı');
+      target.threat=0;
+      for(let m=0;m<3;m++){G.day+=30;councilTick();}
+      if(senate.vote)throw Error('Geçersizleşen parya yerine borsa erken oylanıyor');
       if(senate.campaign?.key !== 'borsaKur')throw Error('Beklenen kampanya açılmadı');
       const before = {key:senate.campaign.key,left:senate.campaign.left,open:marketOpen()};
       for(let m=0;m<3;m++){G.day+=30;councilTick();}
@@ -54,6 +60,17 @@ module.exports = async ({test,pg,metrics,wait,tap,settle,cmd,shot}) => {
     }
     await clickVote(B,true);
     await wait(H,b => G.council.vote?.yes.includes(b),ids[0]);
+    await lanes.B.down();
+    try{
+      await wait(B,() => MP1Join.ws?.readyState !== WebSocket.OPEN);
+      const retained = await H.evaluate(b => G.council.vote?.yes.filter(id=>id===b).length,ids[0]);
+      assert.equal(retained,1,'bağlantı kesilince host tek oyu korur');
+    }finally{
+      await lanes.B.up();
+    }
+    await wait(B,b => MP1Join.ws?.readyState===WebSocket.OPEN&&MP1Join.empireId===b&&
+      G.council.vote?.key==='borsaKur',ids[0]);
+    await settle('p62-misafir-geri-dondu');
     await clickVote(C,false);
     await wait(H,c => G.council.vote?.no.includes(c),ids[1]);
     assert(await H.evaluate(() => !!G.council.vote&&!marketOpen()));

@@ -1,0 +1,224 @@
+{
+  "input": "acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c",
+  "loaded": "95376453eea279aa67443ec8aa4ca995f058140a1227f7084aef34ae9e8a5807",
+  "start": 5400,
+  "months": [
+    {
+      "day": 5430,
+      "rng": -134794198,
+      "save": "a784fdf8d06eca2edca5f3f0f3b01437f55b1d64c0f4ac6888efcefabffcfc67"
+    },
+    {
+      "day": 5460,
+      "rng": 861290551,
+      "save": "c934e90ec67afe3e6254978e22e257675595aaa2ad95eba2e4d95b94806505b3"
+    },
+    {
+      "day": 5490,
+      "rng": 1545245615,
+      "save": "45f373743ba959176a851b2405fc0acd069ea50263afc30ed9a8c0bfa5f879c1"
+    },
+    {
+      "day": 5520,
+      "rng": -1561813341,
+      "save": "b565b3043a6054ccb577c59b050e2fbec69357c7a8bc19b7344c4e74ca108cd1"
+    },
+    {
+      "day": 5550,
+      "rng": 660061248,
+      "save": "718075bc554e99a9a5bde75b249cd0d3a47785a30b6cd97c5081ce7266ba90ce"
+    },
+    {
+      "day": 5580,
+      "rng": -1796678641,
+      "save": "684e6eecd788f78be9096452739666095e74c181f755ecc0d3975a43804a0910"
+    },
+    {
+      "day": 5610,
+      "rng": 1726748788,
+      "save": "0409589f53ec2789b118ccfbd02d4dc669704ec2364943ec10b2e5260145f58a"
+    },
+    {
+      "day": 5640,
+      "rng": 1714926985,
+      "save": "354d50227baf42e1fae3f3e71c8b406d8088784321fcf485465309a51604f6b0"
+    },
+    {
+      "day": 5670,
+      "rng": 821251612,
+      "save": "ebdb38d5a94f8d5cfd32cc5aff379315a509625ffbf00d52de60404c7bea6337"
+    },
+    {
+      "day": 5700,
+      "rng": 1047297879,
+      "save": "1fd8fded90e17d1bb54ba721f8e3a1ad40f8dac926825dbe743be06e4d0f6662"
+    },
+    {
+      "day": 5730,
+      "rng": 1715185637,
+      "save": "3008bd9bbb354e553787cef94acf5a4a30e60b0080be4c88c06f38bf40376633"
+    },
+    {
+      "day": 5760,
+      "rng": -1593102622,
+      "save": "c42c81425a33020d9c62e2d28a07c280267258e829a038b5636ed47e6858960e"
+    },
+    {
+      "day": 5790,
+      "rng": -1341583337,
+      "save": "c48d4ca72bc7245abaf9576ea24e0e94247d3bd4d481b9618bb9df298fa854ce"
+    },
+    {
+      "day": 5820,
+      "rng": 1990020501,
+      "save": "cc0ca0d76cad4da9a32acf762dfa903696198c3cebb52a2d4378bdbf126e1398"
+    },
+    {
+      "day": 5850,
+      "rng": 537856367,
+      "save": "38bdeb8bba7ca86c2aab67d87f97a74961cd186e9eedb007e45d3be2e7539c1a"
+    },
+    {
+      "day": 5880,
+      "rng": -1546143437,
+      "save": "04f4c5c98ed829cf8092366eb1152a8ce592b4891128f7b61890fca2d43282f1"
+    },
+    {
+      "day": 5910,
+      "rng": 2112742686,
+      "save": "81f219ca1fa00125b97bc3aa9606b09e9d08b229d289d58e3a24c046d715ca38"
+    },
+    {
+      "day": 5940,
+      "rng": 156625276,
+      "save": "b8314053f2feec0abddc3e65ec9ce7a4cb66323ad62c149b3d89d80a1af7478f"
+    },
+    {
+      "day": 5970,
+      "rng": -133690215,
+      "save": "f5899c43fce73e4d41c7a57f91c1729385c4a6b59c12b963fc1e8370a5c21011"
+    },
+    {
+      "day": 6000,
+      "rng": -1326758764,
+      "save": "e33c13eba2cf96de0addd156c71c28a13415b88a7a71a0d5de6fcded6a83f067"
+    },
+    {
+      "day": 6030,
+      "rng": -450980109,
+      "save": "5640ade566d8435e1b291ece04408d7b7372f7ecfde398bb8b22a02bde4ec6a7"
+    },
+    {
+      "day": 6060,
+      "rng": 1327551604,
+      "save": "d10a8f44372ebadf8c281f4087bbc58006494a76753241f7a5465696c4f3563c"
+    },
+    {
+      "day": 6090,
+      "rng": 44482161,
+      "save": "300ea1f6ae5365e4fa4cb5e53098c39dc15ddbb59b7997769d2d65d3999d48d3"
+    },
+    {
+      "day": 6120,
+      "rng": -911304997,
+      "save": "68432b461d6e50fd47684bd0a4741242ce00c2502b827d827d0589df10fd2b0c"
+    },
+    {
+      "day": 6150,
+      "rng": -2115280643,
+      "save": "802ea0571525fcb15507ea5bc58ffe57550a3bc16b3304d8abd2df5214d098b3"
+    }
+  ],
+  "charges": [],
+  "fronts": [
+    {
+      "sides": [
+        2,
+        14
+      ],
+      "opened": 5640,
+      "ended": 5730,
+      "kind": "declaration",
+      "campaign": 13,
+      "reason": "crisis|actor:14"
+    },
+    {
+      "sides": [
+        1,
+        12
+      ],
+      "opened": 5970,
+      "ended": 6000,
+      "kind": "declaration",
+      "campaign": 14,
+      "reason": "crisis|actor:12"
+    },
+    {
+      "sides": [
+        5,
+        1
+      ],
+      "opened": 5970,
+      "ended": 6000,
+      "kind": "federation",
+      "campaign": 14,
+      "reason": "crisis|actor:1"
+    },
+    {
+      "sides": [
+        15,
+        1
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "declaration",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        8,
+        15
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        6,
+        15
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        16,
+        15
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        3,
+        15
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 16,
+      "reason": null
+    }
+  ],
+  "end": null
+}

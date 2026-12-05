@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const {fresh} = require('./helpers/dispatch-fixture');
 const {setup} = require('./helpers/96a-fixture');
 const {test,end} = require('./helpers/95e-fixture').harness();
+const broad = process.env.STARS_P61_POLICY === 'broad';
 
 function world(){
   const h = fresh(0,process.env.STARS_ROOT || undefined);
@@ -37,14 +38,18 @@ test('A/E · İlk Ticaret Standardı ve gerçek kriz başka teklifi tüketmez',(
   assert.equal(h.run('campaign()'),'arastirma');
 });
 
-test('B/C · Parya gerektiğinde önce gelir, tekrarında bekleyen gerçek ihtiyaca oy şansı verir',()=>{
+test('B/C · Parya sırası kolun kuralına uyar, borsa kararı ret ve insan oyunu korur',()=>{
   const h = world();
   h.run(`G.council.agenda=[proposal('borsaKur')];G.emps[3].threat=100;`);
   assert.equal(h.run('campaign()'),'parya');
   assert.equal(h.run('putToVote()'),'parya');
   assert.equal(h.run('G.council.vote.target'),3);
   h.run('cast(true);G.emps[2].threat=150;');
-  assert.equal(h.run('campaign()'),'borsaKur');
+  assert.equal(h.run('campaign()'),broad?'borsaKur':'parya');
+  if(!broad){
+    h.run('G.council.campaign=null;G.emps[2].threat=0;');
+    assert.equal(h.run('campaign()'),'borsaKur');
+  }
   assert.equal(h.run('putToVote()'),'borsaKur');
   assert.equal(h.run('G.council.vote.yes.includes(0)||G.council.vote.no.includes(0)'),false);
   assert(h.run("(()=>{const v=G.council.vote,ids=v.yes.concat(v.no);return new Set(ids).size===ids.length&&v.yes.includes(2);})()"),
@@ -52,6 +57,7 @@ test('B/C · Parya gerektiğinde önce gelir, tekrarında bekleyen gerçek ihtiy
   h.run('G.p.res.etk=2500;G.p.civics=["council"];');
   assert(h.run('cast(false).ok'));
   assert(h.run('!G.council.lastVote.passed&&!marketOpen()&&borsaKurRejectedRecently()'));
+  h.run('G.emps[2].threat=150;');
   assert.equal(h.run('campaign()'),'parya');
 });
 
@@ -90,10 +96,17 @@ test('G · Destek ve yaş korunur, üye olmayanlar çift ağırlık yazamaz, ge�
     agendaDesire=(e,key)=>key==='serbest'?1:0;
     agendaTick();
   `);
-  assert(h.run("G.council.agenda.length===6&&G.council.agenda.some(a=>a.key==='serbest')"));
-  assert.equal(h.run("JSON.stringify(G.council.agenda[0].backers)"),'[1,2]');
-  assert.equal(h.run('G.council.agenda[0].age'),44);
-  assert.equal(h.run('topAgenda(openResolutions(),true).key'),'arastirma');
+  assert(h.run("G.council.agenda.length<=6&&G.council.agenda.some(a=>a.key==='serbest')"),
+    h.run('JSON.stringify(G.council.agenda)'));
+  if(broad){
+    assert.equal(h.run("G.council.agenda.length"),6);
+    assert.equal(h.run("JSON.stringify(G.council.agenda[0].backers)"),'[1,2]');
+    assert.equal(h.run('G.council.agenda[0].age'),44);
+    assert.equal(h.run('topAgenda(openResolutions(),true).key'),'arastirma');
+  }else{
+    assert(h.run("!G.council.agenda.some(a=>a.key==='arastirma')"));
+    assert(h.run("!['arastirma','bilim'].includes(topAgenda().key)"));
+  }
   h.run('G.emps[1].dead=true;agendaTick();');
   assert.equal(h.run("G.council.agenda.some(a=>a.by===1)"),false);
 });
