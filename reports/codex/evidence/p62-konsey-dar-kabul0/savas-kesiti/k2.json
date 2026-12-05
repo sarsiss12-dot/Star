@@ -1,0 +1,249 @@
+{
+  "input": "acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c",
+  "loaded": "95376453eea279aa67443ec8aa4ca995f058140a1227f7084aef34ae9e8a5807",
+  "start": 5400,
+  "months": [
+    {
+      "day": 5430,
+      "rng": -134794198,
+      "save": "fb4cd8afa18fd4a1ab51ec39d5363a047f2aa7f220d423a586c40d6f7bd516d6"
+    },
+    {
+      "day": 5460,
+      "rng": 861290551,
+      "save": "5847722313dfe3c2321bbf889a6cf6d4c8c3b3fca9a98a96a72ceae0a63f7364"
+    },
+    {
+      "day": 5490,
+      "rng": 1545245615,
+      "save": "3c778df12c2f18fc3b9ca1057031d5301aacc774f5a5537cca3e3aae4557cccd"
+    },
+    {
+      "day": 5520,
+      "rng": -1561813341,
+      "save": "471048f12c38d87c2012e811f512e897d2cfdce29854fcfbcc468dfd98603c77"
+    },
+    {
+      "day": 5550,
+      "rng": 660061248,
+      "save": "7f0e51ca13640d33d080614ec34d732b8258e67bcaab34e6a581ef8e5405394c"
+    },
+    {
+      "day": 5580,
+      "rng": -1796678641,
+      "save": "f5d5f25dfd88062ac1ddc10ad8151c8289731385c404ca34036abb9cfbc1f269"
+    },
+    {
+      "day": 5610,
+      "rng": 1726748788,
+      "save": "0c1504dd30c7f207ec8d4b1bf3a415f72a3d838e4f32cdf3a5ffee00d819425c"
+    },
+    {
+      "day": 5640,
+      "rng": 1714926985,
+      "save": "5052e7e98d73af0539e02f89e68c560cc5746a41c5a1ec35fcb267051afb3030"
+    },
+    {
+      "day": 5670,
+      "rng": 821251612,
+      "save": "28bfbd7918c59782636834124bc959407864ac240646e6e31516aa8faa940760"
+    },
+    {
+      "day": 5700,
+      "rng": 1047297879,
+      "save": "51314ca53add793934f2b14cf7027e8792f44950425f29e190e8d00a19daa745"
+    },
+    {
+      "day": 5730,
+      "rng": 1715185637,
+      "save": "41c732706a252a60e43497e4541db8ccbfebee4926aaed9df6c05ace830fd0a0"
+    },
+    {
+      "day": 5760,
+      "rng": -1593102622,
+      "save": "273587572420f1b3e44fbb4fd31a5815a7d1ce2ca6962506cfba8cc01b86d7fc"
+    },
+    {
+      "day": 5790,
+      "rng": -1341583337,
+      "save": "8a874d67f41bab4fcee2388204a487be8da4b0b5aef5f5c2849b67d358f750e8"
+    },
+    {
+      "day": 5820,
+      "rng": 1990020501,
+      "save": "f848896a65f3cbfa9dd70ed4ee58a0399b939609dacd76e867a498dccdd1566e"
+    },
+    {
+      "day": 5850,
+      "rng": 537856367,
+      "save": "11e803deb5d63f17b28c987b6694f818fc7d9fa8aa3fe73e64656f219f982150"
+    },
+    {
+      "day": 5880,
+      "rng": -1546143437,
+      "save": "f6c21b982b24101e0381749826b1cb0de18881477d2d6a33fd356abac84f94a1"
+    },
+    {
+      "day": 5910,
+      "rng": 2112742686,
+      "save": "8465c940ae8cb1e4e80a3be74d72c20c8927b3f1dff0fa6d2596ad8915f7814f"
+    },
+    {
+      "day": 5940,
+      "rng": 156625276,
+      "save": "071a89d5024a9cb4c1b1c550e879fb71cb11bcb74d46d18eeb5fa2c7d67a9787"
+    },
+    {
+      "day": 5970,
+      "rng": -133690215,
+      "save": "21a008ba7a54fb032c343400a90fea31ede66a2bc7d69928847029742a334ff2"
+    },
+    {
+      "day": 6000,
+      "rng": -1326758764,
+      "save": "675eaae543a2010df8ee2fdf7e860b02cc0c925a3a65eb4b9b6c884bea022e11"
+    },
+    {
+      "day": 6030,
+      "rng": -450980109,
+      "save": "38f326cca70ff8142d94a916e970af374b4235e47636e245034af114146a8bf7"
+    },
+    {
+      "day": 6060,
+      "rng": 1327551604,
+      "save": "3955ee15df73b62dd6c10faf69f3a3d2c00f49274dbfa56c727ed66cc9210851"
+    },
+    {
+      "day": 6090,
+      "rng": 44482161,
+      "save": "e847e0cda5b04700e504f9cd8df246b7920deec0c00b09840c5e5c8d6ce7fb53"
+    },
+    {
+      "day": 6120,
+      "rng": -911304997,
+      "save": "e7af4f88132cc183dd398f700edb465517f119bc130c086d0222c988c4a773e4"
+    },
+    {
+      "day": 6150,
+      "rng": -2115280643,
+      "save": "4e6c35f3905a30fac8086dd73e958010260ab6be76540c96efd32f006a6c3b79"
+    }
+  ],
+  "charges": [
+    {
+      "day": 5640,
+      "actor": 2,
+      "target": 14,
+      "goal": "boyun",
+      "before": 734.163340654651,
+      "after": 734.163340654651,
+      "paid": 0,
+      "energy": 14093.935464124768,
+      "netEnergy": 139.21278103857463,
+      "fleetCost": 165.75000000000006
+    },
+    {
+      "day": 6030,
+      "actor": 15,
+      "target": 1,
+      "goal": "boyun",
+      "before": 1025.9319379828542,
+      "after": 980.9319379828542,
+      "paid": 45,
+      "energy": 8822.877718341339,
+      "netEnergy": 163.6706816868059,
+      "fleetCost": 647.9899999999996
+    }
+  ],
+  "fronts": [
+    {
+      "sides": [
+        2,
+        14
+      ],
+      "opened": 5640,
+      "ended": 5730,
+      "kind": "declaration",
+      "campaign": 13,
+      "reason": "crisis|actor:14"
+    },
+    {
+      "sides": [
+        1,
+        12
+      ],
+      "opened": 5970,
+      "ended": 6000,
+      "kind": "declaration",
+      "campaign": 14,
+      "reason": "crisis|actor:12"
+    },
+    {
+      "sides": [
+        5,
+        1
+      ],
+      "opened": 5970,
+      "ended": 6000,
+      "kind": "federation",
+      "campaign": 14,
+      "reason": "crisis|actor:1"
+    },
+    {
+      "sides": [
+        15,
+        1
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "declaration",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        8,
+        15
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        6,
+        15
+      ],
+      "opened": 6030,
+      "ended": null,
+      "kind": "federation",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        16,
+        15
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "overlord",
+      "campaign": 16,
+      "reason": null
+    },
+    {
+      "sides": [
+        3,
+        15
+      ],
+      "opened": 6060,
+      "ended": null,
+      "kind": "vassal",
+      "campaign": 16,
+      "reason": null
+    }
+  ],
+  "end": null
+}
