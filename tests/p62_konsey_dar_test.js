@@ -75,4 +75,12 @@ test('Bozuk destek listesi boş oy ağırlığı alır',()=>{
   assert(h.run("G.council.vote.key==='arastirma'&&G.council.vote.yes.includes(1)"));
 });
 
+test('Borsa için ihtiyaç yoksa teklif yok, kampanya puanı ayrı kalır',()=>{
+  const h=world();
+  h.run(`G.emps[1]._pers=G.emps[1].mizac='tuccar';`);
+  assert.equal(h.run("borsaKurNeed(G.emps[1]).d"),0);
+  assert.equal(h.run("agendaDesire(G.emps[1],'borsaKur')"),0);
+  assert(h.run("agendaDesire(G.emps[1],'borsaKur',true)>.45"));
+});
+
 end();

@@ -7678,7 +7678,7 @@ function hegemonyTick(){
 /* Bir üyenin bir yasaya duyduğu ihtiyaç (0–2 arası). Oylama
    sırasındaki `want` ile aynı ruhu taşır ama teklif AŞAMASINDA
    kullanılır: "bunu ben gündeme getirmek ister miyim?" */
-function agendaDesire(e, key){
+function agendaDesire(e, key, kampanya = false){
   const R = RESOLUTIONS[key];
   if (!R) return 0;
   const p = aiProfile(e);
@@ -7766,7 +7766,9 @@ function agendaDesire(e, key){
      reddedilen yasa 3 yıl ancak çok güçlü ihtiyaçla yeniden önerilir (bkz. borsaKurNeed açıklaması). */
   if (key === 'borsaKur'){
     const need = borsaKurNeed(e).d;
-    if (!need) return 0;
+    /* İhtiyaç kapısı teklif adayına aittir. Aleni kampanyada P60'ın
+       siyasi tutumu korunur; geçersiz teklif isteği otomatik HAYIR değildir. */
+    if (!need && !kampanya) return 0;
     d += need;
     if (mz === 'Tüccar') d += .45;
     if (mz === 'İzolasyonist') d -= .8;
@@ -8065,7 +8067,7 @@ function aiCampaignTick(){
     /* Ayda tek girişim, kampanya başına da tek */
     if (c.campaign.aiSpent && c.campaign.aiSpent[e.id]) continue;
 
-    const istek = (typeof agendaDesire === 'function') ? agendaDesire(e, key) : 0;
+    const istek = (typeof agendaDesire === 'function') ? agendaDesire(e, key, true) : 0;
     /* Kayıtsızsa para harcamaz — eşik hem evet hem hayır yönünde */
     if (Math.abs(istek - .5) < .45) continue;
     const yon = istek > .5 ? 1 : -1;
@@ -8082,7 +8084,7 @@ function aiCampaignTick(){
       if (!o || o.dead || o.wild || o.id === e.id) continue;
       if (c.campaign.bribed[o.id]) continue;               // zaten alınmış
       if (o.ally && o.ally[e.id]) continue;                // müttefik zaten yanımızda
-      const oIstek = (typeof agendaDesire === 'function') ? agendaDesire(o, key) : .5;
+      const oIstek = (typeof agendaDesire === 'function') ? agendaDesire(o, key, true) : .5;
       /* Bizimle aynı fikirdeyse rüşvete gerek yok */
       if ((oIstek > .5 ? 1 : -1) === yon) continue;
       const w = (typeof voteWeight === 'function') ? voteWeight(o) : 1;
