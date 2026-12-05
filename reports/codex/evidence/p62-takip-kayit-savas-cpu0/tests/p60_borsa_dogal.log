@@ -1,0 +1,34 @@
+K1 {"base":0,"n1":{"d":0.8500000000000001,"unmet":1,"ene":0,"surplus":4,"partners":3,"port":1,"fed":0},"d1":1.1,"rej":0.5000000000000001}
+✓ K1 · borsaKurNeed / agendaDesire: ihtiyaç + liman + tanınan ortak → istek; ihtiyaçsız / limansız / insan 0; izolasyonist ve ret soğuması; salt okunur
+K2 {"yes":[["borsaKur",1,[1]]],"no":[["yaptirim",1,[1]]]}
+✓ K2 · agendaTick: ihtiyaçlı AI borsaKur önerir; ihtiyaçsız AI önermez (spam yok)
+✓ K3 · openResolutions: Savunma Paktı yalnız krizde gündeme açık (startCouncilVote ile aynı kapı)
+✓ K5 · hedefli yasa yalnız hedef değişecekse yeniden oylanır: yürürlükteki Savaş Yasağı aynı hedefe gündemde açık değil; hedef değişince açık
+K6 {"a":true,"same":false,"other":true,"old":true,"between":true,"camp":"sinirGuv"}
+✓ K6 · reddedilmiş parya oylaması aynı adaya 36 ay içinde yeniden açılmaz; aday değişince / süre dolunca / arada başka oylama olunca açık
+K4 {"key":"borsaKur","human":null,"passed":false,"law":false,"open":false,"rej":true}
+✓ K4 · borsaKur oylaması: insan oyu AI tarafından yazılmaz; muhalefet çoğunluğunda yasa geçmez, borsa kapalı kalır
+F1 {"pa":"match","c1":true,"freeEtk":0,"stB":"expired","due0":true,"k1":[true,8],"fee":8,"k2":false,"fee2":8,"vd1":[false,8],"third":false,"cs":1}
+✓ F1 · ücret eşleşmede: ilan / iptal / süre dolumu ücretsiz; başarılı son onayda bir kez; ikinci kabulde ikinci ücret yok
+✓ F2 · son onayda ücret için Etki yetmezse eşleşme yok, teklif bekler, hiçbir şey tüketilmez; Etki gelince aynı teklif onaylanır
+F3 {"cap":152,"big":{"ok":false,"why":"Bu güzergâhlarda tek seferde en fazla 152 Yiyecek taşınabilir — miktarı düşür"},"n":0,"ok":[true,152]}
+✓ F3 · insanın tek seferlik ilanı hat hacmini aşarsa açık neden; miktar gizlice değişmez; düşürülmüş miktarla ilan açılır
+✓ F4 · spam sınırı: 30 günde en çok 6 yeni ilan (iptal edip yeniden açma dahil); 30 gün sonra yeniden
+✓ F5 · yarış: aynı ilana ardışık iki son onay ve eski rev teklifi → tek sonuç, tek sözleşme, tek ücret
+F6 {"info":{"n":{"from":0,"to":1,"give":[{"t":"cargo","r":"yiy","v":40}],"want":[{"t":"cargo","r":"ene","v":30}]},"eta":19,"hops":3,"cap":152},"slow":{"n":{"from":0,"to":1,"give":[{"t":"cargo","r":"yiy","v":40}],"want":[{"t":"cargo","r":"ene","v":30}]},"eta":320,"hops":3,"cap":152},"bidSlow":0,"ownSlow":"open","ownFast":"matched"}
+✓ F6 · boardRouteInfo gerçek rota (ETA, sıçrama); 150 günü aşan teslimde AI sahibi kabul etmez, AI teklifçi teklif vermez
+F9 {"k1":true,"used":100,"vol":152,"v2":53,"mid":{"k2":{"ok":false,"why":"Hattın son 30 günlük taşıma kapasitesi dolu — teklif bekliyor (sonraki ay yeniden denenir)"},"st2":"pending","etk":0,"nc":0,"tx":false},"k3":true,"c2":1,"L2":"matched"}
+✓ F9 · tek seferlik kabulde hattın son 30 günlük kapasitesi doluysa teklif GEÇERSİZ sayılmaz, bekler (işlem açılmaz, ücret yok); 30 gün sonra aynı teklif kabul edilir
+C1 {"L":{"side":"buy","r":"ala","v":20,"price":{"r":"ene","v":41}},"bid":[[2,"pending","ene",41]],"st":"matched","c":true,"del":3,"ala":60,"rec":0}
+✓ C1 · AI aylık SABİT fiyatlı alış ilanı; AI teklif, son onay; iki ardışık aylık teslim gerçek konvoyla
+C2 {"side":"sell","r":"ene","v":136,"price":{"r":"ala","v":66}}
+✓ C2 · AI sabit fiyatlı tek seferlik satış ilanı (karşılık açık olan mal); kabulde tek teslim
+F7 {"vol":18,"L":{"v":5,"price":{"r":"ene","v":10}},"st":"matched","del":3,"ala":15}
+✓ F7 · AI ilan miktarı rotası olan hattın kapasitesine iner (500/16 kök neden): aylık miktar + sabit karşılık aynı oranla; ilan, teklif ve teslim gerçek
+F8 {"seen":[[1,16],[2,16],[3,16],[4,16],[5,16],[6,16],[7,16],[8,16],[9,16],[10,16],[11,16],[12,16]],"K":16}
+✓ F8 · borsa AI turu kendi rota bütçesiyle çalışır (500/16 kök neden: ortak 96 bütçe %94 sıfır): her AI ayda K.routes, ikili ticaret bütçesinden ayrı
+✓ E1 · ihtiyacı olmayan AI alış ilanı açmaz ve borsaKur istemez
+E2 {"reserve":152,"stock":40,"need":32,"gives":0,"bidOnEne":0,"payEne":0,"res":40}
+✓ E2 · enerji krizindeki AI enerjisini rezervin altına vermez: enerji satış ilanı yok, enerji isteyen ilana teklif yok, karşılık olarak enerji yok
+✓ E3 · Save8: due / paid kayıt → yükleme aynı; kullanılmayan defter yazılmaz
+GEÇEN: 20 KALAN: 0
