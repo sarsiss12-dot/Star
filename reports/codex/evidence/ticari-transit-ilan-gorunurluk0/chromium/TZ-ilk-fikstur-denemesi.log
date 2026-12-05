@@ -1,0 +1,67 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":429,"buildMs":507,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":611,"buildMs":641,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":7.3,"p95":12.6,"max":12.6},"longtask":{"n":6,"med":57,"p95":63,"max":63},"heapMB":18,"dom":741,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":14.8,"p95":63.9,"max":63.9},"refresh":{"n":1,"med":5.4,"p95":5.4,"max":5.4},"longtask":{"n":5,"med":50,"p95":72,"max":72},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0},"C":{"build":{"n":3,"med":23.7,"p95":106.6,"max":106.6},"refresh":{"n":1,"med":1.4,"p95":1.4,"max":1.4},"longtask":{"n":10,"med":60,"p95":83,"max":83},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":15,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0}}}
+PASS TZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+FAIL Z0 fikstür: yalıtılmış 10 sistemlik zincir; host + X s0, C s3, B s6, Y s9; izinsiz X → Y ve host → B rotası yok
+page.evaluate: TypeError: Cannot set properties of undefined (setting '0')
+    at eval (eval at evaluate (:311:30), <anonymous>:12:35)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:43:19
+    at test (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:75:168)
+    at module.exports (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:42:8)
+    at async /workspace/Star-transit-ilan/tests/browser-mp8.cjs:574:18
+FAIL Z1 AI koridoru iki misafir limanından: iki misafirde kart; B ONAYLA (dokunuş) → host'ta B onayladı, izin / ödeme yok, B'de bekleme
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'b')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:28)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at etk (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:19:20)
+    at /workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:62:15
+    at test (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:75:168)
+    at module.exports (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:61:8)
+    at async /workspace/Star-transit-ilan/tests/browser-mp8.cjs:574:18
+FAIL Z2 B hattı kopar → döner: bekleyen talep ve B'nin onayı korunur; aynı onayın tekrarı reddedilir, ödeme yok
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'b')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:28)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at etk (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:19:20)
+    at /workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:73:135
+    at async test (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:75:162)
+    at async module.exports (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:71:2)
+    at async /workspace/Star-transit-ilan/tests/browser-mp8.cjs:574:18
+FAIL Z3 C ONAYLA (dokunuş) → tek işlem: dört izin, sahiplere +72, X–Y sözleşmesi; iki misafir aynası Uygulandı, kart kalkar
+page.waitForFunction: Timeout 20000ms exceeded.
+    at wait (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:80:40)
+    at openCard (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:23:55)
+    at async /workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:90:4
+    at async test (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:75:162)
+    at async module.exports (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:89:2)
+    at async /workspace/Star-transit-ilan/tests/browser-mp8.cjs:574:18
+FAIL Z4 host ↔ B koridoru C limanından: host talep eder, C REDDET (dokunuş) → reddedildi; kısmi izin / ödeme yok, B kartı kalkar
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'b')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:28)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at etk (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:19:20)
+    at /workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:97:19
+    at test (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:75:168)
+    at module.exports (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:96:8)
+    at async /workspace/Star-transit-ilan/tests/browser-mp8.cjs:574:18
+FAIL Z5 misafir yenilemeyi seçer ve gönderir → Save8 → sahip dokunuşla onaylar → bitişten +1.800, tek ücret
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'c')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:15)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:113:25
+    at test (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:75:168)
+    at module.exports (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:112:8)
+    at async /workspace/Star-transit-ilan/tests/browser-mp8.cjs:574:18
+FAIL Z6 kayıt → kapanış → relay yeniden → yeni oda → misafirler döner: transit kayıtları ve X–Y konvoyu birebir; kargo bir kez teslim
+AssertionError [ERR_ASSERTION]: X–Y konvoyu yolda
+    at /workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:149:11
+    at async test (/workspace/Star-transit-ilan/tests/browser-mp8.cjs:75:162)
+    at async module.exports (/workspace/Star-transit-ilan/tests/helpers/ticaret-son-eksikler0-mp.cjs:147:2)
+    at async /workspace/Star-transit-ilan/tests/browser-mp8.cjs:574:18
+GEÇEN: 1 KALAN: 7

@@ -1,0 +1,11 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":1228,"buildMs":1341,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1628,"buildMs":1924,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":25.9,"p95":25.9,"max":25.9},"longtask":{"n":35,"med":85,"p95":216,"max":350},"heapMB":17,"dom":734,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":67.1,"p95":123,"max":123},"refresh":{"n":2,"med":5.3,"p95":5.3,"max":5.3},"longtask":{"n":37,"med":75,"p95":131,"max":174},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":19,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":38,"joinErrors":0},"C":{"build":{"n":4,"med":17,"p95":222.9,"max":222.9},"refresh":{"n":2,"med":1.1,"p95":1.1,"max":1.1},"longtask":{"n":34,"med":89,"p95":210,"max":254},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":33,"joinErrors":0}}}
+PASS BI0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS B0 fikstür (host): Konsey + borsaKur, host / B / C limanları, temas ve liman tanıma
+PASS B1 B (800×360) dokunuşla İLAN VER: TEK SEFER 40 Mineral; host'ta tek ilan, ücret bir kez, stok ayrılmaz; C görür
+PASS B2 C dokunuşla TEKLİF (Enerji) + host kendi panelinden teklif; gizlilik ve tüketim yok
+PASS B3 B KARŞI TEKLİF → C KABUL → B SON ONAY (hepsi dokunuş) → tek borsa sözleşmesi; imzada mal yazılmaz; host teklifi kapanır
+PASS B4 konvoy teslimi bir kez; ikinci kabul (ham komut) reddedilir, ikinci teslim yok; C aynası teslimi görür
+PASS B5 R1 MP'de: ham anlık borsa (market) ve ham res teklifi host'ta reddedilir; stok değişmez
+GEÇEN: 7 KALAN: 0

@@ -100,6 +100,36 @@ test('T3 bir ret, sahte oy veya sonradan sahip değişimi kısmi işlem yapmaz',
     assert.deepEqual(json(h,'effect()'),money);assert.deepEqual(json(h,'permits()'),rights);
   }
 });
+test('T3 gerçek AI karşı teklifi oyuncu adına otomatik ödenmez',()=>{
+  const h=world(),money=json(h,'effect()');
+  h.run('globalThis.__mpHumanVoter=id=>[1,3,4].includes(id);G.emps[2].rel[0]=-99;G.emps[2].inc.etk=20');
+  const ai=json(h,'aiRespond(G.emps[2],Commerce.transitOffer({o:2,c:0,pay:36},"five")).v');
+  assert.notEqual(ai,'kabul');
+  const refusal=json(h,'request()');
+  assert.equal(refusal.ok,false);assert.match(refusal.why,/kabul etmedi|karşılıklı|yetersiz/);
+  assert.doesNotMatch(refusal.why,/Yaklaşık 0 /);
+  assert.deepEqual(json(h,'effect()'),money);assert.deepEqual(json(h,'Commerce.transitList()'),[]);
+  console.log('  '+JSON.stringify({ai,refusal}));
+});
+test('T3 ilk izin uygulandıktan sonraki hata tüm ödemeleri ve izinleri geri alır',()=>{
+  const h=world(),before=json(h,'effect()');
+  assert.equal(json(h,'request()').st,'pending');
+  h.run(`
+    for(const id of [1,2,3])Commerce.transitVote(G.emps[id],1,true);
+    var calls=0,seenFirst=false,applyBefore=executeDeal;
+    executeDeal=function(offer){
+      if(++calls===2){
+        seenFirst=G.emps[2].portTransit?.[0]===G.day+1800;
+        throw Error('İkinci izinde sentetik hata');
+      }
+      return applyBefore(offer);
+    };
+  `);
+  const result=json(h,'Commerce.transitVote(G.emps[4],1,true)');
+  assert.equal(result.ok,false);assert.equal(h.run('seenFirst'),true);
+  assert.equal(json(h,'Commerce.transitGet(1).st'),'invalid');
+  assert.deepEqual(json(h,'effect()'),before);assert.deepEqual(json(h,'permits()'),[{},{},{},{},{}]);
+});
 test('T3 bütün oylar, 1.800 gün ve tek tahsilat',()=>{
   const h=world(),money=json(h,'effect()');assert.equal(json(h,'request()').st,'pending');
   h.run('for(const id of [1,2,3])Commerce.transitVote(G.emps[id],1,true);');

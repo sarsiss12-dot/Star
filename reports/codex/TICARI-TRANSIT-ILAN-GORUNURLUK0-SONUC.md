@@ -20,8 +20,8 @@ Adayda eski filtre ve geçersiz sekme güvenli varsayılana döner. Pano seçili
 
 ## Rota, onay ve kayıt davranışı
 
-- Düzenli fiziksel ticaret önizlemesi iki yönü aynı kanonik rota ve kapasite kurallarıyla sınar. Ticaret anlaşması, savaş, ambargo, karşılıklı temas, bilinen uç liman, abluka, kapasite ve üç sıçrama koşulları ayrı gerekçeler üretir. Açılabilir hatta her gerçek izin sahibi, limanı, taşıyıcı, 36 Etki ve toplam gösterilir. Birden fazla siyasi engelin eşzamanlı olduğu veya bilgi eksik kalan güzergâhlarda neden aile düzeyinde gösterilir. Son ret veya sahiplik değişikliği host tarafından yeniden doğrulanır. [Üç sahipli örnek](evidence/ticari-transit-ilan-gorunurluk0/hedefli/ilk-hedefli.log)
-- Tek rotanın istekleri atomiktir. Üç sahipli sentetik hatta gidiş ve dönüşte altı izin gerekir. Her taşıyıcı 108 Etki öder, her sahip 72 Etki alır. Bir ret veya el değiştiren liman halinde ödeme ve hak oluşmadı. Uygun AI gerçek teklif değerlendirmesini kullanır. Farklı fiyat isteyen AI’ya oyuncu adına teklif yükseltilmez. Yenilemeler bağımsız işlenir. Bir sahip reddettiğinde eski vade kalır ve diğer sahibin kabulü kendi başına uygulanır. [Hedefli iz](evidence/ticari-transit-ilan-gorunurluk0/hedefli/ilk-hedefli.log)
+- Düzenli fiziksel ticaret önizlemesi iki yönü aynı kanonik rota ve kapasite kurallarıyla sınar. Ticaret anlaşması, savaş, ambargo, karşılıklı temas, bilinen uç liman, abluka, kapasite ve üç sıçrama koşulları ayrı gerekçeler üretir. Açılabilir hatta her gerçek izin sahibi, limanı, taşıyıcı, 36 Etki ve toplam gösterilir. Birden fazla siyasi engelin eşzamanlı olduğu veya bilgi eksik kalan güzergâhlarda neden aile düzeyinde gösterilir. Son ret veya sahiplik değişikliği host tarafından yeniden doğrulanır. [Üç sahipli örnek](evidence/ticari-transit-ilan-gorunurluk0/hedefli/ticari_transit_ilan0.log)
+- Tek rotanın istekleri atomiktir. Üç sahipli sentetik hatta gidiş ve dönüşte altı izin gerekir. Her taşıyıcı 108 Etki öder, her sahip 72 Etki alır. Bir ret veya el değiştiren liman halinde ödeme ve hak oluşmadı. Uygun AI gerçek teklif değerlendirmesini kullanır. Farklı fiyat isteyen AI’ya oyuncu adına teklif yükseltilmez. İkinci izin işlenirken hata enjekte edildiğinde ilk izin ve ilk ödeme geri alındı. Yenilemeler bağımsız işlenir. Bir sahip reddettiğinde eski vade kalır ve diğer sahibin kabulü kendi başına uygulanır. [Hedefli iz](evidence/ticari-transit-ilan-gorunurluk0/hedefli/ilk-hedefli.log)
 - Açık beş yıllık seçim yeni izinde bugünden, son 60 gündeki yenilemede eski bitişten 1.800 gün ekler. Süresiz izin, kesirli oyun günleriyle uyumlu sonlu `Number.MAX_SAFE_INTEGER` değeridir. Sonlu uzatma bu değerle çakışırsa reddedilir. Süresiz izinde vade uyarısı ve otomatik yenileme yoktur. İzin sahibi geri alabilir. Savaş, ambargo, karşılıklı temas ve geçerli liman denetimleri yürürlükte kalır. Kayıtlı 360 günlük izinler özgün bitişinde kalır. Eski terminsiz AI ve istemci teklifleri uyumluluk için 360 günlük kanonik yolu kullanabilir. Yeni oyuncu akışı açık seçim ister. [Hedefli kayıt kanıtı](evidence/ticari-transit-ilan-gorunurluk0/hedefli/ilk-hedefli.log)
 - Gerçek Chromium TZ senaryosunda host ve iki misafir ayrı profillerle yerel üretim relay’e bağlandı. Misafir yenileme süresini seçip gönderdi, komut ödeme yapmadı. Relay yeniden başlatılıp kayıt yeni odaya taşındığında bekleyen karar ve önceki vade korundu. Liman sahibinin dokunuşuyla üç tarafta görülen vade aynı anda 1.800 gün ileri gitti. 36 Etki bir kez el değiştirdi. Aynı oy tekrar reddedildi. Aktif konvoy yeni oda sonrası tek varış makbuzu üretti. [Chromium TZ](evidence/ticari-transit-ilan-gorunurluk0/chromium/TZ.json)
 
@@ -29,12 +29,13 @@ Adayda eski filtre ve geçersiz sekme güvenli varsayılana döner. Pano seçili
 
 | Test | Sonuç |
 |---|---|
-| Yeni hedefli rota, süre, üç sahip ve bağımsız yenileme | 8 PASS, 0 FAIL |
+| Yeni hedefli rota, süre, üç sahip ve bağımsız yenileme | 10 PASS, 0 FAIL |
 | Eski çok taraflı transit (Node + MP motoru) | 23 + 7 PASS, 0 FAIL |
 | Atomik transit ve fiziksel ticaret, işlem rollback | 12 + 9 + 8 PASS, 0 FAIL |
 | Konsey P62/P61, doğal borsa P60, ilan P59 ve P59 MP | 7 + 7 + 20 + 16 + 6 PASS, 0 FAIL |
 | PWA kimlik Node | 5 PASS, 0 FAIL |
-| Chromium TZ ve TI | 8 + 2 PASS, 0 FAIL |
+| Chromium TZ, TI, BI, TA, CB | 8 + 2 + 7 + 6 + 3 PASS, 0 FAIL |
+| K1 ve aday, 100/9 başlangıç ve 12 ay, 11/99/404 | 3 PASS. Her ay Save8 SHA-256 ve RNG birebir. |
 | Tam Node, ek Chromium, ABBA/A/A | Çalışıyor |
 | Fiziksel Android, LAN, gerçek internet, canlı Render | NOT RUN |
 

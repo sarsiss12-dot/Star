@@ -6,6 +6,9 @@
   {"first":true,"duplicate":false,"extension":1800,"payment":36,"permanent":true,"until":9007199254740991,"end":null,"warn":false}
 ✓ T2 eski bitiş, beş yıl, süresiz v8, geri alma, savaş ve gerçek vade sınırı
 ✓ T3 bir ret, sahte oy veya sonradan sahip değişimi kısmi işlem yapmaz
+  {"ai":"karsi","refusal":{"ok":false,"why":"Primordial Qadesh Ağı: Bu bedeli kabul etmedi; karşı teklif istiyor"}}
+✓ T3 gerçek AI karşı teklifi oyuncu adına otomatik ödenmez
+✓ T3 ilk izin uygulandıktan sonraki hata tüm ödemeleri ve izinleri geri alır
 ✓ T3 bütün oylar, 1.800 gün ve tek tahsilat
 ✓ T3 ayrı yenilemeler, ret eski izni korur; bekleyen süre v8 ve RNG korur
-GEÇEN: 8 KALAN: 0
+GEÇEN: 10 KALAN: 0
