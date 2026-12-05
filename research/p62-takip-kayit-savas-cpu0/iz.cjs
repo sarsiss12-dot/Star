@@ -16,7 +16,7 @@ const h = runtime({root:path.resolve(root), processGlobal:true});
 const hash = data => createHash('sha256').update(data).digest('hex');
 const observed = !mode.endsWith('bare') && mode !== 'S';
 const resumed = mode.startsWith('R');
-const evidence = {source,mode,seed:42,size:'s500',aiCount:16,step:0.5,argv:process.argv.slice(2),node:process.version,initial:null,load:null,months:[]};
+const evidence = {source,mode,seed:42,size:'s500',aiCount:16,step:0.5,fleetProgress:true,argv:process.argv.slice(2),node:process.version,initial:null,load:null,months:[]};
 function save(name){
   const raw = h.run('serialize()');
   fs.writeFileSync(path.join(output, name+'.save.gz'),gzipSync(raw));
@@ -43,11 +43,11 @@ if(resumed){
 }
 
 h.run(`
- const trace={events:[],fine:[],debits:[]};
+ const trace={events:[],fine:[]};
  function phaseState(){
    return {day:G.day, rng:RND_STATE,
      stocks:G.emps.map(e=>[e.res.ene,e.res.etk,e.res.min,e.res.ala,e.res.yiy,e.res.tuk]),
-     fleets:G.fleets.map(f=>[f.id,f.e,f.sys,f.mv?.to,f.mv?.prog,f.ships.length]),
+     fleets:G.fleets.map(f=>[f.id,f.e,f.sys,f.mv?.to,f.mv?.t,f.ships.length]),
      war:G.warLedger?.next,nextFleet:G.nextFleet};
  }
  function phaseMark(tag){
@@ -119,7 +119,7 @@ while(h.run('G.day')<end*30&&!h.run('G.over')){
     const raw=row('month');
     if(checkpointDays.has(day) && mode!=='N-bare' && mode!=='R-bare' && mode!=='S')
       fs.writeFileSync(path.join(output,`day-${day}.save.gz`),gzipSync(raw));
-    if(day%900===0 || day===6150) console.log(mode,source,day,evidence.months.at(-1).save);
+    if(day%900===0 || day===6150) process.stdout.write([mode,source,day,evidence.months.at(-1).save].join(' ')+'\n');
   }
 }
 evidence.final=JSON.parse(h.run('JSON.stringify({day:G.day,rng:RND_STATE,end:G.over?.txt||null,fronts:G.warLedger?.fronts})'));

@@ -20,7 +20,7 @@ def summarize(data):
     rows = monthly(data)
     fronts = [f for f in data['final']['fronts'] if 5400 < f['opened'] <= 6150]
     last = rows[max(rows)]
-    live_ai = [e for e in last.get('states', []) if e['ai'] and not (e['dead'] or e['wild'] or e['crisisSide'])]
+    live_ai = [e for e in last.get('states', []) if e['ai'] and not (e.get('dead') or e.get('wild') or e.get('crisisSide'))]
     events = data.get('trace', {}).get('events', [])
     return {
         'source': data['source'], 'mode': data['mode'], 'initial': data['initial'], 'load': data['load'],
@@ -48,11 +48,17 @@ def first_phase(a, b):
     left = {(r['day'], r['tag']): r for r in a.get('trace', {}).get('fine', [])}
     right = {(r['day'], r['tag']): r for r in b.get('trace', {}).get('fine', [])}
     points = [key for key in left if key in right]
+    comparable_progress = a.get('fleetProgress') and b.get('fleetProgress')
+    def value(row, field):
+        v = row[field]
+        if field == 'fleets' and not comparable_progress:
+            return [f[:4] + f[5:] for f in v]
+        return v
     first = {}
     for field in ('rng', 'stocks', 'fleets', 'war', 'nextFleet'):
-        key = next((key for key in points if left[key][field] != right[key][field]), None)
+        key = next((key for key in points if value(left[key], field) != value(right[key], field)), None)
         if key is not None:
-            before, after = left[key][field], right[key][field]
+            before, after = value(left[key], field), value(right[key], field)
             if isinstance(before, list):
                 fields = [i for i, (x, y) in enumerate(zip(before, after)) if x != y]
                 before, after = [[i, before[i]] for i in fields[:5]], [[i, after[i]] for i in fields[:5]]
