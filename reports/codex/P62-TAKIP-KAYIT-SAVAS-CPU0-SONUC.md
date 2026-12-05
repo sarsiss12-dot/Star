@@ -31,3 +31,30 @@ H1, gerçek durum ve yükleme sırasının ayrıldığı hipotez. H2, kesit, zam
 Devam kolu aynen yeniden üretilmeden hibrit eski/yeni önbellek değerlerini saklama veya aylık gün sırasını değiştirme. İlk semantik ayrışmaya dair kesin kanıt gerektirir.
 
 Kesintisiz K1'in yeni 180. ay Save8'i önceki arşivle bayt bayt eşleşti. Yüklenen ve kesintisiz kolun 188. ay RNG'si de aynı. İlk bakılan gövde/filo hareketi kaydında gün 5.426,5'te devlet 2'nin korveti iki kolda aynı filoya birleşti. Kayıtlı filo gücü kesintisiz 176, yüklenen 175. Ardından gün 5.430'da devlet 2'nin enerji defterine kesintisiz kolda −62,5722, yüklenen kolda −131,1526 ve Etki defterine sırasıyla +10,5974 ve +9,8974 yazıldı. Aynı açılış stokundan **68,5804 enerji** ve **0,7000 Etki** farkı oluştu. Devlet 13'te de aynı gün küçük bir net üretim ve federasyon fonu farkı var. Bu miktarlar kasa transferi sırasında oluştuğu için H3 tek başına açıklama olamaz. [İlk filo ve muhasebe farkı](evidence/p62-takip-kayit-savas-cpu0/iz/k1-ilk-muhasebe.json)
+
+İlk ölçülen farklı RNG dönüşü **gün 6.069**, 203. ay sınırından 21 gün önce. Gün 6.068,5 sonunda iki kolda RNG −1.151.002.479. Gün 6.069'da `dailyTick` sonu N'de −1.782.838.149, R'de −583.108.006. Motorun sabit adımıyla bu yarım günde **2 ve 5 RNG çekimi** anlamına geliyor. `structTick`, `colonyBuildTick` ve `autoExploreTick` sonrasındaki okuma bu RNG'leri değiştirmedi. O sırada N ve R sırasıyla 232 ve 233 filo taşıyordu ve henüz cephe sayaçları aynıydı. Tek bir çekim çağrı noktasına veya yalnız bir stok miktarına nedensellik atfedilmedi. Aylık ilk RNG ve cephe farkı gün 6.090. [Yarım günlük ham iz ve çapraz gözlemci](evidence/p62-takip-kayit-savas-cpu0/iz/k1-savas-grafi.json.gz)
+
+## B · 500/42 savaş zinciri
+
+### Bulgu
+
+**REPRODUCED ve SAVE_EFFECT.** Sabit K1 ile kesintisiz oyun 204. ay zincirini yeniden üretti. Gözlemcili ve bare K1 ortak 31 ayın her birinde aynı Save8 SHA ve RNG verdi. Ay 205'te bütün cephe satırları da aynı. Aynı dünya 180. ayda kaydedilip yüklendiğinde, ay 204'e kadar aynı zinciri kurmadı. Kesintisiz K1 240. ayda yeniden **50 AI savaş bağı**, 1.243 gemi ve net enerjisi negatif üç AI (2, 15, 19) üretti. [K1 kesintisiz 240 ay](evidence/p62-takip-kayit-savas-cpu0/iz/k1-n/) · [Gözlemcisiz 205 ay](evidence/p62-takip-kayit-savas-cpu0/iz/k1-n-bare/)
+
+### Kanıt
+
+1. **6.090. gün, ay 203.** K1 N'de devlet 7, Konsey üyesi olmadığı halde Konsey'in koruduğu hedef durumunda. Devlet 16'ya **Çiğnenen Söz** gerekçesiyle savaş açtı. 25 Etki ödedi. İlan anında enerji stoku 9.549,79, net enerji −259,73. Devlet 3 ve 10, 16 için federasyon savunması kapsamında 7'ye girmeyi denedi. Koruma bunları engelledi. Devlet 10'un aynı gün Sahte Bayrak gerekçesiyle 25 Etki ödediği ayrı girişim de engellendi. R'de 7–16 savaşı açılmadı. Ortak N/R kesitinde 7'nin enerji stoku **9.549,79** ve 16'nın enerji stoku **70.478,46** iki kolda da aynı. Bu karar farkı açılış stoku eşiğine indirgenemez.
+2. **6.120. gün, ay 204.** 16'nın vasalı 3, sözleşmede `war: all` ve yürürlükteki `savasCagri` nedeniyle `vassalJoinWars` yoluna aynı ay iki kez girdi. İki çağrı da koruma altındaki 7'ye yönelik ve ikisi de savaş açmadan döndü. Birinci Konsey zarı **0,099568**, ikinci **0,961969**. İkinci denemede `councilPunish(3)` çalıştı. Bu, dört ayrı gönüllü AI savaş kararı olarak sayılamaz.
+3. Ceza önce 9→3, 0→3, 11→3 ve 2→3 ana cephelerini açtı. Sonraki 15 cephe, federasyon savunması (8), vasal çağrısı (4) ve senyör koruması (3) olarak deftere bağlı. Devlet 0'ın cephe girdisi de motorun Konsey çağrısı. Koşuda oyuncu komutu verilmedi. Bu giriş 19 toplam cephede yer alıyor, 18 AI bağı sayısına girmiyor. Aynı gün hiçbir savaş hedefi Etki ödemesi kaydedilmedi. Dört ana cephede kayıtlı gerekçe **Konsey Kararını Uygula**. [Çağrı sırası, yetki, stoklar ve ham cephe grafı](evidence/p62-takip-kayit-savas-cpu0/iz/k1-savas-grafi.json.gz)
+
+| Ana cephe | Kimlik | Federasyon / vasal / senyör alt cepheleri |
+|---|---:|---|
+| 9→3 | 22 | 4→9, 16→9, 10→9; ardından 7→9 ve 6→9 |
+| 0→3 | 26 | 4→0, 16→0, 10→0; ardından 7→0 ve 6→0 |
+| 11→3 | 30 | 16→11 ve 6→11 |
+| 2→3 | 33 | 16→2, 10→2; ardından 6→2 |
+
+### Yorum
+
+K1'in 172. ay Savaş Yasağı, devlet 7'nin korunmasının siyasi önkoşulu. 203. aydaki 7→16 savaşı ile 204. aydaki mükerrer vasal girişimi, yaptırımın yakın nedenleri. Yükleme bu önceki savaşın gerçekleşmediği bir yörünge üretti ve zincir oluşmadı. 172. ay kararıyla 240. ay enerji/filo farklarının tamamı arasında tek yol kanıtlanmadı. K0/P60 ortak Save8 kesitinde ay 205'e kadar 32 cephe ve 70 Etki, K1'de 8 cephe ve 45 Etki bildirildi. Bu ayrı kesitler doğal 204. ay sayısına eklenmedi.
+
+**Mekanik karar gerekiyor.** Gün 6.120'de aynı çift için iki kabul edilmiş cephe veya iki ödeme yok. Bununla birlikte aynı vasallık yükümlülüğü iki çağrıyla ayrı Konsey zarı atıyor. İkinci zar, reddedilen ilanın cezasını ve gönüllü oyuncu komutu olmadan devlet 0'ın savaşa sokulmasını tetikliyor. Bu, kabul edilmiş savaş kaydının mükerrerliği değil, başarısız çağrının birikimli sonucu. Mevcut savaş ve Konsey kodu değiştirilmedi. [Vasal tıkı ve savaş yasağı sırası](../../diplomacy.js) · [Açılmış cephelerin benzersizlik denetimi](evidence/p62-takip-kayit-savas-cpu0/iz/k1-savas-grafi.json.gz)
