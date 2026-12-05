@@ -1,0 +1,6 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":908,"buildMs":1082,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1287,"buildMs":1379,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":21.2,"p95":47,"max":47},"longtask":{"n":27,"med":80,"p95":98,"max":119},"heapMB":17,"dom":741,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":58.5,"p95":206.4,"max":206.4},"refresh":{"n":2,"med":12.3,"p95":12.3,"max":12.3},"longtask":{"n":23,"med":73,"p95":96,"max":112},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0},"C":{"build":{"n":4,"med":46,"p95":127.7,"max":127.7},"refresh":{"n":2,"med":6.2,"p95":6.2,"max":6.2},"longtask":{"n":23,"med":70,"p95":147,"max":154},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":736,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0}}}
+PASS TI0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS TI1 sentetik dört AI ilanı host ve iki ayrı misafir
+GEÇEN: 2 KALAN: 0

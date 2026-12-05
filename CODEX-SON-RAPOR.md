@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[Ticari transit ve ilan görünürlüğü · Kanonik rota gerekçeleri, oyuncu onaylı toplu işlemler ve dört AI ilanı kanıtı.](reports/codex/TICARI-TRANSIT-ILAN-GORUNURLUK0-SONUC.md)
+
 [P62-KONSEY-DAR-KABUL.0 · P60 önceliklerini koruyan Konsey doğruluk düzeltmesi, 500/123 ay 171 ve 525 teslimat, tam Node yeni FAIL sıfır, yayın kapıları açık.](reports/codex/P62-KONSEY-DAR-KABUL0-SONUC.md)
 
 [P61-KONSEY-BORSA-ÖNCELİK.0 · Konsey kampanyası doğru teklife bağlanır, destekçi tek oy kullanır ve geçerli olağan gündem sıra alır. Doğal borsa 1/10 → 2/10, 286 gerçek teslimat. Yayın beklemede.](reports/codex/P61-KONSEY-BORSA-ONCELIK0-SONUC.md)

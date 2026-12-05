@@ -1,0 +1,563 @@
+{
+ "results": [
+  {
+   "name": "TI0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 25247
+  },
+  {
+   "name": "TI1 sentetik dört AI ilanı host ve iki ayrı misafir",
+   "status": "PASS",
+   "ms": 35639
+  }
+ ],
+ "metrics": {
+  "scen": "TI",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 908,
+    "buildMs": 1082,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 1287,
+    "buildMs": 1379,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 21.2,
+      "p95": 47,
+      "max": 47
+     },
+     "longtask": {
+      "n": 27,
+      "med": 80,
+      "p95": 98,
+      "max": 119
+     },
+     "heapMB": 17,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 58.5,
+       "p95": 206.4,
+       "max": 206.4
+      },
+      "refresh": {
+       "n": 2,
+       "med": 12.3,
+       "p95": 12.3,
+       "max": 12.3
+      },
+      "longtask": {
+       "n": 23,
+       "med": 73,
+       "p95": 96,
+       "max": 112
+      },
+      "builds": 3,
+      "deltas": 3,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 35,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 4,
+       "med": 46,
+       "p95": 127.7,
+       "max": 127.7
+      },
+      "refresh": {
+       "n": 2,
+       "med": 6.2,
+       "p95": 6.2,
+       "max": 6.2
+      },
+      "longtask": {
+       "n": 23,
+       "med": 70,
+       "p95": 147,
+       "max": 154
+      },
+      "builds": 4,
+      "deltas": 3,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 736,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 30,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 91149,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "tig": {
+   "fixture": {
+    "raw": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "viewer": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   "host": {
+    "stale": {
+     "filter": "all",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "KLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "filters": {
+     "all": {
+      "filter": "all",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "text": "KLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "sell": {
+      "filter": "sell",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       3
+      ],
+      "text": "ilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · İxir Tahtı180 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "buy": {
+      "filter": "buy",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       2,
+       4
+      ],
+      "text": "a da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "once": {
+      "filter": "once",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       2
+      ],
+      "text": "İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · İxir Tahtı180 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "monthly": {
+      "filter": "monthly",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       3,
+       4
+      ],
+      "text": "da) bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     }
+    }
+   },
+   "guestB": {
+    "stale": {
+     "filter": "all",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "oğrulanırSABİT FİYATA TEKLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "filters": {
+     "all": {
+      "filter": "all",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "text": "oğrulanırSABİT FİYATA TEKLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "sell": {
+      "filter": "sell",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       3
+      ],
+      "text": " kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · İxir Tahtı180 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "buy": {
+      "filter": "buy",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       2,
+       4
+      ],
+      "text": "lınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "once": {
+      "filter": "once",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       2
+      ],
+      "text": ") bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · İxir Tahtı180 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "monthly": {
+      "filter": "monthly",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       3,
+       4
+      ],
+      "text": "; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     }
+    }
+   },
+   "guestC": {
+    "stale": {
+     "filter": "all",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "oğrulanırSABİT FİYATA TEKLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "filters": {
+     "all": {
+      "filter": "all",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "text": "oğrulanırSABİT FİYATA TEKLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "sell": {
+      "filter": "sell",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       3
+      ],
+      "text": " kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · İxir Tahtı180 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "buy": {
+      "filter": "buy",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       2,
+       4
+      ],
+      "text": "lınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "once": {
+      "filter": "once",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       1,
+       2
+      ],
+      "text": ") bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · İxir Tahtı180 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#2 · Rhyvaur Şurası180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     },
+     "monthly": {
+      "filter": "monthly",
+      "tab": "list",
+      "rows": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "cards": [
+       3,
+       4
+      ],
+      "text": "; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#3 · Sylraen Meclisi180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VER#4 · Oriar Sendikası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiRota ve varış süresi host tarafından doğrulanırSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+     }
+    }
+   },
+   "transitions": [
+    {
+     "action": "contact",
+     "counts": [
+      4,
+      3,
+      4
+     ],
+     "rawB": [
+      2,
+      3,
+      4
+     ],
+     "rawC": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "expire",
+     "counts": [
+      3,
+      2,
+      3
+     ],
+     "rawB": [
+      3,
+      4
+     ],
+     "rawC": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "dead",
+     "counts": [
+      2,
+      1,
+      2
+     ],
+     "rawB": [
+      4
+     ],
+     "rawC": [
+      1,
+      4
+     ]
+    },
+    {
+     "action": "close",
+     "counts": [
+      0,
+      0,
+      0
+     ],
+     "rawB": [],
+     "rawC": []
+    }
+   ]
+  },
+  "errors": []
+ }
+}
