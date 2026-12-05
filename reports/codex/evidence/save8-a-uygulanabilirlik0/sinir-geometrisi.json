@@ -1,0 +1,39 @@
+{
+  "input": "acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c",
+  "missingField": "sys[]._reach",
+  "description": "Salt okunur geometrik duyarlılık. Önceki çalışma zamanı yarıçapları veya alternatif oyun yürütülmedi.",
+  "examples": [
+    {
+      "source": 118,
+      "target": 210,
+      "owner": 1,
+      "currentRadius": 390.50000000000006,
+      "radiusIfOneFocusWasNotApplied": 341.00000000000006,
+      "distance": 386.2674487969302,
+      "focus": [
+        [
+          "garnizon",
+          0,
+          9
+        ]
+      ],
+      "targetOwner": -1
+    },
+    {
+      "source": 193,
+      "target": 487,
+      "owner": 1,
+      "currentRadius": 337.70000000000005,
+      "radiusIfOneFocusWasNotApplied": 288.20000000000005,
+      "distance": 323.16121769771445,
+      "focus": [
+        [
+          "garnizon",
+          0,
+          4
+        ]
+      ],
+      "targetOwner": -1
+    }
+  ]
+}

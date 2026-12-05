@@ -1,0 +1,11 @@
+v24.22.1
+Linux 6.18.64
+2753e587ac569e5fd6a71bb757a571798f5db227
+PR #94 kanonik girdi ve üç aşama izi PASS; p58/p59/P60/P61 eski K1 SHA, normalize, ikinci SHA PASS.
+{"case":"s500-123-m180-dogal-p60","first":"7681b02539493e421e931c64f5754c212e002e7f0d80f9ebe480ea40bb6c987b","second":"57aab9fbd102ef7013693750c3ad0fee96dcf979fdc037210af58d5d0d684f31","firstCount":2790,"tradeSubfields":2608,"commerceUnchanged":true,"rng":-514454482}
+{"case":"day-6030","first":"9196cea3c2dfe6757c9cac38561ee1d900e6ab660a0e0ccc37b1daddb6a9410e","second":"d5443c02487a5307be1ece796e362fda3d664eac44cc255a29d5ef9cb15cb166","firstCount":4903,"tradeSubfields":4678,"commerceUnchanged":true,"rng":-450980109}
+Mevcut semantik denetim (beklenen FAIL), exit=1
+AssertionError: Gün 5430 devlet 2 kaynak ene, N=14425.893729749887, R=14357.313313702016
+DOĞRULANDI: 19 dosya; oyun build 96h10p58.
+KAPSAM: GitHub çalışma zamanı ve yayımlanan faz dosyaları; tarihsel arşivler kapsam dışıdır. Tam kanonik ZIP doğrulaması değildir.
+Bu bütünlük kontrolüdür; oyun/Android testleri yeniden çalıştırılmadı.
