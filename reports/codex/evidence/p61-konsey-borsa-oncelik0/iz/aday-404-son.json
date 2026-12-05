@@ -1,0 +1,1468 @@
+{
+  "input": "bca89c8466490341fe668b7d3446a657177a9729c8bf78f19b7cf71f1e01e281",
+  "loaded": "078584f67fa4cda8b2746ce99588a27bbb729adefbcfcffc44a59f98b99b6c0d",
+  "rows": [
+    {
+      "day": 4530,
+      "rng": -1237395002,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          29,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          15,
+          [
+            1,
+            8
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          9,
+          [
+            11,
+            10,
+            3
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          6,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          5,
+          [
+            4,
+            15
+          ]
+        ]
+      ],
+      "energy": 7867.247603145653,
+      "deficit": [
+        15
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 100,
+      "techs": 246,
+      "ships": 882,
+      "save": "caa81e4ae1b06b21f50555f9d34179fe8e71662e6cfa8deb674575c3b08f6d3a"
+    },
+    {
+      "day": 4560,
+      "rng": 853266396,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          30,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          16,
+          [
+            1,
+            8
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          10,
+          [
+            11,
+            10,
+            3
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          7,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          6,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          0,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 8054.901550915074,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 101,
+      "techs": 250,
+      "ships": 880,
+      "save": "dc4c4cda96885df3ee2af5a0c9c3cf5513d96d7ec99a97dc1f301cb0364497d5"
+    },
+    {
+      "day": 4590,
+      "rng": 1951173842,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          31,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          17,
+          [
+            1,
+            8
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          11,
+          [
+            11,
+            10,
+            3
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          8,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          7,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          1,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 8311.450471448507,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 101,
+      "techs": 254,
+      "ships": 888,
+      "save": "b2e904a8b63b0eb5c0c0c5c8c8c190701bd53fbc24670577aa422fca0d2844a0"
+    },
+    {
+      "day": 4620,
+      "rng": -1685898087,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          32,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          18,
+          [
+            1,
+            8
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          12,
+          [
+            11,
+            10,
+            3
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          9,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          8,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          2,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 8400.609433378257,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 101,
+      "techs": 256,
+      "ships": 896,
+      "save": "687e055b5497a74b78cd6dc54bdadcbd537cf1a9fa0db9674e1cf856b5772029"
+    },
+    {
+      "day": 4650,
+      "rng": 299609817,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          33,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          19,
+          [
+            1,
+            8,
+            2
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          13,
+          [
+            11,
+            10,
+            3
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          10,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          9,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          3,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 8495.590175345289,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 102,
+      "techs": 260,
+      "ships": 904,
+      "save": "dc6718770ff214172d951fc45f86b3cd45559fe3f54b1dd4c6f17bbf2d758b64"
+    },
+    {
+      "day": 4680,
+      "rng": 829622790,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          34,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          20,
+          [
+            1,
+            8,
+            2
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          14,
+          [
+            11,
+            10,
+            3
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          11,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          10,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          4,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 8495.531064080147,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 106,
+      "techs": 262,
+      "ships": 902,
+      "save": "b4b0cf0d730f3635806f32eb753d128ac59b7151a46f5c7e2d0e7432a9b61126"
+    },
+    {
+      "day": 4710,
+      "rng": 848106187,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          35,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          21,
+          [
+            1,
+            8,
+            2
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          15,
+          [
+            11,
+            10,
+            3,
+            16
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          12,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          11,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          5,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 8535.727769803025,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 106,
+      "techs": 264,
+      "ships": 916,
+      "save": "c4bcee46a19f3b64ea6d82904427bd8bc16379f3472d70edad1c1a6ccb802b6f"
+    },
+    {
+      "day": 4740,
+      "rng": -675575444,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          36,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          22,
+          [
+            1,
+            8,
+            2
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          16,
+          [
+            11,
+            10,
+            3,
+            16
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          13,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          12,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          6,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 8436.102082035442,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 107,
+      "techs": 267,
+      "ships": 912,
+      "save": "e3dd8588d2a0d0c64f2b1608a23aa63668971c4c115b271283c56c138039082e"
+    },
+    {
+      "day": 4770,
+      "rng": 1622062145,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          37,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          23,
+          [
+            1,
+            8,
+            2
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          17,
+          [
+            11,
+            10,
+            3,
+            16
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          14,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          13,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          7,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 9361.79817169916,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 108,
+      "techs": 268,
+      "ships": 922,
+      "save": "456e617ee79719406d749ab996942ac23c36adf8c35d01880eb795ab513a3890"
+    },
+    {
+      "day": 4800,
+      "rng": -1150138226,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          38,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          24,
+          [
+            1,
+            8,
+            2,
+            9
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          18,
+          [
+            11,
+            10,
+            3,
+            16
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          15,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          14,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          8,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 9047.845299420074,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 109,
+      "techs": 273,
+      "ships": 928,
+      "save": "aa43d013f0d1df74bae11b3813b8cc74b9a8ebe408b2142cc8b89854b3be5b1f"
+    },
+    {
+      "day": 4830,
+      "rng": 541723390,
+      "open": false,
+      "campaign": null,
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "gocSerbest",
+          8,
+          39,
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          "borsaKur",
+          1,
+          25,
+          [
+            1,
+            8,
+            2,
+            9
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          19,
+          [
+            11,
+            10,
+            3,
+            16
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          16,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          15,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          9,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 10590.10373660013,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 110,
+      "techs": 276,
+      "ships": 907,
+      "save": "83bd2b5336a839beb49e6469123c640e32f143e71d1c94ca175c6518fe2a06d5"
+    },
+    {
+      "day": 4860,
+      "rng": -1301664226,
+      "open": false,
+      "campaign": "borsaKur",
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "borsaKur",
+          1,
+          26,
+          [
+            1,
+            8,
+            2,
+            9
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          20,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          17,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          16,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          10,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 10864.521899831765,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 112,
+      "techs": 281,
+      "ships": 895,
+      "save": "cc6ba009146844816515855d699ccd88a8d7bdde0c85eaee7e1cef0f470d88e4"
+    },
+    {
+      "day": 4890,
+      "rng": -1057721241,
+      "open": false,
+      "campaign": "borsaKur",
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "borsaKur",
+          1,
+          27,
+          [
+            1,
+            8,
+            2,
+            9
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          21,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          18,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          17,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          11,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 10856.970629551864,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 113,
+      "techs": 282,
+      "ships": 901,
+      "save": "600e5f712ace45f3805d1346ae6e0464a635e7c58553e91b7e17972477c54643"
+    },
+    {
+      "day": 4920,
+      "rng": -877719453,
+      "open": false,
+      "campaign": "borsaKur",
+      "lastVote": "muhafiz",
+      "lastEnded": 4410,
+      "agenda": [
+        [
+          "borsaKur",
+          1,
+          28,
+          [
+            1,
+            8,
+            2,
+            9
+          ]
+        ],
+        [
+          "savasYasak",
+          11,
+          22,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          19,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          18,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          12,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 10776.605284138092,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 114,
+      "techs": 284,
+      "ships": 903,
+      "save": "09e45db433383eb183674f25ced16af5d4c171b3cdf874d37c21f7f378a66776"
+    },
+    {
+      "day": 4950,
+      "rng": -938329853,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 4950,
+      "agenda": [
+        [
+          "savasYasak",
+          11,
+          23,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          20,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          19,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          13,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 11089.67116714269,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 114,
+      "techs": 285,
+      "ships": 920,
+      "save": "9bfc0bae0f1ee5d134484bc389105fcd2c63108196d57e4ad37f6dee072e55a4"
+    },
+    {
+      "day": 4980,
+      "rng": -517715877,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 4950,
+      "agenda": [
+        [
+          "savasYasak",
+          11,
+          24,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          21,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          20,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          14,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          0,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 11049.229805719324,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 114,
+      "techs": 287,
+      "ships": 930,
+      "save": "af3975526ed5f533b5769a39c39231f837273b2b1c70d7a42c455783a1d60049"
+    },
+    {
+      "day": 5010,
+      "rng": -1657750326,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 4950,
+      "agenda": [
+        [
+          "savasYasak",
+          11,
+          25,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          22,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          21,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          15,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          1,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 11361.145245950345,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 114,
+      "techs": 288,
+      "ships": 939,
+      "save": "039024f370f1044457b0eddd3ebd1167cc6c4c7920174a6e91acaea8bdde81e2"
+    },
+    {
+      "day": 5040,
+      "rng": -1003513783,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 4950,
+      "agenda": [
+        [
+          "savasYasak",
+          11,
+          26,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          23,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          22,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          16,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          2,
+          [
+            8
+          ]
+        ],
+        [
+          "savunmaPakti",
+          8,
+          0,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 11478.777071643088,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 115,
+      "techs": 291,
+      "ships": 916,
+      "save": "7a36a850af9a5977089beed0485ca48190484343bb7621494024d4fd433abc7a"
+    },
+    {
+      "day": 5070,
+      "rng": 291964142,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 4950,
+      "agenda": [
+        [
+          "savasYasak",
+          11,
+          27,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          24,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          23,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          17,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          3,
+          [
+            8
+          ]
+        ],
+        [
+          "savunmaPakti",
+          8,
+          1,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 11747.828388489912,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 115,
+      "techs": 295,
+      "ships": 925,
+      "save": "ea92aa4c89704f7633566db626d330cdb2fc462187f157b20b0d4c16be05b682"
+    },
+    {
+      "day": 5100,
+      "rng": -6842355,
+      "open": true,
+      "campaign": null,
+      "lastVote": "borsaKur",
+      "lastEnded": 4950,
+      "agenda": [
+        [
+          "savasYasak",
+          11,
+          28,
+          [
+            11,
+            10,
+            3,
+            16,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          2,
+          25,
+          [
+            2,
+            9
+          ]
+        ],
+        [
+          "sinirGuv",
+          4,
+          24,
+          [
+            4,
+            15
+          ]
+        ],
+        [
+          "casusInfaz",
+          12,
+          18,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          4,
+          [
+            8,
+            12
+          ]
+        ],
+        [
+          "savunmaPakti",
+          8,
+          2,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 11963.158691811523,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 117,
+      "techs": 296,
+      "ships": 940,
+      "save": "7f4c77abb8b0ddac87ae74ad8808ed879cefabff7b87e8fa7dab3c772c9761a6"
+    }
+  ],
+  "draws": [],
+  "wars": [
+    [
+      4620,
+      12,
+      4
+    ],
+    [
+      4710,
+      4,
+      6
+    ],
+    [
+      4860,
+      3,
+      4
+    ],
+    [
+      4860,
+      4,
+      1
+    ]
+  ],
+  "deliveries": [
+    {
+      "day": 5066,
+      "id": 55,
+      "contract": 7,
+      "source": 7,
+      "recipient": 9,
+      "resource": "ene",
+      "amount": 11
+    },
+    {
+      "day": 5066,
+      "id": 56,
+      "contract": 7,
+      "source": 9,
+      "recipient": 7,
+      "resource": "yiy",
+      "amount": 11
+    }
+  ],
+  "end": "Son kolonin de düştü. Hanedanın sona erdi."
+}

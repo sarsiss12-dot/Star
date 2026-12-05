@@ -1,0 +1,140 @@
+[
+  {
+    "cost": {
+      "borsaKurNeed": {
+        "calls": 1,
+        "cpuMs": 0.34499999999934516
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 1.0190000000002328
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 1.0619999999998981
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 1659.853000000001
+      }
+    },
+    "total": 2088.223,
+    "rng": 1422731602,
+    "save": "895fbbb94316e506d36805dcdd51835ef905f1a5c109fc6d9f5afaee9524153e"
+  },
+  {
+    "cost": {
+      "borsaKurNeed": {
+        "calls": 1,
+        "cpuMs": 0.13100000000122236
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 1.1199999999989814
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 1.1610000000000582
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 1627.2270000000008
+      }
+    },
+    "total": 2037.4799999999996,
+    "rng": 1422731602,
+    "save": "895fbbb94316e506d36805dcdd51835ef905f1a5c109fc6d9f5afaee9524153e"
+  },
+  {
+    "cost": {
+      "borsaKurNeed": {
+        "calls": 1,
+        "cpuMs": 0.10300000000097498
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 0.5090000000000146
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 0.5480000000006839
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 1524.4260000000013
+      }
+    },
+    "total": 1893.0560000000005,
+    "rng": 1422731602,
+    "save": "895fbbb94316e506d36805dcdd51835ef905f1a5c109fc6d9f5afaee9524153e"
+  },
+  {
+    "cost": {
+      "borsaKurNeed": {
+        "calls": 1,
+        "cpuMs": 0.09000000000014552
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 0.4900000000016007
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 0.5309999999990396
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 1646.0040000000008
+      }
+    },
+    "total": 2019.3730000000014,
+    "rng": 1422731602,
+    "save": "895fbbb94316e506d36805dcdd51835ef905f1a5c109fc6d9f5afaee9524153e"
+  },
+  {
+    "cost": {
+      "borsaKurNeed": {
+        "calls": 1,
+        "cpuMs": 0.08599999999933061
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 0.6169999999983702
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 1.194999999999709
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 1676.4909999999982
+      }
+    },
+    "total": 2038.3860000000022,
+    "rng": 1422731602,
+    "save": "895fbbb94316e506d36805dcdd51835ef905f1a5c109fc6d9f5afaee9524153e"
+  },
+  {
+    "cost": {
+      "borsaKurNeed": {
+        "calls": 1,
+        "cpuMs": 0.09100000000034925
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 0.6130000000011933
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 0.9050000000024738
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 1633.2249999999985
+      }
+    },
+    "total": 2087.381999999998,
+    "rng": 1422731602,
+    "save": "895fbbb94316e506d36805dcdd51835ef905f1a5c109fc6d9f5afaee9524153e"
+  }
+]

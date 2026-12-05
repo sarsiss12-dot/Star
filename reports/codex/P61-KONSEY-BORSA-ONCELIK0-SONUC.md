@@ -125,3 +125,35 @@ Her kol kendi içinde aynı sonucu tekrar üretti. Doğal açık ölçümde P60 
 | 500/16, ay 180, doğal açık | 2.443,36 / 2.413,02 / 2.678,92 | 2.495,39 / 2.473,05 / 2.752,90 | +%2,76 | −%10,67 |
 
 İlk ölçümlerdeki +%9,09 ve +%5,06 tekrarlanmadı. Son iki p95 farkı %5 içinde. Aynı motorun iki kolundaki fark yaklaşık %9–11 olduğu için kesin performans kabulü açık. A/A içinde Save8 ve RNG eşleşti. Doğal açık girdide ABBA iki kolda da eşleşti. Kapalı girdide bekleme yaşı Save8'i değiştirirken RNG eşit kaldı. [Son ABBA ve A/A ham dizisi](evidence/p61-konsey-borsa-oncelik0/perf/abba-tekrar.json)
+
+Aynı 500/16 kapalı kayıt altı örnekli fonksiyon profiline de girdi. Tam ay CPU medyanı 2.120,63 → 2.037,93 ms. Bir `councilTick` çağrısının medyanı 0,881 → 0,984 ms, onun içindeki `agendaTick` 0,809 → 0,615 ms. Bu ayda kampanya seçimi ve oy açılışı tetiklenmedi. Profilli ve profilsiz çalıştırmalar kol içinde aynı Save8 ve RNG üretti. Normal ayın bu tek ölçümünde Konsey'den gelen anlamlı bir CPU sıçraması görülmedi. Bu kısa profil p95 kapısını kapatmıyor. [P60 profil örnekleri](evidence/p61-konsey-borsa-oncelik0/perf/konsey-ay120-p60.json) · [P61 profil örnekleri](evidence/p61-konsey-borsa-oncelik0/perf/konsey-ay120-son.json)
+
+## Tam Node ve eski kayıt kabulü
+
+| Koşu | Paket | PASS | FAIL | NOT RUN paket | Zaman aşımı |
+|---|---:|---:|---:|---:|---:|
+| Kanonik P60 arşivi | 268 | 6.967 | 49 | 13 | 0 |
+| Son P61 ham taraması | 269 | 6.977 | 46 | 13 | 0 |
+
+Son kaynakta tek işçi, Node 24.22.1, Linux, paket başına 180 saniye. Ham tarama 30 dakika 27 saniye sürdü. Adayın 12 başarısız paketindeki başarısız iddialar P60 arşiviyle aynı. Yeni P61 paketi 7/0. Farkın kalan üç PASS'ı `faz95d_identity_test.js` paketinden geliyor. Arşivde 20/3 olan aynı paket, bu ortamda sabit P60 kaynağıyla yeniden çalıştırıldığında da 23/0 verdi. Bu üç sonuç Konsey düzeltmesinin kazancı sayılmadı. [Ham tam koşu](evidence/p61-konsey-borsa-oncelik0/node/tam-kosu.log) · [Paket karşılaştırması ve NOT RUN listesi](evidence/p61-konsey-borsa-oncelik0/node/p60-fark.json) · [269 paket günlüğü](evidence/p61-konsey-borsa-oncelik0/node/paketler.tar.gz) · [P60 kimlik testi tekrarı](evidence/p61-konsey-borsa-oncelik0/odak/faz95d-p60-tekrar.log)
+
+- Son kaynakta P60 borsa 20/0, P59 borsa 16/0, P59 MP 6/0, anlık aktarım kapısı 3/0, ticaret atomik işlemi 8/0. Yeni P61 paketi aynı protokolle sabit P60 motorunda 1/6 verdi. Negatif kontrol eski hataları yakaladı. [Tam tarama](evidence/p61-konsey-borsa-oncelik0/node/tam-kosu.log) · [Negatif kontrol](evidence/p61-konsey-borsa-oncelik0/odak/p61-negatif-son.log)
+- 34 eski test paketi iki modda tekrarlandı. Adaptör açıkken 1.745 PASS / 35 FAIL. Kapalıyken sayısal özet veren 32 pakette 1.047 PASS / 186 FAIL. İki paket adaptörsüz modda FAIL ile çıktı ve sayısal özet üretmedi. Paket sonuçları ve raporlanan hata satırları P60 arşiviyle birebir. [İki modun sonuçları](evidence/p61-konsey-borsa-oncelik0/node/adaptorsuz.json)
+- Tam taramada sabit kontrol kökü gerektiren 13 tarihsel paket NOT RUN. Bunlardan görevin zorunlu kıldığı P60 borsa eşdeğerliği, ayrı olarak sabit P59 ile **6 PASS / 0 FAIL**. Üç tohumda 48 aylık Save8/RNG eşliği, eski kaydın aynı baytlarla yeniden yazılması ve eski ilan ücretinin ikinci kez kesilmemesi doğrulandı. [Ayrı eşdeğerlik koşusu](evidence/p61-konsey-borsa-oncelik0/node/p60-esdeger.log)
+- 500/404 adayının 150. ay Save8'inden son motorla yapılan uzatma da 165. ayda borsayı açtı. Gün 5.066'da devlet 7 ile 9 arasında 11 enerji ve 11 yiyecek teslim edildi. Oyun yine 170. ayda sona erdi. [Son kaynakta tekrarlanan açılış ve teslimat](evidence/p61-konsey-borsa-oncelik0/iz/aday-404-son.json)
+
+## Kabul ve yayın kararı
+
+| Kapı | Sonuç | Kanıt |
+|---|---|---|
+| A · Kök neden | **PASS** | P60 aynı girdilerde yeniden üretildi. Üç kampanyada 13 ilgisiz teklif tüketimi ve ertelenen kararların nedeni kaydedildi. |
+| B · Siyasi doğruluk | **PASS** | İlk yasa, gerçek kriz, parya, bekleyen olağan yasa, tekil EVET/HAYIR, geçersizleşen kampanya, ret ve insan oyu denetlendi. |
+| C · Doğal oyun | **KISMEN** | 240 ay içinde 2/10 doğal galaksiye karşı P60 1/10. İki ölçekte gerçek oy ve fiziksel teslimat var. Tercih edilen 3/10 eşiği aşılmadı ve önceki 500/123 açılışı 153. aydan 297. aya gecikti. |
+| D · Regresyon | **PASS** | Hedefli Node, yerel gerçek Chromium ve sabit P59 eşdeğerliği geçti. Tam taramada yeni başarısız test veya zaman aşımı yok. Tarihsel arızalar ve NOT RUN kapsamı yukarıda. |
+| E · Enerji, savaş, CPU | **KISMEN** | Örneklem genelinde daha az savaş, ancak 500/11 gelişimi ve 500/404 savaş sayısı uçta. Beş plasebo tek tohuma ait. 500 sistem tekrarı %5 içinde, A/A gürültüsü sınırı kesin doğrulamaya yetmedi. |
+
+**NET KARAR · KISMEN.** Konsey adaleti işledi. Yanlış teklif tüketimi ve çift destekçi oyu kapandı. Olağan teklifler kriz ve parya yetkileri korunarak sıra alabildi. On dünyanın ikisinde borsa gerçek oyla kuruldu ve ikisinde de teslimat gerçekleşti. İlk 240 ayda toplam fiziksel borsa teslimatı 341 → 286 oldu. Bazı siyasi kararlar ve savaş zamanları değişti. Uç tohumlar nedeniyle eski dengenin tümü için kesin kabul verilemedi.
+
+Geliştirme dalı `codex/stars-p61-konsey-borsa0`, taban `codex/stars-p61-konsey-borsa0-gorev`, son doğrulanmış çalışma zamanı `e5eae13ceead43a159d56059e5c2333045d6b0d8`. GitHub teslimi taslak PR #92. Oyun kimliği **96h10p58 / MP.8.9b57**. Çalışma zamanı manifesti 19 dosyada doğrulandı. Yayın ZIP'i, main birleştirmesi ve Render dağıtımı bu teslimin dışında kaldı. [Taslak PR #92](https://github.com/sarsiss12-dot/Star/pull/92) · [Manifest denetimi](evidence/p61-konsey-borsa-oncelik0/odak/manifest-son.log)
+
+Sıradaki küçük P61 doğrulaması, kampanya bağı ve tekil oy düzeltmelerini sabit tutarak yalnız bekleme önceliğini ikinci bir kol olarak karşılaştırmak. Aynı Save8'lerle 500/11'de savaş ve filo sırası, 500/123'te borsa açılışı ve fiziksel teslimat, 500/404'te erken savaş sayısı ölçülebilir. CPU kapısı için A/A gürültüsü %5'in altında kalan yeni bir ölçüm ortamı gerekir.

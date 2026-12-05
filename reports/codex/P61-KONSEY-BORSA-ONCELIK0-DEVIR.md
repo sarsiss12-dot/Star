@@ -30,7 +30,16 @@ Aşağıdaki komut aday ve P60 aynı kayıt üzerindeyken dört eşit ısınmı�
 ```bash
 SAMPLES=24 node research/ticaret-temas0/performans.cjs <p60> <aday> <çıktı.json> <s500-123-120.save> <s500-123-m180-dogal-p60.save>
 node research/p61-konsey-borsa0/stres.cjs <p60> <aday> <girdi.save> <çıktı.json>
+node research/p61-konsey-borsa0/konsey-prof.cjs <kök> <s500-123-120.save> > <çıktı.json>
 python research/p61-konsey-borsa0/ozet.py reports/codex/evidence/p61-konsey-borsa-oncelik0/dogal
 ```
 
 Beş plasebo için aynı 500/123 ay 60 girdisinde `iz.cjs` son ayı 180 ve çekim ayını ayrı ayrı `72 84 96 108 120` alır. Çekimsiz P60 ve adayda çekim ayı `0`. Girdi ve rapordaki 120/180. ay performans girdileri ortak kanıt klasöründe sıkıştırılmıştır. `iz.cjs` ile stres aracına vermeden önce `gzip -dc` ile açın. Doğal tabloda 100/11 ve 100/42 son çalışma zamanında baştan koşuldu. Diğer sekiz koşuda son değişikliğin dalına ulaşılmadığı, kapanan her kampanyanın kendi yasasını oylamasıyla doğrulandı. İki kaynak kimliği ham JSON'da kayıtlıdır.
+
+## Teslim durumu
+
+- **KISMEN.** 10 doğal galaksi tamamlandı. İlk 240 ayın doğal borsa sonucu 2/10 ve 286 fiziksel teslimat. 500/123'ün 300. aya Save8 devamında ayrıca 8 teslimat var. 500/404'ün son kaynakla 150. aydan tekrarı aynı açılış ve teslimatı üretti.
+- Tam Node 269 paket, 6.977 PASS / 46 tarihsel FAIL. 13 NOT RUN; P60 borsa eşdeğerliği ayrı olarak 6/0. Chromium Konsey 3/0, MP 86/0, mobil 18/0 ve PWA 27/0.
+- Doğal oyun ve ekonomi/CPU kapıları açık. P61 bu taslakta kalır. Oyun sürümü `96h10p58 / MP.8.9b57`. Fiziksel Android, LAN, uzak internet ve canlı Render NOT RUN.
+- 500/123 uzatması için `iz.cjs <aday> <s500-123-240.save> 300 0 <çıktı.json>`. 500/404 tekrarında aynı komut `<s500-404-150.save> 180 0` alır ve doğal oyun sonunda durur.
+- Yalnız P61 kapsamında açık teknik karar, bekleme önceliğinin 500/11, 500/123 ve 500/404 üzerindeki etkisini sabit kampanya/oy düzeltmeleriyle ayrı ölçmek. [Sonuç ve kabul matrisi](P61-KONSEY-BORSA-ONCELIK0-SONUC.md)
