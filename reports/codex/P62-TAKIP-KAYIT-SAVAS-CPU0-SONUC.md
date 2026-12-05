@@ -34,6 +34,10 @@ Kesintisiz K1'in yeni 180. ay Save8'i önceki arşivle bayt bayt eşleşti. Yük
 
 İlk ölçülen farklı RNG dönüşü **gün 6.069**, 203. ay sınırından 21 gün önce. Gün 6.068,5 sonunda iki kolda RNG −1.151.002.479. Gün 6.069'da `dailyTick` sonu N'de −1.782.838.149, R'de −583.108.006. Motorun sabit adımıyla bu yarım günde **2 ve 5 RNG çekimi** anlamına geliyor. `structTick`, `colonyBuildTick` ve `autoExploreTick` sonrasındaki okuma bu RNG'leri değiştirmedi. O sırada N ve R sırasıyla 232 ve 233 filo taşıyordu ve henüz cephe sayaçları aynıydı. Tek bir çekim çağrı noktasına veya yalnız bir stok miktarına nedensellik atfedilmedi. Aylık ilk RNG ve cephe farkı gün 6.090. [Yarım günlük ham iz ve çapraz gözlemci](evidence/p62-takip-kayit-savas-cpu0/iz/k1-savas-grafi.json.gz)
 
+Aynı K1 R, taze genesis çıktısıyla ve eski arşiv girdisiyle tekrarlandı. Gözlemcisiz R dahil 181–205 arasındaki 25 ayın Save8 ve RNG sonuçları birebir. İkinci normalleştirmeden başlayan R2, açılış JSON SHA'sı farklı olsa da 181–205 arasında ilk R ile yeniden birebir. Dolayısıyla **ilk yüklemenin semantik farkı H1**, ilk ve ikinci normalleştirme arasındaki 11 geçici alan farkı ise bu kesitte **H3**. H2 için aynı tohum, gün sınırı, Save8 girdi SHA'sı, adım programı ve bare eşitliği doğrudan karşılaştırıldı. Negatif süreklilik denetimi 5.430. gün **14.425,8937 ≠ 14.357,3133** enerji stoku farkıyla beklenen FAIL'i verdi. [R](evidence/p62-takip-kayit-savas-cpu0/iz/k1-r/) · [R2](evidence/p62-takip-kayit-savas-cpu0/iz/k1-common-r2/) · [R bare](evidence/p62-takip-kayit-savas-cpu0/iz/k1-common-bare/) · [Negatif denetim](evidence/p62-takip-kayit-savas-cpu0/tests/semantik-kontrol.log)
+
+Yerel bir düzeltme için geçerli Save8'de hangi hesaplanmış alanların bir sonraki AI, filo ve üretim adımına yetkili girdi olduğu kararlaştırılmalı. Birden fazla ekonomi ve filo alanı etkilendi, lüksün ne zaman güncelleneceği kesintisiz oyunun siyasi zamanlamasını da belirliyor. Bu kapsamda uygulama kararı alınmadı. [Karar notu](P62-TAKIP-KAYIT-SAVAS-CPU0-KARAR-NOTU.md)
+
 ## B · 500/42 savaş zinciri
 
 ### Bulgu

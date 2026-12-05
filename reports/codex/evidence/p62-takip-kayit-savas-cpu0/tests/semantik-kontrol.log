@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/Star-p62-takip/research/p62-takip-kayit-savas-cpu0/semantik-kontrol.py", line 23, in <module>
+    assert abs(a - b) < 1e-9, f'Gün 5430 devlet 2 kaynak {resource}, N={a}, R={b}'
+           ^^^^^^^^^^^^^^^^^
+AssertionError: Gün 5430 devlet 2 kaynak ene, N=14425.893729749887, R=14357.313313702016
+exit=1
