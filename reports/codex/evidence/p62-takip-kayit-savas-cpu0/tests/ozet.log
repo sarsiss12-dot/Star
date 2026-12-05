@@ -1,0 +1,10 @@
+p61_konsey_borsa exit=0 GEÇEN: 7 KALAN: 0
+p62_konsey_dar exit=0 GEÇEN: 7 KALAN: 0
+p60_borsa_dogal exit=0 GEÇEN: 20 KALAN: 0
+p59_legacy_instant_guard exit=0 GEÇEN: 3 KALAN: 0
+ticaret_ag2_tx exit=0 GEÇEN: 8 KALAN: 0
+faz90rc_3_load_transaction exit=0 GEÇEN: 48 KALAN: 0
+faz92a_war_contribution exit=0 GEÇEN: 34 KALAN: 0
+perf1_equivalence exit=0 GEÇEN: 4 KALAN: 0
+perf2_equivalence exit=1 GEÇEN: 4 KALAN: 1
+p60_borsa_dogal_equivalence exit=0 GEÇEN: 6 KALAN: 0

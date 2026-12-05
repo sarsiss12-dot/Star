@@ -1,0 +1,178 @@
+[
+  {
+    "cost": {
+      "tick": {
+        "calls": 240,
+        "cpuMs": 90.7099999999773
+      },
+      "borsaKurNeed": {
+        "calls": 4,
+        "cpuMs": 0.2819999999992433
+      },
+      "agendaTick": {
+        "calls": 4,
+        "cpuMs": 3.3879999999990105
+      },
+      "prepareCouncilVote": {
+        "calls": 1,
+        "cpuMs": 0.17400000000270666
+      },
+      "councilTick": {
+        "calls": 4,
+        "cpuMs": 6.635000000009313
+      },
+      "aiOpportunityTick": {
+        "calls": 4,
+        "cpuMs": 20.265000000006694
+      },
+      "monthTick": {
+        "calls": 4,
+        "cpuMs": 7415.942999999992
+      },
+      "dealTxBegin": {
+        "calls": 7,
+        "cpuMs": 530.5590000000047
+      },
+      "startCouncilVote": {
+        "calls": 1,
+        "cpuMs": 1.4240000000027067
+      }
+    },
+    "total": 9396.319000000003,
+    "rng": -1608444532,
+    "heapBytes": 176437936,
+    "save": "eb4bb19d6659a64e7c7472cdd9aee45e50c22f04ce580df86f9b9bb8a7cc52ac"
+  },
+  {
+    "cost": {
+      "tick": {
+        "calls": 240,
+        "cpuMs": 85.52599999993254
+      },
+      "borsaKurNeed": {
+        "calls": 4,
+        "cpuMs": 0.2199999999938882
+      },
+      "agendaTick": {
+        "calls": 4,
+        "cpuMs": 2.8770000000004075
+      },
+      "prepareCouncilVote": {
+        "calls": 1,
+        "cpuMs": 0.14299999999639113
+      },
+      "councilTick": {
+        "calls": 4,
+        "cpuMs": 6.6759999999922
+      },
+      "aiOpportunityTick": {
+        "calls": 4,
+        "cpuMs": 21.505000000004657
+      },
+      "monthTick": {
+        "calls": 4,
+        "cpuMs": 8106.237000000001
+      },
+      "dealTxBegin": {
+        "calls": 7,
+        "cpuMs": 466.3870000000097
+      },
+      "startCouncilVote": {
+        "calls": 1,
+        "cpuMs": 2.213999999999942
+      }
+    },
+    "total": 10174.178,
+    "rng": -1608444532,
+    "heapBytes": 75000912,
+    "save": "eb4bb19d6659a64e7c7472cdd9aee45e50c22f04ce580df86f9b9bb8a7cc52ac"
+  },
+  {
+    "cost": {
+      "tick": {
+        "calls": 240,
+        "cpuMs": 71.35400000002119
+      },
+      "borsaKurNeed": {
+        "calls": 4,
+        "cpuMs": 0.7010000000009313
+      },
+      "agendaTick": {
+        "calls": 4,
+        "cpuMs": 3.5579999999899883
+      },
+      "prepareCouncilVote": {
+        "calls": 1,
+        "cpuMs": 0.13899999999557622
+      },
+      "councilTick": {
+        "calls": 4,
+        "cpuMs": 6.944999999999709
+      },
+      "aiOpportunityTick": {
+        "calls": 4,
+        "cpuMs": 19.841000000007625
+      },
+      "monthTick": {
+        "calls": 4,
+        "cpuMs": 7349.252
+      },
+      "dealTxBegin": {
+        "calls": 7,
+        "cpuMs": 341.4180000000051
+      },
+      "startCouncilVote": {
+        "calls": 1,
+        "cpuMs": 1.4809999999997672
+      }
+    },
+    "total": 9316.711000000003,
+    "rng": -1608444532,
+    "heapBytes": 104585256,
+    "save": "eb4bb19d6659a64e7c7472cdd9aee45e50c22f04ce580df86f9b9bb8a7cc52ac"
+  },
+  {
+    "cost": {
+      "tick": {
+        "calls": 240,
+        "cpuMs": 74.15299999999115
+      },
+      "borsaKurNeed": {
+        "calls": 4,
+        "cpuMs": 0.20699999999487773
+      },
+      "agendaTick": {
+        "calls": 4,
+        "cpuMs": 2.173000000009779
+      },
+      "prepareCouncilVote": {
+        "calls": 1,
+        "cpuMs": 0.16899999999441206
+      },
+      "councilTick": {
+        "calls": 4,
+        "cpuMs": 5.089999999989232
+      },
+      "aiOpportunityTick": {
+        "calls": 4,
+        "cpuMs": 12.546000000002095
+      },
+      "monthTick": {
+        "calls": 4,
+        "cpuMs": 7357.456000000006
+      },
+      "dealTxBegin": {
+        "calls": 7,
+        "cpuMs": 359.96199999999953
+      },
+      "startCouncilVote": {
+        "calls": 1,
+        "cpuMs": 1.338000000003376
+      }
+    },
+    "total": 9357.249000000003,
+    "rng": -1608444532,
+    "heapBytes": 124911176,
+    "save": "eb4bb19d6659a64e7c7472cdd9aee45e50c22f04ce580df86f9b9bb8a7cc52ac"
+  }
+]
