@@ -1,0 +1,198 @@
+[
+  {
+    "case": "s500-123",
+    "months": 240,
+    "marketDay": 4590,
+    "delivered": 341,
+    "erroneousRemovals": [
+      [
+        78,
+        "ticaretStd",
+        [
+          "savasYasak"
+        ]
+      ],
+      [
+        114,
+        "parya",
+        [
+          "madenTekel"
+        ]
+      ],
+      [
+        168,
+        "parya",
+        [
+          "savasYasak"
+        ]
+      ],
+      [
+        186,
+        "birlesme",
+        [
+          "gocSerbest"
+        ]
+      ],
+      [
+        204,
+        "parya",
+        [
+          "savunmaPakti"
+        ]
+      ]
+    ],
+    "ballotsMatchArchive": true,
+    "checkpoints": [
+      {
+        "month": 60,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 120,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 180,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 240,
+        "rng": true,
+        "save": false,
+        "observed": true
+      }
+    ]
+  },
+  {
+    "case": "s500-23",
+    "months": 240,
+    "marketDay": null,
+    "delivered": 0,
+    "erroneousRemovals": [
+      [
+        125,
+        "parya",
+        [
+          "savasYasak"
+        ]
+      ],
+      [
+        143,
+        "parya",
+        [
+          "serbest"
+        ]
+      ],
+      [
+        179,
+        "birlesme",
+        [
+          "savasYasak"
+        ]
+      ],
+      [
+        197,
+        "parya",
+        [
+          "serbest"
+        ]
+      ],
+      [
+        233,
+        "parya",
+        [
+          "savasYasak"
+        ]
+      ]
+    ],
+    "ballotsMatchArchive": true,
+    "checkpoints": [
+      {
+        "month": 60,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 120,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 180,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 240,
+        "rng": true,
+        "save": false,
+        "observed": true
+      }
+    ]
+  },
+  {
+    "case": "ulu-123",
+    "months": 240,
+    "marketDay": null,
+    "delivered": 0,
+    "erroneousRemovals": [
+      [
+        77,
+        "ticaretStd",
+        [
+          "savasYasak"
+        ]
+      ],
+      [
+        119,
+        "parya",
+        [
+          "serbest"
+        ]
+      ],
+      [
+        203,
+        "birlesme",
+        [
+          "savunmaPakti"
+        ]
+      ]
+    ],
+    "ballotsMatchArchive": true,
+    "checkpoints": [
+      {
+        "month": 60,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 120,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 180,
+        "rng": true,
+        "save": false,
+        "observed": true
+      },
+      {
+        "month": 240,
+        "rng": true,
+        "save": false,
+        "observed": true
+      }
+    ]
+  }
+]

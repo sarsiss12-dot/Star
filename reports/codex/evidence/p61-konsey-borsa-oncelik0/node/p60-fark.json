@@ -1,0 +1,83 @@
+{
+  "p60": {
+    "suites": 268,
+    "statusCounts": {
+      "PASS": 242,
+      "FAIL": 13,
+      "NOT RUN": 13
+    },
+    "pass": 6967,
+    "fail": 49
+  },
+  "p61": {
+    "suites": 269,
+    "statusCounts": {
+      "PASS": 244,
+      "FAIL": 12,
+      "NOT RUN": 13
+    },
+    "pass": 6977,
+    "fail": 46,
+    "durationMs": 1827249,
+    "concurrency": 1,
+    "timeoutMs": 180000
+  },
+  "diff": [
+    {
+      "name": "faz95d_identity_test.js",
+      "p60": {
+        "pass": 20,
+        "fail": 3,
+        "exit": 1,
+        "status": "FAIL"
+      },
+      "p61": {
+        "pass": 23,
+        "fail": 0,
+        "exit": 0,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "p61_konsey_borsa_test.js",
+      "p60": null,
+      "p61": {
+        "pass": 7,
+        "fail": 0,
+        "exit": 0,
+        "status": "PASS"
+      }
+    }
+  ],
+  "notRun": [
+    "fed_ai_siyaset0_equivalence_test.js",
+    "mp_deal_sys0_equivalence_test.js",
+    "mp_sync_fed1_equivalence_test.js",
+    "mp_techlux0_equivalence_test.js",
+    "mp_waron0_equivalence_test.js",
+    "p59_borsa_ilan_equivalence_test.js",
+    "p60_borsa_dogal_equivalence_test.js",
+    "reinf_route0_equivalence_test.js",
+    "saha_entegre0_equivalence_test.js",
+    "saha_guvence1_equivalence_test.js",
+    "savas_destek_ai0_equivalence_test.js",
+    "stratejik_talep1_equivalence_test.js",
+    "ticaret_son_eksikler0_equivalence_test.js"
+  ],
+  "historicalFail": [
+    "beta_fed_found0_events_test.js",
+    "faz85e_event_inbox_continuity_test.js",
+    "faz86e_diplomacy_center_test.js",
+    "faz95c1_diplomacy_test.js",
+    "faz95d_identity_test.js",
+    "faz95e_news_test.js",
+    "faz96c2_rebuild_test.js",
+    "faz96e_federation_test.js",
+    "faz96f3_demolition_test.js",
+    "faz96h31_compact_construction_test.js",
+    "faz96h10_army_safety_test.js",
+    "faz96h8_campaign_cost_test.js",
+    "faz96h9_invasion_test.js"
+  ],
+  "timedOut": []
+}

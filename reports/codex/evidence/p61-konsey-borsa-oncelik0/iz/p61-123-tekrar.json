@@ -1,0 +1,2618 @@
+{
+  "input": "ed6fdc545a3b788b07762f8b9cd14178683b469c3a0e77fd307b84f52d41e2ff",
+  "loaded": "9f88733e86810717e748f7ae3294bf4deb08096bd17109557ca473eef738163b",
+  "rows": [
+    {
+      "day": 1830,
+      "rng": 275846282,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [],
+      "energy": 1336.0663423054914,
+      "deficit": [
+        4
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 47,
+      "techs": 77,
+      "ships": 377,
+      "save": "516961f132c6867c44cb560ea902c6b9301f7f7dfd1e42b417a9228aac774a61"
+    },
+    {
+      "day": 1860,
+      "rng": -1097224055,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [],
+      "energy": 1451.4740203346391,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 47,
+      "techs": 81,
+      "ships": 393,
+      "save": "c3790d252ecd3f70c80c83a7cd55b8cfaf57524cea3de718e998a4c42a04631a"
+    },
+    {
+      "day": 1890,
+      "rng": 1192837234,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [],
+      "energy": 1436.8863555371133,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 47,
+      "techs": 85,
+      "ships": 404,
+      "save": "9ac9313643fa25dc9b6f133639953bea02d1ff0539ae05eef665e226d2054880"
+    },
+    {
+      "day": 1920,
+      "rng": -1650880634,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [],
+      "energy": 1218.091957950304,
+      "deficit": [
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 48,
+      "techs": 89,
+      "ships": 416,
+      "save": "eb7a88863bece020e24f45496214490705792fadb76e8bb5102fde3ebaa391ce"
+    },
+    {
+      "day": 1950,
+      "rng": 1233134825,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [],
+      "energy": 1075.8563800427228,
+      "deficit": [
+        8,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 48,
+      "techs": 90,
+      "ships": 424,
+      "save": "28ed5b23ad349b37eaad45b956b1eef5dcab1cc650c30abccdf1580cea915f89"
+    },
+    {
+      "day": 1980,
+      "rng": -1922712728,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [],
+      "energy": 904.2998322932881,
+      "deficit": [
+        9,
+        11,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 48,
+      "techs": 91,
+      "ships": 435,
+      "save": "cfc6b4778789bca05e13f46a79e1a1df115d682d019b33934c634b361bfed3e4"
+    },
+    {
+      "day": 2010,
+      "rng": 247042467,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          0,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 888.4347615682678,
+      "deficit": [
+        8,
+        9,
+        11,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 48,
+      "techs": 91,
+      "ships": 451,
+      "save": "a5d71fc2ef0da42c55fe8a714c97692c852fd3494efceae01dfedd9d1f72f3f3"
+    },
+    {
+      "day": 2040,
+      "rng": -1990899428,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          1,
+          [
+            14
+          ]
+        ]
+      ],
+      "energy": 946.2624666107058,
+      "deficit": [
+        8,
+        11,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 51,
+      "techs": 91,
+      "ships": 462,
+      "save": "7630d94b06a93130567e4b2ebf7d4018a898764246e8da9e1fc69b0a57de26ba"
+    },
+    {
+      "day": 2070,
+      "rng": 1265856116,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          2,
+          [
+            14
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          0,
+          [
+            15
+          ]
+        ]
+      ],
+      "energy": 959.030866318273,
+      "deficit": [
+        8,
+        11,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 52,
+      "techs": 92,
+      "ships": 472,
+      "save": "ab32486523ed0e1b50f07f1bf39fb05dea0671f8a6cdea379293e658368fd403"
+    },
+    {
+      "day": 2100,
+      "rng": 795538837,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          3,
+          [
+            14
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          1,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          0,
+          [
+            16
+          ]
+        ]
+      ],
+      "energy": 1121.0252298059117,
+      "deficit": [
+        5,
+        11,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 53,
+      "techs": 92,
+      "ships": 483,
+      "save": "41a19b315ea8520a94be258889577a9417cf2aa6dba8ff17f75752204f944edf"
+    },
+    {
+      "day": 2130,
+      "rng": 1637681495,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          4,
+          [
+            14
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          2,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          1,
+          [
+            16
+          ]
+        ]
+      ],
+      "energy": 1108.6950152550692,
+      "deficit": [
+        5,
+        11,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 54,
+      "techs": 96,
+      "ships": 493,
+      "save": "63927d351389f8e26254d096bf8d33987dfcdd00b1202aa71381b12157aa2b8c"
+    },
+    {
+      "day": 2160,
+      "rng": -758447994,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          5,
+          [
+            14
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          3,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          2,
+          [
+            16
+          ]
+        ]
+      ],
+      "energy": 1140.8665975877616,
+      "deficit": [
+        5,
+        11
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 57,
+      "techs": 96,
+      "ships": 498,
+      "save": "ac30c9eb3adb7d584f1979efcced124c358627e4f5da22d5a497beac94bc3188"
+    },
+    {
+      "day": 2190,
+      "rng": 290670855,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          6,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          4,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          3,
+          [
+            16
+          ]
+        ]
+      ],
+      "energy": 1198.0859477632891,
+      "deficit": [
+        5,
+        11
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 57,
+      "techs": 99,
+      "ships": 507,
+      "save": "5b6f5d66c8803785a426c9d017eaad7423d3242a65fc17c4fd31dcb8047e1895"
+    },
+    {
+      "day": 2220,
+      "rng": 1636766789,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          7,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          5,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          4,
+          [
+            16
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          0,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 1306.4579679363194,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 58,
+      "techs": 102,
+      "ships": 494,
+      "save": "2fb221969bc89d2371091b41851830ecd5700ac0fb96d042b4e3e2793893fe8c"
+    },
+    {
+      "day": 2250,
+      "rng": -1680599155,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          8,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          6,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          5,
+          [
+            16
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          1,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          0,
+          [
+            7
+          ]
+        ]
+      ],
+      "energy": 1415.2402124708933,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 60,
+      "techs": 105,
+      "ships": 504,
+      "save": "0104a0b92463ffb5b689fbfdd899a8ea1775f86c5be58875dc2f7cc6459f2615"
+    },
+    {
+      "day": 2280,
+      "rng": 496732340,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          9,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          7,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          6,
+          [
+            16
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          2,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          1,
+          [
+            7
+          ]
+        ]
+      ],
+      "energy": 1443.7955736211509,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 61,
+      "techs": 106,
+      "ships": 510,
+      "save": "b4e38cd9b6eb96623f3982a0b53e2212e84aa09871daaf825c58d791f9f5a1c7"
+    },
+    {
+      "day": 2310,
+      "rng": -2117280437,
+      "open": false,
+      "campaign": null,
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          10,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          8,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          7,
+          [
+            16
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          3,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          2,
+          [
+            7
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          0,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 1603.8658210405524,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 62,
+      "techs": 107,
+      "ships": 520,
+      "save": "a354a5ddd53d356b2f317d61756299007375cb662fe35da5b91687c8353013c6"
+    },
+    {
+      "day": 2340,
+      "rng": -1331502676,
+      "open": false,
+      "campaign": "ticaretStd",
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          11,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          9,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          8,
+          [
+            16
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          4,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          3,
+          [
+            7
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          1,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 1741.0918224323896,
+      "deficit": [
+        5,
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 63,
+      "techs": 108,
+      "ships": 528,
+      "save": "57c3f111485bbc7806a29f2fe90e4c94bc4f39ffaadf8e83afaa69063834748f"
+    },
+    {
+      "day": 2370,
+      "rng": 221569449,
+      "open": false,
+      "campaign": "ticaretStd",
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          12,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          10,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          9,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          5,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          4,
+          [
+            7
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          2,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 1685.9368507672004,
+      "deficit": [
+        5,
+        12,
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 65,
+      "techs": 110,
+      "ships": 536,
+      "save": "71d7bfe9cb1fd67855fe4399f0aa9e0f403fa32828a2b39cf29d0b0793da0c3f"
+    },
+    {
+      "day": 2400,
+      "rng": 1383418092,
+      "open": false,
+      "campaign": "ticaretStd",
+      "lastVote": null,
+      "lastEnded": null,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          13,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          11,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          10,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          6,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          5,
+          [
+            7
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          3,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 1865.2211031429374,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 68,
+      "techs": 110,
+      "ships": 544,
+      "save": "49287f37bf30ef5f88c1b890d382ff91f03134085bfef62553667c0d971a6837"
+    },
+    {
+      "day": 2430,
+      "rng": 585818528,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          14,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          12,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          11,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          7,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          6,
+          [
+            7
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          4,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 1881.4840091305653,
+      "deficit": [
+        5,
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 69,
+      "techs": 112,
+      "ships": 555,
+      "save": "91d1f2eb92cd5116e69aad283237ecd15dc54ba070685ad0f0cc0535454e883a"
+    },
+    {
+      "day": 2460,
+      "rng": -1460299776,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          15,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          13,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          12,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          8,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          7,
+          [
+            7
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          5,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 2037.7513533036667,
+      "deficit": [
+        5,
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 69,
+      "techs": 116,
+      "ships": 567,
+      "save": "858b872638f3056eed92964f0473da611207f3688a448ba3fa4332249cdcabda"
+    },
+    {
+      "day": 2490,
+      "rng": -1528486476,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          16,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          14,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          13,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          9,
+          [
+            12
+          ]
+        ],
+        [
+          "ticaretStd",
+          7,
+          8,
+          [
+            7
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          6,
+          [
+            1
+          ]
+        ]
+      ],
+      "energy": 1878.9647112403175,
+      "deficit": [
+        5,
+        13
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 70,
+      "techs": 118,
+      "ships": 522,
+      "save": "7369fb72dc73a6ed4442cc1aea0998a4568111c3506df7e1f1f4b47841fd3f07"
+    },
+    {
+      "day": 2520,
+      "rng": -1303026888,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          17,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          15,
+          [
+            15
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          14,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          10,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          7,
+          [
+            1
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          0,
+          [
+            10
+          ]
+        ]
+      ],
+      "energy": 2313.1883025088646,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 71,
+      "techs": 119,
+      "ships": 533,
+      "save": "536020b09a67b1509f6e654514e47fbd5b063f248f71fcb59b6f8ac7db057a70"
+    },
+    {
+      "day": 2550,
+      "rng": -1021202403,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          18,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          15,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          11,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          8,
+          [
+            1
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          1,
+          [
+            10
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          0,
+          [
+            9
+          ]
+        ]
+      ],
+      "energy": 2503.001722218188,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 71,
+      "techs": 121,
+      "ships": 550,
+      "save": "a2a466943bd171fd31598fbbd690eb2d0251d3c4cadbec30b32a67157fca5d46"
+    },
+    {
+      "day": 2580,
+      "rng": -1995472958,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          19,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          16,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          12,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          9,
+          [
+            1
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          2,
+          [
+            10
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          1,
+          [
+            9
+          ]
+        ]
+      ],
+      "energy": 2580.167374973016,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 71,
+      "techs": 121,
+      "ships": 567,
+      "save": "3e03db23c9765d6a6dc90d451dd747b43bdd0ae2b6ceb45079be5bcde4d9dba0"
+    },
+    {
+      "day": 2610,
+      "rng": 2133730444,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          20,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          17,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          13,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          10,
+          [
+            1
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          3,
+          [
+            10
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          2,
+          [
+            9
+          ]
+        ]
+      ],
+      "energy": 2602.784385241843,
+      "deficit": [
+        5
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 71,
+      "techs": 121,
+      "ships": 580,
+      "save": "e6dde74e35bceced14eb737e4359bc41632cbcb7756e3ca1b026c62ea08498e6"
+    },
+    {
+      "day": 2640,
+      "rng": 1095518692,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          21,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          18,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "gocSerbest",
+          1,
+          11,
+          [
+            1
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          4,
+          [
+            10
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          3,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          0,
+          [
+            15
+          ]
+        ]
+      ],
+      "energy": 2686.986587830226,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 72,
+      "techs": 122,
+      "ships": 593,
+      "save": "dc9d38aa09477313df13aeaac26feb6adffdadcb60b89ebbd80289afb990313c"
+    },
+    {
+      "day": 2670,
+      "rng": 689142610,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          22,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          19,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          5,
+          [
+            10
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          4,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          1,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          0,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 2642.2312137521426,
+      "deficit": [],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 74,
+      "techs": 123,
+      "ships": 598,
+      "save": "9487b43e1a9ae51349e26be94482f6f6bcfc789f4b17598202a4e7e8a0fdc9bf"
+    },
+    {
+      "day": 2700,
+      "rng": -243915648,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          23,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          20,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          6,
+          [
+            10
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          5,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          2,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          1,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3049.2039728368027,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 74,
+      "techs": 123,
+      "ships": 608,
+      "save": "29b3bafc08db7df5baa523e047b416adc7fb49cdd40a5c044c32a313d2e8b445"
+    },
+    {
+      "day": 2730,
+      "rng": 1997357044,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          24,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          21,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          7,
+          [
+            10
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          6,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          3,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          2,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3045.3121178693546,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 75,
+      "techs": 126,
+      "ships": 620,
+      "save": "97659107a2957305d433ab26013fc6a7012d66587fe11f485de68a05bcaef2bb"
+    },
+    {
+      "day": 2760,
+      "rng": 1632193259,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          25,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          22,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          8,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          7,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          4,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          3,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3187.8286673282746,
+      "deficit": [
+        5,
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 75,
+      "techs": 126,
+      "ships": 628,
+      "save": "653043e862e52c323d68d76b6878600d55899fc0955f91c344379d01305a439f"
+    },
+    {
+      "day": 2790,
+      "rng": 2098265035,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          26,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          23,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          9,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          8,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          5,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          4,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3264.936906610951,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 76,
+      "techs": 129,
+      "ships": 637,
+      "save": "19b290f1a7d36e974e89bbe442301d8cc76296572c01db0e679028d71d8462d1"
+    },
+    {
+      "day": 2820,
+      "rng": -1802147982,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          27,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          24,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          10,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          9,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          6,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          5,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3102.7782877569125,
+      "deficit": [
+        5,
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 76,
+      "techs": 131,
+      "ships": 632,
+      "save": "412d6e175b4a8bc4602cbcc35464801ec2ad38fb22ceea9fedcb8d7ea5af4d71"
+    },
+    {
+      "day": 2850,
+      "rng": -1118192918,
+      "open": false,
+      "campaign": null,
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          28,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          25,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          11,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          10,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          7,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          6,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3210.961084384139,
+      "deficit": [
+        2,
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 76,
+      "techs": 132,
+      "ships": 623,
+      "save": "637a984d52901f69be9a8bff924ff24a872bfa55dc22bfb00d15cafb52f84d78"
+    },
+    {
+      "day": 2880,
+      "rng": 141232919,
+      "open": false,
+      "campaign": "savasYasak",
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          29,
+          [
+            14,
+            6
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          26,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          12,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          11,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          8,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          7,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 2911.502006611495,
+      "deficit": [
+        2,
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 76,
+      "techs": 133,
+      "ships": 628,
+      "save": "4b6c654225996850cb673dcfdb66bf94eb5a04439961e2312cfd8d897cfb3beb"
+    },
+    {
+      "day": 2910,
+      "rng": -536060551,
+      "open": false,
+      "campaign": "savasYasak",
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          30,
+          [
+            14,
+            6,
+            4
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          27,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          13,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          12,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          9,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          8,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3659.061351511624,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 76,
+      "techs": 139,
+      "ships": 638,
+      "save": "c6922bbfe570da019bfc21ef5c6e381e230db4f40f0374d0c3b5f224748e21e0"
+    },
+    {
+      "day": 2940,
+      "rng": -325753563,
+      "open": false,
+      "campaign": "savasYasak",
+      "lastVote": "ticaretStd",
+      "lastEnded": 2430,
+      "agenda": [
+        [
+          "savasYasak",
+          14,
+          31,
+          [
+            14,
+            6,
+            4
+          ]
+        ],
+        [
+          "muhafiz",
+          16,
+          28,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          14,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          13,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          10,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          9,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 3659.0471304012053,
+      "deficit": [
+        12,
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 79,
+      "techs": 140,
+      "ships": 645,
+      "save": "d4759f25f286cb94a51be7869cbd80f7ee7eab57bdeb419cea5c5c4939cd710d"
+    },
+    {
+      "day": 2970,
+      "rng": -1698823900,
+      "open": false,
+      "campaign": null,
+      "lastVote": "savasYasak",
+      "lastEnded": 2970,
+      "agenda": [
+        [
+          "muhafiz",
+          16,
+          29,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          15,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          14,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          11,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          10,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 4102.021611600561,
+      "deficit": [
+        12,
+        16
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 79,
+      "techs": 143,
+      "ships": 662,
+      "save": "5a0e05edfc7901558be65a2843b88049058249420e103ead57f316658476b089"
+    },
+    {
+      "day": 3000,
+      "rng": 918519674,
+      "open": false,
+      "campaign": null,
+      "lastVote": "savasYasak",
+      "lastEnded": 2970,
+      "agenda": [
+        [
+          "muhafiz",
+          16,
+          30,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          16,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          15,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          12,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          11,
+          [
+            12
+          ]
+        ]
+      ],
+      "energy": 4067.771348054725,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 80,
+      "techs": 147,
+      "ships": 672,
+      "save": "de871bfac500ce25ecf9c12e3a517a077d7c90bba24d5b76741c26fd4e29dc38"
+    },
+    {
+      "day": 3030,
+      "rng": -1605492209,
+      "open": false,
+      "campaign": null,
+      "lastVote": "savasYasak",
+      "lastEnded": 2970,
+      "agenda": [
+        [
+          "muhafiz",
+          16,
+          31,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          17,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          16,
+          [
+            9
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          13,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          12,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          0,
+          [
+            8
+          ]
+        ]
+      ],
+      "energy": 4169.074248108622,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 80,
+      "techs": 147,
+      "ships": 681,
+      "save": "8a3908562960b7073729cde620c47afaa7499c934d1b8dba342c6d25aded9cc5"
+    },
+    {
+      "day": 3060,
+      "rng": 812451474,
+      "open": false,
+      "campaign": null,
+      "lastVote": "savasYasak",
+      "lastEnded": 2970,
+      "agenda": [
+        [
+          "muhafiz",
+          16,
+          32,
+          [
+            16,
+            13
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          18,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          14,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          13,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          1,
+          [
+            8
+          ]
+        ],
+        [
+          "colYasak",
+          6,
+          0,
+          [
+            6
+          ]
+        ]
+      ],
+      "energy": 4219.267668080624,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 82,
+      "techs": 148,
+      "ships": 688,
+      "save": "a7539e277d94d8c05bb078e5beefc1fa2158c70b884cdd7c37123274a5f98afa"
+    },
+    {
+      "day": 3090,
+      "rng": 1398829344,
+      "open": false,
+      "campaign": null,
+      "lastVote": "savasYasak",
+      "lastEnded": 2970,
+      "agenda": [
+        [
+          "muhafiz",
+          16,
+          33,
+          [
+            16,
+            13,
+            19
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          19,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "madenTekel",
+          15,
+          15,
+          [
+            15
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          14,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          2,
+          [
+            8
+          ]
+        ],
+        [
+          "colYasak",
+          6,
+          1,
+          [
+            6
+          ]
+        ]
+      ],
+      "energy": 4259.523724640549,
+      "deficit": [
+        12
+      ],
+      "shortage": [],
+      "crisis": [],
+      "colonies": 84,
+      "techs": 148,
+      "ships": 693,
+      "save": "368efb9e64a266bc377efa2eccdd55f987a671877f657015ba9106005386a7e9"
+    },
+    {
+      "day": 3120,
+      "rng": -1963994400,
+      "open": false,
+      "campaign": null,
+      "lastVote": "savasYasak",
+      "lastEnded": 2970,
+      "agenda": [
+        [
+          "muhafiz",
+          16,
+          34,
+          [
+            16,
+            13,
+            19
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          20,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          15,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          3,
+          [
+            8
+          ]
+        ],
+        [
+          "colYasak",
+          6,
+          2,
+          [
+            6
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          0,
+          [
+            9
+          ]
+        ]
+      ],
+      "energy": 4379.855893656187,
+      "deficit": [
+        6,
+        12
+      ],
+      "shortage": [
+        18
+      ],
+      "crisis": [],
+      "colonies": 84,
+      "techs": 150,
+      "ships": 675,
+      "save": "8fbcc65c64f84ba816288dc236560c1c6faf0cf85d592c73ecf5de5f8d5b7ebc"
+    },
+    {
+      "day": 3150,
+      "rng": 1980961711,
+      "open": false,
+      "campaign": null,
+      "lastVote": "savasYasak",
+      "lastEnded": 2970,
+      "agenda": [
+        [
+          "muhafiz",
+          16,
+          35,
+          [
+            16,
+            13,
+            19
+          ]
+        ],
+        [
+          "serbest",
+          10,
+          21,
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          "silahsiz",
+          12,
+          16,
+          [
+            12
+          ]
+        ],
+        [
+          "gocSerbest",
+          8,
+          4,
+          [
+            8
+          ]
+        ],
+        [
+          "colYasak",
+          6,
+          3,
+          [
+            6
+          ]
+        ],
+        [
+          "bilim",
+          9,
+          1,
+          [
+            9
+          ]
+        ]
+      ],
+      "energy": 4672.708097937872,
+      "deficit": [
+        6,
+        12,
+        16
+      ],
+      "shortage": [
+        18
+      ],
+      "crisis": [],
+      "colonies": 84,
+      "techs": 150,
+      "ships": 693,
+      "save": "f8a7c2c6189efcc1b8b7f3777497ba3607dc548930fd0617b5167fd9332a7962"
+    }
+  ],
+  "draws": [],
+  "wars": [],
+  "end": null
+}

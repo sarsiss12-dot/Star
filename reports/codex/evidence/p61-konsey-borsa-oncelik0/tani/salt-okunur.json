@@ -1,0 +1,14 @@
+[
+  {
+    "arm": "p60",
+    "day": 2700,
+    "readOnlyChecks": 1,
+    "law": "savasYasak"
+  },
+  {
+    "arm": "aday",
+    "day": 2700,
+    "readOnlyChecks": 1,
+    "law": "savasYasak"
+  }
+]

@@ -1,0 +1,10 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":813,"buildMs":1104,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1587,"buildMs":1931,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":75.4,"p95":75.4,"max":75.4},"longtask":{"n":38,"med":103,"p95":194,"max":199},"heapMB":16,"dom":734,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":31.7,"p95":229.5,"max":229.5},"refresh":{"n":1,"med":9,"p95":9,"max":9},"longtask":{"n":33,"med":103,"p95":146,"max":187},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":39,"joinErrors":0},"C":{"build":{"n":4,"med":85.4,"p95":243.3,"max":243.3},"refresh":{"n":2,"med":6,"p95":6,"max":6},"longtask":{"n":30,"med":119,"p95":187,"max":197},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":16,"dom":736,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0}}}
+PASS Y0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS Y1 Barış + Sistem Devri + Haraç: C gerçek masada (dokunuş) hazırlar, özet sonucu gösterir; B karşı teklif; C karttan kabul; host + B + C aynı yeni sahip ve aynı ödeme takvimi
+PASS Y2 bir ödeme → kaydet → host kapanır → YENİ odada devam → misafirler döner → sonraki ödeme doğru ayda BİR kez
+PASS Y3 teklif beklerken sahiplik değişir → geçersiz + iki tarafa neden; aynı kabul iki kez + yanıt sırasında hat donar/kopar → tek uygulama
+PASS Y4 Federasyon: tek dokunuş İttifak Daveti (misafir → misafir bekliyor → kabul; misafir → AI sonuç satırda; çift dokunuş tek teklif); host masaüstünde misafire; bekleyen federasyon oyu üstte
+PASS Y5 Savaş Merkezi: seçili cepheden destekçi kartı (uygunluk / ret nedeni / kaynak + toprak vaadi şartı) → Destek İste doğru cepheye → kabul; AI adayı sonucu kartta; çift dokunuş tek teklif
+GEÇEN: 6 KALAN: 0

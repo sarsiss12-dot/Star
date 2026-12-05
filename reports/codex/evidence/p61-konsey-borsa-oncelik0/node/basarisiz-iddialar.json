@@ -1,0 +1,74 @@
+[
+  {
+    "name": "beta_fed_found0_events_test.js",
+    "same": true,
+    "p60": 0,
+    "p61": 0
+  },
+  {
+    "name": "faz85e_event_inbox_continuity_test.js",
+    "same": true,
+    "p60": 26,
+    "p61": 26
+  },
+  {
+    "name": "faz86e_diplomacy_center_test.js",
+    "same": true,
+    "p60": 1,
+    "p61": 1
+  },
+  {
+    "name": "faz95c1_diplomacy_test.js",
+    "same": true,
+    "p60": 7,
+    "p61": 7
+  },
+  {
+    "name": "faz95e_news_test.js",
+    "same": true,
+    "p60": 1,
+    "p61": 1
+  },
+  {
+    "name": "faz96c2_rebuild_test.js",
+    "same": true,
+    "p60": 1,
+    "p61": 1
+  },
+  {
+    "name": "faz96e_federation_test.js",
+    "same": true,
+    "p60": 1,
+    "p61": 1
+  },
+  {
+    "name": "faz96f3_demolition_test.js",
+    "same": true,
+    "p60": 1,
+    "p61": 1
+  },
+  {
+    "name": "faz96h10_army_safety_test.js",
+    "same": true,
+    "p60": 2,
+    "p61": 2
+  },
+  {
+    "name": "faz96h31_compact_construction_test.js",
+    "same": true,
+    "p60": 1,
+    "p61": 1
+  },
+  {
+    "name": "faz96h8_campaign_cost_test.js",
+    "same": true,
+    "p60": 2,
+    "p61": 2
+  },
+  {
+    "name": "faz96h9_invasion_test.js",
+    "same": true,
+    "p60": 2,
+    "p61": 2
+  }
+]
