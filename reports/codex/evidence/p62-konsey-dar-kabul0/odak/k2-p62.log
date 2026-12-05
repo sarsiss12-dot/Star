@@ -1,0 +1,21 @@
+✓ Eski kayıt yanlış bağlanmış gündemi saklar, başka yasa bu desteği ve sponsoru kullanamaz
+✓ Mükerrer destek ve vasal aynı ağırlığı iki kez yazamaz
+✓ Geçersiz parya eski ikna ve Etkiyi yeni tasarıya taşımaz
+✓ Konseyden ayrılan sponsorun tasarısı açık oya dönüşmez
+✓ Açık kampanya kuyruk yaş sınırını aşsa da yalnız kendi maddesini tüketir
+✗ Bozuk destek listesi boş oy ağırlığı alır — diplomacy.js:7829
+  return [...new Set(a.backers)].filter(councilAgendaMember);
+             ^
+
+TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+    at new Set (<anonymous>)
+    at councilAgendaBackers (diplomacy.js:7829:14)
+    at topAgenda (diplomacy.js:7923:21)
+    at councilSessionChoice (diplomacy.js:7943:19)
+    at prepareCouncilVote (diplomacy.js:7968:18)
+    at evalmachine.<anonymous>:1:71
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-p62/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-p62/tests/p62_konsey_dar_test.js:74:5
+GEÇEN: 5 KALAN: 1

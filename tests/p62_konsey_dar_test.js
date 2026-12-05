@@ -38,7 +38,7 @@ test('Mükerrer destek ve vasal aynı ağırlığı iki kez yazamaz',()=>{
     const v=G.council.vote, ids=v.yes.concat(v.no);
     return v.key==='arastirma'&&v.yes.includes(1)&&v.yes.includes(2)&&
       new Set(ids).size===ids.length&&![0,3,4].some(id=>ids.includes(id));
-  })()`));
+  })()`),'yalnız üye 1 ve 2 destekçi oyu yazmalı');
 });
 
 test('Geçersiz parya eski ikna ve Etkiyi yeni tasarıya taşımaz',()=>{
@@ -51,7 +51,7 @@ test('Geçersiz parya eski ikna ve Etkiyi yeni tasarıya taşımaz',()=>{
   assert(h.run("old.key==='parya'&&paid.ok&&!!old.bribed[1]"));
   assert(h.run(`!G.council.vote&&G.council.campaign.key==='arastirma'&&G.council.campaign.left===3&&
     !Object.keys(G.council.campaign.bribed).length&&!G.council.campaign.blackmailed.length&&
-    G.p.res.min===material&&G.p.res.etk===influence`));
+    G.p.res.min===material&&G.p.res.etk===influence`),'sonraki oylama yeni üç ay almalı, ikna ve ödeme taşınmamalı');
 });
 
 test('Konseyden ayrılan sponsorun tasarısı açık oya dönüşmez',()=>{

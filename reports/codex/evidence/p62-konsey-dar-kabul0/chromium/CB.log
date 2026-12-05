@@ -1,0 +1,7 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":631,"buildMs":799,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1105,"buildMs":1431,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":75.8,"p95":75.8,"max":75.8},"longtask":{"n":39,"med":95,"p95":182,"max":202},"heapMB":15,"dom":740,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":45.8,"p95":522.8,"max":522.8},"refresh":{"n":2,"med":18.2,"p95":18.2,"max":18.2},"longtask":{"n":36,"med":86,"p95":187,"max":199},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":43,"joinErrors":0},"C":{"build":{"n":3,"med":151.5,"p95":706.4,"max":706.4},"refresh":{"n":2,"med":12.9,"p95":12.9,"max":12.9},"longtask":{"n":32,"med":99,"p95":167,"max":172},"builds":3,"deltas":3,"resyncs":0,"minGap":606,"heapMB":17,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0}}}
+PASS CB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS CB1 geçersiz kampanya yerine üç ay hazırlık alan borsa oyu üç insanı bekler
+PASS CB2 gerçek dokunmalar farklı oy verir; son host kararı tek borsa yasasını uygular
+GEÇEN: 3 KALAN: 0

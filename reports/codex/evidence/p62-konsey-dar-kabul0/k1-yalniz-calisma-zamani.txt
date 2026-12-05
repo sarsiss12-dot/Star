@@ -1,0 +1,9 @@
+commit bf91007471b594e0620cd5ea78e4ce6afd656d18
+Author: asd dsa <sarsiss12@gmail.com>
+Date:   Sat Dec 5 04:47:23 2026 +0000
+
+    Dar Konsey doğruluk kolunun çalışma zamanını sabitle
+
+ RELEASE-MANIFEST.json |   2 +-
+ diplomacy.js          | 130 ++++++++++++++++++++++++++++----------------------
+ 2 files changed, 74 insertions(+), 58 deletions(-)
