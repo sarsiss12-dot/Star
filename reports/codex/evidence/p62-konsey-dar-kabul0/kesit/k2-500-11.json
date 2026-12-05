@@ -1,0 +1,909 @@
+[
+  {
+    "file": "s500-11-120.save",
+    "input": "2737356badf21d3e0b0d1773fe49423618a57c14fea7ddb53668ec214165ec45",
+    "day": 3600,
+    "economy": {
+      "day": 3600,
+      "states": [
+        {
+          "id": 1,
+          "net": -27.094789132267493,
+          "stock": 3950.572910419938,
+          "alloy": -1.3826963135650665,
+          "fleetCost": 147.98410566904317,
+          "tradeNetwork": 6.276387860294437,
+          "power": 6317,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 2,
+          "net": 276.5973866588437,
+          "stock": 11694.604566642303,
+          "alloy": 7.88073762563702,
+          "fleetCost": 114.82250000000005,
+          "tradeNetwork": 196.35136861107225,
+          "power": 5758,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 3,
+          "net": 141.78676333931034,
+          "stock": 8918.688742918584,
+          "alloy": 22.10235405023326,
+          "fleetCost": 103.45501976713877,
+          "tradeNetwork": 132.89323053207733,
+          "power": 5071,
+          "colonies": 2,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 4,
+          "net": 154.09321159024898,
+          "stock": 6719.858234108233,
+          "alloy": 88.36195003812499,
+          "fleetCost": 92.62500000000003,
+          "tradeNetwork": 131.63730062013698,
+          "power": 3949,
+          "colonies": 12,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 5,
+          "net": 685.9045934979767,
+          "stock": 16038.141477211408,
+          "alloy": 28.520292878749963,
+          "fleetCost": 181.41010000000014,
+          "tradeNetwork": 638.601118438531,
+          "power": 6909,
+          "colonies": 9,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 6,
+          "net": 60.563177272840164,
+          "stock": 2720.511056504991,
+          "alloy": 86.62076170962497,
+          "fleetCost": 147.3000000000001,
+          "tradeNetwork": 60.78978725750593,
+          "power": 8965,
+          "colonies": 5,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 7,
+          "net": 217.2332332105268,
+          "stock": 12955.500205785993,
+          "alloy": 21.666902723046412,
+          "fleetCost": 181.4200680183095,
+          "tradeNetwork": 257.02614140463817,
+          "power": 6570,
+          "colonies": 2,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 8,
+          "net": 249.51948458517535,
+          "stock": 6667.038707116964,
+          "alloy": 104.07262294444958,
+          "fleetCost": 112.13601085663139,
+          "tradeNetwork": 348.07317969253944,
+          "power": 4217,
+          "colonies": 9,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 9,
+          "net": 23.65504774836964,
+          "stock": 3106.8394983336843,
+          "alloy": 29.162561253330686,
+          "fleetCost": 50.79999999999999,
+          "tradeNetwork": 3.5858499293741155,
+          "power": 1727,
+          "colonies": 2,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 10,
+          "net": 1131.1476470222058,
+          "stock": 32351.61519859558,
+          "alloy": 27.021566157424314,
+          "fleetCost": 147.13500000000013,
+          "tradeNetwork": 838.1867006140053,
+          "power": 5743,
+          "colonies": 8,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 12,
+          "net": 433.5545471639572,
+          "stock": 17374.223090179443,
+          "alloy": 66.80520944499997,
+          "fleetCost": 324.6799999999997,
+          "tradeNetwork": 621.5703105612965,
+          "power": 16461,
+          "colonies": 11,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 13,
+          "net": 205.81583319278954,
+          "stock": 11430.464847942316,
+          "alloy": 44.19076465276945,
+          "fleetCost": 152.71471005767157,
+          "tradeNetwork": 231.19360652654052,
+          "power": 5722,
+          "colonies": 7,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 14,
+          "net": -14.984759964099112,
+          "stock": 4402.828631355642,
+          "alloy": 65.12941399999997,
+          "fleetCost": 249.53300000000007,
+          "tradeNetwork": 76.79399715292678,
+          "power": 9297,
+          "colonies": 6,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 15,
+          "net": 167.15653395274302,
+          "stock": 9700.27544729986,
+          "alloy": 20.113196932449124,
+          "fleetCost": 138.70285939773956,
+          "tradeNetwork": 210.9411422180229,
+          "power": 4459,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 16,
+          "net": 164.02921685643705,
+          "stock": 6672.323946323943,
+          "alloy": 84.189687401,
+          "fleetCost": 55.765,
+          "tradeNetwork": 130.02172146110945,
+          "power": 1946,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        }
+      ]
+    },
+    "warFronts": [
+      {
+        "sides": [
+          11,
+          12
+        ],
+        "opened": 1620,
+        "ended": 2010,
+        "reason": "eliminated|actor:auto",
+        "kind": "declaration",
+        "campaign": 1
+      },
+      {
+        "sides": [
+          6,
+          16
+        ],
+        "opened": 3270,
+        "ended": null,
+        "reason": null,
+        "kind": "declaration",
+        "campaign": 2
+      },
+      {
+        "sides": [
+          4,
+          6
+        ],
+        "opened": 3270,
+        "ended": null,
+        "reason": null,
+        "kind": "federation",
+        "campaign": 2
+      }
+    ]
+  },
+  {
+    "file": "s500-11-180.save",
+    "input": "6dc8183aac9d54dd9ee93b42f8c8c21c7c71c414cfaa8415903434f718e6ece1",
+    "day": 5400,
+    "economy": {
+      "day": 5400,
+      "states": [
+        {
+          "id": 1,
+          "net": 656.240423879527,
+          "stock": 23217.10560407721,
+          "alloy": 41.500259391709534,
+          "fleetCost": 265.0707999999999,
+          "tradeNetwork": 711.666671102553,
+          "power": 12351,
+          "colonies": 4,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 2,
+          "net": 676.531363806907,
+          "stock": 40565.50567636968,
+          "alloy": 42.38736852950906,
+          "fleetCost": 90.59310000000005,
+          "tradeNetwork": 493.68537251254696,
+          "power": 4598,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 3,
+          "net": 256.2032250256659,
+          "stock": 22557.69844312469,
+          "alloy": 43.94333571214032,
+          "fleetCost": 201.09920000000022,
+          "tradeNetwork": 337.7972410269011,
+          "power": 11550,
+          "colonies": 2,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 4,
+          "net": 177.45279850125144,
+          "stock": 13487.667275556178,
+          "alloy": 131.38973872499997,
+          "fleetCost": 223.024,
+          "tradeNetwork": 290.0794022675176,
+          "power": 9257,
+          "colonies": 14,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 5,
+          "net": 2107.3151998403237,
+          "stock": 84527.3286606894,
+          "alloy": 113.90004052499984,
+          "fleetCost": 432.1660399999997,
+          "tradeNetwork": 2244.273885009879,
+          "power": 20033,
+          "colonies": 24,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 6,
+          "net": 160.68927592665398,
+          "stock": 1612.5705735988804,
+          "alloy": 70.03929645874993,
+          "fleetCost": 253.63999999999987,
+          "tradeNetwork": 148.88988976393426,
+          "power": 19997,
+          "colonies": 11,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 7,
+          "net": 490.1270519612548,
+          "stock": 31595.121281955064,
+          "alloy": 13.215002609910364,
+          "fleetCost": 223.28041217905394,
+          "tradeNetwork": 535.3498322393356,
+          "power": 8466,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 8,
+          "net": 629.7953710224672,
+          "stock": 25640.30913782387,
+          "alloy": 135.5641136286249,
+          "fleetCost": 436.1684999999996,
+          "tradeNetwork": 1044.6523491769708,
+          "power": 18652,
+          "colonies": 18,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 9,
+          "net": 277.73387553578425,
+          "stock": 13444.895264131363,
+          "alloy": 4.7893295109215615,
+          "fleetCost": 172.6,
+          "tradeNetwork": 342.2125989665361,
+          "power": 5873,
+          "colonies": 2,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 10,
+          "net": 1975.5125520371998,
+          "stock": 99965.34237642754,
+          "alloy": 61.12056669645814,
+          "fleetCost": 314.8399999999999,
+          "tradeNetwork": 1861.804484725255,
+          "power": 14901,
+          "colonies": 16,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 12,
+          "net": 1074.4069881589166,
+          "stock": 74789.47796204286,
+          "alloy": 85.83403828037483,
+          "fleetCost": 566.2959999999997,
+          "tradeNetwork": 1678.900617278564,
+          "power": 35721,
+          "colonies": 21,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 13,
+          "net": 961.8939543348453,
+          "stock": 51659.41132108503,
+          "alloy": 97.38593506999997,
+          "fleetCost": 62.98500000000001,
+          "tradeNetwork": 834.0151322047193,
+          "power": 3061,
+          "colonies": 9,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 14,
+          "net": 100.82783192910779,
+          "stock": 11656.249353580777,
+          "alloy": 86.68213472499995,
+          "fleetCost": 321.8099999999998,
+          "tradeNetwork": 133.44436959372305,
+          "power": 24737,
+          "colonies": 7,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 15,
+          "net": 444.57735401987213,
+          "stock": 29500.902780285433,
+          "alloy": 28.095909461538465,
+          "fleetCost": 118.60750000000007,
+          "tradeNetwork": 414.60913752304697,
+          "power": 4599,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 16,
+          "net": 399.00503135423185,
+          "stock": 21271.635522980145,
+          "alloy": 71.77075523799999,
+          "fleetCost": 56.365199999999994,
+          "tradeNetwork": 356.64228781902256,
+          "power": 2346,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        }
+      ]
+    },
+    "warFronts": [
+      {
+        "sides": [
+          11,
+          12
+        ],
+        "opened": 1620,
+        "ended": 2010,
+        "reason": "eliminated|actor:auto",
+        "kind": "declaration",
+        "campaign": 1
+      },
+      {
+        "sides": [
+          6,
+          16
+        ],
+        "opened": 3270,
+        "ended": 4170,
+        "reason": "exhaustion-lock|actor:16",
+        "kind": "declaration",
+        "campaign": 2
+      },
+      {
+        "sides": [
+          4,
+          6
+        ],
+        "opened": 3270,
+        "ended": 4230,
+        "reason": "exhaustion-lock|actor:4",
+        "kind": "federation",
+        "campaign": 2
+      },
+      {
+        "sides": [
+          14,
+          13
+        ],
+        "opened": 4230,
+        "ended": 4530,
+        "reason": "exhaustion-lock|actor:13",
+        "kind": "declaration",
+        "campaign": 4
+      },
+      {
+        "sides": [
+          15,
+          14
+        ],
+        "opened": 4230,
+        "ended": 4890,
+        "reason": "exhaustion-lock|actor:15",
+        "kind": "federation",
+        "campaign": 4
+      },
+      {
+        "sides": [
+          2,
+          14
+        ],
+        "opened": 4230,
+        "ended": 4710,
+        "reason": "exhaustion-lock|actor:2",
+        "kind": "federation",
+        "campaign": 4
+      },
+      {
+        "sides": [
+          6,
+          16
+        ],
+        "opened": 4410,
+        "ended": null,
+        "reason": null,
+        "kind": "declaration",
+        "campaign": 7
+      },
+      {
+        "sides": [
+          4,
+          6
+        ],
+        "opened": 4410,
+        "ended": 5160,
+        "reason": "exhaustion-lock|actor:4",
+        "kind": "federation",
+        "campaign": 7
+      },
+      {
+        "sides": [
+          14,
+          13
+        ],
+        "opened": 4920,
+        "ended": 5190,
+        "reason": "exhaustion-lock|actor:13",
+        "kind": "declaration",
+        "campaign": 9
+      }
+    ]
+  },
+  {
+    "file": "s500-11-240.save",
+    "input": "ff8b533e94545276a0b2bd5362ceae042a0c9600e762e6fdaf16fbe8f27d393f",
+    "day": 7200,
+    "economy": {
+      "day": 7200,
+      "states": [
+        {
+          "id": 1,
+          "net": 1465.3379372576173,
+          "stock": 83874.36861748027,
+          "alloy": 45.43673151569186,
+          "fleetCost": 377.4224999999998,
+          "tradeNetwork": 1432.7963498030076,
+          "power": 17501,
+          "colonies": 8,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 2,
+          "net": 1383.9149429650618,
+          "stock": 88294.10147975417,
+          "alloy": 44.33423244860879,
+          "fleetCost": 35.46449999999999,
+          "tradeNetwork": 878.666313679483,
+          "power": 1606,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 3,
+          "net": -419.31515889479505,
+          "stock": 28030.44120101209,
+          "alloy": 40.22450921569462,
+          "fleetCost": 525.6735999999995,
+          "tradeNetwork": 86.5949861935433,
+          "power": 11932,
+          "colonies": 10,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 4,
+          "net": 1217.7325176333568,
+          "stock": 44900.60119504188,
+          "alloy": 345.28700569999995,
+          "fleetCost": 789.8497999999995,
+          "tradeNetwork": 1770.8778889983164,
+          "power": 14925,
+          "colonies": 19,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 5,
+          "net": 5198.288925170598,
+          "stock": 318230.3787738521,
+          "alloy": 101.98377967192283,
+          "fleetCost": 787.6099999999998,
+          "tradeNetwork": 4926.419157476591,
+          "power": 59721,
+          "colonies": 34,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 6,
+          "net": 1039.8349754384344,
+          "stock": 18756.722987893056,
+          "alloy": 305.2532285753846,
+          "fleetCost": 48.5197,
+          "tradeNetwork": 604.8685141291475,
+          "power": 2977,
+          "colonies": 13,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 7,
+          "net": 954.5706485703766,
+          "stock": 59231.02554434912,
+          "alloy": 79.21516059392616,
+          "fleetCost": 81.76983966272,
+          "tradeNetwork": 766.7006745488304,
+          "power": 2603,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 8,
+          "net": 2266.59113215285,
+          "stock": 106188.10657518594,
+          "alloy": 179.747384533867,
+          "fleetCost": 547.1247235783793,
+          "tradeNetwork": 2514.615745729762,
+          "power": 27831,
+          "colonies": 23,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 9,
+          "net": 185.442390036351,
+          "stock": 25822.41126882953,
+          "alloy": 30.03611656887766,
+          "fleetCost": 229.34796000000003,
+          "tradeNetwork": 313.3005177546028,
+          "power": 7650,
+          "colonies": 1,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 10,
+          "net": 5834.281064807066,
+          "stock": 309648.77376635605,
+          "alloy": 293.1538287995603,
+          "fleetCost": 893.4639999999997,
+          "tradeNetwork": 5281.4053022497965,
+          "power": 54262,
+          "colonies": 23,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 12,
+          "net": 3221.8700372111275,
+          "stock": 162490.96181157674,
+          "alloy": 313.0040390859999,
+          "fleetCost": 1034.541000000001,
+          "tradeNetwork": 3871.7868114204566,
+          "power": 76751,
+          "colonies": 37,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 13,
+          "net": 947.6232417407217,
+          "stock": 99767.50030284197,
+          "alloy": 206.3207909232692,
+          "fleetCost": 287.97099999999983,
+          "tradeNetwork": 1139.3590404826616,
+          "power": 14618,
+          "colonies": 15,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 14,
+          "net": 484.56690825758847,
+          "stock": 22353.18242695049,
+          "alloy": 73.74053839999999,
+          "fleetCost": 146.7661,
+          "tradeNetwork": 272.8339401038192,
+          "power": 9884,
+          "colonies": 8,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 15,
+          "net": 819.3442242532507,
+          "stock": 62370.389628613346,
+          "alloy": 81.82750899999999,
+          "fleetCost": 89.18300000000002,
+          "tradeNetwork": 646.9901868786399,
+          "power": 3423,
+          "colonies": 3,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 16,
+          "net": 135.61841707114934,
+          "stock": 35014.94206721659,
+          "alloy": 115.81264789599999,
+          "fleetCost": 297.7974999999999,
+          "tradeNetwork": 367.32826192264974,
+          "power": 9502,
+          "colonies": 4,
+          "shortage": false,
+          "crisis": null
+        },
+        {
+          "id": 19,
+          "net": -11.912913419865006,
+          "stock": 699.852994892488,
+          "alloy": 17.615874937500003,
+          "fleetCost": 0,
+          "tradeNetwork": 0,
+          "power": 0,
+          "colonies": 1,
+          "shortage": false,
+          "crisis": null
+        }
+      ]
+    },
+    "warFronts": [
+      {
+        "sides": [
+          11,
+          12
+        ],
+        "opened": 1620,
+        "ended": 2010,
+        "reason": "eliminated|actor:auto",
+        "kind": "declaration",
+        "campaign": 1
+      },
+      {
+        "sides": [
+          6,
+          16
+        ],
+        "opened": 3270,
+        "ended": 4170,
+        "reason": "exhaustion-lock|actor:16",
+        "kind": "declaration",
+        "campaign": 2
+      },
+      {
+        "sides": [
+          4,
+          6
+        ],
+        "opened": 3270,
+        "ended": 4230,
+        "reason": "exhaustion-lock|actor:4",
+        "kind": "federation",
+        "campaign": 2
+      },
+      {
+        "sides": [
+          14,
+          13
+        ],
+        "opened": 4230,
+        "ended": 4530,
+        "reason": "exhaustion-lock|actor:13",
+        "kind": "declaration",
+        "campaign": 4
+      },
+      {
+        "sides": [
+          15,
+          14
+        ],
+        "opened": 4230,
+        "ended": 4890,
+        "reason": "exhaustion-lock|actor:15",
+        "kind": "federation",
+        "campaign": 4
+      },
+      {
+        "sides": [
+          2,
+          14
+        ],
+        "opened": 4230,
+        "ended": 4710,
+        "reason": "exhaustion-lock|actor:2",
+        "kind": "federation",
+        "campaign": 4
+      },
+      {
+        "sides": [
+          6,
+          16
+        ],
+        "opened": 4410,
+        "ended": 5460,
+        "reason": "crisis|actor:16",
+        "kind": "declaration",
+        "campaign": 7
+      },
+      {
+        "sides": [
+          4,
+          6
+        ],
+        "opened": 4410,
+        "ended": 5160,
+        "reason": "exhaustion-lock|actor:4",
+        "kind": "federation",
+        "campaign": 7
+      },
+      {
+        "sides": [
+          14,
+          13
+        ],
+        "opened": 4920,
+        "ended": 5190,
+        "reason": "exhaustion-lock|actor:13",
+        "kind": "declaration",
+        "campaign": 9
+      },
+      {
+        "sides": [
+          6,
+          16
+        ],
+        "opened": 6300,
+        "ended": 6570,
+        "reason": "exhaustion-lock|actor:16",
+        "kind": "declaration",
+        "campaign": 10
+      },
+      {
+        "sides": [
+          4,
+          6
+        ],
+        "opened": 6300,
+        "ended": 7200,
+        "reason": "exhaustion-lock|actor:4",
+        "kind": "overlord",
+        "campaign": 10
+      },
+      {
+        "sides": [
+          14,
+          13
+        ],
+        "opened": 6600,
+        "ended": 6840,
+        "reason": "exhaustion-lock|actor:13",
+        "kind": "declaration",
+        "campaign": 12
+      },
+      {
+        "sides": [
+          15,
+          14
+        ],
+        "opened": 6600,
+        "ended": null,
+        "reason": null,
+        "kind": "federation",
+        "campaign": 12
+      },
+      {
+        "sides": [
+          2,
+          14
+        ],
+        "opened": 6600,
+        "ended": 7200,
+        "reason": "exhaustion-lock|actor:2",
+        "kind": "federation",
+        "campaign": 12
+      },
+      {
+        "sides": [
+          3,
+          7
+        ],
+        "opened": 6630,
+        "ended": 6870,
+        "reason": "exhaustion|actor:7",
+        "kind": "declaration",
+        "campaign": 15
+      },
+      {
+        "sides": [
+          1,
+          14
+        ],
+        "opened": 6870,
+        "ended": null,
+        "reason": null,
+        "kind": "declaration",
+        "campaign": 16
+      },
+      {
+        "sides": [
+          19,
+          14
+        ],
+        "opened": 7050,
+        "ended": null,
+        "reason": null,
+        "kind": "vassal",
+        "campaign": 16
+      }
+    ]
+  }
+]
