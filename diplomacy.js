@@ -5080,7 +5080,7 @@ function startCouncilVote(kampanya){
   const automatic = kampanya ? null : councilSessionChoice(open, paryaAday, krizVar);
   const sameBill = kampanya && kampanya.agenda?.key === kampanya.key;
   const kuyruk = automatic?.agenda ?? (sameBill
-    ? c.agenda?.find(a => a.key === kampanya.key && a.by === kampanya.agenda.by) : null);
+    ? c.agenda?.find(a => a?.key === kampanya.key && a.by === kampanya.agenda.by) : null);
   if (sameBill && (!kuyruk || kampanya.sponsor !== kuyruk.by || !councilAgendaMember(kuyruk.by))) return prepareCouncilVote();
   let sponsor = (kampanya && kampanya.sponsor !== null && kampanya.sponsor !== undefined)
     ? G.emps[kampanya.sponsor]
@@ -7826,30 +7826,23 @@ function councilAgendaMember(id){
 }
 
 function councilAgendaBackers(a){
-  return [...new Set(a.backers)].filter(councilAgendaMember);
+  return Array.isArray(a.backers) ? [...new Set(a.backers)].filter(councilAgendaMember) : [];
 }
 
-function councilOrdinaryAgenda(key){
-  return key !== 'parya' && key !== 'birlesme' && key !== 'savunmaPakti';
-}
-
-/* Aylık: bir üye kuyruğa bir teklif koyar ya da mevcut bir teklifi
+/* Aylık: her üye kuyruğa bir teklif koyar ya da mevcut bir teklifi
    destekler. Kuyruk uzunluğu sınırlı, eski teklifler solar. */
 function agendaTick(){
   if (!councilExists()) return;
   const c = G.council;
   c.agenda = c.agenda || [];
 
-  /* Yaş ilk tekliften başlar. Tekrar destek yaş sayacını sıfırlamaz.
-     Birden çok üyeli olağan teklif seyrek oturumlarda da bir şans bulur. */
+  /* Solma: desteklenmeyen teklif zamanla düşer */
   for (let i = c.agenda.length - 1; i >= 0; i--){
     const a = c.agenda[i];
-    a.backers = councilAgendaBackers(a);
+    if (!a || !RESOLUTIONS[a.key] || !Array.isArray(a.backers)){ c.agenda.splice(i, 1); continue; }
     a.age++;
-    const protectedAgenda = councilOrdinaryAgenda(a.key) && a.backers.length >= 2;
-    const ttl = protectedAgenda ? Math.max(36, 2*councilPaceMonths()+CAMPAIGN_MONTHS) : 36;
     const inCampaign = c.campaign?.key === a.key && c.campaign.agenda?.by === a.by;
-    if (!councilAgendaMember(a.by) || (!inCampaign && a.age > ttl)) c.agenda.splice(i, 1);
+    if (!councilAgendaMember(a.by) || (!inCampaign && a.age > 36)) c.agenda.splice(i, 1);
   }
 
   /* Ayda bir üye söz alır — döngü ağırlaşmasın */
@@ -7858,7 +7851,7 @@ function agendaTick(){
     !(typeof isVassal === 'function' && isVassal(G.emps[m]) && c.members.includes(G.emps[m].overlord)));
   if (!uyeler.length) return;
   const konusan = G.emps[uyeler[Math.floor(rnd() * uyeler.length)]];
-  if (!konusan) return;
+  if (!konusan || !councilAgendaMember(konusan.id)) return;
 
   const acik = openResolutions();
   if (!acik.length) return;
@@ -7874,13 +7867,12 @@ function agendaTick(){
   const mevcut = c.agenda.find(a => a.key === enIyi);
   if (mevcut){
     if (!mevcut.backers.includes(konusan.id)) mevcut.backers.push(konusan.id);
+    mevcut.age = 0;
   } else {
     if (c.agenda.length >= 6){
-      let slot = c.agenda.findIndex(a => !acik.includes(a.key));
-      if (slot < 0) slot = c.agenda.findIndex(a => c.campaign?.key !== a.key &&
-        (!councilOrdinaryAgenda(a.key) || a.backers.length < 2));
+      const slot = c.agenda.findIndex(a => c.campaign?.key !== a.key || c.campaign.agenda?.by !== a.by);
       if (slot < 0) return;
-      c.agenda.splice(slot, 1);
+      c.agenda.splice(slot, 1);  // FIFO, açık kampanyanın kendi maddesi korunur
     }
     c.agenda.push({key: enIyi, backers: [konusan.id], age: 0,
                    target: null, by: konusan.id});
@@ -7911,42 +7903,30 @@ function openResolutions(paryaAday, krizVar){
   });
 }
 
-/* Kuyruktan en güçlü destekli teklifi seç */
-function topAgenda(acik = openResolutions(), waiting = false){
+/* Geçerli teklifler P60'taki gibi destek ağırlığına göre sıralanır. */
+function topAgenda(acik = openResolutions()){
   const c = G.council;
   if (!c || !c.agenda || !c.agenda.length) return null;
-  const weights = new Map();
-  const pace = Math.max(6, councilPaceMonths());
   let en = null, enW = 0;
   for (const a of c.agenda){
-    if (!acik.includes(a.key) || !councilAgendaMember(a.by)) continue;
+    if (!a || !acik.includes(a.key) || !councilAgendaMember(a.by)) continue;
     const backers = councilAgendaBackers(a);
-    if (waiting && (!councilOrdinaryAgenda(a.key) || a.age < pace || backers.length < 2)) continue;
     if (a.key === 'borsaKur' && !backers.some(b => agendaDesire(G.emps[b], a.key) > .45)) continue;
     let w = 0;
-    for (const b of backers){
-      if (!weights.has(b)) weights.set(b, voteWeight(G.emps[b]));
-      w += weights.get(b);
-    }
-    if (w > 0 && (!en || (waiting && a.age !== en.age ? a.age > en.age : w > enW))){ enW = w; en = a; }
+    for (const b of backers) w += voteWeight(G.emps[b]);
+    if (w > enW){ enW = w; en = a; }
   }
   return en;
 }
 
-/* İlk yasa ve gerçek kriz önceliğini korur. Güçlü parya adayı ilk
-   oturumunu alır; arka arkaya yaptırımda destekli bekleyen yasa araya girebilir. */
 function councilSessionChoice(open, paryaAday, krizVar){
-  const c = G.council, parya = paryaAday && open.includes('parya');
+  const c = G.council;
   if (c.firstLaw && open.includes(c.firstLaw)) return {key:c.firstLaw,agenda:null};
   if (krizVar && open.includes('birlesme')) return {key:'birlesme',agenda:null};
-  if (parya && c.lastVote?.key !== 'parya') return {key:'parya',agenda:null};
-  const waiting = topAgenda(open, true);
-  if (waiting) return {key:waiting.key,agenda:waiting};
-  if (parya) return {key:'parya',agenda:null};
+  if (paryaAday && open.includes('parya')) return {key:'parya',agenda:null};
   const agenda = topAgenda(open);
   return {key:agenda?.key??null,agenda};
 }
-
 
 /* ═══════════════════════════════════════════════════════════════════
    FAZ 32 — KAMPANYA DÖNEMİ
