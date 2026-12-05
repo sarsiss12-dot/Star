@@ -2540,6 +2540,8 @@ function aiRespond(ai, offer){
   // açık kapatılamıyor — ne kadar eksik olduğunu net söyle
   const short = Math.round(Math.max(gap, -ev.net));
   const askMain = offer.want.map(i => dealLabel(i)).join(', ') || 'bu anlaşma';
+  if(short===0&&offer.want.some(i=>i.t==='portTransit'))
+    return {v:'red',ev,why:askMain+' için karşılıklı yarar oluşmadı. Şartları değiştirin.'};
   return {v:'red', ev,
           why: askMain + ' için elindekiler yetersiz. Yaklaşık ' + short +
                ' değerinde daha fazlasını masaya koymalısın — ya da daha az şey istemelisin.'};

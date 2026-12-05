@@ -1,0 +1,2850 @@
+{
+  "input": "a50c4efa10d51971fdad7e4b1ace4420932194d2e459ffe700843638a6590982",
+  "n": 60,
+  "fixture": [
+    {
+      "active": 64,
+      "partner": 1,
+      "source": 1,
+      "target": 15,
+      "opening": {
+        "open": false,
+        "stops": [
+          {
+            "id": 1
+          },
+          {
+            "id": 5,
+            "owner": 2
+          },
+          {
+            "id": 10,
+            "owner": 3
+          },
+          {
+            "id": 15
+          }
+        ],
+        "missing": [
+          2,
+          3
+        ],
+        "days": 2346
+      }
+    },
+    {
+      "active": 64,
+      "partner": 1,
+      "source": 1,
+      "target": 15,
+      "opening": {
+        "open": false,
+        "code": "permitNeeded",
+        "why": "İki yön için ticari liman izni gerekli",
+        "stops": [
+          {
+            "id": 1
+          },
+          {
+            "id": 5
+          },
+          {
+            "id": 10
+          },
+          {
+            "id": 15
+          }
+        ],
+        "missing": [
+          2,
+          3
+        ],
+        "missingPermitOwners": [
+          {
+            "o": 2,
+            "c": 0,
+            "s": 5,
+            "pay": 36,
+            "end": null
+          },
+          {
+            "o": 3,
+            "c": 0,
+            "s": 10,
+            "pay": 36,
+            "end": null
+          },
+          {
+            "o": 2,
+            "c": 1,
+            "s": 5,
+            "pay": 36,
+            "end": null
+          },
+          {
+            "o": 3,
+            "c": 1,
+            "s": 10,
+            "pay": 36,
+            "end": null
+          }
+        ],
+        "total": 72,
+        "stamp": "2:0:5:,3:0:10:,2:1:5:,3:1:10:",
+        "days": 2346
+      }
+    },
+    {
+      "active": 64,
+      "partner": 1,
+      "source": 1,
+      "target": 15,
+      "opening": {
+        "open": false,
+        "stops": [
+          {
+            "id": 1
+          },
+          {
+            "id": 5,
+            "owner": 2
+          },
+          {
+            "id": 10,
+            "owner": 3
+          },
+          {
+            "id": 15
+          }
+        ],
+        "missing": [
+          2,
+          3
+        ],
+        "days": 2346
+      }
+    },
+    {
+      "active": 64,
+      "partner": 1,
+      "source": 1,
+      "target": 15,
+      "opening": {
+        "open": false,
+        "stops": [
+          {
+            "id": 1
+          },
+          {
+            "id": 5,
+            "owner": 2
+          },
+          {
+            "id": 10,
+            "owner": 3
+          },
+          {
+            "id": 15
+          }
+        ],
+        "missing": [
+          2,
+          3
+        ],
+        "days": 2346
+      }
+    }
+  ],
+  "board": {
+    "ab": [
+      [
+        {
+          "ms": 19.5,
+          "rows": 64
+        },
+        {
+          "ms": 21.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 21.19999998807907,
+          "rows": 64
+        },
+        {
+          "ms": 47.79999999701977,
+          "rows": 64
+        },
+        {
+          "ms": 17.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 16.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 25,
+          "rows": 64
+        },
+        {
+          "ms": 23.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 29.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 21.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 26.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 44.1000000089407,
+          "rows": 64
+        },
+        {
+          "ms": 16.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 16.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 17,
+          "rows": 64
+        },
+        {
+          "ms": 11.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 13.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 33.70000000298023,
+          "rows": 64
+        },
+        {
+          "ms": 11.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 10.299999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 9.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 18.30000001192093,
+          "rows": 64
+        },
+        {
+          "ms": 11,
+          "rows": 64
+        },
+        {
+          "ms": 16,
+          "rows": 64
+        },
+        {
+          "ms": 18.19999998807907,
+          "rows": 64
+        },
+        {
+          "ms": 13,
+          "rows": 64
+        },
+        {
+          "ms": 31.5,
+          "rows": 64
+        },
+        {
+          "ms": 10.5,
+          "rows": 64
+        },
+        {
+          "ms": 41.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 19.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 17.299999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 12.5,
+          "rows": 64
+        },
+        {
+          "ms": 33.20000000298023,
+          "rows": 64
+        },
+        {
+          "ms": 20,
+          "rows": 64
+        },
+        {
+          "ms": 13,
+          "rows": 64
+        },
+        {
+          "ms": 10.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 25.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 32.6000000089407,
+          "rows": 64
+        },
+        {
+          "ms": 11.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 12,
+          "rows": 64
+        },
+        {
+          "ms": 15.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 29.19999998807907,
+          "rows": 64
+        },
+        {
+          "ms": 24.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 19.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 18.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 24,
+          "rows": 64
+        },
+        {
+          "ms": 13.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 11.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 13.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 37.5,
+          "rows": 64
+        },
+        {
+          "ms": 27.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 21.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 18.100000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 16.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 17,
+          "rows": 64
+        },
+        {
+          "ms": 21.5,
+          "rows": 64
+        },
+        {
+          "ms": 42.29999999701977,
+          "rows": 64
+        },
+        {
+          "ms": 42.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 17.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 10.900000005960464,
+          "rows": 64
+        }
+      ],
+      [
+        {
+          "ms": 34.70000000298023,
+          "rows": 64
+        },
+        {
+          "ms": 8.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 16.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 24,
+          "rows": 64
+        },
+        {
+          "ms": 46.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 19.5,
+          "rows": 64
+        },
+        {
+          "ms": 39.19999998807907,
+          "rows": 64
+        },
+        {
+          "ms": 24.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 16.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 20.5,
+          "rows": 64
+        },
+        {
+          "ms": 12.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 14.699999988079071,
+          "rows": 64
+        },
+        {
+          "ms": 37.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 13.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 9.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 9.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 9.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 9.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 11,
+          "rows": 64
+        },
+        {
+          "ms": 13.5,
+          "rows": 64
+        },
+        {
+          "ms": 9.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 13.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 13.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 18.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 16,
+          "rows": 64
+        },
+        {
+          "ms": 18.299999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 12.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 41.3999999910593,
+          "rows": 64
+        },
+        {
+          "ms": 15,
+          "rows": 64
+        },
+        {
+          "ms": 19.69999998807907,
+          "rows": 64
+        },
+        {
+          "ms": 13.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 18.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 11.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 15.5,
+          "rows": 64
+        },
+        {
+          "ms": 45.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 20.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 26.80000001192093,
+          "rows": 64
+        },
+        {
+          "ms": 22.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 26.5,
+          "rows": 64
+        },
+        {
+          "ms": 25.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 21.80000001192093,
+          "rows": 64
+        },
+        {
+          "ms": 19.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 33.6000000089407,
+          "rows": 64
+        },
+        {
+          "ms": 44.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 12.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 19.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 19.100000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 16.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 26.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 16.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 43.1000000089407,
+          "rows": 64
+        },
+        {
+          "ms": 52,
+          "rows": 64
+        },
+        {
+          "ms": 19.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 15.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 12,
+          "rows": 64
+        },
+        {
+          "ms": 19.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 16.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 15.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 16.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 12,
+          "rows": 64
+        }
+      ]
+    ],
+    "aa": [
+      [
+        {
+          "ms": 22.30000001192093,
+          "rows": 64
+        },
+        {
+          "ms": 29.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 31.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 18.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 20.69999998807907,
+          "rows": 64
+        },
+        {
+          "ms": 17.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 17.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 16.5,
+          "rows": 64
+        },
+        {
+          "ms": 19.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 28,
+          "rows": 64
+        },
+        {
+          "ms": 44.8999999910593,
+          "rows": 64
+        },
+        {
+          "ms": 18.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 16.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 23.299999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 18.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 11.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 11.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 10.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 11.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 10.300000011920929,
+          "rows": 64
+        },
+        {
+          "ms": 11.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 15.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 10.5,
+          "rows": 64
+        },
+        {
+          "ms": 10.100000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 14.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 17,
+          "rows": 64
+        },
+        {
+          "ms": 29.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 12,
+          "rows": 64
+        },
+        {
+          "ms": 32.29999999701977,
+          "rows": 64
+        },
+        {
+          "ms": 22.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 18.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 23.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 31.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 14.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 35.29999999701977,
+          "rows": 64
+        },
+        {
+          "ms": 10.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 15.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 17.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 15.699999988079071,
+          "rows": 64
+        },
+        {
+          "ms": 36.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 11.699999988079071,
+          "rows": 64
+        },
+        {
+          "ms": 13.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 11.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 12.300000011920929,
+          "rows": 64
+        },
+        {
+          "ms": 12.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 28.5,
+          "rows": 64
+        },
+        {
+          "ms": 23.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 13.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 11.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 15.299999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 11.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 10.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 14.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 16.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 15.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 16.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 19,
+          "rows": 64
+        },
+        {
+          "ms": 48.3999999910593,
+          "rows": 64
+        },
+        {
+          "ms": 19,
+          "rows": 64
+        },
+        {
+          "ms": 19.299999997019768,
+          "rows": 64
+        }
+      ],
+      [
+        {
+          "ms": 23,
+          "rows": 64
+        },
+        {
+          "ms": 12,
+          "rows": 64
+        },
+        {
+          "ms": 13.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 17.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 20,
+          "rows": 64
+        },
+        {
+          "ms": 21.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 26.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 19.5,
+          "rows": 64
+        },
+        {
+          "ms": 28.200000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 27.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 23.099999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 60.3999999910593,
+          "rows": 64
+        },
+        {
+          "ms": 33.29999999701977,
+          "rows": 64
+        },
+        {
+          "ms": 12.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 20.299999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 9,
+          "rows": 64
+        },
+        {
+          "ms": 12.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 16.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 25,
+          "rows": 64
+        },
+        {
+          "ms": 11,
+          "rows": 64
+        },
+        {
+          "ms": 11.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 10.300000011920929,
+          "rows": 64
+        },
+        {
+          "ms": 29.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 16,
+          "rows": 64
+        },
+        {
+          "ms": 9.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 12.100000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 15.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 17.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 15.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 10.5,
+          "rows": 64
+        },
+        {
+          "ms": 15.299999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 17.5,
+          "rows": 64
+        },
+        {
+          "ms": 35.6000000089407,
+          "rows": 64
+        },
+        {
+          "ms": 33.20000000298023,
+          "rows": 64
+        },
+        {
+          "ms": 23,
+          "rows": 64
+        },
+        {
+          "ms": 21.899999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 25.400000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 18.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 20.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 22.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 42.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 14,
+          "rows": 64
+        },
+        {
+          "ms": 43.1000000089407,
+          "rows": 64
+        },
+        {
+          "ms": 16.399999991059303,
+          "rows": 64
+        },
+        {
+          "ms": 25.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 40,
+          "rows": 64
+        },
+        {
+          "ms": 42.5,
+          "rows": 64
+        },
+        {
+          "ms": 35.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 13.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 9.5,
+          "rows": 64
+        },
+        {
+          "ms": 11,
+          "rows": 64
+        },
+        {
+          "ms": 15.100000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 10.600000008940697,
+          "rows": 64
+        },
+        {
+          "ms": 10.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 9.599999994039536,
+          "rows": 64
+        },
+        {
+          "ms": 11.700000002980232,
+          "rows": 64
+        },
+        {
+          "ms": 15.900000005960464,
+          "rows": 64
+        },
+        {
+          "ms": 13.5,
+          "rows": 64
+        },
+        {
+          "ms": 8.799999997019768,
+          "rows": 64
+        },
+        {
+          "ms": 13,
+          "rows": 64
+        }
+      ]
+    ],
+    "deltas": [
+      {
+        "a": 42.3049999974668,
+        "b": 44.95000000596046,
+        "change": 6.252216070563854
+      },
+      {
+        "a": 35.3549999974668,
+        "b": 42.50499999970198,
+        "change": 20.223447893501568
+      }
+    ]
+  },
+  "transit": {
+    "ab": [
+      [
+        {
+          "ms": 3.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.799999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.799999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.700000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 7.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 9,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.1000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.200000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 10.299999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.1000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.299999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.1000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.7000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.4000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.799999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 1.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.700000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.7000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.1000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.4000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 26.700000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 1.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.300000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.300000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        }
+      ],
+      [
+        {
+          "ms": 5.5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.899999991059303,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.700000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 7.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.700000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.4000000059604645,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.399999991059303,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.0999999940395355,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.299999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.700000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 8.5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.299999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 9.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.0999999940395355,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.7999999970197678,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.2000000029802322,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.2000000029802322,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 9.5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 35.6000000089407,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 27.299999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.700000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.0999999940395355,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.9000000059604645,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.0999999940395355,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.300000011920929,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.899999991059303,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.5,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.399999991059303,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.299999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.3999999910593033,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 7.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.299999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.7000000029802322,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.9000000059604645,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 26.200000002980232,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 7.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.2999999970197678,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.299999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.0999999940395355,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.799999997019768,
+          "reason": "İki yön için ticari liman izni gerekli · Pyraesha → Ulviaphor → Jorpol → Pyrdex · ~2346 gün",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        }
+      ]
+    ],
+    "aa": [
+      [
+        {
+          "ms": 3.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.6000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.800000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.700000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.699999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.200000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.699999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 7.200000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 25,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.300000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 27.299999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.7999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.300000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 7.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 29.700000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 1.7000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.800000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 1.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 32,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.6000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 1.800000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.299999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 1.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        }
+      ],
+      [
+        {
+          "ms": 8,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.299999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.300000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.700000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.1000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 34.29999999701977,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.4000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 5.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.3999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.6000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.4000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.1000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.3999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.7999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.4000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.300000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.3999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.200000002980232,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 7.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.7999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 6,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.199999988079071,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.600000008940697,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2000000029802322,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.8999999910593033,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 3,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.0999999940395355,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.100000008940697,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.1000000089406967,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 1.9000000059604645,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.5,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 4.299999997019768,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.300000011920929,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        },
+        {
+          "ms": 2.2999999970197678,
+          "reason": "Gereken transit izni · Sovyth Ortaklığı, Karrav Hanedanı · Pyraesha → Ulviaphor (Sovyth Ortaklığı) → Jorpol (Karrav Hanedanı) → Pyrdex",
+          "source": "1",
+          "target": "15",
+          "partner": "1"
+        }
+      ]
+    ],
+    "deltas": [
+      {
+        "a": 7.669999994337555,
+        "b": 10.335000000148964,
+        "change": 34.74576281328381
+      },
+      {
+        "a": 25.114999999850983,
+        "b": 6.074999999999996,
+        "change": -75.8112681662909
+      }
+    ]
+  }
+}

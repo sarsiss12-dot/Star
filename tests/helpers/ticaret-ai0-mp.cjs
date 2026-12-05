@@ -42,10 +42,16 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,cmd}=
    await settle('b0');M.b0=await route();assert.equal(M.fx.chain.length,7,'yedi sistemlik zincir');assert.equal(M.b0,false,'izinsiz rota yok');});
 
  await test('B1 C gerçek masadan B\'ye Transit İzni verir, B gelen kutusundan KABUL → izin + rota',async()=>{
-   const b=await lid(C,EB);await closeAll(C);await C.evaluate(id=>{UI.forgetDeal(id);UI.openDeal(id);},b);await tap(C,'[data-a="dealAdd"][data-x="give:portTransit"]');await tap(C,'[data-a="dealSend"]');
+   const b=await lid(C,EB);await closeAll(C);await C.evaluate(id=>{UI.forgetDeal(id);UI.openDeal(id);},b);await tap(C,'[data-a="dealAdd"][data-x="give:portTransit"]');
+   const terms=await C.evaluate(()=>document.querySelector('#modal .mhd')?.textContent.includes('Ticari transit süresi'));
+   if(terms)await tap(C,'#modal [data-a="pickOne"][data-x="1"]');
+   await tap(C,'[data-a="dealSend"]');
    const id=await H.waitForFunction(([c,b])=>{const o=MP1Host.host.dip.offers.find(o=>o.from===c&&o.to===b&&o.status==='pending'&&o.give.some(i=>i.t==='portTransit'));return o?o.id:0;},[EC,EB],{timeout:20000,polling:200}).then(h=>h.jsonValue());
    await inboxAccept(B,id);await H.waitForFunction(([c,b])=>G.emps[c].portTransit?.[b]>G.day,[EC,EB],{timeout:20000});
-   M.b1={offer:id,route:await route()};assert.equal(M.b1.route,true,'izinle rota açıldı');});
+   const pt=await H.evaluate(([c,b])=>({day:G.day,end:G.emps[c].portTransit[b],term:MP1Host.host.dip.offers.find(o=>o.from===c&&o.to===b&&o.give.some(i=>i.t==='portTransit'))?.give[0]?.term}),[EC,EB]);
+   M.b1={offer:id,route:await route(),...pt};assert.equal(M.b1.route,true,'izinle rota açıldı');
+   if(terms){assert.equal(pt.term,'permanent');assert.equal(pt.end,Number.MAX_SAFE_INTEGER);}
+   else assert.equal(pt.end-pt.day,360,'K1 eski vade');});
 
  const sendCargo=async(v)=>{const host=await lid(B,0);await closeAll(B);await B.evaluate(o=>UI.act('deal',o),host);await sleep(300);
    await B.evaluate(v=>{UI.deal.give.push({t:'res',r:'min',v});UI.drawDeal();},v);await tap(B,'[data-a="dealCargoMode"][data-x="on"]');await tap(B,'[data-a="dealSend"]');

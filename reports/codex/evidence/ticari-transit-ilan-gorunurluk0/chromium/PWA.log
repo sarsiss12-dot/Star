@@ -1,0 +1,5 @@
+PASS p40-order {"accept":"ok","before":0,"host":1,"guest":1,"paid":{"min":0,"ala":32},"ackMs":1618,"guestMs":1778}
+invite {"elapsedMs":35142,"sockets":1,"warningBefore":true,"warningAfter":true,"socket":null,"hostOnline":false,"empire":null,"hasCode":true}
+manual {"elapsedMs":34265,"sockets":1,"warningBefore":true,"warningAfter":true,"socket":null,"hostOnline":false,"empire":null,"hasCode":false}
+PASS updated-order {"accept":"ok","before":1,"host":2,"guest":2,"paid":{"min":0,"ala":32},"ackMs":1137,"guestMs":1442}
+PASS aynı sürüm katılımı, yeniden bağlantı ve eski tek betik → güncelleme → ilk emir

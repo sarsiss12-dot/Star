@@ -132,11 +132,13 @@ const WAR_VTYPE=['haracguzar','bekci','akademik'],WAR_VWAR=['none','defense','al
 const warItemOk=it=>it.t==='fedPeace'?onlyKeys(it,['t']):it.t==='vassal'?onlyKeys(it,['t','type','war'])&&WAR_VTYPE.includes(it.type)&&WAR_VWAR.includes(it.war):it.t==='landPromise'?onlyKeys(it,['t','sys','front'])&&int(it.sys,0,4095)&&int(it.front,1,2147483647):true;
 const warGoalOpts=c=>Array.isArray(c.targets)?{targets:c.targets.slice()}:typeof c.vtype==='string'?{vtype:c.vtype,war:c.war}:null;
 const warGoalArgs=c=>(c.targets===undefined||Array.isArray(c.targets)&&c.targets.length>=1&&c.targets.length<=256&&c.targets.every(n=>int(n,0,4095)))&&(c.vtype===undefined||WAR_VTYPE.includes(c.vtype))&&(c.war===undefined||c.vtype!==undefined&&WAR_VWAR.includes(c.war))&&!(c.targets!==undefined&&c.vtype!==undefined);
+const transitItemOk=it=>onlyKeys(it,['t','term'])&&(!has(it,'term')||it.term==='five'||it.term==='permanent');
 const RES_K=['min','ene','yiy','ala','tuk','ara','etk'];
 const PILOT_CARGO=['nul','aet'];
 function pkgItem(it){if(!plain(it)||!ITEM_T.includes(it.t)||Object.keys(it).length>8)return 'items';
   for(const [k,v] of Object.entries(it))if(!['number','string','boolean'].includes(typeof v)||typeof v==='number'&&!Number.isFinite(v)||typeof v==='string'&&v.length>40)return 'items';
   if(!warItemOk(it))return 'items';
+  if(it.t==='portTransit'&&!transitItemOk(it))return 'items';
   if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan'])||!int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
   if(it.t==='cargo'&&PILOT_CARGO.includes(it.r))return onlyKeys(it,['t','r','v'])&&int(it.v,1,12)?null:'amount';
   if((it.t==='res'||it.t==='cargo')&&(!RES_K.includes(it.r)||!Number.isFinite(it.v)||it.v<=0||it.v>1e7))return 'amount';return null;}
@@ -784,9 +786,10 @@ function createHost(opts){
       why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';return e.pact&&e.pact[o.id]?null:'no-pact';},
       roots:(e,{o})=>[e.pact,e.rel,o.pact],
       apply(e,at,c){const o=G.emps[c.target];breakPact(e,o);e.rel[o.id]=clamp(e.rel[o.id]-10,-100,100);say('Ticaret anlaşması feshedildi');return true;}},
-    cargoPreview:{ro:true,keys:['kind','target','source','port'],check:c=>int(c.target,0,63)&&int(c.source,0,4095)&&int(c.port,0,4095),
+    cargoPreview:{ro:true,keys:['kind','target','source','port','volA','volB','every'],check:c=>int(c.target,0,63)&&int(c.source,0,4095)&&int(c.port,0,4095)&&
+      (c.volA===undefined&&c.volB===undefined&&c.every===undefined||Commerce.previewVolumes(c.volA,c.volB)&&Commerce.previewInterval(c.every??30)),
       locate:()=>({}),why:(e,at,c)=>diploTarget(e,c)?null:'no-target',roots:()=>[],
-      apply:(e,at,c)=>({ok:true,extra:pure(()=>Commerce.preview(e,G.emps[c.target],c.source,c.port))})},
+      apply:(e,at,c)=>({ok:true,extra:pure(()=>Commerce.preview(e,G.emps[c.target],c.source,c.port,c.volA,c.volB,c.every))})},
     cancelCargo:{say:'actor',keys:['kind','id'],check:c=>int(c.id,1,2147483647),locate:()=>({}),
       why:(e,at,c)=>Commerce.state().contracts.some(k=>k.id===c.id&&[k.a,k.b].includes(e.id)&&!Commerce.closed(k))?null:'no-contract',
       roots:()=>[],apply:(e,at,c)=>Commerce.cancel(c.id,e)},
@@ -801,13 +804,18 @@ function createHost(opts){
       why(e,at,c){const t=Commerce.transitGet(c.id);if(!t||!(t.by===e.id||Commerce.transitParties(t).includes(e.id)))return 'no-transit';
         if(t.st!=='pending')return {code:'transit',detail:['Talep sonuçlandı: '+Commerce.transitStates[t.st]]};
         return t.votes[e.id]==='pending'?null:{code:'transit',detail:[t.votes[e.id]?'Bu talepte kararın zaten kayıtlı':'Bu talepte karar yetkin yok']};},
-      roots:()=>[],apply:(e,at,c)=>Commerce.transitVote(e,c.id,c.yes)},
+      roots:()=>[],apply:(e,at,c)=>{const r=Commerce.transitVote(e,c.id,c.yes);return r.ok?{ok:true,extra:{st:r.st}}:r;}},
     transitCancel:{say:'actor',keys:['kind','id'],check:c=>int(c.id,1,2147483647),locate:()=>({}),
       why:(e,at,c)=>{const t=Commerce.transitGet(c.id);return t&&t.by===e.id&&t.st==='pending'?null:'no-transit';},
-      roots:()=>[],apply:(e,at,c)=>Commerce.transitCancel(e,c.id)},
-    transitAsk:{say:'actor',keys:['kind','target','source','port'],check:c=>int(c.target,0,63)&&int(c.source,0,4095)&&int(c.port,0,4095),
+      roots:()=>[],apply:(e,at,c)=>{const r=Commerce.transitCancel(e,c.id);return r.ok?{ok:true,extra:{st:r.st}}:r;}},
+    transitAsk:{say:'actor',keys:['kind','target','source','port','term','volA','volB','every','stamp'],check:c=>int(c.target,0,63)&&int(c.source,0,4095)&&int(c.port,0,4095)&&
+      (c.term===undefined&&c.volA===undefined&&c.volB===undefined&&c.every===undefined&&c.stamp===undefined||
+       portTransitTerm(c.term)&&Commerce.previewVolumes(c.volA,c.volB)&&Commerce.previewInterval(c.every??30)&&typeof c.stamp==='string'&&c.stamp.length<=4096),
       locate:(e,c)=>diploTarget(e,c)?{o:G.emps[c.target]}:{err:'no-target'},why:()=>null,
-      roots:()=>[],apply:(e,{o},c)=>Commerce.transitAsk(e,o,c.source,c.port)},
+      roots:()=>[],apply:(e,{o},c)=>{const r=Commerce.transitAsk(e,o,c.source,c.port,c.term===undefined?undefined:c);return r.ok?{ok:true,extra:{id:r.id,st:r.st}}:r;}},
+    transitRenewBatch:{say:'actor',keys:['kind','owners','term'],check:c=>portTransitTerm(c.term)&&Array.isArray(c.owners)&&c.owners.length>=1&&c.owners.length<=16&&
+      new Set(c.owners).size===c.owners.length&&c.owners.every(id=>int(id,0,63)),locate:()=>({}),why:()=>null,roots:()=>[],
+      apply:(e,at,c)=>{const r=Commerce.renewPermits(e,c.owners,c.term);return r.ok?{ok:true,extra:{results:r.results}}:r;}},
     embargo:{say:'actor',keys:['kind','target','on'],check:c=>int(c.target,0,63)&&typeof c.on==='boolean',locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},
       why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';return !!(e.embargo&&e.embargo[o.id])===c.on?'same':null;},
       roots:()=>[],
@@ -1219,6 +1227,7 @@ function createHost(opts){
       else if(it.t==='cargo'&&onlyKeys(it,['t','r','v'])&&Commerce.cargoResource(it.r)&&int(it.v,1,PILOT_CARGO.includes(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v});
       else if(it.t==='warJoin'&&onlyKeys(it,['t','target','front','plan'])&&int(it.target,0,63)&&((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front'))))out.push({t:'warJoin',target:it.target,...(it.plan?{plan:it.plan}:{front:it.front})});
       else if(it.t==='freight'&&onlyKeys(it,['t','r','v','source','target','every','months'])&&['ene','min','yiy','ala','tuk'].includes(it.r)&&int(it.v,1,1000)&&int(it.source,0,100000)&&int(it.target,0,100000)&&int(it.every,30,180)&&int(it.months,3,120))out.push({...it});
+      else if(it.t==='portTransit'&&transitItemOk(it))out.push({...it});
       else if(DIP_TREATY.includes(it.t)&&onlyKeys(it,['t']))out.push({t:it.t});   // MP.6.2: barış + antlaşmalar (motorun dealQuote / executeDeal'i)
       else if((it.t==='vassal'||it.t==='landPromise'||it.t==='fedPeace')&&warItemOk(it))out.push({...it});   // BETA-WAR-GOALS.0
       else if(it.t==='sys'&&onlyKeys(it,['t','id'])&&int(it.id,0,100000))out.push({t:'sys',id:it.id});   /* MP-DEAL-SYS.0: Sistem Devri (motorun 'sys' maddesi) */

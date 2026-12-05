@@ -1169,6 +1169,16 @@ function breakPact(a, b){
    yanlışlıkla redundant sayılıyordu. */
 /* TİCARET-SON-EKSİKLER.0: liman transit izni süresi ve yenileme penceresi (izin bitmeden son 60 günde aynı madde yenileme sayılır). */
 const PORT_TRANSIT_DAYS=360,PORT_TRANSIT_RENEW=60;
+const PORT_TRANSIT_PERMANENT=Number.MAX_SAFE_INTEGER;
+function portTransitTerm(term){return term==='five'||term==='permanent';}
+function portTransitTermLabel(term){return term==='permanent'?'Süresiz (iptal edilebilir)':term==='five'?'5 oyun yılı (1.800 gün)':'360 gün';}
+function portTransitEndLabel(end){return end===PORT_TRANSIT_PERMANENT?'Süresiz (iptal edilebilir)':end>G.day?'Bitiş: gün '+Math.floor(end):'Süresi doldu';}
+function portTransitExpiry(current,term){
+  if(G.day>=PORT_TRANSIT_PERMANENT)return null;
+  if(term==='permanent')return PORT_TRANSIT_PERMANENT;
+  const end=Math.max(G.day,current||0)+PORT_TRANSIT_DAYS*(term==='five'?5:1);
+  return end<PORT_TRANSIT_PERMANENT?end:null;
+}
 function revokePortTransit(owner,user){
   if(!owner||!user||!(owner.portTransit?.[user.id]>G.day))return false;
   delete owner.portTransit[user.id];if(typeof Commerce!=='undefined')Commerce.memoReset();return true;
@@ -1257,7 +1267,7 @@ function dealLabel(it){
     case 'peaceWith': return '🤲 ' + (G.emps[it.target] ? G.emps[it.target].name : '?') + ' ile barış' + (it.front ? ' (Cephe #' + it.front + ')' : '');   /* MP-DIPLO5 NF-6 */
     case 'intel':   return '👁 Sensör anlaşması';
     case 'spynet':  return '🕸 Casusluk ağı paktı';
-    case 'portTransit': return '⚓ Ticaret Limanı Transit İzni · 360 gün';
+    case 'portTransit': return '⚓ Ticaret Limanı Transit İzni · '+portTransitTermLabel(it.term);
     case 'passage': return '🚪 Sınır geçiş izni';
     case 'vassal':  return '👑 Teslim: '+(VASSAL_TYPES[it.type]?.n||'?')+' vasallık · '+({none:'savaşlara katılmaz',defense:'yalnız savunma',all:'saldırı savaşlarına da katılır'}[it.war]||'?');   // BETA-WAR-GOALS.0
     case 'fedPeace': return '🕊 Ortak barış: iki federasyonun kampanya cepheleri';   // BETA-WAR-GOALS.0
@@ -1625,7 +1635,7 @@ function applyItems(giver, taker, items){
         if (typeof shareVision === 'function') shareVision(giver, taker);
         break;
       case 'portTransit':{   /* TİCARET-SON-EKSİKLER.0: geçerli izin bitiş tarihinden uzar (yenileme), bitmiş izin bugünden başlar */
-        const cur=giver.portTransit?.[taker.id];(giver.portTransit||={})[taker.id]=(cur>G.day?cur:G.day)+PORT_TRANSIT_DAYS;
+        const cur=giver.portTransit?.[taker.id];(giver.portTransit||={})[taker.id]=portTransitExpiry(cur,it.term);
         if(typeof Commerce!=='undefined')Commerce.memoReset();
         break;}
       case 'passage':
@@ -1811,6 +1821,10 @@ function normalizeDeal(offer){
       if (!DEAL_KINDS[raw.t]){
         errors.push('Bilinmeyen madde türü: ' + String(raw.t)); continue; }
       const it = {t: raw.t};
+      if(it.t==='portTransit'&&Object.hasOwn(raw,'term')){
+        if(!portTransitTerm(raw.term)){errors.push('Geçersiz ticari transit süresi');continue;}
+        it.term=raw.term;
+      }
       if(it.t==='warJoin'){const key=raw.plan!==undefined?'plan':'front';if(raw.plan!==undefined&&raw.front!==undefined||!Number.isSafeInteger(raw[key])||raw[key]<1||!Number.isSafeInteger(raw.target)){errors.push('Geçersiz savaş katılım kimliği');continue;}it[key]=raw[key];}
       if(it.t==='freight')for(const k of ['source','target','every','months'])it[k]=raw[k];
       if(it.t==='vassal'){it.type=raw.type;it.war=raw.war;if(!warVassalItemValid(it)){errors.push('Geçersiz teslim maddesi');continue;}}   // BETA-WAR-GOALS.0
@@ -1865,6 +1879,7 @@ function normalizeDeal(offer){
           if(out[idx[key]].v>DEAL_AMOUNT_LIMIT)errors.push(it.t+': toplam miktar güvenli sınırı aşıyor');
           normalizations.push(it.t + '/' + it.r + ': satırlar toplandı');
         } else {
+          if(it.t==='portTransit'&&out[idx[key]].term!==it.term)errors.push('Aynı transit izni için iki farklı süre');
           normalizations.push((DEAL_KINDS[it.t] ? DEAL_KINDS[it.t].n : it.t) +
                               ': yinelenen madde tek maddeye indirildi');
         }
@@ -1938,7 +1953,7 @@ function treatyAlreadyActive(a, b, it){
                            !!a.ally[b.id];
     case 'spynet':  return !!(a.spynet && a.spynet[b.id]);
     case 'intel':   return !!(b.visionFrom && b.visionFrom[a.id]);
-    case 'portTransit': return a.portTransit?.[b.id]>G.day+PORT_TRANSIT_RENEW;   /* TİCARET-SON-EKSİKLER.0: son 60 günde yenilenebilir */
+    case 'portTransit': return a.portTransit?.[b.id]===PORT_TRANSIT_PERMANENT||a.portTransit?.[b.id]>G.day+PORT_TRANSIT_RENEW;   /* TİCARET-SON-EKSİKLER.0: son 60 günde yenilenebilir */
     case 'passage': return !!(a.passage && a.passage[b.id]);
     default:        return false;
   }
@@ -2003,6 +2018,7 @@ function dealValidity(offer){
         case 'ally': if (typeof canAlly === 'function' && !canAlly(veren, alan))
                        hata = 'ittifak mümkün değil'; break;
         case 'pact': {const gate=pactAccess(veren,alan);if(!gate.ok)hata=gate.why;break;}
+        case 'portTransit': if(portTransitExpiry(veren.portTransit?.[alan.id],it.term)===null&&veren.portTransit?.[alan.id]!==PORT_TRANSIT_PERMANENT)hata='Transit izni vadesi güvenli sınırı aşıyor';break;
         case 'warJoin': {const g=warSupportGate(veren,alan,it);if(!g.ok)hata=g.why;break;}
         case 'vassal': {const g=warVassalGate(veren,alan,it);if(!g.ok)hata=g.why;break;}          // BETA-WAR-GOALS.0
         case 'landPromise': {const g=warPromiseGate(veren,alan,it);if(!g.ok)hata=g.why;break;}    // BETA-WAR-GOALS.0
@@ -2043,6 +2059,8 @@ function dealValidity(offer){
      plan üzerinden yürür. */
   yan(a, b, n.effectiveGive, giveFail);
   yan(b, a, n.effectiveWant, wantFail);
+  for(const row of n.redundantItems)if(row.t==='portTransit'&&row.it.term)
+    reasons.push('Ticari transit izni zaten yürürlükte; bu teklif ücretlendirilemez');
 
   /* ═══ FAZ 86C — GÖREV B: PLANLANAN SON DURUMA GÖRE DOĞRULAMA ═══
      Maddeleri sırayla mutasyona uğratarak değil, teklifin PLANLANAN
@@ -2082,6 +2100,8 @@ function dealValidity(offer){
         break;
       case 'portTransit':
         if(plan.savas||embargoOn(a,b.id)||embargoOn(b,a.id))planHata('Ticaret limanı transit izni savaş veya ambargo sırasında verilemez');
+        else if(it.term&&(!a.contact?.[b.id]||!b.contact?.[a.id]||diploBlocked(a,b)||diploBlocked(b,a)||tradeBlocked(a,b)))
+          planHata('Ticaret limanı transit izni için karşılıklı temas ve ticaret yetkisi gerekli');
         break;
       case 'passage':
         if (plan.savas) planHata('Geçiş hakkı: savaş sürerken verilemez');
@@ -2415,7 +2435,7 @@ function dealPostcondition(giver, taker, it){
     case 'landPromise': return (G.warLedger?.promises||[]).some(p=>p.state==='open'&&p.sys===it.sys&&p.giver===giver.id&&p.taker===taker.id);   // BETA-WAR-GOALS.0
     case 'intel':    return !!(taker.visionFrom && taker.visionFrom[giver.id]);
     /* applyItems: VEREN taraf kendi sınırını alana açar. */
-    case 'portTransit': return giver.portTransit?.[taker.id]>G.day;
+    case 'portTransit': return it.term==='permanent'?giver.portTransit?.[taker.id]===PORT_TRANSIT_PERMANENT:giver.portTransit?.[taker.id]>G.day;
     case 'passage':  return !!(giver.passage && giver.passage[taker.id]);
     default:         return true;
   }
