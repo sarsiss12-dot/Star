@@ -1,0 +1,39 @@
+Sat Dec  5 09:57:28 UTC 2026
+Linux 6.18.64
+v24.22.1
+200000 100000
+usage_usec 39027734728
+user_usec 37433397858
+system_usec 1594336869
+nice_usec 4173991165
+nr_periods 298253
+nr_throttled 116576
+throttled_usec 9930009430
+nr_bursts 0
+burst_usec 0
+2.31 2.49 2.80 1/885 77837
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Hypervisor vendor:                       KVM
+cf547dab2b76e127a5db02f8cd272efd5603c02500ae700197d538162ea68779  /tmp/stars-p62-takip/perf/500-180-savas-kuyruk6.save
+d1ba1cbe0e7734ccbf38eb6031c169eda0ce1cc8acaeb2e440edadd4de3f97ca  /tmp/stars-p62-takip/perf/s500-123-m180-64.save
+x /tmp/stars-p62-takip/perf/500-180-savas-kuyruk6.save /tmp/stars-p62-takip/perf/s500-123-m180-64.save
+usage_usec 40771736682
+user_usec 39070810063
+system_usec 1700926618
+nice_usec 4173991165
+nr_periods 315742
+nr_throttled 116576
+throttled_usec 9930009430
+nr_bursts 0
+burst_usec 0
+y /tmp/stars-p62-takip/perf/s500-123-m180-64.save /tmp/stars-p62-takip/perf/500-180-savas-kuyruk6.save
+usage_usec 42383081084
+user_usec 40599907996
+system_usec 1783173087
+nice_usec 4173991165
+nr_periods 331899
+nr_throttled 116576
+throttled_usec 9930009430
+nr_bursts 0
+burst_usec 0
+Sat Dec  5 10:57:48 UTC 2026

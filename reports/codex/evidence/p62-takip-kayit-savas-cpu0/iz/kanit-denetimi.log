@@ -1,0 +1,10 @@
+Save8 ham arşiv ve kontrol kolu karşılaştırması
+K1 donmuş girdi SHA-256 acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c
+k0 ortak 25 ay eski SHA/RNG ile eşit; cephe ve Etki 32 70
+k1 ortak 25 ay eski SHA/RNG ile eşit; cephe ve Etki 8 45
+k2 ortak 25 ay eski SHA/RNG ile eşit; cephe ve Etki 8 45
+k0 N/bare 31 ve R/H/bare 25 kesitte SHA/RNG; cepheler eşit
+k1 N/bare 31 ve R/H/bare 25 kesitte SHA/RNG; cepheler eşit
+k2 N/bare 31 ve R/H/bare 25 kesitte SHA/RNG; cepheler eşit
+K1 ortak R/R2 25 ay SHA/RNG ve cepheleri eşit
+K1 204. ay N/R 19/0 cephe, 18/0 AI başlatıcılı, N savaş türleri 4/8/4/3, çift çift yok

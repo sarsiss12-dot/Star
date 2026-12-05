@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[P62-TAKİP-KAYIT-SAVAŞ-CPU.0 · Save8 devam farkı ve 500/42 Konsey ceza zinciri doğrulandı, 64 ilan CPU kabulü KISMEN, yayın BLOKE.](reports/codex/P62-TAKIP-KAYIT-SAVAS-CPU0-SONUC.md)
+
 [P62-KONSEY-DAR-KABUL.0 · P60 önceliklerini koruyan Konsey doğruluk düzeltmesi, 500/123 ay 171 ve 525 teslimat, tam Node yeni FAIL sıfır, yayın kapıları açık.](reports/codex/P62-KONSEY-DAR-KABUL0-SONUC.md)
 
 [P61-KONSEY-BORSA-ÖNCELİK.0 · Konsey kampanyası doğru teklife bağlanır, destekçi tek oy kullanır ve geçerli olağan gündem sıra alır. Doğal borsa 1/10 → 2/10, 286 gerçek teslimat. Yayın beklemede.](reports/codex/P61-KONSEY-BORSA-ONCELIK0-SONUC.md)

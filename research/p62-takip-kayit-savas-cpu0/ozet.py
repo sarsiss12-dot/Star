@@ -85,9 +85,9 @@ if __name__ == '__main__':
     parser.add_argument('perf', type=Path, nargs='*')
     args = parser.parse_args()
     runs = {p.parent.name:read(p) for p in sorted(args.directory.glob('*/son.json.gz'))}
-    pairs = [(f'{k}-n', f'{k}-r') for k in ('k0', 'k1', 'k2')]
-    pairs += [('k1-n', 'k1-n-bare'), ('k1-common', 'k1-common-bare'), ('k1-n', 'k1-h'),
-              ('k1-common', 'k1-r'), ('k1-r', 'k1-h'),
+    pairs = [(f'{arm}-{left}', f'{arm}-{right}') for arm in ('k0', 'k1', 'k2')
+             for left, right in (('n', 'r'), ('n', 'n-bare'), ('r', 'r-bare'), ('n', 'h'), ('r', 'h'))]
+    pairs += [('k1-common', 'k1-common-bare'), ('k1-common', 'k1-r'), ('k1-common', 'k1-common-r2'),
               ('k0-common', 'k1-common'), ('k1-common', 'k2-common'), ('k1-n', 'k2-n')]
     results = {'runs':{key:summarize(value) for key,value in runs.items()},
                'pairs': {a+'/'+b:{'monthly':first_month(runs[a], runs[b]), 'phase':first_phase(runs[a], runs[b])}

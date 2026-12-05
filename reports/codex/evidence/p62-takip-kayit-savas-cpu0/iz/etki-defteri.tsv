@@ -1,0 +1,80 @@
+kol	gün	devlet	defter_no	etiket	Etki	neden
+k1-n	5640	2	17224	Diplomatik anlaşma / kaynak transferi / imza bedeli	-30	diplomacy
+k1-n	5640	7	17173	Doğrulanmış işlem: falseFlagOp	-140	other
+k1-n	5640	10	17220	Diplomatik anlaşma / kaynak transferi / imza bedeli	-15	diplomacy
+k1-n	5640	12	17221	Diplomatik anlaşma / kaynak transferi / imza bedeli	-25	diplomacy
+k1-n	5640	13	17225	Diplomatik anlaşma / kaynak transferi / imza bedeli	-60	diplomacy
+k1-n	5640	16	17170	Doğrulanmış işlem: runWhisper	-45	other
+k1-n	5640	16	17186	Doğrulanmış işlem: issueEdict	-70	other
+k1-n	5700	1	17426	Doğrulanmış işlem: fedTick	-60	other
+k1-n	5700	6	17425	Doğrulanmış işlem: aiIntelPactTick	-120	other
+k1-n	5700	12	17461	Diplomatik anlaşma / kaynak transferi / imza bedeli	-90	diplomacy
+k1-n	5700	12	17473	Diplomatik anlaşma / kaynak transferi / imza bedeli	-35	diplomacy
+k1-n	5700	14	17409	Doğrulanmış işlem: runOp	-13	other
+k1-n	5700	16	17474	Diplomatik anlaşma / kaynak transferi / imza bedeli	-55	diplomacy
+k1-n	6030	3	18735	Doğrulanmış işlem: runOp	-60	other
+k1-n	6030	7	18736	Doğrulanmış işlem: runOp	-85	other
+k1-n	6030	14	18737	Doğrulanmış işlem: runOp	-9	other
+k1-n	6030	15	18738	Doğrulanmış işlem: runOp	-70	other
+k1-n	6030	15	18757	Doğrulanmış işlem: setWarGoal	-45	other
+k1-n	6030	16	18732	Doğrulanmış işlem: runWhisper	-45	other
+k1-n	6090	1	19017	Doğrulanmış işlem: runOp	-52	other
+k1-n	6090	1	19048	Diplomatik anlaşma / kaynak transferi / imza bedeli	-20	diplomacy
+k1-n	6090	2	19054	Diplomatik anlaşma / kaynak transferi / imza bedeli	-10	diplomacy
+k1-n	6090	5	19055	Diplomatik anlaşma / kaynak transferi / imza bedeli	-30	diplomacy
+k1-n	6090	7	19033	Doğrulanmış işlem: setWarGoal	-25	other
+k1-n	6090	8	19067	Diplomatik anlaşma / kaynak transferi / imza bedeli	-65	diplomacy
+k1-n	6090	10	19034	Doğrulanmış işlem: setWarGoal	-25	other
+k1-n	6090	12	19018	Doğrulanmış işlem: runOp	-35	other
+k1-n	6090	14	19068	Diplomatik anlaşma / kaynak transferi / imza bedeli	-25	diplomacy
+k1-n	6090	14	19088	Diplomatik anlaşma / kaynak transferi / imza bedeli	-28	diplomacy
+k1-n	6090	16	19049	Diplomatik anlaşma / kaynak transferi / imza bedeli	-20	diplomacy
+k1-n	6120	1	19182	Diplomatik anlaşma / kaynak transferi / imza bedeli	-30	diplomacy
+k1-n	6120	2	19183	Diplomatik anlaşma / kaynak transferi / imza bedeli	-10	diplomacy
+k1-n	6120	6	19152	Doğrulanmış işlem: runOp	-39.94013505288524	other
+k1-n	6120	6	19207	Diplomatik anlaşma / kaynak transferi / imza bedeli	-10	diplomacy
+k1-n	6120	9	19151	Doğrulanmış işlem: runOp	-69	other
+k1-n	6120	10	19153	Doğrulanmış işlem: runOp	-65	other
+k1-n	6120	10	19208	Diplomatik anlaşma / kaynak transferi / imza bedeli	-30	diplomacy
+k1-n	6120	16	19148	Doğrulanmış işlem: runWhisper	-45	other
+k1-n	6150	1	19309	Doğrulanmış işlem: proposeFedMotion	-150	other
+k1-n	6150	3	19289	Doğrulanmış işlem: runWhisper	-45	other
+k1-n	6150	5	19324	Diplomatik anlaşma / kaynak transferi / imza bedeli	-30	diplomacy
+k1-n	6150	11	19343	Diplomatik anlaşma / kaynak transferi / imza bedeli	-10	diplomacy
+k1-n	6150	12	19344	Diplomatik anlaşma / kaynak transferi / imza bedeli	-80	diplomacy
+k1-n	6150	14	19325	Diplomatik anlaşma / kaynak transferi / imza bedeli	-10	diplomacy
+k1-n	6150	16	19290	Doğrulanmış işlem: runWhisper	-45	other
+k1-n	6150	16	19294	Doğrulanmış işlem: falseFlagOp	-140	other
+k1-r	5640	2	17224	Diplomatik anlaşma / kaynak transferi / imza bedeli	-30	diplomacy
+k1-r	5640	7	17173	Doğrulanmış işlem: falseFlagOp	-140	other
+k1-r	5640	10	17220	Diplomatik anlaşma / kaynak transferi / imza bedeli	-15	diplomacy
+k1-r	5640	12	17221	Diplomatik anlaşma / kaynak transferi / imza bedeli	-25	diplomacy
+k1-r	5640	13	17225	Diplomatik anlaşma / kaynak transferi / imza bedeli	-60	diplomacy
+k1-r	5640	16	17170	Doğrulanmış işlem: runWhisper	-45	other
+k1-r	5640	16	17186	Doğrulanmış işlem: issueEdict	-70	other
+k1-r	5700	1	17426	Doğrulanmış işlem: fedTick	-60	other
+k1-r	5700	6	17425	Doğrulanmış işlem: aiIntelPactTick	-120	other
+k1-r	5700	12	17461	Diplomatik anlaşma / kaynak transferi / imza bedeli	-90	diplomacy
+k1-r	5700	12	17473	Diplomatik anlaşma / kaynak transferi / imza bedeli	-35	diplomacy
+k1-r	5700	14	17409	Doğrulanmış işlem: runOp	-13	other
+k1-r	5700	16	17474	Diplomatik anlaşma / kaynak transferi / imza bedeli	-55	diplomacy
+k1-r	6030	3	18736	Doğrulanmış işlem: runOp	-60	other
+k1-r	6030	7	18737	Doğrulanmış işlem: runOp	-85	other
+k1-r	6030	14	18738	Doğrulanmış işlem: runOp	-9	other
+k1-r	6030	15	18739	Doğrulanmış işlem: runOp	-70	other
+k1-r	6030	15	18758	Doğrulanmış işlem: setWarGoal	-45	other
+k1-r	6030	16	18733	Doğrulanmış işlem: runWhisper	-45	other
+k1-r	6090	1	19047	Diplomatik anlaşma / kaynak transferi / imza bedeli	-20	diplomacy
+k1-r	6090	1	19082	Diplomatik anlaşma / kaynak transferi / imza bedeli	-10	diplomacy
+k1-r	6090	2	19053	Diplomatik anlaşma / kaynak transferi / imza bedeli	-10	diplomacy
+k1-r	6090	5	19054	Diplomatik anlaşma / kaynak transferi / imza bedeli	-30	diplomacy
+k1-r	6090	8	19061	Diplomatik anlaşma / kaynak transferi / imza bedeli	-65	diplomacy
+k1-r	6090	12	19019	Doğrulanmış işlem: runOp	-35	other
+k1-r	6090	14	19062	Diplomatik anlaşma / kaynak transferi / imza bedeli	-25	diplomacy
+k1-r	6090	14	19083	Diplomatik anlaşma / kaynak transferi / imza bedeli	-18	diplomacy
+k1-r	6090	16	19016	Doğrulanmış işlem: runWhisper	-45	other
+k1-r	6090	16	19048	Diplomatik anlaşma / kaynak transferi / imza bedeli	-20	diplomacy
+k1-r	6150	3	19295	Diplomatik anlaşma / kaynak transferi / imza bedeli	-50	diplomacy
+k1-r	6150	4	19266	Doğrulanmış işlem: runOp	-81	other
+k1-r	6150	11	19296	Diplomatik anlaşma / kaynak transferi / imza bedeli	-40	diplomacy
+k1-r	6150	12	19267	Doğrulanmış işlem: runOp	-23	other
