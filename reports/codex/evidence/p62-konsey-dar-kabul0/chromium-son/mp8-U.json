@@ -1,0 +1,431 @@
+{
+ "results": [
+  {
+   "name": "U0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 4 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 61287
+  },
+  {
+   "name": "U1 NF-2b: C lüks ister → B kabul → C'de bonus host ve misafir dünyasında aynı; D hak bilgisini görmez",
+   "status": "PASS",
+   "ms": 44835
+  },
+  {
+   "name": "U2 NF-3: B Casusluk Ağı önerir (İKİ YÖNLÜ); C çift kabul + hat donar / kopar → tek ağ, bedel bir kez; havuz C haritasında; D'ye sızmaz",
+   "status": "PASS",
+   "ms": 41168
+  },
+  {
+   "name": "U3 NF-6: C Barıştırma (yalnız bilinen savaş, Cephe #) → B kabul → mediating → kayıt → YENİ oda → D onaylar → barış + karşılık bir kez",
+   "status": "PASS",
+   "ms": 128595
+  },
+  {
+   "name": "U4 NF-4: B İLİŞKİ → C'ye tek dokunuş Saldırmazlık (çift dokunuş); sayfa yenilenir → \"Bekliyor\" sürer, ikinci teklif yok; C kabul → \"Kabul edildi\"",
+   "status": "PASS",
+   "ms": 29473
+  },
+  {
+   "name": "U5 birleşik teklif (lüks + kaynak) gönderilirken C hattı kopar → taslak korunur, tek kayıt; kabul anında lüks geçersizse hiçbir şey uygulanmaz",
+   "status": "PASS",
+   "ms": 17033
+  },
+  {
+   "name": "U7 S1: C lüks + Barıştırma ister → B kabul (mediating) → C'nin B üzerindeki istihbaratı düşer → D gerçek karttan onaylar → hiçbir şey uygulanmaz; D'ye ayrıntı yok",
+   "status": "PASS",
+   "ms": 18317
+  },
+  {
+   "name": "U6 NF-5: insan → AI son tarihsiz Savaş Sözü — erişimsiz hedefte AI gerekçeyle reddeder",
+   "status": "PASS",
+   "ms": 690
+  }
+ ],
+ "metrics": {
+  "scen": "U",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 3,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 1428,
+    "buildMs": 1793,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 2520,
+    "buildMs": 3078,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "D",
+    "e": 3,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 3624,
+    "buildMs": 4078,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 104.7,
+      "p95": 104.7,
+      "max": 104.7
+     },
+     "longtask": {
+      "n": 51,
+      "med": 161,
+      "p95": 219,
+      "max": 339
+     },
+     "heapMB": 15,
+     "dom": 734,
+     "intervals": 2,
+     "timeouts": 1,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 4,
+       "med": 146.2,
+       "p95": 398.5,
+       "max": 398.5
+      },
+      "refresh": {
+       "n": 2,
+       "med": 15.7,
+       "p95": 15.7,
+       "max": 15.7
+      },
+      "longtask": {
+       "n": 48,
+       "med": 155,
+       "p95": 237,
+       "max": 308
+      },
+      "builds": 4,
+      "deltas": 4,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 14,
+      "dom": 708,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 55,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 3,
+       "med": 139.4,
+       "p95": 697.3,
+       "max": 697.3
+      },
+      "refresh": {
+       "n": 2,
+       "med": 48.3,
+       "p95": 48.3,
+       "max": 48.3
+      },
+      "longtask": {
+       "n": 42,
+       "med": 179,
+       "p95": 252,
+       "max": 297
+      },
+      "builds": 3,
+      "deltas": 4,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 727,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 49,
+      "joinErrors": 0
+     },
+     "D": {
+      "build": {
+       "n": 4,
+       "med": 184.7,
+       "p95": 421.4,
+       "max": 421.4
+      },
+      "refresh": {
+       "n": 2,
+       "med": 9.9,
+       "p95": 9.9,
+       "max": 9.9
+      },
+      "longtask": {
+       "n": 44,
+       "med": 165,
+       "p95": 228,
+       "max": 362
+      },
+      "builds": 4,
+      "deltas": 4,
+      "resyncs": 0,
+      "minGap": 739,
+      "heapMB": 18,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 43,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 52676,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 9
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   },
+   {
+    "e": 3,
+    "conn": true
+   }
+  ],
+  "diplo5": {
+   "fx": {
+    "X": 4,
+    "AI": 5
+   },
+   "u1": {
+    "row": "❖ Lüks mal erişimi: ≋ Vakum İpeği · Saf Akıl Ağı → Sen · kabulde alıcıda Endüstriyel dokuma: +%10 mineral, +%8 alaşım bonusu açılır · veren malı kaybetmez, kendi kolonisinden sağlamalı (ithal mal hak olarak verilemez) · savaşta hak biter; ambargo ya da verenin kaynağını kaybetmesi hakkı askıya alır ⛔ veren bu malın kendi kaynağına sahip değil",
+    "h": {
+     "lux": true,
+     "min": 0.62
+    },
+    "g": {
+     "lux": true,
+     "min": 0.62,
+     "net": true
+    },
+    "dLeak": false
+   },
+   "u2": {
+    "a1": {
+     "ok": true,
+     "pending": true
+    },
+    "a2": {
+     "ok": false,
+     "why": "Karar gönderildi; host yanıtı bekleniyor"
+    },
+    "h": {
+     "net": true,
+     "etk": 5910,
+     "pool": 3,
+     "etk0": 6030
+    },
+    "g": {
+     "pool": 3,
+     "own": 0
+    },
+    "dg": {
+     "pool": 0,
+     "mp": false
+    }
+   },
+   "u3": {
+    "list": [
+     "Derin Konsey ile savaş · Cephe #1 (insan — ayrı onay)"
+    ],
+    "front": 1,
+    "dCard": {
+     "items": "🕊 Barış",
+     "title": "Barıştırma onayı — Saf Akıl Ağı",
+     "sub": "Yeşil Birlik aracılığıyla barış: onaylarsan barış ve aracının karşılığı birlikte uygulanır"
+    },
+    "fin": {
+     "o": "accepted",
+     "l": "accepted",
+     "cmin": 5800,
+     "bmin": 6200,
+     "cmin0": 6000
+    }
+   },
+   "u4": {
+    "st": {
+     "state": "pending",
+     "dis": true
+    },
+    "fin": "Kabul edildi — Saldırmazlık yürürlükte"
+   },
+   "u5": {
+    "kept": true,
+    "added": 1,
+    "trace": [
+     {
+      "tx": "zfnoe1",
+      "step": "draft",
+      "at": 1796449532300,
+      "day": 3,
+      "to": 1,
+      "give": [
+       {
+        "t": "lux"
+       },
+       {
+        "t": "res"
+       }
+      ],
+      "want": []
+     },
+     {
+      "tx": "zfnoe1",
+      "step": "send",
+      "at": 1796449532301,
+      "day": 3,
+      "cid": "j1_18_jkc3zfnoe1",
+      "kind": "offer"
+     },
+     {
+      "tx": "zfnoe1",
+      "step": "resend",
+      "at": 1796449540697,
+      "day": 3,
+      "cid": "j1_18_jkc3zfnoe1",
+      "sent": true,
+      "err": null
+     },
+     {
+      "tx": "zfnoe1",
+      "step": "reply",
+      "at": 1796449541102,
+      "day": 3,
+      "status": "ok",
+      "code": null,
+      "offer": 6,
+      "dup": false
+     },
+     {
+      "tx": "zfnoe1",
+      "step": "msg",
+      "at": 1796449541144,
+      "day": 3,
+      "ok": true,
+      "msg": "Teklif gönderildi — Saf Akıl Ağı. Durum: Gelen kutusu → Gönderilen."
+     }
+    ],
+    "why": "Teknoloji / lüks mal koşulu değişti"
+   },
+   "u7": {
+    "st0": {
+     "f": 2,
+     "min": 5800,
+     "lux": false
+    },
+    "h": {
+     "o": {
+      "status": "invalid",
+      "why": "Lüks mal istemek için Saf Akıl Ağı hakkında İZLENİYOR istihbaratı gerekir"
+     },
+     "l": {
+      "status": "invalid",
+      "why": "Barıştırma koşulları değişti; hiçbir şey uygulanmadı"
+     },
+     "war": true,
+     "min": 5800,
+     "lux": false
+    },
+    "dView": {
+     "rec": {
+      "status": "invalid",
+      "why": "Barıştırma koşulları değişti; hiçbir şey uygulanmadı"
+     },
+     "view": {
+      "status": "invalid",
+      "why": "Barıştırma koşulları değişti; hiçbir şey uygulanmadı"
+     },
+     "toast": ""
+    },
+    "cView": {
+     "status": "invalid",
+     "why": "Lüks mal istemek için Saf Akıl Ağı hakkında İZLENİYOR istihbaratı gerekir"
+    }
+   },
+   "u6": {
+    "pair": {
+     "a": 4,
+     "x": 5
+    },
+    "r": {
+     "status": "ok",
+     "code": null,
+     "ms": 232,
+     "cid": "j1_10_n2weni8jkp"
+    },
+    "status": "rejected",
+    "why": "Hedefe askerî erişimimiz yok (bilinen hedef sistemi ya da rota yok; pakete geçiş izni eklemek erişimi açabilir)",
+    "war": false
+   }
+  },
+  "errors": []
+ }
+}

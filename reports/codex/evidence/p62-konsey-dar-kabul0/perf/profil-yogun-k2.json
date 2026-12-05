@@ -1,0 +1,130 @@
+[
+  {
+    "cost": {
+      "tick": {
+        "calls": 60,
+        "cpuMs": 21.375000000003638
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 2.22400000000016
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 2.353000000000975
+      },
+      "aiOpportunityTick": {
+        "calls": 1,
+        "cpuMs": 132.40100000000166
+      },
+      "dealTxBegin": {
+        "calls": 3,
+        "cpuMs": 221.2320000000018
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 2262.5779999999995
+      }
+    },
+    "total": 2761.696,
+    "rng": 447994270,
+    "heapBytes": 126334112,
+    "save": "8ad2289e8de734c5fad86e470e7d37fd28e3a90683194cf59057b4c049beb279"
+  },
+  {
+    "cost": {
+      "tick": {
+        "calls": 60,
+        "cpuMs": 27.837999999990643
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 1.4279999999998836
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 3.208999999998923
+      },
+      "aiOpportunityTick": {
+        "calls": 1,
+        "cpuMs": 156.21899999999914
+      },
+      "dealTxBegin": {
+        "calls": 3,
+        "cpuMs": 165.83200000000033
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 2467.4559999999983
+      }
+    },
+    "total": 3042.8009999999995,
+    "rng": 447994270,
+    "heapBytes": 298102648,
+    "save": "8ad2289e8de734c5fad86e470e7d37fd28e3a90683194cf59057b4c049beb279"
+  },
+  {
+    "cost": {
+      "tick": {
+        "calls": 60,
+        "cpuMs": 16.67000000000371
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 0.4930000000022119
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 0.5910000000003492
+      },
+      "aiOpportunityTick": {
+        "calls": 1,
+        "cpuMs": 127.91000000000349
+      },
+      "dealTxBegin": {
+        "calls": 3,
+        "cpuMs": 162.05899999999747
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 2311.7970000000005
+      }
+    },
+    "total": 2823.654999999999,
+    "rng": 447994270,
+    "heapBytes": 169359488,
+    "save": "8ad2289e8de734c5fad86e470e7d37fd28e3a90683194cf59057b4c049beb279"
+  },
+  {
+    "cost": {
+      "tick": {
+        "calls": 60,
+        "cpuMs": 22.403999999994994
+      },
+      "agendaTick": {
+        "calls": 1,
+        "cpuMs": 0.4849999999969441
+      },
+      "councilTick": {
+        "calls": 1,
+        "cpuMs": 0.7839999999996508
+      },
+      "aiOpportunityTick": {
+        "calls": 1,
+        "cpuMs": 146.77600000000166
+      },
+      "dealTxBegin": {
+        "calls": 3,
+        "cpuMs": 234.11399999999776
+      },
+      "monthTick": {
+        "calls": 1,
+        "cpuMs": 2213.131000000001
+      }
+    },
+    "total": 2767.119999999999,
+    "rng": 447994270,
+    "heapBytes": 165357928,
+    "save": "8ad2289e8de734c5fad86e470e7d37fd28e3a90683194cf59057b4c049beb279"
+  }
+]

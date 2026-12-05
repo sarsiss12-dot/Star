@@ -1,0 +1,350 @@
+{
+ "root": "/workspace/Star-p62-son",
+ "views": [
+  "800x360",
+  "844x390",
+  "915x412"
+ ],
+ "pass": 16,
+ "fail": 2,
+ "results": [
+  {
+   "name": "800x360 U0 borsa kurulmadan panel kilitli",
+   "status": "PASS",
+   "txt": "\n        💱 BORSA KAPALI\n          ✕\n        \n          Galaktik Borsa henüz kurulmadı\n          Ortak bir takas merkezi ancak Galaktik Konseyin\n            kararıyla açılır. Önce bir Galaktik Konsey kurulmalı.\n          🌐 KONSEY KUR\n        ",
+   "tabs": 0,
+   "post": 0
+  },
+  {
+   "name": "800x360 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz",
+   "status": "PASS",
+   "v0": 100,
+   "v1": 109,
+   "ov": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   },
+   "s0": {
+    "etk": 400,
+    "min": 3000,
+    "n": 0
+   },
+   "s1": {
+    "etk": 400,
+    "min": 3000,
+    "n": 1,
+    "L": {
+     "id": 1,
+     "side": "sell",
+     "r": "min",
+     "v": 109,
+     "mode": "once",
+     "price": null
+    }
+   }
+  },
+  {
+   "name": "800x360 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz",
+   "status": "PASS",
+   "bid": {
+    "bids": [
+     {
+      "id": 1,
+      "by": 1,
+      "r": "ene",
+      "v": 106,
+      "st": "pending"
+     }
+    ],
+    "st": "open"
+   },
+   "s0": {
+    "minO": 10,
+    "minP": 3000
+   },
+   "s1": {
+    "L": "matched",
+    "paid": 8,
+    "due": false,
+    "c": 1,
+    "minO": 10,
+    "minP": 3000
+   },
+   "ov": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   }
+  },
+  {
+   "name": "800x360 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez",
+   "status": "PASS",
+   "s0": {
+    "min": 3000,
+    "etk": 392
+   },
+   "s1": {
+    "B": {
+     "r": "etk",
+     "v": 90,
+     "st": "pending"
+    },
+    "min": 3000,
+    "etk": 392,
+    "why": null
+   },
+   "ov": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   }
+  },
+  {
+   "name": "800x360 U5 hızlı ilanlar dokunuşla: \"300 Yiyecek · ?\" (tek sefer, serbest karşılık) ve \"20 Enerji/ay al · 15 Mineral/ay ver\" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: ekran dışı düğme yok\n+ actual - expected\n\n+ [\n+   'mktTab:list',\n+   'mktQuick:free',\n+   'mktSel:side:sell',\n+   'mktSel:mode:once',\n+   'mktSel:r:ene',\n+   'mktStep:v:-1',\n+   'mktSel:v:152',\n+   'mktSel:pmode:free',\n+   'mktStep:days:-30'\n+ ]\n- []\n\n    at /workspace/Star-p62-son/tests/browser-p59-borsa-sp.cjs:108:133\n    at async test (/workspace/Star-p62-son/tests/browser-p59-borsa-sp.cjs:17:42)\n    at async /workspace/Star-p62-son/tests/browser-p59-borsa-sp.cjs:93:3"
+  },
+  {
+   "name": "800x360 U4 sayfa hatası yok",
+   "status": "PASS"
+  },
+  {
+   "name": "844x390 U0 borsa kurulmadan panel kilitli",
+   "status": "PASS",
+   "txt": "\n        💱 BORSA KAPALI\n          ✕\n        \n          Galaktik Borsa henüz kurulmadı\n          Ortak bir takas merkezi ancak Galaktik Konseyin\n            kararıyla açılır. Önce bir Galaktik Konsey kurulmalı.\n          🌐 KONSEY KUR\n        ",
+   "tabs": 0,
+   "post": 0
+  },
+  {
+   "name": "844x390 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz",
+   "status": "PASS",
+   "v0": 100,
+   "v1": 109,
+   "ov": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   },
+   "s0": {
+    "etk": 400,
+    "min": 3000,
+    "n": 0
+   },
+   "s1": {
+    "etk": 400,
+    "min": 3000,
+    "n": 1,
+    "L": {
+     "id": 1,
+     "side": "sell",
+     "r": "min",
+     "v": 109,
+     "mode": "once",
+     "price": null
+    }
+   }
+  },
+  {
+   "name": "844x390 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz",
+   "status": "PASS",
+   "bid": {
+    "bids": [
+     {
+      "id": 1,
+      "by": 1,
+      "r": "ene",
+      "v": 106,
+      "st": "pending"
+     }
+    ],
+    "st": "open"
+   },
+   "s0": {
+    "minO": 10,
+    "minP": 3000
+   },
+   "s1": {
+    "L": "matched",
+    "paid": 8,
+    "due": false,
+    "c": 1,
+    "minO": 10,
+    "minP": 3000
+   },
+   "ov": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   }
+  },
+  {
+   "name": "844x390 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez",
+   "status": "PASS",
+   "s0": {
+    "min": 3000,
+    "etk": 392
+   },
+   "s1": {
+    "B": {
+     "r": "etk",
+     "v": 90,
+     "st": "pending"
+    },
+    "min": 3000,
+    "etk": 392,
+    "why": null
+   },
+   "ov": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   }
+  },
+  {
+   "name": "844x390 U5 hızlı ilanlar dokunuşla: \"300 Yiyecek · ?\" (tek sefer, serbest karşılık) ve \"20 Enerji/ay al · 15 Mineral/ay ver\" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: ekran dışı düğme yok\n+ actual - expected\n\n+ [\n+   'mktTab:list',\n+   'mktQuick:free',\n+   'mktSel:side:sell',\n+   'mktSel:mode:once',\n+   'mktSel:r:ene',\n+   'mktStep:v:-1',\n+   'mktStep:every:-30',\n+   'mktSel:pmode:free',\n+   'mktSel:pr:min',\n+   'mktStep:pv:-1',\n+   'mktStep:days:-30'\n+ ]\n- []\n\n    at /workspace/Star-p62-son/tests/browser-p59-borsa-sp.cjs:108:133\n    at async test (/workspace/Star-p62-son/tests/browser-p59-borsa-sp.cjs:17:42)\n    at async /workspace/Star-p62-son/tests/browser-p59-borsa-sp.cjs:93:3"
+  },
+  {
+   "name": "844x390 U4 sayfa hatası yok",
+   "status": "PASS"
+  },
+  {
+   "name": "915x412 U0 borsa kurulmadan panel kilitli",
+   "status": "PASS",
+   "txt": "\n        💱 BORSA KAPALI\n          ✕\n        \n          Galaktik Borsa henüz kurulmadı\n          Ortak bir takas merkezi ancak Galaktik Konseyin\n            kararıyla açılır. Önce bir Galaktik Konsey kurulmalı.\n          🌐 KONSEY KUR\n        ",
+   "tabs": 0,
+   "post": 0
+  },
+  {
+   "name": "915x412 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz",
+   "status": "PASS",
+   "v0": 100,
+   "v1": 109,
+   "ov": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   },
+   "s0": {
+    "etk": 400,
+    "min": 3000,
+    "n": 0
+   },
+   "s1": {
+    "etk": 400,
+    "min": 3000,
+    "n": 1,
+    "L": {
+     "id": 1,
+     "side": "sell",
+     "r": "min",
+     "v": 109,
+     "mode": "once",
+     "price": null
+    }
+   }
+  },
+  {
+   "name": "915x412 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz",
+   "status": "PASS",
+   "bid": {
+    "bids": [
+     {
+      "id": 1,
+      "by": 1,
+      "r": "ene",
+      "v": 106,
+      "st": "pending"
+     }
+    ],
+    "st": "open"
+   },
+   "s0": {
+    "minO": 10,
+    "minP": 3000
+   },
+   "s1": {
+    "L": "matched",
+    "paid": 8,
+    "due": false,
+    "c": 1,
+    "minO": 10,
+    "minP": 3000
+   },
+   "ov": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   }
+  },
+  {
+   "name": "915x412 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez",
+   "status": "PASS",
+   "s0": {
+    "min": 3000,
+    "etk": 392
+   },
+   "s1": {
+    "B": {
+     "r": "etk",
+     "v": 90,
+     "st": "pending"
+    },
+    "min": 3000,
+    "etk": 392,
+    "why": null
+   },
+   "ov": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": [],
+    "small": 0
+   }
+  },
+  {
+   "0": {
+    "side": "sell",
+    "r": "yiy",
+    "v": 152,
+    "mode": "once",
+    "price": null
+   },
+   "1": {
+    "side": "buy",
+    "r": "ene",
+    "v": 20,
+    "mode": "monthly",
+    "every": 30,
+    "price": {
+     "r": "min",
+     "v": 15
+    }
+   },
+   "name": "915x412 U5 hızlı ilanlar dokunuşla: \"300 Yiyecek · ?\" (tek sefer, serbest karşılık) ve \"20 Enerji/ay al · 15 Mineral/ay ver\" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz",
+   "status": "PASS"
+  },
+  {
+   "name": "915x412 U4 sayfa hatası yok",
+   "status": "PASS"
+  }
+ ]
+}

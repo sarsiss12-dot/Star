@@ -1,0 +1,805 @@
+[
+ {
+  "f": "faz85e_event_inbox_continuity_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 118   KALAN: 33",
+   "fails": [
+    "✗ kind \"sqOffer\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"pact\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"submit\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"cncvote\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"aideal\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"fedvote\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"peace\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ üç FARKLI teklif ayrı ayrı kuyrukta (birebir aynısı tekrarlanmadı)",
+    "✗ aynı devletten şartları farklı iki teklif AYRI kaldı",
+    "✗ teklifler yüklemeden sonra KENDİ give/want içeriğini koruyor",
+    "✗ İLK teklif KARAR kartıyla açılır",
+    "✗ bir teklifi reddetmek DİĞERİNİ değiştirmedi"
+   ],
+   "failCount": 33,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 1,
+   "summary": "GEÇEN: 125   KALAN: 26",
+   "fails": [
+    "✗ kind \"sqOffer\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"pact\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"submit\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"cncvote\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"aideal\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"fedvote\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ kind \"peace\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+    "✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)",
+    "✗ modal teklifi yapan devleti gösteriyor",
+    "✗ modal statüko sonucunu ve donma uyarısını gösteriyor",
+    "✗ Kabul / Reddet / Daha sonra düğmeleri var",
+    "✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı — undefined"
+   ],
+   "failCount": 26
+  }
+ },
+ {
+  "f": "faz86b_deal_engine_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 127   KALAN: 16",
+   "fails": [
+    "✗ tür \"res\": normalize→validate→quote→execute hattı çalıştı — valid=false quote=false exec=false maliyet=0 · Normal kaynak anlık aktarılamaz: ▣ Fizik",
+    "✗ tür \"tribute\": normalize→validate→quote→execute hattı çalıştı — valid=false quote=false exec=false maliyet=0 · Aylık ödeme yalnız barış / vasallık / sa",
+    "✗ süresi dolmamış teklif açılabiliyor — undefined ay kaldı",
+    "✗ süresi DOLAN teklif uygulanmıyor ve nedeni söyleniyor",
+    "✗ süresi dolan teklif kaynak değiştirmedi",
+    "✗ born var expires yok → deterministik born+540 göçü",
+    "✗ ikisi de yoksa süresiz sayılıyor (geriye uyum)",
+    "✗ aiOffer teklife born + expires damgası ekledi",
+    "✗ yükleme oyun zamanını ilerletmedi",
+    "✗ teklif ekranı YÖN metni gösteriyor",
+    "✗ teklif ekranı kalan süre ve imzalama maliyetini gösteriyor",
+    "✗ karşı teklif AYRI kartta; orijinal teklif korundu"
+   ],
+   "failCount": 16,
+   "r1Mentions": 2
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 143   KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz86c_1_quote_effective_plan_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 97   KALAN: 5",
+   "fails": [
+    "✗ ret gerekçesi anlamlı (Etki yetersizliği) — Normal kaynak anlık aktarılamaz: ▣ Fiziksel K",
+    "✗ cömert geçerli teklif → kabul edilebiliyor — red",
+    "✗ yakın geçerli teklif → karşı teklif üretebiliyor — red",
+    "✗ A) mevcut NAP + yeni kaynak: transfer oldu — transfer 0",
+    "✗ E) yalnız yeni madde uygulandı — res transfer 0"
+   ],
+   "failCount": 5,
+   "r1Mentions": 1
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 102   KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz86c_2_transaction_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 106   KALAN: 5",
+   "fails": [
+    "✗ redundant peace + yeni res: quote GEÇERLİ — []",
+    "✗ anlaşma yürüdü ve yalnız res aktarıldı — transfer 0",
+    "✗ enjeksiyonsuz teklif gerçekten uygulandı",
+    "✗ tür \"res\": normalize→validate→quote→execute başarılı — false",
+    "✗ tür \"tribute\": normalize→validate→quote→execute başarılı — false"
+   ],
+   "failCount": 5,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 111   KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz86c_3_ai_negotiation_test.js",
+  "political": true,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 86   KALAN: 4",
+   "fails": [
+    "✗ cömert teklif → KABUL ve uygulandı",
+    "✗ kötü teklif → RET (alıcı gerçekten reddedebiliyor) — Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo",
+    "✗ yakın teklif → KARŞI TEKLİF turu açıldı — gecersiz · ek:",
+    "✗ karşı teklif sonucu net (kabul veya ret) — gecersiz"
+   ],
+   "failCount": 4,
+   "r1Mentions": 1
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 90   KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz86c_4_reciprocal_offers_test.js",
+  "political": true,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 95   KALAN: 3",
+   "fails": [
+    "✗ fakir + soğuk alıcı → ret ya da karşı teklif — kabul ·",
+    "✗ gerçek karşı teklif: bütçe aşımı ret, sıfır mutasyon — gecersiz",
+    "✗ gerçek karşı teklif: bütçe içi kabul ve iki yönlü pakt — gecersiz"
+   ],
+   "failCount": 3,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 98   KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz86c_6_transaction_acceptance_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "",
+   "fails": [
+    "✗ give:res real quote is valid and has a new effect: Expected values to be strictly equal:",
+    "✗ give:res before:res reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res after:res reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res after:items reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res after:cost reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res after:goodwill reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res after:recalc reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res after:log reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res son reaches the real mutation boundary: Expected values to be strictly equal:",
+    "✗ give:res succeeds afterwards; canonical fee paid by proposer once: Expected values to be strictly equal:",
+    "✗ give:tribute real quote is valid and has a new effect: Expected values to be strictly equal:",
+    "✗ give:tribute before:tribute reaches the real mutation boundary: Expected values to be strictly equal:"
+   ],
+   "failCount": 50,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 534 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz86c_strict_deal_ai_test.js",
+  "political": true,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 141   KALAN: 6",
+   "fails": [
+    "✗ enjeksiyonsuz teklif gerçekten uygulanıyor",
+    "✗ büyük hediye bir kez ödüllendirildi — 0",
+    "✗ cooldown sırasında transfer yine de gerçekleşti",
+    "✗ 12 ay sonra goodwill yeniden kazanılabildi — 0 → 0",
+    "✗ cömert teklif → KABUL — red",
+    "✗ yakın ama yetersiz → KABUL veya KARŞI TEKLİF — red"
+   ],
+   "failCount": 6,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 147   KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz86e_diplomacy_center_test.js",
+  "political": true,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 40 KALAN: 5",
+   "fails": [
+    "✗ Düşük istihbaratta teklif önizlemesi evalOffer çağırmaz; üst düzeyde kaba tahmin — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ Cömert teklif gerçek aiRespond ve executeDeal ile tek kez aktarılır — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ Karşı teklif hedef değiştirince saklanır; kabul yalnız o devleti etkiler — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil) — AssertionError [ERR_ASSERTION]: --ui-scale",
+    "✗ Gerçek AI karşı teklifi ayrı kalır; hedef değişiminden sonra aynı içerikle açılır — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+   ],
+   "failCount": 5,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 1,
+   "summary": "GEÇEN: 44 KALAN: 1",
+   "fails": [
+    "✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil) — AssertionError [ERR_ASSERTION]: --ui-scale"
+   ],
+   "failCount": 1
+  }
+ },
+ {
+  "f": "faz86f_ai_balance_test.js",
+  "political": true,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 22 KALAN: 3",
+   "fails": [
+    "✗ Gerçek AI küçük açık için en pahalı teknoloji yerine yeterli en küçüğü ister — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ Kaynak yeterliyse teknoloji paylaşımı istenmez — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ Reddedilen orijinal teklif için ikinci tur veya Etki kesintisi yok — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+   ],
+   "failCount": 3,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 25 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz87d_offer_repetition_test.js",
+  "political": true,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 7 KALAN: 17",
+   "fails": [
+    "✗ 12 zorlanmış aylık tekrar: tek teklif ve tek ilişki bedeli — evalmachine.<anonymous>:11",
+    "✗ ret masraf/RNG tüketmez, 27 ay hatırlanır ve çift dokunuş tek ceza verir — evalmachine.<anonymous>:8",
+    "✗ ret sınırı 809 gün: bildirim false — evalmachine.<anonymous>:8",
+    "✗ ret sınırı 810 gün: bildirim true — evalmachine.<anonymous>:8",
+    "✗ ret sınırı 811 gün: bildirim true — evalmachine.<anonymous>:8",
+    "✗ damga ve madde sırası ret kapısını aşamaz — evalmachine.<anonymous>:8",
+    "✗ farklı miktar ve farklı devlet aynı gün teklif gönderebilir — evalmachine.<anonymous>:8",
+    "✗ kapatmak ret sayılmaz — evalmachine.<anonymous>:8",
+    "✗ karşı teklif hazırlamak ret sayılmaz, karşı kartın reddi sayılır — evalmachine.<anonymous>:8",
+    "✗ kabul iki kez uygulanamaz ve ret düğmesi sonra ceza veremez — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ eski dünyadaki açık ret/kabul düğmeleri yeni kaydı değiştiremez — evalmachine.<anonymous>:8",
+    "✗ başka pencere açılınca eski teklif callbackleri etkisiz — evalmachine.<anonymous>:8"
+   ],
+   "failCount": 17,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 24 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz94c_camera_trade_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 31 KALAN: 1",
+   "fails": [
+    "✗ repeated direct deal cannot spend the same ten resources twice AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 32 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz95c1_diplomacy_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 22 KALAN: 10",
+   "fails": [
+    "✗ askeri founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ askeri candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+    "✗ bilimsel founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ bilimsel candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+    "✗ ticaret founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ ticaret candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+    "✗ exact influence succeeds; failure then refreshed balance has no cached founder lock — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ large one-off amount conserves stocks and duplicate rows are consolidated once — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ monthly capacity includes existing 10-year promises and simultaneous stock delivery — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ large monthly amount keeps 3600-day contract, deducts only available real stock — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 10,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 1,
+   "summary": "GEÇEN: 25 KALAN: 7",
+   "fails": [
+    "✗ askeri founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ askeri candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+    "✗ bilimsel founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ bilimsel candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+    "✗ ticaret founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ ticaret candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+    "✗ exact influence succeeds; failure then refreshed balance has no cached founder lock — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+   ],
+   "failCount": 7
+  }
+ },
+ {
+  "f": "faz95e2_regression_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 3 KALAN: 5",
+   "fails": [
+    "✗ date sources include zero and born; invalid values never render NaN — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ creation dates remain equal after repeated sync, advancing calendar and reload — evalmachine.<anonymous>:1",
+    "✗ direct notification detail preserves separate news and inbox list filters — evalmachine.<anonymous>:1",
+    "✗ randomEvents false preserves actual diplomacy, spying, war, crisis and survey — evalmachine.<anonymous>:1",
+    "✗ randomEvents true preserves actual diplomacy, spying, war, crisis and survey — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 5,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 8 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz95e_inbox_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 7 KALAN: 13",
+   "fails": [
+    "✗ more than six concurrent offers persist independently of notification ring — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ overflowed offer accepts through canonical engine exactly once — evalmachine.<anonymous>:1",
+    "✗ receipt survives save/load and direct canonical replay is blocked — evalmachine.<anonymous>:1",
+    "✗ expiration boundary rejects accept and preserves balances — evalmachine.<anonymous>:1",
+    "✗ resources revalidate at acceptance; failed execution keeps pending card — evalmachine.<anonymous>:1",
+    "✗ reject has no resource side effect and cannot repeat penalty — evalmachine.<anonymous>:1",
+    "✗ loading a different world makes old action closures inert — evalmachine.<anonymous>:1",
+    "✗ save while examining diplomacy retains same offer and return action — evalmachine.<anonymous>:1",
+    "✗ old notification-only save migrates surviving offers without inventing history — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ same terms are not regenerated when notification was evicted — evalmachine.<anonymous>:1",
+    "✗ history bounded to 256 while pending cards remain — evalmachine.<anonymous>:1",
+    "✗ unknown malformed records are discarded and HTML remains text — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 13,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 20 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz95e_news_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 18 KALAN: 2",
+   "fails": [
+    "✗ real war ledger edge and peace engine generate one readable event each — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ deal rollback removes speculative news and accepted receipt — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 2,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 1,
+   "summary": "GEÇEN: 19 KALAN: 1",
+   "fails": [
+    "✗ real war ledger edge and peace engine generate one readable event each — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+   ],
+   "failCount": 1
+  }
+ },
+ {
+  "f": "faz95e_ui_save_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 12 KALAN: 5",
+   "fails": [
+    "✗ loading a save makes captured accept closure inert — evalmachine.<anonymous>:1",
+    "✗ same accept closure can never execute resource grant twice — evalmachine.<anonymous>:1",
+    "✗ active task, pending offer and read news survive one save together — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✗ closing modal invalidates archive and construction action tokens — evalmachine.<anonymous>:1",
+    "✗ news fault leaves diplomatic decisions usable and resets on a successful load — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 5,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 17 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz96b_economy_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 20 KALAN: 1",
+   "fails": [
+    "✗ canonical diplomatic transfer records both real participants, rollback records no transfer — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 21 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz96c3_ui_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 20 KALAN: 4",
+   "fails": [
+    "✗ pending inbox plus notification counts the actual offer only once — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+    "✗ two pending offers count as two decisions — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+    "✗ resolved and expired offers leave no urgent or minimized duplicate — evalmachine.<anonymous>:1",
+    "✗ typed minimized offer appears once and clears when opened — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 4,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 24 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "faz96h52_politics_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 26 KALAN: 1",
+   "fails": [
+    "✗ trade notification opens same preserved record and cannot double execute — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 27 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp3_core_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 4 KALAN: 7",
+   "fails": [
+    "✗ contact is natural (exploration) and A, B, C are human; resources trade A→B through executeDeal: same Save8 as calling the engine directly — AssertionError [ERR_ASSERTION]: {\"v\":1,\"type\":\"result\",\"seq\":1,\"cid\":\"mp3cA00001\",\"status\":\"rejec",
+    "✗ counter-offer: B answers 60 instead of 100 alloy; the old round can no longer be accepted; only the new terms are applied when A accepts — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ reject moves nothing; accept-vs-reject race resolves once; duplicate cid and stale seq never apply twice; withdraw by the sender only — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ authorization and validation: third party, forged empire, bad items, self/AI-wild/no-contact targets, own stock and Etki, expiry, paused host — no side effects; no hint of private offers — TypeError: Cannot read properties of undefined (r",
+    "✗ atomicity: a failure injected inside executeDeal rolls everything back; the offer stays pending and can still be accepted once — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ human → AI uses the single-player path (dealQuote → aiRespond → executeDeal): accept equals the engine; an unattractive offer is refused or countered, and an AI counter can be accepted — AssertionError [ERR_ASSERTION]: {\"v\":1,\"type\":\"resu",
+    "✗ privacy: C never receives A–B offer ids, terms, amounts or counter rounds; only the parties get them — TypeError: Cannot read properties of undefined (reading 'offer')"
+   ],
+   "failCount": 7,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 11 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp4_core_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 2 KALAN: 12",
+   "fails": [
+    "✗ senaryo hazır: gerçek komutlar, bekleyen MP.3 karşı teklifi, insan oyu bekleyen federasyon gündemi ve vasallık karşı teklifi — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ kayıt: paket Save8 + oturum + teklif deposu; jeton YOK (yalnız tuzlu SHA-256 özeti); kayıt almak Save8 ve RNG'yi değiştirmez; yarım işlem sırasında kayıt reddedilir — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ yükleme yeni süreçte: aynı galaksi, devam lobisi; B ve C cihazlarındaki jetonla AYNI devlete (3 ve 5) döner, jeton yenilenir; host başlatana kadar oyun ilerlemez — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ kimlik güvenliği: uydurma jeton, başka kaydın jetonu, eski (yenilenmiş) jeton ve jetonsuz kişi devleti alamaz; ziyaretçi talep/komut yapamaz ve devamda çıkarılır; host yalnız bağlı olmayan koltuk için onaylı kurtarma yapabilir — TypeError",
+    "✗ DEVAM ET sonrası geç dönüş: C bağlanmadan oyun sürer (devleti AI'ya geçmez); jetonsuz yabancıya yalnız kayıt kimliği sorulur, oyuncu kaydı açılmaz; uydurma jeton reddedilir; C cihazındaki jetonla kendi devletine döner — TypeError: Cannot ",
+    "✗ MP.3 teklif kalıcılığı: karşı teklif turu, kimlik, süre ve geçmiş yüklenir; B karşı teklifi kabul eder → kaynaklar tam bir kez; eski tur ve ikinci kabul reddedilir; sıra/komut tekrarı geçmez — TypeError: Cannot read properties of undefine",
+    "✗ federasyon: yükleme sonrası B'nin bekleyen oyu AI tarafından verilmez; B kendi oyunu verir; korumalar YENİ host örneğine bağlı (aynı sayfada ikinci host dahil) — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ vasallık: bekleyen karşı teklif yüklenir; B kabul eder → gerçek sözleşme; sonraki ay vergi motorla akar; eski tur reddedilir — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ Save8 ve RNG eşitliği: kayıttan devam = kapanmadan devam (aynı komutlar, 60 gün). Motorun yükleme normalleştirmesi uygulanan kontrolle Save8 bayt bayt aynı; hiç yüklenmemiş dünyayla RNG aynı ve oyun durumu önbellek alanları dışında aynı —",
+    "✗ bozuk/sahte kayıt güvenle reddedilir: JSON, alan, biçim, sürüm, build, boyut, Save8 bozulması, bütünlük, Save sürümü, oyuncu eşlemesi, host, jeton özeti, teklif, tur, miktar; yükleme hatası önceki dünyayı korur — TypeError: Cannot read pr",
+    "✗ eski MP.0 meta (mpMeta:1) güvenle yükseltilir: FNV eşleşmesi zorunlu, açık jetonlar tuzlu özete çevrilir, teklif deposu boş; uyumsuz eski kayıt açık gerekçeyle reddedilir — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ aynı kayıt iki bağımsız oda dalı olarak açılabilir; global saveId kilidi vaat edilmez — TypeError: Cannot read properties of undefined (reading 'offer')"
+   ],
+   "failCount": 12,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 14 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp71_bridge_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 2 KALAN: 7",
+   "fails": [
+    "✗ insan → host teklifi host'un GERÇEK gelen kutusuna girer (bildirim kartı + kayıt, tek kez); kabul MP.3 respond ile: kaynaklar tam bir kez, dünya MP komutuyla aynı, ikinci karar reddedilir — TypeError: Cannot read properties of undefined (",
+    "✗ ret: MP.3 respond reject — gönderene ilişki cezası ve 27 aylık tekrar yasağı (tek oyunculu AI ret yaptırımı) UYGULANMAZ; kayıt Reddedildi — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ geri çekme ve süre dolumu host'un gelen kutusu kaydına yansır (Geçersizleşti · Gönderen geri çekti / Süresi doldu), kart kalkar; kayıt artık kabul edilemez — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ gizlilik: gelen kutusu kapısı gönderenin kendi stok satırlarını göstermez (MP.3 dipReasons ile aynı); kabul host'ta yine tam denetlenir — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ host'un GERÇEK anlaşma penceresi (UI.dealSend) insan hedefe MP.3 offer gönderir (AI yolu / aiRespond yok); desteklenmeyen madde gönderilmez; AI hedefte tek oyunculu yol aynen — AssertionError [ERR_ASSERTION]: Expected values to be strictl",
+    "✗ MP.4 paketi: teklif deposu (durumlar) ve host'un gelen kutusu kaydı korunur; yüklenen dünyada kayıt yine MP teklifine bağlıdır ve kararı respond'dan geçer — TypeError: Cannot read properties of undefined (reading 'offer')",
+    "✗ eski Save8 MP teklif anahtarı kesin note ID ile taşınır; kayıt kimliği ve RNG korunur — TypeError: Cannot read properties of undefined (reading 'offer')"
+   ],
+   "failCount": 7,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 9 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp74_notice_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 2 KALAN: 4",
+   "fails": [
+    "✗ ticaret teklifi kartında KABUL / REDDET / KARŞI TEKLİF; KABUL bir kez uygulanır, kayıt sonuçlanır, kart kalkar; ikinci dokunuş etkisiz — evalmachine.<anonymous>:1",
+    "✗ REDDET kaydı reddedilmiş olarak sonuçlandırır (gelen kutusunda aynı kayıt, ikinci kayıt yok) — evalmachine.<anonymous>:1",
+    "✗ KARŞI TEKLİF gerçek anlaşma penceresini (aiDealOpen) karşı teklif kipinde açar; kayıt bekler — evalmachine.<anonymous>:1",
+    "✗ kaydırma: teklif kartı kalkar, karar Gelen kutusunda bekler (yeni kayıt yok); karar bekleyen olay kaydırılınca gizlenir ve durum listesinden açılır (MP.7.5); bilgi kartı kalkar — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 4,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 6 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp84_notice_identity_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 4 KALAN: 1",
+   "fails": [
+    "✗ gizlenen diplomatik teklif kayıttan sonra Gelen Kutusunda karar bekler; kabul kaynakları yalnız bir kez değiştirir — evalmachine.<anonymous>:1"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 5 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_deal_sys0_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 7 KALAN: 2",
+   "fails": [
+    "FAIL N4 teklif beklerken sistem sahibi değişir → teklif geçersizleşir, iki tarafa neden; kabul işlenmez",
+    "FAIL N8 karşı teklif: karşı tarafın önceki teklifinde açıkça sunduğu sistem, sahipliği gözlenmemiş olsa da istenebilir; başka gizli sistem istenemez"
+   ],
+   "failCount": 2,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 9 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_diplo5_lux_mp_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 0 KALAN: 3",
+   "fails": [
+    "FAIL M1 host hak etkisini üretir; C aynası + misafir dünyası aynı bonus; D görmez",
+    "FAIL M2 B kaynağını kaybeder → C aynasında askıda (source), misafir dünyasında bonus yok",
+    "FAIL M3 tekrar kabul / tam ayna yeniden kurulum çoğaltmaz; savaş hakkı bitirir (geçmiş π)"
+   ],
+   "failCount": 3,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 3 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_diplo5_spynet_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 8 KALAN: 2",
+   "fails": [
+    "FAIL N3 karşı teklif + yinelenen kabul: tek uygulama, bedel bir kez",
+    "FAIL N7 insan → AI: AI kendi değerlendirmesiyle; kabulse iki yönlü, bedel bir kez"
+   ],
+   "failCount": 2,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 10 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_emir_guvence0_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "",
+   "fails": [],
+   "failCount": 0,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 13 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_sync_fed0_peacewith_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 5 KALAN: 1",
+   "fails": [
+    "FAIL W3 istisna: istenen madde karşı tarafın önceki teklifinde açıkça sunulmuşsa son onay geçer; paket → yeni host sonrasında da"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 6 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_sync_fed0_resume_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 0 KALAN: 1",
+   "fails": [
+    "FAIL R1 aday paketi → yeni host: Barıştırma onayı, açık oy, gündem, tersane, bekleyen teklif korunur (son onayın yeni host'ta tek kez uygulanışı: mp_sync_fed0_peacewith W4)"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 1 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_techlux0_intel_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 2 KALAN: 1",
+   "fails": [
+    "FAIL I1 C, B'den görüş ister; B kabul; B filosu yeni sisteme → C aynasında görünür (önce değil); D görmez; B, C'nin sensörlerini almaz"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 3 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "mp_techlux0_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 6 KALAN: 5",
+   "fails": [
+    "FAIL T1 C teknoloji verir + B'den lüks ister (İZLENİYOR); B karşı teklif; C kabul → B'de teknoloji, C'de erişim kaydı; ikinci kabul yok",
+    "FAIL T4 karşı teklifte açıkça sunulan madde istihbaratsız istenebilir; sunulmayan istenemez",
+    "FAIL T5 bekleyen teklif: veren lüks malın kaynağını kaybeder → geçersiz + iki tarafa neden; kabul işlenmez",
+    "FAIL T6 birleşik teklif (teknoloji + lüks + kaynak): kabulde teknoloji geçersiz → hiçbir madde uygulanmaz",
+    "FAIL T10 kabul anında isteyenin istihbaratı düşmüşse kabul gerekçeyle reddedilir"
+   ],
+   "failCount": 5,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 11 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ },
+ {
+  "f": "ticaret_ag2_tx_test.js",
+  "political": false,
+  "off": {
+   "code": 1,
+   "summary": "GEÇEN: 7 KALAN: 1",
+   "fails": [
+    "✗ X4 kapsam seçimi: insan taraf, res maddesi ve G.commerce yokken tam işlem — res maddesi → tam"
+   ],
+   "failCount": 1,
+   "r1Mentions": 0
+  },
+  "on": {
+   "code": 0,
+   "summary": "GEÇEN: 8 KALAN: 0",
+   "fails": [],
+   "failCount": 0
+  }
+ }
+]
