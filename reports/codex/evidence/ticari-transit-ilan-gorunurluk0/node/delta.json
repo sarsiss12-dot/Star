@@ -1,0 +1,56 @@
+{
+  "k1": {
+    "suites": 270,
+    "pass": 6984,
+    "fail": 46,
+    "concurrency": 1,
+    "timeoutMs": 180000,
+    "status": {
+      "PASS": 245,
+      "FAIL": 12,
+      "NOT RUN": 13
+    }
+  },
+  "aday": {
+    "suites": 271,
+    "pass": 6993,
+    "fail": 47,
+    "concurrency": 2,
+    "timeoutMs": 180000,
+    "status": {
+      "PASS": 245,
+      "FAIL": 13,
+      "NOT RUN": 13
+    }
+  },
+  "fark": [
+    {
+      "suite": "faz86c_3_ai_negotiation_test.js",
+      "k1": {
+        "status": "PASS",
+        "pass": 90,
+        "fail": 0,
+        "timedOut": false,
+        "details": ""
+      },
+      "aday": {
+        "status": "FAIL",
+        "pass": 89,
+        "fail": 1,
+        "timedOut": false,
+        "details": "  ✗ tek transaction makul sürede (< 20 ms) — 21.99 ms"
+      }
+    },
+    {
+      "suite": "ticari_transit_ilan0_test.js",
+      "k1": null,
+      "aday": {
+        "status": "PASS",
+        "pass": 10,
+        "fail": 0,
+        "timedOut": false,
+        "details": ""
+      }
+    }
+  ]
+}

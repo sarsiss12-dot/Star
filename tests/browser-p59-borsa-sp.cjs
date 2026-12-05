@@ -57,6 +57,12 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
         assert.equal(ids.length,count);
         assert.equal(await page.locator('#diploPane .mktRow').count(),count);
         trace.push({action,ids});
+        if(action==='dead'){
+          await tap('#diploPane [data-a="mktSel"][data-x="filter:sell"]');
+          assert.equal(await page.locator('#diploPane .mktRow').count(),0);
+          assert.match(await page.locator('#diploPane .dpBody').innerText(),/seçtiğin filtrede/i);
+          await tap('#diploPane [data-a="mktSel"][data-x="filter:all"]');
+        }
       }
       return {fixture,...filters,restored,trace};
     });

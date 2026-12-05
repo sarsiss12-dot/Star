@@ -1,0 +1,6 @@
+board [{"a":150.0599999971688,"b":111.0849999971688,"change":-25.972944156161105},{"a":97.94499999210238,"b":107.69499999135734,"change":9.95456633829306}]
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(ab[0].every(row=>/izin/i.test(row.reason)))
+
+    at /workspace/Star-transit-ilan/research/ticari-transit-ilan-gorunurluk0/ui-perf.cjs:114:9

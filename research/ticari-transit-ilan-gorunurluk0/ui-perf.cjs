@@ -36,7 +36,7 @@ function fixture(save){
     G.p.contact[l.by]=G.emps[l.by].contact[0]=true;
   }
   const active=Commerce.boardView(G.p).filter(l=>l.st==='open'&&l.until>G.day).length;
-  const peers=G.emps.filter(e=>e.id!==0&&!e.dead&&!e.wild&&!e.crisisSide).slice(0,3);
+  const peers=G.emps.filter(e=>e.id!==0&&!e.dead&&!e.wild&&!e.crisisSide&&!isPurifier(e)).slice(0,3);
   const actors=[G.p,...peers],partner=peers[0];
   for(const a of actors)for(const b of actors)if(a!==b){
     a.contact[b.id]=true;a.war[b.id]=false;
@@ -58,27 +58,29 @@ function fixture(save){
     const s=chain[i*3],p=s.planets[0];p.owner=e.id;p.col=JSON.parse(JSON.stringify(tpl));
     p.col.e=e.id;p.col.b={liman:1};p.col.pop=120;p.col.q=[];e.colonies.unshift({s:s.id,p:0});s.owner=e.id;
   }
-  G.feds=[];updateVision();
+  G.feds=[];G.raids={};updateVision();
   Commerce.memoReset();
-  return {active,partner:partner.id,source:chain[0].id,target:chain[9].id};
+  const source=chain[0].id,target=chain[9].id;
+  const opening=Commerce.preview(G.p,partner,source,target);
+  return {active,partner:partner.id,source,target,opening};
 }
 
 function sample({mode,partner,source,target}){
   if(mode==='board'){
-    UI.closeModal();$('diploPane').classList.remove('show');
+    UI.closeModal();G.speed=0;$('diploPane').classList.remove('show');
     const start=performance.now();
     UI.openMarket();
     const rows=$('diploPane').querySelectorAll('.mktRow').length;
     $('diploPane').getBoundingClientRect();
     return {ms:performance.now()-start,rows};
   }
-  UI.closeModal();$('diploPane').classList.remove('show');
+  UI.closeModal();G.speed=0;$('diploPane').classList.remove('show');
   const start=performance.now();
   CommerceUI.form(partner);
   $('cargoSource').value=source;$('cargoTarget').value=target;
   $('cargoTarget').dispatchEvent(new Event('change'));
   $('modal').getBoundingClientRect();
-  return {ms:performance.now()-start,reason:$('cargoReason').textContent};
+  return {ms:performance.now()-start,reason:$('cargoReason').textContent,source:$('cargoSource').value,target:$('cargoTarget').value,partner:$('cargoPartner').value};
 }
 
 function p95(rows){
@@ -99,8 +101,9 @@ function p95(rows){
       assert.equal(state.active,64);
       guests.push({page,state});
     }
-    const data={input:createHash('sha256').update(file).digest('hex'),n};
-    for(const mode of ['board','transit']){
+    const data={input:createHash('sha256').update(file).digest('hex'),n,fixture:guests.map(g=>g.state)};
+    fs.writeFileSync(out,JSON.stringify(data,null,2)+'\n');
+    for(const mode of (process.env.STARS_UI_PERF_MODE?.split(',')||['board','transit'])){
       const run=({page,state})=>page.evaluate(sample,{...state,mode});
       for(let i=0;i<4;i++)for(const c of guests)await run(c);
       const ab=[[],[]],aa=[[],[]];
@@ -109,14 +112,15 @@ function p95(rows){
         for(const [rows,offset] of i%2?[[aa,2],[ab,0]]:[[ab,0],[aa,2]])
           for(const j of order)rows[j].push(await run(guests[j+offset]));
       }
-      if(mode==='board')assert(ab.flat().every(row=>row.rows===64));
-      else{
-        assert(ab[0].every(row=>/izin/i.test(row.reason)));
-        assert(ab[1].every(row=>/ticari liman izni/.test(row.reason)));
-      }
       const deltas=[ab,aa].map(([a,b])=>({a:p95(a),b:p95(b),change:100*(p95(b)/p95(a)-1)}));
       data[mode]={ab,aa,deltas};
       fs.writeFileSync(out,JSON.stringify(data,null,2)+'\n');
+      if(mode==='board')assert(ab.flat().every(row=>row.rows===64));
+      else{
+        const wrongA=ab[0].filter(row=>!/Gereken transit izni/.test(row.reason));
+        const wrongB=ab[1].filter(row=>!/ticari liman izni/.test(row.reason));
+        assert(!wrongA.length&&!wrongB.length,JSON.stringify({wrongA,wrongB}));
+      }
       console.log(mode,JSON.stringify(deltas));
     }
   }finally{await browser.close();for(const s of servers)s.close();}

@@ -563,7 +563,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='M')await require('./helpers/mp-sync-fed1-nf9.cjs')({test,pg,metrics,sleep,shot,assert,wait,tap,settle});
   if(SCEN==='SE')await require('./helpers/saha-entegre0-mp.cjs')({test,pg,metrics,sleep,shot,assert,wait,tap,settle,advance});
   if(SCEN==='SG')await require('./helpers/saha-guvence1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
-  if(SCEN==='TI')await require('./helpers/ticari-transit-ilan0.cjs').multiplayer({test,pg,metrics,wait,tap});
+  if(SCEN==='TI')await require('./helpers/ticari-transit-ilan0.cjs').multiplayer({test,pg,metrics,wait,tap,lanes});
   if(SCEN==='BI')await require('./helpers/p59-borsa-ilan0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TA')await require('./helpers/ticaret-ag1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TA'&&process.env.MP8_TRADE_FINAL==='1')await require('./helpers/ticaret-ai-sonkabul0-mp.cjs')({test,pg,metrics,wait,tap,settle,cmd});

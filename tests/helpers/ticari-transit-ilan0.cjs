@@ -64,7 +64,7 @@ function boardTransition({index,viewer,action}) {
   return Commerce.boardView(G.emps[viewer]).map(L=>L.id);
 }
 
-async function multiplayer({test,pg,metrics,wait,tap}) {
+async function multiplayer({test,pg,metrics,wait,tap,lanes}) {
   await test('TI1 sentetik dört AI ilanı host ve iki ayrı misafir',async()=>{
     const {H,B,C}=pg;
     const ids=[0,await B.evaluate(()=>MP1Join.empireId),await C.evaluate(()=>MP1Join.empireId)];
@@ -77,8 +77,17 @@ async function multiplayer({test,pg,metrics,wait,tap}) {
     metrics.tig={fixture,host:await boardFilters(H,tap,baseline),guestB:await boardFilters(B,tap,baseline),guestC:await boardFilters(C,tap,baseline)};
     if(baseline)return;
     for(const page of [H,B,C])await tap(page,'#diploPane [data-a="mktSel"][data-x="filter:all"]');
-    const trace=[];
-    for(const [index,action,counts] of [[0,'contact',[4,3,4]],[1,'expire',[3,2,3]],[2,'dead',[2,1,2]],[3,'close',[0,0,0]]]){
+    await lanes.B.down();
+    try{
+      await wait(B,()=>/MP senkronu bekleniyor/.test(document.getElementById('diploPane').textContent));
+      assert.equal((await B.evaluate(boardLayers)).cards.length,0);
+      assert.equal((await C.evaluate(boardLayers)).cards.length,4);
+      await H.evaluate(boardTransition,{index:0,viewer:ids[1],action:'contact'});
+    }finally{await lanes.B.up();}
+    await wait(B,()=>MP1Join.hostOnline&&document.querySelectorAll('#diploPane .mktRow').length===3);
+    const trace=[{action:'rejoin-contact',counts:[4,3,4],rawB:await B.evaluate(()=>MP1Join.game.view.mkt.board.map(L=>L.id))}];
+    assert.ok(!trace[0].rawB.includes(fixture.raw[0])&&!trace[0].rawB.includes(fixture.raw[4]));
+    for(const [index,action,counts] of [[1,'expire',[3,2,3]],[2,'dead',[2,1,2]],[3,'close',[0,0,0]]]){
       await H.evaluate(boardTransition,{index,viewer:ids[1],action});
       for(const [i,page] of [H,B,C].entries())await wait(page,n=>document.querySelectorAll('#diploPane .mktRow').length===n,counts[i]);
       const rawB=await B.evaluate(()=>MP1Join.game.view.mkt.board?.map(L=>L.id)||[]);
