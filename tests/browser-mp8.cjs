@@ -64,6 +64,7 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   TB:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},TR:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},TZ:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
   /* P59-BORSA-İLAN.0: Galaktik Borsa ilan panosu host + B + C */
   BI:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
+  TI:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
   CB:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
 if(!CONF)throw Error('MP8_SCEN A|B|C|R|N|P|E|F|D|G|L|S|W|K|Q|Z');
 if(process.env.FEDAI0_R==='1'||process.env.ER0_R==='1')CONF.ai=8;
@@ -562,6 +563,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='M')await require('./helpers/mp-sync-fed1-nf9.cjs')({test,pg,metrics,sleep,shot,assert,wait,tap,settle});
   if(SCEN==='SE')await require('./helpers/saha-entegre0-mp.cjs')({test,pg,metrics,sleep,shot,assert,wait,tap,settle,advance});
   if(SCEN==='SG')await require('./helpers/saha-guvence1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
+  if(SCEN==='TI')await require('./helpers/ticari-transit-ilan0.cjs').multiplayer({test,pg,metrics,wait,tap});
   if(SCEN==='BI')await require('./helpers/p59-borsa-ilan0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TA')await require('./helpers/ticaret-ag1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TA'&&process.env.MP8_TRADE_FINAL==='1')await require('./helpers/ticaret-ai-sonkabul0-mp.cjs')({test,pg,metrics,wait,tap,settle,cmd});

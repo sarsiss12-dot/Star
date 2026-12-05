@@ -31,21 +31,60 @@ const CommerceUI={selected:null,hits:[],token:null,
   }
   h+=`<div class="ph">GERÇEK TİCARET SONUÇLARI</div><div class="mini">Yüklenen: ${this.amounts(stats.loaded)}<br>Teslim gönderilen: ${this.amounts(stats.sent)}<br>Gerçek alınan: ${this.amounts(stats.received)}<br>Kayıp: ${this.amounts(stats.lost)} (imha: ${this.amounts(stats.destroyed)})</div><div class="mini">Liman/ağ üretim katkısı ayrıdır; teorik sefer geliri yoktur. Kaynak yalnız fiziksel varışta eklenir. Kapalı rota/liman en çok 180 gün beklenir; sonra taşınan yük kayıptır.</div></div><div class="mft"><button class="ch" data-a="closem">Kapat</button></div>`;
   this.modal(h);$('modal').classList.add('commerceHost');const box=$('modal').querySelector('.mbd');if(box)box.style.cssText='max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain';this.token=G.sys;this.buttons();
+  if(mode==='transit'){
+   $('modal').querySelector('.mbox')?.classList.add('liveWorld');
+   this.transitFocus=id;this.transitStamp=this.transitStateKey();
+  }
+  const renew=$('transitRenewBatch');
+  if(renew){box.addEventListener('change',()=>this.updateRenewButton(box));}
+ },
+ updateRenewButton(box){
+   const n=box.querySelectorAll('.renewOwner:checked').length;
+   $('transitRenewCost').textContent='Seçilen izinler: '+n+' · Toplam '+(n*Commerce.transitPay)+' ◈';
+   $('transitRenewBatch').disabled=!n||n>16||!portTransitTerm($('transitRenewTerm').value);
+ },
+ transitStateKey(){
+  const me=G.p.id;
+  return JSON.stringify([this.transitMine(),G.p.portTransit,G.emps.flatMap(o=>o.portTransit?.[me]>G.day?[[o.id,o.portTransit[me],Commerce.renewable(o.portTransit[me])]]:[])]);
+ },
+ refreshTransit(){
+  const m=$('modal'),box=m.querySelector('.mbd');
+  if(m.classList.contains('hidden')||!box?.querySelector('#transitPanel'))return;
+  if(this.transitStamp===this.transitStateKey()){this.token=G.sys;return;}
+  const scroll=box.scrollTop,selected=[...box.querySelectorAll('.renewOwner:checked')].map(input=>input.value);
+  const term=$('transitRenewTerm')?.value,feedback=$('transitRenewResult')?.textContent;
+  this.open('transit',this.transitFocus);
+  const next=m.querySelector('.mbd');next.scrollTop=scroll;
+  if(!$('transitRenewBatch'))return;
+  for(const input of next.querySelectorAll('.renewOwner'))input.checked=selected.includes(input.value);
+  $('transitRenewTerm').value=term||'';$('transitRenewResult').textContent=feedback||'';
+  this.updateRenewButton(next);
  },
  /* TİCARET-SON-EKSİKLER.0: çok taraflı transit talepleri ve liman izinlerinin süresi. Kararlar yalnız oyuncunun kendi payı için. */
  transitMine(){const me=G.p.id;return Commerce.transitList().filter(t=>t.by===me||Commerce.transitParties(t).includes(me));},
  transitPending(){const me=G.p.id;return this.transitMine().filter(t=>t.st==='pending'&&t.votes[me]==='pending').length;},
+ transitOrder(command,run){
+  const host=typeof MP1Host!=='undefined'&&MP1Host.started&&MP1Host.host;
+  if(!host)return run();
+  const r=host.local(command);
+  return r?.ok?{ok:true,...r.extra}:{ok:false,why:r?.detail?.join(' · ')||r?.code||'Host reddetti'};
+ },
+ termOptions(){return '<option value="">Süre seçin</option><option value="five">5 oyun yılı (1.800 gün)</option><option value="permanent">Süresiz (iptal edilebilir)</option>';},
+ renewResult(r){
+  const box=$('transitRenewResult');if(!box)return;
+  box.textContent=r.ok?r.results.map(l=>(G.emps[l.owner]?.name||'?')+' · '+(l.ok?(Commerce.transitStates[l.st]||'Gönderildi'):(l.why||'Reddedildi'))).join(' | '):r.why;
+ },
  transitHtml(focus){
-  const me=G.p.id,nm=id=>esc(G.emps[id]?.name||'Bilinmeyen devlet'),sy=id=>esc(Commerce.known(G.p,G.sys[id])?G.sys[id].name:'Bilinmeyen sistem');
-  let h='<div class="ph">ÇOK TARAFLI TRANSİT TALEPLERİ</div><div class="mini">Her liman sahibi yalnız kendi limanının iznine karar verir. Bütün onaylar gelmeden izin ve ödeme yazılmaz; son onayda koşullar yeniden denetlenir, izinler tek işlemde uygulanır.</div>';
+  const me=G.p.id,nm=id=>esc((id===me||G.p.contact?.[id])&&G.emps[id]?.name||'Bilinmeyen devlet'),sy=id=>esc(Commerce.known(G.p,G.sys[id])?G.sys[id].name:'Bilinmeyen sistem');
+  let h='<div class="ph" id="transitPanel">ÇOK TARAFLI TRANSİT TALEPLERİ</div><div class="mini">Her liman sahibi yalnız kendi limanının iznine karar verir. Bütün onaylar gelmeden izin ve ödeme yazılmaz; son onayda koşullar yeniden denetlenir, izinler tek işlemde uygulanır.</div>';
   const list=this.transitMine().slice().sort((x,y)=>Number(y.st==='pending')-Number(x.st==='pending')||(x.id===+focus?-1:y.id===+focus?1:0)||y.id-x.id).slice(0,12);
   if(!list.length)h+='<div class="mini">Transit talebi yok.</div>';
   for(const t of list){
    const vote=t.votes[me],left=Math.max(0,Math.ceil(t.until-G.day));
    h+=`<div class="box transitReq" data-tx="${t.id}" data-st="${t.st}"><div class="bt"><b>#${t.id} · ${nm(t.a)} ↔ ${nm(t.b)}</b><span>${esc(Commerce.transitStates[t.st])}</span></div>`;
-   h+=`<div class="mini">Talep eden ${nm(t.by)} · ${sy(t.source)} ⇄ ${sy(t.target)}${t.terms||t.trade?' · onaylar tamamlanınca düzenli ticaret sözleşmesi de imzalanır':''}${t.st==='pending'?' · son '+left+' gün':''}</div>`;
+   h+=`<div class="mini">Talep eden ${nm(t.by)} · ${t.renew?'İzin yenileme · eski bitiş '+portTransitEndLabel(t.renew.end):sy(t.source)+' ⇄ '+sy(t.target)}${t.terms||t.trade?' · onaylar tamamlanınca düzenli ticaret sözleşmesi de imzalanır':''}${t.st==='pending'?' · son '+left+' gün':''}</div>`;
    for(const l of t.legs){const who=Commerce.human(G.emps[l.o])?(t.votes[l.o]==='yes'||l.o===t.by?'onayladı':t.votes[l.o]==='no'?'reddetti':'onay bekleniyor'):'AI kararı';
-    h+=`<div class="mini transitLeg" data-o="${l.o}" data-c="${l.c}">⚓ ${nm(l.o)} limanı${l.s!==undefined?' ('+sy(l.s)+')':''} → <b>${nm(l.c)}</b> taşıyıcısı için ${PORT_TRANSIT_DAYS} gün · ${nm(l.c)} öder ${l.pay} ◈${l.o===me?' · <b>sana</b>':''}${l.skip?' · gerekmedi, ödenmedi':''} · ${who}</div>`;}
+    h+=`<div class="mini transitLeg" data-o="${l.o}" data-c="${l.c}">⚓ ${nm(l.o)} limanı${l.s!==undefined?' ('+sy(l.s)+')':''} → <b>${nm(l.c)}</b> taşıyıcısı için ${portTransitTermLabel(t.term)} · ${nm(l.c)} öder ${l.pay} ◈${l.o===me?' · <b>sana</b>':''}${l.skip?' · gerekmedi, ödenmedi':''} · ${who}</div>`;}
    const payers=[...new Set(t.legs.map(l=>l.c))].filter(id=>id!==t.by&&Commerce.human(G.emps[id]));
    for(const id of payers)h+=`<div class="mini">${nm(id)} ödeme onayı: ${t.votes[id]==='yes'?'verdi':t.votes[id]==='no'?'reddetti':'bekleniyor'}</div>`;
    if(t.why)h+=`<div class="mini">${esc(t.why)}</div>`;
@@ -54,18 +93,21 @@ const CommerceUI={selected:null,hits:[],token:null,
    if(t.st==='pending'&&t.by===me)h+=`<button class="abtn" data-a="transitCancel" data-x="${t.id}">Vazgeç</button>`;
    h+='</div>';
   }
-  h+='<div class="ph">LİMAN TRANSİT İZİNLERİ</div><div class="mini">İzin '+PORT_TRANSIT_DAYS+' gündür. Bitişe '+PORT_TRANSIT_RENEW+' gün kala aynı izin yenilenebilir; yeni süre mevcut bitişten başlar. Süresi biten izinle yoldaki konvoy izinli başka rota arar, bulamazsa en çok 180 gün bekler.</div>';
-  let n=0;
-  for(const o of G.emps){const end=o.portTransit?.[me];if(o.id===me||!(end>G.day))continue;n++;const left=Math.ceil(end-G.day),used=Commerce.permitUsers(o,G.p);
-   h+=`<div class="box permitRow" data-o="${o.id}" data-c="${me}"><div class="bt"><b>⚓ ${nm(o.id)} limanları sana açık</b><span>${left} gün</span></div><div class="mini">Bitiş: gün ${Math.floor(end)}${used.length?' · kullanan sözleşme '+used.map(id=>'#'+id).join(', '):' · aktif sözleşmen bu izni kullanmıyor'}</div>${left<=PORT_TRANSIT_RENEW?`<button class="abtn" data-a="transitRenewAsk" data-x="${o.id}">Yenileme iste</button>`:''}</div>`;}
-  for(const [cid,end] of Object.entries(G.p.portTransit||{})){if(!(end>G.day)||!G.emps[cid])continue;n++;const left=Math.ceil(end-G.day);
-   h+=`<div class="box permitRow" data-o="${me}" data-c="${cid}"><div class="bt"><b>⚓ ${nm(+cid)} için verdiğin izin</b><span>${left} gün</span></div><div class="mini">Bitiş: gün ${Math.floor(end)}</div>${left<=PORT_TRANSIT_RENEW?`<button class="abtn" data-a="transitExtend" data-x="${cid}">Süreyi uzat (teklif)</button>`:''}<button class="abtn dgr" data-a="commerceRevoke" data-x="${cid}">İzni geri al</button></div>`;}
+  h+='<div class="ph">LİMAN TRANSİT İZİNLERİ</div><div class="mini">Son 60 gündeki izinleri seçerek yenileme isteyebilirsin. Beş yıllık uzatma, mevcut bitişe 1.800 gün ekler. Süresiz izni veren devlet geri alabilir. Süresi biten izinle yoldaki konvoy izinli başka rota arar, bulamazsa en çok 180 gün bekler.</div>';
+  let n=0,renewable=0;
+  for(const o of G.emps){const end=o.portTransit?.[me];if(o.id===me||!(end>G.day))continue;n++;const canRenew=Commerce.renewable(end),used=Commerce.permitUsers(o,G.p);if(canRenew)renewable++;
+   h+=`<div class="box permitRow" data-o="${o.id}" data-c="${me}"><div class="bt"><b>⚓ ${nm(o.id)} limanları sana açık</b><span>${portTransitEndLabel(end)}</span></div><div class="mini">${used.length?' · kullanan sözleşme '+used.map(id=>'#'+id).join(', '):' · aktif sözleşmen bu izni kullanmıyor'}</div>${canRenew?`<label class="row"><input type="checkbox" class="renewOwner" value="${o.id}"> Yenileme listesine ekle · ${Commerce.transitPay} ◈</label>`:''}</div>`;}
+  for(const [cid,end] of Object.entries(G.p.portTransit||{})){if(!(end>G.day)||!G.emps[cid])continue;n++;
+   h+=`<div class="box permitRow" data-o="${me}" data-c="${cid}"><div class="bt"><b>⚓ ${nm(+cid)} için verdiğin izin</b><span>${portTransitEndLabel(end)}</span></div>${Commerce.renewable(end)?`<button class="abtn" data-a="transitExtend" data-x="${cid}">Süreyi uzat (teklif)</button>`:''}<button class="abtn dgr" data-a="commerceRevoke" data-x="${cid}">İzni geri al</button></div>`;}
   if(!n)h+='<div class="mini">Geçerli liman transit izni yok.</div>';
+  if(renewable)h+=`<label class="row">Yenileme süresi <select id="transitRenewTerm">${this.termOptions()}</select></label>
+   <div class="mini" id="transitRenewCost">Seçilen izinler: 0 · Toplam 0 ◈</div><button class="abtn" id="transitRenewBatch" data-a="transitRenewBatch" disabled>Yenileme isteklerini gönder</button><div class="mini" id="transitRenewResult" role="status"></div>`;
   return h;
  },
  // Yenileme mevcut müzakere masasıyla: izni isteyen taraf standart transit bedelini (36 ◈) önerir; şartlar masada değiştirilebilir.
- dealWith(o,side){if(!G.emps[o])return;UI.closeModal();UI.forgetDeal?.(+o);UI.openDeal(+o);if(UI.deal&&UI.deal.to===+o){UI.deal.give=[];UI.deal.want=[];}UI.act('dealAdd',side+':portTransit');
-  if(side==='want'&&UI.deal&&UI.deal.to===+o&&!UI.deal.give.some(i=>i.t==='res'&&i.r==='etk')){UI.deal.give.push({t:'res',r:'etk',v:Commerce.transitPay});UI.drawDeal();}},
+ dealWith(o,side){if(!G.emps[o])return;UI.closeModal();UI.forgetDeal?.(+o);UI.openDeal(+o);if(UI.deal&&UI.deal.to===+o){UI.deal.give=[];UI.deal.want=[];}
+  if(side==='want'&&UI.deal&&UI.deal.to===+o)UI.deal.give.push({t:'res',r:'etk',v:Commerce.transitPay});
+  UI.act('dealAdd',side+':portTransit');},
  amounts(o){return Commerce.cargoResources().filter(k=>o?.[k]>0).map(k=>o[k].toFixed(1)+' '+RES[k].n).join(' · ')||'—';},
  eta(c){if(Commerce.terminal(c))return 'Sefer sonuçlandı';if(c.status==='blocked')return 'Varış belirsiz';let days=Math.max(0,c.depart-G.day);for(let i=c.step;i<c.route.length-1;i++)days+=Math.max(1,dist(G.sys[c.route[i]],G.sys[c.route[i+1]])/Commerce.speed)*(i===c.step?1-c.t:1);return '~'+Math.ceil(days)+' gün';},
  routeText(a,b,source,target,path){
@@ -81,23 +123,38 @@ const CommerceUI={selected:null,hits:[],token:null,
   return names.join(' → ')+' · ~'+Math.ceil(days)+' gün';
  },
  form(partner){
-  const e=G.p,partners=G.emps.filter(o=>o!==e&&!Commerce.pairGate(e,o)&&e.contact[o.id]&&tradeHubs(o).some(s=>Commerce.identifiedPort(e,G.sys[s],o)));const o=partners.find(o=>o.id===+partner)||partners[0];if(!o){this.modal('<div class="mhd">KAYNAK SÖZLEŞMESİ</div><div class="mbd">Ticaret anlaşmalı, bilinen limanlı ortak yok. Önce iki tarafta Ticaret Limanı ve genel ticaret anlaşması gerekir.</div><div class="mft"><button class="ch" data-a="commerce">Geri</button></div>');return;}
+  const e=G.p,partners=G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]);const o=partners.find(o=>o.id===+partner)||partners[0];if(!o){this.modal('<div class="mhd">KAYNAK SÖZLEŞMESİ</div><div class="mbd">Diplomatik temasta olduğun ticaret ortağı yok.</div><div class="mft"><button class="ch" data-a="commerce">Geri</button></div>');return;}
   const options=xs=>xs.map(id=>`<option value="${id}">${esc(G.sys[id].name)}</option>`).join(''),res=(selected)=>Commerce.resources.map(k=>`<option value="${k}" ${k===selected?'selected':''}>${RES[k].n}</option>`).join('');
-  this.modal(`<div class="mhd">YENİ KAYNAK SÖZLEŞMESİ</div><div class="mbd"><div class="mini commerceKind">Düzenli fiziksel ticaret: seçilen sıklıkta tekrarlanan gerçek sevkiyat. Her seferde mal verenin limanından yüklenir, yolda kaybolabilir, yalnız varışta alıcıya yazılır. İptal yeni yüklemeyi durdurur; yoldaki kargo kurala göre yoluna devam eder. Anlık kaynak takası için müzakere masasını kullanın.</div><div class="row">Ortak <select id="cargoPartner">${partners.map(x=>`<option value="${x.id}" ${x===o?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="row">Çıkış limanı <select id="cargoSource">${options(tradeHubs(e))}</select></div><div class="row">Hedef limanı <select id="cargoTarget">${options(tradeHubs(o).filter(id=>Commerce.identifiedPort(e,G.sys[id],o)))}</select></div><div class="row">Gönder <select id="cargoGive">${res('min')}</select><input id="cargoGiveN" type="number" min="1" max="1000" value="12" style="width:65px"></div><div class="row">Karşılık <select id="cargoWant">${res('ene')}</select><input id="cargoWantN" type="number" min="1" max="1000" value="8" style="width:65px"></div><div class="row">Sıklık (gün) <input id="cargoEvery" type="number" min="30" max="180" value="30" style="width:70px"></div><div class="row">Süre (ay) <input id="cargoMonths" type="number" min="3" max="120" value="12" style="width:70px"></div><div class="mini">İki yön aynı anda yüklenir, ayrı varışlarda teslim edilir. İptal yeni yüklemeyi durdurur; yoldaki yük teslimata devam eder. Savaş/liman engelinde 180 gün sonra yük kaybedilir.</div><div id="cargoReason" class="mini"></div><button class="abtn" id="cargoTransitAsk" data-a="transitAsk" style="display:none">⚓ Gereken liman izinlerini iste (iki yön)</button></div><div class="mft"><button class="ch" data-a="commercePropose">Teklif et</button><button class="ch" data-a="commerce">Vazgeç</button></div>`);this.token=G.sys;
-  let seq=0;
+  this.modal(`<div class="mhd">YENİ KAYNAK SÖZLEŞMESİ</div><div class="mbd"><div class="mini commerceKind">Düzenli fiziksel ticaret: seçilen sıklıkta tekrarlanan gerçek sevkiyat. Her seferde mal verenin limanından yüklenir, yolda kaybolabilir, yalnız varışta alıcıya yazılır. İptal yeni yüklemeyi durdurur; yoldaki kargo kurala göre yoluna devam eder. Anlık kaynak takası için müzakere masasını kullanın.</div><div class="row">Ortak <select id="cargoPartner">${partners.map(x=>`<option value="${x.id}" ${x===o?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="row">Çıkış limanı <select id="cargoSource">${options(tradeHubs(e))}</select></div><div class="row">Hedef limanı <select id="cargoTarget">${options(tradeHubs(o).filter(id=>Commerce.identifiedPort(e,G.sys[id],o)))}</select></div><div class="row">Gönder <select id="cargoGive">${res('min')}</select><input id="cargoGiveN" type="number" min="1" max="1000" value="12" style="width:65px"></div><div class="row">Karşılık <select id="cargoWant">${res('ene')}</select><input id="cargoWantN" type="number" min="1" max="1000" value="8" style="width:65px"></div><div class="row">Sıklık (gün) <input id="cargoEvery" type="number" min="30" max="180" value="30" style="width:70px"></div><div class="row">Süre (ay) <input id="cargoMonths" type="number" min="3" max="120" value="12" style="width:70px"></div><div class="mini">İki yön aynı anda yüklenir, ayrı varışlarda teslim edilir. İptal yeni yüklemeyi durdurur; yoldaki yük teslimata devam eder. Savaş/liman engelinde 180 gün sonra yük kaybedilir.</div><div id="cargoReason" class="mini" role="status"></div><div id="cargoPermit" hidden><div id="cargoPermitLegs"></div><label class="row">İzin süresi <select id="cargoPermitTerm">${this.termOptions()}</select></label><button class="abtn" id="cargoTransitAsk" data-a="transitAsk" disabled>Talepleri gönder</button></div></div><div class="mft"><button class="ch" data-a="commercePropose">Teklif et</button><button class="ch" data-a="commerce">Vazgeç</button></div>`);this.token=G.sys;
+  let seq=0;const ask=$('cargoTransitAsk'),section=$('cargoPermit'),box=$('cargoReason');
+  const updateButton=()=>{
+   ask.disabled=!this.quote||!portTransitTerm($('cargoPermitTerm').value)||
+    [...section.querySelectorAll('.cargoPermitLeg')].some(input=>!input.checked);
+  };
   const update=()=>{
-   const source=+$('cargoSource').value,target=+$('cargoTarget').value,box=$('cargoReason'),token=++seq;
+   const src=$('cargoSource').value,dst=$('cargoTarget').value,volA=+$('cargoGiveN').value,volB=+$('cargoWantN').value,every=+$('cargoEvery').value,token=++seq;
+   this.quote=null;section.hidden=true;updateButton();
+   if(src===''||dst===''){box.textContent=src===''?'Geçerli çıkış limanın yok.':'Ortağın bilinen bir varış limanı yok.';return;}
+   if(!Commerce.previewVolumes(volA,volB)||!Commerce.previewInterval(every)){box.textContent='Sefer miktarı geçersiz.';return;}
+   const source=+src,target=+dst;
    const paint=row=>{
     if(token!==seq||!box.isConnected)return;
-    if(!row?.stops.length){box.textContent='Hat engelli · Uygun liman zinciri bulunamadı';return;}
-    const names=row.stops.map(s=>G.sys[s.id].name+(s.owner!==undefined&&s.owner!==e.id?' ('+G.emps[s.owner].name+')':''));
-    box.textContent=(row.open?'Hat açık':'Gereken transit izni · '+row.missing.map(id=>G.emps[id].name).join(', '))+
-     ' · '+names.join(' → ')+(row.open?' · ~'+row.days+' gün':'');
-    const ask=$('cargoTransitAsk');if(ask)ask.style.display=row.open?'none':'';
+    box.dataset.code=row?.code||'';
+    const names=row?.stops.map(l=>G.sys[l.id]?.name||'Bilinmeyen sistem')||[];
+    box.textContent=(row?.why||'Host önizlemesi bekleniyor')+(names.length?' · '+names.join(' → '):'')+(row?.days?' · ~'+row.days+' gün':'');
+    if(row?.code!=='permitNeeded')return;
+    const nm=id=>esc(G.emps[id]?.name||'Bilinmeyen devlet');
+    $('cargoPermitLegs').innerHTML=row.missingPermitOwners.map(l=>`<label class="row"><input type="checkbox" class="cargoPermitLeg" checked> ${nm(l.o)} · ${esc(G.sys[l.s]?.name||'Bilinmeyen sistem')} → ${nm(l.c)} taşıyıcısı · ${l.pay} ◈${l.end===null?'':' · önceki bitiş '+portTransitEndLabel(l.end)}</label>`).join('')+
+     `<div class="mini">Toplam ${row.missingPermitOwners.reduce((n,l)=>n+l.pay,0)} ◈ · Senin payın ${row.total} ◈. Rota için tüm seçili izinler gerekir.</div>`;
+    this.quote={source,target,volA,volB,every,stamp:row.stamp};
+    section.hidden=false;updateButton();
    };
-   if(!UI.guestCargoPreview?.(o.id,source,target,paint))paint(Commerce.preview(e,o,source,target));
+   box.textContent='Rota denetleniyor…';
+   if(!UI.guestCargoPreview?.(o.id,source,target,volA,volB,every,paint))paint(Commerce.preview(e,o,source,target,volA,volB,every));
   };
-  $('cargoSource').addEventListener('change',update);$('cargoTarget').addEventListener('change',update);update();
+  for(const id of ['cargoSource','cargoTarget','cargoGiveN','cargoWantN','cargoEvery'])$(id).addEventListener('change',update);
+  section.addEventListener('change',updateButton);
+  update();
   $('cargoPartner').addEventListener('change',()=>this.form($('cargoPartner').value));
  },
  propose(){if(this.token!==G.sys)return;const n={from:G.p.id,to:+$('cargoPartner').value,give:[{t:'freight',r:$('cargoGive').value,v:+$('cargoGiveN').value,source:+$('cargoSource').value,target:+$('cargoTarget').value,every:+$('cargoEvery').value,months:+$('cargoMonths').value}],want:[{t:'freight',r:$('cargoWant').value,v:+$('cargoWantN').value,source:+$('cargoTarget').value,target:+$('cargoSource').value,every:+$('cargoEvery').value,months:+$('cargoMonths').value}]};
@@ -111,12 +168,30 @@ const commerceAction96=UI.act;UI.act=function(a,x,el){switch(a){
  case 'commerce':CommerceUI.open();return;case 'commerceConvoys':CommerceUI.open('convoys');return;
  case 'commerceNew':CommerceUI.form(x);return;case 'commercePropose':CommerceUI.propose();return;
  case 'commerceTransit':CommerceUI.open('transit',x);return;
- case 'transitVote':{const [id,yes]=String(x).split(':').map(Number);const r=Commerce.transitVote(G.p,id,yes===1);if(r&&r.why&&!r.pending)say('⚓ '+r.why,r.ok?'sci':'war');if(r!==undefined&&!r?.pending)CommerceUI.open('transit',id);return;}
- case 'transitCancel':{const r=Commerce.transitCancel(G.p,+x);if(r?.why)say('⚓ '+r.why,'war');if(!r?.pending)CommerceUI.open('transit');return;}
- case 'transitAsk':{if(CommerceUI.token!==G.sys)return;const o=G.emps[+$('cargoPartner').value],r=Commerce.transitAsk(G.p,o,+$('cargoSource').value,+$('cargoTarget').value);if(r?.pending)return;if($('cargoReason'))$('cargoReason').textContent=r?.ok?(r.st==='committed'?'Liman izinleri tek işlemde verildi':'Talep #'+r.id+' gönderildi; onaylar bekleniyor'):(r?.why||'Talep gönderilemedi');if(r?.ok)CommerceUI.open('transit',r.id);return;}
+ case 'transitVote':{const [id,yes]=String(x).split(':').map(Number);const r=CommerceUI.transitOrder({kind:'transitVote',id,yes:yes===1},()=>Commerce.transitVote(G.p,id,yes===1));if(r&&r.why&&!r.pending)say('⚓ '+r.why,r.ok?'sci':'war');if(r!==undefined&&!r?.pending)CommerceUI.open('transit',id);return;}
+ case 'transitCancel':{const r=CommerceUI.transitOrder({kind:'transitCancel',id:+x},()=>Commerce.transitCancel(G.p,+x));if(r?.why)say('⚓ '+r.why,'war');if(!r?.pending)CommerceUI.open('transit');return;}
+ case 'transitAsk':{
+  const quote=CommerceUI.quote,button=$('cargoTransitAsk');if(!quote||!button||button.disabled)return;
+  const term=$('cargoPermitTerm').value,o=G.emps[+$('cargoPartner').value];
+  const {source,target,volA,volB,every,stamp}=quote;
+  const options={term,volA,volB,every,stamp};
+  const r=CommerceUI.transitOrder({kind:'transitAsk',target:o.id,source,port:target,...options},()=>Commerce.transitAsk(G.p,o,source,target,options));button.disabled=true;
+  if(r?.pending){$('cargoReason').textContent='Host kararı bekleniyor.';return;}
+  if(r?.ok)CommerceUI.open('transit',r.id);
+  else $('cargoReason').textContent=r?.why||'Talep gönderilemedi';
+  return;
+ }
+ case 'transitRenewBatch':{
+  const button=$('transitRenewBatch');if(!button||button.disabled)return;
+  const owners=[...$('modal').querySelectorAll('.renewOwner:checked')].map(input=>+input.value);
+  const term=$('transitRenewTerm').value;
+  const r=CommerceUI.transitOrder({kind:'transitRenewBatch',owners,term},()=>Commerce.renewPermits(G.p,owners,term));button.disabled=true;
+  if(r?.pending)$('transitRenewResult').textContent='Host kararı bekleniyor.';else CommerceUI.renewResult(r);
+  return;
+ }
  case 'transitRenewAsk':CommerceUI.dealWith(+x,'want');return;
  case 'transitExtend':CommerceUI.dealWith(+x,'give');return;
- case 'commerceRevoke':if(CommerceUI.token===G.sys){revokePortTransit(G.p,G.emps[+x]);CommerceUI.open('transit');}return;
+ case 'commerceRevoke':if(CommerceUI.token===G.sys){CommerceUI.transitOrder({kind:'revokePortTransit',target:+x},()=>revokePortTransit(G.p,G.emps[+x]));CommerceUI.open('transit');}return;
  case 'commerceCancel':if(CommerceUI.token===G.sys){Commerce.cancel(+x,G.p);CommerceUI.open();}return;
  case 'commerceConvoy':CommerceUI.selected=+x;CommerceUI.open('convoys',+x);return;
  case 'commerceLocate':CommerceUI.locate(+x);return;

@@ -96,7 +96,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalTerms','coal
   'tech','build','sInfo','bInfo','showEv','minModal','restoreModal','openNote','instNote','instDecide','closem','marketPane','mktSel','mute','save','diagShow','opLogMenu',
   /* MP.6.1 — görünüm / taslak */
   'commerce','commerceConvoys','commerceNew','commercePropose','commerceConvoy','commerceLocate','commercePort','convoyToggle',   /* TİCARET-AĞI.0 (Codex) */
-  'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
+  'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewBatch','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
   'news','shipmentsNews','noteStashAll','bigEmblemsToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
  'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord',
   'inboxEmpire','inboxReturn','inboxFederation','deal','dealAdd','dealRm','dealPledgeDays','dealDiscard','dealBack','peace','vsOpen','vsCancel','vsCounter','fedBallot',
@@ -457,6 +457,7 @@ function gate(){
   /* MP.6.4 — Galaktik Borsa: durum ve fiyatlar host'tan (aynada konsey yok); TAKAS ET → 'market' (beklenen sonuçla; fiyat
      değiştiyse host 'stale' ile güncel teklifi döner, işlem yapılmaz) */
   const mv=()=>hv()&&hv().mkt;
+  UI.boardSyncPending=()=>S.on&&(!S.J?.hostOnline||!mv());
   wrap('marketOpen',o=>{const m=mv();return m?!!m.open:o();});
   wrap('marketFeeNow',o=>{const m=mv();return m&&typeof m.fee==='number'?m.fee:o();});
   wrap('marketInit',o=>{const m=mv();if(m&&m.mul){G.market={mul:{...m.mul},hist:[],acildi:0};return G.market;}return o();});
@@ -482,18 +483,24 @@ function gate(){
   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit talebi / onayı / geri çekme → host komutu. Sonuç yalnız host yanıtıyla (iyimser durum yok);
      ayna gelince TİCARET → Liman izinleri bölümü host'un kaydıyla yeniden çizilir. */
   if(typeof Commerce!=='undefined')for(const [nm,mk] of [['transitVote',(e,id,yes)=>({kind:'transitVote',id:+id,yes:!!yes})],['transitCancel',(e,id)=>({kind:'transitCancel',id:+id})],
-    ['transitAsk',(e,o,src,port)=>o?{kind:'transitAsk',target:real(o.id),source:+src,port:+port}:null]]){const f0=Commerce[nm];
+    ['transitAsk',(e,o,src,port,options)=>o?{kind:'transitAsk',target:real(o.id),source:+src,port:+port,...options}:null],
+    ['renewPermits',(e,owners,term)=>({kind:'transitRenewBatch',owners:owners.map(real),term})]]){const f0=Commerce[nm];
     Commerce[nm]=function(e,...a){if(!S.on||S.building)return f0.call(this,e,...a);if(!mine(e))return {ok:false,why:'Yetki yok'};const c=mk(e,...a);if(!c)return {ok:false,why:'Geçersiz talep'};
       const cid=send(c);if(!cid)return {ok:false,why:'Host bağlı değil; karar gönderilmedi.'};
-      waits[cid]=res=>{toast(res.status==='ok'?'⚓ Host işledi: '+(res.extra&&res.extra.st?Commerce.transitStates[res.extra.st]||res.extra.st:'tamam'):'⚓ Host reddetti: '+why(res),res.status!=='ok');};
+      waits[cid]=res=>{
+        const ok=res.status==='ok';
+        toast(ok?'⚓ Host işledi: '+(Commerce.transitStates[res.extra?.st]||'tamam'):'⚓ Host reddetti: '+why(res),!ok);
+        if(nm==='renewPermits')CommerceUI.renewResult(ok?{ok:true,results:(res.extra?.results||[]).map(row=>({...row,owner:local(row.owner)}))}:{ok:false,why:why(res)});
+        if(nm==='transitAsk'&&ok&&doc.getElementById('cargoReason'))CommerceUI.open('transit',res.extra?.id);
+      };
       return {ok:true,pending:true};};}
-  UI.guestCargoPreview=(target,source,port,done)=>{
+  UI.guestCargoPreview=(target,source,port,volA,volB,every,done)=>{
    if(!S.on)return false;
-   const cid=send({kind:'cargoPreview',target:real(target),source,port});
+   const cid=send({kind:'cargoPreview',target:real(target),source,port,volA,volB,every});
    if(cid)waits[cid]=res=>{
     const row=res.extra;
     if(res.status!=='ok'||!row){done(null);return;}
-    done({...row,missing:row.missing.map(local),stops:row.stops.map(s=>s.owner===undefined?s:{...s,owner:local(s.owner)})});
+    done({...row,missing:row.missing.map(local),missingPermitOwners:row.missingPermitOwners.map(l=>({...l,o:local(l.o),c:local(l.c)})),stops:row.stops.map(s=>s.owner===undefined?s:{...s,owner:local(s.owner)})});
    };else done(null);
    return true;
   };
@@ -532,7 +539,7 @@ function gate(){
      Artık tek işlem (S.dealTx: cid + içerik imzası): taslak host'un YANITINA kadar korunur; yanıt gelmezse aynı cid yeniden gönderilir
      (host sonuç önbelleği cid'e göre ikinci kaydı engeller; içerik aynıysa motor 'duplicate' der) — çift teklif oluşmaz. Ret / bağlantı
      hatasında taslak düzenlenebilir kalır. İz: S.dealTrace (işlem kimliğiyle taslak → dokunuş → gönderim → host yanıtı → kayıt → ileti). */
-  const dealItems=l=>(l||[]).map(i=>i&&(i.t==='res'||i.t==='cargo')&&Number.isInteger(i.v)?{t:i.t,r:i.r,v:i.v}:i&&i.t==='warJoin'?{t:'warJoin',target:real(i.target),...(i.plan?{plan:i.plan}:{front:i.front})}:i&&i.t==='vassal'?{t:'vassal',type:i.type,war:i.war}:i&&i.t==='landPromise'?{t:'landPromise',sys:i.sys,front:i.front}:i&&i.t==='fedPeace'?{t:'fedPeace'}:i&&i.t==='sys'&&Number.isInteger(i.id)?{t:'sys',id:i.id}:i&&i.t==='tribute'&&Number.isInteger(i.v)?{t:'tribute',r:i.r,v:i.v}:i&&i.t==='warOn'&&Number.isInteger(i.target)?{t:'warOn',target:real(i.target),...(Number.isInteger(i.until)?{until:i.until}:{})}:i&&i.t==='tech'&&typeof i.id==='string'?{t:'tech',id:i.id}:i&&i.t==='lux'&&typeof i.k==='string'?{t:'lux',k:i.k}:i&&i.t==='peaceWith'&&Number.isInteger(i.target)&&Number.isInteger(i.front)?{t:'peaceWith',target:real(i.target),front:i.front}:i&&TREATY.includes(i.t)?{t:i.t}:null);
+  const dealItems=l=>(l||[]).map(i=>i&&(i.t==='res'||i.t==='cargo')&&Number.isInteger(i.v)?{t:i.t,r:i.r,v:i.v}:i&&i.t==='warJoin'?{t:'warJoin',target:real(i.target),...(i.plan?{plan:i.plan}:{front:i.front})}:i&&i.t==='vassal'?{t:'vassal',type:i.type,war:i.war}:i&&i.t==='landPromise'?{t:'landPromise',sys:i.sys,front:i.front}:i&&i.t==='fedPeace'?{t:'fedPeace'}:i&&i.t==='sys'&&Number.isInteger(i.id)?{t:'sys',id:i.id}:i&&i.t==='tribute'&&Number.isInteger(i.v)?{t:'tribute',r:i.r,v:i.v}:i&&i.t==='warOn'&&Number.isInteger(i.target)?{t:'warOn',target:real(i.target),...(Number.isInteger(i.until)?{until:i.until}:{})}:i&&i.t==='tech'&&typeof i.id==='string'?{t:'tech',id:i.id}:i&&i.t==='lux'&&typeof i.k==='string'?{t:'lux',k:i.k}:i&&i.t==='peaceWith'&&Number.isInteger(i.target)&&Number.isInteger(i.front)?{t:'peaceWith',target:real(i.target),front:i.front}:i&&i.t==='portTransit'?{...i}:i&&TREATY.includes(i.t)?{t:i.t}:null);
   const dealCmd=d=>{const give=dealItems(d.give),want=dealItems(d.want);if(give.includes(null)||want.includes(null))return {bad:true};if(!give.length&&!want.length)return {empty:true};
     const ctr=S.counter&&S.counter.to===d.to?S.counter:null;const cmd=ctr?{kind:'counter',offer:ctr.offer,give,want}:{kind:'offer',to:real(d.to),give,want};return {cmd,ctr,sig:JSON.stringify(cmd)};};
   const dealTrace=(tx,step,x)=>{S.dealTrace=S.dealTrace||[];S.dealTrace.push({tx:tx&&tx.id||null,step,at:Date.now(),day:Math.floor(G.day||0),...(x||{})});if(S.dealTrace.length>60)S.dealTrace.shift();};
@@ -797,7 +804,7 @@ function rebuild0(){
   /* MP.7.5: kurulum aralığı ölçülen kurulum süresine uyarlanır (yavaş telefonda deserialize süresinin ~4 katı; 0,6–3 s). Tam ayna her
      kurulumda yine aynı veriyle kurulur; yalnız sıklık azalır → misafir zamanının çoğunu deserialize'a harcamaz. */
   {const b=S.stats.buildMs.slice(-5).sort((x,y)=>x-y),med=b[Math.floor(b.length/2)]||0;S.minGap=Math.round(Math.min(3000,Math.max(600,med*4)));}
-  if(!S.started)start();else{UI.keepScroll=true;try{UI.refresh();}catch{}}
+  if(!S.started)start();else{UI.keepScroll=true;try{UI.refresh();CommerceUI.refreshTransit();}catch{}}
   warAlerts(warCards,initialWorld);
   G.inbox.sort((a,b)=>(cardOrder.get(a.key)??1000000)-(cardOrder.get(b.key)??1000000));
   S.appliedRev=S.rev;S.appliedWorldRev=S.mirrorWorldRev;S.appliedGeneration=S.gen;S.fullUnbuilt=false;
@@ -984,7 +991,13 @@ function update(statusHtml){
   if(dipEl)dipTick(false);
   /* MP.6.2: bekleyen teklif G'yi değiştirmez → host yeni ayna göndermeyebilir; MP.3 'dip' görünümü değişince gerçek gelen
      kutusu ayna beklemeden güncellenir (capture tekrar eden kaydı yeniden eklemez). */
-  const v=J.game&&J.game.view;if(S.started&&!S.building&&v&&v.dip){const sig=JSON.stringify([v.dip.offers.filter(o=>o.to===J.empireId).map(o=>o.id+':'+o.status),(v.dip.sq||[]).filter(q=>q.to===J.empireId&&q.status==='pending').map(q=>q.from+':'+q.born)]);
+  const v=J.game&&J.game.view;
+  if(S.started&&!S.building&&(v?.mkt!==S.lastMarketView||J.hostOnline!==S.lastMarketOnline)){
+    S.lastMarketView=v?.mkt;S.lastMarketOnline=J.hostOnline;
+    const market=doc.getElementById('diploPane');
+    if(market?._surfaceKey==='market'&&market.classList.contains('show'))UI.openMarket();
+  }
+  if(S.started&&!S.building&&v&&v.dip){const sig=JSON.stringify([v.dip.offers.filter(o=>o.to===J.empireId).map(o=>o.id+':'+o.status),(v.dip.sq||[]).filter(q=>q.to===J.empireId&&q.status==='pending').map(q=>q.from+':'+q.born)]);
     if(sig!==S.inboxSig){S.inboxSig=sig;try{inboxOffers();}catch{}}
     try{setSync();}catch{}}
   if(S.started&&!S.building&&window.MP71Dip)try{MP71Dip.tick();}catch{}   // MP.7.1: gelen kutusundaki Gönderilen sekmesi / anlaşma sayfası kutusu

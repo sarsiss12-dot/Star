@@ -39,6 +39,30 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
   await page.goto(url);await page.evaluate(()=>{try{localStorage.clear();}catch{}resetSetupNaming();leaveTitle('setup');Object.assign(CFG,{seed:22,size:'orta',aiCount:5,pirates:false});safeRenderSetup();startGame();});
   await page.waitForFunction(()=>typeof G!=='undefined'&&G.p&&!document.getElementById('game').classList.contains('hidden'),undefined,{timeout:60000});
   await page.waitForFunction(()=>!!document.querySelector('#modal [data-a="advClose"]'),undefined,{timeout:5000}).catch(()=>{});await closeAll();
+  if(process.env.TIG_BOARD){
+    const {seedBoard,boardFilters,boardTransition}=require('./helpers/ticari-transit-ilan0.cjs');
+    await test(view+' dört temaslı AI ilanı ve eski filtre',async()=>{
+      const fixture=await page.evaluate(seedBoard,[0]);
+      assert.equal(fixture.raw.length,5);
+      assert.deepEqual(fixture.viewer,[fixture.raw.slice(0,4)]);
+      const baseline=process.env.TIG_BASELINE==='1';
+      const filters=await boardFilters(page,(_page,selector)=>tap(selector),baseline);
+      if(baseline)return {fixture,...filters};
+      await tap('#diploPane [data-a="mktSel"][data-x="filter:all"]');
+      const restored=await page.evaluate(boardTransition,{action:'restore',index:0,viewer:0});
+      assert.ok(restored.same);assert.deepEqual(restored.ids,fixture.raw.slice(0,4));
+      const trace=[];
+      for(const [index,action,count] of [[0,'contact',3],[1,'expire',2],[2,'dead',1],[3,'close',0]]){
+        const ids=await page.evaluate(boardTransition,{action,index,viewer:0});
+        assert.equal(ids.length,count);
+        assert.equal(await page.locator('#diploPane .mktRow').count(),count);
+        trace.push({action,ids});
+      }
+      return {fixture,...filters,restored,trace};
+    });
+    await ctx.close();
+    continue;
+  }
   const fx=await page.evaluate(()=>{const E=G.p,O=G.emps.find(o=>o.ai&&!o.dead&&!o.wild);const h=G.sys[E.home];
     for(const [x,y] of [[E,O],[O,E]]){x.contact[y.id]=true;x.war[y.id]=false;x.rel[y.id]=60;(x.intel||={})[y.id]=3;}
     const hc=h.planets.find(p=>p.col&&p.owner===E.id).col;hc.b.liman=1;hc.pop=Math.max(hc.pop,120);E.res.min=3000;E.res.ene=3000;E.res.etk=400;

@@ -15,7 +15,15 @@ const Commerce={
  add(id,key,r,n){const s=this.stats(id);s[key][r]=(s[key][r]||0)+n;},
  known(e,s){return !!s&&(e.id===0?pSeen(s):(s.seen||[]).includes(e.id));},
  port(e,id){return !!e&&!e.dead&&G.sys[id]?.planets.some(p=>p.owner===e.id&&p.col?.b?.liman>0);},
- pairGate(a,b,once=false){if(!a||!b||a===b||a.dead||b.dead||a.wild||b.wild||a.crisisSide||b.crisisSide)return 'Taraflardan biri geçerli değil';if(a.war[b.id]||b.war[a.id])return 'Savaş nedeniyle ticaret kapalı';if(!a.contact?.[b.id]||!b.contact?.[a.id]||diploBlocked(a,b))return 'Diplomatik temas kapalı';if(tradeBlocked(a,b))return 'Ambargo / ticari yaptırım';if(!once&&(!a.pact?.[b.id]||!b.pact?.[a.id]))return 'Genel ticaret anlaşması yok';return null;},
+ pairBlock(a,b,once=false){
+  if(!a||!b||a===b||a.dead||b.dead||a.wild||b.wild||a.crisisSide||b.crisisSide)return ['portInvalid','Taraflardan biri geçerli değil'];
+  if(a.war[b.id]||b.war[a.id])return ['atWar','Savaş nedeniyle ticaret kapalı'];
+  if(!a.contact?.[b.id]||!b.contact?.[a.id]||diploBlocked(a,b))return ['noContact','Diplomatik temas kapalı'];
+  if(tradeBlocked(a,b))return ['embargo','Ambargo / ticari yaptırım'];
+  if(!once&&(!a.pact?.[b.id]||!b.pact?.[a.id]))return ['pactMissing','Genel ticaret anlaşması yok'];
+  return null;
+ },
+ pairGate(a,b,once=false){return this.pairBlock(a,b,once)?.[1]||null;},
  key(a,b){return a<b?a+'_'+b:b+'_'+a;},
  // Each autonomous sender assesses its own known hazards. No partner's
  // private fleets/treasury are consulted and unknown pirates remain a risk.
@@ -27,7 +35,7 @@ const Commerce={
  },
  portRight(owner,carrier,grants){
   if(owner===carrier)return true;
-  if(!owner||owner.dead||!carrier.contact?.[owner.id]||owner.war[carrier.id]||carrier.war[owner.id]||
+  if(!owner||owner.dead||!carrier.contact?.[owner.id]||!owner.contact?.[carrier.id]||owner.war[carrier.id]||carrier.war[owner.id]||
      diploBlocked(owner,carrier)||embargoOn(owner,carrier.id)||embargoOn(carrier,owner.id))return false;
   if(owner.portTransit?.[carrier.id]>G.day||grants?.has(owner.id+':'+carrier.id))return true;
   const f=findFed(carrier);
@@ -53,7 +61,7 @@ const Commerce={
    !(s.owner>=0&&(a.war[s.owner]||b.war[s.owner]))&&
    (!extended||s.owner<0||s.owner===a.id||s.owner===b.id||this.portRight(G.emps[s.owner],a,grants));
  },
- route(a,b,source,target,{inFlight=false,avoidObserved=false,initialHops=0,initialPort=source,grants,volume=0,extended=false}={}){
+ route(a,b,source,target,{inFlight=false,avoidObserved=false,initialHops=0,initialPort=source,grants,volume=0,extended=false,routeCheck}={}){
   if(!G.sys[source]||!G.sys[target]||source===target||initialHops>3)return null;
   if(extended&&!this.strategicLogistics(a,b))return null;
   if(!inFlight&&(!this.identifiedPort(a,G.sys[target],b)||!this.identifiedPort(b,G.sys[source],a)))return null;
@@ -77,11 +85,11 @@ const Commerce={
    if(row.hops>=3)continue;
    const s=G.sys[row.id];
    for(const id of s.lanes){
-    if(!this.openEdge(a,b,s.id,id,extended,grants)||risk?.has(id))continue;
+    if(!(routeCheck?routeCheck.edge(a,b,s.id,id):this.openEdge(a,b,s.id,id,extended,grants))||risk?.has(id))continue;
     let repeat=false;for(let r=row;r;r=r.parent)if(r.id===id){repeat=true;break;}
     if(repeat)continue;
     const n=G.sys[id];
-    if(!relays.has(id))relays.set(id,this.relay(a,n,grants,extended));
+    if(!relays.has(id))relays.set(id,routeCheck?routeCheck.relay(a,n):this.relay(a,n,grants,extended));
     const days=row.cost+Math.max(1,dist(s,n)/this.speed);
     const fits=!volume||id!==target&&!relays.get(id)||this.capacity(a,row.origin,id,extended)>=volume;
     if(id===target&&!fits)continue;
@@ -163,27 +171,83 @@ const Commerce={
  stops(a,path,grants){
   return path.filter((id,i)=>i===0||i===path.length-1||this.relay(a,G.sys[id],grants));
  },
- preview(a,b,source,target){
-  const closed={open:false,stops:[],missing:[]};
-  if(this.pairGate(a,b)||!this.port(a,source)||!this.port(b,target)||!this.identifiedPort(a,G.sys[target],b))return closed;
-  const grants=new Set();let path=this.route(a,b,source,target);
-  const open=!!path;
-  if(!path){
-   for(const e of G.emps)if(e!==a&&!e.dead&&a.contact[e.id])grants.add(e.id+':'+a.id);
-   path=this.route(a,b,source,target,{grants});
-   if(!path)return closed;
+ // Physical connectivity over known systems, with and without current blockades.
+ knownCorridor(a,b,source,target){
+  const queue=[source],seen=new Set(queue);
+  for(const id of queue){
+   if(id===target)return true;
+   for(const next of G.sys[id].lanes){
+    if(seen.has(next))continue;
+    const n=G.sys[next];
+    if(!this.known(a,n)||!this.known(b,n)||n.owner>=0&&(a.war[n.owner]||b.war[n.owner])||n.cr>0)continue;
+    seen.add(next);queue.push(next);
+   }
   }
-  const missing=new Set();
-  const stops=this.stops(a,path,grants).map((id,i,all)=>{
-   if(i===0||i===all.length-1)return {id};
-   const known=G.sys[id].planets.filter(p=>p.col?.b?.liman&&this.identifiedPort(a,G.sys[id],G.emps[p.owner]));
-   const pl=known.find(p=>this.portRight(G.emps[p.owner],a))||known.find(p=>this.portRight(G.emps[p.owner],a,grants));
-   if(!pl)return {id};
-   if(!this.portRight(G.emps[pl.owner],a))missing.add(pl.owner);
-   return {id,owner:pl.owner};
+  return false;
+ },
+ // This diagnostic never grants rights. It only probes obstacles on both carriers' known map.
+ corridorObstacle(a,b,source,target,volA,volB){
+  const edge=(x,y,from,to)=>{
+   const s=G.sys[to];return this.known(x,s)&&this.known(y,s)&&G.sys[from].lanes.includes(to);
+  };
+  const probe=(routeCheck)=>this.route(a,b,source,target,{volume:volA,routeCheck})&&
+   this.route(b,a,target,source,{volume:volB,routeCheck});
+  const permitted=(x,s)=>s.planets.some(p=>{
+   const o=G.emps[p.owner];
+   return p.col?.b?.liman>0&&o&&!o.dead&&!o.wild&&!o.crisisSide&&this.identifiedPort(x,s,o)&&
+    (this.portRight(o,x)||this.identifiedPort(a,s,o)&&o.contact?.[x.id]&&x.contact?.[o.id]&&
+     !x.war[o.id]&&!o.war[x.id]&&!embargoOn(o,x.id)&&!embargoOn(x,o.id)&&!tradeBlocked(o,x)&&!diploBlocked(o,x)&&!diploBlocked(x,o));
   });
-  const days=2*this.prepareDays+path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[id],G.sys[path[i]])/this.speed),0);
-  return {open,stops,missing:[...missing],days:Math.ceil(days)};
+  const peaceful=(x,y,f,t)=>edge(x,y,f,t)&&!(G.sys[t].owner>=0&&(x.war[G.sys[t].owner]||y.war[G.sys[t].owner]));
+  if(probe({edge:peaceful,relay:permitted}))return ['blockade','Bilinen koridor abluka veya çatışma nedeniyle kapalı'];
+  if(probe({edge,relay:(x,s)=>s.planets.some(p=>{
+   const o=G.emps[p.owner];
+   return p.col?.b?.liman>0&&o&&!o.dead&&(o===a||a.contact?.[o.id])&&this.identifiedPort(a,s,o)&&this.identifiedPort(x,s,o);
+  })}))return ['politicalTransit','Bilinen liman zincirinde savaş, ambargo veya diplomatik erişim engeli var'];
+  return null;
+ },
+ lineHasCapacity(a,source,target,volume,every){
+  const reserved=(G.commerce?.contracts||[]).filter(c=>!this.closed(c)).reduce((n,c)=>n+c.legs
+   .filter(l=>l.e===a.id&&l.source===source&&l.target===target).reduce((sum,l)=>sum+l.v*30/l.every,0),0);
+  return reserved+volume*30/every<=routeVolume(a,source,target)+1e-7;
+ },
+ preview(a,b,source,target,volA=0,volB=0,every=30){
+  const closed=(code,why)=>({open:false,stops:[],missing:[],missingPermitOwners:[],code,why});
+  const block=this.pairBlock(a,b);if(block)return closed(...block);
+  if(!this.known(a,G.sys[target])||!this.identifiedPort(a,G.sys[target],b))
+   return closed('portUnknown','Hedefte bilinen bir ticaret limanı yok');
+  if(source===target||!this.port(a,source)||!this.port(b,target))return closed('portInvalid','Çıkış veya varış limanı geçerli değil');
+  if(G.sys[source].cr>0||G.sys[target].cr>0||G.raids?.[this.key(source,target)]>G.day)
+   return closed('blockade','Ticaret hattı aktif çatışma, abluka veya baskın nedeniyle kapalı');
+  if(volA>routeVolume(a,source,target)||volB>routeVolume(b,target,source))return closed('capacity','Sefer miktarı yol kapasitesini aşıyor');
+  if(!this.lineHasCapacity(a,source,target,volA,every)||!this.lineHasCapacity(b,target,source,volB,every))
+   return closed('capacity','Aylık hat kapasitesi dolu');
+  const plan=this.transitPlan(a,b,source,target,{volA,volB});
+  if(!plan){
+   if((volA||volB)&&this.transitPlan(a,b,source,target))return closed('capacity','Miktar, bilinen hattın taşıma kapasitesini aşıyor');
+   const obstacle=this.corridorObstacle(a,b,source,target,volA,volB);
+   if(obstacle)return closed(...obstacle);
+   if(!this.knownCorridor(a,b,source,target))return closed('noKnownRoute','Bilinen güzergâhla iki yönlü rota doğrulanamadı');
+   return closed('supplyHops','Bilinen hatta üç sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı');
+  }
+  const total=plan.legs.filter(l=>l.c===a.id).length*this.transitPay;
+  if(total>a.res.etk)return closed('influence','Transit talepleri için '+total+' ◈ gerekli; Etki yetersiz');
+  const routeRequest={a:a.id,b:b.id,source,target,legs:plan.legs,volumes:[volA,volB]};
+  const legs=[];
+  for(const l of plan.legs){
+   const owner=G.emps[l.o],id=this.transitVia(routeRequest,l);
+   if(!a.contact?.[l.o]||!owner?.contact?.[a.id]||id===null||!this.identifiedPort(a,G.sys[id],owner))
+    return closed('noKnownRoute','Bilinen limanlarla iki yönlü izin planı doğrulanamadı');
+   legs.push({...l,s:id,pay:this.transitPay,end:l.c===a.id?owner.portTransit?.[l.c]??null:null});
+  }
+  const grants=new Set(plan.legs.map(l=>l.o+':'+l.c));
+  const path=this.route(a,b,source,target,{grants,volume:volA});
+  if(!path)return closed('noKnownRoute','Bilinen güzergâhla ileri yön doğrulanamadı');
+  const stops=this.stops(a,path,grants).filter(id=>this.known(a,G.sys[id])).map(id=>({id}));
+  const days=2*this.prepareDays+path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0);
+  return {open:!legs.length,code:legs.length?'permitNeeded':'open',why:legs.length?'İki yön için ticari liman izni gerekli':'Hat açık',
+    stops,missing:[...new Set(legs.map(l=>l.o))],missingPermitOwners:legs,total,
+    stamp:legs.map(l=>[l.o,l.c,l.s,l.end].join(':')).join(','),days:Math.ceil(days)};
  },
  remainingRoute(v,a,b){
   let hops=v.hops??v.step,origin=v.legSource??v.source;
@@ -528,7 +592,7 @@ const Commerce={
  transitList(){return G.commerce?.transit||[];},
  transitGet(id){return this.transitList().find(t=>t.id===+id)||null;},
  transitParties(t){return [...new Set([t.a,t.b].concat(t.legs.flatMap(l=>[l.o,l.c])))].sort((x,y)=>x-y);},
- transitOffer(l){return {from:l.c,to:l.o,give:[{t:'res',r:'etk',v:l.pay}],want:[{t:'portTransit'}]};},
+ transitOffer(l,term){return {from:l.c,to:l.o,give:[{t:'res',r:'etk',v:l.pay}],want:[{t:'portTransit',...(term?{term}:{})}]};},
  transitCands(c,exclude){
   return G.emps.filter(o=>!exclude.includes(o.id)&&!o.dead&&!o.wild&&!o.crisisSide&&c.contact?.[o.id]&&o.contact?.[c.id]&&!this.portRight(o,c)&&
    !c.war[o.id]&&!o.war[c.id]&&!diploBlocked(c,o)&&!tradeBlocked(c,o)&&tradeHubs(o).some(id=>this.identifiedPort(c,G.sys[id],o)));
@@ -547,51 +611,75 @@ const Commerce={
  // Bacağın kullanıldığı liman (taşıyıcının izinli rotasındaki ilk durak); yalnız gösterim.
  transitVia(t,l){
   const a=G.emps[t.a],b=G.emps[t.b],g=new Set(t.legs.map(x=>x.o+':'+x.c)),[x,y,s,d]=l.c===t.a?[a,b,t.source,t.target]:[b,a,t.target,t.source];
-  const path=this.route(x,y,s,d,{grants:g});if(!path)return null;
+  const path=this.route(x,y,s,d,{grants:g,volume:t.volumes?.[l.c===t.a?0:1]||0});if(!path)return null;
   const hit=this.stops(x,path,g).slice(1,-1).find(id=>G.sys[id].planets.some(p=>p.owner===l.o&&p.col?.b?.liman>0));return hit===undefined?null:hit;
  },
  transitAiWould(e,t){
-  for(const l of t.legs)if(l.o===e.id&&!this.aiDealWould(G.emps[l.c],e,this.transitOffer(l)))return e.name+' liman iznini bu bedelle vermiyor';
+  for(const l of t.legs)if(l.o===e.id){
+   const offer=this.transitOffer(l,t.term);
+   if(t.term){
+    const reply=aiRespond(e,offer);
+    if(reply.v!=='kabul')return e.name+': '+(reply.v==='karsi'?'Bu bedeli kabul etmedi; karşı teklif istiyor':reply.why||'Liman iznini vermiyor');
+   }else if(!this.aiDealWould(G.emps[l.c],e,offer))return e.name+' liman iznini bu şartlarla vermiyor';
+  }
   const pay=t.legs.filter(l=>l.c===e.id).reduce((n,l)=>n+l.pay,0);
   if(pay>0&&e.res.etk-pay<40)return e.name+' için Etki yetersiz';
-  if(pay>0&&e.id!==t.by&&this.pairGate(G.emps[t.a],G.emps[t.b]))return e.name+' bu ortakla genel ticaret anlaşmasında değil';
+  if(!t.renew&&pay>0&&e.id!==t.by&&this.pairGate(G.emps[t.a],G.emps[t.b]))return e.name+' bu ortakla genel ticaret anlaşmasında değil';
   return null;
  },
  // Uygulama anındaki yeniden doğrulama; gerekçe metni ya da null. Eski onay değişen koşulda hak yaratmaz.
  transitValid(t){
   const a=G.emps[t.a],b=G.emps[t.b];
   if(this.transitParties(t).some(id=>{const e=G.emps[id];return !e||e.dead||e.wild||e.crisisSide;}))return 'Taraflardan biri artık geçerli değil';
-  const pg=this.pairGate(a,b,!t.terms);if(pg)return pg;
-  if(!this.port(a,t.source)||!this.port(b,t.target))return 'Çıkış veya varış limanı el değiştirdi';
+  const pg=this.pairGate(a,b,!!t.renew||(!t.term&&!t.terms));if(pg)return pg;
+  if(!t.renew&&(!this.port(a,t.source)||!this.port(b,t.target)))return 'Çıkış veya varış limanı el değiştirdi';
   for(const l of t.legs){const o=G.emps[l.o],c=G.emps[l.c];
    if(o.war[c.id]||c.war[o.id])return o.name+' ile '+c.name+' savaşta';
-   if(!o.contact?.[c.id]||!c.contact?.[o.id]||diploBlocked(o,c))return o.name+' ile '+c.name+' arasında diplomatik temas kapalı';
-   if(tradeBlocked(o,c))return o.name+' ile '+c.name+' arasında ambargo';}
-  const fresh=this.transitPlan(a,b,t.source,t.target,{volA:t.terms?.give?.[0]?.v||0,volB:t.terms?.want?.[0]?.v||0});
+   if(!o.contact?.[c.id]||!c.contact?.[o.id]||diploBlocked(o,c)||diploBlocked(c,o))return o.name+' ile '+c.name+' arasında diplomatik temas kapalı';
+   if(tradeBlocked(o,c)||embargoOn(o,c.id)||embargoOn(c,o.id))return o.name+' ile '+c.name+' arasında ambargo';
+   if(t.term&&l.s!==undefined&&!this.port(o,l.s))return 'Seçilen aktarma limanı el değiştirdi';}
+  if(t.renew){
+   if(b.portTransit?.[a.id]!==t.renew.end||!this.renewable(t.renew.end))return 'Mevcut iznin vadesi değişti veya doldu';
+  }
+  if(t.every!==undefined&&(!this.lineHasCapacity(a,t.source,t.target,t.volumes[0],t.every)||
+   !this.lineHasCapacity(b,t.target,t.source,t.volumes[1],t.every)))return 'Aylık hat kapasitesi dolu';
+  const fresh=this.transitRequired(t);
   if(!fresh)return 'Rota artık açılamıyor (liman, sahiplik, abluka ya da üç sıçrama sınırı değişti)';
   const have=new Set(t.legs.map(l=>l.o+':'+l.c));
   if(fresh.legs.some(l=>!have.has(l.o+':'+l.c)))return 'Koşullar değişti: onaylanmamış başka bir liman izni gerekiyor';
   const need=new Set(fresh.legs.map(l=>l.o+':'+l.c)),owed=new Map();
-  for(const l of t.legs)if(need.has(l.o+':'+l.c)){const q=dealQuote(this.transitOffer(l));if(!q.valid)return (q.reasons[0]||'İzin maddesi geçersiz');owed.set(l.c,(owed.get(l.c)||0)+l.pay+(q.cost||0));}
+  for(const l of t.legs)if(need.has(l.o+':'+l.c)){const q=dealQuote(this.transitOffer(l,t.term));if(!q.valid)return (q.reasons[0]||'İzin maddesi geçersiz');owed.set(l.c,(owed.get(l.c)||0)+l.pay+(q.cost||0));}
   for(const [id,n] of owed)if(!(G.emps[id].res.etk>=n))return G.emps[id].name+' için Etki yetersiz ('+n+' ◈ gerekir)';
   for(const id of this.transitParties(t)){const e=G.emps[id];if(!this.human(e)){const w=this.transitAiWould(e,t);if(w)return w;}}
   return null;
  },
+ transitRequired(t){
+  if(t.renew)return {legs:t.legs};
+  return this.transitPlan(G.emps[t.a],G.emps[t.b],t.source,t.target,
+   {volA:t.volumes?.[0]??t.terms?.give?.[0]?.v??0,volB:t.volumes?.[1]??t.terms?.want?.[0]?.v??0});
+ },
+ renewable(end){return end!==PORT_TRANSIT_PERMANENT&&end>G.day&&end-G.day<=PORT_TRANSIT_RENEW;},
  transitText(t){return t.legs.map(l=>(G.emps[l.o]?.name||'?')+' → '+(G.emps[l.c]?.name||'?')+' ('+l.pay+' ◈)').join(', ');},
  transitTell(t,text,cls){const ids=this.transitParties(t).filter(id=>this.human(G.emps[id]));if(ids.length&&typeof transitNote==='function')transitNote(ids,text,cls,t.id);},
- transitOpen(by,a,b,source,target,legs,terms=null){
+ transitOpen(by,a,b,source,target,legs,terms=null,options={}){
   const st=this.state(),list=this.transitList();
   if(!a||!b||a===b)return {ok:false,why:'Geçersiz ticaret ortağı'};
   if(!legs.length)return {ok:false,why:'Transit izni gerekmiyor; hat zaten açık'};
+  if(options.term&&!portTransitTerm(options.term))return {ok:false,why:'Geçersiz ticari transit süresi'};
+  if(options.term&&list.some(t=>t.st==='pending'&&t.legs.some(l=>legs.some(x=>x.o===l.o&&x.c===l.c))))
+   return {ok:false,why:'Bu sahip ve taşıyıcı için bekleyen izin isteği var'};
   if(list.some(t=>t.st==='pending'&&(t.a===a.id&&t.b===b.id||t.a===b.id&&t.b===a.id)))return {ok:false,why:'Bu ortakla bekleyen transit talebi var'};
   if(list.filter(t=>t.st==='pending').length>=this.transitPendingLimit)return {ok:false,why:'Bekleyen transit talebi sınırı dolu'};
   const t={id:(st.nextTransit||1),by,a:a.id,b:b.id,source,target,legs:legs.map(l=>({o:l.o,c:l.c,pay:this.transitPay})),votes:{},born:G.day,until:G.day+this.transitLife,st:'pending',why:''};
   if(terms)t.terms={give:JSON.parse(JSON.stringify(terms.give)),want:JSON.parse(JSON.stringify(terms.want))};
-  for(const l of t.legs){const s=this.transitVia(t,l);if(s!==null)l.s=s;}
+  if(options.term)t.term=options.term;
+  if(options.volumes){t.volumes=options.volumes.slice();t.every=options.every;}
+  if(options.renew)t.renew={end:options.renew.end};
+  if(!t.renew)for(const l of t.legs){const s=this.transitVia(t,l);if(s!==null)l.s=s;}
   for(const id of this.transitParties(t)){const e=G.emps[id];if(id===by)continue;if(this.human(e))t.votes[id]='pending';else{const w=this.transitAiWould(e,t);if(w)return {ok:false,why:w};}}
   const v=this.transitValid(t);if(v)return {ok:false,why:v};
   if(!st.transit){st.transit=[];}st.nextTransit=t.id+1;st.transit.push(t);this.transitTrim();
-  if(!Object.values(t.votes).includes('pending'))return this.transitCommit(t);
+  if(!Object.values(t.votes).includes('pending'))return {...this.transitCommit(t),id:t.id};
   this.transitTell(t,'⚓ Transit izni talebi #'+t.id+' — '+(G.emps[by]?.name||'?')+': '+this.transitText(t)+' · son gün '+Math.floor(t.until),'sci');
   return {ok:true,st:'pending',id:t.id};
  },
@@ -610,10 +698,10 @@ const Commerce={
  transitCancel(e,id){const t=this.transitGet(id);if(!e||!t||t.st!=='pending'||t.by!==e.id)return {ok:false,why:'Geri çekilebilecek talep yok'};this.transitClose(t,'cancelled',e.name+' talebi geri çekti');return {ok:true,st:'cancelled'};},
  transitCommit(t){
   const v=this.transitValid(t);if(v){this.transitClose(t,'invalid',v);return {ok:false,why:v,terminal:true};}
-  const a=G.emps[t.a],b=G.emps[t.b],need=new Set((this.transitPlan(a,b,t.source,t.target,{volA:t.terms?.give?.[0]?.v||0,volB:t.terms?.want?.[0]?.v||0})?.legs||[]).map(l=>l.o+':'+l.c));
+  const a=G.emps[t.a],b=G.emps[t.b],need=new Set((this.transitRequired(t)?.legs||[]).map(l=>l.o+':'+l.c));
   const tx=dealTxBegin();let why=null;
   try{
-   for(const l of t.legs){if(!need.has(l.o+':'+l.c)){l.skip=1;continue;}const offer=this.transitOffer(l);if(!executeDeal(offer)){why=dealQuote(offer).reasons?.[0]||'Liman izni uygulanamadı';break;}}
+   for(const l of t.legs){if(!need.has(l.o+':'+l.c)){l.skip=1;continue;}const offer=this.transitOffer(l,t.term);if(!executeDeal(offer)){why=dealQuote(offer).reasons?.[0]||'Liman izni uygulanamadı';break;}}
    if(!why&&t.terms){const r=aiNegotiate(a,b,t.terms.give,t.terms.want,true);if(!r?.uygulandi)why='Ticaret ortağı düzenli sözleşmeyi artık kabul etmiyor';}
   }catch(err){why='İşlem uygulanamadı';}
   if(why){dealTxRollback(tx);this.memoReset();this.transitClose(t,'invalid',why);return {ok:false,why,terminal:true};}
@@ -623,12 +711,35 @@ const Commerce={
  transitTrim(){const st=this.state();if(!st.transit)return;const done=st.transit.filter(t=>t.st!=='pending');if(st.transit.length>this.transitLimit){const drop=new Set(done.slice(0,st.transit.length-this.transitLimit).map(t=>t.id));st.transit=st.transit.filter(t=>!drop.has(t.id));}},
  transitSweep(){for(const t of this.transitList())if(t.st==='pending'){if(G.day>=t.until)this.transitClose(t,'expired','Onay süresi doldu');else if(this.transitParties(t).some(id=>G.emps[id]?.dead))this.transitClose(t,'cancelled','Taraflardan biri yok oldu');}},
  // İnsan oyuncunun (SP / MP) kendi taşıyıcısı ve ortağı için koridor talebi.
- transitAsk(e,o,source,target){
+ transitAsk(e,o,source,target,options){
   if(!e||!o||e===o||!this.human(e))return {ok:false,why:'Talep yalnız oyuncu devletten gönderilebilir'};
+  if(options){
+   const {term,volA,volB,stamp,every=30}=options;
+   if(!portTransitTerm(term)||!this.previewVolumes(volA,volB)||!this.previewInterval(every))return {ok:false,why:'Geçersiz süre veya sefer miktarı'};
+   const quote=this.preview(e,o,source,target,volA,volB,every);
+   if(quote.code!=='permitNeeded')return {ok:false,why:quote.why};
+   if(quote.stamp!==stamp)return {ok:false,why:'Gereken izinler değişti; önizlemeyi yeniden aç'};
+   return this.transitOpen(e.id,e,o,source,target,quote.missingPermitOwners,null,{term,volumes:[volA,volB],every});
+  }
   const pg=this.pairGate(e,o,true);if(pg)return {ok:false,why:pg};
   if(!this.port(e,source)||!this.port(o,target)||!this.identifiedPort(e,G.sys[target],o))return {ok:false,why:'Çıkış veya varış limanı geçerli değil'};
   const plan=this.transitPlan(e,o,source,target);if(!plan)return {ok:false,why:'Bilinen limanlarla iki yönde üç sıçrama içinde izinli rota bulunamadı'};
   return this.transitOpen(e.id,e,o,source,target,plan.legs);
+ },
+ previewInterval(n){return Number.isInteger(n)&&n>=30&&n<=180;},
+ previewVolumes(...amounts){return amounts.every(v=>Number.isFinite(v)&&v>=0&&v<=1000);},
+ renewPermits(e,owners,term){
+  if(!this.human(e)||!portTransitTerm(term)||!Array.isArray(owners)||owners.length<1||owners.length>16||
+     new Set(owners).size!==owners.length||owners.some(id=>!Number.isInteger(id)||id===e.id||!e.contact?.[id]||!G.emps[id]?.contact?.[e.id]))
+   return {ok:false,why:'Geçersiz yenileme seçimi'};
+  const results=owners.map(id=>{
+   const o=G.emps[id],end=o.portTransit?.[e.id];
+   const result=this.renewable(end)?
+    this.transitOpen(e.id,e,o,null,null,[{o:id,c:e.id}],null,{term,renew:{end}}):
+    {ok:false,why:'Geçerli izin son 60 gününde olmalı'};
+   return {owner:id,...result};
+  });
+  return {ok:true,results};
  },
  // AI: en yakın iki liman çifti için insan sahipli (bir ya da birden çok) ara liman gerektiren iki yönlü koridor talebi.
  aiTransitHuman(a,b,A,B,pairs){
@@ -654,7 +765,7 @@ const Commerce={
  // TİCARET-SON-EKSİKLER.0: AI taşıyıcı, aktif sözleşmesinin kullandığı izin bitmeden (son 60 gün) mevcut teklif yoluyla yenileme ister.
  // Sahibin kararı değişmez (AI: aiRespond; insan: gelen kutusu / MP bekleyen teklif). 30 gün bekleme; Etki ya da kullanım yoksa istemez.
  aiPermitRenew(c){
-  for(const o of G.emps){const end=o.portTransit?.[c.id];if(o===c||o.dead||!(end>G.day)||end-G.day>PORT_TRANSIT_RENEW)continue;
+  for(const o of G.emps){const end=o.portTransit?.[c.id];if(o===c||o.dead||end===PORT_TRANSIT_PERMANENT||!(end>G.day)||end-G.day>PORT_TRANSIT_RENEW)continue;
    const key='portRenew:'+o.id;if(c.aiTalk?.[key]?.until>G.day||c.res.etk-this.transitPay<40||!this.permitUsers(o,c).length)continue;
    const offer={from:c.id,to:o.id,give:[{t:'res',r:'etk',v:this.transitPay}],want:[{t:'portTransit'}]};if(!dealQuote(offer).ok)continue;
    (c.aiTalk||={})[key]={until:G.day+30,reason:'Liman izni yenileme'};
@@ -678,7 +789,7 @@ const Commerce={
  permitWarn(){
   const d0=this._warnDay;this._warnDay=G.day;if(d0===undefined||!(G.day>d0))return;
   for(const o of G.emps){const g=o.portTransit;if(!g||o.dead)continue;
-   for(const [cid,end] of Object.entries(g)){const c=G.emps[cid];if(!c||c.dead||!Number.isFinite(end))continue;const ho=this.human(o),hc=this.human(c);if(!ho&&!hc)continue;
+   for(const [cid,end] of Object.entries(g)){const c=G.emps[cid];if(!c||c.dead||!Number.isFinite(end)||end===PORT_TRANSIT_PERMANENT)continue;const ho=this.human(o),hc=this.human(c);if(!ho&&!hc)continue;
     const th=this.permitWarnAt.find(n=>end-n>d0&&end-n<=G.day);if(th===undefined)continue;
     const when=th>0?th+' gün sonra (gün '+Math.floor(end)+') bitiyor':'süresi doldu';
     if(hc){const used=this.permitUsers(o,c);if(typeof transitNote==='function')transitNote([c.id],'⚓ '+o.name+' liman transit iznin '+when+(used.length?' · etkilenen sözleşme '+used.map(id=>'#'+id).join(', '):'')+(th>0?' · yenilemek için müzakere masasından izni yeniden iste':''),th>0?'sci':'war',0);}
@@ -897,7 +1008,7 @@ const Commerce={
  restore(raw){
   for(const e of G.emps)if(e.portTransit!==undefined){
    const g=e.portTransit;
-   if(!g||typeof g!=='object'||Array.isArray(g)||Object.entries(g).some(([id,end])=>!/^\d+$/.test(id)||!G.emps[id]||+id===e.id||!Number.isFinite(end)||end<0))throw Error('Bozuk liman transit izni');
+   if(!g||typeof g!=='object'||Array.isArray(g)||Object.entries(g).some(([id,end])=>!/^\d+$/.test(id)||!G.emps[id]||+id===e.id||!Number.isFinite(end)||end<0||end>PORT_TRANSIT_PERMANENT))throw Error('Bozuk liman transit izni');
   }
   this._warnDay=undefined;
   if(!raw){G.commerce=this.empty();return;}
@@ -919,7 +1030,13 @@ const Commerce={
    const tids=new Set(),vote=['pending','yes','no'];
    for(const t of st.transit){
     const parties=t&&Array.isArray(t.legs)?new Set([t.a,t.b].concat(t.legs.flatMap(l=>[l?.o,l?.c]))):null;
-    if(!parties||!Number.isSafeInteger(t.id)||t.id<1||tids.has(t.id)||!Object.hasOwn(this.transitStates,t.st)||![t.by,t.a,t.b,t.source,t.target].every(Number.isInteger)||!G.emps[t.by]||!G.emps[t.a]||!G.emps[t.b]||t.a===t.b||!G.sys[t.source]||!G.sys[t.target]||
+    if(!parties||!Number.isSafeInteger(t.id)||t.id<1||tids.has(t.id)||!Object.hasOwn(this.transitStates,t.st)||![t.by,t.a,t.b].every(Number.isInteger)||!G.emps[t.by]||!G.emps[t.a]||!G.emps[t.b]||t.a===t.b||(!t.renew&&(!Number.isInteger(t.source)||!Number.isInteger(t.target)||!G.sys[t.source]||!G.sys[t.target]))||
+     t.term!==undefined&&!portTransitTerm(t.term)||
+     t.volumes!==undefined&&(!Array.isArray(t.volumes)||t.volumes.length!==2||!this.previewVolumes(...t.volumes))||
+     t.every!==undefined&&(!t.volumes||!this.previewInterval(t.every))||
+     t.renew!==undefined&&(!t.renew||!portTransitTerm(t.term)||!Number.isFinite(t.renew.end)||t.renew.end<=0||
+       t.renew.end>=PORT_TRANSIT_PERMANENT||t.source!==null||t.target!==null||t.by!==t.a||
+       t.legs.length!==1||t.legs[0]?.o!==t.b||t.legs[0]?.c!==t.a)||
      !num(t.born)||!num(t.until)||t.until<t.born||!t.legs.length||t.legs.length>16||
      t.legs.some(l=>!l||!G.emps[l.o]||!G.emps[l.c]||l.o===l.c||!Number.isInteger(l.pay)||l.pay<0||l.pay>1000||l.s!==undefined&&!G.sys[l.s]||l.skip!==undefined&&l.skip!==1)||
      !t.votes||typeof t.votes!=='object'||Array.isArray(t.votes)||Object.entries(t.votes).some(([id,v])=>!/^\d+$/.test(id)||!parties.has(+id)||+id===t.by||!vote.includes(v))||
@@ -966,7 +1083,7 @@ Object.assign(Commerce,{
  boardName(r){return r==='etk'?'Etki':(RES[r]?.n||r);},
  boardTerms(x){return x?x.v+' '+this.boardName(x.r):'?';},
  boardActor(e){return !!e&&!e.dead&&!e.wild&&!e.crisisSide&&!(typeof isPurifier==='function'&&isPurifier(e));},
- boardSees(viewer,L){return !!viewer&&!!L&&(L.by===viewer.id||!!viewer.contact?.[L.by]&&!!G.emps[L.by]?.contact?.[viewer.id]||L.bids.some(B=>B.by===viewer.id));},
+ boardSees(viewer,L){return !!viewer&&!!L&&(L.by===viewer.id||!!viewer.contact?.[L.by]&&!!G.emps[L.by]?.contact?.[viewer.id]);},
  boardNorm(spec){
   const s=spec||{},n=x=>typeof x==='string'&&x.trim()!==''?Number(x):x;
   const out={side:s.side,r:s.r,v:n(s.v),mode:s.mode||'once',days:n(s.days??this.boardCfg.days),price:null};
@@ -1167,8 +1284,9 @@ Object.assign(Commerce,{
  boardTell(ids,text,cls,id){if(typeof boardNote==='function')boardNote(ids,text,cls,id);return text;},
  /* Görünüm (UI / MP aynası): ilanlar yalnız temaslı devletlere; teklifler yalnız ilan sahibine ve teklif verene. */
  boardView(viewer){
-  const st=this.boardState();if(!viewer||!st)return [];
-  return st.list.filter(L=>this.boardSees(viewer,L)&&(this.boardLive(L)||L.by===viewer.id||L.bids.some(B=>B.by===viewer.id))).map(L=>{
+  const st=this.boardState();if(!viewer||!st||!this.boardOpen())return [];
+  return st.list.filter(L=>this.boardSees(viewer,L)&&(L.by===viewer.id||!G.emps[L.by]?.dead&&
+    (this.boardLive(L)&&L.until>G.day||!this.boardLive(L)&&L.bids.some(B=>B.by===viewer.id)))).map(L=>{
    const own=L.by===viewer.id,bids=L.bids.filter(B=>own||B.by===viewer.id).map(B=>({...B,...(B.ctr?{ctr:{...B.ctr}}:{})}));
    return {id:L.id,by:L.by,side:L.side,r:L.r,v:L.v,mode:L.mode,every:L.every,months:L.months,price:L.price?{...L.price}:null,born:L.born,until:L.until,st:L.st,why:L.why,rev:L.rev,fin:L.fin,
     ...(own?{due:!!L.due,paid:L.paid}:{}),

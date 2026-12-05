@@ -51,6 +51,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,cmd,o
      const tpl=G.sys[G.p.home].planets.find(p=>p.col&&p.owner===0).col;
      const mk=(s,e,k=0)=>{const pl=s.planets[k];pl.owner=e.id;pl.col=JSON.parse(JSON.stringify(tpl));pl.col.e=e.id;pl.col.b={liman:1};pl.col.pop=120;pl.col.q=[];e.colonies.push({s:s.id,p:k});s.owner=e.id;};
      mk(chain[0],G.p,0);mk(chain[0],Xe,1);mk(chain[3],G.emps[c]);mk(chain[6],G.emps[b]);mk(chain[9],Ye);
+     (G.p.pact||={})[b]=(G.emps[b].pact||={})[0]=true;
      (Xe.pact||={})[Ye.id]=(Ye.pact||={})[Xe.id]=true;Xe.res.min=20;Xe.inc={min:-4,ene:12,yiy:1,ala:1,tuk:1};Xe.res.ene=600;Ye.res.min=600;Ye.inc={min:12,ene:-4,yiy:1,ala:1,tuk:1};Ye.res.ene=20;
      for(const s of chain){s.seen=G.emps.map(e=>e.id);s.surv=s.seen.slice();}
      updateVision();Commerce.state();MP1Host.host.publish();const f={b,c,x:Xe.id,y:Ye.id,chain:chain.map(s=>s.id)};window.TZ=f;
@@ -93,38 +94,55 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,cmd,o
    assert.equal(k,1,'X–Y sözleşmesi');assert.equal(M.z3.gB.st,'committed');assert.equal(M.z3.gC.st,'committed');assert.equal(M.z3.cardB,0,'B kartı kalktı');assert.equal(M.z3.cardC,0);});
 
  await test('Z4 host ↔ B koridoru C limanından: host talep eder, C REDDET (dokunuş) → reddedildi; kısmi izin / ödeme yok, B kartı kalkar',async()=>{
-   const e0=await etk(),p0=await permits();const r=await H().evaluate(()=>{const r=Commerce.transitAsk(G.p,G.emps[TZ.b],TZ.chain[0],TZ.chain[6]);MP1Host.host.publish();return r;});
+   const e0=await etk(),p0=await permits();
+   await closeAll(H());await H().evaluate(id=>UI.act('commerceNew',id),EB);
+   await H().locator('#cargoSource').selectOption(String(M.fx.chain[0]));
+   await H().locator('#cargoTarget').selectOption(String(M.fx.chain[6]));
+   await wait(H(),()=>document.getElementById('cargoReason').dataset.code==='permitNeeded');
+   assert.equal(await H().locator('#cargoTransitAsk').isDisabled(),true);
+   await H().locator('#cargoPermitTerm').selectOption('five');
+   await hit(H(),'#cargoTransitAsk');
+   const r=await H().evaluate(()=>{const t=G.commerce.transit.at(-1);return {id:t.id,st:t.st,term:t.term,legs:t.legs};});
+   assert.equal(r.term,'five');assert.equal(r.legs.length,2);
    assert.equal(r.st,'pending',JSON.stringify(r));await settle('z4a');await openCard(C(),r.id);await hit(C(),'#modal [data-a="transitVote"][data-x="'+r.id+':0"]');
    await H().waitForFunction(id=>G.commerce.transit.find(t=>t.id===id).st==='rejected',r.id,{timeout:20000});await settle('z4b');
    M.z4={id:r.id,e:await etk(),pt:await permits(),gB:await guestTx(B(),r.id),cardB:await card(B(),r.id)};
    assert.deepEqual(M.z4.e,e0);assert.deepEqual(M.z4.pt,p0);assert.equal(M.z4.gB.st,'rejected');assert.equal(M.z4.cardB,0);});
 
- await test('Z5 izin yenileme MP: C → B izni 40 gün; B YENİLEME İSTE → masa (izin + 36 ◈) → C KABUL → bitişten +360; host / B / C aynı bitiş',async()=>{
+ await test('Z5 misafir yenilemeyi seçer ve gönderir → Save8 → sahip dokunuşla onaylar → bitişten +1.800, tek ücret',async()=>{
    const end0=await H().evaluate(f=>{(G.emps[f.c].portTransit||={})[f.b]=G.day+40;MP1Host.host.publish();return G.emps[f.c].portTransit[f.b];},M.fx);await settle('z5a');
-   await closeAll(B());await B().evaluate(()=>UI.act('commerceTransit'));await sleep(300);const lc=await B().evaluate(c=>{const me=MP1Join.empireId;return c===me?0:c===0?me:c;},EC);
-   await hit(B(),'#modal .permitRow[data-o="'+lc+'"] [data-a="transitRenewAsk"]');const draft=await B().evaluate(()=>({give:UI.deal?.give,want:UI.deal?.want}));
-   assert.deepEqual(draft.want,[{t:'portTransit'}]);assert.deepEqual(draft.give,[{t:'res',r:'etk',v:36}]);await tap(B(),'[data-a="dealSend"]');
-   const id=await H().waitForFunction(([b,c])=>{const o=MP1Host.host.dip.offers.find(o=>o.from===b&&o.to===c&&o.status==='pending'&&o.want.some(i=>i.t==='portTransit'));return o?o.id:0;},[EB,EC],{timeout:20000,polling:200}).then(h=>h.jsonValue());
+   const effectBefore=await etk();
+   await closeAll(B());await B().evaluate(()=>UI.act('commerceTransit'));
+   const lc=await B().evaluate(c=>{const me=MP1Join.empireId;return c===me?0:c===0?me:c;},EC);
+   await hit(B(),'#modal .permitRow[data-o="'+lc+'"] .renewOwner');
+   assert.equal(await B().locator('#transitRenewBatch').isDisabled(),true);
+   await B().locator('#transitRenewTerm').selectOption('five');
+   await hit(B(),'#transitRenewBatch');
+   const id=await H().waitForFunction(([b,c])=>G.commerce.transit.find(t=>t.by===b&&t.b===c&&t.renew&&t.term==='five')?.id,[EB,EC],{timeout:20000}).then(h=>h.jsonValue());
+   assert.deepEqual(await etk(),effectBefore,'Gönderim ödeme yapmadı');
    let resumed=false;
    if(process.env.MP8_TRADE_RENEW_SAVE==='1'){
-     const pending=()=>H().evaluate(id=>JSON.stringify(MP1Host.host.dip.offers.find(o=>o.id===id)),id);
-     const offerBefore=await pending(),effectBefore=await etk();
+     const pending=()=>H().evaluate(id=>JSON.stringify(Commerce.transitGet(id)),id);
+     const offerBefore=await pending();
      await restart(await H().evaluate(()=>JSON.stringify(G.commerce)),'z5-kayit');
-     assert.equal(await pending(),offerBefore,'Yenileme teklifi ve kimliği kayıt sonrası aynı');
-     assert.deepEqual(await etk(),effectBefore,'Yükleme kendi kendine Etki harcamadı');
+     assert.equal(await pending(),offerBefore,'Yenileme ve kimliği kayıt sonrası aynı');
+     assert.deepEqual(await etk(),effectBefore,'Yükleme Etki harcamadı');
      assert.equal(await H().evaluate(f=>G.emps[f.c].portTransit[f.b],M.fx),end0);
      resumed=true;
    }
-   await wait(C(),id=>{
-     MP71Dip.tick();
-     return DiplomaticInbox.state().records.some(r=>r.mp===id&&r.status==='pending');
-   },id);
-   await C().evaluate(id=>ArchiveUI.record(DiplomaticInbox.state().records.find(r=>r.mp===id).id),id);
-   await hit(C(),'#inboxYes');await H().waitForFunction(([b,c,e])=>G.emps[c].portTransit[b]>e+300,[EB,EC,end0],{timeout:20000});await settle('z5b');
+   await openCard(C(),id);
+   assert.match(await C().locator('.transitReq[data-tx="'+id+'"]').innerText(),/1.800 gün/);
+   await hit(C(),'#modal [data-a="transitVote"][data-x="'+id+':1"]');
+   await H().waitForFunction(([b,c,e])=>G.emps[c].portTransit[b]===e+1800,[EB,EC,end0],{timeout:20000});await settle('z5b');
    const host=await H().evaluate(f=>G.emps[f.c].portTransit[f.b],M.fx);
    const gb=await B().evaluate(c=>{const me=MP1Join.empireId,l=c===me?0:c===0?me:c;return G.emps[l].portTransit?.[0];},EC);
    const gc=await C().evaluate(b=>{const me=MP1Join.empireId,l=b===me?0:b===0?me:b;return G.p.portTransit?.[l];},EB);
-   M.z5={end0,host,gb,gc,resumed};assert.ok(Math.abs(host-end0-360)<1e-6,'bitişten +360');assert.ok(Math.abs(gb-host)<1e-6,'B aynası aynı bitiş');assert.ok(Math.abs(gc-host)<1e-6,'C aynası aynı bitiş');});
+   const effectAfter=await etk();
+   M.z5={end0,host,gb,gc,resumed,effectBefore,effectAfter};
+   assert.equal(host-end0,1800);assert.equal(gb,host);assert.equal(gc,host);
+   assert.equal(effectBefore[EB]-effectAfter[EB],36);assert.equal(effectAfter[EC]-effectBefore[EC],36);
+   assert.notEqual((await cmd('C',{kind:'transitVote',id,yes:true})).status,'ok');
+ });
 
  await test('Z6 kayıt → kapanış → relay yeniden → yeni oda → misafirler döner: transit kayıtları ve X–Y konvoyu birebir; kargo bir kez teslim',async()=>{
    let v=null;for(let i=0;i<30;i++){await days(2);v=await H().evaluate(f=>G.commerce.convoys.find(v=>v.e===f.x&&v.status!=='delivered'&&v.step>0)||null,M.fx);if(v)break;}

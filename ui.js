@@ -3672,8 +3672,8 @@ const UI = {
     if (!atWar&&e.nap&&e.nap[o.id]>G.day) tags.push('🛡 Saldırmazlık · '+Math.ceil((e.nap[o.id]-G.day)/30)+' ay');
     if (!atWar&&e.pact&&e.pact[o.id]) tags.push('🤝 Ticaret paktı');
     if (!atWar&&e.ally&&e.ally[o.id]) tags.push('⚑ İttifak');
-    if(o.portTransit?.[e.id]>G.day)tags.push('⚓ Onun limanları sana açık · '+Math.ceil(o.portTransit[e.id]-G.day)+' gün');
-    if(e.portTransit?.[o.id]>G.day)tags.push('⚓ Senin limanların ona açık · '+Math.ceil(e.portTransit[o.id]-G.day)+' gün');
+    if(o.portTransit?.[e.id]>G.day)tags.push('⚓ Onun limanları sana açık · '+portTransitEndLabel(o.portTransit[e.id]));
+    if(e.portTransit?.[o.id]>G.day)tags.push('⚓ Senin limanların ona açık · '+portTransitEndLabel(e.portTransit[o.id]));
     if (o.passage&&o.passage[e.id]) tags.push('🚪 Onun sınırı sana açık');
     if (e.passage&&e.passage[o.id]) tags.push('🚪 Senin sınırın ona açık');
     if (e.visionFrom&&e.visionFrom[o.id]) tags.push('👁 Sana sensör paylaşımı');
@@ -5798,7 +5798,7 @@ const UI = {
       <button class="abtn ${this._dealHelp===o.id?'pri':''}" data-a="dealHelp" data-x="${o.id}">🛡 Savaşa Yardım Teklif Et</button>
       <button class="abtn" data-a="dealAdd" data-x="give:peaceWith">🤲 Barıştırma</button>
       ${G.p.portTransit?.[d.to]>G.day?`<button class="abtn dgr" data-a="revokePortTransit" data-x="${d.to}">Liman iznini geri al</button>`:''}
-      <button class="abtn" data-a="dealAdd" data-x="give:portTransit">⚓ Liman transit izni · 360 gün</button>
+      <button class="abtn" data-a="dealAdd" data-x="give:portTransit">⚓ Liman transit izni</button>
       <button class="abtn" data-a="dealAdd" data-x="give:passage">🚪 Geçiş izni</button>
     </div></div>`;
 
@@ -5819,7 +5819,7 @@ const UI = {
       <button class="abtn" data-a="dealAdd" data-x="want:warOn">⚔ Savaş sözü</button>
       <button class="abtn ${this._dealSupport===o.id?'pri':''}" data-a="dealSupport" data-x="${o.id}">⚔ Savaşa Destek İste</button>
       <button class="abtn" data-a="dealAdd" data-x="want:peaceWith">🤲 Barıştırma</button>
-      <button class="abtn" data-a="dealAdd" data-x="want:portTransit">⚓ Liman transit izni · 360 gün</button>
+      <button class="abtn" data-a="dealAdd" data-x="want:portTransit">⚓ Liman transit izni</button>
       <button class="abtn" data-a="dealAdd" data-x="want:passage">🚪 Geçiş izni</button>
     </div></div></div>`;
 
@@ -5927,6 +5927,16 @@ const UI = {
       });
       return;
     }
+    if(kind==='portTransit'){
+      const terms=['five','permanent'];
+      choose('Ticari transit süresi',terms.map(portTransitTermLabel),i=>{
+        const term=terms[i];if(!term)return;
+        const at=list.findIndex(it=>it.t==='portTransit');
+        if(at>=0)list[at]={t:'portTransit',term};else list.push({t:'portTransit',term});
+        this.drawDeal();
+      });
+      return;
+    }
     if (kind === 'tech'){
       const mine = Object.keys(src.techs || {});
       const theirs = (side === 'give') ? o : e;
@@ -5958,7 +5968,7 @@ const UI = {
       return;
     }
     if (kind === 'intel'){ list.push({t:'intel'}); this.drawDeal(); return; }
-    if (kind === 'passage'||kind==='portTransit'){ list.push({t:kind}); this.drawDeal(); return; }
+    if (kind === 'passage'){ list.push({t:kind}); this.drawDeal(); return; }
     if (kind === 'warOn'){
       const cands = G.emps.filter(x=>!x.dead && !x.wild && x.id !== 0 && x.id !== d.to && !x.crisisSide && e.contact[x.id] && (!own||!src.war[x.id]));
       if (!cands.length){ say('Savaş ilan edilecek uygun hedef yok'); return; }
@@ -8726,6 +8736,11 @@ const UI = {
   openMarket(){
     if (typeof marketInit !== 'function'){ say('Piyasa yok', 'war'); return; }
     const e = G.p;
+    if(this.boardSyncPending?.()){
+      const pane=$('diploPane');
+      this.surfaceReplace(pane,'<div class="dpBox"><div class="dpHd"><span>💱 GALAKTİK BORSA</span><button class="riX" data-a="closeMarket">✕</button></div><div class="dpBody">MP senkronu bekleniyor.</div></div>','market');
+      pane.classList.add('show');return;
+    }
     /* ═══ FAZ 78: BORSA KONSEY KARARIYLA AÇILIR ═══ */
     if (typeof marketOpen === 'function' && !marketOpen()){
       const pane0 = $('diploPane');
@@ -8796,6 +8811,8 @@ const UI = {
   boardStateText(L){const C=Commerce;return C.boardStates[L.st]||L.st;},
   boardHtml(){
     const C=Commerce,M=this.boardUi(),e=G.p,rows=this.boardRows(),day=G.day;
+    if(!['all','sell','buy','once','monthly'].includes(M.filter))M.filter='all';
+    if(!['list','new','offers','mine','contracts'].includes(M.tab))M.tab='list';
     const tabs=[['list','İlanlar'],['new','İlan Oluştur'],['offers','Bana Gelen Teklifler'],['mine','Benim İlanlarım'],['contracts','Aktif Sözleşmeler']];
     let h=`<div class="dpBox mktBoard"><div class="dpHd"><span>💱 GALAKTİK BORSA · İLAN PANOSU</span><button class="riX" data-a="closeMarket">✕</button></div><div class="dpBody">`;
     h+=`<div class="mini">Anlık takas yok: kabul edilen her ilan gerçek ticaret konvoyuyla teslim edilir (liman, izinli rota, kapasite, stok ve güvenlik kuralları aynen). İlan ve teklif mal ayırmaz; yükleme anında yeniden denetlenir. Etki (◈) ödemesi anlıktır. İlan ücreti ${C.boardFee()} ◈ yalnız ilan bir teklifle eşleşip sözleşme kurulduğunda (son onayda) bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.</div>`;
@@ -8812,8 +8829,9 @@ const UI = {
     const bidLine=(L,B)=>{const pay=B.ctr&&(B.st==='countered'||B.st==='agreed')?B.ctr:{r:B.r,v:B.v};return `${esc(C.boardTerms({r:B.r,v:B.v}))}${B.ctr?' · karşı teklif: '+esc(C.boardTerms(B.ctr)):''} — <i>${esc(C.bidStates[B.st]||B.st)}</i>${B.why?' · '+esc(B.why):''}`;};
     if(M.tab==='list'){
       h+=`<div class="act2">${[['all','Tümü'],['sell','Satılık'],['buy','Aranıyor'],['once','Tek sefer'],['monthly','Aylık']].map(([k,t])=>`<button class="abtn ${M.filter===k?'pri':''}" data-a="mktSel" data-x="filter:${k}">${t}</button>`).join('')}</div>`;
-      const list=rows.filter(L=>L.st==='open'&&L.by!==e.id&&(M.filter==='all'||L.side===M.filter||L.mode===M.filter));
-      if(!list.length)h+=`<div class="mini">Görebildiğin açık ilan yok (yalnız temas kurduğun devletlerin ilanları görünür).</div>`;
+      const active=rows.filter(L=>L.st==='open'&&L.until>day&&L.by!==e.id);
+      const list=active.filter(L=>M.filter==='all'||L.side===M.filter||L.mode===M.filter);
+      if(!list.length)h+=`<div class="mini">${active.length?'Seçtiğin filtrede ilan yok.':'Görebildiğin açık ilan yok. Yalnız karşılıklı temaslı devletlerin ilanları görünür.'}</div>`;
       for(const L of list){const mine=L.bids.find(B=>['pending','countered','agreed'].includes(B.st));
         h+=`<div class="box mktRow" data-id="${L.id}"><div class="bt"><span>#${L.id} · ${this.boardWho(L.by)}</span><b>${left(L)} gün</b></div><div class="bd">${line(L)}${mine?'<br>Teklifin: '+bidLine(L,mine):''}<br>${route(L,e.id,mine?{r:mine.r,v:mine.v}:L.price)}</div><div class="act2">`;
         if(mine){if(mine.st==='countered')h+=`<button class="abtn pri" data-a="mktReply" data-x="${L.id}:${mine.id}:accept:${L.rev}">KARŞI TEKLİFİ KABUL</button><button class="abtn" data-a="mktReply" data-x="${L.id}:${mine.id}:reject:${L.rev}">REDDET</button>`;
