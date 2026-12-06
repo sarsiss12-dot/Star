@@ -1,0 +1,318 @@
+{
+ "bareVsObs": [
+  {
+   "file": "K0-s500-16-42-bare.json",
+   "pair": "K0-s500-16-42-obs.json",
+   "months": 240,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "61d4085b028975718a64a316",
+   "lastRng": -1714859574,
+   "cpuA": 639025,
+   "cpuB": 575026
+  },
+  {
+   "file": "K0-ulu-9-11-bare.json",
+   "pair": "K0-ulu-9-11-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "910778124d695a274dae0d8f",
+   "lastRng": -1474537750,
+   "cpuA": 26047,
+   "cpuB": 24767
+  },
+  {
+   "file": "K1-s500-16-11-bare.json",
+   "pair": "K1-s500-16-11-obs.json",
+   "months": 240,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "ed149558fc3b86370899a90c",
+   "lastRng": 534834716,
+   "cpuA": 643687,
+   "cpuB": 594671
+  },
+  {
+   "file": "K1-s500-16-42-bare.json",
+   "pair": "K1-s500-16-42-obs.json",
+   "months": 240,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "0baac87e11b07d8dff23f4dd",
+   "lastRng": 1529746140,
+   "cpuA": 573047,
+   "cpuB": 520983
+  },
+  {
+   "file": "K1-ulu-9-11-bare.json",
+   "pair": "K1-ulu-9-11-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "1d24662e9971c2b8ed7d0b3d",
+   "lastRng": 1471917521,
+   "cpuA": 28471,
+   "cpuB": 25717
+  }
+ ],
+ "repeat": [
+  {
+   "file": "K1-s500-16-123-obs-rr.json",
+   "pair": "K1-s500-16-123-obs.json",
+   "months": 240,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "a31372d4b791be87f756cf13",
+   "lastRng": -1443355460,
+   "cpuA": 616405,
+   "cpuB": 572232,
+   "logs": {
+    "ev": [
+     "9019b08ddf97c752",
+     "9019b08ddf97c752",
+     369,
+     true
+    ],
+    "ep": [
+     "da77eebb3df2cf95",
+     "da77eebb3df2cf95",
+     170,
+     true
+    ],
+    "pact": [
+     "4949f981ecd42ea4",
+     "4949f981ecd42ea4",
+     181,
+     true
+    ],
+    "pactBreak": [
+     "461c06a26f15e727",
+     "461c06a26f15e727",
+     63,
+     true
+    ],
+    "fin": [
+     "6a4c5ed944d40dae",
+     "6a4c5ed944d40dae",
+     285,
+     true
+    ],
+    "disp": [
+     "711b463e5f3648a9",
+     "711b463e5f3648a9",
+     289,
+     true
+    ],
+    "notes": [
+     "6bd6ddf3ab1b0be9",
+     "6bd6ddf3ab1b0be9",
+     3135,
+     true
+    ],
+    "scan": [
+     "6a83aacd3040da26",
+     "6a83aacd3040da26",
+     240,
+     true
+    ]
+   },
+   "logsEq": true
+  },
+  {
+   "file": "K1-s500-16-42-obs-rr.json",
+   "pair": "K1-s500-16-42-obs.json",
+   "months": 240,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "0baac87e11b07d8dff23f4dd",
+   "lastRng": 1529746140,
+   "cpuA": 564860,
+   "cpuB": 520983,
+   "logs": {
+    "ev": [
+     "bbf9dd718b67f9fe",
+     "bbf9dd718b67f9fe",
+     567,
+     true
+    ],
+    "ep": [
+     "7da2079e5e77fee8",
+     "7da2079e5e77fee8",
+     262,
+     true
+    ],
+    "pact": [
+     "201d87728eb1567a",
+     "201d87728eb1567a",
+     115,
+     true
+    ],
+    "pactBreak": [
+     "75ce6d8bb3d9c0af",
+     "75ce6d8bb3d9c0af",
+     40,
+     true
+    ],
+    "fin": [
+     "a0aef4cbfd23c80d",
+     "a0aef4cbfd23c80d",
+     174,
+     true
+    ],
+    "disp": [
+     "5d9eb1b51d14e425",
+     "5d9eb1b51d14e425",
+     177,
+     true
+    ],
+    "notes": [
+     "d91cee1954246ab8",
+     "d91cee1954246ab8",
+     4699,
+     true
+    ],
+    "scan": [
+     "093958c6e13c26a5",
+     "093958c6e13c26a5",
+     240,
+     true
+    ]
+   },
+   "logsEq": true
+  },
+  {
+   "file": "K1-ulu-9-11-obs-rr.json",
+   "pair": "K1-ulu-9-11-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "1d24662e9971c2b8ed7d0b3d",
+   "lastRng": 1471917521,
+   "cpuA": 29744,
+   "cpuB": 25717,
+   "logs": {
+    "ev": [
+     "e765ed64be1d9ef5",
+     "e765ed64be1d9ef5",
+     9,
+     true
+    ],
+    "ep": [
+     "d83e3e87cf78137b",
+     "d83e3e87cf78137b",
+     3,
+     true
+    ],
+    "pact": [
+     "0f4c9f6aa826ec94",
+     "0f4c9f6aa826ec94",
+     15,
+     true
+    ],
+    "pactBreak": [
+     "4f53cda18c2baa0c",
+     "4f53cda18c2baa0c",
+     0,
+     true
+    ],
+    "fin": [
+     "923ec45278c6b33d",
+     "923ec45278c6b33d",
+     226,
+     true
+    ],
+    "disp": [
+     "9ad37315e895d5f7",
+     "9ad37315e895d5f7",
+     234,
+     true
+    ],
+    "notes": [
+     "c91018048be95d5c",
+     "c91018048be95d5c",
+     241,
+     true
+    ],
+    "scan": [
+     "b9ad2293fda20666",
+     "b9ad2293fda20666",
+     120,
+     true
+    ]
+   },
+   "logsEq": true
+  },
+  {
+   "file": "K1-ulu-9-23-obs-rr.json",
+   "pair": "K1-ulu-9-23-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "3dc82852dd6d38ed3bc3574e",
+   "lastRng": 811606043,
+   "cpuA": 29322,
+   "cpuB": 25905,
+   "logs": {
+    "ev": [
+     "b42eb8d31e592cfb",
+     "b42eb8d31e592cfb",
+     18,
+     true
+    ],
+    "ep": [
+     "1cf330d032cba883",
+     "1cf330d032cba883",
+     8,
+     true
+    ],
+    "pact": [
+     "4066fb97de83232b",
+     "4066fb97de83232b",
+     13,
+     true
+    ],
+    "pactBreak": [
+     "99491d65417b424d",
+     "99491d65417b424d",
+     2,
+     true
+    ],
+    "fin": [
+     "8afd6b8ebe322667",
+     "8afd6b8ebe322667",
+     190,
+     true
+    ],
+    "disp": [
+     "d135e60ca729f3b9",
+     "d135e60ca729f3b9",
+     196,
+     true
+    ],
+    "notes": [
+     "80fa19441c162119",
+     "80fa19441c162119",
+     234,
+     true
+    ],
+    "scan": [
+     "d8dde3568519ccaa",
+     "d8dde3568519ccaa",
+     120,
+     true
+    ]
+   },
+   "logsEq": true
+  }
+ ]
+}

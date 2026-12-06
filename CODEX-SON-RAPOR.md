@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[AI-OTOMATİK-AMBARGO-ÖLÇÜM.0 (Claude, yalnız teşhis, p58 kimliği korunur) · kriz dışı ilk AI ambargosu binde 4,7–6,3 uygun çift-ay; otomatik misilleme hedef eşiğini sormadan %100; 1.953 ilk kararın 14'ü çalışan ticarete denk; izin korunur, pakt iki yönde kırılır ve çoğunlukla kaçakçılık hattıyla döner; davranış ve eşikler DEĞİŞMEDİ](reports/codex/AI-OTOMATIK-AMBARGO-OLCUM0-SONUC.md)
+
 [TİCARET-MENZİL-3TEN5E.0 (Claude, p58 kimliği korunur, yayın yok) · Ticaret Limanı ve Ticaret İstasyonu (yalnız mevcut extended rolü) ikmal etabı 3 → 5 sıçrama; 3/4/5/6 matrisi, transit / ambargo / savaş / abluka, 4–5 sıçramada kaydet→yükle ve MP PASS; tam Node FAIL kümesi K0 ile aynı; geç oyun enerji geliri +%7–40 (denge kararı kullanıcıda), CPU borsalı/geç kayıtta medyan +%10–16; KISMEN (genel Save8 engeli açık)](reports/codex/TICARET-MENZIL-3TEN5E0-SONUC.md)
 
 [Ticari transit ve ilan görünürlüğü · Kanonik rota gerekçeleri, oyuncu onaylı toplu işlemler ve dört AI ilanı kanıtı, panel p95 belirsizliğiyle KISMEN.](reports/codex/TICARI-TRANSIT-ILAN-GORUNURLUK0-SONUC.md)
