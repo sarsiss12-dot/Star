@@ -1,0 +1,5 @@
+#!/bin/bash
+while pgrep -f "kampanya.sh <scratchpad>/run" >/dev/null; do sleep 20; done
+cd /home/user/Star
+research/ai-otomatik-ambargo-olcum0/kampanya.sh <scratchpad>/esd  "K1 <scratchpad>/k1 ulu 9 11 120 bare" "K0 <scratchpad>/k0 ulu 9 11 120 bare" "K1 <scratchpad>/k1 s500 16 42 240 bare" "K0 <scratchpad>/k0 s500 16 42 240 bare" "K1 <scratchpad>/k1 s500 16 11 240 bare"  "K1 <scratchpad>/k1 ulu 9 11 120 obs rr" "K1 <scratchpad>/k1 ulu 9 23 120 obs rr" "K1 <scratchpad>/k1 s500 16 42 240 obs rr" "K1 <scratchpad>/k1 s500 16 123 240 obs rr"
+echo esd-bitti

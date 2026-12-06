@@ -115,7 +115,7 @@ Koşular: 100/9 ve 500/16, tohum 11 / 23 / 42 / 123 / 404, K1 ve K0, 100/9 için
 | K1 | 500/16 | 11 / 23 / 42 / 123 / 404 | 17 / 16 / 17 / 18 / 18 | 87 / 61 / 100 / 61 / 62 | 178 / 178 / 171 / 184 / 167 | 4 / 4 / 4 / 5 / 4 | 208 / 354 / 172 / 279 / 104 | 107 / 44 / 221 / 150 / 224 | 450–595 |
 | K0 | 500/16 | 11 / 23 / 42 / 123 / 404 | 17 / 21 / 17 / 18 / 16 | 67 / 95 / 100 / 66 / 60 | 178 / 178 / 171 / 184 / 167 | 3 / 2 / 24 / 2 / 3 | 52 / 248 / 23 / 649 / 98 | 155 / 196 / 393 / 78 / 321 | 413–669 |
 
-K0 ↔ K1 başlangıç Save8 / RNG her tohumda aynı; ilk farklı ay: 100/9 tohum 11 → 9, 23 → 24, 42 → 11, 123 → 7, 404 → 26; 500/16 tohum 11 → 11, 23 → 13, 42 → 20, 123 → 20, 404 → 40. {{MEN}} Ayrışmadan sonra K0 ve K1 farklı dünyalardır; aşağıdaki K0/K1 farkları **menzil etkisi olarak sunulmaz**. Ayrışmadan önceki ilk kararlar iki kolda aynıdır (Save8 aynı): 100/9 tohum 23 (ay 15), 404 (ay 6) ve 500/16 tohum 42 (ay 9), 404 (ay 16); diğer koşularda ilk karar ayrışmadan sonradır (100/9: ay 14–45, 500/16: ay 36–56). Konsey ayı 100 olan koşularda Konsey kimse kurmadığı için 100. aydaki kendiliğinden kongreyle (`foundCouncilByConvention`, diplomacy.js:5448) doğdu.
+K0 ↔ K1 başlangıç Save8 / RNG her tohumda aynı; ilk farklı ay: 100/9 tohum 11 → 9, 23 → 24, 42 → 11, 123 → 7, 404 → 26; 500/16 tohum 11 → 11, 23 → 13, 42 → 20, 123 → 20, 404 → 40. İlk doğal 4–5 sıçrama tetiği (önceki fazın `research/ticaret-menzil-3ten5e0/esdeger.cjs` aracı; tetik = bir devletin ticaret ağında 4–5 sıçramalık bağ ya da konvoy rotasında ikmalsiz >3 sıçramalık etap): 100/9 tohum 11 → 9, 23 → 24, 42 → 11, 123 → 6, 404 → 26 (her tohumda tetik ayrışmayla aynı ay ya da bir ay önce); 500/16 tohum 11 → 11, 23 → 13, 404 → 40 (ayrışmayla aynı ay), ama **tohum 42 ve 123'te ayrışma (ay 20) gözlenen ilk tetikten (ay 21 / 24) önce** — bu iki tohumda ilk farkı açıklayan kanal bu tanıyla yakalanmadı (ör. pakt değeri `pactValue` ya da rota araması; araştırılmadı). K1@3 (K1 kaynağı, yalnız sınır 3) K0 ile 500/16'da 40 ay, 100/9'da 26 ay boyunca RNG'de birebir; Save8 yalnız 100/9 tohum 42 ay 20–22'de farklı, ay 23'te yeniden eşit (RNG her ay eşit → davranışsız, geçici kayıt alanı farkı; ürün kodu bu görevde incelenmedi). Ayrışmadan sonra K0 ve K1 farklı dünyalardır; aşağıdaki K0/K1 farkları **menzil etkisi olarak sunulmaz**. Ayrışmadan önceki ilk kararlar iki kolda aynıdır (Save8 aynı): 100/9 tohum 23 (ay 15), 404 (ay 6) ve 500/16 tohum 42 (ay 9), 404 (ay 16); diğer koşularda ilk karar ayrışmadan sonradır (100/9: ay 14–45, 500/16: ay 36–56). Konsey ayı 100 olan koşularda Konsey kimse kurmadığı için 100. aydaki kendiliğinden kongreyle (`foundCouncilByConvention`, diplomacy.js:5448) doğdu.
 
 ### T2 — Sıklık (5 tohum toplamı)
 
@@ -232,7 +232,19 @@ Okuma:
 
 ## 8. Kanıt güvenilirliği (gözlemci ↔ çıplak, tekrar)
 
-{{ESD}}
+| Denetim | Koşu | Ay | Başlangıç Save8 / RNG | Ay ay Save8 SHA-256 + RNG | Olay günlükleri (ev, ep, pact, pactBreak, fin, disp, notes, scan) SHA |
+|---|---|---|---|---|---|
+| gözlemci ↔ çıplak | K1 100/9 tohum 11 | 120 | eşit | 120 / 120 eşit | — |
+| gözlemci ↔ çıplak | K0 100/9 tohum 11 | 120 | eşit | 120 / 120 eşit | — |
+| gözlemci ↔ çıplak | K1 500/16 tohum 42 (krizli, ay 171) | 240 | eşit | 240 / 240 eşit | — |
+| gözlemci ↔ çıplak | K0 500/16 tohum 42 (krizli) | 240 | eşit | 240 / 240 eşit | — |
+| gözlemci ↔ çıplak | K1 500/16 tohum 11 (ek krizli tohum, ay 178) | 240 | eşit | 240 / 240 eşit | — |
+| tekrar (R/R) | K1 100/9 tohum 11 | 120 | eşit | 120 / 120 eşit | 8 / 8 eşit |
+| tekrar (R/R) | K1 100/9 tohum 23 | 120 | eşit | 120 / 120 eşit | 8 / 8 eşit |
+| tekrar (R/R) | K1 500/16 tohum 42 | 240 | eşit | 240 / 240 eşit | 8 / 8 eşit |
+| tekrar (R/R) | K1 500/16 tohum 123 | 240 | eşit | 240 / 240 eşit | 8 / 8 eşit |
+
+Gözlemci oyunun Save8 baytlarını ve RNG akışını hiçbir ayda değiştirmedi; aynı gözlemcili koşu iki kez çalıştırıldığında hem dünya hem olay sırası birebir aynı. Doğal ve zorlanmış veri ayrı araçlarda (kampanya.cjs doğal, ikili.cjs zorlanmış) ve ayrı tablolarda. K0 / K1 aynı gözlemci, aynı makine, aynı zaman ufukları. CPU: koşular 4 paralel işle yük altında koşturuldu (çıplak / gözlemcili oranı 0,90–0,95, yani gözlemcili koşu daha hızlı göründü); bu sayılar gözlemci maliyeti ölçümü değildir, ayrı performans ölçümü yapılmadı.
 
 ## 9. Tasarım seçenekleri (yalnız rapor; UYGULANMADI, karar kullanıcıda)
 
@@ -251,7 +263,7 @@ Hiçbiri uygulanmadı; eşikler, bekleme süreleri, misilleme ve ekonomi hesapla
 | B — Sıklık | TAMAM (örnek sınırı açık) | Erken / orta, iki boyut, iki kol: ilk karar / uygun çift-ay, misilleme oranı, asimetri, süre, kapanış, yeniden ambargo. 100/9 örneği küçük; güven aralığı uydurulmadı. |
 | C — İzin / aylık pakt | TAMAM | İzin kaydı korunur, iki yön temizlenene dek `portRight` kapalı, pakt iki yönde kırılır, yeni pakt gerekir; geri dönüş yolları (ticaret turu / aiTurn / kaçakçılık) ve ilk gerçek teslim ayrı. Doğal veride izinli ambargo çifti yok (0 / 1.953). |
 | D — Ambargocunun bedeli | KISMEN | Gözlenen ithalat kaybı 14 olayda listelendi; ağ / lüks düşüşünün nedensel payı ayrıştırılamadı (karşı-olgusal yasak). |
-| E — Kanıt güvenilirliği | {{E}} | §8. |
+| E — Kanıt güvenilirliği | TAMAM | §8. |
 | F — Yetki | TAMAM | Oyun kodu, eşik, UI, Save8, protokol, sürüm, Render, main, ücret değişikliği sıfır (§12). |
 
 ## 11. PASS / FAIL / NOT RUN
@@ -260,11 +272,14 @@ Hiçbiri uygulanmadı; eşikler, bekleme süreleri, misilleme ve ekonomi hesapla
 |---|---|
 | FAZ B iki devletli kontrol K1 (3 tohum) / K0 (3 tohum; tohum 11'de uygun çift yok) | PASS (mekanik beklenenle tutarlı) |
 | Doğal kampanya 20 koşu (2 boyut × 5 tohum × 2 kol), hedef ayları | PASS (hepsi tamamlandı) |
-{{ESDROWS}}
+| Gözlemci ↔ çıplak (100/9 tohum 11 K1 ve K0; 500/16 tohum 42 K1 ve K0, krizli; 500/16 tohum 11 K1, krizli) | PASS (5/5, her ay Save8 + RNG eşit) |
+| Tekrar R/R (100/9 tohum 11, 23; 500/16 tohum 42, 123; K1) | PASS (4/4, her ay Save8 + RNG + 8 olay günlüğü eşit) |
+| K0 ↔ K1 başlangıç eşitliği ve ilk ayrışma ayı (10 tohum-boyut) | PASS (başlangıç eşit; ayrışma ayları §5) |
+| K1@3 ≡ K0 (menzil aracı; 100/9 26 ay, 500/16 40 ay) | RNG her ayda eşit; Save8 100/9 tohum 42 ay 20–22'de geçici farklı (ay 23'te yeniden eşit) — not edildi, incelenmedi |
 | Tam Node (`node tests/run-all.js`) | NOT RUN — bu görev salt okunur; son tam koşu PR #97 kanıtında (`reports/codex/TICARET-MENZIL-3TEN5E0-SONUC.md`, K1 `3023a49`: FAIL kümesi K0 ile aynı). Yeni PASS iddiası yok. |
 | Chromium / MP tarayıcı testleri | NOT RUN — aynı gerekçe; son kanıt PR #97 raporunda. |
 | Fiziksel Android, gerçek internet, canlı Render | NOT RUN |
-| Performans | Ölçülmedi; gözlemcili 500/16 koşusu 413–669 s CPU (240 ay), çıplak koşu ile kıyas §8. PR #97'deki CPU riskleri açık. |
+| Performans | Ölçülmedi; gözlemcili 500/16 koşusu yük altında 413–669 s CPU (240 ay); çıplak / gözlemcili kıyası §8'de, performans kanıtı değildir. PR #97'deki CPU riskleri açık. |
 
 ## 12. Değişen dosyalar ve SHA
 
@@ -273,7 +288,36 @@ Başlangıç: `cb604ad5d73eb0161703aa3aff74275c5f9ef7d4`. Son SHA: PR başlığ�
 `git diff --name-only cb604ad..HEAD`:
 
 ```
-{{DIFF}}
+CODEX-SON-RAPOR.md
+reports/codex/AI-OTOMATIK-AMBARGO-OLCUM0-DEVIR.md
+reports/codex/AI-OTOMATIK-AMBARGO-OLCUM0-SONUC.md
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/BENIOKU.md
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/esdeger/esd.sh.txt
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/esdeger/esdeger-ham.tgz
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/esdeger/esdeger.json
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/ikili/ikili-K0.json
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/ikili/ikili-K0.log
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/ikili/ikili-K1.json
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/ikili/ikili-K1.log
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/ikili/ikili-ozet.md
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/kampanya/analiz.json.gz
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/kampanya/args.txt
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/kampanya/kampanya-ham.tgz
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/kampanya/pakt-kacakcilik.json
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/kampanya/tablolar-T1-T7.md
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/menzil/s500.json.gz
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/menzil/s500.log
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/menzil/ulu.json.gz
+reports/codex/evidence/ai-otomatik-ambargo-olcum0/menzil/ulu.log
+research/ai-otomatik-ambargo-olcum0/analiz.cjs
+research/ai-otomatik-ambargo-olcum0/esdeger.cjs
+research/ai-otomatik-ambargo-olcum0/gozlem.js
+research/ai-otomatik-ambargo-olcum0/ikili-ozet.cjs
+research/ai-otomatik-ambargo-olcum0/ikili.cjs
+research/ai-otomatik-ambargo-olcum0/kampanya.cjs
+research/ai-otomatik-ambargo-olcum0/kampanya.sh
+research/ai-otomatik-ambargo-olcum0/ozet.cjs
+research/ai-otomatik-ambargo-olcum0/pakt-kacakcilik.cjs
 ```
 
 Oyun kodu (19 çalışma zamanı dosyası), `tests/`, `RELEASE-MANIFEST.json`, `releases/`, `research/mp6`, Save8 biçimi ve MP aynası değişmedi. `CODEX-SON-RAPOR.md`'ye yalnız bağlantı satırı eklendi.
