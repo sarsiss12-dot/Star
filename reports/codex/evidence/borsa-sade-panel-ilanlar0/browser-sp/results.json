@@ -1,0 +1,562 @@
+{
+ "pass": 21,
+ "fail": 0,
+ "results": [
+  {
+   "name": "800x360 S0 kapalı kapılar: Konsey yok / borsa yasası yok / Arındırıcı → kilit; İLANLAR / form / İLAN VER yok",
+   "status": "PASS",
+   "a": {
+    "txt": " 💱 BORSA KAPALI ✕ Galaktik Borsa henüz kurulmadı Ortak bir takas merkezi ancak Galaktik Konseyin kararıyla açılır. Önce bir Galaktik Konsey kurulmalı. 🌐 KONSEY KUR ",
+    "tab": 0,
+    "post": 0,
+    "form": 0,
+    "quick": 0,
+    "show": true
+   },
+   "b": {
+    "txt": " 💱 BORSA KAPALI ✕ Galaktik Borsa henüz kurulmadı Ortak bir takas merkezi ancak Galaktik Konseyin kararıyla açılır. Konseyde \"Galaktik Borsayı Kur\" yasasını gündeme getir. 🌐 KONSEYE GİT ",
+    "tab": 0,
+    "post": 0,
+    "form": 0,
+    "quick": 0,
+    "show": true
+   },
+   "c": {
+    "r1": 0,
+    "r2": 0,
+    "txt": "\n        💱 BORSA KAPALI\n          ✕\n        \n          Galaktik Borsa henüz kur"
+   },
+   "pur": {
+    "txt": "\n        ☣ PAZAR KAPALI\n          ✕\n        \n          Fanatik Arındırıcılar\n          Galaktik Piyasa yabancılarla alış",
+    "form": 0
+   }
+  },
+  {
+   "name": "800x360 S2 30 karışık form dokunuşu: panel / form kökü aynı düğüm, tam yeniden kurma 0, kaydırma ve odak korunur, dünya değişmez",
+   "status": "PASS",
+   "full": 0,
+   "surfaceReplaceAll": 25,
+   "openMarket": 0,
+   "boardHtml": 0,
+   "boardView": 0,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 0,
+   "formChanged": 0,
+   "scrollReset": 0,
+   "focusLost": 0,
+   "btnReplaced": 0,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "keyboard": false
+  },
+  {
+   "name": "800x360 S1 sade ana ekran: tek İLANLAR girişi; anlık takas / form yok; İLANLAR → Liste (4 ilan); ‹ BORSA geri",
+   "status": "PASS",
+   "h": {
+    "tabs": [
+     "list"
+    ]
+   },
+   "l": {
+    "view": "list",
+    "rows": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "main": [
+     "list",
+     "new"
+    ],
+    "sub": [
+     "list",
+     "offers",
+     "mine",
+     "contracts"
+    ],
+    "eta": 4
+   },
+   "ov0": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "ov1": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "800x360 S6 dört temaslı AI ilanı + eski filtre güvenli Tümü (PR #96), beşinci temassız görünmez",
+   "status": "PASS",
+   "stale": 4,
+   "filters": {
+    "all": 4,
+    "sell": 2,
+    "buy": 2,
+    "once": 2,
+    "monthly": 2
+   }
+  },
+  {
+   "name": "800x360 S3 hızlı şablonlar: 300 Yiyecek kapasite engeli ve düzeltme; 20 Enerji/ay şablonu; son onaysız hiçbir şey değişmez, onayla tek ilan",
+   "status": "PASS",
+   "f": {
+    "cap": 152,
+    "dis": true,
+    "txt": "Hızlı: 300 Yiyecek · ?Hızlı: 20 Enerji/ay al · 15 Mineral/ay verYÖNSATIYORUMALIYORUMTESLİMTEK SEFER (kargo)AYLIK (sözleşme)KAYNAKEnerjiMineralYiyecekAlaşımTüketim MalıNulllitAether Gazı−1−10−100300+100+10+1 stok 3000Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ 152 birim.MİKTARI 152 BİRİME DÜŞÜRKARŞILIKSERBEST ( ? )SABİT FİYATİLAN SÜRESİ (gün)−30180+30Satılık: 300 Yiyecek · tek sefer ⇄ ? (teklif bekleniyor)Bu güzergâhlarda tek seferde en fazla 152 Yiyecek taşınabilir — miktarı düşür\n      💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+    "fix": true,
+    "v": 300
+   },
+   "m": {
+    "sum": "Aranıyor: 20 Enerji / 30 gün · 12 ay ⇄ 15 Mineral 💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+    "dis": false,
+    "why": null,
+    "fee": 8,
+    "M": {
+     "side": "buy",
+     "r": "ene",
+     "v": 20,
+     "mode": "monthly",
+     "pr": "min",
+     "pv": 15
+    }
+   },
+   "posted": {
+    "n": 1,
+    "tab": "mine"
+   }
+  },
+  {
+   "name": "800x360 S4 Liste ↔ Oluştur ↔ İlanlarım ↔ ana ekran geçişi taslağı korur",
+   "status": "PASS",
+   "d0": "{\"side\":\"sell\",\"r\":\"min\",\"v\":30,\"mode\":\"once\",\"every\":30,\"months\":12,\"days\":180,\"price\":{\"r\":\"ene\",\"v\":15}}"
+  },
+  {
+   "name": "800x360 S5 borsa bildirimi ilgili teklifi açar; SON ONAY · KABUL yalnız insanın dokunuşuyla",
+   "status": "PASS",
+   "tab": "offers",
+   "s": {
+    "view": "offers",
+    "row": true,
+    "inView": true,
+    "st": "open"
+   },
+   "a": {
+    "st": "matched",
+    "c": 1,
+    "paid": 8
+   }
+  },
+  {
+   "name": "844x390 S0 kapalı kapılar: Konsey yok / borsa yasası yok / Arındırıcı → kilit; İLANLAR / form / İLAN VER yok",
+   "status": "PASS",
+   "a": {
+    "txt": " 💱 BORSA KAPALI ✕ Galaktik Borsa henüz kurulmadı Ortak bir takas merkezi ancak Galaktik Konseyin kararıyla açılır. Önce bir Galaktik Konsey kurulmalı. 🌐 KONSEY KUR ",
+    "tab": 0,
+    "post": 0,
+    "form": 0,
+    "quick": 0,
+    "show": true
+   },
+   "b": {
+    "txt": " 💱 BORSA KAPALI ✕ Galaktik Borsa henüz kurulmadı Ortak bir takas merkezi ancak Galaktik Konseyin kararıyla açılır. Konseyde \"Galaktik Borsayı Kur\" yasasını gündeme getir. 🌐 KONSEYE GİT ",
+    "tab": 0,
+    "post": 0,
+    "form": 0,
+    "quick": 0,
+    "show": true
+   },
+   "c": {
+    "r1": 0,
+    "r2": 0,
+    "txt": "\n        💱 BORSA KAPALI\n          ✕\n        \n          Galaktik Borsa henüz kur"
+   },
+   "pur": {
+    "txt": "\n        ☣ PAZAR KAPALI\n          ✕\n        \n          Fanatik Arındırıcılar\n          Galaktik Piyasa yabancılarla alış",
+    "form": 0
+   }
+  },
+  {
+   "name": "844x390 S2 30 karışık form dokunuşu: panel / form kökü aynı düğüm, tam yeniden kurma 0, kaydırma ve odak korunur, dünya değişmez",
+   "status": "PASS",
+   "full": 0,
+   "surfaceReplaceAll": 25,
+   "openMarket": 0,
+   "boardHtml": 0,
+   "boardView": 0,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 0,
+   "formChanged": 0,
+   "scrollReset": 0,
+   "focusLost": 0,
+   "btnReplaced": 0,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "keyboard": false
+  },
+  {
+   "name": "844x390 S1 sade ana ekran: tek İLANLAR girişi; anlık takas / form yok; İLANLAR → Liste (4 ilan); ‹ BORSA geri",
+   "status": "PASS",
+   "h": {
+    "tabs": [
+     "list"
+    ]
+   },
+   "l": {
+    "view": "list",
+    "rows": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "main": [
+     "list",
+     "new"
+    ],
+    "sub": [
+     "list",
+     "offers",
+     "mine",
+     "contracts"
+    ],
+    "eta": 4
+   },
+   "ov0": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "ov1": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "844x390 S6 dört temaslı AI ilanı + eski filtre güvenli Tümü (PR #96), beşinci temassız görünmez",
+   "status": "PASS",
+   "stale": 4,
+   "filters": {
+    "all": 4,
+    "sell": 2,
+    "buy": 2,
+    "once": 2,
+    "monthly": 2
+   }
+  },
+  {
+   "name": "844x390 S3 hızlı şablonlar: 300 Yiyecek kapasite engeli ve düzeltme; 20 Enerji/ay şablonu; son onaysız hiçbir şey değişmez, onayla tek ilan",
+   "status": "PASS",
+   "f": {
+    "cap": 152,
+    "dis": true,
+    "txt": "Hızlı: 300 Yiyecek · ?Hızlı: 20 Enerji/ay al · 15 Mineral/ay verYÖNSATIYORUMALIYORUMTESLİMTEK SEFER (kargo)AYLIK (sözleşme)KAYNAKEnerjiMineralYiyecekAlaşımTüketim MalıNulllitAether Gazı−1−10−100300+100+10+1 stok 3000Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ 152 birim.MİKTARI 152 BİRİME DÜŞÜRKARŞILIKSERBEST ( ? )SABİT FİYATİLAN SÜRESİ (gün)−30180+30Satılık: 300 Yiyecek · tek sefer ⇄ ? (teklif bekleniyor)Bu güzergâhlarda tek seferde en fazla 152 Yiyecek taşınabilir — miktarı düşür\n      💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+    "fix": true,
+    "v": 300
+   },
+   "m": {
+    "sum": "Aranıyor: 20 Enerji / 30 gün · 12 ay ⇄ 15 Mineral 💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+    "dis": false,
+    "why": null,
+    "fee": 8,
+    "M": {
+     "side": "buy",
+     "r": "ene",
+     "v": 20,
+     "mode": "monthly",
+     "pr": "min",
+     "pv": 15
+    }
+   },
+   "posted": {
+    "n": 1,
+    "tab": "mine"
+   }
+  },
+  {
+   "name": "844x390 S4 Liste ↔ Oluştur ↔ İlanlarım ↔ ana ekran geçişi taslağı korur",
+   "status": "PASS",
+   "d0": "{\"side\":\"sell\",\"r\":\"min\",\"v\":30,\"mode\":\"once\",\"every\":30,\"months\":12,\"days\":180,\"price\":{\"r\":\"ene\",\"v\":15}}"
+  },
+  {
+   "name": "844x390 S5 borsa bildirimi ilgili teklifi açar; SON ONAY · KABUL yalnız insanın dokunuşuyla",
+   "status": "PASS",
+   "tab": "offers",
+   "s": {
+    "view": "offers",
+    "row": true,
+    "inView": true,
+    "st": "open"
+   },
+   "a": {
+    "st": "matched",
+    "c": 1,
+    "paid": 8
+   }
+  },
+  {
+   "name": "915x412 S0 kapalı kapılar: Konsey yok / borsa yasası yok / Arındırıcı → kilit; İLANLAR / form / İLAN VER yok",
+   "status": "PASS",
+   "a": {
+    "txt": " 💱 BORSA KAPALI ✕ Galaktik Borsa henüz kurulmadı Ortak bir takas merkezi ancak Galaktik Konseyin kararıyla açılır. Önce bir Galaktik Konsey kurulmalı. 🌐 KONSEY KUR ",
+    "tab": 0,
+    "post": 0,
+    "form": 0,
+    "quick": 0,
+    "show": true
+   },
+   "b": {
+    "txt": " 💱 BORSA KAPALI ✕ Galaktik Borsa henüz kurulmadı Ortak bir takas merkezi ancak Galaktik Konseyin kararıyla açılır. Konseyde \"Galaktik Borsayı Kur\" yasasını gündeme getir. 🌐 KONSEYE GİT ",
+    "tab": 0,
+    "post": 0,
+    "form": 0,
+    "quick": 0,
+    "show": true
+   },
+   "c": {
+    "r1": 0,
+    "r2": 0,
+    "txt": "\n        💱 BORSA KAPALI\n          ✕\n        \n          Galaktik Borsa henüz kur"
+   },
+   "pur": {
+    "txt": "\n        ☣ PAZAR KAPALI\n          ✕\n        \n          Fanatik Arındırıcılar\n          Galaktik Piyasa yabancılarla alış",
+    "form": 0
+   }
+  },
+  {
+   "name": "915x412 S2 30 karışık form dokunuşu: panel / form kökü aynı düğüm, tam yeniden kurma 0, kaydırma ve odak korunur, dünya değişmez",
+   "status": "PASS",
+   "full": 0,
+   "surfaceReplaceAll": 25,
+   "openMarket": 0,
+   "boardHtml": 0,
+   "boardView": 0,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 0,
+   "formChanged": 0,
+   "scrollReset": 0,
+   "focusLost": 0,
+   "btnReplaced": 0,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "keyboard": false
+  },
+  {
+   "name": "915x412 S1 sade ana ekran: tek İLANLAR girişi; anlık takas / form yok; İLANLAR → Liste (4 ilan); ‹ BORSA geri",
+   "status": "PASS",
+   "h": {
+    "tabs": [
+     "list"
+    ]
+   },
+   "l": {
+    "view": "list",
+    "rows": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "main": [
+     "list",
+     "new"
+    ],
+    "sub": [
+     "list",
+     "offers",
+     "mine",
+     "contracts"
+    ],
+    "eta": 4
+   },
+   "ov0": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "ov1": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "915x412 S6 dört temaslı AI ilanı + eski filtre güvenli Tümü (PR #96), beşinci temassız görünmez",
+   "status": "PASS",
+   "stale": 4,
+   "filters": {
+    "all": 4,
+    "sell": 2,
+    "buy": 2,
+    "once": 2,
+    "monthly": 2
+   }
+  },
+  {
+   "name": "915x412 S3 hızlı şablonlar: 300 Yiyecek kapasite engeli ve düzeltme; 20 Enerji/ay şablonu; son onaysız hiçbir şey değişmez, onayla tek ilan",
+   "status": "PASS",
+   "f": {
+    "cap": 152,
+    "dis": true,
+    "txt": "Hızlı: 300 Yiyecek · ?Hızlı: 20 Enerji/ay al · 15 Mineral/ay verYÖNSATIYORUMALIYORUMTESLİMTEK SEFER (kargo)AYLIK (sözleşme)KAYNAKEnerjiMineralYiyecekAlaşımTüketim MalıNulllitAether Gazı−1−10−100300+100+10+1 stok 3000Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ 152 birim.MİKTARI 152 BİRİME DÜŞÜRKARŞILIKSERBEST ( ? )SABİT FİYATİLAN SÜRESİ (gün)−30180+30Satılık: 300 Yiyecek · tek sefer ⇄ ? (teklif bekleniyor)Bu güzergâhlarda tek seferde en fazla 152 Yiyecek taşınabilir — miktarı düşür\n      💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+    "fix": true,
+    "v": 300
+   },
+   "m": {
+    "sum": "Aranıyor: 20 Enerji / 30 gün · 12 ay ⇄ 15 Mineral 💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+    "dis": false,
+    "why": null,
+    "fee": 8,
+    "M": {
+     "side": "buy",
+     "r": "ene",
+     "v": 20,
+     "mode": "monthly",
+     "pr": "min",
+     "pv": 15
+    }
+   },
+   "posted": {
+    "n": 1,
+    "tab": "mine"
+   }
+  },
+  {
+   "name": "915x412 S4 Liste ↔ Oluştur ↔ İlanlarım ↔ ana ekran geçişi taslağı korur",
+   "status": "PASS",
+   "d0": "{\"side\":\"sell\",\"r\":\"min\",\"v\":30,\"mode\":\"once\",\"every\":30,\"months\":12,\"days\":180,\"price\":{\"r\":\"ene\",\"v\":15}}"
+  },
+  {
+   "name": "915x412 S5 borsa bildirimi ilgili teklifi açar; SON ONAY · KABUL yalnız insanın dokunuşuyla",
+   "status": "PASS",
+   "tab": "offers",
+   "s": {
+    "view": "offers",
+    "row": true,
+    "inView": true,
+    "st": "open"
+   },
+   "a": {
+    "st": "matched",
+    "c": 1,
+    "paid": 8
+   }
+  }
+ ],
+ "metrics": {
+  "root": "/home/user/Star",
+  "base": false,
+  "perf": false,
+  "views": {
+   "800x360": {
+    "s2": {
+     "full": 0,
+     "surfaceReplaceAll": 25,
+     "openMarket": 0,
+     "boardHtml": 0,
+     "boardView": 0,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 0,
+     "formChanged": 0,
+     "scrollReset": 0,
+     "focusLost": 0,
+     "btnReplaced": 0,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 800,
+      "hScroll": false,
+      "offscreen": []
+     },
+     "keyboard": false
+    },
+    "errors": []
+   },
+   "844x390": {
+    "s2": {
+     "full": 0,
+     "surfaceReplaceAll": 25,
+     "openMarket": 0,
+     "boardHtml": 0,
+     "boardView": 0,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 0,
+     "formChanged": 0,
+     "scrollReset": 0,
+     "focusLost": 0,
+     "btnReplaced": 0,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 844,
+      "hScroll": false,
+      "offscreen": []
+     },
+     "keyboard": false
+    },
+    "errors": []
+   },
+   "915x412": {
+    "s2": {
+     "full": 0,
+     "surfaceReplaceAll": 25,
+     "openMarket": 0,
+     "boardHtml": 0,
+     "boardView": 0,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 0,
+     "formChanged": 0,
+     "scrollReset": 0,
+     "focusLost": 0,
+     "btnReplaced": 0,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 915,
+      "hScroll": false,
+      "offscreen": []
+     },
+     "keyboard": false
+    },
+    "errors": []
+   }
+  }
+ }
+}

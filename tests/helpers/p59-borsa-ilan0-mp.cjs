@@ -16,7 +16,9 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
  const EB=await B.evaluate(()=>MP1Join.empireId),EC=await C.evaluate(()=>MP1Join.empireId);
  const closeAll=p=>p.evaluate(()=>{try{UI.closeModal();}catch{}try{if(document.getElementById('diploPane')?.classList.contains('show'))UI.act('closeDiplo');}catch{}});
  const days=n=>H.evaluate(n=>{for(let i=0;i<n*2;i++){G.day+=.5;dailyTick(.5);}MP1Host.host.publish();},n);
- const pane=async p=>{await closeAll(p);await p.evaluate(()=>UI.act('marketPane'));await sleep(250);};
+ /* BORSA-SADE-PANEL-İLANLAR.0 (bilinçli güncelleme): araç düğmesi sade Borsa ana ekranını açar; ilan bölümüne gerçek kullanıcı akışı olan tek İLANLAR
+    girişine dokunularak geçilir (K0'da ana ekran yok → adım atlanır). */
+ const pane=async p=>{await closeAll(p);await p.evaluate(()=>UI.act('marketPane'));await sleep(250);if(await p.locator('#diploPane .mktHome').count())await tap(p,'#diploPane .mktEnter [data-a="mktTab"]');};
  const res=(p,cid)=>p.waitForFunction(cid=>{const r=MP1Join.results.find(r=>r.cid===cid);return r?{status:r.status,code:r.code||null,why:r.why||null}:null;},cid,{timeout:20000,polling:150}).then(h=>h.jsonValue());
  const board=(p)=>p.evaluate(()=>UI.boardRows().map(L=>({id:L.id,by:L.by,r:L.r,v:L.v,st:L.st,rev:L.rev,bids:L.bids.map(B=>({id:B.id,by:B.by,r:B.r,v:B.v,st:B.st}))})));
 

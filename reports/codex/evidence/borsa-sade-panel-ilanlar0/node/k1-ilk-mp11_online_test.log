@@ -1,0 +1,59 @@
+✓ public bind is refused without TLS or trusted proxy, without https origins, or with MP1_DEV; loopback stays a dev default
+✓ behind a trusted proxy: plain HTTP is redirected (308) or refused (403 for WebSocket), HSTS on HTTPS, /healthz always answers
+✓ room creation is limited per IP (10/min by default); guessing and joining limits stay as in MP.1
+✓ platform restart (SIGTERM path): every room closes with reason server-restart and the CLI exits cleanly
+✗ smoke tool passes against direct TLS (wss) with a certificate — AssertionError [ERR_ASSERTION]: PASS sağlık uç noktası /healthz
+PASS oyun sayfası: MP betikleri, güvenlik başlıkları, HSTS
+FAIL runtime dosyaları RELEASE-MANIFEST ile bayt bayt aynı (index.html hariç, enjekte) — ui.js farklı
+PASS eski /mp/join → /mp/play yönlendirmesi ve misafir sayfası sıkı CSP
+PASS sürüm işareti /mp/version: MP sürümü, oyun build'i ve MP dosyaları bu çalışma ağacıyla aynı — MP.8.9b57 · 96h10p58
+PASS geliştirme uç noktaları kapalı (/mp/stats 404)
+PASS WSS oda kurma (host) — 10 ms
+PASS misafir koda katılır, mesajlar iki yönde iletilir — katılım+gidiş-dönüş 20 ms
+PASS yanlış host anahtarı reddedilir (kod tek başına yetmez)
+PASS yabancı Origin reddedilir (403)
+PASS oda kapatma: misafir room-closed alır, eski kod "room-closed" der
+SMOKE FAIL 10/11
+
+false !== true
+
+    at /home/user/Star/tests/mp11_online_test.js:86:12
+    at async /home/user/Star/tests/mp11_online_test.js:144:33
+✗ smoke tool passes through a TLS-terminating reverse proxy (MP1_TRUST_PROXY, X-Forwarded-*), including http→https on the relay port — AssertionError [ERR_ASSERTION]: PASS sağlık uç noktası /healthz
+PASS oyun sayfası: MP betikleri, güvenlik başlıkları, HSTS
+FAIL runtime dosyaları RELEASE-MANIFEST ile bayt bayt aynı (index.html hariç, enjekte) — ui.js farklı
+PASS eski /mp/join → /mp/play yönlendirmesi ve misafir sayfası sıkı CSP
+PASS sürüm işareti /mp/version: MP sürümü, oyun build'i ve MP dosyaları bu çalışma ağacıyla aynı — MP.8.9b57 · 96h10p58
+PASS geliştirme uç noktaları kapalı (/mp/stats 404)
+PASS WSS oda kurma (host) — 3 ms
+PASS misafir koda katılır, mesajlar iki yönde iletilir — katılım+gidiş-dönüş 22 ms
+PASS yanlış host anahtarı reddedilir (kod tek başına yetmez)
+PASS yabancı Origin reddedilir (403)
+PASS oda kapatma: misafir room-closed alır, eski kod "room-closed" der
+SMOKE FAIL 10/11
+
+false !== true
+
+    at /home/user/Star/tests/mp11_online_test.js:92:110
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /home/user/Star/tests/mp11_online_test.js:144:33
+✗ Dockerfile copies a complete, secret-free file set: the relay runs from only those files and passes the smoke test — AssertionError [ERR_ASSERTION]: PASS sağlık uç noktası /healthz
+PASS oyun sayfası: MP betikleri, güvenlik başlıkları, HSTS
+FAIL runtime dosyaları RELEASE-MANIFEST ile bayt bayt aynı (index.html hariç, enjekte) — ui.js farklı
+PASS eski /mp/join → /mp/play yönlendirmesi ve misafir sayfası sıkı CSP
+PASS sürüm işareti /mp/version: MP sürümü, oyun build'i ve MP dosyaları bu çalışma ağacıyla aynı — MP.8.9b57 · 96h10p58
+PASS geliştirme uç noktaları kapalı (/mp/stats 404)
+PASS WSS oda kurma (host) — 9 ms
+PASS misafir koda katılır, mesajlar iki yönde iletilir — katılım+gidiş-dönüş 31 ms
+PASS yanlış host anahtarı reddedilir (kod tek başına yetmez)
+PASS yabancı Origin reddedilir (403)
+PASS oda kapatma: misafir room-closed alır, eski kod "room-closed" der
+SMOKE FAIL 10/11
+
+false !== true
+
+    at /home/user/Star/tests/mp11_online_test.js:112:108
+    at async /home/user/Star/tests/mp11_online_test.js:144:33
+✓ host in background (Android hidden tab / screen lock): lobby tells guests why the game is paused; MP.0 call without a reason is unchanged
+✓ no secrets in the deployable sources: no private keys, tokens or real hostnames in research/mp1 and deploy files
+GEÇEN: 6 KALAN: 3

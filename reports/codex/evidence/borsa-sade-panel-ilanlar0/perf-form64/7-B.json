@@ -1,0 +1,115 @@
+{
+ "pass": 3,
+ "fail": 0,
+ "results": [
+  {
+   "name": "800x360 P 64 ilan: form açılışı + 30 alan güncellemesi (p50 / p95) ve çağrı sayıları",
+   "status": "PASS",
+   "n": 120,
+   "init50": 1.5,
+   "init95": 2.1,
+   "edit50": 1,
+   "edit95": 2,
+   "counts": {},
+   "initCounts": {
+    "openMarket": 12,
+    "boardHtml": 12,
+    "boardView": 12,
+    "diploReplace": 12,
+    "surfaceReplace": 12
+   }
+  },
+  {
+   "name": "844x390 P 64 ilan: form açılışı + 30 alan güncellemesi (p50 / p95) ve çağrı sayıları",
+   "status": "PASS",
+   "n": 120,
+   "init50": 1.7,
+   "init95": 2.4,
+   "edit50": 0.9,
+   "edit95": 1.9,
+   "counts": {},
+   "initCounts": {
+    "openMarket": 12,
+    "boardHtml": 12,
+    "boardView": 12,
+    "diploReplace": 12,
+    "surfaceReplace": 12
+   }
+  },
+  {
+   "name": "915x412 P 64 ilan: form açılışı + 30 alan güncellemesi (p50 / p95) ve çağrı sayıları",
+   "status": "PASS",
+   "n": 120,
+   "init50": 1,
+   "init95": 1.4,
+   "edit50": 1,
+   "edit95": 2,
+   "counts": {},
+   "initCounts": {
+    "openMarket": 12,
+    "boardHtml": 12,
+    "boardView": 12,
+    "diploReplace": 12,
+    "surfaceReplace": 12
+   }
+  }
+ ],
+ "metrics": {
+  "root": "/home/user/Star",
+  "base": false,
+  "perf": true,
+  "views": {
+   "800x360": {
+    "perf": {
+     "n": 120,
+     "init50": 1.5,
+     "init95": 2.1,
+     "edit50": 1,
+     "edit95": 2,
+     "counts": {},
+     "initCounts": {
+      "openMarket": 12,
+      "boardHtml": 12,
+      "boardView": 12,
+      "diploReplace": 12,
+      "surfaceReplace": 12
+     }
+    }
+   },
+   "844x390": {
+    "perf": {
+     "n": 120,
+     "init50": 1.7,
+     "init95": 2.4,
+     "edit50": 0.9,
+     "edit95": 1.9,
+     "counts": {},
+     "initCounts": {
+      "openMarket": 12,
+      "boardHtml": 12,
+      "boardView": 12,
+      "diploReplace": 12,
+      "surfaceReplace": 12
+     }
+    }
+   },
+   "915x412": {
+    "perf": {
+     "n": 120,
+     "init50": 1,
+     "init95": 1.4,
+     "edit50": 1,
+     "edit95": 2,
+     "counts": {},
+     "initCounts": {
+      "openMarket": 12,
+      "boardHtml": 12,
+      "boardView": 12,
+      "diploReplace": 12,
+      "surfaceReplace": 12
+     }
+    }
+   }
+  }
+ }
+}
