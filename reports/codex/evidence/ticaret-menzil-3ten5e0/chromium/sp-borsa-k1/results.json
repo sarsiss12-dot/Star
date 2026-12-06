@@ -1,0 +1,471 @@
+{
+ "root": "/home/user/Star",
+ "views": [
+  "800x360",
+  "844x390",
+  "915x412"
+ ],
+ "pass": 3,
+ "fail": 0,
+ "results": [
+  {
+   "name": "800x360 dört temaslı AI ilanı ve eski filtre",
+   "status": "PASS",
+   "fixture": {
+    "raw": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "viewer": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   "stale": {
+    "filter": "all",
+    "tab": "list",
+    "rows": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "cards": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "A TEKLİF VER#2 · Tharaeth Lejyonu180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+   },
+   "filters": {
+    "all": {
+     "filter": "all",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "A TEKLİF VER#2 · Tharaeth Lejyonu180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "sell": {
+     "filter": "sell",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      3
+     ],
+     "text": "en ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · Karvar Egemenliği179 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı179 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "buy": {
+     "filter": "buy",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      2,
+      4
+     ],
+     "text": " da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#2 · Tharaeth Lejyonu178 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası178 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "once": {
+     "filter": "once",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2
+     ],
+     "text": "an OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · Karvar Egemenliği177 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#2 · Tharaeth Lejyonu177 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "monthly": {
+     "filter": "monthly",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      3,
+      4
+     ],
+     "text": "n onayda) bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#3 · İxir Tahtı176 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası176 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    }
+   },
+   "restored": {
+    "same": true,
+    "ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "trace": [
+    {
+     "action": "contact",
+     "ids": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "expire",
+     "ids": [
+      3,
+      4
+     ]
+    },
+    {
+     "action": "dead",
+     "ids": [
+      4
+     ]
+    },
+    {
+     "action": "close",
+     "ids": []
+    }
+   ]
+  },
+  {
+   "name": "844x390 dört temaslı AI ilanı ve eski filtre",
+   "status": "PASS",
+   "fixture": {
+    "raw": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "viewer": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   "stale": {
+    "filter": "all",
+    "tab": "list",
+    "rows": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "cards": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "A TEKLİF VER#2 · Tharaeth Lejyonu180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+   },
+   "filters": {
+    "all": {
+     "filter": "all",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "A TEKLİF VER#2 · Tharaeth Lejyonu180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "sell": {
+     "filter": "sell",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      3
+     ],
+     "text": "en ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · Karvar Egemenliği179 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı179 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "buy": {
+     "filter": "buy",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      2,
+      4
+     ],
+     "text": " da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#2 · Tharaeth Lejyonu178 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası178 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "once": {
+     "filter": "once",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2
+     ],
+     "text": "an OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · Karvar Egemenliği177 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#2 · Tharaeth Lejyonu177 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "monthly": {
+     "filter": "monthly",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      3,
+      4
+     ],
+     "text": "n onayda) bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#3 · İxir Tahtı176 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası176 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    }
+   },
+   "restored": {
+    "same": true,
+    "ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "trace": [
+    {
+     "action": "contact",
+     "ids": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "expire",
+     "ids": [
+      3,
+      4
+     ]
+    },
+    {
+     "action": "dead",
+     "ids": [
+      4
+     ]
+    },
+    {
+     "action": "close",
+     "ids": []
+    }
+   ]
+  },
+  {
+   "name": "915x412 dört temaslı AI ilanı ve eski filtre",
+   "status": "PASS",
+   "fixture": {
+    "raw": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "viewer": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   "stale": {
+    "filter": "all",
+    "tab": "list",
+    "rows": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "cards": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "A TEKLİF VER#2 · Tharaeth Lejyonu180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+   },
+   "filters": {
+    "all": {
+     "filter": "all",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "A TEKLİF VER#2 · Tharaeth Lejyonu180 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı180 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası180 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "sell": {
+     "filter": "sell",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      3
+     ],
+     "text": "en ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · Karvar Egemenliği179 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#3 · İxir Tahtı179 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "buy": {
+     "filter": "buy",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      2,
+      4
+     ],
+     "text": " da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#2 · Tharaeth Lejyonu178 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası178 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "once": {
+     "filter": "once",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      1,
+      2
+     ],
+     "text": "an OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#1 · Karvar Egemenliği177 günSatılık: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VER#2 · Tharaeth Lejyonu177 günAranıyor: 20 Mineral · tek sefer ⇄ 15 EnerjiTeslim yolu yok: Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    },
+    "monthly": {
+     "filter": "monthly",
+     "tab": "list",
+     "rows": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cards": [
+      3,
+      4
+     ],
+     "text": "n onayda) bir kez alınır; eşleşmeyen, iptal edilen ya da süresi dolan ilandan ücret alınmaz.İlanlarİlan OluşturBana Gelen TekliflerBenim İlanlarımAktif SözleşmelerTümüSatılıkAranıyorTek seferAylık#3 · İxir Tahtı176 günSatılık: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VER#4 · Rhyvaur Şurası176 günAranıyor: 20 Mineral / 30 gün · 12 ay ⇄ 15 EnerjiTeslim yolu yok: Ortak liman hattı yokSABİT FİYATA TEKLİF VERREFERANS KURLAR (yalnız bilgi — dönüştürücü değil)⚡ Enerji1.00◆ Mineral1.40▰ Alaşım3.20"
+    }
+   },
+   "restored": {
+    "same": true,
+    "ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "trace": [
+    {
+     "action": "contact",
+     "ids": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "action": "expire",
+     "ids": [
+      3,
+      4
+     ]
+    },
+    {
+     "action": "dead",
+     "ids": [
+      4
+     ]
+    },
+    {
+     "action": "close",
+     "ids": []
+    }
+   ]
+  }
+ ]
+}
