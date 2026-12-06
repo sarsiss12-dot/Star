@@ -176,9 +176,13 @@ function refreshLuxury(e){
 }
 
 /* ---------- ticaret ağı ---------- */
-/* Aynı imparatorluğun ≤3 sıçrama uzaklıktaki koloni sistemleri arasında
+/* Aynı imparatorluğun ≤5 sıçrama uzaklıktaki koloni sistemleri arasında
    otomatik bağlantı kurulur. Yol üzerinde savaş hâlindeki bir düşman
    sistemi varsa bağlantı kesilir. */
+/* TİCARET-MENZİL-3TEN5E.0: ticari ikmal etabının tek kanonik sıçrama (hiperyol kenarı) sınırı.
+   Yalnız ticaret ağı (tradeHubBfs, pactValue) ve Commerce rota/konvoy kuralları okur; filo, ikmal,
+   savaş, keşif menzilleri bundan bağımsızdır. Eski değer 3. */
+const TRADE_HOP_LIMIT = 5;
 /* ticaret merkezi = Ticaret Limanı kurulu koloni sistemi */
 function tradeHubs(e){
   const out = [];
@@ -219,7 +223,7 @@ function tradeHubBfs(start){
   const vis = new Set([start]);
   while (q.length){
     const cur = q.shift();
-    if (cur.d >= 3) continue;
+    if (cur.d >= TRADE_HOP_LIMIT) continue;
     for (const l of G.sys[cur.id].lanes){
       if (vis.has(l)) continue;
       vis.add(l);
@@ -291,7 +295,7 @@ function pactValue(e, o){
   const myHubs = tradeHubs(e), theirHubs = tradeHubs(o);
   let links = 0;
   for (const a of myHubs) for (const b of theirHubs){
-    if (hopDist(a, b, 3) <= 3) links++;
+    if (hopDist(a, b, TRADE_HOP_LIMIT) <= TRADE_HOP_LIMIT) links++;
   }
   const theirLux = ownLuxury(o), mine = ownLuxury(e);
   const newLux = LUX_KEYS.filter(k => theirLux[k] && !mine[k]);
