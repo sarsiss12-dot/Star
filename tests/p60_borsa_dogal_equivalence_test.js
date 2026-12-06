@@ -9,6 +9,7 @@
        eşleşmede bir kez öder.
    (4) Aday kendi içinde belirlenimci: aynı tohum iki ayrı süreçte 36 ay Save8 + RNG birebir. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),fs=require('fs'),{runtime}=require('./helpers/runtime');
+const M5=require('./helpers/ticaret-menzil5-trigger');/* TİCARET-MENZİL-3TEN5E.0: menzil tetiği + türetilmiş ticaret alanı adaptörü (MENZIL5_GEOMETRY=0 kapatır) */
 const CTL=process.env.STARS_CONTROL_ROOT;let pass=0,fail=0;const ROOT=path.resolve(__dirname,'..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const STEP=`var __step=()=>{const m0=Math.floor(G.day/30);let g=0;while(Math.floor(G.day/30)<m0+1&&g++<20000){const pm=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);if(Math.floor(G.day/30)>pm)monthTick();}};`;
@@ -17,7 +18,7 @@ const TRIG=`var TRIG=null;const T=k=>{if(TRIG===null)TRIG={d:G.day,k};};
 {const f=borsaKurNeed;borsaKurNeed=function(){const r=f.apply(this,arguments);if(r.d>0)T('borsaKurNeed');return r;};}
 for(const k of ['boardPost','boardBid','boardAccept','boardCounter'])if(Commerce[k]){const f=Commerce[k];Commerce[k]=function(){T(k);return f.apply(this,arguments);};}`;
 function run(root,seed,size,ais,months,cand){const h=runtime({root});
-  h.run(`resetSetupNaming();Object.assign(CFG,{seed:${seed},size:'${size}',aiCount:${ais}});setupGame({...CFG});G.autoSave=false;`+STEP+(cand?TRIG:'var TRIG=null;'));
+  h.run(`resetSetupNaming();Object.assign(CFG,{seed:${seed},size:'${size}',aiCount:${ais}});setupGame({...CFG});G.autoSave=false;`+STEP+(cand?TRIG+M5.trigSrc():'var TRIG=null;'));
   const out=[];for(let m=0;m<months;m++){h.run('__step()');out.push(sha(h.run('serialize()'))+':'+h.run('RND_STATE'));}
   return {out,trig:JSON.parse(h.run('JSON.stringify(TRIG)'))};}
 const rows=[];
@@ -33,7 +34,8 @@ else{
    for(let m=0;m<60;m++)a.run('__step()');const save=a.run('serialize()');
    const b=runtime({root:ROOT});b.sb.S=save;assert.equal(b.run('deserialize(S)'),true,'kontrol kaydı açıldı');
    const c=runtime({root:CTL});c.sb.S=save;c.run('deserialize(S)');
-   assert.equal(b.run('serialize()'),c.run('serialize()'),'yükle → kaydet: aday = kontrol bayt bayt');
+   const far=M5.farLinks(b),D=x=>far?M5.stripDerivedTrade(x):x;if(far)rows.push({menzil5DerivedTradeStripped:true});
+   assert.equal(D(b.run('serialize()')),D(c.run('serialize()')),'yükle → kaydet: aday = kontrol bayt bayt'+(far?' (4–5 sıçramalık ağ bağı: türetilmiş e.inc/_trCache/trade dışında)':''));
    pass++;console.log('PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt bayt bayt aynı');}
   catch(e){fail++;console.log('FAIL eski kayıt uyumu\n'+(e&&e.stack||e).slice(0,1500));}
  try{/* 96a kargo fikstürü (limanlar 0-1-2-3 hattı) kontrol kökünde: p59 ilanı ilan anında 8 ◈ öder; kayıt adayda açılır ve eşleşir */
