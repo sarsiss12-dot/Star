@@ -1,0 +1,10 @@
+118c118
+< faz96a_cargo_test.js: 36/0
+---
+> faz96a_cargo_test.js: 35/1
+161c161
+< faz96h8_campaign_cost_test.js: 10/2
+---
+> faz96h8_campaign_cost_test.js: 9/3
+263a264
+> ticaret_menzil5_test.js: 37/0

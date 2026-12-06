@@ -1,0 +1,90 @@
+✓ same-state canonical insolvent voluntary war is deferred, all stocks intact
+✓ healthy aggressive actor still declares with identical chance state
+✓ defensive and federation obligation path bypasses voluntary economic gate
+✓ forecast retains complete cold save and RNG including missing caches
+✓ queued hull upkeep is considered without another payment
+✓ large treasury can sustain a small monthly deficit
+✓ trade network contribution and physical loading remain separate
+✓ hidden enemy stock and fleet cannot alter the own cost forecast
+✓ paid baseline emergency corvette escape and economic costs stay effective
+✓ energy crisis prevents new military upkeep and never pays free hulls
+✓ real build then ship orders cannot spend the same alloy twice
+✓ actual remote fleet upkeep exceeds local upkeep without a new modifier
+✓ peace and embargo removal permit fresh real trade, distrust not erased
+✓ paid loading, terminal delivery and repeated receipt conserve real cargo
+✓ active embargo prevents dispatch and never consumes stocks
+✓ save v8 restores the same economic forecast and decision
+✗ ledger and construction remain unchanged; cargo receipt memory is audited in 96F — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  "'use strict';\n" +
+    '/* 96B observer. No resource setter, RNG call, economic decision or payment lives here. */\n' +
+    'const EconomyLedger={\n' +
++   " basicKeys:['ene','min','yiy','ala','tuk','ara','etk'],pilotKeys:['ene','min','yiy','ala','tuk','ara','etk','nul','aet'],\n" +
++   ' get keys(){return G.cfg?.strategic?this.pilotKeys:this.basicKeys;},\n' +
++   ' eventLimit:192,monthLimit:12,stack:[],muted:0,atomic:0,freightDepth:0,colonyDepth:0,\n' +
+-   " keys:['ene','min','yiy','ala','tuk','ara','etk'],eventLimit:192,monthLimit:12,stack:[],muted:0,atomic:0,freightDepth:0,colonyDepth:0,\n" +
+    ' clean(n){return Number.isFinite(n)?n:0;},\n' +
+    ' stock(e){return Object.fromEntries(this.keys.map(k=>[k,this.clean(e.res?.[k])]));},\n' +
+    ' zero(){return Object.fromEntries(this.keys.map(k=>[k,0]));},\n' +
+    ' state(){return G.economyHistory||null;},\n' +
+    ' start(){const s={v:1,started:G.day,lastClosed:null,next:1,empires:{}};for(const e of G.emps){const stock=this.stock(e);s.empires[e.id]={balance:stock,opening:{...stock},start:G.day,in:this.zero(),out:this.zero(),months:[],events:[],shortage:!!e.shortage,crisis:e.crisis||null};}G.economyHistory=s;return s;},\n' +
+...
+    ' view(e){const r=this.state()?.empires[e.id],stock=this.stock(e);if(!r)return {stock,months:[],events:[],unexplained:this.zero(),last:null};return {stock,months:r.months,events:r.events,unexplained:Object.fromEntries(this.keys.map(k=>[k,stock[k]-r.balance[k]])),last:r.months.at(-1)||null};},\n' +
++   " /* P58: stratejik dünya p57'ye düşürülüp orada kaydedilirse defter vektörlerinde nul/aet anahtarı HİÇ yoktur (p57 yalnız temel\n" +
++   '    anahtarları yazar). Yalnız iki anahtar da yoksa 0 eklenir; var olan değer, bozuk değer ya da stok değişmez (defter yalnız gözlemcidir). */\n' +
++   ' legacyStrategic(raw){\n' +
++   "  if(!G.cfg?.strategic||!raw?.empires||typeof raw.empires!=='object')return raw;\n" +
++   "  const old=o=>o&&typeof o==='object'&&!Array.isArray(o)&&!Object.hasOwn(o,'nul')&&!Object.hasOwn(o,'aet');\n" +
++   "  const vecs=r=>!r||typeof r!=='object'?[]:['balance','opening','in','out'].map(k=>r[k]).concat((Array.isArray(r.months)?r.months:[]).flatMap(m=>m&&typeof m==='object'?['opening','closing','delta','in','out','net'].map(k=>m[k]):[]));\n" +
++   '  if(!Object.values(raw.empires).some(r=>vecs(r).some(old)))return raw;\n' +
++   '  const copy=JSON.parse(JSON.stringify(raw));\n' +
++   '  for(const r of Object.values(copy.empires))for(const o of vecs(r))if(old(o)){o.nul=0;o.aet=0;}\n' +
++   '  return copy;\n' +
++   ' },\n' +
+    ' restore(raw){\n' +
+    '  if(!raw){this.start();return;}\n' +
++   '  raw=this.legacyStrategic(raw);\n' +
+    "  const number=n=>Number.isFinite(n)&&Math.abs(n)<=Number.MAX_SAFE_INTEGER,vector=o=>o&&typeof o==='object'&&!Array.isArray(o)&&this.keys.every(k=>number(o[k]));\n" +
+    "  if(raw.lastClosed!==null&&!number(raw.lastClosed))throw Error('Bozuk ekonomi dönem tarihi');\n" +
+    "  if(raw.v!==1||!Number.isSafeInteger(raw.next)||raw.next<1||!number(raw.started)||!raw.empires||typeof raw.empires!=='object'||Array.isArray(raw.empires)||Object.keys(raw.empires).length>128)throw Error('Geçersiz ekonomi geçmişi');\n" +
+    '  const ids=new Set();let max=0;\n' +
+    "  for(const [id,r]of Object.entries(raw.empires)){if(!/^\\d+$/.test(id)||!G.emps[id]||!vector(r.balance)||!vector(r.opening)||!vector(r.in)||!vector(r.out)||!number(r.start)||this.keys.some(k=>r.in[k]<0||r.out[k]<0||Math.abs(r.opening[k]+r.in[k]-r.out[k]-r.balance[k])>1e-5)||!Array.isArray(r.months)||r.months.length>12||!Array.isArray(r.events)||r.events.length>this.eventLimit)throw Error('Bozuk ekonomi dönemi');\n" +
+...
+    '  wrap(globalThis,"aiDisbandTick","Doğrulanmış işlem: aiDisbandTick","other",false);\n' +
++   '  wrap(globalThis,"aiIntelPactTick","Doğrulanmış işlem: aiIntelPactTick","other'... 8423 more characters
+-   '  wrap(globalThis,"aiIntelPactTick","Doğrulanmış işlem: aiIntelPactTick","other",false);\n' +
+-   '  wrap(globalThis,"aiSubmitTick","Doğrulanmış işlem: aiSubmitTick","other",false);\n' +
+-   '  wrap(globalThis,"aiTurn","Doğrulanmış işlem: aiTurn","other",false);\n' +
+-   '  wrap(globalThis,"applyDamage","Doğrulanmış işlem: applyDamage","other",false);\n' +
+-   '  wrap(globalThis,"applyItems","Diplomatik kaynak aktarımı","diplomacy",false);\n' +
+-   '  wrap(globalThis,"battleRound","Doğrulanmış işlem: battleRound","other",false);\n' +
+-   '  wrap(globalThis,"battleTick","Nedeni ayrıştırılmamış simülasyon farkı: battleTick","unexplained",false);\n' +
+-   '  wrap(globalThis,"blackmailLeader","Doğrulanmış işlem: blackmailLeader","other",false);\n' +
+-   '  wrap(globalThis,"blackmailVote","Doğrulanmış işlem: blackmailVote","other",false);\n' +
+-   '  wrap(globalThis,"bribeVote","Doğrulanmış işlem: bribeVote","other",false);\n' +
+-   '  wrap(globalThis,"buildHabitat","Doğrulanmış işlem: buildHabitat","other",false);\n' +
+-   '  wrap(globalThis,"cancelBuild","Bina siparişi iptal iadesi","refund",false);\n' +
+-   '  wrap(globalThis,"cancelShipOrders","Gemi siparişi iptal iadesi","refund",false);\n' +
+-   '  wrap(globalThis,"captureSystem","Doğrulanmış işlem: captureSystem","other",false);\n' +
+-   '  wrap(globalThis,"claimPermanent'... 7297 more characters
+
+    at eq (/tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96c2_rebuild_test.js:2:219)
+    at /tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96c2_rebuild_test.js:20:150
+    at test (/tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96c2_rebuild_test.js:3:24)
+    at Object.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96c2_rebuild_test.js:20:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+✓ pirate loss consists of real loot plus destruction with no second receipt
+✓ player freight proposal still requires an explicit inbox acceptance
+✓ a funded multi-month risk remains a valid aggressive choice
+✓ visible normal enemy adjacent to capital retains the local defence
+✓ hidden neighbouring normal enemy cannot create a defence warning
+✓ adjacent pirate does not change canonical local-only threat policy
+✓ local pirate defence retains canonical campaign policy and investment state
+GEÇEN: 23 KALAN: 1

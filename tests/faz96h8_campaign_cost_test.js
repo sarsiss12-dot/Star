@@ -64,7 +64,11 @@ test('funded full dispatch keeps the original all-together attack',()=>{
   assert(h.run('c.phase==="attack"&&c.reason==="Kuvvet birlikte taarruz ediyor"&&G.fleets.find(x=>x.id===109).path.at(-1)===6&&G.fleets.length===n'));
 });
 test('unfundable attack waits in fund phase without orders or splits',()=>{
-  const h=load('seed11-month60.save');h.run('G.emps[1].res.ene=5;var n=G.fleets.length,p=JSON.stringify(G.fleets.filter(x=>x.e===1).map(x=>x.path));G.day=2160;var c=decide8(1)');
+  /* TİCARET-MENZİL-3TEN5E.0 adaptörü: yüklemede ticaret ağı 5 sıçramayla yeniden hesaplanır; devlet 1'in 13'teki limanı paktlı devlet 2'nin
+     3 / 0 limanlarına 4 / 5 sıçramada bağlanır, enerji geliri 8,53 → 24,37 olur ve sefer fonlanabilir hâle gelir (meşru erişim etkisi,
+     raporda). Fikstürün "fonlanamayan sefer" önkoşulu kayıttaki 3 sıçramalık gelirdir: sınır 5 iken yalnız e.inc.ene kayıttaki değere döner.
+     MENZIL5_GEOMETRY=0 adaptörü kapatır. */
+  const h=load('seed11-month60.save');if(process.env.MENZIL5_GEOMETRY!=='0'&&h.run('(Commerce.hopLimit||3)>=5'))h.sb.inc8=JSON.parse(fixture('seed11-month60.save')).emps[1].inc.ene,h.run('G.emps[1].inc.ene=inc8');h.run('G.emps[1].res.ene=5;var n=G.fleets.length,p=JSON.stringify(G.fleets.filter(x=>x.e===1).map(x=>x.path));G.day=2160;var c=decide8(1)');
   assert(h.run('c.phase==="fund"&&G.fleets.length===n&&JSON.stringify(G.fleets.filter(x=>x.e===1).map(x=>x.path))===p&&c.lastProgress===2160'));
 });
 test('deficit-funded deployment is recalled home before the disband crisis; healthy stock stays',()=>{
