@@ -5,6 +5,12 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 // block must restore the untouched canonical 93A.1/93C HTML hash.
 // Historical referans-sha.json remains intact; neither half is exempted.
 exports.isReviewedUI=source=>{
+ // BORSA-SADE-PANEL-İLANLAR.0: yalnız sade Borsa ana ekranı / İlanlar gezinmesi CSS bloğu; tam metin hash'iyle çıkarılınca PR #97 (3023a49) HTML'i birebir döner.
+ const bspStart=source.indexOf('/* BORSA-SADE-PANEL.0 —');
+ if(bspStart>=0){const marker='/* END BORSA-SADE-PANEL.0 */\n',end=source.indexOf(marker,bspStart)+marker.length;
+  if(end<bspStart||hash(source.slice(bspStart,end))!=='fce99a61e0728212982a188f16b0a48c60645401360a18ef9ffe2bd188c3fbb8')return false;
+  source=source.slice(0,bspStart)+source.slice(end);
+ }
  // P59-BORSA-İLAN.0: yalnız ilan panosu CSS bloğu; tam metin hash'iyle çıkarılınca p57/p58 HTML'i (64f786fd…) birebir döner.
  const p59Start=source.indexOf('/* P59-BORSA-İLAN.0 —');
  if(p59Start>=0){const marker='/* END P59-BORSA-İLAN.0 */\n',end=source.indexOf(marker,p59Start)+marker.length;

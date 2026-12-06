@@ -36,6 +36,9 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     const small=[...m.querySelectorAll('button')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height<24;}).length;
     return {boxW:Math.round(r.width),vw:window.innerWidth,hScroll:m.scrollWidth>m.clientWidth+2||document.documentElement.scrollWidth>window.innerWidth+2,offscreen:off,small};});
   const kb=()=>page.evaluate(()=>{const a=document.activeElement;return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));});
+  /* BORSA-SADE-PANEL-İLANLAR.0 (bilinçli güncelleme): Borsa araç düğmesi sade ana ekranı açar; ilan bölümüne tek İLANLAR girişine dokunularak geçilir
+     (ana ekranı olmayan eski köklerde adım atlanır). */
+  const enter=async()=>{if(await page.locator('#diploPane .mktHome').count())await tap('#diploPane .mktEnter [data-a="mktTab"]');};
   await page.goto(url);await page.evaluate(()=>{try{localStorage.clear();}catch{}resetSetupNaming();leaveTitle('setup');Object.assign(CFG,{seed:22,size:'orta',aiCount:5,pirates:false});safeRenderSetup();startGame();});
   await page.waitForFunction(()=>typeof G!=='undefined'&&G.p&&!document.getElementById('game').classList.contains('hidden'),undefined,{timeout:60000});
   await page.waitForFunction(()=>!!document.querySelector('#modal [data-a="advClose"]'),undefined,{timeout:5000}).catch(()=>{});await closeAll();
@@ -84,7 +87,7 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
   await page.evaluate(()=>{G.council={name:councilName(),founder:G.p.id,members:G.emps.filter(e=>!e.dead&&!e.wild).map(e=>e.id),laws:{borsaKur:true},targeted:{},treasury:0,president:G.p.id,termStart:G.day,terms:{},voteIn:12,vote:null,dead:false};marketInit();});
   let lid=null;
   await test(view+' U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz',async()=>{
-    await page.evaluate(()=>UI.act('marketPane'));await page.waitForTimeout(200);
+    await page.evaluate(()=>UI.act('marketPane'));await page.waitForTimeout(200);await enter();
     await tap('#diploPane [data-a="mktTab"][data-x="new"]');await tap('#diploPane [data-a="mktSel"][data-x="side:sell"]');await tap('#diploPane [data-a="mktSel"][data-x="mode:once"]');
     await tap('#diploPane [data-a="mktSel"][data-x="r:min"]');
     const v0=await page.evaluate(()=>UI.boardUi().v);await tap('#diploPane [data-a="mktStep"][data-x="v:10"]');await tap('#diploPane [data-a="mktStep"][data-x="v:-1"]');
@@ -121,7 +124,7 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     assert.equal(keyboard,false);assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));assert.deepEqual(ov.offscreen,[]);
     await page.evaluate(()=>UI.act('closeMarket'));return {s0,s1,ov};});
   await test(view+' U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz',async()=>{
-    await page.evaluate(()=>{G.p.res.yiy=Math.max(G.p.res.yiy||0,600);G.p.res.etk=Math.max(G.p.res.etk||0,200);UI.act('marketPane');});await page.waitForTimeout(200);
+    await page.evaluate(()=>{G.p.res.yiy=Math.max(G.p.res.yiy||0,600);G.p.res.etk=Math.max(G.p.res.etk||0,200);UI.act('marketPane');});await page.waitForTimeout(200);await enter();
     const got=[];
     for(const q of ['free','monthly']){
       await tap('#diploPane [data-a="mktTab"][data-x="new"]');await tap(`#diploPane [data-a="mktQuick"][data-x="${q}"]`);

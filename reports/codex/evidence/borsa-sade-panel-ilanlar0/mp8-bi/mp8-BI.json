@@ -1,0 +1,445 @@
+{
+ "results": [
+  {
+   "name": "BI0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 9389
+  },
+  {
+   "name": "B0 fikstür (host): Konsey + borsaKur, host / B / C limanları, temas ve liman tanıma",
+   "status": "PASS",
+   "ms": 1056
+  },
+  {
+   "name": "B1 B (800×360) dokunuşla İLAN VER: TEK SEFER 40 Mineral; host'ta tek ilan, ücret bir kez, stok ayrılmaz; C görür",
+   "status": "PASS",
+   "ms": 6404
+  },
+  {
+   "name": "B2 C dokunuşla TEKLİF (Enerji) + host kendi panelinden teklif; gizlilik ve tüketim yok",
+   "status": "PASS",
+   "ms": 6279
+  },
+  {
+   "name": "B3 B KARŞI TEKLİF → C KABUL → B SON ONAY (hepsi dokunuş) → tek borsa sözleşmesi; imzada mal yazılmaz; host teklifi kapanır",
+   "status": "PASS",
+   "ms": 8679
+  },
+  {
+   "name": "B4 konvoy teslimi bir kez; ikinci kabul (ham komut) reddedilir, ikinci teslim yok; C aynası teslimi görür",
+   "status": "PASS",
+   "ms": 1390
+  },
+  {
+   "name": "B5 R1 MP'de: ham anlık borsa (market) ve ham res teklifi host'ta reddedilir; stok değişmez",
+   "status": "PASS",
+   "ms": 473
+  }
+ ],
+ "metrics": {
+  "scen": "BI",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 248,
+    "buildMs": 288,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 371,
+    "buildMs": 427,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 10.8,
+      "p95": 10.8,
+      "max": 10.8
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 16,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 36.4,
+       "p95": 36.4,
+       "max": 36.4
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.3,
+       "p95": 3.3,
+       "max": 3.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 15,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 26,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 41.5,
+       "p95": 41.5,
+       "max": 41.5
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.3,
+       "p95": 1.3,
+       "max": 1.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 15,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 16509,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "p59": {
+   "fx": {
+    "home": 30,
+    "ports": [
+     0,
+     6
+    ],
+    "open": true,
+    "capB": 152,
+    "capC": 152,
+    "guestOpen": true
+   },
+   "lid": 1,
+   "b1": {
+    "v": 40,
+    "L": {
+     "id": 1,
+     "r": "min",
+     "v": 40,
+     "mode": "once",
+     "price": null,
+     "st": "open"
+    },
+    "s0": {
+     "etk": 400,
+     "min": 3000,
+     "n": 0
+    },
+    "s1": {
+     "etk": 400,
+     "min": 3000,
+     "n": 1
+    },
+    "seenB": true,
+    "seenC": true,
+    "cBy": 1,
+    "cExpect": 1
+   },
+   "b2": {
+    "cOffer": {
+     "r": "ene",
+     "v": 80
+    },
+    "host": {
+     "bids": [
+      {
+       "id": 1,
+       "by": 2,
+       "r": "ene",
+       "v": 80,
+       "st": "pending"
+      },
+      {
+       "id": 2,
+       "by": 0,
+       "r": "ene",
+       "v": 80,
+       "st": "pending"
+      }
+     ],
+     "cene": 3000,
+     "cetk": 400
+    },
+    "c0": {
+     "ene": 3000,
+     "etk": 400
+    },
+    "vB": true,
+    "bB": {
+     "id": 1,
+     "by": 0,
+     "r": "min",
+     "v": 40,
+     "st": "open",
+     "rev": 3,
+     "bids": [
+      {
+       "id": 1,
+       "by": 2,
+       "r": "ene",
+       "v": 80,
+       "st": "pending"
+      },
+      {
+       "id": 2,
+       "by": 1,
+       "r": "ene",
+       "v": 80,
+       "st": "pending"
+      }
+     ]
+    },
+    "cL": {
+     "id": 1,
+     "by": 1,
+     "r": "min",
+     "v": 40,
+     "st": "open",
+     "rev": 3,
+     "bids": [
+      {
+       "id": 1,
+       "by": 0,
+       "r": "ene",
+       "v": 80,
+       "st": "pending"
+      }
+     ]
+    },
+    "hView": [
+     0
+    ]
+   },
+   "cid": 1,
+   "b3": {
+    "ctr": {
+     "r": "ene",
+     "v": 90
+    },
+    "s0": {
+     "bmin": 3000,
+     "cmin": 3000,
+     "bene": 3000,
+     "cene": 3000,
+     "betk": 400,
+     "k": 0
+    },
+    "s1": {
+     "bmin": 3000,
+     "cmin": 3000,
+     "bene": 3000,
+     "cene": 3000,
+     "betk": 392,
+     "paid": 8,
+     "k": 1,
+     "cs": [
+      {
+       "id": 1,
+       "once": true,
+       "legs": [
+        [
+         1,
+         2,
+         "min",
+         40
+        ],
+        [
+         2,
+         1,
+         "ene",
+         90
+        ]
+       ]
+      }
+     ],
+     "bids": [
+      {
+       "by": 2,
+       "st": "accepted"
+      },
+      {
+       "by": 0,
+       "st": "closed"
+      }
+     ],
+     "terms": {
+      "r": "ene",
+      "v": 90
+     }
+    }
+   },
+   "before": {
+    "bmin": 3000,
+    "cmin": 3000,
+    "bene": 3000,
+    "cene": 3000,
+    "betk": 400,
+    "k": 0
+   },
+   "b4": {
+    "st": {
+     "done": true,
+     "vs": [
+      [
+       "delivered",
+       "min",
+       40
+      ],
+      [
+       "delivered",
+       "ene",
+       90
+      ]
+     ]
+    },
+    "after": {
+     "bmin": 2960,
+     "cmin": 3040,
+     "bene": 3090,
+     "cene": 2910
+    },
+    "del": [
+     {
+      "r": "min",
+      "amount": 0,
+      "delivered": 40,
+      "lost": 0,
+      "status": "delivered"
+     },
+     {
+      "r": "ene",
+      "amount": 0,
+      "delivered": 90,
+      "lost": 0,
+      "status": "delivered"
+     }
+    ],
+    "r2": {
+     "status": "rejected",
+     "code": "rules:engine",
+     "why": null
+    },
+    "k1": 1,
+    "later": [
+     "delivered",
+     "delivered"
+    ],
+    "guestDelivered": true
+   },
+   "b5": {
+    "mr": {
+     "status": "rejected",
+     "code": "rules:market",
+     "why": null
+    },
+    "or": {
+     "status": "rejected",
+     "code": "rules:quote",
+     "why": null
+    },
+    "s0": {
+     "bmin": 2960,
+     "bene": 3090,
+     "cmin": 3040,
+     "o": 0
+    },
+    "s1": {
+     "bmin": 2960,
+     "bene": 3090,
+     "cmin": 3040,
+     "o": 0
+    }
+   }
+  },
+  "errors": []
+ }
+}

@@ -118,7 +118,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalTerms','coal
   /* MP.6.4 — Galaktik Borsa (seçim görünüm, TAKAS ET → 'market') */
   'mktTrade',
   /* P59-BORSA-İLAN.0 — ilan panosu: sekme / form / ± görünüm; karar düğmeleri UI.boardDo sarmalayıcısıyla 'board' host komutuna iner */
-  'mktTab','mktStep','mktQuick','mktBidOpen','mktCtrOpen','mktPost','mktBid','mktCounter','mktAccept','mktReject','mktReply','mktWithdraw','mktCancel',
+  'mktTab','mktHome','mktStep','mktQuick','mktBidOpen','mktCtrOpen','mktPost','mktBid','mktCounter','mktAccept','mktReject','mktReply','mktWithdraw','mktCancel',
   /* MP.6.4 — kalan filo / koloni işlemleri (motor işlevi MP komutuna iner) */
   'fleetRecovery','fleetRecoveryDo','reinf','shipmentMenu','shipmentApply','shipmentRetryAll','shipCancel','shipCancelAll','shipCancelConfirm','rallySysSet','rallySysClear','rallySysCancel','terraform','habitat','ldrAssign','ldrHire',
   /* MP.7.1 — Ekonomi Merkezi görünüm eylemleri (runtime economy-ui.js UI.act sarmalayıcısında; kaynak seçimi, süzgeç, kendi sistemine / filosuna git) */
@@ -995,7 +995,7 @@ function update(statusHtml){
   if(S.started&&!S.building&&(v?.mkt!==S.lastMarketView||J.hostOnline!==S.lastMarketOnline)){
     S.lastMarketView=v?.mkt;S.lastMarketOnline=J.hostOnline;
     const market=doc.getElementById('diploPane');
-    if(market?._surfaceKey==='market'&&market.classList.contains('show'))UI.openMarket();
+    if(market?._surfaceKey==='market'&&market.classList.contains('show'))(UI.marketRender||UI.openMarket).call(UI);   /* BORSA-SADE-PANEL.0: yerinde (taslak / kaydırma / odak korunur) */
   }
   if(S.started&&!S.building&&v&&v.dip){const sig=JSON.stringify([v.dip.offers.filter(o=>o.to===J.empireId).map(o=>o.id+':'+o.status),(v.dip.sq||[]).filter(q=>q.to===J.empireId&&q.status==='pending').map(q=>q.from+':'+q.born)]);
     if(sig!==S.inboxSig){S.inboxSig=sig;try{inboxOffers();}catch{}}

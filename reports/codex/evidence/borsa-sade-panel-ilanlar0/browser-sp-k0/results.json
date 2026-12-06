@@ -1,0 +1,235 @@
+{
+ "pass": 3,
+ "fail": 0,
+ "results": [
+  {
+   "name": "800x360 T0 K0 negatif kontrol: form dokunuşu paneli baştan kurar",
+   "status": "PASS",
+   "full": 30,
+   "surfaceReplaceAll": 62,
+   "openMarket": 30,
+   "boardHtml": 30,
+   "boardView": 30,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 30,
+   "formChanged": 30,
+   "scrollReset": 30,
+   "focusLost": 0,
+   "btnReplaced": 30,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": [
+     "mktTab:list",
+     "mktQuick:free",
+     "mktSel:side:sell",
+     "mktSel:mode:once",
+     "mktSel:r:ene",
+     "mktStep:v:-1",
+     "mktSel:v:152",
+     "mktSel:pmode:free",
+     "mktSel:pr:ene",
+     "mktStep:pv:-1",
+     "mktStep:days:-30"
+    ]
+   },
+   "keyboard": false
+  },
+  {
+   "name": "844x390 T0 K0 negatif kontrol: form dokunuşu paneli baştan kurar",
+   "status": "PASS",
+   "full": 30,
+   "surfaceReplaceAll": 62,
+   "openMarket": 30,
+   "boardHtml": 30,
+   "boardView": 30,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 30,
+   "formChanged": 30,
+   "scrollReset": 30,
+   "focusLost": 0,
+   "btnReplaced": 30,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": [
+     "mktTab:list",
+     "mktQuick:free",
+     "mktSel:side:sell",
+     "mktSel:mode:once",
+     "mktSel:r:ene",
+     "mktStep:v:-1",
+     "mktSel:v:152",
+     "mktSel:pmode:free",
+     "mktSel:pr:ene",
+     "mktStep:pv:-1",
+     "mktStep:days:-30"
+    ]
+   },
+   "keyboard": false
+  },
+  {
+   "name": "915x412 T0 K0 negatif kontrol: form dokunuşu paneli baştan kurar",
+   "status": "PASS",
+   "full": 30,
+   "surfaceReplaceAll": 61,
+   "openMarket": 30,
+   "boardHtml": 30,
+   "boardView": 30,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 30,
+   "formChanged": 30,
+   "scrollReset": 30,
+   "focusLost": 0,
+   "btnReplaced": 30,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": [
+     "mktTab:list",
+     "mktQuick:free",
+     "mktSel:side:sell",
+     "mktSel:mode:once",
+     "mktSel:r:ene",
+     "mktStep:v:-1",
+     "mktSel:v:152",
+     "mktSel:pmode:free",
+     "mktSel:pr:ene",
+     "mktStep:pv:-1",
+     "mktStep:days:-30"
+    ]
+   },
+   "keyboard": false
+  }
+ ],
+ "metrics": {
+  "root": "/tmp/claude-0/s/356252736442/scratchpad/k0",
+  "base": true,
+  "perf": false,
+  "views": {
+   "800x360": {
+    "t0k0": {
+     "full": 30,
+     "surfaceReplaceAll": 62,
+     "openMarket": 30,
+     "boardHtml": 30,
+     "boardView": 30,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 30,
+     "formChanged": 30,
+     "scrollReset": 30,
+     "focusLost": 0,
+     "btnReplaced": 30,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 800,
+      "hScroll": false,
+      "offscreen": [
+       "mktTab:list",
+       "mktQuick:free",
+       "mktSel:side:sell",
+       "mktSel:mode:once",
+       "mktSel:r:ene",
+       "mktStep:v:-1",
+       "mktSel:v:152",
+       "mktSel:pmode:free",
+       "mktSel:pr:ene",
+       "mktStep:pv:-1",
+       "mktStep:days:-30"
+      ]
+     },
+     "keyboard": false
+    }
+   },
+   "844x390": {
+    "t0k0": {
+     "full": 30,
+     "surfaceReplaceAll": 62,
+     "openMarket": 30,
+     "boardHtml": 30,
+     "boardView": 30,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 30,
+     "formChanged": 30,
+     "scrollReset": 30,
+     "focusLost": 0,
+     "btnReplaced": 30,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 844,
+      "hScroll": false,
+      "offscreen": [
+       "mktTab:list",
+       "mktQuick:free",
+       "mktSel:side:sell",
+       "mktSel:mode:once",
+       "mktSel:r:ene",
+       "mktStep:v:-1",
+       "mktSel:v:152",
+       "mktSel:pmode:free",
+       "mktSel:pr:ene",
+       "mktStep:pv:-1",
+       "mktStep:days:-30"
+      ]
+     },
+     "keyboard": false
+    }
+   },
+   "915x412": {
+    "t0k0": {
+     "full": 30,
+     "surfaceReplaceAll": 61,
+     "openMarket": 30,
+     "boardHtml": 30,
+     "boardView": 30,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 30,
+     "formChanged": 30,
+     "scrollReset": 30,
+     "focusLost": 0,
+     "btnReplaced": 30,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 915,
+      "hScroll": false,
+      "offscreen": [
+       "mktTab:list",
+       "mktQuick:free",
+       "mktSel:side:sell",
+       "mktSel:mode:once",
+       "mktSel:r:ene",
+       "mktStep:v:-1",
+       "mktSel:v:152",
+       "mktSel:pmode:free",
+       "mktSel:pr:ene",
+       "mktStep:pv:-1",
+       "mktStep:days:-30"
+      ]
+     },
+     "keyboard": false
+    }
+   }
+  }
+ }
+}

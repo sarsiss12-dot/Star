@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[BORSA-SADE-PANEL-İLANLAR.0 (Claude, p58 kimliği korunur, yayın yok) · Sade Galaktik Borsa ana ekranı, tek İLANLAR girişi, LİSTE / İLAN OLUŞTUR ayrımı; 30 form dokunuşunda tam panel yeniden kurma 30 → 0 (düğüm / kaydırma / odak / taslak korunur), görünürlük / son onay / host yetkisi / konvoy aynı; fiziksel Android NOT RUN, CPU KISMEN.](reports/codex/BORSA-SADE-PANEL-ILANLAR0-SONUC.md)
+
 [TİCARET-MENZİL-3TEN5E.0 (Claude, p58 kimliği korunur, yayın yok) · Ticaret Limanı ve Ticaret İstasyonu (yalnız mevcut extended rolü) ikmal etabı 3 → 5 sıçrama; 3/4/5/6 matrisi, transit / ambargo / savaş / abluka, 4–5 sıçramada kaydet→yükle ve MP PASS; tam Node FAIL kümesi K0 ile aynı; geç oyun enerji geliri +%7–40 (denge kararı kullanıcıda), CPU borsalı/geç kayıtta medyan +%10–16; KISMEN (genel Save8 engeli açık)](reports/codex/TICARET-MENZIL-3TEN5E0-SONUC.md)
 
 [Ticari transit ve ilan görünürlüğü · Kanonik rota gerekçeleri, oyuncu onaylı toplu işlemler ve dört AI ilanı kanıtı, panel p95 belirsizliğiyle KISMEN.](reports/codex/TICARI-TRANSIT-ILAN-GORUNURLUK0-SONUC.md)
