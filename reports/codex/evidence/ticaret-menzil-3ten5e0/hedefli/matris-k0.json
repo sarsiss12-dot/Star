@@ -1,0 +1,475 @@
+{
+ "root": "/tmp/claude-0/s/551594927903/scratchpad/k0wt",
+ "rows": [
+  {
+   "case": "M1",
+   "N": 3,
+   "L": 3,
+   "ab": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ba": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "gate": null,
+   "preview": {
+    "open": true,
+    "code": "open"
+   }
+  },
+  {
+   "case": "M1",
+   "N": 4,
+   "L": 3,
+   "ab": null,
+   "ba": null,
+   "gate": "Limanlar arasında üç sıçrama içinde açık ve izinli bağlantı bulunamadı",
+   "preview": {
+    "open": false,
+    "code": "supplyHops"
+   }
+  },
+  {
+   "case": "M1",
+   "N": 5,
+   "L": 3,
+   "ab": null,
+   "ba": null,
+   "gate": "Limanlar arasında üç sıçrama içinde açık ve izinli bağlantı bulunamadı",
+   "preview": {
+    "open": false,
+    "code": "supplyHops"
+   }
+  },
+  {
+   "case": "M1",
+   "N": 6,
+   "L": 3,
+   "ab": null,
+   "ba": null,
+   "gate": "Limanlar arasında üç sıçrama içinde açık ve izinli bağlantı bulunamadı",
+   "preview": {
+    "open": false,
+    "code": "supplyHops"
+   }
+  },
+  {
+   "case": "M2",
+   "N": 3,
+   "L": 3,
+   "ext": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "cap": 52,
+   "fuel": 18
+  },
+  {
+   "case": "M2",
+   "N": 4,
+   "L": 3,
+   "ext": null,
+   "cap": 52,
+   "fuel": 20
+  },
+  {
+   "case": "M2",
+   "N": 5,
+   "L": 3,
+   "ext": null,
+   "cap": 52,
+   "fuel": 22
+  },
+  {
+   "case": "M2",
+   "N": 6,
+   "L": 3,
+   "ext": null,
+   "cap": 52,
+   "fuel": 24
+  },
+  {
+   "case": "M3",
+   "N": 6,
+   "k": 3,
+   "L": 3,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stops": [
+    0,
+    3,
+    6
+   ],
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 7,
+   "k": 3,
+   "L": 3,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 8,
+   "k": 4,
+   "L": 3,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 9,
+   "k": 4,
+   "L": 3,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 10,
+   "k": 5,
+   "L": 3,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 11,
+   "k": 5,
+   "L": 3,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 12,
+   "k": 6,
+   "L": 3,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M4",
+   "N": 6,
+   "k": 3,
+   "L": 3,
+   "ext": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M4",
+   "N": 8,
+   "k": 4,
+   "L": 3,
+   "ext": null,
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M4",
+   "N": 10,
+   "k": 5,
+   "L": 3,
+   "ext": null,
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M4",
+   "N": 11,
+   "k": 5,
+   "L": 3,
+   "ext": null,
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M5",
+   "permitlessPort": null,
+   "permitlessStation": null,
+   "unknownSystem": null,
+   "unknown5": null
+  },
+  {
+   "case": "M6",
+   "L": 3,
+   "none": false,
+   "queued": false,
+   "built": false,
+   "ownStation": false,
+   "ownerAtWar": false,
+   "destroyed": false
+  },
+  {
+   "case": "T1",
+   "L": 3,
+   "plan0": null,
+   "both": "supplyHops",
+   "oneWay": {
+    "code": "supplyHops",
+    "missing": []
+   },
+   "abOneWay": false,
+   "baOneWay": false,
+   "before": false,
+   "afterExpiry": false,
+   "perm": false,
+   "revoked": false,
+   "ask": {
+    "ok": false,
+    "why": "Bilinen limanlarla iki yönde üç sıçrama içinde izinli rota bulunamadı"
+   },
+   "legs": null
+  },
+  {
+   "case": "B1",
+   "L": 3,
+   "base5": false,
+   "embargoAB": {
+    "r": "Ambargo / ticari yaptırım",
+    "pv": "embargo"
+   },
+   "warTransit": [
+    false,
+    false
+   ],
+   "blockade": false,
+   "embargoMid": [
+    false,
+    false
+   ],
+   "passageOnly": {
+    "route": false,
+    "enter": true
+   },
+   "permitOnly": {
+    "route": false,
+    "enter": false
+   }
+  },
+  {
+   "case": "C1",
+   "L": 3,
+   "cap": "Sefer miktarı yol kapasitesini aşıyor",
+   "stock": "Limanlar arasında üç sıçrama içinde açık ve izinli bağlantı bulunamadı",
+   "signed": false,
+   "n": 0,
+   "del": [],
+   "maxH": 0,
+   "conserve": [
+    0,
+    0
+   ],
+   "bGot": 0
+  },
+  {
+   "case": "C1-lost",
+   "L": 3,
+   "skip": true
+  },
+  {
+   "case": "C2",
+   "L": 3,
+   "signed": false,
+   "maxH": 0,
+   "legSource": [],
+   "del": []
+  },
+  {
+   "case": "S1a",
+   "L": 3,
+   "skip": true
+  },
+  {
+   "case": "S1b",
+   "L": 3,
+   "skip": true
+  },
+  {
+   "case": "S1c",
+   "L": 3,
+   "out": {
+    "3": true,
+    "5": false,
+    "6": false,
+    "-1": false,
+    "2.5": false
+   }
+  },
+  {
+   "3": {
+    "a": [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    "b": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "5": {
+    "a": [
+     null,
+     null,
+     null
+    ],
+    "b": null
+   },
+   "case": "K2"
+  },
+  {
+   "case": "N1",
+   "N": 3,
+   "L": 3,
+   "ownLinks": [
+    [
+     0,
+     3,
+     null
+    ]
+   ],
+   "foreign": [
+    [
+     0,
+     3,
+     null
+    ]
+   ],
+   "pvLinks": 1,
+   "enePct": 7,
+   "n": 1,
+   "cap": 10,
+   "ham": 0.05846153846153847,
+   "mul": 0.05846153846153847
+  },
+  {
+   "case": "N1",
+   "N": 4,
+   "L": 3,
+   "ownLinks": [],
+   "foreign": [],
+   "pvLinks": 0,
+   "enePct": 0,
+   "n": 0,
+   "cap": 10,
+   "ham": 0,
+   "mul": 0
+  },
+  {
+   "case": "N1",
+   "N": 5,
+   "L": 3,
+   "ownLinks": [],
+   "foreign": [],
+   "pvLinks": 0,
+   "enePct": 0,
+   "n": 0,
+   "cap": 10,
+   "ham": 0,
+   "mul": 0
+  },
+  {
+   "case": "N1",
+   "N": 6,
+   "L": 3,
+   "ownLinks": [],
+   "foreign": [],
+   "pvLinks": 0,
+   "enePct": 0,
+   "n": 0,
+   "cap": 10,
+   "ham": 0,
+   "mul": 0
+  },
+  {
+   "case": "P1",
+   "N": 4,
+   "L": 3,
+   "info": {
+    "why": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok"
+   },
+   "bid": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "acc": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "routes": [],
+   "del": 0
+  },
+  {
+   "case": "P1",
+   "N": 5,
+   "L": 3,
+   "info": {
+    "why": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok"
+   },
+   "bid": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "acc": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "routes": [],
+   "del": 0
+  },
+  {
+   "case": "P1",
+   "N": 6,
+   "L": 3,
+   "info": {
+    "why": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok"
+   },
+   "bid": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "acc": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "routes": [],
+   "del": 0
+  }
+ ]
+}

@@ -1,0 +1,5581 @@
+{
+ "size": "ulu",
+ "ai": 9,
+ "months": 24,
+ "roots": {
+  "K0": "/tmp/claude-0/s/551594927903/scratchpad/k0wt",
+  "K1": "/tmp/claude-0/s/551594927903/scratchpad/k1wt"
+ },
+ "seeds": [
+  {
+   "seed": 11,
+   "firstDifferenceK0K1": 9,
+   "firstDifferenceK0K1at3": null,
+   "firstTriggerMonth": 9,
+   "noTriggerBeforeDiff": true,
+   "rows": [
+    {
+     "m": 0,
+     "ms": 0,
+     "K0": {
+      "save": "508be86728e0ec70",
+      "rng": 1454159553
+     },
+     "K1": {
+      "save": "508be86728e0ec70",
+      "rng": 1454159553
+     },
+     "K1@3": {
+      "save": "508be86728e0ec70",
+      "rng": 1454159553
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -152.295,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -152.295,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 1,
+     "ms": 571,
+     "K0": {
+      "save": "0a5796c6864eeaf5",
+      "rng": 1134453568
+     },
+     "K1": {
+      "save": "0a5796c6864eeaf5",
+      "rng": 1134453568
+     },
+     "K1@3": {
+      "save": "0a5796c6864eeaf5",
+      "rng": 1134453568
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -121.755,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -121.755,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 2,
+     "ms": 775,
+     "K0": {
+      "save": "5b217fc9d8cb2587",
+      "rng": 814747583
+     },
+     "K1": {
+      "save": "5b217fc9d8cb2587",
+      "rng": 814747583
+     },
+     "K1@3": {
+      "save": "5b217fc9d8cb2587",
+      "rng": 814747583
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -120.166,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -120.166,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 3,
+     "ms": 711,
+     "K0": {
+      "save": "f466e1d8642d7c97",
+      "rng": 303218007
+     },
+     "K1": {
+      "save": "f466e1d8642d7c97",
+      "rng": 303218007
+     },
+     "K1@3": {
+      "save": "f466e1d8642d7c97",
+      "rng": 303218007
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -92.383,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -92.383,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 4,
+     "ms": 862,
+     "K0": {
+      "save": "273abf715cda6412",
+      "rng": -31640578
+     },
+     "K1": {
+      "save": "273abf715cda6412",
+      "rng": -31640578
+     },
+     "K1@3": {
+      "save": "273abf715cda6412",
+      "rng": -31640578
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -32.875,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -32.875,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 5,
+     "ms": 858,
+     "K0": {
+      "save": "41ede19399653352",
+      "rng": 712924886
+     },
+     "K1": {
+      "save": "41ede19399653352",
+      "rng": 712924886
+     },
+     "K1@3": {
+      "save": "41ede19399653352",
+      "rng": 712924886
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -19.305,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -19.305,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 6,
+     "ms": 1123,
+     "K0": {
+      "save": "2dbbe951ef0c126f",
+      "rng": -1573805606
+     },
+     "K1": {
+      "save": "2dbbe951ef0c126f",
+      "rng": -1573805606
+     },
+     "K1@3": {
+      "save": "2dbbe951ef0c126f",
+      "rng": -1573805606
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 4.57,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 4.57,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 7,
+     "ms": 817,
+     "K0": {
+      "save": "f7eef7d4945fdd86",
+      "rng": 50784016
+     },
+     "K1": {
+      "save": "f7eef7d4945fdd86",
+      "rng": 50784016
+     },
+     "K1@3": {
+      "save": "f7eef7d4945fdd86",
+      "rng": 50784016
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 31.266,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 31.266,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 8,
+     "ms": 680,
+     "K0": {
+      "save": "da2a1dfe33585808",
+      "rng": -1987757988
+     },
+     "K1": {
+      "save": "da2a1dfe33585808",
+      "rng": -1987757988
+     },
+     "K1@3": {
+      "save": "da2a1dfe33585808",
+      "rng": -1987757988
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 64.376,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 64.376,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 9,
+     "ms": 1025,
+     "K0": {
+      "save": "c7e8536466889468",
+      "rng": 637161886
+     },
+     "K1": {
+      "save": "76004badc769f728",
+      "rng": 637161886
+     },
+     "K1@3": {
+      "save": "c7e8536466889468",
+      "rng": 637161886
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 80.205,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0554,
+       0,
+       0,
+       0,
+       0.0554
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 74.312,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "firstDiffPaths": [
+      ".economyHistory.empires.5.balance.ene",
+      ".economyHistory.empires.5.opening.ene",
+      ".economyHistory.empires.5.months.8.closing.ene",
+      ".economyHistory.empires.5.months.8.delta.ene",
+      ".economyHistory.empires.5.months.8.in.ene",
+      ".economyHistory.empires.5.months.8.net.ene",
+      ".economyHistory.empires.5.events.29.changes.ene",
+      ".economyHistory.empires.9.balance.ene",
+      ".economyHistory.empires.9.opening.ene",
+      ".economyHistory.empires.9.months.8.closing.ene",
+      ".economyHistory.empires.9.months.8.delta.ene",
+      ".economyHistory.empires.9.months.8.in.ene",
+      ".economyHistory.empires.9.months.8.net.ene",
+      ".economyHistory.empires.9.events.31.changes.ene",
+      ".emps.5.res.ene",
+      ".emps.5.inc.ene",
+      ".emps.5.mods.minMul",
+      ".emps.5.mods.alaMul",
+      ".emps.5._prof.eco",
+      ".emps.5._trCache.links.0",
+      ".emps.5._trCache.n",
+      ".emps.5._trCache.foreign",
+      ".emps.5._trCache.vol",
+      ".emps.5._trCache.ham",
+      ".emps.5._trCache.mul",
+      ".emps.5.trade.links.0",
+      ".emps.5.trade.n",
+      ".emps.5.trade.foreign",
+      ".emps.5.trade.vol",
+      ".emps.5.trade.ham",
+      ".emps.5.trade.mul",
+      ".emps.5.luxury.ipek",
+      ".emps.5.luxImport.ipek",
+      ".emps.5.aiStrategy.history.8.measured.production",
+      ".emps.9.res.ene",
+      ".emps.9.inc.ene",
+      ".emps.9._trCache.links.0",
+      ".emps.9._trCache.n",
+      ".emps.9._trCache.foreign",
+      ".emps.9._trCache.vol"
+     ]
+    },
+    {
+     "m": 10,
+     "ms": 1157,
+     "K0": {
+      "save": "2d36c807a3f79466",
+      "rng": 358668198
+     },
+     "K1": {
+      "save": "5637dfe6167d8e52",
+      "rng": 358668198
+     },
+     "K1@3": {
+      "save": "2d36c807a3f79466",
+      "rng": 358668198
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 111.747,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0556,
+       0,
+       0,
+       0,
+       0.0556
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 104.991,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 11,
+     "ms": 754,
+     "K0": {
+      "save": "15ba30d422113c66",
+      "rng": 471397992
+     },
+     "K1": {
+      "save": "f25c95d3db116e2d",
+      "rng": 471397992
+     },
+     "K1@3": {
+      "save": "15ba30d422113c66",
+      "rng": 471397992
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 133.218,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0558,
+       0,
+       0,
+       0,
+       0.0558
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 126.249,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 12,
+     "ms": 593,
+     "K0": {
+      "save": "62864d243dd06905",
+      "rng": -1638661509
+     },
+     "K1": {
+      "save": "f7e846cc75ca4472",
+      "rng": -1638661509
+     },
+     "K1@3": {
+      "save": "62864d243dd06905",
+      "rng": -1638661509
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 171.983,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0558,
+       0,
+       0,
+       0,
+       0.0558
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 164.854,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 13,
+     "ms": 480,
+     "K0": {
+      "save": "ba1dcaf46812871a",
+      "rng": 817163674
+     },
+     "K1": {
+      "save": "689f0a726d0e928a",
+      "rng": 817163674
+     },
+     "K1@3": {
+      "save": "ba1dcaf46812871a",
+      "rng": 817163674
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 178.537,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.056,
+       0,
+       0,
+       0,
+       0.056
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 171.24,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 14,
+     "ms": 582,
+     "K0": {
+      "save": "8a3d1670aa01015d",
+      "rng": -1021978439
+     },
+     "K1": {
+      "save": "6a136d537ecb50b5",
+      "rng": -1021978439
+     },
+     "K1@3": {
+      "save": "8a3d1670aa01015d",
+      "rng": -1021978439
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 209.157,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0562,
+       0,
+       0,
+       0,
+       0.0562
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 201.551,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 15,
+     "ms": 693,
+     "K0": {
+      "save": "3f95ea7e0473cbab",
+      "rng": 978682065
+     },
+     "K1": {
+      "save": "2715760d1305def7",
+      "rng": 978682065
+     },
+     "K1@3": {
+      "save": "3f95ea7e0473cbab",
+      "rng": 978682065
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 218.616,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0562,
+       0,
+       0,
+       0,
+       0.0562
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 222.503,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 16,
+     "ms": 688,
+     "K0": {
+      "save": "e2c09465b788b351",
+      "rng": 1275659150
+     },
+     "K1": {
+      "save": "3d64ff99651a6b1e",
+      "rng": 1275659150
+     },
+     "K1@3": {
+      "save": "e2c09465b788b351",
+      "rng": 1275659150
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 2,
+      "ene": 229.8,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0563,
+       0,
+       0,
+       0,
+       0.0563
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 233.712,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 17,
+     "ms": 700,
+     "K0": {
+      "save": "b3f89061d63566cc",
+      "rng": -2120800591
+     },
+     "K1": {
+      "save": "ff20f5e20fbb9cbd",
+      "rng": -2120800591
+     },
+     "K1@3": {
+      "save": "b3f89061d63566cc",
+      "rng": -2120800591
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 2,
+      "ene": 218.09,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0565,
+       0,
+       0,
+       0,
+       0.0565
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 225.141,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 18,
+     "ms": 654,
+     "K0": {
+      "save": "1b24ec112c9aa302",
+      "rng": -631669663
+     },
+     "K1": {
+      "save": "83452450bb752442",
+      "rng": -631669663
+     },
+     "K1@3": {
+      "save": "1b24ec112c9aa302",
+      "rng": -631669663
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 2,
+      "ene": 284.623,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0565,
+       0,
+       0,
+       0,
+       0.0565
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 291.454,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 19,
+     "ms": 672,
+     "K0": {
+      "save": "010f9abe303c3a02",
+      "rng": 1696273126
+     },
+     "K1": {
+      "save": "7bbad977c0bb05c2",
+      "rng": 1696273126
+     },
+     "K1@3": {
+      "save": "010f9abe303c3a02",
+      "rng": 1696273126
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        2,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        6,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        8,
+        50,
+        22,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 5,
+      "ene": 331.761,
+      "mul": [
+       0,
+       0,
+       0.0571,
+       0,
+       0,
+       0.0565,
+       0.0571,
+       0,
+       0.0571,
+       0.0565
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 323.887,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 20,
+     "ms": 572,
+     "K0": {
+      "save": "059ea6b24d86fdc9",
+      "rng": 1098073453
+     },
+     "K1": {
+      "save": "47705936aa0e5ffe",
+      "rng": 1098073453
+     },
+     "K1@3": {
+      "save": "059ea6b24d86fdc9",
+      "rng": 1098073453
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        2,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        6,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        8,
+        50,
+        22,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "delivered"
+       ]
+      ],
+      "links": 6,
+      "ene": 345.969,
+      "mul": [
+       0,
+       0,
+       0.0571,
+       0,
+       0,
+       0.0567,
+       0.0571,
+       0.0254,
+       0.0571,
+       0.0567
+      ],
+      "convoys": 2,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 1,
+      "ene": 337.646,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0254,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 21,
+     "ms": 672,
+     "K0": {
+      "save": "f2e75e40ef0b8f89",
+      "rng": -556821369
+     },
+     "K1": {
+      "save": "44eb9b016261f0cc",
+      "rng": -556821369
+     },
+     "K1@3": {
+      "save": "f2e75e40ef0b8f89",
+      "rng": -556821369
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        2,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        6,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        8,
+        50,
+        22,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "delivered"
+       ],
+       [
+        3,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        4,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 364.699,
+      "mul": [
+       0,
+       0,
+       0.0575,
+       0,
+       0,
+       0.0567,
+       0.0575,
+       0.0256,
+       0.0575,
+       0.0567
+      ],
+      "convoys": 4,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 1,
+      "ene": 359.099,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0256,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 22,
+     "ms": 827,
+     "K0": {
+      "save": "d6d03b69954ccde4",
+      "rng": 755638568
+     },
+     "K1": {
+      "save": "83107425367be1e4",
+      "rng": 755638568
+     },
+     "K1@3": {
+      "save": "d6d03b69954ccde4",
+      "rng": 755638568
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        2,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        6,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        8,
+        50,
+        22,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "delivered"
+       ],
+       [
+        3,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        4,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 381.583,
+      "mul": [
+       0,
+       0,
+       0.0575,
+       0,
+       0,
+       0.0567,
+       0.0575,
+       0.0256,
+       0.0575,
+       0.0567
+      ],
+      "convoys": 4,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 1,
+      "ene": 361.87,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0256,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 23,
+     "ms": 611,
+     "K0": {
+      "save": "4851ff2e744a7551",
+      "rng": -1602609421
+     },
+     "K1": {
+      "save": "2296825f758e2a3e",
+      "rng": -1602609421
+     },
+     "K1@3": {
+      "save": "4851ff2e744a7551",
+      "rng": -1602609421
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        2,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        6,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        8,
+        50,
+        22,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "delivered"
+       ],
+       [
+        3,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        4,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 394.735,
+      "mul": [
+       0,
+       0,
+       0.0577,
+       0,
+       0,
+       0.0569,
+       0.0577,
+       0.0256,
+       0.0577,
+       0.0569
+      ],
+      "convoys": 4,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 1,
+      "ene": 369.745,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0256,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 24,
+     "ms": 946,
+     "K0": {
+      "save": "f58816aecf7eb263",
+      "rng": 157438895
+     },
+     "K1": {
+      "save": "4592da0c54b0bdc9",
+      "rng": 157438895
+     },
+     "K1@3": {
+      "save": "f58816aecf7eb263",
+      "rng": 157438895
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        2,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        5,
+        88,
+        69,
+        5,
+        0
+       ],
+       [
+        6,
+        22,
+        50,
+        5,
+        0
+       ],
+       [
+        8,
+        50,
+        22,
+        5,
+        0
+       ],
+       [
+        9,
+        69,
+        88,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        5,
+        9,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        9,
+        5,
+        5,
+        "delivered"
+       ],
+       [
+        3,
+        5,
+        9,
+        5,
+        "moving"
+       ],
+       [
+        4,
+        9,
+        5,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 397.631,
+      "mul": [
+       0,
+       0,
+       0.0577,
+       0,
+       0,
+       0.0569,
+       0.0577,
+       0.0256,
+       0.0577,
+       0.0569
+      ],
+      "convoys": 4,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 1,
+      "ene": 369.781,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.0256,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    }
+   ]
+  },
+  {
+   "seed": 99,
+   "firstDifferenceK0K1": 10,
+   "firstDifferenceK0K1at3": null,
+   "firstTriggerMonth": 9,
+   "noTriggerBeforeDiff": true,
+   "rows": [
+    {
+     "m": 0,
+     "ms": 0,
+     "K0": {
+      "save": "0d4e3caa4e9bcb90",
+      "rng": -441347369
+     },
+     "K1": {
+      "save": "0d4e3caa4e9bcb90",
+      "rng": -441347369
+     },
+     "K1@3": {
+      "save": "0d4e3caa4e9bcb90",
+      "rng": -441347369
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -104.461,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -104.461,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 1,
+     "ms": 480,
+     "K0": {
+      "save": "e8cf30087bd74a95",
+      "rng": 1070512459
+     },
+     "K1": {
+      "save": "e8cf30087bd74a95",
+      "rng": 1070512459
+     },
+     "K1@3": {
+      "save": "e8cf30087bd74a95",
+      "rng": 1070512459
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -73.031,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -73.031,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 2,
+     "ms": 651,
+     "K0": {
+      "save": "8988c269f082880d",
+      "rng": -1712595009
+     },
+     "K1": {
+      "save": "8988c269f082880d",
+      "rng": -1712595009
+     },
+     "K1@3": {
+      "save": "8988c269f082880d",
+      "rng": -1712595009
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -67.655,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -67.655,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 3,
+     "ms": 616,
+     "K0": {
+      "save": "4eff2cdd68bcb5ff",
+      "rng": -832570851
+     },
+     "K1": {
+      "save": "4eff2cdd68bcb5ff",
+      "rng": -832570851
+     },
+     "K1@3": {
+      "save": "4eff2cdd68bcb5ff",
+      "rng": -832570851
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -50.52,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -50.52,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 4,
+     "ms": 808,
+     "K0": {
+      "save": "2bdf62bf4ee2edb1",
+      "rng": 728077574
+     },
+     "K1": {
+      "save": "2bdf62bf4ee2edb1",
+      "rng": 728077574
+     },
+     "K1@3": {
+      "save": "2bdf62bf4ee2edb1",
+      "rng": 728077574
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 25.302,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 25.302,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 5,
+     "ms": 482,
+     "K0": {
+      "save": "6ce822c38a9a3452",
+      "rng": 754137271
+     },
+     "K1": {
+      "save": "6ce822c38a9a3452",
+      "rng": 754137271
+     },
+     "K1@3": {
+      "save": "6ce822c38a9a3452",
+      "rng": 754137271
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 69.739,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 69.739,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 6,
+     "ms": 715,
+     "K0": {
+      "save": "623525aca04bfb41",
+      "rng": -1588958118
+     },
+     "K1": {
+      "save": "623525aca04bfb41",
+      "rng": -1588958118
+     },
+     "K1@3": {
+      "save": "623525aca04bfb41",
+      "rng": -1588958118
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 70.606,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 70.606,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 7,
+     "ms": 883,
+     "K0": {
+      "save": "382c31d7c7088c1d",
+      "rng": -35885993
+     },
+     "K1": {
+      "save": "382c31d7c7088c1d",
+      "rng": -35885993
+     },
+     "K1@3": {
+      "save": "382c31d7c7088c1d",
+      "rng": -35885993
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 84.652,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 84.652,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 8,
+     "ms": 789,
+     "K0": {
+      "save": "d17431b349446113",
+      "rng": 12902604
+     },
+     "K1": {
+      "save": "d17431b349446113",
+      "rng": 12902604
+     },
+     "K1@3": {
+      "save": "d17431b349446113",
+      "rng": 12902604
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 149.46,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 149.46,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 9,
+     "ms": 1086,
+     "K0": {
+      "save": "a5bc12343d5287ac",
+      "rng": 821409265
+     },
+     "K1": {
+      "save": "a5bc12343d5287ac",
+      "rng": 821409265
+     },
+     "K1@3": {
+      "save": "a5bc12343d5287ac",
+      "rng": 821409265
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 182.601,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0556,
+       0,
+       0,
+       0,
+       0.0556,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 175.474,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 10,
+     "ms": 839,
+     "K0": {
+      "save": "0483ffb91299be05",
+      "rng": 550491877
+     },
+     "K1": {
+      "save": "ac804720377860c9",
+      "rng": 550491877
+     },
+     "K1@3": {
+      "save": "0483ffb91299be05",
+      "rng": 550491877
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 207.361,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0558,
+       0,
+       0,
+       0,
+       0.0558,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 199.334,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "firstDiffPaths": [
+      ".economyHistory.empires.3.balance.ene",
+      ".economyHistory.empires.3.opening.ene",
+      ".economyHistory.empires.3.months.9.closing.ene",
+      ".economyHistory.empires.3.months.9.delta.ene",
+      ".economyHistory.empires.3.months.9.in.ene",
+      ".economyHistory.empires.3.months.9.net.ene",
+      ".economyHistory.empires.3.events.32.changes.ene",
+      ".economyHistory.empires.7.balance.ene",
+      ".economyHistory.empires.7.opening.ene",
+      ".economyHistory.empires.7.months.9.closing.ene",
+      ".economyHistory.empires.7.months.9.delta.ene",
+      ".economyHistory.empires.7.months.9.in.ene",
+      ".economyHistory.empires.7.months.9.net.ene",
+      ".economyHistory.empires.7.events.30.changes.ene",
+      ".emps.3.res.ene",
+      ".emps.3.inc.ene",
+      ".emps.3.mods.hullMul",
+      ".emps.3.mods.spdMul",
+      ".emps.3._prof.turtle",
+      ".emps.3._trCache.links.0",
+      ".emps.3._trCache.n",
+      ".emps.3._trCache.foreign",
+      ".emps.3._trCache.vol",
+      ".emps.3._trCache.ham",
+      ".emps.3._trCache.mul",
+      ".emps.3.trade.links.0",
+      ".emps.3.trade.n",
+      ".emps.3.trade.foreign",
+      ".emps.3.trade.vol",
+      ".emps.3.trade.ham",
+      ".emps.3.trade.mul",
+      ".emps.3.luxury.ozsu",
+      ".emps.3.luxImport.ozsu",
+      ".emps.3.aiStrategy.objective.priority",
+      ".emps.3.aiStrategy.objective.lastPower",
+      ".emps.7.res.ene",
+      ".emps.7.inc.ene",
+      ".emps.7._trCache.links.0",
+      ".emps.7._trCache.n",
+      ".emps.7._trCache.foreign"
+     ]
+    },
+    {
+     "m": 11,
+     "ms": 862,
+     "K0": {
+      "save": "01a2855b840ab7c0",
+      "rng": -152861290
+     },
+     "K1": {
+      "save": "55f0ef1798847600",
+      "rng": -152861290
+     },
+     "K1@3": {
+      "save": "01a2855b840ab7c0",
+      "rng": -152861290
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 2,
+      "ene": 215.684,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0558,
+       0,
+       0,
+       0,
+       0.0558,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 207.629,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 12,
+     "ms": 846,
+     "K0": {
+      "save": "1ef4bd46afb249af",
+      "rng": -224378787
+     },
+     "K1": {
+      "save": "1541b2c22a161f21",
+      "rng": -224378787
+     },
+     "K1@3": {
+      "save": "1ef4bd46afb249af",
+      "rng": -224378787
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 4,
+      "ene": 236.535,
+      "mul": [
+       0,
+       0,
+       0.0544,
+       0.056,
+       0.0244,
+       0,
+       0,
+       0.056,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 228.055,
+      "mul": [
+       0,
+       0,
+       0.0544,
+       0,
+       0.0244,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 13,
+     "ms": 946,
+     "K0": {
+      "save": "8035386cf050bb4e",
+      "rng": 1576881826
+     },
+     "K1": {
+      "save": "31a1b97779b4d8d7",
+      "rng": 1576881826
+     },
+     "K1@3": {
+      "save": "8035386cf050bb4e",
+      "rng": 1576881826
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 4,
+      "ene": 273.987,
+      "mul": [
+       0,
+       0,
+       0.0546,
+       0.056,
+       0.0246,
+       0,
+       0,
+       0.056,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 265.472,
+      "mul": [
+       0,
+       0,
+       0.0546,
+       0,
+       0.0246,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 14,
+     "ms": 1102,
+     "K0": {
+      "save": "6d4668f98de59295",
+      "rng": -1597449124
+     },
+     "K1": {
+      "save": "19175c39c7571dcd",
+      "rng": -1597449124
+     },
+     "K1@3": {
+      "save": "6d4668f98de59295",
+      "rng": -1597449124
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 6,
+      "ene": 306.153,
+      "mul": [
+       0,
+       0,
+       0.0546,
+       0.056,
+       0.0246,
+       0,
+       0.0246,
+       0.056,
+       0.0546,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 297.476,
+      "mul": [
+       0,
+       0,
+       0.0546,
+       0,
+       0.0246,
+       0,
+       0.0246,
+       0,
+       0.0546,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 15,
+     "ms": 981,
+     "K0": {
+      "save": "6521beea33d763d1",
+      "rng": 794434862
+     },
+     "K1": {
+      "save": "96b823aeae6e1c4d",
+      "rng": 794434862
+     },
+     "K1@3": {
+      "save": "6521beea33d763d1",
+      "rng": 794434862
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 6,
+      "ene": 301.234,
+      "mul": [
+       0,
+       0,
+       0.0548,
+       0.0562,
+       0.0248,
+       0,
+       0.0246,
+       0.0562,
+       0.0546,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 292.324,
+      "mul": [
+       0,
+       0,
+       0.0548,
+       0,
+       0.0248,
+       0,
+       0.0246,
+       0,
+       0.0546,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 16,
+     "ms": 826,
+     "K0": {
+      "save": "e6c7a11deefff309",
+      "rng": 1155353144
+     },
+     "K1": {
+      "save": "37f494ac7b70b996",
+      "rng": 1155353144
+     },
+     "K1@3": {
+      "save": "e6c7a11deefff309",
+      "rng": 1155353144
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [],
+      "links": 6,
+      "ene": 313.888,
+      "mul": [
+       0,
+       0,
+       0.0548,
+       0.0563,
+       0.0248,
+       0,
+       0.0248,
+       0.0563,
+       0.0548,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 321.535,
+      "mul": [
+       0,
+       0,
+       0.0548,
+       0,
+       0.0248,
+       0,
+       0.0248,
+       0,
+       0.0548,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 17,
+     "ms": 1088,
+     "K0": {
+      "save": "b96a3a7d15d5db3d",
+      "rng": 1715671317
+     },
+     "K1": {
+      "save": "1c9ae45c67ae86cf",
+      "rng": 1715671317
+     },
+     "K1@3": {
+      "save": "b96a3a7d15d5db3d",
+      "rng": 1715671317
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 301.678,
+      "mul": [
+       0,
+       0,
+       0.055,
+       0.0563,
+       0.025,
+       0,
+       0.0248,
+       0.0563,
+       0.0548,
+       0
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 323.552,
+      "mul": [
+       0,
+       0,
+       0.055,
+       0,
+       0.025,
+       0,
+       0.0248,
+       0,
+       0.0548,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 18,
+     "ms": 800,
+     "K0": {
+      "save": "419ec18d07710b94",
+      "rng": 902919153
+     },
+     "K1": {
+      "save": "c431a0e1b4ed0c7f",
+      "rng": -1688364724
+     },
+     "K1@3": {
+      "save": "419ec18d07710b94",
+      "rng": 902919153
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 322.776,
+      "mul": [
+       0,
+       0,
+       0.0552,
+       0.0565,
+       0.0252,
+       0,
+       0.025,
+       0.0565,
+       0.055,
+       0
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 345.288,
+      "mul": [
+       0,
+       0,
+       0.0552,
+       0,
+       0.0252,
+       0,
+       0.025,
+       0,
+       0.055,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 19,
+     "ms": 1163,
+     "K0": {
+      "save": "e3a25eb1e16ec8cc",
+      "rng": -334692490
+     },
+     "K1": {
+      "save": "5cbc77af58d94d85",
+      "rng": -1613516430
+     },
+     "K1@3": {
+      "save": "e3a25eb1e16ec8cc",
+      "rng": -334692490
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 325.872,
+      "mul": [
+       0,
+       0,
+       0.0552,
+       0.0565,
+       0.0252,
+       0,
+       0.0252,
+       0.0565,
+       0.0552,
+       0
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 348.502,
+      "mul": [
+       0,
+       0,
+       0.0552,
+       0,
+       0.0252,
+       0.0552,
+       0.0252,
+       0,
+       0.0552,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 20,
+     "ms": 1080,
+     "K0": {
+      "save": "2673a0e3882e4311",
+      "rng": -1564727833
+     },
+     "K1": {
+      "save": "d1cd0cefba177142",
+      "rng": 834732453
+     },
+     "K1@3": {
+      "save": "2673a0e3882e4311",
+      "rng": -1564727833
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "moving"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 6,
+      "ene": 377.378,
+      "mul": [
+       0,
+       0,
+       0.0554,
+       0.0565,
+       0.0254,
+       0,
+       0.0252,
+       0.0565,
+       0.0552,
+       0
+      ],
+      "convoys": 2,
+      "delivered": 0,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 362.7,
+      "mul": [
+       0,
+       0,
+       0.0554,
+       0,
+       0.0254,
+       0.0552,
+       0.0252,
+       0,
+       0.0552,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 21,
+     "ms": 1259,
+     "K0": {
+      "save": "255ed9c48974150f",
+      "rng": 1308380529
+     },
+     "K1": {
+      "save": "c73b470d1b96a162",
+      "rng": 676544859
+     },
+     "K1@3": {
+      "save": "255ed9c48974150f",
+      "rng": 1308380529
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "delivered"
+       ]
+      ],
+      "links": 7,
+      "ene": 390.573,
+      "mul": [
+       0,
+       0,
+       0.0554,
+       0.0567,
+       0.0254,
+       0.0554,
+       0.0254,
+       0.0567,
+       0.0554,
+       0
+      ],
+      "convoys": 2,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 420.621,
+      "mul": [
+       0,
+       0,
+       0.0554,
+       0,
+       0.0254,
+       0.0554,
+       0.0254,
+       0,
+       0.0554,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 22,
+     "ms": 1457,
+     "K0": {
+      "save": "305705bd11c331e9",
+      "rng": -658643978
+     },
+     "K1": {
+      "save": "b61f97c7241a6218",
+      "rng": -658643978
+     },
+     "K1@3": {
+      "save": "305705bd11c331e9",
+      "rng": -658643978
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "delivered"
+       ],
+       [
+        3,
+        3,
+        7,
+        5,
+        "moving"
+       ],
+       [
+        4,
+        7,
+        3,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 7,
+      "ene": 382.702,
+      "mul": [
+       0,
+       0,
+       0.0556,
+       0.0569,
+       0.0256,
+       0.0554,
+       0.0254,
+       0.0569,
+       0.0554,
+       0
+      ],
+      "convoys": 4,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 418.904,
+      "mul": [
+       0,
+       0,
+       0.0556,
+       0,
+       0.0256,
+       0.0554,
+       0.0254,
+       0,
+       0.0554,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 23,
+     "ms": 1034,
+     "K0": {
+      "save": "f7492edbc26a832c",
+      "rng": 2101734590
+     },
+     "K1": {
+      "save": "aeeabfeeaa501922",
+      "rng": -794102672
+     },
+     "K1@3": {
+      "save": "f7492edbc26a832c",
+      "rng": 2101734590
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "delivered"
+       ],
+       [
+        3,
+        3,
+        7,
+        5,
+        "moving"
+       ],
+       [
+        4,
+        7,
+        3,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 7,
+      "ene": 400.603,
+      "mul": [
+       0,
+       0,
+       0.0558,
+       0.0569,
+       0.0258,
+       0.0558,
+       0.0258,
+       0.0569,
+       0.0558,
+       0
+      ],
+      "convoys": 4,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 443.345,
+      "mul": [
+       0,
+       0,
+       0.0558,
+       0,
+       0.0258,
+       0.0558,
+       0.0258,
+       0,
+       0.0558,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 24,
+     "ms": 1313,
+     "K0": {
+      "save": "e0b35edf5f7e06ea",
+      "rng": 2030217093
+     },
+     "K1": {
+      "save": "e37a4abef4fa2d41",
+      "rng": -704101778
+     },
+     "K1@3": {
+      "save": "e0b35edf5f7e06ea",
+      "rng": 2030217093
+     },
+     "eqK0K1": false,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [
+       [
+        3,
+        93,
+        88,
+        5,
+        0
+       ],
+       [
+        7,
+        88,
+        93,
+        5,
+        0
+       ]
+      ],
+      "seg45": [
+       [
+        1,
+        3,
+        7,
+        5,
+        "delivered"
+       ],
+       [
+        2,
+        7,
+        3,
+        5,
+        "delivered"
+       ],
+       [
+        3,
+        3,
+        7,
+        5,
+        "moving"
+       ],
+       [
+        4,
+        7,
+        3,
+        5,
+        "moving"
+       ]
+      ],
+      "links": 7,
+      "ene": 406.877,
+      "mul": [
+       0,
+       0,
+       0.056,
+       0.0571,
+       0.026,
+       0.0558,
+       0.0258,
+       0.0571,
+       0.0558,
+       0
+      ],
+      "convoys": 4,
+      "delivered": 2,
+      "contracts": 1
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 486.075,
+      "mul": [
+       0,
+       0,
+       0.056,
+       0.0577,
+       0.026,
+       0.0558,
+       0.0258,
+       0.0277,
+       0.0558,
+       0.0577
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    }
+   ]
+  },
+  {
+   "seed": 404,
+   "firstDifferenceK0K1": null,
+   "firstDifferenceK0K1at3": null,
+   "firstTriggerMonth": null,
+   "noTriggerBeforeDiff": true,
+   "rows": [
+    {
+     "m": 0,
+     "ms": 0,
+     "K0": {
+      "save": "3a2e54776b6c11a7",
+      "rng": -441347350
+     },
+     "K1": {
+      "save": "3a2e54776b6c11a7",
+      "rng": -441347350
+     },
+     "K1@3": {
+      "save": "3a2e54776b6c11a7",
+      "rng": -441347350
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -136.021,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -136.021,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 1,
+     "ms": 556,
+     "K0": {
+      "save": "9bf9401a625058dc",
+      "rng": 1702348148
+     },
+     "K1": {
+      "save": "9bf9401a625058dc",
+      "rng": 1702348148
+     },
+     "K1@3": {
+      "save": "9bf9401a625058dc",
+      "rng": 1702348148
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -94.898,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -94.898,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 2,
+     "ms": 875,
+     "K0": {
+      "save": "0c807373faa21427",
+      "rng": 2014477833
+     },
+     "K1": {
+      "save": "0c807373faa21427",
+      "rng": 2014477833
+     },
+     "K1@3": {
+      "save": "0c807373faa21427",
+      "rng": 2014477833
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -106.339,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -106.339,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 3,
+     "ms": 590,
+     "K0": {
+      "save": "2021d6a018b4a6bc",
+      "rng": -768629635
+     },
+     "K1": {
+      "save": "2021d6a018b4a6bc",
+      "rng": -768629635
+     },
+     "K1@3": {
+      "save": "2021d6a018b4a6bc",
+      "rng": -768629635
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -101.116,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -101.116,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 4,
+     "ms": 986,
+     "K0": {
+      "save": "43029f2b6f00a3c9",
+      "rng": 1551736854
+     },
+     "K1": {
+      "save": "43029f2b6f00a3c9",
+      "rng": 1551736854
+     },
+     "K1@3": {
+      "save": "43029f2b6f00a3c9",
+      "rng": 1551736854
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -50.58,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -50.58,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 5,
+     "ms": 1018,
+     "K0": {
+      "save": "978b6689d46c3a4b",
+      "rng": -415287653
+     },
+     "K1": {
+      "save": "978b6689d46c3a4b",
+      "rng": -415287653
+     },
+     "K1@3": {
+      "save": "978b6689d46c3a4b",
+      "rng": -415287653
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -23.791,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -23.791,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 6,
+     "ms": 826,
+     "K0": {
+      "save": "2f091d70c06ad4f8",
+      "rng": 1833561339
+     },
+     "K1": {
+      "save": "2f091d70c06ad4f8",
+      "rng": 1833561339
+     },
+     "K1@3": {
+      "save": "2f091d70c06ad4f8",
+      "rng": 1833561339
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -13.276,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": -13.276,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 7,
+     "ms": 843,
+     "K0": {
+      "save": "1d9a222c16acd02a",
+      "rng": -957122429
+     },
+     "K1": {
+      "save": "1d9a222c16acd02a",
+      "rng": -957122429
+     },
+     "K1@3": {
+      "save": "1d9a222c16acd02a",
+      "rng": -957122429
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 9.98,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 9.98,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 8,
+     "ms": 807,
+     "K0": {
+      "save": "d48bce313f1f12c7",
+      "rng": 1051114375
+     },
+     "K1": {
+      "save": "d48bce313f1f12c7",
+      "rng": 1051114375
+     },
+     "K1@3": {
+      "save": "d48bce313f1f12c7",
+      "rng": 1051114375
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 54.675,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 0,
+      "ene": 54.675,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 9,
+     "ms": 986,
+     "K0": {
+      "save": "942b5b9ae3ab9ccd",
+      "rng": 155937617
+     },
+     "K1": {
+      "save": "942b5b9ae3ab9ccd",
+      "rng": 155937617
+     },
+     "K1@3": {
+      "save": "942b5b9ae3ab9ccd",
+      "rng": 155937617
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 92.243,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0.0546,
+       0,
+       0,
+       0,
+       0,
+       0.0246
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 92.243,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0.0546,
+       0,
+       0,
+       0,
+       0,
+       0.0246
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 10,
+     "ms": 1027,
+     "K0": {
+      "save": "3fecb7f47cbdda41",
+      "rng": -1514109805
+     },
+     "K1": {
+      "save": "3fecb7f47cbdda41",
+      "rng": -1514109805
+     },
+     "K1@3": {
+      "save": "3fecb7f47cbdda41",
+      "rng": -1514109805
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 122.473,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0.0548,
+       0,
+       0,
+       0,
+       0,
+       0.0248
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 122.473,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0.0548,
+       0,
+       0,
+       0,
+       0,
+       0.0248
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 11,
+     "ms": 782,
+     "K0": {
+      "save": "e0be87b81269a523",
+      "rng": -1657144799
+     },
+     "K1": {
+      "save": "e0be87b81269a523",
+      "rng": -1657144799
+     },
+     "K1@3": {
+      "save": "e0be87b81269a523",
+      "rng": -1657144799
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 162.195,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0.0548,
+       0,
+       0,
+       0,
+       0,
+       0.0248
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 2,
+      "ene": 162.195,
+      "mul": [
+       0,
+       0,
+       0,
+       0,
+       0.0548,
+       0,
+       0,
+       0,
+       0,
+       0.0248
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 12,
+     "ms": 859,
+     "K0": {
+      "save": "055c883ea60ae68b",
+      "rng": 1486880951
+     },
+     "K1": {
+      "save": "055c883ea60ae68b",
+      "rng": 1486880951
+     },
+     "K1@3": {
+      "save": "055c883ea60ae68b",
+      "rng": 1486880951
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 181.686,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0542,
+       0.055,
+       0.0242,
+       0,
+       0,
+       0,
+       0.025
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 181.686,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0542,
+       0.055,
+       0.0242,
+       0,
+       0,
+       0,
+       0.025
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 13,
+     "ms": 1081,
+     "K0": {
+      "save": "765bb8f8dc8c0bf5",
+      "rng": -991673132
+     },
+     "K1": {
+      "save": "765bb8f8dc8c0bf5",
+      "rng": -991673132
+     },
+     "K1@3": {
+      "save": "765bb8f8dc8c0bf5",
+      "rng": -991673132
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 205.759,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0544,
+       0.0552,
+       0.0244,
+       0,
+       0,
+       0,
+       0.0252
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 205.759,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0544,
+       0.0552,
+       0.0244,
+       0,
+       0,
+       0,
+       0.0252
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 14,
+     "ms": 893,
+     "K0": {
+      "save": "94524025af1a33e2",
+      "rng": -1006825732
+     },
+     "K1": {
+      "save": "94524025af1a33e2",
+      "rng": -1006825732
+     },
+     "K1@3": {
+      "save": "94524025af1a33e2",
+      "rng": -1006825732
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 218.567,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0544,
+       0.0552,
+       0.0244,
+       0,
+       0,
+       0,
+       0.0252
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 218.567,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0544,
+       0.0552,
+       0.0244,
+       0,
+       0,
+       0,
+       0.0252
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 15,
+     "ms": 1018,
+     "K0": {
+      "save": "2dd328c7ab95c495",
+      "rng": -2037461184
+     },
+     "K1": {
+      "save": "2dd328c7ab95c495",
+      "rng": -2037461184
+     },
+     "K1@3": {
+      "save": "2dd328c7ab95c495",
+      "rng": -2037461184
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 248.658,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0546,
+       0.0554,
+       0.0246,
+       0,
+       0,
+       0,
+       0.0254
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 248.658,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0546,
+       0.0554,
+       0.0246,
+       0,
+       0,
+       0,
+       0.0254
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 16,
+     "ms": 753,
+     "K0": {
+      "save": "0114d0ba1e382255",
+      "rng": -1228954523
+     },
+     "K1": {
+      "save": "0114d0ba1e382255",
+      "rng": -1228954523
+     },
+     "K1@3": {
+      "save": "0114d0ba1e382255",
+      "rng": -1228954523
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 260.608,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0546,
+       0.0554,
+       0.0246,
+       0,
+       0,
+       0,
+       0.0254
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 260.608,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0546,
+       0.0554,
+       0.0246,
+       0,
+       0,
+       0,
+       0.0254
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 17,
+     "ms": 660,
+     "K0": {
+      "save": "26c2233c3716fb9e",
+      "rng": -860459941
+     },
+     "K1": {
+      "save": "26c2233c3716fb9e",
+      "rng": -860459941
+     },
+     "K1@3": {
+      "save": "26c2233c3716fb9e",
+      "rng": -860459941
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 261.113,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0548,
+       0.0556,
+       0.0248,
+       0,
+       0,
+       0,
+       0.0256
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 261.113,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0548,
+       0.0556,
+       0.0248,
+       0,
+       0,
+       0,
+       0.0256
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 18,
+     "ms": 839,
+     "K0": {
+      "save": "34799a6461806592",
+      "rng": -1379565817
+     },
+     "K1": {
+      "save": "34799a6461806592",
+      "rng": -1379565817
+     },
+     "K1@3": {
+      "save": "34799a6461806592",
+      "rng": -1379565817
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 279.038,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0548,
+       0.0558,
+       0.0248,
+       0,
+       0,
+       0,
+       0.0258
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 4,
+      "ene": 279.038,
+      "mul": [
+       0,
+       0,
+       0,
+       0.0548,
+       0.0558,
+       0.0248,
+       0,
+       0,
+       0,
+       0.0258
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 19,
+     "ms": 927,
+     "K0": {
+      "save": "ab2a8db9a3044871",
+      "rng": 733824481
+     },
+     "K1": {
+      "save": "ab2a8db9a3044871",
+      "rng": 733824481
+     },
+     "K1@3": {
+      "save": "ab2a8db9a3044871",
+      "rng": 733824481
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 299.551,
+      "mul": [
+       0,
+       0.0552,
+       0,
+       0.0552,
+       0.0558,
+       0.0252,
+       0,
+       0,
+       0,
+       0.0258
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 299.551,
+      "mul": [
+       0,
+       0.0552,
+       0,
+       0.0552,
+       0.0558,
+       0.0252,
+       0,
+       0,
+       0,
+       0.0258
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 20,
+     "ms": 684,
+     "K0": {
+      "save": "a2116a092fe6c5d9",
+      "rng": 2102649315
+     },
+     "K1": {
+      "save": "a2116a092fe6c5d9",
+      "rng": 2102649315
+     },
+     "K1@3": {
+      "save": "a2116a092fe6c5d9",
+      "rng": 2102649315
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 327.219,
+      "mul": [
+       0,
+       0.0552,
+       0,
+       0.0552,
+       0.056,
+       0.0252,
+       0,
+       0,
+       0,
+       0.026
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 5,
+      "ene": 327.219,
+      "mul": [
+       0,
+       0.0552,
+       0,
+       0.0552,
+       0.056,
+       0.0252,
+       0,
+       0,
+       0,
+       0.026
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 21,
+     "ms": 695,
+     "K0": {
+      "save": "198740c66042ec52",
+      "rng": 767460478
+     },
+     "K1": {
+      "save": "198740c66042ec52",
+      "rng": 767460478
+     },
+     "K1@3": {
+      "save": "198740c66042ec52",
+      "rng": 767460478
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 358.344,
+      "mul": [
+       0,
+       0.0817,
+       0,
+       0.1117,
+       0.056,
+       0.0817,
+       0,
+       0,
+       0,
+       0.026
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 358.344,
+      "mul": [
+       0,
+       0.0817,
+       0,
+       0.1117,
+       0.056,
+       0.0817,
+       0,
+       0,
+       0,
+       0.026
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 22,
+     "ms": 577,
+     "K0": {
+      "save": "dc9e5a064c8ec875",
+      "rng": 744731578
+     },
+     "K1": {
+      "save": "dc9e5a064c8ec875",
+      "rng": 744731578
+     },
+     "K1@3": {
+      "save": "dc9e5a064c8ec875",
+      "rng": 744731578
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 385.345,
+      "mul": [
+       0,
+       0.0819,
+       0,
+       0.1119,
+       0.0562,
+       0.0819,
+       0,
+       0,
+       0,
+       0.0262
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 385.345,
+      "mul": [
+       0,
+       0.0819,
+       0,
+       0.1119,
+       0.0562,
+       0.0819,
+       0,
+       0,
+       0,
+       0.0262
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 23,
+     "ms": 734,
+     "K0": {
+      "save": "a88c78f609c6f5ed",
+      "rng": 1571721636
+     },
+     "K1": {
+      "save": "a88c78f609c6f5ed",
+      "rng": 1571721636
+     },
+     "K1@3": {
+      "save": "a88c78f609c6f5ed",
+      "rng": 1571721636
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 415.912,
+      "mul": [
+       0,
+       0.0825,
+       0,
+       0.1125,
+       0.0563,
+       0.0825,
+       0,
+       0,
+       0,
+       0.0263
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 415.912,
+      "mul": [
+       0,
+       0.0825,
+       0,
+       0.1125,
+       0.0563,
+       0.0825,
+       0,
+       0,
+       0,
+       0.0263
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    },
+    {
+     "m": 24,
+     "ms": 1008,
+     "K0": {
+      "save": "90ad72da82401e23",
+      "rng": -83173186
+     },
+     "K1": {
+      "save": "90ad72da82401e23",
+      "rng": -83173186
+     },
+     "K1@3": {
+      "save": "90ad72da82401e23",
+      "rng": -83173186
+     },
+     "eqK0K1": true,
+     "eqK0K13": true,
+     "diag": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 411.265,
+      "mul": [
+       0,
+       0.0825,
+       0,
+       0.1125,
+       0.0563,
+       0.0825,
+       0,
+       0,
+       0,
+       0.0263
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     },
+     "diag0": {
+      "links45": [],
+      "seg45": [],
+      "links": 8,
+      "ene": 411.265,
+      "mul": [
+       0,
+       0.0825,
+       0,
+       0.1125,
+       0.0563,
+       0.0825,
+       0,
+       0,
+       0,
+       0.0263
+      ],
+      "convoys": 0,
+      "delivered": 0,
+      "contracts": 0
+     }
+    }
+   ]
+  }
+ ]
+}

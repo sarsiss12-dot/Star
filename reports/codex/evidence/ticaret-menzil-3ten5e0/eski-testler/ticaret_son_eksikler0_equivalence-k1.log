@@ -1,0 +1,32 @@
+FAIL seed 11
+AssertionError [ERR_ASSERTION]: seed 11: ayrışma 1. ay, tetik yok
+    at Object.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_son_eksikler0_equivalence_test.js:23:21)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+FAIL seed 22
+AssertionError [ERR_ASSERTION]: seed 22: ayrışma 1. ay, tetik yok
+    at Object.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_son_eksikler0_equivalence_test.js:23:21)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+FAIL seed 404
+AssertionError [ERR_ASSERTION]: seed 404: ayrışma 1. ay, tetik yok
+    at Object.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_son_eksikler0_equivalence_test.js:23:21)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+PASS p53 Save8 (60 ay, 8 sözleşme, 36 konvoy, 2 izin) adayda açılır, G.commerce birebir; p53 MP paketi build kapısından geçer (ret nedeni integrity)
+GEÇEN: 1 KALAN: 3

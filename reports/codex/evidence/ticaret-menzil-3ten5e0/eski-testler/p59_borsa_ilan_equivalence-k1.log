@@ -1,0 +1,11 @@
+PASS seed 11 orta/6 48 ay · tetikten önce birebir; ilk ayrışma 6. ay · tetik dealPolitical=false gün 120
+PASS seed 22 orta/6 48 ay · tetikten önce birebir; ilk ayrışma 6. ay · tetik dealPolitical=false gün 180
+PASS seed 404 ulu/9 48 ay · tetikten önce birebir; ilk ayrışma 7. ay · tetik dealPolitical=false gün 210
+FAIL eski kayıt uyumu
+AssertionError [ERR_ASSERTION]: yükle → kaydet: R1 ile geçersizleşen 2 kayıt dışında aday = kontrol
++ actual - expected
+
++ '{"v":8,"cfg":{"name":"Yeni Hanedan","race":"insan","traits":[],"size":"ulu","shape":"sarmal","diff":"normal","seed":11,"color":null,"ethics":{"mil":0,"aut":0,"mat":0,"ahl":0},"civics":[],"origin":"standart","sigil":"simetrik","monoRes":"min","look":"humanoid","portraitVariant":0,"mizac":"yayilmaci","crisis":"normal","ruins":"orta","council":"normal","physio":"humanoid","pirates":true,"gates":true,"crisisPower":"normal","aiOrigins":true,"aiOriginChance":35,"randomEvents":true,"aiCount":9,"strategic":true},"day":1800,"year":2215,"month":1,"seed":11,"log":[{"m":"Korsanlar püskürtüldü — ganimet: +90 alaşım, +120 araştırma","c":"win","d":205},{"m":"ZAFER — Pyrmir muharebesi · kayıp 3 / düşman 2","c":"win","d":205},{"m":"İstihbarat seviyesi arttı — Elyna Tahtı (TANIDIK)","c":"sci","d":1680},{"m":"Bilim Konseyi +6 — araştırma tamamlandı","c":"win","d":1800},{"m":"Araştırma tamamlandı — Tarım Devrimi","c":"sci","d":1800}],"rs":-1311120572,"W":6881,"H":6881,"fleetJournal":[{"id":33,"day":278.5,"owner":7,"fleet":66,"reason":"merge","replacement":24,"sys":98,"to":null,"power":105,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":34,"day":294,"owner":4,"fleet":70,"reason":"merge","replacement":13,"sys":79,"to":null,"power":146,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"sh
+PASS eski kayıttaki bekleyen anlık mineral teklifi p59'da yüklemede geçersiz (gerekçe kayıtlı, kart kalkar), kabul edilemez, stok değişmez
+PASS aday belirlenimci: seed 23 orta/6 36 ay iki koşu Save8 + RNG birebir
+GEÇEN: 5 KALAN: 1

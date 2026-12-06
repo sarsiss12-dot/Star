@@ -1,0 +1,52 @@
+[
+ {
+  "seed": 11,
+  "size": "orta",
+  "ais": 6,
+  "firstDiffMonth": 18,
+  "trigger": {
+   "d": 180,
+   "k": "menzil5:tradeLinks"
+  }
+ },
+ {
+  "seed": 22,
+  "size": "orta",
+  "ais": 6,
+  "firstDiffMonth": 26,
+  "trigger": {
+   "d": 330,
+   "k": "menzil5:tradeLinks"
+  }
+ },
+ {
+  "seed": 404,
+  "size": "ulu",
+  "ais": 9,
+  "firstDiffMonth": 23,
+  "trigger": {
+   "d": 240,
+   "k": "menzil5:tradeLinks"
+  }
+ },
+ {
+  "menzil5DerivedTradeStripped": true
+ },
+ {
+  "p59Listing": {
+   "p59PostFee": 8,
+   "due": null,
+   "bid": true,
+   "k": [
+    true,
+    0,
+    null
+   ],
+   "old": 0,
+   "nfee": [
+    true,
+    8
+   ]
+  }
+ }
+]

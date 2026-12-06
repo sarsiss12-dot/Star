@@ -1,0 +1,7 @@
+PASS seed 11 orta/6 48 ay · tetikten önce birebir; ilk ayrışma 18. ay · tetik menzil5:tradeLinks gün 180
+PASS seed 22 orta/6 48 ay · tetikten önce birebir; ilk ayrışma 26. ay · tetik menzil5:tradeLinks gün 330
+PASS seed 404 ulu/9 48 ay · tetikten önce birebir; ilk ayrışma 23. ay · tetik menzil5:tradeLinks gün 240
+PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt bayt bayt aynı
+PASS p59 kaydındaki ilan (ilan anında 8 ◈ ödenmiş) adayda eşleşti, ikinci ücret yok; yeni ilan eşleşmede 8 ◈ {"due":null,"bid":true,"k":[true,0,null],"old":0,"nfee":[true,8]}
+PASS aday belirlenimci: seed 23 orta/6 36 ay iki koşu Save8 + RNG birebir
+GEÇEN: 6 KALAN: 0

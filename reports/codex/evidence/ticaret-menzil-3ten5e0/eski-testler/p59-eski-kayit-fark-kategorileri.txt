@@ -1,0 +1,17 @@
+892 {
+ "emps.#.inc.ene": 6,
+ "emps.#._trCache.links": 414,
+ "emps.#._trCache.foreign": 6,
+ "emps.#._trCache.vol": 6,
+ "emps.#._trCache.ham": 6,
+ "emps.#._trCache.mul": 6,
+ "emps.#.trade.links": 414,
+ "emps.#.trade.foreign": 6,
+ "emps.#.trade.vol": 6,
+ "emps.#.trade.ham": 6,
+ "emps.#.trade.mul": 6,
+ "emps.#._trCache.n": 5,
+ "emps.#.trade.n": 5
+}
+commerce eşit true
+inc/_trCache/trade dışı eşit true
