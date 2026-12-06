@@ -24,6 +24,7 @@ Sabit ürün tabanı PR #96 `56a3805baad6222702774b8ae91f072d4f48978b` (K0). Gö
 
 - Genel Save8 kesintisiz / kaydet-yükle eşdeğerliği (PR #94/#95, eksik `sys._reach`) ve P62 500/42 savaş–enerji zinciri bu görevde ele alınmadı; çözülmüş sayılmaz.
 - 5 sıçrama geç oyunda ticaret ağı enerji gelirini ilk ayda %7–40 artırır (formül aynı, erişim genişler). Denge kararı kullanıcıya ait; bu görevde ayar yapılmadı.
+- CPU: borsalı 100 sistem kaydında borsa AI'sı 4–5 sıçramalık hatları da değerlendirir (p95 +%5,5 / +%19,7); geç 500 sistemde ticaret ağı `hopDist(a,b,5)` taraması medyanı +%12,7 artırır. Optimizasyon yapılmadı (aday: ay içinde 5 sıçramalık mesafe paylaşımı, ayrı perf fazı). Özet `node research/ticaret-menzil-3ten5e0/perf-ozet.cjs <abba.json>`.
 - Fiziksel Android, gerçek internet ve canlı Render NOT RUN.
 
 [Ham kanıtlar](evidence/ticaret-menzil-3ten5e0/)
