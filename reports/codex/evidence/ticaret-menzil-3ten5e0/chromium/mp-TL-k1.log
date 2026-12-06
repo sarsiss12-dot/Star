@@ -1,0 +1,90 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":727,"buildMs":736,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":783,"buildMs":811,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":10.1,"p95":10.1,"max":10.1},"longtask":{"n":0},"heapMB":19,"dom":755,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":31.8,"p95":31.8,"max":31.8},"refresh":{"n":1,"med":4.1,"p95":4.1,"max":4.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":724,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":45.9,"p95":45.9,"max":45.9},"refresh":{"n":1,"med":4.2,"p95":4.2,"max":4.2},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":732,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS TL0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+FAIL TL1 B liman izni verir, C reddeder ve hiçbir hak oluşmaz
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="dealSend"]').first()[22m
+[2m    - locator resolved to <button disabled class="abtn pri" data-a="dealSend">TEKLİFİ SUN</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    18 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+
+    at tap (/home/user/Star/tests/browser-mp8.cjs:82:244)
+    at async offer (/home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:21:3)
+    at async /home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:34:12
+    at async test (/home/user/Star/tests/browser-mp8.cjs:75:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:33:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:18
+FAIL TL2 C izin ister, B kabul eder, iki misafir aynı yön ve süreyi görür
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="dealSend"]').first()[22m
+[2m    - locator resolved to <button disabled class="abtn pri" data-a="dealSend">TEKLİFİ SUN</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    17 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+
+    at tap (/home/user/Star/tests/browser-mp8.cjs:82:244)
+    at async offer (/home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:21:3)
+    at async /home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:39:12
+    at async test (/home/user/Star/tests/browser-mp8.cjs:75:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:38:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:18
+FAIL TL3 izni veren misafir masadan geri alır
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="revokePortTransit"]').first()[22m
+
+    at tap (/home/user/Star/tests/browser-mp8.cjs:82:244)
+    at async /home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:57:23
+    at async test (/home/user/Star/tests/browser-mp8.cjs:75:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:56:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:18
+FAIL TL4 karşı teklif, kayıtlı izin ve süre sonu
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="dealSend"]').first()[22m
+[2m    - locator resolved to <button disabled class="abtn pri" data-a="dealSend">TEKLİFİ SUN</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    18 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+
+    at tap (/home/user/Star/tests/browser-mp8.cjs:82:244)
+    at async offer (/home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:21:3)
+    at async /home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:61:12
+    at async test (/home/user/Star/tests/browser-mp8.cjs:75:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-agi0-mp.cjs:60:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:576:18
+GEÇEN: 1 KALAN: 4

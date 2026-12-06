@@ -1,7 +1,10 @@
 'use strict';
 /* Physical shipments share one loading, movement, loss and delivery ledger. */
 const Commerce={
- resources:['ene','min','yiy','ala','tuk'],strategicNear:2,maxContracts:128,maxPerEmpire:12,maxConvoys:256,historyLimit:256,speed:18,prepareDays:2,waitLimit:180,
+ resources:['ene','min','yiy','ala','tuk'],strategicNear:2,
+ /* TİCARET-MENZİL-3TEN5E.0: tek ikmal etabında en çok hopLimit hiperyol kenarı (economy.js TRADE_HOP_LIMIT; eski 3).
+    Rota durumu sayaç 0..hopLimit taşır; durum anahtarı adımı hopStride=hopLimit+1 (eski *4 sayaç 0..3 içindi). */
+ hopLimit:TRADE_HOP_LIMIT,hopStride:TRADE_HOP_LIMIT+1,maxContracts:128,maxPerEmpire:12,maxConvoys:256,historyLimit:256,speed:18,prepareDays:2,waitLimit:180,
  cargoResources(){return G.cfg.strategic?this.resources.concat(STRATEGIC_IDS):this.resources;},
  cargoResource(r){return this.resources.includes(r)||G.cfg.strategic&&isStrategicResource(r);},
  strategicLogistics(a,b){return G.cfg.strategic&&a.techs.t_lojistik&&b.techs.t_lojistik;},
@@ -62,7 +65,7 @@ const Commerce={
    (!extended||s.owner<0||s.owner===a.id||s.owner===b.id||this.portRight(G.emps[s.owner],a,grants));
  },
  route(a,b,source,target,{inFlight=false,avoidObserved=false,initialHops=0,initialPort=source,grants,volume=0,extended=false,routeCheck}={}){
-  if(!G.sys[source]||!G.sys[target]||source===target||initialHops>3)return null;
+  if(!G.sys[source]||!G.sys[target]||source===target||initialHops>this.hopLimit)return null;
   if(extended&&!this.strategicLogistics(a,b))return null;
   if(!inFlight&&(!this.identifiedPort(a,G.sys[target],b)||!this.identifiedPort(b,G.sys[source],a)))return null;
   const risk=avoidObserved?this.aiHazards(a):null;
@@ -70,7 +73,7 @@ const Commerce={
   // Positive travel times. A system reached with fuel for another leg is a distinct state.
   const queue=[],best=new Map(),relays=new Map();
   const enqueue=(id,hops,cost,parent,origin)=>{
-   const key=volume?(origin*G.sys.length+id)*4+hops:id*4+hops;
+   const key=volume?(origin*G.sys.length+id)*this.hopStride+hops:id*this.hopStride+hops;
    if(cost>=(best.get(key)??Infinity))return;
    best.set(key,cost);
    const row={id,hops,cost,parent,key,origin};let lo=0,hi=queue.length;
@@ -82,7 +85,7 @@ const Commerce={
    const row=queue.pop();
    if(best.get(row.key)!==row.cost)continue;
    if(row.id===target){const path=[];for(let r=row;r;r=r.parent)path.push(r.id);return path.reverse();}
-   if(row.hops>=3)continue;
+   if(row.hops>=this.hopLimit)continue;
    const s=G.sys[row.id];
    for(const id of s.lanes){
     if(!(routeCheck?routeCheck.edge(a,b,s.id,id):this.openEdge(a,b,s.id,id,extended,grants))||risk?.has(id))continue;
@@ -95,7 +98,7 @@ const Commerce={
     if(id===target&&!fits)continue;
     const stop=id!==target&&relays.get(id)&&fits;
     enqueue(id,stop?0:row.hops+1,days,row,stop?id:row.origin);
-    if(stop&&volume&&row.hops<2)enqueue(id,row.hops+1,days,row,row.origin);
+    if(stop&&volume&&row.hops<this.hopLimit-1)enqueue(id,row.hops+1,days,row,row.origin);
    }
   }
   return null;
@@ -111,7 +114,7 @@ const Commerce={
   const route=rare||live||grants?.size
    ?this.route(a,b,it.source,it.target,{grants,volume:it.v,extended:!!it.extended,avoidObserved:rare})
    :this.aiQuoteRoute(a,b,it.source,it.target,it.v);
-  if(!route)return rare?'Stratejik kargo için açık ve izinli bağlantı bulunamadı':'Limanlar arasında üç sıçrama içinde açık ve izinli bağlantı bulunamadı';
+  if(!route)return rare?'Stratejik kargo için açık ve izinli bağlantı bulunamadı':'Limanlar arasında beş sıçrama içinde açık ve izinli bağlantı bulunamadı';
   if(stock&&(!Number.isFinite(a.res[it.r])||a.res[it.r]<it.v))return 'İlk sefer için depoda yeterli '+RES[it.r].n+' yok';return null;
  },
  signature(n){return JSON.stringify([n.from,n.to,n.give,n.want]);},
@@ -228,7 +231,7 @@ const Commerce={
    const obstacle=this.corridorObstacle(a,b,source,target,volA,volB);
    if(obstacle)return closed(...obstacle);
    if(!this.knownCorridor(a,b,source,target))return closed('noKnownRoute','Bilinen güzergâhla iki yönlü rota doğrulanamadı');
-   return closed('supplyHops','Bilinen hatta üç sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı');
+   return closed('supplyHops','Bilinen hatta beş sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı');
   }
   const total=plan.legs.filter(l=>l.c===a.id).length*this.transitPay;
   if(total>a.res.etk)return closed('influence','Transit talepleri için '+total+' ◈ gerekli; Etki yetersiz');
@@ -255,7 +258,7 @@ const Commerce={
    const here=G.sys[v.route[i]],next=v.route[i+1];
    const extended=!!v.extended;
    if((i!==v.step||v.t===0)&&(extended?this.relay(a,here,null,true):this.memoRelay(a,here))&&this.capacity(a,origin,here.id,extended)>=v.amount){hops=0;origin=here.id;}
-   if(++hops>3||!(extended?this.openEdge(a,b,here.id,next,true):this.memoEdge(a,b,here.id,next))||next===v.target&&this.capacity(a,origin,next,extended)<v.amount)return here;
+   if(++hops>this.hopLimit||!(extended?this.openEdge(a,b,here.id,next,true):this.memoEdge(a,b,here.id,next))||next===v.target&&this.capacity(a,origin,next,extended)<v.amount)return here;
   }
   return null;
  },
@@ -384,7 +387,7 @@ const Commerce={
     let choice=null;
     for(const target of targetLost?tradeHubs(b):[v.target]){
      if(G.sys[target].cr>0||!this.identifiedPort(a,G.sys[target],b))continue;
-     if(at===target&&(used+(moving?1:0)>3||this.capacity(a,origin,target,extended)<v.amount))continue;
+     if(at===target&&(used+(moving?1:0)>this.hopLimit||this.capacity(a,origin,target,extended)<v.amount))continue;
      const path=at===target?[at]:this.route(a,b,at,target,{inFlight:true,initialHops,initialPort:stop?at:origin,volume:v.amount,extended,avoidObserved:extended});
      if(!path||moving&&path.includes(v.at))continue;
      const days=path.slice(1).reduce((sum,id,i)=>sum+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0);
@@ -404,7 +407,7 @@ const Commerce={
     if(!v.t&&this.relay(a,from,null,extended)&&this.capacity(a,v.legSource??v.source,from.id,extended)>=v.amount){
      v.hops=0;if(from.id!==v.source)v.legSource=from.id;
     }
-    if((v.hops??v.step)>=3){this.block(v,'Aktarma limanına erişilemiyor · '+from.name);break;}
+    if((v.hops??v.step)>=this.hopLimit){this.block(v,'Aktarma limanına erişilemiyor · '+from.name);break;}
     v.blockedSince=null;
     const days=Math.max(1,dist(from,next)/this.speed),need=(1-v.t)*days;
     if(remaining<need){v.t+=remaining/days;remaining=0;this.position(v);break;}
@@ -644,7 +647,7 @@ const Commerce={
   if(t.every!==undefined&&(!this.lineHasCapacity(a,t.source,t.target,t.volumes[0],t.every)||
    !this.lineHasCapacity(b,t.target,t.source,t.volumes[1],t.every)))return 'Aylık hat kapasitesi dolu';
   const fresh=this.transitRequired(t);
-  if(!fresh)return 'Rota artık açılamıyor (liman, sahiplik, abluka ya da üç sıçrama sınırı değişti)';
+  if(!fresh)return 'Rota artık açılamıyor (liman, sahiplik, abluka ya da beş sıçrama sınırı değişti)';
   const have=new Set(t.legs.map(l=>l.o+':'+l.c));
   if(fresh.legs.some(l=>!have.has(l.o+':'+l.c)))return 'Koşullar değişti: onaylanmamış başka bir liman izni gerekiyor';
   const need=new Set(fresh.legs.map(l=>l.o+':'+l.c)),owed=new Map();
@@ -723,7 +726,7 @@ const Commerce={
   }
   const pg=this.pairGate(e,o,true);if(pg)return {ok:false,why:pg};
   if(!this.port(e,source)||!this.port(o,target)||!this.identifiedPort(e,G.sys[target],o))return {ok:false,why:'Çıkış veya varış limanı geçerli değil'};
-  const plan=this.transitPlan(e,o,source,target);if(!plan)return {ok:false,why:'Bilinen limanlarla iki yönde üç sıçrama içinde izinli rota bulunamadı'};
+  const plan=this.transitPlan(e,o,source,target);if(!plan)return {ok:false,why:'Bilinen limanlarla iki yönde beş sıçrama içinde izinli rota bulunamadı'};
   return this.transitOpen(e.id,e,o,source,target,plan.legs);
  },
  previewInterval(n){return Number.isInteger(n)&&n>=30&&n<=180;},
@@ -1019,7 +1022,7 @@ const Commerce={
      st.contracts.some(c=>!Array.isArray(c?.legs)||c.legs.some(l=>!l||!validMode(l)||isStrategicResource(l.r)&&(!c.once||!Number.isInteger(l.v)||l.v>12))))
     throw Error('Bozuk stratejik kargo kaydı');
   for(const c of st.contracts){if(!Number.isSafeInteger(c.id)||cids.has(c.id)||!Array.isArray(c.legs)||(c.once?c.legs.length<1||c.legs.length>10:c.legs.length!==2)||!num(c.next)||!num(c.until)||!num(c.cycle)||!this.labels[c.status])throw Error('Bozuk sözleşme');cids.add(c.id);if(c.borsa!==undefined&&(!Number.isSafeInteger(c.borsa)||c.borsa<1)||c.giftDo!==undefined&&(c.giftDo!==1||!c.gift))throw Error('Bozuk borsa / hediye sözleşmesi');for(const l of c.legs)if(!this.cargoResource(l.r)||!num(l.v)||l.v<=0||!G.emps[l.e]||!G.emps[l.to]||!G.sys[l.source]||!G.sys[l.target])throw Error('Bozuk sözleşme yükü');}
-  for(const v of st.convoys){if(v.borsa!==undefined&&(!Number.isSafeInteger(v.borsa)||v.borsa<1))throw Error('Bozuk borsa konvoyu');if(!Number.isSafeInteger(v.id)||ids.has(v.id)||!cids.has(v.contract)||!G.emps[v.e]||!G.emps[v.to]||!this.cargoResource(v.r)||!Array.isArray(v.route)||v.route.length>G.sys.length||new Set(v.route).size!==v.route.length||v.legSource!==undefined&&(!Number.isInteger(v.legSource)||!G.sys[v.legSource])||v.hops!==undefined&&(!Number.isInteger(v.hops)||v.hops<0||v.hops>3)||!v.route.length||v.route.some(id=>!G.sys[id])||!Number.isInteger(v.step)||v.step<0||v.step>=v.route.length||!num(v.t)||v.t>1||!['loaded','amount','delivered','lost','plundered','x','y','started','depart','riskAt'].filter(k=>!['x','y','riskAt'].includes(k)).every(k=>num(v[k]))||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!this.labels[v.status]||Math.abs(v.loaded-v.amount-v.delivered-v.lost)>1e-6||this.terminal(v)&&v.amount!==0)throw Error('Bozuk konvoy / kargo muhasebesi');ids.add(v.id);}
+  for(const v of st.convoys){if(v.borsa!==undefined&&(!Number.isSafeInteger(v.borsa)||v.borsa<1))throw Error('Bozuk borsa konvoyu');if(!Number.isSafeInteger(v.id)||ids.has(v.id)||!cids.has(v.contract)||!G.emps[v.e]||!G.emps[v.to]||!this.cargoResource(v.r)||!Array.isArray(v.route)||v.route.length>G.sys.length||new Set(v.route).size!==v.route.length||v.legSource!==undefined&&(!Number.isInteger(v.legSource)||!G.sys[v.legSource])||v.hops!==undefined&&(!Number.isInteger(v.hops)||v.hops<0||v.hops>this.hopLimit)||!v.route.length||v.route.some(id=>!G.sys[id])||!Number.isInteger(v.step)||v.step<0||v.step>=v.route.length||!num(v.t)||v.t>1||!['loaded','amount','delivered','lost','plundered','x','y','started','depart','riskAt'].filter(k=>!['x','y','riskAt'].includes(k)).every(k=>num(v[k]))||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!this.labels[v.status]||Math.abs(v.loaded-v.amount-v.delivered-v.lost)>1e-6||this.terminal(v)&&v.amount!==0)throw Error('Bozuk konvoy / kargo muhasebesi');ids.add(v.id);}
   for(const [id,stats] of Object.entries(st.stats||{})){if(!G.emps[id]||!stats||!Number.isSafeInteger(stats.deliveries)||stats.deliveries<0)throw Error('Bozuk ticaret sayacı');for(const key of ['loaded','sent','received','lost','destroyed','plundered','lootReceived']){if(!stats[key]||typeof stats[key]!=='object'||Array.isArray(stats[key])||Object.entries(stats[key]).some(([r,n])=>!this.cargoResource(r)||!num(n)))throw Error('Bozuk kargo toplamı');}}
   if(st.clock!==null&&!num(st.clock))throw Error('Bozuk ticaret saati');
   if(st.convoys.some(v=>v.at!==v.route[v.step]||!Array.isArray(v.attackers)||v.attackers.some(id=>!Number.isSafeInteger(id))||this.terminal(v)&&v.receipt!==v.id))throw Error('Bozuk konum / teslimat makbuzu');
@@ -1351,7 +1354,7 @@ Object.assign(Commerce,{
   for(const l of r.p?.legs||[]){
    if(budget){if(budget.routes<1)return {why:'Rota bütçesi'};budget.routes--;}
    const path=this.route(G.emps[l.e],G.emps[l.to],l.source,l.target,{volume:l.v,extended:!!l.extended,grants:undefined});
-   if(!path)return {why:'Limanlar arasında üç sıçrama içinde açık ve izinli bağlantı bulunamadı'};
+   if(!path)return {why:'Limanlar arasında beş sıçrama içinde açık ve izinli bağlantı bulunamadı'};
    eta=Math.max(eta,2*this.prepareDays+path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0));hops=Math.max(hops,path.length-1);
    cap=Math.min(cap,routeVolume(G.emps[l.e],l.source,l.target));
   }

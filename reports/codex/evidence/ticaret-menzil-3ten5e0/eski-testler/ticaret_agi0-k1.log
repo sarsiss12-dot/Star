@@ -1,0 +1,279 @@
+TAP version 13
+# Subtest: TİCARET-AĞ.1 düz kaynak takası anlık: liman izni / rota olmadan kabulde iki stok anında değişir, konvoy ve sözleşme açılmaz
+not ok 1 - TİCARET-AĞ.1 düz kaynak takası anlık: liman izni / rota olmadan kabulde iki stok anında değişir, konvoy ve sözleşme açılmaz
+  ---
+  duration_ms: 233.246042
+  type: 'test'
+  location: '/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    anlık takas uygulandı
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:26:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 100 sistem, dokuz sıçrama, iki yabancı ara liman ve gerçek teslimat
+ok 2 - 100 sistem, dokuz sıçrama, iki yabancı ara liman ve gerçek teslimat
+  ---
+  duration_ms: 198.998042
+  type: 'test'
+  ...
+# Subtest: ilk liman yıkıldı
+ok 3 - ilk liman yıkıldı
+  ---
+  duration_ms: 203.799898
+  type: 'test'
+  ...
+# Subtest: ikinci liman yıkıldı
+ok 4 - ikinci liman yıkıldı
+  ---
+  duration_ms: 254.854983
+  type: 'test'
+  ...
+# Subtest: dört sıçramalık boşluk
+not ok 5 - dört sıçramalık boşluk
+  ---
+  duration_ms: 277.159016
+  type: 'test'
+  location: '/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:46:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + [
+    +   0,
+    +   1,
+    +   2,
+    +   3,
+    +   4,
+    +   5,
+    +   6,
+    +   7,
+    +   8,
+    +   9
+    + ]
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:46:68)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: askerî geçiş yeterli değil
+ok 6 - askerî geçiş yeterli değil
+  ---
+  duration_ms: 229.721508
+  type: 'test'
+  ...
+# Subtest: abluka
+ok 7 - abluka
+  ---
+  duration_ms: 204.567392
+  type: 'test'
+  ...
+# Subtest: ambargo
+ok 8 - ambargo
+  ---
+  duration_ms: 194.959911
+  type: 'test'
+  ...
+# Subtest: izin süresi doldu
+ok 9 - izin süresi doldu
+  ---
+  duration_ms: 204.75489
+  type: 'test'
+  ...
+# Subtest: liman üçüncü devlete devredildi
+ok 10 - liman üçüncü devlete devredildi
+  ---
+  duration_ms: 251.635372
+  type: 'test'
+  ...
+# Subtest: federasyon yasası üyelik boyunca aktarmaya izin verir
+ok 11 - federasyon yasası üyelik boyunca aktarmaya izin verir
+  ---
+  duration_ms: 243.53502
+  type: 'test'
+  ...
+# Subtest: devralan devletin kendi izni, geri alma ve ayrı gezegen sahipliği
+ok 12 - devralan devletin kendi izni, geri alma ve ayrı gezegen sahipliği
+  ---
+  duration_ms: 263.973272
+  type: 'test'
+  ...
+# Subtest: açık alternatif yol ve döngüsüz rota
+not ok 13 - açık alternatif yol ve döngüsüz rota
+  ---
+  duration_ms: 229.03536
+  type: 'test'
+  location: '/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:59:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: yüklemeden önce çıkış kaybı iki stoğu da korur
+ok 14 - yüklemeden önce çıkış kaybı iki stoğu da korur
+  ---
+  duration_ms: 275.961506
+  type: 'test'
+  ...
+# Subtest: yoldaki kargo çıkış limanının kaybından sonra da alıcıya ulaşır
+ok 15 - yoldaki kargo çıkış limanının kaybından sonra da alıcıya ulaşır
+  ---
+  duration_ms: 200.738791
+  type: 'test'
+  ...
+# Subtest: varış devri meşru alıcının başka limanına tek teslimat yapar
+ok 16 - varış devri meşru alıcının başka limanına tek teslimat yapar
+  ---
+  duration_ms: 190.053051
+  type: 'test'
+  ...
+# Subtest: tek takas imza, yükleme, Save8/RNG tekrarı, varış ve makbuz
+ok 17 - tek takas imza, yükleme, Save8/RNG tekrarı, varış ve makbuz
+  ---
+  duration_ms: 776.367312
+  type: 'test'
+  ...
+# Subtest: kapalı rota ya da geri alınan işlem stok, izin ve sözleşme bırakmaz
+ok 18 - kapalı rota ya da geri alınan işlem stok, izin ve sözleşme bırakmaz
+  ---
+  duration_ms: 313.342746
+  type: 'test'
+  ...
+# Subtest: yük kaybından sonra aynı gün ikinci ödeme ya da geri doğuş yok
+ok 19 - yük kaybından sonra aynı gün ikinci ödeme ya da geri doğuş yok
+  ---
+  duration_ms: 298.419869
+  type: 'test'
+  ...
+# Subtest: tek pakette liman izni ve sevkiyat her sırada atomik imzalanır
+not ok 20 - tek pakette liman izni ve sevkiyat her sırada atomik imzalanır
+  ---
+  duration_ms: 265.141865
+  type: 'test'
+  location: '/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k1wt/tests/ticaret_agi0_test.cjs:99:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ara liman kaybı aynı kargoyu konumu korunarak alternatif hatta geçirir
+ok 21 - ara liman kaybı aynı kargoyu konumu korunarak alternatif hatta geçirir
+  ---
+  duration_ms: 224.605951
+  type: 'test'
+  ...
+# Subtest: ara liman hakkı kesildiğinde 180 gün sonunda kargo bir kez kayba yazılır
+ok 22 - ara liman hakkı kesildiğinde 180 gün sonunda kargo bir kez kayba yazılır
+  ---
+  duration_ms: 315.336302
+  type: 'test'
+  ...
+# Subtest: AI gerçek ihtiyacı açan belirli bir izin için bütçeli teklif verir
+ok 23 - AI gerçek ihtiyacı açan belirli bir izin için bütçeli teklif verir
+  ---
+  duration_ms: 255.198129
+  type: 'test'
+  ...
+# Subtest: kapasitesi yetersiz alternatif limana kargo yönlendirilmez
+ok 24 - kapasitesi yetersiz alternatif limana kargo yönlendirilmez
+  ---
+  duration_ms: 256.264683
+  type: 'test'
+  ...
+# Subtest: misafir aynasında kişisel yük görünür, üçüncü taraf hattı ve keşfedilmemiş liman gizli kalır
+ok 25 - misafir aynasında kişisel yük görünür, üçüncü taraf hattı ve keşfedilmemiş liman gizli kalır
+  ---
+  duration_ms: 266.770421
+  type: 'test'
+  ...
+# Subtest: aynı gün varış ile devir sırasını host belirler, ikinci tick stok yaratmaz
+ok 26 - aynı gün varış ile devir sırasını host belirler, ikinci tick stok yaratmaz
+  ---
+  duration_ms: 382.679989
+  type: 'test'
+  ...
+# Subtest: izin iptali ile yükleme aynı gün işlenirken kargo bir defa düşülür
+ok 27 - izin iptali ile yükleme aynı gün işlenirken kargo bir defa düşülür
+  ---
+  duration_ms: 392.861248
+  type: 'test'
+  ...
+# Subtest: AI misafirin liman hakkını onun adına kabul edemez, izin host gelen kutusunda bekler
+ok 28 - AI misafirin liman hakkını onun adına kabul edemez, izin host gelen kutusunda bekler
+  ---
+  duration_ms: 263.597228
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 24
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7693.611548

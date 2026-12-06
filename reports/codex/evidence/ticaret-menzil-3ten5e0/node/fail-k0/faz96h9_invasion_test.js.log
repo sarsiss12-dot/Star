@@ -1,0 +1,42 @@
+✓ 96H.8 month-66 siege of player colony sys6: actor1 never pays for an army and the garrison never falls (bug reproduced)
+✓ 96H.9 month-66: the army is ordered while the campaign gathers and sys6 falls cleanly to a ground landing
+✓ 96H.8 month-79 siege of sys5: the escort is recalled to rally 31 and the army reaches the regenerating shield alone (bug reproduced)
+✓ 96H.9 month-79: the force holds sys5 and the escorted army captures it cleanly on day 2430
+✓ invasion intent is read-only: the known colonised war target, nothing at peace
+✓ alloy-only shortfall reserves the army price from warships and grants nothing; 96H.8 spends it on a corvette
+✓ an affordable army is bought first and paid from the same alloy stock
+✓ any other failing gate (energy runway) leaves production and Save8 byte-identical to 96H.8
+✓ Save8 shape and RNG: 96H.9 stores no new state; a natural 96H.9 run reloads byte-identically
+✗ invasion, combat and diplomacy rules keep their 96H.8 bytes — AssertionError [ERR_ASSERTION]: economy.js
++ actual - expected
+
++ 'c090503df169c0d5816b422f5508aac45257fd9a0246c359452283e09e476bd7'
+- '5d412d488760ae2b7193b13822b747788130b63ed782e62bfbd3223154b69d22'
+
+    at /tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96h9_invasion_test.js:96:51
+    at test (/tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96h9_invasion_test.js:94:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✗ only the reviewed 96H.9 invasion blocks differ from 96H.8 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '4508ed0a16d30b481112934ee8b6bd9cfa814ed0c7a89b7e2183bcca8d725336'
+- '8141a3fb691db340e66f267a9a94f942d3cb7e2cd542829bbb7493545bff16b0'
+
+    at /tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96h9_invasion_test.js:100:10
+    at test (/tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/tmp/claude-0/s/551594927903/scratchpad/k0wt/tests/faz96h9_invasion_test.js:98:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+GEÇEN: 9 KALAN: 2

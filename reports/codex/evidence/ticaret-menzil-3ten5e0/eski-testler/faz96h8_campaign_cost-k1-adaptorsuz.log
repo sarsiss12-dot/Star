@@ -1,0 +1,51 @@
+✓ 96H.7.1 slides seed11 actor1 failed-target deadline on every deferred turn (bug reproduced)
+✓ recorded deadline stays fixed while the target waits; no RNG
+✓ expired failed target is retried with a new progress window
+✓ deployment upkeep estimate equals the real fleetUpkeep and fleetAlloyUpkeep change at the target
+✓ funded detachment keeps every ship, hull and RNG; detachment is capped at its own size
+✓ real month-72 decision: unfunded 24-ship stack stays home and a funded detachment attacks
+✓ funded full dispatch keeps the original all-together attack
+✗ unfundable attack waits in fund phase without orders or splits — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(h.run('c.phase==="fund"&&G.fleets.length===n&&JSON.stringify(G.fleets.filter(x=>x.e===1).map(x=>x.path))===p&&c.lastProgress===2160'))
+
+    at /home/user/Star/tests/faz96h8_campaign_cost_test.js:72:3
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/faz96h8_campaign_cost_test.js:66:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✓ deficit-funded deployment is recalled home before the disband crisis; healthy stock stays
+✓ natural 24 months from seed11 month 60: actor1 attacks, no disband, energy grows (96H.7 rejected unlock lost 22)
+✗ natural 24 months from seed11 month 40: actor3 keeps its navy instead of the 12-ship wartime disband — AssertionError [ERR_ASSERTION]: {"dis":[],"ships":28}
+    at /home/user/Star/tests/faz96h8_campaign_cost_test.js:89:3
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/faz96h8_campaign_cost_test.js:87:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✗ only the reviewed 96H.8 campaign blocks differ from 96H.7.1 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'c5d7e15a9968c77530f78f4a96681099a99560fa7f271761ec5be4be7c4cb81c'
+- 'f48608cc82ca46b5028c637dcabbfb1b3e2ae09f1e3c1eb24bd2c4c1b326d8d0'
+
+    at /home/user/Star/tests/faz96h8_campaign_cost_test.js:95:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/faz96h8_campaign_cost_test.js:93:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+GEÇEN: 9 KALAN: 3

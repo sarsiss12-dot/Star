@@ -1,0 +1,551 @@
+{
+ "root": "/home/user/Star",
+ "results": [
+  {
+   "name": "800x360 R3 gerçek sözleşme penceresi: c0 → c3 (3 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Kalavos · ~9 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      3
+     ],
+     "days": 9
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "hops": 3,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 10.9932
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "800x360 R4 gerçek sözleşme penceresi: c0 → c4 (4 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Arzil-67 · ~11 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      4
+     ],
+     "days": 11
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "hops": 4,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 22.4932
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "800x360 R5 gerçek sözleşme penceresi: c0 → c5 (5 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Arnar · ~13 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      6
+     ],
+     "days": 13
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "hops": 5,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 34.9932
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "800x360 R6 gerçek sözleşme penceresi: c0 → c6 (6 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "supplyHops",
+    "text": "Bilinen hatta beş sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı",
+    "preview": {
+     "code": "supplyHops",
+     "why": "Bilinen hatta beş sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı",
+     "stops": []
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "800x360 T9 c0 → c9, D limanı c5 (5+4): \"Gereken transit izni\" → 5 yıl seçimi → Talepleri gönder (dokunuş) → D onayı → iki yön açık",
+   "status": "PASS",
+   "r": {
+    "code": "permitNeeded",
+    "text": "İki yön için ticari liman izni gerekli · Wynaevos → Arnar → Orrrus-62 · ~19 gün",
+    "preview": {
+     "code": "permitNeeded",
+     "why": "İki yön için ticari liman izni gerekli",
+     "stops": [
+      0,
+      6,
+      10
+     ],
+     "days": 19
+    },
+    "askShown": true
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "tx": {
+    "id": 1,
+    "by": 0,
+    "st": "pending",
+    "legs": [
+     "2:0",
+     "2:1"
+    ],
+    "term": "five"
+   },
+   "legs": [
+    "2:0",
+    "2:1"
+   ]
+  },
+  {
+   "name": "844x390 R3 gerçek sözleşme penceresi: c0 → c3 (3 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Kalavos · ~9 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      3
+     ],
+     "days": 9
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "hops": 3,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 10.9734
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "844x390 R4 gerçek sözleşme penceresi: c0 → c4 (4 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Arzil-67 · ~11 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      4
+     ],
+     "days": 11
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "hops": 4,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 22.473399999999998
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "844x390 R5 gerçek sözleşme penceresi: c0 → c5 (5 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Arnar · ~13 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      6
+     ],
+     "days": 13
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "hops": 5,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 34.9734
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "844x390 R6 gerçek sözleşme penceresi: c0 → c6 (6 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "supplyHops",
+    "text": "Bilinen hatta beş sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı",
+    "preview": {
+     "code": "supplyHops",
+     "why": "Bilinen hatta beş sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı",
+     "stops": []
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "844x390 T9 c0 → c9, D limanı c5 (5+4): \"Gereken transit izni\" → 5 yıl seçimi → Talepleri gönder (dokunuş) → D onayı → iki yön açık",
+   "status": "PASS",
+   "r": {
+    "code": "permitNeeded",
+    "text": "İki yön için ticari liman izni gerekli · Wynaevos → Arnar → Orrrus-62 · ~19 gün",
+    "preview": {
+     "code": "permitNeeded",
+     "why": "İki yön için ticari liman izni gerekli",
+     "stops": [
+      0,
+      6,
+      10
+     ],
+     "days": 19
+    },
+    "askShown": true
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "tx": {
+    "id": 1,
+    "by": 0,
+    "st": "pending",
+    "legs": [
+     "2:0",
+     "2:1"
+    ],
+    "term": "five"
+   },
+   "legs": [
+    "2:0",
+    "2:1"
+   ]
+  },
+  {
+   "name": "915x412 R3 gerçek sözleşme penceresi: c0 → c3 (3 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Kalavos · ~9 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      3
+     ],
+     "days": 9
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "hops": 3,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 10.9732
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "915x412 R4 gerçek sözleşme penceresi: c0 → c4 (4 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Arzil-67 · ~11 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      4
+     ],
+     "days": 11
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "hops": 4,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 22.4732
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "915x412 R5 gerçek sözleşme penceresi: c0 → c5 (5 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "open",
+    "text": "Hat açık · Wynaevos → Arnar · ~13 gün",
+    "preview": {
+     "code": "open",
+     "why": "Hat açık",
+     "stops": [
+      0,
+      6
+     ],
+     "days": 13
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "conv": {
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "hops": 5,
+    "status": "delivered",
+    "amount": 0,
+    "stops": 2,
+    "got": {
+     "day": 34.9732
+    },
+    "deliveries": 1
+   }
+  },
+  {
+   "name": "915x412 R6 gerçek sözleşme penceresi: c0 → c6 (6 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)",
+   "status": "PASS",
+   "r": {
+    "code": "supplyHops",
+    "text": "Bilinen hatta beş sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı",
+    "preview": {
+     "code": "supplyHops",
+     "why": "Bilinen hatta beş sıçrama içinde kullanılabilir aktarma limanı doğrulanamadı",
+     "stops": []
+    },
+    "askShown": false
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "915x412 T9 c0 → c9, D limanı c5 (5+4): \"Gereken transit izni\" → 5 yıl seçimi → Talepleri gönder (dokunuş) → D onayı → iki yön açık",
+   "status": "PASS",
+   "r": {
+    "code": "permitNeeded",
+    "text": "İki yön için ticari liman izni gerekli · Wynaevos → Arnar → Orrrus-62 · ~19 gün",
+    "preview": {
+     "code": "permitNeeded",
+     "why": "İki yön için ticari liman izni gerekli",
+     "stops": [
+      0,
+      6,
+      10
+     ],
+     "days": 19
+    },
+    "askShown": true
+   },
+   "ov": {
+    "boxW": 520,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "tx": {
+    "id": 1,
+    "by": 0,
+    "st": "pending",
+    "legs": [
+     "2:0",
+     "2:1"
+    ],
+    "term": "five"
+   },
+   "legs": [
+    "2:0",
+    "2:1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+== sp-menzil5-k1 başla 11:59:12
+sp-menzil5-k1 exit=0 GEÇEN: 15 KALAN: 0
+== sp-menzil5-k0 başla 11:59:28
+sp-menzil5-k0 exit=0 GEÇEN: 15 KALAN: 0
+== sp-borsa-k1 başla 11:59:38
+sp-borsa-k1 exit=0 GEÇEN: 3 KALAN: 0
+== sp-tamamlama-k1 başla 11:59:53
+sp-tamamlama-k1 exit=1 GEÇEN: 9 KALAN: 6
+== sp-soneksik-k1 başla 12:00:13
+sp-soneksik-k1 exit=1 GEÇEN: 18 KALAN: 6
+== mp-TI-k1 başla 12:00:30
+mp-TI-k1 exit=0 GEÇEN: 2 KALAN: 0
+== mp-TZ-k1 başla 12:00:50
+mp-TZ-k1 exit=0 GEÇEN: 8 KALAN: 0
+== mp-TB-k1 başla 12:01:35
+mp-TB-k1 exit=0 GEÇEN: 6 KALAN: 0
+== mp-TR-k1 başla 12:02:18
+mp-TR-k1 exit=0 GEÇEN: 6 KALAN: 0
+== mp-BI-k1 başla 12:02:43
+mp-BI-k1 exit=0 GEÇEN: 7 KALAN: 0
+== mp-TA-k1 başla 12:03:16
+mp-TA-k1 exit=0 GEÇEN: 6 KALAN: 0
+== mp-TL-k1 başla 12:03:32
+mp-TL-k1 exit=1 GEÇEN: 1 KALAN: 4
+== mp-CB-k1 başla 12:04:56
+mp-CB-k1 exit=0 GEÇEN: 3 KALAN: 0
+== pwa-k1 başla 12:05:13
+pwa-k1 exit=0 
+== sp-tamamlama-k0 başla 12:06:07
+sp-tamamlama-k0 exit=1 GEÇEN: 9 KALAN: 6
+== sp-soneksik-k0 başla 12:06:27
+sp-soneksik-k0 exit=1 GEÇEN: 18 KALAN: 6
+== mp-TL-k0 başla 12:06:44
+mp-TL-k0 exit=1 GEÇEN: 1 KALAN: 4
+== sp-borsa-eski-k1 başla 12:08:12
+sp-borsa-eski-k1 exit=0 GEÇEN: 18 KALAN: 0

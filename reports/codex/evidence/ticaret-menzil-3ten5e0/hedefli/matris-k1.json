@@ -1,0 +1,843 @@
+{
+ "root": "/home/user/Star",
+ "rows": [
+  {
+   "case": "M1",
+   "N": 3,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ba": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "gate": null,
+   "preview": {
+    "open": true,
+    "code": "open"
+   }
+  },
+  {
+   "case": "M1",
+   "N": 4,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "ba": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "gate": null,
+   "preview": {
+    "open": true,
+    "code": "open"
+   }
+  },
+  {
+   "case": "M1",
+   "N": 5,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ba": [
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "gate": null,
+   "preview": {
+    "open": true,
+    "code": "open"
+   }
+  },
+  {
+   "case": "M1",
+   "N": 6,
+   "L": 5,
+   "ab": null,
+   "ba": null,
+   "gate": "Limanlar arasında beş sıçrama içinde açık ve izinli bağlantı bulunamadı",
+   "preview": {
+    "open": false,
+    "code": "supplyHops"
+   }
+  },
+  {
+   "case": "M2",
+   "N": 3,
+   "L": 5,
+   "ext": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "cap": 52,
+   "fuel": 18
+  },
+  {
+   "case": "M2",
+   "N": 4,
+   "L": 5,
+   "ext": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cap": 52,
+   "fuel": 20
+  },
+  {
+   "case": "M2",
+   "N": 5,
+   "L": 5,
+   "ext": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cap": 52,
+   "fuel": 22
+  },
+  {
+   "case": "M2",
+   "N": 6,
+   "L": 5,
+   "ext": null,
+   "cap": 52,
+   "fuel": 24
+  },
+  {
+   "case": "M3",
+   "N": 6,
+   "k": 3,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stops": [
+    0,
+    3,
+    6
+   ],
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 7,
+   "k": 3,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stops": [
+    0,
+    3,
+    7
+   ],
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 8,
+   "k": 4,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "stops": [
+    0,
+    4,
+    8
+   ],
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 9,
+   "k": 4,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "stops": [
+    0,
+    4,
+    9
+   ],
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 10,
+   "k": 5,
+   "L": 5,
+   "ab": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stops": [
+    0,
+    5,
+    10
+   ],
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 11,
+   "k": 5,
+   "L": 5,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M3",
+   "N": 12,
+   "k": 6,
+   "L": 5,
+   "ab": null,
+   "stops": null,
+   "noPermit": null
+  },
+  {
+   "case": "M4",
+   "N": 6,
+   "k": 3,
+   "L": 5,
+   "ext": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M4",
+   "N": 8,
+   "k": 4,
+   "L": 5,
+   "ext": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M4",
+   "N": 10,
+   "k": 5,
+   "L": 5,
+   "ext": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M4",
+   "N": 11,
+   "k": 5,
+   "L": 5,
+   "ext": null,
+   "ord": null,
+   "relayOrd": false,
+   "relayExt": true
+  },
+  {
+   "case": "M5",
+   "permitlessPort": null,
+   "permitlessStation": null,
+   "unknownSystem": null,
+   "unknown5": null
+  },
+  {
+   "case": "M6",
+   "L": 5,
+   "none": false,
+   "queued": false,
+   "built": true,
+   "ownStation": true,
+   "ownerAtWar": false,
+   "destroyed": false
+  },
+  {
+   "case": "T1",
+   "L": 5,
+   "plan0": {
+    "legs": [
+     {
+      "o": 2,
+      "c": 0
+     },
+     {
+      "o": 2,
+      "c": 1
+     }
+    ]
+   },
+   "both": "open",
+   "oneWay": {
+    "code": "permitNeeded",
+    "missing": [
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "abOneWay": true,
+   "baOneWay": false,
+   "before": true,
+   "afterExpiry": false,
+   "perm": true,
+   "revoked": false,
+   "ask": {
+    "ok": true,
+    "st": "pending",
+    "why": null
+   },
+   "legs": [
+    [
+     2,
+     0,
+     36
+    ],
+    [
+     2,
+     1,
+     36
+    ]
+   ],
+   "reject": {
+    "st": "rejected",
+    "t": "rejected",
+    "etk": 0,
+    "permit": false
+   },
+   "dup": {
+    "ok": false,
+    "why": "Talep sonuçlandı: Reddedildi"
+   }
+  },
+  {
+   "case": "B1",
+   "L": 5,
+   "base5": true,
+   "embargoAB": {
+    "r": "Ambargo / ticari yaptırım",
+    "pv": "embargo"
+   },
+   "warTransit": [
+    true,
+    false
+   ],
+   "blockade": false,
+   "embargoMid": [
+    true,
+    false
+   ],
+   "passageOnly": {
+    "route": false,
+    "enter": true
+   },
+   "permitOnly": {
+    "route": true,
+    "enter": false
+   }
+  },
+  {
+   "case": "C1",
+   "L": 5,
+   "cap": "Sefer miktarı yol kapasitesini aşıyor",
+   "stock": "İlk sefer için depoda yeterli Mineral yok",
+   "signed": true,
+   "n": 4,
+   "del": [
+    {
+     "id": 1,
+     "receipt": 1,
+     "route": 5,
+     "r": "min",
+     "delivered": 12
+    },
+    {
+     "id": 2,
+     "receipt": 2,
+     "route": 5,
+     "r": "ene",
+     "delivered": 8
+    }
+   ],
+   "maxH": 5,
+   "conserve": [
+    0,
+    0
+   ],
+   "bGot": 12
+  },
+  {
+   "case": "C1-lost",
+   "L": 5,
+   "d": -12,
+   "b": 0,
+   "st": "destroyed",
+   "lost": 12
+  },
+  {
+   "case": "C2",
+   "L": 5,
+   "signed": true,
+   "maxH": 5,
+   "legSource": [
+    5
+   ],
+   "del": [
+    [
+     1,
+     1,
+     10
+    ],
+    [
+     2,
+     2,
+     10
+    ]
+   ]
+  },
+  {
+   "case": "S1a",
+   "L": 5,
+   "state": {
+    "id": 1,
+    "hops": 4,
+    "t": 1.2878587085651815e-15,
+    "step": 4,
+    "legSource": null,
+    "at": 4
+   },
+   "delivered": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  },
+  {
+   "case": "S1b",
+   "L": 5,
+   "state": {
+    "id": 1,
+    "hops": 4,
+    "t": 2.9531932455029166e-15,
+    "step": 9,
+    "legSource": 5,
+    "at": 9
+   },
+   "delivered": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "case": "S1c",
+   "L": 5,
+   "out": {
+    "3": true,
+    "5": true,
+    "6": false,
+    "-1": false,
+    "2.5": false
+   }
+  },
+  {
+   "case": "S2",
+   "control": "/tmp/claude-0/s/551594927903/scratchpad/k0wt",
+   "same": true
+  },
+  {
+   "case": "K1",
+   "st": 6,
+   "dup": 0,
+   "dup4": 19998,
+   "n": 100
+  },
+  {
+   "3": {
+    "a": [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    "b": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "5": {
+    "a": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    "b": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "case": "K2"
+  },
+  {
+   "case": "N1",
+   "N": 3,
+   "L": 5,
+   "ownLinks": [
+    [
+     0,
+     3,
+     null
+    ]
+   ],
+   "foreign": [
+    [
+     0,
+     3,
+     null
+    ]
+   ],
+   "pvLinks": 1,
+   "enePct": 7,
+   "n": 1,
+   "cap": 10,
+   "ham": 0.05846153846153847,
+   "mul": 0.05846153846153847
+  },
+  {
+   "case": "N1",
+   "N": 4,
+   "L": 5,
+   "ownLinks": [
+    [
+     0,
+     4,
+     null
+    ]
+   ],
+   "foreign": [
+    [
+     0,
+     4,
+     null
+    ]
+   ],
+   "pvLinks": 1,
+   "enePct": 7,
+   "n": 1,
+   "cap": 10,
+   "ham": 0.05846153846153847,
+   "mul": 0.05846153846153847
+  },
+  {
+   "case": "N1",
+   "N": 5,
+   "L": 5,
+   "ownLinks": [
+    [
+     0,
+     5,
+     null
+    ]
+   ],
+   "foreign": [
+    [
+     0,
+     5,
+     null
+    ]
+   ],
+   "pvLinks": 1,
+   "enePct": 7,
+   "n": 1,
+   "cap": 10,
+   "ham": 0.05846153846153847,
+   "mul": 0.05846153846153847
+  },
+  {
+   "case": "N1",
+   "N": 6,
+   "L": 5,
+   "ownLinks": [],
+   "foreign": [],
+   "pvLinks": 0,
+   "enePct": 0,
+   "n": 0,
+   "cap": 10,
+   "ham": 0,
+   "mul": 0
+  },
+  {
+   "case": "P1",
+   "N": 4,
+   "L": 5,
+   "info": {
+    "n": {
+     "from": 1,
+     "to": 0,
+     "give": [
+      {
+       "t": "cargo",
+       "r": "min",
+       "v": 20
+      }
+     ],
+     "want": [
+      {
+       "t": "cargo",
+       "r": "ene",
+       "v": 15
+      }
+     ]
+    },
+    "eta": 24,
+    "hops": 4,
+    "cap": 44
+   },
+   "bid": true,
+   "acc": true,
+   "routes": [
+    {
+     "r": "min",
+     "hops": 4
+    },
+    {
+     "r": "ene",
+     "hops": 4
+    }
+   ],
+   "del": 2
+  },
+  {
+   "case": "P1",
+   "N": 5,
+   "L": 5,
+   "info": {
+    "n": {
+     "from": 1,
+     "to": 0,
+     "give": [
+      {
+       "t": "cargo",
+       "r": "min",
+       "v": 20
+      }
+     ],
+     "want": [
+      {
+       "t": "cargo",
+       "r": "ene",
+       "v": 15
+      }
+     ]
+    },
+    "eta": 29,
+    "hops": 5,
+    "cap": 44
+   },
+   "bid": true,
+   "acc": true,
+   "routes": [
+    {
+     "r": "min",
+     "hops": 5
+    },
+    {
+     "r": "ene",
+     "hops": 5
+    }
+   ],
+   "del": 2
+  },
+  {
+   "case": "P1",
+   "N": 6,
+   "L": 5,
+   "info": {
+    "why": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok"
+   },
+   "bid": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "acc": "Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok",
+   "routes": [],
+   "del": 0
+  }
+ ]
+}

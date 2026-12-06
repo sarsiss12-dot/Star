@@ -13,6 +13,7 @@ const talep1=require('./helpers/stratejik-talep1-reviewed.json');
 const p58=require('./helpers/p58-uzak-ticaret0-reviewed.json');
 const p59=require('./helpers/p59-borsa-ilan0-reviewed.json');
 const p60=require('./helpers/p60-borsa-dogal-kabul0-reviewed.json');
+const M5=require('./helpers/ticaret-menzil5-reviewed.cjs');   /* TİCARET-MENZİL-3TEN5E.0: zincirin en başı */
 const {test,end}=harness(),root=path.resolve(__dirname,'..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 /* STRATEJİK-TALEP.1: zincirin başında; tam metin hunk + pilot baytları özeti (yalnız economy.js). */
@@ -21,6 +22,7 @@ const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 /* P60-BORSA-DOĞAL-KABUL.0: zincirin en başında (commerce.js / diplomacy.js / ui.js; perf1'in arındırdığı economy.js ve
    economic-ledger.js'e dokunmaz — kayıt yoksa kaynak aynen döner); tam metin hunk + p59 özeti. */
 function stripP60(name,source){
+  source=M5.stripMenzil5(name,source);
   const reviewed=p60[name];if(!reviewed)return source;
   for(const hunk of reviewed.hunks){
     assert.equal(source.split(hunk.after).length,2,name+' exact reviewed P60 hunk');
@@ -75,7 +77,7 @@ const FILES=['main.js','map.js','combat.js','ai.js','diplomacy.js','economy.js',
 // Historical full-source restoration remains asserted separately below (same approach as PERF.2).
 function controlRoot(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'perf1-control-'));
-  for(const f of FILES)fs.writeFileSync(path.join(dir,f),P.stripReviewedP1(f,fs.readFileSync(path.join(root,f),'utf8')));
+  for(const f of FILES)fs.writeFileSync(path.join(dir,f),M5.keepMenzil5P1(f,fs.readFileSync(path.join(root,f),'utf8')));   /* TİCARET-MENZİL-3TEN5E.0: kontrol de 5 sıçrama, yalnız PERF.1 çıkarılır */
   return dir;
 }
 const STEP=`G.autoSave=false;function __step(){const b=Math.floor(G.day/30);for(let i=0;i<60;i++){G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();if(Math.floor(G.day/30)>b){monthTick();break;}}}`;

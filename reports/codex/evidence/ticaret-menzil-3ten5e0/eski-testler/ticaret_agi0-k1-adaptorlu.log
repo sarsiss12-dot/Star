@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: TİCARET-AĞ.1 düz kaynak takası anlık: liman izni / rota olmadan kabulde iki stok anında değişir, konvoy ve sözleşme açılmaz
+not ok 1 - TİCARET-AĞ.1 düz kaynak takası anlık: liman izni / rota olmadan kabulde iki stok anında değişir, konvoy ve sözleşme açılmaz
+  ---
+  duration_ms: 277.2484
+  type: 'test'
+  location: '/home/user/Star/tests/ticaret_agi0_test.cjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    anlık takas uygulandı
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Star/tests/ticaret_agi0_test.cjs:30:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 100 sistem, dokuz sıçrama, iki yabancı ara liman ve gerçek teslimat
+ok 2 - 100 sistem, dokuz sıçrama, iki yabancı ara liman ve gerçek teslimat
+  ---
+  duration_ms: 200.372552
+  type: 'test'
+  ...
+# Subtest: ilk liman yıkıldı
+ok 3 - ilk liman yıkıldı
+  ---
+  duration_ms: 164.121427
+  type: 'test'
+  ...
+# Subtest: ikinci liman yıkıldı
+ok 4 - ikinci liman yıkıldı
+  ---
+  duration_ms: 175.25304
+  type: 'test'
+  ...
+# Subtest: dört sıçramalık boşluk
+ok 5 - dört sıçramalık boşluk
+  ---
+  duration_ms: 166.771749
+  type: 'test'
+  ...
+# Subtest: askerî geçiş yeterli değil
+ok 6 - askerî geçiş yeterli değil
+  ---
+  duration_ms: 210.178465
+  type: 'test'
+  ...
+# Subtest: abluka
+ok 7 - abluka
+  ---
+  duration_ms: 186.116862
+  type: 'test'
+  ...
+# Subtest: ambargo
+ok 8 - ambargo
+  ---
+  duration_ms: 172.670429
+  type: 'test'
+  ...
+# Subtest: izin süresi doldu
+ok 9 - izin süresi doldu
+  ---
+  duration_ms: 178.570092
+  type: 'test'
+  ...
+# Subtest: liman üçüncü devlete devredildi
+ok 10 - liman üçüncü devlete devredildi
+  ---
+  duration_ms: 182.486911
+  type: 'test'
+  ...
+# Subtest: federasyon yasası üyelik boyunca aktarmaya izin verir
+ok 11 - federasyon yasası üyelik boyunca aktarmaya izin verir
+  ---
+  duration_ms: 185.63786
+  type: 'test'
+  ...
+# Subtest: devralan devletin kendi izni, geri alma ve ayrı gezegen sahipliği
+ok 12 - devralan devletin kendi izni, geri alma ve ayrı gezegen sahipliği
+  ---
+  duration_ms: 179.405438
+  type: 'test'
+  ...
+# Subtest: açık alternatif yol ve döngüsüz rota
+ok 13 - açık alternatif yol ve döngüsüz rota
+  ---
+  duration_ms: 154.758758
+  type: 'test'
+  ...
+# Subtest: yüklemeden önce çıkış kaybı iki stoğu da korur
+ok 14 - yüklemeden önce çıkış kaybı iki stoğu da korur
+  ---
+  duration_ms: 207.614981
+  type: 'test'
+  ...
+# Subtest: yoldaki kargo çıkış limanının kaybından sonra da alıcıya ulaşır
+ok 15 - yoldaki kargo çıkış limanının kaybından sonra da alıcıya ulaşır
+  ---
+  duration_ms: 171.161651
+  type: 'test'
+  ...
+# Subtest: varış devri meşru alıcının başka limanına tek teslimat yapar
+ok 16 - varış devri meşru alıcının başka limanına tek teslimat yapar
+  ---
+  duration_ms: 196.08017
+  type: 'test'
+  ...
+# Subtest: tek takas imza, yükleme, Save8/RNG tekrarı, varış ve makbuz
+ok 17 - tek takas imza, yükleme, Save8/RNG tekrarı, varış ve makbuz
+  ---
+  duration_ms: 499.737857
+  type: 'test'
+  ...
+# Subtest: kapalı rota ya da geri alınan işlem stok, izin ve sözleşme bırakmaz
+ok 18 - kapalı rota ya da geri alınan işlem stok, izin ve sözleşme bırakmaz
+  ---
+  duration_ms: 235.243198
+  type: 'test'
+  ...
+# Subtest: yük kaybından sonra aynı gün ikinci ödeme ya da geri doğuş yok
+ok 19 - yük kaybından sonra aynı gün ikinci ödeme ya da geri doğuş yok
+  ---
+  duration_ms: 176.43072
+  type: 'test'
+  ...
+# Subtest: tek pakette liman izni ve sevkiyat her sırada atomik imzalanır
+ok 20 - tek pakette liman izni ve sevkiyat her sırada atomik imzalanır
+  ---
+  duration_ms: 204.489045
+  type: 'test'
+  ...
+# Subtest: ara liman kaybı aynı kargoyu konumu korunarak alternatif hatta geçirir
+ok 21 - ara liman kaybı aynı kargoyu konumu korunarak alternatif hatta geçirir
+  ---
+  duration_ms: 191.856306
+  type: 'test'
+  ...
+# Subtest: ara liman hakkı kesildiğinde 180 gün sonunda kargo bir kez kayba yazılır
+ok 22 - ara liman hakkı kesildiğinde 180 gün sonunda kargo bir kez kayba yazılır
+  ---
+  duration_ms: 212.201767
+  type: 'test'
+  ...
+# Subtest: AI gerçek ihtiyacı açan belirli bir izin için bütçeli teklif verir
+ok 23 - AI gerçek ihtiyacı açan belirli bir izin için bütçeli teklif verir
+  ---
+  duration_ms: 141.222867
+  type: 'test'
+  ...
+# Subtest: kapasitesi yetersiz alternatif limana kargo yönlendirilmez
+ok 24 - kapasitesi yetersiz alternatif limana kargo yönlendirilmez
+  ---
+  duration_ms: 207.309911
+  type: 'test'
+  ...
+# Subtest: misafir aynasında kişisel yük görünür, üçüncü taraf hattı ve keşfedilmemiş liman gizli kalır
+ok 25 - misafir aynasında kişisel yük görünür, üçüncü taraf hattı ve keşfedilmemiş liman gizli kalır
+  ---
+  duration_ms: 202.473697
+  type: 'test'
+  ...
+# Subtest: aynı gün varış ile devir sırasını host belirler, ikinci tick stok yaratmaz
+ok 26 - aynı gün varış ile devir sırasını host belirler, ikinci tick stok yaratmaz
+  ---
+  duration_ms: 490.37259
+  type: 'test'
+  ...
+# Subtest: izin iptali ile yükleme aynı gün işlenirken kargo bir defa düşülür
+ok 27 - izin iptali ile yükleme aynı gün işlenirken kargo bir defa düşülür
+  ---
+  duration_ms: 546.397224
+  type: 'test'
+  ...
+# Subtest: AI misafirin liman hakkını onun adına kabul edemez, izin host gelen kutusunda bekler
+ok 28 - AI misafirin liman hakkını onun adına kabul edemez, izin host gelen kutusunda bekler
+  ---
+  duration_ms: 331.952717
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 27
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6474.229081

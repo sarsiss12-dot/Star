@@ -10,6 +10,7 @@
        kabul edilemez, stok değişmez.
    (3) Aday kendi içinde belirlenimci: aynı tohum iki ayrı süreçte 36 ay Save8 + RNG birebir. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),fs=require('fs'),{runtime}=require('./helpers/runtime');
+const M5=require('./helpers/ticaret-menzil5-trigger');/* TİCARET-MENZİL-3TEN5E.0: menzil tetiği + türetilmiş ticaret alanı adaptörü (MENZIL5_GEOMETRY=0 kapatır) */
 const CTL=process.env.STARS_CONTROL_ROOT;let pass=0,fail=0;const ROOT=path.resolve(__dirname,'..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const STEP=`var __step=()=>{const m0=Math.floor(G.day/30);let g=0;while(Math.floor(G.day/30)<m0+1&&g++<20000){const pm=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);if(Math.floor(G.day/30)>pm)monthTick();}};`;
@@ -39,7 +40,11 @@ else{
    for(const x of inv)assert.ok(x.items&&b.run(`dealInstantGoodsIssue(${JSON.stringify(x.items)})`),'geçersizleşen kayıt gerçekten anlık mal içeriyor: '+JSON.stringify(x));
    const strip=s=>{const o=JSON.parse(s),ids=new Set(inv.map(x=>x.id)),uids=new Set(inv.map(x=>x.uid).filter(u=>u!==null));
      if(o.diplomaticInbox)o.diplomaticInbox.records=o.diplomaticInbox.records.filter(r=>!ids.has(r.id));if(Array.isArray(o.inbox))o.inbox=o.inbox.filter(n=>!uids.has(n.uid));return JSON.stringify(o);};
-   const sb=b.run('serialize()'),sc=c.run('serialize()');
+   /* TİCARET-MENZİL-3TEN5E.0 adaptörü: ticaret ağı (tradeLinks) yüklemede yeniden hesaplanır. Aday dünyada 4–5 sıçramalık bir liman bağı
+      VARSA yalnız türetilmiş e.inc / e._trCache / e.trade ayıklanır (G.commerce ve diğer her bayt aynı kalmalı); bağ yoksa bayt eşitliği aynen.
+      MENZIL5_GEOMETRY=0 adaptörü kapatır. */
+   const far=M5.farLinks(b),derived=x=>far?M5.stripDerivedTrade(x):x;
+   const sb=derived(b.run('serialize()')),sc=derived(c.run('serialize()'));if(far)rows.push({menzil5DerivedTradeStripped:true});
    if(!inv.length)assert.equal(sb,sc,'yükle → kaydet: aday = kontrol bayt bayt');else assert.equal(strip(sb),strip(sc),'yükle → kaydet: R1 ile geçersizleşen '+inv.length+' kayıt dışında aday = kontrol');
    assert.equal(b.run('!!(G.market&&G.market.board)'),false,'eski kayıtta ilan defteri yok');rows.push({oldSaveInvalidated:inv.map(x=>({id:x.id,items:x.items}))});
    pass++;console.log('PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt '+(inv.length?'R1 ile geçersizleşen '+inv.length+' bekleyen anlık mal teklifi dışında ':'')+'bayt bayt aynı, ilan defteri eklenmez');}

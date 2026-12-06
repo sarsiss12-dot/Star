@@ -1,0 +1,75 @@
+[
+ {
+  "seed": 11,
+  "size": "orta",
+  "ais": 6,
+  "firstDiffMonth": 6,
+  "trigger": {
+   "d": 120,
+   "k": "dealPolitical=false"
+  }
+ },
+ {
+  "seed": 22,
+  "size": "orta",
+  "ais": 6,
+  "firstDiffMonth": 6,
+  "trigger": {
+   "d": 180,
+   "k": "dealPolitical=false"
+  }
+ },
+ {
+  "seed": 404,
+  "size": "ulu",
+  "ais": 9,
+  "firstDiffMonth": 7,
+  "trigger": {
+   "d": 210,
+   "k": "dealPolitical=false"
+  }
+ },
+ {
+  "menzil5DerivedTradeStripped": true
+ },
+ {
+  "oldSaveInvalidated": [
+   {
+    "id": 5,
+    "items": [
+     {
+      "t": "res",
+      "r": "ene",
+      "v": 300
+     },
+     {
+      "t": "pact"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "items": [
+     {
+      "t": "res",
+      "r": "ene",
+      "v": 200
+     },
+     {
+      "t": "pact"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "oldPendingInstant": {
+   "ok": false,
+   "dm": 0,
+   "dom": 0,
+   "status": "invalid",
+   "why": "Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo ya da ▱ Kaynak Kargo Sözleşmesi kullan (Etki ödemesi serbest)",
+   "card": false
+  }
+ }
+]

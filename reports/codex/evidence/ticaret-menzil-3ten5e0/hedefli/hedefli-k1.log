@@ -1,0 +1,39 @@
+✓ M1 gezegen limanı ↔ gezegen limanı, ara ikmal yok, 3 sıçrama
+✓ M1 gezegen limanı ↔ gezegen limanı, ara ikmal yok, 4 sıçrama
+✓ M1 gezegen limanı ↔ gezegen limanı, ara ikmal yok, 5 sıçrama
+✓ M1 gezegen limanı ↔ gezegen limanı, ara ikmal yok, 6 sıçrama
+✓ M2 extended/stratejik sınıf, istasyon çıkış sisteminde, 3 sıçrama
+✓ M2 extended/stratejik sınıf, istasyon çıkış sisteminde, 4 sıçrama
+✓ M2 extended/stratejik sınıf, istasyon çıkış sisteminde, 5 sıçrama
+✓ M2 extended/stratejik sınıf, istasyon çıkış sisteminde, 6 sıçrama
+✓ M3 toplam 6, 3. sistemde izinli Ticaret Limanı (etaplar 3+3)
+✓ M3 toplam 7, 3. sistemde izinli Ticaret Limanı (etaplar 3+4)
+✓ M3 toplam 8, 4. sistemde izinli Ticaret Limanı (etaplar 4+4)
+✓ M3 toplam 9, 4. sistemde izinli Ticaret Limanı (etaplar 4+5)
+✓ M3 toplam 10, 5. sistemde izinli Ticaret Limanı (etaplar 5+5)
+✓ M3 toplam 11, 5. sistemde izinli Ticaret Limanı (etaplar 5+6)
+✓ M3 toplam 12, 6. sistemde izinli Ticaret Limanı (etaplar 6+6)
+✓ M4 toplam 6, 3. sistemde izinli Ticaret İstasyonu: extended aktarır, ordinary aktarmaz
+✓ M4 toplam 8, 4. sistemde izinli Ticaret İstasyonu: extended aktarır, ordinary aktarmaz
+✓ M4 toplam 10, 5. sistemde izinli Ticaret İstasyonu: extended aktarır, ordinary aktarmaz
+✓ M4 toplam 11, 5. sistemde izinli Ticaret İstasyonu: extended aktarır, ordinary aktarmaz
+✓ M5 izinsiz ara liman, izinsiz istasyon, bilinmeyen ara sistem → yol yok (8 sıçrama, ara 4)
+✓ M6 istasyon yok / inşa kuyruğunda / tamamlandı / yıkıldı / sahibi savaşta — yalnız tamamlanmış ve izinli olan aktarır (8 sıçrama, ara 4)
+✓ T1 üç ülke iki yönlü transit: 5 yıllık / süresiz izinle 8 sıçrama (4+4) açık; tek yön izin iki yönlü açık sayılmaz; bitiş / iptal / ret / mükerrer oy kapatır
+✓ B1 4–5 sıçramalık yolda ambargo, savaş, abluka, bilinmeyen sistem ve askerî passage ticareti eskisi gibi kapatır; ticari izin askerî geçiş açmaz
+✓ C1 5 sıçrama: kapasite fazlası ve stok eksiği reddedilir; gerçek konvoy tek makbuzla teslim; sayaç ≤ L; kayıp konvoy mal yaratmaz
+✓ C2 10 sıçrama (5 + 5), ortada izinli Ticaret Limanı: gerçek konvoy ikmalde sayacı sıfırlar, legSource = ara liman, tek teslim
+✓ S1a 5 sıçramalık konvoy 4. sıçramayı aşarken (v.hops=4, v.t>0) kaydet → yükle → aynı devam, tek teslim
+✓ S1b 10 sıçrama (5 + 5): ikinci etapta legSource=5, v.hops=4, kısmen geçilmiş kenarda kaydet → yükle → aynı devam
+✓ S1c Save8 doğrulaması: v.hops=5 geçerli kayıt yüklenir; v.hops=6, -1, 2.5 reddedilir; eski ≤3 değer aynen
+✓ S2 K0 (PR #96) Save8 içinde yoldaki 3 sıçramalık konvoy K1 kökünde aynı baytlarla yüklenir ve aynı sürer
+✓ K1 durum anahtarı: (origin, sistem, sayaç 0..L) çakışmasız; eski *4 adımı 0..5 sayaçta çakışırdı
+✓ K2 eşit maliyetli iki 5 ve iki 3 sıçramalık yol: seçim deterministik ve tekrarlarda aynı
+✓ N1 ticaret ağı: aynı devletin iki limanı / ticaret paktlı limanlar 3 sıçrama
+✓ N1 ticaret ağı: aynı devletin iki limanı / ticaret paktlı limanlar 4 sıçrama
+✓ N1 ticaret ağı: aynı devletin iki limanı / ticaret paktlı limanlar 5 sıçrama
+✓ N1 ticaret ağı: aynı devletin iki limanı / ticaret paktlı limanlar 6 sıçrama
+✓ P1 borsa tek seferlik ilan 4 sıçrama: boardRouteInfo önizlemesi ile kabul sonrası gerçek konvoy aynı
+✓ P1 borsa tek seferlik ilan 5 sıçrama: boardRouteInfo önizlemesi ile kabul sonrası gerçek konvoy aynı
+✓ P1 borsa tek seferlik ilan 6 sıçrama: boardRouteInfo önizlemesi ile kabul sonrası gerçek konvoy aynı
+GEÇEN: 38 KALAN: 0

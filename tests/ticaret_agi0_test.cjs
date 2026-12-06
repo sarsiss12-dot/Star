@@ -2,6 +2,10 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {cargoWorld}=require('./helpers/96a-fixture');
+/* TİCARET-MENZİL-3TEN5E.0 geometri adaptörü: aşağıdaki üç vaka fikstür önkoşulunu ticari etap sınırının 3 olmasından alır
+   (4 sıçramalık boşluk geçersiz; 5 sıçramadaki kendi liman yem; 1–4 kestirmesi sınır dışı). Sınır 5 iken aynı önkoşul L+1'e taşınır:
+   boşluk 6 sıçrama, yem liman 7. sistemde, kestirme 1–11–12–4. MENZIL5_GEOMETRY=0 adaptörü kapatır (ham sonuç raporda). */
+const M5=h=>process.env.MENZIL5_GEOMETRY!=='0'&&h.run('Commerce.hopLimit||3')>=5;
 function world(){
  const h=cargoWorld();
  h.run(`G.sys[3].planets[0].col=null;G.emps[1].colonies=[];
@@ -37,13 +41,13 @@ test('100 sistem, dokuz sıçrama, iki yabancı ara liman ve gerçek teslimat',(
 for(const [name,change] of Object.entries({
  'ilk liman yıkıldı':'G.sys[3].planets[0].col.b.liman=0',
  'ikinci liman yıkıldı':'G.sys[6].planets[0].col.b.liman=0',
- 'dört sıçramalık boşluk':'G.sys[3].planets[0].col.b.liman=0;port(G.emps[2],4)',
+ 'dört sıçramalık boşluk':h=>M5(h)?'G.sys[3].planets[0].col.b.liman=0;port(G.emps[2],6)':'G.sys[3].planets[0].col.b.liman=0;port(G.emps[2],4)',
  'askerî geçiş yeterli değil':'revokePortTransit(G.emps[2],G.p);G.emps[2].passage[0]=true',
  'abluka':'G.sys[3].cr=1',
  'ambargo':'G.emps[2].embargo[0]=true',
  'izin süresi doldu':'G.day+=360',
  'liman üçüncü devlete devredildi':'captureSystem(G.sys[3],4,"transfer")',
-}))test(name,()=>{const h=world();h.run('rights();'+change);assert.equal(h.run('path()'),null);});
+}))test(name,()=>{const h=world();h.run('rights();'+(typeof change==='function'?change(h):change));assert.equal(h.run('path()'),null);});
 test('federasyon yasası üyelik boyunca aktarmaya izin verir',()=>{
  const h=world();h.run("rights();revokePortTransit(G.emps[2],G.p);G.feds=[{id:1,members:[0,2],laws:{ticaret:true}}]");
  assert.equal(h.run('!!path()'),true);assert.equal(h.run('G.feds[0].members.pop();path()'),null);
@@ -55,7 +59,7 @@ test('devralan devletin kendi izni, geri alma ve ayrı gezegen sahipliği',()=>{
  assert.equal(h.run('territoryOwnerSet(G.sys[3],5);!!path()'),true);
 });
 test('açık alternatif yol ve döngüsüz rota',()=>{
- const h=world();h.run('rights();port(G.p,10);link(2,10);link(10,4);link(10,5);G.sys[3].cr=1;link(1,4)');
+ const h=world();h.run('rights();port(G.p,10);link(2,10);link(10,4);link(10,5);G.sys[3].cr=1;'+(M5(h)?'link(1,11);link(11,12);link(12,4)':'link(1,4)'));
  assert.equal(h.run('var p=path();p.includes(10)&&new Set(p).size===p.length'),true);
 });
 test('yüklemeden önce çıkış kaybı iki stoğu da korur',()=>{
@@ -94,7 +98,7 @@ test('yük kaybından sonra aynı gün ikinci ödeme ya da geri doğuş yok',()=
  assert.equal(h.run('v.lost'),100);assert.equal(h.run('G.emps[1].res.min'),100);assert.equal(h.run('G.p.res.min'),0);assert.equal(h.run('G.commerce.convoys.length'),2);
 });
 test('tek pakette liman izni ve sevkiyat her sırada atomik imzalanır',()=>{
- const h=world();h.run(`capacity();rights();captureSystem(G.sys[3],1,'transfer');port(G.p,5);
+ const h=world();h.run(`capacity();rights();captureSystem(G.sys[3],1,'transfer');port(G.p,${M5(h)?7:5});
  var o=terms(0,1,0,9);o.want.push({t:'portTransit'});`);
  assert.equal(h.run('!!path()'),false);
  assert.equal(h.run('executeDeal(o)'),true);

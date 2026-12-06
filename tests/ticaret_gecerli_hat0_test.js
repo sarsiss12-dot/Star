@@ -19,12 +19,17 @@ const assert=require('assert/strict'),path=require('path');const {fresh}=require
 const ROOT=process.env.STARS_ROOT?path.resolve(process.env.STARS_ROOT):path.resolve(__dirname,'..');
 let pass=0,fail=0;function test(n,fn){try{fn();pass++;console.log('✓ '+n);}catch(e){fail++;console.log('✗ '+n+' — '+String(e&&e.message||e).split('\n')[0]);}}
 const J=(h,x)=>JSON.parse(h.run('JSON.stringify('+x+')'));
-function world(O={}){const h=fresh(0,ROOT);h.run(setup);h.sb.OPT=JSON.stringify(O);h.run(`(function(){const O=JSON.parse(OPT);
+function world(O={}){const h=fresh(0,ROOT);h.run(setup);h.sb.OPT=JSON.stringify(process.env.MENZIL5_GEOMETRY==='0'?{...O,geometry:false}:O);h.run(`(function(){const O=JSON.parse(OPT);
   const I=G.emps[1],P=O.player?G.p:G.emps[2],own=G.emps[3];
   for(const id of [0,3]){G.sys[id].planets[0].col=null;G.sys[id].planets[0].owner=-1;G.sys[id].owner=-1;}
   for(const e of G.emps){e.colonies=[];e.contact={};}
   port(P,0);port(I,4);port(I,9);port(own,3);link(3,4);if(!O.noAlt)link(0,9);
   for(const id of [0,1,2,3,4])G.sys[id].x=90*id;G.sys[9].x=1000;
+  /* TİCARET-MENZİL-3TEN5E.0 geometri adaptörü: fikstürün öncülü "4 → 0 tek etapta yetmez, 3'teki limandan aktarma ve dönüşte izin gerekir".
+     Commerce.hopLimit ≥ 5 olan kökte 2–3 hattına iki ara sistem (5, 6) eklenir: 0 → 3 beş, 3 → 4 bir sıçrama (toplam 6). hopLimit tanımsız
+     (PR #96 / p51) köklerde geometri aynen; beklentiler değişmez. MENZIL5_GEOMETRY=0 adaptörü kapatır (adaptörsüz ham sonuç). */
+  if((Commerce.hopLimit||3)>=5&&O.geometry!==false){const L=G.sys[2].lanes,M=G.sys[3].lanes;L.splice(L.indexOf(3),1);M.splice(M.indexOf(2),1);link(2,5);link(5,6);link(6,3);
+   G.sys[5].x=200;G.sys[6].x=240;for(const id of [5,6])G.sys[id].y=40;}
   for(const e of [I,P,own]){e.mizac=e._pers='yayilmaci';for(const o of [I,P,own])if(o!==e){e.contact[o.id]=true;(e.intel||={})[o.id]=3;e.rel[o.id]=O.rel??60;(e.mem||={})[o.id]=[{v:O.trust??60,d:G.day,k:'t'}];}}
   if(O.alt9Unknown){G.sys[9].seen=G.sys[9].seen.filter(x=>x!==P.id);G.sys[9].surv=(G.sys[9].surv||[]).filter(x=>x!==P.id);P.intel[I.id]=0;}
   if(O.lowCap){const c=G.sys[9].planets[0].col;c.pop=1;c.b.liman=1;}

@@ -1,0 +1,7 @@
+PASS seed 11 orta/6 48 ay · tetikten önce birebir; ilk ayrışma 6. ay · tetik dealPolitical=false gün 120
+PASS seed 22 orta/6 48 ay · tetikten önce birebir; ilk ayrışma 6. ay · tetik dealPolitical=false gün 180
+PASS seed 404 ulu/9 48 ay · tetikten önce birebir; ilk ayrışma 7. ay · tetik dealPolitical=false gün 210
+PASS kontrol Save8 (60 ay) adayda açılır, yeniden kayıt R1 ile geçersizleşen 2 bekleyen anlık mal teklifi dışında bayt bayt aynı, ilan defteri eklenmez
+PASS eski kayıttaki bekleyen anlık mineral teklifi p59'da yüklemede geçersiz (gerekçe kayıtlı, kart kalkar), kabul edilemez, stok değişmez
+PASS aday belirlenimci: seed 23 orta/6 36 ay iki koşu Save8 + RNG birebir
+GEÇEN: 6 KALAN: 0
