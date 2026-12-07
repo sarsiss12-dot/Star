@@ -2,9 +2,9 @@
  "trace": [
   {
    "label": "DA0",
-   "t": 1796676439957,
+   "t": 1796679683212,
    "host": {
-    "day": 1.29,
+    "day": 1.27,
     "worldRev": 8,
     "speed": 0,
     "connected": true,
@@ -20,7 +20,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 3,
       "timer": false,
@@ -38,7 +38,7 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
       "mirrorRev": 2,
       "timer": false,
@@ -58,21 +58,21 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 3,
      "appliedRev": 3,
      "gen": 1,
-     "mirrorAgeMs": 972,
-     "day": 1.29,
+     "mirrorAgeMs": 1050,
+     "day": 1.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 64,
+     "frames": 68,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -86,18 +86,18 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "recvRev": 2,
      "appliedRev": 2,
      "gen": 1,
-     "mirrorAgeMs": 1962,
-     "day": 1.29,
+     "mirrorAgeMs": 2611,
+     "day": 1.27,
      "speed": 0,
      "vis": "visible",
      "frames": 63,
@@ -117,9 +117,9 @@
   },
   {
    "label": "A1-kesik",
-   "t": 1796676440733,
+   "t": 1796679684009,
    "host": {
-    "day": 1.29,
+    "day": 1.27,
     "worldRev": 8,
     "speed": 0,
     "connected": true,
@@ -135,7 +135,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": false,
       "mirrorRev": 3,
       "timer": false,
@@ -153,7 +153,7 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
       "mirrorRev": 2,
       "timer": false,
@@ -173,21 +173,21 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": -1,
      "hostOnline": false,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 3,
      "appliedRev": 3,
      "gen": 1,
-     "mirrorAgeMs": 1762,
-     "day": 1.29,
+     "mirrorAgeMs": 1829,
+     "day": 1.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 108,
+     "frames": 114,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -201,21 +201,21 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "recvRev": 2,
      "appliedRev": 2,
      "gen": 1,
-     "mirrorAgeMs": 2750,
-     "day": 1.29,
+     "mirrorAgeMs": 3375,
+     "day": 1.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 108,
+     "frames": 107,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -232,9 +232,9 @@
   },
   {
    "label": "A1-dönüş",
-   "t": 1796676447370,
+   "t": 1796679690686,
    "host": {
-    "day": 1.29,
+    "day": 1.27,
     "worldRev": 9,
     "speed": 0,
     "connected": true,
@@ -250,7 +250,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 5,
       "timer": false,
@@ -268,7 +268,7 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
       "mirrorRev": 2,
       "timer": false,
@@ -288,21 +288,21 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 5,
      "appliedRev": 5,
      "gen": 3,
-     "mirrorAgeMs": 1016,
-     "day": 1.29,
+     "mirrorAgeMs": 1127,
+     "day": 1.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 497,
+     "frames": 502,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -316,21 +316,21 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "recvRev": 2,
      "appliedRev": 2,
      "gen": 1,
-     "mirrorAgeMs": 9351,
-     "day": 1.29,
+     "mirrorAgeMs": 10064,
+     "day": 1.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 481,
+     "frames": 483,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -347,10 +347,10 @@
   },
   {
    "label": "A2-kesik",
-   "t": 1796676449918,
+   "t": 1796679693121,
    "host": {
-    "day": 11.29,
-    "worldRev": 24,
+    "day": 11.27,
+    "worldRev": 22,
     "speed": 0,
     "connected": true,
     "pause": {
@@ -365,25 +365,25 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": false,
-      "mirrorRev": 7,
+      "mirrorRev": 6,
       "timer": false,
       "offers": 0,
       "decisions": 0,
       "fleets": 3,
       "ships": 5,
-      "yard": 2,
+      "yard": 1,
       "res": {
-       "min": 19470,
-       "ala": 19880,
+       "min": 19735,
+       "ala": 19940,
        "ene": 20000,
        "etk": 70
       }
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
       "mirrorRev": 4,
       "timer": true,
@@ -403,24 +403,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": -1,
      "hostOnline": false,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 6,
      "appliedRev": 6,
      "gen": 3,
-     "mirrorAgeMs": 2133,
-     "day": 1.29,
+     "mirrorAgeMs": 1917,
+     "day": 1.27,
      "speed": 0,
      "vis": "visible",
      "frames": 644,
-     "lastCid": "j1_2_3sf3536jci",
+     "lastCid": "j1_2_9cmkdi2l52",
      "lastResult": {
-      "cid": "j1_1_b4vv3ukrp7",
+      "cid": "j1_1_175cpvy8sd",
       "status": "ok",
       "code": null
      },
@@ -435,21 +435,21 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "recvRev": 4,
      "appliedRev": 4,
      "gen": 1,
-     "mirrorAgeMs": 279,
-     "day": 1.29,
+     "mirrorAgeMs": 74,
+     "day": 2.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 623,
+     "frames": 620,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -466,9 +466,9 @@
   },
   {
    "label": "A2-dönüş",
-   "t": 1796676487975,
+   "t": 1796679731701,
    "host": {
-    "day": 11.29,
+    "day": 11.27,
     "worldRev": 26,
     "speed": 0,
     "connected": true,
@@ -484,7 +484,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 9,
       "timer": false,
@@ -502,9 +502,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 5,
+      "mirrorRev": 6,
       "timer": false,
       "offers": 0,
       "decisions": 0,
@@ -522,24 +522,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 9,
      "appliedRev": 9,
      "gen": 5,
-     "mirrorAgeMs": 1415,
-     "day": 11.29,
+     "mirrorAgeMs": 1240,
+     "day": 11.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 2894,
+     "frames": 2912,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_2_3sf3536jci",
+      "cid": "j1_2_9cmkdi2l52",
       "status": "ok",
       "code": null
      },
@@ -547,35 +547,35 @@
      "decWait": 0,
      "stats": {
       "mirrors": 5,
-      "deltas": 3,
+      "deltas": 4,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 5,
-     "appliedRev": 5,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 6,
+     "appliedRev": 6,
      "gen": 1,
-     "mirrorAgeMs": 37651,
-     "day": 11.29,
+     "mirrorAgeMs": 1811,
+     "day": 11.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 2793,
+     "frames": 2839,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
      "decWait": 0,
      "stats": {
       "mirrors": 1,
-      "deltas": 4,
+      "deltas": 5,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -585,9 +585,9 @@
   },
   {
    "label": "A7-kesik",
-   "t": 1796676492195,
+   "t": 1796679736152,
    "host": {
-    "day": 41.29,
+    "day": 41.27,
     "worldRev": 65,
     "speed": 0,
     "connected": true,
@@ -614,7 +614,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": false,
       "mirrorRev": 11,
       "timer": false,
@@ -632,9 +632,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 8,
+      "mirrorRev": 9,
       "timer": true,
       "offers": 1,
       "decisions": 2,
@@ -652,24 +652,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
-     "ws": 0,
+     "ws": -1,
      "hostOnline": false,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 11,
      "appliedRev": 11,
      "gen": 5,
-     "mirrorAgeMs": 846,
-     "day": 11.29,
+     "mirrorAgeMs": 978,
+     "day": 11.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 3136,
+     "frames": 3165,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_3_guuc5jj1zm",
+      "cid": "j1_3_igifaxj4b3",
       "status": "ok",
       "code": null
      },
@@ -677,31 +677,31 @@
      "decWait": 0,
      "stats": {
       "mirrors": 5,
-      "deltas": 5,
+      "deltas": 6,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 8,
-     "appliedRev": 8,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 9,
+     "appliedRev": 9,
      "gen": 1,
-     "mirrorAgeMs": 129,
-     "day": 36.29,
+     "mirrorAgeMs": 196,
+     "day": 30.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 3028,
+     "frames": 3072,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -709,7 +709,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 1,
-      "deltas": 7,
+      "deltas": 8,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -719,9 +719,9 @@
   },
   {
    "label": "A3-sekme",
-   "t": 1796676500679,
+   "t": 1796679744566,
    "host": {
-    "day": 41.29,
+    "day": 41.27,
     "worldRev": 73,
     "speed": 0,
     "connected": true,
@@ -748,7 +748,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 17,
       "timer": false,
@@ -766,9 +766,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 11,
+      "mirrorRev": 12,
       "timer": false,
       "offers": 0,
       "decisions": 2,
@@ -786,21 +786,21 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 17,
      "appliedRev": 17,
      "gen": 2,
-     "mirrorAgeMs": 980,
-     "day": 41.29,
+     "mirrorAgeMs": 857,
+     "day": 41.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 55,
+     "frames": 48,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -814,24 +814,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 11,
-     "appliedRev": 11,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 12,
+     "appliedRev": 12,
      "gen": 1,
-     "mirrorAgeMs": 3903,
-     "day": 41.29,
+     "mirrorAgeMs": 3905,
+     "day": 41.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 3513,
+     "frames": 3539,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -839,7 +839,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 1,
-      "deltas": 10,
+      "deltas": 11,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -849,9 +849,9 @@
   },
   {
    "label": "A3-dondurulmuş",
-   "t": 1796676504823,
+   "t": 1796679748695,
    "host": {
-    "day": 46.29,
+    "day": 46.27,
     "worldRev": 79,
     "speed": 0,
     "connected": true,
@@ -878,9 +878,9 @@
     "who": {
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 13,
+      "mirrorRev": 14,
       "timer": false,
       "offers": 0,
       "decisions": 2,
@@ -898,24 +898,24 @@
    },
    "guest": {
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 13,
-     "appliedRev": 13,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 14,
+     "appliedRev": 14,
      "gen": 1,
-     "mirrorAgeMs": 3367,
-     "day": 46.29,
+     "mirrorAgeMs": 3371,
+     "day": 46.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 3753,
+     "frames": 3760,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -923,7 +923,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 1,
-      "deltas": 12,
+      "deltas": 13,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -933,9 +933,9 @@
   },
   {
    "label": "A3-ön plan",
-   "t": 1796676506468,
+   "t": 1796679750490,
    "host": {
-    "day": 46.29,
+    "day": 46.27,
     "worldRev": 80,
     "speed": 0,
     "connected": true,
@@ -962,7 +962,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 18,
       "timer": false,
@@ -980,9 +980,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 13,
+      "mirrorRev": 14,
       "timer": false,
       "offers": 0,
       "decisions": 2,
@@ -1000,21 +1000,21 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 18,
      "appliedRev": 18,
      "gen": 2,
-     "mirrorAgeMs": 5504,
-     "day": 46.29,
+     "mirrorAgeMs": 5594,
+     "day": 46.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 396,
+     "frames": 391,
      "lastCid": null,
      "lastResult": null,
      "pend": 0,
@@ -1028,24 +1028,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 13,
-     "appliedRev": 13,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 14,
+     "appliedRev": 14,
      "gen": 1,
-     "mirrorAgeMs": 5020,
-     "day": 46.29,
+     "mirrorAgeMs": 5149,
+     "day": 46.27,
      "speed": 0,
      "vis": "visible",
-     "frames": 3847,
+     "frames": 3866,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1053,7 +1053,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 1,
-      "deltas": 12,
+      "deltas": 13,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -1063,9 +1063,9 @@
   },
   {
    "label": "A4-host-yok",
-   "t": 1796676512220,
+   "t": 1796679756074,
    "host": {
-    "day": 49.42,
+    "day": 49.34,
     "worldRev": 88,
     "speed": 0,
     "connected": false,
@@ -1083,7 +1083,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 22,
       "timer": false,
@@ -1101,9 +1101,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 17,
+      "mirrorRev": 18,
       "timer": false,
       "offers": 0,
       "decisions": 2,
@@ -1121,24 +1121,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": false,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 21,
      "appliedRev": 21,
      "gen": 2,
-     "mirrorAgeMs": 1970,
-     "day": 48.02,
+     "mirrorAgeMs": 2037,
+     "day": 47.91,
      "speed": 0,
      "vis": "visible",
-     "frames": 709,
+     "frames": 681,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_8_1k5cs7uk39",
+      "cid": "j1_8_qcyuqxn41q",
       "status": "ok",
       "code": null
      },
@@ -1153,24 +1153,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": false,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 16,
-     "appliedRev": 16,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 17,
+     "appliedRev": 17,
      "gen": 1,
-     "mirrorAgeMs": 1980,
-     "day": 48.02,
+     "mirrorAgeMs": 1992,
+     "day": 47.94,
      "speed": 0,
      "vis": "visible",
-     "frames": 4144,
+     "frames": 4140,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1178,7 +1178,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 1,
-      "deltas": 15,
+      "deltas": 16,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -1188,9 +1188,9 @@
   },
   {
    "label": "A4-dönüş",
-   "t": 1796676519819,
+   "t": 1796679763783,
    "host": {
-    "day": 49.79,
+    "day": 49.64,
     "worldRev": 91,
     "speed": 0,
     "connected": true,
@@ -1206,7 +1206,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 25,
       "timer": false,
@@ -1224,9 +1224,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 20,
+      "mirrorRev": 21,
       "timer": false,
       "offers": 0,
       "decisions": 2,
@@ -1244,24 +1244,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 25,
      "appliedRev": 24,
      "gen": 4,
-     "mirrorAgeMs": 465,
-     "day": 49.55,
+     "mirrorAgeMs": 378,
+     "day": 49.51,
      "speed": 0,
      "vis": "visible",
-     "frames": 1143,
+     "frames": 1129,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_8_1k5cs7uk39",
+      "cid": "j1_8_qcyuqxn41q",
       "status": "ok",
       "code": null
      },
@@ -1276,24 +1276,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 20,
-     "appliedRev": 19,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 21,
+     "appliedRev": 20,
      "gen": 3,
-     "mirrorAgeMs": 473,
-     "day": 49.62,
+     "mirrorAgeMs": 378,
+     "day": 49.47,
      "speed": 0,
      "vis": "visible",
      "frames": 4579,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1301,7 +1301,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 16,
+      "deltas": 17,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -1311,9 +1311,9 @@
   },
   {
    "label": "A6 @0s",
-   "t": 1796676521657,
+   "t": 1796679764748,
    "host": {
-    "day": 50.49,
+    "day": 50.11,
     "worldRev": 99,
     "speed": 2,
     "connected": true,
@@ -1329,9 +1329,9 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
-      "mirrorRev": 27,
+      "mirrorRev": 26,
       "timer": true,
       "offers": 0,
       "decisions": 1,
@@ -1347,7 +1347,7 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
       "mirrorRev": 21,
       "timer": true,
@@ -1367,24 +1367,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
-     "recvRev": 27,
-     "appliedRev": 27,
+     "pid": "p-82536e3ebcdf",
+     "recvRev": 26,
+     "appliedRev": 26,
      "gen": 4,
-     "mirrorAgeMs": 131,
-     "day": 50.12,
+     "mirrorAgeMs": 637,
+     "day": 49.64,
      "speed": 0,
      "vis": "visible",
-     "frames": 1240,
+     "frames": 1188,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -1392,31 +1392,31 @@
      "decWait": 0,
      "stats": {
       "mirrors": 4,
-      "deltas": 7,
+      "deltas": 6,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "recvRev": 21,
      "appliedRev": 21,
      "gen": 3,
-     "mirrorAgeMs": 123,
-     "day": 50.19,
+     "mirrorAgeMs": 1379,
+     "day": 49.64,
      "speed": 0,
      "vis": "visible",
-     "frames": 4673,
+     "frames": 4638,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1434,9 +1434,9 @@
   },
   {
    "label": "A6 @5s",
-   "t": 1796676526767,
+   "t": 1796679769832,
    "host": {
-    "day": 60.62,
+    "day": 60.24,
     "worldRev": 109,
     "speed": 2,
     "connected": true,
@@ -1452,9 +1452,9 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
-      "mirrorRev": 34,
+      "mirrorRev": 33,
       "timer": true,
       "offers": 0,
       "decisions": 1,
@@ -1470,10 +1470,10 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 28,
-      "timer": true,
+      "mirrorRev": 29,
+      "timer": false,
       "offers": 0,
       "decisions": 2,
       "fleets": 3,
@@ -1490,24 +1490,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
-     "recvRev": 34,
-     "appliedRev": 34,
+     "pid": "p-82536e3ebcdf",
+     "recvRev": 33,
+     "appliedRev": 33,
      "gen": 4,
-     "mirrorAgeMs": 219,
-     "day": 60.19,
+     "mirrorAgeMs": 639,
+     "day": 58.94,
      "speed": 0,
      "vis": "visible",
-     "frames": 1538,
+     "frames": 1482,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -1515,31 +1515,31 @@
      "decWait": 0,
      "stats": {
       "mirrors": 4,
-      "deltas": 14,
+      "deltas": 13,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 28,
-     "appliedRev": 28,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 29,
+     "appliedRev": 29,
      "gen": 3,
-     "mirrorAgeMs": 201,
-     "day": 60.19,
+     "mirrorAgeMs": 19,
+     "day": 60.24,
      "speed": 0,
      "vis": "visible",
-     "frames": 4955,
+     "frames": 4922,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1547,7 +1547,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 24,
+      "deltas": 25,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -1557,9 +1557,9 @@
   },
   {
    "label": "A6 @10s",
-   "t": 1796676531825,
+   "t": 1796679774896,
    "host": {
-    "day": 67.77,
+    "day": 67.63,
     "worldRev": 116,
     "speed": 1,
     "connected": true,
@@ -1581,7 +1581,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 40,
       "timer": false,
@@ -1599,9 +1599,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 34,
+      "mirrorRev": 35,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -1619,24 +1619,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 40,
      "appliedRev": 40,
      "gen": 4,
-     "mirrorAgeMs": 768,
-     "day": 67.15,
+     "mirrorAgeMs": 656,
+     "day": 67.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 1837,
+     "frames": 1758,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -1651,24 +1651,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 34,
-     "appliedRev": 34,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 35,
+     "appliedRev": 35,
      "gen": 3,
-     "mirrorAgeMs": 768,
-     "day": 67.15,
+     "mirrorAgeMs": 670,
+     "day": 67.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 5245,
+     "frames": 5203,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1676,7 +1676,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 30,
+      "deltas": 31,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -1686,9 +1686,9 @@
   },
   {
    "label": "A6 @15s",
-   "t": 1796676536863,
+   "t": 1796679779944,
    "host": {
-    "day": 71.79,
+    "day": 71.69,
     "worldRev": 120,
     "speed": 1,
     "connected": true,
@@ -1710,7 +1710,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 44,
       "timer": false,
@@ -1728,9 +1728,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 38,
+      "mirrorRev": 39,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -1748,24 +1748,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 44,
      "appliedRev": 44,
      "gen": 4,
-     "mirrorAgeMs": 796,
-     "day": 71.15,
+     "mirrorAgeMs": 717,
+     "day": 71.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 2125,
+     "frames": 2056,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -1780,24 +1780,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 38,
-     "appliedRev": 38,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 39,
+     "appliedRev": 39,
      "gen": 3,
-     "mirrorAgeMs": 779,
-     "day": 71.15,
+     "mirrorAgeMs": 742,
+     "day": 71.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 5528,
+     "frames": 5491,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1805,7 +1805,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 34,
+      "deltas": 35,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -1815,9 +1815,9 @@
   },
   {
    "label": "A6 @20s",
-   "t": 1796676541885,
+   "t": 1796679785020,
    "host": {
-    "day": 75.85,
+    "day": 75.75,
     "worldRev": 124,
     "speed": 1,
     "connected": true,
@@ -1839,7 +1839,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 48,
       "timer": false,
@@ -1857,9 +1857,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 42,
+      "mirrorRev": 43,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -1877,24 +1877,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 48,
      "appliedRev": 48,
      "gen": 4,
-     "mirrorAgeMs": 833,
-     "day": 75.17,
+     "mirrorAgeMs": 819,
+     "day": 75.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 2422,
+     "frames": 2347,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -1909,24 +1909,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 42,
-     "appliedRev": 42,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 43,
+     "appliedRev": 43,
      "gen": 3,
-     "mirrorAgeMs": 872,
-     "day": 75.17,
+     "mirrorAgeMs": 779,
+     "day": 75.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 5821,
+     "frames": 5773,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -1934,7 +1934,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 38,
+      "deltas": 39,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -1944,9 +1944,9 @@
   },
   {
    "label": "A6 @26s",
-   "t": 1796676546974,
+   "t": 1796679790079,
    "host": {
-    "day": 79.9,
+    "day": 79.79,
     "worldRev": 128,
     "speed": 1,
     "connected": true,
@@ -1968,7 +1968,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 52,
       "timer": false,
@@ -1986,9 +1986,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 46,
+      "mirrorRev": 47,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2006,24 +2006,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 52,
      "appliedRev": 52,
      "gen": 4,
-     "mirrorAgeMs": 931,
-     "day": 79.15,
+     "mirrorAgeMs": 887,
+     "day": 79.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 2721,
+     "frames": 2647,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -2038,24 +2038,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 46,
-     "appliedRev": 46,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 47,
+     "appliedRev": 47,
      "gen": 3,
-     "mirrorAgeMs": 902,
-     "day": 79.15,
+     "mirrorAgeMs": 872,
+     "day": 79.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 6115,
+     "frames": 6060,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2063,7 +2063,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 42,
+      "deltas": 43,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2073,9 +2073,9 @@
   },
   {
    "label": "A6 @31s",
-   "t": 1796676552017,
+   "t": 1796679795161,
    "host": {
-    "day": 83.93,
+    "day": 83.85,
     "worldRev": 132,
     "speed": 1,
     "connected": true,
@@ -2097,7 +2097,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 56,
       "timer": false,
@@ -2115,9 +2115,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 50,
+      "mirrorRev": 51,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2135,24 +2135,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 56,
      "appliedRev": 56,
      "gen": 4,
-     "mirrorAgeMs": 948,
-     "day": 83.17,
+     "mirrorAgeMs": 870,
+     "day": 83.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 3024,
+     "frames": 2941,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -2167,24 +2167,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 50,
-     "appliedRev": 50,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 51,
+     "appliedRev": 51,
      "gen": 3,
-     "mirrorAgeMs": 965,
-     "day": 83.17,
+     "mirrorAgeMs": 917,
+     "day": 83.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 6413,
+     "frames": 6342,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2192,7 +2192,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 46,
+      "deltas": 47,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2202,9 +2202,9 @@
   },
   {
    "label": "A6 @36s",
-   "t": 1796676557067,
+   "t": 1796679800217,
    "host": {
-    "day": 87.98,
+    "day": 87.9,
     "worldRev": 136,
     "speed": 1,
     "connected": true,
@@ -2226,7 +2226,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 60,
       "timer": false,
@@ -2244,9 +2244,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 54,
+      "mirrorRev": 55,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2264,24 +2264,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 60,
      "appliedRev": 60,
      "gen": 4,
-     "mirrorAgeMs": 1038,
-     "day": 87.15,
+     "mirrorAgeMs": 972,
+     "day": 87.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 3321,
+     "frames": 3242,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -2296,24 +2296,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 54,
-     "appliedRev": 54,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 55,
+     "appliedRev": 55,
      "gen": 3,
-     "mirrorAgeMs": 1040,
-     "day": 87.15,
+     "mirrorAgeMs": 1008,
+     "day": 87.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 6694,
+     "frames": 6637,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2321,7 +2321,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 50,
+      "deltas": 51,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2331,9 +2331,9 @@
   },
   {
    "label": "A6 @41s",
-   "t": 1796676562160,
+   "t": 1796679805281,
    "host": {
-    "day": 92.03,
+    "day": 91.95,
     "worldRev": 140,
     "speed": 1,
     "connected": true,
@@ -2355,7 +2355,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 64,
       "timer": false,
@@ -2373,9 +2373,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 58,
+      "mirrorRev": 59,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2393,24 +2393,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 64,
      "appliedRev": 64,
      "gen": 4,
-     "mirrorAgeMs": 1084,
-     "day": 91.16,
+     "mirrorAgeMs": 1033,
+     "day": 91.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 3621,
+     "frames": 3537,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -2425,24 +2425,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 58,
-     "appliedRev": 58,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 59,
+     "appliedRev": 59,
      "gen": 3,
-     "mirrorAgeMs": 1093,
-     "day": 91.16,
+     "mirrorAgeMs": 1068,
+     "day": 91.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 6985,
+     "frames": 6924,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2450,7 +2450,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 54,
+      "deltas": 55,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2460,9 +2460,9 @@
   },
   {
    "label": "A6 @46s",
-   "t": 1796676567200,
+   "t": 1796679810351,
    "host": {
-    "day": 96.07,
+    "day": 96,
     "worldRev": 144,
     "speed": 1,
     "connected": true,
@@ -2484,7 +2484,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 68,
       "timer": false,
@@ -2502,9 +2502,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 62,
+      "mirrorRev": 63,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2522,24 +2522,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 68,
      "appliedRev": 68,
      "gen": 4,
-     "mirrorAgeMs": 1130,
-     "day": 95.15,
+     "mirrorAgeMs": 1139,
+     "day": 95.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 3924,
+     "frames": 3837,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -2554,24 +2554,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 62,
-     "appliedRev": 62,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 63,
+     "appliedRev": 63,
      "gen": 3,
-     "mirrorAgeMs": 1113,
-     "day": 95.15,
+     "mirrorAgeMs": 1143,
+     "day": 95.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 7285,
+     "frames": 7210,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2579,7 +2579,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 58,
+      "deltas": 59,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2589,9 +2589,9 @@
   },
   {
    "label": "A6 @51s",
-   "t": 1796676572234,
+   "t": 1796679815408,
    "host": {
-    "day": 100.11,
+    "day": 100.06,
     "worldRev": 148,
     "speed": 1,
     "connected": true,
@@ -2613,7 +2613,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 72,
       "timer": false,
@@ -2631,9 +2631,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 66,
+      "mirrorRev": 67,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2651,24 +2651,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 72,
      "appliedRev": 72,
      "gen": 4,
-     "mirrorAgeMs": 1170,
-     "day": 99.16,
+     "mirrorAgeMs": 1208,
+     "day": 99.11,
      "speed": 0,
      "vis": "visible",
-     "frames": 4223,
+     "frames": 4136,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -2683,24 +2683,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 66,
-     "appliedRev": 66,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 67,
+     "appliedRev": 67,
      "gen": 3,
-     "mirrorAgeMs": 1163,
-     "day": 99.16,
+     "mirrorAgeMs": 1203,
+     "day": 99.11,
      "speed": 0,
      "vis": "visible",
-     "frames": 7581,
+     "frames": 7503,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2708,7 +2708,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 62,
+      "deltas": 63,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2718,10 +2718,10 @@
   },
   {
    "label": "A6 @56s",
-   "t": 1796676577294,
+   "t": 1796679820494,
    "host": {
-    "day": 104.15,
-    "worldRev": 152,
+    "day": 104.12,
+    "worldRev": 153,
     "speed": 1,
     "connected": true,
     "pause": {
@@ -2742,9 +2742,9 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
-      "mirrorRev": 76,
+      "mirrorRev": 77,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2760,9 +2760,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 70,
+      "mirrorRev": 72,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -2780,24 +2780,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
-     "recvRev": 76,
-     "appliedRev": 76,
+     "pid": "p-82536e3ebcdf",
+     "recvRev": 77,
+     "appliedRev": 77,
      "gen": 4,
-     "mirrorAgeMs": 1239,
-     "day": 103.15,
+     "mirrorAgeMs": 30,
+     "day": 104.11,
      "speed": 0,
      "vis": "visible",
-     "frames": 4527,
+     "frames": 4426,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_10_aymcq9fgmk",
+      "cid": "j1_10_7ysututs5w",
       "status": "ok",
       "code": null
      },
@@ -2805,31 +2805,31 @@
      "decWait": 0,
      "stats": {
       "mirrors": 4,
-      "deltas": 56,
+      "deltas": 57,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 70,
-     "appliedRev": 70,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 72,
+     "appliedRev": 71,
      "gen": 3,
-     "mirrorAgeMs": 1263,
-     "day": 103.15,
+     "mirrorAgeMs": 24,
+     "day": 103.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 7882,
+     "frames": 7786,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2837,7 +2837,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 66,
+      "deltas": 68,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2847,9 +2847,9 @@
   },
   {
    "label": "A6 @61s",
-   "t": 1796676582497,
+   "t": 1796679825620,
    "host": {
-    "day": 108.31,
+    "day": 108.22,
     "worldRev": 159,
     "speed": 1,
     "connected": true,
@@ -2871,7 +2871,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 81,
       "timer": true,
@@ -2889,9 +2889,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 75,
+      "mirrorRev": 76,
       "timer": true,
       "offers": 0,
       "decisions": 3,
@@ -2909,24 +2909,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 81,
      "appliedRev": 81,
      "gen": 4,
-     "mirrorAgeMs": 195,
-     "day": 108.15,
+     "mirrorAgeMs": 122,
+     "day": 108.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 4834,
+     "frames": 4728,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -2941,24 +2941,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 75,
-     "appliedRev": 75,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 76,
+     "appliedRev": 76,
      "gen": 3,
-     "mirrorAgeMs": 216,
-     "day": 108.15,
+     "mirrorAgeMs": 154,
+     "day": 108.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 8183,
+     "frames": 8084,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -2966,7 +2966,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 71,
+      "deltas": 72,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -2976,9 +2976,9 @@
   },
   {
    "label": "A6 @66s",
-   "t": 1796676587556,
+   "t": 1796679830679,
    "host": {
-    "day": 112.36,
+    "day": 112.28,
     "worldRev": 163,
     "speed": 1,
     "connected": true,
@@ -3000,7 +3000,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 86,
       "timer": false,
@@ -3018,9 +3018,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 80,
+      "mirrorRev": 81,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3038,24 +3038,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 86,
      "appliedRev": 86,
      "gen": 4,
-     "mirrorAgeMs": 251,
-     "day": 112.16,
+     "mirrorAgeMs": 232,
+     "day": 112.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 5132,
+     "frames": 5027,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -3070,24 +3070,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 80,
-     "appliedRev": 80,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 81,
+     "appliedRev": 81,
      "gen": 3,
-     "mirrorAgeMs": 241,
-     "day": 112.16,
+     "mirrorAgeMs": 256,
+     "day": 112.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 8479,
+     "frames": 8381,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3095,7 +3095,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 76,
+      "deltas": 77,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -3105,9 +3105,9 @@
   },
   {
    "label": "A6 @71s",
-   "t": 1796676592615,
+   "t": 1796679835760,
    "host": {
-    "day": 116.4,
+    "day": 116.32,
     "worldRev": 167,
     "speed": 1,
     "connected": true,
@@ -3129,7 +3129,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 90,
       "timer": false,
@@ -3147,9 +3147,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 84,
+      "mirrorRev": 85,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3167,24 +3167,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 90,
      "appliedRev": 90,
      "gen": 4,
-     "mirrorAgeMs": 268,
-     "day": 116.16,
+     "mirrorAgeMs": 265,
+     "day": 116.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 5430,
+     "frames": 5328,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -3199,24 +3199,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 84,
-     "appliedRev": 84,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 85,
+     "appliedRev": 85,
      "gen": 3,
-     "mirrorAgeMs": 267,
-     "day": 116.16,
+     "mirrorAgeMs": 283,
+     "day": 116.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 8760,
+     "frames": 8664,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3224,7 +3224,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 80,
+      "deltas": 81,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -3234,9 +3234,9 @@
   },
   {
    "label": "A6 @76s",
-   "t": 1796676597647,
+   "t": 1796679840821,
    "host": {
-    "day": 120.43,
+    "day": 120.39,
     "worldRev": 171,
     "speed": 1,
     "connected": true,
@@ -3258,7 +3258,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 94,
       "timer": false,
@@ -3276,9 +3276,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 88,
+      "mirrorRev": 89,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3296,24 +3296,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 94,
      "appliedRev": 94,
      "gen": 4,
-     "mirrorAgeMs": 365,
-     "day": 120.15,
+     "mirrorAgeMs": 382,
+     "day": 120.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 5730,
+     "frames": 5630,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -3328,24 +3328,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 88,
-     "appliedRev": 88,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 89,
+     "appliedRev": 89,
      "gen": 3,
-     "mirrorAgeMs": 343,
-     "day": 120.15,
+     "mirrorAgeMs": 393,
+     "day": 120.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 9058,
+     "frames": 8959,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3353,7 +3353,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 84,
+      "deltas": 85,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -3363,9 +3363,9 @@
   },
   {
    "label": "A6 @81s",
-   "t": 1796676609032,
+   "t": 1796679852128,
    "host": {
-    "day": 129.53,
+    "day": 129.45,
     "worldRev": 180,
     "speed": 1,
     "connected": true,
@@ -3387,7 +3387,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 100,
       "timer": false,
@@ -3405,9 +3405,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 97,
+      "mirrorRev": 98,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3425,31 +3425,31 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
-     "recvRev": 99,
+     "pid": "p-82536e3ebcdf",
+     "recvRev": 100,
      "appliedRev": 99,
-     "gen": 5,
-     "mirrorAgeMs": 57,
-     "day": 129.49,
+     "gen": 6,
+     "mirrorAgeMs": 27,
+     "day": 129.37,
      "speed": 0,
      "vis": "visible",
-     "frames": 6407,
+     "frames": 6308,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
      "pend": 0,
      "decWait": 0,
      "stats": {
-      "mirrors": 5,
+      "mirrors": 6,
       "deltas": 78,
       "resyncs": 0,
       "crash": 0,
@@ -3457,24 +3457,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 97,
-     "appliedRev": 97,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 98,
+     "appliedRev": 98,
      "gen": 3,
-     "mirrorAgeMs": 507,
-     "day": 129.16,
+     "mirrorAgeMs": 434,
+     "day": 129.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 9712,
+     "frames": 9618,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3482,7 +3482,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 93,
+      "deltas": 94,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -3492,9 +3492,9 @@
   },
   {
    "label": "A6 @93s",
-   "t": 1796676614103,
+   "t": 1796679857209,
    "host": {
-    "day": 133.6,
+    "day": 133.49,
     "worldRev": 184,
     "speed": 1,
     "connected": true,
@@ -3516,7 +3516,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 104,
       "timer": false,
@@ -3534,9 +3534,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 101,
+      "mirrorRev": 102,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3554,24 +3554,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 104,
      "appliedRev": 104,
      "gen": 6,
-     "mirrorAgeMs": 557,
-     "day": 133.14,
+     "mirrorAgeMs": 494,
+     "day": 133.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 6704,
+     "frames": 6603,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -3586,24 +3586,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 101,
-     "appliedRev": 101,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 102,
+     "appliedRev": 102,
      "gen": 3,
-     "mirrorAgeMs": 554,
-     "day": 133.14,
+     "mirrorAgeMs": 495,
+     "day": 133.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 10009,
+     "frames": 9910,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3611,7 +3611,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 97,
+      "deltas": 98,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -3621,9 +3621,9 @@
   },
   {
    "label": "A6 @98s",
-   "t": 1796676619157,
+   "t": 1796679862282,
    "host": {
-    "day": 137.64,
+    "day": 137.53,
     "worldRev": 188,
     "speed": 1,
     "connected": true,
@@ -3645,7 +3645,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 108,
       "timer": false,
@@ -3663,9 +3663,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 105,
+      "mirrorRev": 106,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3683,24 +3683,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 108,
      "appliedRev": 108,
      "gen": 6,
-     "mirrorAgeMs": 594,
-     "day": 137.16,
+     "mirrorAgeMs": 529,
+     "day": 137.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 7005,
+     "frames": 6900,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -3715,24 +3715,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 105,
-     "appliedRev": 105,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 106,
+     "appliedRev": 106,
      "gen": 3,
-     "mirrorAgeMs": 589,
-     "day": 137.16,
+     "mirrorAgeMs": 519,
+     "day": 137.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 10300,
+     "frames": 10190,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3740,7 +3740,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 101,
+      "deltas": 102,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -3750,9 +3750,9 @@
   },
   {
    "label": "A6 @103s",
-   "t": 1796676624207,
+   "t": 1796679867307,
    "host": {
-    "day": 141.66,
+    "day": 141.58,
     "worldRev": 192,
     "speed": 1,
     "connected": true,
@@ -3774,7 +3774,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 112,
       "timer": false,
@@ -3792,9 +3792,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 109,
+      "mirrorRev": 110,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3812,24 +3812,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 112,
      "appliedRev": 112,
      "gen": 6,
-     "mirrorAgeMs": 650,
-     "day": 141.14,
+     "mirrorAgeMs": 603,
+     "day": 141.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 7299,
+     "frames": 7198,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -3844,24 +3844,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 109,
-     "appliedRev": 109,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 110,
+     "appliedRev": 110,
      "gen": 3,
-     "mirrorAgeMs": 646,
-     "day": 141.14,
+     "mirrorAgeMs": 598,
+     "day": 141.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 10592,
+     "frames": 10475,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3869,7 +3869,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 105,
+      "deltas": 106,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -3879,9 +3879,9 @@
   },
   {
    "label": "A6 @108s",
-   "t": 1796676629248,
+   "t": 1796679872382,
    "host": {
-    "day": 145.72,
+    "day": 145.62,
     "worldRev": 196,
     "speed": 1,
     "connected": true,
@@ -3903,7 +3903,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 116,
       "timer": false,
@@ -3921,9 +3921,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 113,
+      "mirrorRev": 114,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -3941,24 +3941,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 116,
      "appliedRev": 116,
      "gen": 6,
-     "mirrorAgeMs": 710,
-     "day": 145.14,
+     "mirrorAgeMs": 657,
+     "day": 145.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 7598,
+     "frames": 7496,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -3973,24 +3973,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 113,
-     "appliedRev": 113,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 114,
+     "appliedRev": 114,
      "gen": 3,
-     "mirrorAgeMs": 727,
-     "day": 145.14,
+     "mirrorAgeMs": 667,
+     "day": 145.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 10876,
+     "frames": 10774,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -3998,7 +3998,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 109,
+      "deltas": 110,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4008,9 +4008,9 @@
   },
   {
    "label": "A6 @113s",
-   "t": 1796676634310,
+   "t": 1796679877419,
    "host": {
-    "day": 149.76,
+    "day": 149.66,
     "worldRev": 200,
     "speed": 1,
     "connected": true,
@@ -4032,7 +4032,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 120,
       "timer": false,
@@ -4050,9 +4050,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 117,
+      "mirrorRev": 118,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -4070,24 +4070,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 120,
      "appliedRev": 120,
      "gen": 6,
-     "mirrorAgeMs": 767,
-     "day": 149.14,
+     "mirrorAgeMs": 717,
+     "day": 149.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 7894,
+     "frames": 7798,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -4102,24 +4102,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 117,
-     "appliedRev": 117,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 118,
+     "appliedRev": 118,
      "gen": 3,
-     "mirrorAgeMs": 768,
-     "day": 149.14,
+     "mirrorAgeMs": 697,
+     "day": 149.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 11157,
+     "frames": 11068,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -4127,7 +4127,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 113,
+      "deltas": 114,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4137,9 +4137,9 @@
   },
   {
    "label": "A6 @118s",
-   "t": 1796676639389,
+   "t": 1796679882485,
    "host": {
-    "day": 153.79,
+    "day": 153.73,
     "worldRev": 204,
     "speed": 1,
     "connected": true,
@@ -4166,7 +4166,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 124,
       "timer": false,
@@ -4184,9 +4184,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 121,
+      "mirrorRev": 122,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -4204,24 +4204,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 124,
      "appliedRev": 124,
      "gen": 6,
-     "mirrorAgeMs": 820,
-     "day": 153.14,
+     "mirrorAgeMs": 793,
+     "day": 153.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 8187,
+     "frames": 8098,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_11_z03mukwny9",
+      "cid": "j1_11_2u8474yhve",
       "status": "ok",
       "code": null
      },
@@ -4236,24 +4236,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 121,
-     "appliedRev": 121,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 122,
+     "appliedRev": 122,
      "gen": 3,
-     "mirrorAgeMs": 818,
-     "day": 153.14,
+     "mirrorAgeMs": 778,
+     "day": 153.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 11441,
+     "frames": 11361,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -4261,7 +4261,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 117,
+      "deltas": 118,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4271,7 +4271,7 @@
   },
   {
    "label": "A6 @123s",
-   "t": 1796676644588,
+   "t": 1796679887774,
    "host": {
     "day": 157.96,
     "worldRev": 210,
@@ -4300,7 +4300,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 129,
       "timer": false,
@@ -4318,9 +4318,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 126,
+      "mirrorRev": 127,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -4338,24 +4338,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 129,
      "appliedRev": 129,
      "gen": 6,
-     "mirrorAgeMs": 146,
-     "day": 157.83,
+     "mirrorAgeMs": 231,
+     "day": 157.77,
      "speed": 0,
      "vis": "visible",
-     "frames": 8490,
+     "frames": 8408,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -4370,24 +4370,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 126,
-     "appliedRev": 126,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 127,
+     "appliedRev": 127,
      "gen": 3,
-     "mirrorAgeMs": 146,
-     "day": 157.83,
+     "mirrorAgeMs": 197,
+     "day": 157.77,
      "speed": 0,
      "vis": "visible",
-     "frames": 11735,
+     "frames": 11664,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -4395,7 +4395,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 122,
+      "deltas": 123,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4405,9 +4405,9 @@
   },
   {
    "label": "A6 @128s",
-   "t": 1796676653680,
+   "t": 1796679896873,
    "host": {
-    "day": 165.22,
+    "day": 165.21,
     "worldRev": 218,
     "speed": 1,
     "connected": true,
@@ -4439,7 +4439,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 137,
       "timer": false,
@@ -4457,9 +4457,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 134,
+      "mirrorRev": 135,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -4477,24 +4477,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 137,
      "appliedRev": 137,
      "gen": 6,
-     "mirrorAgeMs": 111,
-     "day": 165.12,
+     "mirrorAgeMs": 152,
+     "day": 165.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 9027,
+     "frames": 8947,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -4509,24 +4509,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 134,
-     "appliedRev": 134,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 135,
+     "appliedRev": 135,
      "gen": 3,
-     "mirrorAgeMs": 100,
-     "day": 165.12,
+     "mirrorAgeMs": 152,
+     "day": 165.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 12260,
+     "frames": 12194,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -4534,7 +4534,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 130,
+      "deltas": 131,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4544,9 +4544,9 @@
   },
   {
    "label": "A6 @137s",
-   "t": 1796676658706,
+   "t": 1796679901903,
    "host": {
-    "day": 169.28,
+    "day": 169.25,
     "worldRev": 222,
     "speed": 1,
     "connected": true,
@@ -4578,7 +4578,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 141,
       "timer": false,
@@ -4596,9 +4596,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 138,
+      "mirrorRev": 139,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -4616,24 +4616,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 141,
      "appliedRev": 141,
      "gen": 6,
-     "mirrorAgeMs": 117,
-     "day": 169.14,
+     "mirrorAgeMs": 203,
+     "day": 169.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 9325,
+     "frames": 9247,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -4648,24 +4648,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 138,
-     "appliedRev": 138,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 139,
+     "appliedRev": 139,
      "gen": 3,
-     "mirrorAgeMs": 121,
-     "day": 169.14,
+     "mirrorAgeMs": 217,
+     "day": 169.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 12540,
+     "frames": 12489,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -4673,7 +4673,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 134,
+      "deltas": 135,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4683,9 +4683,9 @@
   },
   {
    "label": "A6 @142s",
-   "t": 1796676663786,
+   "t": 1796679907000,
    "host": {
-    "day": 173.32,
+    "day": 173.33,
     "worldRev": 226,
     "speed": 1,
     "connected": true,
@@ -4717,7 +4717,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 145,
       "timer": false,
@@ -4735,9 +4735,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 142,
+      "mirrorRev": 143,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -4755,24 +4755,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 145,
      "appliedRev": 145,
      "gen": 6,
-     "mirrorAgeMs": 193,
-     "day": 173.14,
+     "mirrorAgeMs": 280,
+     "day": 173.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 9621,
+     "frames": 9543,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -4787,24 +4787,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 142,
-     "appliedRev": 142,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 143,
+     "appliedRev": 143,
      "gen": 3,
-     "mirrorAgeMs": 221,
-     "day": 173.14,
+     "mirrorAgeMs": 266,
+     "day": 173.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 12830,
+     "frames": 12774,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -4812,7 +4812,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 138,
+      "deltas": 139,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4821,10 +4821,10 @@
    }
   },
   {
-   "label": "A6 @147s",
-   "t": 1796676668818,
+   "label": "A6 @148s",
+   "t": 1796679912063,
    "host": {
-    "day": 177.34,
+    "day": 177.37,
     "worldRev": 230,
     "speed": 1,
     "connected": true,
@@ -4856,7 +4856,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 149,
       "timer": false,
@@ -4874,9 +4874,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 146,
+      "mirrorRev": 147,
       "timer": false,
       "offers": 0,
       "decisions": 3,
@@ -4894,24 +4894,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 149,
      "appliedRev": 149,
      "gen": 6,
-     "mirrorAgeMs": 251,
-     "day": 177.14,
+     "mirrorAgeMs": 372,
+     "day": 177.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 9922,
+     "frames": 9846,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -4926,24 +4926,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 146,
-     "appliedRev": 146,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 147,
+     "appliedRev": 147,
      "gen": 3,
-     "mirrorAgeMs": 248,
-     "day": 177.14,
+     "mirrorAgeMs": 341,
+     "day": 177.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 13124,
+     "frames": 13068,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -4951,7 +4951,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 142,
+      "deltas": 143,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -4960,10 +4960,10 @@
    }
   },
   {
-   "label": "A6 @152s",
-   "t": 1796676673862,
+   "label": "A6 @153s",
+   "t": 1796679917124,
    "host": {
-    "day": 181.35,
+    "day": 181.42,
     "worldRev": 234,
     "speed": 1,
     "connected": true,
@@ -4995,7 +4995,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 153,
       "timer": false,
@@ -5013,9 +5013,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 150,
+      "mirrorRev": 151,
       "timer": false,
       "offers": 1,
       "decisions": 3,
@@ -5033,24 +5033,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 153,
      "appliedRev": 153,
      "gen": 6,
-     "mirrorAgeMs": 283,
-     "day": 181.11,
+     "mirrorAgeMs": 403,
+     "day": 181.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 10217,
+     "frames": 10143,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -5065,24 +5065,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 150,
-     "appliedRev": 150,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 151,
+     "appliedRev": 151,
      "gen": 3,
-     "mirrorAgeMs": 295,
-     "day": 181.11,
+     "mirrorAgeMs": 395,
+     "day": 181.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 13409,
+     "frames": 13350,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -5090,7 +5090,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 146,
+      "deltas": 147,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -5099,10 +5099,10 @@
    }
   },
   {
-   "label": "A6 @157s",
-   "t": 1796676678897,
+   "label": "A6 @158s",
+   "t": 1796679922172,
    "host": {
-    "day": 185.39,
+    "day": 185.46,
     "worldRev": 238,
     "speed": 1,
     "connected": true,
@@ -5134,7 +5134,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 157,
       "timer": false,
@@ -5152,9 +5152,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 154,
+      "mirrorRev": 155,
       "timer": false,
       "offers": 1,
       "decisions": 3,
@@ -5172,24 +5172,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 157,
      "appliedRev": 157,
      "gen": 6,
-     "mirrorAgeMs": 330,
-     "day": 185.12,
+     "mirrorAgeMs": 467,
+     "day": 185.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 10515,
+     "frames": 10444,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -5204,24 +5204,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 154,
-     "appliedRev": 154,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 155,
+     "appliedRev": 155,
      "gen": 3,
-     "mirrorAgeMs": 359,
-     "day": 185.12,
+     "mirrorAgeMs": 485,
+     "day": 185.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 13702,
+     "frames": 13642,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -5229,7 +5229,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 150,
+      "deltas": 151,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -5239,9 +5239,9 @@
   },
   {
    "label": "A6 @163s",
-   "t": 1796676683968,
+   "t": 1796679927239,
    "host": {
-    "day": 189.44,
+    "day": 189.52,
     "worldRev": 242,
     "speed": 1,
     "connected": true,
@@ -5273,7 +5273,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 161,
       "timer": false,
@@ -5291,9 +5291,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 158,
+      "mirrorRev": 159,
       "timer": false,
       "offers": 1,
       "decisions": 3,
@@ -5311,24 +5311,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 161,
      "appliedRev": 161,
      "gen": 6,
-     "mirrorAgeMs": 402,
-     "day": 189.11,
+     "mirrorAgeMs": 535,
+     "day": 189.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 10809,
+     "frames": 10747,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -5343,24 +5343,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 158,
-     "appliedRev": 158,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 159,
+     "appliedRev": 159,
      "gen": 3,
-     "mirrorAgeMs": 379,
-     "day": 189.11,
+     "mirrorAgeMs": 519,
+     "day": 189.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 13985,
+     "frames": 13941,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -5368,7 +5368,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 154,
+      "deltas": 155,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -5378,9 +5378,9 @@
   },
   {
    "label": "A6 @168s",
-   "t": 1796676689013,
+   "t": 1796679932288,
    "host": {
-    "day": 193.48,
+    "day": 193.56,
     "worldRev": 246,
     "speed": 1,
     "connected": true,
@@ -5412,7 +5412,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 165,
       "timer": false,
@@ -5430,9 +5430,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 162,
+      "mirrorRev": 163,
       "timer": false,
       "offers": 1,
       "decisions": 3,
@@ -5450,24 +5450,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 165,
      "appliedRev": 165,
      "gen": 6,
-     "mirrorAgeMs": 479,
-     "day": 193.09,
+     "mirrorAgeMs": 538,
+     "day": 193.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 11101,
+     "frames": 11047,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -5482,24 +5482,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 162,
-     "appliedRev": 162,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 163,
+     "appliedRev": 163,
      "gen": 3,
-     "mirrorAgeMs": 458,
-     "day": 193.09,
+     "mirrorAgeMs": 563,
+     "day": 193.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 14276,
+     "frames": 14231,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -5507,7 +5507,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 158,
+      "deltas": 159,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -5517,9 +5517,9 @@
   },
   {
    "label": "A6 @173s",
-   "t": 1796676694071,
+   "t": 1796679937350,
    "host": {
-    "day": 197.53,
+    "day": 197.61,
     "worldRev": 250,
     "speed": 1,
     "connected": true,
@@ -5551,7 +5551,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 169,
       "timer": false,
@@ -5569,9 +5569,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 166,
+      "mirrorRev": 167,
       "timer": false,
       "offers": 1,
       "decisions": 3,
@@ -5589,24 +5589,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 169,
      "appliedRev": 169,
      "gen": 6,
-     "mirrorAgeMs": 549,
-     "day": 197.09,
+     "mirrorAgeMs": 619,
+     "day": 197.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 11400,
+     "frames": 11348,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -5621,24 +5621,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 166,
-     "appliedRev": 166,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 167,
+     "appliedRev": 167,
      "gen": 3,
-     "mirrorAgeMs": 526,
-     "day": 197.09,
+     "mirrorAgeMs": 583,
+     "day": 197.1,
      "speed": 0,
      "vis": "visible",
-     "frames": 14568,
+     "frames": 14528,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -5646,7 +5646,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 162,
+      "deltas": 163,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -5656,9 +5656,9 @@
   },
   {
    "label": "A6 @178s",
-   "t": 1796676699150,
+   "t": 1796679942402,
    "host": {
-    "day": 201.58,
+    "day": 201.66,
     "worldRev": 254,
     "speed": 1,
     "connected": true,
@@ -5690,7 +5690,7 @@
     "who": {
      "B": {
       "e": 1,
-      "pid": "p-363e64be2788",
+      "pid": "p-82536e3ebcdf",
       "conn": true,
       "mirrorRev": 173,
       "timer": false,
@@ -5708,9 +5708,9 @@
      },
      "C": {
       "e": 2,
-      "pid": "p-529dab64e723",
+      "pid": "p-e9a1d07fb37b",
       "conn": true,
-      "mirrorRev": 170,
+      "mirrorRev": 171,
       "timer": false,
       "offers": 1,
       "decisions": 3,
@@ -5728,24 +5728,24 @@
    },
    "guest": {
     "B": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 1,
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "recvRev": 173,
      "appliedRev": 173,
      "gen": 6,
-     "mirrorAgeMs": 564,
-     "day": 201.1,
+     "mirrorAgeMs": 676,
+     "day": 201.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 11697,
+     "frames": 11648,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_12_677aehce3d",
+      "cid": "j1_12_t7npueuawx",
       "status": "ok",
       "code": null
      },
@@ -5760,24 +5760,24 @@
      }
     },
     "C": {
-     "code": "CKASR",
+     "code": "9E27Y",
      "screen": "game",
      "ws": 1,
      "hostOnline": true,
      "err": "",
      "e": 2,
-     "pid": "p-529dab64e723",
-     "recvRev": 170,
-     "appliedRev": 170,
+     "pid": "p-e9a1d07fb37b",
+     "recvRev": 171,
+     "appliedRev": 171,
      "gen": 3,
-     "mirrorAgeMs": 569,
-     "day": 201.1,
+     "mirrorAgeMs": 676,
+     "day": 201.09,
      "speed": 0,
      "vis": "visible",
-     "frames": 14858,
+     "frames": 14817,
      "lastCid": null,
      "lastResult": {
-      "cid": "j1_1_ikrv1pnhhw",
+      "cid": "j1_1_royrwytrvw",
       "status": "ok",
       "code": null
      },
@@ -5785,7 +5785,7 @@
      "decWait": 0,
      "stats": {
       "mirrors": 3,
-      "deltas": 166,
+      "deltas": 167,
       "resyncs": 0,
       "crash": 0,
       "reconnects": 0
@@ -5799,7 +5799,7 @@
    "label": "A1",
    "kind": "cut",
    "ms": 4000,
-   "backMs": 6326,
+   "backMs": 6289,
    "during": {
     "ok": false,
     "why": "host-yok"
@@ -5811,19 +5811,19 @@
    "kind": "identity",
    "who": "B",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 1,
-    "pid": "p-363e64be2788"
+    "pid": "p-82536e3ebcdf"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 5,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
      "rev": 2,
      "conn": true
@@ -5837,11 +5837,11 @@
    "ack": {
     "status": "ok",
     "code": null,
-    "cid": "j1_1_b4vv3ukrp7"
+    "cid": "j1_1_175cpvy8sd"
    },
-   "tAckMs": 337,
-   "tHostQueueMs": 344,
-   "tGuestYardMs": 659,
+   "tAckMs": 468,
+   "tHostQueueMs": 481,
+   "tGuestYardMs": 671,
    "q0": 0,
    "q1": 1,
    "paid": {
@@ -5859,19 +5859,19 @@
    "kind": "identity",
    "who": "B",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 1,
-    "pid": "p-363e64be2788"
+    "pid": "p-82536e3ebcdf"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
-     "rev": 9,
+     "rev": 8,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
      "rev": 5,
      "conn": true
@@ -5882,36 +5882,32 @@
    "label": "A2",
    "kind": "pendingCid",
    "ms": 30000,
-   "backMs": 37192,
+   "backMs": 37240,
    "first": {
     "ok": true,
-    "cid": "j1_2_3sf3536jci"
+    "cid": "j1_2_9cmkdi2l52"
    },
-   "reachedHostBeforeCut": 1,
+   "reachedHostBeforeCut": 0,
    "midCut": {
     "ok": false,
     "why": "host-yok"
    },
    "again": {
     "ok": true,
-    "cid": "j1_2_3sf3536jci"
+    "cid": "j1_2_9cmkdi2l52"
    },
    "rep": [
     {
      "status": "ok",
-     "dup": true,
+     "dup": false,
      "code": null
     }
    ],
-   "hostCmds": 2,
+   "hostCmds": 1,
    "answers": [
     {
      "status": "ok",
      "dup": false
-    },
-    {
-     "status": "ok",
-     "dup": true
     }
    ],
    "q0": 1,
@@ -5928,11 +5924,11 @@
   {
    "label": "A2 yanıt kaybı + aynı cid",
    "kind": "shipResend",
-   "cid": "j1_3_guuc5jj1zm",
+   "cid": "j1_3_igifaxj4b3",
    "lost": true,
    "again": {
     "ok": true,
-    "cid": "j1_3_guuc5jj1zm"
+    "cid": "j1_3_igifaxj4b3"
    },
    "rep": [
     {
@@ -5948,7 +5944,7 @@
     "min": 265
    },
    "dropped": [
-    "j1_3_guuc5jj1zm"
+    "j1_3_igifaxj4b3"
    ],
    "hostCmds": 2,
    "answers": [
@@ -5963,21 +5959,21 @@
    "kind": "identity",
    "who": "B",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 1,
-    "pid": "p-363e64be2788"
+    "pid": "p-82536e3ebcdf"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 13,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
-     "rev": 9,
+     "rev": 10,
      "conn": true
     }
    ]
@@ -6021,21 +6017,21 @@
    "second": {
     "status": "rejected",
     "code": "rules:closed",
-    "ms": 17,
-    "cid": "j1_5_hccg7s7yvx"
+    "ms": 18,
+    "cid": "j1_5_zbxilr4wx2"
    },
    "decision": [
     {
      "status": "ok",
      "code": null,
-     "ms": 29,
-     "cid": "j1_6_eoz80wvb10"
+     "ms": 28,
+     "cid": "j1_6_z8htewhk2f"
     },
     {
      "status": "rejected",
      "code": "rules:engine",
-     "ms": 16,
-     "cid": "j1_7_wiu6c3ukak"
+     "ms": 14,
+     "cid": "j1_7_20pyakk9ur"
     },
     "resolved"
    ],
@@ -6046,8 +6042,15 @@
    "yardLeft": 29,
    "days": 30,
    "news": [
-    null,
-    null
+    {
+     "n": 0,
+     "last": []
+    },
+    {
+     "n": 0,
+     "last": [],
+     "kept": 0
+    }
    ],
    "cards": {
     "b0": [
@@ -6073,41 +6076,41 @@
    "kind": "tab",
    "seatsWhileClosed": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 15,
      "conn": false
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
-     "rev": 11,
+     "rev": 12,
      "conn": true
     }
    ],
    "autoJoin": true,
-   "backMs": 628
+   "backMs": 758
   },
   {
    "label": "A3-sekme",
    "kind": "identity",
    "who": "B",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 1,
-    "pid": "p-363e64be2788"
+    "pid": "p-82536e3ebcdf"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 17,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
-     "rev": 11,
+     "rev": 12,
      "conn": true
     }
    ]
@@ -6116,12 +6119,12 @@
    "label": "A3-arkaplan",
    "kind": "freeze",
    "frozen": true,
-   "resumeMs": 1597,
+   "resumeMs": 1736,
    "frames": [
-    323,
-    395
+    315,
+    389
    ],
-   "hostDayWhileFrozen": 46.29,
+   "hostDayWhileFrozen": 46.27,
    "note": "CDP Page.setWebLifecycleState; gerçek Android PWA NOT RUN"
   },
   {
@@ -6131,11 +6134,11 @@
    "ack": {
     "status": "ok",
     "code": null,
-    "cid": "j1_8_1k5cs7uk39"
+    "cid": "j1_8_qcyuqxn41q"
    },
-   "tAckMs": 668,
-   "tHostQueueMs": 672,
-   "tGuestYardMs": 1016,
+   "tAckMs": 515,
+   "tHostQueueMs": 535,
+   "tGuestYardMs": 866,
    "q0": 2,
    "q1": 3,
    "paid": {
@@ -6152,7 +6155,7 @@
    "label": "A4",
    "kind": "hostCut",
    "ms": 6000,
-   "backMs": 7800,
+   "backMs": 7936,
    "local": {
     "ok": false,
     "why": "host-yok"
@@ -6183,28 +6186,28 @@
     "dec": [],
     "acks": 2
    },
-   "newCode": "CKASR"
+   "newCode": "9E27Y"
   },
   {
    "label": "A4",
    "kind": "identity",
    "who": "B",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 1,
-    "pid": "p-363e64be2788"
+    "pid": "p-82536e3ebcdf"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 24,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
-     "rev": 19,
+     "rev": 20,
      "conn": true
     }
    ]
@@ -6214,21 +6217,21 @@
    "kind": "identity",
    "who": "C",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 2,
-    "pid": "p-529dab64e723"
+    "pid": "p-e9a1d07fb37b"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 24,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
-     "rev": 19,
+     "rev": 20,
      "conn": true
     }
    ]
@@ -6245,8 +6248,8 @@
    "r": {
     "status": "ok",
     "code": null,
-    "ms": 37,
-    "cid": "j1_9_xazdhri2r6"
+    "ms": 32,
+    "cid": "j1_9_vpzjtsvofd"
    },
    "probe": true,
    "hostCmds": 1,
@@ -6271,8 +6274,8 @@
    "r": {
     "status": "ok",
     "code": null,
-    "ms": 31,
-    "cid": "j1_10_aymcq9fgmk"
+    "ms": 13,
+    "cid": "j1_10_7ysututs5w"
    },
    "probe": true,
    "hostCmds": 1,
@@ -6297,8 +6300,8 @@
    "r": {
     "status": "ok",
     "code": null,
-    "ms": 12,
-    "cid": "j1_11_z03mukwny9"
+    "ms": 1,
+    "cid": "j1_11_2u8474yhve"
    },
    "probe": true,
    "hostCmds": 1,
@@ -6323,8 +6326,8 @@
    "r": {
     "status": "ok",
     "code": null,
-    "ms": 5,
-    "cid": "j1_12_677aehce3d"
+    "ms": 20,
+    "cid": "j1_12_t7npueuawx"
    },
    "probe": true,
    "hostCmds": 1,
@@ -6416,21 +6419,21 @@
    "kind": "identity",
    "who": "B",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 1,
-    "pid": "p-363e64be2788"
+    "pid": "p-82536e3ebcdf"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 178,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
-     "rev": 175,
+     "rev": 176,
      "conn": true
     }
    ]
@@ -6440,21 +6443,21 @@
    "kind": "identity",
    "who": "C",
    "g": {
-    "code": "CKASR",
+    "code": "9E27Y",
     "e": 2,
-    "pid": "p-529dab64e723"
+    "pid": "p-e9a1d07fb37b"
    },
    "seats": [
     {
-     "pid": "p-363e64be2788",
+     "pid": "p-82536e3ebcdf",
      "e": 1,
      "rev": 178,
      "conn": true
     },
     {
-     "pid": "p-529dab64e723",
+     "pid": "p-e9a1d07fb37b",
      "e": 2,
-     "rev": 175,
+     "rev": 176,
      "conn": true
     }
    ]
@@ -6462,24 +6465,24 @@
  ],
  "notes": [],
  "start": {
-  "code": "CKASR",
+  "code": "9E27Y",
   "E": {
    "B": 1,
    "C": 2
   },
   "P": {
-   "B": "p-363e64be2788",
-   "C": "p-529dab64e723"
+   "B": "p-82536e3ebcdf",
+   "C": "p-e9a1d07fb37b"
   },
   "seats": [
    {
-    "pid": "p-363e64be2788",
+    "pid": "p-82536e3ebcdf",
     "e": 1,
     "rev": 2,
     "conn": true
    },
    {
-    "pid": "p-529dab64e723",
+    "pid": "p-e9a1d07fb37b",
     "e": 2,
     "rev": 2,
     "conn": true
@@ -6505,12 +6508,12 @@
    "ok"
   ],
   "maxDayLag": {
-   "B": 1,
-   "C": 1
+   "B": 1.3,
+   "C": 1.02
   },
   "hostDays": [
-   50.49,
-   201.58
+   50.11,
+   201.66
   ]
  }
 }
