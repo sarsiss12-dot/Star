@@ -1,0 +1,249 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":616,"buildMs":655,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":716,"buildMs":763,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":8.1,"p95":8.1,"max":8.1},"longtask":{"n":0},"heapMB":22,"dom":758,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":60.3,"p95":60.3,"max":60.3},"refresh":{"n":1,"med":16.8,"p95":16.8,"max":16.8},"longtask":{"n":1,"med":50,"p95":50,"max":50},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":22,"dom":719,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":78.9,"p95":78.9,"max":78.9},"refresh":{"n":1,"med":11.1,"p95":11.1,"max":11.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":724,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS DA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+TRACE {"label":"DA0","day":1.52,"worldRev":8,"g":{"B":[1,1,3,3,3,1.52],"C":[1,1,2,2,2,1.52]}}
+PASS DA0 başlangıç imzası: oda kodu, B / C devlet ve oyuncu kimlikleri, iki koltuk; ölçüm kancaları (salt okunur)
+TRACE {"label":"A1-kesik","day":1.52,"worldRev":8,"g":{"B":[-1,0,3,3,3,1.52],"C":[1,1,2,2,2,1.52]}}
+SYNC {"label":"A1","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":625,"buildMs":653,"diff":[],"leak":[]}
+SYNC {"label":"A1","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":705,"buildMs":735,"diff":[],"leak":[]}
+TRACE {"label":"A1-dönüş","day":1.52,"worldRev":9,"g":{"B":[1,1,5,5,5,1.52],"C":[1,1,2,2,2,1.52]}}
+ORDER {"label":"A1 ilk tersane emri (dönüş sonrası)","kind":"ship","ship":"Koloni Gemisi","ack":{"status":"ok","code":null,"cid":"j1_1_i7ij0knmm9"},"tAckMs":347,"tHostQueueMs":354,"tGuestYardMs":620,"q0":0,"q1":1,"paid":{"ala":60,"min":265},"cost":{"ala":60,"min":265},"hostCmds":1}
+SYNC {"label":"A1-emir","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":81,"buildMs":103,"diff":[],"leak":[]}
+SYNC {"label":"A1-emir","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":177,"buildMs":207,"diff":[],"leak":[]}
+PASS A1 B hattı 4 s kesilir → aynı kod / devlet / oyuncu, ikinci koltuk yok, kesikte host'a komut gitmez, ayna eşit; ilk gerçek tersane emri tam bir kez
+TRACE {"label":"A2-kesik","day":11.52,"worldRev":25,"g":{"B":[-1,0,6,6,7,1.52],"C":[1,1,4,4,4,1.52]}}
+SYNC {"label":"A2","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":90,"buildMs":119,"diff":[],"leak":[]}
+SYNC {"label":"A2","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":141,"buildMs":177,"diff":[],"leak":[]}
+TRACE {"label":"A2-dönüş","day":11.52,"worldRev":26,"g":{"B":[1,1,9,9,9,11.52],"C":[1,1,5,5,5,11.52]}}
+ORDER {"label":"A2 yanıt kaybı + aynı cid","kind":"shipResend","cid":"j1_3_cvmrrhdwv5","lost":true,"again":{"ok":true,"cid":"j1_3_cvmrrhdwv5"},"rep":[{"status":"ok","dup":true,"code":null}],"q0":2,"q1":3,"paid":{"ala":60,"min":265},"dropped":["j1_3_cvmrrhdwv5"],"hostCmds":2,"answers":[{"status":"ok","dup":true}]}
+SYNC {"label":"A2-tekrar","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":55,"buildMs":58,"diff":[],"leak":[]}
+SYNC {"label":"A2-tekrar","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":102,"buildMs":134,"diff":[],"leak":[]}
+PASS A2 komut + sessiz ölüm + 30 s kopukluk (host 10 gün) → aynı devlet, en yeni ayna; bekleyen cid aynı cid ile tekrar: tek uygulama, açık yanıt; yanıt kaybı + aynı cid
+SYNC {"label":"A7-önce","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":344,"buildMs":367,"diff":[],"leak":[]}
+SYNC {"label":"A7-önce","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":427,"buildMs":461,"diff":[],"leak":[]}
+TRACE {"label":"A7-kesik","day":41.52,"worldRev":66,"g":{"B":[-1,0,11,11,11,11.52],"C":[1,1,8,8,8,30.02]}}
+SYNC {"label":"A7-sonra","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":732,"buildMs":779,"diff":[],"leak":[]}
+SYNC {"label":"A7-sonra","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":817,"buildMs":846,"diff":[],"leak":[]}
+SYNC {"label":"A7-karar","who":"B","e":1,"rev":[15,15],"mirrorEq":true,"revMs":830,"buildMs":842,"diff":[],"leak":[]}
+SYNC {"label":"A7-karar","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":894,"buildMs":920,"diff":[],"leak":[]}
+PASS A7 oyuncuya özel olay / teklif / host üretimi kopma öncesi ve sonrası: kendi kartı kendinde, ötekinde yok; karar ve kabul tam bir kez
+SYNC {"label":"A3-sekme","who":"B","e":1,"rev":[17,17],"mirrorEq":true,"revMs":439,"buildMs":462,"diff":[],"leak":[]}
+SYNC {"label":"A3-sekme","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":513,"buildMs":531,"diff":[],"leak":[]}
+TRACE {"label":"A3-sekme","day":41.52,"worldRev":73,"g":{"B":[1,1,17,17,17,41.52],"C":[1,1,11,11,11,41.52]}}
+TRACE {"label":"A3-dondurulmuş","day":46.52,"worldRev":79,"g":{"C":[1,1,13,13,13,46.52]}}
+SYNC {"label":"A3-ön plan","who":"B","e":1,"rev":[18,18],"mirrorEq":true,"revMs":75,"buildMs":111,"diff":[],"leak":[]}
+SYNC {"label":"A3-ön plan","who":"C","e":2,"rev":[13,13],"mirrorEq":true,"revMs":178,"buildMs":207,"diff":[],"leak":[]}
+TRACE {"label":"A3-ön plan","day":46.52,"worldRev":80,"g":{"B":[1,1,18,18,18,46.52],"C":[1,1,13,13,13,46.52]}}
+ORDER {"label":"A3 ön plan sonrası tersane dokunuşu","kind":"ship","ship":"Koloni Gemisi","ack":{"status":"ok","code":null,"cid":"j1_8_f3ez0grba2"},"tAckMs":601,"tHostQueueMs":630,"tGuestYardMs":910,"q0":2,"q1":3,"paid":{"ala":60,"min":265},"cost":{"ala":60,"min":265},"hostCmds":1}
+SYNC {"label":"A3-emir","who":"B","e":1,"rev":[19,19],"mirrorEq":true,"revMs":56,"buildMs":78,"diff":[],"leak":[]}
+SYNC {"label":"A3-emir","who":"C","e":2,"rev":[14,14],"mirrorEq":true,"revMs":104,"buildMs":106,"diff":[],"leak":[]}
+PASS A3 B sekmesi kapanır → aynı profilde yeni sekme aynı kodla aynı devlet; arka plan / ön plan (CDP frozen → active, host 5 gün): harita, gün, filolar, kontroller
+TRACE {"label":"A4-host-yok","day":49.59,"worldRev":88,"g":{"B":[1,0,21,21,22,48.85],"C":[1,0,16,16,17,48.89]}}
+SYNC {"label":"A4","who":"B","e":1,"rev":[25,25],"mirrorEq":true,"revMs":511,"buildMs":1062,"diff":[],"leak":[]}
+SYNC {"label":"A4","who":"C","e":2,"rev":[20,20],"mirrorEq":true,"revMs":1133,"buildMs":1193,"diff":[],"leak":[]}
+TRACE {"label":"A4-dönüş","day":50.02,"worldRev":92,"g":{"B":[1,1,25,25,25,50.02],"C":[1,1,20,20,20,50.02]}}
+ORDER {"label":"A4 host dönüşü sonrası ilk filo emri","kind":"move","plan":{"fleet":4,"from":75,"to":267,"hops":2},"r":{"status":"ok","code":null,"ms":18,"cid":"j1_9_ov87m4n4zg"},"probe":true,"hostCmds":1,"fleet":{"sys":75,"path":[415,267],"mv":null}}
+SYNC {"label":"A4-emir","who":"B","e":1,"rev":[26,26],"mirrorEq":true,"revMs":457,"buildMs":505,"diff":[],"leak":[]}
+SYNC {"label":"A4-emir","who":"C","e":2,"rev":[20,20],"mirrorEq":true,"revMs":562,"buildMs":608,"diff":[],"leak":[]}
+PASS A4 host hattı 6 s kesilir (2×): misafirler host yok görür, komut yerelde reddedilir, sahte sonuç yok, host zamanı durur; aynı odaya dönüş, B / C eşit, ilk filo emri tam bir kez
+ORDER {"label":"A6 filo emri @0s","kind":"move","plan":{"fleet":5,"from":182,"to":317,"hops":2},"r":{"status":"ok","code":null,"ms":30,"cid":"j1_10_gnkex1a3dx"},"probe":true,"hostCmds":1,"fleet":{"sys":182,"path":[90,317],"mv":null}}
+TRACE {"label":"A6 @0s","day":50.72,"worldRev":99,"g":{"B":[1,1,27,27,27,50.49],"C":[1,1,21,21,21,50.49]}}
+TRACE {"label":"A6 @5s","day":60.74,"worldRev":109,"g":{"B":[1,1,34,34,34,60.54],"C":[1,1,28,28,28,60.54]}}
+TRACE {"label":"A6 @10s","day":68.27,"worldRev":117,"g":{"B":[1,1,40,40,40,68.17],"C":[1,1,34,34,34,68.17]}}
+TRACE {"label":"A6 @15s","day":72.31,"worldRev":121,"g":{"B":[1,1,44,44,44,72.17],"C":[1,1,38,38,38,72.17]}}
+TRACE {"label":"A6 @21s","day":76.35,"worldRev":125,"g":{"B":[1,1,48,48,48,76.17],"C":[1,1,42,42,42,76.17]}}
+TRACE {"label":"A6 @26s","day":80.41,"worldRev":129,"g":{"B":[1,1,52,52,52,80.17],"C":[1,1,46,46,46,80.17]}}
+TRACE {"label":"A6 @31s","day":84.45,"worldRev":133,"g":{"B":[1,1,56,56,56,84.17],"C":[1,1,50,50,50,84.17]}}
+TRACE {"label":"A6 @36s","day":88.47,"worldRev":137,"g":{"B":[1,1,60,60,60,88.16],"C":[1,1,54,54,54,88.16]}}
+TRACE {"label":"A6 @41s","day":92.45,"worldRev":141,"g":{"B":[1,1,64,64,64,92.09],"C":[1,1,58,58,58,92.09]}}
+TRACE {"label":"A6 @46s","day":96.53,"worldRev":145,"g":{"B":[1,1,68,68,68,96.09],"C":[1,1,62,62,62,96.09]}}
+TRACE {"label":"A6 @51s","day":100.59,"worldRev":149,"g":{"B":[1,1,72,72,72,100.09],"C":[1,1,66,66,66,100.09]}}
+TRACE {"label":"A6 @56s","day":104.63,"worldRev":153,"g":{"B":[1,1,76,76,76,104.09],"C":[1,1,70,70,70,104.09]}}
+ORDER {"label":"A6 filo emri @61s","kind":"move","plan":{"fleet":4,"from":267,"to":36,"hops":2},"r":{"status":"ok","code":null,"ms":43,"cid":"j1_11_oz5z4bjzyr"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[200,36],"mv":200}}
+TRACE {"label":"A6 @61s","day":108.88,"worldRev":159,"g":{"B":[1,1,81,81,81,108.69],"C":[1,1,75,75,75,108.69]}}
+TRACE {"label":"A6 @66s","day":112.92,"worldRev":163,"g":{"B":[1,1,85,85,85,112.11],"C":[1,1,79,79,79,112.11]}}
+TRACE {"label":"A6 @71s","day":116.99,"worldRev":167,"g":{"B":[1,1,89,89,89,116.09],"C":[1,1,83,83,83,116.09]}}
+TRACE {"label":"A6 @76s","day":120.91,"worldRev":171,"g":{"B":[1,1,93,93,93,120.07],"C":[1,1,87,87,87,120.07]}}
+TRACE {"label":"A6 @82s","day":124.95,"worldRev":175,"g":{"B":[1,1,97,97,97,124.19],"C":[1,1,91,91,91,124.19]}}
+TRACE {"label":"A6 @87s","day":129.02,"worldRev":180,"g":{"B":[1,1,102,101,102,128.19],"C":[1,1,96,96,96,129.01]}}
+TRACE {"label":"A6 @92s","day":133.07,"worldRev":183,"g":{"B":[1,1,105,105,105,132.22],"C":[1,1,99,99,99,132.22]}}
+TRACE {"label":"A6 @97s","day":137.11,"worldRev":187,"g":{"B":[1,1,109,109,109,136.19],"C":[1,1,103,103,103,136.19]}}
+TRACE {"label":"A6 @102s","day":141.17,"worldRev":191,"g":{"B":[1,1,113,113,113,140.19],"C":[1,1,107,107,107,140.19]}}
+TRACE {"label":"A6 @107s","day":145.22,"worldRev":196,"g":{"B":[1,1,118,118,118,145.21],"C":[1,1,112,112,112,145.21]}}
+TRACE {"label":"A6 @112s","day":149.29,"worldRev":200,"g":{"B":[1,1,122,122,122,149.19],"C":[1,1,116,116,116,149.19]}}
+TRACE {"label":"A6 @117s","day":153.27,"worldRev":204,"g":{"B":[1,1,126,126,126,153.11],"C":[1,1,120,120,120,153.11]}}
+ORDER {"label":"A6 filo emri @122s","kind":"move","plan":{"fleet":5,"from":317,"to":182,"hops":2},"r":{"status":"ok","code":null,"ms":33,"cid":"j1_12_sjh058tq60"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,182],"mv":90}}
+TRACE {"label":"A6 @122s","day":157.47,"worldRev":210,"g":{"B":[1,1,130,130,130,157.11],"C":[1,1,124,124,124,157.11]}}
+TRACE {"label":"A6 @127s","day":161.53,"worldRev":214,"g":{"B":[1,1,135,135,135,161.11],"C":[1,1,129,129,129,161.11]}}
+TRACE {"label":"A6 @132s","day":165.59,"worldRev":218,"g":{"B":[1,1,139,139,139,165.11],"C":[1,1,133,133,133,165.11]}}
+TRACE {"label":"A6 @137s","day":169.63,"worldRev":222,"g":{"B":[1,1,143,143,143,169.11],"C":[1,1,137,137,137,169.11]}}
+TRACE {"label":"A6 @142s","day":173.67,"worldRev":226,"g":{"B":[1,1,147,147,147,173.11],"C":[1,1,141,141,141,173.11]}}
+TRACE {"label":"A6 @148s","day":177.71,"worldRev":230,"g":{"B":[1,1,151,151,151,177.12],"C":[1,1,145,145,145,177.12]}}
+TRACE {"label":"A6 @153s","day":181.66,"worldRev":234,"g":{"B":[1,1,155,155,155,181.19],"C":[1,1,149,149,149,181.19]}}
+TRACE {"label":"A6 @158s","day":185.69,"worldRev":238,"g":{"B":[1,1,159,159,159,185.01],"C":[1,1,153,153,153,185.01]}}
+TRACE {"label":"A6 @163s","day":189.74,"worldRev":242,"g":{"B":[1,1,163,163,163,189.19],"C":[1,1,157,157,157,189.19]}}
+TRACE {"label":"A6 @168s","day":193.78,"worldRev":246,"g":{"B":[1,1,167,167,167,193.19],"C":[1,1,161,161,161,193.19]}}
+TRACE {"label":"A6 @173s","day":197.81,"worldRev":250,"g":{"B":[1,1,171,171,171,197.21],"C":[1,1,165,165,165,197.21]}}
+TRACE {"label":"A6 @178s","day":201.86,"worldRev":254,"g":{"B":[1,1,175,175,175,201.19],"C":[1,1,169,169,169,201.19]}}
+ORDER {"label":"A6 filo emri @183s","kind":"move","plan":{"fleet":5,"from":182,"to":317,"hops":2},"r":{"status":"ok","code":null,"ms":23,"cid":"j1_13_5olb0vf7nz"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,317],"mv":90}}
+TRACE {"label":"A6 @183s","day":206.09,"worldRev":260,"g":{"B":[1,1,180,180,180,205.89],"C":[1,1,174,174,174,205.89]}}
+TRACE {"label":"A6 @188s","day":210.01,"worldRev":264,"g":{"B":[1,1,184,184,184,209.19],"C":[1,1,178,178,178,209.19]}}
+TRACE {"label":"A6 @193s","day":214.11,"worldRev":269,"g":{"B":[1,1,189,189,189,214.05],"C":[1,1,183,183,183,214.05]}}
+TRACE {"label":"A6 @198s","day":218.15,"worldRev":273,"g":{"B":[1,1,193,193,193,218.05],"C":[1,1,187,187,187,218.05]}}
+TRACE {"label":"A6 @203s","day":222.2,"worldRev":277,"g":{"B":[1,1,197,197,197,222.05],"C":[1,1,191,191,191,222.05]}}
+TRACE {"label":"A6 @209s","day":226.25,"worldRev":281,"g":{"B":[1,1,201,201,201,226.05],"C":[1,1,195,195,195,226.05]}}
+TRACE {"label":"A6 @214s","day":230.31,"worldRev":285,"g":{"B":[1,1,205,205,205,230.05],"C":[1,1,199,199,199,230.05]}}
+TRACE {"label":"A6 @219s","day":234.35,"worldRev":289,"g":{"B":[1,1,209,209,209,234.05],"C":[1,1,203,203,203,234.05]}}
+TRACE {"label":"A6 @224s","day":238.41,"worldRev":293,"g":{"B":[1,1,213,213,213,238.05],"C":[1,1,207,207,207,238.05]}}
+TRACE {"label":"A6 @229s","day":242.42,"worldRev":297,"g":{"B":[1,1,217,217,217,242.01],"C":[1,1,211,211,211,242.01]}}
+TRACE {"label":"A6 @234s","day":246.46,"worldRev":301,"g":{"B":[1,1,221,221,221,246.19],"C":[1,1,215,215,215,246.19]}}
+TRACE {"label":"A6 @239s","day":250.51,"worldRev":305,"g":{"B":[1,1,225,225,225,250.21],"C":[1,1,219,219,219,250.21]}}
+ORDER {"label":"A6 filo emri @244s","kind":"move","plan":{"fleet":5,"from":317,"to":182,"hops":2},"r":{"status":"ok","code":null,"ms":26,"cid":"j1_14_tbnv86wbjw"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,182],"mv":90}}
+TRACE {"label":"A6 @244s","day":254.78,"worldRev":311,"g":{"B":[1,1,230,230,230,254.57],"C":[1,1,224,224,224,254.57]}}
+TRACE {"label":"A6 @249s","day":258.82,"worldRev":315,"g":{"B":[1,1,234,234,234,258.01],"C":[1,1,228,228,228,258.01]}}
+TRACE {"label":"A6 @254s","day":262.86,"worldRev":319,"g":{"B":[1,1,238,238,238,262.19],"C":[1,1,232,232,232,262.19]}}
+TRACE {"label":"A6 @259s","day":266.9,"worldRev":323,"g":{"B":[1,1,242,242,242,266.21],"C":[1,1,236,236,236,266.21]}}
+TRACE {"label":"A6 @264s","day":270.87,"worldRev":327,"g":{"B":[1,1,246,246,246,270.01],"C":[1,1,240,240,240,270.01]}}
+TRACE {"label":"A6 @270s","day":274.91,"worldRev":331,"g":{"B":[1,1,250,250,250,274.11],"C":[1,1,244,244,244,274.11]}}
+TRACE {"label":"A6 @275s","day":278.96,"worldRev":335,"g":{"B":[1,1,254,254,254,278.13],"C":[1,1,248,248,248,278.13]}}
+TRACE {"label":"A6 @280s","day":283.01,"worldRev":339,"g":{"B":[1,1,258,258,258,282.12],"C":[1,1,252,252,252,282.12]}}
+TRACE {"label":"A6 @285s","day":287.04,"worldRev":343,"g":{"B":[1,1,262,262,262,286.11],"C":[1,1,256,256,256,286.11]}}
+TRACE {"label":"A6 @290s","day":291.11,"worldRev":347,"g":{"B":[1,1,266,266,266,290.11],"C":[1,1,260,260,260,290.11]}}
+TRACE {"label":"A6 @295s","day":295.13,"worldRev":352,"g":{"B":[1,1,271,270,271,294.11],"C":[1,1,265,265,265,295.11]}}
+TRACE {"label":"A6 @300s","day":299.2,"worldRev":356,"g":{"B":[1,1,275,275,275,299.12],"C":[1,1,269,269,269,299.12]}}
+ORDER {"label":"A6 filo emri @305s","kind":"move","plan":{"fleet":5,"from":182,"to":317,"hops":2},"r":{"status":"ok","code":null,"ms":30,"cid":"j1_15_tsmb5a0wmm"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,317],"mv":90}}
+TRACE {"label":"A6 @305s","day":303.29,"worldRev":362,"g":{"B":[1,1,279,279,279,303.01],"C":[1,1,273,273,273,303.01]}}
+TRACE {"label":"A6 @310s","day":307.34,"worldRev":366,"g":{"B":[1,1,284,284,284,307.01],"C":[1,1,278,278,278,307.01]}}
+TRACE {"label":"A6 @315s","day":311.38,"worldRev":370,"g":{"B":[1,1,288,288,288,311.19],"C":[1,1,282,282,282,311.19]}}
+TRACE {"label":"A6 @320s","day":315.46,"worldRev":374,"g":{"B":[1,1,292,292,292,315.19],"C":[1,1,286,286,286,315.19]}}
+TRACE {"label":"A6 @325s","day":319.5,"worldRev":378,"g":{"B":[1,1,296,296,296,319.21],"C":[1,1,290,290,290,319.21]}}
+TRACE {"label":"A6 @330s","day":323.55,"worldRev":382,"g":{"B":[1,1,300,300,300,323.21],"C":[1,1,294,294,294,323.21]}}
+TRACE {"label":"A6 @336s","day":327.58,"worldRev":386,"g":{"B":[1,1,304,304,304,327.19],"C":[1,1,298,298,298,327.19]}}
+TRACE {"label":"A6 @341s","day":331.55,"worldRev":390,"g":{"B":[1,1,308,308,308,331.12],"C":[1,1,302,302,302,331.12]}}
+TRACE {"label":"A6 @346s","day":335.6,"worldRev":394,"g":{"B":[1,1,312,312,312,335.13],"C":[1,1,306,306,306,335.13]}}
+TRACE {"label":"A6 @351s","day":339.63,"worldRev":398,"g":{"B":[1,1,316,316,316,339.12],"C":[1,1,310,310,310,339.12]}}
+TRACE {"label":"A6 @356s","day":343.66,"worldRev":402,"g":{"B":[1,1,320,320,320,343.13],"C":[1,1,314,314,314,343.13]}}
+TRACE {"label":"A6 @361s","day":347.7,"worldRev":406,"g":{"B":[1,1,324,324,324,347.13],"C":[1,1,318,318,318,347.13]}}
+ORDER {"label":"A6 filo emri @366s","kind":"move","plan":{"fleet":5,"from":317,"to":182,"hops":2},"r":{"status":"ok","code":null,"ms":17,"cid":"j1_16_xslyagempm"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,182],"mv":90}}
+TRACE {"label":"A6 @366s","day":351.86,"worldRev":412,"g":{"B":[1,1,329,329,329,351.73],"C":[1,1,323,323,323,351.73]}}
+TRACE {"label":"A6 @371s","day":355.91,"worldRev":416,"g":{"B":[1,1,333,333,333,355.13],"C":[1,1,327,327,327,355.13]}}
+TRACE {"label":"A6 @376s","day":359.95,"worldRev":420,"g":{"B":[1,1,337,337,337,359.13],"C":[1,1,331,331,331,359.13]}}
+TRACE {"label":"A6 @381s","day":363.86,"worldRev":424,"g":{"B":[1,1,341,341,341,363.19],"C":[1,1,335,335,335,363.19]}}
+TRACE {"label":"A6 @386s","day":367.92,"worldRev":428,"g":{"B":[1,1,345,345,345,367.18],"C":[1,1,339,339,339,367.18]}}
+TRACE {"label":"A6 @391s","day":371.96,"worldRev":432,"g":{"B":[1,1,349,349,349,371.17],"C":[1,1,343,343,343,371.17]}}
+TRACE {"label":"A6 @396s","day":376,"worldRev":436,"g":{"B":[1,1,353,353,353,375.19],"C":[1,1,347,347,347,375.19]}}
+TRACE {"label":"A6 @401s","day":380.03,"worldRev":440,"g":{"B":[1,1,357,357,357,379.19],"C":[1,1,351,351,351,379.19]}}
+TRACE {"label":"A6 @406s","day":389.08,"worldRev":449,"g":{"B":[1,1,363,362,363,389],"C":[1,1,360,360,360,388.2]}}
+TRACE {"label":"A6 @418s","day":392.98,"worldRev":453,"g":{"B":[1,1,367,367,367,392.19],"C":[1,1,364,364,364,392.19]}}
+TRACE {"label":"A6 @423s","day":397.01,"worldRev":457,"g":{"B":[1,1,371,371,371,396.18],"C":[1,1,368,368,368,396.18]}}
+ORDER {"label":"A6 filo emri @428s","kind":"move","plan":{"fleet":5,"from":182,"to":317,"hops":2},"r":{"status":"ok","code":null,"ms":17,"cid":"j1_17_e9ovhfzkqw"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,317],"mv":90}}
+TRACE {"label":"A6 @428s","day":401.21,"worldRev":464,"g":{"B":[1,1,376,376,376,401.08],"C":[1,1,373,373,373,401.08]}}
+TRACE {"label":"A6 @433s","day":405.26,"worldRev":468,"g":{"B":[1,1,381,381,381,405.18],"C":[1,1,378,378,378,405.18]}}
+TRACE {"label":"A6 @438s","day":409.3,"worldRev":472,"g":{"B":[1,1,385,385,385,409.18],"C":[1,1,382,382,382,409.18]}}
+TRACE {"label":"A6 @443s","day":413.38,"worldRev":476,"g":{"B":[1,1,389,389,389,413.18],"C":[1,1,386,386,386,413.18]}}
+TRACE {"label":"A6 @448s","day":417.42,"worldRev":480,"g":{"B":[1,1,393,393,393,417.2],"C":[1,1,390,390,390,417.2]}}
+TRACE {"label":"A6 @453s","day":421.42,"worldRev":484,"g":{"B":[1,1,397,397,397,421.1],"C":[1,1,394,394,394,421.1]}}
+TRACE {"label":"A6 @459s","day":425.47,"worldRev":488,"g":{"B":[1,1,401,401,401,425.08],"C":[1,1,398,398,398,425.08]}}
+TRACE {"label":"A6 @464s","day":429.5,"worldRev":492,"g":{"B":[1,1,405,405,405,429.1],"C":[1,1,402,402,402,429.1]}}
+TRACE {"label":"A6 @469s","day":433.59,"worldRev":496,"g":{"B":[1,1,409,409,409,433.08],"C":[1,1,406,406,406,433.08]}}
+TRACE {"label":"A6 @474s","day":437.63,"worldRev":500,"g":{"B":[1,1,413,413,413,437.1],"C":[1,1,410,410,410,437.1]}}
+TRACE {"label":"A6 @479s","day":441.7,"worldRev":504,"g":{"B":[1,1,417,417,417,441.1],"C":[1,1,414,414,414,441.1]}}
+TRACE {"label":"A6 @484s","day":445.75,"worldRev":508,"g":{"B":[1,1,421,421,421,445.11],"C":[1,1,418,418,418,445.11]}}
+ORDER {"label":"A6 filo emri @489s","kind":"move","plan":{"fleet":5,"from":317,"to":182,"hops":2},"r":{"status":"ok","code":null,"ms":41,"cid":"j1_18_59m2qni9sh"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,182],"mv":90}}
+TRACE {"label":"A6 @489s","day":449.98,"worldRev":514,"g":{"B":[1,1,426,426,426,449.79],"C":[1,1,423,423,423,449.79]}}
+TRACE {"label":"A6 @494s","day":453.92,"worldRev":518,"g":{"B":[1,1,430,430,430,453.2],"C":[1,1,427,427,427,453.2]}}
+TRACE {"label":"A6 @499s","day":457.97,"worldRev":522,"g":{"B":[1,1,434,434,434,457.2],"C":[1,1,431,431,431,457.2]}}
+TRACE {"label":"A6 @504s","day":462.01,"worldRev":526,"g":{"B":[1,1,438,438,438,461.01],"C":[1,1,435,435,435,461.01]}}
+TRACE {"label":"A6 @509s","day":466.05,"worldRev":530,"g":{"B":[1,1,442,442,442,465.2],"C":[1,1,439,439,439,465.2]}}
+TRACE {"label":"A6 @514s","day":470.08,"worldRev":534,"g":{"B":[1,1,446,446,446,469.2],"C":[1,1,443,443,443,469.2]}}
+TRACE {"label":"A6 @519s","day":474.11,"worldRev":539,"g":{"B":[1,1,451,451,451,474.01],"C":[1,1,448,448,448,474.01]}}
+TRACE {"label":"A6 @525s","day":478.18,"worldRev":542,"g":{"B":[1,1,454,454,454,477.19],"C":[1,1,451,451,451,477.19]}}
+TRACE {"label":"A6 @530s","day":482.07,"worldRev":547,"g":{"B":[1,1,459,459,459,482.04],"C":[1,1,456,456,456,482.04]}}
+TRACE {"label":"A6 @535s","day":486.13,"worldRev":551,"g":{"B":[1,1,463,463,463,486.02],"C":[1,1,460,460,460,486.02]}}
+TRACE {"label":"A6 @540s","day":490.19,"worldRev":555,"g":{"B":[1,1,467,467,467,490.03],"C":[1,1,464,464,464,490.03]}}
+TRACE {"label":"A6 @545s","day":494.26,"worldRev":559,"g":{"B":[1,1,471,471,471,494.02],"C":[1,1,468,468,468,494.02]}}
+ORDER {"label":"A6 filo emri @550s","kind":"move","plan":{"fleet":5,"from":182,"to":317,"hops":2},"r":{"status":"ok","code":null,"ms":20,"cid":"j1_19_ranl4y0yix"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,317],"mv":90}}
+TRACE {"label":"A6 @550s","day":498.42,"worldRev":565,"g":{"B":[1,1,475,475,475,498.03],"C":[1,1,472,472,472,498.03]}}
+TRACE {"label":"A6 @555s","day":502.5,"worldRev":569,"g":{"B":[1,1,480,480,480,502.03],"C":[1,1,477,477,477,502.03]}}
+TRACE {"label":"A6 @560s","day":506.55,"worldRev":573,"g":{"B":[1,1,484,484,484,506.02],"C":[1,1,481,481,481,506.02]}}
+TRACE {"label":"A6 @565s","day":510.45,"worldRev":577,"g":{"B":[1,1,488,488,488,510.05],"C":[1,1,485,485,485,510.05]}}
+TRACE {"label":"A6 @570s","day":514.51,"worldRev":581,"g":{"B":[1,1,492,492,492,514.09],"C":[1,1,489,489,489,514.09]}}
+TRACE {"label":"A6 @575s","day":518.54,"worldRev":585,"g":{"B":[1,1,496,496,496,518.06],"C":[1,1,493,493,493,518.06]}}
+TRACE {"label":"A6 @580s","day":522.57,"worldRev":589,"g":{"B":[1,1,500,500,500,522.08],"C":[1,1,497,497,497,522.08]}}
+TRACE {"label":"A6 @585s","day":526.64,"worldRev":593,"g":{"B":[1,1,504,504,504,526.09],"C":[1,1,501,501,501,526.09]}}
+TRACE {"label":"A6 @591s","day":530.69,"worldRev":597,"g":{"B":[1,1,508,508,508,530.07],"C":[1,1,505,505,505,530.07]}}
+TRACE {"label":"A6 @596s","day":534.73,"worldRev":601,"g":{"B":[1,1,512,512,512,534.06],"C":[1,1,509,509,509,534.06]}}
+TRACE {"label":"A6 @601s","day":538.78,"worldRev":605,"g":{"B":[1,1,516,516,516,538.09],"C":[1,1,513,513,513,538.09]}}
+TRACE {"label":"A6 @606s","day":542.7,"worldRev":609,"g":{"B":[1,1,520,520,520,542.15],"C":[1,1,517,517,517,542.15]}}
+ORDER {"label":"A6 filo emri @611s","kind":"move","plan":{"fleet":5,"from":317,"to":182,"hops":2},"r":{"status":"ok","code":null,"ms":18,"cid":"j1_20_qp7x3e6v0i"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,182],"mv":90}}
+TRACE {"label":"A6 @611s","day":546.9,"worldRev":615,"g":{"B":[1,1,525,525,525,546.75],"C":[1,1,522,522,522,546.75]}}
+TRACE {"label":"A6 @616s","day":550.91,"worldRev":619,"g":{"B":[1,1,529,529,529,550.14],"C":[1,1,526,526,526,550.14]}}
+TRACE {"label":"A6 @621s","day":554.96,"worldRev":623,"g":{"B":[1,1,533,533,533,554.12],"C":[1,1,530,530,530,554.12]}}
+TRACE {"label":"A6 @626s","day":558.99,"worldRev":627,"g":{"B":[1,1,537,537,537,558.14],"C":[1,1,534,534,534,558.14]}}
+TRACE {"label":"A6 @631s","day":566.28,"worldRev":635,"g":{"B":[1,1,545,545,545,566.13],"C":[1,1,542,542,542,566.13]}}
+TRACE {"label":"A6 @640s","day":570.16,"worldRev":639,"g":{"B":[1,1,549,549,549,570.05],"C":[1,1,546,546,546,570.05]}}
+TRACE {"label":"A6 @645s","day":574.22,"worldRev":643,"g":{"B":[1,1,553,553,553,574.17],"C":[1,1,550,550,550,574.17]}}
+TRACE {"label":"A6 @650s","day":578.28,"worldRev":647,"g":{"B":[1,1,557,557,557,578.18],"C":[1,1,554,554,554,578.18]}}
+TRACE {"label":"A6 @655s","day":582.32,"worldRev":651,"g":{"B":[1,1,561,561,561,582.17],"C":[1,1,558,558,558,582.17]}}
+TRACE {"label":"A6 @661s","day":586.34,"worldRev":655,"g":{"B":[1,1,565,565,565,586.18],"C":[1,1,562,562,562,586.18]}}
+TRACE {"label":"A6 @666s","day":590.37,"worldRev":659,"g":{"B":[1,1,569,569,569,590.17],"C":[1,1,566,566,566,590.17]}}
+TRACE {"label":"A6 @671s","day":594.41,"worldRev":663,"g":{"B":[1,1,573,573,573,594.17],"C":[1,1,570,570,570,594.17]}}
+ORDER {"label":"A6 filo emri @676s","kind":"move","plan":{"fleet":5,"from":182,"to":317,"hops":2},"r":{"status":"ok","code":null,"ms":19,"cid":"j1_21_69prisn1h1"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,317],"mv":90}}
+TRACE {"label":"A6 @676s","day":598.61,"worldRev":669,"g":{"B":[1,1,577,577,577,598.18],"C":[1,1,574,574,574,598.18]}}
+TRACE {"label":"A6 @681s","day":602.52,"worldRev":673,"g":{"B":[1,1,582,582,582,602.1],"C":[1,1,579,579,579,602.1]}}
+TRACE {"label":"A6 @686s","day":606.58,"worldRev":677,"g":{"B":[1,1,586,586,586,606.08],"C":[1,1,583,583,583,606.08]}}
+TRACE {"label":"A6 @691s","day":610.62,"worldRev":681,"g":{"B":[1,1,590,590,590,610.08],"C":[1,1,587,587,587,610.08]}}
+TRACE {"label":"A6 @696s","day":614.67,"worldRev":685,"g":{"B":[1,1,594,594,594,614.08],"C":[1,1,591,591,591,614.08]}}
+TRACE {"label":"A6 @701s","day":618.71,"worldRev":689,"g":{"B":[1,1,598,598,598,618.08],"C":[1,1,595,595,595,618.08]}}
+TRACE {"label":"A6 @706s","day":622.74,"worldRev":693,"g":{"B":[1,1,602,602,602,622.08],"C":[1,1,599,599,599,622.08]}}
+TRACE {"label":"A6 @711s","day":626.78,"worldRev":697,"g":{"B":[1,1,606,606,606,626.08],"C":[1,1,603,603,603,626.08]}}
+TRACE {"label":"A6 @716s","day":630.69,"worldRev":701,"g":{"B":[1,1,610,610,610,630.05],"C":[1,1,607,607,607,630.05]}}
+TRACE {"label":"A6 @721s","day":634.72,"worldRev":705,"g":{"B":[1,1,614,614,614,634.16],"C":[1,1,611,611,611,634.16]}}
+TRACE {"label":"A6 @726s","day":638.76,"worldRev":709,"g":{"B":[1,1,618,618,618,638.17],"C":[1,1,615,615,615,638.17]}}
+TRACE {"label":"A6 @731s","day":642.78,"worldRev":713,"g":{"B":[1,1,622,622,622,642.16],"C":[1,1,619,619,619,642.16]}}
+ORDER {"label":"A6 filo emri @736s","kind":"move","plan":{"fleet":5,"from":317,"to":182,"hops":2},"r":{"status":"ok","code":null,"ms":16,"cid":"j1_22_69cp1copa1"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,182],"mv":90}}
+TRACE {"label":"A6 @736s","day":646.96,"worldRev":719,"g":{"B":[1,1,627,627,627,646.82],"C":[1,1,624,624,624,646.82]}}
+TRACE {"label":"A6 @742s","day":650.98,"worldRev":723,"g":{"B":[1,1,631,631,631,650.16],"C":[1,1,628,628,628,650.16]}}
+TRACE {"label":"A6 @747s","day":655.02,"worldRev":727,"g":{"B":[1,1,635,635,635,654.17],"C":[1,1,632,632,632,654.17]}}
+TRACE {"label":"A6 @752s","day":659.06,"worldRev":731,"g":{"B":[1,1,639,639,639,658.16],"C":[1,1,636,636,636,658.16]}}
+TRACE {"label":"A6 @757s","day":662.94,"worldRev":735,"g":{"B":[1,1,643,643,643,662.18],"C":[1,1,640,640,640,662.18]}}
+TRACE {"label":"A6 @762s","day":666.98,"worldRev":739,"g":{"B":[1,1,647,647,647,666.19],"C":[1,1,644,644,644,666.19]}}
+TRACE {"label":"A6 @767s","day":671,"worldRev":743,"g":{"B":[1,1,651,651,651,670.18],"C":[1,1,648,648,648,670.18]}}
+TRACE {"label":"A6 @772s","day":675.03,"worldRev":747,"g":{"B":[1,1,655,655,655,674.18],"C":[1,1,652,652,652,674.18]}}
+TRACE {"label":"A6 @777s","day":679.07,"worldRev":751,"g":{"B":[1,1,659,659,659,678.18],"C":[1,1,656,656,656,678.18]}}
+TRACE {"label":"A6 @782s","day":683.11,"worldRev":755,"g":{"B":[1,1,663,663,663,682.19],"C":[1,1,660,660,660,682.19]}}
+TRACE {"label":"A6 @787s","day":687.15,"worldRev":759,"g":{"B":[1,1,667,667,667,686.19],"C":[1,1,664,664,664,686.19]}}
+TRACE {"label":"A6 @792s","day":691,"worldRev":763,"g":{"B":[1,1,671,671,671,690.05],"C":[1,1,668,668,668,690.05]}}
+ORDER {"label":"A6 filo emri @797s","kind":"move","plan":{"fleet":5,"from":182,"to":317,"hops":2},"r":{"status":"ok","code":null,"ms":24,"cid":"j1_23_b6aws4nmig"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,317],"mv":90}}
+TRACE {"label":"A6 @797s","day":695.2,"worldRev":770,"g":{"B":[1,1,676,676,676,695.04],"C":[1,1,673,673,673,695.04]}}
+TRACE {"label":"A6 @802s","day":699.25,"worldRev":774,"g":{"B":[1,1,681,681,681,699.2],"C":[1,1,678,678,678,699.2]}}
+TRACE {"label":"A6 @807s","day":703.25,"worldRev":778,"g":{"B":[1,1,685,685,685,703.16],"C":[1,1,682,682,682,703.16]}}
+TRACE {"label":"A6 @812s","day":707.32,"worldRev":782,"g":{"B":[1,1,689,689,689,707.17],"C":[1,1,686,686,686,707.17]}}
+TRACE {"label":"A6 @818s","day":711.35,"worldRev":786,"g":{"B":[1,1,693,693,693,711.17],"C":[1,1,690,690,690,711.17]}}
+TRACE {"label":"A6 @823s","day":715.4,"worldRev":790,"g":{"B":[1,1,697,697,697,715.17],"C":[1,1,694,694,694,715.17]}}
+TRACE {"label":"A6 @828s","day":719.45,"worldRev":794,"g":{"B":[1,1,701,701,701,719.17],"C":[1,1,698,698,698,719.17]}}
+TRACE {"label":"A6 @833s","day":723.42,"worldRev":798,"g":{"B":[1,1,705,705,705,723.07],"C":[1,1,702,702,702,723.07]}}
+TRACE {"label":"A6 @838s","day":727.46,"worldRev":802,"g":{"B":[1,1,709,709,709,727.07],"C":[1,1,706,706,706,727.07]}}
+TRACE {"label":"A6 @843s","day":731.53,"worldRev":806,"g":{"B":[1,1,713,713,713,731.07],"C":[1,1,710,710,710,731.07]}}
+TRACE {"label":"A6 @848s","day":735.57,"worldRev":810,"g":{"B":[1,1,717,717,717,735.07],"C":[1,1,714,714,714,735.07]}}
+TRACE {"label":"A6 @853s","day":739.61,"worldRev":814,"g":{"B":[1,1,721,721,721,739.05],"C":[1,1,718,718,718,739.05]}}
+ORDER {"label":"A6 filo emri @858s","kind":"move","plan":{"fleet":5,"from":317,"to":182,"hops":2},"r":{"status":"ok","code":null,"ms":19,"cid":"j1_24_cardth13np"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[90,182],"mv":90}}
+TRACE {"label":"A6 @858s","day":743.84,"worldRev":820,"g":{"B":[1,1,726,726,726,743.67],"C":[1,1,723,723,723,743.67]}}
+TRACE {"label":"A6 @863s","day":747.89,"worldRev":824,"g":{"B":[1,1,730,730,730,747.07],"C":[1,1,727,727,727,747.07]}}
+TRACE {"label":"A6 @868s","day":751.81,"worldRev":828,"g":{"B":[1,1,734,734,734,751.14],"C":[1,1,731,731,731,751.14]}}
+TRACE {"label":"A6 @873s","day":755.86,"worldRev":832,"g":{"B":[1,1,738,738,738,755.12],"C":[1,1,735,735,735,755.12]}}
+TRACE {"label":"A6 @879s","day":759.91,"worldRev":836,"g":{"B":[1,1,742,742,742,759.12],"C":[1,1,739,739,739,759.12]}}
+TRACE {"label":"A6 @884s","day":763.99,"worldRev":840,"g":{"B":[1,1,746,746,746,763.11],"C":[1,1,743,743,743,763.11]}}
+TRACE {"label":"A6 @889s","day":768.04,"worldRev":844,"g":{"B":[1,1,750,750,750,767.12],"C":[1,1,747,747,747,767.12]}}
+TRACE {"label":"A6 @894s","day":772.06,"worldRev":848,"g":{"B":[1,1,754,754,754,771.1],"C":[1,1,751,751,751,771.1]}}
+TRACE {"label":"A6 @899s","day":776.1,"worldRev":852,"g":{"B":[1,1,758,758,758,775.12],"C":[1,1,755,755,755,775.12]}}
+SYNC {"label":"A6-son","who":"B","e":1,"rev":[763,763],"mirrorEq":true,"revMs":705,"buildMs":732,"diff":[],"leak":[]}
+SYNC {"label":"A6-son","who":"C","e":2,"rev":[760,760],"mirrorEq":true,"revMs":812,"buildMs":865,"diff":[],"leak":[]}
+A6 {"minutes":15,"samples":176,"stalls":[],"longStalls":[],"moves":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"maxDayLag":{"B":1.02,"C":1},"hostDays":[50.72,776.1]}
+PASS A6 saha belirtisi denemesi (harita durur / filo gitmez / kart gelmez): host gerçek döngüde, 5 s iz, dakikada bir filo emri, ortada B kopması, host karar penceresi
+SYNC {"label":"A5","who":"B","e":1,"rev":[763,763],"mirrorEq":true,"revMs":80,"buildMs":110,"diff":[],"leak":[]}
+SYNC {"label":"A5","who":"C","e":2,"rev":[760,760],"mirrorEq":true,"revMs":151,"buildMs":212,"diff":[],"leak":[]}
+PASS A5 aynı profil ikinci sekme → tek koltuk, çift ödeme yok; kimliksiz üçüncü profil X ve sahte jetonlu X B'nin devletini alamaz
+GEÇEN: 9 KALAN: 0
+rc=0
