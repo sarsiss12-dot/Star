@@ -58,7 +58,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
 
  await test('B1 Save8: OYUNU KAYDET → SHA-256, gün, RNG, koltuk eşlemesi, bekleyen karar / teklif, ilan / sözleşme / konvoy / konsey / savaş / federasyon özeti; kayıt dünyayı değiştirmez',async()=>{
    await H().evaluate(()=>MP1Host.host.local({kind:'speed',value:0}));S.gB0=await guestView(B());S.gC0=await guestView(C());
-   S.pre=await summary();const t0=Date.now();await H().evaluate(()=>MP1Host.mp4.saveNow('manual'));await wait(H(),()=>MP1Host.lastSave&&MP1Host.lastSave.ok);S.saveMs=Date.now()-t0;
+   S.pre=await summary();S.preText=await H().evaluate(()=>serialize());const t0=Date.now();await H().evaluate(()=>MP1Host.mp4.saveNow('manual'));await wait(H(),()=>MP1Host.lastSave&&MP1Host.lastSave.ok);S.saveMs=Date.now()-t0;
    S.post=await summary();S.saveId=await H().evaluate(async()=>(await MP4Save.list())[0].saveId);
    S.pkg=await H().evaluate(async()=>{const r=(await MP4Save.list())[0];return {saveId:r.saveId,keys:Object.keys(r)};});
    for(const n of ['B','C']){const s=await pg[n].evaluate(id=>JSON.parse(localStorage.getItem('mp4:save:'+id)||'null'),S.saveId);assert(s&&s.empire===E[n],n+' cihazında kayıt kimliği');}
@@ -76,7 +76,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
    await wait(h,()=>MP1Host.lobby&&MP1Host.lobby.phase==='resume',undefined,120000);const code1=await h.evaluate(()=>MP1Host.code);
    assert.notEqual(code1.replace(/-/g,''),S.oldCode.replace(/-/g,''),'yeni oda kodu farklı');setCode(code1);S.newCode=code1;
    await h.evaluate(CANON);await h.evaluate(HOSTLIB);await O.hostLog();
-   S.loaded=await summary();   /* B7: aynı girdi → aynı gün / RNG; Save8 SHA eşitliği ölçülür */
+   S.loaded=await summary();S.loadText=await H().evaluate(()=>serialize());   /* B7: aynı girdi → aynı gün / RNG; Save8 SHA eşitliği ölçülür */
    await tap(h,'[data-m="resumeGo"]');await wait(h,()=>document.getElementById('mp1Sheet'));await tap(h,'#mp1Sheet [data-m="sheetOk"]');await wait(h,()=>MP1Host.started&&MP1Host.host.lobby.phase==='ingame',undefined,60000);
    await h.evaluate(()=>{const m=document.getElementById('modal');if(m&&!m.classList.contains('hidden'))UI.closeModal();MP1Host.host.local({kind:'speed',value:0});});
    S.started=await summary();await advance(30);S.after30=await summary();
@@ -136,12 +136,19 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
    const pre=S.pre,ld=S.loaded;const r={dayEq:pre.day===ld.day,rngEq:pre.rng===ld.rng,shaEq:pre.save8sha===ld.save8sha,bytes:[pre.save8bytes,ld.save8bytes]};
    if(!r.shaEq){/* farkın yerini salt okunur ölç: yükleme sonrası serialize ile kayıt öncesi serialize karşılaştırması kayıt tarayıcısında yapılamaz (eski sayfa kapandı) —
        yalnız yeni sayfada iki serialize'ın kendi içinde kararlı olup olmadığını ve üst düzey alan uzunluklarını yaz */
-     r.selfStable=await H().evaluate(async()=>{const a=serialize(),b=serialize();return a===b;});}
+     r.selfStable=await H().evaluate(async()=>{const a=serialize(),b=serialize();return a===b;});
+     /* salt okunur yol farkı (Node'da, iki Save8 metni): hangi alanlar kayıt → yükleme gidiş-dönüşünde değişiyor */
+     const A=JSON.parse(S.preText),Bv=JSON.parse(S.loadText),diffs=[];const walk=(a,b,p)=>{if(diffs.length>=400)return;if(JSON.stringify(a)===JSON.stringify(b))return;
+       if(a&&b&&typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b)){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))walk(a[k],b[k],p+'.'+k);return;}
+       diffs.push({p,a:JSON.stringify(a)?.slice(0,80),b:JSON.stringify(b)?.slice(0,80)});};walk(A,Bv,'$');
+     const norm=p=>p.replace(/\.\d+(?=\.|$)/g,'.#');const groups={};for(const d of diffs){const k=norm(d.p);groups[k]=(groups[k]||0)+1;}
+     r.diff={count:diffs.length,groups,sample:diffs.slice(0,25)};fs.writeFileSync(path.join(out,'save8-gidis-donus-fark.json'),JSON.stringify(r.diff,null,1));}
    const board=S.loaded.board.find(L=>L.id===S.board.id),pb=pre.board.find(L=>L.id===S.board.id);r.board={pre:pb,loaded:board};
    const cv=await C().evaluate(id=>{try{return {rows:UI.boardRows().map(L=>L.id),has:UI.boardRows().some(L=>L.id===id)};}catch(e){return {err:String(e.message).slice(0,80)};}},S.board.id);
-   const bv=await B().evaluate(id=>{try{const L=(G.market&&G.market.board&&G.market.board.list||[]).find(x=>x.id===id);return L?{until:L.until,forever:Commerce.boardForever(L)}:null;}catch(e){return {err:String(e.message).slice(0,80)};}},S.board.id);
+   /* misafir ilan defterini host görünümünden alır (guest-stars UI.boardRows ← ayna 'board'); G.market misafirde kanonik değil */
+   const bv=await B().evaluate(id=>{try{const L=UI.boardRows().find(x=>x.id===id);return L?{until:L.until,forever:Commerce.boardForever(L),mine:L.by===MP1Join.empireId}:null;}catch(e){return {err:String(e.message).slice(0,80)};}},S.board.id);
    r.guestBoard={C:cv,B:bv};D.b7=r;console.log('B7 '+JSON.stringify(r));
    assert(r.dayEq&&r.rngEq,'aynı gün ve RNG');assert.deepEqual(board,pb,'süresiz ilan birebir');assert.equal(board.forever,true);
-   assert(bv&&bv.forever===true,'B aynasında ilan süresiz: '+JSON.stringify(bv));
+   assert(bv&&bv.forever===true&&bv.mine,'B görünümünde kendi ilanı süresiz: '+JSON.stringify(bv));assert(cv.has,'C ilanı görür');
    flush('dk-b.json');});
  flush('dk-b.json');};
