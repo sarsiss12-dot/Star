@@ -135,9 +135,9 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
 
  await test('A6 saha belirtisi denemesi (harita durur / filo gitmez / kart gelmez): host gerçek döngüde, 5 s iz, dakikada bir filo emri, ortada B kopması, host karar penceresi',async()=>{
    const MIN=+(process.env.MP8_DK_A6_MIN||3),end=Date.now()+MIN*60000;await H().evaluate(()=>MP1Host.host.local({kind:'speed',value:2}));
-   const rows=[],stalls=[],moves=[];let lastMove=0,cutDone=false,decDone=false,prev=null;const t0=Date.now();
+   const rows=[],stalls=[],moves=[];let lastMove=0,cutDone=false,decDone=false,prev=null,laneDown=false;const t0=Date.now();
    try{while(Date.now()<end){const el=Date.now()-t0;
-     if(!cutDone&&el>MIN*60000*0.45){cutDone=true;await lanes.B.down();await sleep(5000);await lanes.B.up();await back('B');}
+     if(!cutDone&&el>MIN*60000*0.45){cutDone=true;laneDown=true;await lanes.B.down();await sleep(5000);await lanes.B.up();laneDown=false;await back('B');}
      if(!decDone&&el>MIN*60000*0.7){decDone=true;await H().evaluate(()=>{const evs=EVENTS.filter(e=>e.ch&&e.ch.length>1&&!e.chain);UI.event(evs[0]);});await sleep(4000);
        const ps=await H().evaluate(()=>({speed:G.speed|0,pause:MP1Host.pause?MP1Host.pause.state():null}));D.rows.push({label:'A6-karar',kind:'decisionPause',...ps});await H().evaluate(()=>UI.closeModal());}
      if(Date.now()-lastMove>60000){lastMove=Date.now();try{const m=await O.fleetMove('B',E.B,'A6 filo emri @'+Math.round(el/1000)+'s',(n,c)=>cmd(n,c,30000));if(m)moves.push(m.r.status);}catch(e){moves.push('FAIL '+String(e.message).slice(0,80));}}
@@ -146,7 +146,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
        if(hw.mirrorRev>a.appliedRev&&b.appliedRev===a.appliedRev){const k=n+'@'+a.appliedRev;const s=stalls.find(x=>x.k===k);if(s){s.ms=r.t-s.since;}else stalls.push({k,n,since:prev.t,ms:r.t-prev.t,hostRev:hw.mirrorRev,applied:b.appliedRev,vis:b.vis,speed:r.host.speed,pause:r.host.pause&&r.host.pause.reason});}
        if(b.frames!==null&&a.frames!==null&&b.frames===a.frames&&b.vis==='visible')D.notes.push('A6 '+n+' çerçeve sayacı durdu @'+r.label);}
      prev=r;await sleep(5000);}}
-   finally{await H().evaluate(()=>{try{UI.closeModal();}catch{}MP1Host.host.local({kind:'speed',value:0});}).catch(()=>{});await lanes.B.up().catch(()=>{});}
+   finally{await H().evaluate(()=>{try{UI.closeModal();}catch{}MP1Host.host.local({kind:'speed',value:0});}).catch(()=>{});if(laneDown)await lanes.B.up().catch(()=>{});}
    await syncCheck('A6-son');
    const long=stalls.filter(s=>s.ms>=15000);const dayLag=rows.map(r=>({t:r.label,B:+(r.host.day-(r.guest.B.day||0)).toFixed(2),C:+(r.host.day-(r.guest.C.day||0)).toFixed(2)}));
    D.a6={minutes:MIN,samples:rows.length,stalls,longStalls:long,moves,maxDayLag:{B:Math.max(...dayLag.map(x=>x.B)),C:Math.max(...dayLag.map(x=>x.C))},hostDays:[rows[0].host.day,rows.at(-1).host.day]};
