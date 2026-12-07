@@ -1,0 +1,12 @@
+PASS p40-order {"accept":"ok","before":0,"host":1,"guest":1,"paid":{"min":0,"ala":32},"ackMs":200,"guestMs":544}
+invite {"elapsedMs":33916,"sockets":1,"warningBefore":true,"warningAfter":true,"socket":null,"hostOnline":false,"empire":null,"hasCode":true}
+manual {"elapsedMs":33718,"sockets":1,"warningBefore":true,"warningAfter":true,"socket":null,"hostOnline":false,"empire":null,"hasCode":false}
+page.reload: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for navigation until "load"[22m
+
+    at main (/home/user/Star/tests/browser-mp-pwa-resume.cjs:179:15) {
+  log: [ '  - waiting for navigation until "load"' ],
+  name: 'TimeoutError'
+}
+rc=1

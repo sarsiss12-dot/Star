@@ -1,0 +1,1681 @@
+{
+ "results": [
+  {
+   "name": "O0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 8454
+  },
+  {
+   "name": "O1 kısa kopma (3 sn): kopukken emir yerel reddedilir; dönüşte filo + tersane + bina emri host'ta bir kez, misafirde yansır",
+   "status": "PASS",
+   "ms": 9786
+  },
+  {
+   "name": "O2 açık görünüp veri taşımayan hat (30 sn donma, oyun akarken): algılanır, kurtarılır; donmada verilen emir bir kez uygulanır",
+   "status": "PASS",
+   "ms": 36061
+  },
+  {
+   "name": "O3 kayıp dünya güncellemesi (ayna 12 sn düşer, hız / nabız geçer): misafir eksik algılar, yeniden ister, harita ilerler",
+   "status": "PASS",
+   "ms": 25545
+  },
+  {
+   "name": "O4 kayıp host yanıtı: tersane siparişi host'ta bir kez, misafir sırada görür; ikinci gemi / ödeme yok",
+   "status": "PASS",
+   "ms": 9893
+  },
+  {
+   "name": "O5 arka planda bekleyip öne dönme (sayfa 20 sn dondurulur, oyun akar) → dünya yetişir, emir zinciri çalışır",
+   "status": "PASS",
+   "ms": 21943
+  },
+  {
+   "name": "O6 aynı odaya yeniden katılma (sayfa yenileme): aynı devlet; emir zinciri; insan → insan teklif kartı ve kabul bir kez",
+   "status": "PASS",
+   "ms": 6880
+  },
+  {
+   "name": "O7 misafirde açık pencere: ayna bekletilir, hız bildirimi gelir; misafir nedeni görür (sıkışık çubukta da) ve pencere kapanınca yetişir",
+   "status": "PASS",
+   "ms": 14256
+  },
+  {
+   "name": "O8 federasyon oyu: B'nin oyu yanıt kaybı ve kopmayla bir kez sayılır; ikinci basış ikinci oy değil; sonuç misafir panelinde",
+   "status": "PASS",
+   "ms": 10829
+  },
+  {
+   "name": "O10 harita görünümü: kendi hareket eden filonun rotası host ile aynı, konum aynalar arasında akıcı ilerler; görünür sistem sahipliği (sınırlar) host gerçeğiyle aynı — kopma, yeni ayna ve açık panelden sonra da",
+   "status": "PASS",
+   "ms": 12536
+  },
+  {
+   "name": "O9 harita tutarlılığı: dönüşten ve yeni dünya güncellemesinden sonra kendi filo rotası / konumu ve görülebilir sistem sahipliği host ile aynı",
+   "status": "PASS",
+   "ms": 4230
+  }
+ ],
+ "metrics": {
+  "scen": "O",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 409,
+    "buildMs": 456,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 526,
+    "buildMs": 574,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 4.4,
+      "p95": 12.1,
+      "max": 12.1
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 19,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 20.1,
+       "p95": 20.1,
+       "max": 20.1
+      },
+      "refresh": {
+       "n": 1,
+       "med": 2.1,
+       "p95": 2.1,
+       "max": 2.1
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 26,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 32.1,
+       "p95": 32.1,
+       "max": 32.1
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.9,
+       "p95": 1.9,
+       "max": 1.9
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 15,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 14964,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "sync0": {
+   "orders": [
+    {
+     "label": "O1-önce:move",
+     "kind": "move",
+     "who": "B",
+     "args": {
+      "ok": true,
+      "fleet": 4,
+      "to": 37
+     },
+     "res": {
+      "cid": "j1_1_10g9jur7bz",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 566,
+     "ms": 781,
+     "pre": {
+      "h": {
+       "day": 1.03,
+       "wrev": 8,
+       "mrev": 3,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 3,
+       "applied": 3,
+       "mirrorAgeMs": 893,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     },
+     "post": {
+      "h": {
+       "day": 1.03,
+       "wrev": 10,
+       "mrev": 4,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 4,
+       "applied": 4,
+       "mirrorAgeMs": 249,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     }
+    },
+    {
+     "label": "O1-önce:ship",
+     "kind": "ship",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "cls": "kor",
+      "sys": 5,
+      "g0": 0
+     },
+     "res": {
+      "cid": "j1_2_whe5vy98l0",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 550,
+     "ms": 750,
+     "pre": {
+      "h": {
+       "day": 1.03,
+       "wrev": 10,
+       "mrev": 4,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 4,
+       "applied": 4,
+       "mirrorAgeMs": 264,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     },
+     "post": {
+      "h": {
+       "day": 1.03,
+       "wrev": 12,
+       "mrev": 5,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 5,
+       "applied": 5,
+       "mirrorAgeMs": 270,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     }
+    },
+    {
+     "label": "O1-önce:build",
+     "kind": "build",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "key": "maden",
+      "sys": 5,
+      "pl": 0
+     },
+     "res": {
+      "cid": "j1_3_3lu4rxgeak",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 19,
+     "ms": 219,
+     "pre": {
+      "h": {
+       "day": 1.03,
+       "wrev": 12,
+       "mrev": 5,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 5,
+       "applied": 5,
+       "mirrorAgeMs": 273,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     },
+     "post": {
+      "h": {
+       "day": 1.03,
+       "wrev": 14,
+       "mrev": 5,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 5,
+       "applied": 5,
+       "mirrorAgeMs": 490,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     }
+    },
+    {
+     "label": "O1-dönüş:move",
+     "kind": "move",
+     "who": "B",
+     "args": {
+      "ok": true,
+      "fleet": 4,
+      "to": 37
+     },
+     "res": {
+      "cid": "j1_4_g07vkrtde9",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 19,
+     "ms": 224,
+     "pre": {
+      "h": {
+       "day": 1.03,
+       "wrev": 15,
+       "mrev": 7,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 7,
+       "applied": 7,
+       "mirrorAgeMs": 809,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 2
+      }
+     },
+     "post": {
+      "h": {
+       "day": 1.03,
+       "wrev": 17,
+       "mrev": 7,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 7,
+       "applied": 7,
+       "mirrorAgeMs": 1016,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 2
+      }
+     }
+    },
+    {
+     "label": "O1-dönüş:ship",
+     "kind": "ship",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "cls": "kor",
+      "sys": 5,
+      "g0": 1
+     },
+     "res": {
+      "cid": "j1_5_9yej3qnyjp",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 527,
+     "ms": 725,
+     "pre": {
+      "h": {
+       "day": 1.03,
+       "wrev": 17,
+       "mrev": 7,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 7,
+       "applied": 7,
+       "mirrorAgeMs": 1033,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 2
+      }
+     },
+     "post": {
+      "h": {
+       "day": 1.03,
+       "wrev": 19,
+       "mrev": 8,
+       "speed": 0
+      },
+      "g": {
+       "day": 1.03,
+       "rev": 8,
+       "applied": 8,
+       "mirrorAgeMs": 344,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 2
+      }
+     }
+    },
+    {
+     "label": "O1-dönüş:build",
+     "kind": "build",
+     "skip": "yuva yok"
+    },
+    {
+     "label": "O2-dönüş:move",
+     "kind": "move",
+     "who": "B",
+     "args": {
+      "ok": true,
+      "fleet": 4,
+      "to": 5
+     },
+     "res": {
+      "cid": "j1_7_zkbkvkouvs",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 1054,
+     "ms": 1244,
+     "pre": {
+      "h": {
+       "day": 66.75,
+       "wrev": 89,
+       "mrev": 56,
+       "speed": 0
+      },
+      "g": {
+       "day": 66.64,
+       "rev": 56,
+       "applied": 55,
+       "mirrorAgeMs": 173,
+       "held": 0,
+       "resyncs": 2,
+       "note": "",
+       "speedMsgs": 5
+      }
+     },
+     "post": {
+      "h": {
+       "day": 66.75,
+       "wrev": 91,
+       "mrev": 57,
+       "speed": 0
+      },
+      "g": {
+       "day": 66.75,
+       "rev": 57,
+       "applied": 57,
+       "mirrorAgeMs": 724,
+       "held": 0,
+       "resyncs": 2,
+       "note": "",
+       "speedMsgs": 5
+      }
+     }
+    },
+    {
+     "label": "O2-dönüş:ship",
+     "kind": "ship",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "cls": "kor",
+      "sys": 5,
+      "g0": 1
+     },
+     "res": {
+      "cid": "j1_8_brirf6kj4p",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 542,
+     "ms": 678,
+     "pre": {
+      "h": {
+       "day": 66.75,
+       "wrev": 91,
+       "mrev": 57,
+       "speed": 0
+      },
+      "g": {
+       "day": 66.75,
+       "rev": 57,
+       "applied": 57,
+       "mirrorAgeMs": 737,
+       "held": 0,
+       "resyncs": 2,
+       "note": "",
+       "speedMsgs": 5
+      }
+     },
+     "post": {
+      "h": {
+       "day": 66.75,
+       "wrev": 93,
+       "mrev": 58,
+       "speed": 0
+      },
+      "g": {
+       "day": 66.75,
+       "rev": 58,
+       "applied": 58,
+       "mirrorAgeMs": 638,
+       "held": 0,
+       "resyncs": 2,
+       "note": "",
+       "speedMsgs": 5
+      }
+     }
+    },
+    {
+     "label": "O2-dönüş:build",
+     "kind": "build",
+     "skip": "yuva yok"
+    },
+    {
+     "label": "O3-dönüş:move",
+     "kind": "move",
+     "who": "B",
+     "args": {
+      "ok": true,
+      "fleet": 4,
+      "to": 37
+     },
+     "res": {
+      "cid": "j1_9_bsuhihqx3g",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 568,
+     "ms": 742,
+     "pre": {
+      "h": {
+       "day": 112.63,
+       "wrev": 144,
+       "mrev": 93,
+       "speed": 0
+      },
+      "g": {
+       "day": 112.63,
+       "rev": 93,
+       "applied": 93,
+       "mirrorAgeMs": 327,
+       "held": 0,
+       "resyncs": 4,
+       "note": "",
+       "speedMsgs": 7
+      }
+     },
+     "post": {
+      "h": {
+       "day": 112.63,
+       "wrev": 146,
+       "mrev": 94,
+       "speed": 0
+      },
+      "g": {
+       "day": 112.63,
+       "rev": 94,
+       "applied": 94,
+       "mirrorAgeMs": 340,
+       "held": 0,
+       "resyncs": 4,
+       "note": "",
+       "speedMsgs": 7
+      }
+     }
+    },
+    {
+     "label": "O3-dönüş:ship",
+     "kind": "ship",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "cls": "kor",
+      "sys": 5,
+      "g0": 0
+     },
+     "res": {
+      "cid": "j1_10_r91y2ljcpe",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 533,
+     "ms": 741,
+     "pre": {
+      "h": {
+       "day": 112.63,
+       "wrev": 146,
+       "mrev": 94,
+       "speed": 0
+      },
+      "g": {
+       "day": 112.63,
+       "rev": 94,
+       "applied": 94,
+       "mirrorAgeMs": 360,
+       "held": 0,
+       "resyncs": 4,
+       "note": "",
+       "speedMsgs": 7
+      }
+     },
+     "post": {
+      "h": {
+       "day": 112.63,
+       "wrev": 148,
+       "mrev": 95,
+       "speed": 0
+      },
+      "g": {
+       "day": 112.63,
+       "rev": 95,
+       "applied": 95,
+       "mirrorAgeMs": 367,
+       "held": 0,
+       "resyncs": 4,
+       "note": "",
+       "speedMsgs": 7
+      }
+     }
+    },
+    {
+     "label": "O3-dönüş:build",
+     "kind": "build",
+     "skip": "yuva yok"
+    },
+    {
+     "label": "O5-dönüş:move",
+     "kind": "move",
+     "who": "B",
+     "args": {
+      "ok": true,
+      "fleet": 4,
+      "to": 5
+     },
+     "res": {
+      "cid": "j1_12_ufs07qe6ko",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 14,
+     "ms": 145,
+     "pre": {
+      "h": {
+       "day": 151.07,
+       "wrev": 196,
+       "mrev": 125,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 125,
+       "applied": 125,
+       "mirrorAgeMs": 729,
+       "held": 0,
+       "resyncs": 5,
+       "note": "",
+       "speedMsgs": 10
+      }
+     },
+     "post": {
+      "h": {
+       "day": 151.07,
+       "wrev": 198,
+       "mrev": 126,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 126,
+       "applied": 126,
+       "mirrorAgeMs": 96,
+       "held": 0,
+       "resyncs": 5,
+       "note": "",
+       "speedMsgs": 10
+      }
+     }
+    },
+    {
+     "label": "O5-dönüş:ship",
+     "kind": "ship",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "cls": "kor",
+      "sys": 5,
+      "g0": 1
+     },
+     "res": {
+      "cid": "j1_13_27w52s1z65",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 544,
+     "ms": 710,
+     "pre": {
+      "h": {
+       "day": 151.07,
+       "wrev": 198,
+       "mrev": 126,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 126,
+       "applied": 126,
+       "mirrorAgeMs": 109,
+       "held": 0,
+       "resyncs": 5,
+       "note": "",
+       "speedMsgs": 10
+      }
+     },
+     "post": {
+      "h": {
+       "day": 151.07,
+       "wrev": 200,
+       "mrev": 127,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 127,
+       "applied": 127,
+       "mirrorAgeMs": 111,
+       "held": 0,
+       "resyncs": 5,
+       "note": "",
+       "speedMsgs": 10
+      }
+     }
+    },
+    {
+     "label": "O5-dönüş:build",
+     "kind": "build",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "key": "maden",
+      "sys": 5,
+      "pl": 0
+     },
+     "res": {
+      "cid": "j1_14_o03gr9683z",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 15,
+     "ms": 140,
+     "pre": {
+      "h": {
+       "day": 151.07,
+       "wrev": 200,
+       "mrev": 127,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 127,
+       "applied": 127,
+       "mirrorAgeMs": 117,
+       "held": 0,
+       "resyncs": 5,
+       "note": "",
+       "speedMsgs": 10
+      }
+     },
+     "post": {
+      "h": {
+       "day": 151.07,
+       "wrev": 202,
+       "mrev": 127,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 127,
+       "applied": 127,
+       "mirrorAgeMs": 251,
+       "held": 0,
+       "resyncs": 5,
+       "note": "",
+       "speedMsgs": 10
+      }
+     }
+    },
+    {
+     "label": "O6-dönüş:move",
+     "kind": "move",
+     "who": "B",
+     "args": {
+      "ok": true,
+      "fleet": 4,
+      "to": 5
+     },
+     "res": {
+      "cid": "j1_15_eume8antfh",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 11,
+     "ms": 182,
+     "pre": {
+      "h": {
+       "day": 151.07,
+       "wrev": 203,
+       "mrev": 129,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 129,
+       "applied": 129,
+       "mirrorAgeMs": 685,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     },
+     "post": {
+      "h": {
+       "day": 151.07,
+       "wrev": 205,
+       "mrev": 129,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 129,
+       "applied": 129,
+       "mirrorAgeMs": 850,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     }
+    },
+    {
+     "label": "O6-dönüş:ship",
+     "kind": "ship",
+     "who": "B",
+     "args": {
+      "ok": false,
+      "cls": "kor",
+      "sys": 5,
+      "g0": 2
+     },
+     "res": {
+      "cid": "j1_16_9ip0m57amk",
+      "status": "ok",
+      "code": null
+     },
+     "hostApplied": true,
+     "guestReflectMs": 526,
+     "ms": 694,
+     "pre": {
+      "h": {
+       "day": 151.07,
+       "wrev": 205,
+       "mrev": 129,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 129,
+       "applied": 129,
+       "mirrorAgeMs": 868,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     },
+     "post": {
+      "h": {
+       "day": 151.07,
+       "wrev": 207,
+       "mrev": 130,
+       "speed": 0
+      },
+      "g": {
+       "day": 151.07,
+       "rev": 130,
+       "applied": 130,
+       "mirrorAgeMs": 273,
+       "held": 0,
+       "resyncs": 0,
+       "note": "",
+       "speedMsgs": 1
+      }
+     }
+    },
+    {
+     "label": "O6-dönüş:build",
+     "kind": "build",
+     "skip": "yuva yok"
+    }
+   ],
+   "events": [],
+   "fx": {
+    "home": 5
+   },
+   "o1": {
+    "local": {
+     "r": {
+      "ok": false,
+      "why": "host-yok"
+     },
+     "toast": ""
+    }
+   },
+   "o2": {
+    "sent": {
+     "fleet": 6,
+     "to": 37,
+     "ok": true
+    },
+    "firstNoteMs": 15184,
+    "firstNote": "Host yanıt vermiyor — yeniden eşitleniyor",
+    "notes": [
+     {
+      "t": 1796678289364,
+      "note": "",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678292399,
+      "note": "",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678295427,
+      "note": "",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678298463,
+      "note": "",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678301507,
+      "note": "",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678303529,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678304532,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678305545,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678306548,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678307575,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678308580,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678309582,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678310596,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678311598,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678312613,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678313615,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678314631,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678315646,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678316659,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678317664,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     },
+     {
+      "t": 1796678318681,
+      "note": "Host yanıt vermiyor — yeniden eşitleniyor",
+      "rev": 10,
+      "day": 3,
+      "ws": 1
+     }
+    ],
+    "recoverMs": 31777,
+    "host": {
+     "mv": null
+    }
+   },
+   "o3": {
+    "dropped": {
+     "mirrorDelta": 16,
+     "mirror": 1
+    },
+    "series": [
+     {
+      "t": 0,
+      "hd": 69.85,
+      "gd": 66.75,
+      "hrev": 60,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 2
+     },
+     {
+      "t": 1,
+      "hd": 71.85,
+      "gd": 66.75,
+      "hrev": 61,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 2
+     },
+     {
+      "t": 2,
+      "hd": 73.88,
+      "gd": 66.75,
+      "hrev": 63,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 2
+     },
+     {
+      "t": 3,
+      "hd": 75.95,
+      "gd": 66.75,
+      "hrev": 64,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 2
+     },
+     {
+      "t": 4,
+      "hd": 77.98,
+      "gd": 66.75,
+      "hrev": 65,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 2
+     },
+     {
+      "t": 5,
+      "hd": 79.98,
+      "gd": 66.75,
+      "hrev": 68,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 3
+     },
+     {
+      "t": 6,
+      "hd": 82.08,
+      "gd": 66.75,
+      "hrev": 69,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 3
+     },
+     {
+      "t": 7,
+      "hd": 84.15,
+      "gd": 66.75,
+      "hrev": 71,
+      "grev": 58,
+      "note": "",
+      "spd": 6,
+      "res": 3
+     },
+     {
+      "t": 8,
+      "hd": 86.18,
+      "gd": 66.75,
+      "hrev": 72,
+      "grev": 58,
+      "note": "Eşitleme gecikti — yeniden isteniyor",
+      "spd": 6,
+      "res": 3
+     },
+     {
+      "t": 9,
+      "hd": 88.22,
+      "gd": 66.75,
+      "hrev": 73,
+      "grev": 58,
+      "note": "Eşitleme gecikti — yeniden isteniyor",
+      "spd": 6,
+      "res": 3
+     },
+     {
+      "t": 10,
+      "hd": 90.2,
+      "gd": 66.75,
+      "hrev": 75,
+      "grev": 58,
+      "note": "Eşitleme gecikti — yeniden isteniyor",
+      "spd": 6,
+      "res": 3
+     },
+     {
+      "t": 11,
+      "hd": 92.27,
+      "gd": 91.1,
+      "hrev": 77,
+      "grev": 77,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 12,
+      "hd": 94.3,
+      "gd": 94,
+      "hrev": 79,
+      "grev": 79,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 13,
+      "hd": 96.34,
+      "gd": 95.47,
+      "hrev": 80,
+      "grev": 80,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 14,
+      "hd": 98.34,
+      "gd": 96.84,
+      "hrev": 82,
+      "grev": 81,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 15,
+      "hd": 100.4,
+      "gd": 99.8,
+      "hrev": 83,
+      "grev": 83,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 16,
+      "hd": 102.44,
+      "gd": 101.17,
+      "hrev": 84,
+      "grev": 84,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 17,
+      "hd": 104.47,
+      "gd": 104.04,
+      "hrev": 86,
+      "grev": 86,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 18,
+      "hd": 106.47,
+      "gd": 105.44,
+      "hrev": 87,
+      "grev": 87,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 19,
+      "hd": 108.5,
+      "gd": 108.2,
+      "hrev": 89,
+      "grev": 89,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 20,
+      "hd": 110.57,
+      "gd": 109.67,
+      "hrev": 90,
+      "grev": 90,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     },
+     {
+      "t": 21,
+      "hd": 112.57,
+      "gd": 111.1,
+      "hrev": 92,
+      "grev": 91,
+      "note": "",
+      "spd": 6,
+      "res": 4
+     }
+    ],
+    "s0": {
+     "h": {
+      "day": 66.75,
+      "wrev": 93,
+      "mrev": 58,
+      "speed": 0
+     },
+     "g": {
+      "day": 66.75,
+      "rev": 58,
+      "applied": 58,
+      "mirrorAgeMs": 764,
+      "held": 0,
+      "resyncs": 2,
+      "note": "",
+      "speedMsgs": 5
+     }
+    },
+    "s1": {
+     "h": {
+      "day": 112.63,
+      "wrev": 144,
+      "mrev": 93,
+      "speed": 0
+     },
+     "g": {
+      "day": 112.63,
+      "rev": 93,
+      "applied": 93,
+      "mirrorAgeMs": 296,
+      "held": 0,
+      "resyncs": 4,
+      "note": "",
+      "speedMsgs": 7
+     }
+    }
+   },
+   "o4": {
+    "a": {
+     "ok": false,
+     "cls": "kor"
+    },
+    "before": {
+     "q": 1,
+     "ala": 8882.3141749,
+     "min": 8900.081385000001
+    },
+    "after": {
+     "q": 2,
+     "ala": 8850.3141749,
+     "min": 8900.081385000001,
+     "ships": 2
+    },
+    "dropped": {
+     "result": 1
+    },
+    "g": {
+     "pend": 1,
+     "last": "ok",
+     "trace": []
+    },
+    "spent": 32
+   },
+   "o5": {
+    "catchUpMs": 899,
+    "s": {
+     "h": {
+      "day": 151.07,
+      "wrev": 196,
+      "mrev": 125,
+      "speed": 0
+     },
+     "g": {
+      "day": 151.07,
+      "rev": 125,
+      "applied": 125,
+      "mirrorAgeMs": 714,
+      "held": 0,
+      "resyncs": 5,
+      "note": "",
+      "speedMsgs": 10
+     }
+    }
+   },
+   "o6": {
+    "st": "accepted",
+    "got": 11,
+    "n": 1
+   },
+   "o7": {
+    "s0": {
+     "hd": 151.07,
+     "gd": 151.07
+    },
+    "mid": {
+     "hd": 169.1,
+     "gd": 151.07,
+     "note": "Pencere açık — dünya, kapanınca güncellenir",
+     "held": 34,
+     "speedMsgs": 2
+    },
+    "s1": {
+     "hd": 188.23,
+     "gd": 188.23
+    },
+    "vis": {
+     "txt": "ÇOK OYUNCULU · Pencere açık — dünya, kapanınca güncellenir · ▸▸ 2×",
+     "top": true
+    },
+    "visSpeed": {
+     "txt": "Kızıl Muhafız hızı 3× yaptı · Pencere açık — dünya, kapanınca güncellenir",
+     "top": true
+    }
+   },
+   "o8": {
+    "fx8": {
+     "k": "savunma",
+     "tok": "1",
+     "wait": [
+      1,
+      2
+     ]
+    },
+    "v1": {
+     "r1": "{\"ok\":true}",
+     "r2": "{\"ok\":true}",
+     "tok": "1"
+    },
+    "v2": "{\"ok\":true}",
+    "h": {
+     "open": true,
+     "yes": 1,
+     "no": 0,
+     "waiting": [
+      2
+     ]
+    },
+    "g": {
+     "open": true,
+     "mine": 1,
+     "waitMe": false
+    }
+   },
+   "o10_once": {
+    "g": {
+     "mv": {
+      "from": 5,
+      "to": 37
+     },
+     "path": [
+      37
+     ],
+     "sys": -1
+    },
+    "h": {
+     "mv": {
+      "from": 5,
+      "to": 37
+     },
+     "path": [
+      37
+     ],
+     "sys": -1
+    },
+    "distinct": 5,
+    "revs": 2,
+    "ownN": 15,
+    "ownDiff": []
+   },
+   "o10_kopma": {
+    "g": {
+     "mv": {
+      "from": 5,
+      "to": 37
+     },
+     "path": [
+      37
+     ],
+     "sys": -1
+    },
+    "h": {
+     "mv": null,
+     "path": [],
+     "sys": 37
+    },
+    "distinct": 3,
+    "revs": 2,
+    "ownN": 15,
+    "ownDiff": []
+   },
+   "o10_panel": {
+    "g": {
+     "mv": {
+      "from": 37,
+      "to": 5
+     },
+     "path": [
+      5
+     ],
+     "sys": -1
+    },
+    "h": {
+     "mv": {
+      "from": 37,
+      "to": 5
+     },
+     "path": [
+      5
+     ],
+     "sys": -1
+    },
+    "distinct": 6,
+    "revs": 2,
+    "ownN": 15,
+    "ownDiff": []
+   },
+   "o9": {
+    "h": {
+     "f": [
+      {
+       "id": 4,
+       "sys": -1,
+       "to": 5,
+       "hp": 0
+      },
+      {
+       "id": 5,
+       "sys": 4,
+       "to": null,
+       "hp": 0
+      },
+      {
+       "id": 6,
+       "sys": 5,
+       "to": null,
+       "hp": 0
+      },
+      {
+       "id": 28,
+       "sys": 5,
+       "to": null,
+       "hp": 0
+      }
+     ],
+     "own": [
+      5
+     ]
+    },
+    "g": {
+     "f": [
+      {
+       "id": 4,
+       "sys": -1,
+       "to": 5,
+       "hp": 0
+      },
+      {
+       "id": 5,
+       "sys": 4,
+       "to": null,
+       "hp": 0
+      },
+      {
+       "id": 6,
+       "sys": 5,
+       "to": null,
+       "hp": 0
+      },
+      {
+       "id": 28,
+       "sys": 5,
+       "to": null,
+       "hp": 0
+      }
+     ],
+     "own": [
+      5
+     ]
+    }
+   }
+  },
+  "errors": []
+ }
+}

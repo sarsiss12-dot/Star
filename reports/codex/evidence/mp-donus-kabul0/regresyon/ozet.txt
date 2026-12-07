@@ -1,0 +1,25 @@
+== N başla 21:15:08
+N rc=0 GEÇEN: 9 KALAN: 0
+== R başla 21:16:50
+R rc=0 GEÇEN: 5 KALAN: 0
+== J başla 21:17:17
+J rc=0 GEÇEN: 5 KALAN: 0
+== O başla 21:17:46
+O rc=0 GEÇEN: 11 KALAN: 0
+== BZ başla 21:20:29
+BZ rc=0 GEÇEN: 6 KALAN: 0
+== BS başla 21:21:18
+BS rc=0 GEÇEN: 6 KALAN: 0
+== BI başla 21:21:53
+BI rc=0 GEÇEN: 7 KALAN: 0
+== TI başla 21:22:22
+TI rc=0 GEÇEN: 2 KALAN: 0
+== CB başla 21:22:39
+CB rc=0 GEÇEN: 3 KALAN: 0
+== PWA başla 21:22:54
+PWA rc=0 
+== ESKI başla 21:23:11
+ESKI rc=1 
+== I başla 21:24:24
+I rc=0 GEÇEN: 4 KALAN: 0
+BITTI

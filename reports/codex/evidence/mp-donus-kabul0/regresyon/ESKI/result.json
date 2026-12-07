@@ -1,0 +1,82 @@
+{
+  "cases": {
+    "p40": {
+      "cache": "stars-v96h10p40",
+      "empire": 1,
+      "oldOrder": {
+        "accept": "ok",
+        "before": 0,
+        "host": 1,
+        "guest": 1,
+        "paid": {
+          "min": 0,
+          "ala": 32
+        },
+        "ackMs": 237,
+        "guestMs": 1133
+      }
+    },
+    "invite": {
+      "elapsedMs": 33995,
+      "sockets": 1,
+      "warningBefore": true,
+      "warningAfter": true,
+      "socket": null,
+      "hostOnline": false,
+      "empire": null,
+      "hasCode": true,
+      "sameSaveAndEmpire": true
+    },
+    "manual": {
+      "elapsedMs": 33716,
+      "sockets": 1,
+      "warningBefore": true,
+      "warningAfter": true,
+      "socket": null,
+      "hostOnline": false,
+      "empire": null,
+      "hasCode": false,
+      "sameSaveAndEmpire": true
+    },
+    "reconnect": {
+      "newSocket": true,
+      "sameSaveAndEmpire": true
+    },
+    "mixed": {
+      "staleReplies": 1,
+      "sri": true,
+      "offlineRetry": true,
+      "sameSaveAndEmpire": true,
+      "firstOrder": {
+        "accept": "ok",
+        "before": 1,
+        "host": 2,
+        "guest": 2,
+        "paid": {
+          "min": 0,
+          "ala": 32
+        },
+        "ackMs": 227,
+        "guestMs": 524
+      }
+    }
+  },
+  "failures": [],
+  "version": {
+    "mp": "MP.8.9b57",
+    "build": "96h10p58",
+    "runtime": "b1c605c099b6",
+    "release": "65615086a81916743d836e67830b10eaedc8061c3ffbd742b99d2b53cb028af3",
+    "files": {
+      "main.js": "7f21720c38e8",
+      "mp-core.js": "ced1ab68db02",
+      "relay.js": "d2972d7e7f80",
+      "mp1-host.js": "14a7140af9b0",
+      "join.js": "8fc88644544d",
+      "mirror.js": "0457b717f440",
+      "guest-stars.js": "971ae9e47d61",
+      "mp71-dip.js": "877e0722f85b",
+      "mp7-setup.js": "a7391d21552c"
+    }
+  }
+}

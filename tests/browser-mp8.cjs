@@ -67,9 +67,12 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   BS:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},   /* BORSA-SADE-PANEL-İLANLAR.0 */
   BZ:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},   /* BORSA-İLAN-SÜRESİ-SÜRESİZ.0 */
   TI:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
-  CB:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
+  CB:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
+  /* MP-DÖNÜŞ-KABUL.0: DA aynı odaya dönüş, DB Save8 → yeni oda; 100 sistem / 9 AI (MP8_DK500=1 → 500 / 16) */
+  DA:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},DB:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
 if(!CONF)throw Error('MP8_SCEN A|B|C|R|N|P|E|F|D|G|L|S|W|K|Q|Z');
 if(process.env.FEDAI0_R==='1'||process.env.ER0_R==='1')CONF.ai=8;
+if(['DA','DB'].includes(SCEN)&&process.env.MP8_DK500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(process.env.SCALE0_MP){const c=JSON.parse(process.env.SCALE0_MP);Object.assign(CONF,c);}
 const MONTHS=+(process.env.MP8_MONTHS||CONF.months);
 const results=[],errors=[],metrics={scen:SCEN,conf:{...CONF,months:MONTHS},sync:[],cmds:[],perf:[],notes:[],net:{},resume:{}};
@@ -425,7 +428,8 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
       if(process.env.BOARD2_R==='1')saved.board2=await require('./helpers/beta-board2-resume.cjs').prepare(pg.H,pg.B,e);
       if(process.env.MPP0_R==='1')saved.personal=await require('./helpers/mp-p0-resume.cjs').prepare(pg.H,e);
       if(process.env.FEDFOUND0_R==='1')saved.founding=await require('./helpers/beta-fed-found0-resume.cjs').prepare(pg.H);
-      const r=await cmd('C',{kind:'offer',to:e.B,give:[{t:'res',r:'min',v:7}],want:[{t:'res',r:'ene',v:3}]});metrics.resume.pendingOffer=r;
+      /* P59 R1: normal mal devletler arası yalnız konvoyla; anlık mal teklifi motor kapısında reddedilir → MP yardımcılarının Etki deseni (MP-DÖNÜŞ-KABUL.0) */
+      await pg.H.evaluate(c=>{G.emps[c].res.etk=Math.max(G.emps[c].res.etk,40);},e.C);const r=await cmd('C',{kind:'offer',to:e.B,give:[{t:'res',r:'etk',v:7}],want:[]});metrics.resume.pendingOffer=r;
       saved.pending=r.status==='ok'?await pg.H.evaluate(([b,c])=>MP1Host.host.dip.offers.filter(o=>o.status==='pending'&&o.from===c&&o.to===b).map(o=>o.id),[e.B,e.C]):[];
       assert(saved.pending.length>0,'R requires a pending human offer');
       await syncCheck('m'+MONTHS+'-pre-save');});
@@ -501,12 +505,13 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
     await test('N2 misafir B 30 s kopar (host 10 gün ilerler) → aynı devlet; kaçırılan farklar tam aynayla kapanır',async()=>{const e=await E('B');
       const ms=await cut('B',30000,async()=>{await advance(10);});assert.equal(await E('B'),e);await seatsOk();metrics.net.cut30={backMs:ms};await syncCheck('N2');});
     await test('N3 teklif açıkken kopma: C → B teklif; B kopar/döner; teklif hâlâ bekliyor; B tam bir kez kabul eder',async()=>{const b=await E('B'),c=await E('C');
-      const r=await cmd('C',{kind:'offer',to:b,give:[{t:'res',r:'min',v:6}],want:[{t:'res',r:'ene',v:2}]});assert.equal(r.status,'ok','offer sent ('+r.code+')');
+      await pg.H.evaluate(c=>{G.emps[c].res.etk=Math.max(G.emps[c].res.etk,40);},c);/* P59 R1 → Etki deseni (MP-DÖNÜŞ-KABUL.0) */
+      const r=await cmd('C',{kind:'offer',to:b,give:[{t:'res',r:'etk',v:6}],want:[]});assert.equal(r.status,'ok','offer sent ('+r.code+')');
       const id=await pg.H.evaluate(([b,c])=>MP1Host.host.dip.offers.filter(o=>o.status==='pending'&&o.from===c&&o.to===b).at(-1).id,[b,c]);
       await cut('B',4000);await syncCheck('N3');assert.equal(await pg.H.evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id).status,id),'pending');
-      const res0=await pg.H.evaluate(([b,c])=>[G.emps[b].res.min,G.emps[c].res.min],[b,c]);
+      const res0=await pg.H.evaluate(([b,c])=>[G.emps[b].res.etk,G.emps[c].res.etk],[b,c]);
       const a=await doAct('B',b,{k:'respond',cmd:{kind:'respond',offer:id,action:'accept'}},'N3');assert.equal(a.status,'ok');
-      const res1=await pg.H.evaluate(([b,c])=>[G.emps[b].res.min,G.emps[c].res.min],[b,c]);assert.equal(Math.round(res1[0]-res0[0]),6);assert.equal(Math.round(res0[1]-res1[1]),6,'transfer applied once');
+      const res1=await pg.H.evaluate(([b,c])=>[G.emps[b].res.etk,G.emps[c].res.etk],[b,c]);assert.equal(Math.round(res1[0]-res0[0]),6);assert.equal(Math.round(res0[1]-res1[1]),6,'transfer applied once');
       const again=await cmd('B',{kind:'respond',offer:id,action:'accept'});assert.notEqual(again.status,'ok');metrics.net.offerCut={secondAccept:again.code};});
     await test('N4 komuttan hemen sonra kopma: B bina komutu gönderir ve hat aynı anda kesilir → host tam bir kez uygular (ya da hiç), yanıt kaybı yeniden eşitlemeyle görünür',async()=>{
       const b=await E('B');const plan=await pg.H.evaluate(e=>__mp8.plan(e,9).find(a=>a.k==='build'),b);if(!plan){metrics.notes.push('N4: uygun bina yok');return;}
@@ -538,7 +543,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
         if(await pg.B.evaluate(()=>MP1Join.screen==='join'))await guestGo('B',code,null);await wait(pg.B,()=>window.MP6Stars&&MP6Stars.S.started,undefined,60000);await pg.B.evaluate(CANON);await pg.B.evaluate(GUESTLIB);metrics.net.twoTabs.firstTabRejoined=true;}
       assert.equal(await E('B'),b);await syncCheck('N6');});
     await test('N8 karar ölü sokete gider (sessiz kopma): host komutu hiç almaz; yeniden bağlanınca teklif hâlâ bekliyor ve misafir gerçek gelen kutusu yolundan (DiplomaticInbox.resolve) YENİDEN karar verebilir; host tam bir kez uygular',async()=>{
-      const b=await E('B'),c=await E('C');const r=await cmd('C',{kind:'offer',to:b,give:[{t:'res',r:'min',v:4}],want:[{t:'res',r:'ene',v:1}]});assert.equal(r.status,'ok','offer ('+r.code+')');
+      const b=await E('B'),c=await E('C');await pg.H.evaluate(c=>{G.emps[c].res.etk=Math.max(G.emps[c].res.etk,40);},c);const r=await cmd('C',{kind:'offer',to:b,give:[{t:'res',r:'etk',v:4}],want:[]});assert.equal(r.status,'ok','offer ('+r.code+')');
       const id=await pg.H.evaluate(([b,c])=>MP1Host.host.dip.offers.filter(o=>o.status==='pending'&&o.from===c&&o.to===b).at(-1).id,[b,c]);await syncCheck('N8a');
       const rec=await pg.B.evaluate(id=>{const it=DiplomaticInbox.state().records.find(x=>x.mp===id&&x.status==='pending');return it?it.id:null;},id);assert(rec,'guest inbox has the offer record');
       lanes.B.freeze();const first=await pg.B.evaluate(r=>DiplomaticInbox.resolve(r,true),rec);await sleep(500);
@@ -568,6 +573,8 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='TI')await require('./helpers/ticari-transit-ilan0.cjs').multiplayer({test,pg,metrics,wait,tap,lanes});
   if(SCEN==='BI')await require('./helpers/p59-borsa-ilan0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='BS')await require('./helpers/borsa-sade-panel0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
+  if(SCEN==='DA')await require('./helpers/mp-donus-kabul0-a.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,getCode:()=>code,CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
+  if(SCEN==='DB')await require('./helpers/mp-donus-kabul0-b.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
   if(SCEN==='BZ')await require('./helpers/borsa-ilan-suresiz0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='TA')await require('./helpers/ticaret-ag1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TA'&&process.env.MP8_TRADE_FINAL==='1')await require('./helpers/ticaret-ai-sonkabul0-mp.cjs')({test,pg,metrics,wait,tap,settle,cmd});

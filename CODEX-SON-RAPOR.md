@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[MP-DÖNÜŞ-KABUL.0 (Claude, p58 kimliği korunur, yayın yok, ürün kodu değişmedi) · Aynı odaya dönüş (A) ve Save8 → farklı kodlu yeni oda (B) ayrı doğrulandı: 100/9 ve 500/16'da A 9/0, B 9/0 (aynı devlet, ilk tersane / filo emri tek, aynı cid tek uygulama, sızıntı yok); 500/16 15 dk oturumda takılma 0 → saha belirtisi YENİDEN ÜRETİLEMEDİ; tam Node yeni FAIL 0; Save8 SHA gidiş-dönüşte eşit değil (P62 açık); fiziksel Android NOT RUN.](reports/codex/MP-DONUS-KABUL0-SONUC.md)
+
 [BORSA-İLAN-SÜRESİ-SÜRESİZ.0 (Claude, p58 kimliği korunur, yayın yok) · İlan panosunda kalma süresi hazır 30/90/180/360 + ±30 ve oyuncu seçimli ♾ Süresiz (until = 9e15, Save8 v8 / MP protokolü aynı); süresiz ilan eşleşene / iptale kadar açık, kota / ücret / AI 120 gün / konvoy aynı; PR #99 yerinde form korunur; tam Node yeni FAIL 0; fiziksel Android NOT RUN, CPU KISMEN (A/A gürültüsü).](reports/codex/BORSA-ILAN-SURESI-SURESIZ0-SONUC.md)
 
 [BORSA-SADE-PANEL-İLANLAR.0 (Claude, p58 kimliği korunur, yayın yok) · Sade Galaktik Borsa ana ekranı, tek İLANLAR girişi, LİSTE / İLAN OLUŞTUR ayrımı; 30 form dokunuşunda tam panel yeniden kurma 30 → 0 (düğüm / kaydırma / odak / taslak korunur), görünürlük / son onay / host yetkisi / konvoy aynı; fiziksel Android NOT RUN, CPU KISMEN.](reports/codex/BORSA-SADE-PANEL-ILANLAR0-SONUC.md)
