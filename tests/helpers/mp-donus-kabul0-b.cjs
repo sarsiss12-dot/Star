@@ -145,8 +145,9 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
      r.diff={count:diffs.length,groups,sample:diffs.slice(0,25)};fs.writeFileSync(path.join(out,'save8-gidis-donus-fark.json'),JSON.stringify(r.diff,null,1));}
    const board=S.loaded.board.find(L=>L.id===S.board.id),pb=pre.board.find(L=>L.id===S.board.id);r.board={pre:pb,loaded:board};
    const cv=await C().evaluate(id=>{try{return {rows:UI.boardRows().map(L=>L.id),has:UI.boardRows().some(L=>L.id===id)};}catch(e){return {err:String(e.message).slice(0,80)};}},S.board.id);
-   /* misafir ilan defterini host görünümünden alır (guest-stars UI.boardRows ← ayna 'board'); G.market misafirde kanonik değil */
-   const bv=await B().evaluate(id=>{try{const L=UI.boardRows().find(x=>x.id===id);return L?{until:L.until,forever:Commerce.boardForever(L),mine:L.by===MP1Join.empireId}:null;}catch(e){return {err:String(e.message).slice(0,80)};}},S.board.id);
+   /* misafir ilan defterini host görünümünden alır (guest-stars UI.boardRows ← ayna 'board'); G.market misafirde kanonik değil.
+      UI.boardRows devlet kimliklerini misafir bakışına çevirir (kendisi = G.p.id = 0); gerçek empireId ile karşılaştırma yanlış olur */
+   const bv=await B().evaluate(id=>{try{const L=UI.boardRows().find(x=>x.id===id);return L?{until:L.until,forever:Commerce.boardForever(L),by:L.by,me:G.p.id,mine:L.by===G.p.id}:null;}catch(e){return {err:String(e.message).slice(0,80)};}},S.board.id);
    r.guestBoard={C:cv,B:bv};D.b7=r;console.log('B7 '+JSON.stringify(r));
    assert(r.dayEq&&r.rngEq,'aynı gün ve RNG');assert.deepEqual(board,pb,'süresiz ilan birebir');assert.equal(board.forever,true);
    assert(bv&&bv.forever===true&&bv.mine,'B görünümünde kendi ilanı süresiz: '+JSON.stringify(bv));assert(cv.has,'C ilanı görür');
