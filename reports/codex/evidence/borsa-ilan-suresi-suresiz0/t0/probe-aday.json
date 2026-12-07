@@ -1,0 +1,59 @@
+{
+ "root": "/home/user/Star",
+ "days": [
+  [
+   0,
+   true,
+   "",
+   8999999999999880
+  ],
+  [
+   30,
+   true,
+   "",
+   30
+  ],
+  [
+   360,
+   true,
+   "",
+   360
+  ],
+  [
+   361,
+   false,
+   "İlan süresi 30–360 gün",
+   null
+  ]
+ ],
+ "edge": {
+  "pre": [
+   "open",
+   true
+  ],
+  "at": [
+   false
+  ],
+  "st": "expired"
+ },
+ "restore": [
+  {
+   "until": "born+5000",
+   "loaded": true,
+   "kept": false,
+   "openAfter5000": null
+  },
+  {
+   "until": "1e+300",
+   "loaded": true,
+   "kept": false,
+   "openAfter5000": null
+  },
+  {
+   "until": "9000000000000000",
+   "loaded": true,
+   "kept": true,
+   "openAfter5000": "open"
+  }
+ ]
+}

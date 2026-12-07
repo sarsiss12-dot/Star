@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[BORSA-İLAN-SÜRESİ-SÜRESİZ.0 (Claude, p58 kimliği korunur, yayın yok) · İlan panosunda kalma süresi hazır 30/90/180/360 + ±30 ve oyuncu seçimli ♾ Süresiz (until = 9e15, Save8 v8 / MP protokolü aynı); süresiz ilan eşleşene / iptale kadar açık, kota / ücret / AI 120 gün / konvoy aynı; PR #99 yerinde form korunur; tam Node yeni FAIL 0; fiziksel Android NOT RUN, CPU KISMEN (A/A gürültüsü).](reports/codex/BORSA-ILAN-SURESI-SURESIZ0-SONUC.md)
+
 [BORSA-SADE-PANEL-İLANLAR.0 (Claude, p58 kimliği korunur, yayın yok) · Sade Galaktik Borsa ana ekranı, tek İLANLAR girişi, LİSTE / İLAN OLUŞTUR ayrımı; 30 form dokunuşunda tam panel yeniden kurma 30 → 0 (düğüm / kaydırma / odak / taslak korunur), görünürlük / son onay / host yetkisi / konvoy aynı; fiziksel Android NOT RUN, CPU KISMEN.](reports/codex/BORSA-SADE-PANEL-ILANLAR0-SONUC.md)
 
 [TİCARET-MENZİL-3TEN5E.0 (Claude, p58 kimliği korunur, yayın yok) · Ticaret Limanı ve Ticaret İstasyonu (yalnız mevcut extended rolü) ikmal etabı 3 → 5 sıçrama; 3/4/5/6 matrisi, transit / ambargo / savaş / abluka, 4–5 sıçramada kaydet→yükle ve MP PASS; tam Node FAIL kümesi K0 ile aynı; geç oyun enerji geliri +%7–40 (denge kararı kullanıcıda), CPU borsalı/geç kayıtta medyan +%10–16; KISMEN (genel Save8 engeli açık)](reports/codex/TICARET-MENZIL-3TEN5E0-SONUC.md)

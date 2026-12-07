@@ -1070,6 +1070,12 @@ Object.assign(Commerce,{
   return ok?{ok:true}:{ok:false,why:'Hediye kargosu imzalanamadı'};
  },
  boardCfg:{days:180,minDays:30,maxDays:360,open:64,perEmpire:4,perAi:2,bids:8,bidsPerEmpire:6,rounds:3,history:48,maxEtk:2000,recent:6},
+ /* BORSA-İLAN-SÜRESİ-SÜRESİZ.0: oyuncunun açık seçimiyle SÜRESİZ ilan (spec.days===0) mevcut sayısal L.until alanında bu tek, sonlu, tam sayı
+    değerle temsil edilir (Save8 v8 / MP paketi biçimi aynı; JSON'da aynı sayı: 9000000000000000 ≤ 2^53−1). G.day hiçbir zaman ulaşmaz →
+    G.day>=L.until (süre doldu) hiç doğmaz; ilan eşleşene, sahibi iptal edene ya da mevcut kanonik kapı (borsa kapandı / sahip geçersiz)
+    kapatana dek açık kalır. Ticari transitin Number.MAX_SAFE_INTEGER'ından AYRI değer; sözleşme (c.until) ve transit süreleri etkilenmez. */
+ boardOpenEnd:9e15,
+ boardForever(L){return !!L&&L.until===this.boardOpenEnd;},
  boardStates:{open:'Açık',matched:'Anlaşıldı',cancelled:'İptal edildi',expired:'Süresi doldu',invalid:'Geçersiz'},
  bidStates:{pending:'Bekliyor',countered:'Karşı teklif',agreed:'Son onay bekliyor',accepted:'Kabul edildi',rejected:'Reddedildi',withdrawn:'Geri çekildi',closed:'Kapandı',invalid:'Geçersiz'},
  boardOpen(){return typeof marketOpen==='function'&&marketOpen();},
@@ -1105,7 +1111,8 @@ Object.assign(Commerce,{
   if(s.mode==='monthly'&&(!Number.isInteger(s.every)||s.every<30||s.every>180||!Number.isInteger(s.months)||s.months<3||s.months>120))return 'Aylık ilan: sıklık 30–180 gün, süre 3–120 ay';
   if(s.price){if(!this.boardPayRes(s.price.r,s.mode))return s.mode==='monthly'?'Aylık karşılık yalnız normal kaynak (sefer başına)':'Karşılık kaynağı geçersiz';
    if(s.price.r===s.r)return 'Karşılık aynı kaynak olamaz';if(!this.boardQty(s.price.r,s.price.v))return 'Karşılık miktarı geçersiz';}
-  if(!Number.isInteger(s.days)||s.days<C.minDays||s.days>C.maxDays)return 'İlan süresi '+C.minDays+'–'+C.maxDays+' gün';
+  if(s.days===0){if(e.ai)return 'Süresiz ilan yalnız oyuncunun açık seçimiyle';}   /* SÜRESİZ.0: 0 = süresiz (yalnız insan); AI hep sonlu */
+  else if(!Number.isInteger(s.days)||s.days<C.minDays||s.days>C.maxDays)return 'İlan süresi '+C.minDays+'–'+C.maxDays+' gün';
   if(!tradeHubs(e).length)return 'İlan için en az bir Ticaret Limanın olmalı';
   const st=this.boardState(),open=(st?.list||[]).filter(L=>this.boardLive(L));
   if(open.length>=C.open)return 'Borsa ilan defteri dolu ('+C.open+')';
@@ -1124,9 +1131,9 @@ Object.assign(Commerce,{
   /* P60: ilan ücreti ilan anında DEĞİL, ilan bir teklifle eşleşip sözleşme kurulduğunda (boardAccept → boardChargeFee) bir kez alınır;
      eşleşmeyen / iptal edilen / süresi dolan ilandan ücret alınmaz. due: ücret eşleşmede borçlu (p59 kayıtlarındaki ilanlar ücreti zaten ödedi). */
   const st=this.boardState(true),fee=this.boardFee();
-  const L={id:st.next++,by:e.id,side:s.side,r:s.r,v:s.v,mode:s.mode,price:s.price?{r:s.price.r,v:s.price.v}:null,born:G.day,until:G.day+s.days,st:'open',rev:1,bids:[],due:true};
+  const L={id:st.next++,by:e.id,side:s.side,r:s.r,v:s.v,mode:s.mode,price:s.price?{r:s.price.r,v:s.price.v}:null,born:G.day,until:s.days===0?this.boardOpenEnd:G.day+s.days,st:'open',rev:1,bids:[],due:true};
   if(s.mode==='monthly'){L.every=s.every;L.months=s.months;}
-  st.list.push(L);this.boardTrim();this.boardTell([e.id],'💱 İlan #'+L.id+' borsada: '+this.boardLine(L),'sci',L.id);
+  st.list.push(L);this.boardTrim();this.boardTell([e.id],'💱 İlan #'+L.id+' borsada: '+this.boardLine(L)+(this.boardForever(L)?' · süresiz (eşleşene / iptale kadar)':''),'sci',L.id);
   return {ok:true,id:L.id,fee,feeAt:'match'};
  },
  /* P60: tek kanonik ilan ücreti kaydı (EconomyLedger 'market' olayı). Yalnız boardAccept başarılı executeDeal'den sonra çağırır. */
@@ -1304,7 +1311,8 @@ Object.assign(Commerce,{
   const qty=(r,v)=>Number.isInteger(v)&&v>=1&&v<=(r==='etk'?C.maxEtk:isStrategicResource(r)?12:1000);
   for(const L of raw.list.slice(-(C.open+C.history))){
    if(!L||!Number.isSafeInteger(L.id)||L.id<1||ids.has(L.id)||!G.emps[L.by]||!['sell','buy'].includes(L.side)||!['once','monthly'].includes(L.mode)||!this.boardStates[L.st]||
-    !res(L.r,L.mode)||L.r==='etk'||!qty(L.r,L.v)||!num(L.born)||!num(L.until)||L.until<L.born||!Number.isSafeInteger(L.rev)||!Array.isArray(L.bids)||
+    !res(L.r,L.mode)||L.r==='etk'||!qty(L.r,L.v)||!num(L.born)||!num(L.until)||L.until<L.born||L.until!==this.boardOpenEnd&&L.until-L.born>C.maxDays+1e-6||   /* SÜRESİZ.0: süre ya 30–360 gün ya tam süresiz değeri; açıklanmayan dev until süresiz sayılmaz */
+    !Number.isSafeInteger(L.rev)||!Array.isArray(L.bids)||
     L.mode==='monthly'&&(!Number.isInteger(L.every)||L.every<30||L.every>180||!Number.isInteger(L.months)||L.months<3||L.months>120)||
     L.price!==null&&(!L.price||!res(L.price.r,L.mode)||L.price.r===L.r||!qty(L.price.r,L.price.v)))continue;
    const v={id:L.id,by:L.by,side:L.side,r:L.r,v:L.v,mode:L.mode,price:L.price?{r:L.price.r,v:L.price.v}:null,born:L.born,until:L.until,st:L.st,rev:L.rev,bids:[]};

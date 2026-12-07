@@ -1,0 +1,63 @@
+{
+ "pass": 3,
+ "fail": 0,
+ "results": [
+  {
+   "name": "800x360 K0 negatif kontrol: hazır gün düğmeleri / Süresiz anahtarı yok; days:0 motor tarafından reddedilir",
+   "status": "PASS",
+   "presets": 0,
+   "toggle": 0,
+   "txt": "İLAN SÜRESİ (gün)−",
+   "zero": "İlan süresi 30–360 gün"
+  },
+  {
+   "name": "844x390 K0 negatif kontrol: hazır gün düğmeleri / Süresiz anahtarı yok; days:0 motor tarafından reddedilir",
+   "status": "PASS",
+   "presets": 0,
+   "toggle": 0,
+   "txt": "İLAN SÜRESİ (gün)−",
+   "zero": "İlan süresi 30–360 gün"
+  },
+  {
+   "name": "915x412 K0 negatif kontrol: hazır gün düğmeleri / Süresiz anahtarı yok; days:0 motor tarafından reddedilir",
+   "status": "PASS",
+   "presets": 0,
+   "toggle": 0,
+   "txt": "İLAN SÜRESİ (gün)−",
+   "zero": "İlan süresi 30–360 gün"
+  }
+ ],
+ "metrics": {
+  "root": "/tmp/claude-0/s/356252736442/scratchpad/k99",
+  "base": true,
+  "views": {
+   "800x360": {
+    "k0": {
+     "presets": 0,
+     "toggle": 0,
+     "txt": "İLAN SÜRESİ (gün)−",
+     "zero": "İlan süresi 30–360 gün"
+    },
+    "errors": []
+   },
+   "844x390": {
+    "k0": {
+     "presets": 0,
+     "toggle": 0,
+     "txt": "İLAN SÜRESİ (gün)−",
+     "zero": "İlan süresi 30–360 gün"
+    },
+    "errors": []
+   },
+   "915x412": {
+    "k0": {
+     "presets": 0,
+     "toggle": 0,
+     "txt": "İLAN SÜRESİ (gün)−",
+     "zero": "İlan süresi 30–360 gün"
+    },
+    "errors": []
+   }
+  }
+ }
+}
