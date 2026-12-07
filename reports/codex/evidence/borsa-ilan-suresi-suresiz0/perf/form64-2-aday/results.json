@@ -1,0 +1,47 @@
+{
+ "pass": 1,
+ "fail": 0,
+ "results": [
+  {
+   "name": "844x390 P 64 ilan: form açılışı + 30 alan güncellemesi (p50 / p95) ve çağrı sayıları",
+   "status": "PASS",
+   "n": 120,
+   "init50": 1.1,
+   "init95": 1.8,
+   "edit50": 0.9,
+   "edit95": 1.6,
+   "counts": {},
+   "initCounts": {
+    "openMarket": 12,
+    "boardHtml": 12,
+    "boardView": 12,
+    "diploReplace": 12,
+    "surfaceReplace": 12
+   }
+  }
+ ],
+ "metrics": {
+  "root": "/home/user/Star",
+  "base": false,
+  "perf": true,
+  "views": {
+   "844x390": {
+    "perf": {
+     "n": 120,
+     "init50": 1.1,
+     "init95": 1.8,
+     "edit50": 0.9,
+     "edit95": 1.6,
+     "counts": {},
+     "initCounts": {
+      "openMarket": 12,
+      "boardHtml": 12,
+      "boardView": 12,
+      "diploReplace": 12,
+      "surfaceReplace": 12
+     }
+    }
+   }
+  }
+ }
+}

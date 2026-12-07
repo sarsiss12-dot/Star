@@ -1,0 +1,90 @@
+L1 [30,90,180,360]
+✓ L1 · sonlu 30/90/180/360: until−1 açık, until sınırında süresi doldu, boardTick expired + teklifler closed, ücret yok
+✗ L2 · süresiz: until 9e15; 360+ ve 1.800+ gün sonra açık / görünür / teklif alır; sahibin iptali → cancelled, ücret 0 — AssertionError [ERR_ASSERTION]: {"ok":false,"why":"İlan süresi 30–360 gün"}
+
+false !== true
+
+    at /home/user/Star/tests/borsa_ilan_suresiz0_test.js:64:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/borsa_ilan_suresiz0_test.js:57:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+L3 {"p":{"ok":false,"why":"İlan süresi 30–360 gün"}}
+✗ L3 · süresiz eşleşme: tek ücret, ikinci kabul ret, stok yüklemede, tek teslim; aylıkta sözleşme ay / sefer sonlu ve ayrı — AssertionError [ERR_ASSERTION]: {"ok":false,"why":"İlan süresi 30–360 gün"}
+
+false !== true
+
+    at /home/user/Star/tests/borsa_ilan_suresiz0_test.js:82:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/borsa_ilan_suresiz0_test.js:70:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✗ L4 · kota: 4 süresiz → 5. ret; 30 günde 6; defter 64; AI süresiz veremez; AI turu 120 gün + aiTalk 210 aynı — evalmachine.<anonymous>:11
+    const ai2=st.list.slice(n0).filter(L=>L.by===a.id).map(L=>({span:L.until-L.born,f:Commerce.boardForever(L)})),talk=Object.entries(a.aiTalk).filter(([k])=>k.startsWith('borsa:')).map(([k,v])=>Math.round(v.until-G.day));
+                                                                                               ^
+
+TypeError: Commerce.boardForever is not a function
+    at evalmachine.<anonymous>:11:96
+    at Array.map (<anonymous>)
+    at evalmachine.<anonymous>:11:56
+    at evalmachine.<anonymous>:12:66
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/borsa_ilan_suresiz0_test.js:28:29)
+    at /home/user/Star/tests/borsa_ilan_suresiz0_test.js:90:11
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+✗ L5 · kapanış kapıları: borsa kapanınca cancelled, sahip ölünce invalid, temas kopunca yabancıdan gizli, iptal yetkisi sürer — AssertionError [ERR_ASSERTION]: {"a":{"ok":false,"why":"İlan süresi 30–360 gün"}}
++ actual - expected
+
++ {
++   ok: false,
++   why: 'İlan süresi 30–360 gün'
++ }
+- true
+
+    at /home/user/Star/tests/borsa_ilan_suresiz0_test.js:118:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/borsa_ilan_suresiz0_test.js:108:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✗ L6 · Save8: süresiz + sonlu iki tur bayt eşit; eski sonlu aynı gün dolar; bozuk until atılır; sözleşme / transit ayrı — AssertionError [ERR_ASSERTION]: süresiz değer metinde aynı sayı
+    at /home/user/Star/tests/borsa_ilan_suresiz0_test.js:127:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/borsa_ilan_suresiz0_test.js:121:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✓ L7 · days 0 dışındaki geçersiz süre K0 iletisiyle reddedilir (29, 361, −1, 1.5, "0x", null → varsayılan 180)
+L8 {"p":{"ok":false,"why":"İlan süresi 30–360 gün"},"q":{"ok":false,"why":"İlan süresi 30–360 gün"}}
+✗ L8 · süresiz ilanda pazarlık: eski rev ret, karşı teklif / kabul / son onay yıllar sonra; teklif geri çekme; boardTrim açık süresizi atmaz — AssertionError [ERR_ASSERTION]: eski revizyon reddedilir
+    at /home/user/Star/tests/borsa_ilan_suresiz0_test.js:163:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/borsa_ilan_suresiz0_test.js:150:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+GEÇEN: 2 KALAN: 6

@@ -1,0 +1,59 @@
+{
+ "root": "/tmp/claude-0/s/356252736442/scratchpad/k99",
+ "days": [
+  [
+   0,
+   false,
+   "İlan süresi 30–360 gün",
+   null
+  ],
+  [
+   30,
+   true,
+   "",
+   30
+  ],
+  [
+   360,
+   true,
+   "",
+   360
+  ],
+  [
+   361,
+   false,
+   "İlan süresi 30–360 gün",
+   null
+  ]
+ ],
+ "edge": {
+  "pre": [
+   "open",
+   true
+  ],
+  "at": [
+   false
+  ],
+  "st": "expired"
+ },
+ "restore": [
+  {
+   "until": "born+5000",
+   "loaded": true,
+   "kept": true,
+   "openAfter5000": "expired"
+  },
+  {
+   "until": "1e+300",
+   "loaded": true,
+   "kept": true,
+   "openAfter5000": "open"
+  },
+  {
+   "until": "9000000000000000",
+   "loaded": true,
+   "kept": true,
+   "openAfter5000": "open"
+  }
+ ]
+}
