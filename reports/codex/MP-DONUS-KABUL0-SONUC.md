@@ -6,11 +6,11 @@ Görev: [`MP-DONUS-KABUL0.md`](../../MP-DONUS-KABUL0.md). Yürüten: Claude Code
 
 | Kapı | Karar | Kısa gerekçe |
 | --- | --- | --- |
-| **A — aynı oda** | **TAMAM** (emülasyon) | 100/9 ve 500/16'da A1–A7 9/0. Aynı kod / devlet / oyuncu, ikinci koltuk yok, kesikte komut host'a ulaşmıyor, ilk tersane ve filo emri tam bir kez, yanıt kaybında aynı `cid` tek uygulama, gizlilik sızıntısı yok. |
+| **A — aynı oda** | **TAMAM** (emülasyon; kişisel haber dönüşü sınanmadı, §4) | 100/9 ve 500/16'da A1–A7 9/0. Aynı kod / devlet / oyuncu, ikinci koltuk yok, kesikte komut host'a ulaşmıyor, ilk tersane ve filo emri tam bir kez, yanıt kaybında aynı `cid` tek uygulama, gizlilik sızıntısı yok. |
 | **B — Save8 → yeni oda** | **TAMAM** (emülasyon) | 100/9 ve 500/16'da B1–B7 9/0. Farklı kod, eski kod reddi, kimliksiz cihaz devlet alamıyor, B/C eski devlete dönüyor, 30 gün sonra kişisel kararlar sahibinde, ilk emirler tek, yeni odada yeniden kopma ayrı satır. Save8 SHA'sı gidiş-dönüşte **eşit değil** (ölçüldü, düzeltilmedi; §6). |
 | **C — uzun oturum / eski saha hatası** | **YENİDEN ÜRETİLEMEDİ / SAHA BEKLİYOR** | 500/16'da 15 dakikalık A6 oturumu: 176 örnek, harita / ayna takılması 0, 15/15 filo emri tamam, gün farkı ≤1,02. 100/9'da 3 dakika: 34 örnek, takılma 0. Saha belirtisi üretilemedi. |
 | **D — MP güvenlik** | **TAMAM** | Host tek otorite; kişisel olay / teklif / sensör sızıntısı yok; `dup` / `rules:closed` / `rules:engine` ile ikinci uygulama yok; ikinci sekme, kimliksiz ve sahte jetonlu üçüncü cihaz koltuk alamıyor. |
-| **E — Save8 ve regresyon** | ⟨E⟩ | ⟨E-özet⟩ |
+| **E — Save8 ve regresyon** | **KISMEN** | Hedefli v8 roundtrip TAMAM: gün, RNG, koltuk, kişisel karar, teklif, süresiz ilan. Tam Node yeni FAIL 0 (273 / 7022 / 54, liste PR #100 ile aynı). N, R, J, O, I, BZ, BS, BI, TI, CB ve PWA PASS. Eski sürüm reddi PASS, ancak testin sonraki `reload` adımı ilk koşuda aralıklı FAIL verdi. Save8 SHA gidiş-dönüşte eşit değil (genel P62 engeli açık). CPU ölçülmedi. |
 | **F — saha** | **NOT RUN** | Fiziksel Android, gerçek internet, LAN ve Render koşulmadı. Kısa elle kabul listesi §10'da. |
 
 - **Ürün kodu değişmedi.** Hiçbir MP katılım, bağlantı ya da görünüm hatası yeniden üretilemedi, bu yüzden dar düzeltme de yapılmadı.
@@ -102,6 +102,11 @@ MP8_SCEN=DB MP8_DK500=1 node tests/browser-mp8.cjs     # Kapı B, 500/16
 | A6 karar duraklaması | host'ta karar penceresi açık | `speed 1`, `pause.reason:'decision'` ayrı kaydedildi (desync değil) | aynı |
 | **A5** çift sekme / yanlış kimlik | B ikinci sekme; X kimliksiz; X sahte jeton (`localStorage mp1:<kod>`) | ikinci sekme `seat-elsewhere`, ilk sekme bağlı kalır, oyuncu sayısı 3/3/3, kaynak farkı 0; X kimliksiz "Oda dolu" (`room-full`); X sahte jeton `seat-elsewhere` | aynı |
 
+**Ek notlar (Kapı A):**
+
+- **Kişisel haber.** A7'de B'nin haber arşivi (`MP6Stars.S.mirror.news.records`) kopma öncesi ve sonrası okundu. Bu 40 günlük pencerede B'ye ait haber kaydı oluşmadı (0 → 0), bu yüzden "kendi haberinin dönüşte korunması" **sınanmış sayılmaz**.
+- **İlk koşu.** 100/9 ilk DA koşusu (`s100/DA-ilk`, 9/0) haber sayısını yanlış alan yolundan okuyordu (`null`). Yol düzeltildi; tablo, ikinci koşu `s100/DA`'dan.
+
 **Rev izi:**
 
 - Tam tablo `evidence/.../rev-izi.md`. Her ölçüm noktasında host `mirrorRev` = misafir alınan = uygulanan; yalnız kesik anında misafir bir geride kalır (A2 7/6/6, A4 22/21/21), dönüşte eşitlenir.
@@ -156,7 +161,45 @@ B7, "kayıttan hemen önce host'ta `serialize()`" ile "yeni sayfada yüklenen Sa
 
 ## 7. KAPI E — regresyon
 
-⟨REGRESYON⟩
+Chromium koşuları sırayla (`evidence/.../regresyon/`, özet `ozet.txt`):
+
+| Senaryo | Sonuç | Not |
+| --- | --- | --- |
+| N (ağ kopmaları, aynı oda) | **9/0** | K0'da 7/2 (fikstür, §2) |
+| R (`MP8_MONTHS=6`, kayıt → yeni oda) | **5/0** | K0'da 4/1 (fikstür) |
+| J (kayıt → yeni oda, olay / ilk tersane) | 5/0 | K0'da da 5/0 |
+| O (kopma, kayıp ayna / yanıt, arka plan, açık pencere) | 11/0 | |
+| I (500/16, host + 2 misafir, 15 dk) | 4/0 | |
+| BZ (PR #100 süresiz ilan, kayıt → yeni oda) | 6/0 | |
+| BS | 6/0 | |
+| BI | 7/0 | |
+| TI | 2/0 | |
+| CB | 3/0 | |
+| PWA `browser-96h10.cjs` | 27/0 | |
+| Eski sürüm reddi `browser-mp-pwa-resume.cjs` (p40 `d91fb079`) | 1. koşu **FAIL**, 2. koşu **PASS** | aşağıda |
+
+**Eski sürüm reddi, ilk koşu (`regresyon/ESKI-ilk.log`, kanıt korunur):**
+
+- Reddin kendisi geçti: davet ve elle giriş iki yolda da "Oyun sürümü eski" göründü, 33 s sonra soket yok, `hostOnline:false`, devlet atanmadı, host'ta atanmış eski koltuk 0. p40 emri tek ödemeyle PASS.
+- Ardından eski sayfanın yeni sürüme `page.reload()` adımı 30 s zaman aşımına düştü.
+- **Aralıklı FAIL**, kök belirlenmedi. Gerekçe:
+  - Ürün kodu tabanla bayt bayt aynı (dal yalnız `tests/` ve `reports/` değiştirir).
+  - Bu test değiştirilen yardımcıların hiçbirini kullanmaz.
+  - İkinci koşu (`regresyon/ESKI.log`) 3/0 PASS.
+- Zaman aşımı gevşetilmedi.
+
+**Tam Node** (`node tests/run-all.js`, `evidence/.../node/runall-aday.txt`):
+
+- **Aday:** SUITES 273 / GEÇEN 7022 / KALAN 54, 19 paket FAIL.
+- **Taban** PR #100 (`evidence/borsa-ilan-suresi-suresiz0/node/runall-aday.txt`): 273 / 7022 / 54, 19 paket.
+- **FAIL paket listesi ve paket başına sayılar birebir aynı** (`node/fail-fark.txt` boş). **Yeni FAIL 0.**
+- Yalnız FAIL eden paketlerin logları `node/logs/` altında.
+- Tam koşunun yeniden yazdığı audit / navy dosyaları geri alındı.
+
+- `python3 tools/verify-release.py`: DOĞRULANDI, 19 dosya, build 96h10p58 (`verify-release.txt`).
+- Kimlik aynı: 96h10p58 / MP.8.9b57, Save8 v8, paket 4, protokol 1.
+- Save8 / RNG referans eşitliği: ürün kodu değişmediği için tetiklenen yeni davranış yok; ayrıca koşulmadı.
+- **Perf / CPU:** bu görevde ölçülmedi. PR #97 riski açık.
 
 ## 8. KAPI D — güvenlik özeti
 
@@ -203,4 +246,26 @@ B7, "kayıttan hemen önce host'ta `serialize()`" ile "yeni sayfada yüklenen Sa
 
 ## 11. SHA'lar
 
-⟨SHA⟩
+- **Taban** PR #100: `89eda71d14d740e1c7f90be15e524086e75f704e`.
+- **Görev dalı:** `e747d0322da822e49ace6fc3338cb02862faa452`.
+- **Çalışma dalı commit'leri** (yalnız `tests/` ve `reports/`):
+
+  | Commit | İçerik |
+  | --- | --- |
+  | `d2e9c9f` | DA / DB bayrakları, ortak ölçüm, K0 ilk koşu, N3 / N8 / R1 fikstürü |
+  | `bfede57` | A6 hat durumu (test hatası) |
+  | `26a6ed4` | DA 100/9 ilk kanıt |
+  | `980e6bd` | DB ilk koşu (8/1, test varsayımı) |
+  | `28d922a` | B7 π bakışı + ikinci DB kanıtı (8/1) |
+  | `14bdb6e` | DB 100/9 9/0 |
+  | `4f8b23d` | DA 500/16 9/0 |
+  | `bb2128d` | DB 500/16 9/0 |
+  | `f77ceb3` | rapor taslağı, rev izi, A7 haber yolu |
+  | `9206e8a` | regresyon kanıtı |
+  | `8826802` | eski sürüm ikinci koşu, DA 100/9 yeniden, verify-release |
+  | rapor commit'i | tam Node; bu dosya |
+
+- **Son rapor commit SHA'sı** PR açıklamasında ve kapanış yanıtında verilir; bir dosya kendi commit SHA'sını içeremez.
+- **Save8 SHA-256** (B1 / B2):
+  - 100/9: kayıt `8413e8aa111ac7be1e6d9cac208ff9a430bb189b46fadc9cea29f1f85017308c` (107 023 B), yükleme sonrası `7c7c4d2fc225ae0ac4e6c0ed2289c2c7daf790f1d85f118e2b2869fe6aee070f` (106 173 B).
+  - 500/16: kayıt `e25fcb5e9fdfc461a39978d22622ce81fec33cd0405c75b26522061d8cd30262` (324 772 B), yükleme sonrası `6f57dcf80ca99890c12ceef600760e7dd76a611e4fc21b7239a305a86ba9a2e7` (323 425 B).
