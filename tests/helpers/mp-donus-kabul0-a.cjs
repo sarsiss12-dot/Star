@@ -76,7 +76,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
    assert(ev.rb&&ev.rb.ok&&ev.rc&&ev.rc.ok,'olaylar kuyrukta '+JSON.stringify(ev));
    const of=await cmd('C',{kind:'offer',to:E.B,give:[{t:'res',r:'etk',v:6}],want:[]});assert.equal(of.status,'ok','C → B teklif ('+of.code+')');
    const oid=await H().evaluate(([b,c])=>MP1Host.host.dip.offers.filter(o=>o.status==='pending'&&o.from===c&&o.to===b).at(-1).id,[E.B,E.C]);
-   await syncCheck('A7-önce');const news0=await B().evaluate(()=>(MP6Stars.S.mirror.news||[]).length);
+   await syncCheck('A7-önce');/* kendi haber arşivi: ayna news = {v,next,records} (dizi değil; ilk koşuda yanlış yol → null) */const news0=await B().evaluate((()=>{const r=(MP6Stars.S.mirror&&MP6Stars.S.mirror.news&&MP6Stars.S.mirror.news.records)||null;return r?{n:r.length,keys:r.map(x=>x.key||String(x.id)),last:r.slice(-4).map(x=>String(x.title||x.text||x.key||'').slice(0,60))}:null;}));
    const cb0=await cards(B()),cc0=await cards(C());
    assert(sees(cb0,ev.b),'B kendi olayını görür');assert(!sees(cb0,ev.c),'C\'nin olayı B\'de yok');assert(sees(cc0,ev.c),'C kendi olayını görür');assert(!sees(cc0,ev.b),'B\'nin olayı C\'de yok');
    const recB0=await B().evaluate(id=>!!DiplomaticInbox.state().records.find(x=>x.mp===id&&x.status==='pending'),oid);assert(recB0,'B gelen kutusunda teklif');
@@ -86,7 +86,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
    await lanes.B.down();let days=0;for(;days<400;){await advance(10);days+=10;if(await H().evaluate(([e,n])=>G.fleets.filter(f=>f.e===e&&f.ships.length).reduce((a,f)=>a+f.ships.length,0)>n,[E.B,fl0]))break;}await trace('A7-kesik',['B','C']);await sleep(1500);await lanes.B.up();await back('B');
    await same('B','A7');await syncCheck('A7-sonra');
    const fl1=await H().evaluate(e=>G.fleets.filter(f=>f.e===e&&f.ships.length).reduce((a,f)=>a+f.ships.length,0),E.B);
-   const cb1=await cards(B()),cc1=await cards(C());const news1=await B().evaluate(()=>(MP6Stars.S.mirror.news||[]).length);
+   const cb1=await cards(B()),cc1=await cards(C());const news1=await B().evaluate((()=>{const r=(MP6Stars.S.mirror&&MP6Stars.S.mirror.news&&MP6Stars.S.mirror.news.records)||null;return r?{n:r.length,keys:r.map(x=>x.key||String(x.id)),last:r.slice(-4).map(x=>String(x.title||x.text||x.key||'').slice(0,60))}:null;}));
    assert(sees(cb1,ev.b),'dönüşte B kendi olayını görür');assert(!sees(cb1,ev.c),'dönüşte C\'nin olayı B\'de yok');assert(!sees(cc1,ev.b),'B\'nin olayı C\'de yok');
    assert.equal(await H().evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id).status,oid),'pending','teklif bekliyor');
    const etk0=await H().evaluate(([b,c])=>[G.emps[b].res.etk,G.emps[c].res.etk],[E.B,E.C]);
@@ -95,8 +95,9 @@ module.exports=async X=>{const {test,pg,metrics,sleep,wait,tap,shot,lanes,origin
    const etk1=await H().evaluate(([b,c])=>[G.emps[b].res.etk,G.emps[c].res.etk],[E.B,E.C]);const twice=await cmd('B',{kind:'respond',offer:oid,action:'accept'});
    const dec=await cmd('B',{kind:'eventChoice',id:ev.idB,choice:0});const dec2=await cmd('B',{kind:'eventChoice',id:ev.idB,choice:0});
    const st=await H().evaluate(([b,id])=>{const d=(decisionStore(G.emps[b]).pending||[]).find(n=>n.id===id);return d?d.status:'kaldırıldı';},[E.B,ev.idB]);
-   D.rows.push({label:'A7',kind:'personal',synthetic:['UI.event B/C','C etk ≥60'],ev,offer:oid,accept:acc,etk:[etk0,etk1],second:twice,decision:[dec,dec2,st],fleetShips:[fl0,fl1],yardLeft,days,news:[news0,news1],cards:{b0:cb0.vis,b1:cb1.vis,c1:cc1.vis}});
+   D.rows.push({label:'A7',kind:'personal',synthetic:['UI.event B/C','C etk ≥60'],ev,offer:oid,accept:acc,etk:[etk0,etk1],second:twice,decision:[dec,dec2,st],fleetShips:[fl0,fl1],yardLeft,days,news:[news0&&{n:news0.n,last:news0.last},news1&&{n:news1.n,last:news1.last,kept:news0?news0.keys.filter(k=>news1.keys.includes(k)).length:null}],cards:{b0:cb0.vis,b1:cb1.vis,c1:cc1.vis}});
    assert.equal(Math.round(etk1[0]-etk0[0]),6,'B +6 Etki tam bir kez');assert.equal(Math.round(etk0[1]-etk1[1]),6,'C −6 Etki tam bir kez');assert.notEqual(twice.status,'ok','ikinci kabul reddedilir ('+twice.code+')');
+   assert(news0&&news1,'B haber arşivi aynada okunur');assert(news0.keys.every(k=>news1.keys.includes(k))||news1.n>=80,'dönüşte B\'nin önceki haberleri korunur');
    assert.equal(dec.status,'ok','B kendi kararını verir ('+dec.code+')');assert(st!=='pending','karar kapandı');
    if(dec2.status==='ok')assert.equal(st==='pending',false);D.rows.at(-1).decisionTwice=dec2.status+':'+(dec2.code||'');
    assert(fl1>fl0,'host tersanesinin tamamladığı gemi dönüşte B\'de ('+fl0+' → '+fl1+')');await syncCheck('A7-karar');});
