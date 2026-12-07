@@ -1,0 +1,297 @@
+{
+ "results": [
+  {
+   "name": "BS0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 7689
+  },
+  {
+   "name": "BS0 fikstür: Konsey + borsaKur, host / B / C limanları, 4 temaslı AI ilanı + 1 temassız (PR #96 yardımcısı)",
+   "status": "PASS",
+   "ms": 406
+  },
+  {
+   "name": "BS1 B: sade ana ekran → tek İLANLAR → 4 ilan → İLAN OLUŞTUR; 30 form dokunuşu yerinde (panel değiştirme 0, host komutu 0); host ve C bağımsız gezinir",
+   "status": "PASS",
+   "ms": 13893
+  },
+  {
+   "name": "BS2 host ilan defteri değişir → B aynası güncellenir; B formu yerinde (düğüm / taslak / kaydırma aynı); LİSTE 5 ilan",
+   "status": "PASS",
+   "ms": 768
+  },
+  {
+   "name": "BS3 B hattı kopar: senkron bekleme (form yok); host temas düşürür; hat geri → aynı taslakla form, gizlilik; temas geri → yeniden görünür",
+   "status": "PASS",
+   "ms": 3027
+  },
+  {
+   "name": "BS4 B İLAN VER (insan son onayı) → host'ta tek ilan (ücret eşleşmede), Etki / stok aynı; C görür, C taslağı aynı",
+   "status": "PASS",
+   "ms": 7571
+  }
+ ],
+ "metrics": {
+  "scen": "BS",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 295,
+    "buildMs": 314,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 357,
+    "buildMs": 381,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 5.5,
+      "p95": 6.1,
+      "max": 6.1
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 18,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 21.2,
+       "p95": 21.2,
+       "max": 21.2
+      },
+      "refresh": {
+       "n": 1,
+       "med": 2.5,
+       "p95": 2.5,
+       "max": 2.5
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 15,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 26,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 35.9,
+       "p95": 35.9,
+       "max": 35.9
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.7,
+       "p95": 3.7,
+       "max": 3.7
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 22,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 16519,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "bs": {
+   "fx": {
+    "raw": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "viewer": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   "bs1": {
+    "taps": 30,
+    "bad": 0,
+    "bDraft": {
+     "tab": "new",
+     "filter": "all",
+     "side": "sell",
+     "mode": "once",
+     "r": "yiy",
+     "v": 300,
+     "pmode": "fixed",
+     "pr": "min",
+     "pv": 16,
+     "every": 30,
+     "months": 13,
+     "days": 210
+    }
+   },
+   "bs2": {
+    "nid": 6,
+    "y0": 60,
+    "y1": 60
+   },
+   "bs3": {
+    "during": {
+     "form": 0
+    },
+    "rawB": [
+     2,
+     3,
+     4,
+     6
+    ],
+    "rawC": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   },
+   "bs4guest": {
+    "dis": true,
+    "why": "Uygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok",
+    "spec": {
+     "side": "sell",
+     "r": "min",
+     "v": 20,
+     "mode": "once",
+     "every": 30,
+     "months": 13,
+     "days": 210,
+     "price": null
+    },
+    "cap": 0
+   },
+   "bs4": {
+    "L": {
+     "id": 7,
+     "by": 1,
+     "r": "min",
+     "v": 20,
+     "mode": "once"
+    },
+    "guestPreview": {
+     "dis": true,
+     "why": "Uygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok",
+     "spec": {
+      "side": "sell",
+      "r": "min",
+      "v": 20,
+      "mode": "once",
+      "every": 30,
+      "months": 13,
+      "days": 210,
+      "price": null
+     },
+     "cap": 0
+    }
+   }
+  },
+  "errors": []
+ }
+}
