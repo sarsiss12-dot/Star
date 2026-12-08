@@ -3391,7 +3391,11 @@ const UI = {
   /* =============== BİLİM =============== */
   scienceState(){
     if(this._scienceWorld!==G.p){
+      /* BİLİM-PANEL-YENİLEME.0: misafir aynası her kurulumda yeni G.p yaratır; açık bilim yüzeyi yeni dünyaya taşındıysa (guest-stars
+         #diploPane._surfaceWorld) ve devlet aynıysa sekme / odak / zoom / konumlar korunur. Kayıt yükleme, yeni oyun, başka devlet sıfırlar. */
+      const pane=typeof $==='function'?$('diploPane'):null,carry=!!(this._science&&this._scienceWorld&&G.p&&this._scienceWorld.id===G.p.id&&pane&&pane._surfaceKey==='science'&&pane._surfaceWorld===G.emps);
       this._scienceWorld=G.p;
+      if(carry)return this._science;
       this._science={tab:'fiz',focus:null,zoom:1,positions:{},queueOpen:true,filter:'all',route:false};
     }
     return this._science;
@@ -3460,7 +3464,7 @@ const UI = {
     }else{
       const layout=this.scienceLayout(s.tab);
       h+=`<div class="scTools"><span>Dokun: hedef ekle / çıkar</span><button data-a="scienceZoom" data-x="-0.15" aria-label="Bilim ağacını uzaklaştır">−</button><button data-a="scienceZoom" data-x="reset" aria-label="Yakınlaştırmayı sıfırla">%${Math.round(s.zoom*100)}</button><button data-a="scienceZoom" data-x="0.15" aria-label="Bilim ağacını yakınlaştır">+</button></div>`;
-      h+=`<div class="scViewport" tabindex="0" aria-label="${BRANCH[s.tab].n} teknoloji ağacı; kaydırılabilir"><div class="scExtent" style="width:${layout.width*s.zoom}px;height:${layout.height*s.zoom}px"><div class="scScene" style="width:${layout.width}px;height:${layout.height}px;transform:scale(${s.zoom})"><svg class="scLinks" width="${layout.width}" height="${layout.height}" aria-hidden="true">`;
+      h+=`<div class="scViewport" data-sc="${s.tab}" tabindex="0" aria-label="${BRANCH[s.tab].n} teknoloji ağacı; kaydırılabilir"><div class="scExtent" style="width:${layout.width*s.zoom}px;height:${layout.height*s.zoom}px"><div class="scScene" style="width:${layout.width}px;height:${layout.height}px;transform:scale(${s.zoom})"><svg class="scLinks" width="${layout.width}" height="${layout.height}" aria-hidden="true">`;
       for(const [id,p] of Object.entries(layout.nodes))for(const dep of Array.isArray(TECHS[id].r)?TECHS[id].r:[]){
         const q=layout.nodes[dep];if(!q)continue;
         h+=`<path class="${e.techs[dep]?'done':''}" d="M ${q.x+180} ${q.y+52} C ${q.x+198} ${q.y+52}, ${p.x-18} ${p.y+52}, ${p.x} ${p.y+52}"/>`;
@@ -3475,7 +3479,7 @@ const UI = {
       if(s.focus&&researchValidTech(s.focus)){
         const id=s.focus,t=TECHS[id],o=techOrigin(id),route=researchRoute(e,id),goal=plan.goals.find(g=>g.id===id);
         const progress=e.rq[t.b]===id?e.rp[t.b]:(e.research&&e.research.bank[id]||0);
-        h+=`<details class="scDetail" ${s.detailOpen?'open':''}><summary>${esc(t.n)} · K${t.t} · ${fmt(progress)}/${fmt(techCost(e,id))} ✦ · ${Math.max(0,route.order.length-1)} ön koşul</summary><div>${this.scienceBenefits(id)}</div>`;
+        h+=`<details class="scDetail" data-tech="${id}" ${s.detailOpen?'open':''}><summary>${esc(t.n)} · K${t.t} · ${fmt(progress)}/${fmt(techCost(e,id))} ✦ · ${Math.max(0,route.order.length-1)} ön koşul</summary><div>${this.scienceBenefits(id)}</div>`;
         if(o)h+=`<div>${o.icon} ${esc(o.condition)}</div>`;
         if(!researchAccess(e,id).ok)h+=`<p role="alert">${esc(researchAccess(e,id).why)} · Yatırılan puan korunur.</p>`;
         if(Array.isArray(t.r)&&t.r.length)h+='<div>Ön koşullar: '+t.r.map(k=>researchValidTech(k)?`<button data-a="scienceFocus" data-x="${k}">${esc(TECHS[k].n)}</button>`:esc(k)).join(' ')+'</div>';
@@ -3515,11 +3519,16 @@ const UI = {
     if(!v)return;
     const pos=s.positions[s.tab]||{x:0,y:0};v.scrollLeft=pos.x;v.scrollTop=pos.y;
     if(focus&&s.focus){const p=this.scienceLayout(s.tab).nodes[s.focus];if(p){v.scrollLeft=Math.max(0,p.x*s.zoom-(v.clientWidth-180*s.zoom)/2);v.scrollTop=Math.max(0,p.y*s.zoom-(v.clientHeight-104*s.zoom)/2);}}
-    // Native one-finger scrolling; only two-finger pinch cancels browser handling.
+    this.scienceBind(v);
+  },
+  /* BİLİM-PANEL-YENİLEME.0: dokunma dinleyicileri görünüm başına BİR kez bağlanır (yerinde güncellemede aynı .scViewport kalır).
+     Native one-finger scrolling; only two-finger pinch cancels browser handling. */
+  scienceBind(v){
+    if(!v||v._scBound)return;v._scBound=true;
     let start=null,moved=false,pinch=null;
     v.addEventListener('touchstart',ev=>{
       const t=ev.touches;start=t.length?{x:t[0].clientX,y:t[0].clientY}:null;if(t.length===1)moved=false;else moved=true;
-      if(t.length===2){pinch={distance:Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),zoom:s.zoom};moved=true;}
+      if(t.length===2){pinch={distance:Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),zoom:this.scienceState().zoom};moved=true;}
     },{passive:true});
     v.addEventListener('touchmove',ev=>{
       const t=ev.touches;
@@ -3529,6 +3538,49 @@ const UI = {
     v.addEventListener('touchend',()=>{pinch=null;},{passive:true});
     v.addEventListener('touchcancel',()=>{pinch=null;moved=true;},{passive:true});
     v.addEventListener('click',ev=>{if(moved){ev.preventDefault();ev.stopPropagation();moved=false;}},{capture:true});
+  },
+  /* BİLİM-PANEL-YENİLEME.0 — açık bilim yüzeyi YERİNDE güncellenir: #diploPane, .scienceBox, .scienceRoot ve aynı sekmedeki .scViewport aynı DOM
+     düğümü kalır; düğümler anahtarla (etiket + data-a/x + data-tech + data-sc, yoksa ilk sınıf) eşitlenir. Kullanıcının açtığı <details>
+     (özet, ayrıntı) 'open' durumuna dokunulmaz. Sekme değişince yalnız görünüm (data-sc) yenilenir ve o sekmenin kaydırması geri konur.
+     Yüzey yoksa / başka yüzey ya da dünya / şablon desteği yoksa (Node test kabuğu) eskisi gibi openScience. Veri dondurulmaz: içerik
+     her çağrıda p_bilim'den yeniden üretilir. */
+  scienceKey(n){
+    if(n.nodeType!==1)return '#'+n.nodeType;
+    const a=n.getAttribute('data-a');
+    return n.nodeName+'|'+(a?a+'|'+(n.getAttribute('data-x')||''):String(n.getAttribute('class')||'').trim().split(/\s+/)[0])+'|'+(n.getAttribute('data-tech')||'')+'|'+(n.getAttribute('data-sc')||'');
+  },
+  scienceMorph(a,b){
+    if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return;}
+    const det=a.nodeName==='DETAILS';
+    for(const {name,value} of [...b.attributes])if(!(det&&name==='open')&&a.getAttribute(name)!==value)a.setAttribute(name,value);
+    for(const {name} of [...a.attributes])if(!(det&&name==='open')&&!b.hasAttribute(name))a.removeAttribute(name);
+    let cur=a.firstChild;
+    for(const next of [...b.childNodes]){
+      const k=this.scienceKey(next);let n=cur&&this.scienceKey(cur)===k?cur:null;
+      if(!n){for(let c=cur;c;c=c.nextSibling)if(this.scienceKey(c)===k){n=c;break;}
+        if(!n){a.insertBefore(next,cur);continue;}
+        a.insertBefore(n,cur);}
+      this.scienceMorph(n,next);cur=n.nextSibling;
+    }
+    while(cur){const nx=cur.nextSibling;cur.remove();cur=nx;}
+  },
+  scienceRender(focus=false){
+    if(typeof document==='undefined'||!document.createElement('template').content)return this.openScience(focus);
+    const pane=$('diploPane'),box=pane&&pane.classList.contains('show')&&pane._surfaceKey==='science'&&pane._surfaceWorld===G.emps?pane.querySelector('.scienceBox'):null,root=box&&box.querySelector(':scope>.scienceRoot');
+    if(!root)return this.openScience(focus);
+    const s=this.scienceState(),t=document.createElement('template');t.innerHTML=this.p_bilim();
+    const nr=t.content.firstElementChild;if(!nr||!nr.classList.contains('scienceRoot'))return this.openScience(focus);
+    this.surfaceInput();this.globalCur='bilim';
+    const v0=root.querySelector('.scViewport'),q0=root.querySelector('.scQueueTrack');
+    this.scienceMorph(root,nr);
+    this._scienceSig=this.scienceSignature();this._scienceRenders=(this._scienceRenders||0)+1;
+    const q=root.querySelector('.scQueueTrack');if(q&&q!==q0)q.scrollLeft=s.queueX||0;
+    const v=root.querySelector('.scViewport');
+    if(!v)return true;
+    if(v!==v0){const pos=s.positions[s.tab]||{x:0,y:0};v.scrollLeft=pos.x;v.scrollTop=pos.y;}
+    if(focus&&s.focus){const p=this.scienceLayout(s.tab).nodes[s.focus];if(p){v.scrollLeft=Math.max(0,p.x*s.zoom-(v.clientWidth-180*s.zoom)/2);v.scrollTop=Math.max(0,p.y*s.zoom-(v.clientHeight-104*s.zoom)/2);}}
+    this.scienceBind(v);
+    return true;
   },
   scienceApplyZoom(value){
     const s=this.scienceState(),v=$('diploPane').querySelector('.scViewport');
@@ -3556,13 +3608,16 @@ const UI = {
     }
     if(result&&!result.ok)say(result.why,'war');
     if(action==='scienceRoute'||action==='scienceFocus')s.detailOpen=true;
-    this.openScience(focus);
+    this.scienceRender(focus);
     if(action==='scienceRoute'||action==='scienceFocus'){const d=$('diploPane').querySelector('.scDetail');if(d)d.open=true;}
   },
   refreshScience(){
     const pane=$('diploPane');
     if(!pane.classList.contains('show')||!pane.querySelector('.scienceRoot'))return;
-    if(this._scienceSig!==this.scienceSignature()){this.scienceRemember();this.openScience();}
+    if(this._scienceSig===this.scienceSignature())return;
+    /* BİLİM-PANEL-YENİLEME.0: parmak panelde / kaydırma sürerken DOM yazılmaz; imza güncellenmez → sonraki tick (0,4 s) yeniden dener */
+    if(this._surfacePointers&&this._surfacePointers.size||Date.now()<(this._surfaceUntil||0))return;
+    this.scienceRemember();this.scienceRender();
   },
 
   /* =============== 86E DİPLOMASİ KOMUTA MERKEZİ =============== */

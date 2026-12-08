@@ -55,17 +55,35 @@ const MONTHS=+(process.env.SONDA_MONTHS||4);
   /* B: dokunma yarıda iken ay döner — gerçek CDP dokunuşu (touchStart → ay değişimi bekle → touchMove → touchEnd) */
   await mark();
   const cdp=await ctx.newCDPSession(page);
-  const vb=await page.locator('#diploPane .scViewport').boundingBox();const x=vb.x+vb.width/2,y=vb.y+vb.height/2;
-  const before=await page.evaluate(()=>{const v=document.querySelector('#diploPane .scViewport');return {sl:v.scrollLeft,st:v.scrollTop,rp:JSON.stringify(G.p.rp)};});
+  /* dokunma noktası görünümün İÇİNDE olmalı (ortası çoğu zaman açık .scDetail katmanının altında kalır) */
+  const [x,y]=await page.evaluate(()=>{const v=document.querySelector('#diploPane .scViewport'),r=v.getBoundingClientRect();
+    for(const fy of [.2,.35,.5,.65,.8])for(const fx of [.75,.5,.25,.9,.1]){const px=r.left+r.width*fx,py=r.top+r.height*fy,h=document.elementFromPoint(px,py);if(h&&v.contains(h))return [px,py];}return [r.left+r.width/2,r.top+r.height/2];});
+  const before=await page.evaluate(([x,y])=>{const v=document.querySelector('#diploPane .scViewport'),h=document.elementFromPoint(x,y);return {sl:v.scrollLeft,st:v.scrollTop,rp:JSON.stringify(G.p.rp),sw:v.scrollWidth,cw:v.clientWidth,sh:v.scrollHeight,ch:v.clientHeight,hit:h&&(h.className||h.nodeName)+'',inVp:!!(h&&v.contains(h))};},[x,y]);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
-  await page.evaluate(()=>UI.setSpeed(4));
+  if(!process.env.SONDA_TOUCH_CONTROL){await page.evaluate(()=>UI.setSpeed(4));
   await page.waitForFunction(rp=>JSON.stringify(G.p.rp)!==rp,before.rp,{timeout:15000}).catch(()=>{});
-  await page.waitForTimeout(700);await page.evaluate(()=>UI.setSpeed(0));
+  await page.waitForTimeout(700);await page.evaluate(()=>UI.setSpeed(0));}   /* SONDA_TOUCH_CONTROL=1: ay dönmeden aynı sürükleme (denetim) */
   for(let i=1;i<=8;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-i*15,y}]});await page.waitForTimeout(30);}
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(400);
   const after=await page.evaluate(()=>{const v=document.querySelector('#diploPane .scViewport');return {sl:v.scrollLeft,st:v.scrollTop,rp:JSON.stringify(G.p.rp),targets:(G.p.research?.targets||[]).slice()};});
   const s2=await sample();
   out.touch={before,after,scrolled:after.sl-before.sl,sameVp:s2.sameVp,n:s2.n};
+  /* B2: kaydırma BAŞLADIKTAN sonra ay döner — touchStart → 4 hareket (kaydırma başlar) → ay değişimi (parmak ekranda, hareketsiz) → 4 hareket → touchEnd.
+     İlk yarıda kaydırılan miktar ile ikinci yarıda kaydırılan miktar ayrı ölçülür (ikinci yarı 0 ise kaydırma ay dönüşünde koptu). */
+  await mark();
+  {const g=()=>page.evaluate(()=>{const v=document.querySelector('#diploPane .scViewport');return {sl:v.scrollLeft,st:v.scrollTop,rp:JSON.stringify(G.p.rp)};});
+   await page.evaluate(()=>{const v=document.querySelector('#diploPane .scViewport');v.scrollLeft=137;v.scrollTop=61;});await page.waitForTimeout(300);
+   const [x2,y2]=await page.evaluate(()=>{const v=document.querySelector('#diploPane .scViewport'),r=v.getBoundingClientRect();
+     for(const fy of [.2,.35,.5,.65,.8])for(const fx of [.75,.5,.25,.9,.1]){const px=r.left+r.width*fx,py=r.top+r.height*fy,h=document.elementFromPoint(px,py);if(h&&v.contains(h))return [px,py];}return [r.left+r.width/2,r.top+r.height/2];});
+   const b0=await g();await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x2,y:y2}]});
+   for(let i=1;i<=4;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x2-i*15,y:y2}]});await page.waitForTimeout(30);}
+   await page.waitForTimeout(100);const b1=await g();
+   if(!process.env.SONDA_TOUCH_CONTROL){await page.evaluate(()=>UI.setSpeed(4));await page.waitForFunction(rp=>JSON.stringify(G.p.rp)!==rp,b1.rp,{timeout:15000}).catch(()=>{});await page.waitForTimeout(700);await page.evaluate(()=>UI.setSpeed(0));}
+   else await page.waitForTimeout(1500);
+   const b2=await g();
+   for(let i=5;i<=8;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x2-i*15,y:y2}]});await page.waitForTimeout(30);}
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(400);const b3=await g();const s3=await sample();
+   out.touch2={b0,b1,b2,b3,first:b1.sl-b0.sl,during:b2.sl-b1.sl,second:b3.sl-b2.sl,rpChanged:b2.rp!==b1.rp,sameVp:s3.sameVp,n:s3.n};}
   /* C: kullanıcı eylemleri — her biri öncesi/sonrası kök kimlikleri ve çağrı sayıları */
   out.actions=[];
   for(const [a,xx] of [['scienceQueue',''],['scienceQueue',''],['scienceRoute',''],['scienceMode','semi'],['scienceMode','manual'],['scienceFocus',focusId],['scienceTab','top'],['scienceTab','muh'],['scienceTab','history'],['scienceFilter','muh'],['scienceTab','muh']]){
@@ -77,5 +95,5 @@ const MONTHS=+(process.env.SONDA_MONTHS||4);
   out.errors=errors;
  }finally{await browser.close();srv.close();}
  fs.mkdirSync(path.dirname(outFile),{recursive:true});fs.writeFileSync(outFile,JSON.stringify(out,null,1));
- console.log(JSON.stringify({auto:out.auto&&{...out.auto,end:undefined},touch:out.touch,actions:out.actions&&out.actions.map(x=>[x.a,x.x,x.sameBox,x.sameRoot,x.sameVp,x.n.openScience||0]),errors:out.errors},null,0));
+ console.log(JSON.stringify({auto:out.auto&&{...out.auto,end:undefined},touch:out.touch,touch2:out.touch2&&{first:out.touch2.first,during:out.touch2.during,second:out.touch2.second,rpChanged:out.touch2.rpChanged,sameVp:out.touch2.sameVp},actions:out.actions&&out.actions.map(x=>[x.a,x.x,x.sameBox,x.sameRoot,x.sameVp,x.n.openScience||0]),errors:out.errors},null,0));
 })().catch(e=>{console.error(e);process.exit(1);});
