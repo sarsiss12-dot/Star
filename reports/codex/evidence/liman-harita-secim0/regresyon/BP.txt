@@ -1,0 +1,14 @@
+=== BP 2026-12-08T15:03:07Z env MP8_SCEN=BP STARS_OUTPUT=/home/user/Star/reports/codex/evidence/liman-harita-secim0/regresyon/BP node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":826,"buildMs":860,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":935,"buildMs":979,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":7.6,"p95":7.6,"max":7.6},"longtask":{"n":0},"heapMB":19,"dom":755,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":43.5,"p95":43.5,"max":43.5},"refresh":{"n":1,"med":4.6,"p95":4.6,"max":4.6},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":724,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":51.4,"p95":51.4,"max":51.4},"refresh":{"n":1,"med":1.7,"p95":1.7,"max":1.7},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":732,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS BP0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS BP0 B / C bilim panelini gerçek dokunuşla açar; B MÜHENDİSLİK %130 odak + ayrıntı + özet, C TOPLUM %85; kaydırma
+NOTE BP1 B aylık araştırma misafir=25.588358775000007 host=23.709221250000006 fark=%7.9
+NOTE BP1 C aylık araştırma misafir=15.653213887500003 host=14.503685625000003 fark=%7.9
+PASS BP1 host gerçek hızla 3 ay: misafir paneli yerinde güncellenir, sekme / zoom / odak / kaydırma / açık bölümler korunur, ekran = host gerçeği
+PASS BP2 sızıntı yok: misafir yalnız kendi araştırmasını görür; aynada başka devletin hedefi / rp'si yok
+PASS BP3 B düğüm dokunuşu → host'a tek research, aynı cid tekrar hedefi çevirmez, tamamlanmış teknoloji reddi; B paneli yerinde, C etkilenmez
+PASS BP4 B hattı 4 s kesilir (host ilerlerken): yeniden bağlanır, panel ve durum korunur, veri host'a yetişir
+GEÇEN: 6 KALAN: 0
+EXIT 0
