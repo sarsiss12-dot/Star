@@ -8000,6 +8000,7 @@ function encodeOffer(o){
       const e = {t};
       if(t==='warJoin'){if(Number.isSafeInteger(it.front))e.front=it.front;if(Number.isSafeInteger(it.plan))e.plan=it.plan;}
       if(t==='freight')for(const k of ['source','every','months'])if(_num(it[k])!==null)e[k]=it[k];
+      if(t==='cargo'&&_num(it.source)!==null)e.source=it.source;   /* LİMAN-HARİTA-SEÇİM.0: açık kargo limanı kayıtta / karşı teklifte korunur */
       if(t==='vassal'){if(_str(it.type)!==null)e.type=it.type;if(_str(it.war)!==null)e.war=it.war;}   // BETA-WAR-GOALS.0
       if(t==='landPromise'){if(Number.isSafeInteger(it.sys))e.sys=it.sys;if(Number.isSafeInteger(it.front))e.front=it.front;}   // BETA-WAR-GOALS.0
       if(t==='warOn'&&Number.isSafeInteger(it.until))e.until=it.until;   /* MP-WARON.0: son tarihli söz kartta / karşı teklifte korunur */

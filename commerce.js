@@ -132,6 +132,18 @@ const Commerce={
    const gate=this.pairGate(from,to,true);if(gate)return {why:gate};
    const amount=goods.reduce((sum,i)=>sum+i.v,0),rare=goods.every(i=>isStrategicResource(i.r));
    let best=null,S=tradeHubs(from),D=tradeHubs(to);
+   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti (normalizeDeal tek çift garantiler) yalnız o hatta denenir; otomatik limana dönüş YOK.
+      Karşı tarafın limanı yalnız teklifi verenin tanıdığı limansa kabul edilir (bilinmeyen / limansız sistem aynı genel gerekçe). */
+   const fixed=goods.find(i=>i.source!==undefined);
+   if(fixed){
+    const own=(e,id)=>e===a?this.port(e,id):!!G.sys[id]&&this.identifiedPort(a,G.sys[id],e)&&this.port(e,id);
+    if(goods.some(i=>i.source!==fixed.source||i.target!==fixed.target))return {why:'Aynı yöndeki fiziksel kargo maddeleri tek liman çifti kullanmalı'};
+    if(!own(from,fixed.source))return {why:'Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil'};
+    if(!own(to,fixed.target))return {why:'Seçilen varış limanı alıcının bilinen ticaret limanı değil'};
+    if(G.sys[fixed.source].cr>0||G.sys[fixed.target].cr>0)return {why:'Seçilen liman aktif çatışma / abluka altında'};
+    if(amount>routeVolume(from,fixed.source,fixed.target))return {why:'Seçilen hattın sefer kapasitesi bu miktar için yetersiz'};
+    S=[fixed.source];D=[fixed.target];
+   }else
    /* STRATEJİK-TALEP.1: near>0 (yalnız AI stratejik alım önizlemesi) her yanda karşı tarafa düz çizgide en yakın near liman; verilmezse tüm çiftler aynen */
    if(near>0){const gap=(id,set)=>Math.min(...set.map(o=>dist(G.sys[id],G.sys[o])));
     const S0=S.slice().sort((x,y)=>gap(x,D)-gap(y,D)||x-y).slice(0,near);D=D.slice().sort((x,y)=>gap(x,S0)-gap(y,S0)||x-y).slice(0,near);S=S0;}
@@ -145,7 +157,7 @@ const Commerce={
     if(!best||best.extended&&!extended||best.extended===extended&&(cost<best.cost||cost===best.cost&&(source<best.source||source===best.source&&target<best.target)))
      best={source,target,cost,extended,path};
    }
-   if(!best)return {why:'Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok'};
+   if(!best)return {why:fixed?'Seçilen limanlar arasında beş sıçramalık etaplarla açık ve izinli hat yok':'Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok'};
    for(const it of goods)legs.push({...it,source:best.source,target:best.target,e:from.id,to:to.id,every:30,months:3,
     ...(best.extended?{extended:true,fuel:this.fuel(best.path)}:{})});
   }
@@ -1064,8 +1076,11 @@ const Commerce={
    temas, liman, transit izni, rota ve ikmal kuralları AYNEN geçerlidir (pairGate / legGate / route). */
 Object.assign(Commerce,{
  /* P59 R1: HEDİYE düğmesi (SP / MP host) — tek yönlü fiziksel kargo; executeDeal tek işlem, ilişki varışta. */
- sendGift(e,o,r,v){
-  const n={from:e.id,to:o.id,give:[{t:'cargo',r,v}],want:[]},q=dealQuote(n);if(!q.ok)return {ok:false,why:q.reasons[0]||'Liman / rota yok'};
+ /* LİMAN-HARİTA-SEÇİM.0: ports={source,target} isteğe bağlı (haritadan seçim); verilmezse eski otomatik liman seçimi */
+ sendGift(e,o,r,v,ports){
+  const it={t:'cargo',r,v};
+  if(ports!==undefined&&ports!==null){if(typeof ports!=='object'||ports.source===undefined||ports.target===undefined)return {ok:false,why:'Hediye için çıkış ve varış limanı birlikte seçilmeli'};it.source=ports.source;it.target=ports.target;}
+  const n={from:e.id,to:o.id,give:[it],want:[]},q=dealQuote(n);if(!q.ok)return {ok:false,why:q.reasons[0]||'Liman / rota yok'};
   const old=this._gift;this._gift=true;let ok=false;try{ok=executeDeal(n);}finally{this._gift=old;}
   return ok?{ok:true}:{ok:false,why:'Hediye kargosu imzalanamadı'};
  },

@@ -96,6 +96,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalTerms','coal
   'tech','build','sInfo','bInfo','showEv','minModal','restoreModal','openNote','instNote','instDecide','closem','marketPane','mktSel','mute','save','diagShow','opLogMenu',
   /* MP.6.1 — görünüm / taslak */
   'commerce','commerceConvoys','commerceNew','commercePropose','commerceConvoy','commerceLocate','commercePort','convoyToggle',   /* TİCARET-AĞI.0 (Codex) */
+  'portPickStep','portPickDone','portPickCancel','portPickToggle','portPickForm','portPickFormAuto','portPickDeal','portPickDealAuto','portPickGift','portPickGiftAuto',   /* LİMAN-HARİTA-SEÇİM.0: harita liman seçimi yerel görünüm + taslak; karar host'ta */
   'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewBatch','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
   'news','shipmentsNews','noteStashAll','bigEmblemsToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
  'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord',
@@ -161,7 +162,7 @@ const ACT={
     const cid=send({kind:'warQuote',target:real(+id),goal:key,...opts});
     if(cid)waits[cid]=res=>{if(res.status!=='ok'){toast('Host reddetti: '+why(res),true);return;}S.warQuote[id+':'+key]=warLocal(res.extra);S.warOpts[id+':'+key]=opts;UI.warDeclarationPreview(+id,key,opts);};},
   commerceCancel:x=>send({kind:'cancelCargo',id:+x}),
-  giftDo:x=>{const [id,r,v]=String(x).split(':');const cid=send({kind:'gift',target:real(+id),r,v:+v});
+  giftDo:x=>{const [id,r,v]=String(x).split(':');const P=UI.giftPortsFor?.(+id);const cid=send({kind:'gift',target:real(+id),r,v:+v,...(P?{source:P.source,port:P.target}:{})});   /* LİMAN-HARİTA-SEÇİM.0: elle seçilen liman çifti host'ta denetlenir */
     if(cid)waits[cid]=res=>toast(res.status==='ok'?'Hediye gönderildi; host uyguladı.':'Host reddetti: '+why(res),res.status!=='ok');try{UI.closeModal();}catch{}},
   statuko:x=>{const cid=send({kind:'statusQuo',target:real(+x)});if(cid)waits[cid]=res=>toast(res.status==='ok'?'Statüko barışı: host uyguladı ya da teklif karşı oyuncuya gitti.':'Host reddetti: '+why(res),res.status!=='ok');},
   /* MP.6.4: motor işlevi olmayan tek oyunculu arayüz kuralları → host komutu (aynı kural, yalnız kendi nesnesi) */
@@ -494,6 +495,13 @@ function gate(){
         if(nm==='transitAsk'&&ok&&doc.getElementById('cargoReason'))CommerceUI.open('transit',res.extra?.id);
       };
       return {ok:true,pending:true};};}
+  /* LİMAN-HARİTA-SEÇİM.0: tek seferlik kargo / hediye liman çifti önizlemesi — mevcut salt-okunur 'quote' komutu (host dealQuote + dipGate
+     gerekçeleri; yeni komut / alan yok). Sonuç yalnız ok + gerekçe; rota / gizli liman listesi gelmez. */
+  UI.guestDealQuote=(to,give,want,done)=>{
+   if(!S.on)return false;const g=dealItems(give),w=dealItems(want);if(g.includes(null)||w.includes(null)){done({ok:false,reasons:['Madde çok oyunculuda gönderilemez']});return true;}
+   const cid=send({kind:'quote',to:real(to),give:g,want:w});
+   if(cid)waits[cid]=res=>{const x=res.extra;if(res.status!=='ok'||!x){done(null);return;}done({ok:!!x.ok,reasons:(x.reasons||[]).map(String)});};else done(null);
+   return true;};
   UI.guestCargoPreview=(target,source,port,volA,volB,every,done)=>{
    if(!S.on)return false;
    const cid=send({kind:'cargoPreview',target:real(target),source,port,volA,volB,every});
@@ -539,7 +547,7 @@ function gate(){
      Artık tek işlem (S.dealTx: cid + içerik imzası): taslak host'un YANITINA kadar korunur; yanıt gelmezse aynı cid yeniden gönderilir
      (host sonuç önbelleği cid'e göre ikinci kaydı engeller; içerik aynıysa motor 'duplicate' der) — çift teklif oluşmaz. Ret / bağlantı
      hatasında taslak düzenlenebilir kalır. İz: S.dealTrace (işlem kimliğiyle taslak → dokunuş → gönderim → host yanıtı → kayıt → ileti). */
-  const dealItems=l=>(l||[]).map(i=>i&&(i.t==='res'||i.t==='cargo')&&Number.isInteger(i.v)?{t:i.t,r:i.r,v:i.v}:i&&i.t==='warJoin'?{t:'warJoin',target:real(i.target),...(i.plan?{plan:i.plan}:{front:i.front})}:i&&i.t==='vassal'?{t:'vassal',type:i.type,war:i.war}:i&&i.t==='landPromise'?{t:'landPromise',sys:i.sys,front:i.front}:i&&i.t==='fedPeace'?{t:'fedPeace'}:i&&i.t==='sys'&&Number.isInteger(i.id)?{t:'sys',id:i.id}:i&&i.t==='tribute'&&Number.isInteger(i.v)?{t:'tribute',r:i.r,v:i.v}:i&&i.t==='warOn'&&Number.isInteger(i.target)?{t:'warOn',target:real(i.target),...(Number.isInteger(i.until)?{until:i.until}:{})}:i&&i.t==='tech'&&typeof i.id==='string'?{t:'tech',id:i.id}:i&&i.t==='lux'&&typeof i.k==='string'?{t:'lux',k:i.k}:i&&i.t==='peaceWith'&&Number.isInteger(i.target)&&Number.isInteger(i.front)?{t:'peaceWith',target:real(i.target),front:i.front}:i&&i.t==='portTransit'?{...i}:i&&TREATY.includes(i.t)?{t:i.t}:null);
+  const dealItems=l=>(l||[]).map(i=>i&&(i.t==='res'||i.t==='cargo')&&Number.isInteger(i.v)?{t:i.t,r:i.r,v:i.v,...(i.t==='cargo'&&(i.source!==undefined||i.target!==undefined)?{source:i.source,target:i.target}:{})}:i&&i.t==='warJoin'?{t:'warJoin',target:real(i.target),...(i.plan?{plan:i.plan}:{front:i.front})}:i&&i.t==='vassal'?{t:'vassal',type:i.type,war:i.war}:i&&i.t==='landPromise'?{t:'landPromise',sys:i.sys,front:i.front}:i&&i.t==='fedPeace'?{t:'fedPeace'}:i&&i.t==='sys'&&Number.isInteger(i.id)?{t:'sys',id:i.id}:i&&i.t==='tribute'&&Number.isInteger(i.v)?{t:'tribute',r:i.r,v:i.v}:i&&i.t==='warOn'&&Number.isInteger(i.target)?{t:'warOn',target:real(i.target),...(Number.isInteger(i.until)?{until:i.until}:{})}:i&&i.t==='tech'&&typeof i.id==='string'?{t:'tech',id:i.id}:i&&i.t==='lux'&&typeof i.k==='string'?{t:'lux',k:i.k}:i&&i.t==='peaceWith'&&Number.isInteger(i.target)&&Number.isInteger(i.front)?{t:'peaceWith',target:real(i.target),front:i.front}:i&&i.t==='portTransit'?{...i}:i&&TREATY.includes(i.t)?{t:i.t}:null);
   const dealCmd=d=>{const give=dealItems(d.give),want=dealItems(d.want);if(give.includes(null)||want.includes(null))return {bad:true};if(!give.length&&!want.length)return {empty:true};
     const ctr=S.counter&&S.counter.to===d.to?S.counter:null;const cmd=ctr?{kind:'counter',offer:ctr.offer,give,want}:{kind:'offer',to:real(d.to),give,want};return {cmd,ctr,sig:JSON.stringify(cmd)};};
   const dealTrace=(tx,step,x)=>{S.dealTrace=S.dealTrace||[];S.dealTrace.push({tx:tx&&tx.id||null,step,at:Date.now(),day:Math.floor(G.day||0),...(x||{})});if(S.dealTrace.length>60)S.dealTrace.shift();};

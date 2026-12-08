@@ -51,10 +51,11 @@ test('A2 ittifak + kaynak reddedilir (ticari ödeme); cepheye katılım + kaynak
 
 test('A3 MP: dipItems cargo maddesini kabul eder; hediye komutu Commerce.sendGift (konvoy) kullanır, anlık stok yazmaz',()=>{
   const src=fs.readFileSync(path.join(ROOT,'research/mp0/mp-core.js'),'utf8');
-  assert.ok(/it\.t==='cargo'&&onlyKeys\(it,\['t','r','v'\]\)/.test(src),'MP dipItems cargo maddesini {t,r,v} ile kabul eder');
+  /* LİMAN-HARİTA-SEÇİM.0: cargo anahtarları CARGO_KEYS = t,r,v + isteğe bağlı açık liman çifti (source,target); başka anahtar yine reddedilir */
+  assert.ok(/const CARGO_KEYS=\['t','r','v','source','target'\];/.test(src)&&/it\.t==='cargo'&&onlyKeys\(it,CARGO_KEYS\)&&cargoPortsOk\(it\)/.test(src),'MP dipItems cargo maddesini {t,r,v[,source,target]} ile kabul eder');
   assert.ok(/const ITEM_T=\['res','cargo'/.test(src),'paket öğe türleri cargo içerir');
   const gift=src.slice(src.indexOf("    gift:{say:'actor'"),src.indexOf("    /* statüko barışı"));
-  assert.ok(/Commerce\.sendGift\(e,o,c\.r,c\.v\)/.test(gift),'MP hediye komutu konvoyla');
+  assert.ok(/Commerce\.sendGift\(e,o,c\.r,c\.v[,)]/.test(gift),'MP hediye komutu konvoyla (LİMAN-HARİTA-SEÇİM.0: isteğe bağlı liman çifti 5. bağımsız değişken)');
   assert.ok(!/e\.res\[r\]-=amt;o\.res\[r\]=\(o\.res\[r\]\|\|0\)\+amt;/.test(gift),'anlık stok yazımı yok');});
 
 test('A4 hediye (giftDo) limansız gönderilemez: stok, ilişki, sözleşme aynı (konvoylu yol p59 A4)',()=>{

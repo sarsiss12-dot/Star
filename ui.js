@@ -1840,7 +1840,7 @@ const UI = {
         const amt = +v;
         if ((e.res[r]||0) < amt){ say('Yetersiz ' + RES[r].n); break; }
         /* P59-BORSA-İLAN.0 R1: hediye anlık aktarım değil, tek yönlü fiziksel kargo; ilişki kazancı yalnız varışta (Commerce.finish gift) */
-        const sent=Commerce.sendGift(e,o,r,amt);
+        const sent=Commerce.sendGift(e,o,r,amt,typeof this.giftPortsFor==='function'?this.giftPortsFor(+id):undefined);   /* LİMAN-HARİTA-SEÇİM.0: elle seçilmişse açık liman çifti */
         if(!sent.ok){say('Hediye gönderilemedi: '+sent.why,'war');break;}
         say('🎁 '+amt+' '+RES[r].n+' hediye kargosu yola çıkacak · ilişki varışta artar','win');
         this.closeModal();
@@ -5778,7 +5778,8 @@ const UI = {
   drawDeal(){
     {const d0=this.deal;if(d0){if(d0.cargoMode===undefined)d0.cargoMode=d0.give.concat(d0.want).some(i=>i.t==='cargo');   /* TİCARET-AĞ.1: seçilen teslim yöntemi maddelere yansır */
       const cm0=this.dealCargoEff(d0);   /* P59-BORSA-İLAN.0 R1: siyasi yükümlülük yoksa normal mal yalnız fiziksel (her çizimde; seçim kalıcı ezilmez) */
-      for(const it of d0.give.concat(d0.want)){if(cm0&&it.t==='res'&&Commerce.resources.includes(it.r))it.t='cargo';else if(!cm0&&it.t==='cargo'&&!isStrategicResource(it.r))it.t='res';}}}
+      for(const it of d0.give.concat(d0.want)){if(cm0&&it.t==='res'&&Commerce.resources.includes(it.r))it.t='cargo';else if(!cm0&&it.t==='cargo'&&!isStrategicResource(it.r))it.t='res';}
+      if(typeof this.dealPortsSync==='function')this.dealPortsSync(d0);}}   /* LİMAN-HARİTA-SEÇİM.0: yön başına açık liman çifti kargo maddelerine */
     this.ensureDiploWorld();
     const d = this.deal;
     if (!d) return;
@@ -5844,6 +5845,7 @@ const UI = {
       ? d.give.map((it,i)=>`<div class="dealItem"><span>${dealLabel(it)}</span>${it.t==='warOn'&&it.until!==undefined?`<button class="dealPledgeDays" data-a="dealPledgeDays" data-x="give:${i}" title="Son tarihi değiştir">⏱</button>`:''}
           <button data-a="dealRm" data-x="give:${i}">✕</button></div>`).join('')
       : `<div class="mini">— boş —</div>`;
+    if(typeof this.dealPortsHtml==='function')h+=this.dealPortsHtml(d,'give',o);   /* LİMAN-HARİTA-SEÇİM.0 */
     h += `<div class="act2">
       <button class="abtn" data-a="dealAdd" data-x="give:res">${RES.min.ico} Kaynak</button>
       ${G.cfg.strategic?'<button class="abtn" data-a="dealAdd" data-x="give:cargo">✧ Stratejik kargo</button>':''}
@@ -5866,6 +5868,7 @@ const UI = {
       ? d.want.map((it,i)=>`<div class="dealItem"><span>${dealLabel(it)}</span>${it.t==='warOn'&&it.until!==undefined?`<button class="dealPledgeDays" data-a="dealPledgeDays" data-x="want:${i}" title="Son tarihi değiştir">⏱</button>`:''}
           <button data-a="dealRm" data-x="want:${i}">✕</button></div>`).join('')
       : `<div class="mini">— boş —</div>`;
+    if(typeof this.dealPortsHtml==='function')h+=this.dealPortsHtml(d,'want',o);   /* LİMAN-HARİTA-SEÇİM.0 */
     h += `<div class="act2">
       <button class="abtn" data-a="dealAdd" data-x="want:res">${RES.min.ico} Kaynak</button>
       ${G.cfg.strategic?'<button class="abtn" data-a="dealAdd" data-x="want:cargo">✧ Stratejik kargo</button>':''}
@@ -6211,7 +6214,7 @@ const UI = {
     })).sort((a,b)=>a.inc-b.inc);
     const worst = needs[0];
     h += `<div class="mini" style="color:#f2d452">En çok ihtiyacı olan: ${RES[worst.r].ico} ${RES[worst.r].n}
-      (${worst.inc >= 0 ? '+' : ''}${worst.inc.toFixed(1)}/ay)</div></div><div class="mft">`;
+      (${worst.inc >= 0 ? '+' : ''}${worst.inc.toFixed(1)}/ay)</div>${typeof this.giftPortsHtml==='function'?this.giftPortsHtml(id):''}</div><div class="mft">`;
     for (const r of ['min','ene','ala','tuk','yiy']){
       const have = Math.floor(e.res[r]||0);
       if (have < 100) continue;
