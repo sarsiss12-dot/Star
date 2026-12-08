@@ -1,0 +1,371 @@
+{
+ "root": "/tmp/claude-0/s/356252736442/scratchpad/k0-bilim",
+ "months": 4,
+ "start": {
+  "day": 1.01,
+  "rp": {
+   "fiz": 0,
+   "top": 0,
+   "muh": 0
+  },
+  "ara": 13.934134500000003,
+  "sameBox": true,
+  "sameRoot": true,
+  "sameVp": true,
+  "sameNode": true,
+  "sl": 137,
+  "st": 61,
+  "zoom": 1.2999999999999998,
+  "tab": "muh",
+  "focus": "m_muhrip",
+  "detailOpen": true,
+  "sumOpen": true,
+  "nodeText": "Muhrip Gövdesi · K2 · 0/1250 ✦ · 1 ön koşul",
+  "headRp": "FİZİK: Verimli Reaktörler · 0/580 ✦ | TOPLUM: Tarım Devrimi · 0/520 ✦ | MÜHENDİSLİK: Robotik İşçiler · 0/540 ✦",
+  "monthly": "13.934134500000003",
+  "n": {
+   "surfaceReplace": 0,
+   "refreshScience": 0,
+   "openScience": 0,
+   "p_bilim": 0,
+   "scienceLayout": 0,
+   "vpListeners": 0,
+   "scienceAction": 0
+  }
+ },
+ "auto": {
+  "days": [
+   1.0068,
+   66.84
+  ],
+  "samples": 136,
+  "end": {
+   "day": 66.84,
+   "rp": {
+    "fiz": 9.395386000000002,
+    "top": 9.395386000000002,
+    "muh": 9.395386000000002
+   },
+   "ara": 14.252023500000004,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "sameNode": false,
+   "sl": 137,
+   "st": 61,
+   "zoom": 1.2999999999999998,
+   "tab": "muh",
+   "focus": "m_muhrip",
+   "detailOpen": true,
+   "sumOpen": false,
+   "nodeText": "Muhrip Gövdesi · K2 · 0/1250 ✦ · 1 ön koşul",
+   "headRp": "FİZİK: Verimli Reaktörler · 9/580 ✦ | TOPLUM: Tarım Devrimi · 9/520 ✦ | MÜHENDİSLİK: Robotik İşçiler · 9/540 ✦",
+   "monthly": "14.252023500000004",
+   "n": {
+    "surfaceReplace": 18,
+    "refreshScience": 34,
+    "openScience": 2,
+    "p_bilim": 2,
+    "scienceLayout": 2,
+    "vpListeners": 10,
+    "scienceAction": 0
+   }
+  },
+  "boxChanged": 105,
+  "rootChanged": 105,
+  "vpChanged": 105,
+  "nodeChanged": 105,
+  "scrollJumps": 0,
+  "zoomLost": 0,
+  "tabLost": 0,
+  "detailClosed": 0,
+  "sumClosed": 105,
+  "rpValues": 3,
+  "headTexts": 3
+ },
+ "touch": {
+  "before": {
+   "sl": 137,
+   "st": 61,
+   "rp": "{\"fiz\":9.395386000000002,\"top\":9.395386000000002,\"muh\":9.395386000000002}"
+  },
+  "after": {
+   "sl": 137,
+   "st": 61,
+   "rp": "{\"fiz\":14.252023500000004,\"top\":14.252023500000004,\"muh\":14.252023500000004}",
+   "targets": []
+  },
+  "scrolled": 0,
+  "sameVp": false,
+  "n": {
+   "surfaceReplace": 1,
+   "refreshScience": 10,
+   "openScience": 1,
+   "p_bilim": 1,
+   "scienceLayout": 1,
+   "vpListeners": 5,
+   "scienceAction": 0
+  }
+ },
+ "actions": [
+  {
+   "a": "scienceQueue",
+   "x": "",
+   "pre": {
+    "sl": 137,
+    "st": 61
+   },
+   "sl": 137,
+   "st": 61,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 1,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceQueue",
+   "x": "",
+   "pre": {
+    "sl": 137,
+    "st": 61
+   },
+   "sl": 137,
+   "st": 61,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 0,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceRoute",
+   "x": "",
+   "pre": {
+    "sl": 137,
+    "st": 61
+   },
+   "sl": 137,
+   "st": 61,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 1,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceMode",
+   "x": "semi",
+   "pre": {
+    "sl": 137,
+    "st": 61
+   },
+   "sl": 137,
+   "st": 61,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 1,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceMode",
+   "x": "manual",
+   "pre": {
+    "sl": 137,
+    "st": 61
+   },
+   "sl": 137,
+   "st": 61,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 0,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceFocus",
+   "x": "m_muhrip",
+   "pre": {
+    "sl": 137,
+    "st": 61
+   },
+   "sl": 0,
+   "st": 0,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 0,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 2,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceTab",
+   "x": "top",
+   "pre": {
+    "sl": 0,
+    "st": 0
+   },
+   "sl": 0,
+   "st": 0,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "top",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 2,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceTab",
+   "x": "muh",
+   "pre": {
+    "sl": 0,
+    "st": 0
+   },
+   "sl": 0,
+   "st": 0,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 0,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceTab",
+   "x": "history",
+   "pre": {
+    "sl": 0,
+    "st": 0
+   },
+   "sl": null,
+   "st": null,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "history",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 1,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 0,
+    "vpListeners": 0,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceFilter",
+   "x": "muh",
+   "pre": null,
+   "sl": null,
+   "st": null,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": true,
+   "tab": "history",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 1,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 0,
+    "vpListeners": 0,
+    "scienceAction": 1
+   }
+  },
+  {
+   "a": "scienceTab",
+   "x": "muh",
+   "pre": null,
+   "sl": 0,
+   "st": 0,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "tab": "muh",
+   "zoom": 1.2999999999999998,
+   "n": {
+    "surfaceReplace": 1,
+    "refreshScience": 0,
+    "openScience": 1,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "vpListeners": 5,
+    "scienceAction": 1
+   }
+  }
+ ],
+ "errors": []
+}
