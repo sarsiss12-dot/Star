@@ -10,8 +10,8 @@ Görev: [`LIMAN-HARITA-SECIM0.md`](../../LIMAN-HARITA-SECIM0.md). Yürüten: Cla
 | **B — düzenli ticaret** | **TAMAM** | Elle seçilen (otomatik en iyi olmayan) çift `freight` teklifinde, `contract.legs`, konvoy `source/target` ve teslim makbuzunda aynen (SP L4, Node E9, MP LH6). Mevcut `#cargoSource/#cargoTarget` select'leri yedek olarak kaldı. Geçersizleşen elle seçim sessizce değişmez (L7). |
 | **C — tek seferlik / stratejik / hediye** | **TAMAM** | `{t:'cargo',r,v}` isteğe bağlı `source`+`target` taşır; `normalizeDeal` → `dealItemKey` → imza → `freightPlan` → `executeDeal` → konvoy boyunca korunur (Node E1–E9, SP L5/L6, MP LH1/LH2). Tek / bozuk / gizli / yabancı / aynı sistem → bütün teklif yan etkisiz ret. Otomatiğe sessiz dönüş yok (E4/E7/E8). Hediye tek yön, ilişki yalnız varışta bir kez (L6). Stratejik kargo açık çiftle (E9). |
 | **D — MP güvenliği** | **TAMAM** (emülasyon) | Mevcut `offer/counter/respond/quote/gift` zarfı; yeni komut / mesaj tipi / paket alanı yok (`gift`'e isteğe bağlı `source`+`port` anahtarı). Host son onayda yeniden denetler. MP8 LH 100/9 **8/0**, 500/16 **8/0**; Node M1–M4 4/0. Kötü niyetli ham komutlar 0 mutasyon, aynı `cid` tek sözleşme, C aynasında B'nin seçim izi yok, gizli liman aday değil. |
-| **E — Save8 / RNG / regresyon** | **TAMAM** | Çiftsiz dünyada 3 tohum × 36 ay Save8 + RNG K0 ile her ay bayt bayt aynı; sentetik ticaret dünyasında `G.commerce` / Save8 / RNG aynı; K0 kaydı adayda açılır ve bayt bayt aynı yeniden yazılır (5/0). Tam Node yeni FAIL paketi 0. Chromium regresyonları 14 koşu, FAIL 0 (§9). |
-| **F — mobil / CPU** | ⟨F⟩ | ⟨PERF⟩ |
+| **E — Save8 / RNG / regresyon** | **TAMAM** | Çiftsiz dünyada 3 tohum × 36 ay Save8 + RNG K0 ile her ay bayt bayt aynı; sentetik ticaret dünyasında `G.commerce` / Save8 / RNG aynı; K0 kaydı adayda açılır ve bayt bayt aynı yeniden yazılır (5/0). Tam Node yeni FAIL paketi 0. Chromium MP regresyonları 14 koşu FAIL 0; SP ticaret / Borsa regresyonlarında 4 test 0 FAIL, 2 eski testte 12 FAIL K0'da birebir aynı (önceden var, §9). |
+| **F — mobil / CPU** | **KISMEN** | Normal ve Diplomasi kipinde kare başına `route/preview/freightPlan` çağrısı **0** (SP L8 + kare ölçümü sayaçları); seçim kipinde değerlendirme yalnız çift başına bir kez. Ay maliyeti ABBA gürültü içinde (500/16 N40 p50 +%0,2, p95 −%14,6; A/A ±%0,4) ve Save8 SHA iki kolda aynı. Kare süresi (Chromium `View.draw`): ortalama farklar A/A bandında, 500/16 p95 ≤ +%7,4; **100/9 p95 +%18 / +%25 (A/A +%10 / +%8)** — 0,1 ms zamanlayıcı çözünürlüğünde 0,2 ms (2 adım). +%5 eşiği kare p95'inde açıkça kanıtlanamadı → KISMEN. Fiziksel Android NOT RUN. |
 
 - Değişen çalışma zamanı dosyaları: `commerce.js`, `diplomacy.js`, `commerce-ui.js` (yeni `PortPick` bloğu + üç akış), `ui.js` (dört kanca), `main.js` (`encodeOffer` bir satır), `index.html` (tek CSS bloğu). MP: `research/mp0/mp-core.js`, `research/mp6/client/guest-stars.js`, `research/mp71/client/mp71-dip.js`. `RELEASE-MANIFEST.json` yalnız bu altı çalışma zamanı dosyasının SHA'sı.
 - Kimlik aynı: **96h10p58 / MP.8.9b57**, Save8 **v8**, MP paket **4**, protokol **1**. Seçim taslağı Save8'e / MP paketine girmez; imzalanmış sözleşme mevcut `legs[].source/target` alanlarında.
@@ -183,11 +183,51 @@ Sonuç evreleri ayrı ölçüldü: seçim (`pickDone` → `PortPick.s.res`), ön
 | `MP8_SCEN=CB` (P61 Konsey–Borsa) | **3/0** | |
 | `browser-96h10.cjs` (PWA) | **27/0** | |
 
-PR #97 5 sıçrama kuralı Node'da (`ticaret_menzil*`, tam koşuda) ve bu fazın E7 / SP L4–L5 rota denetimlerinde; ayrı bir tarayıcı senaryosu yok.
+PR #97 5 sıçrama kuralı Node'da (`ticaret_menzil*`, tam koşuda) ve bu fazın E7 / SP L4–L5 rota denetimlerinde, ayrıca `browser-ticaret-menzil5-sp.cjs` (aşağıda).
+
+Tek oyunculu ticaret / Borsa tarayıcı regresyonları (hız düzeltmesinden sonra, aday kökü, sırayla; `regresyon/sp-<ad>.txt`):
+
+| Test | Aday | K0 (`STARS_ROOT=<K0>`) | Not |
+| --- | --- | --- | --- |
+| `browser-ticaret-menzil5-sp.cjs` (PR #97) | **15/0** | — | |
+| `browser-borsa-sade-panel0-sp.cjs` (PR #99) | **21/0** | — | |
+| `browser-borsa-ilan-suresiz0-sp.cjs` (PR #100) | **24/0** | — | |
+| `browser-p59-borsa-sp.cjs` | **18/0** | — | |
+| `browser-ticaret-tamamlama0-sp.cjs` | 9/6 | 9/6 | U1 ×3 (`taslakta 25 mineral`, `undefined !== 25`) ve U5 ×3; **K0'da aynı vakalar aynı iletiyle FAIL** → bu fazdan bağımsız, önceden var |
+| `browser-ticaret-son-eksikler0-sp.cjs` | 18/6 | 18/6 | V6 ×3 (`yenileme düğmesi`) ve V8 ×3 (`/Gereken transit izni/`); **K0'da aynı** → önceden var |
+
+İki eski SP testinin FAIL'leri K0'da (PR #102) birebir aynı iletiyle tekrarlandığı için bu fazın gerilemesi değildir; kökleri bu fazda incelenmedi (AÇIK, §12). Muhtemel kaynak sonraki fazların R1 (anlık mal kapalı) ve transit / yenileme akışı değişiklikleri; doğrulanmadı.
 
 ## 10. Performans (F)
 
-⟨PERFDETAY⟩
+Araçlar: ay maliyeti `research/ticaret-teslim-degeri0/perf-abba.cjs` (aynı Node süreci, ABBA, gerçek saat, örnek başına Save8 SHA); kare maliyeti `research/liman-harita-secim0/perf-frame.cjs` (aynı Chromium, iki bağlam, 844×390 dokunmatik, ABBA, her turda kip başına 121 kare; normal / Diplomasi / seçim kipi; `Commerce.route/preview/freightPlan` sayaçları). Her ölçümün A/A eşi (K0 ↔ K0) gürültü bandıdır. Kayıtlar 60. ay (`kayit-uret.cjs`): ULU / 11 AI tohum 11, 500 / 16 AI tohum 404. Kanıt `perf/`.
+
+### 10.1 Ay maliyeti (K0 → aday)
+
+| Kayıt | N | ABBA p50 | ABBA p95 | ABBA ort. | A/A p50 | A/A p95 | Save8 SHA |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ULU / 11, ay 60 | 24 | −%2,24 | −%1,23 | +%2,03 | +%19,86 | +%1,66 | aynı (`e96f2bee…`) |
+| 500 / 16, ay 60 | 24 | +%4,83 | +%12,34 | +%4,76 | −%1,75 | −%2,51 | aynı (`c5ca3ae4…`) |
+| 500 / 16, ay 60 | 40 | **+%0,22** | **−%14,63** | −%3,57 | +%0,01 | +%0,44 | aynı |
+
+N=24 500 koşusu oynak çıktığı için N=40 ile yinelendi; N=40'ta medyan fark A/A ile aynı düzeyde, p95 adayda daha düşük (gürültü). Yeni kod ay adımına girmez (AI çift vermez; `freightPlan` `fixed` dalı yalnız açık çiftle); `oppMean`/`tickMean` (ticaret fırsatı / Commerce.tick ortalaması) farkı ≤ 0,7 ms. Ay maliyeti için sonuç: **gürültü içinde, gerileme yok**.
+
+### 10.2 Kare maliyeti (Chromium `View.draw`, ms; 10 tur ABBA, kip başına n=1210)
+
+| Durum | Kip | K0 p50 / p95 / ort. | Aday p50 / p95 / ort. | Fark p50 / p95 | A/A fark p50 / p95 | A/A ort. farkı | Aday ort. farkı |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 100 / 9 | normal | 0,7 / 1,1 / 0,734 | 0,7 / 1,3 / 0,746 | 0 / **+%18,2** | 0 / +%10 | +%2,0 | +%1,6 |
+| 100 / 9 | Diplomasi | 0,7 / 1,2 / 0,795 | 0,7 / 1,5 / 0,781 | 0 / **+%25** | 0 / +%8,3 | −%4,1 | −%1,8 |
+| 500 / 16 | normal | 1,2 / 2,0 / 1,253 | 1,1 / 1,9 / 1,222 | −%8,3 / −%5 | +%10 / +%6,3 | +%2,6 | −%2,5 |
+| 500 / 16 | Diplomasi | 1,1 / 1,96 / 1,234 | 1,2 / 2,1 / 1,289 | +%9,1 / +%7,4 | 0 / +%2,4 | −%1,3 | +%4,5 |
+| 100 / 9 | seçim (yalnız aday) | — | 0,7 / 1,2 / 0,802 | — | — | — | — |
+| 500 / 16 | seçim (yalnız aday) | — | 1,2 / 1,8 / 1,285 | — | — | — | — |
+
+- Kare başına `Commerce.route` / `preview` / `freightPlan` çağrısı: K0 ve aday, normal / Diplomasi / seçim kipinde **0** (sayaçlar boş; seçim kipinde değerlendirme dokunuşta).
+- Chromium `performance.now` bu bağlamda 0,1 ms'ye yuvarlanır; kare ~0,7–2 ms olduğundan p95 farkları 1–4 adım. 100/9'da p95 farkı 0,2 ms (2 adım), A/A'da 0,1 ms (1 adım). Ortalamalar A/A bandı içinde. Aday her karede `PortPick.s` boşsa hemen dönen bir sarmalayıcı ekler; başka iş yok.
+- Seçim kipi (yalnız açıkken) ortalaması normal kipe göre 100/9'da +%7,5, 500/16'da +%5 (⚓ adaylar + şerit).
+- **Karar KISMEN:** rota taraması 0 şartı TAMAM; ay maliyeti gürültü içinde; kare p95 +%5 eşiği 100/9'da zamanlayıcı çözünürlüğü yüzünden kanıtlanamadı (fark A/A'nın iki katı, mutlak 0,2 ms). Fiziksel Android ölçümü NOT RUN.
+- İlk kare ölçümleri (`perf/hiz-hatasi-oncesi/`) §3.3'teki hız hatası yüzünden geçersiz: aday kolu seçim kipinden sonra akan oyunu çiziyordu. Karar için kullanılmadı, tarihsel kayıt olarak saklandı.
 
 ## 11. Gizlilik
 
@@ -198,6 +238,7 @@ PR #97 5 sıçrama kuralı Node'da (`ticaret_menzil*`, tam koşuda) ve bu fazın
 
 ## 12. Açık kalanlar / NOT RUN
 
+- Eski SP testleri `browser-ticaret-tamamlama0-sp.cjs` U1 / U5 ve `browser-ticaret-son-eksikler0-sp.cjs` V6 / V8: K0'da da FAIL (§9); bu fazda dokunulmadı, kök AÇIK.
 - **Borsa `boardOnceCap` misafir "Uygun rota yok" yanlış önizlemesi: AÇIK.** Borsa ilan akışı bu fazda değişmedi (kapsam dışı; görev §1-D).
 - Borsa ilanına liman bağlama: kapsam dışı / ayrı karar.
 - Transit izni gerektiren koridorda açık çift: motor `freightPlan` aynı `route` / izin kapısını kullanır (E7 ambargo / savaş, 6 sıçrama aktarma); ayrı bir "izin iste → açık çift" uçtan uca tarayıcı senaryosu koşulmadı.

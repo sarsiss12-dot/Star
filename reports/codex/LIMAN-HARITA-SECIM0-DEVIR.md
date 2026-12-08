@@ -36,6 +36,8 @@ Sonuç: [LIMAN-HARITA-SECIM0-SONUC.md](LIMAN-HARITA-SECIM0-SONUC.md).
 
 - MP testinde host hızını art arda değiştirirken `speed` komutunun 700 ms aralık sınırı (`SPEED_GAP`) var: ikinci komut `rate-limited` olur, oyun akmaya devam eder (LH6 ilk aralıklı FAIL kökü, `mp8-lh6-tani-iz.txt`). Duraklatmayı `G.speed===0` ile doğrulayın.
 
+- `PortPick.start` pencere / panel kapatırken `UI.closeModal()`'ı yalnız `#modal` gerçekten açıksa çağırmalı: `closeModal` açık pencere yokken de hızı `modalPrevSpeed`'e döndürür (duraklatılmış oyun akardı; SP L9).
+
 - **Yeni bir anlaşma yolu** fiziksel kargo maddesi üretiyorsa `source/target`'ı ya hiç koymayın ya ikisini birlikte koyun; tek alan teklifi düşürür.
 - `freightPlan` `fixed` dalı `goods` içindeki ilk çiftli maddeye bakar; AI hiçbir zaman çift vermez (AI ticaret yolu ve Save8 / RNG aynı — `liman_harita_secim0_equivalence_test.js`).
 - `pkgItem`'da pilot olmayan kargonun fazla anahtarı K0'da da paketten geçer (normalize bilinmeyen alanları kopyalamaz); bu fazda değiştirilmedi.
