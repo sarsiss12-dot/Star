@@ -6,7 +6,7 @@ Görev: [`LIMAN-HARITA-SECIM0.md`](../../LIMAN-HARITA-SECIM0.md). Yürüten: Cla
 
 | Kapı | Karar | Kısa gerekçe |
 | --- | --- | --- |
-| **A — UX** | **TAMAM** (emülasyon) | Düzenli sözleşme formu, müzakere masası (iki yön ayrı) ve hediye menüsünde HARİTADAN ÇIKIŞ / VARIŞ seçimi. Harita Diplomasi zeminine geçer, yalnız görünür + kimliği bilinen limanlar ⚓ işaretlenir, tek dokunuş yalnız aday seçer (filo / ralli / fetih / konvoy tetiklenmez), seçim şeridi küçültülebilir. ONAYLA formu geri açar, teklif göndermez. VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme / MP kopma temiz iptal. SP Chromium 3 görünüm 24/0; K0 0/3 (+21 NOT RUN). |
+| **A — UX** | **TAMAM** (emülasyon) | Düzenli sözleşme formu, müzakere masası (iki yön ayrı) ve hediye menüsünde HARİTADAN ÇIKIŞ / VARIŞ seçimi. Harita Diplomasi zeminine geçer, yalnız görünür + kimliği bilinen limanlar ⚓ işaretlenir, tek dokunuş yalnız aday seçer (filo / ralli / fetih / konvoy tetiklenmez), seçim şeridi küçültülebilir. ONAYLA formu geri açar, teklif göndermez. VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme / MP kopma temiz iptal. SP Chromium 3 görünüm 27/0 (L9 oyun hızı dahil); K0 0/3 (+21 NOT RUN). |
 | **B — düzenli ticaret** | **TAMAM** | Elle seçilen (otomatik en iyi olmayan) çift `freight` teklifinde, `contract.legs`, konvoy `source/target` ve teslim makbuzunda aynen (SP L4, Node E9, MP LH6). Mevcut `#cargoSource/#cargoTarget` select'leri yedek olarak kaldı. Geçersizleşen elle seçim sessizce değişmez (L7). |
 | **C — tek seferlik / stratejik / hediye** | **TAMAM** | `{t:'cargo',r,v}` isteğe bağlı `source`+`target` taşır; `normalizeDeal` → `dealItemKey` → imza → `freightPlan` → `executeDeal` → konvoy boyunca korunur (Node E1–E9, SP L5/L6, MP LH1/LH2). Tek / bozuk / gizli / yabancı / aynı sistem → bütün teklif yan etkisiz ret. Otomatiğe sessiz dönüş yok (E4/E7/E8). Hediye tek yön, ilişki yalnız varışta bir kez (L6). Stratejik kargo açık çiftle (E9). |
 | **D — MP güvenliği** | **TAMAM** (emülasyon) | Mevcut `offer/counter/respond/quote/gift` zarfı; yeni komut / mesaj tipi / paket alanı yok (`gift`'e isteğe bağlı `source`+`port` anahtarı). Host son onayda yeniden denetler. MP8 LH 100/9 **8/0**, 500/16 **8/0**; Node M1–M4 4/0. Kötü niyetli ham komutlar 0 mutasyon, aynı `cid` tek sözleşme, C aynasında B'nin seçim izi yok, gizli liman aday değil. |
@@ -64,9 +64,11 @@ K0 Node: **0/13** (`node-k0.log`). K0 SP: **0/3 + 21 NOT RUN** (`browser-sp-k0.l
 
 Ayrıntı devir belgesinde. `PortPick` seçim kipi: Diplomasi harita zemini, ⚓ adaylar (kadraj dışı çizilmez), çift başına tek değerlendirme (`evals`), kare başına rota sorgusu yok, her kanvas dokunuşunu tüketir; ÇIKIŞ / VARIŞ adımları, gerekçe satırı, lejant, ONAYLA / VAZGEÇ, küçültme. Üç akış: form `.ppFormRow` + `#cargoPortMode`, masa `.ppDeal[data-side]`, hediye `.ppGift`.
 
+- **Bulgu + düzeltme (kendi kodumuzda, kare ölçümünde yakalandı):** `PortPick.start` açık pencere / diplomasi panelini kapatmak için koşulsuz `UI.closeModal()` çağırıyordu. `UI.closeModal` açık pencere yokken de oyun hızını `prePause||modalPrevSpeed||1`'e döndürür; duraklatılmış oyunda seçim kipi başlayınca oyun kendiliğinden akıyordu (görev "otomatik hız değişikliği yok"). Artık yalnız gerçekten açık pencere / panel kapatılır (`commerce-ui.js`, manifest SHA güncellendi). SP L9 bunu üç görünümde doğrular; düzeltme öncesi kodla FAIL (`{"a":{"pick":true,"speed":2}…}`). Bu hata ilk kare ölçümlerini de bozmuştu (aday kolu seçimden sonra akan oyunu çiziyordu): o ölçümler `perf/hiz-hatasi-oncesi/` altında yalnız tarihsel kayıt, karar için kullanılmadı.
+
 ## 4. SP Chromium (T1 / T2 / T3)
 
-`node tests/browser-liman-harita-secim0-sp.cjs` (3 görünüm × L1–L8): **24/0** (`browser-sp.log`, ekran görüntüleri `browser-sp/`). K0 (`STARS_ROOT=<K0> LHS_BASELINE=1`): **0/3, 21 NOT RUN**.
+`node tests/browser-liman-harita-secim0-sp.cjs` (3 görünüm × L1–L9): **27/0** (`browser-sp.log`, ekran görüntüleri `browser-sp/`). L9 eklenmeden önceki koşu 24/0 (`browser-sp-L9-oncesi-24.log`); L9 hız düzeltmesi öncesi kodla FAIL (`browser-sp-L9-hizduzeltmesi-oncesi-FAIL.txt`). K0 (`STARS_ROOT=<K0> LHS_BASELINE=1`): **0/3, 21 NOT RUN**.
 
 | Adım | Ne doğrulanır |
 | --- | --- |
@@ -78,6 +80,7 @@ Ayrıntı devir belgesinde. `PortPick` seçim kipi: Diplomasi harita zemini, ⚓
 | L6 | Hediye: Otomatik / Haritadan seç → tek yön konvoy, ilişki imzada değişmez, varışta bir kez (+10) |
 | L7 | Geçersizleşen elle seçim: boş değerli seçenek, "Teklif bu hâliyle gönderilmez", sözleşme 0; "Otomatik uygun liman bul" bilinçli dönüş |
 | L8 | Çizim bütçesi: kadraj dışı aday çizilmez, kip kapalıyken 0, kare başına `route/preview/freightPlan` 0 |
+| L9 | Oyun hızı: duraklatılmış oyunda masadan seçim başlat + VAZGEÇ → hız 0 kalır; pencere yokken `PortPick.start` + iptal → 0; hız 2'de form → seçim → 2 (otomatik hız oynaması yok) |
 
 ## 5. Node (motor + MP)
 

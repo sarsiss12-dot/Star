@@ -1,5 +1,5 @@
 {
- "pass": 24,
+ "pass": 27,
  "fail": 0,
  "notRun": 0,
  "results": [
@@ -225,6 +225,28 @@
    "off": 0
   },
   {
+   "name": "800x360 L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok)",
+   "status": "PASS",
+   "a": {
+    "pick": true,
+    "speed": 0
+   },
+   "b": {
+    "pick": false,
+    "speed": 0
+   },
+   "c": {
+    "pick": true,
+    "speed": 0,
+    "after": 0
+   },
+   "formSpeed": 0,
+   "d": {
+    "pick": true,
+    "speed": 2
+   }
+  },
+  {
    "name": "844x390 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
    "status": "PASS",
    "src": [
@@ -446,6 +468,28 @@
    "off": 0
   },
   {
+   "name": "844x390 L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok)",
+   "status": "PASS",
+   "a": {
+    "pick": true,
+    "speed": 0
+   },
+   "b": {
+    "pick": false,
+    "speed": 0
+   },
+   "c": {
+    "pick": true,
+    "speed": 0,
+    "after": 0
+   },
+   "formSpeed": 0,
+   "d": {
+    "pick": true,
+    "speed": 2
+   }
+  },
+  {
    "name": "915x412 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
    "status": "PASS",
    "src": [
@@ -665,6 +709,28 @@
     "plan": 0
    },
    "off": 0
+  },
+  {
+   "name": "915x412 L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok)",
+   "status": "PASS",
+   "a": {
+    "pick": true,
+    "speed": 0
+   },
+   "b": {
+    "pick": false,
+    "speed": 0
+   },
+   "c": {
+    "pick": true,
+    "speed": 0,
+    "after": 0
+   },
+   "formSpeed": 0,
+   "d": {
+    "pick": true,
+    "speed": 2
+   }
   }
  ],
  "metrics": {

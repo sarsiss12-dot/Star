@@ -1,0 +1,143 @@
+{
+ "roots": [
+  "/tmp/claude-0/s/356252736442/scratchpad/k0-liman",
+  "/home/user/Star"
+ ],
+ "tur": 4,
+ "cases": {
+  "100-9": {
+   "normal": {
+    "K0": {
+     "n": 484,
+     "p50": 0.7,
+     "p95": 1.5,
+     "mean": 0.843
+    },
+    "aday": {
+     "n": 484,
+     "p50": 0.9,
+     "p95": 1.5,
+     "mean": 0.944
+    },
+    "fark": {
+     "p50": 28.57,
+     "p95": 0
+    }
+   },
+   "diplomasi": {
+    "K0": {
+     "n": 484,
+     "p50": 0.8,
+     "p95": 1.7,
+     "mean": 0.884
+    },
+    "aday": {
+     "n": 484,
+     "p50": 0.9,
+     "p95": 1.8,
+     "mean": 1.086
+    },
+    "fark": {
+     "p50": 12.5,
+     "p95": 5.88
+    }
+   },
+   "secim": {
+    "K0": null,
+    "aday": {
+     "n": 484,
+     "p50": 1,
+     "p95": 1.6,
+     "mean": 1.133
+    }
+   },
+   "calls": {
+    "K0": {
+     "normal": {},
+     "diplomasi": {}
+    },
+    "aday": {
+     "normal": {
+      "route": 0,
+      "freightPlan": 0
+     },
+     "diplomasi": {
+      "route": 0,
+      "freightPlan": 0
+     },
+     "secim": {
+      "route": 0,
+      "freightPlan": 0
+     }
+    }
+   }
+  },
+  "500-16": {
+   "normal": {
+    "K0": {
+     "n": 484,
+     "p50": 1.1,
+     "p95": 1.8,
+     "mean": 1.208
+    },
+    "aday": {
+     "n": 484,
+     "p50": 1.3,
+     "p95": 2.5,
+     "mean": 1.417
+    },
+    "fark": {
+     "p50": 18.18,
+     "p95": 38.89
+    }
+   },
+   "diplomasi": {
+    "K0": {
+     "n": 484,
+     "p50": 1.2,
+     "p95": 2.385,
+     "mean": 1.381
+    },
+    "aday": {
+     "n": 484,
+     "p50": 1.2,
+     "p95": 2.6,
+     "mean": 1.429
+    },
+    "fark": {
+     "p50": 0,
+     "p95": 9.01
+    }
+   },
+   "secim": {
+    "K0": null,
+    "aday": {
+     "n": 484,
+     "p50": 1.2,
+     "p95": 2.185,
+     "mean": 1.443
+    }
+   },
+   "calls": {
+    "K0": {
+     "normal": {},
+     "diplomasi": {}
+    },
+    "aday": {
+     "normal": {
+      "route": 0,
+      "freightPlan": 0
+     },
+     "diplomasi": {
+      "route": 0,
+      "freightPlan": 0
+     },
+     "secim": {
+      "route": 0,
+      "freightPlan": 0
+     }
+    }
+   }
+  }
+ }
+}
