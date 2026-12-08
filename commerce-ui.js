@@ -226,7 +226,8 @@ const PortPick={s:null,drawn:0,
   if(!s.targets.length){say(to===me?'Varış için kendi Ticaret Limanın yok':'Karşı tarafın bildiğin bir varış limanı yok','war');return false;}
   if(s.source!==null&&!s.sources.includes(s.source))s.msg='Önceki çıkış limanı artık seçilebilir değil; yeniden seç.';
   if(s.target!==null&&!s.targets.includes(s.target))s.msg='Önceki varış limanı artık seçilebilir değil; yeniden seç.';
-  this._internal=true;try{UI.closeModal();if($('diploPane')?.classList.contains('show'))UI.act('closeDiplo');}finally{this._internal=false;}
+  /* yalnız gerçekten açık pencere kapanır: UI.closeModal açık pencere yokken de hızı modalPrevSpeed'e döndürür (duraklatılmış oyun kendiliğinden akardı) */
+  this._internal=true;try{if(!$('modal')?.classList.contains('hidden'))UI.closeModal();if($('diploPane')?.classList.contains('show'))UI.act('closeDiplo');}finally{this._internal=false;}
   this.s=s;this.mode('diplomasi');
   const focus=G.sys[s.step==='source'?(s.source??s.sources[0]):(s.target??s.targets[0])];if(focus)View.panTo(focus.x,focus.y);
   if(!this.keyBound){this.keyBound=true;document.addEventListener('keydown',ev=>{if(!this.s||ev.key!=='Escape'&&ev.key!=='Esc')return;ev.preventDefault();ev.stopImmediatePropagation();this.cancel(null,true);},true);}

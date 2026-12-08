@@ -1,0 +1,2 @@
+✗ 844x390 L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok) — masa: {"a":{"pick":true,"speed":2},"b":{"pick":false,"speed":2}}
+GEÇEN: 0 KALAN: 1 NOT RUN: 8

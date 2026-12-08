@@ -14,7 +14,8 @@
    L5 müzakere masası tek seferlik kargo (iki yön ayrı çift) → TEKLİFİ SUN → sözleşme / konvoy / teslim aynı çift.
    L6 hediye: Otomatik liman / Haritadan seç → giftDo → tek yönlü konvoy seçilen çift; ilişki yalnız varışta bir kez.
    L7 geçersizleşen elle seçim: sessiz değişim yok (geçersiz seçenek seçili, gerekçe, teklif gitmez), "Otomatik uygun liman bul" bilinçli dönüş.
-   L8 çizim bütçesi: yakın zoom'da kadraj dışı aday çizilmez; kip kapalıyken çizim 0; kare başına rota sorgusu 0. */
+   L8 çizim bütçesi: yakın zoom'da kadraj dışı aday çizilmez; kip kapalıyken çizim 0; kare başına rota sorgusu 0.
+   L9 oyun hızı: seçim kipi oyunun hızını kendiliğinden değiştirmez (duraklatılmış oyun duraklı kalır). */
 const path=require('path'),fs=require('fs'),assert=require('assert/strict');
 const {chromium}=require(require.resolve('playwright',{paths:[path.join(__dirname,'node_modules'),__dirname]}));
 const root=path.resolve(process.env.STARS_ROOT||path.join(__dirname,'..'));
@@ -212,6 +213,19 @@ function setupPorts(){
       PortPick.cancel(null,false);const off=[];await new Promise(res=>{let k=0;const f=()=>{off.push(PortPick.drawn);if(++k<10)requestAnimationFrame(f);else res();};requestAnimationFrame(f);});
       return {all,zoomedMax:Math.max(...frames),zoomedMin:Math.min(...frames),q,off:Math.max(...off)};},[F.s2]);
     assert.ok(r.zoomedMax<r.all,'yakın zoom kadraj dışını atladı: '+JSON.stringify(r));assert.equal(r.off,0);assert.deepEqual(r.q,{route:0,preview:0,plan:0},'kare başına rota / önizleme yok');return r;});
+
+  await test(view+' L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok)',async()=>{
+    await closeAll();await page.evaluate(()=>UI.setSpeed(0));
+    await page.evaluate(o=>{UI.openDeal(o);UI.deal.give=[{t:'cargo',r:'min',v:30}];UI.deal.want=[];UI.deal.cargoMode=true;UI.drawDeal();},F.o);
+    await tap('#diploPane .ppDeal[data-side="give"] [data-x="give:source"]');const a=await page.evaluate(()=>({pick:!!PortPick.s,speed:G.speed}));
+    await tap('#ppCancel');const b=await page.evaluate(()=>({pick:!!PortPick.s,speed:G.speed}));
+    await closeAll();await page.evaluate(()=>UI.setSpeed(0));await page.evaluate(()=>{PortPick.start('perf',{partner:G.emps.find(x=>x.id!==0&&!x.dead&&!x.wild&&G.p.contact[x.id]).id,back(){}});});
+    const c=await page.evaluate(()=>{const r={pick:!!PortPick.s,speed:G.speed};PortPick.cancel(null,false);r.after=G.speed;return r;});
+    await closeAll();await page.evaluate(()=>UI.setSpeed(2));await page.evaluate(o=>UI.act('commerceNew',o),F.o);const formSpeed=await page.evaluate(()=>G.speed);
+    await tap('#cargoPickSource');const d=await page.evaluate(()=>({pick:!!PortPick.s,speed:G.speed}));await tap('#ppCancel');
+    await page.evaluate(()=>{UI.closeModal();UI.setSpeed(0);});
+    assert.ok(a.pick&&b.speed===0&&a.speed===0,'masa: '+JSON.stringify({a,b}));assert.ok(c.pick&&c.speed===0&&c.after===0,'pencere yokken: '+JSON.stringify(c));
+    assert.ok(d.pick&&d.speed===2,'formdan: '+JSON.stringify({formSpeed,d}));return {a,b,c,formSpeed,d};});
 
   M.errors=errors.slice(0,20);if(errors.length)console.log(view+' sayfa hataları: '+errors.slice(0,5).join(' | '));
   await ctx.close();}
