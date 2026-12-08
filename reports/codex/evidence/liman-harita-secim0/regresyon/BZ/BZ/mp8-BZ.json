@@ -1,0 +1,338 @@
+{
+ "results": [
+  {
+   "name": "BZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10334
+  },
+  {
+   "name": "BZ0 fikstür: Konsey + borsaKur, host / B / C limanları, temaslı AI ilanları (BS0 ile aynı)",
+   "status": "PASS",
+   "ms": 1141
+  },
+  {
+   "name": "BZ1 B: hazır 90 gün + Süresiz aç / kapat / aç ve karışık dokunuşlar yerinde (panel değiştirme 0, host komutu 0, kart = taslak); host ve C değişmez",
+   "status": "PASS",
+   "ms": 11576
+  },
+  {
+   "name": "BZ2 B süresiz ilanı dokunuşla verir → host until = boardOpenEnd, ücret eşleşmede, Etki aynı; B İlanlarım ve C Pazar \"Süresiz\"",
+   "status": "PASS",
+   "ms": 15587
+  },
+  {
+   "name": "BZ3 C sonlu 90 gün → B \"90 gün\"; B hattı kopar / döner → \"Süresiz\" kalır; host 2000 gün ileri → B açık, C süresi doldu",
+   "status": "PASS",
+   "ms": 19945
+  },
+  {
+   "name": "BZ4 host kaydeder → YENİ oda → DEVAM ET: ilan defteri birebir (until 9e15); B yeni kodla döner, \"Süresiz\" görür; İPTAL → cancelled, ücret yok",
+   "status": "PASS",
+   "ms": 11340
+  }
+ ],
+ "metrics": {
+  "scen": "BZ",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 885,
+    "buildMs": 942,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 1041,
+    "buildMs": 1097,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 5.5,
+      "p95": 5.5,
+      "max": 5.5
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 18,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 27.8,
+       "p95": 27.8,
+       "max": 27.8
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.2,
+       "p95": 1.2,
+       "max": 1.2
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 67.3,
+       "p95": 67.3,
+       "max": 67.3
+      },
+      "refresh": {
+       "n": 1,
+       "med": 2.7,
+       "p95": 2.7,
+       "max": 2.7
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 14240,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "bz": {
+   "fx": {
+    "raw": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "viewer": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   "bz1": {
+    "taps": 16,
+    "tr": [
+     [
+      "days:90",
+      false,
+      90
+     ],
+     [
+      "forever:toggle",
+      true,
+      90
+     ],
+     [
+      "mode:monthly",
+      true,
+      90
+     ],
+     [
+      "months:-1",
+      true,
+      90
+     ],
+     [
+      "forever:toggle",
+      false,
+      90
+     ],
+     [
+      "days:360",
+      false,
+      360
+     ],
+     [
+      "days:-30",
+      false,
+      330
+     ],
+     [
+      "forever:toggle",
+      true,
+      330
+     ],
+     [
+      "pmode:fixed",
+      true,
+      330
+     ],
+     [
+      "forever:toggle",
+      false,
+      330
+     ],
+     [
+      "days:90",
+      false,
+      90
+     ],
+     [
+      "forever:toggle",
+      true,
+      90
+     ],
+     [
+      "mode:once",
+      true,
+      90
+     ],
+     [
+      "free",
+      true,
+      90
+     ],
+     [
+      "forever:toggle",
+      false,
+      90
+     ],
+     [
+      "forever:toggle",
+      true,
+      90
+     ]
+    ]
+   },
+   "bz2": {
+    "id": 6,
+    "until": "9000000000000000",
+    "bh": "#6 · AçıkSüresiz",
+    "ch": "#6 · Saf Akıl AğıSüresiz"
+   },
+   "idB": 6,
+   "bz3": {
+    "LC": {
+     "id": 7,
+     "span": 90
+    },
+    "b90": "#7 · Yeşil Birlik90 gün",
+    "back": "#6 · AçıkSüresiz",
+    "t": {
+     "b": "open",
+     "c": "expired",
+     "cPaid": 0
+    }
+   },
+   "saveId": "s-938fb664d400cb10",
+   "bz4": {
+    "code1": "5MU52",
+    "u": {
+     "until": 9000000000000000,
+     "st": "open",
+     "f": true
+    },
+    "bh": "#6 · AçıkSüresiz",
+    "c": {
+     "st": "cancelled",
+     "paid": 0,
+     "etk": 0
+    }
+   }
+  },
+  "relayPidBZ": 14812,
+  "errors": []
+ }
+}
