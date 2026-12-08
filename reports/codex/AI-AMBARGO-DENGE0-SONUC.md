@@ -13,7 +13,7 @@ Görev: [`AI-AMBARGO-DENGE0.md`](../../AI-AMBARGO-DENGE0.md). Yürüten: Claude 
 | **E — MP / gizlilik** | **§ doldurulacak** | |
 | **F — Save8 / RNG** | **TAMAM** | Tetiklenmeyen aylarda K0 ile her ay Save8 + RNG birebir. Bu, 3 tohumda 36 ayın 77'sinde denetlendi; ilk tetik ayına kadar tümü eşit. 30 K0 kampanya kaydı (60–240. ay) adayda açılıp bayt bayt aynı yeniden yazılıyor (35/0). Gözlemci ↔ çıplak 8/8 ve tekrar 2/2 koşu ay ay eşit. Yeni Save8 alanı / şema yok. |
 | **G — AI doğal denge** | **KISMEN** | Savaş çift-ayı 100/9'da 214 → 115, 500/16'da 944 → 640 (tohum 404 hariç); silahlı gemi 23,0 → 25,2 ve 81,5 → 84,0; koloni ve yaşayan AI aynı bantta. **Plasebo bandı ölçülmedi.** 10 doğal koşunun 1'i (500/16 tohum 404, aday) 186. ayda kesildi: pasif insan devletin tek kolonisini Hiçlik Sürüsü yuttu. Bu koşuda ambargo olayı yok; dünya 16. ayda ayrışıyor (§7.3). |
-| **H — performans** | **§ doldurulacak** | |
+| **H — performans** | **TAMAM** | ABBA ay süresi p95 farkı 5 kayıtta −%21,4 … +%1,2 (A/A −%9,3 … +%3,5). `embargoTick` ayda ≤1,1 ms ortalama. Tetiklenmeyen kayıtlarda iki kolun Save8'i aynı. Chromium kare ölçümü NOT RUN (etiket yalnız İLİŞKİ sayfasında; kare döngüsüne kanca yok). |
 | **I — saha** | **NOT RUN** | Fiziksel Android, gerçek internet / LAN, Render çalıştırılmadı. |
 
 - Değişen çalışma zamanı dosyaları: `diplomacy.js`, `commerce.js`, `ui.js`. MP istemcisi, mp-core, ayna ve relay **değişmedi**. `RELEASE-MANIFEST.json` yalnız bu üç SHA'yı içerir; `python3 tools/verify-release.py` → "DOĞRULANDI: 19 dosya; oyun build 96h10p58".
@@ -247,7 +247,35 @@ Bekleme kaydı `e.aiTalk['embargo:'+id]` devlet nesnesinin zaten Save8 v8'de ta�
 
 ## 8. Tam Node (KAPI E)
 
-@@RUNALL@@
+`STARS_TEST_WORKERS=3 node tests/run-all.js`. Aday: çalışma ağacı. K0: `git worktree` @ `a654a610`; worktree kullanıldı, çünkü `git archive` kopyasında `git show` gerektiren paketler çöker. Çıktılar `evidence/.../runall/`.
+
+| Kök | Paket | PASS | FAIL (doğrulama) | FAIL paketi | NOT RUN paketi |
+| --- | --- | --- | --- | --- | --- |
+| K0 (PR #103) | 277 | 7.058 | 49 | 13 | 15 |
+| aday | **279** | **7.069** | **49** | **13** | **16** |
+
+- Referansla (277 / 7.058 / 49 / 15) K0 birebir yeniden ölçüldü.
+- Aday farkı yalnız iki yeni paket:
+  - `ai_ambargo_denge0_test.js`: +11 PASS.
+  - `ai_ambargo_denge0_equivalence_test.js`: `STARS_CONTROL_ROOT` verilmediği için NOT RUN; kontrol kökle ayrıca 35/0 (§6).
+- FAIL listesi paket paket ve doğrulama sayısıyla **aynı** (`fail-k0.txt` ↔ `fail-aday.txt` farkı yalnız bu NOT RUN satırı). Yeni FAIL: **0**.
+- Eski FAIL paketleri (ikisinde de):
+  - `beta_fed_found0_events` 10/1
+  - `faz85e_event_inbox_continuity` 125/26
+  - `faz86e_diplomacy_center` 44/1
+  - `faz95c1_diplomacy` 25/7
+  - `faz95d_identity` 20/3 (bilinen Node v22 kayan nokta)
+  - `faz95e_news` 19/1
+  - `faz96c2_rebuild` 23/1
+  - `faz96e_federation` 28/1
+  - `faz96f3_demolition` 8/1
+  - `faz96h10_army_safety` 9/2
+  - `faz96h31_compact_construction` 14/1
+  - `faz96h8_campaign_cost` 10/2
+  - `faz96h9_invasion` 9/2
+- Koruma testleri: PR #103'te olduğu gibi `diplomacy.js` / `commerce.js` / `ui.js` için yeni strip adaptörü gerekmedi. `index.html` değişmedi. `faz85e` gibi hash / kaynak denetimleri K0'da da aynı iletiyle FAIL.
+- Tam koşunun yeniden yazdığı denetim dosyaları (`tests/audit-95d/...png`, `audit96e1`, `navy-95a-after-*.json`, `audit96g2/`) geri alındı; commit edilmedi.
+
 
 ## 9. Chromium (KAPI E) — sırayla
 
@@ -255,7 +283,31 @@ Bekleme kaydı `e.aiTalk['embargo:'+id]` devlet nesnesinin zaten Save8 v8'de ta�
 
 ## 10. Performans (KAPI F / H)
 
-@@PERF@@
+Araç: `research/ai-ambargo-denge0/perf-abba.cjs`. Bu, `research/ticaret-teslim-degeri0/perf-abba.cjs`'in kopyasıdır; ek olarak `embargoTick` ve `diploTick` gerçek saatini ölçer.
+
+Yöntem:
+- Aynı Node sürecinde iki ayrı vm çalışma zamanı; her örnek aynı K0 kampanya kaydından tek oyun ayı.
+- ABBA sırası, N=24 örnek / kol. İlk iki örnekte iki kolun Save8 SHA-256'sı karşılaştırılır.
+- A/A = K0 ↔ K0 (gürültü bandı). Sessiz makinede, başka iş yokken ve Chromium'dan önce koşuldu.
+- Kanıt: `evidence/.../perf/ab.json`, `aa.json`.
+
+| Kayıt | ABBA p50 | ABBA p95 | A/A p50 | A/A p95 | Ay p95 ms (K0 / aday) | `embargoTick` ort. ms (K0 / aday) | Save8 iki kol |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 100/9 tohum 11, 60. ay | +%18,1 | −%1,5 | −%3,9 | +%1,7 | 318 / 313 | 0,12 / 0,14 | aynı |
+| 100/9 tohum 11, 120. ay | −%6,1 | −%21,4 | −%10,4 | −%9,3 | 483 / 379 | 0,30 / 0,19 | aynı |
+| 500/16 tohum 11, 60. ay | +%0,4 | +%1,2 | +%2,5 | +%3,5 | 1.664 / 1.684 | 0,36 / 0,34 | aynı |
+| 500/16 tohum 404, 180. ay (kriz) | −%1,6 | −%4,8 | −%2,0 | −%4,9 | 4.990 / 4.752 | 1,01 / 1,09 | **farklı** (bu ay ambargo kararı değişiyor; beklenen) |
+| 500/16 tohum 11, 240. ay | +%2,2 | +%0,3 | −%3,1 | −%9,2 | 12.134 / 12.166 | 0,83 / 0,85 | aynı |
+
+- **p95 bütün kayıtlarda ≤ +%5** (en yüksek +%1,2). A/A bandı ±%10.
+- 100/9 60. ay p50 +%18 A/A bandının dışında. Ancak Save8 iki kolda aynı (aynı iş). Ortalama farkı +%9,7, A/A −%5,6; aynı kaydın p95'i −%1,5. 100/9 ayları 170–520 ms arasında dalgalanıyor. Bu tek değer gürültü sayıldı, kanıtlanmış bir regresyon değil.
+- `embargoTick` ayda ortalama 0,1–1,1 ms (p95 ≤1,8 ms); ay toplamının %0,05'inden az.
+  - Yeni karar yalnız eşik altındaki yönlerde `G.commerce.contracts` üzerinden tek geçiş yapar.
+  - Rota, `freightPlan` ve `tradeLinks` çağrısı yok.
+  - Tetiklenmeyen ayda ek iş yok: aynı Save8 ve RNG.
+- Chromium kare maliyeti ölçülmedi. Arayüz değişikliği yalnız İLİŞKİ sayfası açıkken çizilen tek etiket (harita / kare döngüsüne kanca yok). **NOT RUN** olarak yazıldı.
+- `Commerce.aiOpportunityTick` ortalaması iki kolda eşit (6,5 / 7,3; 20,9 / 18,4; 15,3 / 15,7; 13,8 / 12,2; 14,6 / 14,5 ms).
+
 
 ## 11. Gizlilik ve yetki
 
