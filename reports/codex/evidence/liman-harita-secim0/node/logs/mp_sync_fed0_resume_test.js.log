@@ -1,0 +1,4 @@
+PASS R1 aday paketi → yeni host: Barıştırma onayı, açık oy, gündem, tersane, bekleyen teklif korunur (son onayın yeni host'ta tek kez uygulanışı: mp_sync_fed0_peacewith W4)
+NOT RUN R2 bekleyen Barıştırma içeren aday paketi eski sürümde çökmeden ve anlaşılır gerekçeyle reddedilir
+NOT RUN R3 p33 kökünde üretilen MP paketi adayda açılır: açık oy, bekleyen teklif, tersane kuyruğu korunur; oy verilebilir
+GEÇEN: 1 KALAN: 0 NOT RUN: 2

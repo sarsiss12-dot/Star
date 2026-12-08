@@ -1,0 +1,7 @@
+PASS seed 11 orta/6 36 ay · çiftsiz kargo/hediye denemeleri yok,yok,yok,yok,yok,yok,yok,yok,yok,yok,yok,yok · Save8 + RNG her ay birebir
+PASS seed 22 orta/5 36 ay · çiftsiz kargo/hediye denemeleri yok,-,-,-,-,-,-,-,-,-,-,- · Save8 + RNG her ay birebir
+PASS seed 404 ulu/9 36 ay · çiftsiz kargo/hediye denemeleri yok,yok,yok,-,-,-,-,-,-,-,-,- · Save8 + RNG her ay birebir
+PASS sentetik ticaret dünyası: çiftsiz kargo + hediye [true,{"ok":true},true] + 200 gün konvoy · G.commerce / Save8 / RNG birebir
+PASS kontrol Save8 (36 ay) adayda açılır, yeniden kayıt bayt bayt aynı
+GEÇEN: 5 KALAN: 0
+EXIT 0

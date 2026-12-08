@@ -1,0 +1,4 @@
+✓ G1 · p57 biçimli defterli stratejik dünya açılır; stok aynı, anahtarlar 0 ile tamamlanır, oyun sürer
+✓ G2 · yalnız aet eksik ya da bozuk değer: sessiz doldurma yok, ret, açık dünya korunur
+✓ G3 · göç kapsam dışında etkisiz: stratejik kapalı ve tam anahtarlı dünyada aynı nesne, defter aynen
+GEÇEN: 3 KALAN: 0

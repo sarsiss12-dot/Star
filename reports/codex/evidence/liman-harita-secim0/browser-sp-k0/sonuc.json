@@ -1,0 +1,181 @@
+{
+ "pass": 0,
+ "fail": 3,
+ "notRun": 21,
+ "results": [
+  {
+   "name": "800x360 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: haritadan seçim düğmeleri yok (K0 beklenen FAIL)\n    at /home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:94:12\n    at async test (/home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:87:3"
+  },
+  {
+   "name": "800x360 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "800x360 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "800x360 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "800x360 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "800x360 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "800x360 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "800x360 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "844x390 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: haritadan seçim düğmeleri yok (K0 beklenen FAIL)\n    at /home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:94:12\n    at async test (/home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:87:3"
+  },
+  {
+   "name": "844x390 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "844x390 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "844x390 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "844x390 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "844x390 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "844x390 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "844x390 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "915x412 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: haritadan seçim düğmeleri yok (K0 beklenen FAIL)\n    at /home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:94:12\n    at async test (/home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-liman-harita-secim0-sp.cjs:87:3"
+  },
+  {
+   "name": "915x412 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "915x412 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "915x412 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "915x412 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "915x412 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "915x412 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş",
+   "status": "NOT RUN"
+  },
+  {
+   "name": "915x412 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0",
+   "status": "NOT RUN"
+  }
+ ],
+ "metrics": {
+  "root": "/tmp/claude-0/s/356252736442/scratchpad/k0-liman",
+  "base": true,
+  "views": {
+   "800x360": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "s2": 0,
+     "t1": 36,
+     "t2": 3,
+     "src": [
+      30,
+      0
+     ],
+     "dst": [
+      36,
+      3
+     ],
+     "depth": [
+      1,
+      2,
+      3
+     ]
+    },
+    "errors": []
+   },
+   "844x390": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "s2": 0,
+     "t1": 36,
+     "t2": 3,
+     "src": [
+      30,
+      0
+     ],
+     "dst": [
+      36,
+      3
+     ],
+     "depth": [
+      1,
+      2,
+      3
+     ]
+    },
+    "errors": []
+   },
+   "915x412": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "s2": 0,
+     "t1": 36,
+     "t2": 3,
+     "src": [
+      30,
+      0
+     ],
+     "dst": [
+      36,
+      3
+     ],
+     "depth": [
+      1,
+      2,
+      3
+     ]
+    },
+    "errors": []
+   }
+  }
+ }
+}

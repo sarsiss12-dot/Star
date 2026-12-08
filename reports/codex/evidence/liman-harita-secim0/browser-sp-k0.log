@@ -1,0 +1,28 @@
+800x360 fikstür {"o":1,"home":30,"s2":0,"t1":36,"t2":3,"src":[30,0],"dst":[36,3],"depth":[1,2,3]}
+✗ 800x360 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ — haritadan seçim düğmeleri yok (K0 beklenen FAIL)
+NOT RUN 800x360 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)
+NOT RUN 800x360 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme
+NOT RUN 800x360 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift
+NOT RUN 800x360 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim
+NOT RUN 800x360 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez
+NOT RUN 800x360 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş
+NOT RUN 800x360 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0
+844x390 fikstür {"o":1,"home":30,"s2":0,"t1":36,"t2":3,"src":[30,0],"dst":[36,3],"depth":[1,2,3]}
+✗ 844x390 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ — haritadan seçim düğmeleri yok (K0 beklenen FAIL)
+NOT RUN 844x390 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)
+NOT RUN 844x390 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme
+NOT RUN 844x390 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift
+NOT RUN 844x390 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim
+NOT RUN 844x390 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez
+NOT RUN 844x390 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş
+NOT RUN 844x390 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0
+915x412 fikstür {"o":1,"home":30,"s2":0,"t1":36,"t2":3,"src":[30,0],"dst":[36,3],"depth":[1,2,3]}
+✗ 915x412 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ — haritadan seçim düğmeleri yok (K0 beklenen FAIL)
+NOT RUN 915x412 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)
+NOT RUN 915x412 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme
+NOT RUN 915x412 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift
+NOT RUN 915x412 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim
+NOT RUN 915x412 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez
+NOT RUN 915x412 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş
+NOT RUN 915x412 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0
+GEÇEN: 0 KALAN: 3 NOT RUN: 21

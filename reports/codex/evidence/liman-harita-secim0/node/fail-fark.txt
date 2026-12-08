@@ -1,0 +1,21 @@
+Taban: reports/codex/evidence/bilim-panel-yenileme0/node/runall-aday.txt (PR #102, 275 / 7031 / 54)
+Aday: runall-aday.txt (277 / 7058 / 49)
+Yeni FAIL paketi: YOK
+Tabanda FAIL, adayda PASS: [('beta_fed_fleet0_compat_test.js', (0, 0, 'FAIL'), (3, 0, 'PASS')), ('beta_fed_found0_compat_test.js', (0, 0, 'FAIL'), (6, 0, 'PASS')), ('beta_galaxy0_test.js', (8, 1, 'FAIL'), (9, 0, 'PASS')), ('faz96h71_closed_joint_save_test.js', (8, 2, 'FAIL'), (10, 0, 'PASS')), ('mp89_ui_integrity_test.js', (0, 1, 'FAIL'), (1, 0, 'PASS')), ('perf2_equivalence_test.js', (4, 1, 'FAIL'), (5, 0, 'PASS'))]
+Ortak FAIL paketleri p/f:
+  beta_fed_found0_events_test.js taban (10, 1) aday (10, 1) AYNI
+  faz85e_event_inbox_continuity_test.js taban (125, 26) aday (125, 26) AYNI
+  faz86e_diplomacy_center_test.js taban (44, 1) aday (44, 1) AYNI
+  faz95c1_diplomacy_test.js taban (25, 7) aday (25, 7) AYNI
+  faz95d_identity_test.js taban (20, 3) aday (20, 3) AYNI
+  faz95e_news_test.js taban (19, 1) aday (19, 1) AYNI
+  faz96c2_rebuild_test.js taban (23, 1) aday (23, 1) AYNI
+  faz96e_federation_test.js taban (28, 1) aday (28, 1) AYNI
+  faz96f3_demolition_test.js taban (8, 1) aday (8, 1) AYNI
+  faz96h10_army_safety_test.js taban (9, 2) aday (9, 2) AYNI
+  faz96h31_compact_construction_test.js taban (14, 1) aday (14, 1) AYNI
+  faz96h8_campaign_cost_test.js taban (10, 2) aday (10, 2) AYNI
+  faz96h9_invasion_test.js taban (9, 2) aday (9, 2) AYNI
+Yeni paketler: [('liman_harita_secim0_equivalence_test.js', (0, 0, 'NOT')), ('liman_harita_secim0_test.js', (13, 0, 'PASS'))]
+Kaybolan paketler: []
+NOT RUN taban 14 aday 15

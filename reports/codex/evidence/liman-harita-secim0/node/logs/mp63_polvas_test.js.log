@@ -1,0 +1,12 @@
+✓ C kuruluş (GERÇEK): B iki bağımsız AI müttefikinin rızasıyla kurar; eski doğrudan komut rızayı atlayamaz
+✓ C oylama: üye kabulünde uzak insan B'nin oyu OTOMATİK DEĞİL (AI üyeler kendi değerlendirmesiyle); B kendi oyunu verir; ikinci oy reddedilir; A daveti kendisi kabul eder
+✓ C anayasa / oy rejimi: A önerir (karma); oylama kuralı federasyonun (≥%75) — B HAYIR derken 3/4 ile kabul; oybirliğine çevrilmez; rejim değişir
+✓ C reform ve başkan seçimi: B tür reformu önerir (motor: 12 ay geçiş kaydı); A kendini başkanlığa önerir; insanlar kendi oyunu verir
+✓ C ihraç: A, AI 4'ün ihracını önerir; hedef oy veremez; sonuç federasyonun kuralıyla; ihraç edilen üye çıkar
+✓ C ortak savaş: üye 2 savaştayken B "mevcut savaşa katılma" önerir; kabul → hazır karar; uygulamayı yalnız önerici/başkan yapar (A reddedilir); B uygular → motor sonucu
+✓ C acil hibe: yalnız başkan (B) kendi kaynağından; A reddedilir (motor gerekçesi); B'ye kendi bildirimi
+✓ D himaye talebi: A (zayıf) B'den (güçlü) himaye ister; karar B'nin (AI karar vermez); kabul → A, B'nin vasalı; yanlış devlet adına yanıt yok
+✓ D yeniden müzakere: 12 ay soğuma ve 24 aylık tarih motorun; önce reddedilir; tarihler 25 ay geriye alınınca (fikstür) B yenileme önerir, A kabul eder
+✓ D barışçıl bağımsızlık: talebi yalnız vasal yapar; soğuma süresi motorun; senyör B kabul eder → A bağımsız, savaş yok
+✓ D bağımsızlık desteği: host, B'nin vasalı A'ya söz verir (host.local = aynı komut; motor: canSupportIndep, Etki, %40 sızma — motorun RNG'si); senyör kendi vasalını destekleyemez, tekrar destek reddedilir; sızarsa senyör B kendi listesinde görür; üçüncü taraf sözleşme ayrıntısını görmez
+GEÇEN: 11 KALAN: 0

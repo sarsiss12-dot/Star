@@ -5,6 +5,12 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 // block must restore the untouched canonical 93A.1/93C HTML hash.
 // Historical referans-sha.json remains intact; neither half is exempted.
 exports.isReviewedUI=source=>{
+ // LİMAN-HARİTA-SEÇİM.0: yalnız haritadan liman seçimi şeridi / form / masa / hediye CSS bloğu; tam metin hash'iyle çıkarılınca PR #102 (a27ddfa5) HTML'i birebir döner.
+ const lhsStart=source.indexOf('/* LİMAN-HARİTA-SEÇİM.0 —');
+ if(lhsStart>=0){const marker='/* END LİMAN-HARİTA-SEÇİM.0 */\n',end=source.indexOf(marker,lhsStart)+marker.length;
+  if(end<lhsStart||hash(source.slice(lhsStart,end))!=='40d2e94d68cb54c6ecef4834efa100abb6a6be58c18628b5cf7b66133d606c8a')return false;
+  source=source.slice(0,lhsStart)+source.slice(end);
+ }
  // BİLİM-PANEL-YENİLEME.0: yalnız kuyruk hedefi görünürlük CSS bloğu; tam metin hash'iyle çıkarılınca PR #101 (3312cec) HTML'i birebir döner.
  const bpyStart=source.indexOf('/* BİLİM-PANEL-YENİLEME.0 —');
  if(bpyStart>=0){const marker='/* END BİLİM-PANEL-YENİLEME.0 */\n',end=source.indexOf(marker,bpyStart)+marker.length;
