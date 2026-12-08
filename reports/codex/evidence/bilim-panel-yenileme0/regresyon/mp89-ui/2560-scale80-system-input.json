@@ -1,0 +1,40 @@
+{
+  "target": {
+    "x": 1280,
+    "y": 720,
+    "id": 6,
+    "hit": "map",
+    "expected": 6,
+    "camera": {
+      "x": 4455.186650087523,
+      "y": 4841.768010049012,
+      "z": 0.4
+    }
+  },
+  "events": [
+    {
+      "kind": "pointerdown",
+      "t": 8948.600000000093,
+      "target": "map",
+      "x": 1280,
+      "y": 720,
+      "trusted": true
+    },
+    {
+      "kind": "pointerup",
+      "t": 8949.200000000186,
+      "target": "map",
+      "x": 1280,
+      "y": 720,
+      "trusted": true
+    },
+    {
+      "kind": "click",
+      "t": 8961.80000000028,
+      "target": "map",
+      "x": 1280,
+      "y": 720,
+      "trusted": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+✓ K1 · yatak, lüks, harita ve RNG aynı tohumda kararlı, eski kayıtta yatak yok
+✓ K2/K3 · tarama, araştırma, doğru yatak ve gerçek tesis ödemesi ayrı kapılar
+✓ K4 · 12 ay çıkarma, kapalı tesis, enerji bakımı, devralan ve Save8
+✓ K5 · iki tasarım ayrı araştırma ve stok ister, sipariş / iptal / teslim tek ödemeli
+KANIT {"hops":18,"fuel":48,"receipt":1,"elapsed":92.5}
+✓ K6 · 18 sıçrama ve altı açık ayak, yakıt ve fiziksel teslimat kayıttan tek kez
+✓ K7 · iptal edilen yabancı ikmal hakkı ve savaş yükü durdurur, geri alma bütçeyi korur
+AI KANIT {"seller":1,"buyer":3,"stock":2,"received":3,"receipt":1,"reactor":1}
+✓ K8/K9 · iki gerçek AI araştırır, sıfırdan çıkarır, satın alır ve reaktör üretir
+500 KANIT {"systems":500,"station":{"min":270,"ala":58},"hops":30,"fuel":72,"elapsed":152.5}
+✓ K6 · 500 sistemde 30 sıçrama; bir eksik istasyon gerçek inşa bedeliyle kapanır
+✓ K7 · ambargo ve gerçek korsan yağması stratejik stoku çoğaltmaz
+GEÇEN: 9 KALAN: 0

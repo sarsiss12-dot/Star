@@ -1,0 +1,290 @@
+{
+ "note": "Yerel relay + 4 ayrı Chromium süreci (mobil dokunmatik bağlam). Gerçek internet ya da fiziksel Android DEĞİL. Siyasi başlangıç açık fikstür.",
+ "results": [
+  {
+   "name": "kurulum: host oda açar; davet bağlantısı GERÇEK oyun sayfasına (/mp/play) gider; B ve C aynı lobiden katılır; oyun başlar; misafirler gerçek STARS arayüzüyle açılır",
+   "status": "PASS",
+   "ms": 4340
+  },
+  {
+   "name": "aynı arayüz iskeleti: host ve misafirde aynı üst çubuk, sol araçlar, tarih/hız kutusu, sağ panel sekmeleri, aynı yazı tipleri; misafir sayfasında MP.2 basit arayüzü yok",
+   "status": "PASS",
+   "ms": 29
+  },
+  {
+   "name": "görsel: aynı ayna dünya için misafir ekranı ile düz tek oyunculu STARS sayfası piksel piksel karşılaştırılır (çok oyunculu çubuk hariç); host ekranı aynı tasarım",
+   "status": "PASS",
+   "ms": 4584
+  },
+  {
+   "name": "zorunlu yatay ekran: 844×390, 915×412, 960×540 yatayda oyun görünür, yatay taşma yok; dikey tutulunca mevcut \"çevir\" uyarısı çıkar (host ve misafir aynı)",
+   "status": "PASS",
+   "ms": 7704
+  },
+  {
+   "name": "harita ve panel etkileşimi (misafir, gerçek dokunma): sistem seçimi sağ paneli açar; sürükleme kamerayı kaydırır; sekmeler ve sol menü açılır; senkron sırasında seçim ve kamera korunur",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 25000ms exceeded.\n    at wait (/tmp/claude-0/s/356252736442/scratchpad/k0-bilim/tests/browser-mp6.cjs:19:40)\n    at /tmp/claude-0/s/356252736442/scratchpad/k0-bilim/tests/browser-mp6.cjs:107:63\n    at async test (/tmp/claude-0/s/356252736442/scratchpad/k0-bilim/tests/browser-mp6.cjs:17:76)\n    at async /tmp/claude-0/s/356252736442/scratchpad/k0-bilim/tests/browser-mp6.cjs:105:3"
+  },
+  {
+   "name": "gerçek komutlar gerçek arayüzden (misafir B): bilim ağacından araştırma hedefi, koloni panelinden bina, filo panelinden ROTA + haritada hedef → host motoru uygular; misafir kendi devleti dışında komut veremez",
+   "status": "PASS",
+   "ms": 3897
+  },
+  {
+   "name": "desteklenmeyen eylemler açıkça engellenir ve host'a dokunmaz: gölge isyan ittifakı, durum seçimi; misafirde zaman ilerlemez",
+   "status": "PASS",
+   "ms": 831
+  },
+  {
+   "name": "gizlilik: misafirin aynasında başka devletin kaynağı/teknolojisi/koloni ayrıntısı, host günlüğü, gerçek tohum ve RNG yok; görünmeyen sistemde sahip yok; C'nin aynası B'nin kuyruğunu ve araştırmasını içermez",
+   "status": "PASS",
+   "ms": 170
+  },
+  {
+   "name": "MP diplomasi (host ile aynı panel ve aynı çubuk): B DİPLOMASİ panelinden C'ye ticaret teklifi gönderir; C kendi panelinden kabul eder; host motoru tam bir kez uygular",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: {\"v\":1,\"type\":\"result\",\"seq\":4,\"cid\":\"j1_4_ag8qgunzeo\",\"status\":\"rejected\",\"code\":\"rules:quote\",\"rev\":17,\"detail\":[\"Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo ya da ▱ Kaynak Kargo Sözleşmesi kullan (Etki ödemesi serbest)\"],\"ms\":17}\n\n'rejected' !== 'ok'\n\n    at /tmp/claude-0/s/356252736442/scratchpad/k0-bilim/tests/browser-mp6.cjs:191:12\n    at async test (/tmp/claude-0/s/356252736442/scratchpad/k0-bilim/tests/browser-mp6.cjs:17:76)\n    at async /tmp/claude-0/s/356252736442/scratchpad/k0-bilim/tests/browser-mp6.cjs:184:3"
+  },
+  {
+   "name": "kopma/yeniden bağlanma: misafirin soketi düşer; gerçek arayüz kalır, yeniden bağlanınca tam ayna yeniden gelir ve oyun aynı devletle sürer",
+   "status": "PASS",
+   "ms": 1511
+  },
+  {
+   "name": "performans: 45 / 60 / 100 sistemde ayna boyutu (tam ve fark), host ayna üretimi, misafir yeniden kurulum süresi",
+   "status": "PASS",
+   "ms": 410
+  }
+ ],
+ "metrics": {
+  "pixel": {
+   "guestVsSingleplayer": {
+    "ratio": 0,
+    "pixels": 1310016
+   }
+  },
+  "perf": {
+   "mirrorKB": 20,
+   "sizes": {
+    "s45": {
+     "systems": 45,
+     "fullKB": 17.2,
+     "delta10dKB": 2.8,
+     "buildMs": 3,
+     "guestLoadMs": 17.6,
+     "ok": true
+    },
+    "s60": {
+     "systems": 60,
+     "fullKB": 21.2,
+     "delta10dKB": 3.6,
+     "buildMs": 0.8,
+     "guestLoadMs": 19.5,
+     "ok": true
+    },
+    "s100": {
+     "systems": 100,
+     "fullKB": 30.9,
+     "delta10dKB": 3,
+     "buildMs": 1.9,
+     "guestLoadMs": 17.4,
+     "ok": true
+    }
+   },
+   "liveGuestBuildMs": [
+    63.4,
+    9.8,
+    17,
+    12.1,
+    3.6,
+    6.7,
+    8,
+    2.9,
+    3.7
+   ],
+   "hostMirrorBytes": [
+    7903,
+    2638,
+    912,
+    4156,
+    461,
+    338,
+    20241,
+    20241,
+    2986,
+    4168
+   ]
+  },
+  "layout": {
+   "guest": {
+    "844x390": {
+     "overflow": false,
+     "rotate": false,
+     "game": true
+    },
+    "915x412": {
+     "overflow": false,
+     "rotate": false,
+     "game": true
+    },
+    "960x540": {
+     "overflow": false,
+     "rotate": false,
+     "game": true
+    },
+    "390x844": {
+     "overflow": false,
+     "rotate": true,
+     "game": true
+    }
+   },
+   "host": {
+    "844x390": {
+     "overflow": false,
+     "rotate": false,
+     "game": true
+    },
+    "915x412": {
+     "overflow": false,
+     "rotate": false,
+     "game": true
+    },
+    "960x540": {
+     "overflow": false,
+     "rotate": false,
+     "game": true
+    },
+    "390x844": {
+     "overflow": false,
+     "rotate": true,
+     "game": true
+    }
+   }
+  },
+  "blocked": {
+   "joinRebel": 1,
+   "sitPick": 1
+  },
+  "notes": [
+   "filo 12 → 12 (gerçek ROTA dokunuşu)",
+   "yeniden bağlanma sonrası tam ayna: 2"
+  ],
+  "skeleton": {
+   "host": {
+    "top": true,
+    "tools": 4,
+    "toolsA": [
+     "home:",
+     "fit:",
+     "save:",
+     "grpTog:map",
+     "mapMode:siyasi",
+     "mapMode:diplomasi",
+     "mapMode:savas",
+     "fedLinksToggle:",
+     "allyLinksToggle:",
+     "warLinksToggle:",
+     "logiToggle:",
+     "radarTog:",
+     "fleetNamesToggle:",
+     "bigEmblemsToggle:",
+     "convoyToggle:",
+     "grpTog:emp",
+     "globalPane:imp",
+     "colonies:",
+     "globalPane:bilim",
+     "news:",
+     "diplomaticInbox:",
+     "diploPane:",
+     "tab:intel",
+     "cncPane:",
+     "fedPane:",
+     "marketPane:",
+     "commerce:",
+     "globalPane:ekonomi"
+    ],
+    "timepod": [
+     "⏸",
+     "▸",
+     "▸▸",
+     "▸▸▸",
+     "▸▸▸▸"
+    ],
+    "tabs": [
+     "SİSTEM",
+     "FİLO",
+     "İSTİHBARAT"
+    ],
+    "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "panel": true
+   },
+   "guest": {
+    "top": true,
+    "tools": 4,
+    "toolsA": [
+     "home:",
+     "fit:",
+     "save:",
+     "grpTog:map",
+     "mapMode:siyasi",
+     "mapMode:diplomasi",
+     "mapMode:savas",
+     "fedLinksToggle:",
+     "allyLinksToggle:",
+     "warLinksToggle:",
+     "logiToggle:",
+     "radarTog:",
+     "fleetNamesToggle:",
+     "bigEmblemsToggle:",
+     "convoyToggle:",
+     "grpTog:emp",
+     "globalPane:imp",
+     "colonies:",
+     "globalPane:bilim",
+     "news:",
+     "diplomaticInbox:",
+     "diploPane:",
+     "tab:intel",
+     "cncPane:",
+     "fedPane:",
+     "marketPane:",
+     "commerce:",
+     "globalPane:ekonomi"
+    ],
+    "timepod": [
+     "⏸",
+     "▸",
+     "▸▸",
+     "▸▸▸",
+     "▸▸▸▸"
+    ],
+    "tabs": [
+     "SİSTEM",
+     "FİLO",
+     "İSTİHBARAT"
+    ],
+    "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "panel": true
+   }
+  },
+  "sent": {
+   "research": 1,
+   "build": 1,
+   "move": 1
+  },
+  "privacy": {
+   "res": 0,
+   "techs": 0,
+   "foreignColDetail": false,
+   "seed": 224973984,
+   "cfgSeed": 224973984,
+   "rs": 1,
+   "log": 0,
+   "aiPlans": false,
+   "hiddenOwners": 0,
+   "names": 0
+  },
+  "pageErrors": []
+ }
+}

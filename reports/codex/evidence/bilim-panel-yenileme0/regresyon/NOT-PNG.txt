@@ -1,0 +1,1 @@
+Boyut için silinen ekran görüntüleri (yerelde üretildi, depoya konmadı): mp89-ui/ 137 PNG (52 MB), mp6-aday-2/ 15 PNG (mp6/ ile aynı akış). JSON / metin sonuçları korunur.

@@ -33,7 +33,7 @@ const stat=a=>({n:a.length,p50:+q(a,.5).toFixed(3),p95:+q(a,.95).toFixed(3),mean
     let added=0;const mo=new MutationObserver(ms=>{for(const m of ms)added+=m.addedNodes.length;});mo.observe(pane,{subtree:true,childList:true});
     const open=[];const t0=performance.now();
     for(let k=0;k<N;k++){E.rp.muh+=.5;const t=performance.now();UI.refreshScience();void pane.offsetHeight;open.push(performance.now()-t);}
-    const total=performance.now()-t0;mo.disconnect();
+    const total=performance.now()-t0;for(const m of mo.takeRecords())added+=m.addedNodes.length;mo.disconnect();   /* eşzamanlı döngü: bekleyen kayıtlar takeRecords ile alınır */
     const vp=pane.querySelector('.scViewport');
     return {open,closedTick,closedRefresh,total,added,same:vp===v,sl:vp.scrollLeft,st:vp.scrollTop,sum:!!pane.querySelector('.scSummary')?.open,nodes:pane.querySelectorAll('*').length};},N);
   runs.push({i,name,open:stat(r.open),closedTick:stat(r.closedTick),closedRefresh:stat(r.closedRefresh),totalMs:+r.total.toFixed(1),addedNodes:r.added,addedPerUpdate:+(r.added/N).toFixed(1),sameVp:r.same,scroll:[r.sl,r.st],sumOpen:r.sum,paneNodes:r.nodes,raw:{open:r.open,closedTick:r.closedTick}});

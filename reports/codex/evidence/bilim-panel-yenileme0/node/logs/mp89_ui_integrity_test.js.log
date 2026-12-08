@@ -1,0 +1,53 @@
+fatal: path 'RELEASE-MANIFEST.json' exists on disk, but not in '8ce738b42636cd792a8d552230ca8194a4da053f'
+node:child_process:955
+    throw err;
+    ^
+
+Error: Command failed: git show 8ce738b42636cd792a8d552230ca8194a4da053f:RELEASE-MANIFEST.json
+fatal: path 'RELEASE-MANIFEST.json' exists on disk, but not in '8ce738b42636cd792a8d552230ca8194a4da053f'
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Object.execFileSync (node:child_process:952:15)
+    at Object.<anonymous> (/home/user/Star/tests/mp89_ui_integrity_test.js:5:57)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(106) [Uint8Array] [
+      102,  97, 116,  97, 108,  58,  32, 112,  97, 116, 104,  32,
+       39,  82,  69,  76,  69,  65,  83,  69,  45,  77,  65,  78,
+       73,  70,  69,  83,  84,  46, 106, 115, 111, 110,  39,  32,
+      101, 120, 105, 115, 116, 115,  32, 111, 110,  32, 100, 105,
+      115, 107,  44,  32,  98, 117, 116,  32, 110, 111, 116,  32,
+      105, 110,  32,  39,  56,  99, 101,  55,  51,  56,  98,  52,
+       50,  54,  51,  54,  99, 100,  55,  57,  50,  97,  56, 100,
+       53,  53,  50,  50,  51,  48,  99,  97,  56,  49,  57,  52,
+       97,  52, 100,  97,
+      ... 6 more items
+    ]
+  ],
+  pid: 21012,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(106) [Uint8Array] [
+    102,  97, 116,  97, 108,  58,  32, 112,  97, 116, 104,  32,
+     39,  82,  69,  76,  69,  65,  83,  69,  45,  77,  65,  78,
+     73,  70,  69,  83,  84,  46, 106, 115, 111, 110,  39,  32,
+    101, 120, 105, 115, 116, 115,  32, 111, 110,  32, 100, 105,
+    115, 107,  44,  32,  98, 117, 116,  32, 110, 111, 116,  32,
+    105, 110,  32,  39,  56,  99, 101,  55,  51,  56,  98,  52,
+     50,  54,  51,  54,  99, 100,  55,  57,  50,  97,  56, 100,
+     53,  53,  50,  50,  51,  48,  99,  97,  56,  49,  57,  52,
+     97,  52, 100,  97,
+    ... 6 more items
+  ]
+}
+
+Node.js v22.23.5

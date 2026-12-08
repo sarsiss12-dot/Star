@@ -1,0 +1,19 @@
+{
+  "className": "grpOut open",
+  "opacity": "0.313",
+  "transform": "matrix(0.97252, 0, 0, 0.97252, -5.496, 0)",
+  "animations": [
+    {
+      "state": "running",
+      "time": 33.24299999993485
+    },
+    {
+      "state": "running",
+      "time": 33.24299999993485
+    },
+    {
+      "state": "running",
+      "time": 33.24299999993485
+    }
+  ]
+}
