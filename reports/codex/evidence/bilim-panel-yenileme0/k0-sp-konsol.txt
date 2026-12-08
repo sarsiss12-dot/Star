@@ -1,0 +1,82 @@
+PASS 800x360 B1 açılış (gerçek dokunuş) + DPR
+FAIL 800x360 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği
+sekme değişiminde .scienceBox / .scienceRoot yeniden kuruldu
+PASS 800x360 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı
+FAIL 800x360 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı
+görünüm eylemi kökü yeniden kurdu
+PASS 800x360 B5 tek parmak kaydırma: yanlış dokunuş 0
+FAIL 800x360 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar
+kuyruk hedefi dokunuşu odaklamadı / ayrıntı açılmadı
++ actual - expected
+
+  {
+    focus: 'f_kalkan2',
++   open: false
+-   open: true
+  }
+
+FAIL 800x360 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler
+.scienceBox yeniden kuruldu: 30
+
+30 !== 0
+
+PASS 800x360 B8 tamamlanmış düğüm dokunuşu hedef üretmez
+FAIL 800x360 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı
+ay dönüşünden sonra kaydırma koptu
+PASS 800x360 B10 panel kapalıyken bilim çizimi yok
+PASS 844x390 B1 açılış (gerçek dokunuş) + DPR
+FAIL 844x390 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği
+sekme değişiminde .scienceBox / .scienceRoot yeniden kuruldu
+PASS 844x390 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı
+FAIL 844x390 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı
+görünüm eylemi kökü yeniden kurdu
+PASS 844x390 B5 tek parmak kaydırma: yanlış dokunuş 0
+FAIL 844x390 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar
+kuyruk hedefi dokunuşu odaklamadı / ayrıntı açılmadı
++ actual - expected
+
+  {
+    focus: 'f_kalkan2',
++   open: false
+-   open: true
+  }
+
+FAIL 844x390 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler
+locator.scrollIntoViewIfNeeded: Element is not attached to the DOM
+Call log:
+[2m  - attempting scroll into view action[22m
+[2m    - waiting for element to be stable[22m
+
+FAIL 844x390 B8 tamamlanmış düğüm dokunuşu hedef üretmez
+tamamlanmış teknoloji yok
+FAIL 844x390 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı
+ay dönüşünden sonra kaydırma koptu
+FAIL 844x390 B10 panel kapalıyken bilim çizimi yok
+oyun ilerlemedi
+PASS 915x412 B1 açılış (gerçek dokunuş) + DPR
+FAIL 915x412 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği
+sekme değişiminde .scienceBox / .scienceRoot yeniden kuruldu
+PASS 915x412 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı
+FAIL 915x412 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı
+görünüm eylemi kökü yeniden kurdu
+PASS 915x412 B5 tek parmak kaydırma: yanlış dokunuş 0
+FAIL 915x412 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar
+kuyruk hedefi dokunuşu odaklamadı / ayrıntı açılmadı
++ actual - expected
+
+  {
+    focus: 'f_kalkan2',
++   open: false
+-   open: true
+  }
+
+FAIL 915x412 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler
+.scienceBox yeniden kuruldu: 30
+
+30 !== 0
+
+PASS 915x412 B8 tamamlanmış düğüm dokunuşu hedef üretmez
+FAIL 915x412 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı
+ay dönüşünden sonra kaydırma koptu
+PASS 915x412 B10 panel kapalıyken bilim çizimi yok
+GEÇEN: 13 KALAN: 17

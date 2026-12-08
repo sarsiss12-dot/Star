@@ -1,0 +1,5 @@
+PASS seed 11 orta/6 36 ay · bilim paneli açık · Save8 + RNG her ay birebir
+PASS seed 22 orta/5 36 ay · bilim paneli açık · Save8 + RNG her ay birebir
+PASS seed 404 ulu/9 36 ay · bilim paneli açık · Save8 + RNG her ay birebir
+PASS kontrol Save8 (36 ay) adayda açılır, bilim paneli açıkken yeniden kayıt bayt bayt aynı
+GEÇEN: 4 KALAN: 0

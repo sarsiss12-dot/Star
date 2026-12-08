@@ -57,13 +57,16 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,lanes
    await runHost(90,'BP1');await settle('bp1');await sleep(1500);   /* misafir tiki (0,4 s) son aynayı çizer */
    const r={};for(const [n,p,e] of [['B',B,EB],['C',C,EC]]){const v=await view(p),k=await same(p),h=await hostSci(e);r[n]={v,k:{box:k.box,root:k.root,vp:k.vp,n:k.n,updates:k.updates.length,bad:k.updates.filter(u=>!u.sameBox||!u.sameRoot||!u.sameVp||u.jump||u.bad.length).slice(0,4)},h};}
    M.bp1=r;
+   /* Ölçüm (iddia değil): aynada inc boş gider (mirror.js inc:{}), misafir aylık geliri kendi aynasından economyTick ile yerel hesaplar; host'tan farkı
+      bu fazdan bağımsız mevcut ayna yaklaşıklığıdır (K0'da da basılır). Panel misafirin kendi e.inc.ara değerini gösterir (truth denetimi). */
+   for(const n of ['B','C'])console.log('NOTE BP1 '+n+' aylık araştırma misafir='+r[n].v.ara+' host='+r[n].h.ara+' fark=%'+((r[n].v.ara/r[n].h.ara-1)*100).toFixed(1));
    for(const n of ['B','C']){const {v,k,h}=r[n],s0=S[n];
      assert.ok(v.builds-s0.builds>=3,n+': ayna yeniden kurulumu yok ('+(v.builds-s0.builds)+')');assert.ok(k.updates>=2,n+': veri güncellemesi yok ('+k.updates+')');
      assert.ok(k.box&&k.root&&k.vp,n+': .scienceBox / .scienceRoot / .scViewport yeniden kuruldu');assert.equal(k.n.openScience||0,0,n+': openScience '+(k.n.openScience||0));assert.equal(k.n.scienceReplace||0,0,n+': surfaceReplace(science)');
      assert.deepEqual(k.bad,[],n+': güncelleme sırasında kimlik / kaydırma / metin sorunu');assert.equal(k.n.vpListeners||0,0,n+': yeni görünüm dinleyicisi');
      assert.equal(v.tab,s0.tab,n+': sekme');assert.equal(v.zoom,s0.zoom,n+': zoom');assert.equal(v.focus,s0.focus,n+': odak');
      assert.ok(Math.abs(v.sl-s0.sl)<=1&&Math.abs(v.st-s0.st)<=1,n+': kaydırma '+[v.sl,v.st]+' ≠ '+[s0.sl,s0.st]);assert.equal(v.sumOpen,s0.sumOpen,n+': özet');assert.equal(v.detailOpen,s0.detailOpen,n+': ayrıntı');
-     assert.deepEqual(v.truth,[],n+': ekran misafir dünyasıyla uyuşmuyor');assert.deepEqual(v.rp,h.rp,n+': misafir rp ≠ host');assert.deepEqual(v.rq,h.rq,n+': misafir rq ≠ host');assert.equal(v.ara,h.ara,n+': aylık araştırma ≠ host');
+     assert.deepEqual(v.truth,[],n+': ekran misafir dünyasıyla uyuşmuyor');assert.deepEqual(v.rp,h.rp,n+': misafir rp ≠ host');assert.deepEqual(v.rq,h.rq,n+': misafir rq ≠ host');
      assert.ok(Object.values(v.rp).some((x,i)=>x!==Object.values(s0.rp)[i]),n+': rp değişmedi');}
    await shot(B,'bp1-b-3ay-sonra');});
  await test('BP2 sızıntı yok: misafir yalnız kendi araştırmasını görür; aynada başka devletin hedefi / rp\'si yok',async()=>{

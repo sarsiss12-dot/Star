@@ -1,0 +1,103 @@
+✗ N1 misafir aynası yeniden kurulumu: aynı devlet + taşınan yüzey → sekme / zoom / odak / konum korunur — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   focus: null,
++   pos: null,
++   tab: 'fiz',
++   zoom: 1
+-   focus: 'm_zirhli',
+-   pos: {
+-     x: 137,
+-     y: 41
+-   },
+-   tab: 'muh',
+-   zoom: 1.3
+  }
+
+    at /home/user/Star/tests/bilim_panel_yenileme0_test.js:23:9
+    at test (/home/user/Star/tests/bilim_panel_yenileme0_test.js:13:25)
+    at Object.<anonymous> (/home/user/Star/tests/bilim_panel_yenileme0_test.js:21:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✓ N2 başka devlet kimliği → sıfırlanır (başka devletin durumu sızmaz)
+✓ N3 yeni dünya (kayıt yükleme / yeni oyun: yüzey eski dünyada) → sıfırlanır
+✓ N4 açık yüzey bilim değil (ör. Konsey) → sıfırlanır; ilk açılışta varsayılan
+✗ N5 dokunma dinleyicileri görünüm başına bir kez; pinch o anki zoom'dan başlar — evalmachine.<anonymous>:1
+UI.scienceBind($("diploPane").querySelector(".scViewport"))
+   ^
+
+TypeError: UI.scienceBind is not a function
+    at evalmachine.<anonymous>:1:4
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/bilim_panel_yenileme0_test.js:36:41
+    at test (/home/user/Star/tests/bilim_panel_yenileme0_test.js:13:25)
+    at Object.<anonymous> (/home/user/Star/tests/bilim_panel_yenileme0_test.js:32:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ N6 refreshScience parmak / kaydırma sürerken çizmez, imza bekler; bırakınca çizer — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at eq (/home/user/Star/tests/bilim_panel_yenileme0_test.js:12:47)
+    at /home/user/Star/tests/bilim_panel_yenileme0_test.js:43:2
+    at test (/home/user/Star/tests/bilim_panel_yenileme0_test.js:13:25)
+    at Object.<anonymous> (/home/user/Star/tests/bilim_panel_yenileme0_test.js:40:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+✗ N7 scienceMorph: anahtarlı düğümler aynı nesne, yer değiştirir, metin güncellenir, <details> open korunur, data-sc farkı yalnız görünümü yeniler — evalmachine.<anonymous>:1
+UI.scienceMorph(A,B)
+   ^
+
+TypeError: UI.scienceMorph is not a function
+    at evalmachine.<anonymous>:1:4
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/bilim_panel_yenileme0_test.js:64:69
+    at test (/home/user/Star/tests/bilim_panel_yenileme0_test.js:13:25)
+    at Object.<anonymous> (/home/user/Star/tests/bilim_panel_yenileme0_test.js:62:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ N8 p_bilim: görünüm data-sc, ayrıntı data-tech; çizim / durum taşıma dünyaya ve RNG'ye yazmaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/home/user/Star/tests/bilim_panel_yenileme0_test.js:12:47)
+    at /home/user/Star/tests/bilim_panel_yenileme0_test.js:72:2
+    at test (/home/user/Star/tests/bilim_panel_yenileme0_test.js:13:25)
+    at Object.<anonymous> (/home/user/Star/tests/bilim_panel_yenileme0_test.js:70:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+✗ N9 kuyruk hedefi CSS bloğu tam metin hash'iyle çıkarılır (PR #101 HTML), değiştirilmiş blok reddedilir — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/home/user/Star/tests/bilim_panel_yenileme0_test.js:12:47)
+    at /home/user/Star/tests/bilim_panel_yenileme0_test.js:76:2
+    at test (/home/user/Star/tests/bilim_panel_yenileme0_test.js:13:25)
+    at Object.<anonymous> (/home/user/Star/tests/bilim_panel_yenileme0_test.js:74:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+GEÇEN: 3 KALAN: 6

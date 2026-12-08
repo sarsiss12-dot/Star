@@ -1,0 +1,1218 @@
+{
+ "pass": 30,
+ "fail": 0,
+ "results": [
+  {
+   "name": "800x360 B1 açılış (gerçek dokunuş) + DPR",
+   "status": "PASS",
+   "show": true,
+   "box": true,
+   "dpr": 2,
+   "tab": "fiz",
+   "rp": {
+    "fiz": 0,
+    "top": 0,
+    "muh": 0
+   },
+   "day": 0.9732
+  },
+  {
+   "name": "800x360 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği",
+   "status": "PASS",
+   "log": [
+    [
+     "fiz",
+     146,
+     0
+    ],
+    [
+     "top",
+     0,
+     108
+    ],
+    [
+     "muh",
+     205,
+     0
+    ],
+    [
+     "geri:fiz",
+     146,
+     0
+    ],
+    [
+     "geri:top",
+     0,
+     108
+    ],
+    [
+     "geri:muh",
+     205,
+     0
+    ]
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 8,
+    "scienceLayout": 6,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 25,
+    "scienceAction": 8,
+    "scienceRender": 8
+   }
+  },
+  {
+   "name": "800x360 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı",
+   "status": "PASS",
+   "z": [
+    0.7,
+    1,
+    1.6,
+    1.6
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 0,
+    "scienceLayout": 19,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 11,
+    "scienceRender": 0
+   }
+  },
+  {
+   "name": "800x360 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı",
+   "status": "PASS",
+   "n": {
+    "openScience": 0,
+    "p_bilim": 9,
+    "scienceLayout": 10,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 10,
+    "scienceAction": 11,
+    "scienceRender": 9
+   }
+  },
+  {
+   "name": "800x360 B5 tek parmak kaydırma: yanlış dokunuş 0",
+   "status": "PASS",
+   "log": [
+    [
+     "m_muhrip",
+     0,
+     96
+    ],
+    [
+     "m_muhrip",
+     125,
+     0
+    ],
+    [
+     "m_muhrip",
+     0,
+     96
+    ],
+    [
+     "m_muhrip",
+     125,
+     0
+    ],
+    [
+     "m_muhrip",
+     0,
+     96
+    ],
+    [
+     "m_muhrip",
+     125,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "800x360 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar",
+   "status": "PASS",
+   "ready": "f_reaktor",
+   "far": "f_kalkan2",
+   "paths": [
+    ".emps.0.rq.fiz",
+    ".emps.0.research.targets.0",
+    ".emps.0.research.bank.f_reaktor"
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 12,
+    "scienceLayout": 13,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 5,
+    "scienceAction": 12,
+    "scienceRender": 12,
+    "researchTarget": 4
+   }
+  },
+  {
+   "name": "800x360 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler",
+   "status": "PASS",
+   "b7": {
+    "updates": 30,
+    "days": [
+     0.9732,
+     904.3711999999601
+    ],
+    "techs": [
+     0,
+     1
+    ],
+    "ara": [
+     13.934134500000003,
+     14.252023500000004,
+     14.569912500000004,
+     15.724689750000005,
+     16.060448250000004,
+     17.268834000000005,
+     17.622462000000002,
+     18.88445625,
+     18.946372500000003,
+     19.857717,
+     20.769061500000003,
+     21.680405999999998,
+     22.591750500000003,
+     23.50360066348623,
+     23.509025833123342,
+     24.426190753294502,
+     24.431736478792647,
+     25.349433357015783,
+     25.355094418263658,
+     26.273311504713615,
+     26.279082817359406,
+     27.197808601607463,
+     27.203685214057604,
+     27.209514813608138,
+     27.215297776362277,
+     27.221034475414378
+    ],
+    "syn": {
+     "id": "f_reaktor",
+     "before": 0,
+     "set": 578,
+     "rp0": {
+      "fiz": 578,
+      "top": 0,
+      "muh": 0
+     }
+    },
+    "n": {
+     "openScience": 0,
+     "p_bilim": 30,
+     "scienceLayout": 30,
+     "diploReplace": 0,
+     "scienceReplace": 0,
+     "vpListeners": 0,
+     "scienceAction": 0,
+     "scienceRender": 30,
+     "researchTarget": 0
+    },
+    "notSameBox": 0,
+    "notSameRoot": 0,
+    "notSameVp": 0,
+    "jumps": 0,
+    "bad": [],
+    "sumClosed": 0,
+    "detailClosed": 0
+   }
+  },
+  {
+   "name": "800x360 B8 tamamlanmış düğüm dokunuşu hedef üretmez",
+   "status": "PASS",
+   "done": "f_reaktor"
+  },
+  {
+   "name": "800x360 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı",
+   "status": "PASS",
+   "first": 45,
+   "second": 60,
+   "rpChanged": true,
+   "sameVp": true,
+   "n": {
+    "openScience": 0,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 0,
+    "scienceRender": 1,
+    "researchTarget": 0
+   }
+  },
+  {
+   "name": "800x360 B10 panel kapalıyken bilim çizimi yok",
+   "status": "PASS",
+   "days": 45.163999999994644,
+   "n": {
+    "openScience": 0,
+    "p_bilim": 0,
+    "scienceLayout": 0,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 0,
+    "scienceRender": 0,
+    "researchTarget": 0
+   }
+  },
+  {
+   "name": "844x390 B1 açılış (gerçek dokunuş) + DPR",
+   "status": "PASS",
+   "show": true,
+   "box": true,
+   "dpr": 2,
+   "tab": "fiz",
+   "rp": {
+    "fiz": 0,
+    "top": 0,
+    "muh": 0
+   },
+   "day": 0.9733999999999999
+  },
+  {
+   "name": "844x390 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği",
+   "status": "PASS",
+   "log": [
+    [
+     "fiz",
+     146,
+     0
+    ],
+    [
+     "top",
+     0,
+     108
+    ],
+    [
+     "muh",
+     205,
+     0
+    ],
+    [
+     "geri:fiz",
+     146,
+     0
+    ],
+    [
+     "geri:top",
+     0,
+     108
+    ],
+    [
+     "geri:muh",
+     205,
+     0
+    ]
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 8,
+    "scienceLayout": 6,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 25,
+    "scienceAction": 8,
+    "scienceRender": 8
+   }
+  },
+  {
+   "name": "844x390 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı",
+   "status": "PASS",
+   "z": [
+    0.7,
+    1,
+    1.6,
+    1.6
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 0,
+    "scienceLayout": 19,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 11,
+    "scienceRender": 0
+   }
+  },
+  {
+   "name": "844x390 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı",
+   "status": "PASS",
+   "n": {
+    "openScience": 0,
+    "p_bilim": 9,
+    "scienceLayout": 10,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 10,
+    "scienceAction": 11,
+    "scienceRender": 9
+   }
+  },
+  {
+   "name": "844x390 B5 tek parmak kaydırma: yanlış dokunuş 0",
+   "status": "PASS",
+   "log": [
+    [
+     "m_muhrip",
+     0,
+     96
+    ],
+    [
+     "m_muhrip",
+     125,
+     0
+    ],
+    [
+     "m_muhrip",
+     0,
+     96
+    ],
+    [
+     "m_muhrip",
+     125,
+     0
+    ],
+    [
+     "m_muhrip",
+     0,
+     96
+    ],
+    [
+     "m_muhrip",
+     125,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "844x390 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar",
+   "status": "PASS",
+   "ready": "f_reaktor",
+   "far": "f_kalkan2",
+   "paths": [
+    ".emps.0.rq.fiz",
+    ".emps.0.research.targets.0",
+    ".emps.0.research.bank.f_reaktor"
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 12,
+    "scienceLayout": 13,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 5,
+    "scienceAction": 12,
+    "scienceRender": 12,
+    "researchTarget": 4
+   }
+  },
+  {
+   "name": "844x390 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler",
+   "status": "PASS",
+   "b7": {
+    "updates": 30,
+    "days": [
+     0.9733999999999999,
+     904.5373999999591
+    ],
+    "techs": [
+     0,
+     1
+    ],
+    "ara": [
+     13.934134500000003,
+     14.252023500000004,
+     14.569912500000004,
+     15.724689750000005,
+     16.060448250000004,
+     17.268834000000005,
+     17.622462000000002,
+     18.88445625,
+     18.946372500000003,
+     19.857717,
+     20.769061500000003,
+     21.680405999999998,
+     22.591750500000003,
+     23.50360066348623,
+     23.509025833123342,
+     24.426190753294502,
+     24.431736478792647,
+     25.349433357015783,
+     25.355094418263658,
+     26.273311504713615,
+     26.279082817359406,
+     27.197808601607463,
+     27.203685214057604,
+     27.209514813608138,
+     27.215297776362277,
+     27.221034475414378
+    ],
+    "syn": {
+     "id": "f_reaktor",
+     "before": 0,
+     "set": 578,
+     "rp0": {
+      "fiz": 578,
+      "top": 0,
+      "muh": 0
+     }
+    },
+    "n": {
+     "openScience": 0,
+     "p_bilim": 30,
+     "scienceLayout": 30,
+     "diploReplace": 0,
+     "scienceReplace": 0,
+     "vpListeners": 0,
+     "scienceAction": 0,
+     "scienceRender": 30,
+     "researchTarget": 0
+    },
+    "notSameBox": 0,
+    "notSameRoot": 0,
+    "notSameVp": 0,
+    "jumps": 0,
+    "bad": [],
+    "sumClosed": 0,
+    "detailClosed": 0
+   }
+  },
+  {
+   "name": "844x390 B8 tamamlanmış düğüm dokunuşu hedef üretmez",
+   "status": "PASS",
+   "done": "f_reaktor"
+  },
+  {
+   "name": "844x390 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı",
+   "status": "PASS",
+   "first": 45,
+   "second": 60,
+   "rpChanged": true,
+   "sameVp": true,
+   "n": {
+    "openScience": 0,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 0,
+    "scienceRender": 1,
+    "researchTarget": 0
+   }
+  },
+  {
+   "name": "844x390 B10 panel kapalıyken bilim çizimi yok",
+   "status": "PASS",
+   "days": 45.16499999999405,
+   "n": {
+    "openScience": 0,
+    "p_bilim": 0,
+    "scienceLayout": 0,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 0,
+    "scienceRender": 0,
+    "researchTarget": 0
+   }
+  },
+  {
+   "name": "915x412 B1 açılış (gerçek dokunuş) + DPR",
+   "status": "PASS",
+   "show": true,
+   "box": true,
+   "dpr": 2,
+   "tab": "fiz",
+   "rp": {
+    "fiz": 0,
+    "top": 0,
+    "muh": 0
+   },
+   "day": 1.0065999999999997
+  },
+  {
+   "name": "915x412 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği",
+   "status": "PASS",
+   "log": [
+    [
+     "fiz",
+     146,
+     0
+    ],
+    [
+     "top",
+     0,
+     108
+    ],
+    [
+     "muh",
+     205,
+     0
+    ],
+    [
+     "geri:fiz",
+     146,
+     0
+    ],
+    [
+     "geri:top",
+     0,
+     108
+    ],
+    [
+     "geri:muh",
+     205,
+     0
+    ]
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 8,
+    "scienceLayout": 6,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 25,
+    "scienceAction": 8,
+    "scienceRender": 8
+   }
+  },
+  {
+   "name": "915x412 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı",
+   "status": "PASS",
+   "z": [
+    0.7,
+    1,
+    1.6,
+    1.6
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 0,
+    "scienceLayout": 25,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 11,
+    "scienceRender": 0
+   }
+  },
+  {
+   "name": "915x412 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı",
+   "status": "PASS",
+   "n": {
+    "openScience": 0,
+    "p_bilim": 9,
+    "scienceLayout": 10,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 10,
+    "scienceAction": 11,
+    "scienceRender": 9
+   }
+  },
+  {
+   "name": "915x412 B5 tek parmak kaydırma: yanlış dokunuş 0",
+   "status": "PASS",
+   "log": [
+    [
+     "m_zirh2",
+     0,
+     96
+    ],
+    [
+     "m_zirh2",
+     125,
+     0
+    ],
+    [
+     "m_zirh2",
+     0,
+     96
+    ],
+    [
+     "m_zirh2",
+     125,
+     0
+    ],
+    [
+     "m_zirh2",
+     0,
+     96
+    ],
+    [
+     "m_zirh2",
+     125,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "915x412 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar",
+   "status": "PASS",
+   "ready": "f_reaktor",
+   "far": "f_kalkan2",
+   "paths": [
+    ".emps.0.rq.fiz",
+    ".emps.0.research.targets.0",
+    ".emps.0.research.bank.f_reaktor"
+   ],
+   "n": {
+    "openScience": 0,
+    "p_bilim": 12,
+    "scienceLayout": 13,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 5,
+    "scienceAction": 12,
+    "scienceRender": 12,
+    "researchTarget": 4
+   }
+  },
+  {
+   "name": "915x412 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler",
+   "status": "PASS",
+   "b7": {
+    "updates": 30,
+    "days": [
+     1.0065999999999997,
+     902.8035999999613
+    ],
+    "techs": [
+     0,
+     1
+    ],
+    "ara": [
+     13.934134500000003,
+     14.252023500000004,
+     14.569912500000004,
+     15.724689750000005,
+     16.060448250000004,
+     17.268834000000005,
+     17.622462000000002,
+     18.88445625,
+     18.946372500000003,
+     19.857717,
+     20.769061500000003,
+     21.680405999999998,
+     22.591750500000003,
+     23.50360066348623,
+     23.509025833123342,
+     24.426190753294502,
+     24.431736478792647,
+     25.349433357015783,
+     25.355094418263658,
+     26.273311504713615,
+     26.279082817359406,
+     27.197808601607463,
+     27.203685214057604,
+     27.209514813608138,
+     27.215297776362277,
+     27.221034475414378
+    ],
+    "syn": {
+     "id": "f_reaktor",
+     "before": 0,
+     "set": 578,
+     "rp0": {
+      "fiz": 578,
+      "top": 0,
+      "muh": 0
+     }
+    },
+    "n": {
+     "openScience": 0,
+     "p_bilim": 30,
+     "scienceLayout": 30,
+     "diploReplace": 0,
+     "scienceReplace": 0,
+     "vpListeners": 0,
+     "scienceAction": 0,
+     "scienceRender": 30,
+     "researchTarget": 0
+    },
+    "notSameBox": 0,
+    "notSameRoot": 0,
+    "notSameVp": 0,
+    "jumps": 0,
+    "bad": [],
+    "sumClosed": 0,
+    "detailClosed": 0
+   }
+  },
+  {
+   "name": "915x412 B8 tamamlanmış düğüm dokunuşu hedef üretmez",
+   "status": "PASS",
+   "done": "f_reaktor"
+  },
+  {
+   "name": "915x412 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı",
+   "status": "PASS",
+   "first": 45,
+   "second": 60,
+   "rpChanged": true,
+   "sameVp": true,
+   "n": {
+    "openScience": 0,
+    "p_bilim": 1,
+    "scienceLayout": 1,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 0,
+    "scienceRender": 1,
+    "researchTarget": 0
+   }
+  },
+  {
+   "name": "915x412 B10 panel kapalıyken bilim çizimi yok",
+   "status": "PASS",
+   "days": 45.164999999995416,
+   "n": {
+    "openScience": 0,
+    "p_bilim": 0,
+    "scienceLayout": 0,
+    "diploReplace": 0,
+    "scienceReplace": 0,
+    "vpListeners": 0,
+    "scienceAction": 0,
+    "scienceRender": 0,
+    "researchTarget": 0
+   }
+  }
+ ],
+ "metrics": {
+  "root": "/home/user/Star",
+  "base": false,
+  "views": {
+   "800x360": {
+    "dpr": 2,
+    "rp0": {
+     "fiz": 0,
+     "top": 0,
+     "muh": 0
+    },
+    "b2": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 8,
+      "scienceLayout": 6,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 25,
+      "scienceAction": 8,
+      "scienceRender": 8
+     }
+    },
+    "b4": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 9,
+      "scienceLayout": 10,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 10,
+      "scienceAction": 11,
+      "scienceRender": 9
+     }
+    },
+    "b6": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 12,
+      "scienceLayout": 13,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 5,
+      "scienceAction": 12,
+      "scienceRender": 12,
+      "researchTarget": 4
+     }
+    },
+    "b7": {
+     "updates": 30,
+     "days": [
+      0.9732,
+      904.3711999999601
+     ],
+     "techs": [
+      0,
+      1
+     ],
+     "ara": [
+      13.934134500000003,
+      14.252023500000004,
+      14.569912500000004,
+      15.724689750000005,
+      16.060448250000004,
+      17.268834000000005,
+      17.622462000000002,
+      18.88445625,
+      18.946372500000003,
+      19.857717,
+      20.769061500000003,
+      21.680405999999998,
+      22.591750500000003,
+      23.50360066348623,
+      23.509025833123342,
+      24.426190753294502,
+      24.431736478792647,
+      25.349433357015783,
+      25.355094418263658,
+      26.273311504713615,
+      26.279082817359406,
+      27.197808601607463,
+      27.203685214057604,
+      27.209514813608138,
+      27.215297776362277,
+      27.221034475414378
+     ],
+     "syn": {
+      "id": "f_reaktor",
+      "before": 0,
+      "set": 578,
+      "rp0": {
+       "fiz": 578,
+       "top": 0,
+       "muh": 0
+      }
+     },
+     "n": {
+      "openScience": 0,
+      "p_bilim": 30,
+      "scienceLayout": 30,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 0,
+      "scienceAction": 0,
+      "scienceRender": 30,
+      "researchTarget": 0
+     },
+     "notSameBox": 0,
+     "notSameRoot": 0,
+     "notSameVp": 0,
+     "jumps": 0,
+     "bad": [],
+     "sumClosed": 0,
+     "detailClosed": 0
+    },
+    "b9": {
+     "first": 45,
+     "second": 60,
+     "rpChanged": true,
+     "sameVp": true,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 1,
+      "scienceLayout": 1,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 0,
+      "scienceAction": 0,
+      "scienceRender": 1,
+      "researchTarget": 0
+     }
+    },
+    "errors": []
+   },
+   "844x390": {
+    "dpr": 2,
+    "rp0": {
+     "fiz": 0,
+     "top": 0,
+     "muh": 0
+    },
+    "b2": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 8,
+      "scienceLayout": 6,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 25,
+      "scienceAction": 8,
+      "scienceRender": 8
+     }
+    },
+    "b4": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 9,
+      "scienceLayout": 10,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 10,
+      "scienceAction": 11,
+      "scienceRender": 9
+     }
+    },
+    "b6": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 12,
+      "scienceLayout": 13,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 5,
+      "scienceAction": 12,
+      "scienceRender": 12,
+      "researchTarget": 4
+     }
+    },
+    "b7": {
+     "updates": 30,
+     "days": [
+      0.9733999999999999,
+      904.5373999999591
+     ],
+     "techs": [
+      0,
+      1
+     ],
+     "ara": [
+      13.934134500000003,
+      14.252023500000004,
+      14.569912500000004,
+      15.724689750000005,
+      16.060448250000004,
+      17.268834000000005,
+      17.622462000000002,
+      18.88445625,
+      18.946372500000003,
+      19.857717,
+      20.769061500000003,
+      21.680405999999998,
+      22.591750500000003,
+      23.50360066348623,
+      23.509025833123342,
+      24.426190753294502,
+      24.431736478792647,
+      25.349433357015783,
+      25.355094418263658,
+      26.273311504713615,
+      26.279082817359406,
+      27.197808601607463,
+      27.203685214057604,
+      27.209514813608138,
+      27.215297776362277,
+      27.221034475414378
+     ],
+     "syn": {
+      "id": "f_reaktor",
+      "before": 0,
+      "set": 578,
+      "rp0": {
+       "fiz": 578,
+       "top": 0,
+       "muh": 0
+      }
+     },
+     "n": {
+      "openScience": 0,
+      "p_bilim": 30,
+      "scienceLayout": 30,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 0,
+      "scienceAction": 0,
+      "scienceRender": 30,
+      "researchTarget": 0
+     },
+     "notSameBox": 0,
+     "notSameRoot": 0,
+     "notSameVp": 0,
+     "jumps": 0,
+     "bad": [],
+     "sumClosed": 0,
+     "detailClosed": 0
+    },
+    "b9": {
+     "first": 45,
+     "second": 60,
+     "rpChanged": true,
+     "sameVp": true,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 1,
+      "scienceLayout": 1,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 0,
+      "scienceAction": 0,
+      "scienceRender": 1,
+      "researchTarget": 0
+     }
+    },
+    "errors": []
+   },
+   "915x412": {
+    "dpr": 2,
+    "rp0": {
+     "fiz": 0,
+     "top": 0,
+     "muh": 0
+    },
+    "b2": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 8,
+      "scienceLayout": 6,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 25,
+      "scienceAction": 8,
+      "scienceRender": 8
+     }
+    },
+    "b4": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 9,
+      "scienceLayout": 10,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 10,
+      "scienceAction": 11,
+      "scienceRender": 9
+     }
+    },
+    "b6": {
+     "box": true,
+     "root": true,
+     "vp": false,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 12,
+      "scienceLayout": 13,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 5,
+      "scienceAction": 12,
+      "scienceRender": 12,
+      "researchTarget": 4
+     }
+    },
+    "b7": {
+     "updates": 30,
+     "days": [
+      1.0065999999999997,
+      902.8035999999613
+     ],
+     "techs": [
+      0,
+      1
+     ],
+     "ara": [
+      13.934134500000003,
+      14.252023500000004,
+      14.569912500000004,
+      15.724689750000005,
+      16.060448250000004,
+      17.268834000000005,
+      17.622462000000002,
+      18.88445625,
+      18.946372500000003,
+      19.857717,
+      20.769061500000003,
+      21.680405999999998,
+      22.591750500000003,
+      23.50360066348623,
+      23.509025833123342,
+      24.426190753294502,
+      24.431736478792647,
+      25.349433357015783,
+      25.355094418263658,
+      26.273311504713615,
+      26.279082817359406,
+      27.197808601607463,
+      27.203685214057604,
+      27.209514813608138,
+      27.215297776362277,
+      27.221034475414378
+     ],
+     "syn": {
+      "id": "f_reaktor",
+      "before": 0,
+      "set": 578,
+      "rp0": {
+       "fiz": 578,
+       "top": 0,
+       "muh": 0
+      }
+     },
+     "n": {
+      "openScience": 0,
+      "p_bilim": 30,
+      "scienceLayout": 30,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 0,
+      "scienceAction": 0,
+      "scienceRender": 30,
+      "researchTarget": 0
+     },
+     "notSameBox": 0,
+     "notSameRoot": 0,
+     "notSameVp": 0,
+     "jumps": 0,
+     "bad": [],
+     "sumClosed": 0,
+     "detailClosed": 0
+    },
+    "b9": {
+     "first": 45,
+     "second": 60,
+     "rpChanged": true,
+     "sameVp": true,
+     "n": {
+      "openScience": 0,
+      "p_bilim": 1,
+      "scienceLayout": 1,
+      "diploReplace": 0,
+      "scienceReplace": 0,
+      "vpListeners": 0,
+      "scienceAction": 0,
+      "scienceRender": 1,
+      "researchTarget": 0
+     }
+    },
+    "errors": []
+   }
+  }
+ }
+}
