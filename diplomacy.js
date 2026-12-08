@@ -6281,9 +6281,102 @@ function isPariah(e){
   return !!(map && map[e.id]);
 }
 
+/* ═══ AI-AMBARGO-DENGE.0 ═══
+   PR #98 ölçümü: ilk karar düşük güvenin tek başına sonucuydu (savaşta / Konsey paryasında / kaçakçılık hattı açıkken bile),
+   misilleme hedefin kendi güvenini sormadan %100 yazılıyordu (çoğu aynı turda ya da 30 gün sonra kendi kaldırma eşiğiyle kalkıyor,
+   kalıcı 'yaptirim' anısı + ilişki −12 bırakıyordu) ve kriz diplomasisinin kaldırdığı ambargo, güven hâlâ eşiğin altında olduğundan
+   tam 30 gün sonra aynı çifte yeniden yazılıyordu. Aşağıdaki karar yardımcıları RNG çekmez ve dünyaya yazmaz (AIDiagnostics geçici
+   tanıdır, Save8'e girmez); tek kalıcı iz kriz kaldırmasının bekleme kaydı e.aiTalk['embargo:'+id] (Save8 v8 devlet nesnesinde zaten
+   taşınan, misafir aynasına gitmeyen AI bekleme sözlüğü). İnsan devlet hiçbir karar vermez; insanın elle ambargosu bu yoldan geçmez.
+   Sabitlerin gerekçesi: reports/codex/AI-AMBARGO-DENGE0-SONUC.md §3. */
+const EMBARGO_SEVERE_MEM=['ihanet','sahteBayrak','paktBozdu','savasIlan','sistemAldi','komplo','konseyIhlal','sabotaj'];
+const EMBARGO_THREAT_MEM=['sinirGergin','casusYakalan'];      /* Militarist bunları da ağır sayar */
+const EMBARGO_SEVERE_MEMV=-25;    /* güncel (sönmüş) anı değeri bu kadar ağırsa "ağır olay" */
+const EMBARGO_DEEP=25;            /* eşiğin bu kadar altı: güven çöküşü, ekonomik bağ caydırmaz */
+const EMBARGO_LIFT_GAP=18;        /* kaldırma eşiği = eşik + 18 (K0 ile aynı) */
+const EMBARGO_CRISIS_WAIT=180;    /* kriz kaldırmasından sonra aynı nedenle yeniden ambargo yok (gün) */
+const EMBARGO_CRISIS_MAX=720;     /* kriz sürse de bekleme bu kadar günden uzun olamaz */
+const EMBARGO_CRISIS_DROP=20;     /* kaldırma anındaki güvenden bu kadar düşüş = yeni ciddi olay */
+const EMBARGO_WHY={agir:'ağır ihanet / saldırganlık',cokus:'güven çöktü',tehdit:'askerî tehdit',konsey:'Konsey yaptırımına uyum',guven:'güvensizlik'};
+function embargoPersona(e){const P=(typeof personaOf==='function')?personaOf(e):null;return P?P.n:'';}
+function embargoSevereMemory(e,id,since){
+  const kinds=embargoPersona(e)==='Militarist'?EMBARGO_SEVERE_MEM.concat(EMBARGO_THREAT_MEM):EMBARGO_SEVERE_MEM;
+  for(const m of e.mem?.[id]||[])if(kinds.includes(m.k)&&m.v<=EMBARGO_SEVERE_MEMV&&(since===undefined||m.t>since))return m.k;
+  return null;
+}
+/* Yürürlükteki gerçek ticaret bağı (pakt + engellenmemiş düzenli sözleşme, hedeften gelen ithalat). Sözleşme defteri ≤256 kayıt;
+   yalnız güveni eşiğin altındaki çiftlerde (ayda birkaç kez) okunur; rota / liman araması yok. */
+function embargoTradeTies(e,o){
+  const ties={pact:!!(e.pact?.[o.id]&&o.pact?.[e.id]),contracts:0,imports:0,energy:0};
+  if(typeof Commerce==='undefined'||!G.commerce)return ties;
+  for(const c of G.commerce.contracts){
+    if(c.once||Commerce.closed(c)||c.status==='blocked'||![c.a,c.b].includes(e.id)||![c.a,c.b].includes(o.id))continue;
+    ties.contracts++;
+    for(const l of c.legs)if(l.e===o.id&&l.to===e.id){ties.imports++;if(l.r==='ene')ties.energy++;}
+  }
+  return ties;
+}
+/* Ticaret zaten başka bir kuralla kapalı / delinmiş mi? (gönüllü ikinci ambargo yalnız pakt kırar, anı + ilişki cezası üretirdi) */
+function embargoAlreadyClosed(e,o){
+  if(e.war[o.id]||o.war[e.id])return 'savas';
+  if(typeof isPariah==='function'&&(isPariah(e)||isPariah(o)))return 'parya';
+  if(smuggling(e,o))return 'kacakcilik';
+  /* Fanatik Arındırıcı (persona anahtarı izolasyonist) diplomasi ve ticarete zaten tamamen kapalıdır (diploBlocked) */
+  if(typeof diploBlocked==='function'&&diploBlocked(e,o))return 'doktrin';
+  return null;
+}
+/* Kriz kaldırmasının bekleme kaydı: kriz sürerken (en çok EMBARGO_CRISIS_MAX) ya da EMBARGO_CRISIS_WAIT dolmadan aynı nedenle yeniden
+   ambargo yok. İstisna: kaldırmadan SONRA yazılmış ağır anı ya da kaldırma anına göre belirgin yeni güven düşüşü. Süresi geçen kayıt silinir. */
+function embargoCrisisHold(e,o,t){
+  const key='embargo:'+o.id,rec=e.aiTalk?.[key];
+  if(!rec||rec.reason!=='crisis-lift')return null;
+  const lift=rec.until-EMBARGO_CRISIS_WAIT,crisis=typeof crisisActive==='function'&&crisisActive();
+  if(!(G.day<rec.until||crisis&&G.day<lift+EMBARGO_CRISIS_MAX)){delete e.aiTalk[key];return null;}
+  if(embargoSevereMemory(e,o.id,rec.mem))return null;
+  if(Number.isFinite(rec.tr)&&t<=rec.tr-EMBARGO_CRISIS_DROP)return null;
+  return crisis?'kriz sürüyor':'kriz kaldırması sonrası bekleme';
+}
+function embargoCrisisLiftMark(e,o){
+  (e.aiTalk||(e.aiTalk={}))['embargo:'+o.id]={until:G.day+EMBARGO_CRISIS_WAIT,reason:'crisis-lift',tr:Math.round(trustOf(e,o.id)),mem:G.memAge||0};
+}
+/* İlk (gönüllü) AI ambargo kararı; t ≤ eşik olduğunda çağrılır. {go, cat, why} */
+function embargoDecision(e,o,t,esik){
+  const no=why=>({go:false,why});
+  const closed=embargoAlreadyClosed(e,o);if(closed)return no('zaten-kapali:'+closed);
+  const hold=embargoCrisisHold(e,o,t);if(hold)return no('kriz-bekleme:'+hold);
+  const P=embargoPersona(e),severe=embargoSevereMemory(e,o.id);
+  if(severe)return {go:true,cat:EMBARGO_THREAT_MEM.includes(severe)?'tehdit':'agir',why:severe};
+  if(t<=esik-EMBARGO_DEEP)return {go:true,cat:'cokus',why:'derin güvensizlik'};
+  if(P==='Militarist'&&G.emps.some(x=>x!==e&&x!==o&&!x.dead&&e.ally?.[x.id]&&(o.war[x.id]||x.war[o.id])))return {go:true,cat:'tehdit',why:'müttefike savaş'};
+  const c=G.council;
+  if(c&&c.targeted&&(c.targeted.ticAmbargo===o.id||c.targeted.yaptirim===o.id))return {go:true,cat:'konsey',why:'Konsey hedefli yaptırımı'};
+  /* orta güvensizlik: gerçek ticaret bağı caydırır (Tüccar pakt ya da sözleşme varken de bekler). Not: K0 embargoThreshold'daki
+     'İzolasyonist' adı hiçbir mizacın adı değildir (izolasyonist anahtarı = Fanatik Arındırıcılar); o devlet yukarıda 'doktrin' ile elenir. */
+  {
+    const ties=embargoTradeTies(e,o);
+    if(ties.imports)return no('ticaret-bagi:ithalat'+(ties.energy?'+enerji':''));
+    if(P==='Tüccar'&&(ties.pact||ties.contracts))return no('ticaret-bagi:tuccar');
+  }
+  return {go:true,cat:'guven',why:'orta güvensizlik'};
+}
+/* Hedefin (AI) misilleme kararı: başlatıcının ambargosu yazıldıktan SONRA (hedefin hafızası güncel) ve ambargo öncesi bağ durumuyla.
+   Hedef kendi kaldırma eşiğinin üstündeyse misilleme yok (aynı ya da sonraki turda kendiliğinden kalkacak boş misilleme yazılmaz). */
+function embargoRetaliationDecision(o,e,before){
+  const no=why=>({go:false,why});
+  if(!o.ai||o.dead||embargoOn(o,e.id)||o.ally?.[e.id]||protectedDiplomaticPair(o,e))return no('uygun-degil');
+  const t=(typeof trustOf==='function')?trustOf(o,e.id):0,esik=embargoThreshold(o),P=embargoPersona(o);
+  if(t>esik+EMBARGO_LIFT_GAP)return no('guven-yuksek');
+  if(t<=esik)return {go:true,why:'güven çöktü'};
+  if(embargoSevereMemory(o,e.id))return {go:true,why:'ağır geçmiş'};
+  if(P==='Tüccar')return no('tuccar-ticaret-bekler');
+  if(P==='Militarist')return {go:true,why:'karşı baskı'};
+  if(before&&(before.pact||before.contracts))return {go:true,why:'ticari zarar'};
+  return no('diplomatik-tepki');
+}
+
 /* ─────────────────────────────────────────────────────────────
    OTOMATİK AMBARGO — soğuk ekonomik savaş
-   Güven eşiğin altına düşünce ticaret kendiliğinden kesilir;
+   Güven eşiğin altına düşünce ve karar gerekçesi varsa ticaret kesilir;
    güven onarılınca kendiliğinden geri açılır.
    ───────────────────────────────────────────────────────────── */
 function embargoTick(){
@@ -6306,13 +6399,20 @@ function embargoTick(){
       }
 
       if (!acik && !bagli && t <= esik){
-        setEmbargo(e, o, true, 'güven ' + Math.round(t));
-        /* Ambargo karşılıklıdır: hedef de misilleme yapar */
-        if (!embargoOn(o, e.id) && !o.ally[e.id] && o.ai)
-          setEmbargo(o, e, true, 'misilleme');
+        const k = embargoDecision(e, o, t, esik);
+        if (!k.go){ AIDiagnostics.note('embargo-skip', e, o, k.why); continue; }
+        const before = o.ai ? embargoTradeTies(o, e) : null;
+        if (!setEmbargo(e, o, true, EMBARGO_WHY[k.cat] || 'güvensizlik')) continue;
+        AIDiagnostics.note('embargo-on', e, o, k.cat + ':' + k.why);
+        /* Misilleme hedefin KENDİ kararıdır; insan hedef adına hiçbir karar verilmez */
+        if (o.ai){
+          const r = embargoRetaliationDecision(o, e, before);
+          if (r.go) setEmbargo(o, e, true, 'misilleme');
+          AIDiagnostics.note(r.go ? 'embargo-retaliate' : 'embargo-no-retaliation', o, e, r.why);
+        }
       }
       /* Güven onarıldıysa ambargo kalkar (parya yasası hariç) */
-      else if (acik && e.embargo && e.embargo[o.id] && t > esik + 18){
+      else if (acik && e.embargo && e.embargo[o.id] && t > esik + EMBARGO_LIFT_GAP){
         setEmbargo(e, o, false);
       }
     }
@@ -7137,7 +7237,7 @@ function crisisDiplomacyTick(){
       /* 4. AMBARGOLAR GEVŞER — kriz varken ekonomik savaş lüks */
       if (typeof embargoOn === 'function' && embargoOn(e, o.id) && e.embargo &&
           e.embargo[o.id] && rnd() < .10 + p * .18 && e.ai===true){
-        if (typeof setEmbargo === 'function') setEmbargo(e, o, false);
+        if (typeof setEmbargo === 'function' && setEmbargo(e, o, false)) embargoCrisisLiftMark(e, o);   /* AI-AMBARGO-DENGE.0 */
         if (o.id === 0 || e.id === 0)
           say((e.id===0?'Ambargonu kaldırdın':e.name + ' ambargoyu kaldırdı') +
               ' — kriz herkesi masaya çağırıyor');

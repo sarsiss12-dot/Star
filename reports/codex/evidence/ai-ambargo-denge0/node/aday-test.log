@@ -1,0 +1,25 @@
+A1 ["tuccar:none:-35:0","tuccar:none:-45:0","tuccar:none:-65:1","tuccar:none:-90:1","tuccar:pact:-35:0","tuccar:pact:-45:0","tuccar:pact:-65:0","tuccar:pact:-90:1","tuccar:contract:-35:0","tuccar:contract:-45:0","tuccar:contract:-65:0","tuccar:contract:-90:1","militarist:none:-35:1","militarist:none:-45:1","militarist:none:-65:1","militarist:none:-90:1","militarist:pact:-35:1","militarist:pact:-45:1","militarist:pact:-65:1","militarist:pact:-90:1","militarist:contract:-35:0","militarist:contract:-45:0","militarist:contract:-65:1","militarist:contract:-90:1","yayilmaci:none:-35:0","yayilmaci:none:-45:1","yayilmaci:none:-65:1","yayilmaci:none:-90:1","yayilmaci:pact:-35:0","yayilmaci:pact:-45:1","yayilmaci:pact:-65:1","yayilmaci:pact:-90:1","yayilmaci:contract:-35:0","yayilmaci:contract:-45:0","yayilmaci:contract:-65:1","yayilmaci:contract:-90:1","pasifist:none:-35:0","pasifist:none:-45:1","pasifist:none:-65:1","pasifist:none:-90:1","pasifist:pact:-35:0","pasifist:pact:-45:1","pasifist:pact:-65:1","pasifist:pact:-90:1","pasifist:contract:-35:0","pasifist:contract:-45:0","pasifist:contract:-65:1","pasifist:contract:-90:1","tuccar:contract+ihanet:-65:1","yayilmaci:contract+ihanet:-45:1","pasifist:contract+ihanet:-45:1","militarist:contract+ihanet:-40:1"]
+✓ A1 · mizaç × güven × ticaret bağı: tek tip değil; ithalat / Tüccar paktı orta güvensizliği caydırır; derin çöküş ve ihanet her zaman
+A2 {"savas":{"a":false,"b":false,"y":0,"rel":0},"parya":{"a":false,"b":false,"y":0,"rel":0},"kacakcilik":{"a":false,"b":false,"y":0,"rel":0},"doktrin":{"a":false,"b":false,"y":0,"rel":0},"ittifak":{"a":false,"b":false,"y":0,"rel":0},"vasal":{"a":false,"b":false,"y":0,"rel":0}}
+A2 insan {"ai":{"a":true,"h":false},"ok":true,"hb":true,"bh":false,"player":true}
+✓ A2 · zaten kapalı ticaret ve bağlı çift: ambargo yazılmaz; insan adına karar yok; insanın elle ambargosu aynen
+A3 {"harm":{"emb":false,"pact":true,"blocked":false,"leak":false,"cat":false},"bet":{"emb":true,"pact":false,"blocked":true,"leak":false,"cat":true}}
+✓ A3 · Tüccar: ticari zarar caydırır (pakt + sözleşme sürer); ihanet ambargo + pakt kırılır; haber gizli güven sayısı vermez
+A4 {"r":{"ons":[0,0,0,0,0,0,0,0,0,0,0,0],"y":[0,0],"rel":[0,0],"pact":true},"al":{"a":false,"b":false,"ally":true}}
+✓ A4 · çiftlik yok: reddedilen karar 12 ayda anı / ilişki cezası üretmez; ittifak −90 güvende de korunur
+B1 {"yuksek1":[true,false,false,"embargo-no-retaliation:guven-yuksek"],"cokus1":[true,true,true,"embargo-retaliate:güven çöktü"],"ara1":[true,false,false,"embargo-no-retaliation:diplomatik-tepki"],"araPakt1":[true,true,true,"embargo-retaliate:ticari zarar"],"araMil1":[true,true,true,"embargo-retaliate:karşı baskı"],"araTuc1":[true,false,false,"embargo-no-retaliation:tuccar-ticaret-bekler"],"yuksek2":[true,false,false,"embargo-no-retaliation:guven-yuksek"],"cokus2":[true,true,true,"embargo-retaliate:güven çöktü"],"ara2":[true,false,false,"embargo-no-retaliation:diplomatik-tepki"],"araPakt2":[true,true,true,"embargo-retaliate:ticari zarar"],"araMil2":[true,true,true,"embargo-retaliate:karşı baskı"],"araTuc2":[true,false,false,"embargo-no-retaliation:tuccar-ticaret-bekler"]}
+✓ B1 · misilleme hedefin kararı: yüksek güven yok, çöküş var, ara bölge mizaç / ticari zarar; iki id sırası; hemen kalkmaz
+B2 {"sur":{"start":3,"lifted":0,"seq":[0,0,0,0,0]},"bitti":{"start":3,"lifted":0,"seq":[0,0,0,3,3]},"ihanet":{"start":3,"lifted":0,"seq":[0,3,3,3,3]},"dusus":{"start":3,"lifted":0,"seq":[0,3,3,3,3]}}
+✓ B2 · kriz kaldırması: kriz sürerken 30–360. gün yeniden ambargo yok; kriz bitince 180 gün sonra mümkün; yeni ağır olay / güven düşüşü istisna
+B3 {"a":[0,0,0,0,0,3,3,3],"b":[0,0,0,0,0,3,3,3],"rec":null,"ha":"36a3de3460e9b5c7","hb":"36a3de3460e9b5c7"}
+✓ B3 · bekleme kaydı Save8 içinde: kaydet → yükle → devam = kesintisiz koşu (karar ve kanonik Save8)
+B4 {"blocked":true,"pr":false,"pr2":false}
+✓ B4 · tek yön kaldırma: diğer yön sürerken ticaret ve liman hakkı kapalı
+C2 {"on":[true,true],"st0":["blocked"],"after":{"permit":[true,true],"pr":[true,true],"pact":false,"gate":"Genel ticaret anlaşması yok"},"n":["trade-existing-pact-agreed"],"pact":true,"st1":["active"]}
+C2 insan {"pact":false,"inbox":2,"n":["trade-existing-pact-player-pending"],"st":["blocked"]}
+✓ C2 · iki yön temiz: izin geri döner, pakt kendiliğinden dönmez; AI–AI pakt yeniden müzakere; insan yalnız teklif
+C5 {"blocked":false,"pr":false}
+✓ C5 · kaçakçılık hattı ambargoyu deler ama liman hakkı açmaz
+H1 {"d":{"go":false,"why":"ticaret-bagi:ithalat+enerji"},"q":{"go":true,"why":"ticari zarar"},"t":{"pact":true,"contracts":1,"imports":1,"energy":1},"same":true}
+✓ H1 · karar yardımcıları salt okunur: RNG ve Save8 aynı
+GEÇEN: 11 KALAN: 0

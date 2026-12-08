@@ -73,12 +73,15 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   /* BİLİM-PANEL-YENİLEME.0: misafir bilim paneli host ilerlerken yerinde; 100 sistem / 9 AI (MP8_BP500=1 → 500 / 16) */
   BP:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   /* LİMAN-HARİTA-SEÇİM.0: misafir haritadan liman seçimi → host'ta gerçek hediye / kargo / konvoy; 100 sistem / 9 AI (MP8_LH500=1 → 500 / 16) */
-  LH:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
+  LH:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
+  /* AI-AMBARGO-DENGE.0: AI ambargo etiketi / gizlilik / kötü niyetli embargo komutu / kriz döngüsü; 100 sistem / 9 AI (MP8_AM500=1 → 500 / 16) */
+  AM:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
 if(!CONF)throw Error('MP8_SCEN A|B|C|R|N|P|E|F|D|G|L|S|W|K|Q|Z');
 if(process.env.FEDAI0_R==='1'||process.env.ER0_R==='1')CONF.ai=8;
 if(['DA','DB'].includes(SCEN)&&process.env.MP8_DK500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='BP'&&process.env.MP8_BP500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='LH'&&process.env.MP8_LH500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
+if(SCEN==='AM'&&process.env.MP8_AM500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(process.env.SCALE0_MP){const c=JSON.parse(process.env.SCALE0_MP);Object.assign(CONF,c);}
 const MONTHS=+(process.env.MP8_MONTHS||CONF.months);
 const results=[],errors=[],metrics={scen:SCEN,conf:{...CONF,months:MONTHS},sync:[],cmds:[],perf:[],notes:[],net:{},resume:{}};
@@ -581,6 +584,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='BS')await require('./helpers/borsa-sade-panel0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='BP')await require('./helpers/bilim-panel-yenileme0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='LH')await require('./helpers/liman-harita-secim0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
+  if(SCEN==='AM')await require('./helpers/ai-ambargo-denge0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='DA')await require('./helpers/mp-donus-kabul0-a.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,getCode:()=>code,CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
   if(SCEN==='DB')await require('./helpers/mp-donus-kabul0-b.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
   if(SCEN==='BZ')await require('./helpers/borsa-ilan-suresiz0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});

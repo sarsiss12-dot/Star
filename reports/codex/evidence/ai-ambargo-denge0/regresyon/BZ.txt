@@ -1,0 +1,12 @@
+=== BZ 2026-12-08T20:51:06Z env MP8_SCEN=BZ STARS_OUTPUT=/tmp/claude-0/s/356252736442/scratchpad/amb/reg/BZ node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":711,"buildMs":751,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":813,"buildMs":868,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":5.5,"p95":16,"max":16},"longtask":{"n":1,"med":55,"p95":55,"max":55},"heapMB":17,"dom":741,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":32.6,"p95":32.6,"max":32.6},"refresh":{"n":1,"med":1.5,"p95":1.5,"max":1.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":68.2,"p95":68.2,"max":68.2},"refresh":{"n":1,"med":7.2,"p95":7.2,"max":7.2},"longtask":{"n":1,"med":56,"p95":56,"max":56},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":742,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS BZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS BZ0 fikstür: Konsey + borsaKur, host / B / C limanları, temaslı AI ilanları (BS0 ile aynı)
+PASS BZ1 B: hazır 90 gün + Süresiz aç / kapat / aç ve karışık dokunuşlar yerinde (panel değiştirme 0, host komutu 0, kart = taslak); host ve C değişmez
+PASS BZ2 B süresiz ilanı dokunuşla verir → host until = boardOpenEnd, ücret eşleşmede, Etki aynı; B İlanlarım ve C Pazar "Süresiz"
+PASS BZ3 C sonlu 90 gün → B "90 gün"; B hattı kopar / döner → "Süresiz" kalır; host 2000 gün ileri → B açık, C süresi doldu
+PASS BZ4 host kaydeder → YENİ oda → DEVAM ET: ilan defteri birebir (until 9e15); B yeni kodla döner, "Süresiz" görür; İPTAL → cancelled, ücret yok
+GEÇEN: 6 KALAN: 0
+EXIT 0

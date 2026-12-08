@@ -1,0 +1,348 @@
+{
+ "results": [
+  {
+   "name": "AM0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11171
+  },
+  {
+   "name": "AM0 fikstür (host motoru): B / C ile iki AI (X, Y) temas + istihbarat, oyun duraklı",
+   "status": "PASS",
+   "ms": 497
+  },
+  {
+   "name": "AM1 AI X → B ambargosu: B İLİŞKİ etiketinde neden + kalkınca gereken; sayı yok; C'de etiket yok",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: B etiketi yok (K0 beklenen FAIL): [\"🚫 Sana ambargo uyguluyor\"]\n    at /home/user/Star/tests/helpers/ai-ambargo-denge0-mp.cjs:49:51\n    at async test (/home/user/Star/tests/browser-mp8.cjs:89:162)\n    at async module.exports (/home/user/Star/tests/helpers/ai-ambargo-denge0-mp.cjs:44:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:587:18"
+  },
+  {
+   "name": "AM2 gizlilik: AI bekleme kaydı / anıları misafir aynasına ve dünyasına gitmez",
+   "status": "PASS",
+   "ms": 580
+  },
+  {
+   "name": "AM3 kötü niyetli ham embargo komutları host'ta etkisiz: bayrak / Save8 aynı",
+   "status": "PASS",
+   "ms": 3055
+  },
+  {
+   "name": "AM4 B'nin elle ambargosu: tek yön, X aynı turda misilleme yazmaz; B kaldırınca X'in ambargosu sürer",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: tek yön kalkınca ticaret kapalı kalır: null\n    at /home/user/Star/tests/helpers/ai-ambargo-denge0-mp.cjs:88:41\n    at async test (/home/user/Star/tests/browser-mp8.cjs:89:162)\n    at async module.exports (/home/user/Star/tests/helpers/ai-ambargo-denge0-mp.cjs:78:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:587:18"
+  },
+  {
+   "name": "AM5 kriz döngüsü: kaldırmadan sonra kriz sürerken 6 ay aynı çifte yeniden ambargo / haber yok; misafirler eşit",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: kriz sürerken aynı çifte yeniden ambargo yok (K0 beklenen FAIL: 30. gün)\n+ actual - expected\n\n  [\n+   3,\n+   3,\n+   3,\n+   3,\n+   3,\n+   3\n-   0,\n-   0,\n-   0,\n-   0,\n-   0,\n-   0\n  ]\n\n    at /home/user/Star/tests/helpers/ai-ambargo-denge0-mp.cjs:106:11\n    at async test (/home/user/Star/tests/browser-mp8.cjs:89:162)\n    at async module.exports (/home/user/Star/tests/helpers/ai-ambargo-denge0-mp.cjs:91:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:587:18"
+  }
+ ],
+ "metrics": {
+  "scen": "AM",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 701,
+    "buildMs": 744,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 885,
+    "buildMs": 964,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 5.5,
+      "p95": 5.5,
+      "max": 5.5
+     },
+     "longtask": {
+      "n": 2,
+      "med": 76,
+      "p95": 76,
+      "max": 76
+     },
+     "heapMB": 18,
+     "dom": 755,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 62.3,
+       "p95": 62.3,
+       "max": 62.3
+      },
+      "refresh": {
+       "n": 0
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 724,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 80.2,
+       "p95": 80.2,
+       "max": 80.2
+      },
+      "refresh": {
+       "n": 0
+      },
+      "longtask": {
+       "n": 3,
+       "med": 53,
+       "p95": 67,
+       "max": 67
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 732,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 12417,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "am": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "F": {
+    "X": 4,
+    "Y": 5,
+    "nameX": "Tharrar Lejyonu"
+   },
+   "am1": {
+    "B": {
+     "show": true,
+     "tag": null,
+     "tags": [
+      "🚫 Sana ambargo uyguluyor"
+     ],
+     "over": 0,
+     "sw": 800,
+     "w": 800
+    },
+    "C": {
+     "show": true,
+     "tag": null,
+     "tags": [
+      "Yürürlükte ortak antlaşma yok"
+     ],
+     "over": 0,
+     "sw": 915,
+     "w": 915
+    },
+    "note": [
+     "Ticari ambargo\",\"day\":1.6997999999999953,\"year\":2210,\"month\":1,\"category\":\"economy\",\"title\":\"Ticari ambargo\",\"text\":\"Tharrar Lejyonu → Saf Akıl Ağı · güvensizlik\",\"knowledge\""
+    ]
+   },
+   "am2": {
+    "B": {
+     "mirrorTalk": false,
+     "worldTalk": false,
+     "crisisLift": false,
+     "xMem": false
+    },
+    "C": {
+     "mirrorTalk": false,
+     "worldTalk": false,
+     "crisisLift": false,
+     "xMem": false
+    }
+   },
+   "am3": [
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 1,
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "no-target"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 63,
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "no-target"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": "4",
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 4,
+      "on": "evet"
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 4,
+      "on": true,
+      "actor": 5
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 4,
+      "on": false
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:same"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 2,
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules"
+     }
+    }
+   ],
+   "am4": {
+    "rep": {
+     "status": "ok",
+     "code": null
+    },
+    "st": {
+     "b": true,
+     "x": false
+    },
+    "off": {
+     "status": "ok",
+     "code": null
+    },
+    "tag": null
+   },
+   "am5": {
+    "lifted": true,
+    "seq": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "extra": 1
+   }
+  },
+  "errors": []
+ }
+}

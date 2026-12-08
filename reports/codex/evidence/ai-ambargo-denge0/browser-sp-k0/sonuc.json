@@ -1,0 +1,99 @@
+{
+ "metrics": {
+  "root": "/tmp/claude-0/s/356252736442/scratchpad/k0-amb",
+  "k0": true,
+  "views": {
+   "800x360": {
+    "fixture": {
+     "o": 1,
+     "name": "Karvar Egemenliği"
+    },
+    "errors": []
+   },
+   "844x390": {
+    "fixture": {
+     "o": 1,
+     "name": "Karvar Egemenliği"
+    },
+    "errors": []
+   },
+   "915x412": {
+    "fixture": {
+     "o": 1,
+     "name": "Karvar Egemenliği"
+    },
+    "errors": []
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "800x360 E1 AI ambargosu: İLİŞKİ sayfasında neden + kalkınca gereken ayrı; taşma yok; gizli sayı yok",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: ambargo durum etiketi yok (K0 beklenen FAIL): [\"🚫 Sana ambargo uyguluyor\"]\n    at /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:60:12\n    at async test (/home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:19:15)\n    at async /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:56:3"
+  },
+  {
+   "name": "800x360 E2 kaçakçılık + iki yön + pakt: \"yalnız kaçakçılık hattıyla açık\", iki neden, pakt yürürlükte",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: etiket yok (K0 beklenen FAIL)\n    at /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:68:12\n    at async test (/home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:19:15)\n    at async /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:65:3"
+  },
+  {
+   "name": "800x360 E3 iki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez",
+   "status": "PASS",
+   "log": [
+    "Karvar Egemenliği imparatorluğuna ambargo uygulandı",
+    "Karvar Egemenliği ambargoyu kaldırdı"
+   ]
+  },
+  {
+   "name": "800x360 E4 etiket salt okunur: panel açılıp kapanınca Save8 aynı",
+   "status": "PASS"
+  },
+  {
+   "name": "844x390 E1 AI ambargosu: İLİŞKİ sayfasında neden + kalkınca gereken ayrı; taşma yok; gizli sayı yok",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: ambargo durum etiketi yok (K0 beklenen FAIL): [\"🚫 Sana ambargo uyguluyor\"]\n    at /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:60:12\n    at async test (/home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:19:15)\n    at async /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:56:3"
+  },
+  {
+   "name": "844x390 E2 kaçakçılık + iki yön + pakt: \"yalnız kaçakçılık hattıyla açık\", iki neden, pakt yürürlükte",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: etiket yok (K0 beklenen FAIL)\n    at /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:68:12\n    at async test (/home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:19:15)\n    at async /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:65:3"
+  },
+  {
+   "name": "844x390 E3 iki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez",
+   "status": "PASS",
+   "log": [
+    "Karvar Egemenliği imparatorluğuna ambargo uygulandı",
+    "Karvar Egemenliği ambargoyu kaldırdı"
+   ]
+  },
+  {
+   "name": "844x390 E4 etiket salt okunur: panel açılıp kapanınca Save8 aynı",
+   "status": "PASS"
+  },
+  {
+   "name": "915x412 E1 AI ambargosu: İLİŞKİ sayfasında neden + kalkınca gereken ayrı; taşma yok; gizli sayı yok",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: ambargo durum etiketi yok (K0 beklenen FAIL): [\"🚫 Sana ambargo uyguluyor\"]\n    at /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:60:12\n    at async test (/home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:19:15)\n    at async /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:56:3"
+  },
+  {
+   "name": "915x412 E2 kaçakçılık + iki yön + pakt: \"yalnız kaçakçılık hattıyla açık\", iki neden, pakt yürürlükte",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: etiket yok (K0 beklenen FAIL)\n    at /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:68:12\n    at async test (/home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:19:15)\n    at async /home/user/Star/tests/browser-ai-ambargo-denge0-sp.cjs:65:3"
+  },
+  {
+   "name": "915x412 E3 iki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez",
+   "status": "PASS",
+   "log": [
+    "Karvar Egemenliği imparatorluğuna ambargo uygulandı",
+    "Karvar Egemenliği ambargoyu kaldırdı"
+   ]
+  },
+  {
+   "name": "915x412 E4 etiket salt okunur: panel açılıp kapanınca Save8 aynı",
+   "status": "PASS"
+  }
+ ],
+ "pass": 6,
+ "fail": 6
+}

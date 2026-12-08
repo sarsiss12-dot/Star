@@ -1,0 +1,13 @@
+✗ 800x360 E1 AI ambargosu: İLİŞKİ sayfasında neden + kalkınca gereken ayrı; taşma yok; gizli sayı yok — ambargo durum etiketi yok (K0 beklenen FAIL): ["🚫 Sana ambargo uyguluyor"]
+✗ 800x360 E2 kaçakçılık + iki yön + pakt: "yalnız kaçakçılık hattıyla açık", iki neden, pakt yürürlükte — etiket yok (K0 beklenen FAIL)
+✓ 800x360 E3 iki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez {"log":["Karvar Egemenliği imparatorluğuna ambargo uygulandı","Karvar Egemenliği ambargoyu kaldırdı"]}
+✓ 800x360 E4 etiket salt okunur: panel açılıp kapanınca Save8 aynı
+✗ 844x390 E1 AI ambargosu: İLİŞKİ sayfasında neden + kalkınca gereken ayrı; taşma yok; gizli sayı yok — ambargo durum etiketi yok (K0 beklenen FAIL): ["🚫 Sana ambargo uyguluyor"]
+✗ 844x390 E2 kaçakçılık + iki yön + pakt: "yalnız kaçakçılık hattıyla açık", iki neden, pakt yürürlükte — etiket yok (K0 beklenen FAIL)
+✓ 844x390 E3 iki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez {"log":["Karvar Egemenliği imparatorluğuna ambargo uygulandı","Karvar Egemenliği ambargoyu kaldırdı"]}
+✓ 844x390 E4 etiket salt okunur: panel açılıp kapanınca Save8 aynı
+✗ 915x412 E1 AI ambargosu: İLİŞKİ sayfasında neden + kalkınca gereken ayrı; taşma yok; gizli sayı yok — ambargo durum etiketi yok (K0 beklenen FAIL): ["🚫 Sana ambargo uyguluyor"]
+✗ 915x412 E2 kaçakçılık + iki yön + pakt: "yalnız kaçakçılık hattıyla açık", iki neden, pakt yürürlükte — etiket yok (K0 beklenen FAIL)
+✓ 915x412 E3 iki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez {"log":["Karvar Egemenliği imparatorluğuna ambargo uygulandı","Karvar Egemenliği ambargoyu kaldırdı"]}
+✓ 915x412 E4 etiket salt okunur: panel açılıp kapanınca Save8 aynı
+GEÇEN: 6 KALAN: 6

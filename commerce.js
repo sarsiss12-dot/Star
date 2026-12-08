@@ -989,7 +989,21 @@ const Commerce={
     if(human&&b.id!==0&&(typeof __mpHumanVoter!=='function'||!__mpHumanVoter(b.id)))continue;
     const note=(code,why)=>AIDiagnostics.note(code,a,b,why);
     if(!a.contact[b.id]||!b.contact[a.id]){note('trade-no-contact');continue;}
-    if(st.contracts.some(c=>!this.closed(c)&&[c.a,c.b].includes(a.id)&&[c.a,c.b].includes(b.id))){note('trade-existing');continue;}
+    const existing=st.contracts.filter(c=>!this.closed(c)&&[c.a,c.b].includes(a.id)&&[c.a,c.b].includes(b.id));
+    if(existing.length){
+     /* AI-AMBARGO-DENGE.0: ambargo / savaş paktı iki yönde kırınca eski düzenli sözleşme 'blocked' kalır ve bu tur pakt teklifine hiç
+        ulaşmadan 'trade-existing' ile atlanıyordu. İki yönün bayrağı temizse (kaçakçılık istisnası DEĞİL), tek eksik genel ticaret
+        anlaşmasıysa ve sözleşmelerin hepsi engelliyse normal pakt müzakeresi (aiNegotiate / insanda gelen kutusu teklifi) açılır;
+        kabul yine karşı tarafın kararıdır, insan adına onay yok. Sözleşme pakt dönünce mevcut kurallarla (10 günlük denetim) canlanır. */
+     const revive=existing.every(c=>c.status==='blocked')&&!(a.embargo?.[b.id]||b.embargo?.[a.id])&&this.pairGate(a,b)==='Genel ticaret anlaşması yok'&&!(a.aiTalk?.['commerce:'+b.id]?.until>G.day);
+     if(!revive){note('trade-existing');continue;}
+     const cool=(reason,days=120)=>{(a.aiTalk||(a.aiTalk={}))['commerce:'+b.id]={until:G.day+days,reason};note(reason);};
+     if(!canPact(a,b)){cool('trade-pact-unavailable');continue;}
+     const terms=aiProposeTerms(a,b,'pact');
+     if(human){if(this.aiHumanOffer(a,b,{from:a.id,to:b.id,...terms}))created++;cool('trade-existing-pact-player-pending',180);}
+     else{const result=aiNegotiate(a,b,terms.give,terms.want,true);if(result.uygulandi)created++;cool(result.uygulandi?'trade-existing-pact-agreed':'trade-existing-pact-rejected');}
+     break;
+    }
     const political=this.pairGate(a,b);if(political&&political!=='Genel ticaret anlaşması yok'){note('trade-political',political);continue;}
     const wait=a.aiTalk?.['commerce:'+b.id];if(wait?.until>G.day){note('trade-cooldown',wait.reason);continue;}
     const A=balances.get(a.id),B=balances.get(b.id);

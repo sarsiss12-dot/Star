@@ -1,0 +1,29 @@
+=== PWA 2026-12-08T21:03:44Z env STARS_OUTPUT=/tmp/claude-0/s/356252736442/scratchpad/amb/reg/pwa-96h10 node tests/browser-96h10.cjs
+PASS 844x390 six tabs, independent scroll and visible leave/expulsion
+PASS 740x360 six tabs, independent scroll and visible leave/expulsion
+PASS 390x844 six tabs, independent scroll and visible leave/expulsion
+PASS leave cancel and confirm are distinct real clicks
+PASS expulsion actual proposal and unified vote resolution
+PASS trade notification retains inbox item and accepts exactly once
+PASS vassal contract visible without opening sovereignty details
+PASS fleet groups expand without merging and filters work
+PASS 844x390 construction 3 columns with independent 44px demolition and confirmation
+PASS 390x844 construction 2 columns with independent 44px demolition and confirmation
+PASS 844x390 alliance withdrawal touch confirmation, cancel and immediate treaty refresh
+PASS 740x360 alliance withdrawal touch confirmation, cancel and immediate treaty refresh
+PASS 390x844 alliance withdrawal touch confirmation, cancel and immediate treaty refresh
+PASS federation ally cannot withdraw through bilateral button and management route opens
+PASS alliance stale confirmation blocked after actual Save8 load
+PASS PWA shell offline reload and old Save8 load
+PASS 844x390 closed single-member joint history survives Save8 load, reload and panel render
+PASS 390x844 closed single-member joint history survives Save8 load, reload and panel render
+PASS 844x390 real seed11 month60 Save8: funded detachment attacks, main stack stays home, Save8 reload
+PASS 390x844 real seed11 month60 Save8: funded detachment attacks, main stack stays home, Save8 reload
+PASS 844x390 real seed11 month66 Save8: army ordered while gathering, player colony sys6 falls cleanly, Save8 reload
+PASS 390x844 real seed11 month66 Save8: army ordered while gathering, player colony sys6 falls cleanly, Save8 reload
+PASS real seed11 month79 Save8: the force holds sys5 and the escorted army captures it on day 2430
+PASS 844x390 real seed11 month228 Save8: no army enters the pirate-held orbit of sys20, the armies survive, Save8 reload
+PASS 390x844 real seed11 month228 Save8: no army enters the pirate-held orbit of sys20, the armies survive, Save8 reload
+PASS real seed11 month173 Save8: the moving army 397 is re-tasked to safe sys13 on day 5220 and survives
+PASS no uncaught page errors
+EXIT 0
