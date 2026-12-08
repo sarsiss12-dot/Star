@@ -3749,6 +3749,7 @@ const UI = {
     if (isVassal(e)&&e.overlord===o.id) tags.push('⛓ SENYÖRÜN · öfken '+Math.round(e.vassalAnger||0)+'/100');
     if (embargoOn(e,o.id)) tags.push(isPariah(o)?'⛔ Konsey yaptırımı: ticaret yasak':'🚫 Sen ambargo uyguluyorsun');
     if (embargoOn(o,e.id)) tags.push(isPariah(e)?'⛔ Konsey sana yaptırım uyguluyor':'🚫 Sana ambargo uyguluyor');
+    {const why=this.embargoTradeStatus?this.embargoTradeStatus(e,o):null;if(why)tags.push(why);}   /* AI-AMBARGO-DENGE.0 */
     const sub=sovereignPair(e,o)?(o.overlord===e.id?o:e):null;
     if(sub){const lord=overlordOf(sub),info=vassalLoyaltyInfo(sub);
       tags.push('Sadakat '+vassalLoyalty(sub)+'/100 · bağımsızlık arzusu '+Math.round(sub.vassalAnger||0)+'/100 · '+(info.hiz>=0?'+':'')+info.hiz.toFixed(2)+'/ay');
@@ -3758,6 +3759,21 @@ const UI = {
     if (isPariah(o)) tags.push('⛔ Galaktik parya');
     return `<div class="dcTreaties">${tags.length?tags.map(t=>'<span>'+esc(t)+'</span>').join(''):
       '<span>Yürürlükte ortak antlaşma yok</span>'}</div>`;
+  },
+  /* AI-AMBARGO-DENGE.0: ambargo varken ticaretin ŞU AN neden kapalı olduğunu ve kalkınca neyin ayrıca gerektiğini ayrı ayrı söyler.
+     Yalnız iki tarafın görünen bayrakları (ambargo, savaş, Konsey paryası, kaçakçılık hattı, genel ticaret anlaşması); güven sayısı,
+     stok, liman ya da gizli kriz durumu okunmaz. "Ambargo kalktı = her şey açıldı" yanlışını önler. */
+  embargoTradeStatus(e,o){
+    if(!e||!o||!(embargoOn(e,o.id)||embargoOn(o,e.id)))return null;
+    const why=[];
+    if(e.war?.[o.id]||o.war?.[e.id])why.push('savaş');
+    if(isPariah(e)||isPariah(o))why.push('Konsey paryası');
+    if(e.embargo?.[o.id]&&!protectedDiplomaticPair(e,o))why.push('senin ambargon');
+    if(o.embargo?.[e.id]&&!protectedDiplomaticPair(o,e))why.push('onun ambargosu');
+    const smug=typeof smuggling==='function'&&smuggling(e,o)&&!(e.war?.[o.id]||o.war?.[e.id]);
+    const pact=!!(e.pact?.[o.id]&&o.pact?.[e.id]);
+    return '🧾 Ticaret '+(smug?'yalnız kaçakçılık hattıyla açık (liman geçiş izni yine kapalı)':'kapalı')+' · neden: '+why.join(', ')+
+      ' · ambargo kalksa bile '+(pact?'pakt yürürlükte; diğer engeller ayrıca kalkmalı':'genel ticaret anlaşması ayrıca gerekir');
   },
   p_diplo(){
     const e=G.p,known=G.emps.filter(o=>this.diploKnown(o.id));
