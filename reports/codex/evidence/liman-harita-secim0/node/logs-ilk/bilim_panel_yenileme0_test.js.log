@@ -1,0 +1,23 @@
+✓ N1 misafir aynası yeniden kurulumu: aynı devlet + taşınan yüzey → sekme / zoom / odak / konum korunur
+✓ N2 başka devlet kimliği → sıfırlanır (başka devletin durumu sızmaz)
+✓ N3 yeni dünya (kayıt yükleme / yeni oyun: yüzey eski dünyada) → sıfırlanır
+✓ N4 açık yüzey bilim değil (ör. Konsey) → sıfırlanır; ilk açılışta varsayılan
+✓ N5 dokunma dinleyicileri görünüm başına bir kez; pinch o anki zoom'dan başlar
+✓ N6 refreshScience parmak / kaydırma sürerken çizmez, imza bekler; bırakınca çizer
+✓ N7 scienceMorph: anahtarlı düğümler aynı nesne, yer değiştirir, metin güncellenir, <details> open korunur, data-sc farkı yalnız görünümü yeniler
+✓ N8 p_bilim: görünüm data-sc, ayrıntı data-tech; çizim / durum taşıma dünyaya ve RNG'ye yazmaz
+✗ N9 kuyruk hedefi CSS bloğu tam metin hash'iyle çıkarılır (PR #101 HTML), değiştirilmiş blok reddedilir — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/home/user/Star/tests/bilim_panel_yenileme0_test.js:12:47)
+    at /home/user/Star/tests/bilim_panel_yenileme0_test.js:76:76
+    at test (/home/user/Star/tests/bilim_panel_yenileme0_test.js:13:25)
+    at Object.<anonymous> (/home/user/Star/tests/bilim_panel_yenileme0_test.js:74:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+GEÇEN: 8 KALAN: 1

@@ -1,0 +1,29 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":799,"buildMs":836,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":881,"buildMs":933,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":13.3,"p95":13.3,"max":13.3},"longtask":{"n":0},"heapMB":17,"dom":755,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":65.8,"p95":65.8,"max":65.8},"refresh":{"n":1,"med":14.4,"p95":14.4,"max":14.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":724,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":45.6,"p95":45.6,"max":45.6},"refresh":{"n":1,"med":7.8,"p95":7.8,"max":7.8},"longtask":{"n":1,"med":50,"p95":50,"max":50},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":732,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS LH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+LH0 {"F":{"home":41,"s2":87,"t1":21,"t2":8,"hidden":0,"depth":[1,2,3],"vis":[true,true,false],"srcB":[41,87],"dstC":[21,8,0]},"guest":{"src":[41,87],"dst":[21,8],"hiddenSys":false,"hiddenOwner":-1}}
+PASS LH0 fikstür (sentetik, host motoru): B 2 liman, C görünen 2 liman + gizli 1 liman, B–C ticaret anlaşması
+NOT RUN LH1 B hediye: haritadan gerçek dokunuşla çıkış + varış → GÖNDER → host'ta tek hediye, seçilen çift; C'de seçim izi yok
+NOT RUN LH2 B masa: iki yön ayrı çift → host bekleyen teklif; C hattı 30 s kesik, dönünce kabul → tek sözleşme aynı çiftler
+NOT RUN LH3 kötü niyetli ham komutlar host'ta reddedilir: yeni sözleşme / teklif yok, host Save8 aynı
+NOT RUN LH4 aynı cid: host hediye yanıtı düşürülür, misafir aynı cid ile yeniden gönderir → tek sözleşme
+NOT RUN LH5 B seçim kipindeyken hat 4 s kesilir: kip temiz kapanır; yeniden bağlanınca yeni seçim tek hediye, seçilen çift
+LH6 iz {"H":[4,3],"B":[1,5,3,4,true,"mbox ",true,false],"C":[3,6,6,0,false,"",false,false]}
+LH6 iz {"H":[18,3],"B":[1,9,3,16,true,"mbox ",true,false],"C":[16,10,10,0,false,"",false,false]}
+LH6 iz {"H":[30,1],"B":[1,13,3,27,true,"mbox ",true,false],"C":[28,14,14,0,false,"",false,false]}
+LH6 iz {"H":[32,1],"B":[1,16,3,39,true,"mbox ",true,false],"C":[32,17,17,0,false,"",false,false]}
+LH6 iz {"H":[35,1],"B":[1,19,3,50,true,"mbox ",true,false],"C":[34,20,19,0,false,"",true,false]}
+LH6 iz {"H":[37,1],"B":[1,21,3,61,true,"mbox ",true,false],"C":[37,22,22,0,false,"",false,false]}
+LH6 iz {"H":[40,1],"B":[1,23,3,72,true,"mbox ",true,false],"C":[39,24,24,0,false,"",false,false]}
+LH6 iz {"H":[42,1],"B":[1,26,3,84,true,"mbox ",true,false],"C":[42,27,27,0,false,"",false,false]}
+LH6 iz {"H":[44,1],"B":[1,28,3,95,true,"mbox ",true,false],"C":[44,29,29,0,false,"",false,false]}
+LH6 iz {"H":[47,1],"B":[1,31,3,107,true,"mbox ",true,false],"C":[47,32,32,0,false,"",false,false]}
+LH6 iz {"H":[49,1],"B":[1,33,3,118,true,"mbox ",true,false],"C":[49,34,34,0,false,"",false,false]}
+LH6 iz {"H":[52,1],"B":[1,36,3,129,true,"mbox ",true,false],"C":[52,37,37,0,false,"",false,false]}
+LH6 iz {"H":[54,1],"B":[1,38,3,140,true,"mbox ",true,false],"C":[54,39,39,0,false,"",false,false]}
+LH6 iz {"H":[57,1],"B":[1,41,3,151,true,"mbox ",true,false],"C":[57,42,42,0,false,"",false,false]}
+LH6 iz {"H":[59,1],"B":[1,43,3,163,true,"mbox ",true,false],"C":[59,44,44,0,false,"",false,false]}
+LH6 iz {"H":[62,1],"B":[1,45,3,174,true,"mbox ",true,false],"C":[61,46,46,0,false,"",false,false]}
+PASS LH6 B → C düzenli iki yönlü kaynak sözleşmesi: formdan haritaya çıkış + varış (otomatik olmayan çift) → TEKLİF ET → host bekler → C kabul → bacaklar / konvoylar seçilen çift
+GEÇEN: 3 KALAN: 0

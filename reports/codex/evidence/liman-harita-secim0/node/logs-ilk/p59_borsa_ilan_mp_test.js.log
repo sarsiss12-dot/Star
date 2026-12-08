@@ -1,0 +1,7 @@
+✓ M1 ilan + iki teklif; görünüm: rakip birbirinin teklifini görmez, ilan sahibi ikisini görür
+✓ M2 karşı teklif → kabul → son onay; AI turu insan ilanını kabul etmez; yarışta tek kabul; cid tekrarı önbellekten
+✓ M3 yetki: başkasının ilanını iptal / teklifini geri çekme yok; eski rev stale; sahte alan reddi
+✓ M4 eski anlık market komutu reddedilir; hediye komutu yalnız konvoyla (varışta) teslim
+✓ M5 MP paketi → yeni host: defter birebir; kabul yeni host'ta bir kez
+✓ M6 eski bekleyen anlık normal mal teklifi host süpürmesinde geçersiz (gerekçe), kabul edilemez, stok aynı; Etki teklifi bekler
+GEÇEN: 6 KALAN: 0

@@ -1,0 +1,6 @@
+PASS S1 tek oyunculu teknoloji: AI → oyuncu kabulde araştırmaya eklenir (motor yolu)
+PASS S2 tek oyunculu lüks mal: kabulde luxGrant kaydı; hak alıcıda lüks bonusunu açar (NF-2b)
+PASS S3 teklif özeti: teknolojinin sağladığı + erişim koşulu; lüks erişiminin gerçek etkisi
+PASS S4 istihbarat yetmezken "İstiyorum" tarafında görünür neden
+PASS S5 gelen kutusu kaydı / karşı teklif teknoloji kimliğini korur (encodeOffer): etiket adla, kabul yolu madde geçerli (p36: "✦ ?" ve katalog dışı)
+GEÇEN: 5 KALAN: 0

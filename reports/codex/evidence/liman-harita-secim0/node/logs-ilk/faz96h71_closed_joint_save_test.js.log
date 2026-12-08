@@ -1,0 +1,11 @@
+✓ 96H.6.1 source rejects its own save after federation dissolution (bug reproduced)
+✓ closed single-member history loads; plan, wars, alliances and RNG preserved
+✓ second Save8 load is idempotent
+✓ resumed simulation after load matches uninterrupted simulation
+✓ active single-member plan is still rejected and rolls back atomically
+✓ malformed closed history still rejected: empty
+✓ malformed closed history still rejected: duplicate
+✓ malformed closed history still rejected: noSponsor
+✓ malformed closed history still rejected: strangerFleet
+✓ 96H.7.1 tarihsel kaynak farkı yalnız onaylı yükleme korumasıdır
+GEÇEN: 10 KALAN: 0

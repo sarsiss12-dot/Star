@@ -1,0 +1,6 @@
+U1 {"sellerTech":"m_nullit","mineQueued":true,"sellerStock":8,"dbg":{"ready":true,"inc":89.631044,"ene":2661.1781376000004,"min":1516.80384,"crisis":null,"short":false,"hubs":1,"bh":1,"gate":null,"ident":[true]},"ilan":["strategic-ilan:1:nul"],"chain":["m_zirhli","f_hiperkalkan"],"apply":true,"loaded":4,"hops":24,"paid":80,"sellerDrop":4,"buyerBefore":0,"days":123,"got":4,"receipt":1,"b":{"ready":true,"ala":900,"incEne":155.6,"up":83.5,"use":0,"cap":98.89999999999999,"yard":[0]},"queued":true,"left":0}
+✓ U1 · 24 sıçrama: sıfır stoktan AI çıkarma, ilan, önkoşul araştırması, alım, fiziksel konvoy, tek makbuz ve Hiperkalkan Zırhlısı
+✓ U2 · 30 sıçrama (152,5 gün) AI önizlemesinde reddedilir; ödeme, stok ve konvoy yok
+U3 {"ok":true,"paid":80,"got":4,"left":4,"queued":false}
+✓ U3 · BULGU: enerji geliri Hiperkalkan bakımına yetmeyen alıcı da satın alır; malzeme stokta kalır, gemi siparişi yok
+GEÇEN: 3 KALAN: 0

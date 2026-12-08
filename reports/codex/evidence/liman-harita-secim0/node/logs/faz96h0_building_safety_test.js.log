@@ -1,0 +1,11 @@
+✓ demolition opens a named confirmation without modifying stock, buildings or queues
+✓ a cancelled confirmation cannot later execute through a stale callback
+✓ confirmation queues exactly one demolition for the requested system planet and building
+✓ duplicate acceptance cannot queue a second demolition
+✓ Save8 replacement invalidates the former destructive confirmation
+✓ a changed owner is checked again by the existing engine at confirmation
+✓ the final power plant retains its safety gate
+✓ only actual completion removes the building and pays the existing scrap refund
+✓ invalid former targets retain stock, buildings and queues while reporting rejection
+✓ the reviewed compact layout stays pinned and rejects loss of counter spacing or touch size
+GEÇEN: 10 KALAN: 0

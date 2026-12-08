@@ -1,0 +1,14 @@
+✗ E1 açık çift normalize / rota / imza / konvoy boyunca korunur; çiftsiz teklif eski otomatik seçimi kullanır — normalize madde çifti taşır
+✗ E2 kötü liman girdileri reddedilir, dünya baytları aynı (tek kimlik, NaN, eksi, metin, bilinmeyen, aynı, yabancı, gizli) — red: {"t":"cargo","r":"min","v":40,"source":1}
+✗ E3 aynı yönde karışık / farklı çiftler red; aynı çiftte iki kaynak tek çift; aynı kaynak + çift toplanır — The input did not match the regular expression /tek liman çifti/. Input:
+✗ E4 seçilen hat kapasitesi / abluka → gerekçeli red, başka çifte sessiz geçiş yok — The input did not match the regular expression /kapasitesi/. Input:
+✗ E5 hediye: açık çift konvoya iner; eksik çift red (kaynak düşmez); aynı hediye ikinci kez imzalanmaz — Expected values to be strictly deep-equal:
+✗ E6 encodeOffer çifti korur, dealLabel gösterir; Save8 kaydı yükleme sonrası aynı sözleşme / konvoy — Expected values to be strictly equal:
+✗ E7 6 sıçrama aktarmayla; aktarma limanı yoksa gerekçeli red (otomatiğe düşmez); ambargo / savaş red — 6 sıçrama: seçilen uçlar, aktarma içte
+✗ E8 TOCTOU: önizleme geçerliyken varış limanı kaybolursa onayda red, başka limana sessiz geçiş yok — Expected values to be strictly equal:
+✗ E9 düzenli iki yönlü sözleşme (freight) otomatik olmayan çift: sözleşme bacakları ve iki konvoy seçilen limanlarda; stratejik kargo açık çiftle — Expected values to be strictly deep-equal:
+✗ M1 MP: misafirin açık çiftli teklifi host'ta aynen bekler; kabulde sözleşme / konvoy aynı çift; üçüncü taraf aynası görmez — {"to":"B","v":1,"type":"result","seq":1,"cid":"lhsB000001","status":"rejected","code":"bad-params","rev":1}
+✗ M2 MP kötü niyetli kargo maddeleri reddedilir: bekleyen teklif yok, dünya aynı — Expected values to be strictly equal:
+✗ M3 MP hediye source/port: açık çift konvoya; eksik çift `bad`; aynı cid tekrarı tek sözleşme — {"to":"B","v":1,"type":"result","seq":3,"cid":"lhsGIFT0001","status":"rejected","code":"bad-params","rev":1}
+✗ M4 MP paket (Save8 → yeni oda): bekleyen açık çiftli teklif yeni host'ta aynen, kabul tek sözleşme; pkgItem yarım çifti / fazla anahtarı reddeder — Expected values to be strictly equal:
+GEÇEN: 0 KALAN: 13

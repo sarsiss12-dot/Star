@@ -1,0 +1,496 @@
+{
+ "results": [
+  {
+   "name": "LH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10731
+  },
+  {
+   "name": "LH0 fikstür (sentetik, host motoru): B 2 liman, C görünen 2 liman + gizli 1 liman, B–C ticaret anlaşması",
+   "status": "PASS",
+   "ms": 1957
+  },
+  {
+   "name": "LH1 B hediye: haritadan gerçek dokunuşla çıkış + varış → GÖNDER → host'ta tek hediye, seçilen çift; C'de seçim izi yok",
+   "status": "PASS",
+   "ms": 4443
+  },
+  {
+   "name": "LH2 B masa: iki yön ayrı çift → host bekleyen teklif; C hattı 30 s kesik, dönünce kabul → tek sözleşme aynı çiftler",
+   "status": "FAIL",
+   "error": "locator.tap: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#diploPane [data-a=\"dealSend\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled class=\"abtn pri\" data-a=\"dealSend\">TEKLİFİ SUN</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    17 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at tap (/home/user/Star/tests/browser-mp8.cjs:93:244)\n    at async /home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:78:4\n    at async test (/home/user/Star/tests/browser-mp8.cjs:86:162)\n    at async module.exports (/home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:71:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:583:18"
+  },
+  {
+   "name": "LH3 kötü niyetli ham komutlar host'ta reddedilir: yeni sözleşme / teklif yok, host Save8 aynı",
+   "status": "PASS",
+   "ms": 2497
+  },
+  {
+   "name": "LH4 aynı cid: host hediye yanıtı düşürülür, misafir aynı cid ile yeniden gönderir → tek sözleşme",
+   "status": "PASS",
+   "ms": 2424
+  },
+  {
+   "name": "LH5 B seçim kipindeyken hat 4 s kesilir: kip temiz kapanır; yeniden bağlanınca yeni seçim tek hediye, seçilen çift",
+   "status": "PASS",
+   "ms": 13397
+  }
+ ],
+ "metrics": {
+  "scen": "LH",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 860,
+    "buildMs": 889,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 971,
+    "buildMs": 1004,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 4.4,
+      "p95": 8.7,
+      "max": 8.7
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 17,
+     "dom": 755,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 52.4,
+       "p95": 52.4,
+       "max": 52.4
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.5,
+       "p95": 1.5,
+       "max": 1.5
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 724,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 47.6,
+       "p95": 47.6,
+       "max": 47.6
+      },
+      "refresh": {
+       "n": 1,
+       "med": 7.4,
+       "p95": 7.4,
+       "max": 7.4
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 732,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 262,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "lh": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "lh0": {
+    "F": {
+     "home": 41,
+     "s2": 87,
+     "t1": 21,
+     "t2": 8,
+     "hidden": 0,
+     "depth": [
+      1,
+      2,
+      3
+     ],
+     "vis": [
+      true,
+      true,
+      false
+     ],
+     "srcB": [
+      41,
+      87
+     ],
+     "dstC": [
+      21,
+      8,
+      0
+     ]
+    },
+    "guest": {
+     "src": [
+      41,
+      87
+     ],
+     "dst": [
+      21,
+      8
+     ],
+     "hiddenSys": false,
+     "hiddenOwner": -1
+    }
+   },
+   "lh1": {
+    "sel": {
+     "s": 87,
+     "t": 8,
+     "res": {
+      "key": "87:8",
+      "state": "ok",
+      "why": "Host: hat uygun",
+      "stops": [],
+      "days": 0
+     }
+    },
+    "cIdle": {
+     "bar": false,
+     "pick": false,
+     "drawn": 0
+    },
+    "gift": [
+     {
+      "id": 1,
+      "a": 1,
+      "b": 2,
+      "gift": true,
+      "once": true,
+      "legs": [
+       [
+        1,
+        87,
+        8,
+        "min",
+        200
+       ]
+      ]
+     }
+    ],
+    "conv": [
+     {
+      "c": 1,
+      "e": 1,
+      "s": 87,
+      "t": 8,
+      "st": "preparing"
+     }
+    ]
+   },
+   "lh3": [
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 87
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": "87",
+      "port": 21
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 87,
+      "port": 87
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 87,
+      "port": 0
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:rules",
+      "detail": [
+       "Seçilen varış limanı alıcının bilinen ticaret limanı değil"
+      ]
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 21,
+      "port": 8
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:rules",
+      "detail": [
+       "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+      ]
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87,
+        "target": 21,
+        "x": 1
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87,
+        "target": 0
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:quote",
+      "detail": [
+       "Seçilen varış limanı alıcının bilinen ticaret limanı değil"
+      ]
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87,
+        "target": 21
+       },
+       {
+        "t": "cargo",
+        "r": "ene",
+        "v": 20,
+        "source": 41,
+        "target": 8
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:quote",
+      "detail": [
+       "Aynı yöndeki fiziksel kargo maddeleri tek liman çifti kullanmalı"
+      ]
+     }
+    }
+   ],
+   "lh4": {
+    "first": "j1_16_5mo9gafhry",
+    "again": "j1_16_5mo9gafhry",
+    "rep": [
+     {
+      "status": "ok",
+      "dup": true
+     }
+    ],
+    "dropped": [
+     "j1_16_5mo9gafhry"
+    ],
+    "n": 1
+   },
+   "lh5": {
+    "dur": {
+     "bar": false,
+     "pick": false,
+     "mode": "siyasi"
+    },
+    "after": {
+     "bar": false,
+     "pick": false,
+     "mode": "siyasi"
+    },
+    "sel": {
+     "s": 87,
+     "t": 21,
+     "res": {
+      "key": "87:21",
+      "state": "ok",
+      "why": "Host: hat uygun",
+      "stops": [],
+      "days": 0
+     }
+    },
+    "n": 1,
+    "kd": 0
+   }
+  },
+  "errors": []
+ }
+}

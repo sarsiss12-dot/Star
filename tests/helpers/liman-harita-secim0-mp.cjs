@@ -75,6 +75,9 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,lanes
    await wait(B,()=>!!document.querySelector('#diploPane.show .ppDeal[data-side="give"][data-mode="map"]'),undefined,10000);
    await tap(B,'#diploPane .ppDeal[data-side="want"] [data-x="want:source"]');await tapSys(B,F.t2);await tapSys(B,F.s2);const g2=await pickDone(B);
    await wait(B,()=>!!document.querySelector('#diploPane.show .ppDeal[data-side="want"][data-mode="map"]'),undefined,10000);await shot(B,'lh2-b-masa');
+   const dg=await B.evaluate(()=>{const n={from:0,to:UI.deal.to,give:UI.deal.give,want:UI.deal.want};const q=dealQuote(n);let w=null,pl=null;try{w=Commerce.quote(q.norm||n);pl=Commerce.freightPlan(q.norm||n,{proposal:true});}catch(e){w='hata '+e.message;}
+     return {give:UI.deal.give,want:UI.deal.want,ok:q.ok,reasons:q.reasons,gf:q.giveFail,wf:q.wantFail,host:q.hostCheck||null,on:MP6Stars.S.on,building:MP6Stars.S.building,src:String(window.dealQuote).slice(0,240),why:w,planWhy:pl&&pl.why||null,send:!!document.querySelector('#diploPane [data-a="dealSend"]')};});
+   if(!dg.ok)console.log('LH2 tanı '+JSON.stringify(dg));assert.ok(dg.ok,'misafir önizlemesi teklifi engellemez: '+JSON.stringify(dg.reasons));
    await tap(B,'#diploPane [data-a="dealSend"]');
    await wait(H,n=>MP1Host.host.dip.offers.filter(o=>o.status==='pending').length>n,c0.pend.length,20000);const c1=await hostC();
    const of=c1.pend.find(o=>o.from===EB&&o.to===EC);M.lh2={g1,g2,offer:of};
@@ -145,4 +148,36 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle,lanes
    assert.ok(!after.bar&&!after.pick,'kip yeniden bağlanmadan sonra açık kalmadı: '+JSON.stringify(after));
    assert.equal(c1.n-c0.n,1,'tek hediye');assert.deepEqual(c1.list.slice(-1)[0].legs.map(l=>l.slice(1,3)),[[F.s2,F.t1]]);
    assert.ok(kd-kd0<=0,'yeni keydown dinleyicisi: '+(kd-kd0));await shot(B,'lh5-b-yeniden');});
+ await test('LH6 B → C düzenli iki yönlü kaynak sözleşmesi: formdan haritaya çıkış + varış (otomatik olmayan çift) → TEKLİF ET → host bekler → C kabul → bacaklar / konvoylar seçilen çift',async()=>{
+   await closeAll(B);const c0=await hostC();
+   await B.evaluate(c=>{CommerceUI.ports={partner:c,source:null,target:null,how:'list'};UI.act('commerceNew',c);},EC);await wait(B,()=>!!document.getElementById('cargoPickSource'),undefined,10000);
+   await tap(B,'#cargoPickSource');await wait(B,()=>!!document.getElementById('portPickBar'),undefined,5000);await tapSys(B,F.s2);await tapSys(B,F.t2);const sel=await pickDone(B);
+   await wait(B,()=>!!document.getElementById('cargoPortMode')&&document.getElementById('cargoPortMode').dataset.mode==='map',undefined,10000);
+   const form=await B.evaluate(()=>{const v=id=>document.getElementById(id).value;document.getElementById('cargoGiveN').value='6';document.getElementById('cargoWantN').value='4';document.getElementById('cargoEvery').value='30';document.getElementById('cargoMonths').value='3';
+     document.getElementById('cargoSource').dispatchEvent(new Event('change'));return {src:v('cargoSource'),dst:v('cargoTarget'),mode:document.getElementById('cargoPortMode').dataset.mode,give:v('cargoGive'),want:v('cargoWant')};});
+   await shot(B,'lh6-b-form');await tap(B,'[data-a="commercePropose"]');
+   await wait(H,n=>MP1Host.host.dip.offers.filter(o=>o.status==='pending').length>n,c0.pend.length,20000);const c1=await hostC();
+   const of=c1.pend.find(o=>o.from===EB&&o.to===EC&&o.give.some(i=>i.t==='freight'));assert.ok(of,'bekleyen düzenli sözleşme teklifi');
+   const fg=of.give.find(i=>i.t==='freight'),fw=of.want.find(i=>i.t==='freight');
+   assert.deepEqual([fg.source,fg.target],[F.s2,F.t2],'giden yön seçilen çift');assert.deepEqual([fw.source,fw.target],[F.t2,F.s2],'karşı yön ters çift');
+   const r=await C.evaluate(id=>MP1Join.cmd({kind:'respond',offer:id,action:'accept'}),of.id);
+   const rep=await (await wait(C,cid=>{const x=MP1Join.results.find(r=>r.cid===cid);return x?{status:x.status,code:x.code||null}:null;},r.cid,20000)).jsonValue();
+   assert.equal(rep.status,'ok','kabul: '+JSON.stringify(rep));await sleep(800);
+   /* konvoy yükleme + varış: host hızı kısa süre açılır */
+   await H.evaluate(()=>MP1Host.host.local({kind:'speed',value:3}));
+   try{await wait(H,([eb,ec])=>{const c=(G.commerce?.contracts||[]).find(c=>!c.once&&!c.gift&&(c.a===eb&&c.b===ec||c.a===ec&&c.b===eb)&&c.legs.some(l=>l.source!==undefined));return !!c&&G.commerce.convoys.some(v=>v.contract===c.id);},[EB,EC],60000);}
+   finally{/* hız komutu 700 ms aralık sınırına (SPEED_GAP) takılabilir: duraklama gerçekten uygulanana kadar yeniden dene */
+     await sleep(800);for(let i=0;i<10&&await H.evaluate(()=>G.speed!==0);i++){await H.evaluate(()=>MP1Host.host.local({kind:'speed',value:0}));await sleep(800);}}
+   assert.equal(await H.evaluate(()=>G.speed),0,'host duraklatıldı');
+   const c2=await hostC();const k=c2.list.filter(c=>!c.gift&&!c.once&&c.legs.length===2&&(c.a===EB&&c.b===EC||c.a===EC&&c.b===EB));
+   M.lh6={sel,form,offer:{give:of.give,want:of.want},rep,contracts:k,conv:c2.conv.filter(v=>k.some(c=>c.id===v.c))};
+   assert.equal(k.length,1,'tek düzenli sözleşme');const L=k[0].legs;
+   assert.deepEqual(L.find(l=>l[0]===EB).slice(1,3),[F.s2,F.t2]);assert.deepEqual(L.find(l=>l[0]===EC).slice(1,3),[F.t2,F.s2]);
+   assert.ok(M.lh6.conv.length>=1&&M.lh6.conv.every(v=>v.e===EB?v.s===F.s2&&v.t===F.t2:v.s===F.t2&&v.t===F.s2),'konvoylar seçilen çift: '+JSON.stringify(M.lh6.conv));
+   if(process.env.LH6_TRACE)for(let i=0;i<16;i++){const row={H:await H.evaluate(()=>[Math.floor(G.day),G.speed])};for(const [n,p] of [['B',B],['C',C]])row[n]=await p.evaluate(()=>{const S=MP6Stars.S;return [Math.floor(G.day),S.rev,S.appliedRev,S.held,!document.getElementById('modal').classList.contains('hidden'),document.querySelector('#modal .mbox')?.className||'',!!S.timer,S.building];});console.log('LH6 iz '+JSON.stringify(row));await sleep(3000);}
+   try{await settle('lh6');}catch(err){const dg={};for(const [n,p] of [['B',B],['C',C]])dg[n]=await p.evaluate(()=>{const S=MP6Stars.S;return {rev:S.rev,applied:S.appliedRev,err:S.boot&&S.boot.err,fails:S.boot&&S.boot.fails,desync:S.desync,building:S.building,held:S.held,
+       log:(S.boot&&S.boot.log||[]).slice(-6),sync:(S.sync&&S.sync.log||[]).slice(-6),modal:!document.getElementById('modal').classList.contains('hidden'),day:Math.floor(G.day)};});
+     dg.H=await H.evaluate(()=>({day:Math.floor(G.day),mirrors:[...MP1Host.host.state.players.values()].map(p=>({e:p.empireId,rev:p.mirrorRev,timer:!!p.mirrorTimer}))}));console.log('LH6 tanı '+JSON.stringify(dg).slice(0,4000));throw err;}
+   const cv=await C.evaluate(()=>(G.commerce?.contracts||[]).filter(c=>!c.once&&!c.gift&&c.legs.length===2).map(c=>c.legs.map(l=>[l.source,l.target])));
+   assert.ok(cv.some(x=>JSON.stringify(x.slice().sort())===JSON.stringify([[F.s2,F.t2],[F.t2,F.s2]].sort())),'C aynasında sözleşme: '+JSON.stringify(cv));await shot(C,'lh6-c-sozlesme');});
 };

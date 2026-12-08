@@ -1,0 +1,6 @@
+✓ kapalı borsa: motorun gerekçesi; görünümde open 0; reddedilen komut Save8/RNG değiştirmez
+✓ alım-satım kapalı: B ve C market komutu motor gerekçesiyle reddedilir; stok, fiyat, Save8, RNG aynı; görünüm açık fiyatları ve ilan defterini verir
+✓ eşzamanlı: B ve C aynı anda aynı fiyatla market ister — ikisi de reddedilir, hiçbir şey uygulanmaz, fiyat kaymaz
+✓ geçersiz: sıfır/negatif/ondalık miktar, aynı kaynak, bilinmeyen kaynak, fazla alan — bad-params; geçerli biçimli istek kapalı takasla reddedilir; aynı cid ikinci kez uygulanmaz
+✓ MP.4: fiyat çarpanları (Save8 G.market) kayıt/yükleme sonrası aynı; görünüm yeniden kurulur
+GEÇEN: 5 KALAN: 0
