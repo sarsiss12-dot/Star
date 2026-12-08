@@ -10,7 +10,7 @@ Görev: [`LIMAN-HARITA-SECIM0.md`](../../LIMAN-HARITA-SECIM0.md). Yürüten: Cla
 | **B — düzenli ticaret** | **TAMAM** | Elle seçilen (otomatik en iyi olmayan) çift `freight` teklifinde, `contract.legs`, konvoy `source/target` ve teslim makbuzunda aynen (SP L4, Node E9, MP LH6). Mevcut `#cargoSource/#cargoTarget` select'leri yedek olarak kaldı. Geçersizleşen elle seçim sessizce değişmez (L7). |
 | **C — tek seferlik / stratejik / hediye** | **TAMAM** | `{t:'cargo',r,v}` isteğe bağlı `source`+`target` taşır; `normalizeDeal` → `dealItemKey` → imza → `freightPlan` → `executeDeal` → konvoy boyunca korunur (Node E1–E9, SP L5/L6, MP LH1/LH2). Tek / bozuk / gizli / yabancı / aynı sistem → bütün teklif yan etkisiz ret. Otomatiğe sessiz dönüş yok (E4/E7/E8). Hediye tek yön, ilişki yalnız varışta bir kez (L6). Stratejik kargo açık çiftle (E9). |
 | **D — MP güvenliği** | **TAMAM** (emülasyon) | Mevcut `offer/counter/respond/quote/gift` zarfı; yeni komut / mesaj tipi / paket alanı yok (`gift`'e isteğe bağlı `source`+`port` anahtarı). Host son onayda yeniden denetler. MP8 LH 100/9 **8/0**, 500/16 **8/0**; Node M1–M4 4/0. Kötü niyetli ham komutlar 0 mutasyon, aynı `cid` tek sözleşme, C aynasında B'nin seçim izi yok, gizli liman aday değil. |
-| **E — Save8 / RNG / regresyon** | **TAMAM** | Çiftsiz dünyada 3 tohum × 36 ay Save8 + RNG K0 ile her ay bayt bayt aynı; sentetik ticaret dünyasında `G.commerce` / Save8 / RNG aynı; K0 kaydı adayda açılır ve bayt bayt aynı yeniden yazılır (5/0). Tam Node yeni FAIL paketi 0. Chromium regresyonları ⟨REG⟩. |
+| **E — Save8 / RNG / regresyon** | **TAMAM** | Çiftsiz dünyada 3 tohum × 36 ay Save8 + RNG K0 ile her ay bayt bayt aynı; sentetik ticaret dünyasında `G.commerce` / Save8 / RNG aynı; K0 kaydı adayda açılır ve bayt bayt aynı yeniden yazılır (5/0). Tam Node yeni FAIL paketi 0. Chromium regresyonları 14 koşu, FAIL 0 (§9). |
 | **F — mobil / CPU** | ⟨F⟩ | ⟨PERF⟩ |
 
 - Değişen çalışma zamanı dosyaları: `commerce.js`, `diplomacy.js`, `commerce-ui.js` (yeni `PortPick` bloğu + üç akış), `ui.js` (dört kanca), `main.js` (`encodeOffer` bir satır), `index.html` (tek CSS bloğu). MP: `research/mp0/mp-core.js`, `research/mp6/client/guest-stars.js`, `research/mp71/client/mp71-dip.js`. `RELEASE-MANIFEST.json` yalnız bu altı çalışma zamanı dosyasının SHA'sı.
@@ -158,9 +158,29 @@ Sonuç evreleri ayrı ölçüldü: seçim (`pickDone` → `PortPick.s.res`), ön
 
 ## 9. Chromium regresyonları (sırayla)
 
-`bash research/liman-harita-secim0/regresyon.sh <kanıt>/regresyon` (aday kökü).
+`K0=<K0> bash research/liman-harita-secim0/regresyon.sh <kanıt>/regresyon LH500 LHK0 DA DB N R J BP I BS BI BZ TI CB PWA` (aday kökü).
 
-⟨REGTABLO⟩
+Çıktı `evidence/.../regresyon/<ad>.txt` + `<ad>/`. Hepsi aday kökünde, sırayla (aynı anda tek tarayıcı testi), ilk ve tek koşu.
+
+| Test | Sonuç | Not |
+| --- | --- | --- |
+| `MP8_SCEN=LH MP8_LH500=1` (500/16, tohum 404) | **8/0** | bu fazın MP senaryosu |
+| `MP8_SCEN=LH` relay kökü K0 | **2/6** | beklenen negatif kontrol (§6) |
+| `MP8_SCEN=DA` (PR #101 aynı oda, 100/9) | **9/0** | |
+| `MP8_SCEN=DB` (PR #101 Save8 → yeni oda, 100/9) | **9/0** | |
+| `MP8_SCEN=N` (ağ kopmaları) | **9/0** | |
+| `MP8_SCEN=R MP8_MONTHS=6` (kayıt / relay / devam) | **5/0** | |
+| `MP8_SCEN=J` (kayıt → yeni oda, olay / ilk tersane, aynı cid) | **5/0** | |
+| `MP8_SCEN=BP` (PR #102 bilim paneli) | **6/0** | |
+| `MP8_SCEN=I MP8_I_MIN=8` (500/16, host + 2 misafir, 8 dk) | **4/0** | |
+| `MP8_SCEN=BS` (PR #99 sade Borsa) | **6/0** | |
+| `MP8_SCEN=BI` (P59 Borsa ilan) | **7/0** | |
+| `MP8_SCEN=BZ` (PR #100 süresiz ilan) | **6/0** | |
+| `MP8_SCEN=TI` (PR #96 ticari transit ilanı / görünürlük) | **2/0** | |
+| `MP8_SCEN=CB` (P61 Konsey–Borsa) | **3/0** | |
+| `browser-96h10.cjs` (PWA) | **27/0** | |
+
+PR #97 5 sıçrama kuralı Node'da (`ticaret_menzil*`, tam koşuda) ve bu fazın E7 / SP L4–L5 rota denetimlerinde; ayrı bir tarayıcı senaryosu yok.
 
 ## 10. Performans (F)
 
