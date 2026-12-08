@@ -1,0 +1,372 @@
+{
+ "results": [
+  {
+   "name": "LH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10914
+  },
+  {
+   "name": "LH0 fikstür (sentetik, host motoru): B 2 liman, C görünen 2 liman + gizli 1 liman, B–C ticaret anlaşması",
+   "status": "FAIL",
+   "error": "page.evaluate: ReferenceError: PortPick is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:18)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:49:20\n    at async test (/home/user/Star/tests/browser-mp8.cjs:86:162)\n    at async module.exports (/home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:30:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:583:18"
+  },
+  {
+   "name": "LH1 B hediye: haritadan gerçek dokunuşla çıkış + varış → GÖNDER → host'ta tek hediye, seçilen çift; C'de seçim izi yok",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:91:40)\n    at /home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:57:51\n    at async test (/home/user/Star/tests/browser-mp8.cjs:86:162)\n    at async module.exports (/home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:55:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:583:18"
+  },
+  {
+   "name": "LH2 B masa: iki yön ayrı çift → host bekleyen teklif; C hattı 30 s kesik, dönünce kabul → tek sözleşme aynı çiftler",
+   "status": "FAIL",
+   "error": "locator.tap: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#diploPane .ppDeal[data-side=\"give\"] [data-x=\"give:source\"]').first()\u001b[22m\n\n    at tap (/home/user/Star/tests/browser-mp8.cjs:93:244)\n    at async /home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:74:4\n    at async test (/home/user/Star/tests/browser-mp8.cjs:86:162)\n    at async module.exports (/home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:71:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:583:18"
+  },
+  {
+   "name": "LH3 kötü niyetli ham komutlar host'ta reddedilir: yeni sözleşme / teklif yok, host Save8 aynı",
+   "status": "PASS",
+   "ms": 2709
+  },
+  {
+   "name": "LH4 aynı cid: host hediye yanıtı düşürülür, misafir aynı cid ile yeniden gönderir → tek sözleşme",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 20000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:91:40)\n    at /home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:127:10\n    at async test (/home/user/Star/tests/browser-mp8.cjs:86:162)\n    at async module.exports (/home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:121:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:583:18"
+  },
+  {
+   "name": "LH5 B seçim kipindeyken hat 4 s kesilir: kip temiz kapanır; yeniden bağlanınca yeni seçim tek hediye, seçilen çift",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:91:40)\n    at /home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:136:51\n    at async test (/home/user/Star/tests/browser-mp8.cjs:86:162)\n    at async module.exports (/home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:134:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:583:18"
+  },
+  {
+   "name": "LH6 B → C düzenli iki yönlü kaynak sözleşmesi: formdan haritaya çıkış + varış (otomatik olmayan çift) → TEKLİF ET → host bekler → C kabul → bacaklar / konvoylar seçilen çift",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:91:40)\n    at /home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:153:125\n    at async test (/home/user/Star/tests/browser-mp8.cjs:86:162)\n    at async module.exports (/home/user/Star/tests/helpers/liman-harita-secim0-mp.cjs:151:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:583:18"
+  }
+ ],
+ "metrics": {
+  "scen": "LH",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 733,
+    "buildMs": 774,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 874,
+    "buildMs": 938,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 7.7,
+      "p95": 7.7,
+      "max": 7.7
+     },
+     "longtask": {
+      "n": 1,
+      "med": 67,
+      "p95": 67,
+      "max": 67
+     },
+     "heapMB": 18,
+     "dom": 755,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 69.5,
+       "p95": 69.5,
+       "max": 69.5
+      },
+      "refresh": {
+       "n": 1,
+       "med": 4,
+       "p95": 4,
+       "max": 4
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 20,
+      "dom": 724,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 48.7,
+       "p95": 48.7,
+       "max": 48.7
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.3,
+       "p95": 3.3,
+       "max": 3.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 732,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 5857,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "lh": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "lh3": [
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 87
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": "87",
+      "port": 21
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 87,
+      "port": 87
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 87,
+      "port": 0
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 21,
+      "port": 8
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87,
+        "target": 21,
+        "x": 1
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87,
+        "target": 0
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 87,
+        "target": 21
+       },
+       {
+        "t": "cargo",
+        "r": "ene",
+        "v": 20,
+        "source": 41,
+        "target": 8
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    }
+   ]
+  },
+  "errors": []
+ }
+}

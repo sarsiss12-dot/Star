@@ -40,7 +40,7 @@ Görev: [`LIMAN-HARITA-SECIM0.md`](../../LIMAN-HARITA-SECIM0.md). Yürüten: Cla
 | misafir `dealItems` / `mp71-dip items` | Kargoyu `{t,r,v}` olarak yeniden paketler (çift düşer) | kaynak okuma + M1 |
 | `encodeOffer` (main.js) | Kargo `source`'u düşürür (karşı teklif taslağı / kart) | Node E6 K0 FAIL |
 
-K0 Node: **0/13** (`node-k0.log`). K0 SP: **0/3 + 21 NOT RUN** (`browser-sp-k0.log`). K0 MP LH: ⟨LHK0⟩.
+K0 Node: **0/13** (`node-k0.log`). K0 SP: **0/3 + 21 NOT RUN** (`browser-sp-k0.log`). K0 MP LH (relay kökü K0): **2/6** (`regresyon/LHK0.txt`).
 
 ## 3. Değişiklikler (başlık başlık kod yolu)
 
@@ -126,7 +126,7 @@ Sonuçlar:
 | 100/9 LH6 ilk koşu | LH6 FAIL: test host'u hız 3 → 0 yaparken 700 ms aralık sınırına takıldı (`rate-limited`), oyun akmaya devam etti, `settle` gün eşitliği 45 s'de oluşmadı; sözleşme / konvoy denetimleri o koşuda da geçmişti. İz `mp8-lh6-tani-iz.txt`; test duraklatmayı `G.speed===0` ile doğrular (ürün kodu değişmedi) | `mp8-lh-100-LH6-ilk-FAIL.txt` |
 | 100/9 tam (LH6 dahil) | **8/0** | `mp8-lh-100.txt`, `mp8-lh-100/` |
 | 500/16 tohum 404 (`MP8_LH500=1`) | **8/0** | `regresyon/LH500.txt` |
-| K0 relay kökü | ⟨LHK0⟩ | `regresyon/LHK0.txt` |
+| K0 relay kökü (`STARS_RELAY_ROOT=<K0>`, beklenen FAIL) | **2/6**: LH0 kurulum PASS, fikstür `PortPick is not defined`, LH1/LH2/LH4/LH5/LH6 seçim düğmesi yok (zaman aşımı); LH3 PASS (K0 çiftli her maddeyi `bad-params` ile zaten reddediyor) | `regresyon/LHK0.txt` |
 
 Sonuç evreleri ayrı ölçüldü: seçim (`pickDone` → `PortPick.s.res`), önizleme (host `quote` / `cargoPreview` yanıtı), teklif sunuldu (host `dip.offers` pending), karşı taraf onayı (`respond` sonucu `ok`), konvoy yüklendi (`G.commerce.convoys`). Varış SP L4/L5/L6 ve Node E1/E9'da; MP'de host hızı kısa tutulduğu için konvoy yüklemesine kadar.
 
