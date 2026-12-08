@@ -1,0 +1,257 @@
+A1 ["tuccar:none:-35:0","tuccar:none:-45:0","tuccar:none:-65:1","tuccar:none:-90:1","tuccar:pact:-35:0","tuccar:pact:-45:0","tuccar:pact:-65:1","tuccar:pact:-90:1","tuccar:contract:-35:0","tuccar:contract:-45:0","tuccar:contract:-65:1","tuccar:contract:-90:1","militarist:none:-35:1","militarist:none:-45:1","militarist:none:-65:1","militarist:none:-90:1","militarist:pact:-35:1","militarist:pact:-45:1","militarist:pact:-65:1","militarist:pact:-90:1","militarist:contract:-35:1","militarist:contract:-45:1","militarist:contract:-65:1","militarist:contract:-90:1","yayilmaci:none:-35:0","yayilmaci:none:-45:1","yayilmaci:none:-65:1","yayilmaci:none:-90:1","yayilmaci:pact:-35:0","yayilmaci:pact:-45:1","yayilmaci:pact:-65:1","yayilmaci:pact:-90:1","yayilmaci:contract:-35:0","yayilmaci:contract:-45:1","yayilmaci:contract:-65:1","yayilmaci:contract:-90:1","pasifist:none:-35:0","pasifist:none:-45:1","pasifist:none:-65:1","pasifist:none:-90:1","pasifist:pact:-35:0","pasifist:pact:-45:1","pasifist:pact:-65:1","pasifist:pact:-90:1","pasifist:contract:-35:0","pasifist:contract:-45:1","pasifist:contract:-65:1","pasifist:contract:-90:1","tuccar:contract+ihanet:-65:1","yayilmaci:contract+ihanet:-45:1","pasifist:contract+ihanet:-45:1","militarist:contract+ihanet:-40:1"]
+✗ A1 · mizaç × güven × ticaret bağı: tek tip değil; ithalat / Tüccar paktı orta güvensizliği caydırır; derin çöküş ve ihanet her zaman — AssertionError [ERR_ASSERTION]: karar tablosu
++ actual - expected
+
++ [
++   [
++     'tuccar',
++     'pact',
++     -65,
++     'got',
++     true,
++     'want',
++     false
++   ],
++   [
++     'tuccar',
++     'contract',
++     -65,
++     'got',
++     true,
++     'want',
++     false
++   ],
++   [
++     'militarist',
++     'contract',
++     -35,
++     'got',
++     true,
++     'want',
++     false
++   ],
++   [
++     'militarist',
++     'contract',
++     -45,
++     'got',
++     true,
++     'want',
++     false
++   ],
++   [
++     'yayilmaci',
++     'contract',
++     -45,
++     'got',
++     true,
++     'want',
++     false
++   ],
++   [
++     'pasifist',
++     'contract',
++     -45,
++     'got',
++     true,
++     'want',
++     false
++   ]
++ ]
+- []
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:69:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:56:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+A2 {"savas":{"a":true,"b":true,"y":1,"rel":-12},"parya":{"a":false,"b":true,"y":0,"rel":0},"kacakcilik":{"a":true,"b":true,"y":1,"rel":-12},"doktrin":{"a":true,"b":true,"y":1,"rel":-12},"ittifak":{"a":false,"b":false,"y":0,"rel":0},"vasal":{"a":false,"b":false,"y":0,"rel":0}}
+✗ A2 · zaten kapalı ticaret ve bağlı çift: ambargo yazılmaz; insan adına karar yok; insanın elle ambargosu aynen — AssertionError [ERR_ASSERTION]: savas: ambargo / anı / ilişki cezası yok
++ actual - expected
+
+  [
++   true,
++   true,
++   1,
++   -12
+-   false,
+-   false,
+-   0,
+-   0
+  ]
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:86:49
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:73:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+A3 {"harm":{"emb":true,"pact":false,"blocked":true,"leak":true,"cat":false},"bet":{"emb":true,"pact":false,"blocked":true,"leak":true,"cat":false}}
+✗ A3 · Tüccar: ticari zarar caydırır (pakt + sözleşme sürer); ihanet ambargo + pakt kırılır; haber gizli güven sayısı vermez — AssertionError [ERR_ASSERTION]: Tüccar orta güvensizlikte ticareti korur
++ actual - expected
+
+  [
++   true,
+    false,
+    true,
+-   false
+  ]
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:101:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:96:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+A4 {"r":{"ons":[2,2,2,2,2,2,2,2,2,2,2,2],"y":[0,0],"rel":[-12,-12],"pact":false},"al":{"a":false,"b":false,"ally":true}}
+✗ A4 · çiftlik yok: reddedilen karar 12 ayda anı / ilişki cezası üretmez; ittifak −90 güvende de korunur — AssertionError [ERR_ASSERTION]: karşılıklı ithalat bağı orta güvensizlikte ambargoyu engeller
++ actual - expected
+
+  [
++   2,
++   2,
++   2,
++   2,
++   2,
++   2,
++   2,
++   2,
++   2,
++   2,
++   2,
++   2
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0
+  ]
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:113:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:105:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+B1 {"yuksek1":[true,false,false,""],"cokus1":[true,true,true,""],"ara1":[true,true,true,""],"araPakt1":[true,true,true,""],"araMil1":[true,true,true,""],"araTuc1":[true,true,true,""],"yuksek2":[true,true,false,""],"cokus2":[true,true,true,""],"ara2":[true,true,true,""],"araPakt2":[true,true,true,""],"araMil2":[true,true,true,""],"araTuc2":[true,true,true,""]}
+✗ B1 · misilleme hedefin kararı: yüksek güven yok, çöküş var, ara bölge mizaç / ticari zarar; iki id sırası; hemen kalkmaz — AssertionError [ERR_ASSERTION]: yuksek1: misilleme yok, karşı anı yok
++ actual - expected
+
+  [
+    true,
+    false,
+    false,
++   1
+-   0
+  ]
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:132:53
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:117:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+B2 {"sur":{"start":3,"lifted":0,"seq":[3,3,3,3,3]},"bitti":{"start":3,"lifted":0,"seq":[3,3,3,3,3]},"ihanet":{"start":3,"lifted":0,"seq":[3,3,3,3,3]},"dusus":{"start":3,"lifted":0,"seq":[3,3,3,3,3]}}
+✗ B2 · kriz kaldırması: kriz sürerken 30–360. gün yeniden ambargo yok; kriz bitince 180 gün sonra mümkün; yeni ağır olay / güven düşüşü istisna — AssertionError [ERR_ASSERTION]: kriz sürerken aynı nedenle yeniden ambargo yok (30/60/90/180/360)
++ actual - expected
+
+  [
++   3,
++   3,
++   3,
++   3,
++   3
+-   0,
+-   0,
+-   0,
+-   0,
+-   0
+  ]
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:150:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:140:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+B3 {"a":[3,3,3,3,3,3,3,3],"b":[3,3,3,3,3,3,3,3],"rec":null,"ha":"2dfddf977ae5eeee","hb":"2dfddf977ae5eeee"}
+✗ B3 · bekleme kaydı Save8 içinde: kaydet → yükle → devam = kesintisiz koşu (karar ve kanonik Save8) — AssertionError [ERR_ASSERTION]: yüklemeden sonra da bekleme sürer
++ actual - expected
+
+  [
++   3,
++   3,
++   3,
++   3,
++   3
+-   0,
+-   0,
+-   0,
+-   0,
+-   0
+  ]
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:169:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:156:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+B4 {"blocked":true,"pr":false,"pr2":false}
+✓ B4 · tek yön kaldırma: diğer yön sürerken ticaret ve liman hakkı kapalı
+C2 {"on":[true,true],"st0":["blocked"],"after":{"permit":[true,true],"pr":[true,true],"pact":false,"gate":"Genel ticaret anlaşması yok"},"n":["trade-existing"],"pact":false,"st1":["blocked"]}
+✗ C2 · iki yön temiz: izin geri döner, pakt kendiliğinden dönmez; AI–AI pakt yeniden müzakere; insan yalnız teklif — AssertionError [ERR_ASSERTION]: engelli eski sözleşme pakt müzakeresini sonsuza dek kesmez: trade-existing
+
+true !== false
+
+    at /home/user/Star/tests/ai_ambargo_denge0_test.js:192:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ai_ambargo_denge0_test.js:178:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+C5 {"blocked":false,"pr":false}
+✓ C5 · kaçakçılık hattı ambargoyu deler ama liman hakkı açmaz
+H1 NOT RUN (K0: karar yardımcıları yok)
+✓ H1 · karar yardımcıları salt okunur: RNG ve Save8 aynı
+GEÇEN: 3 KALAN: 8
