@@ -1,0 +1,218 @@
+{
+ "results": [
+  {
+   "name": "CB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11243
+  },
+  {
+   "name": "CB1 geçersiz kampanya yerine üç ay hazırlık alan borsa oyu üç insanı bekler",
+   "status": "PASS",
+   "ms": 1388
+  },
+  {
+   "name": "CB2 gerçek dokunmalar farklı oy verir; son host kararı tek borsa yasasını uygular",
+   "status": "PASS",
+   "ms": 5648
+  }
+ ],
+ "metrics": {
+  "scen": "CB",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 818,
+    "buildMs": 847,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 925,
+    "buildMs": 986,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 11.6,
+      "p95": 11.6,
+      "max": 11.6
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 17,
+     "dom": 741,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 44.5,
+       "p95": 44.5,
+       "max": 44.5
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.6,
+       "p95": 1.6,
+       "max": 1.6
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 15,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 49.9,
+       "p95": 49.9,
+       "max": 49.9
+      },
+      "refresh": {
+       "n": 1,
+       "med": 4.9,
+       "p95": 4.9,
+       "max": 4.9
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 15,
+      "dom": 742,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 21897,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "p61": {
+   "before": {
+    "key": "borsaKur",
+    "left": 3,
+    "open": false
+   },
+   "token": "borsaKur::181.326816",
+   "humans": [
+    0,
+    1,
+    2
+   ],
+   "vote": {
+    "key": "borsaKur",
+    "yes": [
+     3,
+     4
+    ],
+    "no": [
+     7
+    ]
+   },
+   "result": {
+    "key": "borsaKur",
+    "target": null,
+    "opened": 181.326816,
+    "yes": [
+     3,
+     4,
+     1,
+     0
+    ],
+    "no": [
+     7,
+     2
+    ],
+    "expired": false,
+    "appliedTarget": null,
+    "ended": 181.326816,
+    "passed": true,
+    "weight": {
+     "yes": 25.193511744861933,
+     "no": 12.09051177665153
+    },
+    "eventKey": "council:borsaKur:181.326816"
+   }
+  },
+  "errors": []
+ }
+}

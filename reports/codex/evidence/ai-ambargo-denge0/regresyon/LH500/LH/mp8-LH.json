@@ -1,0 +1,684 @@
+{
+ "results": [
+  {
+   "name": "LH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11539
+  },
+  {
+   "name": "LH0 fikstür (sentetik, host motoru): B 2 liman, C görünen 2 liman + gizli 1 liman, B–C ticaret anlaşması",
+   "status": "PASS",
+   "ms": 2218
+  },
+  {
+   "name": "LH1 B hediye: haritadan gerçek dokunuşla çıkış + varış → GÖNDER → host'ta tek hediye, seçilen çift; C'de seçim izi yok",
+   "status": "PASS",
+   "ms": 4804
+  },
+  {
+   "name": "LH2 B masa: iki yön ayrı çift → host bekleyen teklif; C hattı 30 s kesik, dönünce kabul → tek sözleşme aynı çiftler",
+   "status": "PASS",
+   "ms": 49193
+  },
+  {
+   "name": "LH3 kötü niyetli ham komutlar host'ta reddedilir: yeni sözleşme / teklif yok, host Save8 aynı",
+   "status": "PASS",
+   "ms": 2949
+  },
+  {
+   "name": "LH4 aynı cid: host hediye yanıtı düşürülür, misafir aynı cid ile yeniden gönderir → tek sözleşme",
+   "status": "PASS",
+   "ms": 2470
+  },
+  {
+   "name": "LH5 B seçim kipindeyken hat 4 s kesilir: kip temiz kapanır; yeniden bağlanınca yeni seçim tek hediye, seçilen çift",
+   "status": "PASS",
+   "ms": 14694
+  },
+  {
+   "name": "LH6 B → C düzenli iki yönlü kaynak sözleşmesi: formdan haritaya çıkış + varış (otomatik olmayan çift) → TEKLİF ET → host bekler → C kabul → bacaklar / konvoylar seçilen çift",
+   "status": "PASS",
+   "ms": 8433
+  }
+ ],
+ "metrics": {
+  "scen": "LH",
+  "conf": {
+   "size": "s500",
+   "ai": 16,
+   "seed": 404,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 649,
+    "buildMs": 695,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 809,
+    "buildMs": 869,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 10,
+      "p95": 10,
+      "max": 10
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 21,
+     "dom": 758,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 75.2,
+       "p95": 75.2,
+       "max": 75.2
+      },
+      "refresh": {
+       "n": 1,
+       "med": 4.8,
+       "p95": 4.8,
+       "max": 4.8
+      },
+      "longtask": {
+       "n": 2,
+       "med": 59,
+       "p95": 59,
+       "max": 59
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 22,
+      "dom": 719,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 66.5,
+       "p95": 66.5,
+       "max": 66.5
+      },
+      "refresh": {
+       "n": 1,
+       "med": 7.7,
+       "p95": 7.7,
+       "max": 7.7
+      },
+      "longtask": {
+       "n": 6,
+       "med": 58,
+       "p95": 68,
+       "max": 68
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 724,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 14436,
+  "actualWorld": {
+   "seed": 404,
+   "size": "s500",
+   "systems": 500,
+   "states": 19
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "lh": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "lh0": {
+    "F": {
+     "home": 75,
+     "s2": 415,
+     "t1": 53,
+     "t2": 339,
+     "hidden": 0,
+     "depth": [
+      1,
+      2,
+      3
+     ],
+     "vis": [
+      true,
+      true,
+      false
+     ],
+     "srcB": [
+      75,
+      415
+     ],
+     "dstC": [
+      53,
+      339,
+      0
+     ]
+    },
+    "guest": {
+     "src": [
+      75,
+      415
+     ],
+     "dst": [
+      53,
+      339
+     ],
+     "hiddenSys": false,
+     "hiddenOwner": -1
+    }
+   },
+   "lh1": {
+    "sel": {
+     "s": 415,
+     "t": 339,
+     "res": {
+      "key": "415:339",
+      "state": "ok",
+      "why": "Host: hat uygun",
+      "stops": [],
+      "days": 0
+     }
+    },
+    "cIdle": {
+     "bar": false,
+     "pick": false,
+     "drawn": 0
+    },
+    "gift": [
+     {
+      "id": 1,
+      "a": 1,
+      "b": 2,
+      "gift": true,
+      "once": true,
+      "legs": [
+       [
+        1,
+        415,
+        339,
+        "min",
+        200
+       ]
+      ]
+     }
+    ],
+    "conv": [
+     {
+      "c": 1,
+      "e": 1,
+      "s": 415,
+      "t": 339,
+      "st": "preparing"
+     }
+    ]
+   },
+   "lh2": {
+    "g1": {
+     "s": 75,
+     "t": 53,
+     "res": {
+      "key": "75:53",
+      "state": "ok",
+      "why": "Host: hat uygun",
+      "stops": [],
+      "days": 0
+     }
+    },
+    "g2": {
+     "s": 339,
+     "t": 415,
+     "res": {
+      "key": "339:415",
+      "state": "ok",
+      "why": "Host: hat uygun",
+      "stops": [],
+      "days": 0
+     }
+    },
+    "offer": {
+     "id": 1,
+     "from": 1,
+     "to": 2,
+     "give": [
+      {
+       "t": "cargo",
+       "r": "min",
+       "v": 30,
+       "source": 75,
+       "target": 53
+      }
+     ],
+     "want": [
+      {
+       "t": "cargo",
+       "r": "ene",
+       "v": 20,
+       "source": 339,
+       "target": 415
+      }
+     ]
+    },
+    "contract": [
+     {
+      "id": 2,
+      "a": 1,
+      "b": 2,
+      "gift": false,
+      "once": true,
+      "legs": [
+       [
+        1,
+        75,
+        53,
+        "min",
+        30
+       ],
+       [
+        2,
+        339,
+        415,
+        "ene",
+        20
+       ]
+      ]
+     }
+    ],
+    "mid": 1,
+    "cMirror": [
+     [
+      [
+       75,
+       53
+      ],
+      [
+       339,
+       415
+      ]
+     ]
+    ]
+   },
+   "lh3": [
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 415
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": "415",
+      "port": 53
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 415,
+      "port": 415
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 415,
+      "port": 0
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:rules",
+      "detail": [
+       "Seçilen varış limanı alıcının bilinen ticaret limanı değil"
+      ]
+     }
+    },
+    {
+     "c": {
+      "kind": "gift",
+      "target": 2,
+      "r": "min",
+      "v": 20,
+      "source": 53,
+      "port": 339
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:rules",
+      "detail": [
+       "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+      ]
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 415,
+        "target": 53,
+        "x": 1
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 415
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params",
+      "detail": null
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 415,
+        "target": 0
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:quote",
+      "detail": [
+       "Seçilen varış limanı alıcının bilinen ticaret limanı değil"
+      ]
+     }
+    },
+    {
+     "c": {
+      "kind": "offer",
+      "to": 2,
+      "give": [
+       {
+        "t": "cargo",
+        "r": "min",
+        "v": 20,
+        "source": 415,
+        "target": 53
+       },
+       {
+        "t": "cargo",
+        "r": "ene",
+        "v": 20,
+        "source": 75,
+        "target": 339
+       }
+      ],
+      "want": []
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:quote",
+      "detail": [
+       "Aynı yöndeki fiziksel kargo maddeleri tek liman çifti kullanmalı"
+      ]
+     }
+    }
+   ],
+   "lh4": {
+    "first": "j1_18_w9a26rq187",
+    "again": "j1_18_w9a26rq187",
+    "rep": [
+     {
+      "status": "ok",
+      "dup": true
+     }
+    ],
+    "dropped": [
+     "j1_18_w9a26rq187"
+    ],
+    "n": 1
+   },
+   "lh5": {
+    "dur": {
+     "bar": false,
+     "pick": false,
+     "mode": "siyasi"
+    },
+    "after": {
+     "bar": false,
+     "pick": false,
+     "mode": "siyasi"
+    },
+    "sel": {
+     "s": 415,
+     "t": 53,
+     "res": {
+      "key": "415:53",
+      "state": "ok",
+      "why": "Host: hat uygun",
+      "stops": [],
+      "days": 0
+     }
+    },
+    "n": 1,
+    "kd": 0
+   },
+   "lh6": {
+    "sel": {
+     "s": 415,
+     "t": 339,
+     "res": {
+      "key": "415:339",
+      "state": "ok",
+      "why": "Hat açık",
+      "stops": [
+       415,
+       339
+      ],
+      "days": 53
+     }
+    },
+    "form": {
+     "src": "415",
+     "dst": "339",
+     "mode": "list",
+     "give": "min",
+     "want": "ene"
+    },
+    "offer": {
+     "give": [
+      {
+       "t": "freight",
+       "r": "min",
+       "v": 6,
+       "source": 415,
+       "target": 339,
+       "every": 30,
+       "months": 3
+      }
+     ],
+     "want": [
+      {
+       "t": "freight",
+       "r": "ene",
+       "v": 4,
+       "source": 339,
+       "target": 415,
+       "every": 30,
+       "months": 3
+      }
+     ]
+    },
+    "rep": {
+     "status": "ok",
+     "code": null
+    },
+    "contracts": [
+     {
+      "id": 5,
+      "a": 1,
+      "b": 2,
+      "gift": false,
+      "once": false,
+      "legs": [
+       [
+        1,
+        415,
+        339,
+        "min",
+        6
+       ],
+       [
+        2,
+        339,
+        415,
+        "ene",
+        4
+       ]
+      ]
+     }
+    ],
+    "conv": [
+     {
+      "c": 5,
+      "e": 1,
+      "s": 415,
+      "t": 339,
+      "st": "moving"
+     },
+     {
+      "c": 5,
+      "e": 2,
+      "s": 339,
+      "t": 415,
+      "st": "moving"
+     }
+    ]
+   }
+  },
+  "errors": []
+ }
+}

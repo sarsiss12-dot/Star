@@ -10,7 +10,7 @@ Görev: [`AI-AMBARGO-DENGE0.md`](../../AI-AMBARGO-DENGE0.md). Yürüten: Claude 
 | **B — misilleme** | **TAMAM** | Misilleme artık hedefin kendi kararı. Misillemeye açık olaylarda oran 100/9'da **%100 → %60**, 500/16'da **%100 → %67**. Kendi kaldırma eşiğinin üstündeki hedefin misillemesi 100/9'da **11 → 0**, 500/16'da **110 → 0**. Kendi kuralıyla ≤30 günde kalkan misilleme **114 → 3**; bunların 0 günlükleri 36 → 0. Çok düşük güvende ve ağır geçmişte misilleme var. Node B1 PASS; iki id sırası ayrı denetlendi. |
 | **C — kriz döngüsü** | **TAMAM** | 500/16 kriz kaldırmasından sonra ≤30 gün içinde aynı yönde yeniden ambargo **505 / 602 → 1 / 134**. Kalan tek olay, karşı tarafın yeni `sahteBayrak` ambargosuna misillemedir. ≤180 gün: 529 → 23; bunların 21'i yeni ağır olay, 2'si ≥20 puanlık yeni güven düşüşü istisnası. `kriz-bekleme` 469 karar engelledi. Bekleme Save8'de taşınan `e.aiTalk` içinde. Kaydet → yükle = kesintisiz koşu (B3). Kriz bitince 180. günde yeniden değerlendirme var (B2). |
 | **D — ticaretin toparlanması** | **TAMAM** (mekanik) | İzin, pakt ve teslim ayrı ölçüldü. İki yön temizlenince pakt dönme oranı 100/9'da **2/8 → 6/8**, 500/16'da **%36 → %64** (111/306 → 74/116; tohum 404 hariç). Pakt dönüşü yalnız normal `aiNegotiate` / insan teklif kartıyla. İnsan adına kabul 0 (C2). Kaçakçılık liman hakkı açmaz (C5). Enerji kıtlığı iki kolda da yok, silahlı gemi benzer, savaş çift-ayı daha düşük (§7). Doğal teslim toplamı −%3 / −%5; plasebo bandı ölçülmediği için nedensel iddia yok. |
-| **E — MP / gizlilik** | **§ doldurulacak** | |
+| **E — MP / gizlilik** | **TAMAM** | Yeni `MP8_SCEN=AM` 100/9'da **7/0**, 500/16'da **7/0**. K0 negatif kontrolü 4/3; beklenen FAIL'ler: etiket yok, tek yön kaldırma ticareti açmıyor, 30. günde yeniden ambargo. AI bekleme kaydı ve anılar misafir aynasına gitmez (AM2). Kötü niyetli ham embargo komutları host'ta etkisiz (AM3). İnsan adına karar 0. MP istemcisi, protokol ve ayna değişmedi. SP etiket 12/0 (K0 6/6). Chromium regresyonlarında yeni FAIL 0 (§9). |
 | **F — Save8 / RNG** | **TAMAM** | Tetiklenmeyen aylarda K0 ile her ay Save8 + RNG birebir. Bu, 3 tohumda 36 ayın 77'sinde denetlendi; ilk tetik ayına kadar tümü eşit. 30 K0 kampanya kaydı (60–240. ay) adayda açılıp bayt bayt aynı yeniden yazılıyor (35/0). Gözlemci ↔ çıplak 8/8 ve tekrar 2/2 koşu ay ay eşit. Yeni Save8 alanı / şema yok. |
 | **G — AI doğal denge** | **KISMEN** | Savaş çift-ayı 100/9'da 214 → 115, 500/16'da 944 → 640 (tohum 404 hariç); silahlı gemi 23,0 → 25,2 ve 81,5 → 84,0; koloni ve yaşayan AI aynı bantta. **Plasebo bandı ölçülmedi.** 10 doğal koşunun 1'i (500/16 tohum 404, aday) 186. ayda kesildi: pasif insan devletin tek kolonisini Hiçlik Sürüsü yuttu. Bu koşuda ambargo olayı yok; dünya 16. ayda ayrışıyor (§7.3). |
 | **H — performans** | **TAMAM** | ABBA ay süresi p95 farkı 5 kayıtta −%21,4 … +%1,2 (A/A −%9,3 … +%3,5). `embargoTick` ayda ≤1,1 ms ortalama. Tetiklenmeyen kayıtlarda iki kolun Save8'i aynı. Chromium kare ölçümü NOT RUN (etiket yalnız İLİŞKİ sayfasında; kare döngüsüne kanca yok). |
@@ -279,7 +279,61 @@ Bekleme kaydı `e.aiTalk['embargo:'+id]` devlet nesnesinin zaten Save8 v8'de ta�
 
 ## 9. Chromium (KAPI E) — sırayla
 
-@@CHROMIUM@@
+Tüm Chromium koşuları `research/ai-ambargo-denge0/regresyon.sh` ile **sırayla** yapıldı (aynı anda tek tarayıcı testi). MP koşuları üretim relay süreci, TLS vekili ve oyuncu başına hat kullanır. Çıktılar `evidence/.../regresyon/<senaryo>.txt` içinde, özet `regresyon/ozet.log`. Ekran görüntüleri yalnız AM, AM500, AMK0 ve SP ambargo dizinlerinde tutuldu.
+
+### 9.1 Yeni senaryolar
+
+| Senaryo | Aday | K0 | Ne denetler |
+| --- | --- | --- | --- |
+| `MP8_SCEN=AM` (100/9; 3 insan + 9 AI, tohum 11) | **7/0** | — | AM1, AM2, AM3, AM4 ve AM5 (ayrıntı tablonun altında). |
+| `MP8_SCEN=AM MP8_AM500=1` (500/16; 3 insan + 16 AI, tohum 404) | **7/0** | — | Aynı AM0–AM5, büyük galakside. |
+| `MP8_SCEN=AM STARS_RELAY_ROOT=<K0>` (negatif kontrol) | — | **4/3** (beklenen) | AM1, AM4 ve AM5 K0'da FAIL. AM2 ve AM3 K0'da da PASS (ayna ve komut kapısı değişmedi). |
+| `browser-ai-ambargo-denge0-sp.cjs` (SP; 800×360, 844×390, 915×412) | **12/0** | 6/6 | E1, E2, E3 ve E4, yalnız dokunuşla. K0'da E1 ve E2 FAIL (etiket yok), E3 ve E4 PASS. |
+
+AM senaryosu:
+- **AM1:** AI X misafir B'ye ambargo koyar. B'nin İLİŞKİ etiketinde neden ve "kalkınca gereken" görünür, sayı görünmez. C'de etiket yoktur. K0'da etiket yalnız "🚫 Sana ambargo uyguluyor", neden yok.
+- **AM2 (gizlilik):** AI bekleme kaydı (`aiTalk`) ve anılar misafir aynasına ya da dünyasına gitmez.
+- **AM3:** Kötü niyetli ham embargo komutları host'ta etkisizdir; bayrak ve Save8 aynı kalır.
+- **AM4:** B'nin elle koyduğu ambargo tek yönlüdür. X aynı turda misilleme yazmaz. B kaldırınca X'in ambargosu sürer. K0'da tek yön kalkınca ticaret kapalı kalır.
+- **AM5:** Kriz kaldırmasından sonra, kriz sürerken 6 ay boyunca aynı çifte yeniden ambargo ya da haber yok; misafirler eşit. K0 30. günde aynı çifte yeniden ambargo yazar.
+
+SP etiket testi:
+- **E1:** AI ambargosunda İLİŞKİ sayfası nedeni ve "kalkınca gereken"i ayrı gösterir. Taşma yok, gizli sayı yok.
+- **E2:** Kaçakçılık, iki yön ve pakt birlikteyken etiket "yalnız kaçakçılık hattıyla açık" der, iki nedeni ve yürürlükteki paktı gösterir.
+- **E3:** İki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez.
+- **E4:** Etiket salt okunur; panel açılıp kapanınca Save8 aynı kalır.
+
+### 9.2 Regresyonlar (aday)
+
+| Senaryo | Sonuç |
+| --- | --- |
+| `LH` (liman haritası, 100/9) | 8/0 |
+| `LH500` | 8/0 |
+| `DA` (aynı oda dönüşü) | 9/0 |
+| `DB` (Save8 → yeni oda) | 9/0 |
+| `N` (ağ kopmaları) | 9/0 |
+| `R` (kayıt / relay / devam, 6 ay) | 5/0 |
+| `J` (kayıt → yeni oda, olaylar) | 5/0 |
+| `BS` (borsa sade panel) | 6/0 |
+| `BI` (borsa ilan) | 7/0 |
+| `BZ` (süresiz ilan) | 6/0 |
+| `TI` (ticari transit) | 2/0 |
+| `CB` (Konsey borsa) | 3/0 |
+| `BP` (bilim paneli) | 6/0 |
+| `I` (500/16 uzun oturum, 8 dk) | 4/0 |
+| `browser-96h10.cjs` (PWA) | 27/0 |
+| SP liman haritası | 27/0 |
+| SP borsa sade panel | 21/0 |
+| SP borsa ilan süresiz | 24/0 |
+| SP ticaret menzil 5 | 15/0 |
+| SP P59 borsa | 18/0 |
+| SP ticaret tamamlama | **9/6** |
+| SP ticaret son eksikler | **18/6** |
+
+- **SP ticaret tamamlama FAIL'leri:** U1 ×3 (`taslakta 25 mineral`) ve U5 ×3 (`dokunma noktası başka öğede: [data-a="dealSend"]`).
+- **SP ticaret son eksikler FAIL'leri:** V6 ×3 (`yenileme düğmesi`) ve V8 ×3 (`/Gereken transit izni/`).
+- **K0 karşılaştırması:** Bu iki test K0'da yeniden koşuldu (`STARS_ROOT=<K0>`, çıktılar `regresyon/k0/`). Sonuç 9/6 ve 18/6; aynı vakalar aynı iletiyle FAIL. Bu FAIL'ler bu fazdan bağımsız ve önceden var; PR #103 raporunun §9'u da aynı. Testlere dokunulmadı, gevşetilmedi.
+- **Yeni FAIL: 0.**
 
 ## 10. Performans (KAPI F / H)
 

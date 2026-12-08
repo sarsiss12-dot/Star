@@ -1,0 +1,514 @@
+{
+ "results": [
+  {
+   "name": "BP0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11358
+  },
+  {
+   "name": "BP0 B / C bilim panelini gerçek dokunuşla açar; B MÜHENDİSLİK %130 odak + ayrıntı + özet, C TOPLUM %85; kaydırma",
+   "status": "PASS",
+   "ms": 8541
+  },
+  {
+   "name": "BP1 host gerçek hızla 3 ay: misafir paneli yerinde güncellenir, sekme / zoom / odak / kaydırma / açık bölümler korunur, ekran = host gerçeği",
+   "status": "PASS",
+   "ms": 82642
+  },
+  {
+   "name": "BP2 sızıntı yok: misafir yalnız kendi araştırmasını görür; aynada başka devletin hedefi / rp'si yok",
+   "status": "PASS",
+   "ms": 132
+  },
+  {
+   "name": "BP3 B düğüm dokunuşu → host'a tek research, aynı cid tekrar hedefi çevirmez, tamamlanmış teknoloji reddi; B paneli yerinde, C etkilenmez",
+   "status": "PASS",
+   "ms": 7613
+  },
+  {
+   "name": "BP4 B hattı 4 s kesilir (host ilerlerken): yeniden bağlanır, panel ve durum korunur, veri host'a yetişir",
+   "status": "PASS",
+   "ms": 11933
+  }
+ ],
+ "metrics": {
+  "scen": "BP",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 770,
+    "buildMs": 844,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 932,
+    "buildMs": 1007,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 4.7,
+      "p95": 4.7,
+      "max": 4.7
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 18,
+     "dom": 755,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 58.1,
+       "p95": 58.1,
+       "max": 58.1
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.2,
+       "p95": 3.2,
+       "max": 3.2
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 724,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 75.1,
+       "p95": 75.1,
+       "max": 75.1
+      },
+      "refresh": {
+       "n": 1,
+       "med": 7,
+       "p95": 7,
+       "max": 7
+      },
+      "longtask": {
+       "n": 1,
+       "med": 50,
+       "p95": 50,
+       "max": 50
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 732,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 22439,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "bp": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "bp0": {
+    "B": {
+     "show": true,
+     "key": "science",
+     "tab": "muh",
+     "zoom": 1.2999999999999998,
+     "focus": "m_muhrip",
+     "sl": 137,
+     "st": 41,
+     "sumOpen": true,
+     "detailOpen": true,
+     "builds": 2,
+     "day": 1,
+     "rp": {
+      "fiz": 0,
+      "top": 0,
+      "muh": 0
+     },
+     "rq": {
+      "fiz": "f_reaktor",
+      "top": "t_tarim",
+      "muh": "m_robot"
+     },
+     "ara": 22.67463705,
+     "targets": [],
+     "truth": [],
+     "n": {},
+     "upd": 0
+    },
+    "C": {
+     "show": true,
+     "key": "science",
+     "tab": "top",
+     "zoom": 0.85,
+     "focus": null,
+     "sl": 90,
+     "st": 30,
+     "sumOpen": false,
+     "detailOpen": false,
+     "builds": 2,
+     "day": 1,
+     "rp": {
+      "fiz": 0,
+      "top": 0,
+      "muh": 0
+     },
+     "rq": {
+      "fiz": "f_reaktor",
+      "top": "t_tarim",
+      "muh": "m_robot"
+     },
+     "ara": 13.870797525,
+     "targets": [],
+     "truth": [],
+     "n": {},
+     "upd": 0
+    }
+   },
+   "runs": [
+    {
+     "label": "BP1",
+     "days": 90,
+     "ms": 79910
+    }
+   ],
+   "bp1": {
+    "B": {
+     "v": {
+      "show": true,
+      "key": "science",
+      "tab": "muh",
+      "zoom": 1.2999999999999998,
+      "focus": "m_muhrip",
+      "sl": 137,
+      "st": 41,
+      "sumOpen": true,
+      "detailOpen": true,
+      "builds": 69,
+      "day": 91,
+      "rp": {
+       "fiz": 23.191929150000004,
+       "top": 23.191929150000004,
+       "muh": 23.191929150000004
+      },
+      "rq": {
+       "fiz": "f_reaktor",
+       "top": "t_tarim",
+       "muh": "m_robot"
+      },
+      "ara": 25.588358775000007,
+      "targets": [],
+      "truth": [],
+      "n": {
+       "scienceRender": 3,
+       "p_bilim": 3
+      },
+      "upd": 3
+     },
+     "k": {
+      "box": true,
+      "root": true,
+      "vp": true,
+      "n": {
+       "scienceRender": 3,
+       "p_bilim": 3
+      },
+      "updates": 3,
+      "bad": []
+     },
+     "h": {
+      "rp": {
+       "fiz": 23.191929150000004,
+       "top": 23.191929150000004,
+       "muh": 23.191929150000004
+      },
+      "rq": {
+       "fiz": "f_reaktor",
+       "top": "t_tarim",
+       "muh": "m_robot"
+      },
+      "ara": 23.709221250000006,
+      "targets": [],
+      "techs": 0,
+      "day": 91
+     }
+    },
+    "C": {
+     "v": {
+      "show": true,
+      "key": "science",
+      "tab": "top",
+      "zoom": 0.85,
+      "focus": null,
+      "sl": 90,
+      "st": 30,
+      "sumOpen": false,
+      "detailOpen": false,
+      "builds": 69,
+      "day": 91,
+      "rp": {
+       "fiz": 14.187241575000002,
+       "top": 14.187241575000002,
+       "muh": 14.187241575000002
+      },
+      "rq": {
+       "fiz": "f_reaktor",
+       "top": "t_tarim",
+       "muh": "m_robot"
+      },
+      "ara": 15.653213887500003,
+      "targets": [],
+      "truth": [],
+      "n": {
+       "scienceRender": 3,
+       "p_bilim": 3
+      },
+      "upd": 3
+     },
+     "k": {
+      "box": true,
+      "root": true,
+      "vp": true,
+      "n": {
+       "scienceRender": 3,
+       "p_bilim": 3
+      },
+      "updates": 3,
+      "bad": []
+     },
+     "h": {
+      "rp": {
+       "fiz": 14.187241575000002,
+       "top": 14.187241575000002,
+       "muh": 14.187241575000002
+      },
+      "rq": {
+       "fiz": "f_reaktor",
+       "top": "t_tarim",
+       "muh": "m_robot"
+      },
+      "ara": 14.503685625000003,
+      "targets": [],
+      "techs": 0,
+      "day": 91
+     }
+    }
+   },
+   "bp2": {
+    "B": [
+     "FİZİK: Verimli Reaktörler · 23/580 ✦",
+     "TOPLUM: Tarım Devrimi · 23/520 ✦",
+     "MÜHENDİSLİK: Robotik İşçiler · 23/540 ✦"
+    ],
+    "C": [
+     "FİZİK: Verimli Reaktörler · 14/580 ✦",
+     "TOPLUM: Tarım Devrimi · 14/520 ✦",
+     "MÜHENDİSLİK: Robotik İşçiler · 14/540 ✦"
+    ],
+    "hb": {
+     "rp": {
+      "fiz": 23.191929150000004,
+      "top": 23.191929150000004,
+      "muh": 23.191929150000004
+     },
+     "rq": {
+      "fiz": "f_reaktor",
+      "top": "t_tarim",
+      "muh": "m_robot"
+     },
+     "ara": 23.709221250000006,
+     "targets": [],
+     "techs": 0,
+     "day": 91
+    },
+    "hc": {
+     "rp": {
+      "fiz": 14.187241575000002,
+      "top": 14.187241575000002,
+      "muh": 14.187241575000002
+     },
+     "rq": {
+      "fiz": "f_reaktor",
+      "top": "t_tarim",
+      "muh": "m_robot"
+     },
+     "ara": 14.503685625000003,
+     "targets": [],
+     "techs": 0,
+     "day": 91
+    }
+   },
+   "bp3": {
+    "id": "m_zirh1",
+    "id2": "f_reaktor",
+    "first": {
+     "ok": true,
+     "cid": "j1_3_t5tnk7rpbn"
+    },
+    "again": {
+     "ok": true,
+     "cid": "j1_3_t5tnk7rpbn"
+    },
+    "rep": [
+     {
+      "status": "ok",
+      "dup": true
+     }
+    ],
+    "dropped": [
+     "j1_3_t5tnk7rpbn"
+    ],
+    "rej": null,
+    "doneId": null,
+    "hostTargets": [
+     "m_zirh1",
+     "f_reaktor"
+    ],
+    "b": {
+     "box": true,
+     "root": true,
+     "vp": true,
+     "n": {
+      "scienceAction": 2,
+      "scienceRender": 4,
+      "p_bilim": 4
+     }
+    },
+    "c": {
+     "box": true,
+     "root": true,
+     "vp": true,
+     "n": {}
+    }
+   },
+   "bp4": {
+    "s0": {
+     "tab": "muh",
+     "zoom": 1.2999999999999998,
+     "focus": "m_zirh1",
+     "sl": 26,
+     "st": 104
+    },
+    "v": {
+     "tab": "muh",
+     "zoom": 1.2999999999999998,
+     "focus": "m_zirh1",
+     "sl": 26,
+     "st": 104,
+     "day": 150
+    },
+    "h": {
+     "rp": {
+      "fiz": 40.43295855000001,
+      "top": 40.43295855000001,
+      "muh": 17.241029400000002
+     },
+     "rq": {
+      "fiz": "f_reaktor",
+      "top": "t_tarim",
+      "muh": "m_zirh1"
+     },
+     "ara": 26.134729425000003,
+     "targets": [
+      "m_zirh1",
+      "f_reaktor"
+     ],
+     "techs": 0,
+     "day": 150
+    },
+    "k": {
+     "box": true,
+     "root": true,
+     "vp": true,
+     "n": {
+      "scienceRender": 1,
+      "p_bilim": 1
+     }
+    }
+   }
+  },
+  "errors": []
+ }
+}

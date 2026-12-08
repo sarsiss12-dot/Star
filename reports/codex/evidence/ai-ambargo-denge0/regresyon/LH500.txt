@@ -1,0 +1,15 @@
+=== LH500 2026-12-08T20:39:00Z env MP8_SCEN=LH MP8_LH500=1 STARS_OUTPUT=/tmp/claude-0/s/356252736442/scratchpad/amb/reg/LH500 node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":649,"buildMs":695,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":809,"buildMs":869,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":10,"p95":10,"max":10},"longtask":{"n":0},"heapMB":21,"dom":758,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":75.2,"p95":75.2,"max":75.2},"refresh":{"n":1,"med":4.8,"p95":4.8,"max":4.8},"longtask":{"n":2,"med":59,"p95":59,"max":59},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":22,"dom":719,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":66.5,"p95":66.5,"max":66.5},"refresh":{"n":1,"med":7.7,"p95":7.7,"max":7.7},"longtask":{"n":6,"med":58,"p95":68,"max":68},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":724,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS LH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+LH0 {"F":{"home":75,"s2":415,"t1":53,"t2":339,"hidden":0,"depth":[1,2,3],"vis":[true,true,false],"srcB":[75,415],"dstC":[53,339,0]},"guest":{"src":[75,415],"dst":[53,339],"hiddenSys":false,"hiddenOwner":-1}}
+PASS LH0 fikstür (sentetik, host motoru): B 2 liman, C görünen 2 liman + gizli 1 liman, B–C ticaret anlaşması
+PASS LH1 B hediye: haritadan gerçek dokunuşla çıkış + varış → GÖNDER → host'ta tek hediye, seçilen çift; C'de seçim izi yok
+PASS LH2 B masa: iki yön ayrı çift → host bekleyen teklif; C hattı 30 s kesik, dönünce kabul → tek sözleşme aynı çiftler
+PASS LH3 kötü niyetli ham komutlar host'ta reddedilir: yeni sözleşme / teklif yok, host Save8 aynı
+PASS LH4 aynı cid: host hediye yanıtı düşürülür, misafir aynı cid ile yeniden gönderir → tek sözleşme
+PASS LH5 B seçim kipindeyken hat 4 s kesilir: kip temiz kapanır; yeniden bağlanınca yeni seçim tek hediye, seçilen çift
+PASS LH6 B → C düzenli iki yönlü kaynak sözleşmesi: formdan haritaya çıkış + varış (otomatik olmayan çift) → TEKLİF ET → host bekler → C kabul → bacaklar / konvoylar seçilen çift
+GEÇEN: 8 KALAN: 0
+EXIT 0
