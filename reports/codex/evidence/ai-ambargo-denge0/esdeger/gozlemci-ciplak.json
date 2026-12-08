@@ -1,0 +1,228 @@
+{
+ "bareVsObs": [
+  {
+   "file": "K0-ulu-9-11-bare.json",
+   "pair": "K0-ulu-9-11-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "1d24662e9971c2b8ed7d0b3d",
+   "lastRng": 1471917521,
+   "cpuA": 36376,
+   "cpuB": 34517
+  },
+  {
+   "file": "K0-ulu-9-42-bare.json",
+   "pair": "K0-ulu-9-42-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "32cd4ab6d22fcf1992394325",
+   "lastRng": 1084024869,
+   "cpuA": 40597,
+   "cpuB": 35764
+  },
+  {
+   "file": "aday-s500-16-11-bare.json",
+   "pair": "aday-s500-16-11-obs.json",
+   "months": 240,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "b0d84b11b83acba72e3d3fe9",
+   "lastRng": 1012728295,
+   "cpuA": 772708,
+   "cpuB": 813194
+  },
+  {
+   "file": "aday-ulu-9-11-bare.json",
+   "pair": "aday-ulu-9-11-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "6035da1b85b4ae88da9dcc29",
+   "lastRng": -1437242929,
+   "cpuA": 34189,
+   "cpuB": 33164
+  },
+  {
+   "file": "aday-ulu-9-123-bare.json",
+   "pair": "aday-ulu-9-123-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "8cdb91fdd512d7ca3baa71e8",
+   "lastRng": 146134476,
+   "cpuA": 41153,
+   "cpuB": 45143
+  },
+  {
+   "file": "aday-ulu-9-23-bare.json",
+   "pair": "aday-ulu-9-23-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "1433d246ff7e358b866980d9",
+   "lastRng": -308115597,
+   "cpuA": 34183,
+   "cpuB": 34484
+  },
+  {
+   "file": "aday-ulu-9-404-bare.json",
+   "pair": "aday-ulu-9-404-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "18cccc4bd60f576685e086e8",
+   "lastRng": 412806388,
+   "cpuA": 37547,
+   "cpuB": 37433
+  },
+  {
+   "file": "aday-ulu-9-42-bare.json",
+   "pair": "aday-ulu-9-42-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "368a10646a95e9aba093b632",
+   "lastRng": -650550429,
+   "cpuA": 43200,
+   "cpuB": 44212
+  }
+ ],
+ "repeat": [
+  {
+   "file": "aday-ulu-9-11-obs-rr.json",
+   "pair": "aday-ulu-9-11-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "6035da1b85b4ae88da9dcc29",
+   "lastRng": -1437242929,
+   "cpuA": 32372,
+   "cpuB": 33164,
+   "logs": {
+    "ev": [
+     "d76506d2cc161bed",
+     "d76506d2cc161bed",
+     7,
+     true
+    ],
+    "ep": [
+     "d0df09bcd058a7b4",
+     "d0df09bcd058a7b4",
+     2,
+     true
+    ],
+    "pact": [
+     "18ab42f19b14c180",
+     "18ab42f19b14c180",
+     9,
+     true
+    ],
+    "pactBreak": [
+     "3f8b6696bb5d6d59",
+     "3f8b6696bb5d6d59",
+     2,
+     true
+    ],
+    "fin": [
+     "328bfdb46445ee8e",
+     "328bfdb46445ee8e",
+     204,
+     true
+    ],
+    "disp": [
+     "a8c634e078132e22",
+     "a8c634e078132e22",
+     212,
+     true
+    ],
+    "notes": [
+     "2d5934af32799b72",
+     "2d5934af32799b72",
+     128,
+     true
+    ],
+    "scan": [
+     "fc0a07f78e5fd829",
+     "fc0a07f78e5fd829",
+     120,
+     true
+    ]
+   },
+   "logsEq": true
+  },
+  {
+   "file": "aday-ulu-9-404-obs-rr.json",
+   "pair": "aday-ulu-9-404-obs.json",
+   "months": 120,
+   "startEq": true,
+   "monthlyEq": true,
+   "firstDiff": null,
+   "lastSave": "18cccc4bd60f576685e086e8",
+   "lastRng": 412806388,
+   "cpuA": 35885,
+   "cpuB": 37433,
+   "logs": {
+    "ev": [
+     "7dbde771f3ec7972",
+     "7dbde771f3ec7972",
+     9,
+     true
+    ],
+    "ep": [
+     "d7f74a4524048801",
+     "d7f74a4524048801",
+     4,
+     true
+    ],
+    "pact": [
+     "6c05d1e3ce232e6a",
+     "6c05d1e3ce232e6a",
+     20,
+     true
+    ],
+    "pactBreak": [
+     "4fc13bf210143e2d",
+     "4fc13bf210143e2d",
+     1,
+     true
+    ],
+    "fin": [
+     "e41fb262d51ac966",
+     "e41fb262d51ac966",
+     132,
+     true
+    ],
+    "disp": [
+     "68f5978849fc55b7",
+     "68f5978849fc55b7",
+     132,
+     true
+    ],
+    "notes": [
+     "36f64cc97a90e1b8",
+     "36f64cc97a90e1b8",
+     446,
+     true
+    ],
+    "scan": [
+     "d1d92500f50ac247",
+     "d1d92500f50ac247",
+     120,
+     true
+    ]
+   },
+   "logsEq": true
+  }
+ ]
+}
