@@ -1,0 +1,547 @@
+{
+ "syn": {
+  "id": "f_reaktor",
+  "before": 0,
+  "set": 578,
+  "rp0": {
+   "fiz": 578,
+   "top": 0,
+   "muh": 0
+  }
+ },
+ "t0": {
+  "techs": 0,
+  "ara": 13.934134500000003,
+  "rp": {
+   "fiz": 578,
+   "top": 0,
+   "muh": 0
+  },
+  "day": 1.0067999999999997
+ },
+ "t1": {
+  "techs": 1,
+  "ara": 27.221034475414378,
+  "rp": {
+   "fiz": 650.2360199570991,
+   "top": 0,
+   "muh": 0
+  },
+  "day": 903.4677999999612,
+  "done": [
+   "f_reaktor"
+  ]
+ },
+ "updates": [
+  {
+   "day": 32.17,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 13.934134500000003,
+   "rp": {
+    "fiz": 11.934134500000027,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 61,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 14.252023500000004,
+   "rp": {
+    "fiz": 26.18615800000003,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 93.34,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 14.569912500000004,
+   "rp": {
+    "fiz": 40.756070500000035,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 121.83,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 15.724689750000005,
+   "rp": {
+    "fiz": 56.48076025000004,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 150.17,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 16.060448250000004,
+   "rp": {
+    "fiz": 72.54120850000004,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 182.67,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 17.268834000000005,
+   "rp": {
+    "fiz": 89.81004250000004,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 211,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 17.622462000000002,
+   "rp": {
+    "fiz": 107.43250450000004,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 243.5,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 18.88445625,
+   "rp": {
+    "fiz": 126.31696075000004,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 272,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 18.946372500000003,
+   "rp": {
+    "fiz": 145.26333325000004,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 300.33,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 19.857717,
+   "rp": {
+    "fiz": 165.12105025000005,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 330.33,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 19.857717,
+   "rp": {
+    "fiz": 184.97876725000006,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 362.82,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 20.769061500000003,
+   "rp": {
+    "fiz": 205.74782875000005,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 390.99,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 20.769061500000003,
+   "rp": {
+    "fiz": 226.51689025000005,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 424.16,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 21.680405999999998,
+   "rp": {
+    "fiz": 248.19729625000005,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 452.66,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 21.680405999999998,
+   "rp": {
+    "fiz": 269.87770225,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 481.32,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 22.591750500000003,
+   "rp": {
+    "fiz": 292.46945275,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 513.99,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 22.591750500000003,
+   "rp": {
+    "fiz": 315.06120325,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 542.48,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 23.50360066348623,
+   "rp": {
+    "fiz": 338.56480391348623,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 570.98,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 23.509025833123342,
+   "rp": {
+    "fiz": 362.0738297466096,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 603.65,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 24.426190753294502,
+   "rp": {
+    "fiz": 386.5000204999041,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 630.15,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 24.431736478792647,
+   "rp": {
+    "fiz": 410.93175697869674,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 661.65,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 25.349433357015783,
+   "rp": {
+    "fiz": 436.2811903357125,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 691.98,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 25.355094418263658,
+   "rp": {
+    "fiz": 461.63628475397616,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 720.14,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 26.273311504713615,
+   "rp": {
+    "fiz": 487.90959625868976,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 752.47,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 26.279082817359406,
+   "rp": {
+    "fiz": 514.1886790760492,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 780.97,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 27.197808601607463,
+   "rp": {
+    "fiz": 541.3864876776566,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 813.64,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 27.203685214057604,
+   "rp": {
+    "fiz": 568.5901728917142,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 842.14,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 27.209514813608138,
+   "rp": {
+    "fiz": 595.7996877053224,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 870.64,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 27.215297776362277,
+   "rp": {
+    "fiz": 623.0149854816847,
+    "top": 0,
+    "muh": 0
+   }
+  },
+  {
+   "day": 903.3,
+   "sameBox": false,
+   "sameRoot": false,
+   "sameVp": false,
+   "jump": false,
+   "bad": [],
+   "sumOpen": false,
+   "detailOpen": true,
+   "techs": 1,
+   "ara": 27.221034475414378,
+   "rp": {
+    "fiz": 650.2360199570991,
+    "top": 0,
+    "muh": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":267,"buildMs":284,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":334,"buildMs":351,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":4.8,"p95":7.2,"max":7.2},"longtask":{"n":0},"heapMB":16,"dom":755,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":22.8,"p95":22.8,"max":22.8},"refresh":{"n":1,"med":1.7,"p95":1.7,"max":1.7},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":724,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":30.7,"p95":30.7,"max":30.7},"refresh":{"n":1,"med":1.3,"p95":1.3,"max":1.3},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":732,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS BP0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS BP0 B / C bilim panelini gerçek dokunuşla açar; B MÜHENDİSLİK %130 odak + ayrıntı + özet, C TOPLUM %85; kaydırma
+NOTE BP1 B aylık araştırma misafir=25.588358775000007 host=23.709221250000006 fark=%7.9
+NOTE BP1 C aylık araştırma misafir=15.653213887500003 host=14.503685625000003 fark=%7.9
+PASS BP1 host gerçek hızla 3 ay: misafir paneli yerinde güncellenir, sekme / zoom / odak / kaydırma / açık bölümler korunur, ekran = host gerçeği
+PASS BP2 sızıntı yok: misafir yalnız kendi araştırmasını görür; aynada başka devletin hedefi / rp'si yok
+PASS BP3 B düğüm dokunuşu → host'a tek research, aynı cid tekrar hedefi çevirmez, tamamlanmış teknoloji reddi; B paneli yerinde, C etkilenmez
+PASS BP4 B hattı 4 s kesilir (host ilerlerken): yeniden bağlanır, panel ve durum korunur, veri host'a yetişir
+GEÇEN: 6 KALAN: 0

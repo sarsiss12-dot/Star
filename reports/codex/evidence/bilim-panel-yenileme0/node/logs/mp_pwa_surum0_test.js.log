@@ -1,0 +1,7 @@
+NOT RUN p40/p41 sabit kökleri verilmedi
+PASS aday uç noktası, 25 gerçek bayt özeti ve MP önbellek dışı {"build":"96h10p58","mp":"MP.8.9b57","release":"8bbf3e235af5c0b875b3fba0435e2346f2e8ecc2c6b434a56121c16ed4207644","main":"7f21720c38e8"}
+PASS önceki içerik kimliği relayden geri çevrilir {"roomClients":0,"hostFrames":0}
+PASS tek eski JS, çevrimdışı uyarı, ardından güncelle ve yeniden katıl {"oldPath":"research/mp1/client/join.js","stampWithOldBytes":null,"roomPreserved":true}
+PASS güncellemeden sonra ilk yeni tersane emri {"hostResult":"ok","reason":null,"guestEmpire":1,"hostQueue":1,"guestRows":1,"newOrders":1,"charge":32,"tAck":16}
+PASS güncel temiz giriş ve tekrar bağlanma {"guestEmpire":1,"rows":1,"automaticShipOrders":0}
+GEÇEN: 5 KALAN: 0

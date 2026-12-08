@@ -1,0 +1,22 @@
+Taban: reports/codex/evidence/mp-donus-kabul0/node/runall-aday.txt (PR #101 dizisi, 273 / 7022 / 54)
+Aday: runall-aday.txt (275 / 7031 / 54)
+FAIL > 0 paketleri (ad p/f), taban ile diff:
+FARK YOK (17 paket, aynı p/f)
+
+beta_fed_found0_events_test.js: 10/1
+beta_galaxy0_test.js: 8/1
+faz85e_event_inbox_continuity_test.js: 125/26
+faz86e_diplomacy_center_test.js: 44/1
+faz95c1_diplomacy_test.js: 25/7
+faz95d_identity_test.js: 20/3
+faz95e_news_test.js: 19/1
+faz96c2_rebuild_test.js: 23/1
+faz96e_federation_test.js: 28/1
+faz96f3_demolition_test.js: 8/1
+faz96h10_army_safety_test.js: 9/2
+faz96h31_compact_construction_test.js: 14/1
+faz96h71_closed_joint_save_test.js: 8/2
+faz96h8_campaign_cost_test.js: 10/2
+faz96h9_invasion_test.js: 9/2
+mp89_ui_integrity_test.js: 0/1
+perf2_equivalence_test.js: 4/1

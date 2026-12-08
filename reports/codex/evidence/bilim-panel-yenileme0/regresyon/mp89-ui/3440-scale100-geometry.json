@@ -1,0 +1,24 @@
+{
+  "modal": [
+    1460,
+    86.40625,
+    520,
+    1267.1875
+  ],
+  "canvas": [
+    0,
+    0,
+    3440,
+    1440
+  ],
+  "viewport": [
+    3440,
+    1440
+  ],
+  "effective": {
+    "preferred": 100,
+    "effective": 100,
+    "limited": false
+  },
+  "overflow": false
+}

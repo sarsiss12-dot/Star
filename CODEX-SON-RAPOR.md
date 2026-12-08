@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[BİLİM-PANEL-YENİLEME.0 (Claude, p58 kimliği korunur, yayın yok) · Açık bilim paneli gerçek ilerlemede yerinde güncellenir: kök / görünüm yeniden kurulması 104/135 → 0, açık özet / ayrıntı, sekme, zoom, dal başına kaydırma ve ay dönerken süren sürükleme korunur, veri canlı; kuyruk hedefi dokunuşu düzeldi (CSS); SP 30/0 (K0 13/17), MP BP 100/9 ve 500/16 6/0 (K0 3/3); Save8 + RNG 3 tohum × 36 ay birebir; açık panel p95 −%43; tam Node yeni FAIL 0; A–E TAMAM, F (Android / internet / Render) NOT RUN.](reports/codex/BILIM-PANEL-YENILEME0-SONUC.md)
+
 [MP-DÖNÜŞ-KABUL.0 (Claude, p58 kimliği korunur, yayın yok, ürün kodu değişmedi) · Aynı odaya dönüş (A) ve Save8 → farklı kodlu yeni oda (B) ayrı doğrulandı: 100/9 ve 500/16'da A 9/0, B 9/0 (aynı devlet, ilk tersane / filo emri tek, aynı cid tek uygulama, sızıntı yok); 500/16 15 dk oturumda takılma 0 → saha belirtisi YENİDEN ÜRETİLEMEDİ; tam Node yeni FAIL 0; Save8 SHA gidiş-dönüşte eşit değil (P62 açık); fiziksel Android NOT RUN.](reports/codex/MP-DONUS-KABUL0-SONUC.md)
 
 [BORSA-İLAN-SÜRESİ-SÜRESİZ.0 (Claude, p58 kimliği korunur, yayın yok) · İlan panosunda kalma süresi hazır 30/90/180/360 + ±30 ve oyuncu seçimli ♾ Süresiz (until = 9e15, Save8 v8 / MP protokolü aynı); süresiz ilan eşleşene / iptale kadar açık, kota / ücret / AI 120 gün / konvoy aynı; PR #99 yerinde form korunur; tam Node yeni FAIL 0; fiziksel Android NOT RUN, CPU KISMEN (A/A gürültüsü).](reports/codex/BORSA-ILAN-SURESI-SURESIZ0-SONUC.md)

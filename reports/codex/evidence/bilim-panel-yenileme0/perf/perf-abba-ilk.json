@@ -1,0 +1,346 @@
+{
+ "order": [
+  "K0",
+  "aday",
+  "aday",
+  "K0",
+  "K0",
+  "aday",
+  "aday",
+  "K0"
+ ],
+ "N": 120,
+ "rounds": 2,
+ "roots": {
+  "K0": "/tmp/claude-0/s/356252736442/scratchpad/k0-bilim",
+  "aday": "/home/user/Star"
+ },
+ "sum": {
+  "K0": {
+   "open": {
+    "n": 480,
+    "p50": 3,
+    "p95": 4,
+    "mean": 3.143,
+    "max": 11
+   },
+   "closedTick": {
+    "n": 480,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.083,
+    "max": 0.6
+   }
+  },
+  "aday": {
+   "open": {
+    "n": 480,
+    "p50": 1.2,
+    "p95": 2.1,
+    "mean": 1.36,
+    "max": 4.9
+   },
+   "closedTick": {
+    "n": 480,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.094,
+    "max": 1
+   }
+  }
+ },
+ "aaOpenP95Pct": {
+  "K0": 16.7,
+  "aday": 29.4
+ },
+ "aaClosedTickP95Pct": {
+  "K0": 0,
+  "aday": 50
+ },
+ "openP95RatioPct": -47.5,
+ "openP50RatioPct": -60,
+ "closedTickP95RatioPct": 0,
+ "closedTickP50RatioPct": 0,
+ "runs": [
+  {
+   "i": 0,
+   "name": "K0",
+   "open": {
+    "n": 120,
+    "p50": 2.8,
+    "p95": 3.6,
+    "mean": 2.922,
+    "max": 7.1
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.081,
+    "max": 0.4
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0,
+    "max": 0
+   },
+   "totalMs": 355.8,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": false,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": false,
+   "paneNodes": 174
+  },
+  {
+   "i": 1,
+   "name": "aday",
+   "open": {
+    "n": 120,
+    "p50": 1.5,
+    "p95": 2.2,
+    "mean": 1.581,
+    "max": 4.9
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.098,
+    "max": 0.7
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0.001,
+    "max": 0.1
+   },
+   "totalMs": 190,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": true,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": true,
+   "paneNodes": 174
+  },
+  {
+   "i": 2,
+   "name": "aday",
+   "open": {
+    "n": 120,
+    "p50": 1.1,
+    "p95": 1.7,
+    "mean": 1.232,
+    "max": 3.6
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.091,
+    "max": 0.7
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0,
+    "max": 0
+   },
+   "totalMs": 148,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": true,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": true,
+   "paneNodes": 174
+  },
+  {
+   "i": 3,
+   "name": "K0",
+   "open": {
+    "n": 120,
+    "p50": 2.8,
+    "p95": 3.6,
+    "mean": 2.902,
+    "max": 6.8
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.088,
+    "max": 0.5
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0,
+    "max": 0
+   },
+   "totalMs": 352.1,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": false,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": false,
+   "paneNodes": 174
+  },
+  {
+   "i": 4,
+   "name": "K0",
+   "open": {
+    "n": 120,
+    "p50": 3.4,
+    "p95": 4.2,
+    "mean": 3.482,
+    "max": 11
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.081,
+    "max": 0.6
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0,
+    "max": 0
+   },
+   "totalMs": 418.5,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": false,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": false,
+   "paneNodes": 174
+  },
+  {
+   "i": 5,
+   "name": "aday",
+   "open": {
+    "n": 120,
+    "p50": 1.2,
+    "p95": 1.9,
+    "mean": 1.249,
+    "max": 3.1
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.3,
+    "mean": 0.09,
+    "max": 1
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0,
+    "max": 0
+   },
+   "totalMs": 150,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": true,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": true,
+   "paneNodes": 174
+  },
+  {
+   "i": 6,
+   "name": "aday",
+   "open": {
+    "n": 120,
+    "p50": 1.3,
+    "p95": 2.1,
+    "mean": 1.378,
+    "max": 3.3
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.096,
+    "max": 0.5
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0.001,
+    "max": 0.1
+   },
+   "totalMs": 165.5,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": true,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": true,
+   "paneNodes": 174
+  },
+  {
+   "i": 7,
+   "name": "K0",
+   "open": {
+    "n": 120,
+    "p50": 3.1,
+    "p95": 4,
+    "mean": 3.268,
+    "max": 7.7
+   },
+   "closedTick": {
+    "n": 120,
+    "p50": 0.1,
+    "p95": 0.2,
+    "mean": 0.083,
+    "max": 0.6
+   },
+   "closedRefresh": {
+    "n": 120,
+    "p50": 0,
+    "p95": 0,
+    "mean": 0,
+    "max": 0
+   },
+   "totalMs": 392.3,
+   "addedNodes": 0,
+   "addedPerUpdate": 0,
+   "sameVp": false,
+   "scroll": [
+    137,
+    41
+   ],
+   "sumOpen": false,
+   "paneNodes": 174
+  }
+ ]
+}
