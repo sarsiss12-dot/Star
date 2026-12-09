@@ -1,0 +1,1 @@
+=== SPAMB 2026-12-09T17:15:45Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/sp-ambargo node tests/browser-ai-ambargo-denge0-sp.cjs
