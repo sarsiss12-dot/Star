@@ -1,0 +1,1 @@
+=== TI 2026-12-09T09:04:51Z env MP8_SCEN=TI STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/TI node tests/browser-mp8.cjs
