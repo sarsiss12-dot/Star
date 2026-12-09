@@ -7,7 +7,7 @@ Görev: `TICARET-ACIL-EKSIKLER0.md` (görev dalı `claude/stars-ticaret-acil-eks
 | Kapı | Durum | K0 | Aday | Kanıt |
 | --- | --- | --- | --- | --- |
 | A — Pakt transit | TAMAM | kabul A1–A5 0/5 | 5/0; kampanyada izin çifti 2 → 0, ek 36 Etki 0 | `node/kabul-*.txt`, `kampanya/` |
-| B — Ticaret İstasyonu uç limanı | TAMAM | B1–B7 0/7; SP T1/T4 FAIL; TE3/TE4 FAIL | B 7/0; SP T4 3/3 (legs + konvoy source = istasyon, teslim stokta); TE3 / TE4 PASS (100/9) | `node/`, `chromium/sp-ticaret-acil-eksikler/`, `chromium/TE*/` |
+| B — Ticaret İstasyonu uç limanı | TAMAM | B1–B7 0/7; SP T1/T4 FAIL; TE3/TE4 FAIL | B 7/0; SP T4 3/3 (legs + konvoy source = istasyon, teslim stokta); TE3 / TE4 PASS (100/9); 500/16 TE3 3/3, TE4 2/3 (aralıklı Save8 farkı, §6.1) | `node/`, `chromium/sp-ticaret-acil-eksikler/`, `chromium/TE*/` |
 | C — Kaynak görünürlüğü | TAMAM | C1 0/1, M1 0/1; SP T1/T2 FAIL; TE1/TE2 FAIL | C1 / M1 PASS; SP T2 '?' ≤ 171–291 ms; MP B pakt ortağında host verisi, C'de yok; açık formda pakt feshi → '?' 117 ms | aynı |
 | D — Stratejik ticaret | TAMAM (tek seferlik) | D1 PASS (motor kuralı zaten vardı); SP T5 FAIL (arayüz yolu yok) | D1 PASS; SP T5 3/3 (masada `cargo {r,v}` + liman çifti, 13 birim kapalı) | aynı |
 | E — Mobil + kapasite | TAMAM | E1 / E2 0/2; SP T3 / T6 FAIL | E 2/0; SP T3 / T6 / T7 3/3 | `chromium/sp-ticaret-acil-eksikler/*.png` |
