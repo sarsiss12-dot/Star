@@ -3,32 +3,32 @@
   {
    "name": "TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
    "status": "PASS",
-   "ms": 8763
+   "ms": 9288
   },
   {
    "name": "TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu",
    "status": "PASS",
-   "ms": 1861
+   "ms": 1887
   },
   {
    "name": "TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?",
    "status": "PASS",
-   "ms": 936
+   "ms": 1082
   },
   {
    "name": "TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz",
    "status": "PASS",
-   "ms": 507
+   "ms": 523
   },
   {
    "name": "TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan",
    "status": "PASS",
-   "ms": 4668
+   "ms": 5022
   },
   {
    "name": "TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy",
-   "status": "FAIL",
-   "error": "AssertionError [ERR_ASSERTION]: host Save8 aynı\n+ actual - expected\n\n+ '0202bb3ee5c6b3a8c01dc54579f335fe84f6d7cd90bb3b9ba2d569e7398b902f'\n- '6a802c67ada17808fe95a407b1d64f75289c65bff26a20b676c7c704d88a2ca9'\n\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:94:28\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:90:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+   "status": "PASS",
+   "ms": 3793
   }
  ],
  "metrics": {
@@ -51,8 +51,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 218,
-    "buildMs": 306,
+    "revMs": 785,
+    "buildMs": 800,
     "diff": [],
     "leak": []
    },
@@ -65,8 +65,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 418,
-    "buildMs": 482,
+    "revMs": 842,
+    "buildMs": 867,
     "diff": [],
     "leak": []
    }
@@ -82,14 +82,14 @@
      },
      "publish": {
       "n": 3,
-      "med": 10.8,
-      "p95": 15.2,
-      "max": 15.2
+      "med": 7.8,
+      "p95": 11.1,
+      "max": 11.1
      },
      "longtask": {
       "n": 0
      },
-     "heapMB": 24,
+     "heapMB": 20,
      "dom": 759,
      "intervals": 2,
      "timeouts": 2,
@@ -103,15 +103,15 @@
      "B": {
       "build": {
        "n": 2,
-       "med": 39.1,
-       "p95": 39.1,
-       "max": 39.1
+       "med": 54.6,
+       "p95": 54.6,
+       "max": 54.6
       },
       "refresh": {
        "n": 1,
-       "med": 2,
-       "p95": 2,
-       "max": 2
+       "med": 3.9,
+       "p95": 3.9,
+       "max": 3.9
       },
       "longtask": {
        "n": 0
@@ -132,15 +132,15 @@
      "C": {
       "build": {
        "n": 2,
-       "med": 50.7,
-       "p95": 50.7,
-       "max": 50.7
+       "med": 60.7,
+       "p95": 60.7,
+       "max": 60.7
       },
       "refresh": {
        "n": 1,
-       "med": 2.2,
-       "p95": 2.2,
-       "max": 2.2
+       "med": 1.5,
+       "p95": 1.5,
+       "max": 1.5
       },
       "longtask": {
        "n": 0
@@ -164,7 +164,7 @@
   "notes": [],
   "net": {},
   "resume": {},
-  "relayPid1": 23409,
+  "relayPid1": 8322,
   "actualWorld": {
    "seed": 404,
    "size": "s500",
@@ -237,7 +237,7 @@
     }
    },
    "te2": {
-    "ms": 270,
+    "ms": 252,
     "open": true,
     "held": 1,
     "builtRev": 3,
@@ -325,6 +325,91 @@
       "s": 53,
       "t": 415,
       "st": "moving"
+     }
+    ]
+   },
+   "te4": {
+    "rows": [
+     {
+      "c": {
+       "kind": "gift",
+       "target": 1,
+       "r": "ene",
+       "v": 20,
+       "source": 415,
+       "port": 75
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      }
+     },
+     {
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": "415",
+       "port": 53
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      }
+     },
+     {
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": 415,
+       "port": 415
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      }
+     },
+     {
+      "gone": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      }
+     }
+    ],
+    "gift": {
+     "id": 2,
+     "a": 1,
+     "b": 2,
+     "gift": true,
+     "once": true,
+     "legs": [
+      [
+       1,
+       415,
+       53,
+       "ene",
+       20
+      ]
+     ]
+    },
+    "conv": [
+     {
+      "c": 2,
+      "e": 1,
+      "s": 415,
+      "t": 53,
+      "st": "preparing"
      }
     ]
    }

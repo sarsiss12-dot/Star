@@ -1,0 +1,15 @@
+=== TE500 2026-12-09T09:22:15Z env MP8_SCEN=TE MP8_TE500=1 STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/TE500 node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":785,"buildMs":800,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":842,"buildMs":867,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":7.8,"p95":11.1,"max":11.1},"longtask":{"n":0},"heapMB":20,"dom":759,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":54.6,"p95":54.6,"max":54.6},"refresh":{"n":1,"med":3.9,"p95":3.9,"max":3.9},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":21,"dom":720,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":60.7,"p95":60.7,"max":60.7},"refresh":{"n":1,"med":1.5,"p95":1.5,"max":1.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+TE0 {"z":3,"zName":"Niviira Federasyonu","bName":"Saf Akıl Ağı","cName":"Yeşil Birlik","home":75,"st":415,"t1":53,"rare":"nul","strategic":true,"depth":[1,2]}
+PASS TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu
+TE1 {"b":{"level":"pact","min":"4321","keys":[3],"z":3,"rare":[" Niviira Federasyonu: yatak yok · depoda var · üretim yok · satışa uygun var"," Niviira Federasyonu: yatak yok · depoda yok · üretim yok · satışa uygun yok"]},"real":{"min":4321,"ene":3000},"c":{"mp":null,"cells":["?","?","?","?","?","?","?","?","?","?"],"bres":0,"zres":0}}
+PASS TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?
+TE2 {"ms":252,"open":true,"held":1,"builtRev":3,"rev":4,"who":"none","live":1,"raw":"null"}
+PASS TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz
+PASS TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan
+PASS TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy
+GEÇEN: 6 KALAN: 0
+EXIT 0

@@ -1,1 +1,11 @@
-=== TE500 2026-12-09T09:22:15Z env MP8_SCEN=TE MP8_TE500=1 STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/TE500 node tests/browser-mp8.cjs
+=== TE500 2026-12-09T09:22:53Z env MP8_SCEN=TE MP8_TE500=1 STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/TE500 node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":240,"buildMs":298,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":437,"buildMs":505,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":8.3,"p95":8.3,"max":8.3},"longtask":{"n":0},"heapMB":23,"dom":759,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":57.1,"p95":57.1,"max":57.1},"refresh":{"n":1,"med":6,"p95":6,"max":6},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":25,"dom":720,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":50.2,"p95":50.2,"max":50.2},"refresh":{"n":1,"med":6.9,"p95":6.9,"max":6.9},"longtask":{"n":2,"med":56,"p95":56,"max":56},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":20,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+TE0 {"z":3,"zName":"Niviira Federasyonu","bName":"Saf Akıl Ağı","cName":"Yeşil Birlik","home":75,"st":415,"t1":53,"rare":"nul","strategic":true,"depth":[1,2]}
+PASS TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu
+TE1 {"b":{"level":"pact","min":"4321","keys":[3],"z":3,"rare":[" Niviira Federasyonu: yatak yok · depoda var · üretim yok · satışa uygun var"," Niviira Federasyonu: yatak yok · depoda yok · üretim yok · satışa uygun yok"]},"real":{"min":4321,"ene":3000},"c":{"mp":null,"cells":["?","?","?","?","?","?","?","?","?","?"],"bres":0,"zres":0}}
+PASS TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?
+TE2 {"ms":456,"open":true,"held":2,"builtRev":3,"rev":4,"who":"none","live":1,"raw":"null"}
+PASS TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz
