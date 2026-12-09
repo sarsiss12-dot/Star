@@ -1,0 +1,2 @@
+=== SPBSP 2026-12-09T09:17:43Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-borsa-sade node tests/browser-borsa-sade-panel0-sp.cjs
+PASS 800x360 S0 kapalı kapılar: Konsey yok / borsa yasası yok / Arındırıcı → kilit; İLANLAR / form / İLAN VER yok
