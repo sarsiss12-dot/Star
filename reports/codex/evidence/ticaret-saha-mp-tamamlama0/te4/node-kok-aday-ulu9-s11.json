@@ -1,0 +1,43 @@
+{
+ "size": "ulu",
+ "ai": 9,
+ "seed": 11,
+ "day": [
+  41,
+  41
+ ],
+ "sameDay": true,
+ "sameRng": true,
+ "save8Same": false,
+ "changed": 18,
+ "groups": {
+  "$.emps.#._powAt": 9,
+  "$.emps.#._pressAt": 9
+ },
+ "stacks": [
+  [
+   "at borderPressure (diplomacy.js:36:15)",
+   "at influenceAt (diplomacy.js:53:33)",
+   "at claimOf (diplomacy.js:106:27)",
+   "at reinforcementThreats (main.js:5831:36)",
+   "at explorationContext (main.js:4611:51)",
+   "at aiView (ai.js:29:13)"
+  ],
+  [
+   "at borderPressure (diplomacy.js:36:15)",
+   "at influenceAt (diplomacy.js:53:33)",
+   "at claimOf (diplomacy.js:106:27)",
+   "at reinforcementThreats (main.js:5831:36)",
+   "at explorationContext (main.js:4611:51)",
+   "at aiView (ai.js:29:13)"
+  ],
+  [
+   "at borderPressure (diplomacy.js:36:15)",
+   "at influenceAt (diplomacy.js:53:33)",
+   "at claimOf (diplomacy.js:106:27)",
+   "at reinforcementThreats (main.js:5831:36)",
+   "at explorationContext (main.js:4611:51)",
+   "at aiView (ai.js:29:13)"
+  ]
+ ]
+}

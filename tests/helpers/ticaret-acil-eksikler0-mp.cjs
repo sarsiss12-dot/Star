@@ -88,12 +88,50 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
    assert.ok(cv.some(v=>v.e===EB&&v.s===F.st),'konvoy istasyondan: '+JSON.stringify(cv));await closeAll(B);});
 
  await test('TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy',async()=>{
-   await settle('te4');await H.evaluate(()=>{window.__te4save=serialize();});const s0=await hostSave(),c0=await hostC();const rows=[];
-   for(const [p,c] of [[C,{kind:'gift',target:EB,r:'ene',v:20,source:F.st,port:F.home}],[B,{kind:'gift',target:EC,r:'ene',v:20,source:String(F.st),port:F.t1}],[B,{kind:'gift',target:EC,r:'ene',v:20,source:F.st,port:F.st}]]){
-     const rep=await cmdRes(p,c);rows.push({c,rep});assert.notEqual(rep.status,'ok','kabul edildi: '+JSON.stringify(c));}
-   await sleep(600);const s0b=await hostSave();if(s0b!==s0){M.te4diff=await H.evaluate(()=>{const a=JSON.parse(window.__te4save||'{}'),b=JSON.parse(serialize()),out=[];
-     const walk=(x,y,p,d)=>{if(out.length>=40)return;if(JSON.stringify(x)===JSON.stringify(y))return;if(d>=6||typeof x!=='object'||typeof y!=='object'||!x||!y){out.push(p+': '+JSON.stringify(x)?.slice(0,120)+' → '+JSON.stringify(y)?.slice(0,120));return;}
-       for(const k of new Set([...Object.keys(x),...Object.keys(y)]))walk(x[k],y[k],p+'.'+k,d+1);};walk(a,b,'',0);return out;});console.log('TE4 SAVE8 FARK '+JSON.stringify(M.te4diff));}
+   /* TİCARET-SAHA-MP-TAMAMLAMA.0 Kapı A: tanı HOST'ta. snap(l): host serialize() kopyası (window.__te4[l]) + SHA + RNG + gün + hız + dünya rev + döngü sayaçları.
+      a0→a1: komutsuz 600 ms (A/A, host aynı döngüsüyle açık); her komut için hemen önce / hemen sonra; aynı cid tekrarı; sonunda +600 ms.
+      Farkta alan düzeyinde yol listesi (diff). Asıl iddia değişmedi (s0 → +600 ms sonu aynı); tanı salt okunur (serialize + SHA). */
+   await settle('te4');
+   const snap=l=>H.evaluate(async l=>{const t=serialize();(window.__te4||={})[l]=t;const A=MP1Host;return {l,sha:await __sha(t),len:t.length,day:G.day,speed:G.speed,rng:typeof RND_STATE!=='undefined'?RND_STATE:null,
+     wrev:A.host.state.worldRevision,pub:A.publishes|0,loopErr:A.loopErrors|0,lastErr:A.loopErr?A.loopErr.part+':'+A.loopErr.msg:null,month:Math.floor(G.day/30),modal:!document.getElementById('modal').classList.contains('hidden'),t:Date.now()};},l);
+   const diff=(a,b)=>H.evaluate(([a,b])=>{const x0=JSON.parse(window.__te4[a]),y0=JSON.parse(window.__te4[b]),out=[];
+     const walk=(x,y,p,d)=>{if(out.length>=60)return;if(JSON.stringify(x)===JSON.stringify(y))return;if(d>=7||typeof x!=='object'||typeof y!=='object'||!x||!y){out.push(p+': '+JSON.stringify(x)?.slice(0,160)+' → '+JSON.stringify(y)?.slice(0,160));return;}
+       for(const k of new Set([...Object.keys(x),...Object.keys(y)]))walk(x[k],y[k],p+'.'+k,d+1);};walk(x0,y0,'',0);return out;},[a,b]);
+   const okKeys=/^\.emps\.\d+\.(_powAt|_pressAt): /;
+   const D=M.te4diag={snaps:[],diffs:{},cmds:[]};const take=async l=>{const r=await snap(l);D.snaps.push(r);return r;};
+   /* Komutsuz gözlem (Kapı A kökü): host duraklatılmış (hız 0, oyun günü / RNG / dünya rev sabit) ama STARS arayüzü 2,2 sn'de bir UI.refresh yapar;
+      kenar çubuğu p_sistem → jointPanel → jointView → aiView → explorationContext → borderPressure / totalPower, TE3'te gün ilerletilip eskiyen günlük
+      güç önbelleğinin DAMGASINI (_powAt / _pressAt — Save8'e girer) yeniden yazar. PR #105 TE500 ilk FAIL'i (6a802c67 → 0202bb3e) bu pencereye denk geldi.
+      Gözlem: totalPower yeniden hesaplamasının çağrı yığını (yalnız ölçüm sarmalayıcısı; değer ve dünya aynı) + ardışık 2,6 sn'lik anlık görüntüler
+      iki kez eşit olana dek (en çok 5). Fark yalnız _powAt / _pressAt damgası ve _powC / _press DEĞERLERİ aynı olmalı; gün / RNG / rev sabit.
+      Ancak bundan sonra her ret komutu TAM Save8 eşitliğiyle ölçülür (gevşetme yok). */
+   await H.evaluate(()=>{Error.stackTraceLimit=40;window.__te4stk={};const tp=window.__te4tp||totalPower;window.__te4tp=tp;window.totalPower=function(e){if(e&&e._powAt!==G.day){const k=(new Error().stack||'').split('\n').slice(2,14).map(x=>x.trim().replace(/^at /,'').replace(/\s*\(?https?:\/\/[^/]+\/(.*?):\d+\)?$/,' $1')).join(' < ');window.__te4stk[k]=(window.__te4stk[k]||0)+1;}return tp.apply(this,arguments);};});
+   /* Kontrollü kök deneyi (deterministik): TE3'teki gibi host günü bir gün ilerlet (güç önbelleği eskir; kimse totalPower çağırmaz),
+      sonra arayüzün kendi periyodik çağrısını (UI.refresh, kenar çubuğu) bir kez el ile çalıştır. Fark = arayüz yolunun Save8 yazımı. */
+   await H.evaluate(()=>{MP1Host.host.local({kind:'speed',value:0});G.day+=1;Commerce.tick(1);});
+   const k0=await take('k0');await H.evaluate(()=>{UI.cur='sistem';UI.refresh();});const k1=await take('k1');D.root={ui:k1.sha!==k0.sha,diff:k1.sha!==k0.sha?await diff('k0','k1'):[],day:[k0.day,k1.day],rng:[k0.rng,k1.rng]};
+   console.log('TE4 KÖK '+JSON.stringify({ui:D.root.ui,n:D.root.diff.length,keys:[...new Set(D.root.diff.map(x=>x.replace(/^\.emps\.\d+\./,'').split(':')[0]))],stacks:await H.evaluate(()=>window.__te4stk)}));
+   assert.equal(D.root.ui,true,'eskimiş güç önbelleğinde arayüz yenilemesi Save8 damgasını yazar (kök deneyi)');assert.ok(D.root.day[0]===D.root.day[1]&&D.root.rng[0]===D.root.rng[1],'gün / RNG aynı');
+   assert.ok(D.root.diff.length>0&&D.root.diff.every(x=>okKeys.test(x)),'arayüz yenilemesi yalnız güç önbelleği damgası yazar: '+JSON.stringify(D.root.diff).slice(0,400));
+   await settle('te4k');
+   let a0=await take('a0'),prev=a0,stable=0;D.warm=[];
+   for(let i=1;i<=5&&stable<1;i++){await sleep(2600);const cur=await take('w'+i);if(cur.sha===prev.sha)stable++;else{const df=await diff(prev.l,cur.l);D.diffs[prev.l+'>'+cur.l]=df;D.warm.push(df);}prev=cur;}
+   const stk=await H.evaluate(()=>{const r=window.__te4stk;window.totalPower=window.__te4tp;return r;});D.powerStacks=stk;
+   const a1=prev;
+   assert.equal(stable,1,'komutsuz host Save8 durağanlaşmadı: '+JSON.stringify(D.warm).slice(0,600));
+   assert.ok(D.warm.flat().every(x=>okKeys.test(x)),'komutsuz fark yalnız güç önbelleği damgası: '+JSON.stringify(D.warm).slice(0,600));
+   assert.ok(D.snaps.filter(x=>x.l==='a0'||x.l[0]==='w').every(x=>x.day===a0.day&&x.rng===a0.rng&&x.wrev===a0.wrev&&x.speed===0),'gözlemde oyun günü / RNG / dünya rev sabit');
+   await H.evaluate(l=>{window.__te4save=window.__te4[l];},a1.l);const s0=a1.sha,c0=await hostC();const rows=[];
+   const raw=[[C,{kind:'gift',target:EB,r:'ene',v:20,source:F.st,port:F.home}],[B,{kind:'gift',target:EC,r:'ene',v:20,source:String(F.st),port:F.t1}],[B,{kind:'gift',target:EC,r:'ene',v:20,source:F.st,port:F.st}]];
+   for(let i=0;i<raw.length;i++){const [p,c]=raw[i];const b0=await take('c'+i+'b');
+     const sent=await p.evaluate(c=>MP1Join.cmd(c),c);const rep=await (await wait(p,cid=>{const x=MP1Join.results.find(r=>r.cid===cid);return x?{status:x.status,code:x.code||null,detail:x.detail||null}:null;},sent.cid,20000)).jsonValue();
+     const b1=await take('c'+i+'a');if(b1.sha!==b0.sha)D.diffs['c'+i]=await diff('c'+i+'b','c'+i+'a');
+     /* aynı cid tekrarı (J.cmd(cmd,cid0)): host sonuç önbelleği ikinci kaydı engeller; dünya yine aynı */
+     const dup=await p.evaluate(([c,cid])=>MP1Join.cmd(c,cid),[c,sent.cid]);await sleep(150);const b2=await take('c'+i+'d');if(b2.sha!==b1.sha)D.diffs['c'+i+'dup']=await diff('c'+i+'a','c'+i+'d');
+     D.cmds.push({i,c,cid:sent.cid,rep,dupOk:!!dup.ok,same:b1.sha===b0.sha&&b1.rng===b0.rng,dupSame:b2.sha===b1.sha});rows.push({c,rep});assert.notEqual(rep.status,'ok','kabul edildi: '+JSON.stringify(c));}
+   await sleep(600);const z=await take('z');const s0b=z.sha;if(s0b!==s0){D.diffs[a1.l+'>z']=await diff(a1.l,'z');M.te4diff=D.diffs[a1.l+'>z'];console.log('TE4 SAVE8 FARK '+JSON.stringify(M.te4diff));}
+   console.log('TE4 TANI '+JSON.stringify({powerStacks:D.powerStacks,snaps:D.snaps.map(x=>({...x,sha:x.sha.slice(0,10)})),diffs:D.diffs,cmds:D.cmds.map(x=>({i:x.i,code:x.rep&&x.rep.code,same:x.same,dupSame:x.dupSame}))}));
+   for(const x of D.cmds)assert.equal(x.same,true,'ret komutu '+x.i+' host Save8 / RNG değiştirmedi: '+JSON.stringify(D.diffs['c'+x.i]||[]));
    assert.equal(s0b,s0,'host Save8 aynı');assert.equal((await hostC()).n,c0.n);
    await H.evaluate(st=>{delete G.sys[st].built.tic_ist;},F.st);await settle('te4b');const s1=await hostSave();
    const gone=await cmdRes(B,{kind:'gift',target:EC,r:'ene',v:20,source:F.st,port:F.t1});rows.push({gone});assert.notEqual(gone.status,'ok','yıkılmış istasyon');

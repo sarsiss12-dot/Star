@@ -1,0 +1,18 @@
+TE500 s404 #1 rc=0 GEÇEN: 6 KALAN: 0 31s fark=0
+TE500 s404 #2 rc=0 GEÇEN: 6 KALAN: 0 32s fark=0
+TE500 s404 #3 rc=0 GEÇEN: 6 KALAN: 0 33s fark=0
+TE500 s404 #4 rc=0 GEÇEN: 6 KALAN: 0 33s fark=0
+TE500 s42 #1 rc=0 GEÇEN: 6 KALAN: 0 32s fark=0
+TE500 s42 #2 rc=0 GEÇEN: 6 KALAN: 0 31s fark=0
+TE500 s42 #3 rc=0 GEÇEN: 6 KALAN: 0 33s fark=0
+TE500 s123 #1 rc=0 GEÇEN: 6 KALAN: 0 31s fark=0
+TE500 s123 #2 rc=0 GEÇEN: 6 KALAN: 0 32s fark=0
+TE500 s123 #3 rc=0 GEÇEN: 6 KALAN: 0 30s fark=0
+TE s11 #1 rc=0 GEÇEN: 6 KALAN: 0 30s fark=0
+TE s11 #2 rc=0 GEÇEN: 6 KALAN: 0 30s fark=0
+TE s42 #1 rc=0 GEÇEN: 6 KALAN: 0 30s fark=0
+TE s42 #2 rc=143  428s fark=0
+TE s123 #1 rc=0 GEÇEN: 6 KALAN: 0 36s fark=0
+TE s123 #2 rc=0 GEÇEN: 6 KALAN: 0 36s fark=0
+BITTI
+TE s42 #1 rc=0 GEÇEN: 6 KALAN: 0 36s fark=0
