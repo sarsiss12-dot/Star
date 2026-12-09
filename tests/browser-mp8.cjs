@@ -77,15 +77,19 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   /* AI-AMBARGO-DENGE.0: AI ambargo etiketi / gizlilik / kötü niyetli embargo komutu / kriz döngüsü; 100 sistem / 9 AI (MP8_AM500=1 → 500 / 16) */
   AM:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   /* TİCARET-ACİL-EKSİKLER.0: pakt ekonomi görünümü gizliliği, istasyon uçlu teklif / hediye; 100 sistem / 9 AI (MP8_TE500=1 → 500 / 16) */
-  TE:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
+  TE:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
+  BR:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},TD:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SAHA-MP-TAMAMLAMA.0 Kapı B: Borsa misafir rota uygunluğu */   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
 if(!CONF)throw Error('MP8_SCEN A|B|C|R|N|P|E|F|D|G|L|S|W|K|Q|Z');
 if(process.env.FEDAI0_R==='1'||process.env.ER0_R==='1')CONF.ai=8;
+if(SCEN==='TD'&&process.env.MP8_TD500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});   /* TİCARET-SAHA-MP-TAMAMLAMA.0 Kapı D */
 if(['DA','DB'].includes(SCEN)&&process.env.MP8_DK500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='BP'&&process.env.MP8_BP500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='LH'&&process.env.MP8_LH500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='AM'&&process.env.MP8_AM500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='TE'&&process.env.MP8_TE500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
+if(SCEN==='BR'&&process.env.MP8_BR500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(process.env.SCALE0_MP){const c=JSON.parse(process.env.SCALE0_MP);Object.assign(CONF,c);}
+if(process.env.MP8_SEED)CONF.seed=+process.env.MP8_SEED;   /* TİCARET-SAHA-MP-TAMAMLAMA.0: tohum seçimi (TE / TE500 tekrarları) */
 const MONTHS=+(process.env.MP8_MONTHS||CONF.months);
 const results=[],errors=[],metrics={scen:SCEN,conf:{...CONF,months:MONTHS},sync:[],cmds:[],perf:[],notes:[],net:{},resume:{}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -589,8 +593,10 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='LH')await require('./helpers/liman-harita-secim0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='AM')await require('./helpers/ai-ambargo-denge0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='TE')await require('./helpers/ticaret-acil-eksikler0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
+  if(SCEN==='BR')await require('./helpers/ticaret-saha-mp-borsa.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='DA')await require('./helpers/mp-donus-kabul0-a.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,getCode:()=>code,CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
   if(SCEN==='DB')await require('./helpers/mp-donus-kabul0-b.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
+  if(SCEN==='TD')await require('./helpers/ticaret-saha-mp-donus.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
   if(SCEN==='BZ')await require('./helpers/borsa-ilan-suresiz0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='TA')await require('./helpers/ticaret-ag1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TA'&&process.env.MP8_TRADE_FINAL==='1')await require('./helpers/ticaret-ai-sonkabul0-mp.cjs')({test,pg,metrics,wait,tap,settle,cmd});

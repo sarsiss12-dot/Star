@@ -1,0 +1,73 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":799,"buildMs":882,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":943,"buildMs":986,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":6.6,"p95":7.9,"max":7.9},"longtask":{"n":0},"heapMB":17,"dom":756,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":46.6,"p95":46.6,"max":46.6},"refresh":{"n":1,"med":5.2,"p95":5.2,"max":5.2},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":48.5,"p95":48.5,"max":48.5},"refresh":{"n":1,"med":9.1,"p95":9.1,"max":9.1},"longtask":{"n":1,"med":57,"p95":57,"max":57},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS TD0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+TD0 {"z":4,"zName":"Tharrar Lejyonu","bName":"Saf Akıl Ağı","cName":"Yeşil Birlik","chain":[1,2,3,5,7,8,10,11,12,13],"st":2,"bp":5,"cp":10,"zp":13,"rare":"nul","strategic":true}
+TRACE {"label":"TD0","day":1.39,"worldRev":8,"g":{"B":[1,1,3,3,3,1.39],"C":[1,1,3,3,3,1.39]}}
+PASS TD0 fikstür (SENTETİK, host motoru): yalıtılmış zincir, B istasyonu c1, B / C / Z limanları, B–Z pakt, Z → B süresiz izin, borsa, Nulllit
+TD1 TANI {"text":"Ortağın bilinen bir varış limanı yok.","permitHidden":true,"src":["5:Pyreityr","2:Arsha · 🏪 istasyon"],"dst":[],"sv":"2","tv":""}
+FAIL TD1 B gerçek formu: istasyon c1 → Z c9 host önizlemesi permitNeeded (yalnız C bacakları); izinsiz istasyon hediyesi host'ta red; 5 yıl + İSTE dokunuşu → talep bekler
+page.waitForFunction: Timeout 15000ms exceeded.
+    at wait (/home/user/Star/tests/browser-mp8.cjs:101:40)
+    at /home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:95:14
+    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:87:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:599:18
+SYNC {"label":"TD2","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":852,"buildMs":909,"diff":[],"leak":[]}
+SYNC {"label":"TD2","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":987,"buildMs":1039,"diff":[],"leak":[]}
+TD2 {"backMs":7763,"during":{"ok":false,"why":"host-yok"},"econB":["Tharrar Lejyonu"],"econC":[]}
+FAIL TD2 B hattı 4 s kesilir → aynı koltuk; talep aynen bekliyor; B mpEcon yalnız pakt ortağı Z, C mpEcon yok
+TypeError: Cannot read properties of undefined (reading 'st')
+    at /home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:115:91
+    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:111:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:599:18
+SYNC {"label":"TD3-dönüş","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":801,"buildMs":859,"diff":[],"leak":[]}
+SYNC {"label":"TD3-dönüş","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":927,"buildMs":989,"diff":[],"leak":[]}
+FAIL TD3 C 30 s kopar (host 10 gün) → döner; C oyu yanıt düşürülerek + aynı cid: tek commit, B tam bir kez 36 ◈, C → B ve C → Z 5 yıl
+TypeError: Cannot read properties of undefined (reading 'st')
+    at /home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:121:83
+    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:119:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:599:18
+FAIL TD4 B istasyon c1 → Z c9 fiziksel hediye kargosu (izinli C koridoru); B → C tek seferlik stratejik kargo teklifi bekler
+AssertionError [ERR_ASSERTION]: istasyon hediyesi (rules:rules)
+
+'rejected' !== 'ok'
+
+    at /home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:132:94
+    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:131:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:599:18
+RESEND {"label":"TD5 B son onay","cid":"j1_5_2huvgoyky2","lost":true,"again":"j1_5_2huvgoyky2","rep":[{"status":"ok","dup":true,"code":null}],"hostCmds":2,"answers":[{"status":"ok","dup":true}]}
+TD5 {"fee":8,"rs":{"label":"TD5 B son onay","cid":"j1_5_2huvgoyky2","lost":true,"again":"j1_5_2huvgoyky2","rep":[{"status":"ok","dup":true,"code":null}],"hostCmds":2,"answers":[{"status":"ok","dup":true}]},"again":{"status":"rejected","code":"rules:engine","ms":23,"cid":"j1_6_f0vpmix2cp"},"listing":{"id":2,"by":1,"st":"matched","until":71.38668,"forever":false,"r":"min","v":30,"mode":"once","due":false,"paid":8,"contract":1,"bids":[{"id":1,"by":2,"st":"accepted"}]},"contracts":[{"id":1,"a":1,"b":2,"once":true,"gift":false,"borsa":2,"status":"expired","legs":[[1,2,5,10,"min",30]]}],"etk":{"b":[800,796],"c":[800,796]},"forever":{"id":1,"by":1,"st":"open","until":9000000000000000,"forever":true,"r":"ene","v":10,"mode":"monthly","due":true,"paid":0,"contract":null,"bids":[]}}
+PASS TD5 borsa: B süresiz aylık ilan + tek seferlik satış; C teklif; B son onayı yanıt düşürülerek + aynı cid → tek sözleşme, tek ilan ücreti, C tek ödeme
+SYNC {"label":"TD6-sekme","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":351,"buildMs":386,"diff":[],"leak":[]}
+SYNC {"label":"TD6-sekme","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":474,"buildMs":531,"diff":[],"leak":[]}
+SYNC {"label":"TD6-ön plan","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":120,"buildMs":154,"diff":[],"leak":[]}
+SYNC {"label":"TD6-ön plan","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":186,"buildMs":229,"diff":[],"leak":[]}
+TD6 {"frozen":true,"econB":["Tharrar Lejyonu"],"econC":[]}
+TRACE {"label":"TD6","day":16.39,"worldRev":38,"g":{"B":[1,1,11,11,11,16.39],"C":[1,1,10,10,10,16.39]}}
+PASS TD6 C sekmesi yenilenir (aynı profil yeni sekme) + B arka plan (CDP frozen → active, host 5 gün): aynı devlet, mpEcon B → Z, C yok
+SYNC {"label":"TD7-yeni oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":333,"buildMs":388,"diff":[],"leak":[]}
+SYNC {"label":"TD7-yeni oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":450,"buildMs":486,"diff":[],"leak":[]}
+FAIL TD7 Save8 → H / B / C / relay kapanır → yeni relay → yeni oda (FARKLI kod); ticaret kayıtları birebir; dönüş; konvoylar tek teslim; eski stratejik teklif tek kabul
+AssertionError [ERR_ASSERTION]: eski teklif yeni odada kabul (bad-params)
+
+'rejected' !== 'ok'
+
+    at /home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:192:38
+    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:164:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:599:18
+TD8 {"ms":152,"zb":{"open":true,"pact":false,"permit":9007199254740991,"fed":false},"revoke":{"status":"rejected","code":"rules:no-permission","ms":48,"cid":"j1_4_xabtut6axk"},"permitsC":{},"forever":{"id":1,"by":1,"st":"open","until":9000000000000000,"forever":true,"r":"ene","v":10,"mode":"monthly","due":true,"paid":0,"contract":null,"bids":[]}}
+FAIL TD8 yeni odada B formu AÇIKKEN host B–Z paktını bozar → B hücreleri ≤5 sn ?; Z limanı süresiz bağımsız izinle açık; C izni geri alır; süresiz ilan aynen
+AssertionError [ERR_ASSERTION]: C izni geri alır (rules:no-permission)
+
+'rejected' !== 'ok'
+
+    at /home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:214:11
+    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-saha-mp-donus.cjs:205:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:599:18
+GEÇEN: 4 KALAN: 6

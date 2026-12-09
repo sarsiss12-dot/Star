@@ -1211,7 +1211,7 @@ Object.assign(Commerce,{
   /* P60: ücret eşleşmede alındığından ilan verme bedava DEĞİL sınırsız da değil: 30 günde en çok C.recent yeni ilan (iptal edip yeniden açma dahil) */
   if((st?.list||[]).filter(L=>L.by===e.id&&L.born>G.day-30).length>=C.recent)return '30 günde en çok '+C.recent+' yeni ilan verilebilir';
   /* P60: insanın tek seferlik normal mal ilanı tanıdığı hiçbir liman hattının taşıma hacmine sığmıyorsa açık neden (miktar gizlice değiştirilmez) */
-  if(!e.ai&&s.mode==='once'&&this.resources.includes(s.r)){const cap=this.boardOnceCap(e);if(s.v>cap)return cap?'Bu güzergâhlarda tek seferde en fazla '+cap+' '+this.boardName(s.r)+' taşınabilir — miktarı düşür':'Uygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok';}
+  if(!e.ai&&s.mode==='once'&&this.resources.includes(s.r)){const cap=this.boardOnceCap(e);if(cap!==null&&s.v>cap)return cap?'Bu güzergâhlarda tek seferde en fazla '+cap+' '+this.boardName(s.r)+' taşınabilir — miktarı düşür':'Uygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok';}
   const give=s.side==='sell'?{r:s.r,v:s.v}:s.price;
   if(give&&!((e.res[give.r]||0)>=give.v))return 'Depoda yeterli '+this.boardName(give.r)+' yok (yükleme anında yeniden denetlenir)';
   if(!((e.res.etk||0)>=this.boardFee()+(give?.r==='etk'?give.v:0)))return 'İlan ücreti için Etki yetersiz ('+this.boardFee()+' ◈ eşleşmede alınır)';
@@ -1502,6 +1502,8 @@ Object.assign(Commerce,{
  },
  /* Tek seferlik ilan için görünür üst sınır (yalnız bilgi): kendi limanlarından temaslı devletlerin TANINAN limanlarına en yüksek hat hacmi
     (freightPlan'ın routeVolume sınırı). Ortak yoksa 0. Salt okunur. */
+ /* TİCARET-SAHA-MP-TAMAMLAMA.0: MP misafirinde bu işlev host'un aynı hesabıyla yer değiştirir (guest-stars); host verisi yoksa null =
+    bilinmiyor (boardSpecIssue kesin ret vermez, form "denetleniyor" der). Tek oyunculu / host'ta her zaman sayı. */
  boardOnceCap(e){
   let best=0;const S=tradeHubs(e);
   for(const o of G.emps)if(o!==e&&!o.dead&&!o.wild&&e.contact?.[o.id]&&o.contact?.[e.id])for(const t of tradeHubs(o))if(this.identifiedPort(e,G.sys[t],o))for(const s of S)best=Math.max(best,routeVolume(e,s,t));

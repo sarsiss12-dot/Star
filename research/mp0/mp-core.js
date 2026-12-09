@@ -493,10 +493,19 @@ function createHost(opts){
     spyPrimed=true;
   }
   /* MP.6.4: borsa durumu (herkese açık fiyat çarpanları ve komisyon; kimin ne takas ettiği yok) */
+  /* TİCARET-SAHA-MP-TAMAMLAMA.0: boardOnceCap uzak insan için aiView (görüş önbelleği) kullanır; yayın salt okunur kalsın diye önbellek
+     girdisi geri konur (diplomacy.js warPure ile aynı desen; "_" önekli önbellekleri pure() geri koyar). Hafıza yok: host'un aynı gün
+     içindeki yerel değişikliği (liman, pakt, istihbarat) bir sonraki yayında görünür. */
+  function boardCapOf(e){const V=typeof AI_VIEW_CACHE!=='undefined'?AI_VIEW_CACHE:null,had=!!V&&V.has(e),old=had?V.get(e):null;
+    try{return Commerce.boardOnceCap(e);}finally{if(V){if(had)V.set(e,old);else V.delete(e);}}}
   function mktView(e){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
     /* P59: ilan defteri izleyicinin bakışıyla (Commerce.boardView: ilanlar temaslı devletlere, teklifler yalnız ilan sahibine / teklif verene) */
     const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?Commerce.boardView(e):null;
-    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null,...(board?{board}:{})};}
+    /* TİCARET-SAHA-MP-TAMAMLAMA.0: tek seferlik ilan sınırı yalnız izleyicinin kendisi için, host'un kanonik hesabıyla (boardSpecIssue ile aynı).
+       Misafir aynası görünmeyen yabancı limanı (istihbaratla tanınan) taşımadığından yerel tahmin yanlış "Uygun rota yok" diyordu. Yalnız sayı;
+       liman / rota / sahip listesi gitmez. Borsa kapalıyken hesaplanmaz. */
+    const cap=e&&open&&typeof Commerce!=='undefined'&&Commerce.boardOpen&&Commerce.boardOpen()&&Commerce.boardOnceCap?boardCapOf(e):null;
+    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null,...(board?{board}:{}),...(Number.isFinite(cap)?{cap}:{})};}
   /* MP.6.4 oyuncuya özel haberler: motorun GalacticNews.visibility kuralının adımları, devlet 0 / host görüşü yerine o oyuncunun
      kendi teması, keşfi (s.seen) ve görüşüyle (actorVision). Paylaşılan sensörün "keşif" yolu dahil edilmez (daha az gösterir,
      asla daha fazla değil). Bilgi olay anında donar (motor gibi). Oturumda tutulur, oyuncu başına en çok NEWS_MAX kayıt. */

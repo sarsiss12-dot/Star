@@ -481,6 +481,10 @@ function gate(){
     waits[cid]=res=>{toast(res.status==='ok'?'💱 Host işledi'+(op==='accept'?' — anlaşma imzalandı, teslim konvoy varışında':''):'💱 Host reddetti: '+why(res),res.status!=='ok');
       if(res.status==='ok'&&op==='post')UI.boardUi().tab='mine';try{if(doc.getElementById('diploPane').classList.contains('show'))UI.openMarket();}catch{}};
     return {ok:true,pending:true};};
+  /* TİCARET-SAHA-MP-TAMAMLAMA.0: Borsa tek seferlik ilan sınırı host'un hesabı (görünüm mkt.cap); host verisi yoksa ya da host bağlı değilse
+     null (form "denetleniyor"; kesin ret yalnız host'tan). Kendi devleti dışında yerel işlev aynen. */
+  if(typeof Commerce!=='undefined'&&typeof Commerce.boardOnceCap==='function'){const cap0=Commerce.boardOnceCap;
+    Commerce.boardOnceCap=function(e){if(!S.on||!mine(e))return cap0.apply(this,arguments);const m=mv();return m&&Number.isFinite(m.cap)&&S.J&&S.J.hostOnline?m.cap:null;};}
   /* MP.6.2 — ittifakı sonlandır, ticaret anlaşmasını feshet, ambargo: gerçek onay pencereleri → komut */
   wrap('endAlliance',(o,e,other)=>mine(e)&&other?r({kind:'endAlliance',target:real(other.id)}):NOT_MP);
   wrap('breakPact',(o,a,b)=>{if(!mine(a)||!b)return o(a,b);send({kind:'unpact',target:real(b.id)});});

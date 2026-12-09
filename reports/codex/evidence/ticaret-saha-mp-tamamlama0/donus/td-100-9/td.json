@@ -1,0 +1,1084 @@
+{
+ "td": {
+  "prep": [
+   {
+    "what": "yalıtılmış 10 sistemlik zincir (eski hatlar kesildi, konumlar B başkentinin yanına)",
+    "kind": "sentetik"
+   },
+   {
+    "what": "B istasyonu c1 built.tic_ist",
+    "kind": "sentetik"
+   },
+   {
+    "what": "B / C / Z liman kolonileri c3 / c6 / c9",
+    "kind": "sentetik"
+   },
+   {
+    "what": "B limansız gözlem kolonileri c5 / c8 (C / Z limanları sensör menzilinde)",
+    "kind": "sentetik"
+   },
+   {
+    "what": "B ↔ Z ticaret paktı (makePact)",
+    "kind": "sentetik"
+   },
+   {
+    "what": "Z → B bağımsız süresiz izin (portTransit = PORT_TRANSIT_PERMANENT)",
+    "kind": "sentetik"
+   },
+   {
+    "what": "B / C / Z kaynak ≥3000, Etki ≥800; B 6 Nulllit, C 0",
+    "kind": "sentetik"
+   },
+   {
+    "what": "Konsey borsaKur + marketInit",
+    "kind": "sentetik"
+   },
+   {
+    "what": "B–C–Z temas, ilişki 90, istihbarat 2",
+    "kind": "sentetik"
+   },
+   {
+    "what": "B → C stratejik kargo teklifi (misafir offer komutu)",
+    "kind": "doğal",
+    "detail": 1
+   }
+  ],
+  "F": {
+   "z": 4,
+   "zName": "Tharrar Lejyonu",
+   "bName": "Saf Akıl Ağı",
+   "cName": "Yeşil Birlik",
+   "chain": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13
+   ],
+   "st": 2,
+   "bp": 5,
+   "cp": 10,
+   "zp": 13,
+   "rare": "nul",
+   "strategic": true
+  },
+  "td1": {
+   "neg": {
+    "status": "rejected",
+    "code": "rules:rules",
+    "ms": 49,
+    "cid": "j1_1_z0nm1skmc6"
+   },
+   "host": {
+    "code": "permitNeeded",
+    "why": "İki yön için ticari liman izni gerekli",
+    "total": 36,
+    "owners": [
+     "2:1",
+     "2:4"
+    ]
+   },
+   "guest": {
+    "reason": "İki yön için ticari liman izni gerekli · Arsha → Pyreityr → Verodex → Morlith · ~18 gün",
+    "legs": [
+     "Yeşil Birlik · Verodex → Saf Akıl Ağı taşıyıcısı · 36 ◈",
+     "Yeşil Birlik · Verodex → Tharrar Lejyonu taşıyıcısı · 36 ◈"
+    ],
+    "dis": true,
+    "cName": null,
+    "level": "pact"
+   },
+   "tx": {
+    "id": 1,
+    "by": 1,
+    "a": 1,
+    "b": 4,
+    "st": "pending",
+    "term": "five",
+    "votes": {
+     "2": "pending"
+    },
+    "legs": [
+     "2:1",
+     "2:4"
+    ]
+   },
+   "cardC": true
+  },
+  "td2": {
+   "backMs": 7939,
+   "during": {
+    "ok": false,
+    "why": "host-yok"
+   },
+   "econB": [
+    "Tharrar Lejyonu"
+   ],
+   "econC": [],
+   "tx": {
+    "id": 1,
+    "by": 1,
+    "a": 1,
+    "b": 4,
+    "st": "pending",
+    "term": "five",
+    "votes": {
+     "2": "pending"
+    },
+    "legs": [
+     "2:1",
+     "2:4"
+    ]
+   }
+  },
+  "td3": {
+   "rs": {
+    "label": "TD3 C oyu",
+    "cid": "j1_1_x6fkx2ogh4",
+    "lost": true,
+    "again": "j1_1_x6fkx2ogh4",
+    "rep": [
+     {
+      "status": "ok",
+      "dup": true,
+      "code": null
+     }
+    ],
+    "hostCmds": 2,
+    "answers": [
+     {
+      "status": "ok",
+      "dup": true
+     }
+    ]
+   },
+   "again": {
+    "status": "rejected",
+    "code": "rules:transit",
+    "ms": 46,
+    "cid": "j1_2_vmwmsbg7if"
+   },
+   "tx": {
+    "id": 1,
+    "by": 1,
+    "a": 1,
+    "b": 4,
+    "st": "committed",
+    "term": "five",
+    "votes": {
+     "2": "yes"
+    },
+    "legs": [
+     "2:1",
+     "2:4"
+    ]
+   },
+   "permits": {
+    "1": 1811.24,
+    "4": 1811.24
+   },
+   "etk": [
+    800,
+    764
+   ],
+   "day": 11.24
+  },
+  "td4": {
+   "gift": {
+    "status": "ok",
+    "code": null,
+    "ms": 21,
+    "cid": "j1_7_0bif84xzdu"
+   },
+   "contract": {
+    "id": 1,
+    "a": 1,
+    "b": 4,
+    "once": true,
+    "gift": true,
+    "borsa": 0,
+    "status": "active",
+    "legs": [
+     [
+      1,
+      4,
+      2,
+      13,
+      "min",
+      20
+     ]
+    ]
+   },
+   "convoy": {
+    "id": 1,
+    "c": 1,
+    "e": 1,
+    "to": 4,
+    "s": 2,
+    "t": 13,
+    "r": "min",
+    "loaded": 20,
+    "delivered": 0,
+    "st": "moving",
+    "at": 2
+   },
+   "offer": 1,
+   "stats": {
+    "zMinRecv": 0,
+    "cMinRecv": 0,
+    "cNulRecv": 0,
+    "bMinSent": 0,
+    "bNulSent": 0
+   }
+  },
+  "td5": {
+   "fee": 8,
+   "rs": {
+    "label": "TD5 B son onay",
+    "cid": "j1_11_f9o9pq0s2h",
+    "lost": true,
+    "again": "j1_11_f9o9pq0s2h",
+    "rep": [
+     {
+      "status": "ok",
+      "dup": true,
+      "code": null
+     }
+    ],
+    "hostCmds": 2,
+    "answers": [
+     {
+      "status": "ok",
+      "dup": true
+     }
+    ]
+   },
+   "again": {
+    "status": "rejected",
+    "code": "rules:engine",
+    "ms": 27,
+    "cid": "j1_12_t4sr3z4zkf"
+   },
+   "listing": {
+    "id": 2,
+    "by": 1,
+    "st": "matched",
+    "until": 76.24000000000001,
+    "forever": false,
+    "r": "min",
+    "v": 30,
+    "mode": "once",
+    "due": false,
+    "paid": 8,
+    "contract": 2,
+    "bids": [
+     {
+      "id": 1,
+      "by": 2,
+      "st": "accepted"
+     }
+    ]
+   },
+   "contracts": [
+    {
+     "id": 2,
+     "a": 1,
+     "b": 2,
+     "once": true,
+     "gift": false,
+     "borsa": 2,
+     "status": "expired",
+     "legs": [
+      [
+       1,
+       2,
+       5,
+       10,
+       "min",
+       30
+      ]
+     ]
+    }
+   ],
+   "etk": {
+    "b": [
+     764,
+     760
+    ],
+    "c": [
+     872,
+     868
+    ]
+   },
+   "forever": {
+    "id": 1,
+    "by": 1,
+    "st": "open",
+    "until": 9000000000000000,
+    "forever": true,
+    "r": "ene",
+    "v": 10,
+    "mode": "monthly",
+    "due": true,
+    "paid": 0,
+    "contract": null,
+    "bids": []
+   }
+  },
+  "td6": {
+   "frozen": true,
+   "econB": [
+    "Tharrar Lejyonu"
+   ],
+   "econC": []
+  },
+  "td7": {
+   "oldCode": "NPV8P",
+   "newCode": "Z427G",
+   "relay": [
+    16164,
+    16628
+   ],
+   "eq": {
+    "day": true,
+    "rng": true,
+    "sha": false,
+    "trade": true,
+    "diff": {
+     "count": 101,
+     "groups": {
+      "$.sys.#.se.#": 1,
+      "$.sys.#.nc": 1,
+      "$.emps.#._prof": 13,
+      "$.emps.#._trAt": 13,
+      "$.emps.#._supAt": 13,
+      "$.emps.#._gateAt": 13,
+      "$.emps.#.inc.min": 4,
+      "$.emps.#.inc.ene": 6,
+      "$.emps.#.inc.yiy": 4,
+      "$.emps.#.inc.ara": 4,
+      "$.emps.#.inc.etk": 4,
+      "$.emps.#.inc.tuk": 4,
+      "$.emps.#._trCache.cap": 3,
+      "$.emps.#._trSig": 3,
+      "$.emps.#.trade.cap": 3,
+      "$.emps.#.cgNeed": 3,
+      "$.emps.#.adminCost": 3,
+      "$.emps.#.foodNeed": 3,
+      "$.emps.#.fleetUp": 2,
+      "$.emps.#.inc.ala": 1
+     }
+    }
+   },
+   "inFlight": [
+    {
+     "id": 1,
+     "c": 1,
+     "e": 1,
+     "to": 4,
+     "s": 2,
+     "t": 13,
+     "r": "min",
+     "loaded": 20,
+     "delivered": 0,
+     "st": "moving",
+     "at": 7
+    },
+    {
+     "id": 2,
+     "c": 2,
+     "e": 1,
+     "to": 2,
+     "s": 5,
+     "t": 10,
+     "r": "min",
+     "loaded": 30,
+     "delivered": 0,
+     "st": "moving",
+     "at": 7
+    }
+   ],
+   "econB": [
+    "Tharrar Lejyonu"
+   ],
+   "econC": [],
+   "accept": [
+    {
+     "status": "ok",
+     "code": null,
+     "ms": 69,
+     "cid": "j1_4_s53o2fjdjs"
+    },
+    {
+     "status": "rejected",
+     "code": "rules:closed",
+     "ms": 23,
+     "cid": "j1_5_wkir8zfi55"
+    }
+   ],
+   "stats": [
+    {
+     "zMinRecv": 0,
+     "cMinRecv": 0,
+     "cNulRecv": 0,
+     "bMinSent": 0,
+     "bNulSent": 0
+    },
+    {
+     "zMinRecv": 0,
+     "cMinRecv": 0,
+     "cNulRecv": 0,
+     "bMinSent": 0,
+     "bNulSent": 0
+    },
+    {
+     "zMinRecv": 20,
+     "cMinRecv": 30,
+     "cNulRecv": 2,
+     "bMinSent": 50,
+     "bNulSent": 2
+    }
+   ],
+   "res": {
+    "pre": {
+     "b": {
+      "etk": 760,
+      "nul": 6,
+      "min": 2950
+     },
+     "c": {
+      "etk": 868,
+      "nul": 0,
+      "min": 3000
+     },
+     "z": {
+      "etk": 764
+     }
+    },
+    "after": {
+     "b": {
+      "etk": 784.13,
+      "nul": 4,
+      "min": 3236
+     },
+     "c": {
+      "etk": 888.09,
+      "nul": 2,
+      "min": 3175
+     },
+     "z": {
+      "etk": 784.22
+     }
+    }
+   },
+   "convoys": [
+    {
+     "id": 1,
+     "c": 1,
+     "e": 1,
+     "to": 4,
+     "s": 2,
+     "t": 13,
+     "r": "min",
+     "loaded": 20,
+     "delivered": 20,
+     "st": "delivered",
+     "at": 13
+    },
+    {
+     "id": 2,
+     "c": 2,
+     "e": 1,
+     "to": 2,
+     "s": 5,
+     "t": 10,
+     "r": "min",
+     "loaded": 30,
+     "delivered": 30,
+     "st": "delivered",
+     "at": 10
+    },
+    {
+     "id": 3,
+     "c": 3,
+     "e": 1,
+     "to": 2,
+     "s": 5,
+     "t": 10,
+     "r": "nul",
+     "loaded": 2,
+     "delivered": 2,
+     "st": "delivered",
+     "at": 10
+    }
+   ],
+   "deltas": {
+    "dz": 20,
+    "dc": 30,
+    "dn": 2
+   }
+  },
+  "td8": {
+   "ms": 556,
+   "zb": {
+    "open": true,
+    "pact": false,
+    "permit": 9007199254740991,
+    "fed": false
+   },
+   "revoke": {
+    "status": "ok",
+    "code": null,
+    "ms": 29,
+    "cid": "j1_6_6myg0lyvby"
+   },
+   "permitsC": {
+    "4": 1811.24
+   },
+   "forever": {
+    "id": 1,
+    "by": 1,
+    "st": "open",
+    "until": 9000000000000000,
+    "forever": true,
+    "r": "ene",
+    "v": 10,
+    "mode": "monthly",
+    "due": true,
+    "paid": 0,
+    "contract": null,
+    "bids": []
+   }
+  }
+ },
+ "dk": {
+  "trace": [
+   {
+    "label": "TD0",
+    "t": 1796830992071,
+    "host": {
+     "day": 1.24,
+     "worldRev": 8,
+     "speed": 0,
+     "connected": true,
+     "pause": {
+      "want": 0,
+      "effective": 0,
+      "reason": null,
+      "caps": {},
+      "dec": [],
+      "acks": 0
+     },
+     "rng": "1958112829",
+     "who": {
+      "B": {
+       "e": 1,
+       "pid": "p-61902617ec2d",
+       "conn": true,
+       "mirrorRev": 3,
+       "timer": false,
+       "offers": 0,
+       "decisions": 0,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 3000,
+        "ala": 3000,
+        "ene": 3000,
+        "etk": 800
+       }
+      },
+      "C": {
+       "e": 2,
+       "pid": "p-21ae640ae88c",
+       "conn": true,
+       "mirrorRev": 3,
+       "timer": false,
+       "offers": 0,
+       "decisions": 0,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 3000,
+        "ala": 3000,
+        "ene": 3000,
+        "etk": 800
+       }
+      }
+     }
+    },
+    "guest": {
+     "B": {
+      "code": "NPV8P",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 1,
+      "pid": "p-61902617ec2d",
+      "recvRev": 3,
+      "appliedRev": 3,
+      "gen": 1,
+      "mirrorAgeMs": 1175,
+      "day": 1.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 52,
+      "lastCid": null,
+      "lastResult": null,
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 1,
+       "deltas": 2,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     },
+     "C": {
+      "code": "NPV8P",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 2,
+      "pid": "p-21ae640ae88c",
+      "recvRev": 3,
+      "appliedRev": 3,
+      "gen": 1,
+      "mirrorAgeMs": 1150,
+      "day": 1.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 50,
+      "lastCid": null,
+      "lastResult": null,
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 1,
+       "deltas": 2,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     }
+    }
+   },
+   {
+    "label": "TD2",
+    "t": 1796831003029,
+    "host": {
+     "day": 1.24,
+     "worldRev": 12,
+     "speed": 0,
+     "connected": true,
+     "pause": {
+      "want": 0,
+      "effective": 0,
+      "reason": null,
+      "caps": {},
+      "dec": [],
+      "acks": 0
+     },
+     "rng": "1958112829",
+     "who": {
+      "B": {
+       "e": 1,
+       "pid": "p-61902617ec2d",
+       "conn": true,
+       "mirrorRev": 6,
+       "timer": false,
+       "offers": 0,
+       "decisions": 0,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 3000,
+        "ala": 3000,
+        "ene": 3000,
+        "etk": 800
+       }
+      },
+      "C": {
+       "e": 2,
+       "pid": "p-21ae640ae88c",
+       "conn": true,
+       "mirrorRev": 4,
+       "timer": false,
+       "offers": 0,
+       "decisions": 0,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 3000,
+        "ala": 3000,
+        "ene": 3000,
+        "etk": 800
+       }
+      }
+     }
+    },
+    "guest": {
+     "B": {
+      "code": "NPV8P",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 1,
+      "pid": "p-61902617ec2d",
+      "recvRev": 6,
+      "appliedRev": 6,
+      "gen": 3,
+      "mirrorAgeMs": 1355,
+      "day": 1.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 515,
+      "lastCid": null,
+      "lastResult": {
+       "cid": "j1_6_10mv0msxzw",
+       "status": "ok",
+       "code": null
+      },
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 3,
+       "deltas": 3,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     },
+     "C": {
+      "code": "NPV8P",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 2,
+      "pid": "p-21ae640ae88c",
+      "recvRev": 4,
+      "appliedRev": 4,
+      "gen": 1,
+      "mirrorAgeMs": 8943,
+      "day": 1.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 496,
+      "lastCid": null,
+      "lastResult": null,
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 1,
+       "deltas": 3,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     }
+    }
+   },
+   {
+    "label": "TD6",
+    "t": 1796831056965,
+    "host": {
+     "day": 21.24,
+     "worldRev": 55,
+     "speed": 0,
+     "connected": true,
+     "pause": {
+      "want": 0,
+      "effective": 0,
+      "reason": null,
+      "caps": {},
+      "dec": [],
+      "acks": 0
+     },
+     "rng": "1326277159",
+     "who": {
+      "B": {
+       "e": 1,
+       "pid": "p-61902617ec2d",
+       "conn": true,
+       "mirrorRev": 14,
+       "timer": false,
+       "offers": 1,
+       "decisions": 0,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 2950,
+        "ala": 3000,
+        "ene": 3000,
+        "etk": 760
+       }
+      },
+      "C": {
+       "e": 2,
+       "pid": "p-21ae640ae88c",
+       "conn": true,
+       "mirrorRev": 14,
+       "timer": false,
+       "offers": 1,
+       "decisions": 0,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 3000,
+        "ala": 3000,
+        "ene": 3000,
+        "etk": 868
+       }
+      }
+     }
+    },
+    "guest": {
+     "B": {
+      "code": "NPV8P",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 1,
+      "pid": "p-61902617ec2d",
+      "recvRev": 14,
+      "appliedRev": 14,
+      "gen": 3,
+      "mirrorAgeMs": 3056,
+      "day": 21.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 3026,
+      "lastCid": null,
+      "lastResult": {
+       "cid": "j1_12_t4sr3z4zkf",
+       "status": "rejected",
+       "code": "rules:engine"
+      },
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 3,
+       "deltas": 11,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     },
+     "C": {
+      "code": "NPV8P",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 2,
+      "pid": "p-21ae640ae88c",
+      "recvRev": 14,
+      "appliedRev": 14,
+      "gen": 2,
+      "mirrorAgeMs": 3650,
+      "day": 21.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 195,
+      "lastCid": null,
+      "lastResult": null,
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 2,
+       "deltas": 1,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     }
+    }
+   },
+   {
+    "label": "TD7",
+    "t": 1796831069384,
+    "host": {
+     "day": 61.24,
+     "worldRev": 103,
+     "speed": 0,
+     "connected": true,
+     "pause": {
+      "want": 0,
+      "effective": 0,
+      "reason": null,
+      "caps": {},
+      "dec": [
+       {
+        "uid": 1,
+        "cap": 1,
+        "state": "pending"
+       }
+      ],
+      "acks": 0
+     },
+     "rng": "1126877268",
+     "who": {
+      "B": {
+       "e": 1,
+       "pid": "p-61902617ec2d",
+       "conn": true,
+       "mirrorRev": 4,
+       "timer": false,
+       "offers": 2,
+       "decisions": 1,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 3236,
+        "ala": 3008,
+        "ene": 3204,
+        "etk": 784
+       }
+      },
+      "C": {
+       "e": 2,
+       "pid": "p-21ae640ae88c",
+       "conn": true,
+       "mirrorRev": 4,
+       "timer": false,
+       "offers": 1,
+       "decisions": 1,
+       "fleets": 3,
+       "ships": 5,
+       "yard": 0,
+       "res": {
+        "min": 3175,
+        "ala": 3008,
+        "ene": 3183,
+        "etk": 888
+       }
+      }
+     }
+    },
+    "guest": {
+     "B": {
+      "code": "Z427G",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 1,
+      "pid": "p-61902617ec2d",
+      "recvRev": 4,
+      "appliedRev": 4,
+      "gen": 1,
+      "mirrorAgeMs": 657,
+      "day": 61.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 115,
+      "lastCid": null,
+      "lastResult": null,
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 1,
+       "deltas": 3,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     },
+     "C": {
+      "code": "Z427G",
+      "screen": "game",
+      "ws": 1,
+      "hostOnline": true,
+      "err": "",
+      "e": 2,
+      "pid": "p-21ae640ae88c",
+      "recvRev": 4,
+      "appliedRev": 4,
+      "gen": 1,
+      "mirrorAgeMs": 673,
+      "day": 61.24,
+      "speed": 0,
+      "vis": "visible",
+      "frames": 114,
+      "lastCid": null,
+      "lastResult": {
+       "cid": "j1_5_wkir8zfi55",
+       "status": "rejected",
+       "code": "rules:closed"
+      },
+      "pend": 0,
+      "decWait": 0,
+      "stats": {
+       "mirrors": 1,
+       "deltas": 3,
+       "resyncs": 0,
+       "crash": 0,
+       "reconnects": 0
+      }
+     }
+    }
+   }
+  ],
+  "rows": [
+   {
+    "label": "TD3 C oyu",
+    "cid": "j1_1_x6fkx2ogh4",
+    "lost": true,
+    "again": "j1_1_x6fkx2ogh4",
+    "rep": [
+     {
+      "status": "ok",
+      "dup": true,
+      "code": null
+     }
+    ],
+    "hostCmds": 2,
+    "answers": [
+     {
+      "status": "ok",
+      "dup": true
+     }
+    ]
+   },
+   {
+    "label": "TD5 B son onay",
+    "cid": "j1_11_f9o9pq0s2h",
+    "lost": true,
+    "again": "j1_11_f9o9pq0s2h",
+    "rep": [
+     {
+      "status": "ok",
+      "dup": true,
+      "code": null
+     }
+    ],
+    "hostCmds": 2,
+    "answers": [
+     {
+      "status": "ok",
+      "dup": true
+     }
+    ]
+   }
+  ],
+  "notes": []
+ }
+}
