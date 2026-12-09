@@ -12,7 +12,7 @@ Görev: `TICARET-ACIL-EKSIKLER0.md` (görev dalı `claude/stars-ticaret-acil-eks
 | D — Stratejik ticaret | TAMAM (tek seferlik) | D1 PASS (motor kuralı zaten vardı); SP T5 FAIL (arayüz yolu yok) | D1 PASS; SP T5 3/3 (masada `cargo {r,v}` + liman çifti, 13 birim kapalı) | aynı |
 | E — Mobil + kapasite | TAMAM | E1 / E2 0/2; SP T3 / T6 FAIL | E 2/0; SP T3 / T6 / T7 3/3 | `chromium/sp-ticaret-acil-eksikler/*.png` |
 | F — Save8 / RNG | TAMAM | — | 3 tohum × 36 ay: tetiksiz 23 ay Save8 + RNG birebir; ilk ayrışma yalnız ilk `pactRight` tetiğinden sonra; K0'nun 36 aylık kaydı + 30 eski K0 Save8 adayda bayt bayt aynı yeniden kaydedilir | `node/esdeger.txt` (35/0) |
-| G — Node / Chromium / MP regresyon | BEKLİYOR | 279 / 7.069 / 49 / 16 NOT RUN | 281 / 7.087 / 49 / 17 NOT RUN; yeni FAIL 0 | `node/runall-*.txt`, `chromium/` |
+| G — Node / Chromium / MP regresyon | KISMEN | Node 279 / 7.069 / 49 / 16 NOT RUN; Chromium PR #104 sayıları | Node 281 / 7.087 / 49 / 17 NOT RUN, yeni FAIL 0; 25 Chromium regresyonu (17 MP / PWA + 8 SP) K0 ile aynı; yeni TE500 TE4 aralıklı 1/3 (kök açık) | `node/runall-*.txt`, `chromium/` |
 | H — CPU | BEKLİYOR | | | `perf/` |
 | I — Saha | NOT RUN | | Fiziksel Android, gerçek internet / LAN, canlı Render koşulmadı | — |
 
@@ -121,11 +121,28 @@ Toplam 23 tetiksiz ay Save8 SHA-256 + RNG birebir. K0'nun 36 aylık kaydı ve 30
 | --- | --- | --- |
 | SP `browser-ticaret-acil-eksikler0-sp.cjs` (T1–T7 × 800×360 / 844×390 / 915×412) | 3/18 | 21/0 |
 | MP `MP8_SCEN=TE` (host + B + C, ulu / 9 AI) | 2/4 | 6/0 |
-| MP `MP8_SCEN=TE MP8_TE500=1` (500 / 16 AI) | — | BEKLİYOR |
+| MP `MP8_SCEN=TE MP8_TE500=1` (500 / 16 AI) | — | 3 koşu: 5/1, 6/0, 6/0 (aşağıda) |
 
-### 6.2 Regresyonlar
+**TE500 aralıklı FAIL (açık):** ilk koşuda (`chromium/TE500-ilk.txt`) TE4'ün "reddedilen ham komutlardan sonra host Save8 aynı" iddiası FAIL (SHA `6a802c67…` → `0202bb3e…`); TE0–TE3 PASS. Teste alan düzeyinde Save8 fark tanısı eklendi (`TE4 SAVE8 FARK` satırı); tanılı iki koşu (`TE500-tani1.txt`, `TE500-tani2.txt`) 6/0, fark yakalanamadı. Node yeniden üretimi (`research/ticaret-acil-eksikler0/te4-repro.cjs`, gerçek 500/16 harita, aynı fikstür ve üç ham komut) her komutta host Save8'ini değişmeden bırakıyor: komut yolu (`why` → `dealQuote`) dünyaya yazmıyor. Kök BELİRLENEMEDİ; adaylar komut dışında o 600 ms'de host sayfasında süren iş (yayın / görünürlük / hız). İlk FAIL silinmedi.
 
-BEKLİYOR.
+### 6.2 Regresyonlar (aday, sırayla, `research/ticaret-acil-eksikler0/regresyon.sh`)
+
+| Senaryo | Aday | PR #104 (= K0) aynı ortam | Not |
+| --- | --- | --- | --- |
+| AM / AM500 | 7/0 · 7/0 | 7/0 · 7/0 | |
+| LH / LH500 | 8/0 · 8/0 | 8/0 · 8/0 | |
+| DA / DB | 9/0 · 9/0 | 9/0 · 9/0 | |
+| N / R / J | 9/0 · 5/0 · 5/0 | 9/0 · 5/0 · 5/0 | |
+| BS / BI / BZ | 6/0 · 7/0 · 6/0 | 6/0 · 7/0 · 6/0 | |
+| TI / CB / BP | 2/0 · 3/0 · 6/0 | 2/0 · 3/0 · 6/0 | |
+| I (500 / 16, `MP8_I_MIN=8`) | 4/0 | 4/0 | |
+| PWA `browser-96h10.cjs` | 27 PASS, 0 FAIL | 27 PASS | |
+| SP ambargo / liman-harita / borsa-sade / borsa-süresiz | 12/0 · 27/0 · 21/0 · 24/0 | aynı | |
+| SP ticaret-menzil5 / p59-borsa | 15/0 · 18/0 | aynı | |
+| SP ticaret-tamamlama | 9/6 | 9/6 | U1 / U5 × 3 çözünürlük, bilinen eski FAIL |
+| SP ticaret-son-eksikler | 18/6 | 18/6 | V6 / V8 × 3, aynı hata metni ("yenileme düğmesi", `/Gereken transit izni/`) |
+
+PR #104 sütunu `reports/codex/evidence/ai-ambargo-denge0/regresyon/` (PR #104'ün aday kolu = bu fazın K0'ı). Yeni FAIL yok.
 
 ## 7. CPU (KAPI H)
 
