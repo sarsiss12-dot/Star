@@ -1,0 +1,146 @@
+# TİCARET-ACİL-EKSİKLER.0 — sonuç
+
+Görev: `TICARET-ACIL-EKSIKLER0.md` (görev dalı `claude/stars-ticaret-acil-eksikler0-gorev`). Uygulama dalı `claude/stars-ticaret-acil-eksikler0`. Sabit ürün tabanı (K0) PR #104 `f42cf8d36a2fd7431d27a9dd4ed66ebcac28e9df`. Kimlik değişmedi: 96h10p58 / MP.8.9b57, Save8 v8, MP paket 4, protokol 1. ZIP / tag / sürüm artırımı / Render / main yok. `RELEASE-MANIFEST.json` yalnız dört SHA (commerce.js, commerce-ui.js, diplomacy.js, ui.js); `python3 tools/verify-release.py` → DOĞRULANDI 19 dosya, build 96h10p58.
+
+## 0. Kapı tablosu
+
+| Kapı | Durum | K0 | Aday | Kanıt |
+| --- | --- | --- | --- | --- |
+| A — Pakt transit | TAMAM | kabul A1–A5 0/5 | 5/0; kampanyada izin çifti 2 → 0, ek 36 Etki 0 | `node/kabul-*.txt`, `kampanya/` |
+| B — Ticaret İstasyonu uç limanı | TAMAM | B1–B7 0/7; SP T1/T4 FAIL; TE3/TE4 FAIL | B 7/0; SP T4 3/3 (legs + konvoy source = istasyon, teslim stokta); TE3 / TE4 PASS (100/9) | `node/`, `chromium/sp-ticaret-acil-eksikler/`, `chromium/TE*/` |
+| C — Kaynak görünürlüğü | TAMAM | C1 0/1, M1 0/1; SP T1/T2 FAIL; TE1/TE2 FAIL | C1 / M1 PASS; SP T2 '?' ≤ 171–291 ms; MP B pakt ortağında host verisi, C'de yok; açık formda pakt feshi → '?' 117 ms | aynı |
+| D — Stratejik ticaret | TAMAM (tek seferlik) | D1 PASS (motor kuralı zaten vardı); SP T5 FAIL (arayüz yolu yok) | D1 PASS; SP T5 3/3 (masada `cargo {r,v}` + liman çifti, 13 birim kapalı) | aynı |
+| E — Mobil + kapasite | TAMAM | E1 / E2 0/2; SP T3 / T6 FAIL | E 2/0; SP T3 / T6 / T7 3/3 | `chromium/sp-ticaret-acil-eksikler/*.png` |
+| F — Save8 / RNG | TAMAM | — | 3 tohum × 36 ay: tetiksiz 23 ay Save8 + RNG birebir; ilk ayrışma yalnız ilk `pactRight` tetiğinden sonra; K0'nun 36 aylık kaydı + 30 eski K0 Save8 adayda bayt bayt aynı yeniden kaydedilir | `node/esdeger.txt` (35/0) |
+| G — Node / Chromium / MP regresyon | BEKLİYOR | 279 / 7.069 / 49 / 16 NOT RUN | 281 / 7.087 / 49 / 17 NOT RUN; yeni FAIL 0 | `node/runall-*.txt`, `chromium/` |
+| H — CPU | BEKLİYOR | | | `perf/` |
+| I — Saha | NOT RUN | | Fiziksel Android, gerçek internet / LAN, canlı Render koşulmadı | — |
+
+(G ve H bu taslakta tamamlanınca güncellenir.)
+
+## 1. K0 negatif kontrol (değişiklikten önce, aynı testlerle)
+
+- Node kabul paketi `tests/ticaret_acil_eksikler0_test.js` K0'da **1/17** (yalnız D1 geçer: motor stratejik malı düzenli freight'ten zaten reddediyor ve tek seferlik 1–12 kuralı vardı). Hatalar görevin §1 bulgularını doğrular: `pakt: 1 limanları 0 taşıyıcısına açık` beklentisi FAIL (pakt hak vermiyor), `Commerce.terminals is not a function`, `Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil` (istasyon), `Commerce.econView is not a function`, hediye önizlemesi `seçilen 1000 alaşım` değil sabit 200.
+- SP Chromium `tests/browser-ticaret-acil-eksikler0-sp.cjs` K0'da **3/18** (yalnız T7 üç çözünürlükte: PortPick şeridi K0'da da başlığı örtmüyordu). T1 istasyon seçeneği listede yok (`[{"v":30,"t":"Ithkrim-95"}]`), T3 alt düğme 38 px, T4 "Çıkış ve varış limanı geçerli seçilmeli", T5 özel materyal formu yok, T6 hediye önizleme seçimi yok.
+- MP `MP8_SCEN=TE` K0 rölesiyle (`STARS_RELAY_ROOT=<K0>`) **2/4** (TE0 kurulum + fikstür PASS; TE1–TE4 FAIL): K0 aynasında `mpEcon` yok, form '?' kipine geçmez, K0 host istasyon hediyesini "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil" ile reddeder.
+- Kod: K0 `Commerce.portRight` pakt hakkı içermiyordu (yalnız `portTransit` / grants / federasyon yasası); `Commerce.port` yalnız koloni `liman`; form / PortPick / `freightPlan` uçları `tradeHubs`; ticaret formunda stok / net yoktu; hediye PortPick önizlemesi sabit 200.
+
+## 2. Değişiklikler (çalışma zamanı)
+
+### 2.1 Pakt → ticari transit (`commerce.js`)
+
+- `Commerce.pactRight(owner,carrier)`: karşılıklı `pact` ve `!tradeBlocked(owner,carrier)` (yalıtımcı doktrin / yaptırım / kaçakçılık kapıları aynen). Yeni kayıt yazmaz → Save8 biçimi aynı; pakt bitince kendiliğinden biter.
+- `portRight` sırası: aynı devlet → temas / savaş / `diploBlocked` / iki yönlü ambargo kapıları (aynen, önce) → bağımsız `portTransit` izni / grants → **pakt** → federasyon `ticaret` yasası. Yani pakt hiçbir yasak kapıyı aşmaz; askerî geçiş, görüş, sömürgeleştirme değildir (yalnız `Commerce` ticari rota).
+- İki yönlü rota iki taşıyıcının ayrı hakkını ister (A2: 0–1 paktı 1–2 aktarmasını açmaz; 1–2 paktı da eklenince açılır).
+- Bağımsız izin pakt feshinde silinmez; `revokePortTransit` yalnız bağımsız kaydı kaldırır (A4). `transitInfo` arayüze iki hakkı ayrı söyler.
+- `aiPermitRenew` pakt ortağı için 36 Etki'lik yenileme istemez (A5); `permitWarn` pakt ortağına "ticaret anlaşması sürdükçe ticari transit yine açık" notu ekler.
+- `diplomacy.js makePact / breakPact` → `Commerce.memoReset()` (tick ömürlü rota önbelleği pakt değişince geçersiz).
+
+### 2.2 Ticaret İstasyonu uç liman (`commerce.js`)
+
+- `station(e,id)`: `G.sys[id].built.tic_ist===e.id`, sahip yaşıyor, sistem sahipsiz ya da yine onun (ele geçirilmiş sistemdeki yabancı yapı liman olmaz). `port(e,id)` = koloni limanı **veya** istasyon.
+- `terminals(e)` = `tradeHubs(e)` (aynı sıra) + koloni limanı olmayan geçerli istasyonlar; aynı sistem bir kez. Form, PortPick ve MP `source/target` doğrulaması bunu kullanır.
+- `autoTerminals(e)`: **otomatik** (açık seçimsiz) planda uçlar K0 gibi `tradeHubs`; devletin hiç koloni limanı yoksa istasyonlar. İlk aday tüm terminal listesini otomatik plana veriyordu → AI'nın karar anındaki ETA'sı (`tradeHubs`) ile gerçek plan ayrıştı ve dört eski paket (`stratejik_kaynak_pilot0` K6/K7, `p58_uzak` U1/U2, `stratejik_talep1` T6) FAIL verdi; bu ayrım onları K0 değerlerine döndürdü.
+- Kapasite: `volume(e,from,to)` = `routeVolume` + istasyon-yalnız her uç için `stationVolume` 12 (koloni limanlı sistemde ek yok; çift sayım 0). Eski dünyada istasyon-yalnız uç hiç geçerli olmadığından mevcut hatların hacmi aynı.
+- Normal aktarma hakkı DEĞİŞMEDİ: istasyon aktarması yine yalnız genişletilmiş stratejik rota (`relay(...,extended)`), t_lojistik kapısı aynen.
+- İstasyon stok tutmaz: yükleme / teslim devlet stoğundan, tek kez (B2 / B3 / B7).
+- Yıkılmış / başkasının / metin kimlikli istasyon: açık seçim gerekçeyle reddedilir, otomatiğe sessiz dönüş yok (B5, M2, TE4).
+
+### 2.3 Stok / aylık net görünürlüğü (`commerce.js`, `commerce-ui.js`, MP aynası)
+
+- Tek yetki kuralı `econRight(v,o)`: kendisi `self`; istihbarat ≥3 `intel` (standart + stratejik miktar / net); karşılıklı pakt (savaş / yaptırım yok, iki yönlü temas) `pact` → standart 5 malın stok + aylık neti, stratejikte yalnız var / yok; yoksa `null` → arayüzde **'?'** (asla 0).
+- `econView0` motor verisinden (`e.res`, `e.inc`); stratejikte "yatak / depoda / üretim / satışa uygun" ayrı.
+- MP: misafir hiçbir yabancı değeri kendi aynasından türetmez. Host aynası (`research/mp6/mirror.js`) yalnız temaslı ve yetkili devletler için `mine.mpEcon[π(o)]` yazar (yeni ağ alanı değil, ayna içinde misafirin kendi devlet kaydı); C'ye B'nin paktı hakkında hiçbir şey gitmez. Yabancı kabuk `res` sıfır kalır (M1).
+- Misafir pencere açıkken aynayı bekletir (dünya kurulmaz); `guest-stars.js liveEcon()` bekletme sırasında yalnız `S.mirror.emps[0].mpEcon`'u `G.p.mpEcon`'a kopyalar → pakt feshi açık formda 117 ms'de '?' (TE2; `held=1, liveEcon=1`).
+- Form hücreleri `econSig` imzası değişince yerinde boyanır (ay başı / host rev / ortak / liman seçimi); her karede dünya taraması yok.
+
+### 2.4 Özel materyal (`commerce-ui.js`)
+
+- `G.cfg.strategic` açıkken formda "Tek seferlik özel materyal kargosu" bölümü (`rareHtml`): tür, 1–12 tam birim, kendi depon / ortak durumu, kapalı nedeni (`rareCheck`: t_lojistik, miktar, stok). Düğme mevcut müzakere masasına `cargo {r,v}` + seçilen liman çiftiyle teklif hazırlar (`rareDeal`); karar yine `dealQuote` / `executeDeal`. Düzenli aylık stratejik freight YOK (motor reddi aynen; yalancı seçenek eklenmedi). Stratejik kapalıyken bölüm çizilmez.
+
+### 2.5 Kapasite metni, hediye, mobil (`commerce.js`, `commerce-ui.js`, `ui.js`)
+
+- `capacityText`: yön (çıkış → varış), miktar, birleşik sefer kapasitesi; aylık sınırda zaten taşınan hacim; sığan miktar önerisi. Yabancı stok / liman seviyesi söylenmez.
+- Formda seçili hattın kapasite satırı (`.cargoEconCap`, iki yönde ayrı, rezerv).
+- Hediye (`ui.js giftMenu`): ihtiyaç satırı `econView`'dan; "Liman önizlemesi için hediye" seçimi (`_giftSel`) PortPick önizlemesine gerçek mal + miktar verir (sabit 200 kalktı); elle seçilen hattın kapasitesi aşan düğmeler kapalı ve "✕ kapasite: v > cap birim/sefer".
+- Mobil (`mobileFit`): alt çubuk yapışkan, düğmeler ≥44 px, sanal klavyede odaklanan alan görünür kalır; giriş kontrastı açık metin / koyu zemin.
+
+## 3. Testler — Node
+
+| Paket | K0 | Aday |
+| --- | --- | --- |
+| `tests/ticaret_acil_eksikler0_test.js` (A1–A5, B1–B7, C1, D1, E1–E2, M1–M2) | 1/17 | 18/0 |
+| `STARS_CONTROL_ROOT=<K0> STARS_TAE_SAVES=<K0 kayıtları> tests/ticaret_acil_eksikler0_equivalence_test.js` | — | 35/0 |
+| `tests/ticaret_menzil5_test.js` | 37/0 | 37/0 (M4 bilinçli güncelleme) |
+| `tests/stratejik_kaynak_pilot0_test.js` | 9/0 | 9/0 (K8/K9 bilinçli güncelleme; kanıt satırı K0 ile aynı) |
+
+Bilinçli test güncellemeleri:
+- `ticaret_menzil5` M4: "istasyon gezegen Ticaret Limanı sayılmaz" → istasyon sahibinin uç limanıdır; aktarma hakkı değişmedi.
+- `stratejik_kaynak_pilot0` K8/K9: akıştaki `aiTurn(seller)` satıcı ile aktarma sahibi arasında gerçek bir karşılıklı pakt kuruyor (K0'da da aynı pakt). "İzni sil → rota yok" yoklamasında pakt artık transit verdiğinden yoklama sırasında pakt geçici askıya alınır, sonra geri konur. `AI KANIT {"seller":1,"buyer":3,"stock":2,"received":3,"receipt":1,"reactor":1}` K0 ile birebir.
+
+Tam koşu (`STARS_TEST_WORKERS=3 node tests/run-all.js`):
+
+| | Paket | PASS | FAIL | NOT RUN |
+| --- | --- | --- | --- | --- |
+| K0 (`git worktree` f42cf8d3) | 279 | 7.069 | 49 | 16 |
+| Aday | 281 | 7.087 | 49 | 17 |
+
+FAIL kümesi paket ve sayı olarak birebir aynı (`node/runall-fark.txt`). +18 PASS yeni kabul paketi; fazladan NOT RUN kontrol kökü isteyen eşdeğerlik paketi (ayrıca 35/0). İlk aday koşusu (`runall-aday-ilk.txt`, 281 / 7.072 / 64) `autoTerminals` ve manifest güncellemesinden önceydi; FAIL'lerin kökü yukarıda.
+
+## 4. Save8 / RNG (KAPI F)
+
+`ticaret_acil_eksikler0_equivalence_test.js`: K0 ve aday aynı tohumdan ay ay, tetik sayaçları (`pactRight`, `station`, `stationOnly` true dönüşü):
+
+| Tohum | Yapılandırma | Tetiksiz birebir ay | İlk tetik | İlk ayrışma |
+| --- | --- | --- | --- | --- |
+| 11 | orta / 6 AI | 6 | 7. ay (pactRight) | 25. ay |
+| 22 | orta / 5 AI | 10 | 11. ay | yok (36 ay) |
+| 404 | ulu / 9 AI | 7 | 8. ay | yok (36 ay) |
+
+Toplam 23 tetiksiz ay Save8 SHA-256 + RNG birebir. K0'nun 36 aylık kaydı ve 30 eski K0 Save8 (500/16 tohum 11/23/42/123/404 × 60/120/180/240. ay = 20; ulu/9 aynı 5 tohum × 60/120. ay = 10) adayda açılır ve yeniden kayıt bayt bayt aynıdır. Doğal oyunda istasyon uç tetiği 0 (`station` sayacı 0): ayrışma yalnız pakt hakkından.
+
+## 5. Doğal kampanya (3 yapılandırma × 120 ay)
+
+`research/ticaret-acil-eksikler0/kampanya.cjs` (salt gözlem):
+
+| Yapılandırma | İlk pakt hakkı | İlk ayrışma | Sözleşme K0 → aday | İzin çifti (hiç) | İzin-ay | İstasyon uçlu sözleşme | Son ay teslim K0 → aday |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| orta/6 s11 | 7. ay | 21. ay | 30 → 29 | 2 → 0 | 24 → 0 | 0 / 0 | 2.424 → 2.664 |
+| orta/5 s22 | 7. ay | 24. ay | 31 → 35 | 0 → 0 | 0 → 0 | 0 / 0 | 2.060 → 1.885 |
+| ulu/9 s404 | 5. ay | 38. ay | 16 → 17 | 0 → 0 | 0 → 0 | 0 / 0 | 1.830 → 1.350 |
+
+- Pakt ortakları arasındaki 36 Etki'lik izin ihtiyacı kalktı (s11'de 2 çift / 24 izin-ayı → 0).
+- Ayrışma sonrası teslim sayıları kaotik: tek RNG plasebo bandı kurulmadığından **ekonomik fayda iddia edilmiyor**; teslim düşüşü (s22, s404) ne fayda ne zarar olarak yorumlanmadı.
+- `autoTerminals` sonrası kampanya yeniden koşuldu: üç aday çıktısı duvar saati dışında önceki ile bayt bayt aynı.
+
+## 6. Chromium (KAPI B / C / D / E / G) — sırayla
+
+### 6.1 Yeni senaryolar
+
+| Senaryo | K0 | Aday |
+| --- | --- | --- |
+| SP `browser-ticaret-acil-eksikler0-sp.cjs` (T1–T7 × 800×360 / 844×390 / 915×412) | 3/18 | 21/0 |
+| MP `MP8_SCEN=TE` (host + B + C, ulu / 9 AI) | 2/4 | 6/0 |
+| MP `MP8_SCEN=TE MP8_TE500=1` (500 / 16 AI) | — | BEKLİYOR |
+
+### 6.2 Regresyonlar
+
+BEKLİYOR.
+
+## 7. CPU (KAPI H)
+
+BEKLİYOR.
+
+## 8. Gizlilik ve yetki
+
+- Yabancı ekonomi yalnız `econRight` ile; MP'de yalnız host. TE1: C aynasında B–Z paktına ait `mpEcon` yok; C'nin formunda B '?'.
+- Pakt feshinde `mpEcon` aynadan düşer; misafir bekletmede `liveEcon` ile hücreler '?' olur (cache kalmaz).
+- Ham komutlar (TE4 / M2): başkasının istasyonu, metin kimlik, yıkılmış istasyon → red, host Save8 aynı, sözleşme sayısı aynı.
+
+## 9. Açık kalanlar / NOT RUN
+
+- KAPI I: fiziksel Android, gerçek internet / LAN, canlı Render NOT RUN.
+- Borsa `boardOnceCap` misafirde yanlış "Uygun rota yok" (PR #104'ten devreden) AÇIK; bu fazda dokunulmadı.
+- Düzenli aylık stratejik sözleşme yok (yalnız tek seferlik kargo): motor kuralı ve Save8 / MP dengesi olmadan eklenmedi.
+- MP 4 sn / 30 sn kopma, Save8 → yeni oda ve aynı odaya dönüşün pakt / istasyon ekonomisiyle birlikte ayrı senaryosu yazılmadı; R / N / J regresyonları mevcut yolları kapsar.
+- Pakt hakkı pakt feshinde biter; pakt sonrası ayrı süresiz izin bırakmak ürün kararı olarak uygulanmadı (görevdeki önerilen anlam).
