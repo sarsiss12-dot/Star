@@ -13,10 +13,9 @@ Görev: `TICARET-ACIL-EKSIKLER0.md` (görev dalı `claude/stars-ticaret-acil-eks
 | E — Mobil + kapasite | TAMAM | E1 / E2 0/2; SP T3 / T6 FAIL | E 2/0; SP T3 / T6 / T7 3/3 | `chromium/sp-ticaret-acil-eksikler/*.png` |
 | F — Save8 / RNG | TAMAM | — | 3 tohum × 36 ay: tetiksiz 23 ay Save8 + RNG birebir; ilk ayrışma yalnız ilk `pactRight` tetiğinden sonra; K0'nun 36 aylık kaydı + 30 eski K0 Save8 adayda bayt bayt aynı yeniden kaydedilir | `node/esdeger.txt` (35/0) |
 | G — Node / Chromium / MP regresyon | KISMEN | Node 279 / 7.069 / 49 / 16 NOT RUN; Chromium PR #104 sayıları | Node 281 / 7.087 / 49 / 17 NOT RUN, yeni FAIL 0; 25 Chromium regresyonu (17 MP / PWA + 8 SP) K0 ile aynı; yeni TE500 TE4 aralıklı 1/3 (kök açık) | `node/runall-*.txt`, `chromium/` |
-| H — CPU | BEKLİYOR | | | `perf/` |
+| H — CPU | KISMEN | A/A ±19 % (p95) | 500/16 ort. Δp95 +1,9 %; ulu ort. +1,9 %, tek kayıtta tekrar ölçüm +8,7 % (p95); `aiOpportunityTick` +8–23 ms = pakt hakkıyla yeni müzakereler; kare başına ticaret taraması 0 | `perf/` |
 | I — Saha | NOT RUN | | Fiziksel Android, gerçek internet / LAN, canlı Render koşulmadı | — |
 
-(G ve H bu taslakta tamamlanınca güncellenir.)
 
 ## 1. K0 negatif kontrol (değişiklikten önce, aynı testlerle)
 
@@ -146,7 +145,55 @@ PR #104 sütunu `reports/codex/evidence/ai-ambargo-denge0/regresyon/` (PR #104'�
 
 ## 7. CPU (KAPI H)
 
-BEKLİYOR.
+Aynı Node süreci, iki ayrı vm çalışma zamanı (K0 `git archive f42cf8d3` sabit kopya ↔ aday), aynı Save8'den tek ay, ABBA sırası, N=24 / kol, gerçek saat (`research/ticaret-acil-eksikler0/perf-abba.cjs`). Kayıtlar: 100/9 (ulu) ve 500/16, tohum 11, 120. ay; her birine `istasyon-ekle.cjs` ile 0 / 1 / 5 / 20 / 100 Ticaret İstasyonu (ulu'da boş uygun sistem yalnız 42 olduğundan "100" = 42). Kayıtlarda pakt olduğu için iki kolun Save8'i ilk aydan farklıdır (beklenen; pakt hakkı tetiklenir).
+
+### 7.1 Ay süresi (ms)
+
+| Kayıt | K0 p50 → aday | Δp50 | K0 p95 → aday | Δp95 | `aiOpportunityTick` ort. K0 → aday |
+| --- | --- | --- | --- | --- | --- |
+| ulu st0 | 229,4 → 223,1 | −2,8 % | 355,5 → 283,4 | −20,3 % | 15,0 → 23,1 |
+| ulu st1 | 216,6 → 244,0 | +12,6 % | 274,4 → 322,1 | +17,4 % | 13,9 → 22,2 |
+| ulu st1 (2. ölçüm) | | +2,9 % | | +8,7 % | +10,7 |
+| ulu st5 | 242,3 → 243,3 | +0,4 % | 353,7 → 331,5 | −6,3 % | 16,2 → 24,5 |
+| ulu st20 | 242,5 → 227,1 | −6,4 % | 288,3 → 302,8 | +5,1 % | 13,5 → 23,7 |
+| ulu st42 | 197,0 → 218,0 | +10,6 % | 295,6 → 297,7 | +0,7 % | 13,6 → 22,0 |
+| 500 st0 | 1.454,9 → 1.427,6 | −1,9 % | 1.841,2 → 1.830,3 | −0,6 % | 9,4 → 30,1 |
+| 500 st1 | 1.694,5 → 1.628,2 | −3,9 % | 1.847,3 → 2.059,0 | +11,5 % | 10,6 → 33,9 |
+| 500 st1 (2. ölçüm) | | +1,3 % | | +1,5 % | +20,3 |
+| 500 st5 | 1.618,7 → 1.544,6 | −4,6 % | 1.977,8 → 1.826,5 | −7,7 % | 10,7 → 30,4 |
+| 500 st20 | 1.525,4 → 1.487,3 | −2,5 % | 1.738,5 → 1.734,2 | −0,3 % | 9,1 → 29,8 |
+| 500 st100 | 1.526,5 → 1.637,1 | +7,2 % | 1.803,5 → 1.918,5 | +6,4 % | 9,8 → 32,4 |
+| 500 st100 (2. ölçüm) | | +3,5 % | | −6,2 % | +18,7 |
+
+İlk tur ortalaması: ulu Δp50 +2,9 %, Δp95 −0,7 %, Δort. +1,9 %; 500/16 Δp50 −1,1 %, Δp95 +1,9 %, Δort. +0,6 %.
+
+A/A (K0 ↔ K0, aynı yöntem): ulu st0 p95 −18,7 %, ulu st20 +4,4 %, 500 st0 +3,4 %, 500 st20 +6,4 %; `aiOpportunityTick` farkı ≤ 1,1 ms. Tek kayıt p95'i bu gürültü bandında (±19 %) karar için yeterli değil.
+
+### 7.2 Deterministik iş farkı
+
+`aiOpportunityTick` A/A'da ±1 ms iken adayda ulu +8–11 ms, 500/16 +19–23 ms. Çağrı sayımı (`research/ticaret-acil-eksikler0/firsat-sayim.cjs`, tek ay, `perf/firsat-sayim.txt`):
+
+| Kayıt | Kol | `aiTerms` | `dealQuote` | `aiNegotiate` (ms) | `pactRight` (ms) | `portRight` (ms) | toplam (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 500/16 | K0 | 0 | 0 | 0 | — | 461 (0,7) | 24,0 |
+| 500/16 | aday | 3 | 13 | 3 (24,0) | 436 (0,9) | 672 (2,0) | 56,6 |
+| ulu | K0 | 3 | 6 | 1 (9,9) | — | 345 (0,5) | 24,8 |
+| ulu | aday | 5 | 12 | 2 (19,9) | 240 (0,5) | 347 (1,1) | 36,6 |
+
+Artışın kaynağı yeni kuralın kendi ek yükü değil (pakt / liman hakkı denetimi ≤ 2 ms): K0'da izin yokluğundan kapanan rotalar pakt hakkıyla açılınca AI gerçek müzakere yapıyor. Bu, görevin istediği davranışın bedeli; ulu'da ay ortalamasının ≈ %4–5'i, 500/16'da ≈ %1,3'ü.
+
+### 7.3 Harita kareleri (Chromium, `perf-frame.cjs`, 120 kare × 4 tur ABBA, normal / diplomasi / liman seçim kipi)
+
+| İstasyon | Boyut | normal p95 K0 → aday | diplomasi p95 | seçim p95 | kare başına `route` / `preview` / `freightPlan` |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 100/9 | 1,69 → 1,40 ms | 1,50 → 1,50 | 1,60 → 2,09 | 0 / 0 / 0 (iki kol) |
+| 0 | 500/16 | 2,29 → 2,00 | 2,00 → 2,30 | 2,20 → 2,30 | 0 |
+| 20 | 100/9 | 1,70 → 1,50 | 1,50 → 1,90 | 1,70 → 1,69 | 0 |
+| 20 | 500/16 | 2,00 → 2,00 | 2,60 → 2,19 | 2,29 → 2,10 | 0 |
+
+Kare süresi 1–2,6 ms; p50 farkı 0 ya da 0,1 ms. p95 farkları 0,1 ms ölçüm çözünürlüğünde ±0,5 ms içinde ve iki yönde. Normal kipte yeni kare başına ticaret taraması 0.
+
+**Karar: KISMEN.** 500/16'da ortalama ve tekrar ölçümler +5 % içinde; ulu'da ay ortalaması pakt kaynaklı yeni müzakerelerle ≈ +%2–8 (tekrarda p95 +8,7 %). Gürültü bandı geniş (A/A ±19 %); sessiz makinede daha çok örnekle yeniden ölçülmeli.
 
 ## 8. Gizlilik ve yetki
 
