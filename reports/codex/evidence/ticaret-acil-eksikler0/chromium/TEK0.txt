@@ -18,3 +18,21 @@ AssertionError [ERR_ASSERTION]: B formu açık
     at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
     at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:64:2)
     at async /home/user/Star/tests/browser-mp8.cjs:591:18
+FAIL TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan
+page.waitForFunction: Timeout 10000ms exceeded.
+    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:76:10
+    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:73:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:591:18
+FAIL TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy
+AssertionError [ERR_ASSERTION]: {"status":"rejected","code":"rules:rules","detail":["Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"]}
+
+'rejected' !== 'ok'
+
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:102:95
+    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:90:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:591:18
+GEÇEN: 2 KALAN: 4
+EXIT 1

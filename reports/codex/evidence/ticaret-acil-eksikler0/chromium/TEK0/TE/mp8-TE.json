@@ -3,32 +3,32 @@
   {
    "name": "TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
    "status": "PASS",
-   "ms": 8850
+   "ms": 8198
   },
   {
    "name": "TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu",
-   "status": "FAIL",
-   "error": "page.evaluate: TypeError: Commerce.pactRight is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:4:150)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:27:28\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:25:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+   "status": "PASS",
+   "ms": 1868
   },
   {
    "name": "TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?",
    "status": "FAIL",
-   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:47:92\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:45:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:48:92\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:46:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
   },
   {
    "name": "TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz",
    "status": "FAIL",
-   "error": "AssertionError [ERR_ASSERTION]: B formu açık\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:64:83\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:63:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+   "error": "AssertionError [ERR_ASSERTION]: B formu açık\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:65:83\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:64:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
   },
   {
    "name": "TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan",
    "status": "FAIL",
-   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:75:10\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:72:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:76:10\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:73:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
   },
   {
    "name": "TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy",
    "status": "FAIL",
-   "error": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'built')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:23)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:94:12\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:89:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+   "error": "AssertionError [ERR_ASSERTION]: {\"status\":\"rejected\",\"code\":\"rules:rules\",\"detail\":[\"Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil\"]}\n\n'rejected' !== 'ok'\n\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:102:95\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:90:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
   }
  ],
  "metrics": {
@@ -51,8 +51,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 803,
-    "buildMs": 820,
+    "revMs": 314,
+    "buildMs": 341,
     "diff": [],
     "leak": []
    },
@@ -65,8 +65,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 844,
-    "buildMs": 869,
+    "revMs": 386,
+    "buildMs": 408,
     "diff": [],
     "leak": []
    }
@@ -81,10 +81,10 @@
       "n": 0
      },
      "publish": {
-      "n": 2,
-      "med": 7.5,
-      "p95": 7.5,
-      "max": 7.5
+      "n": 3,
+      "med": 3.4,
+      "p95": 4.1,
+      "max": 4.1
      },
      "longtask": {
       "n": 0
@@ -103,15 +103,15 @@
      "B": {
       "build": {
        "n": 2,
-       "med": 40.3,
-       "p95": 40.3,
-       "max": 40.3
+       "med": 25,
+       "p95": 25,
+       "max": 25
       },
       "refresh": {
        "n": 1,
-       "med": 8.2,
-       "p95": 8.2,
-       "max": 8.2
+       "med": 5.3,
+       "p95": 5.3,
+       "max": 5.3
       },
       "longtask": {
        "n": 0
@@ -120,7 +120,7 @@
       "deltas": 1,
       "resyncs": 0,
       "minGap": 600,
-      "heapMB": 19,
+      "heapMB": 17,
       "dom": 724,
       "intervals": 3,
       "timeouts": 1,
@@ -132,15 +132,15 @@
      "C": {
       "build": {
        "n": 2,
-       "med": 56.2,
-       "p95": 56.2,
-       "max": 56.2
+       "med": 31.3,
+       "p95": 31.3,
+       "max": 31.3
       },
       "refresh": {
        "n": 1,
-       "med": 3.4,
-       "p95": 3.4,
-       "max": 3.4
+       "med": 1.4,
+       "p95": 1.4,
+       "max": 1.4
       },
       "longtask": {
        "n": 0
@@ -149,7 +149,7 @@
       "deltas": 1,
       "resyncs": 0,
       "minGap": 600,
-      "heapMB": 17,
+      "heapMB": 16,
       "dom": 732,
       "intervals": 3,
       "timeouts": 1,
@@ -164,7 +164,7 @@
   "notes": [],
   "net": {},
   "resume": {},
-  "relayPid1": 4772,
+  "relayPid1": 24184,
   "actualWorld": {
    "seed": 11,
    "size": "ulu",
@@ -185,6 +185,21 @@
    "E": {
     "B": 1,
     "C": 2
+   },
+   "F": {
+    "z": 4,
+    "zName": "Tharrar Lejyonu",
+    "bName": "Saf Akıl Ağı",
+    "cName": "Yeşil Birlik",
+    "home": 41,
+    "st": 87,
+    "t1": 21,
+    "rare": "nul",
+    "strategic": true,
+    "depth": [
+     1,
+     2
+    ]
    }
   },
   "errors": []

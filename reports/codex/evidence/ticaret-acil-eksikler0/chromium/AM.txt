@@ -1,0 +1,1 @@
+=== AM 2026-12-09T08:50:59Z env MP8_SCEN=AM STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/AM node tests/browser-mp8.cjs
