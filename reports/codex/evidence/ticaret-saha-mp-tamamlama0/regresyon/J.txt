@@ -1,0 +1,1 @@
+=== J 2026-12-09T17:01:28Z env MP8_SCEN=J STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/J node tests/browser-mp8.cjs
