@@ -1,0 +1,1 @@
+=== LH500 2026-12-09T16:52:11Z env MP8_SCEN=LH MP8_LH500=1 STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/LH500 node tests/browser-mp8.cjs
