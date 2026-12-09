@@ -1,0 +1,1 @@
+=== R 2026-12-09T09:01:43Z env MP8_SCEN=R MP8_MONTHS=6 STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/R node tests/browser-mp8.cjs
