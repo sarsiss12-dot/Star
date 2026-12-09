@@ -1,0 +1,692 @@
+[
+ {
+  "a": "mktSel",
+  "x": "days:30",
+  "preY": 261,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 261,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 30,
+   "mode": "once",
+   "every": 30,
+   "months": 12
+  },
+  "n": {
+   "surfaceReplace": 1
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 261,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 261,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 30,
+   "mode": "once",
+   "every": 30,
+   "months": 12
+  },
+  "n": {
+   "surfaceReplace": 2
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "mode:monthly",
+  "preY": 41,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 41,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 30,
+   "mode": "monthly",
+   "every": 30,
+   "months": 12
+  },
+  "n": {
+   "surfaceReplace": 2
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "every:30",
+  "preY": 56,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 56,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 30,
+   "mode": "monthly",
+   "every": 60,
+   "months": 12
+  },
+  "n": {
+   "surfaceReplace": 3
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "months:12",
+  "preY": 56,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 56,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 30,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 4
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 30,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 5
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "days:360",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 360,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 6
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "days:-30",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 7
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "side:buy",
+  "preY": 0,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 0,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 7
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "r:min",
+  "preY": 0,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 0,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 8
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "v:10",
+  "preY": 1,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 1,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 9
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 10
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "pmode:fixed",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 10
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "pr:ene",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 11
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "pv:10",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 12
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 330,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 13
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "days:90",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 90,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 14
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "days:30",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 120,
+   "mode": "monthly",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 14
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "mode:once",
+  "preY": 41,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 41,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 120,
+   "mode": "once",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 15
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "side:sell",
+  "preY": 41,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 41,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 120,
+   "mode": "once",
+   "every": 60,
+   "months": 24
+  },
+  "n": {
+   "surfaceReplace": 16
+  }
+ },
+ {
+  "a": "mktQuick",
+  "x": "monthly",
+  "preY": 41,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 41,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 120,
+   "mode": "monthly",
+   "every": 30,
+   "months": 12
+  },
+  "n": {
+   "surfaceReplace": 17
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 425,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 425,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 120,
+   "mode": "monthly",
+   "every": 30,
+   "months": 12
+  },
+  "n": {
+   "surfaceReplace": 18
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "months:-1",
+  "preY": 192,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 192,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 120,
+   "mode": "monthly",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 18
+  }
+ },
+ {
+  "a": "mktQuick",
+  "x": "free",
+  "preY": 0,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 0,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 120,
+   "mode": "once",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 19
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 120,
+   "mode": "once",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 20
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "days:180",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 180,
+   "mode": "once",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 21
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "pmode:fixed",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 180,
+   "mode": "once",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 22
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 180,
+   "mode": "once",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 22
+  }
+ },
+ {
+  "a": "mktStep",
+  "x": "pv:1",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": true,
+   "days": 180,
+   "mode": "once",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 23
+  }
+ },
+ {
+  "a": "mktSel",
+  "x": "forever:toggle",
+  "preY": 343,
+  "pane": true,
+  "box": true,
+  "form": true,
+  "btnKept": true,
+  "focus": true,
+  "y": 343,
+  "scKept": true,
+  "synced": true,
+  "draft": {
+   "forever": false,
+   "days": 180,
+   "mode": "once",
+   "every": 30,
+   "months": 11
+  },
+  "n": {
+   "surfaceReplace": 24
+  }
+ }
+]
