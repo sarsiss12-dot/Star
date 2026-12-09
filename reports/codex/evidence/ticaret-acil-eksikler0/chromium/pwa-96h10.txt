@@ -1,0 +1,9 @@
+=== PWA 2026-12-09T09:15:46Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/pwa-96h10 node tests/browser-96h10.cjs
+PASS 844x390 six tabs, independent scroll and visible leave/expulsion
+PASS 740x360 six tabs, independent scroll and visible leave/expulsion
+PASS 390x844 six tabs, independent scroll and visible leave/expulsion
+PASS leave cancel and confirm are distinct real clicks
+PASS expulsion actual proposal and unified vote resolution
+PASS trade notification retains inbox item and accepts exactly once
+PASS vassal contract visible without opening sovereignty details
+PASS fleet groups expand without merging and filters work
