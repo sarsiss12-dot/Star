@@ -1,0 +1,19 @@
+✗ A1 karşılıklı pakt iki yönde ticari transit açar; tek taraflı / paktsız / üçüncü devlet açmaz — pakt: 1 limanları 0 taşıyıcısına açık
+✗ A2 paktlı aktarma: üçüncü ülke rotası pakt ortağının limanından izinsiz ve ücretsiz geçer — 0–1 paktı yalnız 0 taşıyıcısını açar; dönüş taşıyıcısı 2 için izin hâlâ gerekli
+✗ A3 savaş / ambargo / pakt feshi pakt kaynaklı hakkı kapatır; rota s3'ten geçemez — Expected values to be strictly equal:
+✗ A4 bağımsız izin pakt feshinde kalır; revoke yalnız bağımsız kaydı kaldırır — pakt hakkı sürer
+✗ A5 AI pakt ortağından liman izni yenilemesi istemez — pakt varken yenileme talebi yok
+✗ B1 Ticaret İstasyonu gerçek uç liman: port / terminals / PortPick; kolonili limanla aynı sistemde tek kez — istasyon liman
+✗ B2 istasyondan tek seferlik kargo: aynı kimlik sözleşme / konvoy; stok bir kez düşer, alıcıya bir kez yazılır — Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil
+✗ B3 düzenli iki yönlü sözleşme istasyon ucuyla: iki konvoy, gelen yük devlet stoğuna — Çıkış veya varış limanı geçerli değil
+✗ B4 istasyon kapasitesi yalnız istasyon ucunda; aşan miktar sayılarla red — Commerce.volume is not a function
+✗ B5 geçersiz istasyon liman değildir; açık seçim gerekçeyle reddedilir, başka limana sessiz geçiş yok — Expected values to be strictly equal:
+✗ B6 yalnız istasyonu olan devletin otomatik kargosu istasyondan çıkar — Commerce.terminals is not a function
+✗ B7 gerçek inşaat gemisi istasyonu kurar (startStruct → structTick) → seçilebilir uç, kargo istasyondan teslim — Expected values to be strictly deep-equal:
+✗ C1 econView: kendi tam; paktsız ?; pakt standart + stratejik var/yok; istihbarat ≥3 miktar; pakt bitince ? — Commerce.econView is not a function
+✓ D1 özel materyal yalnız tek seferlik 1–12 tam birim; düzenli freight ve kapalı ayar reddedilir
+✗ E1 kapasite gerekçesi: yön, miktar, kapasite; aylık dolu hat zaten taşınanı söyler — Commerce.volume is not a function
+✗ E2 hediye liman önizlemesi seçilen gerçek mal + miktarla — seçilen 1000 alaşım
+✗ M1 MP aynası: pakt ortağı mpEcon alır; paktsız / üçüncü taraf almaz; yabancı kabuk res sıfır; pakt bitince düşer — B, C için mpEcon alır
+✗ M2 MP host: istasyon uçlu hediye konvoya; başkasının / yıkılmış istasyonu reddedilir, dünya aynı — {"to":"B","v":1,"type":"result","seq":2,"cid":"taeB000002","status":"rejected","code":"rules:rules","rev":1,"detail":["Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"]}
+GEÇEN: 1 KALAN: 17

@@ -27,6 +27,9 @@ const Commerce={
  terminals(e){const out=e?tradeHubs(e):[];if(!e||e.dead)return out;for(const s of G.sys)if(s.built&&s.built.tic_ist===e.id&&out.indexOf(s.id)<0&&this.station(e,s.id))out.push(s.id);return out;},
  /* istasyon uç kapasitesi: sistemde koloni Ticaret Limanı yoksa (routeVolume orada 0 sayar) istasyon ucu stationVolume ekler; koloni limanlı
     sistemde ek yok (çift sayım yok). Eski dünyada istasyon-yalnız uç hiç geçerli olmadığından mevcut hatların hacmi aynen kalır. */
+ /* Otomatik (açık seçimsiz) planda uçlar K0 gibi koloni limanlarıdır; devletin hiç koloni limanı yoksa istasyonları. İstasyon açık seçimde
+    (form / PortPick / MP source-target) her zaman uç olabilir. Böylece AI'nın eski karar ETA'sı (tradeHubs) ile gerçek plan ayrışmaz. */
+ autoTerminals(e){const h=e?tradeHubs(e):[];return h.length||!e?h:this.terminals(e);},
  stationVolume:12,
  stationOnly(id){const s=G.sys[id];return !!s&&s.built?.tic_ist!==undefined&&!s.planets.some(p=>p.col?.b?.liman>0);},
  volume(e,from,to){return routeVolume(e,from,to)+this.stationVolume*(Number(this.stationOnly(from))+Number(this.stationOnly(to)));},
@@ -189,7 +192,7 @@ const Commerce={
    if(!once){for(const it of goods)legs.push({...it,e:from.id,to:to.id});continue;}
    const gate=this.pairGate(from,to,true);if(gate)return {why:gate};
    const amount=goods.reduce((sum,i)=>sum+i.v,0),rare=goods.every(i=>isStrategicResource(i.r));
-   let best=null,S=this.terminals(from),D=this.terminals(to);
+   let best=null,S=this.autoTerminals(from),D=this.autoTerminals(to);
    /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti (normalizeDeal tek çift garantiler) yalnız o hatta denenir; otomatik limana dönüş YOK.
       Karşı tarafın limanı yalnız teklifi verenin tanıdığı limansa kabul edilir (bilinmeyen / limansız sistem aynı genel gerekçe). */
    const fixed=goods.find(i=>i.source!==undefined);

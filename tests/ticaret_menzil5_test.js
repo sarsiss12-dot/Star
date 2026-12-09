@@ -99,7 +99,7 @@ for(const [N,k] of [[6,3],[8,4],[10,5],[11,5]])test(`M4 toplam ${N}, ${k}. siste
  rec({case:'M4',N,k,L,ext:r.ext,ord:r.ord,relayOrd:r.relayOrd,relayExt:r.relayExt});
  assert.equal(!!r.ext,okExt,'extended '+JSON.stringify(r));assert.equal(!!r.extBA,okExt,'extended dönüş');
  assert.equal(r.ord,null,'ordinary taşımada istasyon yeni aktarma değildir (toplam > L)');
- assert.equal(r.isPort,false,'istasyon gezegen Ticaret Limanı sayılmaz');assert.equal(r.hub,false,'istasyon ticaret merkezi değildir');
+ assert.equal(r.isPort,true,'TİCARET-ACİL-EKSİKLER.0 (bilinçli güncelleme): istasyon sahibinin uç limanıdır; aktarma hakkı değişmedi');assert.equal(r.hub,false,'istasyon ticaret merkezi değildir');
  assert.equal(r.relayOrd,false);assert.equal(r.relayExt,true);
 });
 

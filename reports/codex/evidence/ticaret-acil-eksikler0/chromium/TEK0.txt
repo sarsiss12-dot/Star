@@ -1,0 +1,44 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":803,"buildMs":820,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":844,"buildMs":869,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":7.5,"p95":7.5,"max":7.5},"longtask":{"n":0},"heapMB":19,"dom":755,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":40.3,"p95":40.3,"max":40.3},"refresh":{"n":1,"med":8.2,"p95":8.2,"max":8.2},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":724,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":56.2,"p95":56.2,"max":56.2},"refresh":{"n":1,"med":3.4,"p95":3.4,"max":3.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":732,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+FAIL TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu
+page.evaluate: TypeError: Commerce.pactRight is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:4:150)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:27:28
+    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:25:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:591:18
+FAIL TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?
+page.waitForFunction: Timeout 10000ms exceeded.
+    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:47:92
+    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:45:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:591:18
+FAIL TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz
+AssertionError [ERR_ASSERTION]: B formu açık
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:64:83
+    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:63:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:591:18
+FAIL TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan
+page.waitForFunction: Timeout 10000ms exceeded.
+    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:75:10
+    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:72:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:591:18
+FAIL TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'built')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:23)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:94:12
+    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:89:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:591:18
+GEÇEN: 1 KALAN: 5
+EXIT 1
