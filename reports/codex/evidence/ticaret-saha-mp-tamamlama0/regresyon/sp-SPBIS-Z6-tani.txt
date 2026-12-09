@@ -1,0 +1,11 @@
+SPBIS 915x412 Z6 FAIL tanısı ("Açık91 gün")
+ui.js boardPaneHtml: left=L=>Math.max(0,Math.ceil(L.until-day)), commerce.js boardPost: until=G.day+s.days
+K0 (d3517957) ui.js aynı satır sayısı: 1
+Bu fazın ui.js farkı (d3517957..HEAD): yalnız boardFormHtml tek seferlik sınır satırı:
+-    if(M.mode==='once'){const cap=C.boardOnceCap(e),over=C.resources.includes(M.r)&&cap>0&&M.v>cap;cap0+=`<div class="mini mktCap" data-over="${over?1:0}">${ca
++    if(M.mode==='once'){const cap=C.boardOnceCap(e),over=C.resources.includes(M.r)&&cap>0&&M.v>cap;cap0+=cap===null?`<div class="mini mktCap" data-over="0" dat
+Kayan nokta gösterimi:
+G.day=41.55 (x+90)-x=90.00000000000001 ceil=91
+G.day=0.3 (x+90)-x=90 ceil=90
+G.day=1234.7 (x+90)-x=90 ceil=90
+G.day=90.1 (x+90)-x=90 ceil=90

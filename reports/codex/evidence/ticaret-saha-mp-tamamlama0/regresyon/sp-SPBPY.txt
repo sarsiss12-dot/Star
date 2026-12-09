@@ -1,0 +1,4 @@
+=== SPBPY 2026-12-09T17:22:18Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/sp-bilim-panel node tests/browser-bilim-panel-yenileme0-sp.cjs
+PASS 800x360 B1 açılış (gerçek dokunuş) + DPR
+PASS 800x360 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği
+PASS 800x360 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı
