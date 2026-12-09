@@ -1,1 +1,18 @@
 === SPTM5 2026-12-09T09:21:09Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-ticaret-menzil5 node tests/browser-ticaret-menzil5-sp.cjs
+PASS 800x360 R3 gerçek sözleşme penceresi: c0 → c3 (3 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 800x360 R4 gerçek sözleşme penceresi: c0 → c4 (4 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 800x360 R5 gerçek sözleşme penceresi: c0 → c5 (5 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 800x360 R6 gerçek sözleşme penceresi: c0 → c6 (6 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 800x360 T9 c0 → c9, D limanı c5 (5+4): "Gereken transit izni" → 5 yıl seçimi → Talepleri gönder (dokunuş) → D onayı → iki yön açık
+PASS 844x390 R3 gerçek sözleşme penceresi: c0 → c3 (3 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 844x390 R4 gerçek sözleşme penceresi: c0 → c4 (4 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 844x390 R5 gerçek sözleşme penceresi: c0 → c5 (5 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 844x390 R6 gerçek sözleşme penceresi: c0 → c6 (6 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 844x390 T9 c0 → c9, D limanı c5 (5+4): "Gereken transit izni" → 5 yıl seçimi → Talepleri gönder (dokunuş) → D onayı → iki yön açık
+PASS 915x412 R3 gerçek sözleşme penceresi: c0 → c3 (3 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 915x412 R4 gerçek sözleşme penceresi: c0 → c4 (4 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 915x412 R5 gerçek sözleşme penceresi: c0 → c5 (5 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 915x412 R6 gerçek sözleşme penceresi: c0 → c6 (6 sıçrama); kod = Commerce.preview = menzil kuralı (L=5)
+PASS 915x412 T9 c0 → c9, D limanı c5 (5+4): "Gereken transit izni" → 5 yıl seçimi → Talepleri gönder (dokunuş) → D onayı → iki yön açık
+GEÇEN: 15 KALAN: 0
+EXIT 0

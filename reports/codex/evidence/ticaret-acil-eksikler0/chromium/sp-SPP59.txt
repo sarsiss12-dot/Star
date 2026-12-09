@@ -1,0 +1,5 @@
+=== SPP59 2026-12-09T09:21:24Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-p59-borsa node tests/browser-p59-borsa-sp.cjs
+PASS 800x360 U0 borsa kurulmadan panel kilitli
+PASS 800x360 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz
+PASS 800x360 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz
+PASS 800x360 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez
