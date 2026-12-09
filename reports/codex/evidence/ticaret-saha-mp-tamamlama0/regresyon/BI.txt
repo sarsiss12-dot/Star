@@ -1,0 +1,1 @@
+=== BI 2026-12-09T17:02:50Z env MP8_SCEN=BI STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/BI node tests/browser-mp8.cjs
