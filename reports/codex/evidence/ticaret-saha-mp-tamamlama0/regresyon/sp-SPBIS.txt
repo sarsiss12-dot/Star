@@ -1,0 +1,1 @@
+=== SPBIS 2026-12-09T17:18:52Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/sp-borsa-ilan-suresiz node tests/browser-borsa-ilan-suresiz0-sp.cjs
