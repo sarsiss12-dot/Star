@@ -9,3 +9,7 @@ TE1 {"b":{"level":"pact","min":"4321","keys":[3],"z":3,"rare":[" Niviira Federas
 PASS TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?
 TE2 {"ms":456,"open":true,"held":2,"builtRev":3,"rev":4,"who":"none","live":1,"raw":"null"}
 PASS TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz
+PASS TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan
+PASS TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy
+GEÇEN: 6 KALAN: 0
+EXIT 0
