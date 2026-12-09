@@ -1,0 +1,1 @@
+=== I 2026-12-09T09:07:21Z env MP8_SCEN=I MP8_I_MIN=8 STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/I node tests/browser-mp8.cjs
