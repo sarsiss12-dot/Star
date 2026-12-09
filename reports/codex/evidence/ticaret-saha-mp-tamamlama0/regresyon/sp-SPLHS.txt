@@ -1,0 +1,2 @@
+=== SPLHS 2026-12-09T17:16:12Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/sp-liman-harita node tests/browser-liman-harita-secim0-sp.cjs
+800x360 fikstür {"o":1,"home":30,"s2":0,"t1":36,"t2":3,"src":[30,0],"dst":[36,3],"depth":[1,2,3]}
