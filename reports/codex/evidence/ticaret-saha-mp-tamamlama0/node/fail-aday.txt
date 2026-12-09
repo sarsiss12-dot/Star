@@ -1,0 +1,31 @@
+ai_ambargo_denge0_equivalence_test.js NOT RUN
+beta_fed_found0_events_test.js FAIL
+bilim_panel_yenileme0_equivalence_test.js NOT RUN
+faz85e_event_inbox_continuity_test.js FAIL
+faz86e_diplomacy_center_test.js FAIL
+faz95c1_diplomacy_test.js FAIL
+faz95d_identity_test.js FAIL
+faz95e_news_test.js FAIL
+faz96c2_rebuild_test.js FAIL
+faz96e_federation_test.js FAIL
+faz96f3_demolition_test.js FAIL
+faz96h10_army_safety_test.js FAIL
+faz96h31_compact_construction_test.js FAIL
+faz96h8_campaign_cost_test.js FAIL
+faz96h9_invasion_test.js FAIL
+fed_ai_siyaset0_equivalence_test.js NOT RUN
+liman_harita_secim0_equivalence_test.js NOT RUN
+mp_deal_sys0_equivalence_test.js NOT RUN
+mp_sync_fed1_equivalence_test.js NOT RUN
+mp_techlux0_equivalence_test.js NOT RUN
+mp_waron0_equivalence_test.js NOT RUN
+p59_borsa_ilan_equivalence_test.js NOT RUN
+p60_borsa_dogal_equivalence_test.js NOT RUN
+reinf_route0_equivalence_test.js NOT RUN
+saha_entegre0_equivalence_test.js NOT RUN
+saha_guvence1_equivalence_test.js NOT RUN
+savas_destek_ai0_equivalence_test.js NOT RUN
+stratejik_talep1_equivalence_test.js NOT RUN
+ticaret_acil_eksikler0_equivalence_test.js NOT RUN
+ticaret_saha_mp_equivalence_test.js NOT RUN
+ticaret_son_eksikler0_equivalence_test.js NOT RUN
