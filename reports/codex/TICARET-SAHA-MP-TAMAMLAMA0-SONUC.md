@@ -88,9 +88,19 @@ Yeni pozitif + negatif vakalar eklendi; V9 yeni (pakt hakkı ile bağımsız izi
 
 ## 4. Save8 / RNG
 
-`tests/ticaret_saha_mp_equivalence_test.js` (`STARS_CONTROL_ROOT=<K0>`): ⟨EQ_DETAY⟩
+`tests/ticaret_saha_mp_equivalence_test.js` (`STARS_CONTROL_ROOT=<K0>`): **5/0** (`esdeger/esdeger.txt`):
 
-Ek kanıtlar: Node B5 (yayın görünümü salt okunur), `yayin-abba.cjs` her blok sonunda iki kolun Save8 + RNG eşitliği (⟨YAYIN_EQ⟩).
+| Vaka | Sonuç |
+| --- | --- |
+| Tek oyunculu s11 orta/6, borsa Konsey'le açık | 36 ay her ay Save8 SHA-256 + RNG birebir; ilan defteri aynı (27 ilan) |
+| Tek oyunculu s22 orta/6, borsa açık | 36 ay birebir (2 ilan) |
+| Tek oyunculu s404 ulu/9, borsa açık | 36 ay birebir (13 ilan) |
+| MP host orta/5 s22 + 2 uzak insan (B, C), borsa açık, 3 günde bir `MP.publish` | 36 ay her ay Save8 + RNG birebir; adayda 720 yayın gününde B / C'ye giden görünümde sayısal `mkt.cap` (K0'da alan yok). Bu doğal dünyada B'nin tanınan limanlı ortağı olmadığından değer 0; değer eşitliği B8 / `cap-esitlik.cjs`'te |
+| K0'da 60 ay oynanmış ulu/9 Save8 | adayda açılır; yükle → kaydet aday = K0 bayt bayt |
+
+İlk koşu (yeni `boardCapOf` öncesi iddia "aday yayında `boardOnceCap` çağırır") yeni tasarımda 4/1 FAIL verdi: tasarım gereği yayın artık bu işlevi çağırmıyor. İddia, misafire giden iletideki `mkt.cap` ölçümüne çevrildi (gevşetme değil: aday sayı, K0 yok ve Save8/RNG eşitliği aynen); FAIL çıktısı bu raporda kayıtlı, yeniden koşu 5/0.
+
+Ek kanıtlar: Node B5 (yayın görünümü salt okunur), `yayin-abba.cjs` her blok sonunda iki kolun Save8 + RNG eşitliği (6 geç oyun kaydı × 3 kol (AB / A/A / borsasız) × 8 blok: hepsinde 8/8 birebir).
 
 ## 5. Kapı D — MP ticaret dönüşleri (`MP8_SCEN=TD`)
 
@@ -137,11 +147,33 @@ Fikstür (SENTETİK, host motoru; `td.json prep`): yalıtılmış 10 sistemlik z
 
 ### 7.1 Ay süresi (Node, `research/ticaret-acil-eksikler0/perf-abba.cjs`, ABBA + A/A, aynı Save8)
 
-⟨CPU_AY⟩
+Bu fazda tek oyunculu ay adımına giren çalışma zamanı değişikliği yok (`commerce.js boardSpecIssue` yalnız insan ilanında `null` sınırı, `ui.js` yalnız form metni); ölçüm gürültü bandı denetimi. 12 örnek, ABBA, aynı Node süreci, gerçek saat; her örnekte Save8 SHA iki kolda aynı (`cpu/ay-*`).
+
+| Kayıt | K0 p50 / p95 ms | Aday p50 / p95 ms | AB Δp50 / Δp95 / Δort | A/A Δp50 / Δp95 / Δort | Save8 SHA AB |
+| --- | --- | --- | --- | --- | --- |
+| ulu/9 s11 ay 60 | 181.74 / 222.67 | 201.53 / 231.31 | +10,89 / +3,88 / +6,88 % | -6,15 / +4,31 / -3,62 % | eşit |
+| ulu/9 s11 ay 120 | 275.97 / 432.23 | 272.52 / 425.92 | -1,25 / -1,46 / +1,71 % | +3,04 / -1,29 / +0,88 % | eşit |
+| ulu/9 s11 ay 180 | 494.64 / 612.03 | 462.15 / 657.48 | -6,57 / +7,43 / -2,70 % | -15,20 / -4,91 / -6,04 % | eşit |
+| 500/16 s404 ay 60 | 986.62 / 1169.1 | 1016.23 / 1246.56 | +3,00 / +6,63 / +3,88 % | +6,34 / -3,02 / +1,07 % | eşit |
+| 500/16 s404 ay 120 | 1611.05 / 1810.96 | 1642.77 / 1757.32 | +1,97 / -2,96 / -0,09 % | +12,95 / +13,23 / +10,50 % | eşit |
+| 500/16 s404 ay 180 | 2890.77 / 3436.3 | 2755.65 / 3230.18 | -4,67 / -6,00 / -4,33 % | +0,05 / -5,28 / -1,16 % | eşit |
+
+AB farkları A/A bandının içinde (A/A −15,2 … +13,2 %). Hedef (≤ +%5) için belirleyici ölçüt eklenen iş: ay adımında yok.
 
 ### 7.2 MP host yayın süresi (`research/ticaret-saha-mp-tamamlama0/yayin-abba.cjs`, host + 2 uzak insan, borsa açık, ABBA + A/A)
 
-⟨CPU_YAYIN⟩
+Host + 2 uzak insan (koltuk 1, 2), borsa açık (Konsey `borsaKur`), 6 geç oyun kaydı, 8 blok × 5 oyun günü yayın, ABBA, gerçek saat; her blok sonunda iki kolun Save8 + RNG eşitliği. "Borsasız" kolu aynı karşılaştırma borsa kapalıyken (aday ek iş yapmaz: `mkt` yalnız `{open:0}`) — gürültü bandının ikinci ölçüsü. Eklenen iş doğrudan ölçüldü: yayın sırasında `routeVolume` çağrı sayısı ve süresi (K0'da yayında 0 çağrı).
+
+| Kayıt | K0 p50 / ort ms | Aday p50 / ort ms | AB Δp50 / Δp95 / Δort | A/A Δp50 / Δp95 / Δort | Borsasız AB Δort | Eklenen iş: routeVolume / yayın, ms / yayın (payı) | İlk sürüm Δort, boardOnceCap ms / yayın | Save8+RNG blok |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ulu/9 s11 ay 60 | 6.415 / 6.396 | 6.265 / 6.356 | -2,34 / +1,46 / -0,63 % | -12,85 / -5,99 / -6,67 % | -2,20 % | 14.7 / 0.0178 (+0,28 %) | +2,54 %, 0.0555 | 8/8 ×3 kol |
+| ulu/9 s11 ay 120 | 8.238 / 8.373 | 8.662 / 8.862 | +5,15 / +6,64 / +5,84 % | +5,03 / -1,65 / +0,23 % | -6,21 % | 39.9 / 0.0467 (+0,56 %) | +19,62 %, 1.425 | 8/8 ×3 kol |
+| ulu/9 s11 ay 180 | 9.501 / 9.058 | 9.7 / 9.575 | +2,09 / +12,51 / +5,71 % | -22,69 / +7,84 / -6,88 % | +10,73 % | 74.95 / 0.0767 (+0,85 %) | +24,18 %, 1.5194 | 8/8 ×3 kol |
+| 500/16 s404 ay 60 | 14.15 / 15.518 | 14.103 / 15.158 | -0,33 / +4,68 / -2,32 % | -16,72 / -7,70 / -10,35 % | +0,07 % | 23.1 / 0.0366 (+0,24 %) | +9,15 %, 1.336 | 8/8 ×3 kol |
+| 500/16 s404 ay 120 | 15.729 / 17.124 | 17.404 / 18.714 | +10,65 / +5,97 / +9,29 % | -8,34 / -4,99 / -5,64 % | +8,58 % | 126 / 0.11 (+0,64 %) | +18,77 %, 4.7561 | 8/8 ×3 kol |
+| 500/16 s404 ay 180 | 18.526 / 19.831 | 18.335 / 20.301 | -1,03 / +3,09 / +2,37 % | +5,51 / +21,80 / +8,30 % | +1,01 % | 707.85 / 0.5238 (+2,64 %) | +29,91 %, 6.056 | 8/8 ×3 kol |
+
+**Okuma.** Duvar saati AB farkı (−2,3 … +9,3 % ort.) A/A (−10,4 … +8,3 %) ve borsasız AB (−6,2 … +10,7 %, ek iş sıfır) bantlarının içinde; tek koşu bu ölçekte (yayın 6–20 ms) ayrım gücü vermiyor. Doğrudan ölçülen eklenen iş yayın başına 0,018–0,52 ms = yayın süresinin **%0,24–2,64**'ü (en kötü 500/16 ay 180, 708 `routeVolume`), hedef ≤ +%5 içinde; yayında `findPath` / `Commerce.route` 0. **İlk sürüm** (`Commerce.boardOnceCap` + `AI_VIEW_CACHE` geri koyma; `cpu/yayin-ilk-surum/`) uzak insan başına soğuk `aiView` → `explorationContext` hesabı yüzünden yayın başına 1,3–6,1 ms ekliyordu (ort. +%9–30, A/A dışında); bu yüzden `boardCapOf(e,ctx)` yeniden yazıldı (§2).
 
 ### 7.3 Harita kareleri (Chromium, `research/ticaret-saha-mp-tamamlama0/perf-frame-kayit.cjs`, kayıttan, 120 kare × 4 tur ABBA; normal / diplomasi / ilan / liman seçim)
 
