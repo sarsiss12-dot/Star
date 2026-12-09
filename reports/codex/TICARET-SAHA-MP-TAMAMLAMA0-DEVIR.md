@@ -16,7 +16,7 @@ Sonuç: [TICARET-SAHA-MP-TAMAMLAMA0-SONUC.md](TICARET-SAHA-MP-TAMAMLAMA0-SONUC.m
 | `commerce.js` | `boardSpecIssue` | `boardOnceCap` `null` ise kesin rota reddi yok (host karar verir). SP / host'ta işlev her zaman sayı → davranış aynı. |
 | `ui.js` | `boardFormHtml` | `null` → "Rota uygunluğu host'ta denetleniyor…" (`.mktCap[data-state=pending]`), sayı → eski metin (`data-state=ok`). |
 | `tests/helpers/ticaret-acil-eksikler0-mp.cjs` | TE4 | Kök deneyi + durağanlaşma + komut başına tam Save8 / RNG + aynı cid (iddialar sıkılaştı, gevşemedi). |
-| `tests/browser-ticaret-{tamamlama0,son-eksikler0}-sp.cjs` | U1 / U5 / V6 / V8, V9 | Kanonik akış (P59 R1, transit süre seçimi); `SP_DPR`, `SP_VIEWS`. |
+| `tests/browser-ticaret-{tamamlama0,son-eksikler0}-sp.cjs` | U1 / U5 / V6 / V8, V9 | Kanonik akış (P59 R1, transit süre seçimi); `SP_DPR`, `SP_VIEWS`. tamamlama0 `tap()`: hedefi taşıyan açılış animasyonu (`#diploPane slideR .2s`) bitene dek bekler + dokunma noktasında ne olduğunu söyleyen tanı iletisi. |
 | `tests/browser-mp8.cjs` | `MP8_SEED`, `BR` (+`MP8_BR500`), `TD` (+`MP8_TD500`) | Yeni senaryolar. |
 
 ## Dikkat
@@ -26,10 +26,12 @@ Sonuç: [TICARET-SAHA-MP-TAMAMLAMA0-SONUC.md](TICARET-SAHA-MP-TAMAMLAMA0-SONUC.m
 - **TE4 sınıfı:** boşta host'un arayüzü (`UI.refresh` kenar çubuğu) eskimiş günlük güç önbelleği damgasını (`_powAt/_pressAt`) yazar; Save8 karşılaştıran MP testleri önce dünyanın durağanlaşmasını beklemeli ya da gün ilerledikten sonra bir arayüz yenilemesi geçmeli.
 - **Save8 gidiş-dönüş SHA'sı** (P62): yükle → kaydet türetilmiş alanları yeniden yazar (K0'da da); kalıcı veri karşılaştırmasında `G.commerce`, gün, RNG, izinler, ilanlar kullanılmalı.
 - MP testi koşarken çalışma zamanı / MP dosyası düzenlenmemeli (relay çalışma ağacını sunar).
+- **Panel açılışından hemen sonra dokunan Chromium testleri:** `#diploPane .dpBox` `slideR .2s` ile kayar; sabit bekleme (250 ms) yük altında düğmeyi ekran dışında ölçer (U5, K0'da da 4/4 koşuda). Sabit beklemeyi büyütme; çalışan animasyonun bitmesini koşul olarak bekle (`settledAnim`).
 
 ## Açık / sonraki
 
 - **D-1:** misafir kargo / hediye hedef listesi istihbaratla tanınan ama görünmeyen yabancı limanı bilmez ("Ortağın bilinen bir varış limanı yok"). Gizlilik / tasarım kararı gerekli (sonuç §5, §9).
+- **E-1:** borsa "İlanlarım" kalan gün `Math.ceil(L.until - G.day)` kayan nokta tavanı; kesirli günde verilen 90 günlük ilan "91 gün" görünür (K0'dan; SPBIS Z6 aralıklı FAIL; `regresyon/sp-SPBIS-Z6-tani.txt`). Düzeltilmedi (kapsam dışı gösterim).
 - P62 genel Save8 yeniden yazımı (kapsam dışı).
 - Fiziksel Android, gerçek internet / LAN, Render: NOT RUN.
 
