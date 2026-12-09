@@ -1,1 +1,4 @@
 === SPAMB 2026-12-09T17:15:45Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/sp-ambargo node tests/browser-ai-ambargo-denge0-sp.cjs
+✓ 800x360 E1 AI ambargosu: İLİŞKİ sayfasında neden + kalkınca gereken ayrı; taşma yok; gizli sayı yok {"tag":"🧾 Ticaret kapalı · neden: onun ambargosu · ambargo kalksa bile genel ticaret anlaşması ayrıca gerekir","pane":[0,800]}
+✓ 800x360 E2 kaçakçılık + iki yön + pakt: "yalnız kaçakçılık hattıyla açık", iki neden, pakt yürürlükte {"tag":"🧾 Ticaret yalnız kaçakçılık hattıyla açık (liman geçiş izni yine kapalı) · neden: senin ambargon, onun ambargosu · ambargo kalksa bile pakt yürürlükte; diğer engeller ayrıca kalkmalı"}
+✓ 800x360 E3 iki yön kalkınca etiket yok; ambargo bildirimi gizli güven sayısı vermez {"log":["Karvar Egemenliği imparatorluğuna ambargo uygulandı","Karvar Egemenliği ambargoyu kaldırdı"]}
