@@ -1,0 +1,37 @@
+PASS seed 11 orta/6 36 ay · tetiksiz ilk 6 ay Save8 + RNG birebir · ilk tetik 7. ay ["pactRight"] · tetik türleri ["pactRight"] · ilk ayrışma 25. ay
+PASS seed 22 orta/5 36 ay · tetiksiz ilk 10 ay Save8 + RNG birebir · ilk tetik 11. ay ["pactRight"] · tetik türleri ["pactRight"] · ilk ayrışma yok
+PASS seed 404 ulu/9 36 ay · tetiksiz ilk 7 ay Save8 + RNG birebir · ilk tetik 8. ay ["pactRight"] · tetik türleri ["pactRight"] · ilk ayrışma yok
+PASS toplam tetiksiz birebir ay: 23
+PASS kontrol Save8 (36 ay) adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s11-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s11-m180.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s11-m240.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s11-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s123-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s123-m180.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s123-m240.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s123-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s23-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s23-m180.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s23-m240.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s23-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s404-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s404-m180.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s404-m240.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s404-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s42-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s42-m180.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s42-m240.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS s500-16-s42-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s11-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s11-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s123-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s123-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s23-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s23-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s404-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s404-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s42-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+PASS ulu-9-s42-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
+GEÇEN: 35 KALAN: 0
+

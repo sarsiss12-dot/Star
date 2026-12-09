@@ -164,7 +164,10 @@ test('K8/K9 · iki gerçek AI araştırır, sıfırdan çıkarır, satın alır 
     h.run('JSON.stringify({blind,intended,eligible:aiStrategicEconomyReady(buyer),buyerIncome:buyer.inc,buyerTech:buyer.techs.f_aether,sellerStock:seller.res.aet,mine:mine.col.b,seen:G.sys[0].surv,visible:aiView(buyer).ctx.visible.has(0),gate:Commerce.pairGate(seller,buyer)})'));
   assert(h.run('canBuildShip(buyer,"kor")'));
   h.run(`var bank=buyer.res.etk;buyer.res.etk=159;var tooCostly=Commerce.aiStrategicTrade(buyer,{routes:96});buyer.res.etk=bank;
+    /* TİCARET-ACİL-EKSİKLER.0 (bilinçli güncelleme): akıştaki aiTurn satıcı ile aktarma sahibi arasında karşılıklı ticaret paktı kurar; pakt artık ticari transit hakkı verdiğinden 'izin yok → rota yok' yoklamasında pakt da geçici askıya alınır. */
+    var pactKeep=[relayOwner.pact[seller.id],seller.pact[relayOwner.id]];delete relayOwner.pact[seller.id];delete seller.pact[relayOwner.id];Commerce.memoReset?.();
     delete relayOwner.portTransit[seller.id];var noRoute=Commerce.aiStrategicTrade(buyer,{routes:96});
+    if(pactKeep[0])relayOwner.pact[seller.id]=pactKeep[0];if(pactKeep[1])seller.pact[relayOwner.id]=pactKeep[1];Commerce.memoReset?.();
     relayOwner.portTransit[seller.id]=12000;delete buyer.aiTalk['strategic:'+seller.id+':aet'];
     G.commerce.aiAt={};Commerce.aiTick();`);
   assert(h.run('!tooCostly&&!noRoute&&!buyer.res.aet'));

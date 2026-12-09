@@ -1,0 +1,811 @@
+{
+ "pass": 27,
+ "fail": 0,
+ "notRun": 0,
+ "results": [
+  {
+   "name": "800x360 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
+   "status": "PASS",
+   "src": [
+    30,
+    0
+   ],
+   "dst": [
+    36,
+    3
+   ],
+   "pickS": true,
+   "pickT": true,
+   "mode": "auto",
+   "val": [
+    "30",
+    "36"
+   ]
+  },
+  {
+   "name": "800x360 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)",
+   "status": "PASS",
+   "sel": [
+    0,
+    3
+   ],
+   "state": "ok",
+   "why": "✓ Hat açık · aktarma: Yelooran · ~50 gün",
+   "reason": "Hat açık · Wynaevos → Yelooran → Kalavos · ~50 gün",
+   "calls": {
+    "C.preview": 6,
+    "C.route": 18
+   }
+  },
+  {
+   "name": "800x360 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme",
+   "status": "PASS",
+   "rows": [
+    {
+     "k": "vazgec",
+     "a": {
+      "src": "0",
+      "dst": "3"
+     },
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "escape",
+     "a": {
+      "src": "0",
+      "dst": "3"
+     },
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "panel",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "mapMode",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "load",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    }
+   ],
+   "keydown": 0
+  },
+  {
+   "name": "800x360 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift",
+   "status": "PASS",
+   "id": 1,
+   "legs": [
+    [
+     0,
+     0,
+     3,
+     "min"
+    ],
+    [
+     1,
+     3,
+     0,
+     "ene"
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     0,
+     3,
+     "delivered"
+    ],
+    [
+     1,
+     3,
+     0,
+     "delivered"
+    ]
+   ],
+   "delivered": {
+    "min": 12,
+    "ene": 1
+   },
+   "history": []
+  },
+  {
+   "name": "800x360 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     30,
+     36,
+     "min"
+    ],
+    [
+     1,
+     3,
+     0,
+     "ene"
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     30,
+     36,
+     "delivered",
+     30
+    ],
+    [
+     1,
+     3,
+     0,
+     "delivered",
+     3
+    ]
+   ],
+   "delivered": {
+    "min": 30,
+    "ene": 3
+   },
+   "sig": "[0,1,[{\"t\":\"cargo\",\"source\":30,\"target\":36,\"r\":\"min\",\"v\":30}],[{\"t\":\"cargo\",\"source\":3,\"target\":0,\"r\":\"ene\",\"v\":3}]]"
+  },
+  {
+   "name": "800x360 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     0,
+     36,
+     "min",
+     200
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     36,
+     "delivered"
+    ]
+   ],
+   "giftDo": 1,
+   "relArr": 20,
+   "relAfter": 20,
+   "relSteps": 2,
+   "relSign": 10,
+   "rel0": 10
+  },
+  {
+   "name": "800x360 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş",
+   "status": "PASS",
+   "invalid": {
+    "dst": "",
+    "mode": "invalid",
+    "txt": "✕ Elle seçilen liman geçersiz: seçilen varış limanı. Haritadan yeniden seç ya da “Otomatik uygun liman bul”. Teklif bu hâliyle gönderilmez.",
+    "auto": true,
+    "sent": 0,
+    "reason": "Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez."
+   },
+   "auto": {
+    "mode": "auto",
+    "dst": "36"
+   }
+  },
+  {
+   "name": "800x360 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0",
+   "status": "PASS",
+   "all": 2,
+   "zoomedMax": 1,
+   "zoomedMin": 1,
+   "q": {
+    "route": 0,
+    "preview": 0,
+    "plan": 0
+   },
+   "off": 0
+  },
+  {
+   "name": "800x360 L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok)",
+   "status": "PASS",
+   "a": {
+    "pick": true,
+    "speed": 0
+   },
+   "b": {
+    "pick": false,
+    "speed": 0
+   },
+   "c": {
+    "pick": true,
+    "speed": 0,
+    "after": 0
+   },
+   "formSpeed": 0,
+   "d": {
+    "pick": true,
+    "speed": 2
+   }
+  },
+  {
+   "name": "844x390 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
+   "status": "PASS",
+   "src": [
+    30,
+    0
+   ],
+   "dst": [
+    36,
+    3
+   ],
+   "pickS": true,
+   "pickT": true,
+   "mode": "auto",
+   "val": [
+    "30",
+    "36"
+   ]
+  },
+  {
+   "name": "844x390 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)",
+   "status": "PASS",
+   "sel": [
+    0,
+    3
+   ],
+   "state": "ok",
+   "why": "✓ Hat açık · aktarma: Yelooran · ~50 gün",
+   "reason": "Hat açık · Wynaevos → Yelooran → Kalavos · ~50 gün",
+   "calls": {
+    "C.preview": 6,
+    "C.route": 18
+   }
+  },
+  {
+   "name": "844x390 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme",
+   "status": "PASS",
+   "rows": [
+    {
+     "k": "vazgec",
+     "a": {
+      "src": "0",
+      "dst": "3"
+     },
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "escape",
+     "a": {
+      "src": "0",
+      "dst": "3"
+     },
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "panel",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "mapMode",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "load",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    }
+   ],
+   "keydown": 0
+  },
+  {
+   "name": "844x390 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift",
+   "status": "PASS",
+   "id": 1,
+   "legs": [
+    [
+     0,
+     0,
+     3,
+     "min"
+    ],
+    [
+     1,
+     3,
+     0,
+     "ene"
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     0,
+     3,
+     "delivered"
+    ],
+    [
+     1,
+     3,
+     0,
+     "delivered"
+    ]
+   ],
+   "delivered": {
+    "min": 12,
+    "ene": 1
+   },
+   "history": []
+  },
+  {
+   "name": "844x390 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     30,
+     36,
+     "min"
+    ],
+    [
+     1,
+     3,
+     0,
+     "ene"
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     30,
+     36,
+     "delivered",
+     30
+    ],
+    [
+     1,
+     3,
+     0,
+     "delivered",
+     3
+    ]
+   ],
+   "delivered": {
+    "min": 30,
+    "ene": 3
+   },
+   "sig": "[0,1,[{\"t\":\"cargo\",\"source\":30,\"target\":36,\"r\":\"min\",\"v\":30}],[{\"t\":\"cargo\",\"source\":3,\"target\":0,\"r\":\"ene\",\"v\":3}]]"
+  },
+  {
+   "name": "844x390 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     0,
+     36,
+     "min",
+     200
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     36,
+     "delivered"
+    ]
+   ],
+   "giftDo": 1,
+   "relArr": 20,
+   "relAfter": 20,
+   "relSteps": 2,
+   "relSign": 10,
+   "rel0": 10
+  },
+  {
+   "name": "844x390 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş",
+   "status": "PASS",
+   "invalid": {
+    "dst": "",
+    "mode": "invalid",
+    "txt": "✕ Elle seçilen liman geçersiz: seçilen varış limanı. Haritadan yeniden seç ya da “Otomatik uygun liman bul”. Teklif bu hâliyle gönderilmez.",
+    "auto": true,
+    "sent": 0,
+    "reason": "Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez."
+   },
+   "auto": {
+    "mode": "auto",
+    "dst": "36"
+   }
+  },
+  {
+   "name": "844x390 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0",
+   "status": "PASS",
+   "all": 2,
+   "zoomedMax": 1,
+   "zoomedMin": 1,
+   "q": {
+    "route": 0,
+    "preview": 0,
+    "plan": 0
+   },
+   "off": 0
+  },
+  {
+   "name": "844x390 L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok)",
+   "status": "PASS",
+   "a": {
+    "pick": true,
+    "speed": 0
+   },
+   "b": {
+    "pick": false,
+    "speed": 0
+   },
+   "c": {
+    "pick": true,
+    "speed": 0,
+    "after": 0
+   },
+   "formSpeed": 0,
+   "d": {
+    "pick": true,
+    "speed": 2
+   }
+  },
+  {
+   "name": "915x412 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ",
+   "status": "PASS",
+   "src": [
+    30,
+    0
+   ],
+   "dst": [
+    36,
+    3
+   ],
+   "pickS": true,
+   "pickT": true,
+   "mode": "auto",
+   "val": [
+    "30",
+    "36"
+   ]
+  },
+  {
+   "name": "915x412 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı)",
+   "status": "PASS",
+   "sel": [
+    0,
+    3
+   ],
+   "state": "ok",
+   "why": "✓ Hat açık · aktarma: Yelooran · ~50 gün",
+   "reason": "Hat açık · Wynaevos → Yelooran → Kalavos · ~50 gün",
+   "calls": {
+    "C.preview": 6,
+    "C.route": 18
+   }
+  },
+  {
+   "name": "915x412 L3 temiz iptal: VAZGEÇ / Escape / başka panel / harita kipi / kayıt yükleme",
+   "status": "PASS",
+   "rows": [
+    {
+     "k": "vazgec",
+     "a": {
+      "src": "0",
+      "dst": "3"
+     },
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "escape",
+     "a": {
+      "src": "0",
+      "dst": "3"
+     },
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "panel",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "mapMode",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    },
+    {
+     "k": "load",
+     "g": {
+      "bar": 0,
+      "pick": false,
+      "mode": "siyasi"
+     }
+    }
+   ],
+   "keydown": 0
+  },
+  {
+   "name": "915x412 L4 düzenli sözleşme: TEKLİF ET → legs + konvoy + makbuz = elle seçilen çift",
+   "status": "PASS",
+   "id": 1,
+   "legs": [
+    [
+     0,
+     0,
+     3,
+     "min"
+    ],
+    [
+     1,
+     3,
+     0,
+     "ene"
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     0,
+     3,
+     "delivered"
+    ],
+    [
+     1,
+     3,
+     0,
+     "delivered"
+    ]
+   ],
+   "delivered": {
+    "min": 12,
+    "ene": 1
+   },
+   "history": []
+  },
+  {
+   "name": "915x412 L5 müzakere masası: tek seferlik kargo iki yön ayrı çift → TEKLİFİ SUN → sözleşme / konvoy / teslim",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     30,
+     36,
+     "min"
+    ],
+    [
+     1,
+     3,
+     0,
+     "ene"
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     30,
+     36,
+     "delivered",
+     30
+    ],
+    [
+     1,
+     3,
+     0,
+     "delivered",
+     3
+    ]
+   ],
+   "delivered": {
+    "min": 30,
+    "ene": 3
+   },
+   "sig": "[0,1,[{\"t\":\"cargo\",\"source\":30,\"target\":36,\"r\":\"min\",\"v\":30}],[{\"t\":\"cargo\",\"source\":3,\"target\":0,\"r\":\"ene\",\"v\":3}]]"
+  },
+  {
+   "name": "915x412 L6 hediye: Otomatik / Haritadan seç → tek yönlü konvoy, ilişki yalnız varışta bir kez",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     0,
+     36,
+     "min",
+     200
+    ]
+   ],
+   "convoys": [
+    [
+     0,
+     36,
+     "delivered"
+    ]
+   ],
+   "giftDo": 1,
+   "relArr": 20,
+   "relAfter": 20,
+   "relSteps": 2,
+   "relSign": 10,
+   "rel0": 10
+  },
+  {
+   "name": "915x412 L7 geçersizleşen elle seçim: sessiz değişim yok, Otomatik uygun liman bul bilinçli dönüş",
+   "status": "PASS",
+   "invalid": {
+    "dst": "",
+    "mode": "invalid",
+    "txt": "✕ Elle seçilen liman geçersiz: seçilen varış limanı. Haritadan yeniden seç ya da “Otomatik uygun liman bul”. Teklif bu hâliyle gönderilmez.",
+    "auto": true,
+    "sent": 0,
+    "reason": "Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez."
+   },
+   "auto": {
+    "mode": "auto",
+    "dst": "36"
+   }
+  },
+  {
+   "name": "915x412 L8 çizim bütçesi: kadraj dışı aday çizilmez, kip kapalı 0, kare başına rota sorgusu 0",
+   "status": "PASS",
+   "all": 2,
+   "zoomedMax": 1,
+   "zoomedMin": 1,
+   "q": {
+    "route": 0,
+    "preview": 0,
+    "plan": 0
+   },
+   "off": 0
+  },
+  {
+   "name": "915x412 L9 oyun hızı: duraklatılmış oyunda masadan seçim başlat / VAZGEÇ hız 0 kalır; açık formdan seçim oyuncunun önceki hızına döner (otomatik hız oynaması yok)",
+   "status": "PASS",
+   "a": {
+    "pick": true,
+    "speed": 0
+   },
+   "b": {
+    "pick": false,
+    "speed": 0
+   },
+   "c": {
+    "pick": true,
+    "speed": 0,
+    "after": 0
+   },
+   "formSpeed": 0,
+   "d": {
+    "pick": true,
+    "speed": 2
+   }
+  }
+ ],
+ "metrics": {
+  "root": "/home/user/Star",
+  "base": false,
+  "views": {
+   "800x360": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "s2": 0,
+     "t1": 36,
+     "t2": 3,
+     "src": [
+      30,
+      0
+     ],
+     "dst": [
+      36,
+      3
+     ],
+     "depth": [
+      1,
+      2,
+      3
+     ]
+    },
+    "errors": []
+   },
+   "844x390": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "s2": 0,
+     "t1": 36,
+     "t2": 3,
+     "src": [
+      30,
+      0
+     ],
+     "dst": [
+      36,
+      3
+     ],
+     "depth": [
+      1,
+      2,
+      3
+     ]
+    },
+    "errors": []
+   },
+   "915x412": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "s2": 0,
+     "t1": 36,
+     "t2": 3,
+     "src": [
+      30,
+      0
+     ],
+     "dst": [
+      36,
+      3
+     ],
+     "depth": [
+      1,
+      2,
+      3
+     ]
+    },
+    "errors": []
+   }
+  }
+ }
+}

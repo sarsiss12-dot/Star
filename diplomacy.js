@@ -1157,11 +1157,13 @@ function makePact(a, b){
   a.pact[b.id] = true; b.pact[a.id] = true;
   a.rel[b.id] = clamp(a.rel[b.id] + 15, -100, 100);
   b.rel[a.id] = clamp(b.rel[a.id] + 15, -100, 100);
+  if (typeof Commerce !== 'undefined') Commerce.memoReset();   // TİCARET-ACİL-EKSİKLER.0: pakt kaynaklı ticari transit hemen geçerli
   return true;
 }
 function breakPact(a, b){
   if (a.pact) a.pact[b.id] = false;
   if (b.pact) b.pact[a.id] = false;
+  if (typeof Commerce !== 'undefined') Commerce.memoReset();   // pakt kaynaklı transit hakkı aynı tick içinde de biter
 }
 /* 86G: Savaş ile aynı anda yürüyemeyen ikili antlaşmaların tek kapanış
    noktası. NAP süre alanı silinmezse UI aynı çifti hem savaşta hem NAP'ta

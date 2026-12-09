@@ -1,0 +1,24 @@
+=== SPBSP 2026-12-09T09:17:43Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-borsa-sade node tests/browser-borsa-sade-panel0-sp.cjs
+PASS 800x360 S0 kapalı kapılar: Konsey yok / borsa yasası yok / Arındırıcı → kilit; İLANLAR / form / İLAN VER yok
+PASS 800x360 S2 30 karışık form dokunuşu: panel / form kökü aynı düğüm, tam yeniden kurma 0, kaydırma ve odak korunur, dünya değişmez
+PASS 800x360 S1 sade ana ekran: tek İLANLAR girişi; anlık takas / form yok; İLANLAR → Liste (4 ilan); ‹ BORSA geri
+PASS 800x360 S6 dört temaslı AI ilanı + eski filtre güvenli Tümü (PR #96), beşinci temassız görünmez
+PASS 800x360 S3 hızlı şablonlar: 300 Yiyecek kapasite engeli ve düzeltme; 20 Enerji/ay şablonu; son onaysız hiçbir şey değişmez, onayla tek ilan
+PASS 800x360 S4 Liste ↔ Oluştur ↔ İlanlarım ↔ ana ekran geçişi taslağı korur
+PASS 800x360 S5 borsa bildirimi ilgili teklifi açar; SON ONAY · KABUL yalnız insanın dokunuşuyla
+PASS 844x390 S0 kapalı kapılar: Konsey yok / borsa yasası yok / Arındırıcı → kilit; İLANLAR / form / İLAN VER yok
+PASS 844x390 S2 30 karışık form dokunuşu: panel / form kökü aynı düğüm, tam yeniden kurma 0, kaydırma ve odak korunur, dünya değişmez
+PASS 844x390 S1 sade ana ekran: tek İLANLAR girişi; anlık takas / form yok; İLANLAR → Liste (4 ilan); ‹ BORSA geri
+PASS 844x390 S6 dört temaslı AI ilanı + eski filtre güvenli Tümü (PR #96), beşinci temassız görünmez
+PASS 844x390 S3 hızlı şablonlar: 300 Yiyecek kapasite engeli ve düzeltme; 20 Enerji/ay şablonu; son onaysız hiçbir şey değişmez, onayla tek ilan
+PASS 844x390 S4 Liste ↔ Oluştur ↔ İlanlarım ↔ ana ekran geçişi taslağı korur
+PASS 844x390 S5 borsa bildirimi ilgili teklifi açar; SON ONAY · KABUL yalnız insanın dokunuşuyla
+PASS 915x412 S0 kapalı kapılar: Konsey yok / borsa yasası yok / Arındırıcı → kilit; İLANLAR / form / İLAN VER yok
+PASS 915x412 S2 30 karışık form dokunuşu: panel / form kökü aynı düğüm, tam yeniden kurma 0, kaydırma ve odak korunur, dünya değişmez
+PASS 915x412 S1 sade ana ekran: tek İLANLAR girişi; anlık takas / form yok; İLANLAR → Liste (4 ilan); ‹ BORSA geri
+PASS 915x412 S6 dört temaslı AI ilanı + eski filtre güvenli Tümü (PR #96), beşinci temassız görünmez
+PASS 915x412 S3 hızlı şablonlar: 300 Yiyecek kapasite engeli ve düzeltme; 20 Enerji/ay şablonu; son onaysız hiçbir şey değişmez, onayla tek ilan
+PASS 915x412 S4 Liste ↔ Oluştur ↔ İlanlarım ↔ ana ekran geçişi taslağı korur
+PASS 915x412 S5 borsa bildirimi ilgili teklifi açar; SON ONAY · KABUL yalnız insanın dokunuşuyla
+GEÇEN: 21 KALAN: 0
+EXIT 0

@@ -1,0 +1,27 @@
+=== SPBIS 2026-12-09T09:18:59Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-borsa-ilan-suresiz node tests/browser-borsa-ilan-suresiz0-sp.cjs
+PASS 800x360 Z1 hazır 30/90/180/360 + ±30; başlık ve özette seçili gerçek vade
+PASS 800x360 Z2 Süresiz aç → kapat → aç: sonlu süre geri gelir; açıkken gün düğmeleri pasif
+PASS 800x360 Z3 30 karışık dokunuş (Süresiz anahtarı + hazır gün + şablon): aynı DOM kökleri, tam yeniden kurma 0, kaydırma / odak korunur, dünya değişmez
+PASS 800x360 Z4 Süresiz taslak şablon / mod / gezinmede korunur; sefer sıklığı ve sözleşme süresi bağımsız
+PASS 800x360 Z7 yabancı süresiz ilan Pazar listesinde "Süresiz"; ham sayı yok
+PASS 800x360 Z5 Süresiz ilan dokunuşla: until = boardOpenEnd, İlanlarım "Süresiz", büyük sayı yok; 2000 gün sonra açık; İPTAL → cancelled, ücret yok
+PASS 800x360 Z6 sonlu 90 gün: İlanlarım "90 gün", until-1 açık, until günü expired (ücret yok)
+PASS 800x360 sayfa hatası yok
+PASS 844x390 Z1 hazır 30/90/180/360 + ±30; başlık ve özette seçili gerçek vade
+PASS 844x390 Z2 Süresiz aç → kapat → aç: sonlu süre geri gelir; açıkken gün düğmeleri pasif
+PASS 844x390 Z3 30 karışık dokunuş (Süresiz anahtarı + hazır gün + şablon): aynı DOM kökleri, tam yeniden kurma 0, kaydırma / odak korunur, dünya değişmez
+PASS 844x390 Z4 Süresiz taslak şablon / mod / gezinmede korunur; sefer sıklığı ve sözleşme süresi bağımsız
+PASS 844x390 Z7 yabancı süresiz ilan Pazar listesinde "Süresiz"; ham sayı yok
+PASS 844x390 Z5 Süresiz ilan dokunuşla: until = boardOpenEnd, İlanlarım "Süresiz", büyük sayı yok; 2000 gün sonra açık; İPTAL → cancelled, ücret yok
+PASS 844x390 Z6 sonlu 90 gün: İlanlarım "90 gün", until-1 açık, until günü expired (ücret yok)
+PASS 844x390 sayfa hatası yok
+PASS 915x412 Z1 hazır 30/90/180/360 + ±30; başlık ve özette seçili gerçek vade
+PASS 915x412 Z2 Süresiz aç → kapat → aç: sonlu süre geri gelir; açıkken gün düğmeleri pasif
+PASS 915x412 Z3 30 karışık dokunuş (Süresiz anahtarı + hazır gün + şablon): aynı DOM kökleri, tam yeniden kurma 0, kaydırma / odak korunur, dünya değişmez
+PASS 915x412 Z4 Süresiz taslak şablon / mod / gezinmede korunur; sefer sıklığı ve sözleşme süresi bağımsız
+PASS 915x412 Z7 yabancı süresiz ilan Pazar listesinde "Süresiz"; ham sayı yok
+PASS 915x412 Z5 Süresiz ilan dokunuşla: until = boardOpenEnd, İlanlarım "Süresiz", büyük sayı yok; 2000 gün sonra açık; İPTAL → cancelled, ücret yok
+PASS 915x412 Z6 sonlu 90 gün: İlanlarım "90 gün", until-1 açık, until günü expired (ücret yok)
+PASS 915x412 sayfa hatası yok
+GEÇEN: 24 KALAN: 0
+EXIT 0

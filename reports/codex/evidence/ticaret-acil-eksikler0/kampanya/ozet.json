@@ -1,0 +1,107 @@
+[
+ {
+  "c": "orta-6-s11",
+  "firstDiv": 21,
+  "firstPactRightMonth": 7,
+  "K0": {
+   "contracts": 30,
+   "stationLegContracts": 0,
+   "permitPairsEver": 2,
+   "pactsEnd": 8,
+   "permitsEnd": 0,
+   "stationsEnd": 2,
+   "deliveredEnd": 2424,
+   "pactMonths": 654,
+   "permitMonths": 24,
+   "cnt": {
+    "pactRight": 0,
+    "station": 0
+   }
+  },
+  "aday": {
+   "contracts": 29,
+   "stationLegContracts": 0,
+   "permitPairsEver": 0,
+   "pactsEnd": 10,
+   "permitsEnd": 0,
+   "stationsEnd": 0,
+   "deliveredEnd": 2664,
+   "pactMonths": 663,
+   "permitMonths": 0,
+   "cnt": {
+    "pactRight": 12975,
+    "station": 0
+   }
+  }
+ },
+ {
+  "c": "orta-5-s22",
+  "firstDiv": 24,
+  "firstPactRightMonth": 7,
+  "K0": {
+   "contracts": 31,
+   "stationLegContracts": 0,
+   "permitPairsEver": 0,
+   "pactsEnd": 9,
+   "permitsEnd": 0,
+   "stationsEnd": 2,
+   "deliveredEnd": 2060,
+   "pactMonths": 928,
+   "permitMonths": 0,
+   "cnt": {
+    "pactRight": 0,
+    "station": 0
+   }
+  },
+  "aday": {
+   "contracts": 35,
+   "stationLegContracts": 0,
+   "permitPairsEver": 0,
+   "pactsEnd": 9,
+   "permitsEnd": 0,
+   "stationsEnd": 3,
+   "deliveredEnd": 1885,
+   "pactMonths": 930,
+   "permitMonths": 0,
+   "cnt": {
+    "pactRight": 11016,
+    "station": 0
+   }
+  }
+ },
+ {
+  "c": "ulu-9-s404",
+  "firstDiv": 38,
+  "firstPactRightMonth": 5,
+  "K0": {
+   "contracts": 16,
+   "stationLegContracts": 0,
+   "permitPairsEver": 0,
+   "pactsEnd": 19,
+   "permitsEnd": 0,
+   "stationsEnd": 8,
+   "deliveredEnd": 1830,
+   "pactMonths": 1019,
+   "permitMonths": 0,
+   "cnt": {
+    "pactRight": 0,
+    "station": 0
+   }
+  },
+  "aday": {
+   "contracts": 17,
+   "stationLegContracts": 0,
+   "permitPairsEver": 0,
+   "pactsEnd": 20,
+   "permitsEnd": 0,
+   "stationsEnd": 8,
+   "deliveredEnd": 1350,
+   "pactMonths": 1024,
+   "permitMonths": 0,
+   "cnt": {
+    "pactRight": 5338,
+    "station": 0
+   }
+  }
+ }
+]

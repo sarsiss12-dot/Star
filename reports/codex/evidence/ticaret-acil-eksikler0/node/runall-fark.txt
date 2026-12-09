@@ -1,0 +1,5 @@
+K0 FAIL/NOT RUN paketleri: 29
+Aday FAIL/NOT RUN paketleri: 30
+Yalnız adayda: ticaret_acil_eksikler0_equivalence_test.js  (kontrol kökü ister → NOT RUN; ayrıca esdeger.txt 35/0)
+Yalnız K0'da: 0
+Ortak paketlerde FAIL sayısı farkı: 0

@@ -17,7 +17,67 @@ const Commerce={
  stats(id){const s=this.state();return s.stats[id]||(s.stats[id]={loaded:{},sent:{},received:{},lost:{},destroyed:{},plundered:{},lootReceived:{},deliveries:0,lastDay:null});},
  add(id,key,r,n){const s=this.stats(id);s[key][r]=(s[key][r]||0)+n;},
  known(e,s){return !!s&&(e.id===0?pSeen(s):(s.seen||[]).includes(e.id));},
- port(e,id){return !!e&&!e.dead&&G.sys[id]?.planets.some(p=>p.owner===e.id&&p.col?.b?.liman>0);},
+ port(e,id){return !!e&&!e.dead&&(!!G.sys[id]?.planets.some(p=>p.owner===e.id&&p.col?.b?.liman>0)||this.station(e,id));},
+ /* TİCARET-ACİL-EKSİKLER.0: inşaat gemisinin kurduğu Ticaret İstasyonu (G.sys[id].built.tic_ist = kuran devlet) gerçek uç liman sayılır:
+    yapının sahibi yaşıyor ve sistem sahipsiz ya da yine onun (ele geçirilmiş sistemdeki yabancı yapı liman olmaz). İstasyon stok tutmaz:
+    yükleme / teslim devlet stokundan. Normal aktarma hakkı DEĞİŞMEDİ (istasyon aktarması yalnız genişletilmiş stratejik rota, relay()). */
+ station(e,id){const s=G.sys[id];return !!e&&!e.dead&&!!s&&s.built?.tic_ist===e.id&&(s.owner<0||s.owner===e.id);},
+ /* uç liman listesi: koloni Ticaret Limanları (tradeHubs, aynı sıra) + kolonili limanı olmayan geçerli istasyon sistemleri (sistem kimliği sırası).
+    Aynı sistemde koloni limanı da varsa sistem bir kez sayılır. tradeHubs (ekonomik ticaret geliri / AI liman tercihleri) değişmez. */
+ terminals(e){const out=e?tradeHubs(e):[];if(!e||e.dead)return out;for(const s of G.sys)if(s.built&&s.built.tic_ist===e.id&&out.indexOf(s.id)<0&&this.station(e,s.id))out.push(s.id);return out;},
+ /* istasyon uç kapasitesi: sistemde koloni Ticaret Limanı yoksa (routeVolume orada 0 sayar) istasyon ucu stationVolume ekler; koloni limanlı
+    sistemde ek yok (çift sayım yok). Eski dünyada istasyon-yalnız uç hiç geçerli olmadığından mevcut hatların hacmi aynen kalır. */
+ /* Otomatik (açık seçimsiz) planda uçlar K0 gibi koloni limanlarıdır; devletin hiç koloni limanı yoksa istasyonları. İstasyon açık seçimde
+    (form / PortPick / MP source-target) her zaman uç olabilir. Böylece AI'nın eski karar ETA'sı (tradeHubs) ile gerçek plan ayrışmaz. */
+ autoTerminals(e){const h=e?tradeHubs(e):[];return h.length||!e?h:this.terminals(e);},
+ stationVolume:12,
+ stationOnly(id){const s=G.sys[id];return !!s&&s.built?.tic_ist!==undefined&&!s.planets.some(p=>p.col?.b?.liman>0);},
+ volume(e,from,to){return routeVolume(e,from,to)+this.stationVolume*(Number(this.stationOnly(from))+Number(this.stationOnly(to)));},
+ /* pakt kaynaklı ticari transit: karşılıklı yürürlükteki genel ticaret anlaşması (pact) iki tarafa birbirinin ticari limanlarından /
+    istasyonlarından aktarma hakkı verir; ayrı kayıt yazılmaz (Save8 aynı), pakt bitince kendiliğinden biter. Askerî geçiş / görüş DEĞİL. */
+ /* TİCARET-ACİL-EKSİKLER.0: kapasite reddinin görünür gerekçesi: yön (çıkış → varış), miktar, hattın birleşik sefer kapasitesi (aylık
+    sınırda: zaten taşınan aylık hacim) ve sığan miktar önerisi. Karşı tarafın stoğu / liman seviyesi ayrıca söylenmez (yalnız birleşik hat değeri). */
+ capacityText(e,source,target,amount,fixed=false,already=null){
+  const cap=Math.floor(this.volume(e,source,target)),n=id=>G.sys[id]?.name||'?',r=x=>Math.round(x*10)/10;
+  const head=already===null?(fixed?'Seçilen hattın sefer kapasitesi bu miktar için yetersiz':'Sefer miktarı yol kapasitesini aşıyor'):'Aylık hat kapasitesi dolu';
+  const body=already===null?n(source)+' → '+n(target)+': '+r(amount)+' birim > '+cap+' birim/sefer':
+   n(source)+' → '+n(target)+': bu hatta zaten '+r(already)+' birim/ay taşınıyor; eklenince '+r(amount)+' > '+cap+' birim/ay';
+  const room=already===null?cap:Math.max(0,Math.floor(cap-already));
+  return head+' · '+body+' · '+(room>0?'en çok '+room+' birim ya da başka liman çifti / daha seyrek sefer seç':'başka liman çifti ya da daha seyrek sefer seç');
+ },
+ /* TİCARET-ACİL-EKSİKLER.0: ticaret penceresinin stok / aylık net görünümü — tek yetki kuralı (econRight):
+    kendi devlet 'self' → tam; istihbarat ≥3 'intel' → standart mal + stratejik miktar / net; karşılıklı yürürlükte ticaret paktı (savaş /
+    yaptırım yok) 'pact' → standart 5 malın stok + aylık neti, stratejikte yalnız var / yok. Yetki yoksa {level:null} (arayüz '?', asla 0).
+    MP misafiri hiçbir yabancı değeri kendi aynasından türetmez: yalnız host'un yetki denetleyip gönderdiği G.p.mpEcon[ortak] okunur. */
+ econRight(v,o){
+  if(!v||!o||o.dead)return null;if(v===o)return 'self';
+  if(intelOf(v,o.id)>=3)return 'intel';
+  return this.pactRight(o,v)&&!!v.contact?.[o.id]&&!!o.contact?.[v.id]?'pact':null;
+ },
+ econView(v,o){
+  if(!v||!o)return null;
+  if(v!==o&&typeof MP6Stars!=='undefined'&&MP6Stars.S?.on){const d=v.mpEcon?.[o.id];return d&&typeof d==='object'&&d.level?d:{level:null};}
+  return this.econView0(v,o);
+ },
+ econView0(v,o){
+  const level=this.econRight(v,o);if(!level)return {level:null};
+  const r1=x=>Math.round((+x||0)*10)/10,out={level,res:{},inc:{}};
+  for(const k of this.resources){out.res[k]=Math.floor(o.res[k]||0);out.inc[k]=r1(o.inc?.[k]);}
+  if(G.cfg.strategic){out.strat={};
+   for(const k of STRATEGIC_IDS){
+    const amount=Math.floor(o.res[k]||0),detail=level!=='pact';let deposit=false,produce=false;
+    for(const c of o.colonies){const sy=G.sys[c.s],p=sy?.planets[c.p];if(!p||p.owner!==o.id||p.strategic!==k)continue;
+     if(v===o||strategicDepositKnown(v,sy,p))deposit=true;if(p.col?.b?.[STRATEGIC[k].mine]>0)produce=true;}
+    out.strat[k]={deposit,stock:amount>0,produce,sell:v!==o&&amount>0&&!!this.strategicLogistics(v,o)&&!this.pairGate(o,v,true),amount:detail?amount:null,inc:detail?r1(o.inc?.[k]):null};
+   }}
+  if(level==='self'){const out0={},in0={};
+   for(const c of this.state().contracts){if(this.closed(c))continue;for(const l of c.legs){const m=l.v*30/l.every;if(l.e===o.id)out0[l.r]=r1((out0[l.r]||0)+m);if(l.to===o.id)in0[l.r]=r1((in0[l.r]||0)+m);}}
+   out.contracts={out:out0,in:in0};}
+  return out;
+ },
+ pactRight(owner,carrier){return !!owner&&!!carrier&&owner!==carrier&&!!owner.pact?.[carrier.id]&&!!carrier.pact?.[owner.id]&&!tradeBlocked(owner,carrier);},
+ transitInfo(owner,carrier){const end=owner?.portTransit?.[carrier?.id];const f=carrier&&findFed(carrier);
+  return {open:!!owner&&!!carrier&&this.portRight(owner,carrier),pact:this.pactRight(owner,carrier),permit:end>G.day?end:null,fed:!!(f?.laws?.ticaret&&f.members.includes(owner?.id))};},
  pairBlock(a,b,once=false){
   if(!a||!b||a===b||a.dead||b.dead||a.wild||b.wild||a.crisisSide||b.crisisSide)return ['portInvalid','Taraflardan biri geçerli değil'];
   if(a.war[b.id]||b.war[a.id])return ['atWar','Savaş nedeniyle ticaret kapalı'];
@@ -41,6 +101,7 @@ const Commerce={
   if(!owner||owner.dead||!carrier.contact?.[owner.id]||!owner.contact?.[carrier.id]||owner.war[carrier.id]||carrier.war[owner.id]||
      diploBlocked(owner,carrier)||embargoOn(owner,carrier.id)||embargoOn(carrier,owner.id))return false;
   if(owner.portTransit?.[carrier.id]>G.day||grants?.has(owner.id+':'+carrier.id))return true;
+  if(this.pactRight(owner,carrier))return true;   /* TİCARET-ACİL-EKSİKLER.0: pakt sürerken süresiz, iki yön */
   const f=findFed(carrier);
   return !!(f?.laws?.ticaret&&f.members.includes(owner.id));
  },
@@ -55,8 +116,8 @@ const Commerce={
    s.planets.some(p=>p.col?.b?.liman>0&&this.identifiedPort(a,s,G.emps[p.owner])&&this.portRight(G.emps[p.owner],a,grants));
  },
  capacity(a,from,to,extended=false){
-  const ordinary=routeVolume(a,from,to);
-  return extended?ordinary+8*Number(G.sys[from].built?.tic_ist!==undefined)+8*Number(G.sys[to].built?.tic_ist!==undefined):ordinary;
+  if(!extended)return this.volume(a,from,to);
+  return routeVolume(a,from,to)+8*Number(G.sys[from].built?.tic_ist!==undefined)+8*Number(G.sys[to].built?.tic_ist!==undefined);
  },
  openEdge(a,b,from,to,extended=false,grants){
   const s=G.sys[to];
@@ -110,7 +171,7 @@ const Commerce={
   if(!Number.isInteger(it.source)||!Number.isInteger(it.target)||!this.port(a,it.source)||!this.port(b,it.target)||it.source===it.target)return 'Çıkış veya varış limanı geçerli değil';
   if(G.sys[it.source].cr>0||G.sys[it.target].cr>0)return 'Ticaret limanı aktif çatışma / abluka altında';
   if(!Number.isInteger(it.every)||it.every<30||it.every>180||!Number.isInteger(it.months)||it.months<3||it.months>120)return 'Sıklık 30–180 gün, süre 3–120 ay olmalı';
-  if(it.v>routeVolume(a,it.source,it.target))return 'Sefer miktarı yol kapasitesini aşıyor';
+  if(it.v>this.volume(a,it.source,it.target))return this.capacityText(a,it.source,it.target,it.v);
   const route=rare||live||grants?.size
    ?this.route(a,b,it.source,it.target,{grants,volume:it.v,extended:!!it.extended,avoidObserved:rare})
    :this.aiQuoteRoute(a,b,it.source,it.target,it.v);
@@ -131,7 +192,7 @@ const Commerce={
    if(!once){for(const it of goods)legs.push({...it,e:from.id,to:to.id});continue;}
    const gate=this.pairGate(from,to,true);if(gate)return {why:gate};
    const amount=goods.reduce((sum,i)=>sum+i.v,0),rare=goods.every(i=>isStrategicResource(i.r));
-   let best=null,S=tradeHubs(from),D=tradeHubs(to);
+   let best=null,S=this.autoTerminals(from),D=this.autoTerminals(to);
    /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti (normalizeDeal tek çift garantiler) yalnız o hatta denenir; otomatik limana dönüş YOK.
       Karşı tarafın limanı yalnız teklifi verenin tanıdığı limansa kabul edilir (bilinmeyen / limansız sistem aynı genel gerekçe). */
    const fixed=goods.find(i=>i.source!==undefined);
@@ -141,14 +202,14 @@ const Commerce={
     if(!own(from,fixed.source))return {why:'Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil'};
     if(!own(to,fixed.target))return {why:'Seçilen varış limanı alıcının bilinen ticaret limanı değil'};
     if(G.sys[fixed.source].cr>0||G.sys[fixed.target].cr>0)return {why:'Seçilen liman aktif çatışma / abluka altında'};
-    if(amount>routeVolume(from,fixed.source,fixed.target))return {why:'Seçilen hattın sefer kapasitesi bu miktar için yetersiz'};
+    if(amount>this.volume(from,fixed.source,fixed.target))return {why:this.capacityText(from,fixed.source,fixed.target,amount,true)};
     S=[fixed.source];D=[fixed.target];
    }else
    /* STRATEJİK-TALEP.1: near>0 (yalnız AI stratejik alım önizlemesi) her yanda karşı tarafa düz çizgide en yakın near liman; verilmezse tüm çiftler aynen */
    if(near>0){const gap=(id,set)=>Math.min(...set.map(o=>dist(G.sys[id],G.sys[o])));
     const S0=S.slice().sort((x,y)=>gap(x,D)-gap(y,D)||x-y).slice(0,near);D=D.slice().sort((x,y)=>gap(x,S0)-gap(y,S0)||x-y).slice(0,near);S=S0;}
    for(const source of S)for(const target of D){
-    if(source===target||G.sys[source].cr>0||G.sys[target].cr>0||amount>routeVolume(from,source,target))continue;
+    if(source===target||G.sys[source].cr>0||G.sys[target].cr>0||amount>this.volume(from,source,target))continue;
     const options={grants,volume:amount,avoidObserved:rare};
     const local=this.route(from,to,source,target,options);
     const path=local||(rare&&this.route(from,to,source,target,{...options,extended:true}));if(!path)continue;
@@ -172,7 +233,7 @@ const Commerce={
    const from=G.emps[l.e],why=this.legGate(from,G.emps[l.to],l,{stock:!proposal,once,grants,pact:all.some(i=>i.t==='pact')||this.boardSignRight()});if(why)return {why};
    const onLine=i=>i.e===l.e&&i.source===l.source&&i.target===l.target;
    const used=active.flatMap(c=>c.legs).concat(legs).filter(onLine).reduce((sum,i)=>sum+i.v*30/i.every,0);
-   if(used>routeVolume(from,l.source,l.target)+1e-7)return {why:'Aylık hat kapasitesi dolu'};
+   if(used>this.volume(from,l.source,l.target)+1e-7)return {why:this.capacityText(from,l.source,l.target,used,false,used-l.v*30/l.every)};
   }
   if(!proposal&&legs.some(l=>l.extended))for(const giver of [a,b]){
    const fuel=legs.filter(l=>l.e===giver.id).reduce((sum,l)=>sum+(l.fuel||0),0);
@@ -224,7 +285,7 @@ const Commerce={
  lineHasCapacity(a,source,target,volume,every){
   const reserved=(G.commerce?.contracts||[]).filter(c=>!this.closed(c)).reduce((n,c)=>n+c.legs
    .filter(l=>l.e===a.id&&l.source===source&&l.target===target).reduce((sum,l)=>sum+l.v*30/l.every,0),0);
-  return reserved+volume*30/every<=routeVolume(a,source,target)+1e-7;
+  return reserved+volume*30/every<=this.volume(a,source,target)+1e-7;
  },
  preview(a,b,source,target,volA=0,volB=0,every=30){
   const closed=(code,why)=>({open:false,stops:[],missing:[],missingPermitOwners:[],code,why});
@@ -234,7 +295,7 @@ const Commerce={
   if(source===target||!this.port(a,source)||!this.port(b,target))return closed('portInvalid','Çıkış veya varış limanı geçerli değil');
   if(G.sys[source].cr>0||G.sys[target].cr>0||G.raids?.[this.key(source,target)]>G.day)
    return closed('blockade','Ticaret hattı aktif çatışma, abluka veya baskın nedeniyle kapalı');
-  if(volA>routeVolume(a,source,target)||volB>routeVolume(b,target,source))return closed('capacity','Sefer miktarı yol kapasitesini aşıyor');
+  if(volA>this.volume(a,source,target)||volB>this.volume(b,target,source))return closed('capacity',volA>this.volume(a,source,target)?this.capacityText(a,source,target,volA):this.capacityText(b,target,source,volB));
   if(!this.lineHasCapacity(a,source,target,volA,every)||!this.lineHasCapacity(b,target,source,volB,every))
    return closed('capacity','Aylık hat kapasitesi dolu');
   const plan=this.transitPlan(a,b,source,target,{volA,volB});
@@ -299,7 +360,7 @@ const Commerce={
    const sameLine=i=>i.e===l.e&&i.source===l.source&&i.target===l.target;
    const used=st.convoys.filter(v=>sameLine(v)&&v.started>G.day-30).reduce((sum,v)=>sum+v.loaded,0);
    const pending=legs.filter(sameLine).reduce((sum,i)=>sum+i.v,0);
-   if(used+pending+l.v>routeVolume(a,l.source,l.target)+1e-7){
+   if(used+pending+l.v>this.volume(a,l.source,l.target)+1e-7){
     c.status='waiting';c.reason='Son 30 günlük rota kapasitesi dolu; yük depoda bekliyor';return false;
    }
    const options={volume:l.v,extended:!!l.extended};
@@ -781,6 +842,7 @@ const Commerce={
  // Sahibin kararı değişmez (AI: aiRespond; insan: gelen kutusu / MP bekleyen teklif). 30 gün bekleme; Etki ya da kullanım yoksa istemez.
  aiPermitRenew(c){
   for(const o of G.emps){const end=o.portTransit?.[c.id];if(o===c||o.dead||end===PORT_TRANSIT_PERMANENT||!(end>G.day)||end-G.day>PORT_TRANSIT_RENEW)continue;
+   if(this.pactRight(o,c))continue;   /* TİCARET-ACİL-EKSİKLER.0: pakt sürdükçe ticari transit zaten açık; 36 ◈ yenileme istenmez */
    const key='portRenew:'+o.id;if(c.aiTalk?.[key]?.until>G.day||c.res.etk-this.transitPay<40||!this.permitUsers(o,c).length)continue;
    const offer={from:c.id,to:o.id,give:[{t:'res',r:'etk',v:this.transitPay}],want:[{t:'portTransit'}]};if(!dealQuote(offer).ok)continue;
    (c.aiTalk||={})[key]={until:G.day+30,reason:'Liman izni yenileme'};
@@ -806,7 +868,7 @@ const Commerce={
   for(const o of G.emps){const g=o.portTransit;if(!g||o.dead)continue;
    for(const [cid,end] of Object.entries(g)){const c=G.emps[cid];if(!c||c.dead||!Number.isFinite(end)||end===PORT_TRANSIT_PERMANENT)continue;const ho=this.human(o),hc=this.human(c);if(!ho&&!hc)continue;
     const th=this.permitWarnAt.find(n=>end-n>d0&&end-n<=G.day);if(th===undefined)continue;
-    const when=th>0?th+' gün sonra (gün '+Math.floor(end)+') bitiyor':'süresi doldu';
+    const when=(th>0?th+' gün sonra (gün '+Math.floor(end)+') bitiyor':'süresi doldu')+(this.pactRight(o,c)?' · ticaret anlaşması sürdükçe ticari transit yine açık':'');
     if(hc){const used=this.permitUsers(o,c);if(typeof transitNote==='function')transitNote([c.id],'⚓ '+o.name+' liman transit iznin '+when+(used.length?' · etkilenen sözleşme '+used.map(id=>'#'+id).join(', '):'')+(th>0?' · yenilemek için müzakere masasından izni yeniden iste':''),th>0?'sci':'war',0);}
     if(ho&&typeof transitNote==='function')transitNote([o.id],'⚓ '+c.name+' için verdiğin liman transit izni '+when,'sci',0);}}
  },

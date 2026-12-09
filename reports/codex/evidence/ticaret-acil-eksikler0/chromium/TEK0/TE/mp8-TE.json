@@ -1,0 +1,207 @@
+{
+ "results": [
+  {
+   "name": "TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 8198
+  },
+  {
+   "name": "TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu",
+   "status": "PASS",
+   "ms": 1868
+  },
+  {
+   "name": "TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:48:92\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:46:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+  },
+  {
+   "name": "TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: B formu açık\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:65:83\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:64:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+  },
+  {
+   "name": "TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan",
+   "status": "FAIL",
+   "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at wait (/home/user/Star/tests/browser-mp8.cjs:97:40)\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:76:10\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:73:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+  },
+  {
+   "name": "TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: {\"status\":\"rejected\",\"code\":\"rules:rules\",\"detail\":[\"Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil\"]}\n\n'rejected' !== 'ok'\n\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:102:95\n    at async test (/home/user/Star/tests/browser-mp8.cjs:92:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:90:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:591:18"
+  }
+ ],
+ "metrics": {
+  "scen": "TE",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 314,
+    "buildMs": 341,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 386,
+    "buildMs": 408,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 3.4,
+      "p95": 4.1,
+      "max": 4.1
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 19,
+     "dom": 755,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 25,
+       "p95": 25,
+       "max": 25
+      },
+      "refresh": {
+       "n": 1,
+       "med": 5.3,
+       "p95": 5.3,
+       "max": 5.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 724,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 26,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 31.3,
+       "p95": 31.3,
+       "max": 31.3
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.4,
+       "p95": 1.4,
+       "max": 1.4
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 732,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 24184,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "te": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "F": {
+    "z": 4,
+    "zName": "Tharrar Lejyonu",
+    "bName": "Saf Akıl Ağı",
+    "cName": "Yeşil Birlik",
+    "home": 41,
+    "st": 87,
+    "t1": 21,
+    "rare": "nul",
+    "strategic": true,
+    "depth": [
+     1,
+     2
+    ]
+   }
+  },
+  "errors": []
+ }
+}

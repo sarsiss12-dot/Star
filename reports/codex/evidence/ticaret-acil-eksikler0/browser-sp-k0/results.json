@@ -1,0 +1,193 @@
+{
+ "results": [
+  {
+   "name": "800x360 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: istasyon seçeneği: [{\"v\":30,\"t\":\"Ithkrim-95\"}]\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:76:47\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:68:3"
+  },
+  {
+   "name": "800x360 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: []\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:88:12\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:81:3"
+  },
+  {
+   "name": "800x360 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: yükseklik 38\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:95:87\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:94:3"
+  },
+  {
+   "name": "800x360 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: imzalanmadı: Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez.\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:115:12\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:106:3"
+  },
+  {
+   "name": "800x360 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı",
+   "status": "FAIL",
+   "error": "page.evaluate: TypeError: Cannot set properties of null (setting 'value')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:55)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:121:16\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:119:3"
+  },
+  {
+   "name": "800x360 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler",
+   "status": "FAIL",
+   "error": "page.waitForSelector: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#giftPreviewSel') to be visible\u001b[22m\n\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:134:98\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:133:3"
+  },
+  {
+   "name": "800x360 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır",
+   "status": "PASS",
+   "bar": {
+    "l": 462,
+    "t": 160.203125,
+    "r": 792,
+    "bt": 352
+   },
+   "titleY": 58,
+   "tools": 0,
+   "speed": 0,
+   "drawn": 1,
+   "mode": "diplomasi"
+  },
+  {
+   "name": "844x390 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: istasyon seçeneği: [{\"v\":30,\"t\":\"Ithkrim-95\"}]\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:76:47\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:68:3"
+  },
+  {
+   "name": "844x390 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: []\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:88:12\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:81:3"
+  },
+  {
+   "name": "844x390 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: yükseklik 38\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:95:87\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:94:3"
+  },
+  {
+   "name": "844x390 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: imzalanmadı: Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez.\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:115:12\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:106:3"
+  },
+  {
+   "name": "844x390 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı",
+   "status": "FAIL",
+   "error": "page.evaluate: TypeError: Cannot set properties of null (setting 'value')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:55)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:121:16\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:119:3"
+  },
+  {
+   "name": "844x390 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler",
+   "status": "FAIL",
+   "error": "page.waitForSelector: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#giftPreviewSel') to be visible\u001b[22m\n\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:134:98\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:133:3"
+  },
+  {
+   "name": "844x390 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır",
+   "status": "PASS",
+   "bar": {
+    "l": 506,
+    "t": 190.203125,
+    "r": 836,
+    "bt": 382
+   },
+   "titleY": 58,
+   "tools": 0,
+   "speed": 0,
+   "drawn": 1,
+   "mode": "diplomasi"
+  },
+  {
+   "name": "915x412 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: istasyon seçeneği: [{\"v\":30,\"t\":\"Ithkrim-95\"}]\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:76:47\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:68:3"
+  },
+  {
+   "name": "915x412 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: []\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:88:12\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:81:3"
+  },
+  {
+   "name": "915x412 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: yükseklik 38\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:95:87\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:94:3"
+  },
+  {
+   "name": "915x412 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: imzalanmadı: Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez.\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:115:12\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:106:3"
+  },
+  {
+   "name": "915x412 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı",
+   "status": "FAIL",
+   "error": "page.evaluate: TypeError: Cannot set properties of null (setting 'value')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:55)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:121:16\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:119:3"
+  },
+  {
+   "name": "915x412 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler",
+   "status": "FAIL",
+   "error": "page.waitForSelector: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#giftPreviewSel') to be visible\u001b[22m\n\n    at /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:134:98\n    at async test (/home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:27:15)\n    at async /home/user/Star/tests/browser-ticaret-acil-eksikler0-sp.cjs:133:3"
+  },
+  {
+   "name": "915x412 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır",
+   "status": "PASS",
+   "bar": {
+    "l": 577,
+    "t": 212.203125,
+    "r": 907,
+    "bt": 404
+   },
+   "titleY": 58,
+   "tools": 0,
+   "speed": 0,
+   "drawn": 1,
+   "mode": "diplomasi"
+  }
+ ],
+ "metrics": {
+  "root": "/tmp/claude-0/s/356252736442/scratchpad/k0-tae",
+  "base": true,
+  "views": {
+   "800x360": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "st": 0,
+     "t1": 36,
+     "rare": "nul",
+     "strategic": true,
+     "depth": [
+      1,
+      2
+     ]
+    },
+    "stratN": 2,
+    "errors": []
+   },
+   "844x390": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "st": 0,
+     "t1": 36,
+     "rare": "nul",
+     "strategic": true,
+     "depth": [
+      1,
+      2
+     ]
+    },
+    "stratN": 2,
+    "errors": []
+   },
+   "915x412": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "st": 0,
+     "t1": 36,
+     "rare": "nul",
+     "strategic": true,
+     "depth": [
+      1,
+      2
+     ]
+    },
+    "stratN": 2,
+    "errors": []
+   }
+  }
+ }
+}

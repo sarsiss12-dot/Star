@@ -79,6 +79,11 @@ function build(meId,o={}){
   if(mine.luxGrant&&typeof mine.luxGrant==='object')mine.luxGrant=Object.fromEntries(Object.entries(mine.luxGrant).map(([k,g])=>[k,piN(g)]));   /* MP-TECHLUX.0: kendisine verilen lüks erişimleri (veren kimliği π) */
   if(me.luxGrant&&typeof me.luxGrant==='object'&&typeof luxGrantStatus==='function')mine.mpLuxGrant=Object.fromEntries(Object.keys(me.luxGrant).map(k=>{const s=luxGrantStatus(me,k);return [k,s.ok?{ok:true}:{ok:false,code:s.code}];}));   /* MP-DIPLO5 NF-2b: hakkın durumunu host hesaplar (misafir verenin kolonilerini bilmez); yalnız durum kodu */
   if(typeof spynetPoolView==='function'){const pv=spynetPoolView(me);if(pv&&Object.keys(pv).length)mine.mpPooled=Object.fromEntries(Object.entries(pv).map(([t,l])=>[piN(+t),l]));}   /* MP-DIPLO5 NF-3: havuz düzeyi (host hesaplar; yalnız temaslı hedef, ortak kimliği yok) */
+  /* TİCARET-ACİL-EKSİKLER.0: ticaret penceresinin ortak stok / aylık net görünümü — host kanonik yetkiyle (Commerce.econView0: karşılıklı pakt ya da
+     istihbarat ≥3) yalnız hakkı olan temaslı ortak için hesaplar; yetkisiz devlet için hiç alan yok (misafir '?' gösterir). Pakt bozulunca sonraki
+     aynada kayıt düşer. Yabancı kabuğun res / inc alanları AYNEN sıfır / boş kalır (görünürlük beyaz listesi değişmedi). */
+  delete mine.mpEcon;
+  if(typeof Commerce!=='undefined'&&typeof Commerce.econView0==='function'){const ev={};for(const o of G.emps){if(o===me||o.dead||!contacted(o.id))continue;const d=Commerce.econView0(me,o);if(d&&d.level&&d.level!=='self')ev[pi(o.id)]=d;}if(Object.keys(ev).length)mine.mpEcon=ev;}
   if(Array.isArray(mine.spynetLog))mine.spynetLog=mine.spynetLog.filter(r=>r&&Number.isInteger(r.o)).map(r=>({o:piN(r.o),d:r.d,why:String(r.why||'')}));   /* MP-DIPLO5 NF-3: biten ağlar (π) */
   if(Array.isArray(mine.luxGrantLog))mine.luxGrantLog=mine.luxGrantLog.filter(r=>r&&typeof r==='object').map(r=>({k:String(r.k),g:Number.isInteger(r.g)&&r.g>=0?piN(r.g):-1,d:r.d,why:String(r.why||'')}));   /* MP-DIPLO5 NF-2b: biten haklar (veren π) */
   if(Array.isArray(mine.warPledges))mine.warPledges=mine.warPledges.filter(p=>p&&Number.isInteger(p.to)&&Number.isInteger(p.target)).map(p=>({...p,to:piN(p.to),target:piN(p.target)}));   /* MP-WARON.0: kendi verdiği savaş sözleri */

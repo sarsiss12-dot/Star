@@ -1,0 +1,33 @@
+=== SPTT 2026-12-09T09:20:33Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-ticaret-tamamlama node tests/browser-ticaret-tamamlama0-sp.cjs
+FAIL 800x360 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok
+taslakta 25 mineral
+
+undefined !== 25
+
+PASS 800x360 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok
+PASS 800x360 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer
+PASS 800x360 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez
+FAIL 800x360 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → izin yalnız o devlet için, 360 gün
+dokunma noktası başka öğede: [data-a="dealSend"]
+FAIL 844x390 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok
+taslakta 25 mineral
+
+undefined !== 25
+
+PASS 844x390 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok
+PASS 844x390 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer
+PASS 844x390 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez
+FAIL 844x390 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → izin yalnız o devlet için, 360 gün
+dokunma noktası başka öğede: [data-a="dealSend"]
+FAIL 901x411 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok
+taslakta 25 mineral
+
+undefined !== 25
+
+PASS 901x411 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok
+PASS 901x411 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer
+PASS 901x411 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez
+FAIL 901x411 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → izin yalnız o devlet için, 360 gün
+dokunma noktası başka öğede: [data-a="dealSend"]
+GEÇEN: 9 KALAN: 6
+EXIT 1

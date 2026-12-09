@@ -1,0 +1,588 @@
+{
+ "pass": 24,
+ "fail": 0,
+ "results": [
+  {
+   "name": "800x360 Z1 hazır 30/90/180/360 + ±30; başlık ve özette seçili gerçek vade",
+   "status": "PASS",
+   "seen": [
+    "30 gün",
+    "90 gün",
+    "360 gün",
+    "180 gün"
+   ],
+   "ov": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "800x360 Z2 Süresiz aç → kapat → aç: sonlu süre geri gelir; açıkken gün düğmeleri pasif",
+   "status": "PASS",
+   "ok": true
+  },
+  {
+   "name": "800x360 Z3 30 karışık dokunuş (Süresiz anahtarı + hazır gün + şablon): aynı DOM kökleri, tam yeniden kurma 0, kaydırma / odak korunur, dünya değişmez",
+   "status": "PASS",
+   "full": 0,
+   "openMarket": 0,
+   "boardHtml": 0,
+   "boardView": 0,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 0,
+   "formChanged": 0,
+   "scrollReset": 0,
+   "focusLost": 0,
+   "btnReplaced": 0,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "keyboard": false,
+   "toggles": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "name": "800x360 Z4 Süresiz taslak şablon / mod / gezinmede korunur; sefer sıklığı ve sözleşme süresi bağımsız",
+   "status": "PASS",
+   "m0": {
+    "every": 30,
+    "months": 11
+   },
+   "m1": {
+    "every": 30,
+    "months": 11
+   }
+  },
+  {
+   "name": "800x360 Z7 yabancı süresiz ilan Pazar listesinde \"Süresiz\"; ham sayı yok",
+   "status": "PASS",
+   "h": "#6 · Karvar EgemenliğiSüresiz"
+  },
+  {
+   "name": "800x360 Z5 Süresiz ilan dokunuşla: until = boardOpenEnd, İlanlarım \"Süresiz\", büyük sayı yok; 2000 gün sonra açık; İPTAL → cancelled, ücret yok",
+   "status": "PASS",
+   "p": {
+    "n": 1,
+    "etk": 0,
+    "tab": "mine",
+    "id": 7,
+    "until": 9000000000000000,
+    "end": 9000000000000000,
+    "forever": true,
+    "born": 1.0401999999999998,
+    "due": true,
+    "rowHead": "#7 · AçıkSüresiz",
+    "json": "9000000000000000"
+   },
+   "later": {
+    "st": "open",
+    "left": 2000
+   },
+   "c": {
+    "st": "cancelled",
+    "paid": 0,
+    "etk": 0
+   }
+  },
+  {
+   "name": "800x360 Z6 sonlu 90 gün: İlanlarım \"90 gün\", until-1 açık, until günü expired (ücret yok)",
+   "status": "PASS",
+   "p": {
+    "id": 8,
+    "span": 90,
+    "head": "#8 · Açık90 gün"
+   },
+   "e": {
+    "a": "open",
+    "b": "expired",
+    "paid": 0
+   }
+  },
+  {
+   "name": "800x360 sayfa hatası yok",
+   "status": "PASS"
+  },
+  {
+   "name": "844x390 Z1 hazır 30/90/180/360 + ±30; başlık ve özette seçili gerçek vade",
+   "status": "PASS",
+   "seen": [
+    "30 gün",
+    "90 gün",
+    "360 gün",
+    "180 gün"
+   ],
+   "ov": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "844x390 Z2 Süresiz aç → kapat → aç: sonlu süre geri gelir; açıkken gün düğmeleri pasif",
+   "status": "PASS",
+   "ok": true
+  },
+  {
+   "name": "844x390 Z3 30 karışık dokunuş (Süresiz anahtarı + hazır gün + şablon): aynı DOM kökleri, tam yeniden kurma 0, kaydırma / odak korunur, dünya değişmez",
+   "status": "PASS",
+   "full": 0,
+   "openMarket": 0,
+   "boardHtml": 0,
+   "boardView": 0,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 0,
+   "formChanged": 0,
+   "scrollReset": 0,
+   "focusLost": 0,
+   "btnReplaced": 0,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "keyboard": false,
+   "toggles": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "name": "844x390 Z4 Süresiz taslak şablon / mod / gezinmede korunur; sefer sıklığı ve sözleşme süresi bağımsız",
+   "status": "PASS",
+   "m0": {
+    "every": 30,
+    "months": 11
+   },
+   "m1": {
+    "every": 30,
+    "months": 11
+   }
+  },
+  {
+   "name": "844x390 Z7 yabancı süresiz ilan Pazar listesinde \"Süresiz\"; ham sayı yok",
+   "status": "PASS",
+   "h": "#6 · Karvar EgemenliğiSüresiz"
+  },
+  {
+   "name": "844x390 Z5 Süresiz ilan dokunuşla: until = boardOpenEnd, İlanlarım \"Süresiz\", büyük sayı yok; 2000 gün sonra açık; İPTAL → cancelled, ücret yok",
+   "status": "PASS",
+   "p": {
+    "n": 1,
+    "etk": 0,
+    "tab": "mine",
+    "id": 7,
+    "until": 9000000000000000,
+    "end": 9000000000000000,
+    "forever": true,
+    "born": 1.0065999999999997,
+    "due": true,
+    "rowHead": "#7 · AçıkSüresiz",
+    "json": "9000000000000000"
+   },
+   "later": {
+    "st": "open",
+    "left": 2000
+   },
+   "c": {
+    "st": "cancelled",
+    "paid": 0,
+    "etk": 0
+   }
+  },
+  {
+   "name": "844x390 Z6 sonlu 90 gün: İlanlarım \"90 gün\", until-1 açık, until günü expired (ücret yok)",
+   "status": "PASS",
+   "p": {
+    "id": 8,
+    "span": 89.99999999999977,
+    "head": "#8 · Açık90 gün"
+   },
+   "e": {
+    "a": "open",
+    "b": "expired",
+    "paid": 0
+   }
+  },
+  {
+   "name": "844x390 sayfa hatası yok",
+   "status": "PASS"
+  },
+  {
+   "name": "915x412 Z1 hazır 30/90/180/360 + ±30; başlık ve özette seçili gerçek vade",
+   "status": "PASS",
+   "seen": [
+    "30 gün",
+    "90 gün",
+    "360 gün",
+    "180 gün"
+   ],
+   "ov": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "915x412 Z2 Süresiz aç → kapat → aç: sonlu süre geri gelir; açıkken gün düğmeleri pasif",
+   "status": "PASS",
+   "ok": true
+  },
+  {
+   "name": "915x412 Z3 30 karışık dokunuş (Süresiz anahtarı + hazır gün + şablon): aynı DOM kökleri, tam yeniden kurma 0, kaydırma / odak korunur, dünya değişmez",
+   "status": "PASS",
+   "full": 0,
+   "openMarket": 0,
+   "boardHtml": 0,
+   "boardView": 0,
+   "routeInfo": 0,
+   "post": 0,
+   "boxChanged": 0,
+   "formChanged": 0,
+   "scrollReset": 0,
+   "focusLost": 0,
+   "btnReplaced": 0,
+   "unsynced": 0,
+   "worldSame": true,
+   "ov": {
+    "boxW": 720,
+    "vw": 915,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "keyboard": false,
+   "toggles": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "name": "915x412 Z4 Süresiz taslak şablon / mod / gezinmede korunur; sefer sıklığı ve sözleşme süresi bağımsız",
+   "status": "PASS",
+   "m0": {
+    "every": 30,
+    "months": 11
+   },
+   "m1": {
+    "every": 30,
+    "months": 11
+   }
+  },
+  {
+   "name": "915x412 Z7 yabancı süresiz ilan Pazar listesinde \"Süresiz\"; ham sayı yok",
+   "status": "PASS",
+   "h": "#6 · Karvar EgemenliğiSüresiz"
+  },
+  {
+   "name": "915x412 Z5 Süresiz ilan dokunuşla: until = boardOpenEnd, İlanlarım \"Süresiz\", büyük sayı yok; 2000 gün sonra açık; İPTAL → cancelled, ücret yok",
+   "status": "PASS",
+   "p": {
+    "n": 1,
+    "etk": 0,
+    "tab": "mine",
+    "id": 7,
+    "until": 9000000000000000,
+    "end": 9000000000000000,
+    "forever": true,
+    "born": 1.0066,
+    "due": true,
+    "rowHead": "#7 · AçıkSüresiz",
+    "json": "9000000000000000"
+   },
+   "later": {
+    "st": "open",
+    "left": 2000
+   },
+   "c": {
+    "st": "cancelled",
+    "paid": 0,
+    "etk": 0
+   }
+  },
+  {
+   "name": "915x412 Z6 sonlu 90 gün: İlanlarım \"90 gün\", until-1 açık, until günü expired (ücret yok)",
+   "status": "PASS",
+   "p": {
+    "id": 8,
+    "span": 89.99999999999977,
+    "head": "#8 · Açık90 gün"
+   },
+   "e": {
+    "a": "open",
+    "b": "expired",
+    "paid": 0
+   }
+  },
+  {
+   "name": "915x412 sayfa hatası yok",
+   "status": "PASS"
+  }
+ ],
+ "metrics": {
+  "root": "/home/user/Star",
+  "base": false,
+  "views": {
+   "800x360": {
+    "z1": {
+     "seen": [
+      "30 gün",
+      "90 gün",
+      "360 gün",
+      "180 gün"
+     ],
+     "ov": {
+      "boxW": 720,
+      "vw": 800,
+      "hScroll": false,
+      "offscreen": []
+     }
+    },
+    "z2": {
+     "ok": true
+    },
+    "z3": {
+     "full": 0,
+     "openMarket": 0,
+     "boardHtml": 0,
+     "boardView": 0,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 0,
+     "formChanged": 0,
+     "scrollReset": 0,
+     "focusLost": 0,
+     "btnReplaced": 0,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 800,
+      "hScroll": false,
+      "offscreen": []
+     },
+     "keyboard": false,
+     "toggles": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "z5": {
+     "p": {
+      "n": 1,
+      "etk": 0,
+      "tab": "mine",
+      "id": 7,
+      "until": 9000000000000000,
+      "end": 9000000000000000,
+      "forever": true,
+      "born": 1.0401999999999998,
+      "due": true,
+      "rowHead": "#7 · AçıkSüresiz",
+      "json": "9000000000000000"
+     },
+     "later": {
+      "st": "open",
+      "left": 2000
+     },
+     "c": {
+      "st": "cancelled",
+      "paid": 0,
+      "etk": 0
+     }
+    },
+    "errors": []
+   },
+   "844x390": {
+    "z1": {
+     "seen": [
+      "30 gün",
+      "90 gün",
+      "360 gün",
+      "180 gün"
+     ],
+     "ov": {
+      "boxW": 720,
+      "vw": 844,
+      "hScroll": false,
+      "offscreen": []
+     }
+    },
+    "z2": {
+     "ok": true
+    },
+    "z3": {
+     "full": 0,
+     "openMarket": 0,
+     "boardHtml": 0,
+     "boardView": 0,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 0,
+     "formChanged": 0,
+     "scrollReset": 0,
+     "focusLost": 0,
+     "btnReplaced": 0,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 844,
+      "hScroll": false,
+      "offscreen": []
+     },
+     "keyboard": false,
+     "toggles": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "z5": {
+     "p": {
+      "n": 1,
+      "etk": 0,
+      "tab": "mine",
+      "id": 7,
+      "until": 9000000000000000,
+      "end": 9000000000000000,
+      "forever": true,
+      "born": 1.0065999999999997,
+      "due": true,
+      "rowHead": "#7 · AçıkSüresiz",
+      "json": "9000000000000000"
+     },
+     "later": {
+      "st": "open",
+      "left": 2000
+     },
+     "c": {
+      "st": "cancelled",
+      "paid": 0,
+      "etk": 0
+     }
+    },
+    "errors": []
+   },
+   "915x412": {
+    "z1": {
+     "seen": [
+      "30 gün",
+      "90 gün",
+      "360 gün",
+      "180 gün"
+     ],
+     "ov": {
+      "boxW": 720,
+      "vw": 915,
+      "hScroll": false,
+      "offscreen": []
+     }
+    },
+    "z2": {
+     "ok": true
+    },
+    "z3": {
+     "full": 0,
+     "openMarket": 0,
+     "boardHtml": 0,
+     "boardView": 0,
+     "routeInfo": 0,
+     "post": 0,
+     "boxChanged": 0,
+     "formChanged": 0,
+     "scrollReset": 0,
+     "focusLost": 0,
+     "btnReplaced": 0,
+     "unsynced": 0,
+     "worldSame": true,
+     "ov": {
+      "boxW": 720,
+      "vw": 915,
+      "hScroll": false,
+      "offscreen": []
+     },
+     "keyboard": false,
+     "toggles": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "z5": {
+     "p": {
+      "n": 1,
+      "etk": 0,
+      "tab": "mine",
+      "id": 7,
+      "until": 9000000000000000,
+      "end": 9000000000000000,
+      "forever": true,
+      "born": 1.0066,
+      "due": true,
+      "rowHead": "#7 · AçıkSüresiz",
+      "json": "9000000000000000"
+     },
+     "later": {
+      "st": "open",
+      "left": 2000
+     },
+     "c": {
+      "st": "cancelled",
+      "paid": 0,
+      "etk": 0
+     }
+    },
+    "errors": []
+   }
+  }
+ }
+}
