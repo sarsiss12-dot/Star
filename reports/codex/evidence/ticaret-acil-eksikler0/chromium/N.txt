@@ -1,0 +1,1 @@
+=== N 2026-12-09T09:00:00Z env MP8_SCEN=N STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/N node tests/browser-mp8.cjs
