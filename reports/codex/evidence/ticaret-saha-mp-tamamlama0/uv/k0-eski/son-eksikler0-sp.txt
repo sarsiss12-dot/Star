@@ -1,0 +1,49 @@
+PASS 800x360 V1 talep kartı → dokunuşla Liman izinleri: talep eden, limanlar, taşıyıcılar, bedel, son gün; taşma yok
+PASS 800x360 V2 ONAYLA → diğer sahibin onayı bekleniyor; izin / ödeme yok, başarı gösterilmez
+PASS 800x360 V3 ikinci sahip onaylar → Uygulandı, dört izin, X–Y sözleşmesi; sözleşmeler ekranına dönüş
+PASS 800x360 V4 yeni talep → REDDET → Reddedildi, izin / ödeme yok
+PASS 800x360 V5 süresi dolan talebin kartına dokunma → Süresi doldu, karar düğmesi yok, izin / ödeme yok
+FAIL 800x360 V6 izin yenileme: 40 gün kala YENİLEME İSTE → masada izin + 36 ◈ → TEKLİF → bitişten +360 (tek bedel)
+yenileme düğmesi
+
+false !== true
+
+PASS 800x360 V7 aktif ticaret hattı: Liman izinleri → Konvoylar / Sözleşmeler ekranına dönüş
+FAIL 800x360 V8 oyuncunun koridor talebi: sözleşme formu "Gereken transit izni" → GEREKEN LİMAN İZİNLERİNİ İSTE (dokunuş) → D'nin onayı beklenir → onaylanınca iki yön izinleri
+The input did not match the regular expression /Gereken transit izni/. Input:
+
+'İki yön için ticari liman izni gerekli · Kalavos → Rhaaephor-16 → Orrrus-62 · ~14 gün'
+
+PASS 844x390 V1 talep kartı → dokunuşla Liman izinleri: talep eden, limanlar, taşıyıcılar, bedel, son gün; taşma yok
+PASS 844x390 V2 ONAYLA → diğer sahibin onayı bekleniyor; izin / ödeme yok, başarı gösterilmez
+PASS 844x390 V3 ikinci sahip onaylar → Uygulandı, dört izin, X–Y sözleşmesi; sözleşmeler ekranına dönüş
+PASS 844x390 V4 yeni talep → REDDET → Reddedildi, izin / ödeme yok
+PASS 844x390 V5 süresi dolan talebin kartına dokunma → Süresi doldu, karar düğmesi yok, izin / ödeme yok
+FAIL 844x390 V6 izin yenileme: 40 gün kala YENİLEME İSTE → masada izin + 36 ◈ → TEKLİF → bitişten +360 (tek bedel)
+yenileme düğmesi
+
+false !== true
+
+PASS 844x390 V7 aktif ticaret hattı: Liman izinleri → Konvoylar / Sözleşmeler ekranına dönüş
+FAIL 844x390 V8 oyuncunun koridor talebi: sözleşme formu "Gereken transit izni" → GEREKEN LİMAN İZİNLERİNİ İSTE (dokunuş) → D'nin onayı beklenir → onaylanınca iki yön izinleri
+The input did not match the regular expression /Gereken transit izni/. Input:
+
+'İki yön için ticari liman izni gerekli · Kalavos → Rhaaephor-16 → Orrrus-62 · ~14 gün'
+
+PASS 901x411 V1 talep kartı → dokunuşla Liman izinleri: talep eden, limanlar, taşıyıcılar, bedel, son gün; taşma yok
+PASS 901x411 V2 ONAYLA → diğer sahibin onayı bekleniyor; izin / ödeme yok, başarı gösterilmez
+PASS 901x411 V3 ikinci sahip onaylar → Uygulandı, dört izin, X–Y sözleşmesi; sözleşmeler ekranına dönüş
+PASS 901x411 V4 yeni talep → REDDET → Reddedildi, izin / ödeme yok
+PASS 901x411 V5 süresi dolan talebin kartına dokunma → Süresi doldu, karar düğmesi yok, izin / ödeme yok
+FAIL 901x411 V6 izin yenileme: 40 gün kala YENİLEME İSTE → masada izin + 36 ◈ → TEKLİF → bitişten +360 (tek bedel)
+yenileme düğmesi
+
+false !== true
+
+PASS 901x411 V7 aktif ticaret hattı: Liman izinleri → Konvoylar / Sözleşmeler ekranına dönüş
+FAIL 901x411 V8 oyuncunun koridor talebi: sözleşme formu "Gereken transit izni" → GEREKEN LİMAN İZİNLERİNİ İSTE (dokunuş) → D'nin onayı beklenir → onaylanınca iki yön izinleri
+The input did not match the regular expression /Gereken transit izni/. Input:
+
+'İki yön için ticari liman izni gerekli · Kalavos → Rhaaephor-16 → Orrrus-62 · ~14 gün'
+
+GEÇEN: 18 KALAN: 6
