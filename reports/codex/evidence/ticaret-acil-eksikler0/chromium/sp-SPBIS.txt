@@ -1,0 +1,2 @@
+=== SPBIS 2026-12-09T09:18:59Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-borsa-ilan-suresiz node tests/browser-borsa-ilan-suresiz0-sp.cjs
+PASS 800x360 Z1 hazır 30/90/180/360 + ±30; başlık ve özette seçili gerçek vade
