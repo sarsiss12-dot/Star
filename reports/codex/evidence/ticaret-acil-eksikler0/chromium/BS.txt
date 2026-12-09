@@ -1,0 +1,1 @@
+=== BS 2026-12-09T09:02:42Z env MP8_SCEN=BS STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/BS node tests/browser-mp8.cjs
