@@ -34,4 +34,4 @@ PASS ulu-9-s404-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
 PASS ulu-9-s42-m120.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
 PASS ulu-9-s42-m60.sav.json adayda açılır, yeniden kayıt bayt bayt aynı
 GEÇEN: 35 KALAN: 0
-EXIT 0
+DONE
