@@ -1,0 +1,14 @@
+SPTT U5 aralıklı FAIL tanısı (TİCARET-SAHA-MP-TAMAMLAMA.0)
+
+Belirti: "dokunma noktası başka öğede: [data-a="dealAdd"][data-x="give:portTransit"]" (ilk regresyon zincirinde 800x360 1 kez).
+Eski test (sabit 250 ms bekleme), sessiz makine, 4'er koşu:
+  aday  14/1, 12/3, 13/2, 12/3   (U5 FAIL 9)
+  K0    14/1, 14/1, 14/1, 14/1   (U5 FAIL 4)   -> K0'dan gelen yarış, bu fazın değişikliği değil
+Tanı iletisi eklendi (beklenti değişmedi); iki koşudan örnek:
+  noktadaki: yok · nokta -689,240 · görünüm 800x360 · şimdiki rect -778,218,178,44 · animasyon diploPane:running;dpBox dcBox:running
+  noktadaki: yok · nokta -777,266 · görünüm 901x411 · şimdiki rect -879,244,204,44 · animasyon diploPane:running;dpBox dcBox:running
+Kök: #diploPane .dpBox açılışta slideR .2s (translateX(-100%) -> none, index.html); test UI.openDeal sonrası sabit 250 ms bekleyip
+ölçüyordu; yük altında animasyonun ilk karesi gecikince düğme hâlâ ekran dışında (x<0) -> elementFromPoint null.
+Ürün hatası değil (kullanıcı ekrana gelen düğmeye dokunur). Test eşitlemesi: tap() hedefi taşıyan çalışan animasyon bitene dek bekler
+(koşul, en çok 3 sn; bitmezse dokunma noktası denetimi aynen FAIL verir). Zaman aşımı artırılmadı, beklenti gevşetilmedi.
+Sonra (sonra/): aday 15/0 x4, K0 15/0 x4, aday DPR2 + dokunma (800x360/844x390/915x412) 15/0 x2.
