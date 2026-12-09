@@ -1,0 +1,7121 @@
+{
+ "results": [
+  {
+   "name": "DA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 9033
+  },
+  {
+   "name": "DA0 başlangıç imzası: oda kodu, B / C devlet ve oyuncu kimlikleri, iki koltuk; ölçüm kancaları (salt okunur)",
+   "status": "PASS",
+   "ms": 1310
+  },
+  {
+   "name": "A1 B hattı 4 s kesilir → aynı kod / devlet / oyuncu, ikinci koltuk yok, kesikte host'a komut gitmez, ayna eşit; ilk gerçek tersane emri tam bir kez",
+   "status": "PASS",
+   "ms": 9515
+  },
+  {
+   "name": "A2 komut + sessiz ölüm + 30 s kopukluk (host 10 gün) → aynı devlet, en yeni ayna; bekleyen cid aynı cid ile tekrar: tek uygulama, açık yanıt; yanıt kaybı + aynı cid",
+   "status": "PASS",
+   "ms": 42103
+  },
+  {
+   "name": "A7 oyuncuya özel olay / teklif / host üretimi kopma öncesi ve sonrası: kendi kartı kendinde, ötekinde yok; karar ve kabul tam bir kez",
+   "status": "PASS",
+   "ms": 6555
+  },
+  {
+   "name": "A3 B sekmesi kapanır → aynı profilde yeni sekme aynı kodla aynı devlet; arka plan / ön plan (CDP frozen → active, host 5 gün): harita, gün, filolar, kontroller",
+   "status": "PASS",
+   "ms": 11416
+  },
+  {
+   "name": "A4 host hattı 6 s kesilir (2×): misafirler host yok görür, komut yerelde reddedilir, sahte sonuç yok, host zamanı durur; aynı odaya dönüş, B / C eşit, ilk filo emri tam bir kez",
+   "status": "PASS",
+   "ms": 11992
+  },
+  {
+   "name": "A6 saha belirtisi denemesi (harita durur / filo gitmez / kart gelmez): host gerçek döngüde, 5 s iz, dakikada bir filo emri, ortada B kopması, host karar penceresi",
+   "status": "PASS",
+   "ms": 184800
+  },
+  {
+   "name": "A5 aynı profil ikinci sekme → tek koltuk, çift ödeme yok; kimliksiz üçüncü profil X ve sahte jetonlu X B'nin devletini alamaz",
+   "status": "PASS",
+   "ms": 9464
+  }
+ ],
+ "metrics": {
+  "scen": "DA",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 208,
+    "buildMs": 237,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 303,
+    "buildMs": 337,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A1",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 793,
+    "buildMs": 807,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A1",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 882,
+    "buildMs": 927,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A1-emir",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 87,
+    "buildMs": 114,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A1-emir",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 167,
+    "buildMs": 192,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A2",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 101,
+    "buildMs": 136,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A2",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 186,
+    "buildMs": 235,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A2-tekrar",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     10,
+     10
+    ],
+    "mirrorEq": true,
+    "revMs": 129,
+    "buildMs": 166,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A2-tekrar",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 191,
+    "buildMs": 220,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A7-önce",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     11,
+     11
+    ],
+    "mirrorEq": true,
+    "revMs": 228,
+    "buildMs": 269,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A7-önce",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 345,
+    "buildMs": 377,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A7-sonra",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     13,
+     13
+    ],
+    "mirrorEq": true,
+    "revMs": 647,
+    "buildMs": 711,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A7-sonra",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 795,
+    "buildMs": 841,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A7-karar",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     15,
+     15
+    ],
+    "mirrorEq": true,
+    "revMs": 259,
+    "buildMs": 301,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A7-karar",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     11,
+     11
+    ],
+    "mirrorEq": true,
+    "revMs": 349,
+    "buildMs": 392,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A3-sekme",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     17,
+     17
+    ],
+    "mirrorEq": true,
+    "revMs": 409,
+    "buildMs": 428,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A3-sekme",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     11,
+     11
+    ],
+    "mirrorEq": true,
+    "revMs": 472,
+    "buildMs": 509,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A3-ön plan",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     18,
+     18
+    ],
+    "mirrorEq": true,
+    "revMs": 74,
+    "buildMs": 91,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A3-ön plan",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     13,
+     13
+    ],
+    "mirrorEq": true,
+    "revMs": 131,
+    "buildMs": 158,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A3-emir",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     19,
+     19
+    ],
+    "mirrorEq": true,
+    "revMs": 76,
+    "buildMs": 100,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A3-emir",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     14,
+     14
+    ],
+    "mirrorEq": true,
+    "revMs": 166,
+    "buildMs": 203,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A4",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     25,
+     25
+    ],
+    "mirrorEq": true,
+    "revMs": 525,
+    "buildMs": 542,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A4",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     20,
+     20
+    ],
+    "mirrorEq": true,
+    "revMs": 592,
+    "buildMs": 624,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A4-emir",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     26,
+     26
+    ],
+    "mirrorEq": true,
+    "revMs": 784,
+    "buildMs": 812,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A4-emir",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     20,
+     20
+    ],
+    "mirrorEq": true,
+    "revMs": 896,
+    "buildMs": 954,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A6-son",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     178,
+     178
+    ],
+    "mirrorEq": true,
+    "revMs": 428,
+    "buildMs": 486,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A6-son",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     176,
+     176
+    ],
+    "mirrorEq": true,
+    "revMs": 566,
+    "buildMs": 618,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A5",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     178,
+     178
+    ],
+    "mirrorEq": true,
+    "revMs": 102,
+    "buildMs": 142,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "A5",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     176,
+     176
+    ],
+    "mirrorEq": true,
+    "revMs": 172,
+    "buildMs": 205,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 7.8,
+      "p95": 7.8,
+      "max": 7.8
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 20,
+     "dom": 756,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 26.9,
+       "p95": 26.9,
+       "max": 26.9
+      },
+      "refresh": {
+       "n": 1,
+       "med": 2.2,
+       "p95": 2.2,
+       "max": 2.2
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 19,
+      "dom": 725,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 26,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 58.6,
+       "p95": 58.6,
+       "max": 58.6
+      },
+      "refresh": {
+       "n": 1,
+       "med": 5.3,
+       "p95": 5.3,
+       "max": 5.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 9725,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "dk": {
+   "trace": [
+    {
+     "label": "DA0",
+     "t": 1796835234968,
+     "host": {
+      "day": 1.22,
+      "worldRev": 8,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 0
+      },
+      "rng": "1958112829",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 3,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 20000,
+         "ala": 20000,
+         "ene": 20000,
+         "etk": 70
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 2,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 400,
+         "ala": 220,
+         "ene": 300,
+         "etk": 70
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 3,
+       "appliedRev": 3,
+       "gen": 1,
+       "mirrorAgeMs": 1119,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 69,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 2,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 2,
+       "appliedRev": 2,
+       "gen": 1,
+       "mirrorAgeMs": 2212,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 67,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 1,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A1-kesik",
+     "t": 1796835235778,
+     "host": {
+      "day": 1.22,
+      "worldRev": 8,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 0
+      },
+      "rng": "1958112829",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": false,
+        "mirrorRev": 3,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 20000,
+         "ala": 20000,
+         "ene": 20000,
+         "etk": 70
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 2,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 400,
+         "ala": 220,
+         "ene": 300,
+         "etk": 70
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": -1,
+       "hostOnline": false,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 3,
+       "appliedRev": 3,
+       "gen": 1,
+       "mirrorAgeMs": 1917,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 112,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 2,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 2,
+       "appliedRev": 2,
+       "gen": 1,
+       "mirrorAgeMs": 3018,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 102,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 1,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A1-dönüş",
+     "t": 1796835242500,
+     "host": {
+      "day": 1.22,
+      "worldRev": 9,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 0
+      },
+      "rng": "1958112829",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 5,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 20000,
+         "ala": 20000,
+         "ene": 20000,
+         "etk": 70
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 2,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 400,
+         "ala": 220,
+         "ene": 300,
+         "etk": 70
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 5,
+       "appliedRev": 5,
+       "gen": 3,
+       "mirrorAgeMs": 1152,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 490,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 2,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 2,
+       "appliedRev": 2,
+       "gen": 1,
+       "mirrorAgeMs": 9731,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 456,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 1,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A2-kesik",
+     "t": 1796835245148,
+     "host": {
+      "day": 11.22,
+      "worldRev": 24,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 0
+      },
+      "rng": "1958112829",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": false,
+        "mirrorRev": 7,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 2,
+        "res": {
+         "min": 19470,
+         "ala": 19880,
+         "ene": 20000,
+         "etk": 70
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 4,
+        "timer": true,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 400,
+         "ala": 220,
+         "ene": 300,
+         "etk": 70
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": -1,
+       "hostOnline": false,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 6,
+       "appliedRev": 6,
+       "gen": 3,
+       "mirrorAgeMs": 2080,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 640,
+       "lastCid": "j1_2_mlv6omkm63",
+       "lastResult": {
+        "cid": "j1_1_6ki4eaw6rp",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 3,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 4,
+       "appliedRev": 4,
+       "gen": 1,
+       "mirrorAgeMs": 224,
+       "day": 1.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 595,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 3,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A2-dönüş",
+     "t": 1796835283492,
+     "host": {
+      "day": 11.22,
+      "worldRev": 26,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 0
+      },
+      "rng": "1958112829",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 9,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 2,
+        "res": {
+         "min": 19470,
+         "ala": 19880,
+         "ene": 20000,
+         "etk": 70
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 5,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 400,
+         "ala": 220,
+         "ene": 300,
+         "etk": 70
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 9,
+       "appliedRev": 9,
+       "gen": 5,
+       "mirrorAgeMs": 1597,
+       "day": 11.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 2862,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_2_mlv6omkm63",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 5,
+        "deltas": 3,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 5,
+       "appliedRev": 5,
+       "gen": 1,
+       "mirrorAgeMs": 37807,
+       "day": 11.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 2691,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 4,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A7-kesik",
+     "t": 1796835288023,
+     "host": {
+      "day": 41.22,
+      "worldRev": 65,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [
+        {
+         "uid": 1,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 2,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 0
+      },
+      "rng": "-1520771506",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": false,
+        "mirrorRev": 11,
+        "timer": false,
+        "offers": 1,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 2,
+        "res": {
+         "min": 19208,
+         "ala": 19824,
+         "ene": 19983,
+         "etk": 76
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 8,
+        "timer": true,
+        "offers": 1,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 77
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": -1,
+       "hostOnline": false,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 11,
+       "appliedRev": 11,
+       "gen": 5,
+       "mirrorAgeMs": 1024,
+       "day": 11.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3117,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_3_zeglhemikf",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 5,
+        "deltas": 5,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 8,
+       "appliedRev": 8,
+       "gen": 1,
+       "mirrorAgeMs": 320,
+       "day": 29.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 2920,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 7,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A3-sekme",
+     "t": 1796835296435,
+     "host": {
+      "day": 41.22,
+      "worldRev": 72,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [
+        {
+         "uid": 1,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 2,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 0
+      },
+      "rng": "-1520771506",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 17,
+        "timer": false,
+        "offers": 0,
+        "decisions": 0,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 2,
+        "res": {
+         "min": 19208,
+         "ala": 19824,
+         "ene": 19983,
+         "etk": 82
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 11,
+        "timer": false,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 71
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 17,
+       "appliedRev": 17,
+       "gen": 2,
+       "mirrorAgeMs": 906,
+       "day": 41.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 43,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 2,
+        "deltas": 0,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 11,
+       "appliedRev": 11,
+       "gen": 1,
+       "mirrorAgeMs": 3814,
+       "day": 41.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3348,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 10,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A3-dondurulmuş",
+     "t": 1796835300611,
+     "host": {
+      "day": 46.22,
+      "worldRev": 78,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [
+        {
+         "uid": 1,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 2,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 0
+      },
+      "rng": "310794307",
+      "who": {
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 13,
+        "timer": false,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 71
+        }
+       }
+      }
+     },
+     "guest": {
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 13,
+       "appliedRev": 13,
+       "gen": 1,
+       "mirrorAgeMs": 3332,
+       "day": 46.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3584,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 12,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A3-ön plan",
+     "t": 1796835302228,
+     "host": {
+      "day": 46.22,
+      "worldRev": 79,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [
+        {
+         "uid": 1,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 2,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 0
+      },
+      "rng": "310794307",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 18,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 2,
+        "res": {
+         "min": 19208,
+         "ala": 19824,
+         "ene": 19983,
+         "etk": 82
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 13,
+        "timer": false,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 71
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 18,
+       "appliedRev": 18,
+       "gen": 2,
+       "mirrorAgeMs": 5493,
+       "day": 46.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 369,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 2,
+        "deltas": 1,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 13,
+       "appliedRev": 13,
+       "gen": 1,
+       "mirrorAgeMs": 4966,
+       "day": 46.22,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3679,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 12,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A4-host-yok",
+     "t": 1796835307487,
+     "host": {
+      "day": 49.35,
+      "worldRev": 87,
+      "speed": 0,
+      "connected": false,
+      "pause": {
+       "want": 2,
+       "effective": 0,
+       "reason": "offline",
+       "caps": {
+        "offline": 0
+       },
+       "dec": [],
+       "acks": 2
+      },
+      "rng": "310794307",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 22,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 3,
+        "res": {
+         "min": 18943,
+         "ala": 19764,
+         "ene": 19983,
+         "etk": 82
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 17,
+        "timer": false,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 71
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": false,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 21,
+       "appliedRev": 21,
+       "gen": 2,
+       "mirrorAgeMs": 1790,
+       "day": 48.32,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 657,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_8_egcxjjlsim",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 2,
+        "deltas": 4,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": false,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 16,
+       "appliedRev": 16,
+       "gen": 1,
+       "mirrorAgeMs": 1803,
+       "day": 48.32,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3957,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 15,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A4-dönüş",
+     "t": 1796835315233,
+     "host": {
+      "day": 49.89,
+      "worldRev": 90,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 2
+      },
+      "rng": "310794307",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 25,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 3,
+        "res": {
+         "min": 18943,
+         "ala": 19764,
+         "ene": 19983,
+         "etk": 82
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 20,
+        "timer": false,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 71
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 25,
+       "appliedRev": 24,
+       "gen": 4,
+       "mirrorAgeMs": 390,
+       "day": 49.59,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 1076,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_8_egcxjjlsim",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 5,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 20,
+       "appliedRev": 19,
+       "gen": 3,
+       "mirrorAgeMs": 472,
+       "day": 49.52,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4353,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 16,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @0s",
+     "t": 1796835316883,
+     "host": {
+      "day": 50.42,
+      "worldRev": 97,
+      "speed": 2,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 2,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 2
+      },
+      "rng": "310794307",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 26,
+        "timer": true,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 3,
+        "res": {
+         "min": 18943,
+         "ala": 19764,
+         "ene": 19983,
+         "etk": 82
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 20,
+        "timer": true,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 71
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 26,
+       "appliedRev": 26,
+       "gen": 4,
+       "mirrorAgeMs": 1351,
+       "day": 49.89,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 1166,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 6,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 20,
+       "appliedRev": 20,
+       "gen": 3,
+       "mirrorAgeMs": 2104,
+       "day": 49.89,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4441,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 16,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @5s",
+     "t": 1796835321941,
+     "host": {
+      "day": 60.41,
+      "worldRev": 108,
+      "speed": 2,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 2,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 2
+      },
+      "rng": "1254759662",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 33,
+        "timer": true,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 3,
+        "res": {
+         "min": 18949,
+         "ala": 19768,
+         "ene": 19968,
+         "etk": 89
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 27,
+        "timer": true,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 409,
+         "ala": 228,
+         "ene": 310,
+         "etk": 79
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 33,
+       "appliedRev": 33,
+       "gen": 4,
+       "mirrorAgeMs": 278,
+       "day": 59.92,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 1447,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 13,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 27,
+       "appliedRev": 27,
+       "gen": 3,
+       "mirrorAgeMs": 711,
+       "day": 59.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4696,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 23,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @10s",
+     "t": 1796835326996,
+     "host": {
+      "day": 67.65,
+      "worldRev": 115,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1840477491",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 39,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 3,
+        "res": {
+         "min": 18949,
+         "ala": 19768,
+         "ene": 19968,
+         "etk": 89
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 34,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 409,
+         "ala": 228,
+         "ene": 310,
+         "etk": 79
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 39,
+       "appliedRev": 39,
+       "gen": 4,
+       "mirrorAgeMs": 593,
+       "day": 67.18,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 1730,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 19,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 34,
+       "appliedRev": 34,
+       "gen": 3,
+       "mirrorAgeMs": 586,
+       "day": 67.18,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4959,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 30,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @15s",
+     "t": 1796835332062,
+     "host": {
+      "day": 71.69,
+      "worldRev": 119,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1840477491",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 43,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 3,
+        "res": {
+         "min": 18949,
+         "ala": 19768,
+         "ene": 19968,
+         "etk": 89
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 38,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 409,
+         "ala": 228,
+         "ene": 310,
+         "etk": 79
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 43,
+       "appliedRev": 43,
+       "gen": 4,
+       "mirrorAgeMs": 678,
+       "day": 71.18,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 2008,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 23,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 38,
+       "appliedRev": 38,
+       "gen": 3,
+       "mirrorAgeMs": 670,
+       "day": 71.18,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 5225,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 34,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @20s",
+     "t": 1796835337149,
+     "host": {
+      "day": 75.77,
+      "worldRev": 123,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1840477491",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 47,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 6,
+        "yard": 3,
+        "res": {
+         "min": 18949,
+         "ala": 19768,
+         "ene": 19968,
+         "etk": 89
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 42,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 409,
+         "ala": 228,
+         "ene": 310,
+         "etk": 79
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 47,
+       "appliedRev": 47,
+       "gen": 4,
+       "mirrorAgeMs": 736,
+       "day": 75.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 2286,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 27,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 42,
+       "appliedRev": 42,
+       "gen": 3,
+       "mirrorAgeMs": 733,
+       "day": 75.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 5491,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 38,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @26s",
+     "t": 1796835342218,
+     "host": {
+      "day": 79.84,
+      "worldRev": 127,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1840477491",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 51,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18949,
+         "ala": 19768,
+         "ene": 19968,
+         "etk": 89
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 46,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 409,
+         "ala": 228,
+         "ene": 310,
+         "etk": 79
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 51,
+       "appliedRev": 51,
+       "gen": 4,
+       "mirrorAgeMs": 811,
+       "day": 79.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 2580,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 31,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 46,
+       "appliedRev": 46,
+       "gen": 3,
+       "mirrorAgeMs": 850,
+       "day": 79.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 5756,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 42,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @31s",
+     "t": 1796835347325,
+     "host": {
+      "day": 83.91,
+      "worldRev": 131,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1840477491",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 55,
+        "timer": false,
+        "offers": 0,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18949,
+         "ala": 19768,
+         "ene": 19968,
+         "etk": 89
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 50,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 409,
+         "ala": 228,
+         "ene": 310,
+         "etk": 79
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 55,
+       "appliedRev": 55,
+       "gen": 4,
+       "mirrorAgeMs": 885,
+       "day": 83.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 2864,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 35,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 50,
+       "appliedRev": 50,
+       "gen": 3,
+       "mirrorAgeMs": 919,
+       "day": 83.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6030,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 46,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @36s",
+     "t": 1796835352374,
+     "host": {
+      "day": 87.96,
+      "worldRev": 135,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-8911678",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 59,
+        "timer": false,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18949,
+         "ala": 19768,
+         "ene": 19968,
+         "etk": 89
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 54,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 409,
+         "ala": 228,
+         "ene": 310,
+         "etk": 79
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 59,
+       "appliedRev": 59,
+       "gen": 4,
+       "mirrorAgeMs": 1003,
+       "day": 87.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3159,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 39,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 54,
+       "appliedRev": 54,
+       "gen": 3,
+       "mirrorAgeMs": 980,
+       "day": 87.17,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6302,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 50,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @41s",
+     "t": 1796835357474,
+     "host": {
+      "day": 91.99,
+      "worldRev": 139,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-960453333",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 63,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18956,
+         "ala": 19773,
+         "ene": 19954,
+         "etk": 96
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 58,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 415,
+         "ala": 233,
+         "ene": 316,
+         "etk": 87
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 63,
+       "appliedRev": 63,
+       "gen": 4,
+       "mirrorAgeMs": 1103,
+       "day": 91.13,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3452,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 43,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 58,
+       "appliedRev": 58,
+       "gen": 3,
+       "mirrorAgeMs": 1108,
+       "day": 91.13,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6586,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 54,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @46s",
+     "t": 1796835362558,
+     "host": {
+      "day": 96.05,
+      "worldRev": 143,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-960453333",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 67,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18956,
+         "ala": 19773,
+         "ene": 19954,
+         "etk": 96
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 62,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 415,
+         "ala": 233,
+         "ene": 316,
+         "etk": 87
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 67,
+       "appliedRev": 67,
+       "gen": 4,
+       "mirrorAgeMs": 1147,
+       "day": 95.13,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 3739,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 47,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 62,
+       "appliedRev": 62,
+       "gen": 3,
+       "mirrorAgeMs": 1160,
+       "day": 95.13,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6841,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 58,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @51s",
+     "t": 1796835367614,
+     "host": {
+      "day": 100.09,
+      "worldRev": 147,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "1375065756",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 71,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18956,
+         "ala": 19773,
+         "ene": 19954,
+         "etk": 96
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 66,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 415,
+         "ala": 233,
+         "ene": 316,
+         "etk": 87
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 71,
+       "appliedRev": 71,
+       "gen": 4,
+       "mirrorAgeMs": 1193,
+       "day": 99.11,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4018,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 51,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 66,
+       "appliedRev": 66,
+       "gen": 3,
+       "mirrorAgeMs": 1189,
+       "day": 99.11,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 7102,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 62,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @56s",
+     "t": 1796835372659,
+     "host": {
+      "day": 104.11,
+      "worldRev": 151,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "1879019032",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 75,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18956,
+         "ala": 19773,
+         "ene": 19954,
+         "etk": 96
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 70,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 415,
+         "ala": 233,
+         "ene": 316,
+         "etk": 87
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 75,
+       "appliedRev": 75,
+       "gen": 4,
+       "mirrorAgeMs": 1211,
+       "day": 103.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4306,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_10_a0cr0fzc9l",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 55,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 70,
+       "appliedRev": 70,
+       "gen": 3,
+       "mirrorAgeMs": 1232,
+       "day": 103.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 7363,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 66,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @61s",
+     "t": 1796835378027,
+     "host": {
+      "day": 108.44,
+      "worldRev": 158,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "1879019032",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 80,
+        "timer": true,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18956,
+         "ala": 19773,
+         "ene": 19954,
+         "etk": 96
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 75,
+        "timer": true,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 415,
+         "ala": 233,
+         "ene": 316,
+         "etk": 87
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 80,
+       "appliedRev": 80,
+       "gen": 4,
+       "mirrorAgeMs": 404,
+       "day": 108.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4607,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 60,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 75,
+       "appliedRev": 75,
+       "gen": 3,
+       "mirrorAgeMs": 401,
+       "day": 108.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 7624,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 71,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @66s",
+     "t": 1796835383140,
+     "host": {
+      "day": 112.52,
+      "worldRev": 162,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "1879019032",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 85,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18956,
+         "ala": 19773,
+         "ene": 19954,
+         "etk": 96
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 80,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 415,
+         "ala": 233,
+         "ene": 316,
+         "etk": 87
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 85,
+       "appliedRev": 85,
+       "gen": 4,
+       "mirrorAgeMs": 492,
+       "day": 112.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 4883,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 65,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 80,
+       "appliedRev": 80,
+       "gen": 3,
+       "mirrorAgeMs": 475,
+       "day": 112.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 7885,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 76,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @72s",
+     "t": 1796835388204,
+     "host": {
+      "day": 116.57,
+      "worldRev": 166,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "1040207171",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 89,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 7,
+        "yard": 2,
+        "res": {
+         "min": 18956,
+         "ala": 19773,
+         "ene": 19954,
+         "etk": 96
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 84,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 415,
+         "ala": 233,
+         "ene": 316,
+         "etk": 87
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 89,
+       "appliedRev": 89,
+       "gen": 4,
+       "mirrorAgeMs": 538,
+       "day": 116.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 5166,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 69,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 84,
+       "appliedRev": 84,
+       "gen": 3,
+       "mirrorAgeMs": 527,
+       "day": 116.12,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 8128,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 80,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @77s",
+     "t": 1796835393262,
+     "host": {
+      "day": 120.57,
+      "worldRev": 170,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1238947021",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 93,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18965,
+         "ala": 19779,
+         "ene": 19931,
+         "etk": 103
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 88,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 423,
+         "ala": 238,
+         "ene": 325,
+         "etk": 95
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 93,
+       "appliedRev": 93,
+       "gen": 4,
+       "mirrorAgeMs": 610,
+       "day": 120.09,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 5439,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 73,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 88,
+       "appliedRev": 88,
+       "gen": 3,
+       "mirrorAgeMs": 625,
+       "day": 120.09,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 8370,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 84,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @82s",
+     "t": 1796835404664,
+     "host": {
+      "day": 129.69,
+      "worldRev": 179,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-734993745",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 99,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18965,
+         "ala": 19779,
+         "ene": 19931,
+         "etk": 103
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 97,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 423,
+         "ala": 238,
+         "ene": 325,
+         "etk": 95
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 97,
+       "appliedRev": 97,
+       "gen": 4,
+       "mirrorAgeMs": 7010,
+       "day": 124.09,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6087,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 4,
+        "deltas": 77,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 97,
+       "appliedRev": 97,
+       "gen": 3,
+       "mirrorAgeMs": 779,
+       "day": 129.09,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 8986,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 93,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @93s",
+     "t": 1796835409749,
+     "host": {
+      "day": 133.77,
+      "worldRev": 183,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1366829415",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 103,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18965,
+         "ala": 19779,
+         "ene": 19931,
+         "etk": 103
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 101,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 423,
+         "ala": 238,
+         "ene": 325,
+         "etk": 95
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 103,
+       "appliedRev": 103,
+       "gen": 6,
+       "mirrorAgeMs": 838,
+       "day": 133.1,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6379,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 81,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 101,
+       "appliedRev": 101,
+       "gen": 3,
+       "mirrorAgeMs": 861,
+       "day": 133.1,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 9263,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 97,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @98s",
+     "t": 1796835414824,
+     "host": {
+      "day": 137.82,
+      "worldRev": 187,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-862876139",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 107,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18965,
+         "ala": 19779,
+         "ene": 19931,
+         "etk": 103
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 105,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 423,
+         "ala": 238,
+         "ene": 325,
+         "etk": 95
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 107,
+       "appliedRev": 107,
+       "gen": 6,
+       "mirrorAgeMs": 901,
+       "day": 137.1,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6661,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 85,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 105,
+       "appliedRev": 105,
+       "gen": 3,
+       "mirrorAgeMs": 924,
+       "day": 137.1,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 9518,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 101,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @103s",
+     "t": 1796835419891,
+     "host": {
+      "day": 141.87,
+      "worldRev": 191,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "1472642950",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 111,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18965,
+         "ala": 19779,
+         "ene": 19931,
+         "etk": 103
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 109,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 423,
+         "ala": 238,
+         "ene": 325,
+         "etk": 95
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 111,
+       "appliedRev": 111,
+       "gen": 6,
+       "mirrorAgeMs": 932,
+       "day": 141.1,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 6936,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 89,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 109,
+       "appliedRev": 109,
+       "gen": 3,
+       "mirrorAgeMs": 952,
+       "day": 141.1,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 9772,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 105,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @108s",
+     "t": 1796835424945,
+     "host": {
+      "day": 145.94,
+      "worldRev": 195,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "1472642950",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 115,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18965,
+         "ala": 19779,
+         "ene": 19931,
+         "etk": 103
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 113,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 423,
+         "ala": 238,
+         "ene": 325,
+         "etk": 95
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 115,
+       "appliedRev": 115,
+       "gen": 6,
+       "mirrorAgeMs": 1065,
+       "day": 145.08,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 7235,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 93,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 113,
+       "appliedRev": 113,
+       "gen": 3,
+       "mirrorAgeMs": 1051,
+       "day": 145.08,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 10037,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 109,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @113s",
+     "t": 1796835430019,
+     "host": {
+      "day": 150,
+      "worldRev": 199,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-806511242",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 119,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18974,
+         "ala": 19784,
+         "ene": 19909,
+         "etk": 110
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 117,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 432,
+         "ala": 243,
+         "ene": 335,
+         "etk": 103
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 119,
+       "appliedRev": 119,
+       "gen": 6,
+       "mirrorAgeMs": 1244,
+       "day": 149.07,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 7518,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 97,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 117,
+       "appliedRev": 117,
+       "gen": 3,
+       "mirrorAgeMs": 1256,
+       "day": 149.07,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 10301,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 113,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @119s",
+     "t": 1796835435239,
+     "host": {
+      "day": 154.1,
+      "worldRev": 204,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-806511242",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 124,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 8,
+        "yard": 1,
+        "res": {
+         "min": 18974,
+         "ala": 19784,
+         "ene": 19909,
+         "etk": 110
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 122,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 432,
+         "ala": 243,
+         "ene": 335,
+         "etk": 103
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 124,
+       "appliedRev": 124,
+       "gen": 6,
+       "mirrorAgeMs": 37,
+       "day": 154.05,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 7779,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_11_yx3a65p6ey",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 102,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 122,
+       "appliedRev": 122,
+       "gen": 3,
+       "mirrorAgeMs": 42,
+       "day": 154.05,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 10533,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 118,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @124s",
+     "t": 1796835440577,
+     "host": {
+      "day": 158.38,
+      "worldRev": 210,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1318040818",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 128,
+        "timer": true,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 9,
+        "yard": 0,
+        "res": {
+         "min": 18974,
+         "ala": 19784,
+         "ene": 19909,
+         "etk": 110
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 126,
+        "timer": true,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 432,
+         "ala": 243,
+         "ene": 335,
+         "etk": 103
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 128,
+       "appliedRev": 128,
+       "gen": 6,
+       "mirrorAgeMs": 424,
+       "day": 158.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 8074,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 106,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 126,
+       "appliedRev": 126,
+       "gen": 3,
+       "mirrorAgeMs": 437,
+       "day": 158.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 10794,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 122,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @129s",
+     "t": 1796835449713,
+     "host": {
+      "day": 165.69,
+      "worldRev": 217,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1972605388",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 136,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18974,
+         "ala": 19784,
+         "ene": 19909,
+         "etk": 110
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 134,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 432,
+         "ala": 333,
+         "ene": 335,
+         "etk": 103
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 136,
+       "appliedRev": 136,
+       "gen": 6,
+       "mirrorAgeMs": 767,
+       "day": 165.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 8587,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 114,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 134,
+       "appliedRev": 134,
+       "gen": 3,
+       "mirrorAgeMs": 801,
+       "day": 165.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 11259,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 130,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @138s",
+     "t": 1796835454770,
+     "host": {
+      "day": 169.73,
+      "worldRev": 221,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1972605388",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 140,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18974,
+         "ala": 19784,
+         "ene": 19909,
+         "etk": 110
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 138,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 432,
+         "ala": 333,
+         "ene": 335,
+         "etk": 103
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 140,
+       "appliedRev": 140,
+       "gen": 6,
+       "mirrorAgeMs": 850,
+       "day": 169.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 8879,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 118,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 138,
+       "appliedRev": 138,
+       "gen": 3,
+       "mirrorAgeMs": 844,
+       "day": 169.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 11523,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 134,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @143s",
+     "t": 1796835459831,
+     "host": {
+      "day": 173.78,
+      "worldRev": 225,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-1972605388",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 144,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18974,
+         "ala": 19784,
+         "ene": 19909,
+         "etk": 110
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 142,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 432,
+         "ala": 333,
+         "ene": 335,
+         "etk": 103
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 144,
+       "appliedRev": 144,
+       "gen": 6,
+       "mirrorAgeMs": 951,
+       "day": 173.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 9170,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 122,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 142,
+       "appliedRev": 142,
+       "gen": 3,
+       "mirrorAgeMs": 935,
+       "day": 173.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 11785,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 138,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @148s",
+     "t": 1796835464916,
+     "host": {
+      "day": 177.84,
+      "worldRev": 229,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-20733481",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 148,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18974,
+         "ala": 19784,
+         "ene": 19909,
+         "etk": 110
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 146,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 432,
+         "ala": 333,
+         "ene": 335,
+         "etk": 103
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 148,
+       "appliedRev": 148,
+       "gen": 6,
+       "mirrorAgeMs": 955,
+       "day": 177.05,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 9450,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 126,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 146,
+       "appliedRev": 146,
+       "gen": 3,
+       "mirrorAgeMs": 958,
+       "day": 177.05,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 12041,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 142,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @153s",
+     "t": 1796835469999,
+     "host": {
+      "day": 181.9,
+      "worldRev": 233,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "-468321860",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 152,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18985,
+         "ala": 19790,
+         "ene": 19889,
+         "etk": 117
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 150,
+        "timer": false,
+        "offers": 1,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 422,
+         "ala": 338,
+         "ene": 333,
+         "etk": 111
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 152,
+       "appliedRev": 152,
+       "gen": 6,
+       "mirrorAgeMs": 1094,
+       "day": 181.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 9725,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 130,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 150,
+       "appliedRev": 150,
+       "gen": 3,
+       "mirrorAgeMs": 1109,
+       "day": 181.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 12294,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 146,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @158s",
+     "t": 1796835475075,
+     "host": {
+      "day": 185.99,
+      "worldRev": 237,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "340184801",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 156,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18985,
+         "ala": 19790,
+         "ene": 19889,
+         "etk": 117
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 154,
+        "timer": false,
+        "offers": 1,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 422,
+         "ala": 338,
+         "ene": 333,
+         "etk": 111
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 156,
+       "appliedRev": 156,
+       "gen": 6,
+       "mirrorAgeMs": 1227,
+       "day": 185.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 9995,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 134,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 154,
+       "appliedRev": 154,
+       "gen": 3,
+       "mirrorAgeMs": 1223,
+       "day": 185.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 12542,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 150,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @164s",
+     "t": 1796835480202,
+     "host": {
+      "day": 190.07,
+      "worldRev": 242,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "340184801",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 161,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18985,
+         "ala": 19790,
+         "ene": 19889,
+         "etk": 117
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 159,
+        "timer": false,
+        "offers": 1,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 422,
+         "ala": 338,
+         "ene": 333,
+         "etk": 111
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 161,
+       "appliedRev": 161,
+       "gen": 6,
+       "mirrorAgeMs": 41,
+       "day": 190.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 10272,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 139,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 159,
+       "appliedRev": 159,
+       "gen": 3,
+       "mirrorAgeMs": 63,
+       "day": 190.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 12797,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 155,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @169s",
+     "t": 1796835485325,
+     "host": {
+      "day": 194.15,
+      "worldRev": 246,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "340184801",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 165,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18985,
+         "ala": 19790,
+         "ene": 19889,
+         "etk": 117
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 163,
+        "timer": false,
+        "offers": 1,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 422,
+         "ala": 338,
+         "ene": 333,
+         "etk": 111
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 165,
+       "appliedRev": 165,
+       "gen": 6,
+       "mirrorAgeMs": 108,
+       "day": 194.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 10544,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 143,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 163,
+       "appliedRev": 163,
+       "gen": 3,
+       "mirrorAgeMs": 122,
+       "day": 194.04,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 13026,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 159,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @174s",
+     "t": 1796835490394,
+     "host": {
+      "day": 198.22,
+      "worldRev": 250,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "340184801",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 169,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18985,
+         "ala": 19790,
+         "ene": 19889,
+         "etk": 117
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 167,
+        "timer": false,
+        "offers": 1,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 422,
+         "ala": 338,
+         "ene": 333,
+         "etk": 111
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 169,
+       "appliedRev": 169,
+       "gen": 6,
+       "mirrorAgeMs": 208,
+       "day": 198.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 10809,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 147,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 167,
+       "appliedRev": 167,
+       "gen": 3,
+       "mirrorAgeMs": 261,
+       "day": 198.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 13262,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 163,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "A6 @179s",
+     "t": 1796835495453,
+     "host": {
+      "day": 202.27,
+      "worldRev": 254,
+      "speed": 1,
+      "connected": true,
+      "pause": {
+       "want": 2,
+       "effective": 1,
+       "reason": "decision",
+       "caps": {},
+       "dec": [
+        {
+         "uid": 3,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 4,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 5,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 2
+      },
+      "rng": "340184801",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-735b8114d640",
+        "conn": true,
+        "mirrorRev": 173,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 18985,
+         "ala": 19790,
+         "ene": 19889,
+         "etk": 117
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-9e9da926ac0c",
+        "conn": true,
+        "mirrorRev": 171,
+        "timer": false,
+        "offers": 1,
+        "decisions": 3,
+        "fleets": 2,
+        "ships": 4,
+        "yard": 0,
+        "res": {
+         "min": 422,
+         "ala": 338,
+         "ene": 333,
+         "etk": 111
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-735b8114d640",
+       "recvRev": 173,
+       "appliedRev": 173,
+       "gen": 6,
+       "mirrorAgeMs": 307,
+       "day": 202.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 11095,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_12_bhnxu9vovt",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 6,
+        "deltas": 151,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "QBWKF",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-9e9da926ac0c",
+       "recvRev": 171,
+       "appliedRev": 171,
+       "gen": 3,
+       "mirrorAgeMs": 297,
+       "day": 202.02,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 13518,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_z56otsrbi1",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 167,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    }
+   ],
+   "rows": [
+    {
+     "label": "A1",
+     "kind": "cut",
+     "ms": 4000,
+     "backMs": 6248,
+     "during": {
+      "ok": false,
+      "why": "host-yok"
+     },
+     "hostCmdsDuringCut": 0
+    },
+    {
+     "label": "A1",
+     "kind": "identity",
+     "who": "B",
+     "g": {
+      "code": "QBWKF",
+      "e": 1,
+      "pid": "p-735b8114d640"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 5,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 2,
+       "conn": true
+      }
+     ]
+    },
+    {
+     "label": "A1 ilk tersane emri (dönüş sonrası)",
+     "kind": "ship",
+     "ship": "Koloni Gemisi",
+     "ack": {
+      "status": "ok",
+      "code": null,
+      "cid": "j1_1_6ki4eaw6rp"
+     },
+     "tAckMs": 449,
+     "tHostQueueMs": 462,
+     "tGuestYardMs": 771,
+     "q0": 0,
+     "q1": 1,
+     "paid": {
+      "ala": 60,
+      "min": 265
+     },
+     "cost": {
+      "ala": 60,
+      "min": 265
+     },
+     "hostCmds": 1
+    },
+    {
+     "label": "A2",
+     "kind": "identity",
+     "who": "B",
+     "g": {
+      "code": "QBWKF",
+      "e": 1,
+      "pid": "p-735b8114d640"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 9,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 5,
+       "conn": true
+      }
+     ]
+    },
+    {
+     "label": "A2",
+     "kind": "pendingCid",
+     "ms": 30000,
+     "backMs": 37312,
+     "first": {
+      "ok": true,
+      "cid": "j1_2_mlv6omkm63"
+     },
+     "reachedHostBeforeCut": 1,
+     "midCut": {
+      "ok": false,
+      "why": "host-yok"
+     },
+     "again": {
+      "ok": true,
+      "cid": "j1_2_mlv6omkm63"
+     },
+     "rep": [
+      {
+       "status": "ok",
+       "dup": true,
+       "code": null
+      }
+     ],
+     "hostCmds": 2,
+     "answers": [
+      {
+       "status": "ok",
+       "dup": false
+      },
+      {
+       "status": "ok",
+       "dup": true
+      }
+     ],
+     "q0": 1,
+     "q1": 2,
+     "paid": {
+      "ala": 60,
+      "min": 265
+     },
+     "cost": {
+      "ala": 60,
+      "min": 265
+     }
+    },
+    {
+     "label": "A2 yanıt kaybı + aynı cid",
+     "kind": "shipResend",
+     "cid": "j1_3_zeglhemikf",
+     "lost": true,
+     "again": {
+      "ok": true,
+      "cid": "j1_3_zeglhemikf"
+     },
+     "rep": [
+      {
+       "status": "ok",
+       "dup": true,
+       "code": null
+      }
+     ],
+     "q0": 2,
+     "q1": 3,
+     "paid": {
+      "ala": 60,
+      "min": 265
+     },
+     "dropped": [
+      "j1_3_zeglhemikf"
+     ],
+     "hostCmds": 2,
+     "answers": [
+      {
+       "status": "ok",
+       "dup": true
+      }
+     ]
+    },
+    {
+     "label": "A7",
+     "kind": "identity",
+     "who": "B",
+     "g": {
+      "code": "QBWKF",
+      "e": 1,
+      "pid": "p-735b8114d640"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 13,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 9,
+       "conn": true
+      }
+     ]
+    },
+    {
+     "label": "A7",
+     "kind": "personal",
+     "synthetic": [
+      "UI.event B/C",
+      "C etk ≥60"
+     ],
+     "ev": {
+      "b": "Göçmen Filosu",
+      "c": "Alaşım Grevi",
+      "n": 4,
+      "rb": {
+       "ok": true,
+       "id": 1
+      },
+      "rc": {
+       "ok": true,
+       "id": 1
+      },
+      "idB": 1
+     },
+     "offer": 1,
+     "accept": {
+      "ok": true,
+      "pending": true
+     },
+     "etk": [
+      [
+       76.7625,
+       77.7925
+      ],
+      [
+       82.7625,
+       71.7925
+      ]
+     ],
+     "second": {
+      "status": "rejected",
+      "code": "rules:closed",
+      "ms": 25,
+      "cid": "j1_5_y8udq4u0m1"
+     },
+     "decision": [
+      {
+       "status": "ok",
+       "code": null,
+       "ms": 46,
+       "cid": "j1_6_0o85eylyqx"
+      },
+      {
+       "status": "rejected",
+       "code": "rules:engine",
+       "ms": 16,
+       "cid": "j1_7_apzj8kv4fk"
+      },
+      "resolved"
+     ],
+     "fleetShips": [
+      5,
+      6
+     ],
+     "yardLeft": 29,
+     "days": 30,
+     "news": [
+      {
+       "n": 0,
+       "last": []
+      },
+      {
+       "n": 0,
+       "last": [],
+       "kept": 0
+      }
+     ],
+     "cards": {
+      "b0": [
+       "TÜMÜNÜ KENARA AL · 2",
+       "Yeşil Birlik · Diplomatik teklif",
+       "Göçmen Filosu"
+      ],
+      "b1": [
+       "TÜMÜNÜ KENARA AL · 2",
+       "Yeşil Birlik · Diplomatik teklif",
+       "Göçmen Filosu"
+      ],
+      "c1": [
+       "TÜMÜNÜ KENARA AL · 2",
+       "Alaşım Grevi",
+       "Kristal Mezarlık"
+      ]
+     },
+     "decisionTwice": "rejected:rules:engine"
+    },
+    {
+     "label": "A3-sekme",
+     "kind": "tab",
+     "seatsWhileClosed": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 15,
+       "conn": false
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 11,
+       "conn": true
+      }
+     ],
+     "autoJoin": true,
+     "backMs": 698
+    },
+    {
+     "label": "A3-sekme",
+     "kind": "identity",
+     "who": "B",
+     "g": {
+      "code": "QBWKF",
+      "e": 1,
+      "pid": "p-735b8114d640"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 17,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 11,
+       "conn": true
+      }
+     ]
+    },
+    {
+     "label": "A3-arkaplan",
+     "kind": "freeze",
+     "frozen": true,
+     "resumeMs": 1587,
+     "frames": [
+      295,
+      367
+     ],
+     "hostDayWhileFrozen": 46.22,
+     "note": "CDP Page.setWebLifecycleState; gerçek Android PWA NOT RUN"
+    },
+    {
+     "label": "A3 ön plan sonrası tersane dokunuşu",
+     "kind": "ship",
+     "ship": "Koloni Gemisi",
+     "ack": {
+      "status": "ok",
+      "code": null,
+      "cid": "j1_8_egcxjjlsim"
+     },
+     "tAckMs": 460,
+     "tHostQueueMs": 472,
+     "tGuestYardMs": 774,
+     "q0": 2,
+     "q1": 3,
+     "paid": {
+      "ala": 60,
+      "min": 265
+     },
+     "cost": {
+      "ala": 60,
+      "min": 265
+     },
+     "hostCmds": 1
+    },
+    {
+     "label": "A4",
+     "kind": "hostCut",
+     "ms": 6000,
+     "backMs": 7983,
+     "local": {
+      "ok": false,
+      "why": "host-yok"
+     },
+     "bar": {
+      "err": "",
+      "online": false,
+      "visible": true
+     },
+     "hostDayDelta": 0,
+     "results": [
+      {
+       "B": 1,
+       "C": 1
+      },
+      {
+       "B": 1,
+       "C": 1
+      }
+     ],
+     "pause": {
+      "want": 2,
+      "effective": 0,
+      "reason": "offline",
+      "caps": {
+       "offline": 0
+      },
+      "dec": [],
+      "acks": 2
+     },
+     "newCode": "QBWKF"
+    },
+    {
+     "label": "A4",
+     "kind": "identity",
+     "who": "B",
+     "g": {
+      "code": "QBWKF",
+      "e": 1,
+      "pid": "p-735b8114d640"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 24,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 19,
+       "conn": true
+      }
+     ]
+    },
+    {
+     "label": "A4",
+     "kind": "identity",
+     "who": "C",
+     "g": {
+      "code": "QBWKF",
+      "e": 2,
+      "pid": "p-9e9da926ac0c"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 24,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 19,
+       "conn": true
+      }
+     ]
+    },
+    {
+     "label": "A4 host dönüşü sonrası ilk filo emri",
+     "kind": "move",
+     "plan": {
+      "fleet": 4,
+      "from": 41,
+      "to": 21,
+      "hops": 2
+     },
+     "r": {
+      "status": "ok",
+      "code": null,
+      "ms": 14,
+      "cid": "j1_9_cbgs8db5y5"
+     },
+     "probe": true,
+     "hostCmds": 1,
+     "fleet": {
+      "sys": 41,
+      "path": [
+       87,
+       21
+      ],
+      "mv": null
+     }
+    },
+    {
+     "label": "A6 filo emri @0s",
+     "kind": "move",
+     "plan": {
+      "fleet": 5,
+      "from": 36,
+      "to": 67,
+      "hops": 2
+     },
+     "r": {
+      "status": "ok",
+      "code": null,
+      "ms": 41,
+      "cid": "j1_10_a0cr0fzc9l"
+     },
+     "probe": true,
+     "hostCmds": 1,
+     "fleet": {
+      "sys": 36,
+      "path": [
+       8,
+       67
+      ],
+      "mv": null
+     }
+    },
+    {
+     "label": "A6 filo emri @61s",
+     "kind": "move",
+     "plan": {
+      "fleet": 4,
+      "from": 21,
+      "to": 67,
+      "hops": 2
+     },
+     "r": {
+      "status": "ok",
+      "code": null,
+      "ms": 55,
+      "cid": "j1_11_yx3a65p6ey"
+     },
+     "probe": true,
+     "hostCmds": 1,
+     "fleet": {
+      "sys": -1,
+      "path": [
+       8,
+       67
+      ],
+      "mv": 8
+     }
+    },
+    {
+     "label": "A6 filo emri @124s",
+     "kind": "move",
+     "plan": {
+      "fleet": 4,
+      "from": 67,
+      "to": 36,
+      "hops": 2
+     },
+     "r": {
+      "status": "ok",
+      "code": null,
+      "ms": 37,
+      "cid": "j1_12_bhnxu9vovt"
+     },
+     "probe": true,
+     "hostCmds": 1,
+     "fleet": {
+      "sys": -1,
+      "path": [
+       8,
+       36
+      ],
+      "mv": 8
+     }
+    },
+    {
+     "label": "A6-karar",
+     "kind": "decisionPause",
+     "speed": 1,
+     "pause": {
+      "want": 2,
+      "effective": 1,
+      "reason": "decision",
+      "caps": {},
+      "dec": [
+       {
+        "uid": 3,
+        "cap": 1,
+        "state": "pending"
+       },
+       {
+        "uid": 4,
+        "cap": 1,
+        "state": "pending"
+       },
+       {
+        "uid": 5,
+        "cap": 1,
+        "state": "pending"
+       }
+      ],
+      "acks": 2
+     }
+    },
+    {
+     "label": "A5",
+     "kind": "seat",
+     "tab2": {
+      "e": null,
+      "err": "Bu oyuncu bu odada başka bir sekmede ya da pencerede bağlı. O sekmeyi kapatıp yeniden dene.",
+      "code": "seat-elsewhere"
+     },
+     "tab1": {
+      "e": 1,
+      "online": true,
+      "err": "",
+      "closed": false,
+      "after": {
+       "e": 1,
+       "online": true
+      }
+     },
+     "tab2cmd": null,
+     "rejoined": false,
+     "players": [
+      3,
+      3,
+      3
+     ],
+     "X": {
+      "noId": {
+       "e": null,
+       "err": "Oda dolu.",
+       "code": "room-full",
+       "screen": "join"
+      },
+      "fakeToken": {
+       "e": null,
+       "err": "Bu oyuncu bu odada başka bir sekmede ya da pencerede bağlı. O sekmeyi kapatıp yeniden dene.",
+       "code": "seat-elsewhere",
+       "screen": "join"
+      }
+     },
+     "resDelta": {
+      "min": 0,
+      "ala": 0,
+      "ene": 0
+     }
+    },
+    {
+     "label": "A5",
+     "kind": "identity",
+     "who": "B",
+     "g": {
+      "code": "QBWKF",
+      "e": 1,
+      "pid": "p-735b8114d640"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 178,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 176,
+       "conn": true
+      }
+     ]
+    },
+    {
+     "label": "A5",
+     "kind": "identity",
+     "who": "C",
+     "g": {
+      "code": "QBWKF",
+      "e": 2,
+      "pid": "p-9e9da926ac0c"
+     },
+     "seats": [
+      {
+       "pid": "p-735b8114d640",
+       "e": 1,
+       "rev": 178,
+       "conn": true
+      },
+      {
+       "pid": "p-9e9da926ac0c",
+       "e": 2,
+       "rev": 176,
+       "conn": true
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "start": {
+    "code": "QBWKF",
+    "E": {
+     "B": 1,
+     "C": 2
+    },
+    "P": {
+     "B": "p-735b8114d640",
+     "C": "p-9e9da926ac0c"
+    },
+    "seats": [
+     {
+      "pid": "p-735b8114d640",
+      "e": 1,
+      "rev": 2,
+      "conn": true
+     },
+     {
+      "pid": "p-9e9da926ac0c",
+      "e": 2,
+      "rev": 2,
+      "conn": true
+     }
+    ],
+    "conf": {
+     "size": "ulu",
+     "ai": 9,
+     "seed": 11,
+     "months": 0,
+     "guests": 2,
+     "every": 6
+    }
+   },
+   "a6": {
+    "minutes": 3,
+    "samples": 34,
+    "stalls": [],
+    "longStalls": [],
+    "moves": [
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "maxDayLag": {
+     "B": 5.6,
+     "C": 1.29
+    },
+    "hostDays": [
+     50.42,
+     202.27
+    ]
+   }
+  },
+  "errors": []
+ }
+}
