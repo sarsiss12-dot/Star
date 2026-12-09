@@ -1,0 +1,1 @@
+=== BP 2026-12-09T17:04:58Z env MP8_SCEN=BP STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/BP node tests/browser-mp8.cjs
