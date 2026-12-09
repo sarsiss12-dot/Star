@@ -1,0 +1,4 @@
+=== SPLHS 2026-12-09T09:16:30Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-liman-harita node tests/browser-liman-harita-secim0-sp.cjs
+800x360 fikstür {"o":1,"home":30,"s2":0,"t1":36,"t2":3,"src":[30,0],"dst":[36,3],"depth":[1,2,3]}
+✓ 800x360 L1 form: select yedeği + HARİTADAN ÇIKIŞ / VARIŞ LİMANI SEÇ {"src":[30,0],"dst":[36,3],"pickS":true,"pickT":true,"mode":"auto","val":["30","36"]}
+✓ 800x360 L2 formdan haritaya, gerçek dokunuşla çıkış + varış, ONAYLA, form geri (dünya aynı) {"sel":[0,3],"state":"ok","why":"✓ Hat açık · aktarma: Yelooran · ~50 gün","reason":"Hat açık · Wynaevos → Yelooran → Kalavos · ~50 gün","calls":{"C.preview":6,"C.route":18}}
