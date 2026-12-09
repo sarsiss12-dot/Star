@@ -1,0 +1,1 @@
+=== DA 2026-12-09T16:53:43Z env MP8_SCEN=DA STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/DA node tests/browser-mp8.cjs
