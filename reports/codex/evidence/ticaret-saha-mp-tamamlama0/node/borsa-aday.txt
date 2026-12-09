@@ -5,4 +5,5 @@
 ✓ B5 yayın görünümü (pure(viewFor), publishTo ile aynı) salt okunur: Save8 baytları, RNG ve AI görüş önbelleği (B girdisi) değişmez
 ✓ B6 aynı gün içinde host'un yerel değişikliği bir sonraki görünümde (hafıza yok): Z limanı kapanınca sınır 0
 ✓ B7 gizlilik: mkt görünümüne yalnız cap sayısı eklenir; yabancı liman / sistem kimliği yok
-GEÇEN: 7 KALAN: 0
+✓ B8 yayın sınırı (tembel sıra) = Commerce.boardOnceCap: fikstür varyantları (istihbarat 2 / 0 görünmez / 0 görünür) + doğal ulu/9 36 ay, her devlet bakışı
+GEÇEN: 8 KALAN: 0

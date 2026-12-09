@@ -1,0 +1,62 @@
+{
+ "roots": [
+  "/tmp/claude-0/s/356252736442/scratchpad/k0",
+  "/home/user/Star"
+ ],
+ "N": 8,
+ "GUN": 5,
+ "BORSA": true,
+ "saves": {
+  "s50016-s404-m180.json": {
+   "meta": {
+    "size": "s500",
+    "ai": 16,
+    "seed": 404
+   },
+   "seats": [
+    1,
+    2
+   ],
+   "borsaOpen": [
+    true,
+    true
+   ],
+   "A": {
+    "n": 40,
+    "mean": 19.831,
+    "p50": 18.526,
+    "p95": 27.006,
+    "max": 27.903
+   },
+   "B": {
+    "n": 40,
+    "mean": 20.301,
+    "p50": 18.335,
+    "p95": 27.84,
+    "max": 31.613
+   },
+   "perPublishA": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "rvMs": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "perPublishB": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 707.85,
+    "rvMs": 0.5238,
+    "cap": 0,
+    "capMs": 0
+   },
+   "save8RngEqualBlocks": "8/8",
+   "d": {
+    "p50": -1.03,
+    "p95": 3.09,
+    "mean": 2.37
+   }
+  }
+ }
+}

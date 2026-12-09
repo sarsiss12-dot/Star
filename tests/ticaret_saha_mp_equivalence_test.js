@@ -20,12 +20,13 @@ function sp(root,seed,size,ais,months){const h=runtime({root});
   return {out,board:JSON.parse(h.run('JSON.stringify({open:marketOpen(),l:(G.market&&G.market.board&&G.market.board.list||[]).length})'))};}
 function mp(root,months){const h=runtime({root});let n=0;h.sb.out=[];h.sb.rand=k=>crypto.createHash('sha256').update(String(n++)).digest('hex').slice(0,k*2);
   h.run(fs.readFileSync(path.join(root,'research/mp0/mp-core.js'),'utf8'));h.run(fs.readFileSync(path.join(root,'research/mp6/mirror.js'),'utf8'));
-  h.run(`var __cap=0;var MP=StarsMP.createHost({roomId:'tsme',random:rand,send:(c,t)=>{},kick(){},lobby:{generate(s){setupGame({...CFG,...s});G.autoSave=false;return {ok:true}}}});MP.installGuards();MP.setCapacity(4);MP.configure({size:'orta',aiCount:5,seed:22});
+  h.run(`var __cap=0,__mkt={};var MP=StarsMP.createHost({roomId:'tsme',random:rand,send:(c,t)=>{const o=JSON.parse(t);const m=o.type==='snapshot'?o.view&&o.view.mkt:o.type==='delta'&&o.ops&&o.ops.set?o.ops.set.mkt:undefined;if(m!==undefined)__mkt[c]=m;},kick(){},lobby:{generate(s){setupGame({...CFG,...s});G.autoSave=false;return {ok:true}}}});MP.installGuards();MP.setCapacity(4);MP.configure({size:'orta',aiCount:5,seed:22});
     for(const [c,e]of [['B',1],['C',3]]){MP.onMessage(c,JSON.stringify({v:1,type:'hello',name:c}));MP.onMessage(c,JSON.stringify({v:1,type:'claim',empire:e}));MP.onMessage(c,JSON.stringify({v:1,type:'ready',value:true}));}
     if(!MP.start().ok)throw Error('start');G.autoSave=false;`+BORSA+`
-    if(Commerce.boardOnceCap){const f=Commerce.boardOnceCap;Commerce.boardOnceCap=function(){__cap++;return f.apply(this,arguments);};}`+STEP);
-  const out=[];for(let m=0;m<months;m++){h.run('__step(()=>MP.publish())');out.push(sha(h.run('serialize()'))+':'+h.run('RND_STATE'));}
-  return {out,cap:+h.run('__cap'),capView:JSON.parse(h.run('JSON.stringify(MP.viewFor(G.emps[1]).mkt.cap??null)'))};}
+    `+STEP);
+  /* Yayın başına her misafire giden mkt.cap (snapshot / delta ops.set.mkt): aday sayı, K0 yok. Değer eşitliği (= Commerce.boardOnceCap) borsa testi B8 + cap-esitlik.cjs'te. */
+  const out=[];for(let m=0;m<months;m++){h.run('__step(()=>{MP.publish();for(const c of ["B","C"])if(__mkt[c]&&__mkt[c].open&&Number.isFinite(__mkt[c].cap))__cap++;})');out.push(sha(h.run('serialize()'))+':'+h.run('RND_STATE'));}
+  return {out,cap:+h.run('__cap'),capView:JSON.parse(h.run('JSON.stringify(__mkt.B&&__mkt.B.cap!==undefined?__mkt.B.cap:null)'))};}
 if(!CTL||!fs.existsSync(path.join(CTL,'commerce.js'))){console.log('NOT RUN: STARS_CONTROL_ROOT (PR #105 sabit kopya kökü, git archive d3517957) verilmedi');console.log('GEÇEN: 0 KALAN: 0');}
 else{
  for(const [seed,size,ais] of [[11,'orta',6],[22,'orta',6],[404,'ulu',9]])try{const a=sp(CTL,seed,size,ais,EQM),b=sp(ROOT,seed,size,ais,EQM);
@@ -33,9 +34,9 @@ else{
    pass++;console.log('PASS tek oyunculu seed '+seed+' '+size+'/'+ais+' borsa açık: '+EQM+' ay her ay Save8 + RNG birebir (ilan defteri '+b.board.l+' ilan)');}
   catch(e){fail++;console.log('FAIL tek oyunculu seed '+seed+'\n'+(e&&e.stack||e).slice(0,1500));}
  try{const a=mp(CTL,EQM),b=mp(ROOT,EQM);const d=b.out.findIndex((x,k)=>x!==a.out[k]);
-   assert.equal(d,-1,'MP host '+(d+1)+'. ay Save8/RNG ayrıştı');assert.equal(a.cap,0,'kontrol yayında boardOnceCap çağırmaz');assert(b.cap>0,'aday yayında boardOnceCap çağırır');
+   assert.equal(d,-1,'MP host '+(d+1)+'. ay Save8/RNG ayrıştı');assert.equal(a.cap,0,'kontrol yayınında mkt.cap yok');assert(b.cap>0,'aday yayınında mkt.cap sayı');
    assert.equal(a.capView,null);assert.equal(typeof b.capView,'number');
-   pass++;console.log('PASS MP host (orta/5 + 2 uzak insan, borsa açık, 3 günde bir MP.publish): '+EQM+' ay her ay Save8 + RNG birebir; adayda yayında '+b.cap+' boardOnceCap çağrısı, B görünümü cap='+b.capView);}
+   pass++;console.log('PASS MP host (orta/5 + 2 uzak insan, borsa açık, 3 günde bir MP.publish): '+EQM+' ay her ay Save8 + RNG birebir; adayda '+b.cap+' yayın gününde B / C görünümünde sayısal mkt.cap, son B cap='+b.capView);}
   catch(e){fail++;console.log('FAIL MP host yayın\n'+(e&&e.stack||e).slice(0,1500));}
  try{const a=runtime({root:CTL});a.run(`resetSetupNaming();Object.assign(CFG,{seed:11,size:'ulu',aiCount:9});setupGame({...CFG});G.autoSave=false;`+STEP);
    for(let m=0;m<60;m++)a.run('__step()');const save=a.run('serialize()');

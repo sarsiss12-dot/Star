@@ -1,0 +1,60 @@
+{
+ "roots": [
+  "/tmp/claude-0/s/356252736442/scratchpad/k0",
+  "/tmp/claude-0/s/356252736442/scratchpad/k0"
+ ],
+ "N": 8,
+ "GUN": 5,
+ "BORSA": true,
+ "saves": {
+  "ulu9-s11-m60.json": {
+   "meta": {
+    "size": "ulu",
+    "ai": 9,
+    "seed": 11
+   },
+   "seats": [
+    1,
+    2
+   ],
+   "borsaOpen": [
+    true,
+    true
+   ],
+   "A": {
+    "n": 40,
+    "mean": 8.023,
+    "p50": 8.28,
+    "p95": 10.272,
+    "max": 10.645
+   },
+   "B": {
+    "n": 40,
+    "mean": 7.488,
+    "p50": 7.216,
+    "p95": 9.657,
+    "max": 10.067
+   },
+   "perPublishA": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "perPublishB": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "save8RngEqualBlocks": "8/8",
+   "d": {
+    "p50": -12.85,
+    "p95": -5.99,
+    "mean": -6.67
+   }
+  }
+ }
+}

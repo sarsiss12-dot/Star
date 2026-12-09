@@ -1,0 +1,6 @@
+PASS tek oyunculu seed 11 orta/6 borsa açık: 36 ay her ay Save8 + RNG birebir (ilan defteri 27 ilan)
+PASS tek oyunculu seed 22 orta/6 borsa açık: 36 ay her ay Save8 + RNG birebir (ilan defteri 2 ilan)
+PASS tek oyunculu seed 404 ulu/9 borsa açık: 36 ay her ay Save8 + RNG birebir (ilan defteri 13 ilan)
+PASS MP host (orta/5 + 2 uzak insan, borsa açık, 3 günde bir MP.publish): 36 ay her ay Save8 + RNG birebir; adayda 720 yayın gününde B / C görünümünde sayısal mkt.cap, son B cap=0
+PASS kontrol Save8 (ulu/9, 60 ay) adayda açılır, yeniden kayıt bayt bayt aynı
+GEÇEN: 5 KALAN: 0
