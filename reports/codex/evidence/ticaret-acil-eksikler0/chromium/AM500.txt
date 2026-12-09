@@ -1,0 +1,1 @@
+=== AM500 2026-12-09T08:51:19Z env MP8_SCEN=AM MP8_AM500=1 STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/AM500 node tests/browser-mp8.cjs
