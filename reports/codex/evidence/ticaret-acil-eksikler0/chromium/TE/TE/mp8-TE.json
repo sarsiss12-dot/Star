@@ -3,32 +3,32 @@
   {
    "name": "TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
    "status": "PASS",
-   "ms": 8423
+   "ms": 8153
   },
   {
    "name": "TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu",
    "status": "PASS",
-   "ms": 1815
+   "ms": 1874
   },
   {
    "name": "TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?",
    "status": "PASS",
-   "ms": 864
+   "ms": 652
   },
   {
    "name": "TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz",
    "status": "PASS",
-   "ms": 436
+   "ms": 427
   },
   {
    "name": "TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan",
    "status": "PASS",
-   "ms": 4764
+   "ms": 4727
   },
   {
    "name": "TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy",
    "status": "PASS",
-   "ms": 3397
+   "ms": 3563
   }
  ],
  "metrics": {
@@ -51,8 +51,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 296,
-    "buildMs": 313,
+    "revMs": 328,
+    "buildMs": 382,
     "diff": [],
     "leak": []
    },
@@ -65,8 +65,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 376,
-    "buildMs": 405,
+    "revMs": 446,
+    "buildMs": 506,
     "diff": [],
     "leak": []
    }
@@ -82,14 +82,14 @@
      },
      "publish": {
       "n": 3,
-      "med": 4.3,
-      "p95": 12.5,
-      "max": 12.5
+      "med": 3.9,
+      "p95": 11.7,
+      "max": 11.7
      },
      "longtask": {
       "n": 0
      },
-     "heapMB": 18,
+     "heapMB": 17,
      "dom": 756,
      "intervals": 2,
      "timeouts": 2,
@@ -103,15 +103,15 @@
      "B": {
       "build": {
        "n": 2,
-       "med": 24.7,
-       "p95": 24.7,
-       "max": 24.7
+       "med": 37.1,
+       "p95": 37.1,
+       "max": 37.1
       },
       "refresh": {
        "n": 1,
-       "med": 1.8,
-       "p95": 1.8,
-       "max": 1.8
+       "med": 5.1,
+       "p95": 5.1,
+       "max": 5.1
       },
       "longtask": {
        "n": 0
@@ -120,7 +120,7 @@
       "deltas": 1,
       "resyncs": 0,
       "minGap": 600,
-      "heapMB": 18,
+      "heapMB": 17,
       "dom": 725,
       "intervals": 3,
       "timeouts": 1,
@@ -132,15 +132,15 @@
      "C": {
       "build": {
        "n": 2,
-       "med": 33.5,
-       "p95": 33.5,
-       "max": 33.5
+       "med": 54.3,
+       "p95": 54.3,
+       "max": 54.3
       },
       "refresh": {
        "n": 1,
-       "med": 3.3,
-       "p95": 3.3,
-       "max": 3.3
+       "med": 5.4,
+       "p95": 5.4,
+       "max": 5.4
       },
       "longtask": {
        "n": 0
@@ -149,7 +149,7 @@
       "deltas": 1,
       "resyncs": 0,
       "minGap": 600,
-      "heapMB": 16,
+      "heapMB": 15,
       "dom": 733,
       "intervals": 3,
       "timeouts": 1,
@@ -164,7 +164,7 @@
   "notes": [],
   "net": {},
   "resume": {},
-  "relayPid1": 4323,
+  "relayPid1": 22788,
   "actualWorld": {
    "seed": 11,
    "size": "ulu",
@@ -237,7 +237,7 @@
     }
    },
    "te2": {
-    "ms": 152,
+    "ms": 226,
     "open": true,
     "held": 1,
     "builtRev": 3,

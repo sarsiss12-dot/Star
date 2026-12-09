@@ -88,10 +88,13 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
    assert.ok(cv.some(v=>v.e===EB&&v.s===F.st),'konvoy istasyondan: '+JSON.stringify(cv));await closeAll(B);});
 
  await test('TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy',async()=>{
-   await settle('te4');const s0=await hostSave(),c0=await hostC();const rows=[];
+   await settle('te4');await H.evaluate(()=>{window.__te4save=serialize();});const s0=await hostSave(),c0=await hostC();const rows=[];
    for(const [p,c] of [[C,{kind:'gift',target:EB,r:'ene',v:20,source:F.st,port:F.home}],[B,{kind:'gift',target:EC,r:'ene',v:20,source:String(F.st),port:F.t1}],[B,{kind:'gift',target:EC,r:'ene',v:20,source:F.st,port:F.st}]]){
      const rep=await cmdRes(p,c);rows.push({c,rep});assert.notEqual(rep.status,'ok','kabul edildi: '+JSON.stringify(c));}
-   await sleep(600);assert.equal(await hostSave(),s0,'host Save8 aynı');assert.equal((await hostC()).n,c0.n);
+   await sleep(600);const s0b=await hostSave();if(s0b!==s0){M.te4diff=await H.evaluate(()=>{const a=JSON.parse(window.__te4save||'{}'),b=JSON.parse(serialize()),out=[];
+     const walk=(x,y,p,d)=>{if(out.length>=40)return;if(JSON.stringify(x)===JSON.stringify(y))return;if(d>=6||typeof x!=='object'||typeof y!=='object'||!x||!y){out.push(p+': '+JSON.stringify(x)?.slice(0,120)+' → '+JSON.stringify(y)?.slice(0,120));return;}
+       for(const k of new Set([...Object.keys(x),...Object.keys(y)]))walk(x[k],y[k],p+'.'+k,d+1);};walk(a,b,'',0);return out;});console.log('TE4 SAVE8 FARK '+JSON.stringify(M.te4diff));}
+   assert.equal(s0b,s0,'host Save8 aynı');assert.equal((await hostC()).n,c0.n);
    await H.evaluate(st=>{delete G.sys[st].built.tic_ist;},F.st);await settle('te4b');const s1=await hostSave();
    const gone=await cmdRes(B,{kind:'gift',target:EC,r:'ene',v:20,source:F.st,port:F.t1});rows.push({gone});assert.notEqual(gone.status,'ok','yıkılmış istasyon');
    await sleep(500);assert.equal(await hostSave(),s1,'yıkılmış: Save8 aynı');
