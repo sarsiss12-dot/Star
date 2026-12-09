@@ -1,0 +1,761 @@
+{
+ "ulu9-s11-m60.json": {
+  "all": 9,
+  "eq": 9,
+  "needVis": 4,
+  "pos": 8,
+  "rows": [
+   {
+    "e": 1,
+    "view": 0,
+    "direct": 0,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 6.204,
+    "msDirectCold": 0.078
+   },
+   {
+    "e": 2,
+    "view": 48,
+    "direct": 48,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 4.842,
+    "msDirectCold": 0.05
+   },
+   {
+    "e": 3,
+    "view": 46,
+    "direct": 46,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.044,
+    "msDirectCold": 0.012
+   },
+   {
+    "e": 4,
+    "view": 43,
+    "direct": 43,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 1.989,
+    "msDirectCold": 0.331
+   },
+   {
+    "e": 5,
+    "view": 47,
+    "direct": 47,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.4,
+    "msDirectCold": 0.013
+   },
+   {
+    "e": 6,
+    "view": 43,
+    "direct": 43,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 2.623,
+    "msDirectCold": 0.025
+   },
+   {
+    "e": 7,
+    "view": 46,
+    "direct": 46,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.279,
+    "msDirectCold": 0.027
+   },
+   {
+    "e": 8,
+    "view": 48,
+    "direct": 48,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 4.359,
+    "msDirectCold": 0.908
+   },
+   {
+    "e": 9,
+    "view": 47,
+    "direct": 47,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 4.586,
+    "msDirectCold": 0.014
+   }
+  ]
+ },
+ "ulu9-s11-m120.json": {
+  "all": 9,
+  "eq": 9,
+  "needVis": 6,
+  "pos": 9,
+  "rows": [
+   {
+    "e": 1,
+    "view": 42,
+    "direct": 42,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 3.432,
+    "msDirectCold": 0.018
+   },
+   {
+    "e": 2,
+    "view": 53,
+    "direct": 53,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 2.837,
+    "msDirectCold": 0.57
+   },
+   {
+    "e": 3,
+    "view": 77,
+    "direct": 77,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.373,
+    "msDirectCold": 0.011
+   },
+   {
+    "e": 4,
+    "view": 49,
+    "direct": 49,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 1.869,
+    "msDirectCold": 0.34
+   },
+   {
+    "e": 5,
+    "view": 58,
+    "direct": 58,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 3.731,
+    "msDirectCold": 0.371
+   },
+   {
+    "e": 6,
+    "view": 49,
+    "direct": 49,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 1.951,
+    "msDirectCold": 0.383
+   },
+   {
+    "e": 7,
+    "view": 77,
+    "direct": 77,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 0.948,
+    "msDirectCold": 0.012
+   },
+   {
+    "e": 8,
+    "view": 58,
+    "direct": 58,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 1.765,
+    "msDirectCold": 0.453
+   },
+   {
+    "e": 9,
+    "view": 55,
+    "direct": 55,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 2.471,
+    "msDirectCold": 0.359
+   }
+  ]
+ },
+ "ulu9-s11-m180.json": {
+  "all": 9,
+  "eq": 9,
+  "needVis": 6,
+  "pos": 9,
+  "rows": [
+   {
+    "e": 1,
+    "view": 42,
+    "direct": 42,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 9.215,
+    "msDirectCold": 0.032
+   },
+   {
+    "e": 2,
+    "view": 88,
+    "direct": 88,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 2.917,
+    "msDirectCold": 0.087
+   },
+   {
+    "e": 3,
+    "view": 94,
+    "direct": 94,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 2.336,
+    "msDirectCold": 0.018
+   },
+   {
+    "e": 4,
+    "view": 79,
+    "direct": 79,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 2.012,
+    "msDirectCold": 0.083
+   },
+   {
+    "e": 5,
+    "view": 93,
+    "direct": 93,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 4.96,
+    "msDirectCold": 0.695
+   },
+   {
+    "e": 6,
+    "view": 93,
+    "direct": 93,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 2.644,
+    "msDirectCold": 0.095
+   },
+   {
+    "e": 7,
+    "view": 94,
+    "direct": 94,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.361,
+    "msDirectCold": 0.018
+   },
+   {
+    "e": 8,
+    "view": 89,
+    "direct": 89,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 3.498,
+    "msDirectCold": 0.742
+   },
+   {
+    "e": 9,
+    "view": 85,
+    "direct": 85,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 2.662,
+    "msDirectCold": 0.614
+   }
+  ]
+ },
+ "s50016-s404-m60.json": {
+  "all": 16,
+  "eq": 16,
+  "needVis": 7,
+  "pos": 15,
+  "rows": [
+   {
+    "e": 1,
+    "view": 67,
+    "direct": 67,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 14.692,
+    "msDirectCold": 0.03
+   },
+   {
+    "e": 2,
+    "view": 69,
+    "direct": 69,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 3.333,
+    "msDirectCold": 0.941
+   },
+   {
+    "e": 3,
+    "view": 50,
+    "direct": 50,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 2.134,
+    "msDirectCold": 0.024
+   },
+   {
+    "e": 4,
+    "view": 61,
+    "direct": 61,
+    "eq": true,
+    "aiViewInView": 1,
+    "msView": 2.724,
+    "msDirectCold": 0.012
+   },
+   {
+    "e": 5,
+    "view": 47,
+    "direct": 47,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 6.139,
+    "msDirectCold": 0.73
+   },
+   {
+    "e": 6,
+    "view": 46,
+    "direct": 46,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.866,
+    "msDirectCold": 0.013
+   },
+   {
+    "e": 7,
+    "view": 50,
+    "direct": 50,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 2.968,
+    "msDirectCold": 0.012
+   },
+   {
+    "e": 8,
+    "view": 47,
+    "direct": 47,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 2.028,
+    "msDirectCold": 0.016
+   },
+   {
+    "e": 9,
+    "view": 50,
+    "direct": 50,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 2.728,
+    "msDirectCold": 0.018
+   },
+   {
+    "e": 10,
+    "view": 46,
+    "direct": 46,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.791,
+    "msDirectCold": 0.016
+   },
+   {
+    "e": 11,
+    "view": 69,
+    "direct": 69,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 4.001,
+    "msDirectCold": 0.572
+   },
+   {
+    "e": 12,
+    "view": 46,
+    "direct": 46,
+    "eq": true,
+    "aiViewInView": 1,
+    "msView": 2.489,
+    "msDirectCold": 0.012
+   },
+   {
+    "e": 13,
+    "view": 71,
+    "direct": 71,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 2.467,
+    "msDirectCold": 0.014
+   },
+   {
+    "e": 14,
+    "view": 47,
+    "direct": 47,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 1.901,
+    "msDirectCold": 0.013
+   },
+   {
+    "e": 15,
+    "view": 0,
+    "direct": 0,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 5.193,
+    "msDirectCold": 0.004
+   },
+   {
+    "e": 16,
+    "view": 46,
+    "direct": 46,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 8.822,
+    "msDirectCold": 0.02
+   }
+  ]
+ },
+ "s50016-s404-m120.json": {
+  "all": 18,
+  "eq": 18,
+  "needVis": 16,
+  "pos": 15,
+  "rows": [
+   {
+    "e": 1,
+    "view": 70,
+    "direct": 70,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 18.611,
+    "msDirectCold": 0.1
+   },
+   {
+    "e": 2,
+    "view": 73,
+    "direct": 73,
+    "eq": true,
+    "aiViewInView": 12,
+    "msView": 4.607,
+    "msDirectCold": 1.274
+   },
+   {
+    "e": 3,
+    "view": 66,
+    "direct": 66,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 5.758,
+    "msDirectCold": 1.063
+   },
+   {
+    "e": 4,
+    "view": 99,
+    "direct": 99,
+    "eq": true,
+    "aiViewInView": 5,
+    "msView": 8.269,
+    "msDirectCold": 2.049
+   },
+   {
+    "e": 5,
+    "view": 67,
+    "direct": 67,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 3.888,
+    "msDirectCold": 1.402
+   },
+   {
+    "e": 6,
+    "view": 94,
+    "direct": 94,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 4.008,
+    "msDirectCold": 0.031
+   },
+   {
+    "e": 7,
+    "view": 50,
+    "direct": 50,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 3.734,
+    "msDirectCold": 2.116
+   },
+   {
+    "e": 8,
+    "view": 67,
+    "direct": 67,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 4.179,
+    "msDirectCold": 0.026
+   },
+   {
+    "e": 9,
+    "view": 54,
+    "direct": 54,
+    "eq": true,
+    "aiViewInView": 10,
+    "msView": 4.682,
+    "msDirectCold": 1.081
+   },
+   {
+    "e": 10,
+    "view": 80,
+    "direct": 80,
+    "eq": true,
+    "aiViewInView": 8,
+    "msView": 4.415,
+    "msDirectCold": 0.924
+   },
+   {
+    "e": 11,
+    "view": 73,
+    "direct": 73,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 4.682,
+    "msDirectCold": 0.031
+   },
+   {
+    "e": 12,
+    "view": 99,
+    "direct": 99,
+    "eq": true,
+    "aiViewInView": 1,
+    "msView": 3.963,
+    "msDirectCold": 0.031
+   },
+   {
+    "e": 13,
+    "view": 71,
+    "direct": 71,
+    "eq": true,
+    "aiViewInView": 6,
+    "msView": 3.984,
+    "msDirectCold": 0.824
+   },
+   {
+    "e": 14,
+    "view": 66,
+    "direct": 66,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 3.847,
+    "msDirectCold": 0.03
+   },
+   {
+    "e": 15,
+    "view": 0,
+    "direct": 0,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 2.524,
+    "msDirectCold": 0.008
+   },
+   {
+    "e": 16,
+    "view": 54,
+    "direct": 54,
+    "eq": true,
+    "aiViewInView": 8,
+    "msView": 3.237,
+    "msDirectCold": 0.799
+   },
+   {
+    "e": 18,
+    "view": 0,
+    "direct": 0,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 3.035,
+    "msDirectCold": 0.626
+   },
+   {
+    "e": 19,
+    "view": 0,
+    "direct": 0,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 5.571,
+    "msDirectCold": 0.049
+   }
+  ]
+ },
+ "s50016-s404-m180.json": {
+  "all": 18,
+  "eq": 18,
+  "needVis": 17,
+  "pos": 18,
+  "rows": [
+   {
+    "e": 1,
+    "view": 102,
+    "direct": 102,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 22.872,
+    "msDirectCold": 3.984
+   },
+   {
+    "e": 2,
+    "view": 94,
+    "direct": 94,
+    "eq": true,
+    "aiViewInView": 10,
+    "msView": 12.012,
+    "msDirectCold": 2.243
+   },
+   {
+    "e": 3,
+    "view": 88,
+    "direct": 88,
+    "eq": true,
+    "aiViewInView": 12,
+    "msView": 15.917,
+    "msDirectCold": 1.275
+   },
+   {
+    "e": 4,
+    "view": 106,
+    "direct": 106,
+    "eq": true,
+    "aiViewInView": 9,
+    "msView": 3.485,
+    "msDirectCold": 0.946
+   },
+   {
+    "e": 5,
+    "view": 95,
+    "direct": 95,
+    "eq": true,
+    "aiViewInView": 28,
+    "msView": 6.717,
+    "msDirectCold": 4.933
+   },
+   {
+    "e": 6,
+    "view": 106,
+    "direct": 106,
+    "eq": true,
+    "aiViewInView": 0,
+    "msView": 2.753,
+    "msDirectCold": 3.755
+   },
+   {
+    "e": 7,
+    "view": 89,
+    "direct": 89,
+    "eq": true,
+    "aiViewInView": 12,
+    "msView": 3.221,
+    "msDirectCold": 0.968
+   },
+   {
+    "e": 8,
+    "view": 95,
+    "direct": 95,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 3.096,
+    "msDirectCold": 0.71
+   },
+   {
+    "e": 9,
+    "view": 108,
+    "direct": 108,
+    "eq": true,
+    "aiViewInView": 10,
+    "msView": 3.156,
+    "msDirectCold": 3.934
+   },
+   {
+    "e": 10,
+    "view": 99,
+    "direct": 99,
+    "eq": true,
+    "aiViewInView": 8,
+    "msView": 6.23,
+    "msDirectCold": 1.144
+   },
+   {
+    "e": 11,
+    "view": 126,
+    "direct": 126,
+    "eq": true,
+    "aiViewInView": 14,
+    "msView": 6.293,
+    "msDirectCold": 0.809
+   },
+   {
+    "e": 12,
+    "view": 104,
+    "direct": 104,
+    "eq": true,
+    "aiViewInView": 3,
+    "msView": 6.206,
+    "msDirectCold": 0.589
+   },
+   {
+    "e": 13,
+    "view": 126,
+    "direct": 126,
+    "eq": true,
+    "aiViewInView": 10,
+    "msView": 12.599,
+    "msDirectCold": 0.715
+   },
+   {
+    "e": 14,
+    "view": 82,
+    "direct": 82,
+    "eq": true,
+    "aiViewInView": 4,
+    "msView": 2.434,
+    "msDirectCold": 0.699
+   },
+   {
+    "e": 15,
+    "view": 43,
+    "direct": 43,
+    "eq": true,
+    "aiViewInView": 2,
+    "msView": 2.312,
+    "msDirectCold": 0.016
+   },
+   {
+    "e": 16,
+    "view": 75,
+    "direct": 75,
+    "eq": true,
+    "aiViewInView": 18,
+    "msView": 5.178,
+    "msDirectCold": 0.914
+   },
+   {
+    "e": 18,
+    "view": 89,
+    "direct": 89,
+    "eq": true,
+    "aiViewInView": 22,
+    "msView": 5.879,
+    "msDirectCold": 1.366
+   },
+   {
+    "e": 19,
+    "view": 65,
+    "direct": 65,
+    "eq": true,
+    "aiViewInView": 16,
+    "msView": 11.702,
+    "msDirectCold": 0.823
+   }
+  ]
+ }
+}

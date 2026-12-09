@@ -10,7 +10,8 @@
    B4 host yeniden denetler: rota yokken boardPost reddedilir; sınır altı ilan kabul edilir
    B5 yayın görünümü (pure(viewFor), publishTo ile aynı) salt okunur: Save8 baytları, RNG ve izleyicinin AI görüş önbelleği girdisi değişmez
    B6 aynı gün içinde host'un yerel değişikliği (limanın kapanması) bir sonraki görünümde: sınır 0 (hafıza yok)
-   B7 gizlilik: görünümde yabancı liman / sistem kimliği / sahip listesi yok (yalnız cap sayısı eklenir) */
+   B7 gizlilik: görünümde yabancı liman / sistem kimliği / sahip listesi yok (yalnız cap sayısı eklenir)
+   B8 host yayınının tembel sınır hesabı (görüş yalnız gerekince) Commerce.boardOnceCap ile her bakışta aynı (fikstür varyantları + doğal ulu/9 36 ay) */
 const assert=require('assert/strict'),fs=require('fs'),path=require('path'),crypto=require('crypto');const {runtime}=require('./helpers/runtime');
 const ROOT=process.env.STARS_ROOT?path.resolve(process.env.STARS_ROOT):path.resolve(__dirname,'..');let pass=0,fail=0;
 function test(n,fn){try{fn();pass++;console.log('✓ '+n);}catch(e){fail++;console.log('✗ '+n+' — '+String(e&&e.message||e).split('\n')[0]);}}
@@ -81,5 +82,22 @@ test('B7 gizlilik: mkt görünümüne yalnız cap sayısı eklenir; yabancı lim
   const h=mpWorld();const v=J(h,`MP.viewFor(B).mkt`);const keys=Object.keys(v).filter(k=>!['open','fee','mul','board','cap'].includes(k));
   assert.deepEqual(keys,[]);const raw=JSON.stringify({...v,board:undefined});const zp=J(h,'FX.zp');
   assert(!new RegExp('[^0-9]'+zp+'[^0-9]').test(raw.replace(/"cap":\d+/,'')),'Z limanı kimliği görünümde yok: '+raw.slice(0,200));});
+
+test('B8 yayın sınırı (tembel sıra) = Commerce.boardOnceCap: fikstür varyantları (istihbarat 2 / 0 görünmez / 0 görünür) + doğal ulu/9 36 ay, her devlet bakışı',()=>{
+  const h=mpWorld();const r=J(h,`(()=>{const out=[];const cmp=(l,e)=>{const v=MP.viewFor(e).mkt.cap,d=Commerce.boardOnceCap(e);out.push({l,e:e.id,v,d});};
+    cmp('intel2',B);B.intel[Z.id]=0;cmp('intel0-gizli',B);
+    const f=G.fleets.find(x=>x.e===B.id&&x.ships.length);if(!f)throw Error('B filosu yok');f.sys=FX.zp;AI_VIEW_CACHE.delete(B);
+    if(typeof updateVision==='function')updateVision();out.push({vis:aiView(B).ctx.visible.has(FX.zp)});AI_VIEW_CACHE.delete(B);cmp('intel0-gorunur',B);for(const e of G.emps)if(!e.dead&&!e.wild)cmp('hepsi',e);return out;})()`);
+  for(const x of r)if('v' in x)assert.equal(x.v,x.d,JSON.stringify(x));
+  assert(r[0].v>=900,'intel 2: Z hattı '+r[0].v);assert.equal(r[1].v,0,'intel 0 + görünmez: 0');assert.equal(r[2].vis,true,'filo Z limanında: görünür');assert.equal(r[3].v,r[0].v,'intel 0 + görünür: görüş dalıyla aynı sınır');
+  const n=runtime({root:ROOT});let k=0;n.sb.out=[];n.sb.rand=q=>crypto.createHash('sha256').update(String(k++)).digest('hex').slice(0,q*2);
+  n.run(fs.readFileSync(path.join(ROOT,'research/mp0/mp-core.js'),'utf8'));
+  n.run(`var MP=StarsMP.createHost({roomId:'tsm8',random:rand,send(){},kick(){},lobby:{generate(s){setupGame({...CFG,...s});G.autoSave=false;return {ok:true}}}});MP.installGuards();MP.setCapacity(4);MP.configure({size:'ulu',aiCount:9,seed:11});
+    for(const [c,e]of [['B',1],['C',2]]){MP.onMessage(c,JSON.stringify({v:1,type:'hello',name:c}));MP.onMessage(c,JSON.stringify({v:1,type:'claim',empire:e}));MP.onMessage(c,JSON.stringify({v:1,type:'ready',value:true}));}
+    if(!MP.start().ok)throw Error('start');G.autoSave=false;G.council={name:'T',founder:0,members:G.emps.filter(e=>!e.dead&&!e.wild).map(e=>e.id),laws:{borsaKur:true},targeted:{},treasury:0,president:0,termStart:G.day,terms:{0:1},voteIn:12,vote:null,dead:false};
+    var res=[];for(let m=0;m<36;m++){const m0=Math.floor(G.day/30);while(Math.floor(G.day/30)<m0+1){const pm=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);if(Math.floor(G.day/30)>pm)monthTick();}
+      if(m%6===5)for(const e of G.emps)if(!e.dead&&!e.wild)res.push([m,e.id,MP.viewFor(e).mkt.cap,Commerce.boardOnceCap(e)]);}`);
+  const rows=JSON.parse(n.run('JSON.stringify(res)'));const bad=rows.filter(x=>x[2]!==x[3]);
+  assert.equal(bad.length,0,'eşitsiz: '+JSON.stringify(bad.slice(0,5)));assert(rows.length>=30&&rows.some(x=>x[2]>0),'doğal dünyada pozitif sınır da sınandı: '+JSON.stringify(rows.slice(0,8)));});
 
 console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;

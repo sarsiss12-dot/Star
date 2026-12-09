@@ -4,6 +4,7 @@
 set -u
 cd "$(dirname "$0")/../.."
 OUT=$(realpath -m "$1");shift;mkdir -p "$OUT"
+while [ -f "$OUT/.bekle" ]; do sleep 10; done   # isteğe bağlı bekletme: kanıt dizininde .bekle varken başlamaz
 export STARS_CHROMIUM_PATH=${STARS_CHROMIUM_PATH:-/opt/pw-browsers/chromium}
 LIST=${*:-"TE TE500 SPTAE AM AM500 LH LH500 DA DB N R J BS BI BZ TI CB BP I PWA SPAMB SPLHS SPBSP SPBIS SPTT SPTSE SPTM5 SPP59 SPBPY SPUV2 SPUT2"}
 for s in $LIST;do
