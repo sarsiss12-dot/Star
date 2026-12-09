@@ -45,7 +45,7 @@ const CommerceUI={selected:null,hits:[],token:null,
  },
  transitStateKey(){
   const me=G.p.id;
-  return JSON.stringify([this.transitMine(),G.p.portTransit,G.emps.flatMap(o=>o.portTransit?.[me]>G.day?[[o.id,o.portTransit[me],Commerce.renewable(o.portTransit[me])]]:[])]);
+  return JSON.stringify([this.transitMine(),G.p.portTransit,G.emps.flatMap(o=>o.portTransit?.[me]>G.day?[[o.id,o.portTransit[me],Commerce.renewable(o.portTransit[me])]]:[]),G.emps.filter(o=>o.id!==me&&!o.dead&&Commerce.pactRight(o,G.p)).map(o=>o.id)]);
  },
  refreshTransit(){
   const m=$('modal'),box=m.querySelector('.mbd');
@@ -95,6 +95,9 @@ const CommerceUI={selected:null,hits:[],token:null,
   }
   h+='<div class="ph">LİMAN TRANSİT İZİNLERİ</div><div class="mini">Son 60 gündeki izinleri seçerek yenileme isteyebilirsin. Beş yıllık uzatma, mevcut bitişe 1.800 gün ekler. Süresiz izni veren devlet geri alabilir. Süresi biten izinle yoldaki konvoy izinli başka rota arar, bulamazsa en çok 180 gün bekler.</div>';
   let n=0,renewable=0;
+  /* TİCARET-ACİL-EKSİKLER.0: pakt kaynaklı hak ayrı satır (kayıt değil; pakt bitince biter, geri alınamaz / yenilenmez, Etki istemez) */
+  for(const o of G.emps){if(o.id===me||o.dead||!Commerce.pactRight(o,G.p))continue;n++;
+   h+=`<div class="box permitRow pactTransit" data-o="${o.id}" data-c="${me}" data-src="pact"><div class="bt"><b>🤝 ${nm(o.id)} · ticaret paktı transiti</b><span>Pakt sürdükçe süresiz</span></div><div class="mini">İki yön: onun limanları / istasyonları sana, seninkiler ona açık. Ek ücret yok. Pakt feshedilirse biter; ayrı verilmiş izinler etkilenmez. Askerî geçiş hakkı değildir.</div></div>`;}
   for(const o of G.emps){const end=o.portTransit?.[me];if(o.id===me||!(end>G.day))continue;n++;const canRenew=Commerce.renewable(end),used=Commerce.permitUsers(o,G.p);if(canRenew)renewable++;
    h+=`<div class="box permitRow" data-o="${o.id}" data-c="${me}"><div class="bt"><b>⚓ ${nm(o.id)} limanları sana açık</b><span>${portTransitEndLabel(end)}</span></div><div class="mini">${used.length?' · kullanan sözleşme '+used.map(id=>'#'+id).join(', '):' · aktif sözleşmen bu izni kullanmıyor'}</div>${canRenew?`<label class="row"><input type="checkbox" class="renewOwner" value="${o.id}"> Yenileme listesine ekle · ${Commerce.transitPay} ◈</label>`:''}</div>`;}
   for(const [cid,end] of Object.entries(G.p.portTransit||{})){if(!(end>G.day)||!G.emps[cid])continue;n++;
@@ -124,8 +127,8 @@ const CommerceUI={selected:null,hits:[],token:null,
  },
  form(partner){
   const e=G.p,partners=G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]);const o=partners.find(o=>o.id===+partner)||partners[0];if(!o){this.modal('<div class="mhd">KAYNAK SÖZLEŞMESİ</div><div class="mbd">Diplomatik temasta olduğun ticaret ortağı yok.</div><div class="mft"><button class="ch" data-a="commerce">Geri</button></div>');return;}
-  const options=xs=>xs.map(id=>`<option value="${id}">${esc(G.sys[id].name)}</option>`).join(''),res=(selected)=>Commerce.resources.map(k=>`<option value="${k}" ${k===selected?'selected':''}>${RES[k].n}</option>`).join('');
-  this.modal(`<div class="mhd">YENİ KAYNAK SÖZLEŞMESİ</div><div class="mbd"><div class="mini commerceKind">Düzenli fiziksel ticaret: seçilen sıklıkta tekrarlanan gerçek sevkiyat. Her seferde mal verenin limanından yüklenir, yolda kaybolabilir, yalnız varışta alıcıya yazılır. İptal yeni yüklemeyi durdurur; yoldaki kargo kurala göre yoluna devam eder. Anlık kaynak takası için müzakere masasını kullanın.</div><div class="row">Ortak <select id="cargoPartner">${partners.map(x=>`<option value="${x.id}" ${x===o?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="row">Çıkış limanı <select id="cargoSource">${options(tradeHubs(e))}</select></div><div class="row">Hedef limanı <select id="cargoTarget">${options(tradeHubs(o).filter(id=>Commerce.identifiedPort(e,G.sys[id],o)))}</select></div><div class="row">Gönder <select id="cargoGive">${res('min')}</select><input id="cargoGiveN" type="number" min="1" max="1000" value="12" style="width:65px"></div><div class="row">Karşılık <select id="cargoWant">${res('ene')}</select><input id="cargoWantN" type="number" min="1" max="1000" value="8" style="width:65px"></div><div class="row">Sıklık (gün) <input id="cargoEvery" type="number" min="30" max="180" value="30" style="width:70px"></div><div class="row">Süre (ay) <input id="cargoMonths" type="number" min="3" max="120" value="12" style="width:70px"></div><div class="mini">İki yön aynı anda yüklenir, ayrı varışlarda teslim edilir. İptal yeni yüklemeyi durdurur; yoldaki yük teslimata devam eder. Savaş/liman engelinde 180 gün sonra yük kaybedilir.</div><div id="cargoReason" class="mini" role="status"></div><div id="cargoPermit" hidden><div id="cargoPermitLegs"></div><label class="row">İzin süresi <select id="cargoPermitTerm">${this.termOptions()}</select></label><button class="abtn" id="cargoTransitAsk" data-a="transitAsk" disabled>Talepleri gönder</button></div></div><div class="mft"><button class="ch" data-a="commercePropose">Teklif et</button><button class="ch" data-a="commerce">Vazgeç</button></div>`);this.token=G.sys;
+  const options=xs=>xs.map(id=>`<option value="${id}">${esc(G.sys[id].name)}${Commerce.stationOnly(id)?' · 🏪 istasyon':''}</option>`).join(''),res=(selected)=>Commerce.resources.map(k=>`<option value="${k}" ${k===selected?'selected':''}>${RES[k].n}</option>`).join('');
+  this.modal(`<div class="mhd">YENİ KAYNAK SÖZLEŞMESİ</div><div class="mbd"><div class="mini commerceKind">Düzenli fiziksel ticaret: seçilen sıklıkta tekrarlanan gerçek sevkiyat. Her seferde mal verenin limanından yüklenir, yolda kaybolabilir, yalnız varışta alıcıya yazılır. İptal yeni yüklemeyi durdurur; yoldaki kargo kurala göre yoluna devam eder. Anlık kaynak takası için müzakere masasını kullanın.</div><div class="row">Ortak <select id="cargoPartner">${partners.map(x=>`<option value="${x.id}" ${x===o?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="row">Çıkış limanı <select id="cargoSource">${options(Commerce.terminals(e))}</select></div><div class="row">Hedef limanı <select id="cargoTarget">${options(Commerce.terminals(o).filter(id=>Commerce.identifiedPort(e,G.sys[id],o)))}</select></div><div class="row">Gönder <select id="cargoGive">${res('min')}</select><input id="cargoGiveN" type="number" min="1" max="1000" value="12" style="width:65px"></div><div class="row">Karşılık <select id="cargoWant">${res('ene')}</select><input id="cargoWantN" type="number" min="1" max="1000" value="8" style="width:65px"></div><div class="row">Sıklık (gün) <input id="cargoEvery" type="number" min="30" max="180" value="30" style="width:70px"></div><div class="row">Süre (ay) <input id="cargoMonths" type="number" min="3" max="120" value="12" style="width:70px"></div><div class="mini">İki yön aynı anda yüklenir, ayrı varışlarda teslim edilir. İptal yeni yüklemeyi durdurur; yoldaki yük teslimata devam eder. Savaş/liman engelinde 180 gün sonra yük kaybedilir.</div><div id="cargoReason" class="mini" role="status"></div><div id="cargoPermit" hidden><div id="cargoPermitLegs"></div><label class="row">İzin süresi <select id="cargoPermitTerm">${this.termOptions()}</select></label><button class="abtn" id="cargoTransitAsk" data-a="transitAsk" disabled>Talepleri gönder</button></div></div><div class="mft"><button class="ch" data-a="commercePropose">Teklif et</button><button class="ch" data-a="commerce">Vazgeç</button></div>`);this.token=G.sys;
   let seq=0;const ask=$('cargoTransitAsk'),section=$('cargoPermit'),box=$('cargoReason');
   const updateButton=()=>{
    ask.disabled=!this.quote||!portTransitTerm($('cargoPermitTerm').value)||
@@ -209,7 +212,7 @@ const commerceTap96=View.tap;View.tap=function(screenPos){if(!this.route&&this.r
    Kare başına yalnız kadraj içindeki aday işaretleri çizilir; rota sorgusu yalnız seçimde (önizleme), çizimde YOK.
    Kesin karar host'ta: SP/host Commerce.preview / freightPlan, misafir mevcut salt-okunur cargoPreview / quote komutları. */
 const PortPick={s:null,drawn:0,
- cands(owner){const me=G.p;if(!owner||owner.dead||!me)return [];return owner===me?tradeHubs(me):tradeHubs(owner).filter(id=>G.sys[id]&&Commerce.identifiedPort(me,G.sys[id],owner));},
+ cands(owner){const me=G.p;if(!owner||owner.dead||!me)return [];return owner===me?Commerce.terminals(me):Commerce.terminals(owner).filter(id=>G.sys[id]&&Commerce.identifiedPort(me,G.sys[id],owner));},   /* TİCARET-ACİL-EKSİKLER.0: istasyon uçları dahil */
  guest(){return typeof MP6Stars!=='undefined'&&!!MP6Stars.S?.on;},
  alive(){const s=this.s;if(!s)return false;const o=G.emps[s.partner];if(!o||o.dead||!G.p||G.p.dead)return false;
   if(this.guest()){const J=MP6Stars.S.J;return !!(J?.ws&&J.ws.readyState===1&&J.hostOnline);}
@@ -222,8 +225,8 @@ const PortPick={s:null,drawn:0,
    step:opt.step==='target'?'target':'source',back:opt.back,ctx:opt.ctx||{},evals:new Map(),res:null,seq:0,open:true,sys:G.sys,me:G.p,
    mode0:MAP_MODE,cam:{x:View.cam.x,y:View.cam.y,z:View.cam.z},msg:''};
   const {from,to}=this.ends(s);s.sources=this.cands(from);s.targets=this.cands(to);
-  if(!s.sources.length){say(from===me?'Çıkış için kendi Ticaret Limanın yok':'Karşı tarafın bildiğin bir çıkış limanı yok','war');return false;}
-  if(!s.targets.length){say(to===me?'Varış için kendi Ticaret Limanın yok':'Karşı tarafın bildiğin bir varış limanı yok','war');return false;}
+  if(!s.sources.length){say(from===me?'Çıkış için kendi Ticaret Limanın / Ticaret İstasyonun yok':'Karşı tarafın bildiğin bir çıkış limanı yok','war');return false;}
+  if(!s.targets.length){say(to===me?'Varış için kendi Ticaret Limanın / Ticaret İstasyonun yok':'Karşı tarafın bildiğin bir varış limanı yok','war');return false;}
   if(s.source!==null&&!s.sources.includes(s.source))s.msg='Önceki çıkış limanı artık seçilebilir değil; yeniden seç.';
   if(s.target!==null&&!s.targets.includes(s.target))s.msg='Önceki varış limanı artık seçilebilir değil; yeniden seç.';
   /* yalnız gerçekten açık pencere kapanır: UI.closeModal açık pencere yokken de hızı modalPrevSpeed'e döndürür (duraklatılmış oyun kendiliğinden akardı) */
@@ -276,7 +279,7 @@ const PortPick={s:null,drawn:0,
   const plan=Commerce.freightPlan(n,{proposal:true});if(plan.why)return put('blocked',plan.why);
   const l=plan.legs[0],a=G.emps[l.e],b=G.emps[l.to],path=Commerce.route(a,b,l.source,l.target,{extended:!!l.extended})||[];
   put('ok',l.extended?'Genişletilmiş stratejik rota (yakıt '+l.fuel+' enerji)':'Hat açık',path.length?Commerce.stops(a,path):[],path.length?Math.ceil(path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/Commerce.speed),2*Commerce.prepareDays)):0);},
- name(id){const sy=G.sys[id];return sy&&pSeen(sy)?esc(sy.name):'—';},
+ name(id){const sy=G.sys[id];return sy&&pSeen(sy)?esc(sy.name)+(Commerce.stationOnly(id)?' 🏪':''):'—';},
  bar(){const s=this.s;let b=$('portPickBar');if(!s){if(b)b.remove();return;}
   if(!b){b=document.createElement('div');b.id='portPickBar';b.className='portPickBar';b.setAttribute('role','dialog');b.setAttribute('aria-label','Haritadan liman seçimi');($('app')||document.body).appendChild(b);}
   const o=G.emps[s.partner],dir=s.kind==='gift'?'Hediye':s.kind==='freight'?'Kaynak sözleşmesi':s.side==='want'?'Karşı sefer':'Senin seferin';
@@ -302,7 +305,7 @@ const PortPick={s:null,drawn:0,
   for(const id of this.role()){const sy=G.sys[id],p=View.w2s(sy.x,sy.y);if(!on(p))continue;this.drawn++;const st=this.status(id);
    g.lineWidth=2;g.fillStyle=st==='blocked'?'rgba(40,42,48,.92)':'rgba(8,20,36,.92)';g.strokeStyle=st==='blocked'?'#8a8f99':'#7fe3ff';
    if(st==='unknown')g.setLineDash([3,3]);g.beginPath();g.arc(p.x,p.y,10+(st==='blocked'?0:pulse),0,Math.PI*2);g.fill();g.stroke();g.setLineDash([]);
-   g.fillStyle=st==='blocked'?'#9aa0aa':'#ffffff';g.font='bold 11px sans-serif';g.fillText('⚓',p.x,p.y+1);
+   g.fillStyle=st==='blocked'?'#9aa0aa':'#ffffff';g.font='bold 11px sans-serif';g.fillText(Commerce.stationOnly(id)?'🏪':'⚓',p.x,p.y+1);
    if(st==='blocked'){g.strokeStyle='#ff6b6b';g.lineWidth=1.6;g.beginPath();g.moveTo(p.x+6,p.y-12);g.lineTo(p.x+12,p.y-6);g.moveTo(p.x+12,p.y-12);g.lineTo(p.x+6,p.y-6);g.stroke();}}
   for(const [id,label,col] of [[s.source,'Ç','#65e08a'],[s.target,'V','#f2d452']]){if(id===null)continue;const sy=G.sys[id];if(!sy)continue;const p=View.w2s(sy.x,sy.y);if(!on(p))continue;
    g.strokeStyle=col;g.lineWidth=2.4;g.strokeRect(p.x-13,p.y-13,26,26);g.fillStyle=col;g.font='bold 11px sans-serif';g.fillText(label,p.x,p.y-20);}
@@ -391,7 +394,83 @@ UI.giftPortsHtml=function(id){const o=G.emps[id],me=G.p;if(!o)return '';const P=
  return `<div class="ppGift mini" data-mode="${bad?'invalid':P?'map':'auto'}"><div>⚓ Liman: `+(P?`<b>Elle seçildi</b> · ${PortPick.name(P.source)} → ${PortPick.name(P.target)}${route}${bad?' · <b style="color:#ff5f6d">✕ seçilen liman artık seçilebilir değil; hediye bu limanlarla gönderilemez</b>':''}`:'<b>Otomatik liman</b> · gönderimde uygun çift seçilir')+`</div>`+
   `<button class="abtn${P?'':' pri'}" data-a="portPickGiftAuto" data-x="${id}" aria-pressed="${!P}">Otomatik liman</button><button class="abtn" data-a="portPickGift" data-x="${id}:source">HARİTADAN ÇIKIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickGift" data-x="${id}:target">HARİTADAN VARIŞ LİMANI SEÇ</button></div>`;};
 UI.giftPickPorts=function(x){const [id,step]=String(x).split(':').map((v,i)=>i?v:+v),o=G.emps[id];if(!o)return;const P=this.giftPortsFor(id),e=G.p;
- const r=['min','ene','ala','tuk','yiy'].find(k=>(e.res[k]||0)>=200)||'min';
- PortPick.start('gift',{partner:id,side:'give',step,source:P?.source,target:P?.target,ctx:{items:()=>[{t:'cargo',r,v:200}]},
+ /* TİCARET-ACİL-EKSİKLER.0: önizleme hediye menüsünde SEÇİLİ gerçek mal + miktarla (eski sabit 200 birim kaldırıldı) */
+ const S=this._giftSel&&this._giftSel.to===id&&(e.res[this._giftSel.r]||0)>=this._giftSel.v?this._giftSel:null;
+ const r=S?S.r:(['min','ene','ala','tuk','yiy'].find(k=>(e.res[k]||0)>=200)||'min'),v=S?S.v:200;
+ PortPick.start('gift',{partner:id,side:'give',step,source:P?.source,target:P?.target,ctx:{items:()=>[{t:'cargo',r,v}]},
   back:pick=>{if(pick)this._giftPorts={to:id,source:pick.source,target:pick.target};this.giftMenu(id);}});};
 UI.giftAutoPorts=function(id){id=+id;if(this._giftPorts?.to===id)this._giftPorts=null;this.giftMenu(id);};
+/* ═══ TİCARET-ACİL-EKSİKLER.0 — kaynak sözleşmesi formu: stok / aylık net, tek seferlik özel materyal kargosu, mobil alt çubuk ═══
+   Veri tek yetki kuralından (Commerce.econView): kendi devlet her zaman; ortak yalnız karşılıklı ticaret paktı ya da istihbarat ≥3 ile,
+   yoksa '?' (asla 0). MP misafirinde ortağın verisi yalnız host'un yetkiyle gönderdiği G.p.mpEcon'dan gelir. Form açıkken UI.tick
+   (0,4 sn) yalnız görünüm imzası değişince yeniden boyar: pakt bozulunca ortak sayıları aynı tick içinde '?' olur. Dünyaya yazmaz. */
+CommerceUI.econFmt=function(n,sign){if(n===null||n===undefined||!Number.isFinite(+n))return '?';const v=Math.round(+n*10)/10;return (sign&&v>0?'+':'')+(Math.abs(v)>=1000?fmt(v):String(v).replace('.',','));};
+CommerceUI.econSig=function(){const o=G.emps[+$('cargoPartner')?.value];if(!o)return '';return JSON.stringify([Commerce.econView(G.p,G.p),Commerce.econView(G.p,o),$('cargoGive')?.value,$('cargoWant')?.value,$('cargoGiveN')?.value,$('cargoWantN')?.value,$('cargoEvery')?.value,$('cargoSource')?.value,$('cargoTarget')?.value]);};
+CommerceUI.econHtml=function(o){
+ const me=Commerce.econView(G.p,G.p),pv=Commerce.econView(G.p,o),F=this.econFmt,give=$('cargoGive')?.value,want=$('cargoWant')?.value;
+ const every=Math.max(1,+$('cargoEvery')?.value||30),gn=+$('cargoGiveN')?.value||0,wn=+$('cargoWantN')?.value||0;
+ const lvl={pact:'ticaret paktı',intel:'istihbarat ≥3'}[pv?.level]||null;
+ let h=`<div class="ph">STOK VE AYLIK DEĞİŞİM</div><div class="mini cargoEconWho" data-level="${pv?.level||'none'}">${lvl?esc(o.name)+' verisi: '+lvl+' hakkıyla':esc(o.name)+' stok / aylık değişimi bilinmiyor (?) · ticaret paktı ya da istihbarat ≥3 gerekir'}</div>`;
+ h+=`<table class="cargoEconT"><thead><tr><th>Mal</th><th>Senin stok</th><th>Senin /ay</th><th>${esc(o.name)} stok</th><th>${esc(o.name)} /ay</th></tr></thead><tbody>`;
+ for(const k of Commerce.resources){const role=k===give?'give':k===want?'want':'';const ci=me.contracts||{out:{},in:{}};
+  const cc=(ci.out[k]?' <span class="cEcC" title="Mevcut sözleşmelerle aylık giden">−'+F(ci.out[k])+'</span>':'')+(ci.in[k]?' <span class="cEcC" title="Mevcut sözleşmelerle aylık gelen">+'+F(ci.in[k])+'</span>':'');
+  h+=`<tr data-r="${k}" data-role="${role}"><td>${RES[k].ico} ${RES[k].n}${role==='give'?' ⇢':role==='want'?' ⇠':''}</td><td>${F(me.res[k])}</td><td class="${(me.inc[k]||0)<0?'neg':''}">${F(me.inc[k],true)}${cc}</td>`+
+   `<td data-k="ps">${pv?.level?F(pv.res[k]):'?'}</td><td data-k="pn" class="${pv?.level&&(pv.inc[k]||0)<0?'neg':''}">${pv?.level?F(pv.inc[k],true):'?'}</td></tr>`;}
+ h+='</tbody></table>';
+ const m=x=>Math.round(x*30/every*10)/10;
+ h+=`<div class="mini cargoEconPlan">Bu sözleşme · gönderdiğin ${RES[give]?.n||'?'}: ${gn} / ${every} gün → 30 gün ${F(m(gn))} · 60 gün ${F(m(gn)*2)} · 180 gün ${F(m(gn)*6)} · aldığın ${RES[want]?.n||'?'}: ${wn} / ${every} gün → 30 gün ${F(m(wn))} · 60 gün ${F(m(wn)*2)} · 180 gün ${F(m(wn)*6)}. Aylık değişim geçen ayın gerçek ekonomisidir; gelecek üretim garantisi değildir.</div>`;
+ const src=$('cargoSource')?.value,dst=$('cargoTarget')?.value;if(src!==''&&dst!==''&&src!==undefined&&dst!==undefined&&G.sys[+src]&&G.sys[+dst]){const cap=Math.floor(Commerce.volume(G.p,+src,+dst));
+  h+=`<div class="mini cargoEconCap" data-cap="${cap}">Seçili hat sefer kapasitesi: ${cap} birim/sefer (iki yönde ayrı ayrı)${gn>cap||wn>cap?' · <b class="neg">bu miktar sığmaz</b>':''} · rezerv: gönderdiğin mal deponda kalır, her sefer yüklemede düşer.</div>`;}
+ if(G.cfg.strategic){
+  const yes=b=>b===null||b===undefined?'?':b?'var':'yok';
+  h+='<div class="mini cargoEconRare">'+STRATEGIC_IDS.map(k=>{const a=me.strat?.[k],b=pv?.strat?.[k];
+   return `<div data-rare="${k}">${RES[k].ico} ${RES[k].n} · senin depon ${F(a?.amount)}${a?.produce?' · üretiyorsun':''} | ${esc(o.name)}: `+(pv?.level&&b?`yatak ${yes(b.deposit)} · depoda ${b.amount!==null?F(b.amount):yes(b.stock)} · üretim ${yes(b.produce)} · satışa uygun ${yes(b.sell)}`:'?')+'</div>';}).join('')+'</div>';
+ }
+ return h;
+};
+CommerceUI.econPaint=function(){const box=$('cargoEcon');if(!box)return;const o=G.emps[+$('cargoPartner')?.value];if(!o)return;const sig=this.econSig();if(sig===box.dataset.sig)return;box.dataset.sig=sig;box.innerHTML=this.econHtml(o);};
+CommerceUI.rareHtml=function(o){
+ if(!G.cfg.strategic)return '';const me=G.p,ev=Commerce.econView(me,o);
+ return `<div class="cargoRare" id="cargoRare"><div class="ph">TEK SEFERLİK ÖZEL MATERYAL KARGOSU</div><div class="mini">Özel materyal düzenli aylık sözleşmeyle taşınamaz (motor reddeder). Burada yalnız tek seferlik fiziksel kargo hazırlanır: 1–12 tam birim, iki tarafta Lojistik teknolojisi, genişletilmiş rota için enerji yakıtı, konvoy yalnız varışta teslim eder. Teklif müzakere masasında karşılığıyla tamamlanır ve oradan gönderilir.</div>`+
+  `<div class="row">Yön <select id="rareDir"><option value="give">Gönder (senin deponden)</option><option value="want">İste (${esc(o.name)} deposundan)</option></select></div>`+
+  `<div class="row">Malzeme <select id="rareRes">${STRATEGIC_IDS.map(k=>`<option value="${k}">${RES[k].ico} ${RES[k].n} · senin depon ${Math.floor(me.res[k]||0)}${ev?.level&&ev.strat?.[k]?' · onun: '+(ev.strat[k].amount!==null?ev.strat[k].amount:ev.strat[k].stock?'var':'yok'):''}</option>`).join('')}</select> Miktar <input id="rareN" type="number" min="1" max="12" step="1" value="1" inputmode="numeric" style="width:58px"></div>`+
+  `<div class="mini" id="rareWhy" role="status"></div><button class="abtn" id="rareOpen" data-a="commerceRareDeal">MÜZAKERE MASASINDA TEKLİF HAZIRLA</button></div>`;
+};
+CommerceUI.rareCheck=function(){const why=$('rareWhy'),btn=$('rareOpen');if(!why||!btn)return null;const me=G.p,o=G.emps[+$('cargoPartner')?.value];
+ const dir=$('rareDir').value,r=$('rareRes').value,n=+$('rareN').value,errs=[];
+ if(!Number.isInteger(n)||n<1||n>12)errs.push('Miktar 1–12 tam birim olmalı');
+ if(!me.techs?.t_lojistik)errs.push('Lojistik teknolojisi gerekli (senin tarafın)');
+ if(dir==='give'&&(me.res[r]||0)<n)errs.push('Deponda yeterli '+RES[r].n+' yok ('+Math.floor(me.res[r]||0)+')');
+ if(dir==='want'){const ev=o&&Commerce.econView(me,o);if(ev?.level&&ev.strat?.[r]&&!ev.strat[r].stock)errs.push(o.name+' deposunda '+RES[r].n+' yok');}
+ why.textContent=errs.length?'✕ '+errs.join(' · '):'Ortağın Lojistik teknolojisi, rota, yakıt ve izinler teklifte '+(PortPick.guest()?'host tarafından ':'')+'kanonik olarak denetlenir.';
+ btn.disabled=!!errs.length;return errs.length?null:{dir,r,n,o};};
+CommerceUI.rareDeal=function(){const c=this.rareCheck();if(!c)return;const {dir,r,n,o}=c,src=$('cargoSource')?.value,dst=$('cargoTarget')?.value;
+ const it={t:'cargo',r,v:n},ports=src!==''&&dst!==''&&src!==undefined&&dst!==undefined?(dir==='give'?{source:+src,target:+dst}:{source:+dst,target:+src}):null;
+ UI.closeModal();UI.forgetDeal?.(o.id);UI.openDeal(o.id);
+ if(UI.deal&&UI.deal.to===o.id){UI.deal.give=dir==='give'?[it]:[];UI.deal.want=dir==='want'?[it]:[];if(ports)(UI.deal.ports={})[dir]=ports;UI.drawDeal();}};
+CommerceUI.acilExtras=function(){
+ const mbd=$('modal')?.querySelector('.mbd');if(!mbd||!$('cargoWant')||$('cargoEcon'))return;const o=G.emps[+$('cargoPartner').value];if(!o)return;
+ const kind=mbd.querySelector('.commerceKind');if(kind&&kind.tagName!=='DETAILS'){const d=document.createElement('details');d.className='mini commerceKind';d.innerHTML='<summary>Düzenli fiziksel ticaret nasıl işler?</summary>'+kind.innerHTML;kind.replaceWith(d);}
+ const want=$('cargoWant').closest('.row');want.insertAdjacentHTML('afterend','<div id="cargoEcon" class="cargoEcon"></div>');
+ const why=$('cargoReason');if(why)why.insertAdjacentHTML('beforebegin',this.rareHtml(o));
+ for(const id of ['cargoGive','cargoWant','cargoGiveN','cargoWantN','cargoEvery','cargoSource','cargoTarget'])$(id)?.addEventListener('change',()=>this.econPaint());
+ for(const id of ['rareDir','rareRes','rareN'])$(id)?.addEventListener('change',()=>this.rareCheck());
+ this.econPaint();this.rareCheck();this.mobileFit();
+};
+/* Android yatay + ekran klavyesi: alt çubuk (Teklif et / Vazgeç) her zaman görünür; görsel görüş alanı küçülünce pencere ona sığar, odaklanan alan görünür kalır */
+CommerceUI.mobileFit=function(){const m=$('modal'),box=m?.querySelector('.mbox');if(!box)return;const vv=window.visualViewport;
+ if(vv&&m.classList.contains('commerceHost'))box.style.maxHeight=Math.max(200,Math.floor(vv.height))+'px';else box.style.maxHeight='';};
+if(typeof window!=='undefined'&&window.visualViewport&&!window._acilVV){window._acilVV=true;window.visualViewport.addEventListener('resize',()=>{if($('cargoEcon'))CommerceUI.mobileFit();});}
+if(typeof document!=='undefined'&&!document._acilFocus){document._acilFocus=true;document.addEventListener('focusin',ev=>{const t=ev.target;if(t&&t.closest&&t.closest('#modal.commerceHost .mbd')&&/^(INPUT|SELECT)$/.test(t.tagName))setTimeout(()=>{try{t.scrollIntoView({block:'nearest'});}catch{}},250);});}
+try{if(typeof document!=='undefined'&&document.head&&!document.getElementById('acilCommerceCss')){const st=document.createElement('style');st.id='acilCommerceCss';st.textContent=
+ '#modal.commerceHost .mft{flex-direction:row;flex-wrap:wrap;gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line,#2a3b55)}'+
+ '#modal.commerceHost .mft>.ch{flex:1 1 120px;min-height:44px;text-align:center}'+
+ '#modal.commerceHost input,#modal.commerceHost select{min-height:34px;background:#0d1a2b;color:#eef4ff;border:1px solid #3a5272}'+
+ '#modal.commerceHost .abtn{min-height:40px}'+
+ '.cargoEconT{width:100%;border-collapse:collapse;font-size:11px;margin:4px 0}.cargoEconT th,.cargoEconT td{padding:2px 4px;text-align:right;border-bottom:1px solid rgba(120,150,190,.18);white-space:nowrap}'+
+ '.cargoEconT th:first-child,.cargoEconT td:first-child{text-align:left}.cargoEconT tr[data-role=give] td{color:#ffd88a}.cargoEconT tr[data-role=want] td{color:#9fe7ff}.cargoEconT .neg{color:#ff8a8a}.cEcC{opacity:.75;font-size:10px}'+
+ '.cargoEcon{overflow-x:auto}.cargoRare{margin-top:8px;border-top:1px solid rgba(120,150,190,.25);padding-top:6px}details.commerceKind summary{cursor:pointer;min-height:28px}'+
+ '.giftOver{opacity:.55}';document.head.appendChild(st);}}catch{}
+{const form1=CommerceUI.form;CommerceUI.form=function(partner){const r=form1.call(this,partner);try{this.acilExtras();}catch(err){console.error(err);}return r;};}
+{const tick0=UI.tick;UI.tick=function(){const r=tick0.apply(this,arguments);if($('cargoEcon'))try{CommerceUI.econPaint();}catch{}return r;};}
+{const act0=UI.act;UI.act=function(a,x,el){if(a==='commerceRareDeal'){CommerceUI.rareDeal();return;}return act0.call(this,a,x,el);};}

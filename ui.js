@@ -3730,7 +3730,8 @@ const UI = {
     if (!atWar&&e.nap&&e.nap[o.id]>G.day) tags.push('🛡 Saldırmazlık · '+Math.ceil((e.nap[o.id]-G.day)/30)+' ay');
     if (!atWar&&e.pact&&e.pact[o.id]) tags.push('🤝 Ticaret paktı');
     if (!atWar&&e.ally&&e.ally[o.id]) tags.push('⚑ İttifak');
-    if(o.portTransit?.[e.id]>G.day)tags.push('⚓ Onun limanları sana açık · '+portTransitEndLabel(o.portTransit[e.id]));
+    if(!atWar&&typeof Commerce!=='undefined'&&Commerce.pactRight(o,e))tags.push('⚓ Ticaret paktı · iki yönlü ticari liman transiti açık (pakt sürdükçe süresiz; askerî geçiş değil)');   /* TİCARET-ACİL-EKSİKLER.0 */
+    if(o.portTransit?.[e.id]>G.day)tags.push('⚓ Onun limanları sana açık · '+portTransitEndLabel(o.portTransit[e.id])+(typeof Commerce!=='undefined'&&Commerce.pactRight(o,e)?' · ayrı izin (pakt bitince de sürer)':''));
     if(e.portTransit?.[o.id]>G.day)tags.push('⚓ Senin limanların ona açık · '+portTransitEndLabel(e.portTransit[o.id]));
     if (o.passage&&o.passage[e.id]) tags.push('🚪 Onun sınırı sana açık');
     if (e.passage&&e.passage[o.id]) tags.push('🚪 Senin sınırın ona açık');
@@ -6224,28 +6225,44 @@ const UI = {
     let h = `<div class="mhd"><span>🎁 HEDİYE · ${esc(o.name)}</span></div>
       <div class="mbd"><div class="lead">Hediye gerçek kargo konvoyuyla gider (liman ve açık rota gerekir); ilişki varışta artar.
       Değeri karşı tarafın o kaynağa ne kadar ihtiyaç duyduğuna göre değişir.</div>`;
-    // AI'nın neye ihtiyacı var?
-    const needs = ['min','ene','ala','tuk','yiy'].map(r=>({
-      r, inc:(o.inc && o.inc[r]) || 0, stock:o.res[r]||0
-    })).sort((a,b)=>a.inc-b.inc);
-    const worst = needs[0];
-    h += `<div class="mini" style="color:#f2d452">En çok ihtiyacı olan: ${RES[worst.r].ico} ${RES[worst.r].n}
-      (${worst.inc >= 0 ? '+' : ''}${worst.inc.toFixed(1)}/ay)</div>${typeof this.giftPortsHtml==='function'?this.giftPortsHtml(id):''}</div><div class="mft">`;
+    /* TİCARET-ACİL-EKSİKLER.0: karşı tarafın ihtiyacı yalnız yetkiyle (Commerce.econView: pakt / istihbarat ≥3); yoksa '?', asla tahmini 0 */
+    const ev = typeof Commerce!=='undefined'&&Commerce.econView ? Commerce.econView(e,o) : {level:'intel',inc:o.inc||{}};
+    if (ev && ev.level){
+      const needs = ['min','ene','ala','tuk','yiy'].map(r=>({r, inc:(ev.inc && ev.inc[r]) || 0})).sort((a,b)=>a.inc-b.inc);
+      const worst = needs[0];
+      h += `<div class="mini" style="color:#f2d452">En çok ihtiyacı olan: ${RES[worst.r].ico} ${RES[worst.r].n}
+        (${worst.inc >= 0 ? '+' : ''}${worst.inc.toFixed(1)}/ay)</div>`;
+    } else h += `<div class="mini giftNeedUnknown">Karşı tarafın stok / aylık değişimi bilinmiyor (?) · ticaret paktı ya da yüksek istihbarat gerekir</div>`;
+    /* gerçek seçenekler (mal × 200 / 500 / 1000; elindekiyle sınırlı) — liman önizlemesi bunlardan SEÇİLENLE yapılır, sabit 200 değil */
+    const opts = [];
     for (const r of ['min','ene','ala','tuk','yiy']){
       const have = Math.floor(e.res[r]||0);
       if (have < 100) continue;
-      const opts = [200, 500, 1000].filter(v => v <= have);
-      for (const v of opts){
-        const val = itemValue(o, {t:'res', r, v}, e);
-        const gain = clamp(Math.round(val * .10 * (1 + e.mods.dipMul)), 3, 45);
-        h += `<button class="ch" data-a="giftDo" data-x="${id}:${r}:${v}">
-          <div class="cht"><span style="color:${RES[r].c}">${RES[r].ico} ${v} ${RES[r].n}</span>
-            <span style="float:right;color:#65e08a">+${gain} ilişki</span></div>
-          <div class="chd">Elinde ${fmt(have)} var</div></button>`;
-      }
+      for (const v of [200, 500, 1000].filter(v => v <= have)) opts.push({r, v, have});
+    }
+    const sel0 = this._giftSel && this._giftSel.to===id && opts.find(x=>x.r===this._giftSel.r&&x.v===this._giftSel.v);
+    const sel = sel0 || opts[0];
+    if (sel) this._giftSel = {to:id, r:sel.r, v:sel.v};
+    const P = typeof this.giftPortsFor==='function' ? this.giftPortsFor(id) : undefined;
+    const cap = P && typeof Commerce!=='undefined' && Commerce.port(e,P.source) ? Math.floor(Commerce.volume(e,P.source,P.target)) : null;
+    if (opts.length) h += `<label class="row giftPreviewRow">Liman önizlemesi için hediye <select id="giftPreviewSel">${opts.map(x=>`<option value="${x.r}:${x.v}"${x===sel?' selected':''}>${RES[x.r].ico} ${x.v} ${RES[x.r].n}</option>`).join('')}</select></label>`;
+    h += `${typeof this.giftPortsHtml==='function'?this.giftPortsHtml(id):''}`;
+    if (cap !== null) h += `<div class="mini giftCap" data-cap="${cap}">Seçilen hattın sefer kapasitesi: ${cap} birim · daha büyük hediye bu hatla gönderilemez</div>`;
+    h += `</div><div class="mft">`;
+    for (const x of opts){
+      const {r, v, have} = x;
+      const val = itemValue(o, {t:'res', r, v}, e);
+      const gain = clamp(Math.round(val * .10 * (1 + e.mods.dipMul)), 3, 45);
+      const over = cap !== null && v > cap;
+      h += `<button class="ch${over?' giftOver':''}" data-a="giftDo" data-x="${id}:${r}:${v}"${over?' disabled aria-disabled="true"':''}>
+        <div class="cht"><span style="color:${RES[r].c}">${RES[r].ico} ${v} ${RES[r].n}</span>
+          <span style="float:right;color:#65e08a">+${gain} ilişki</span></div>
+        <div class="chd">Elinde ${fmt(have)} var${e.inc&&Number.isFinite(e.inc[r])?' · aylık '+(e.inc[r]>=0?'+':'')+(Math.round(e.inc[r]*10)/10):''}${over?' · ✕ kapasite: '+v+' > '+cap+' birim/sefer':''}</div></button>`;
     }
     h += `<button class="ch" data-a="closem"><div class="cht">Vazgeç</div></button></div>`;
     this.openModal(h);
+    const ps = document.getElementById('giftPreviewSel');
+    if (ps) ps.addEventListener('change', ()=>{const [r,v]=ps.value.split(':');this._giftSel={to:id,r,v:+v};});
   },
   /* FAZ 5: oyuncunun fısıltı operasyonu — iki hedef seçimi */
   whisperMenu(){

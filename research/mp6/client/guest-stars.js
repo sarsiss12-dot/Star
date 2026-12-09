@@ -763,13 +763,19 @@ function rebuild(){
     else{try{View.sel=null;UI._openNote=null;}catch{}if(S.timer)clearTimeout(S.timer);S.timer=setTimeout(rebuild,Math.min(4000,500*S.sync.crash));}
   }
 }
+/* TİCARET-ACİL-EKSİKLER.0: pencere açıkken dünya bekletilse de host'un yetkiyle gönderdiği ortak ekonomi görünümü (yalnız kendi devletinin
+   mpEcon alanı) bekleyen aynadan yerinde alınır: pakt bozulunca açık ticaret formundaki ortak sayıları aynı anda '?' olur, yeni hak gelince
+   görünür. Başka alana, dünya kimliğine ve onay pencerelerinin denetimine dokunmaz. */
+function liveEcon(){try{const me=S.mirror&&S.mirror.emps&&S.mirror.emps[0];if(!me||typeof G==='undefined'||!G.p)return;
+  const nv=me.mpEcon&&typeof me.mpEcon==='object'?JSON.parse(JSON.stringify(me.mpEcon)):undefined;if(JSON.stringify(nv)===JSON.stringify(G.p.mpEcon))return;
+  if(nv)G.p.mpEcon=nv;else delete G.p.mpEcon;S.stats.liveEcon=(S.stats.liveEcon|0)+1;}catch{}}
 function rebuild0(){
   S.timer=null;if(!loadNoticePrefs()){S.timer=setTimeout(rebuild,50);return;}
   if(!S.mirror)return;
   /* MP-P0-DESYNC1: kurulamayan ayna aynı revizyonda yeniden denenmez; yeni veri (fark / tam ayna) geldikçe en sık 3 sn'de bir denenir */
   if(S.started&&S.desync.on){if(S.rev===S.desync.rejRev)return;const w=3000-(Date.now()-S.desync.tryAt);if(S.desync.tryAt&&w>0){S.timer=setTimeout(rebuild,w);return;}}
   /* MP.6.1: STARS penceresi açıkken ayna bekletilir (onay pencereleri dünya kimliğini denetler; tek oyunculuda da pencere açıkken dünya durur) */
-  if(S.started&&holdBuild()){S.held++;S.stats.held++;S.timer=setTimeout(rebuild,250);return;}
+  if(S.started&&holdBuild()){liveEcon();S.held++;S.stats.held++;S.timer=setTimeout(rebuild,250);return;}
   /* finishSaveLoad yüklemede rota kipini, dokunma hareketini ve açık bildirimi sıfırlar; canlı senkronda kullanıcının
      yarım hareketi bozulmasın diye korunur. Kamera View.cam'de; deserialize ona dokunmaz. Seçili filo kimlikle korunur. */
   const keep={route:View.route,routed:View.routed,note:UI._openNote,offer:UI.pendingOffer,sel:View.sel&&View.sel.id},rg=View.resetGesture;
