@@ -1,0 +1,47 @@
+{
+ "root": "/tmp/claude-0/s/356252736442/scratchpad/k0",
+ "host": {
+  "bp": 0,
+  "zp": 3,
+  "z": 2,
+  "b": 1,
+  "ident": true,
+  "visible": false,
+  "intel": 2,
+  "hostSys": {
+   "owner": 2,
+   "planets": 3,
+   "liman": 1
+  }
+ },
+ "mirror": {
+  "sys": {
+   "i": 3,
+   "x": -39730,
+   "y": -40000,
+   "n": "Kalavos",
+   "st": 0,
+   "p": [],
+   "l": [
+    2
+   ],
+   "o": -1,
+   "sv": [],
+   "se": [
+    0
+   ],
+   "q": [],
+   "an": false,
+   "ak": "sinyal",
+   "d": 0,
+   "pu": false,
+   "nb": true
+  },
+  "owner": -1,
+  "planets": 0,
+  "seen": [
+   0
+  ]
+ },
+ "sonuc": "host identifiedPort=true (intel 2, görünür false); aynada sahip -1, gezegen 0 → misafirin yerel hedef listesi bu limanı bilemez"
+}

@@ -1,0 +1,33 @@
+=== SPBPY 2026-12-09T17:22:18Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/sp-bilim-panel node tests/browser-bilim-panel-yenileme0-sp.cjs
+PASS 800x360 B1 açılış (gerçek dokunuş) + DPR
+PASS 800x360 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği
+PASS 800x360 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı
+PASS 800x360 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı
+PASS 800x360 B5 tek parmak kaydırma: yanlış dokunuş 0
+PASS 800x360 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar
+PASS 800x360 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler
+PASS 800x360 B8 tamamlanmış düğüm dokunuşu hedef üretmez
+PASS 800x360 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı
+PASS 800x360 B10 panel kapalıyken bilim çizimi yok
+PASS 844x390 B1 açılış (gerçek dokunuş) + DPR
+PASS 844x390 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği
+PASS 844x390 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı
+PASS 844x390 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı
+PASS 844x390 B5 tek parmak kaydırma: yanlış dokunuş 0
+PASS 844x390 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar
+PASS 844x390 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler
+PASS 844x390 B8 tamamlanmış düğüm dokunuşu hedef üretmez
+PASS 844x390 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı
+PASS 844x390 B10 panel kapalıyken bilim çizimi yok
+PASS 915x412 B1 açılış (gerçek dokunuş) + DPR
+PASS 915x412 B2 üç dal + Geçmiş: kök aynı, dal başına kaydırma belleği
+PASS 915x412 B3 zoom %70 / %100 / %160 + pinch, görünüm aynı
+PASS 915x412 B4 görünüm eylemleri dünyaya / RNG'ye yazmaz, kök aynı
+PASS 915x412 B5 tek parmak kaydırma: yanlış dokunuş 0
+PASS 915x412 B6 hedef (tek mutasyon), ön koşul, sıra, kaldır, kuyruk, rota, modlar
+PASS 915x412 B7 gerçek ilerleme: 30 ardışık güncelleme, kök / görünüm aynı, metin gerçeği izler
+PASS 915x412 B8 tamamlanmış düğüm dokunuşu hedef üretmez
+PASS 915x412 B9 kaydırma sürerken ay döner: kaydırma sürer, görünüm aynı
+PASS 915x412 B10 panel kapalıyken bilim çizimi yok
+GEÇEN: 30 KALAN: 0
+EXIT 0

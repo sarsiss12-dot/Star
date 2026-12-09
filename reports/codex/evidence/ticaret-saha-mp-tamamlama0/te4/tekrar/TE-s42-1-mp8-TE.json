@@ -1,0 +1,742 @@
+{
+ "results": [
+  {
+   "name": "TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 42; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11227
+  },
+  {
+   "name": "TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu",
+   "status": "PASS",
+   "ms": 2447
+  },
+  {
+   "name": "TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?",
+   "status": "PASS",
+   "ms": 1588
+  },
+  {
+   "name": "TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz",
+   "status": "PASS",
+   "ms": 1153
+  },
+  {
+   "name": "TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan",
+   "status": "PASS",
+   "ms": 6246
+  },
+  {
+   "name": "TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy",
+   "status": "PASS",
+   "ms": 11020
+  }
+ ],
+ "metrics": {
+  "scen": "TE",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 42,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 477,
+    "buildMs": 542,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 682,
+    "buildMs": 759,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 8.9,
+      "p95": 8.9,
+      "max": 8.9
+     },
+     "longtask": {
+      "n": 2,
+      "med": 72,
+      "p95": 72,
+      "max": 72
+     },
+     "heapMB": 20,
+     "dom": 720,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 68.2,
+       "p95": 68.2,
+       "max": 68.2
+      },
+      "refresh": {
+       "n": 0
+      },
+      "longtask": {
+       "n": 2,
+       "med": 64,
+       "p95": 64,
+       "max": 64
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 19,
+      "dom": 738,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 60.3,
+       "p95": 60.3,
+       "max": 60.3
+      },
+      "refresh": {
+       "n": 0
+      },
+      "longtask": {
+       "n": 1,
+       "med": 56,
+       "p95": 56,
+       "max": 56
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 720,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 12100,
+  "actualWorld": {
+   "seed": 42,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "te": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "F": {
+    "z": 3,
+    "zName": "Naonna Topluluğu",
+    "bName": "Saf Akıl Ağı",
+    "cName": "Yeşil Birlik",
+    "home": 66,
+    "st": 13,
+    "t1": 39,
+    "rare": "nul",
+    "strategic": true,
+    "depth": [
+     1,
+     2
+    ]
+   },
+   "te1": {
+    "b": {
+     "level": "pact",
+     "min": "4321",
+     "keys": [
+      3
+     ],
+     "z": 3,
+     "rare": [
+      " Naonna Topluluğu: yatak yok · depoda var · üretim yok · satışa uygun var",
+      " Naonna Topluluğu: yatak yok · depoda yok · üretim yok · satışa uygun yok"
+     ]
+    },
+    "real": {
+     "min": 4321,
+     "ene": 3000
+    },
+    "c": {
+     "mp": null,
+     "cells": [
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+     ],
+     "bres": 0,
+     "zres": 0
+    }
+   },
+   "te2": {
+    "ms": 634,
+    "open": true,
+    "held": 2,
+    "builtRev": 3,
+    "rev": 4,
+    "who": "none",
+    "live": 1,
+    "raw": "null"
+   },
+   "te3": {
+    "offer": {
+     "id": 1,
+     "from": 1,
+     "to": 2,
+     "give": [
+      {
+       "t": "freight",
+       "r": "min",
+       "v": 9,
+       "source": 13,
+       "target": 39,
+       "every": 30,
+       "months": 3
+      }
+     ],
+     "want": [
+      {
+       "t": "freight",
+       "r": "ene",
+       "v": 2,
+       "source": 39,
+       "target": 13,
+       "every": 30,
+       "months": 3
+      }
+     ]
+    },
+    "contract": {
+     "id": 1,
+     "a": 1,
+     "b": 2,
+     "gift": false,
+     "once": false,
+     "legs": [
+      [
+       1,
+       13,
+       39,
+       "min",
+       9
+      ],
+      [
+       2,
+       39,
+       13,
+       "ene",
+       2
+      ]
+     ]
+    },
+    "conv": [
+     {
+      "c": 1,
+      "e": 1,
+      "s": 13,
+      "t": 39,
+      "st": "delivered"
+     },
+     {
+      "c": 1,
+      "e": 2,
+      "s": 39,
+      "t": 13,
+      "st": "delivered"
+     },
+     {
+      "c": 1,
+      "e": 1,
+      "s": 13,
+      "t": 39,
+      "st": "moving"
+     },
+     {
+      "c": 1,
+      "e": 2,
+      "s": 39,
+      "t": 13,
+      "st": "moving"
+     }
+    ]
+   },
+   "te4diag": {
+    "snaps": [
+     {
+      "l": "k0",
+      "sha": "c1cdab77ada8d5b7b527b14b7055764694ae5ebbe023043b9decc2dc4a57af7d",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 16,
+      "pub": 2,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830569537
+     },
+     {
+      "l": "k1",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 16,
+      "pub": 2,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830569617
+     },
+     {
+      "l": "a0",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830570958
+     },
+     {
+      "l": "w1",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830573589
+     },
+     {
+      "l": "c0b",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830573745
+     },
+     {
+      "l": "c0a",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830574001
+     },
+     {
+      "l": "c0d",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830574220
+     },
+     {
+      "l": "c1b",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830574248
+     },
+     {
+      "l": "c1a",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830574508
+     },
+     {
+      "l": "c1d",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830574724
+     },
+     {
+      "l": "c2b",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830574745
+     },
+     {
+      "l": "c2a",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830575019
+     },
+     {
+      "l": "c2d",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830575270
+     },
+     {
+      "l": "z",
+      "sha": "3b890f9d48b86d8ae698706e5cfb710ea22093791b92863c40437006922d13e7",
+      "len": 112313,
+      "day": 42.479684000000006,
+      "speed": 0,
+      "rng": 62605852,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796830575897
+     }
+    ],
+    "diffs": {},
+    "cmds": [
+     {
+      "i": 0,
+      "c": {
+       "kind": "gift",
+       "target": 1,
+       "r": "ene",
+       "v": 20,
+       "source": 13,
+       "port": 66
+      },
+      "cid": "j1_3_zbls1h8zb6",
+      "rep": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      },
+      "dupOk": true,
+      "same": true,
+      "dupSame": true
+     },
+     {
+      "i": 1,
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": "13",
+       "port": 39
+      },
+      "cid": "j1_6_xgx4xm8c1m",
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      },
+      "dupOk": true,
+      "same": true,
+      "dupSame": true
+     },
+     {
+      "i": 2,
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": 13,
+       "port": 13
+      },
+      "cid": "j1_7_vcqvhbptok",
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      },
+      "dupOk": true,
+      "same": true,
+      "dupSame": true
+     }
+    ],
+    "root": {
+     "ui": true,
+     "diff": [
+      ".emps.0._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.0._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.1._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.1._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.2._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.2._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.3._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.3._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.4._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.4._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.5._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.5._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.6._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.6._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.7._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.7._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.8._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.8._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.9._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.9._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.10._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.10._pressAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.11._powAt: 41.479684000000006 → 42.479684000000006",
+      ".emps.11._pressAt: 41.479684000000006 → 42.479684000000006"
+     ],
+     "day": [
+      42.479684000000006,
+      42.479684000000006
+     ],
+     "rng": [
+      62605852,
+      62605852
+     ]
+    },
+    "warm": [],
+    "powerStacks": {
+     "borderPressure diplomacy.js:36 < influenceAt diplomacy.js:53 < claimOf diplomacy.js:106 < reinforcementThreats main.js:5831 < explorationContext main.js:4611 < aiView ai.js:29 < jointView ai.js:1198 < Object.jointPanel ui.js:26 < Object.p_sistem ui.js:2334 < Object.refresh ui.js:2290 < UI.refresh ui.js:10946 < eval (eval at evaluate (:311:30), <anonymous>:1:25)": 12
+    }
+   },
+   "te4": {
+    "rows": [
+     {
+      "c": {
+       "kind": "gift",
+       "target": 1,
+       "r": "ene",
+       "v": 20,
+       "source": 13,
+       "port": 66
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      }
+     },
+     {
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": "13",
+       "port": 39
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      }
+     },
+     {
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": 13,
+       "port": 13
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      }
+     },
+     {
+      "gone": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      }
+     }
+    ],
+    "gift": {
+     "id": 2,
+     "a": 1,
+     "b": 2,
+     "gift": true,
+     "once": true,
+     "legs": [
+      [
+       1,
+       13,
+       39,
+       "ene",
+       20
+      ]
+     ]
+    },
+    "conv": [
+     {
+      "c": 2,
+      "e": 1,
+      "s": 13,
+      "t": 39,
+      "st": "preparing"
+     }
+    ]
+   }
+  },
+  "errors": []
+ }
+}

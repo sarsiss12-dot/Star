@@ -1,0 +1,323 @@
+{
+ "root": "/home/user/Star",
+ "results": [
+  {
+   "name": "800x360 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok",
+   "status": "PASS",
+   "seq": [
+    110,
+    120,
+    110,
+    3000,
+    25
+   ],
+   "ov": {
+    "boxW": 520,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "item": {
+    "it": {
+     "t": "cargo",
+     "r": "min",
+     "v": 25
+    },
+    "mode": "cargo",
+    "instantOk": false,
+    "instantWhy": "Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo ya da ▱ Kaynak Kargo Sözleşmesi kullan (Etki ödemesi serbest)"
+   }
+  },
+  {
+   "name": "800x360 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok",
+   "status": "PASS",
+   "g0": [
+    12,
+    30,
+    12
+   ],
+   "g1": [
+    112,
+    60,
+    24
+   ],
+   "reason": "Hat açık · Ithkrim-95 → Wynaevos · ~26 gün",
+   "ov": {
+    "boxW": 520,
+    "vw": 800,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "800x360 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer",
+   "status": "PASS",
+   "n": 1,
+   "reason": "",
+   "signed": true,
+   "located": {
+    "sel": 1,
+    "modal": false
+   }
+  },
+  {
+   "name": "800x360 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez",
+   "status": "PASS",
+   "contractStatus": "cancelled",
+   "conv0": 2,
+   "conv1": 2,
+   "receipts": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "800x360 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → süre seçimi zorunlu; 5 yıl = +1.800 gün, yalnız o devlet; Vazgeç → madde yok",
+   "status": "PASS",
+   "pick": {
+    "hd": "Ticari transit süresi",
+    "opts": [
+     "5 oyun yılı (1.800 gün)",
+     "Süresiz (iptal edilebilir)"
+    ]
+   },
+   "neg": {
+    "give": [],
+    "send": true
+   },
+   "item": {
+    "t": "portTransit",
+    "term": "five"
+   },
+   "r": {
+    "until": 2221.0066,
+    "day": 421.0066,
+    "others": 0,
+    "msg": ""
+   },
+   "p2": {
+    "perm": true,
+    "label": "Süresiz (iptal edilebilir)"
+   },
+   "perm": true
+  },
+  {
+   "name": "844x390 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok",
+   "status": "PASS",
+   "seq": [
+    110,
+    120,
+    110,
+    3000,
+    25
+   ],
+   "ov": {
+    "boxW": 520,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "item": {
+    "it": {
+     "t": "cargo",
+     "r": "min",
+     "v": 25
+    },
+    "mode": "cargo",
+    "instantOk": false,
+    "instantWhy": "Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo ya da ▱ Kaynak Kargo Sözleşmesi kullan (Etki ödemesi serbest)"
+   }
+  },
+  {
+   "name": "844x390 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok",
+   "status": "PASS",
+   "g0": [
+    12,
+    30,
+    12
+   ],
+   "g1": [
+    112,
+    60,
+    24
+   ],
+   "reason": "Hat açık · Ithkrim-95 → Wynaevos · ~26 gün",
+   "ov": {
+    "boxW": 520,
+    "vw": 844,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "844x390 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer",
+   "status": "PASS",
+   "n": 1,
+   "reason": "",
+   "signed": true,
+   "located": {
+    "sel": 1,
+    "modal": false
+   }
+  },
+  {
+   "name": "844x390 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez",
+   "status": "PASS",
+   "contractStatus": "cancelled",
+   "conv0": 2,
+   "conv1": 2,
+   "receipts": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "844x390 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → süre seçimi zorunlu; 5 yıl = +1.800 gün, yalnız o devlet; Vazgeç → madde yok",
+   "status": "PASS",
+   "pick": {
+    "hd": "Ticari transit süresi",
+    "opts": [
+     "5 oyun yılı (1.800 gün)",
+     "Süresiz (iptal edilebilir)"
+    ]
+   },
+   "neg": {
+    "give": [],
+    "send": true
+   },
+   "item": {
+    "t": "portTransit",
+    "term": "five"
+   },
+   "r": {
+    "until": 2220.9266,
+    "day": 420.9266,
+    "others": 0,
+    "msg": ""
+   },
+   "p2": {
+    "perm": true,
+    "label": "Süresiz (iptal edilebilir)"
+   },
+   "perm": true
+  },
+  {
+   "name": "901x411 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok",
+   "status": "PASS",
+   "seq": [
+    110,
+    120,
+    110,
+    3000,
+    25
+   ],
+   "ov": {
+    "boxW": 520,
+    "vw": 901,
+    "hScroll": false,
+    "offscreen": []
+   },
+   "item": {
+    "it": {
+     "t": "cargo",
+     "r": "min",
+     "v": 25
+    },
+    "mode": "cargo",
+    "instantOk": false,
+    "instantWhy": "Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo ya da ▱ Kaynak Kargo Sözleşmesi kullan (Etki ödemesi serbest)"
+   }
+  },
+  {
+   "name": "901x411 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok",
+   "status": "PASS",
+   "g0": [
+    12,
+    30,
+    12
+   ],
+   "g1": [
+    112,
+    60,
+    24
+   ],
+   "reason": "Hat açık · Ithkrim-95 → Wynaevos · ~26 gün",
+   "ov": {
+    "boxW": 520,
+    "vw": 901,
+    "hScroll": false,
+    "offscreen": []
+   }
+  },
+  {
+   "name": "901x411 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer",
+   "status": "PASS",
+   "n": 1,
+   "reason": "",
+   "signed": true,
+   "located": {
+    "sel": 1,
+    "modal": false
+   }
+  },
+  {
+   "name": "901x411 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez",
+   "status": "PASS",
+   "contractStatus": "cancelled",
+   "conv0": 2,
+   "conv1": 2,
+   "receipts": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "901x411 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → süre seçimi zorunlu; 5 yıl = +1.800 gün, yalnız o devlet; Vazgeç → madde yok",
+   "status": "PASS",
+   "pick": {
+    "hd": "Ticari transit süresi",
+    "opts": [
+     "5 oyun yılı (1.800 gün)",
+     "Süresiz (iptal edilebilir)"
+    ]
+   },
+   "neg": {
+    "give": [],
+    "send": true
+   },
+   "item": {
+    "t": "portTransit",
+    "term": "five"
+   },
+   "r": {
+    "until": 2220.9734,
+    "day": 420.97339999999997,
+    "others": 0,
+    "msg": ""
+   },
+   "p2": {
+    "perm": true,
+    "label": "Süresiz (iptal edilebilir)"
+   },
+   "perm": true
+  }
+ ]
+}

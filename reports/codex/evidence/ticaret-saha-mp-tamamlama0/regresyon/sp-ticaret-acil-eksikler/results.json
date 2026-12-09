@@ -1,0 +1,328 @@
+{
+ "results": [
+  {
+   "name": "800x360 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi",
+   "status": "PASS",
+   "level": "pact",
+   "station": "Wynaevos · 🏪 istasyon",
+   "cap": "248"
+  },
+  {
+   "name": "800x360 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı",
+   "status": "PASS",
+   "ms": 89,
+   "intel": "5000"
+  },
+  {
+   "name": "800x360 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir",
+   "status": "PASS",
+   "h": 44,
+   "kbd": {
+    "y": 162,
+    "vh": 198
+   },
+   "input": [
+    "rgb(13, 26, 43)",
+    "rgb(238, 244, 255)"
+   ]
+  },
+  {
+   "name": "800x360 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     0,
+     36,
+     "min"
+    ],
+    [
+     1,
+     36,
+     0,
+     "ene"
+    ]
+   ],
+   "conv": [
+    [
+     0,
+     0,
+     36,
+     "delivered"
+    ],
+    [
+     1,
+     36,
+     0,
+     "delivered"
+    ]
+   ],
+   "delivered": {
+    "min": 10,
+    "ene": 1
+   },
+   "wantGain": 1
+  },
+  {
+   "name": "800x360 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı",
+   "status": "PASS",
+   "why13": "✕ Miktar 1–12 tam birim olmalı · Deponda yeterli Nulllit yok (6)",
+   "quote": true
+  },
+  {
+   "name": "800x360 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler",
+   "status": "PASS",
+   "cap": 136,
+   "over": 15
+  },
+  {
+   "name": "800x360 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır",
+   "status": "PASS",
+   "bar": {
+    "l": 462,
+    "t": 160.203125,
+    "r": 792,
+    "bt": 352
+   },
+   "titleY": 58,
+   "tools": 0,
+   "speed": 0,
+   "drawn": 2,
+   "mode": "diplomasi"
+  },
+  {
+   "name": "844x390 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi",
+   "status": "PASS",
+   "level": "pact",
+   "station": "Wynaevos · 🏪 istasyon",
+   "cap": "248"
+  },
+  {
+   "name": "844x390 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı",
+   "status": "PASS",
+   "ms": 138,
+   "intel": "5000"
+  },
+  {
+   "name": "844x390 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir",
+   "status": "PASS",
+   "h": 44,
+   "kbd": {
+    "y": 179,
+    "vh": 215
+   },
+   "input": [
+    "rgb(13, 26, 43)",
+    "rgb(238, 244, 255)"
+   ]
+  },
+  {
+   "name": "844x390 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     0,
+     36,
+     "min"
+    ],
+    [
+     1,
+     36,
+     0,
+     "ene"
+    ]
+   ],
+   "conv": [
+    [
+     0,
+     0,
+     36,
+     "delivered"
+    ],
+    [
+     1,
+     36,
+     0,
+     "delivered"
+    ]
+   ],
+   "delivered": {
+    "min": 10,
+    "ene": 1
+   },
+   "wantGain": 1
+  },
+  {
+   "name": "844x390 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı",
+   "status": "PASS",
+   "why13": "✕ Miktar 1–12 tam birim olmalı · Deponda yeterli Nulllit yok (6)",
+   "quote": true
+  },
+  {
+   "name": "844x390 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler",
+   "status": "PASS",
+   "cap": 136,
+   "over": 15
+  },
+  {
+   "name": "844x390 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır",
+   "status": "PASS",
+   "bar": {
+    "l": 506,
+    "t": 190.203125,
+    "r": 836,
+    "bt": 382
+   },
+   "titleY": 58,
+   "tools": 0,
+   "speed": 0,
+   "drawn": 2,
+   "mode": "diplomasi"
+  },
+  {
+   "name": "915x412 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi",
+   "status": "PASS",
+   "level": "pact",
+   "station": "Wynaevos · 🏪 istasyon",
+   "cap": "248"
+  },
+  {
+   "name": "915x412 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı",
+   "status": "PASS",
+   "ms": 320,
+   "intel": "5000"
+  },
+  {
+   "name": "915x412 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir",
+   "status": "PASS",
+   "h": 44,
+   "kbd": {
+    "y": 191,
+    "vh": 227
+   },
+   "input": [
+    "rgb(13, 26, 43)",
+    "rgb(238, 244, 255)"
+   ]
+  },
+  {
+   "name": "915x412 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta",
+   "status": "PASS",
+   "legs": [
+    [
+     0,
+     0,
+     36,
+     "min"
+    ],
+    [
+     1,
+     36,
+     0,
+     "ene"
+    ]
+   ],
+   "conv": [
+    [
+     0,
+     0,
+     36,
+     "delivered"
+    ],
+    [
+     1,
+     36,
+     0,
+     "delivered"
+    ]
+   ],
+   "delivered": {
+    "min": 10,
+    "ene": 1
+   },
+   "wantGain": 1
+  },
+  {
+   "name": "915x412 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı",
+   "status": "PASS",
+   "why13": "✕ Miktar 1–12 tam birim olmalı · Deponda yeterli Nulllit yok (6)",
+   "quote": true
+  },
+  {
+   "name": "915x412 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler",
+   "status": "PASS",
+   "cap": 136,
+   "over": 15
+  },
+  {
+   "name": "915x412 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır",
+   "status": "PASS",
+   "bar": {
+    "l": 577,
+    "t": 212.203125,
+    "r": 907,
+    "bt": 404
+   },
+   "titleY": 58,
+   "tools": 0,
+   "speed": 0,
+   "drawn": 2,
+   "mode": "diplomasi"
+  }
+ ],
+ "metrics": {
+  "root": "/home/user/Star",
+  "base": false,
+  "views": {
+   "800x360": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "st": 0,
+     "t1": 36,
+     "rare": "nul",
+     "strategic": true,
+     "depth": [
+      1,
+      2
+     ]
+    },
+    "stratN": 2,
+    "errors": []
+   },
+   "844x390": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "st": 0,
+     "t1": 36,
+     "rare": "nul",
+     "strategic": true,
+     "depth": [
+      1,
+      2
+     ]
+    },
+    "stratN": 2,
+    "errors": []
+   },
+   "915x412": {
+    "fixture": {
+     "o": 1,
+     "home": 30,
+     "st": 0,
+     "t1": 36,
+     "rare": "nul",
+     "strategic": true,
+     "depth": [
+      1,
+      2
+     ]
+    },
+    "stratN": 2,
+    "errors": []
+   }
+  }
+ }
+}

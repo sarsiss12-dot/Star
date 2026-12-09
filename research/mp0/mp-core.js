@@ -397,7 +397,7 @@ function createHost(opts){
       let st,why='';
       if(e.techs[id])st='d';else{const a=researchAccess(e,id);if(!a.ok){st='x';why=a.why;}else if(researchReady(e,id))st='r';else{const rt=researchRoute(e,id);st=rt.ok?'l':'x';why=rt.ok?'':rt.why;}}
       tech[id]={n:T.n,b:T.b,t:T.t,r:(T.r||[]).slice(),d:T.d||'',c:Math.round(techCost(e,id)),s:st,...(why?{w:why}:{})};}
-    return {me,sys,lanes,cols,fleets,emps,catalog,sci,tech,log:(notes.get(e.id)||[]).slice(),dip:dipView(e),pol:polView(e),settle:settleView(e),mkt:mktView(e),joint:jointMpView(e)};
+    return {me,sys,lanes,cols,fleets,emps,catalog,sci,tech,log:(notes.get(e.id)||[]).slice(),dip:dipView(e),pol:polView(e),settle:settleView(e),mkt:mktView(e,ctx),joint:jointMpView(e)};
   }
   function clock(){return {day:Math.floor(G.day),y:G.year,m:G.month,spd:G.speed|0};}
   const KEYED=['sys','cols','fleets','emps','tech'];
@@ -493,10 +493,29 @@ function createHost(opts){
     spyPrimed=true;
   }
   /* MP.6.4: borsa durumu (herkese açık fiyat çarpanları ve komisyon; kimin ne takas ettiği yok) */
-  function mktView(e){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
+  /* TİCARET-SAHA-MP-TAMAMLAMA.0: tek seferlik ilan sınırı = Commerce.boardOnceCap(e) (tanınan liman çiftlerinin en yüksek routeVolume'u), yayında
+     EK GÖRÜŞ HESABI OLMADAN. boardOnceCap uzak insan için identifiedPort → aiView(e).ctx.visible kullanır; soğuk önbellekte bu explorationContext
+     demektir (500/16 geç oyunda yayın başına ~4–7 ms ölçüldü). viewFor aynı çağrıda explorationContext(e)'yi zaten hesaplar: aiView'in geçerli
+     önbellek girdisi varsa (aiView ile aynı anahtar: gün, aiIntel, fleets kimliği / sayısı) onun görüş kümesi, yoksa viewFor'un taze ctx'i —
+     aiView'in o anda döndüreceğiyle aynı küme. aiView çağrılmaz, önbelleğe yazılmaz. Sıra tembel: adaylar hacme göre azalan, identifiedPort'un
+     ucuz koşulları önce. Eşitlik: tests/ticaret_saha_mp_borsa_test.js B8 + research/ticaret-saha-mp-tamamlama0/cap-esitlik.cjs (gerçek kayıtlar). */
+  function boardCapOf(e,ctx){const S=tradeHubs(e);if(!S.length)return 0;const C=[];
+    for(const o of G.emps)if(o!==e&&!o.dead&&!o.wild&&e.contact?.[o.id]&&o.contact?.[e.id])for(const t of tradeHubs(o)){let v=0;for(const s of S)v=Math.max(v,routeVolume(e,s,t));C.push([v,t,o]);}
+    C.sort((a,b)=>b[0]-a[0]);let vis=null;
+    const seen=()=>{const old=typeof AI_VIEW_CACHE!=='undefined'?AI_VIEW_CACHE.get(e):null;
+      if(old&&old.day===G.day&&old.intel===e.aiIntel&&old.fleets===G.fleets&&old.count===G.fleets.length)return old.ctx.visible;
+      return (ctx||explorationContext(e)).visible;};
+    for(const [v,t,o] of C){const sy=G.sys[t];if(!Commerce.known(e,sy))continue;if(intelOf(e,o.id)>=2)return v;
+      if(e===G.p){if(pVis(sy))return v;continue;}if(!vis)vis=seen();if(vis.has(t))return v;}
+    return 0;}
+  function mktView(e,ctx){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
     /* P59: ilan defteri izleyicinin bakışıyla (Commerce.boardView: ilanlar temaslı devletlere, teklifler yalnız ilan sahibine / teklif verene) */
     const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?Commerce.boardView(e):null;
-    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null,...(board?{board}:{})};}
+    /* TİCARET-SAHA-MP-TAMAMLAMA.0: tek seferlik ilan sınırı yalnız izleyicinin kendisi için, host'un kanonik hesabıyla (boardSpecIssue ile aynı).
+       Misafir aynası görünmeyen yabancı limanı (istihbaratla tanınan) taşımadığından yerel tahmin yanlış "Uygun rota yok" diyordu. Yalnız sayı;
+       liman / rota / sahip listesi gitmez. Borsa kapalıyken hesaplanmaz. */
+    const cap=e&&open&&typeof Commerce!=='undefined'&&Commerce.boardOpen&&Commerce.boardOpen()&&Commerce.boardOnceCap?boardCapOf(e,ctx):null;
+    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null,...(board?{board}:{}),...(Number.isFinite(cap)?{cap}:{})};}
   /* MP.6.4 oyuncuya özel haberler: motorun GalacticNews.visibility kuralının adımları, devlet 0 / host görüşü yerine o oyuncunun
      kendi teması, keşfi (s.seen) ve görüşüyle (actorVision). Paylaşılan sensörün "keşif" yolu dahil edilmez (daha az gösterir,
      asla daha fazla değil). Bilgi olay anında donar (motor gibi). Oturumda tutulur, oyuncu başına en çok NEWS_MAX kayıt. */

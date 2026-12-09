@@ -3,6 +3,7 @@
    STARS_ROOT=<kök> ile eski sürüm aynı vakalarla koşar (p50'de −100 / +100 / MAKS / 25 yok → U1 FAIL beklenir).
    U1 Müzakere masası miktar penceresi: yalnız gerçek dokunuşla (klavye açılmadan) +100, +10, −10, MAKS, 25 hazır değeri → TASLAĞA EKLE; taşma yok.
    U2 Kaynak sözleşmesi formu: gönderilen miktar +100, sefer sıklığı +30, süre +12 adım düğmeleri (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür; taşma yok.
+   U1/U5 TİCARET-SAHA-MP-TAMAMLAMA.0'da P59 R1 (normal mal fiziksel kargo) ve c10bff2c (transit süresi 5 yıl / Süresiz) kanonik kurallarına göre güncellendi.
    U3 Teklif gerçek dokunuşla gönderilir → sözleşme (ya da açık ret nedeni); sözleşme varsa konvoy listesinden KONVOYU BUL ile haritada seçilir. */
 const path=require('path'),fs=require('fs'),assert=require('assert/strict');
 const {chromium}=require(require.resolve('playwright',{paths:[path.join(__dirname,'node_modules'),__dirname]}));
@@ -17,10 +18,15 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+srv.address().port+'/';
  const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-gpu']});
  try{for(const view of VIEWS){const [w,hh]=view.split('x').map(Number);
-  const ctx=await browser.newContext({viewport:{width:w,height:hh},isMobile:true,hasTouch:true,deviceScaleFactor:1});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const tap=async sel=>{const l=page.locator(sel).first();await l.scrollIntoViewIfNeeded();const b=await l.boundingBox();if(!b)throw Error('görünmüyor: '+sel);
-    const hit=await page.evaluate(([x,y,sel])=>{const el=document.elementFromPoint(x,y),t=document.querySelector(sel);return !!(el&&t&&(el===t||t.contains(el)));},[b.x+b.width/2,b.y+b.height/2,sel]);
-    if(!hit)throw Error('dokunma noktası başka öğede: '+sel);await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await page.waitForTimeout(200);};
+  const ctx=await browser.newContext({viewport:{width:w,height:hh},isMobile:true,hasTouch:true,deviceScaleFactor:+(process.env.SP_DPR||1)});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  /* TİCARET-SAHA-MP-TAMAMLAMA.0: hedefi taşıyan panel kayarak açılıyorsa (#diploPane slideR .2s) animasyon bitene dek bekle; sabit 250 ms beklemesi
+     yük altında animasyonun ilk karesi gecikince düğmeyi ekran dışında (x<0) ölçüyordu — K0'da da (regresyon/tekrar). Dokunma noktası denetimi aynen. */
+  const settledAnim=sel=>page.waitForFunction(sel=>{const t=document.querySelector(sel);return !!t&&!document.getAnimations().some(a=>a.playState==='running'&&a.effect&&a.effect.target&&a.effect.target.contains&&a.effect.target.contains(t));},sel,{timeout:3000,polling:'raf'}).catch(()=>{});
+  const tap=async sel=>{await settledAnim(sel);const l=page.locator(sel).first();await l.scrollIntoViewIfNeeded();const b=await l.boundingBox();if(!b)throw Error('görünmüyor: '+sel);
+    const hit=await page.evaluate(([x,y,sel])=>{const el=document.elementFromPoint(x,y),t=document.querySelector(sel);if(el&&t&&(el===t||t.contains(el)))return true;
+      /* tanı: noktadaki öğe ve üst zinciri (beklenti değişmedi) */const d=[];for(let n=el;n&&d.length<5;n=n.parentElement)d.push(n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(n.className&&typeof n.className==='string'?'.'+n.className.trim().split(/\s+/).join('.'):''));
+      const r=t&&t.getBoundingClientRect(),an=t?[...document.getAnimations()].map(a=>(a.effect&&a.effect.target&&(a.effect.target.id||a.effect.target.className))+':'+a.playState).slice(0,4):[];return (d.join(' < ')||'yok')+' · nokta '+Math.round(x)+','+Math.round(y)+' · görünüm '+innerWidth+'x'+innerHeight+' · şimdiki rect '+(r?[r.x,r.y,r.width,r.height].map(Math.round).join(','):'yok')+' · animasyon '+(an.join(';')||'yok');},[b.x+b.width/2,b.y+b.height/2,sel]);
+    if(hit!==true)throw Error('dokunma noktası başka öğede: '+sel+' · noktadaki: '+hit);await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await page.waitForTimeout(200);};
   const closeAll=()=>page.evaluate(()=>{for(let i=0;i<6&&!document.getElementById('modal').classList.contains('hidden');i++){if(document.querySelector('#modal [data-a="advClose"]'))UI.act('advClose');else UI.closeModal();}UI.setSpeed(0);});
   const overflow=()=>page.evaluate(()=>{const m=document.querySelector('#modal .mbox'),r=m.getBoundingClientRect();
     const out=[...m.querySelectorAll('button,input,select')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&(b.right>window.innerWidth+1||b.left<-1);}).map(e=>e.dataset.a||e.id);
@@ -41,10 +47,17 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     await tap('#modal [data-a="amountUp100"]');seq.push(await val());await tap('#modal [data-a="amountUp"]');seq.push(await val());await tap('#modal [data-a="amountDown"]');seq.push(await val());
     await tap('#modal [data-a="amountMax"]');seq.push(await val());await tap('#modal [data-a="amountPreset"][data-x="25"]');seq.push(await val());
     const ov=await overflow(),keyboard=await kb();await page.screenshot({path:path.join(out,view+'-u1-miktar.png')});
-    await tap('#modal [data-a="amountApply"]');const item=await page.evaluate(()=>UI.deal.give.find(i=>i.t==='res'&&i.r==='min'));
+    await tap('#modal [data-a="amountApply"]');
+    /* TİCARET-SAHA-MP-TAMAMLAMA.0 (bilinçli güncelleme): P59-BORSA-İLAN.0 R1 kanonik kuralı — siyasi yükümlülük (DEAL_POLITICAL_KINDS) yoksa normal mal
+       devletler arası yalnız fiziksel kargoyla el değiştirir; drawDeal taslaktaki {t:'res'} maddesini {t:'cargo'} yapar. Eski beklenti (t:'res') p58 öncesi anlıktı.
+       Pozitif: 25 mineral taslakta FİZİKSEL KARGO; negatif: aynı madde anlık 'res' olarak zorlanırsa kanonik teklif kapısı (dealQuote) R1 gerekçesiyle reddeder. */
+    const item=await page.evaluate(()=>{const d=UI.deal,it=d.give.find(i=>i.r==='min');const mode=document.querySelector('#diploPane .dealCargoMode')?.dataset.mode||null;
+      const q=dealQuote({from:0,to:d.to,give:[{t:'res',r:'min',v:25}],want:[]});return {it:it&&{t:it.t,r:it.r,v:it.v},mode,instantOk:!!q.ok,instantWhy:(q.reasons||[]).join(' | ')};});
     assert.deepEqual(seq,[110,120,110,3000,25],'adımlar '+JSON.stringify(seq));assert.equal(keyboard,false,'klavye (odak) açılmadı');
-    assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));assert.deepEqual(ov.offscreen,[],'ekran dışı düğme yok');assert.equal(item&&item.v,25,'taslakta 25 mineral');
-    await page.evaluate(()=>{UI.act('closeDiplo');});await closeAll();return {seq,ov};});
+    assert.equal(ov.hScroll,false,'yatay kaydırma yok '+JSON.stringify(ov));assert.deepEqual(ov.offscreen,[],'ekran dışı düğme yok');
+    assert.deepEqual(item.it,{t:'cargo',r:'min',v:25},'taslakta 25 mineral fiziksel kargo '+JSON.stringify(item));assert.equal(item.mode,'cargo','masada teslim yöntemi Fiziksel Kargo');
+    assert.equal(item.instantOk,false,'anlık normal mal reddedilir');assert.match(item.instantWhy,/Normal kaynak anlık aktarılamaz/);
+    await page.evaluate(()=>{UI.act('closeDiplo');});await closeAll();return {seq,ov,item};});
   let signed=false;
   await test(view+' U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok',async()=>{
     await page.evaluate(o=>UI.act('commerceNew',o),fx.O);await page.waitForTimeout(300);
@@ -78,12 +91,28 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     await closeAll();
     assert.ok(Commerce_closed(r.contractStatus),'sözleşme kapandı '+r.contractStatus);assert.equal(r.conv1,r.conv0,'iptalden sonra yeni sefer yok '+JSON.stringify(r));
     assert.ok(r.receipts.every(([id,rc])=>id===rc),'her konvoy tek makbuz');return r;});
-  await test(view+' U5 oyuncu AI\'ya müzakere masasından Transit İzni verir (dokunuş) → izin yalnız o devlet için, 360 gün',async()=>{
-    await closeAll();await page.evaluate(o=>{UI.forgetDeal?.(o);UI.openDeal(o);},fx.O);await page.waitForTimeout(250);
-    await tap('[data-a="dealAdd"][data-x="give:portTransit"]');await tap('[data-a="dealSend"]');await page.waitForTimeout(400);
-    const r=await page.evaluate(o=>({until:G.p.portTransit?.[o],day:G.day,others:Object.keys(G.p.portTransit||{}).filter(k=>+k!==o).length}),fx.O);
+  /* TİCARET-SAHA-MP-TAMAMLAMA.0 (bilinçli güncelleme): c10bff2c "onaylı transit süreleri" kanonik kuralı — masada Transit İzni maddesi eklenince
+     süre seçimi (5 oyun yılı = 1.800 gün / Süresiz) zorunlu; 360 günlük madde artık sunulmuyor. Eski test süre penceresi açıkken TEKLİFİ SUN'a dokunuyordu
+     (dokunma noktası #modal). Pozitif: 5 yıl → bitiş G.day+1.800 yalnız o devlete; Süresiz → PORT_TRANSIT_PERMANENT. Negatif: Vazgeç → madde yok, TEKLİFİ SUN pasif. */
+  await test(view+' U5 oyuncu AI\'ya müzakere masasından Transit İzni verir (dokunuş) → süre seçimi zorunlu; 5 yıl = +1.800 gün, yalnız o devlet; Vazgeç → madde yok',async()=>{
+    await closeAll();await page.evaluate(o=>{delete G.p.portTransit?.[o];UI.forgetDeal?.(o);UI.openDeal(o);},fx.O);await page.waitForTimeout(250);
+    await tap('[data-a="dealAdd"][data-x="give:portTransit"]');
+    const pick=await page.evaluate(()=>({hd:document.querySelector('#modal .mhd')?.textContent,opts:[...document.querySelectorAll('#modal [data-a="pickOne"]')].map(b=>b.textContent.trim())}));
+    await tap('#modal [data-a="closem"]');const neg=await page.evaluate(()=>({give:UI.deal.give.slice(),send:document.querySelector('[data-a="dealSend"]')?.disabled}));
+    await tap('[data-a="dealAdd"][data-x="give:portTransit"]');await tap('#modal [data-a="pickOne"][data-x="0"]');
+    const item=await page.evaluate(()=>UI.deal.give.find(i=>i.t==='portTransit'));const day=await page.evaluate(()=>G.day);
+    await tap('[data-a="dealSend"]');await page.waitForTimeout(400);
+    const r=await page.evaluate(o=>({until:G.p.portTransit?.[o],day:G.day,others:Object.keys(G.p.portTransit||{}).filter(k=>+k!==o).length,msg:UI.dealMsg||''}),fx.O);
     await page.screenshot({path:path.join(out,view+'-u5-transit.png')});await page.evaluate(()=>{try{UI.act('closeDiplo');}catch{}});await closeAll();
-    assert.ok(r.until>r.day+300,'izin verildi '+JSON.stringify(r));assert.equal(r.others,0,'başka devlete izin yok');return r;});
+    assert.equal(pick.hd,'Ticari transit süresi');assert.deepEqual(pick.opts,['5 oyun yılı (1.800 gün)','Süresiz (iptal edilebilir)']);
+    assert.deepEqual(neg.give,[],'Vazgeç → madde yok');assert.equal(neg.send,true,'boş masada TEKLİFİ SUN pasif');
+    assert.deepEqual(item,{t:'portTransit',term:'five'});
+    assert.equal(r.until,day+1800,'izin verildi, bitiş +1.800 '+JSON.stringify(r));assert.equal(r.others,0,'başka devlete izin yok');
+    const perm=await page.evaluate(o=>{delete G.p.portTransit[o];UI.forgetDeal(o);UI.openDeal(o);return true;},fx.O);
+    await tap('[data-a="dealAdd"][data-x="give:portTransit"]');await tap('#modal [data-a="pickOne"][data-x="1"]');await tap('[data-a="dealSend"]');await page.waitForTimeout(400);
+    const p2=await page.evaluate(o=>({perm:G.p.portTransit?.[o]===PORT_TRANSIT_PERMANENT,label:portTransitEndLabel(G.p.portTransit?.[o])}),fx.O);
+    await page.evaluate(()=>{try{UI.act('closeDiplo');}catch{}});await closeAll();
+    assert.equal(p2.perm,true,'Süresiz izin '+JSON.stringify(p2));return {pick,neg,item,r,p2,perm};});
   if(process.env.SP_STRATEGIC==='1')await test(view+' U6 stratejik kargo: eksik stok, +1/+4 ve rotasız ret',async()=>{
     await closeAll();await page.evaluate(o=>{G.cfg.strategic=true;G.p.res.nul=0;UI.forgetDeal(o);UI.openDeal(o);},fx.O);
     const open=async()=>{await tap('[data-a="dealAdd"][data-x="give:cargo"]');await tap('#modal [data-a="pickOne"][data-x="0"]');};

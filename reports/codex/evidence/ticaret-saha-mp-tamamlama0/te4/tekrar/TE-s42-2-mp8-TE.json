@@ -1,0 +1,29 @@
+{
+ "results": [
+  {
+   "name": "FATAL",
+   "status": "FAIL",
+   "error": "Error: relay did not start: {\"pid\":10597,\"exitCode\":1,\"signal\":null,\"startupError\":null,\"startupStderr\":\"node:events:497\\n      throw er; // Unhandled 'error' event\\n      ^\\n\\nError: listen EADDRINUSE: address already in use 0.0.0.0:40185\\n    at Server.setupListenHandle [as _listen2] (node:net:1941:16)\\n    at listenInCluster (node:net:1998:12)\\n    at node:net:2207:7\\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\\nEmitted 'error' event on Server instance at:\\n    at emitErrorNT (node:net:1977:8)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\\n  code: 'EADDRINUSE',\\n  errno: -98,\\n  syscall: 'listen',\\n  address: '0.0.0.0',\\n  port: 40185\\n}\\n\\nNode.js v22.23.5\\n\",\"lastHealth\":{\"error\":\"socket hang up\"}}\n    at startRelay (/home/user/Star/tests/browser-mp8.cjs:120:34)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async /home/user/Star/tests/browser-mp8.cjs:363:21"
+  }
+ ],
+ "metrics": {
+  "scen": "TE",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 42,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [],
+  "cmds": [],
+  "perf": [],
+  "notes": [
+   "relay stderr: node:events:497\n      throw er; // Unhandled 'error' event\n      ^\n\nError: listen EADDRINUSE: address already in use 0.0.0.0:40185\n    at Server.setupListenHandle [as _listen2] (node:net:1941:16)\n    "
+  ],
+  "net": {},
+  "resume": {},
+  "errors": []
+ }
+}

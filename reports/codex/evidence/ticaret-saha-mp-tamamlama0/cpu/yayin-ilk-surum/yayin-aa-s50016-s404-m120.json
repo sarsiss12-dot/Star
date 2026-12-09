@@ -1,0 +1,60 @@
+{
+ "roots": [
+  "/tmp/claude-0/s/356252736442/scratchpad/k0",
+  "/tmp/claude-0/s/356252736442/scratchpad/k0"
+ ],
+ "N": 8,
+ "GUN": 5,
+ "BORSA": true,
+ "saves": {
+  "s50016-s404-m120.json": {
+   "meta": {
+    "size": "s500",
+    "ai": 16,
+    "seed": 404
+   },
+   "seats": [
+    1,
+    2
+   ],
+   "borsaOpen": [
+    true,
+    true
+   ],
+   "A": {
+    "n": 40,
+    "mean": 17.725,
+    "p50": 15.848,
+    "p95": 24.362,
+    "max": 25.24
+   },
+   "B": {
+    "n": 40,
+    "mean": 18.964,
+    "p50": 16.708,
+    "p95": 27.57,
+    "max": 28.104
+   },
+   "perPublishA": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "perPublishB": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "save8RngEqualBlocks": "8/8",
+   "d": {
+    "p50": 5.43,
+    "p95": 13.17,
+    "mean": 6.99
+   }
+  }
+ }
+}

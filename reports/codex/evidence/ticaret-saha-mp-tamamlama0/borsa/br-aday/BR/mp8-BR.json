@@ -1,0 +1,281 @@
+{
+ "results": [
+  {
+   "name": "BR0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10836
+  },
+  {
+   "name": "BR0 fikstür (sentetik, host): Konsey + borsaKur; B limanı; B'nin görmüş ama şu an görmediği Z limanı (istihbarat 2); diğer limanlar kapalı",
+   "status": "PASS",
+   "ms": 1164
+  },
+  {
+   "name": "BR1 B gerçek formu (tek sefer, 900 enerji): misafirde kesin rota reddi yok; sınır host hesabı",
+   "status": "PASS",
+   "ms": 1261
+  },
+  {
+   "name": "BR2 B İLAN VER (dokunuş) → host'ta B'nin 900 enerjilik ilanı; stok / Etki aynı",
+   "status": "PASS",
+   "ms": 1122
+  },
+  {
+   "name": "BR3 ters kontrol: host Z limanını kapatır → host reddeder; B formu host kararıyla \"Uygun rota yok\"; İLAN VER → red, ilan yok",
+   "status": "PASS",
+   "ms": 5412
+  },
+  {
+   "name": "BR4 gizlilik: C görünümünde yalnız kendi sınırı; B sınırı / gizli Z limanı C'de yok; B aynasında gizli limanın yapısı yok",
+   "status": "PASS",
+   "ms": 122
+  },
+  {
+   "name": "BR5 bilinmeyen: host sınırı yokken misafir \"denetleniyor\" der, kesin ret yok; İLAN VER host'a gider",
+   "status": "PASS",
+   "ms": 66
+  }
+ ],
+ "metrics": {
+  "scen": "BR",
+  "conf": {
+   "size": "orta",
+   "ai": 5,
+   "seed": 22,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 703,
+    "buildMs": 776,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 878,
+    "buildMs": 943,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 7,
+      "p95": 7,
+      "max": 7
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 19,
+     "dom": 742,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 78.5,
+       "p95": 78.5,
+       "max": 78.5
+      },
+      "refresh": {
+       "n": 1,
+       "med": 7.4,
+       "p95": 7.4,
+       "max": 7.4
+      },
+      "longtask": {
+       "n": 2,
+       "med": 62,
+       "p95": 62,
+       "max": 62
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 734,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 58.3,
+       "p95": 58.3,
+       "max": 58.3
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3,
+       "p95": 3,
+       "max": 3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 743,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 13337,
+  "actualWorld": {
+   "seed": 22,
+   "size": "orta",
+   "systems": 45,
+   "states": 8
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "br": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "F": {
+    "z": 3,
+    "zName": "İxir Tahtı",
+    "t": 0,
+    "depth": 6,
+    "visible": false,
+    "ident": true,
+    "hostCap": 980,
+    "hostWhy": null,
+    "cCap": 0
+   },
+   "br1": {
+    "cap": "Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ 980 birim.",
+    "capState": "ok",
+    "over": "0",
+    "sum": "Satılık: 900 Enerji · tek sefer ⇄ ? (teklif bekleniyor)Panoda kalma: Süresiz (eşleşene / iptale kadar)Panoda kalma: 30 gün 💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+    "red": false,
+    "btnDis": false,
+    "local": 980
+   },
+   "br2": {
+    "b0": {
+     "mine": [],
+     "res": {
+      "ene": 3000,
+      "etk": 400
+     }
+    },
+    "b1": {
+     "mine": [
+      {
+       "id": 1,
+       "v": 900,
+       "r": "ene",
+       "mode": "once",
+       "st": "open"
+      }
+     ],
+     "res": {
+      "ene": 3000,
+      "etk": 400
+     }
+    }
+   },
+   "br3": {
+    "why": "Uygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok",
+    "f": {
+     "cap": "Temaslı bir devletin tanıdığın Ticaret Limanı yok: tek seferlik ilan şu an teslim edilemez.",
+     "capState": "ok",
+     "over": "0",
+     "sum": "Satılık: 900 Enerji · tek sefer ⇄ ? (teklif bekleniyor)Panoda kalma: Süresiz (eşleşene / iptale kadar)Panoda kalma: 30 günUygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok 💱 İLAN VER (ücret eşleşmede: 8 ◈)",
+     "red": true,
+     "btnDis": true,
+     "local": 0
+    },
+    "toast": ""
+   },
+   "br4": {
+    "cv": {
+     "mkt": {
+      "open": 1,
+      "fee": 0.08,
+      "cap": 0
+     }
+    },
+    "hostC": 0,
+    "bm": {
+     "p": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "br5": {
+    "had": true,
+    "local": null,
+    "cap": "Rota uygunluğu host'ta denetleniyor… (kesin karar İLAN VER'de host'tan gelir)",
+    "state": "pending",
+    "sum": "Satılık: 900 Enerji · tek sefer ⇄ ? (teklif bekleniyor)Panoda kalma: Süresiz (eşleşene / iptale kadar)Panoda kalma: 30 gün 💱 İLAN VER (ücret eşleşmede: 8 ◈)"
+   }
+  },
+  "errors": []
+ }
+}

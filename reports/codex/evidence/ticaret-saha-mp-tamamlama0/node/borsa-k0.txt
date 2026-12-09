@@ -1,0 +1,9 @@
+✗ B1 host görünümü: cap = Commerce.boardOnceCap(izleyici), tek sayı; C görünümü kendi sınırı (B'ninki değil); B Z limanını görmüyor ama tanıyor — B görünümü host sınırı
+✓ B2 borsa kapalıyken mkt görünümünde cap yok (eski biçim aynen)
+✗ B3 boardSpecIssue: null sınır kesin rota reddi vermez; sayı sınırında eski metinler aynen — null sınır: kesin ret yok
+✓ B4 host yeniden denetler: rota yokken boardPost reddedilir; sınır altı ilan kabul edilir (misafir komut yolu)
+✓ B5 yayın görünümü (pure(viewFor), publishTo ile aynı) salt okunur: Save8 baytları, RNG ve AI görüş önbelleği (B girdisi) değişmez
+✗ B6 aynı gün içinde host'un yerel değişikliği bir sonraki görünümde (hafıza yok): Z limanı kapanınca sınır 0 — "undefined" is not valid JSON
+✓ B7 gizlilik: mkt görünümüne yalnız cap sayısı eklenir; yabancı liman / sistem kimliği yok
+✗ B8 yayın sınırı (tembel sıra) = Commerce.boardOnceCap: fikstür varyantları (istihbarat 2 / 0 görünmez / 0 görünür) + doğal ulu/9 36 ay, her devlet bakışı — intel 2: Z hattı undefined
+GEÇEN: 4 KALAN: 4
