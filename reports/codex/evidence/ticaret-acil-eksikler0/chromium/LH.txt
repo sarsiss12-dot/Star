@@ -10,3 +10,6 @@ PASS LH2 B masa: iki yön ayrı çift → host bekleyen teklif; C hattı 30 s ke
 PASS LH3 kötü niyetli ham komutlar host'ta reddedilir: yeni sözleşme / teklif yok, host Save8 aynı
 PASS LH4 aynı cid: host hediye yanıtı düşürülür, misafir aynı cid ile yeniden gönderir → tek sözleşme
 PASS LH5 B seçim kipindeyken hat 4 s kesilir: kip temiz kapanır; yeniden bağlanınca yeni seçim tek hediye, seçilen çift
+PASS LH6 B → C düzenli iki yönlü kaynak sözleşmesi: formdan haritaya çıkış + varış (otomatik olmayan çift) → TEKLİF ET → host bekler → C kabul → bacaklar / konvoylar seçilen çift
+GEÇEN: 8 KALAN: 0
+EXIT 0

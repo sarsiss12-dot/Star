@@ -1,0 +1,1 @@
+=== DA 2026-12-09T08:54:32Z env MP8_SCEN=DA STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/DA node tests/browser-mp8.cjs
