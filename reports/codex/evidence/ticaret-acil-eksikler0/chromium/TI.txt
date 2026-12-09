@@ -1,1 +1,8 @@
 === TI 2026-12-09T09:04:51Z env MP8_SCEN=TI STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/TI node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":241,"buildMs":269,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":325,"buildMs":375,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":4.8,"p95":12.4,"max":12.4},"longtask":{"n":1,"med":71,"p95":71,"max":71},"heapMB":18,"dom":742,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":42,"p95":42,"max":42},"refresh":{"n":1,"med":1.4,"p95":1.4,"max":1.4},"longtask":{"n":1,"med":67,"p95":67,"max":67},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":734,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":26.7,"p95":26.7,"max":26.7},"refresh":{"n":1,"med":1.2,"p95":1.2,"max":1.2},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":15,"dom":743,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS TI0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS TI1 sentetik dört AI ilanı host ve iki ayrı misafir
+GEÇEN: 2 KALAN: 0
+EXIT 0
