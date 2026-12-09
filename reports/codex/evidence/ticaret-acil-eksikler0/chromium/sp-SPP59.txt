@@ -6,3 +6,16 @@ PASS 800x360 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET 
 PASS 800x360 U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz
 PASS 800x360 U4 sayfa hatası yok
 PASS 844x390 U0 borsa kurulmadan panel kilitli
+PASS 844x390 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz
+PASS 844x390 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz
+PASS 844x390 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez
+PASS 844x390 U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz
+PASS 844x390 U4 sayfa hatası yok
+PASS 915x412 U0 borsa kurulmadan panel kilitli
+PASS 915x412 U1 İlan Oluştur yalnız dokunuşla: TEK SEFER → Mineral → +10 / −1 → İLAN VER (hat üst sınırı görünür); klavye ve taşma yok; ücret bir kez, stok ayrılmaz
+PASS 915x412 U2 AI teklifi → Bana Gelen Teklifler → KABUL dokunuşla; tek borsa sözleşmesi; imzada mal alıcıya yazılmaz
+PASS 915x412 U3 AI ilanına TEKLİF HAZIRLA → ◈ Etki → +10 → TEKLİF ET dokunuşla; teklif bekler, hiçbir şey tüketilmez
+PASS 915x412 U5 hızlı ilanlar dokunuşla: "300 Yiyecek · ?" (tek sefer, serbest karşılık) ve "20 Enerji/ay al · 15 Mineral/ay ver" (aylık, sabit karşılık); ücret ilan başına bir kez, stok ayrılmaz
+PASS 915x412 U4 sayfa hatası yok
+GEÇEN: 18 KALAN: 0
+EXIT 0
