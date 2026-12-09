@@ -1,1 +1,14 @@
 === BP 2026-12-09T17:04:58Z env MP8_SCEN=BP STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/BP node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":765,"buildMs":800,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":886,"buildMs":939,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":5.3,"p95":9.4,"max":9.4},"longtask":{"n":0},"heapMB":18,"dom":756,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":33.6,"p95":33.6,"max":33.6},"refresh":{"n":1,"med":3.9,"p95":3.9,"max":3.9},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":39.6,"p95":39.6,"max":39.6},"refresh":{"n":1,"med":4.4,"p95":4.4,"max":4.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS BP0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS BP0 B / C bilim panelini gerçek dokunuşla açar; B MÜHENDİSLİK %130 odak + ayrıntı + özet, C TOPLUM %85; kaydırma
+NOTE BP1 B aylık araştırma misafir=25.588358775000007 host=23.709221250000006 fark=%7.9
+NOTE BP1 C aylık araştırma misafir=15.653213887500003 host=14.503685625000003 fark=%7.9
+PASS BP1 host gerçek hızla 3 ay: misafir paneli yerinde güncellenir, sekme / zoom / odak / kaydırma / açık bölümler korunur, ekran = host gerçeği
+PASS BP2 sızıntı yok: misafir yalnız kendi araştırmasını görür; aynada başka devletin hedefi / rp'si yok
+PASS BP3 B düğüm dokunuşu → host'a tek research, aynı cid tekrar hedefi çevirmez, tamamlanmış teknoloji reddi; B paneli yerinde, C etkilenmez
+PASS BP4 B hattı 4 s kesilir (host ilerlerken): yeniden bağlanır, panel ve durum korunur, veri host'a yetişir
+GEÇEN: 6 KALAN: 0
+EXIT 0
