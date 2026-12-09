@@ -1,0 +1,1 @@
+=== SPBSP 2026-12-09T17:17:35Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/sp-borsa-sade node tests/browser-borsa-sade-panel0-sp.cjs
