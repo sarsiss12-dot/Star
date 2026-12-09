@@ -1,0 +1,1 @@
+=== SPTM5 2026-12-09T09:21:09Z env STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-acil-eksikler0/chromium/sp-ticaret-menzil5 node tests/browser-ticaret-menzil5-sp.cjs
