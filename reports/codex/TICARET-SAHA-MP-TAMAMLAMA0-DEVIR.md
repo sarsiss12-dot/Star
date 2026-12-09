@@ -1,6 +1,6 @@
 # TİCARET-SAHA-MP-TAMAMLAMA.0 devir
 
-Sonuç: [TICARET-SAHA-MP-TAMAMLAMA0-SONUC.md](TICARET-SAHA-MP-TAMAMLAMA0-SONUC.md). Görev: `TICARET-SAHA-MP-TAMAMLAMA0.md` (görev dalı `claude/stars-ticaret-saha-mp-tamamlama0-gorev`, PR #106).
+Sonuç: [TICARET-SAHA-MP-TAMAMLAMA0-SONUC.md](TICARET-SAHA-MP-TAMAMLAMA0-SONUC.md). Görev: `TICARET-SAHA-MP-TAMAMLAMA0.md` (görev dalı `claude/stars-ticaret-saha-mp-tamamlama0-gorev`; bu fazın taslak PR'ı #106 o dala açıldı).
 
 - **Dal:** `claude/stars-ticaret-saha-mp-tamamlama0`. Taslak PR görev dalını hedefler.
 - **Ürün tabanı (K0):** PR #105 HEAD `d3517957c77a79964ac688b3a5a2753b9bff769d` (`git archive` sabit kopya; bağ değil).
