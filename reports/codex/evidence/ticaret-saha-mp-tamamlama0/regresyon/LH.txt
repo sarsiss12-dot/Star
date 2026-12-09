@@ -1,0 +1,1 @@
+=== LH 2026-12-09T16:50:41Z env MP8_SCEN=LH STARS_OUTPUT=/home/user/Star/reports/codex/evidence/ticaret-saha-mp-tamamlama0/regresyon/LH node tests/browser-mp8.cjs

@@ -1,0 +1,355 @@
+{
+ "results": [
+  {
+   "name": "AM0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10284
+  },
+  {
+   "name": "AM0 fikstür (host motoru): B / C ile iki AI (X, Y) temas + istihbarat, oyun duraklı",
+   "status": "PASS",
+   "ms": 395
+  },
+  {
+   "name": "AM1 AI X → B ambargosu: B İLİŞKİ etiketinde neden + kalkınca gereken; sayı yok; C'de etiket yok",
+   "status": "PASS",
+   "ms": 4212
+  },
+  {
+   "name": "AM2 gizlilik: AI bekleme kaydı / anıları misafir aynasına ve dünyasına gitmez",
+   "status": "PASS",
+   "ms": 596
+  },
+  {
+   "name": "AM3 kötü niyetli ham embargo komutları host'ta etkisiz: bayrak / Save8 aynı",
+   "status": "PASS",
+   "ms": 3067
+  },
+  {
+   "name": "AM4 B'nin elle ambargosu: tek yön, X aynı turda misilleme yazmaz; B kaldırınca X'in ambargosu sürer",
+   "status": "PASS",
+   "ms": 3750
+  },
+  {
+   "name": "AM5 kriz döngüsü: kaldırmadan sonra kriz sürerken 6 ay aynı çifte yeniden ambargo / haber yok; misafirler eşit",
+   "status": "PASS",
+   "ms": 384
+  }
+ ],
+ "metrics": {
+  "scen": "AM",
+  "conf": {
+   "size": "s500",
+   "ai": 16,
+   "seed": 404,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 875,
+    "buildMs": 913,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 1005,
+    "buildMs": 1091,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 10.2,
+      "p95": 17.8,
+      "max": 17.8
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 27,
+     "dom": 759,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 58,
+       "p95": 58,
+       "max": 58
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.8,
+       "p95": 1.8,
+       "max": 1.8
+      },
+      "longtask": {
+       "n": 2,
+       "med": 57,
+       "p95": 57,
+       "max": 57
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 23,
+      "dom": 720,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 25.8,
+       "p95": 25.8,
+       "max": 25.8
+      },
+      "refresh": {
+       "n": 1,
+       "med": 9.8,
+       "p95": 9.8,
+       "max": 9.8
+      },
+      "longtask": {
+       "n": 2,
+       "med": 60,
+       "p95": 60,
+       "max": 60
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 19,
+      "dom": 725,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 7639,
+  "actualWorld": {
+   "seed": 404,
+   "size": "s500",
+   "systems": 500,
+   "states": 19
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "am": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "F": {
+    "X": 3,
+    "Y": 5,
+    "nameX": "Niviira Federasyonu"
+   },
+   "am1": {
+    "B": {
+     "show": true,
+     "tag": "🧾 Ticaret kapalı · neden: onun ambargosu · ambargo kalksa bile genel ticaret anlaşması ayrıca gerekir",
+     "tags": [
+      "🚫 Sana ambargo uyguluyor",
+      "🧾 Ticaret kapalı · neden: onun ambargosu · ambargo kalksa b"
+     ],
+     "over": 0,
+     "sw": 800,
+     "w": 800
+    },
+    "C": {
+     "show": true,
+     "tag": null,
+     "tags": [
+      "Yürürlükte ortak antlaşma yok"
+     ],
+     "over": 0,
+     "sw": 915,
+     "w": 915
+    },
+    "note": [
+     "Ticari ambargo\",\"day\":1.3199560000000004,\"year\":2210,\"month\":1,\"category\":\"economy\",\"title\":\"Ticari ambargo\",\"text\":\"Niviira Federasyonu → Saf Akıl Ağı · güvensizlik\",\"knowle"
+    ]
+   },
+   "am2": {
+    "B": {
+     "mirrorTalk": false,
+     "worldTalk": false,
+     "crisisLift": false,
+     "xMem": false
+    },
+    "C": {
+     "mirrorTalk": false,
+     "worldTalk": false,
+     "crisisLift": false,
+     "xMem": false
+    }
+   },
+   "am3": [
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 1,
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "no-target"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 63,
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "no-target"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": "3",
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 3,
+      "on": "evet"
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 3,
+      "on": true,
+      "actor": 5
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "bad-params"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 3,
+      "on": false
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules:same"
+     }
+    },
+    {
+     "c": {
+      "kind": "embargo",
+      "target": 2,
+      "on": true
+     },
+     "rep": {
+      "status": "rejected",
+      "code": "rules"
+     }
+    }
+   ],
+   "am4": {
+    "rep": {
+     "status": "ok",
+     "code": null
+    },
+    "st": {
+     "b": true,
+     "x": false
+    },
+    "off": {
+     "status": "ok",
+     "code": null
+    },
+    "tag": "🧾 Ticaret kapalı · neden: onun ambargosu · ambargo kalksa bile genel ticaret anlaşması ayrıca gerekir"
+   },
+   "am5": {
+    "lifted": true,
+    "seq": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "extra": 0
+   }
+  },
+  "errors": []
+ }
+}
