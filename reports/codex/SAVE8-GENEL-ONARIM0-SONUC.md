@@ -13,7 +13,7 @@ Kaynaklar: PR #94 / #95 Save8 araştırmaları (alan sınıfları, 500/42 gün 5
 | C · Uygulanmış ekonomi, lüks ve filo modları | TAMAM, doğrulanan mevcut alanlar | A3/A10 ve 500/42. Kayıtta bulunmayan girdiler §4’te. |
 | D · Arayüz ve komut saflığı | TAMAM, hedefli kontroller | A6, K0/aday TE4 ve host hash. Tekrarlar §8’de. |
 | E · N/R/R2 uzun süreklilik | KISMEN | Ölçülen kontrol noktaları ve açık uzun matris §6’da. |
-| F · Eski kayıt ve bozuk girdi | TAMAM | 34 arşiv yüklemesi, 30’dan fazla devam, zarf 6/0. §7 |
+| F · Eski kayıt ve bozuk girdi | TAMAM | 42 arşiv yüklemesi ve devam, zarf 6/0. §7 |
 | G · Chromium, relay ve gizlilik | KISMEN | Oda dönüşü ve ticaret PASS. Diğer senaryolar §8’de. |
 | H · Regresyon | KISMEN | Hedefli paketler PASS. Tam koşu ve zaman aşımları §9’da. |
 | I · CPU ve kare maliyeti | KISMEN | A/A oynaklığı ve ilk yarım gün p95 §10’da. |
@@ -143,11 +143,11 @@ Claude arşivindeki üç uzun E3 tekrarında aday 720 gün sonra N/R/R2 Save8 ve
 
 ## 7. Kapı F — eski Save8 ve düşmanca girdi (E4)
 
-**İlk yükleme PASS.** Birbirinden farklı SHA-256’ya sahip 34 arşivlenmiş Save8 v8 kaydı seçildi. Tamamı normal motor kayıtları. K0 ve aday 34/34 açtı. Aday 34/34 stok ve RNG’yi korudu. Anahtar sırasından bağımsız incelemede ticaret, savaş defteri, siyaset, sahiplik, filo ve diplomatik haklar aynı. Aday 34/34 kaydın keşif geçmişini korudu, K0 15 kayıtta yükleme sırasında keşif alanlarına yazdı. [Girdi manifesti](evidence/save8-genel-onarim0/eski/girdiler.json) · [Otorite karşılaştırması](evidence/save8-genel-onarim0/eski/yetki.json)
+**İlk yükleme PASS.** Otorite denetiminde farklı SHA-256’lı, `mpVisible` işareti bulunmayan 34 arşiv girdisi kullanıldı. K0 ve aday 34/34 açtı, stok ve RNG’yi korudu. Anahtar sırasından bağımsız incelemede ticaret, savaş defteri, siyaset, sahiplik, filo ve diplomatik haklar aynı. Aday 34/34 kaydın keşif geçmişini korudu, K0 15 kayıtta yükleme sırasında keşif alanlarına yazdı. [Girdi manifesti](evidence/save8-genel-onarim0/eski/girdiler.json) · [Otorite karşılaştırması](evidence/save8-genel-onarim0/eski/yetki.json)
 
 **Bozuk girdi PASS, 6/0.** Sahte sistem sahibi ve stratejik yatak, geçersiz normal veya stratejik stok doğru alan koduyla atomik reddedildi. Çalışan dünyanın Save8 baytları ve RNG her rette aynı. A4 ve A12 bozuk ekonomi veya rota için ilgili devletin yeniden hesaplanmasını, A9 kayıt içine eklenen sahte sınır yarıçapının okunmadığını doğruladı. [Zarf kontrolleri](evidence/save8-genel-onarim0/eski/zarf.log) · [A4/A9/A12](evidence/save8-genel-onarim0/hedefli/save8_genel_onarim0.log)
 
-**Yükle-kaydet ve 30 günlük devam PASS (33 farklı arşiv girdisi).** Her iki motor 33/33 kaydı iki kez açtı, ilk yüklemede stok ve RNG korundu, 30 gün sonunda bütün yaşayan devletlerin stokları sonluydu. İkinci yazım adayda 33/33, K0’da 9/33 kararlı. Adayın ilk yazımı 11/33 girdide dosyayla bayt eşit. Normalizasyon gereken eski kayıtlarda ilk yazım farkı tarihsel N/R eşdeğerliği iddiası için kullanılmıyor. [Ana grup](evidence/save8-genel-onarim0/eski/konsol.log) · [Ek grup](evidence/save8-genel-onarim0/eski/ek-sonuc.json)
+**Yükle-kaydet ve 30 günlük devam PASS, aday 42/42.** Her iki motor 42/42 kaydı iki kez açtı ve yüklemede stokla RNG’yi korudu. İkinci yazım adayda 42/42, K0’da 11/42 kararlı. Adayın ilk yazımı 14/42 girdide dosyayla bayt eşit. Aday 42/42 kayıtta 30 günü tamamladı ve stoklar sonlu kaldı. K0 41/42 tamamladı. p36 `P/P/stars-host-oyun-ici.sav` devamında K0, federasyon reformu kartındaki `Assignment to constant variable` hatasına düştü. Aday aynı kaydı ve A11 kart testini tamamladı. Her iki motorun tamamladığı 41 koşuda son RNG eşit. [Ana grup](evidence/save8-genel-onarim0/eski/sonuc.json) · [Ek grup](evidence/save8-genel-onarim0/eski/ek-sonuc.json) · [A11](evidence/save8-genel-onarim0/hedefli/save8_genel_onarim0.log)
 
 ## 8. Kapı G — MP gerçek oda dönüşü / gizlilik (E5, E6)
 

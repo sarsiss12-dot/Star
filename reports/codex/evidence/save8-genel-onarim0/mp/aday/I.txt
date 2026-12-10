@@ -1,0 +1,28 @@
+=== I 2026-12-10T18:07:53Z env MP8_SCEN=I MP8_I_MIN=8 STARS_OUTPUT=/tmp/stars-save8-onarim/mp/aday/I node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":815,"buildMs":1085,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1373,"buildMs":1499,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":201.1,"p95":201.1,"max":201.1},"longtask":{"n":32,"med":98,"p95":144,"max":268},"heapMB":23,"dom":758,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":5,"med":123.2,"p95":228.2,"max":228.2},"refresh":{"n":2,"med":17.8,"p95":17.8,"max":17.8},"longtask":{"n":33,"med":85,"p95":148,"max":162},"builds":5,"deltas":4,"resyncs":0,"minGap":600,"heapMB":27,"dom":720,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":43,"joinErrors":0},"C":{"build":{"n":3,"med":301.7,"p95":538.1,"max":538.1},"refresh":{"n":2,"med":42.4,"p95":42.4,"max":42.4},"longtask":{"n":32,"med":100,"p95":174,"max":177},"builds":3,"deltas":4,"resyncs":0,"minGap":1207,"heapMB":22,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":37,"joinErrors":0}}}
+PASS I0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+  OLAY {"kind":"speed","who":"B","t":21,"spd":4,"ok":true,"note":3}
+  OLAY {"kind":"window","who":"B","t":51,"modal":true,"pill":"ÇOK OYUNCULU · Pencere açık — dünya, kapanınca güncellenir · ▸ 1×","note":"Pencere açık — dünya, kapanınca güncellenir","catch":{"who":"B","label":"pencere","ok":true,"ms":594,"hostDay":419.5}}
+  OLAY {"kind":"background","who":"B","t":81,"catch":{"who":"B","label":"arka plan","ok":true,"ms":188,"hostDay":432.4}}
+  OLAY {"kind":"cut","who":"B","t":112,"catch":{"who":"B","label":"kopma","ok":true,"ms":1112,"hostDay":438.8}}
+  OLAY {"kind":"order","who":"B","t":142,"move":"ok","ship":"ok","shipSeen":true,"reflectMs":251}
+  OLAY {"kind":"speed","who":"C","t":172,"spd":4,"ok":true,"note":5}
+  OLAY {"kind":"window","who":"C","t":202,"modal":true,"pill":"ÇOK OYUNCULU · Pencere açık — dünya, kapanınca güncellenir · ▸ 1×","note":"Pencere açık — dünya, kapanınca güncellenir","catch":{"who":"C","label":"pencere","ok":true,"ms":649,"hostDay":490.6}}
+  OLAY {"kind":"background","who":"C","t":233,"catch":{"who":"C","label":"arka plan","ok":true,"ms":211,"hostDay":503.9}}
+  OLAY {"kind":"cut","who":"C","t":263,"catch":{"who":"C","label":"kopma","ok":true,"ms":2027,"hostDay":509.9}}
+  OLAY {"kind":"order","who":"C","t":293,"move":"rejected","ship":"ok","shipSeen":true,"reflectMs":165}
+  OLAY {"kind":"speed","who":"B","t":324,"spd":2,"ok":true,"note":8}
+  OLAY {"kind":"window","who":"B","t":354,"modal":true,"pill":"Host bir karar penceresinde — oyun 1× yavaşladı · Pencere açık — dünya, kapanınca güncellenir","note":"Pencere açık — dünya, kapanınca güncellenir","catch":{"who":"B","label":"pencere","ok":true,"ms":709,"hostDay":572.5}}
+  OLAY {"kind":"background","who":"B","t":384,"catch":{"who":"B","label":"arka plan","ok":true,"ms":362,"hostDay":586.3}}
+  OLAY {"kind":"cut","who":"B","t":414,"catch":{"who":"B","label":"kopma","ok":true,"ms":1566,"hostDay":593}}
+  OLAY {"kind":"order","who":"B","t":445,"move":"ok","ship":"ok","shipSeen":true,"reflectMs":200}
+  OLAY {"kind":"speed","who":"C","t":475,"spd":4,"ok":true,"note":10}
+  örnek 306 · olay 16 · kapalı-pencere donma 0 · açık-pencere bekleme 3 · en büyük gün farkı 2.4
+PASS I1 uzun oturum 8 dk (s500 / 16 AI / host + 2 misafir): hız değişimi, açık pencere → kapatma, arka plan → dönüş, kısa kopma, emirler; pencere KAPALIYKEN misafir dünyası 20 sn'den uzun durmaz; açık pencere bekletmesinin nedeni pencere üstünde görünür
+  I2 {"B":{"fleets":113,"seen":86,"seenMiss":0,"seenExtra":0,"hab":17,"habDiff":[],"ownDiff":[],"diff":{"route":[],"hp":[],"combat":[]}},"C":{"fleets":113,"seen":25,"seenMiss":0,"seenExtra":0,"hab":10,"habDiff":[],"ownDiff":[],"diff":{"route":[],"hp":[],"combat":[]}}}
+PASS I2 görsel tutarlılık: rota, keşfedilen sistemler, bilinen kolonileştirilebilir işaretler, görünür sınırlar ve can oranı host ile aynı; çatışan yabancı filo misafir haritasında da çatışmada (halka + can çubuğu)
+PASS I3 yalıtılmış sensör olayı: B → C; yeni görüş ve keşif, özel alan, host ve iki ayna, Save8 sonrası
+GEÇEN: 4 KALAN: 0
+EXIT 0
