@@ -1,0 +1,7 @@
+2026-12-10T17:38:42Z
+v24.22.1
+Chromium 155.0.8059.79 built on Debian GNU/Linux 13 (trixie)
+200000 100000
+cf3ea900cb1b4326bd9cf41e6584d47aa869377d76dc160535d1efa93dc3b5e4  /tmp/stars-save8-onarim/perf/ulu-11-m120.json
+5f09581b6d4303b1b10c6d9d037dc72b9c3d4f4653ba8bee59c9a5bcac133138  /tmp/stars-save8-onarim/perf/s500-11-m120.json
+acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c  /tmp/stars-save8-onarim/perf/s500-42-180.json

@@ -1,0 +1,3 @@
+ulu 42 erken 0
+ulu 123 erken 0
+ulu 404 erken 0
