@@ -97,20 +97,28 @@ Karar gereken: seçenek 2'nin alanları (`sys[].rh`, `world.vis`, `e.incNet`) Sa
 ## 5. Kapı D — UI / AI önbellekleri salt okunur
 
 **Durum: TAMAM.** TE4 kökü (PR #106): `UI.refresh` / `View.draw` güç ve baskı önbelleklerini (`_powAt` / `_pressAt`, `_powC` / `_press`) o günün değeriyle yazıyordu → panel açık / kapalı Save8 farkı (MP.8.8 ölçümü: 8 alan). Aday her iki giriş noktasını `aiWithPreservedPowerCache` içinde koşturur (`View.draw` → `_drawBody`, `UI.refresh` → `_refreshBody`; sarmalayıcı yalnız en dışta, özyineleme yok — faz83_3 / faz83_4 çizim sayıları aynı). Harita lojistik / operasyon görünüm önbellekleri enumerable olmayan alanlarda (`mapHideCache`).
-- `tests/mp88_host_hash_test.js` beklentisi daraltıldı: UI.refresh artık HİÇ Save8 alanı yazmaz (K0: 8 alan; K0'da yeni beklenti FAIL — negatif kontrol, aday 5/0).
+- `tests/mp88_host_hash_test.js` artık `UI.refresh` sonrasında Save8 bayt eşitliğini şart koşuyor. Gerçek Chromium TE4 kontrolünde K0 `_powAt` ve `_pressAt` altında 22 alan yazdı. Adayda 100 ve 500 sistemde fark 0. Reddedilen üç komut ve aynı cid tekrarlarının her biri Save8 ve RNG’yi korudu. [K0](evidence/save8-genel-onarim0/mp/k0/TEK0.txt) · [Hedefli Node](evidence/save8-genel-onarim0/hedefli/mp88_host_hash.log)
 - A6: `UI.refresh` sistem / filo, `View.draw` seçili filo + lojistik, `runRecovery` → Save8 / RNG / `_reach` değişmez.
 - AI_VIEW_CACHE / `viewFor` / `pure` / mkt.cap / mpEcon yolları değişmedi (PR #106 kuralı); misafire yabancı ekonomi gitmez (E6 gizlilik denetimleri).
 - Reddedilen komut / aynı cid: MP host komut tabloları değişmedi; TE / TE500 / BR / LH / AM senaryoları (E6) ret sonrası 0 mutasyon ve aynı cid tek sonuç denetimlerini içerir.
 
 ## 6. Kapı E — N / R / R2 uzun süreklilik
 
+**E1 · PASS, 9/0.** 11, 23, 42 (orta/6) ve 404 (100/9) tohumlarında 36 aylık kesintisiz aday ve K0 her ay Save8 ve RNG bakımından aynı. İki uzak oyunculu host yayın testi de 36 ay eşit. 11, 23 ve 42’nin gün 315,5 K0 kayıtları adayda 60 gün boyunca her yarım günde kesintisiz K0 ile eşit. K0 kendi kaydını yükleyince ilk fark gün 316. 100/9 ay 60 kayıt-yükle-kaydet testi adayda iki tur bayt eşit. [Yeniden çalıştırılan E1](evidence/save8-genel-onarim0/e1/e1-yeniden.txt)
+
 ⟨KAPI-E⟩
 
 ## 7. Kapı F — eski Save8 ve düşmanca girdi (E4)
 
-⟨KAPI-F⟩
+**İlk yükleme PASS.** Birbirinden farklı SHA-256’ya sahip 34 arşivlenmiş Save8 v8 kaydı seçildi. Tamamı normal motor kayıtları. K0 ve aday 34/34 açtı. Aday 34/34 stok ve RNG’yi korudu. Anahtar sırasından bağımsız incelemede ticaret, savaş defteri, siyaset, sahiplik, filo ve diplomatik haklar aynı. Aday 34/34 kaydın keşif geçmişini korudu, K0 15 kayıtta yükleme sırasında keşif alanlarına yazdı. [Girdi manifesti](evidence/save8-genel-onarim0/eski/girdiler.json) · [Otorite karşılaştırması](evidence/save8-genel-onarim0/eski/yetki.json)
+
+**Bozuk girdi PASS, 6/0.** Sahte sistem sahibi ve stratejik yatak, geçersiz normal veya stratejik stok doğru alan koduyla atomik reddedildi. Çalışan dünyanın Save8 baytları ve RNG her rette aynı. A4 ve A12 bozuk ekonomi veya rota için ilgili devletin yeniden hesaplanmasını, A9 kayıt içine eklenen sahte sınır yarıçapının okunmadığını doğruladı. [Zarf kontrolleri](evidence/save8-genel-onarim0/eski/zarf.log) · [A4/A9/A12](evidence/save8-genel-onarim0/hedefli/save8_genel_onarim0.log)
+
+**Yükle-kaydet ve 30 günlük devam PASS (33 farklı arşiv girdisi).** Her iki motor 33/33 kaydı iki kez açtı, ilk yüklemede stok ve RNG korundu, 30 gün sonunda bütün yaşayan devletlerin stokları sonluydu. İkinci yazım adayda 33/33, K0’da 9/33 kararlı. Adayın ilk yazımı 11/33 girdide dosyayla bayt eşit. Normalizasyon gereken eski kayıtlarda ilk yazım farkı tarihsel N/R eşdeğerliği iddiası için kullanılmıyor. [Ana grup](evidence/save8-genel-onarim0/eski/konsol.log) · [Ek grup](evidence/save8-genel-onarim0/eski/ek-sonuc.json)
 
 ## 8. Kapı G — MP gerçek oda dönüşü / gizlilik (E5, E6)
+
+**E5 · Gerçek kayıt ve ticaret dönüşü PASS.** TD ve TD500 ayrı Chromium profilleri, üretim kipi yerel relay ve iki misafirle 10/0. İki dünyada da TD7’de eski oda ve relay tamamen kapatıldı. Farklı kodlu yeni odada aynı gün, RNG, Save8 SHA ve ticaret verisi elde edildi. C’nin tekrar iletilen transit oyu tek işleme ve B’de 36 Etki ödemesine ulaştı. İki bekleyen konvoy 20 ve 30 Maden teslim etti. Önceki stratejik teklifin ikinci kabulü reddedildi ve 2 Nulllit tek kez teslim edildi. Süresiz ilan korundu. Pakt feshi açık formdaki stok ve neti `?` yaptı. B’nin yetkili `mpEcon` kaydı ile C’nin gizli ekonomi alanı ayna kontrollerinden geçti. [100/9](evidence/save8-genel-onarim0/mp/aday/TD.txt) · [500/16](evidence/save8-genel-onarim0/mp/aday/TD500.txt)
 
 ⟨KAPI-G⟩
 
