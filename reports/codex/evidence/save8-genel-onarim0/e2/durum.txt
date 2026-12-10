@@ -4,3 +4,11 @@ ulu 404 erken 0
 s500 11 erken 0
 s500 123 erken 0
 s500 404 erken 0
+ulu 11 0
+ulu 42 0
+ulu 123 0
+ulu 404 0
+s500 42 0
+s500 404 0
+s500 11 0
+s500 123 0

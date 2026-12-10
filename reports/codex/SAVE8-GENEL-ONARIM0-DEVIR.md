@@ -13,15 +13,17 @@
 - Zarf: `sys[].o` geçerli sahip (sahte sahip → `system` reddi; K0'da `wildTurn` çöküyordu).
 - `ui.js instInfoRows` const atama çökmesi (federasyon reformu haberi; eski kayıt devamı K0'da TypeError).
 - `main.js` kayıtlı ticaret grafiğinin uçları ve yol kimlikleri denetlenir. Önceki adayda geçersiz sistem kimliği yükleme sonrasında haritayı çökertiyordu. A12, bozuk bağlantı için yeniden hesap ile stok, RNG ve çizim denetimlerini çalıştırır.
+- Yerel Chromium 32/32, eski Save8 devamı 42/42, hedefli Save8 12/12, E1 9/9. 285 paketlik ham Node taramasının 11 zaman aşımı ayrı koşularda geçti. Ham tarama ve ilk 22,57 ms eşik başarısızlığı kanıtlarda. [Kabul tablosu](SAVE8-GENEL-ONARIM0-SONUC.md#0-kapı-tablosu)
 
 ## Ne BLOKE (kullanıcı kararı)
 
-`sys._reach`, `G.vis` / `G._sensorVision`, `_incomeDetail` Save8'de yok → ay ortası kayıtta R ilk aylık yenilemeye kadar N'den farklı sınır / ikmal / görüş girdisi görebilir (A7 negatif testi). Önerilen isteğe bağlı v8 alanları ve alternatifler: SONUÇ §4. Onay gelirse: alanlar yazılır, doğrulanır, eksikse bugünkü yol; A7 testi "fark yok"a çevrilir; E2 / E3 yeniden koşulur.
+`sys._reach`, `G.vis` / `G._sensorVision` ve `_incomeDetail` Save8’de bulunmuyor. Ay ortası kayıtta R ilk aylık yenilemeye kadar N’den farklı sınır, ikmal veya görüş girdisi görebiliyor. Tasarım seçenekleri ve uyumluluk kontrolleri sonuç raporu §4’te. Ayrıca ay 240’taki `NaN → null` ilişki dönüşümü, sınır ve görüşten bağımsız bir süreklilik kararı gerektiriyor. [İlk alan ve oyuncu etkisi](evidence/save8-genel-onarim0/e2/ulu-11-m240-etki.json)
 
 ## Bulgular (değiştirilmedi)
 
 - **AFL-1:** `ai.js aiFedLawForecast` "önce"yi `_trCache`'ten, "sonra"yı taze ticaretle hesaplar; ay içinde ticaret önbelleği bayatsa tahmin enerjiye uydurma fark yazar (N'de de). AI kuralı → ayrı faz. `faz96gd1` testi taze önbellek ön koşulunu açıkça kurar.
-- `mp88_host_hash_test` UI.refresh beklentisi daraltıldı (artık 0 alan; K0 8 alan).
+- `mp88_host_hash_test` UI.refresh sonrası Save8 eşitliğini denetliyor. Gerçek Chromium TE4 kontrolünde K0’da 22 kayıt alanı değişti, adayın altı TE500 tekrarında fark sıfır.
+- Performans kapısı açık. 100/9 host yayın p95 ek tekrarda +%25,0, tarihsel 500/42 ilk ay CPU p95 +%9,0. Chromium kare A/A ölçümü yüksek oynaklık gösterdi. [Ölçümler](evidence/save8-genel-onarim0/perf/)
 
 ## Yeniden üretim
 
@@ -30,6 +32,8 @@ node tests/save8_genel_onarim0_test.js                       # aday 12/0
 STARS_CONTROL_ROOT=/workspace/Star-save8-onarim-k0 node tests/save8_genel_onarim0_equivalence_test.js
 node research/save8-genel-onarim0/nr.cjs <kök> <kayıt.gz> <ön gün> <sonra gün> <çıkış.json>      # N / R / R2 kilit adım
 node research/save8-genel-onarim0/nr-dogal.cjs <kök> 11 ulu 9 30,60,120,180,204,240 <çıkış.json> # E2, ilk kurulumdan kesintisiz
+UFUK=14.5 KILIT_ADIM=1 node research/save8-genel-onarim0/nr-dogal.cjs <kök> 11 ulu 9 240 <çıkış.json>
+node research/save8-genel-onarim0/ay240-tanik.cjs <kök> <çıkış.json>
 GOZLEM=ay TANIK=1 node research/save8-genel-onarim0/nr.cjs <kök> <500-42-180.save.gz> 26.5 3.5 <çıkış.json>
 node research/save8-genel-onarim0/kesit-uret.cjs …                                           # 100/9, 500/16 kesitleri
 node research/save8-genel-onarim0/yukle-kaydet.cjs <kök> <çıkış.json> <kayıt...>              # yükle → kaydet alan farkı
@@ -38,6 +42,7 @@ ESKI_YETKI=1 node research/save8-genel-onarim0/eski-kayit.cjs <aday> <K0> <çık
 node research/save8-genel-onarim0/eski-zarf.cjs <aday>
 node research/save8-genel-onarim0/reach-tani.cjs / reach-kontrollu.cjs                       # Kapı B
 STARS_TEST_WORKERS=3 STARS_TEST_TIMEOUT_MS=180000 STARS_TEST_LOGS=/tmp/node-aday node tests/run-all.js
+node research/save8-genel-onarim0/islem-esik.cjs <kök> # Yalnız faz86c_3 Bölüm E ve işlem kapısı
 STARS_CHROMIUM_PATH=/usr/bin/chromium bash research/ticaret-saha-mp-tamamlama0/regresyon.sh <çıktı> TD TD500 TE TE500 BR BR500 DA DB N R J I LH LH500 AM AM500 BS BI BZ TI CB BP PWA SPBPY SPUV2 SPUT2
 N=8 OUT=/tmp/yukleme-abba.json node research/save8-genel-onarim0/yukleme-abba.cjs <K0> <aday> <kayıt...>
 N=8 GUN=5 OUT=/tmp/yayin-abba.json node research/ticaret-saha-mp-tamamlama0/yayin-abba.cjs <K0> <aday> <kayıt.json...>

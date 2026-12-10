@@ -2,11 +2,13 @@
 // Genesis'ten kesintisiz N. Ayrı VM'lerde aynı anın R / R2 devamı.
 // node nr-dogal.cjs <kök> <tohum> <boyut> <ai> <ay,ay,...> <çıktı.json>
 // OFSET: ay kontrolünden sonraki gün (varsayılan 15.5). UFUK: kayıttan sonraki gün (60).
+// KILIT_ADIM=1: ilk ayrışmayı her yarım günde gözle, saklanmayan görüş farkını da yaz.
 const fs=require('node:fs');
 const {createHash}=require('node:crypto');
 const {runtime}=require('../../tests/helpers/runtime');
 const [root,seed,size,ai,monthsArg,out]=process.argv.slice(2);
 const offset=Number(process.env.OFSET??15.5),horizon=Number(process.env.UFUK??60);
+const dense=process.env.KILIT_ADIM==='1';
 const checkpoints=monthsArg.split(',').map(Number);
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const advance=`
@@ -67,18 +69,20 @@ const delta=(a,b)=>({
   energy:eq(a.energy,b.energy),influence:eq(a.influence,b.influence)
 });
 const N=context();
-const result={seed:Number(seed),size,ai:Number(ai),offset,horizon,checkpoints:[],systems:N.run('G.sys.length')};
+const result={seed:Number(seed),size,ai:Number(ai),offset,horizon,dense,checkpoints:[],systems:N.run('G.sys.length')};
 for(const month of checkpoints){
   const day=month*30+offset;
   if(N.run('G.day')>day)throw Error('Önceki ölçüm ufku sonraki kayıt anını geçiyor');
   N.run(`advanceTo(${day})`);
   const raw=N.run('serialize()'),R=context(raw),R2=context(R.run('serialize()'));
-  const targets=[...new Set([day,day+.5,(Math.floor(day/30)+1)*30,day+30,day+horizon])].filter(x=>x<=day+horizon).sort((a,b)=>a-b);
+  const targets=dense?Array.from({length:Math.floor(horizon*2)+1},(_,i)=>day+i*.5):
+    [...new Set([day,day+.5,(Math.floor(day/30)+1)*30,day+30,day+horizon])].filter(x=>x<=day+horizon).sort((a,b)=>a-b);
   const samples=[];
   for(const d of targets){
     for(const h of [N,R,R2])h.run(`advanceTo(${d})`);
     const [n,r,r2]=[N,R,R2].map(h=>snapshot(h));
     const sample={day:d,N:n.sha256,R:r.sha256,R2:r2.sha256,rng:[n.rng,r.rng,r2.rng],NR:delta(n,r),NR2:delta(n,r2),RR2:delta(r,r2)};
+    if(dense&&!sample.NR.vis)sample.visionNR={onlyN:n.vis.filter(x=>!r.vis.includes(x)),onlyR:r.vis.filter(x=>!n.vis.includes(x))};
     if(n.sha256!==r.sha256)sample.diffNR=differences(n.state,r.state);
     if(n.sha256!==r2.sha256&&r.sha256!==r2.sha256)sample.diffNR2=differences(n.state,r2.state);
     samples.push(sample);

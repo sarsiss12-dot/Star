@@ -1,0 +1,20 @@
+
+E. TRANSACTION PERFORMANSI
+  ✓ tek transaction makul sürede (< 20 ms) — 0.04 ms
+  ✓ saf quote transaction'dan belirgin ucuz — 0.01 ms vs 0.04 ms
+  ── PERFORMANS: transaction 0.04 ms · quote 0.01 ms · 60 sistem, 28 filo, 9 devlet
+GEÇEN: 2 KALAN: 0
+real 0.29
+user 0.32
+sys 0.03
+EXIT 0
+
+E. TRANSACTION PERFORMANSI
+  ✓ tek transaction makul sürede (< 20 ms) — 0.05 ms
+  ✓ saf quote transaction'dan belirgin ucuz — 0.02 ms vs 0.05 ms
+  ── PERFORMANS: transaction 0.05 ms · quote 0.02 ms · 60 sistem, 28 filo, 9 devlet
+GEÇEN: 2 KALAN: 0
+real 0.26
+user 0.29
+sys 0.03
+EXIT 0

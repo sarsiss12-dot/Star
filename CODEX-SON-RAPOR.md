@@ -1,6 +1,6 @@
 # Son Codex raporu
 
-[SAVE8-GENEL-ONARIM.0 · Ekonomi ve lüksün uygulanmış değerleri, salt okunur görünüm, bozuk ticaret rotası için güvenli yükleme, eski kayıt ve MP kabulü. Save8 v8 sürekliliği, kayıt dışı sınır ve görüş girdileri nedeniyle kısmen doğrulandı.](reports/codex/SAVE8-GENEL-ONARIM0-SONUC.md)
+[SAVE8-GENEL-ONARIM.0 · Save8 hedefli 12/12, eski kayıt 42/42, yerel Chromium 32/32. Doğal matriste RNG 240/240 eşit, 22/48 kontrol noktasında Save8 farkı var. Ay 240 ilişki değeri dönüşümü ve ayrı canlı görüş farkı doğrulandı. Genel kabul ve CPU kapısı kısmen.](reports/codex/SAVE8-GENEL-ONARIM0-SONUC.md)
 
 [TİCARET-SAHA-MP-TAMAMLAMA.0 (Claude, p58 kimliği korunur, yayın yok) · Borsa misafir yanlış "Uygun rota yok" düzeltildi: host yetkili tek sayı `mkt.cap` (aiView'siz, yayın başına ek iş %0,24–2,64), host yoksa "denetleniyor", İLAN VER'de host denetler; BR 7/0 (100/9, 500/16), Node 8/0 (K0 4/4). TE500 TE4 kökü boşta host arayüzünün `_powAt/_pressAt` damgası (komut mutasyonu değil; 16 tekrar PASS). U1/U5/V6/V8 eski test semantiği + U5 açılış animasyonu yarışı (K0'da da): 15/0, 27/0, DPR2 + dokunma. Yeni MP ticaret dönüşleri TD 10/0 (100/9, 500/16). Save8/RNG 5/0; tam Node FAIL kümesi K0 ile aynı; 35 Chromium senaryosunda 33 PASS + 2 K0 kökenli. Açık: D-1 (misafir kargo formu istihbaratla tanınan limanı bilmez), E-1 ("91 gün" gösterimi), P62; saha NOT RUN.](reports/codex/TICARET-SAHA-MP-TAMAMLAMA0-SONUC.md)
 
