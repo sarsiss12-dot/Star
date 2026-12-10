@@ -1,0 +1,776 @@
+[
+ {
+  "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-11-m4.save.gz",
+  "day": 120,
+  "sys": 100,
+  "emps": 11,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m129.save.gz",
+  "day": 3870,
+  "sys": 100,
+  "emps": 12,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m149.save.gz",
+  "day": 4470,
+  "sys": 100,
+  "emps": 12,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m153.save.gz",
+  "day": 4590,
+  "sys": 100,
+  "emps": 12,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m161.save.gz",
+  "day": 4830,
+  "sys": 100,
+  "emps": 12,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/beta-scale0/perf2-initial-fields/candidate.save",
+  "day": 1890,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/beta-scale0/perf2-initial-fields/control.save",
+  "day": 1890,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/beta-war-fix0/seed99-diagnosis/100-99-failure.save",
+  "day": 3900,
+  "sys": 100,
+  "emps": 13,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp86/capture-guest-m120.save",
+  "day": 3614.7329999999893,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp86/capture-host-m120.save",
+  "day": 3614.7329999999893,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp86/profile-guest-m120.save",
+  "day": 3601.361599999986,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp86/profile-host-m120.save",
+  "day": 3601.361599999986,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp88/hash-native-fresh-ui-after.save.gz",
+  "day": 3616.7329999999893,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp88/hash-native-fresh-ui-before.save.gz",
+  "day": 3616.7329999999893,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp88/raw-comparison-first-a.save.gz",
+  "day": 3617.2329999999893,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/mp88/raw-comparison-first-b.save.gz",
+  "day": 3617.2329999999893,
+  "sys": 45,
+  "emps": 8,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/p56-kabul0/perf/girdi/ulu-11-m120.save.gz",
+  "day": 3600,
+  "sys": 100,
+  "emps": 11,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/p62-konsey-dar-kabul0/kayit/p58-ulu-123-m6.save.gz",
+  "day": 180,
+  "sys": 100,
+  "emps": 11,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/p62-konsey-dar-kabul0/kayit/p59-ulu-123-m6.save.gz",
+  "day": 180,
+  "sys": 100,
+  "emps": 11,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/perf-sinir0/100-9-11-m120.save.gz",
+  "day": 3600,
+  "sys": 100,
+  "emps": 11,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/perf-sinir0/100-9-11-m3.save.gz",
+  "day": 90,
+  "sys": 100,
+  "emps": 11,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ticaret-ai-sonkabul0/kampanya/ulu-404-150.save.gz",
+  "day": 4500,
+  "sys": 100,
+  "emps": 13,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ticari-transit-ilan-gorunurluk0/perf/100-ay120-64.save.gz",
+  "day": 3600,
+  "sys": 100,
+  "emps": 11,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "tests/audit96gd1/campaigns/96G-120-23-before-ortakDon-1080.save",
+  "day": 1080,
+  "sys": 45,
+  "emps": 7,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/claude/evidence/mp-waron0/regresyon/P-run1/P/stars-host-oyun-ici.sav",
+  "day": 7134.121560000167,
+  "sys": 500,
+  "emps": 21,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/claude/evidence/mp-waron0/regresyon/P-run1/P/stars-misafir-oyun-ici.sav",
+  "day": 7134.121560000167,
+  "sys": 500,
+  "emps": 21,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/claude/evidence/mp-waron0/regresyon/P/P/stars-host-oyun-ici.sav",
+  "day": 6981.979320000331,
+  "sys": 500,
+  "emps": 22,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/claude/evidence/mp-waron0/regresyon/P/P/stars-misafir-oyun-ici.sav",
+  "day": 6981.979320000331,
+  "sys": 500,
+  "emps": 22,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/claude/evidence/war-coalition0/regresyon/P-normal/P/stars-host-oyun-ici.sav",
+  "day": 6385.780160000473,
+  "sys": 500,
+  "emps": 21,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/claude/evidence/war-coalition0/regresyon/P-normal/P/stars-misafir-oyun-ici.sav",
+  "day": 6385.780160000473,
+  "sys": 500,
+  "emps": 21,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ai-ikame1/chromium/500-16-11-m120.save.gz",
+  "day": 3600,
+  "sys": 500,
+  "emps": 18,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/ai-ikame1/chromium/500-16-11-m180.save.gz",
+  "day": 5400,
+  "sys": 500,
+  "emps": 19,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "authDiff": [],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/beta-scale0/campaign-isolated/200-16-m0.save",
+  "day": 0,
+  "sys": 200,
+  "emps": 18,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ },
+ {
+  "file": "reports/codex/evidence/beta-scale0/campaign-isolated/200-16-m30.save",
+  "day": 900,
+  "sys": 200,
+  "emps": 18,
+  "mpVisible": false,
+  "aday": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": []
+  },
+  "k0": {
+   "load": true,
+   "rng": true,
+   "stock": true,
+   "changedFromInput": [
+    "charted"
+   ]
+  },
+  "authDiff": [
+   "charted"
+  ],
+  "loadSame": true
+ }
+]

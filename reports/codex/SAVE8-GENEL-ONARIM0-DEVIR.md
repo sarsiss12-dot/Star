@@ -1,7 +1,7 @@
 # SAVE8-GENEL-ONARIM.0 — devir
 
-- Görev: `SAVE8-GENEL-ONARIM0.md` (görev dalı `claude/stars-save8-genel-onarim0-gorev` @ `544b0864`). Taban K0 = PR #106 `bbd24e3c`. Dal `claude/stars-save8-genel-onarim0`, taslak PR görev dalına. Kimlik 96h10p58 / MP.8.9b57, Save8 v8, paket 4, protokol 1 — değişmedi; ZIP / etiket / sürüm yok; manifest yalnız SHA. Main / Render dokunulmadı.
-- Sonuç raporu: `reports/codex/SAVE8-GENEL-ONARIM0-SONUC.md` (§0 kapı tablosu). Kanıt: `reports/codex/evidence/save8-genel-onarim0/`. Araçlar: `research/save8-genel-onarim0/`.
+- Görev dalı `claude/stars-save8-genel-onarim0-gorev` (`544b08641730e95039a18f3b85988c19091d703b`). K0, PR #106 kaynak commit’i `bbd24e3c81ecc402f6cb4415cb7f40e2378d2a8f`. Claude’dan devralınan HEAD `9f13ac5a77c10a652a1df2bd068c8815dcee62ea`, doğrulanan ürün kaynak commit’i `395697fa425347efae54d5b7b65e3f68debe6e62`. Çalışma dalı `claude/stars-save8-genel-onarim0`. 96h10p58 / MP.8.9b57, Save8 v8, paket 4, protokol 1. [Görev](../../SAVE8-GENEL-ONARIM0.md) · [Taslak PR #107](https://github.com/sarsiss12-dot/Star/pull/107)
+- Kabul durumu ve tamamlanmamış ölçümler sonuç raporunun kapı tablosunda. [Sonuç](SAVE8-GENEL-ONARIM0-SONUC.md) · [Ham kanıt](evidence/save8-genel-onarim0/) · [Araçlar](../../research/save8-genel-onarim0/)
 
 ## Ne tamam
 
@@ -12,6 +12,7 @@
 - Sunum yolları salt okunur: `View.draw` → `_drawBody`, `UI.refresh` → `_refreshBody` `aiWithPreservedPowerCache` içinde; harita görünüm önbellekleri enumerable değil (`mapHideCache`). `runRecovery` `_reach`'i yalnız yoksa yeniler.
 - Zarf: `sys[].o` geçerli sahip (sahte sahip → `system` reddi; K0'da `wildTurn` çöküyordu).
 - `ui.js instInfoRows` const atama çökmesi (federasyon reformu haberi; eski kayıt devamı K0'da TypeError).
+- `main.js` kayıtlı ticaret grafiğinin uçları ve yol kimlikleri denetlenir. Önceki adayda geçersiz sistem kimliği yükleme sonrasında haritayı çökertiyordu. A12, bozuk bağlantı için yeniden hesap ile stok, RNG ve çizim denetimlerini çalıştırır.
 
 ## Ne BLOKE (kullanıcı kararı)
 
@@ -25,15 +26,22 @@
 ## Yeniden üretim
 
 ```sh
-node tests/save8_genel_onarim0_test.js                       # 11/0 (K0'da 0/11)
-STARS_CONTROL_ROOT=<git archive bbd24e3c> node tests/save8_genel_onarim0_equivalence_test.js
+node tests/save8_genel_onarim0_test.js                       # aday 12/0
+STARS_CONTROL_ROOT=/workspace/Star-save8-onarim-k0 node tests/save8_genel_onarim0_equivalence_test.js
 node research/save8-genel-onarim0/nr.cjs <kök> <kayıt.gz> <ön gün> <sonra gün> <çıkış.json>      # N / R / R2 kilit adım
-GOZLEM=ay bash research/save8-genel-onarim0/matris.sh <kök> <çıkış> <gün> <kayıt...>            # E2 matrisi
+node research/save8-genel-onarim0/nr-dogal.cjs <kök> 11 ulu 9 30,60,120,180,204,240 <çıkış.json> # E2, ilk kurulumdan kesintisiz
+GOZLEM=ay TANIK=1 node research/save8-genel-onarim0/nr.cjs <kök> <500-42-180.save.gz> 26.5 3.5 <çıkış.json>
 node research/save8-genel-onarim0/kesit-uret.cjs …                                           # 100/9, 500/16 kesitleri
 node research/save8-genel-onarim0/yukle-kaydet.cjs <kök> <çıkış.json> <kayıt...>              # yükle → kaydet alan farkı
 node research/save8-genel-onarim0/eski-kayit.cjs <aday> <K0> <çıkış.json> <dosya...>          # E4
+ESKI_YETKI=1 node research/save8-genel-onarim0/eski-kayit.cjs <aday> <K0> <çıkış.json> <dosya...>
+node research/save8-genel-onarim0/eski-zarf.cjs <aday>
 node research/save8-genel-onarim0/reach-tani.cjs / reach-kontrollu.cjs                       # Kapı B
-N=8 node research/save8-genel-onarim0/yukleme-abba.cjs <K0> <aday> <kayıt...>                # E8
+STARS_TEST_WORKERS=3 STARS_TEST_TIMEOUT_MS=180000 STARS_TEST_LOGS=/tmp/node-aday node tests/run-all.js
+STARS_CHROMIUM_PATH=/usr/bin/chromium bash research/ticaret-saha-mp-tamamlama0/regresyon.sh <çıktı> TD TD500 TE TE500 BR BR500 DA DB N R J I LH LH500 AM AM500 BS BI BZ TI CB BP PWA SPBPY SPUV2 SPUT2
+N=8 OUT=/tmp/yukleme-abba.json node research/save8-genel-onarim0/yukleme-abba.cjs <K0> <aday> <kayıt...>
+N=8 GUN=5 OUT=/tmp/yayin-abba.json node research/ticaret-saha-mp-tamamlama0/yayin-abba.cjs <K0> <aday> <kayıt.json...>
+TUR=2 STARS_CHROMIUM_PATH=/usr/bin/chromium node research/ticaret-saha-mp-tamamlama0/perf-frame-kayit.cjs <K0> <aday> <çıkış.json> <kayıt.json...>
 node tools/save8-onarim0-reviewed-gen.cjs bbd24e3c tests/helpers/save8-genel-onarim0-reviewed.json main.js map.js ui.js news.js inbox.js diplomacy.js
 ```
 

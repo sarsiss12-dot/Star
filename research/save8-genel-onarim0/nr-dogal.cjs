@@ -39,12 +39,27 @@ function snapshot(h,raw=h.run('serialize()')){
     svis:[...(G._sensorVision||[])].sort(([a],[b])=>a-b).map(([id,systems])=>[id,[...systems].sort((a,b)=>a-b)])
   })`));
   return {
-    day:state.day,sha256:sha(raw),rng:state.rs,reach:unrecorded.reach,vis:unrecorded.vis,svis:unrecorded.svis,
+    state,sha256:sha(raw),rng:state.rs,reach:unrecorded.reach,vis:unrecorded.vis,svis:unrecorded.svis,
     fronts:state.warLedger?.fronts?.length??0,fleets:state.fl.length,
     energy:state.emps.map(e=>e.res.ene),influence:state.emps.map(e=>e.res.etk)
   };
 }
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function differences(a,b){
+  const fields={},examples=[];
+  function visit(x,y,path){
+    if(x===y)return;
+    if(x&&y&&typeof x==='object'&&typeof y==='object'&&Array.isArray(x)===Array.isArray(y)){
+      for(const key of new Set([...Object.keys(x),...Object.keys(y)]))visit(x[key],y[key],`${path}.${key}`);
+      return;
+    }
+    const group=path.replace(/\.\d+(?=\.|$)/g,'.#');
+    fields[group]=(fields[group]||0)+1;
+    if(examples.length<15)examples.push([path,[x,y].map(v=>JSON.stringify(v)?.slice(0,120))]);
+  }
+  visit(a,b,'$');
+  return {fields,examples};
+}
 const delta=(a,b)=>({
   save:a.sha256===b.sha256,rng:a.rng===b.rng,
   reach:a.reach.reduce((n,x,i)=>n+Number(x!==b.reach[i]),0),vis:eq(a.vis,b.vis),svis:eq(a.svis,b.svis),
@@ -63,7 +78,10 @@ for(const month of checkpoints){
   for(const d of targets){
     for(const h of [N,R,R2])h.run(`advanceTo(${d})`);
     const [n,r,r2]=[N,R,R2].map(h=>snapshot(h));
-    samples.push({day:d,N:n.sha256,R:r.sha256,R2:r2.sha256,rng:[n.rng,r.rng,r2.rng],NR:delta(n,r),NR2:delta(n,r2),RR2:delta(r,r2)});
+    const sample={day:d,N:n.sha256,R:r.sha256,R2:r2.sha256,rng:[n.rng,r.rng,r2.rng],NR:delta(n,r),NR2:delta(n,r2),RR2:delta(r,r2)};
+    if(n.sha256!==r.sha256)sample.diffNR=differences(n.state,r.state);
+    if(n.sha256!==r2.sha256&&r.sha256!==r2.sha256)sample.diffNR2=differences(n.state,r2.state);
+    samples.push(sample);
   }
   result.checkpoints.push({month,day,samples});
   fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n');
