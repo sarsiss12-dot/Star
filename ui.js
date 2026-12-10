@@ -2277,9 +2277,13 @@ const UI = {
        gün içinde komutlar onu okur. Damgalar çağrıdan önceki hâline döner. */
     if (!this._refreshPure && typeof aiWithPreservedPowerCache === 'function'){
       this._refreshPure = true;
-      try { return aiWithPreservedPowerCache(() => this.refresh(immediateSelection)); }
+      try { return aiWithPreservedPowerCache(() => this._refreshBody(immediateSelection)); }
       finally { this._refreshPure = false; }
     }
+    return this._refreshBody(immediateSelection);
+  },
+  /* Yenilemenin asıl gövdesi (sarmalayıcı kendini yeniden çağırmaz: UI.refresh'i saran kod iki kez koşmaz). */
+  _refreshBody(immediateSelection = false){
     if (this._diploWorld && this._diploWorld!==G.p){
       this.ensureDiploWorld();
       if (G.p && $('diploPane').classList.contains('show')) this.openDiplo();

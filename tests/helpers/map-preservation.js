@@ -8,7 +8,9 @@ const {createHash}=require('crypto');
 // heading now use reviewed 94D hashes; dedicated gesture, inverse transform
 // and native raster tests cover the authorized behavior changes.
 // Historical referans-sha.json remains intact. Arbitrary changes still fail.
+// SAVE8-GENEL-ONARIM.0: draw → _drawBody sarmalayıcısı + mapHideCache; tam metin hunk geri alımı (save8-genel-onarim0-reviewed).
 function isMapInfrastructurePreserved(source){
+  source=require('./save8-genel-onarim0-reviewed.cjs').stripSave8Onarim0('map.js',source);
   // The pilot's shield variant reuses the exact battleship sprite.
   source=source.replace("    const art = ART_MAP[cls==='hzir'?'zir':cls] || ART_MAP.kor;",
     '    const art = ART_MAP[cls] || ART_MAP.kor;');

@@ -1828,9 +1828,13 @@ const View = {
        damgalarını yazıyordu. Damgalar çizimden önceki hâline döner. */
     if (!this._drawPure && typeof aiWithPreservedPowerCache === 'function'){
       this._drawPure = true;
-      try { return aiWithPreservedPowerCache(() => this.draw(t)); }
+      try { return aiWithPreservedPowerCache(() => this._drawBody(t)); }
       finally { this._drawPure = false; }
     }
+    return this._drawBody(t);
+  },
+  /* Karenin asıl gövdesi (sarmalayıcı kendini yeniden çağırmaz: View.draw'u saran kod iki kez koşmaz). */
+  _drawBody(t){
     /* ═══ FAZ 86C.4H-R4: HAFİF AŞAMA TAKİBİ ═══
        Her karede LOG YAZMAZ, piksel TARAMAZ — yalnız birkaç alan
        günceller. Ayrıntılı rapor dönüş/hata/kurtarma anında

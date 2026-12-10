@@ -12,6 +12,7 @@
    A6  sunum yolları (UI.refresh sistem paneli, View.draw seçili filo lojistik katmanı, runRecovery) Save8 / RNG / _reach'e yazmaz
    A8  sonradan değişen devlet rengi (arma.primary) ve mizaç damgası (_persAt) yükle → kaydet bayt eşit, görünüm aynı
    A9  düşmanca Save8 (sahte _reach / sahip / stok / ticaret bağı): çökme yok, sahte sınır yok, stok sonlu, yükleme RNG çekmez
+   A10 ay ortası lüks hakkını veren elenir: hak ve günlük ay sonuna kadar kayıttaki gibi (yükleme erken silmez)
    A7  Kapı B negatif kontrol (BLOKE kanıtı): ay ortası motorun setFocus'u (Garnizon) — kaydedilmeyen _reach yüzünden R'de claimOf /
        canEnter N'den farklı. Bu fark bu fazda KAPANMADI (Save8'de alan yok; yeni alan kullanıcı kararı); test farkın VARLIĞINI sabitler. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),{runtime}=require('./helpers/runtime');
@@ -65,7 +66,7 @@ test('A4 bozuk / düşmanca ekonomi alanı → yalnız o devlet eski yeniden hes
     assert(Object.values(v.inc).every(Number.isFinite),name+': gelir sonlu');assert(Object.keys(v.lux).every(k=>LUX[k]),name+': lüks katalogda');
     assert(v.tm>=0&&v.tm<=2,name+': ağ çarpanı');
     const ref=load(JSON.stringify(base));assert.equal(R.run('JSON.stringify(G.emps[2].mods)'),ref.run('JSON.stringify(G.emps[2].mods)'),name+': başka devlet korunur');
-    assert.deepEqual(JSON.parse(R.run('JSON.stringify(LOAD_KEEP_LAST)')),{kept:JSON.parse(ref.run('JSON.stringify(LOAD_KEEP_LAST)')).kept-1,rejected:1},name+': yalnız bozuk devlet eski yola');
+    {const L=JSON.parse(R.run('JSON.stringify(LOAD_KEEP_LAST)'));assert.deepEqual({kept:L.kept,rejected:L.rejected},{kept:JSON.parse(ref.run('JSON.stringify(LOAD_KEEP_LAST)')).kept-1,rejected:1},name+': yalnız bozuk devlet eski yola');}
     assert.notEqual(R.run('G.emps[1].mods.shMul'),50,name);assert(R.run('G.emps[1].cap')<9999,name+': kapasite');assert.notEqual(R.run('G.emps[1].luxImport.tuz'),1,name+': kendinden ithalat yok');}
 });
 test('A5 misafir aynası (mpVisible) eski yeniden hesap yolunda kalır',()=>{
@@ -108,6 +109,16 @@ test('A9 düşmanca Save8: sahte _reach / sahte sahip / bozuk stok / sahte ticar
     if(name==='ticaret bağı ölü devlete')assert.equal(h.run('LOAD_KEEP_LAST.rejected')>=0,true);
     steps(h,30);assert.equal(h.run('G.emps.every(e=>e.dead||Object.values(e.res||{}).every(Number.isFinite))'),true,name+': 30 gün sonra stok sonlu');
     assert.equal(h.run('G.emps.every(e=>e.dead||Object.values(e.mods||{}).every(Number.isFinite))'),true,name+': mod sonlu');}
+});
+test('A10 ay ortası lüks hakkını veren elenir: yükleme hakkı erken silmez / günlüğe yükleme gününü yazmaz; N / R Save8 + RNG ay sonu ötesi aynı',()=>{
+  const N=fresh(11,'orta',6);steps(N,3*30+2);
+  const pick=N.run(`(()=>{for(const t of G.emps)for(const v of G.emps){if(t===v||t.dead||v.dead||t.id===0||v.id===0||t.war[v.id])continue;
+    const k=Object.keys(ownLuxury(v)).find(x=>!t.luxury[x]);if(k){t.luxGrant=t.luxGrant||{};t.luxGrant[k]=v.id;refreshLuxury(t);return [t.id,v.id,k,!!t.luxury[k]];}}return null;})()`);
+  assert.ok(pick&&pick[3],'hak bonusu açıldı');steps(N,12.5);N.run(`G.emps[${pick[1]}].dead=true;`);
+  const raw=N.run('serialize()'),R=load(raw);assert.equal(R.run('serialize()'),raw,'yükle → kaydet');
+  assert.equal(R.run(`G.emps[${pick[0]}].luxGrant[${JSON.stringify(pick[2])}]`),pick[1],'hak ay sonuna kadar kayıtta');
+  for(let i=0;i<60;i++){N.run(STEP);R.run(STEP);assert.equal(sha(R.run('serialize()')),sha(N.run('serialize()')),'gün '+N.run('G.day'));assert.equal(R.run('RND_STATE'),N.run('RND_STATE'));}
+  assert.equal(N.run(`JSON.stringify((G.emps[${pick[0]}].luxGrantLog||[]).at(-1).why)`),'"dead"','ay sonunda biter');
 });
 test('A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / canEnter N\'den farklı (_reach kaydedilmiyor; BLOKE)',()=>{
   let found=null;

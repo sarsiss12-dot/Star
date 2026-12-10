@@ -8555,7 +8555,9 @@ function serialize(){
    Sıra önemli: modlar önce (reach onlara bakar), yapı indeksi
    sonra, reach ondan sonra, görüş en son.
    ═══════════════════════════════════════════════════════════════════ */
-function rebuildDerivedStateAfterLoad(deferRender, viewOnly){
+let LOAD_VIEW_ONLY=false;   // SAVE8-GENEL-ONARIM.0: kayıt yüklemesi sırasında görüş yalnız görünüm (applySaveData kurar)
+function rebuildDerivedStateAfterLoad(deferRender){
+  const viewOnly=LOAD_VIEW_ONLY;
   normalizeIdentities(true);
   if(typeof restoreAIStrategicPlans==='function')restoreAIStrategicPlans();
   if(typeof fedNormalize==='function')for(const f of G.feds||[]){fedNormalize(f);fedRestoreAgenda(f);}
@@ -8595,6 +8597,7 @@ function rebuildDerivedStateAfterLoad(deferRender, viewOnly){
 const LOAD_KEEP_FIELDS=['inc','mods','cap','luxury','luxOwn','luxImport','trade','fleetUp','fleetAlloyUp',
   'adminCost','foodNeed','cgNeed','structs','_prof','_powC','_powAt','_press','_pressAt','_supAt','_gateAt',
   '_trAt','_trCache','_trSig'];
+const LOAD_KEEP_DEAD=['_prof','_powAt','_pressAt','_supAt','_gateAt','_trAt','_trCache'];
 const LOAD_KEEP_MODS=['minMul','eneMul','yiyMul','alaMul','araMul','etkFlat','eneFlat','dmgMul','shMul','hullMul',
   'spdMul','growMul','upMul','buildMul','sensor','capFlat','tradeMul','stab'];
 function loadKeepValid(e,n,day){
@@ -8605,13 +8608,16 @@ function loadKeepValid(e,n,day){
   if(!rec(e.mods)||!LOAD_KEEP_MODS.every(k=>fin(e.mods[k]))||!Object.values(e.mods).every(v=>fin(v)&&Math.abs(v)<=1e6))return false;
   if(!rec(e.inc)||!['min','ene','yiy','ala','ara','etk','tuk'].every(k=>fin(e.inc[k])))return false;
   if(!fin(e.cap)||e.cap<0||!lux(e.luxury)||!lux(e.luxOwn)||!rec(e.luxImport))return false;
-  if(!Object.entries(e.luxImport).every(([k,v])=>Object.hasOwn(LUXURY,k)&&Number.isInteger(v)&&v>=0&&v<n&&v!==e.id&&G.emps[v]&&!G.emps[v].dead))return false;
+  if(!Object.entries(e.luxImport).every(([k,v])=>Object.hasOwn(LUXURY,k)&&Number.isInteger(v)&&v>=0&&v<n&&v!==e.id&&G.emps[v]))return false;   /* veren ay ortasında elenmiş olabilir: kesintisiz oyunda ay sonuna kadar sürer */
   if(!Object.keys(e.luxury).every(k=>e.luxOwn[k]===true||Object.hasOwn(e.luxImport,k)))return false;
   if(!trade(e.trade)||!(e._trCache===undefined||e._trCache===null||trade(e._trCache)))return false;
   if(!['fleetUp','fleetAlloyUp','adminCost','foodNeed','cgNeed','_powC','_press'].every(k=>opt(e[k])))return false;
   if(!['_powAt','_pressAt','_supAt','_gateAt','_trAt'].every(k=>stamp(e[k])))return false;
   if(!(e._trSig===undefined||typeof e._trSig==='string'))return false;
   if(!(e._prof===undefined||e._prof===null||rec(e._prof)&&Object.values(e._prof).every(fin)))return false;
+  /* Lüks hakkı: motor yalnız geçerli mal + başka, var olan devlet yazar. Geçersiz kayıt (eski / elle bozulmuş) → eski yol (temizlik + yeniden hesap). */
+  if(!(e.luxGrant===undefined||rec(e.luxGrant)&&Object.entries(e.luxGrant).every(([k,g])=>Object.hasOwn(LUXURY,k)&&Number.isInteger(g)&&g>=0&&g<n&&g!==e.id)))return false;
+  if(!(e.luxGrantLog===undefined||Array.isArray(e.luxGrantLog)))return false;
   return e.structs===undefined||rec(e.structs);
 }
 /* Kayıtlı mod / kapasite, KAYITTAKİ durumla (kayıtlı lüks seti dahil) yeniden hesaplanan değerle tutarlı olmalı. Kesintisiz oyunda
@@ -8629,20 +8635,34 @@ function loadKeepModsMatch(e){
 let LOAD_KEEP_LAST=null;   // tanı (kayda girmez): son yüklemede korunan / eski yola düşen devlet sayısı
 function loadKeepCapture(d){
   LOAD_KEEP_LAST=null;if(Array.isArray(d.mpVisible))return null;
-  const keep=[];let rejected=0;
+  const keep=[];let rejected=0;keep.dead=[];
   for(const e of G.emps){
-    if(!e||e.dead)continue;
+    if(e&&e.dead){
+      /* Elenmiş devletin önbellekleri kesintisiz oyunda ölüm anındaki değerde donar (memTick / aiTurn ölüyü atlar); yükleme bunları
+         sıfırlıyordu → yükle → kaydet farkı. Biçimi geçerliyse kayıttaki değer geri konur (ölü devletin ekonomisi okunmaz). */
+      const rec=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===undefined||x===null||typeof x==='number'&&!Number.isNaN(x);
+      if((e._prof===undefined||e._prof===null||rec(e._prof)&&Object.values(e._prof).every(v=>typeof v==='number'&&Number.isFinite(v)))
+        &&(e._trCache===undefined||e._trCache===null||rec(e._trCache)&&Array.isArray(e._trCache.links))&&['_powAt','_pressAt','_supAt','_gateAt','_trAt'].every(k=>ok(e[k])))
+        keep.dead.push([e,LOAD_KEEP_DEAD.map(k=>Object.getOwnPropertyDescriptor(e,k))]);
+      continue;
+    }
+    if(!e)continue;
     if(!loadKeepValid(e,G.emps.length,G.day)||!loadKeepModsMatch(e)){rejected++;continue;}
     const pers=Object.hasOwn(PERSONAS,e._pers)&&Number.isInteger(e._persAt)&&e._persAt>=0&&e._persAt<=(G.memAge||0)?[e._pers,e._persAt]:!Object.hasOwn(e,'_pers')&&!Object.hasOwn(e,'_persAt')?'yok':null;
-    keep.push([e,LOAD_KEEP_FIELDS.map(k=>Object.getOwnPropertyDescriptor(e,k)),pers]);
+    /* luxGrant / luxGrantLog: yüklemedeki economyTick(true) → luxGrantApply ay ortasında biten hakkı (ör. veren elendi) silip günlüğe
+       yükleme gününü yazıyordu; kesintisiz oyunda bu ay sonunda olur. Kayıttaki hâl kopya olarak geri konur. */
+    const lg=['luxGrant','luxGrantLog'].map(k=>Object.hasOwn(e,k)?JSON.stringify(e[k]):null);
+    keep.push([e,LOAD_KEEP_FIELDS.map(k=>Object.getOwnPropertyDescriptor(e,k)),pers,lg]);
   }
-  LOAD_KEEP_LAST={kept:keep.length,rejected};
+  LOAD_KEEP_LAST={kept:keep.length,rejected,dead:keep.dead.length};
   return keep;
 }
 function loadKeepRestore(keep){
   if(!keep)return;
-  for(const [e,ds,pers] of keep){
+  for(const [e,ds] of keep.dead)LOAD_KEEP_DEAD.forEach((k,i)=>{if(ds[i])Object.defineProperty(e,k,ds[i]);else delete e[k];});
+  for(const [e,ds,pers,lg] of keep){
     LOAD_KEEP_FIELDS.forEach((k,i)=>{if(ds[i])Object.defineProperty(e,k,ds[i]);else delete e[k];});
+    ['luxGrant','luxGrantLog'].forEach((k,i)=>{if(lg[i]===null)delete e[k];else e[k]=JSON.parse(lg[i]);});
     /* Mizaç önbelleği (_pers/_persAt): yükleme personaOf'u ay içinde yeniden damgalıyordu (N'de ay başına kadar eski damga).
        Değer aynı anahtarsa ya da yüklemede hiç hesaplanmadıysa kayıttaki damga geri konur; kayıtta hiç yoksa silinir
        (gerektiğinde RNG'siz yeniden hesaplanır); değer değiştiyse taze kalır. */
@@ -8891,7 +8911,8 @@ function applySaveData(d){
     recalcMods(x);
   });
   loadCheckpoint('after:mods');
-  rebuildDerivedStateAfterLoad(true, !!keep);
+  LOAD_VIEW_ONLY = !!keep;
+  try { rebuildDerivedStateAfterLoad(true); } finally { LOAD_VIEW_ONLY = false; }
   loadCheckpoint('after:derived');
   economyTick(true);
   loadKeepRestore(keep);   // SAVE8-GENEL-ONARIM.0: kayıttaki uygulanmış ekonomi
