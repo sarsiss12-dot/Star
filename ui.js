@@ -2271,6 +2271,19 @@ const UI = {
     this.seltag();
   },
   refresh(immediateSelection = false){
+    /* SAVE8-GENEL-ONARIM.0: arayüz yenilemesi salt okumadır. Kenar çubuğu
+       (ör. ortak harekât → aiView → borderPressure / totalPower) günlük güç /
+       baskı önbelleğinin damgasını yazıyordu; bu alanlar Save8'e girer ve aynı
+       gün içinde komutlar onu okur. Damgalar çağrıdan önceki hâline döner. */
+    if (!this._refreshPure && typeof aiWithPreservedPowerCache === 'function'){
+      this._refreshPure = true;
+      try { return aiWithPreservedPowerCache(() => this._refreshBody(immediateSelection)); }
+      finally { this._refreshPure = false; }
+    }
+    return this._refreshBody(immediateSelection);
+  },
+  /* Yenilemenin asıl gövdesi (sarmalayıcı kendini yeniden çağırmaz: UI.refresh'i saran kod iki kez koşmaz). */
+  _refreshBody(immediateSelection = false){
     if (this._diploWorld && this._diploWorld!==G.p){
       this.ensureDiploWorld();
       if (G.p && $('diploPane').classList.contains('show')) this.openDiplo();
@@ -7972,7 +7985,7 @@ const UI = {
       /* BETA-EVENT-UX.1: aynı olay iki kart olmasın — açık kuruluş süreciyle kurulan federasyonun sonucu fedfoundResult kartında; başkan değişimi ayrı izlenir */
       if(ev==='founded'&&founding.has(fid))continue;
       const kind=ev==='motion'?txt.slice(fedName.length+3):null;if(kind==='elect')continue;
-      const sub=ev==='motion'&&typeof FED_MOTIONS!=='undefined'&&FED_MOTIONS[kind]?fedName+' · '+FED_MOTIONS[kind].n:ev==='reformComplete'&&typeof FED_TYPES!=='undefined'&&FED_TYPES[kind=txt.slice(fedName.length+3)]?fedName+' · '+FED_TYPES[kind].n:ev?fedName:this.dayText(txt);
+      const sub=ev==='motion'&&typeof FED_MOTIONS!=='undefined'&&FED_MOTIONS[kind]?fedName+' · '+FED_MOTIONS[kind].n:ev==='reformComplete'&&typeof FED_TYPES!=='undefined'&&FED_TYPES[txt.slice(fedName.length+3)]?fedName+' · '+FED_TYPES[txt.slice(fedName.length+3)].n:ev?fedName:this.dayText(txt);   /* SAVE8-GENEL-ONARIM.0: const kind'e atama TypeError veriyordu */
       out.push({key:'n:'+r.key,day:r.day,ico:r.category==='council'?'🌐':'🏛',title:String(r.title||'').slice(0,90),sub:String(sub).slice(0,140),news:r.id});}
     for(const f of G.feds||[]){const v=f.lastVote;if(!v||!(f.members||[]).includes(p.id)||!Number.isFinite(v.day))continue;
       const L=typeof fedVoteLaw==='function'?fedVoteLaw(v):null;

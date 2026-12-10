@@ -1,0 +1,18 @@
+=== SPUT2 2026-12-10T18:52:01Z env SP_DPR=2 SP_VIEWS=800x360,844x390,915x412 STARS_OUTPUT=/tmp/stars-save8-onarim/mp/aday/sp-tamamlama-dpr2 node tests/browser-ticaret-tamamlama0-sp.cjs
+PASS 800x360 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok
+PASS 800x360 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok
+PASS 800x360 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer
+PASS 800x360 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez
+PASS 800x360 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → süre seçimi zorunlu; 5 yıl = +1.800 gün, yalnız o devlet; Vazgeç → madde yok
+PASS 844x390 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok
+PASS 844x390 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok
+PASS 844x390 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer
+PASS 844x390 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez
+PASS 844x390 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → süre seçimi zorunlu; 5 yıl = +1.800 gün, yalnız o devlet; Vazgeç → madde yok
+PASS 915x412 U1 miktar penceresi: yalnız dokunuşla +100 / +10 / −10 / MAKS / 25 → TASLAĞA EKLE; klavye yok, taşma yok
+PASS 915x412 U2 kaynak sözleşmesi formu: +100 miktar, +30 sıklık, +12 süre (klavyesiz); rota önizlemesi; TEKLİF ET / VAZGEÇ görünür, taşma yok
+PASS 915x412 U3 TEKLİF ET (dokunuş) → sözleşme ya da açık ret nedeni; sözleşmede konvoy listesinden KONVOYU BUL haritada seçer
+PASS 915x412 U4 sözleşme listesinden İPTAL (dokunuş) → yeni yükleme yok, yoldaki kargo çift teslim edilmez
+PASS 915x412 U5 oyuncu AI'ya müzakere masasından Transit İzni verir (dokunuş) → süre seçimi zorunlu; 5 yıl = +1.800 gün, yalnız o devlet; Vazgeç → madde yok
+GEÇEN: 15 KALAN: 0
+EXIT 0

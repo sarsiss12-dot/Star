@@ -1,0 +1,18 @@
+=== BR 2026-12-10T17:45:32Z env MP8_SCEN=BR STARS_OUTPUT=/tmp/stars-save8-onarim/mp/aday/BR node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":435,"buildMs":699,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":987,"buildMs":1282,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":32.4,"p95":32.4,"max":32.4},"longtask":{"n":33,"med":96,"p95":159,"max":332},"heapMB":15,"dom":741,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":64.2,"p95":266.1,"max":266.1},"refresh":{"n":3,"med":10.4,"p95":12.5,"max":12.5},"longtask":{"n":32,"med":79,"p95":145,"max":238},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":734,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":43,"joinErrors":0},"C":{"build":{"n":4,"med":81.3,"p95":227.1,"max":227.1},"refresh":{"n":2,"med":13.9,"p95":13.9,"max":13.9},"longtask":{"n":27,"med":100,"p95":166,"max":350},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":743,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":36,"joinErrors":0}}}
+PASS BR0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+BR0 {"z":3,"zName":"İxir Tahtı","t":0,"depth":6,"visible":false,"ident":true,"hostCap":980,"hostWhy":null,"cCap":0}
+PASS BR0 fikstür (sentetik, host): Konsey + borsaKur; B limanı; B'nin görmüş ama şu an görmediği Z limanı (istihbarat 2); diğer limanlar kapalı
+BR1 {"cap":"Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ 980 birim.","capState":"ok","over":"0","sum":"Satılık: 900 Enerji · tek sefer ⇄ ? (teklif bekleniyor)Panoda kalma: Süresiz (eşleşene / iptale kadar)Panoda kalma: 30 gün 💱 İLAN VER (ücret eşleşmede: 8 ◈)","red":false,"btnDis":false,"local":980}
+PASS BR1 B gerçek formu (tek sefer, 900 enerji): misafirde kesin rota reddi yok; sınır host hesabı
+PASS BR2 B İLAN VER (dokunuş) → host'ta B'nin 900 enerjilik ilanı; stok / Etki aynı
+BR3 {"why":"Uygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok","f":{"cap":"Temaslı bir devletin tanıdığın Ticaret Limanı yok: tek seferlik ilan şu an teslim edilemez.","capState":"ok","over":"0","sum":"Satılık: 900 Enerji · tek sefer ⇄ ? (teklif bekleniyor)Panoda kalma: Süresiz (eşleşene / iptale kadar)Panoda kalma: 30 günUygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok 💱 İLAN VER (ücret eşleşmede: 8 ◈)","red":true,"btnDis":true,"local":0}}
+PASS BR3 ters kontrol: host Z limanını kapatır → host reddeder; B formu host kararıyla "Uygun rota yok"; İLAN VER → red, ilan yok
+BR4 {"cv":{"mkt":{"open":1,"fee":0.08,"cap":0}},"hostC":0,"bm":{"p":[null,null,null]}}
+PASS BR4 gizlilik: C görünümünde yalnız kendi sınırı; B sınırı / gizli Z limanı C'de yok; B aynasında gizli limanın yapısı yok
+BR5 {"had":true,"local":null,"cap":"Rota uygunluğu host'ta denetleniyor… (kesin karar İLAN VER'de host'tan gelir)","state":"pending","sum":"Satılık: 900 Enerji · tek sefer ⇄ ? (teklif bekleniyor)Panoda kalma: Süresiz (eşleşene / iptale kadar)Panoda kalma: 30 gün 💱 İLAN VER (ücret eşleşmede: 8 ◈)"}
+PASS BR5 bilinmeyen: host sınırı yokken misafir "denetleniyor" der, kesin ret yok; İLAN VER host'a gider
+GEÇEN: 7 KALAN: 0
+EXIT 0

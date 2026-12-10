@@ -1,0 +1,1578 @@
+{
+  "seed": 42,
+  "size": "ulu",
+  "ai": 9,
+  "offset": 15.5,
+  "horizon": 60,
+  "checkpoints": [
+    {
+      "month": 30,
+      "day": 915.5,
+      "samples": [
+        {
+          "day": 915.5,
+          "N": "f74a87aabd794c7476f941c07c9bc3d5e65668cb1aaf42df3a94c3d00ce18aed",
+          "R": "f74a87aabd794c7476f941c07c9bc3d5e65668cb1aaf42df3a94c3d00ce18aed",
+          "R2": "f74a87aabd794c7476f941c07c9bc3d5e65668cb1aaf42df3a94c3d00ce18aed",
+          "rng": [
+            -106816866,
+            -106816866,
+            -106816866
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 916,
+          "N": "3af59a6852b3c0ccce8db5df66858bd7a9ddad5d86f75bec494e187204188806",
+          "R": "3af59a6852b3c0ccce8db5df66858bd7a9ddad5d86f75bec494e187204188806",
+          "R2": "3af59a6852b3c0ccce8db5df66858bd7a9ddad5d86f75bec494e187204188806",
+          "rng": [
+            -106816866,
+            -106816866,
+            -106816866
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 930,
+          "N": "087d2a4337247db5d03faa6caebfa7e33c1670059edfecb900f4584fa70b9813",
+          "R": "087d2a4337247db5d03faa6caebfa7e33c1670059edfecb900f4584fa70b9813",
+          "R2": "087d2a4337247db5d03faa6caebfa7e33c1670059edfecb900f4584fa70b9813",
+          "rng": [
+            -1697770491,
+            -1697770491,
+            -1697770491
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 945.5,
+          "N": "f2395a95a35e921534eb3c6b6feb3c33c8bd36e3766bdbe60c785fc8e898ae3c",
+          "R": "f2395a95a35e921534eb3c6b6feb3c33c8bd36e3766bdbe60c785fc8e898ae3c",
+          "R2": "f2395a95a35e921534eb3c6b6feb3c33c8bd36e3766bdbe60c785fc8e898ae3c",
+          "rng": [
+            1517772756,
+            1517772756,
+            1517772756
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 975.5,
+          "N": "e91b33d939fa3869a92cfcae238daae73863100beb74e8f033625d8086a27e81",
+          "R": "e91b33d939fa3869a92cfcae238daae73863100beb74e8f033625d8086a27e81",
+          "R2": "e91b33d939fa3869a92cfcae238daae73863100beb74e8f033625d8086a27e81",
+          "rng": [
+            -80757169,
+            -80757169,
+            -80757169
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        }
+      ]
+    },
+    {
+      "month": 60,
+      "day": 1815.5,
+      "samples": [
+        {
+          "day": 1815.5,
+          "N": "25dc2a156f02a7ee90b6ede30bda749eeaab4c22b7aa0501ef6a828005b3856e",
+          "R": "25dc2a156f02a7ee90b6ede30bda749eeaab4c22b7aa0501ef6a828005b3856e",
+          "R2": "25dc2a156f02a7ee90b6ede30bda749eeaab4c22b7aa0501ef6a828005b3856e",
+          "rng": [
+            -592614772,
+            -592614772,
+            -592614772
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 1816,
+          "N": "7e056370ce7898e43e92cc337f2e997cc1a12dc45890dcf07326766d1566b061",
+          "R": "7e056370ce7898e43e92cc337f2e997cc1a12dc45890dcf07326766d1566b061",
+          "R2": "7e056370ce7898e43e92cc337f2e997cc1a12dc45890dcf07326766d1566b061",
+          "rng": [
+            -592614772,
+            -592614772,
+            -592614772
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 1830,
+          "N": "5a44c301b653c178c4496d6f558b8e284c43517315ee18321fba745a04ac7db4",
+          "R": "5a44c301b653c178c4496d6f558b8e284c43517315ee18321fba745a04ac7db4",
+          "R2": "5a44c301b653c178c4496d6f558b8e284c43517315ee18321fba745a04ac7db4",
+          "rng": [
+            -1423850333,
+            -1423850333,
+            -1423850333
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 1845.5,
+          "N": "b6c2e93294788ada9ad953dd6353c59ef2c5db68baa3d91c05de5a1b902048c6",
+          "R": "b6c2e93294788ada9ad953dd6353c59ef2c5db68baa3d91c05de5a1b902048c6",
+          "R2": "b6c2e93294788ada9ad953dd6353c59ef2c5db68baa3d91c05de5a1b902048c6",
+          "rng": [
+            -1423850333,
+            -1423850333,
+            -1423850333
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        },
+        {
+          "day": 1875.5,
+          "N": "b1ed93cf714b2dfc67f36bb601ed551fa264de1b0911b8370eaa163d1394d392",
+          "R": "b1ed93cf714b2dfc67f36bb601ed551fa264de1b0911b8370eaa163d1394d392",
+          "R2": "b1ed93cf714b2dfc67f36bb601ed551fa264de1b0911b8370eaa163d1394d392",
+          "rng": [
+            -686861169,
+            -686861169,
+            -686861169
+          ],
+          "NR": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          }
+        }
+      ]
+    },
+    {
+      "month": 120,
+      "day": 3615.5,
+      "samples": [
+        {
+          "day": 3615.5,
+          "N": "3b7588bf07eef2586047e8a9cf45c42413b15fa81a999efb6795a7a900caa3a4",
+          "R": "cd0e04baca77d9e4c61224b8df8cb4017490729d0ff1a7571766d40678e13a76",
+          "R2": "cd0e04baca77d9e4c61224b8df8cb4017490729d0ff1a7571766d40678e13a76",
+          "rng": [
+            -1502098799,
+            -1502098799,
+            -1502098799
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 2,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 2,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 3616,
+          "N": "a5eab3db81b837fa6002bc2fb7cf5ecf7ace2c397074d2bdb23bf3d984989d6c",
+          "R": "84972dace48ee9ae0f2347c0886188f967eac4f191c8f76f29937a242732ed01",
+          "R2": "84972dace48ee9ae0f2347c0886188f967eac4f191c8f76f29937a242732ed01",
+          "rng": [
+            -1502098799,
+            -1502098799,
+            -1502098799
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 2,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 2,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 3630,
+          "N": "774fa86372b8070cb424b1d38e3e03cabe9758d2020678b485befea96336272f",
+          "R": "7d21bb49688c5b6b6d9b1fff11b57a1b42a888b133f09e216b64c6f7910fb7a2",
+          "R2": "7d21bb49688c5b6b6d9b1fff11b57a1b42a888b133f09e216b64c6f7910fb7a2",
+          "rng": [
+            250373217,
+            250373217,
+            250373217
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 3645.5,
+          "N": "b06be0975a57bf861e9acbe1c1d289563cddbaa7fa7b50f76585cf714e5f83b7",
+          "R": "2c9524ffed1285215b64f0d552b0e58b0c186e993489eaecefcb8bb1455d7855",
+          "R2": "2c9524ffed1285215b64f0d552b0e58b0c186e993489eaecefcb8bb1455d7855",
+          "rng": [
+            250373217,
+            250373217,
+            250373217
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 3675.5,
+          "N": "a60e22acb67ab589e70da642b77973b40f55189d1a7be4e85336696be1b2c985",
+          "R": "7f87b72922575566706cf38fbe71bba28a7930e28ac7544eb32514ceaa5dfc4d",
+          "R2": "7f87b72922575566706cf38fbe71bba28a7930e28ac7544eb32514ceaa5dfc4d",
+          "rng": [
+            859479987,
+            859479987,
+            859479987
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        }
+      ]
+    },
+    {
+      "month": 180,
+      "day": 5415.5,
+      "samples": [
+        {
+          "day": 5415.5,
+          "N": "0cfcf41a8213b7af6c7e39df809bab792d07bb15a6a52817da45613ec466c25d",
+          "R": "26a44d895dcd0174e3473c7d27cf7d0ce893c71f99050e6af179c04ddfef69ed",
+          "R2": "26a44d895dcd0174e3473c7d27cf7d0ce893c71f99050e6af179c04ddfef69ed",
+          "rng": [
+            -1236221718,
+            -1236221718,
+            -1236221718
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 4,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 4,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 5416,
+          "N": "6f5bf5fcc09be8354c21537283739ebf78a19ade1e9697362b0782b575a91aaf",
+          "R": "daa8d5a4b83a65352fe9d7465459df6b08136cde0435930f9a58d74a3970aa8f",
+          "R2": "daa8d5a4b83a65352fe9d7465459df6b08136cde0435930f9a58d74a3970aa8f",
+          "rng": [
+            1795074238,
+            1795074238,
+            1795074238
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 4,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 4,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 5430,
+          "N": "e0181d8c5878089157245beeac4d4cc3e1f71bffb1a3c6c6c3d85ed3ebc09260",
+          "R": "b3b19019275edb51201f2c76326c32e07cd8902ef08bebe599a73f06c013f21f",
+          "R2": "b3b19019275edb51201f2c76326c32e07cd8902ef08bebe599a73f06c013f21f",
+          "rng": [
+            1381121856,
+            1381121856,
+            1381121856
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 1
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "1.2"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "day": 5445.5,
+          "N": "5510c1878e17743d1dda8a65ec7e17d8aaafc4d0e0636a257bb971ff95d8b404",
+          "R": "43504db7734e371c69d0126b479f2612d6ece830d444e439c0222960e25555ab",
+          "R2": "43504db7734e371c69d0126b479f2612d6ece830d444e439c0222960e25555ab",
+          "rng": [
+            862015980,
+            862015980,
+            862015980
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 1
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "1.2"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "day": 5475.5,
+          "N": "1ff88d290e702ca241ce1b040ad90ed01fd2585b2bf136c378b8ea3eab4f411b",
+          "R": "fe4efb322726624db13d7135bb008d26ce2f1fe2cadedf5551dd9e7ef987df2b",
+          "R2": "fe4efb322726624db13d7135bb008d26ce2f1fe2cadedf5551dd9e7ef987df2b",
+          "rng": [
+            1398690547,
+            1398690547,
+            1398690547
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 1
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "2.4"
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "month": 204,
+      "day": 6135.5,
+      "samples": [
+        {
+          "day": 6135.5,
+          "N": "68228734623708685716cf9368b105f0842cb2bb4f8962bd6edc8f7e43437d87",
+          "R": "3763f9ebadc4ce374d0ff7524577e6b3a21da5482fb0a94d6a563da315e8856a",
+          "R2": "3763f9ebadc4ce374d0ff7524577e6b3a21da5482fb0a94d6a563da315e8856a",
+          "rng": [
+            -1692976005,
+            -1692976005,
+            -1692976005
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 6136,
+          "N": "29a29db1795e1ae878ce04a8705901ff239ec7463c035bc46999611b7f59e361",
+          "R": "3a7f4f88375fff83c98fbf89644ab9a2d0dfb267aacaea624ce3dec9be396885",
+          "R2": "3a7f4f88375fff83c98fbf89644ab9a2d0dfb267aacaea624ce3dec9be396885",
+          "rng": [
+            -1692976005,
+            -1692976005,
+            -1692976005
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 6150,
+          "N": "c502d384f822c2e75203cde75f4c85033198b06ebcfca734bbc138bd77cb23e1",
+          "R": "bf0ee62db2993d1362681b3ff869b510e6b606568053b5657ffaa595e97643f8",
+          "R2": "bf0ee62db2993d1362681b3ff869b510e6b606568053b5657ffaa595e97643f8",
+          "rng": [
+            -1523881314,
+            -1523881314,
+            -1523881314
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 1
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "1.2"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "day": 6165.5,
+          "N": "0244f85f63fda1bb67ab35de3a84583d726bcef77d7501dbdee6f4e8f524c7f3",
+          "R": "2004e0409a9c138d1da72e2396f978345e14ef55101ea7606c0c55d13c6203e6",
+          "R2": "2004e0409a9c138d1da72e2396f978345e14ef55101ea7606c0c55d13c6203e6",
+          "rng": [
+            -1523881314,
+            -1523881314,
+            -1523881314
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 1
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "1.2"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "day": 6195.5,
+          "N": "c09be8684fa692f955cf0aba68ba2e6a99aa4b8eafc239a07f02f2761aacb364",
+          "R": "f03cfd44f06c54c37d5b2be89ec0b315112ce2e1c656ea81cb6dc2a9c47e581f",
+          "R2": "f03cfd44f06c54c37d5b2be89ec0b315112ce2e1c656ea81cb6dc2a9c47e581f",
+          "rng": [
+            412837993,
+            412837993,
+            412837993
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 1
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "2.4"
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "month": 240,
+      "day": 7215.5,
+      "samples": [
+        {
+          "day": 7215.5,
+          "N": "31e183d504cb96eab59c08a757763e94b57ea89e6b637aaaa04f3fdec63ef254",
+          "R": "e810eb9120d14ebbc196c553c6763dbdf2154f95090eb22ac8e8900f59313a47",
+          "R2": "e810eb9120d14ebbc196c553c6763dbdf2154f95090eb22ac8e8900f59313a47",
+          "rng": [
+            -1085768022,
+            -1085768022,
+            -1085768022
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 1,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 1,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 7216,
+          "N": "3cd41edf9455e038da04f6f32a363fad03a547f25f6dfd86c21f54bf50e26ce1",
+          "R": "41f1bcd164e97cbbc42baca431dc6eb9184999e3bc7d63cbdc5d30fdaf0136b9",
+          "R2": "41f1bcd164e97cbbc42baca431dc6eb9184999e3bc7d63cbdc5d30fdaf0136b9",
+          "rng": [
+            681856594,
+            681856594,
+            681856594
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 1,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 1,
+            "vis": false,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {},
+            "examples": []
+          }
+        },
+        {
+          "day": 7230,
+          "N": "d803be86fd221808dd74f061b86ba97d462dbec1423ec9753012217e36a35fc9",
+          "R": "332b88895f1058c953f7b8e9c09170088ee525eb7ceed6561f5de71bf42e2e28",
+          "R2": "332b88895f1058c953f7b8e9c09170088ee525eb7ceed6561f5de71bf42e2e28",
+          "rng": [
+            -691213743,
+            -691213743,
+            -691213743
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 3
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "1.2"
+                ]
+              ],
+              [
+                "$.emps.13.rel.10",
+                [
+                  "null",
+                  "0.3"
+                ]
+              ],
+              [
+                "$.emps.13.rel.12",
+                [
+                  "null",
+                  "0.3"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "day": 7245.5,
+          "N": "19133c188ca923741a0bb11ab139ad4fe8362cf091bea72bdf596285358bdbf5",
+          "R": "08aa747456d7b0c48ea494ab3993fa4a790ca1f3df1523c03fde2ae478bc2f03",
+          "R2": "08aa747456d7b0c48ea494ab3993fa4a790ca1f3df1523c03fde2ae478bc2f03",
+          "rng": [
+            -1424872110,
+            -1424872110,
+            -1424872110
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 3
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "1.2"
+                ]
+              ],
+              [
+                "$.emps.13.rel.10",
+                [
+                  "null",
+                  "0.3"
+                ]
+              ],
+              [
+                "$.emps.13.rel.12",
+                [
+                  "null",
+                  "0.3"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "day": 7275.5,
+          "N": "38bfb6633d7eaedb6de1566eb98201009a81d9222774b63ecb57d39286b6fdb0",
+          "R": "1d4720f49d061a95e987bedbd3f033ef2b1c992c769661e96e229d551055544b",
+          "R2": "1d4720f49d061a95e987bedbd3f033ef2b1c992c769661e96e229d551055544b",
+          "rng": [
+            1267319758,
+            1267319758,
+            1267319758
+          ],
+          "NR": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "NR2": {
+            "save": false,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "RR2": {
+            "save": true,
+            "rng": true,
+            "reach": 0,
+            "vis": true,
+            "svis": true,
+            "fronts": true,
+            "fleets": true,
+            "energy": true,
+            "influence": true
+          },
+          "diffNR": {
+            "fields": {
+              "$.emps.#.rel.#": 3
+            },
+            "examples": [
+              [
+                "$.emps.11.rel.10",
+                [
+                  "null",
+                  "2.4"
+                ]
+              ],
+              [
+                "$.emps.13.rel.10",
+                [
+                  "null",
+                  "0.6"
+                ]
+              ],
+              [
+                "$.emps.13.rel.12",
+                [
+                  "null",
+                  "0.6"
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "systems": 100
+}

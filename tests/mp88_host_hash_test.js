@@ -5,9 +5,11 @@ const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const STEP=`const b=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();if(Math.floor(G.day/30)>b)monthTick();`;
 const make=()=>{const r=runtime({native:true});r.loadSave(path.join(__dirname,'../reports/codex/evidence/mp86/capture-host-m120.save'));r.run("View.selSys=G.sys[G.p.home];UI.cur='sistem';UI.refresh();");return r;};
 function diff(a,b,p=''){if(JSON.stringify(a)===JSON.stringify(b))return [];if(!a||!b||typeof a!=='object'||typeof b!=='object')return [{path:p,a,b}];return [...new Set([...Object.keys(a),...Object.keys(b)])].flatMap(k=>diff(a[k],b[k],p+'/'+k));}
-test('UI refresh changes only eight derived power/pressure day stamps; original serializer and RNG preserved',()=>{
+/* SAVE8-GENEL-ONARIM.0 (Kapı D): UI.refresh / View.draw aiWithPreservedPowerCache içinde koşar; MP.8.8'de ölçülen sekiz türetilmiş
+   güç / baskı gün damgası (_powAt / _pressAt) artık hiç yazılmaz. Beklenti daraltıldı: sunum Save8'e HİÇ dokunmaz (K0: 8 alan). */
+test('UI refresh writes no Save8 field (was: eight derived power/pressure day stamps); original serializer and RNG preserved',()=>{
  const r=make();for(let i=0;i<4;i++)r.run('{'+STEP+'}');const before=r.run('serialize()'),rng=r.run('RND_STATE');r.run('UI.refresh()');const after=r.run('serialize()'),d=diff(JSON.parse(before),JSON.parse(after));
- assert.equal(d.length,8);for(const x of d){assert.match(x.path,/^\/emps\/(0|1|4|5)\/_(pow|press)At$/);assert.equal(x.b,r.run('G.day'));}assert.equal(r.run('RND_STATE'),rng);assert.notEqual(sha(before),sha(after));
+ assert.deepEqual(d,[]);assert.equal(r.run('RND_STATE'),rng);assert.equal(sha(before),sha(after));
  if(evidence){fs.writeFileSync(path.join(evidence,'ui-before.save'),before);fs.writeFileSync(path.join(evidence,'ui-after.save'),after);fs.writeFileSync(path.join(evidence,'ui-field-diff.json'),JSON.stringify(d,null,2));}
 });
 test('same full Save8 after explicit UI checkpoint on both sides, including every cache field',()=>{

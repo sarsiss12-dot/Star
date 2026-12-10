@@ -2985,7 +2985,7 @@ function fedFoundRestore(raw){
   if(!raw||raw.v!==1||!Number.isSafeInteger(raw.next)||!Array.isArray(raw.proposals)||raw.proposals.length>64)return null;
   const out={v:1,next:Math.max(1,raw.next),proposals:[]},seen=new Set();
   for(const p of raw.proposals){if(!p||!Number.isSafeInteger(p.id)||p.id<1||seen.has(p.id)||!Object.hasOwn(FED_TYPES,p.type)||!Object.hasOwn(FED_BALLOTS,p.ballot)||p.ballot==='weighted'||!Array.isArray(p.members)||p.members.length<2||p.members.length>49||new Set(p.members).size!==p.members.length||!p.members.includes(p.by)||p.members.some(id=>!Number.isInteger(id)||!G.emps[id])||!Number.isFinite(p.opened)||!Number.isFinite(p.expires)||p.expires<=p.opened||!['pending','founded','cancelled','expired','invalid'].includes(p.status))continue;
-    const replies={};for(const id of p.members){const r=p.replies?.[id];if(r&&['pending','accepted','rejected'].includes(r.status)&&Number.isFinite(r.day))replies[id]=p.revision?fedFoundCleanReply(r):{status:r.status,terms:String(r.terms||'').slice(0,400),day:r.day,why:String(r.why||'').slice(0,300)};}
+    const replies={};for(const id of p.members){const r=p.replies?.[id];if(r&&['pending','accepted','rejected'].includes(r.status)&&Number.isFinite(r.day))replies[id]=fedFoundCleanReply(r);}
     const extension=fedFoundRestoreEdits(p);if(!extension)continue;
     seen.add(p.id);out.proposals.push({id:p.id,by:p.by,type:p.type,ballot:p.ballot,members:p.members.slice(),opened:p.opened,expires:p.expires,status:p.status,replies,...extension,...(Number.isInteger(p.fid)?{fid:p.fid}:{}),...(Number.isFinite(p.finished)?{finished:p.finished}:{}),...(typeof p.why==='string'?{why:p.why.slice(0,600)}:{})});out.next=Math.max(out.next,p.id+1);
   }

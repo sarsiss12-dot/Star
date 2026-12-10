@@ -1,0 +1,3 @@
+- faz95d_identity_test.js: ✗ 11 historical seeded geography preserved; identity normalization is observational — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+- faz95d_identity_test.js: ✗ 404 historical seeded geography preserved; identity normalization is observational — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+- faz95d_identity_test.js: ✗ 99 historical seeded geography preserved; identity normalization is observational — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:

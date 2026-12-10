@@ -15,18 +15,18 @@
     "commerce-ui.js": "8a7b20b403090e686a7abbb9fc6c71719601c876216978eeffa114c8a02a7f66",
     "commerce.js": "9d71563ca3e1f89f818f70b1d1a344dd9e9e8f2b35914b939586b4557fe14c0a",
     "construction.js": "920d6122c3d3e65ef2650c94a9a5a804c3d67b65411627e23184f0e1d5d60e08",
-    "diplomacy.js": "4d87b17a7a964b1022f669520e85b71606d6a105d0464b54ab61a27c963d7c9c",
+    "diplomacy.js": "842bd441d7989bb847cbcde72af4c7ad92611bc53e04bf07ac049418633f6a66",
     "economic-ledger.js": "7c14f266119a82f49449ef0115c30a41f318b95f7c61dbe6a951bc12602a331f",
     "economy-ui.js": "68025b1bb388188435a51cca2319e92e7eb9ec6517b4e3c8437f335e2916763f",
     "economy.js": "9dc280111a696a4846230ff6339975c2cc16020014aa8018f165bcc2243ef062",
-    "inbox.js": "ec77d9f69c10bfe9fc82e6f2442ed1d72ff31a315f3389f99ae1f17ee1003d5e",
+    "inbox.js": "514c4392e3a3f8d6d5f0fe8c1c643c757b1bae9a69db96622c8e468b144e58b9",
     "index.html": "d7a992b2160c4d3f59afb52eab8dbeb71c9d34a103175f49f48b216aaf5f793e",
-    "main.js": "204c3dda6fbc7e84a4ed7684301075ea5ee925f852956b9f06036cae7610b51e",
+    "main.js": "9bf667685581a3a874436a2bf59f45b8ab08e4180bf6560248be90e8dea578e7",
     "manifest.json": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310",
-    "map.js": "b19531c5107db1cf20f11fcd8835eb9890d7bec1c90857149d2f0803dc78aa3f",
-    "news.js": "a1c1bc37f18b69979bc1a7c27ab80597579d13af0ad833a8897a8c0acb474646",
+    "map.js": "fe6ef859ba5c2cddb00997caa89f00cba66a5f5ed56fe94ec88b9bbfe68085bd",
+    "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "ed5ef0888147a7e03e37d479bd9aea83783bf9e6294e8cf6ec12a2851bcd24ab",
-    "ui.js": "1ee686e4df188ab92683d4e2eab7f3f44b7625ecdbc56efec23609a0c13fd6dc"
+    "ui.js": "0ab891e5d12a5f228ae382f761d135a4fe4ea0f684b1fbc490bb99d1c3d2627d"
   },
   "description": "p58 yayın adayı: PR #87 stratejik kaynak pilotu (Nulllit / Aether yatağı, çıkarma, fiziksel stratejik kargo, Hiperkalkan Zırhlısı, Aether Reaktörü) + PR #88 STRATEJİK-TALEP.1 AI talebi (önkoşul araştırması, satıcı ilanı, yakın liman çifti, mineral ufku) + p57 geri dönüş kaydı için ekonomi defteri uyumu."
 }

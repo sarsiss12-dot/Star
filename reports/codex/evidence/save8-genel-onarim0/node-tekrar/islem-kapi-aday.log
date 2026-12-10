@@ -1,0 +1,8 @@
+
+E. TRANSACTION PERFORMANSI
+  ✓ tek transaction makul sürede (< 20 ms) — 0.06 ms
+  ✓ saf quote transaction'dan belirgin ucuz — 0.015 ms vs 0.06 ms
+  ── PERFORMANS: transaction 0.06 ms · quote 0.015 ms · 60 sistem, 28 filo, 9 devlet
+İşlem sonucu {"valid":false,"reasons":["Normal kaynak anlık aktarılamaz: ▣ Fiziksel Kargo ya da ▱ Kaynak Kargo Sözleşmesi kullan (Etki ödemesi serbest)"],"ok":false,"stock":[99999,0]}
+GEÇEN: 2 KALAN: 0
+EXIT 0
