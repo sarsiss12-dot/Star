@@ -8597,7 +8597,7 @@ function rebuildDerivedStateAfterLoad(deferRender){
 const LOAD_KEEP_FIELDS=['inc','mods','cap','luxury','luxOwn','luxImport','trade','fleetUp','fleetAlloyUp',
   'adminCost','foodNeed','cgNeed','structs','_prof','_powC','_powAt','_press','_pressAt','_supAt','_gateAt',
   '_trAt','_trCache','_trSig'];
-const LOAD_KEEP_DEAD=['_prof','_powAt','_pressAt','_supAt','_gateAt','_trAt','_trCache'];
+const LOAD_KEEP_DEAD=['mods','cap','_prof','_powAt','_pressAt','_supAt','_gateAt','_trAt','_trCache'];
 const LOAD_KEEP_MODS=['minMul','eneMul','yiyMul','alaMul','araMul','etkFlat','eneFlat','dmgMul','shMul','hullMul',
   'spdMul','growMul','upMul','buildMul','sensor','capFlat','tradeMul','stab'];
 function loadKeepValid(e,n,day){
@@ -8638,11 +8638,12 @@ function loadKeepCapture(d){
   const keep=[];let rejected=0;keep.dead=[];
   for(const e of G.emps){
     if(e&&e.dead){
-      /* Elenmiş devletin önbellekleri kesintisiz oyunda ölüm anındaki değerde donar (memTick / aiTurn ölüyü atlar); yükleme bunları
+      /* Elenmiş devletin önbellekleri ve mod / kapasitesi kesintisiz oyunda ölüm anındaki değerde donar (memTick / aiTurn / economyTick ölüyü atlar); yükleme bunları
          sıfırlıyordu → yükle → kaydet farkı. Biçimi geçerliyse kayıttaki değer geri konur (ölü devletin ekonomisi okunmaz). */
       const rec=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===undefined||x===null||typeof x==='number'&&!Number.isNaN(x);
       if((e._prof===undefined||e._prof===null||rec(e._prof)&&Object.values(e._prof).every(v=>typeof v==='number'&&Number.isFinite(v)))
-        &&(e._trCache===undefined||e._trCache===null||rec(e._trCache)&&Array.isArray(e._trCache.links))&&['_powAt','_pressAt','_supAt','_gateAt','_trAt'].every(k=>ok(e[k])))
+        &&(e._trCache===undefined||e._trCache===null||rec(e._trCache)&&Array.isArray(e._trCache.links))&&['_powAt','_pressAt','_supAt','_gateAt','_trAt'].every(k=>ok(e[k]))
+        &&rec(e.mods)&&Object.values(e.mods).every(v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e6)&&(e.cap===undefined||typeof e.cap==='number'&&Number.isFinite(e.cap)))
         keep.dead.push([e,LOAD_KEEP_DEAD.map(k=>Object.getOwnPropertyDescriptor(e,k))]);
       continue;
     }
