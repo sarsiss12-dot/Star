@@ -8618,13 +8618,21 @@ function loadKeepCapture(d){
   const keep=[];
   for(const e of G.emps){
     if(!e||e.dead||!loadKeepValid(e,G.emps.length,G.day))continue;
-    keep.push([e,LOAD_KEEP_FIELDS.map(k=>Object.getOwnPropertyDescriptor(e,k))]);
+    const pers=Object.hasOwn(PERSONAS,e._pers)&&Number.isInteger(e._persAt)&&e._persAt>=0&&e._persAt<=(G.memAge||0)?[e._pers,e._persAt]:!Object.hasOwn(e,'_pers')&&!Object.hasOwn(e,'_persAt')?'yok':null;
+    keep.push([e,LOAD_KEEP_FIELDS.map(k=>Object.getOwnPropertyDescriptor(e,k)),pers]);
   }
   return keep;
 }
 function loadKeepRestore(keep){
   if(!keep)return;
-  for(const [e,ds] of keep)LOAD_KEEP_FIELDS.forEach((k,i)=>{if(ds[i])Object.defineProperty(e,k,ds[i]);else delete e[k];});
+  for(const [e,ds,pers] of keep){
+    LOAD_KEEP_FIELDS.forEach((k,i)=>{if(ds[i])Object.defineProperty(e,k,ds[i]);else delete e[k];});
+    /* Mizaç önbelleği (_pers/_persAt): yükleme personaOf'u ay içinde yeniden damgalıyordu (N'de ay başına kadar eski damga).
+       Değer aynı anahtarsa ya da yüklemede hiç hesaplanmadıysa kayıttaki damga geri konur; kayıtta hiç yoksa silinir
+       (gerektiğinde RNG'siz yeniden hesaplanır); değer değiştiyse taze kalır. */
+    if(pers==='yok'){delete e._pers;delete e._persAt;}
+    else if(pers&&(e._pers===undefined||e._pers===pers[0])){e._pers=pers[0];e._persAt=pers[1];}
+  }
 }
 
 /* ═══ FAZ 86C.4H-R2: DÜNYA SINIRLARININ DETERMİNİSTİK KURULUMU ═══ */
