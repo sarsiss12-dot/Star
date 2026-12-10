@@ -8604,7 +8604,10 @@ function loadKeepValid(e,n,day){
   const rec=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),fin=x=>typeof x==='number'&&Number.isFinite(x);
   const opt=x=>x===undefined||fin(x),stamp=x=>x===undefined||x===null||fin(x)&&x>=-1&&x<=day;
   const lux=x=>rec(x)&&Object.keys(x).every(k=>Object.hasOwn(LUXURY,k)&&x[k]===true);
-  const trade=x=>rec(x)&&Array.isArray(x.links)&&fin(x.mul)&&x.mul>=0&&x.mul<=TRADE_CAP&&fin(x.n);
+  const sysId=id=>Number.isInteger(id)&&id>=0&&id<G.sys.length;
+  // Draw and cached tradeInfo both consume these links after loading.
+  const link=l=>rec(l)&&sysId(l.a)&&sysId(l.b)&&(l.path==null||Array.isArray(l.path)&&l.path.every(sysId));
+  const trade=x=>rec(x)&&Array.isArray(x.links)&&x.links.every(link)&&fin(x.mul)&&x.mul>=0&&x.mul<=TRADE_CAP&&fin(x.n);
   if(!rec(e.mods)||!LOAD_KEEP_MODS.every(k=>fin(e.mods[k]))||!Object.values(e.mods).every(v=>fin(v)&&Math.abs(v)<=1e6))return false;
   if(!rec(e.inc)||!['min','ene','yiy','ala','ara','etk','tuk'].every(k=>fin(e.inc[k])))return false;
   if(!fin(e.cap)||e.cap<0||!lux(e.luxury)||!lux(e.luxOwn)||!rec(e.luxImport))return false;

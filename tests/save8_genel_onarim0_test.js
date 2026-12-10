@@ -121,6 +121,25 @@ test('A10 ay ortası lüks hakkını veren elenir: yükleme hakkı erken silmez 
   for(let i=0;i<60;i++){N.run(STEP);R.run(STEP);assert.equal(sha(R.run('serialize()')),sha(N.run('serialize()')),'gün '+N.run('G.day'));assert.equal(R.run('RND_STATE'),N.run('RND_STATE'));}
   assert.equal(N.run(`JSON.stringify((G.emps[${pick[0]}].luxGrantLog||[]).at(-1).why)`),'"dead"','ay sonunda biter');
 });
+test('A12 bozuk ticaret uçları / yol kimliği → eski hesap, harita çizilir, RNG ve stok aynı',()=>{
+  const N=fresh(42,'orta',6),raw=N.run('serialize()'),good=load(raw);
+  const kept=good.run('LOAD_KEEP_LAST.kept'),stock=good.run('JSON.stringify(G.p.res)');
+  for(const [field,links] of [
+    ['trade',[{a:0,b:999,path:[0,999],vol:10}]],
+    ['trade',[null]],
+    ['_trCache',[{a:0,b:1,path:[0,999,1],vol:10}]],
+    ['_trCache',[{a:0,b:1,path:'01',vol:10}]]
+  ]){
+    const d=JSON.parse(raw);
+    d.emps[0][field]={...d.emps[0].trade,links};
+    const R=load(JSON.stringify(d));
+    assert.equal(R.run('LOAD_KEEP_LAST.kept'),kept-1,field+' yeniden hesaplandı');
+    assert.equal(R.run('LOAD_KEEP_LAST.rejected'),1);
+    assert.equal(R.run('JSON.stringify(G.p.res)'),stock);
+    assert.equal(R.run('RND_STATE'),d.rs);
+    assert.doesNotThrow(()=>R.run(`View.cv=$('map');View.g=View.cv.getContext('2d');View.cam.z=.7;View.draw(performance.now())`));
+  }
+});
 test('A11 eski MP host kaydı (p36, federasyon reformu haberi): UI.instInfoRows çökmez (K0: const atama TypeError) ve tür adını gösterir',()=>{
   const fs=require('fs');const R=load(fs.readFileSync(path.join(__dirname,'../reports/claude/evidence/mp-waron0/regresyon/P/P/stars-host-oyun-ici.sav'),'utf8'));
   const rows=JSON.parse(R.run('JSON.stringify(UI.instInfoRows().filter(x=>/:reformComplete:/.test(x.key)))'));
