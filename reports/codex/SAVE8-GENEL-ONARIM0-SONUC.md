@@ -6,7 +6,18 @@ Kaynaklar: PR #94 / #95 Save8 araştırmaları (alan sınıfları, 500/42 gün 5
 
 ## 0. Kapı tablosu
 
-⟨KAPI-TABLOSU⟩
+| Kapı | Durum | Kanıt |
+|---|---|---|
+| A · Alan envanteri ve negatif kontrol | TAMAM | Aday 12/0, devralınan aday aynı paket 11/1. K0 arşivinde önceki paket 0/11. Alan sınıfları §2. |
+| B · Askerî sınır ve ikmal | BLOKE | A7’de baytlar eşitken `claimOf` ve `canEnter` farklı. §4’teki kayıt alanları için karar gerekir. |
+| C · Uygulanmış ekonomi, lüks ve filo modları | TAMAM, doğrulanan mevcut alanlar | A3/A10 ve 500/42. Kayıtta bulunmayan girdiler §4’te. |
+| D · Arayüz ve komut saflığı | TAMAM, hedefli kontroller | A6, K0/aday TE4 ve host hash. Tekrarlar §8’de. |
+| E · N/R/R2 uzun süreklilik | ⟨DURUM-E⟩ | §6 |
+| F · Eski kayıt ve bozuk girdi | TAMAM | 34 arşiv yüklemesi, 30’dan fazla devam, zarf 6/0. §7 |
+| G · Chromium, relay ve gizlilik | ⟨DURUM-G⟩ | §8 |
+| H · Regresyon | ⟨DURUM-H⟩ | §9 |
+| I · CPU ve kare maliyeti | ⟨DURUM-I⟩ | §10 |
+| J · Fiziksel cihaz ve ağ | NOT RUN | §11 |
 
 **Genel kabul KISMEN.** Geçerli kayıtların uygulanmış gelir, mod, lüks, ticaret ve bakım değerleri korunuyor. Sunum testleri `UI.refresh`, `View.draw` ve geçerli sınır indeksi bulunan `runRecovery` için Save8 ve RNG yazımı göstermedi. Kesintisiz oyunla her koşulda eşdeğerlik, Save8 v8’de bulunmayan uygulanmış sınır, görüş ve ağ geliri girdileri nedeniyle açık. Bu alanların eklenmesi ayrı kullanıcı kararıdır (§4). Uzun kampanya ve performans sonuçları §6 ve §10’da.
 
@@ -106,7 +117,19 @@ Karar gereken: seçenek 2'nin alanları (`sys[].rh`, `world.vis`, `e.incNet`) Sa
 
 **E1 · PASS, 9/0.** 11, 23, 42 (orta/6) ve 404 (100/9) tohumlarında 36 aylık kesintisiz aday ve K0 her ay Save8 ve RNG bakımından aynı. İki uzak oyunculu host yayın testi de 36 ay eşit. 11, 23 ve 42’nin gün 315,5 K0 kayıtları adayda 60 gün boyunca her yarım günde kesintisiz K0 ile eşit. K0 kendi kaydını yükleyince ilk fark gün 316. 100/9 ay 60 kayıt-yükle-kaydet testi adayda iki tur bayt eşit. [Yeniden çalıştırılan E1](evidence/save8-genel-onarim0/e1/e1-yeniden.txt)
 
-⟨KAPI-E⟩
+⟨KAPI-E2⟩
+
+**E3 · Tarihsel 500/42 kesiti.** Gün 5400 donmuş girdi SHA-256 `acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c`. Girdi 199 filo, 1.439 gemi ve 12 cephe taşıyor. Devlet 2’nin uygulanmış net enerjisi +108,2199, kalkan modu 0,32. Her motor için N bu aynı dosya ilk kez açıldıktan sonra kesintisiz ilerledi. R ve R2 gün 5426,5 kayıt anından ayrıldı. Gözlemci, ölçümden önce ve sonra Save8, RNG ve sınır değerlerinin aynı olduğunu denetledi. [K0 tanığı](evidence/save8-genel-onarim0/e3/k0-5430.json) · [Aday tanığı](evidence/save8-genel-onarim0/e3/aday-5430.json)
+
+| An | K0 N / R / R2 | Aday N / R / R2 |
+|---|---|---|
+| 5426,5 yükleme | Net enerji −60,0222 / −131,1526 / −131,1526. R’de 40.082 Save8 alan farkı. Kalkan 0,20. | Net enerji üçünde +108,2199, kalkan 0,32. Save8 ve RNG aynı. Dokuz sistemde `_reach` farklı. |
+| 5427 ilk yarım gün | Save8 ayrıldı, RNG `1317369936`. 199 filo. | Save8 ve RNG eşit. 199 filonun kimliği, konumu, gemi adedi ve gücü aynı. |
+| 5430 ilk ay | Devlet 2 enerji 14.357,3133, Etki 796,2274. R’de 129 Save8 alan farkı. | Devlet 2 üç kolda enerji 14.425,8937, Etki 796,9274. 200 filo, 12 cephe, Konsey, Save8 ve RNG aynı. |
+
+5430’da kökler arasında devlet 2 için 68,5804 enerji ve 0,7000 Etki farkı ölçüldü. Adayın üç kolunda kasa, ilk aylık yenileme ve filo gücü aynı kaldı. Eski PR #95’in 176/175 güç ayrışması ve gün 6069 RNG ayrışması, güncel K0’a doğrudan taşınmadı. K0 tarihinde gün 6090’da 304 Save8 alan farkı ve eşit RNG görüldü. [K0 uzun ham çıktı](evidence/save8-genel-onarim0/e3/k0-p26.5.json)
+
+⟨KAPI-E3-UZUN⟩
 
 ## 7. Kapı F — eski Save8 ve düşmanca girdi (E4)
 
@@ -142,4 +165,6 @@ Fiziksel Android, gerçek WAN / LAN, canlı Render: **NOT RUN**. Otomasyon saha 
 
 ## 13. Açık kalanlar
 
-⟨ACIK⟩
+- **P0, kullanıcı kararı.** Ay ortasındaki uygulanmış `_reach` ve canlı görüş Save8 v8’de bulunmuyor. İlk gerçek karar bazen farklı sınır veya ikmal görür. `_incomeDetail` ağ kaybı terimi de serileştirilmiyor. §4’teki isteğe bağlı alanlar ancak onayla değerlendirilebilir. Eski bir kayıtta zaten kayıp olan uygulama evresi için geri kazanım kanıtı yok.
+- **AFL-1, ayrı AI kararı.** `aiFedLawForecast` önceki durumu `_trCache`, öneri sonrasını taze ticaretle hesaplıyor. Ay ortasında bayat ticaret önbelleği, kesintisiz oyunda da enerji tahminine yanlış fark yazabiliyor. Hedefli `faz96gd1` testi önce taze önbellek ön koşulunu kuruyor. [Federasyon bütçe testi](evidence/save8-genel-onarim0/hedefli/faz96gd1_federation_budget.log)
+- **Kabul sınırı.** §6 ve §10, ölçülen doğal kontrol noktalarını ve performans sınırını veriyor. Belirsiz veya eksik bir ölçüm, kapsadığı kapının açık kalması anlamına gelir. Fiziksel saha için §11 geçerli.

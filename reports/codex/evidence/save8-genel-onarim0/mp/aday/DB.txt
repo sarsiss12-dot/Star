@@ -1,0 +1,35 @@
+=== DB 2026-12-10T17:55:07Z env MP8_SCEN=DB STARS_OUTPUT=/tmp/stars-save8-onarim/mp/aday/DB node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":908,"buildMs":1200,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1581,"buildMs":1812,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":49.9,"p95":63.4,"max":63.4},"longtask":{"n":30,"med":92,"p95":147,"max":160},"heapMB":16,"dom":755,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":87.5,"p95":416.6,"max":416.6},"refresh":{"n":2,"med":6.6,"p95":6.6,"max":6.6},"longtask":{"n":39,"med":84,"p95":112,"max":147},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":43,"joinErrors":0},"C":{"build":{"n":3,"med":63.6,"p95":466.3,"max":466.3},"refresh":{"n":2,"med":13.5,"p95":13.5,"max":13.5},"longtask":{"n":39,"med":88,"p95":125,"max":129},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":17,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":38,"joinErrors":0}}}
+PASS DB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+ORDER {"label":"DB0 B tersane emri (gerçek dokunuş)","kind":"ship","ship":"Koloni Gemisi","ack":{"status":"ok","code":null,"cid":"j1_1_vtdd2kt0jj"},"tAckMs":3460,"tHostQueueMs":2809,"tGuestYardMs":3300,"q0":0,"q1":1,"paid":{"ala":60,"min":265},"cost":{"ala":60,"min":265},"hostCmds":1}
+ORDER {"label":"DB0 B filo rotası","kind":"move","plan":{"fleet":4,"from":41,"to":21,"hops":2},"r":{"status":"ok","code":null,"ms":143,"cid":"j1_2_ox2n5edga5"},"probe":true,"hostCmds":1,"fleet":{"sys":41,"path":[87,21],"mv":null}}
+SYNC {"label":"DB0","who":"B","e":1,"rev":[12,12],"mirrorEq":true,"revMs":700,"buildMs":817,"diff":[],"leak":[]}
+SYNC {"label":"DB0","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":1080,"buildMs":1298,"diff":[],"leak":[]}
+TRACE {"label":"DB0","day":24.15,"worldRev":42,"g":{"B":[1,1,12,12,12,24.15],"C":[1,1,9,9,9,24.15]}}
+PASS DB0 hazırlık: doğal keşif + misafirin kendi tersane / filo / teklif emirleri; sentetik olay kararı, Konsey borsaKur + liman ve süresiz ilan (işaretli)
+B1 {"sha":"7dc2a614dd388974c2a7ee01a7fcecabee8adf8a458e8c1e27b449c33cf335fb","day":24.146399999999996,"rng":"1326277159","seats":[{"pid":"p-61af416a2dcd","e":1,"name":"Bora","conn":true},{"pid":"p-0b3d238e2a4b","e":2,"name":"Cem","conn":true}],"offers":1,"board":1}
+PASS B1 Save8: OYUNU KAYDET → SHA-256, gün, RNG, koltuk eşlemesi, bekleyen karar / teklif, ilan / sözleşme / konvoy / konsey / savaş / federasyon özeti; kayıt dünyayı değiştirmez
+PASS B2 H, B, C ve relay süreci kapanır → yeni relay → KAYITLI OYUNA DEVAM ET → yeni oda, FARKLI kod; host misafirsiz 30 gün ilerler
+SYNC {"label":"B3","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":584,"buildMs":596,"diff":[],"leak":[]}
+SYNC {"label":"B3","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":654,"buildMs":686,"diff":[],"leak":[]}
+TRACE {"label":"B3","day":54.15,"worldRev":76,"g":{"B":[1,1,1,1,1,54.15],"C":[1,1,1,1,1,54.15]}}
+PASS B3 eski kod yeni odayı açmaz; kimliksiz X devlet alamaz; B ana menü ODAYA KATIL + yeni kod, C davet bağlantısı → aynı devlet / ad / koltuk / sensör haritası
+SYNC {"label":"B4","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":231,"buildMs":240,"diff":[],"leak":[]}
+SYNC {"label":"B4","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":307,"buildMs":326,"diff":[],"leak":[]}
+PASS B4 30 gün sonra kişisel olaylar sahibinde (ya da kanıtlı süre dolması), C'de B'nin olayı yok; ayna rev'i ve gün tutarlı
+ORDER {"label":"B5 yeni odada ilk filo rotası","kind":"move","plan":{"fleet":4,"from":21,"to":67,"hops":2},"r":{"status":"ok","code":null,"ms":22,"cid":"j1_4_juj0nfs7ig"},"probe":true,"hostCmds":1,"fleet":{"sys":21,"path":[8,67],"mv":null}}
+ORDER {"label":"B5 yeni odada ilk tersane emri","kind":"ship","ship":"Koloni Gemisi","ack":{"status":"ok","code":null,"cid":"j1_5_sppl2kqm8h"},"tAckMs":8169,"tHostQueueMs":7827,"tGuestYardMs":8028,"q0":1,"q1":2,"paid":{"ala":60,"min":265},"cost":{"ala":60,"min":265},"hostCmds":1}
+ORDER {"label":"B5 yanıt kaybı + aynı cid","kind":"shipResend","cid":"j1_6_94lyanmpsk","lost":true,"again":{"ok":true,"cid":"j1_6_94lyanmpsk"},"rep":[{"status":"ok","dup":true,"code":null}],"q0":2,"q1":3,"paid":{"ala":60,"min":265},"dropped":["j1_6_94lyanmpsk"],"hostCmds":2,"answers":[{"status":"ok","dup":true}]}
+SYNC {"label":"B5","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":563,"buildMs":571,"diff":[],"leak":[]}
+SYNC {"label":"B5","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":610,"buildMs":671,"diff":[],"leak":[]}
+PASS B5 yeni odada B'nin ilk filo rotası + ilk tersane emri (gerçek dokunuş) tam bir kez; yanıt kaybı + aynı cid; bekleyen teklifin yeniden onayı tek işlem
+SYNC {"label":"B6","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":855,"buildMs":870,"diff":[],"leak":[]}
+SYNC {"label":"B6","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":959,"buildMs":961,"diff":[],"leak":[]}
+TRACE {"label":"B6","day":54.15,"worldRev":87,"g":{"B":[1,1,7,7,7,54.15],"C":[1,1,4,4,4,54.15]}}
+PASS B6 yeni odada B 5 s kopar → aynı koltuk (A'dan ayrı satır)
+B7 {"dayEq":true,"rngEq":true,"shaEq":false,"bytes":[107468,107481],"selfStable":true,"diff":{"count":1,"groups":{"$.world.council.pariahs":1},"sample":[{"p":"$.world.council.pariahs","b":"{}"}]},"board":{"pre":{"id":1,"by":1,"st":"open","until":9000000000000000,"forever":true,"r":"min","v":20,"mode":"monthly"},"loaded":{"id":1,"by":1,"st":"open","until":9000000000000000,"forever":true,"r":"min","v":20,"mode":"monthly"}},"guestBoard":{"C":{"rows":[1],"has":true},"B":{"until":9000000000000000,"forever":true,"by":0,"me":0,"mine":true}}}
+PASS B7 aynı girdi → aynı gün / RNG (Save8 SHA eşitliği ölçülür, P62 _reach çözüldü iddiası yok); süresiz ilan kayıt gidiş-dönüşünde birebir; C ilanı görür
+GEÇEN: 9 KALAN: 0
+EXIT 0
