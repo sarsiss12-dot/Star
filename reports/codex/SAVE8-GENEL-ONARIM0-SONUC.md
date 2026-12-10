@@ -121,13 +121,16 @@ Karar gereken: seçenek 2'nin alanları (`sys[].rh`, `world.vis`, `e.incNet`) Sa
 
 | Sistem / AI | Tohum | Ölçülen aylar | Yüklemede farklı `_reach` |
 |---|---|---|---|
-| 100 / 9 | 11 | 30, 60, 120 | Ay 120’de 2 sistem |
+| 100 / 9 | 11 | 30, 60, 120, 180, 204 | Ay 120’de 2, ay 180’de 1 sistem |
 | 100 / 9 | 42 | 30 | 0 |
 | 100 / 9 | 123 | 30 | 1 sistem |
 | 100 / 9 | 404 | 30 | 0 |
-| 500 / 16 | 42 | 30 | 1 sistem |
+| 500 / 16 | 11 | 30 | 0 |
+| 500 / 16 | 42 | 30, 60 | Ay 30’da 1 sistem |
+| 500 / 16 | 123 | 30 | 0 |
+| 500 / 16 | 404 | 30 | 0 |
 
-Listelenen `_reach` farkları ilk aylık yenilemeyle kayboldu. İlk iki genesis koşusunun ham `svis` sütunu sağlayıcı kimlikleri üzerinden karşılaştırıldı. Sensör kümesi üyelerinin sıralı denetimi sonraki koşularda var. Diğer kontrol noktalarının tamamlanmış sonucu bu ara kanıt kesitinde yok. [E2 ham örnekleri](evidence/save8-genel-onarim0/e2/)
+Listelenen `_reach` farkları ilk aylık yenilemeyle kayboldu. 100/9 tohum 11’de gün 6135,5 ve 6136’da canlı oyuncu görüşü (`G.vis`) N’ye göre R ve R2’de farklıydı. Save8 ve RNG aynı kaldı. Görüş kümeleri gün 6150’de eşitlendi. 100/11 ve 500/42 ilk koşularının ham `svis` sütunu sağlayıcı kimliklerini karşılaştırıyor. Sensör kümesi üyelerinin sıralı denetimi diğer koşularda var. Diğer kontrol noktalarının tamamlanmış sonucu bu kanıt kesitinde yok. [E2 ham örnekleri](evidence/save8-genel-onarim0/e2/)
 
 **E3 · Tarihsel 500/42 kesiti.** Gün 5400 donmuş girdi SHA-256 `acd39f23acc2b23dd7126fe346b576e0e0aa07f5f23699bf499c7a496ab3595c`. Girdi 199 filo, 1.439 gemi ve 12 cephe taşıyor. Devlet 2’nin uygulanmış net enerjisi +108,2199, kalkan modu 0,32. Her motor için N bu aynı dosya ilk kez açıldıktan sonra kesintisiz ilerledi. R ve R2 gün 5426,5 kayıt anından ayrıldı. Gözlemci, ölçümden önce ve sonra Save8, RNG ve sınır değerlerinin aynı olduğunu denetledi. [K0 tanığı](evidence/save8-genel-onarim0/e3/k0-5430.json) · [Aday tanığı](evidence/save8-genel-onarim0/e3/aday-5430.json)
 
@@ -155,17 +158,31 @@ Claude arşivindeki üç uzun E3 tekrarında aday 720 gün sonra N/R/R2 Save8 ve
 
 DA ve DB 9/0, ağ kopuşu N 9/0, altı aylık kampanya ve yeni oda dönüşü R 5/0. Yerel TE 6/0 ve TE500 6/0. BR ve BR500 7/0. Tablo, her senaryonun koşu durumunu ve tekrarları gösteriyor. [Tam Chromium günlükleri](evidence/save8-genel-onarim0/mp/)
 
-J 5/0. Bu ara kesitte I, LH/LH500, AM/AM500, BS/BI/BZ, TI/CB/BP, PWA, SP bilim ve mobil U/V ile TE500 tekrarlarının tamamlanmış sonuçları henüz yok. Devralınan #106 sonuçları bu adayın sonucu olarak sayılmadı.
+J 5/0, I 4/0, LH ve LH500 8/0, AM ve AM500 7/0, BS 6/0, BI 7/0 ve BZ 6/0. I’de 500/16 dünyada sekiz gerçek dakika boyunca host ve iki misafirin hareketi, bağlantı dönüşü, pencere açıkken tasarlanan bekleme ve yeniden akış denetlendi. I3 yeni B → C sensör olayını, B’nin paylaşmadığı alanı ve Save8 sonrası yetkiyi kapsadı. [I sekiz dakika](evidence/save8-genel-onarim0/mp/aday/I.txt) · [Diğer Chromium günlükleri](evidence/save8-genel-onarim0/mp/)
 
 ## 9. Kapı H — regresyon (E7)
 
-K0 arşivi 283 paket, 7.095 PASS, 49 FAIL, 18 NOT RUN. Devralınan aday ara taraması 285 paket, 7.105 PASS ve 49 FAIL. Tarihsel 49 assertion’ın kümesi iki arşivde eşit. Codex’in güncel hedefli paketi 12/0, E1 9/0. Devralınan aday aynı 12’li pakette 11/1, yalnız yeni bozuk ticaret bağlantısı A12 yakalandı. Güncel tam Node koşusu sürüyor. İlk ham taramada dört paket 180 saniyede zaman aşımına uğradı. Bunlar ayrı doğrudan tekrar için kaydedildi. [Arşiv ve FAIL vaka listeleri](evidence/save8-genel-onarim0/node/) · [A12 negatif](evidence/save8-genel-onarim0/hedefli/devralinan-a12-negatif.log)
+| Node koşusu | Paket | PASS | FAIL | NOT RUN paket | TIMEOUT paket |
+|---|---:|---:|---:|---:|---:|
+| K0 arşivi | 283 | 7.095 | 49 | 18 | 0 |
+| Devralınan aday arşivi | 285 | 7.105 | 49 | 19 | 0 |
+| Codex adayı, tek ham tarama | 285 | 6.699 | 57 | 19 | 11 |
+
+Üç çalışan, 180 saniye sınırı. Ham 57 sayısı 46 tarihsel assertion ile 11 zaman aşımı kayıt değerinden oluşuyor. Tamamlanan paketlerde K0’a göre yeni assertion FAIL yok. K0’daki üç `faz95d_identity` FAIL bu koşuda görülmedi. Güncel hedefli paket 12/0 ve E1 9/0. Devralınan aday aynı hedefli pakette 11/1, yalnız A12. Suite’in zaman aşımı ve ayrı koşu sonuçları birbirine eklenmeden saklandı. [Ham tarama](evidence/save8-genel-onarim0/node/runall-son.txt) · [Paket arşivi](evidence/save8-genel-onarim0/node/son-ham-paketler.tar.gz) · [Vaka farkı](evidence/save8-genel-onarim0/node/fail-fark-son.txt) · [A12 negatif](evidence/save8-genel-onarim0/hedefli/devralinan-a12-negatif.log)
 
 ## 10. Kapı I — CPU (E8)
 
 Ölçümler Node v24.22.1 ve yerel Chromium’da, iki CPU kotalı ortamda. Duvar saati ve süreç CPU süresi ayrı kaydedildi. Aynı arşivlenmiş girdilerle dengeli sıra kullanıldı. İlk ay ölçümü yükleme sonrasındaki ilk yarım günü ve ay sınırına kadar kalan adımları içeriyor. Kare ölçümü Chromium `View.draw` duvar süresini, host yayın ölçümü ayrı VM’deki `MP.publish` süresini veriyor. [Ortam ve girdi özetleri](evidence/save8-genel-onarim0/perf/ortam.txt)
 
-100/9 için erken ABBA tekrarında CPU p95 yüklemede +%13,6, ilk yarım günde +%31,2, ilk ayda −%12,1. İkinci turda aynı yükleme p95 −%52,1, ilk yarım gün +%31,9. A/A’da üç girdinin yükleme p95 aralığı −%11,6 ile +%2,7, kaydetme p95’i +%24,0 ile +%216,8 arasında. İlk yarım gün farkı iki aday ölçümünde de görüldü. Küçük örnek ve eşzamanlı ağır süreçler nedeniyle yükleme ve genel CPU kapısı açık. [Erken ABBA](evidence/save8-genel-onarim0/perf/yukleme-abba-100-erken.json) · [A/A](evidence/save8-genel-onarim0/perf/yukleme-aa.json)
+| Girdi | Aday yükle p95 | Kaydet p95 | İlk yarım gün p95 | İlk ay medyan / p95 | İlk ay p95 A/A |
+|---|---:|---:|---:|---:|---:|
+| 100/9, tohum 11, ay 120 | −%52,1 | −%29,7 | +%31,9 | +%3,0 / +%1,9 | −%11,1 |
+| 500/16, tohum 11, ay 120 | +%1,4 | +%35,8 | −%39,6 | +%1,2 / −%2,8 | −%2,4 |
+| 500/16, tohum 42, ay 180 | −%13,6 | −%5,7 | +%41,9 | +%0,5 / +%9,0 | +%3,9 |
+
+İlk yarım gün için 100/9’da ilk iki ABBA p95 farkı +%31,2 ve +%31,9. 16 örnekli ek karşılaştırmada ABBA −%59,6, A/A +%22,6. Medyanlar da yönden yöne değişti. 500/42 ilk ay p95’i ölçülen koşuda +%9,0 ile hedefi aştı. Üç dengeli ay ölçümünde motor başına RNG kendi örnekleri arasında kararlı ve iki motorun RNG’si aynı. Yükleme onarımı nedeniyle motorların ay sonu Save8 SHA’ları farklı. [A/A](evidence/save8-genel-onarim0/perf/yukleme-aa.json) · [ABBA](evidence/save8-genel-onarim0/perf/yukleme-abba.json) · [16 örnekli ek ABBA](evidence/save8-genel-onarim0/perf/ilk-abba.json)
+
+Host yayını her üç girdide iki motorda da salt okunur. Sekiz blok sonunda RNG 8/8 aynı, aday ve K0 Save8 SHA 0/8 eşit. Yayın CPU p95 farkı sırasıyla +%173,2, +%2,4 ve −%25,9. Aynı A/A ölçüleri −%47,5, −%5,2 ve −%19,8. Her iki kolda da bu örneklerde yayın başına yeni rota çağrısı sıfır. 100/9 uç ölçümü ve 500/42 ilk ayı nedeniyle CPU kapısı açık. [Yayın A/A](evidence/save8-genel-onarim0/perf/yayin-aa.json) · [Yayın ABBA](evidence/save8-genel-onarim0/perf/yayin-abba.json)
 
 İki turlu yükleme profilinde ekonomi durumunun doğrulanması ve korunması (`loadKeepCapture`) 100 sistemde 5,9–9,3 ms, 500 sistemde 10,2–10,6 ms CPU. Bu süre mod doğrulaması ve bağlantı denetimi dahil. Bütün yüklemenin değişkenliği daha büyük. [Yükleme profili](evidence/save8-genel-onarim0/perf/yukleme-profil.log)
 

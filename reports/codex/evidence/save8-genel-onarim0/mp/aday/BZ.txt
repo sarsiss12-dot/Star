@@ -1,0 +1,12 @@
+=== BZ 2026-12-10T18:30:30Z env MP8_SCEN=BZ STARS_OUTPUT=/tmp/stars-save8-onarim/mp/aday/BZ node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":365,"buildMs":457,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":591,"buildMs":766,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":10,"p95":13.7,"max":13.7},"longtask":{"n":24,"med":68,"p95":94,"max":470},"heapMB":18,"dom":741,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":72,"p95":139.4,"max":139.4},"refresh":{"n":2,"med":5,"p95":5,"max":5},"longtask":{"n":19,"med":67,"p95":467,"max":467},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":734,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":37,"joinErrors":0},"C":{"build":{"n":4,"med":52.3,"p95":113.3,"max":113.3},"refresh":{"n":2,"med":6.6,"p95":6.6,"max":6.6},"longtask":{"n":20,"med":70,"p95":683,"max":683},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":743,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":32,"joinErrors":0}}}
+PASS BZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS BZ0 fikstür: Konsey + borsaKur, host / B / C limanları, temaslı AI ilanları (BS0 ile aynı)
+PASS BZ1 B: hazır 90 gün + Süresiz aç / kapat / aç ve karışık dokunuşlar yerinde (panel değiştirme 0, host komutu 0, kart = taslak); host ve C değişmez
+PASS BZ2 B süresiz ilanı dokunuşla verir → host until = boardOpenEnd, ücret eşleşmede, Etki aynı; B İlanlarım ve C Pazar "Süresiz"
+PASS BZ3 C sonlu 90 gün → B "90 gün"; B hattı kopar / döner → "Süresiz" kalır; host 2000 gün ileri → B açık, C süresi doldu
+PASS BZ4 host kaydeder → YENİ oda → DEVAM ET: ilan defteri birebir (until 9e15); B yeni kodla döner, "Süresiz" görür; İPTAL → cancelled, ücret yok
+GEÇEN: 6 KALAN: 0
+EXIT 0
