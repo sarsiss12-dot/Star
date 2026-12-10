@@ -1,0 +1,38 @@
+{
+ "ulu9-s11-m60.json": {
+  "same": true,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "ulu9-s11-m120.json": {
+  "same": true,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "ulu9-s11-m180.json": {
+  "same": true,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "s50016-s404-m60.json": {
+  "same": true,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "s50016-s404-m120.json": {
+  "same": true,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "s50016-s404-m180.json": {
+  "same": true,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ }
+}

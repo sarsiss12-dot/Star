@@ -10,6 +10,7 @@
    A4  bozuk / düşmanca ekonomi alanı (NaN, sınır dışı, bilinmeyen lüks, geçersiz devlet, gelecek damga) → o devlet eski yeniden hesap yolu
    A5  misafir aynası (mpVisible) eski yolda: loadKeepCapture null
    A6  sunum yolları (UI.refresh sistem paneli, View.draw seçili filo lojistik katmanı, runRecovery) Save8 / RNG / _reach'e yazmaz
+   A8  sonradan değişen devlet rengi (arma.primary) ve mizaç damgası (_persAt) yükle → kaydet bayt eşit, görünüm aynı
    A7  Kapı B negatif kontrol (BLOKE kanıtı): ay ortası motorun setFocus'u (Garnizon) — kaydedilmeyen _reach yüzünden R'de claimOf /
        canEnter N'den farklı. Bu fark bu fazda KAPANMADI (Save8'de alan yok; yeni alan kullanıcı kararı); test farkın VARLIĞINI sabitler. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),{runtime}=require('./helpers/runtime');
@@ -72,6 +73,19 @@ test('A6 sunum yolları (UI.refresh sistem / filo, View.draw seçili filo + loji
     const a=snap();h.run(code);assert.equal(snap(),a,name);}
   assert.equal(h.run('View.sel?Object.keys(View.sel).includes("_logiAt"):false'),false,'çizim önbelleği filo anahtarlarında yok');
   assert.equal(h.run('View.sel?View.sel._logiAt===G.day:true'),true,'çizim önbelleği yine çalışır');
+});
+test('A8 sonradan değişen devlet rengi (ayrılıkçı / ardıl deseni) ve mizaç önbelleği damgası yükle → kaydet bayt eşit; görünüm aynı',()=>{
+  const N=fresh(23,'orta',6);steps(N,40);
+  /* shiftColor ile makeEmpire sonrası renk değişimi: kayıtlı arma.primary eski renkte kalır (kesintisiz oyundaki biçim). */
+  N.run("G.emps[3].col='#123456';G.emps[2]._persAt=Math.max(0,(G.memAge||0)-1);");
+  const raw=N.run('serialize()'),R=load(raw);assert.equal(R.run('serialize()'),raw,'yükle → kaydet');
+  assert.equal(R.run('G.emps[3].emblem.primary'),N.run('G.emps[3].emblem.primary'),'kayıtlı arma korunur');
+  assert.equal(R.run('JSON.stringify(stateEmblem(G.emps[3]))'),N.run('JSON.stringify(stateEmblem(G.emps[3]))'),'çizilen arma aynı (primary = col)');
+  assert.equal(R.run('stateEmblem(G.emps[3]).primary'),'#123456');
+  assert.equal(R.run('G.emps[2]._persAt'),N.run('G.emps[2]._persAt'),'mizaç damgası');assert.equal(R.run('personaKey(G.emps[2])'),N.run('personaKey(G.emps[2])'));
+  /* Geçersiz arma alanı eskisi gibi normalize edilir */
+  N.run("G.emps[4].emblem={v:1,shape:'yok',symbol:'star',pattern:'plain',primary:'#ffffff',secondary:'#000000',federation:false};");
+  const R2=load(N.run('serialize()'));assert.notEqual(R2.run('G.emps[4].emblem.shape'),'yok','geçersiz şekil normalize');
 });
 test('A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / canEnter N\'den farklı (_reach kaydedilmiyor; BLOKE)',()=>{
   let found=null;

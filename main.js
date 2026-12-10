@@ -8556,7 +8556,7 @@ function serialize(){
    sonra, reach ondan sonra, görüş en son.
    ═══════════════════════════════════════════════════════════════════ */
 function rebuildDerivedStateAfterLoad(deferRender, viewOnly){
-  normalizeIdentities();
+  normalizeIdentities(true);
   if(typeof restoreAIStrategicPlans==='function')restoreAIStrategicPlans();
   if(typeof fedNormalize==='function')for(const f of G.feds||[]){fedNormalize(f);fedRestoreAgenda(f);}
   /* 1. İmparatorluk geçici önbellekleri */
@@ -10385,7 +10385,15 @@ function federationIdentity(f){
  base.symbol=f.identityType==='bilimsel'?'orbit':f.identityType==='ticaret'?'planet':'sword';
  f.emblem=uniqueEmblem(f.emblem||base,col,(G.feds||[]).filter(x=>x!==f).map(x=>x.emblem),'federation:'+G.seed+':'+f.id,true);
 }
-function normalizeIdentities(){const seen=[];for(const e of G.emps){e.emblem=uniqueEmblem(e.emblem,e.col,seen,'state:'+G.seed+':'+e.id);seen.push(e.emblem);}for(const f of G.feds||[])federationIdentity(f);}
+function normalizeIdentities(load=false){const seen=[];for(const e of G.emps){const n=uniqueEmblem(e.emblem,e.col,seen,'state:'+G.seed+':'+e.id);if(!(load&&emblemLoadKeep(e.emblem,n)))e.emblem=n;seen.push(n);}for(const f of G.feds||[])federationIdentity(f);}
+/* SAVE8-GENEL-ONARIM.0: sonradan doğan devlette (ayrılıkçı / ardıl / kriz) col makeEmpire'dan SONRA değişir; kesintisiz oyunda
+   kayıtlı arma.primary eski renkte kalır. Gösterim zaten stateEmblem (primary = col) ile çizilir. Yüklemede, normalize edilmiş
+   biçimle yalnız primary'si ayrışan (ve onun da geçerli renk olduğu) kayıtlı arma aynen korunur → yükle → kaydet bayt eşit,
+   görünüm ve benzersizlik denetimi (seen = normalize biçim) aynı. Başka her fark eskisi gibi normalize edilir. */
+function emblemLoadKeep(v,n){
+ if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).join()!==Object.keys(n).join())return false;
+ return Object.keys(n).every(k=>k==='primary'?/^#[0-9a-f]{6}$/i.test(v.primary):v[k]===n[k]);
+}
 let EMBLEM_ROLL=0;
 function randomizeSetupEmblem(){
  const old=normalizeEmblem(CFG.emblem,CFG.color||RACES[CFG.race].col,'setup');
