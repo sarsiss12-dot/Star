@@ -1,0 +1,108 @@
+{
+ "src": "ulu-9-s11-m120.save.gz",
+ "pre": 10.5,
+ "post": 60,
+ "pick": {
+  "emp": 1,
+  "sys": 27,
+  "planet": 1,
+  "target": 41,
+  "stale": 656.1719511472917,
+  "fresh": 715.5719511472917,
+  "dist": 665.2836613732488,
+  "before": -1,
+  "after": 1
+ },
+ "setFocus": true,
+ "atLoad": {
+  "N": {
+   "reach": 656.1719511472917,
+   "claim": -1,
+   "enter": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true
+   },
+   "supply": {
+    "0": false,
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   }
+  },
+  "R": {
+   "reach": 715.5719511472917,
+   "claim": 1,
+   "enter": {
+    "0": false,
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   },
+   "supply": {
+    "0": false,
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   }
+  },
+  "saveSame": true,
+  "enterDiff": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "supplyDiff": []
+ },
+ "first": {
+  "save": null,
+  "rng": null
+ },
+ "months": [
+  {
+   "day": 3630,
+   "save": true,
+   "rng": true,
+   "claimN": 1,
+   "claimR": 1
+  },
+  {
+   "day": 3660,
+   "save": true,
+   "rng": true,
+   "claimN": -1,
+   "claimR": -1
+  }
+ ]
+}

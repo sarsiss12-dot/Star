@@ -1,9 +1,100 @@
 FAIL A1 N / R / R2 kilit adım: orta / 6 AI, 3 tohum, ay 8 + 15,5 gün kayıt, 75 gün her yarım gün Save8 + RNG, ay sonundan sonra _reach
+AssertionError [ERR_ASSERTION]: seed 11 yükle → kaydet
++ actual - expected
+
++ '{"v":8,"cfg":{"name":"Yeni Hanedan","race":"insan","traits":[],"size":"orta","shape":"sarmal","diff":"normal","seed":11,"color":null,"ethics":{"mil":0,"aut":0,"mat":0,"ahl":0},"civics":[],"origin":"standart","sigil":"simetrik","monoRes":"min","look":"humanoid","portraitVariant":0,"mizac":"yayilmaci","crisis":"normal","ruins":"orta","council":"normal","physio":"humanoid","pirates":true,"gates":true,"crisisPower":"normal","aiOrigins":true,"aiOriginChance":35,"randomEvents":true,"aiCount":6,"strategic":true},"day":255.5,"year":2210,"month":9,"seed":11,"log":[{"m":"Lyrianex taraması tamamlandı","c":"sci","d":37},{"m":"Xannar taraması tamamlandı","c":"sci","d":71.5},{"m":"Xaniapol taraması tamamlandı","c":"sci","d":105.5},{"m":"İlk temas: Feniava Hanedanı","c":"sci","d":150.5},{"m":"İlk temas: Demir Dişli Sürüsü","c":"sci","d":150.5},{"m":"YENİLGİ — Eshkrim muharebesi · kayıp 1 / düşman 0","c":"war","d":150.5}],"rs":-1588958206,"W":4912,"H":4912,"fleetJournal":[{"id":1,"day":30,"owner":3,"fleet":10,"reason":"disband","sys":35,"to":null,"power":182,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":2,"day":30,"owner":6,"fleet":19,"reason":"disband","sys":9,"to":null,"power":108,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wa
 FAIL A2 yükle → kaydet bayt bayt aynı (ulu / 9, ay 24 sonu ve +12,5 gün; ikinci yük)
+AssertionError [ERR_ASSERTION]: +0 gün ilk yük
++ actual - expected
+
++ '{"v":8,"cfg":{"name":"Yeni Hanedan","race":"insan","traits":[],"size":"ulu","shape":"sarmal","diff":"normal","seed":11,"color":null,"ethics":{"mil":0,"aut":0,"mat":0,"ahl":0},"civics":[],"origin":"standart","sigil":"simetrik","monoRes":"min","look":"humanoid","portraitVariant":0,"mizac":"yayilmaci","crisis":"normal","ruins":"orta","council":"normal","physio":"humanoid","pirates":true,"gates":true,"crisisPower":"normal","aiOrigins":true,"aiOriginChance":35,"randomEvents":true,"aiCount":9,"strategic":true},"day":720,"year":2212,"month":1,"seed":11,"log":[{"m":"Tariarus taraması tamamlandı","c":"sci","d":33.5},{"m":"Zoradex taraması tamamlandı","c":"sci","d":66.5},{"m":"İlk temas: Elyna Tahtı","c":"sci","d":71.5},{"m":"Elyna Tahtı Pyroogath anomalisini araştırdı — sinyali çözdü","c":"sci","d":100},{"m":"Pyroogath taraması tamamlandı","c":"sci","d":100.5},{"m":"Elyna Tahtı Tarrus anomalisini araştırdı — sinyali çözdü","c":"sci","d":134},{"m":"Tarrus taraması tamamlandı","c":"sci","d":134.5},{"m":"Athven taraması tamamlandı","c":"sci","d":168},{"m":"Wynnex taraması tamamlandı","c":"sci","d":200.5},{"m":"Jorovos-58 taraması tamamlandı","c":"sci","d":243.5},{"m":"Ellith taraması tamamlandı","c":"sci","d":278},{"m":"Feneizil taraması tamamlandı","c":"sci","d":310.5},{"m":"İlk temas: Navvive Birliği","c":"sci","d":31
 FAIL A3 ay ortası ambargo: yükleme uygulanmış lüks / mod / gelir / ticaret ağını erken düşürmez (N ile aynı); ilk ay sonu ikisi de günceller
+AssertionError [ERR_ASSERTION]: yüklemeden hemen sonra uygulanmış ekonomi N ile aynı
++ actual - expected
+
++ '[[{"min":12.45374,"ene":-11.515620000000002,"yiy":19.361930000000008,"ala":5.9967524999999995,"ara":19.857717,"etk":9.295,"tuk":13.017684000000001},{"minMul":0,"eneMul":0,"yiyMul":0,"alaMul":0,"araMul":0.1,"etkFlat":1,"eneFlat":0,"dmgMul":-0.05,"shMul":0,"hullMul":0,"spdMul":0,"growMul":0,"habFlat":0,"dipMul":0.35,"capFlat":0,"upMul":0,"buildMul":0,"colCost":0,"stab":0,"sensor":0,"capMul":0,"colShock":0,"foeSpd":0,"warTuk":0,"eDmgMul":0,"eShMul":0,"trustCap":10,"tradeMul":0,"opCost":0,"opBonus":0,"opRisk":0,"trustStart":0,"etkMul":0,"rofMul":0,"shipSpeed":0,"militaryBuildMul":0,"borderMul":0.25,"newColStab":25,"crisisDmg":0,"shipCost":0},{},0,15.373999999999999,null],[{"min":13.130418800000005,"ene":7.928808,"yiy":10.391459000000001,"ala":-0.77,"ara":6.184385999999999,"etk":9.33,"tuk":16.31344728},{"minMul":0.34,"eneMul":0,"yiyMul":0.1,"alaMul":0,"araMul":0.07,"etkFlat":0.99,"eneFlat":0,"dmgMul":0,"shMul":0,"hullMul":0,"spdMul":0,"growMul":0.55,"habFlat":0,"dipMul":-1.25,"capFlat":0,"upMul":0,"buildMul":0,"colCost":-0.2,"stab":37.5,"sensor":0,"capMul":0,"colShock":0,"foeSpd":0,"warTuk":0,"eDmgMul":0,"eShMul":0,"trustCap":15,"tradeMul":0.1,"opCost":0.15,"opBonus":0,"opRisk":0,"trustStart":0,"etkMul":0,"rofMul":0,"shipSpeed":0,"militaryBuildMul":0,"borderMul":0.25,"newColS
 FAIL A4 bozuk / düşmanca ekonomi alanı → yalnız o devlet eski yeniden hesap yolu; dünya yüklenir, değerler sonlu
+evalmachine.<anonymous>:1
+JSON.stringify(LOAD_KEEP_LAST)
+               ^
+
+ReferenceError: LOAD_KEEP_LAST is not defined
+    at evalmachine.<anonymous>:1:16
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/save8_genel_onarim0_test.js:70:27
+    at test (/home/user/Star/tests/save8_genel_onarim0_test.js:28:28)
+    at Object.<anonymous> (/home/user/Star/tests/save8_genel_onarim0_test.js:55:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
 FAIL A5 misafir aynası (mpVisible) eski yeniden hesap yolunda kalır
+evalmachine.<anonymous>:1
+loadKeepCapture({mpVisible:[]})
+^
+
+ReferenceError: loadKeepCapture is not defined
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/save8_genel_onarim0_test.js:74:45
+    at test (/home/user/Star/tests/save8_genel_onarim0_test.js:28:28)
+    at Object.<anonymous> (/home/user/Star/tests/save8_genel_onarim0_test.js:73:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
 FAIL A6 sunum yolları (UI.refresh sistem / filo, View.draw seçili filo + lojistik, runRecovery) Save8 / RNG / _reach yazmaz
+AssertionError [ERR_ASSERTION]: refresh sistem
++ actual - expected
+
++ '{"v":8,"cfg":{"name":"Yeni Hanedan","race":"insan","traits":[],"size":"ulu","shape":"sarmal","diff":"normal","seed":11,"color":null,"ethics":{"mil":0,"aut":0,"mat":0,"ahl":0},"civics":[],"origin":"standart","sigil":"simetrik","monoRes":"min","look":"humanoid","portraitVariant":0,"mizac":"yayilmaci","crisis":"normal","ruins":"orta","council":"normal","physio":"humanoid","pirates":true,"gates":true,"crisisPower":"normal","aiOrigins":true,"aiOriginChance":35,"randomEvents":true,"aiCount":9,"strategic":true},"day":41,"year":2210,"month":2,"seed":11,"log":[{"m":"Tariarus taraması tamamlandı","c":"sci","d":33.5}],"rs":502617898,"W":6881,"H":6881,"fleetJournal":[{"id":1,"day":30,"owner":3,"fleet":10,"reason":"disband","sys":61,"to":null,"power":182,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":2,"day":30,"owner":8,"fleet":27,"reason":"disband","sys":50,"to":null,"power":114,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":3,"day":30,"owner":9,"fleet":30,"reason":"disband","sys":69,"to":null,"power":110,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":4,"day":36.5,"owner":2,"fleet":9,"reason":"colonization","sys":0,"to":null,"power":30,
 FAIL A8 sonradan değişen devlet rengi (ayrılıkçı / ardıl deseni) ve mizaç önbelleği damgası yükle → kaydet bayt eşit; görünüm aynı
+AssertionError [ERR_ASSERTION]: yükle → kaydet
++ actual - expected
+
++ '{"v":8,"cfg":{"name":"Yeni Hanedan","race":"insan","traits":[],"size":"orta","shape":"sarmal","diff":"normal","seed":23,"color":null,"ethics":{"mil":0,"aut":0,"mat":0,"ahl":0},"civics":[],"origin":"standart","sigil":"simetrik","monoRes":"min","look":"humanoid","portraitVariant":0,"mizac":"yayilmaci","crisis":"normal","ruins":"orta","council":"normal","physio":"humanoid","pirates":true,"gates":true,"crisisPower":"normal","aiOrigins":true,"aiOriginChance":35,"randomEvents":true,"aiCount":6,"strategic":true},"day":40,"year":2210,"month":2,"seed":23,"log":[],"rs":1262335942,"W":4912,"H":4912,"fleetJournal":[{"id":1,"day":30,"owner":1,"fleet":4,"reason":"disband","sys":3,"to":null,"power":107,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":2,"day":30,"owner":2,"fleet":7,"reason":"disband","sys":18,"to":null,"power":149,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":3,"day":30,"owner":2,"fleet":9,"reason":"disband","sys":18,"to":null,"power":1614,"ships":1,"classes":{"zir":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":4,"day":30,"owner":5,"fleet":17,"reason":"disband","sys":19,"to":null,"power":186,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"comba
+FAIL A9 düşmanca Save8: sahte _reach / sahte sahip / bozuk stok / sahte ticaret bağı → çökme yok, sahte sınır yetkisi yok, sonlu stok, RNG yüklemede aynı
+AssertionError [ERR_ASSERTION]: sahte sys sahibi: zarf reddeder (eskiden ilk AI turunda çöküyordu)
+
+true !== false
+
+    at /home/user/Star/tests/save8_genel_onarim0_test.js:106:42
+    at test (/home/user/Star/tests/save8_genel_onarim0_test.js:28:28)
+    at Object.<anonymous> (/home/user/Star/tests/save8_genel_onarim0_test.js:98:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+FAIL A10 ay ortası lüks hakkını veren elenir: yükleme hakkı erken silmez / günlüğe yükleme gününü yazmaz; N / R Save8 + RNG ay sonu ötesi aynı
+AssertionError [ERR_ASSERTION]: yükle → kaydet
++ actual - expected
+
++ '{"v":8,"cfg":{"name":"Yeni Hanedan","race":"insan","traits":[],"size":"orta","shape":"sarmal","diff":"normal","seed":11,"color":null,"ethics":{"mil":0,"aut":0,"mat":0,"ahl":0},"civics":[],"origin":"standart","sigil":"simetrik","monoRes":"min","look":"humanoid","portraitVariant":0,"mizac":"yayilmaci","crisis":"normal","ruins":"orta","council":"normal","physio":"humanoid","pirates":true,"gates":true,"crisisPower":"normal","aiOrigins":true,"aiOriginChance":35,"randomEvents":true,"aiCount":6,"strategic":true},"day":104.5,"year":2210,"month":4,"seed":11,"log":[{"m":"Lyrianex taraması tamamlandı","c":"sci","d":37},{"m":"Xannar taraması tamamlandı","c":"sci","d":71.5}],"rs":118970716,"W":4912,"H":4912,"fleetJournal":[{"id":1,"day":30,"owner":3,"fleet":10,"reason":"disband","sys":35,"to":null,"power":182,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":2,"day":30,"owner":6,"fleet":19,"reason":"disband","sys":9,"to":null,"power":108,"ships":1,"classes":{"kor":1},"supply":1,"order":null,"combat":false,"wars":[],"shipments":0,"jobs":0},{"id":3,"day":37,"owner":4,"fleet":15,"reason":"colonization","sys":39,"to":null,"power":27,"ships":1,"classes":{"kol":1},"supply":1,"order":"kol","combat":false,"wars":[],"shipments":0,"jobs":0},{"id":4,"day":60,"owner":1,"flee
+FAIL A11 eski MP host kaydı (p36, federasyon reformu haberi): UI.instInfoRows çökmez (K0: const atama TypeError) ve tür adını gösterir
+ui.js:7975
+      const sub=ev==='motion'&&typeof FED_MOTIONS!=='undefined'&&FED_MOTIONS[kind]?fedName+' · '+FED_MOTIONS[kind].n:ev==='reformComplete'&&typeof FED_TYPES!=='undefined'&&FED_TYPES[kind=txt.slice(fedName.length+3)]?fedName+' · '+FED_TYPES[kind].n:ev?fedName:this.dayText(txt);
+                                                                                                                                                                                          ^
+
+TypeError: Assignment to constant variable.
+    at Object.instInfoRows (ui.js:7975:187)
+    at evalmachine.<anonymous>:1:19
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/save8_genel_onarim0_test.js:126:27
+    at test (/home/user/Star/tests/save8_genel_onarim0_test.js:28:28)
+    at Object.<anonymous> (/home/user/Star/tests/save8_genel_onarim0_test.js:124:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
 FAIL A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / canEnter N'den farklı (_reach kaydedilmiyor; BLOKE)
-GEÇEN: 0 KALAN: 8
+AssertionError [ERR_ASSERTION]: Save8 aynı (fark yalnız kaydedilmeyen _reach)
++ actual - expected
+
++ `{"v":8,"cfg":{"name":"Yeni Hanedan","race":"insan","traits":[],"size":"ulu","shape":"sarmal","diff":"normal","seed":11,"color":null,"ethics":{"mil":0,"aut":0,"mat":0,"ahl":0},"civics":[],"origin":"standart","sigil":"simetrik","monoRes":"min","look":"humanoid","portraitVariant":0,"mizac":"yayilmaci","crisis":"normal","ruins":"orta","council":"normal","physio":"humanoid","pirates":true,"gates":true,"crisisPower":"normal","aiOrigins":true,"aiOriginChance":35,"randomEvents":true,"aiCount":9,"strategic":true},"day":3610.5,"year":2220,"month":1,"seed":11,"log":[{"m":"Tariarus taraması tamamlandı","c":"sci","d":33.5},{"m":"Zoradex taraması tamamlandı","c":"sci","d":66.5},{"m":"İlk temas: Elyna Tahtı","c":"sci","d":71.5},{"m":"Elyna Tahtı Pyroogath anomalisini araştırdı — sinyali çözdü","c":"sci","d":100},{"m":"Pyroogath taraması tamamlandı","c":"sci","d":100.5},{"m":"Elyna Tahtı Tarrus anomalisini araştırdı — sinyali çözdü","c":"sci","d":134},{"m":"Tarrus taraması tamamlandı","c":"sci","d":134.5},{"m":"Athven taraması tamamlandı","c":"sci","d":168},{"m":"Wynnex taraması tamamlandı","c":"sci","d":200.5},{"m":"Jorovos-58 taraması tamamlandı","c":"sci","d":243.5},{"m":"Ellith taraması tamamlandı","c":"sci","d":278},{"m":"Feneizil taraması tamamlandı","c":"sci","d":310.5},{"m":"İlk temas:
+GEÇEN: 0 KALAN: 11
+EXIT 1
