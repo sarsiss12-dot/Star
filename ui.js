@@ -2271,6 +2271,15 @@ const UI = {
     this.seltag();
   },
   refresh(immediateSelection = false){
+    /* SAVE8-GENEL-ONARIM.0: arayüz yenilemesi salt okumadır. Kenar çubuğu
+       (ör. ortak harekât → aiView → borderPressure / totalPower) günlük güç /
+       baskı önbelleğinin damgasını yazıyordu; bu alanlar Save8'e girer ve aynı
+       gün içinde komutlar onu okur. Damgalar çağrıdan önceki hâline döner. */
+    if (!this._refreshPure && typeof aiWithPreservedPowerCache === 'function'){
+      this._refreshPure = true;
+      try { return aiWithPreservedPowerCache(() => this.refresh(immediateSelection)); }
+      finally { this._refreshPure = false; }
+    }
     if (this._diploWorld && this._diploWorld!==G.p){
       this.ensureDiploWorld();
       if (G.p && $('diploPane').classList.contains('show')) this.openDiplo();

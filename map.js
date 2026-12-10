@@ -10,6 +10,14 @@
    main.js'ten SONRA, ui.js'ten ÖNCE yüklenir (UI, View'i çağırır).
    ═══════════════════════════════════════════════════════════════════ */
 
+/* SAVE8-GENEL-ONARIM.0: seçili filonun lojistik / operasyon menzili çizim
+   önbelleği filo nesnesine SAYILMAZ (enumerable değil) yazılır. Eskiden
+   harita çizimi bu alanları Save8'e (fl[]) sokuyordu: kayıt, haritanın son
+   karede ne çizdiğine bağlıydı ve yükleme onları siliyordu. */
+function mapHideCache(o, k, v){
+  Object.defineProperty(o, k, {value:v, writable:true, configurable:true, enumerable:false});
+}
+
 const ART = (() => {
   const cache = new Map();
   function cv(w,h){
@@ -1815,6 +1823,14 @@ const View = {
   },
 
   draw(t){
+    /* SAVE8-GENEL-ONARIM.0: çizim salt okumadır; sınır / sahiplik çizimi
+       borderPressure → totalPower üzerinden Save8'e giren günlük güç / baskı
+       damgalarını yazıyordu. Damgalar çizimden önceki hâline döner. */
+    if (!this._drawPure && typeof aiWithPreservedPowerCache === 'function'){
+      this._drawPure = true;
+      try { return aiWithPreservedPowerCache(() => this.draw(t)); }
+      finally { this._drawPure = false; }
+    }
     /* ═══ FAZ 86C.4H-R4: HAFİF AŞAMA TAKİBİ ═══
        Her karede LOG YAZMAZ, piksel TARAMAZ — yalnız birkaç alan
        günceller. Ayrıntılı rapor dönüş/hata/kurtarma anında
@@ -2800,7 +2816,7 @@ const View = {
       const fe = G.emps[f.e];
       if (fe && !fe.dead){
         if (f._logiAt !== G.day){
-          f._logiAt = G.day;
+          mapHideCache(f, '_logiAt', G.day);
           const ulasilir = new Set(), liman = [];
           for (const sy of G.sys){
             if (f.e === 0 && !sy.seen.includes(0)) continue;
@@ -2810,8 +2826,8 @@ const View = {
             if (typeof isSupplyNode === 'function' && isSupplyNode(fe, sy))
               liman.push(sy.id);
           }
-          f._logiNet = ulasilir;
-          f._logiPort = liman;
+          mapHideCache(f, '_logiNet', ulasilir);
+          mapHideCache(f, '_logiPort', liman);
         }
         const net = f._logiNet || new Set();
         const portlar = f._logiPort || [];
@@ -2887,14 +2903,14 @@ const View = {
       if (fe && !fe.dead){
         /* Menzildeki sistemleri günde bir hesapla */
         if (f._opAt !== G.day){
-          f._opAt = G.day;
+          mapHideCache(f, '_opAt', G.day);
           const liste = [];
           for (const sy of G.sys){
             if (!sy.seen.includes(f.e) && f.e === 0) continue;   // görmediğimiz yer
             const sup = fleetSupply(fe, {sys: sy.id, ships: f.ships, e: f.e});
             if (sup >= .55) liste.push(sy.id);                   // savaşabilir
           }
-          f._opList = liste;
+          mapHideCache(f, '_opList', liste);
         }
         const liste = f._opList || [];
         if (liste.length){
