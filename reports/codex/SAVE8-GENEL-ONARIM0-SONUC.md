@@ -1,6 +1,6 @@
 # SAVE8-GENEL-ONARIM.0 — sonuç
 
-Görev: `SAVE8-GENEL-ONARIM0.md` (görev dalı `claude/stars-save8-genel-onarim0-gorev` @ `544b0864`). Sabit taban K0 = PR #106 `bbd24e3c81ecc402f6cb4415cb7f40e2378d2a8f`. Çalışma dalı `claude/stars-save8-genel-onarim0`. Kimlik değişmedi: 96h10p58 / MP.8.9b57, Save8 v8, MP paket 4, protokol 1. Yeni Save8 alanı yok, v9 yok, ZIP / etiket / sürüm yok, main / Render dokunulmadı. Manifest yalnız SHA.
+Sabit kontrol K0, PR #106 kaynak commit’i `bbd24e3c81ecc402f6cb4415cb7f40e2378d2a8f`. Görev dalı `claude/stars-save8-genel-onarim0-gorev`, `544b08641730e95039a18f3b85988c19091d703b`. Codex, çalışma dalı `claude/stars-save8-genel-onarim0` üzerindeki sekiz Claude commit’ini `9f13ac5a77c10a652a1df2bd068c8815dcee62ea` HEAD’inden devraldı. Doğrulanan ürün kaynak commit’i `395697fa425347efae54d5b7b65e3f68debe6e62`. Son kanıt ve rapor commit’i taslak PR’ın HEAD’inde. Oyun 96h10p58 / MP.8.9b57, Save8 v8, MP paket 4, protokol 1. [Görev belgesi](../../SAVE8-GENEL-ONARIM0.md) · [Taslak PR #107](https://github.com/sarsiss12-dot/Star/pull/107)
 
 Kaynaklar: PR #94 / #95 Save8 araştırmaları (alan sınıfları, 500/42 gün 5426,5 / 5430 / 6069 vakası), PR #106 TE4 / TD7 bulguları.
 
@@ -8,7 +8,7 @@ Kaynaklar: PR #94 / #95 Save8 araştırmaları (alan sınıfları, 500/42 gün 5
 
 ⟨KAPI-TABLOSU⟩
 
-**Özet:** Güvenle kapatılabilen yükleme farkları kapatıldı: aynı Save8'den yüklenen dünya artık ekonomiyi (gelir, mod, kapasite, lüks, ticaret, bakım, AI önbellek damgaları), lüks hakkını, elenmiş devletlerin donmuş önbelleklerini, mizaç damgasını, arma rengini ve kayıt alan sırasını kesintisiz oyunla (N) aynı bırakır; sunum yolları (UI.refresh, View.draw, runRecovery) Save8 / RNG / `_reach` yazmaz. Ölçülen her N / R / R2 koşusunda Save8 + RNG eşit. **Kapanmayan P0:** `sys._reach` (askerî sınır / ikmal yetkisi), oyuncunun görüş kümesi (`G.vis` / `G._sensorVision`) ve `_incomeDetail` Save8'de yok; ay ortası değişiklikten sonra kaydedilen dünyada R bu girdileri ilk aylık yenilemeye kadar N'den farklı görür. Kalıcı çözüm yeni (isteğe bağlı) Save8 alanı ister → **kullanıcı kararı** (§4). Bu yüzden Save8 bütün olarak **KISMEN**.
+**Genel kabul KISMEN.** Geçerli kayıtların uygulanmış gelir, mod, lüks, ticaret ve bakım değerleri korunuyor. Sunum testleri `UI.refresh`, `View.draw` ve geçerli sınır indeksi bulunan `runRecovery` için Save8 ve RNG yazımı göstermedi. Kesintisiz oyunla her koşulda eşdeğerlik, Save8 v8’de bulunmayan uygulanmış sınır, görüş ve ağ geliri girdileri nedeniyle açık. Bu alanların eklenmesi ayrı kullanıcı kararıdır (§4). Uzun kampanya ve performans sonuçları §6 ve §10’da.
 
 ## 1. Yükleme yolu (güncel satırlar, aday)
 
@@ -67,10 +67,10 @@ A/A gözlemci (`research/save8-genel-onarim0/aa-gozlemci.cjs`): gözlemcili ve �
 Doğrulama (her devlet ayrı; biri tutmazsa yalnız o devlet K0 yeniden hesap yolunda):
 - `mods`: 18 zorunlu anahtar sonlu, |değer| ≤ 1e6; kayıttaki durumla `recalcMods` sonucu ile aynı anahtar kümesi ve her mod / kapasite için |kayıt − taze| ≤ 0,3 + %5 (N'de ay içi zamana bağlı sapma ölçüldü: en çok çarpan 0,028, istikrar 0,19; 2400 örnek, 61 farklı). Sahte kalkan 50, hasar +0,9, kapasite 9999 → reddedilir (A4).
 - `inc` 7 kaynak sonlu; `luxury` / `luxOwn` yalnız bilinen lüks ve `true`; her `luxury` ya `luxOwn` ya `luxImport` kaynaklı; `luxImport` veren başka, var olan devlet.
-- `trade` / `_trCache` biçimi, `mul ∈ [0, TRADE_CAP]`; damgalar ≤ gün; `luxGrant` yalnız geçerli mal + başka var olan veren (aksi hâlde K0 temizleme yolu).
+- `trade` ve `_trCache` için `mul ∈ [0, TRADE_CAP]`, geçerli sistem uçları ve varsa geçerli sistem kimliklerinden oluşan `path` aranır. Bozuk bir kayıtlı hat, devralınan adayda `View.draw` içinde `G.sys[id].x` okumasını çökertiyordu. A12 eski yeniden hesap yoluna düşen tek devleti, değişmeyen stok ve RNG’yi, çizimin tamamlanmasını doğruluyor. Damgalar kayıt gününü aşamaz. `luxGrant` geçerli mal ve mevcut başka bir devlet ister. [Ham negatif kontrol](evidence/save8-genel-onarim0/hedefli/bozuk-hat-once.log)
 - Misafir aynası (`mpVisible`) korunmaz (A5).
 
-Kanıt: A3 (ay ortası ambargo: yükleme uygulanmış lüks / mod / gelir / ticaret ağını erken düşürmez; ilk ay sonu ikisi de günceller), A10 (ay ortası elenen lüks veren: hak ve günlük ay sonuna kadar kayıttaki gibi), A1 / A2 (her yarım gün Save8 + RNG), E1–E3 (§6). İlk gerçek tick ve ilk gerçek ayda filo gücü, bakım, enerji / Etki, `tradeInfo` ve `EconomyLedger` aynı: Save8 SHA her yarım gün eşit olduğundan bunların hepsi (Save8'de) eşit; RNG eşit. Yüklemede RNG çekimi 0 (A9, E4 111/111). İkinci üretim / çift ödeme yok: yükleme stok değiştirmez (E4 stok 111/111), devam R2 = R = N.
+A3’te ay ortası ambargo sonrasında lüks ve ekonomik etkiler ilk ay sonuna kadar korunuyor. A10’da elenen lüks sağlayıcısına ait hak ve günlük yine ilk ay sonunda güncelleniyor. A1 ve A2 yarım günlük Save8 ve RNG eşitliğini, E3 filo gücü ve ülke kasasını doğrudan, E4 eski kayıt stoklarını ve RNG’yi ölçüyor. [Hedefli test](evidence/save8-genel-onarim0/hedefli/save8_genel_onarim0.log)
 
 Eski v8: kayıt p58 öncesi biçimlerden geliyorsa (ör. p37 `luxGrant` bonusu uygulanmamış) alanlar tutarlıysa korunur, bonus ilk aylık yenilemede gelir; tutarsız / geçersizse K0 yolu (L7: geçersiz kayıt temizlenir + bonus yüklemede). Eski kayıt için tam tarihsel eşdeğerlik iddia edilmez.
 
@@ -82,7 +82,7 @@ Eski v8: kayıt p58 öncesi biçimlerden geliyorsa (ör. p37 `luxGrant` bonusu u
 - Doğal ölçüm (`research/save8-genel-onarim0/reach-tani.cjs`, s500/16-s404-m180, 360 gün, her 5 gün kayıt anı): 72 kayıt anının 61'inde en az bir sistemde yükleme `_reach`'i N'den farklı (en çok 11 sistem); 6 anda `claimOf` sahibi değişen sistem (2) ve 7 devlet için `canEnter` farkı. Bu farklar çoğu kayıtta ilk ay yenilemesinde emilir: örn. gün 5480'de (5 sistem farklı) kaydedilip 240 gün devam eden N / R Save8 + RNG eşit (`nr.cjs` pre=80).
 - Kontrollü (`reach-kontrollu.cjs`): ay ortası Garnizon odağı (ulu-9 s123 m120, s11 m120; tersi s11 m180) → R'de `claimOf` / `canEnter` / `isSupplyNode` N'den farklı; 60 gün içinde Save8 ayrışması gözlenmedi, ama ayrışmamanın garantisi yok (filo geçişi / ikmal o pencerede sınanırsa farklı karar verilir).
 - Kalıcı negatif test: `tests/save8_genel_onarim0_test.js` A7 — ay ortası motorun kendi `setFocus`'u sonrası R `claimOf` / `canEnter` N'den farklı. Test farkın VARLIĞINI sabitler; kapandığı gün bu test güncellenmelidir.
-- 500/42 tarihsel kayıt (E3) ve 100/9 / 500/16 matrisinde (E2) ay ortası kayıtların bir kısmında yüklemede 2–9 sistem `_reach` farkı var, ilk ay sonu yenilemesinden sonra hepsinde `_reach` + Save8 + RNG eşit (§6).
+- Tarihsel 500/42 kaydının gün 5426,5 anında dokuz sistemin `_reach` değeri farklı (§6). Doğal matris, kaydedilen durum ile kayda girmeyen sınır ve görüş girdilerinin sonuçlarını ayrı gösteriyor.
 
 **Yetki etkisi.** Bayat pencerede R ile N farklı `canEnter` / ikmal / sınır teması görebilir; bu yeni bir yetkisiz geçiş YARATMAZ (R'nin gördüğü, N'nin bir sonraki ay sonunda göreceği güncel kuraldır) ama N ile aynı karar garantisi de yoktur. Ticari hak (PR #105 pakt transiti) askerî hakka dönüşmez: `canEnter` ticaret iznini okumaz (değişmedi). Oyuncu 0 görüşü (`G.vis`) aynı biçimde yüklemede yeniden kurulur; aday bu yeniden kurulumda `seen` / `nativeChart` / gözlem geçmişine yazmaz (K0 yazıyordu → kalıcı fark), ama bayat penceredeki görüş farkı kalır. Bu yüzden "sensör bilgisi farkı 0" iddia EDİLMEZ.
 
@@ -128,7 +128,9 @@ Fiziksel Android, gerçek WAN / LAN, canlı Render: **NOT RUN**. Otomasyon saha 
 
 ## 12. Değişen dosyalar
 
-⟨DOSYALAR⟩
+- `main.js` yükleme envanteri, doğrulama, eski hesap yolu, uygulanan ekonominin ve keşif kayıtlarının korunması. Codex’in ürün düzeltmesi kayıtlı ticaret bağlantılarının doğrulanması.
+- `map.js` ve `ui.js` sunum önbellekleri. `ui.js` ayrıca eski reform haberi kartının çökmesini önler. `diplomacy.js`, `inbox.js` ve `news.js` yüklemede korunacak alan sırası.
+- `tests/` altında Save8, eşdeğerlik, koruma ve gerçek MP kontrolleri. `research/save8-genel-onarim0/` altında deney düzenekleri. `RELEASE-MANIFEST.json` yalnız ilgili dosya özetlerini günceller. [Manifest çıktısı](evidence/save8-genel-onarim0/hedefli/verify-release.txt)
 
 ## 13. Açık kalanlar
 

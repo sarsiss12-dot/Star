@@ -11,6 +11,7 @@ const {runtime}=require(path.resolve(__dirname,'../../tests/helpers/runtime'));
 const [root,src,preT,postT,outF]=process.argv.slice(2);
 const pre=Number(preT),post=Number(postT);const OBS=process.env.GOZLEM!=='0';const MONTHLY=process.env.GOZLEM==='ay';
 const R2ON=process.env.R2!=='0';const DETAIL=Number(process.env.DETAY||3);
+const WITNESS=process.env.TANIK==='1';
 const sha=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
 const readSave=f=>{const b=fs.readFileSync(f);return (f.endsWith('.gz')?zlib.gunzipSync(b):b).toString('utf8');};
 function mk(){const h=runtime({root:path.resolve(root)});h.run('G.autoSave=false;');return h;}
@@ -44,10 +45,25 @@ const L=state(R);out.atLoad={save:T.sha===L.sha,rng:T.rng===L.rng,reach:T.reach=
 if(R2){const L2=state(R2);out.atLoad.r2Save=L2.sha===L.sha;out.atLoad.r2Rng=L2.rng===L.rng;out.atLoad.r2Reach=L2.reach===L.reach;
   out.atLoad.r2Diff=L2.sha===L.sha?null:diff(L.raw,L2.raw,DETAIL*4);}
 const arms={R,R2};const firsts={R:{},R2:{}};
+function witness(h){
+  const before=state(h);
+  const facts=JSON.parse(h.run(`JSON.stringify({
+    day:G.day, rng:RND_STATE, council:G.council,
+    fronts:G.warLedger?.fronts?.map(f=>({id:f.id,campaign:f.campaign,sides:f.sides,opened:f.opened,ended:f.ended})),
+    emps:G.emps.map(e=>[e.id,e.res.ene,e.res.etk,e.inc?.ene,e.inc?.etk,e.mods?.shMul,e.fleetUp,e.fleetAlloyUp]),
+    fleets:G.fleets.map(f=>[f.id,f.e,f.sys,f.ships.length,fleetPower(f)])
+  })`));
+  const after=state(h);
+  if(before.raw!==after.raw||before.rng!==after.rng||before.reach!==after.reach)throw Error('Gözlemci oyun durumuna yazdı');
+  return {...facts,sha256:createHash('sha256').update(before.raw).digest('hex')};
+}
+function witnesses(){return {N:witness(N),R:witness(R),R2:R2?witness(R2):null};}
+if(WITNESS)out.witnesses=[witnesses()];
 for(let i=0;i<post*2;i++){
   const prevMonth=Math.floor(N.run('G.day')/30);
   step(N);step(R);if(R2)step(R2);
   const day=N.run('G.day');const mEnd=Math.floor(day/30)>prevMonth;
+  if(WITNESS&&(i===0||mEnd||i===post*2-1))out.witnesses.push(witnesses());
   if(!OBS&&i<post*2-1)continue;
   if(MONTHLY&&!mEnd&&i>=4&&i<post*2-1)continue;
   const n=state(N);const row={day,m:mEnd};
