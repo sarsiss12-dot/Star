@@ -11,6 +11,7 @@
    A5  misafir aynası (mpVisible) eski yolda: loadKeepCapture null
    A6  sunum yolları (UI.refresh sistem paneli, View.draw seçili filo lojistik katmanı, runRecovery) Save8 / RNG / _reach'e yazmaz
    A8  sonradan değişen devlet rengi (arma.primary) ve mizaç damgası (_persAt) yükle → kaydet bayt eşit, görünüm aynı
+   A9  düşmanca Save8 (sahte _reach / sahip / stok / ticaret bağı): çökme yok, sahte sınır yok, stok sonlu, yükleme RNG çekmez
    A7  Kapı B negatif kontrol (BLOKE kanıtı): ay ortası motorun setFocus'u (Garnizon) — kaydedilmeyen _reach yüzünden R'de claimOf /
        canEnter N'den farklı. Bu fark bu fazda KAPANMADI (Save8'de alan yok; yeni alan kullanıcı kararı); test farkın VARLIĞINI sabitler. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),{runtime}=require('./helpers/runtime');
@@ -53,14 +54,19 @@ test('A4 bozuk / düşmanca ekonomi alanı → yalnız o devlet eski yeniden hes
   const N=fresh(11,'orta',6);steps(N,5*30+7);const base=JSON.parse(N.run('serialize()'));
   const cases=[['mods.eneMul NaN',e=>{e.mods.eneMul=null;}],['mods.shMul 1e9',e=>{e.mods.shMul=1e9;}],['bilinmeyen lüks',e=>{e.luxury={sahte:true};}],
     ['luxImport geçersiz devlet',e=>{e.luxImport={[Object.keys(LUX)[0]]:99};}],['trade.mul sınır dışı',e=>{e.trade.mul=7;}],['gelecek _powAt',e=>{e._powAt=base.day+5;}],
-    ['inc eksik',e=>{delete e.inc.ene;}],['_prof bozuk',e=>{e._prof={war:'x'};}]];
+    ['inc eksik',e=>{delete e.inc.ene;}],['_prof bozuk',e=>{e._prof={war:'x'};}],
+    /* aralık içi ama tutarsız: kayıttaki durumla yeniden hesaptan uzak mod / kaynaksız lüks / kendinden ithalat */
+    ['mods.shMul 50 (1e6 sınırı içinde)',e=>{e.mods.shMul=50;}],['mods.dmgMul +0,9',e=>{e.mods.dmgMul+=.9;}],['cap 9999',e=>{e.cap=9999;}],
+    ['kaynaksız lüks',e=>{e.luxury={...e.luxury,tuz:true};delete e.luxOwn.tuz;delete e.luxImport.tuz;}],['kendinden ithalat',e=>{e.luxImport={tuz:e.id};e.luxury={...e.luxury,tuz:true};}]];
   const LUX=JSON.parse(N.run('JSON.stringify(LUXURY)'));
   for(const [name,mut] of cases){const d=JSON.parse(JSON.stringify(base));mut(d.emps[1]);const R=load(JSON.stringify(d));
-    const v=JSON.parse(R.run('JSON.stringify({keep:loadKeepCapture({}).length,m:G.emps[1].mods,inc:G.emps[1].inc,lux:G.emps[1].luxury,tm:G.emps[1].trade.mul})'));
+    const v=JSON.parse(R.run('JSON.stringify({m:G.emps[1].mods,inc:G.emps[1].inc,lux:G.emps[1].luxury,tm:G.emps[1].trade.mul})'));
     assert(Object.values(v.m).every(Number.isFinite),name+': modlar sonlu');assert(Math.abs(v.m.shMul)<5&&Math.abs(v.m.eneMul)<5,name+': mod makul');
     assert(Object.values(v.inc).every(Number.isFinite),name+': gelir sonlu');assert(Object.keys(v.lux).every(k=>LUX[k]),name+': lüks katalogda');
     assert(v.tm>=0&&v.tm<=2,name+': ağ çarpanı');
-    const ref=load(JSON.stringify(base));assert.equal(R.run('JSON.stringify(G.emps[2].mods)'),ref.run('JSON.stringify(G.emps[2].mods)'),name+': başka devlet korunur');}
+    const ref=load(JSON.stringify(base));assert.equal(R.run('JSON.stringify(G.emps[2].mods)'),ref.run('JSON.stringify(G.emps[2].mods)'),name+': başka devlet korunur');
+    assert.deepEqual(JSON.parse(R.run('JSON.stringify(LOAD_KEEP_LAST)')),{kept:JSON.parse(ref.run('JSON.stringify(LOAD_KEEP_LAST)')).kept-1,rejected:1},name+': yalnız bozuk devlet eski yola');
+    assert.notEqual(R.run('G.emps[1].mods.shMul'),50,name);assert(R.run('G.emps[1].cap')<9999,name+': kapasite');assert.notEqual(R.run('G.emps[1].luxImport.tuz'),1,name+': kendinden ithalat yok');}
 });
 test('A5 misafir aynası (mpVisible) eski yeniden hesap yolunda kalır',()=>{
   const N=fresh(11,'orta',6);assert.equal(N.run('loadKeepCapture({mpVisible:[]})'),null);assert.equal(N.run('Array.isArray(loadKeepCapture({}))'),true);
@@ -86,6 +92,22 @@ test('A8 sonradan değişen devlet rengi (ayrılıkçı / ardıl deseni) ve miza
   /* Geçersiz arma alanı eskisi gibi normalize edilir */
   N.run("G.emps[4].emblem={v:1,shape:'yok',symbol:'star',pattern:'plain',primary:'#ffffff',secondary:'#000000',federation:false};");
   const R2=load(N.run('serialize()'));assert.notEqual(R2.run('G.emps[4].emblem.shape'),'yok','geçersiz şekil normalize');
+});
+test('A9 düşmanca Save8: sahte _reach / sahte sahip / bozuk stok / sahte ticaret bağı → çökme yok, sahte sınır yetkisi yok, sonlu stok, RNG yüklemede aynı',()=>{
+  const N=fresh(42,'orta',6);steps(N,4*30+11);const base=JSON.parse(N.run('serialize()'));const clean=load(JSON.stringify(base));
+  const cases=[['sahte sys._reach',d=>{d.sys.forEach(x=>{x._reach=99999;x.reach=99999;});}],
+    ['sahte sys sahibi',d=>{d.sys[3].o=999;}],['stok null / metin',d=>{d.emps[1].res.ene=null;d.emps[2].res.min='1e9';}],
+    ['ticaret bağı ölü devlete',d=>{if(d.emps[1].trade)d.emps[1].trade.links=[{to:99,vol:1e9,trips:1e9}];}],
+    ['mods dizi',d=>{d.emps[1].mods=[1,2,3];}],['inc metin',d=>{d.emps[2].inc={ene:'x'};}]];
+  for(const [name,mut] of cases){const d=JSON.parse(JSON.stringify(base));mut(d);const raw=JSON.stringify(d);
+    const h=runtime({root:ROOT});h.sb.S=raw;let ok;try{ok=h.run('deserialize(S)');}catch(e){assert.fail(name+': yükleme istisnası '+e.message);}
+    if(name==='sahte sys sahibi'){assert.equal(ok,false,name+': zarf reddeder (eskiden ilk AI turunda çöküyordu)');assert.equal(h.run('saveLoadReject().code'),'system');continue;}
+    if(!ok)continue;   /* reddedilen kayıt: mevcut yükleyici kararı (değişmedi) */
+    h.run('G.autoSave=false');assert.equal(h.run('RND_STATE'),base.rs,name+': yükleme RNG çekmez');
+    if(name==='sahte sys._reach')assert.equal(reach(h),reach(clean),name+': _reach kayıttan okunmaz, yeniden hesaplanır');
+    if(name==='ticaret bağı ölü devlete')assert.equal(h.run('LOAD_KEEP_LAST.rejected')>=0,true);
+    steps(h,30);assert.equal(h.run('G.emps.every(e=>e.dead||Object.values(e.res||{}).every(Number.isFinite))'),true,name+': 30 gün sonra stok sonlu');
+    assert.equal(h.run('G.emps.every(e=>e.dead||Object.values(e.mods||{}).every(Number.isFinite))'),true,name+': mod sonlu');}
 });
 test('A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / canEnter N\'den farklı (_reach kaydedilmiyor; BLOKE)',()=>{
   let found=null;

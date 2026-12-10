@@ -8605,7 +8605,8 @@ function loadKeepValid(e,n,day){
   if(!rec(e.mods)||!LOAD_KEEP_MODS.every(k=>fin(e.mods[k]))||!Object.values(e.mods).every(v=>fin(v)&&Math.abs(v)<=1e6))return false;
   if(!rec(e.inc)||!['min','ene','yiy','ala','ara','etk','tuk'].every(k=>fin(e.inc[k])))return false;
   if(!fin(e.cap)||e.cap<0||!lux(e.luxury)||!lux(e.luxOwn)||!rec(e.luxImport))return false;
-  if(!Object.entries(e.luxImport).every(([k,v])=>Object.hasOwn(LUXURY,k)&&Number.isInteger(v)&&v>=0&&v<n))return false;
+  if(!Object.entries(e.luxImport).every(([k,v])=>Object.hasOwn(LUXURY,k)&&Number.isInteger(v)&&v>=0&&v<n&&v!==e.id&&G.emps[v]&&!G.emps[v].dead))return false;
+  if(!Object.keys(e.luxury).every(k=>e.luxOwn[k]===true||Object.hasOwn(e.luxImport,k)))return false;
   if(!trade(e.trade)||!(e._trCache===undefined||e._trCache===null||trade(e._trCache)))return false;
   if(!['fleetUp','fleetAlloyUp','adminCost','foodNeed','cgNeed','_powC','_press'].every(k=>opt(e[k])))return false;
   if(!['_powAt','_pressAt','_supAt','_gateAt','_trAt'].every(k=>stamp(e[k])))return false;
@@ -8613,14 +8614,29 @@ function loadKeepValid(e,n,day){
   if(!(e._prof===undefined||e._prof===null||rec(e._prof)&&Object.values(e._prof).every(fin)))return false;
   return e.structs===undefined||rec(e.structs);
 }
+/* Kayıtlı mod / kapasite, KAYITTAKİ durumla (kayıtlı lüks seti dahil) yeniden hesaplanan değerle tutarlı olmalı. Kesintisiz oyunda
+   ay içi sapma yalnız zamana bağlı etkilerden gelir (ölçülen en büyük: çarpan 0,03, istikrar 0,19); tolerans 0,3 + %5.
+   Sahte büyük değer (ör. kalkan 1e6) ya da eksik / fazla anahtar → o devlet eski yeniden hesap yolunda. recalcMods RNG çekmez;
+   devletin kendi alanları çağrıdan sonra aynen geri konur (yükleyici hemen ardından kendi recalcMods'unu zaten yapar). */
+function loadKeepModsMatch(e){
+  const own=Object.keys(e),ds=own.map(k=>[k,Object.getOwnPropertyDescriptor(e,k)]);let ok=false;
+  try{const m=e.mods,cap=e.cap;recalcMods(e);const x=e.mods,tol=v=>.3+.05*Math.abs(v);
+    ok=Object.keys(m).length===Object.keys(x).length&&Object.keys(x).every(k=>Object.hasOwn(m,k)&&Math.abs(m[k]-x[k])<=tol(x[k]))&&Math.abs(cap-e.cap)<=tol(e.cap);}
+  catch(err){ok=false;}
+  for(const k of Object.keys(e))if(!own.includes(k))delete e[k];for(const [k,dd] of ds)Object.defineProperty(e,k,dd);
+  return ok;
+}
+let LOAD_KEEP_LAST=null;   // tanı (kayda girmez): son yüklemede korunan / eski yola düşen devlet sayısı
 function loadKeepCapture(d){
-  if(Array.isArray(d.mpVisible))return null;
-  const keep=[];
+  LOAD_KEEP_LAST=null;if(Array.isArray(d.mpVisible))return null;
+  const keep=[];let rejected=0;
   for(const e of G.emps){
-    if(!e||e.dead||!loadKeepValid(e,G.emps.length,G.day))continue;
+    if(!e||e.dead)continue;
+    if(!loadKeepValid(e,G.emps.length,G.day)||!loadKeepModsMatch(e)){rejected++;continue;}
     const pers=Object.hasOwn(PERSONAS,e._pers)&&Number.isInteger(e._persAt)&&e._persAt>=0&&e._persAt<=(G.memAge||0)?[e._pers,e._persAt]:!Object.hasOwn(e,'_pers')&&!Object.hasOwn(e,'_persAt')?'yok':null;
     keep.push([e,LOAD_KEEP_FIELDS.map(k=>Object.getOwnPropertyDescriptor(e,k)),pers]);
   }
+  LOAD_KEEP_LAST={kept:keep.length,rejected};
   return keep;
 }
 function loadKeepRestore(keep){
@@ -8698,7 +8714,10 @@ function validSaveEnvelope(d){
       !Number.isInteger(d.month) || d.month < 1 || d.month > 12) return loadReject('envelope', 'date', 'year/month');
   const badSys = d.sys.findIndex((s,i) => !(s && Number.isInteger(s.i) && s.i === i &&
       Number.isFinite(s.x) && Number.isFinite(s.y) &&
-      Array.isArray(s.p) && s.p.every(record) && Array.isArray(s.l)));
+      Array.isArray(s.p) && s.p.every(record) && Array.isArray(s.l) &&
+      /* SAVE8-GENEL-ONARIM.0: sistem sahibi -1 ya da var olan devlet (kesintisiz oyunda hep böyle; 156 kayıt / 43.675 sistem).
+         Sahte sahip (ör. 999) eskiden kabul edilip ilk AI turunda çöküyordu (wildTurn G.emps[owner].wild). */
+      (s.o === undefined || Number.isInteger(s.o) && s.o >= -1 && s.o < d.emps.length)));
   if (badSys >= 0) return loadReject('envelope', 'system', 'sys[' + badSys + ']');
   const badEmp = d.emps.findIndex((e,i) => !(e && Number.isInteger(e.id) && e.id === i &&
       record(e.res) && BASE_RESOURCE_IDS.every(k => Number.isFinite(e.res[k])) &&
