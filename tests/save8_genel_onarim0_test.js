@@ -13,6 +13,7 @@
    A8  sonradan değişen devlet rengi (arma.primary) ve mizaç damgası (_persAt) yükle → kaydet bayt eşit, görünüm aynı
    A9  düşmanca Save8 (sahte _reach / sahip / stok / ticaret bağı): çökme yok, sahte sınır yok, stok sonlu, yükleme RNG çekmez
    A10 ay ortası lüks hakkını veren elenir: hak ve günlük ay sonuna kadar kayıttaki gibi (yükleme erken silmez)
+   A11 eski MP host kaydı: federasyon reformu haberi UI.instInfoRows'u çökertmez (K0 TypeError)
    A7  Kapı B negatif kontrol (BLOKE kanıtı): ay ortası motorun setFocus'u (Garnizon) — kaydedilmeyen _reach yüzünden R'de claimOf /
        canEnter N'den farklı. Bu fark bu fazda KAPANMADI (Save8'de alan yok; yeni alan kullanıcı kararı); test farkın VARLIĞINI sabitler. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),{runtime}=require('./helpers/runtime');
@@ -119,6 +120,11 @@ test('A10 ay ortası lüks hakkını veren elenir: yükleme hakkı erken silmez 
   assert.equal(R.run(`G.emps[${pick[0]}].luxGrant[${JSON.stringify(pick[2])}]`),pick[1],'hak ay sonuna kadar kayıtta');
   for(let i=0;i<60;i++){N.run(STEP);R.run(STEP);assert.equal(sha(R.run('serialize()')),sha(N.run('serialize()')),'gün '+N.run('G.day'));assert.equal(R.run('RND_STATE'),N.run('RND_STATE'));}
   assert.equal(N.run(`JSON.stringify((G.emps[${pick[0]}].luxGrantLog||[]).at(-1).why)`),'"dead"','ay sonunda biter');
+});
+test('A11 eski MP host kaydı (p36, federasyon reformu haberi): UI.instInfoRows çökmez (K0: const atama TypeError) ve tür adını gösterir',()=>{
+  const fs=require('fs');const R=load(fs.readFileSync(path.join(__dirname,'../reports/claude/evidence/mp-waron0/regresyon/P/P/stars-host-oyun-ici.sav'),'utf8'));
+  const rows=JSON.parse(R.run('JSON.stringify(UI.instInfoRows().filter(x=>/:reformComplete:/.test(x.key)))'));
+  assert.ok(rows.length>=1,'reform haberi kartı');assert.match(rows[0].sub,/ · /,'federasyon · tür');
 });
 test('A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / canEnter N\'den farklı (_reach kaydedilmiyor; BLOKE)',()=>{
   let found=null;
