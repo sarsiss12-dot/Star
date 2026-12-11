@@ -46,8 +46,8 @@ Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya �
 | Kapı | Durum | Kanıt |
 |---|---|---|
 | C4 Eski v8 | TAMAM | 42/42 yükleme, ikinci yükleme ve 30 gün. Beş arşiv misafir kaydındaki fark yalnız eksik ilişki puanları |
-| C5 Doğal matris | KISMEN | Tohum 11 ve 100/9 tohum 42 tamam. Tohum 42’nin K0 ile sonraki aylardaki alan karşılaştırması ve diğer üç koşu sürüyor |
-| C6 Chromium | KISMEN | DA 9/9, DB 9/9, N 9/9, R 5/5, J 5/5 ve I 4/4. Kalan senaryolar sürüyor |
+| C5 Doğal matris | KISMEN | Tohum 11 ve 100/9 tohum 42/123 tamam. İki 500/16 koşusu ve K0 ile alan karşılaştırmaları sürüyor |
+| C6 Chromium | KISMEN | DA 9/9, DB 9/9, N 9/9, R 5/5, J 5/5, I 4/4, TD500 10/10, BR/BR500 7/7 ve AM 7/7. İlk TD 8/10. Tekrar ve kalan senaryolar sürüyor |
 | C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
 | C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
 | C8 Saha | NOT RUN | Fiziksel Android, LAN/WAN ve canlı Render |
@@ -62,6 +62,8 @@ DA ve DB, gerçek Chromium’da yerel relay ile aynı odaya yeniden bağlanma ve
 
 I, yerel üretim relay ve iki Chromium misafiriyle 500 sistem / 16 AI üzerinde sekiz dakika koştu. Pencere kapalıyken uzun misafir durması gözlenmedi. Beklemeye yol açan açık pencere uyarı gösterdi. Ayna ve yeni sensör görüşü, gizlilik, arka plana geçiş, yeniden bağlantı ve kayıt sonrası kabul geçti. [I ham günlük](evidence/save8-iliski-nan0/mp/I.txt)
 
+TD ilk 100 sistem koşusunda iki zaman aşımı verdi. TD6 yeni sekmenin katılım önkoşulunu 30 saniyede göremedi. TD8 pakt iptali sonrası misafir formunun beklenen hücre durumunu 5 saniyede göremedi. Aynı koşuda TD7 yeni oda Save8/RNG ve gerçek kargoların tek teslimi geçti. 500 sistem TD, TD6 ve TD8 dahil 10/10 geçti. İlk 100 sistem koşusunun kanıtı ve değişmeyen zaman sınırlarıyla ayrı K0/aday tekrarları korunuyor. [TD 100 ilk koşu](evidence/save8-iliski-nan0/mp/TD.txt) · [TD 500](evidence/save8-iliski-nan0/mp/TD500.txt)
+
 ## C7 · CPU
 
 Aynı ay 120 arşiv girdilerinde A/A ve dengeli A/B/B/A. Aşağıdaki değerler Node işlem CPU süresi, milisaniye. Her kolda 12 tam ay örneği alındı. İki ölçekte de ay sonu Save8 SHA ve RNG K0/aday eşit.
@@ -71,7 +73,7 @@ Aynı ay 120 arşiv girdilerinde A/A ve dengeli A/B/B/A. Aşağıdaki değerler 
 | 100 / 9 | 967,7 → 1.033,5 | 1.093,4 → 1.284,9 | +%6,8 / +%17,5 | +%0,5 / +%4,7 |
 | 500 / 16 | 4.600,4 → 4.538,1 | 5.163,9 → 5.151,2 | −%1,4 / −%0,2 | +%0,6 / −%2,4 |
 
-100/9 ısıtılmış 10 örneklik tekrarında işlem CPU medyanı −%0,8, p95 +%28,0. A/A +%1,3 p95 farkı verdi. Dahili `aiTurn` çağrı sayısı 10/10 ve medyan süre 191,9 → 192,1 ms. Testte tek yüksek aday örneğinde ay CPU 1.140,3 ms ve `aiTurn` 417,3 ms. Bu örnek kanıtta tutuldu. Daha uzun tekrar sürüyor. İlişki döngüsü kaynak düzeyinde ayrıca ölçüldü. 9 ve 16 AI'da normal sentetik ay medyanı sırasıyla 0,58→0,61 µs ve 2,09→2,31 µs. Eksik girdili durumda 0,61→0,70 µs ve 2,12→2,59 µs. Sentetik süre ve bütün ay ölçümü farklı sorulara cevap verir. Kod yeni tarama veya kare başına iş eklemiyor. [A/A](evidence/save8-iliski-nan0/cpu/ay-aa.json) · [A/B](evidence/save8-iliski-nan0/cpu/ay-ab.json) · [Isıtılmış tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar.json) · [İlişki döngüsü](evidence/save8-iliski-nan0/cpu/iliski.json)
+100/9 ısıtılmış 10 örneklik tekrarında işlem CPU medyanı −%0,8, p95 +%28,0. A/A +%1,3 p95 farkı verdi. Dahili `aiTurn` çağrı sayısı 10/10 ve medyan süre 191,9 → 192,1 ms. Testte tek yüksek aday örneğinde ay CPU 1.140,3 ms ve `aiTurn` 417,3 ms. Bu örnek kanıtta tutuldu. Ayrı 24 örneklik ısıtılmış ölçümde işlem CPU medyanı +%0,7, p95 +%1,6. A/A p95 −%4,8. Ana iş parçacığı p95 −%7,4 ve `aiTurn` p95 −%4,9. İlk p95 sıçraması ısıtılmış uzun tekrarda yeniden görülmedi. 100 sistemde soğuk VM ile 20 örneklik ayrıca bir tekrar sürüyor. İlişki döngüsü kaynak düzeyinde ayrıca ölçüldü. 9 ve 16 AI'da normal sentetik ay medyanı sırasıyla 0,58→0,61 µs ve 2,09→2,31 µs. Eksik girdili durumda 0,61→0,70 µs ve 2,12→2,59 µs. Sentetik süre ve bütün ay ölçümü farklı sorulara cevap verir. Kod yeni tarama veya kare başına iş eklemiyor. [A/A](evidence/save8-iliski-nan0/cpu/ay-aa.json) · [A/B](evidence/save8-iliski-nan0/cpu/ay-ab.json) · [Isıtılmış 10 tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar.json) · [Isıtılmış 24 tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar24.json) · [İlişki döngüsü](evidence/save8-iliski-nan0/cpu/iliski.json)
 
 ## Ayrı Save8 kararları
 
