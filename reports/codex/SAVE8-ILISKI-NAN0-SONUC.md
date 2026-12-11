@@ -47,12 +47,14 @@ Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya �
 |---|---|---|
 | C4 Eski v8 | Sürüyor | 42 arşiv kaydı, ayrıca gün 7215,5 gerçek K0 kaydının adayda 60 gün devamı |
 | C5 Doğal matris | KISMEN | Tohum 11 tamam, 100/9 ve 500/16 tohum 42/123 koşuları sürüyor |
-| C6 Chromium | Sürüyor | Ayrı host/B/C bağlamları, yerel relay, görevdeki sıra |
+| C6 Chromium | KISMEN | DA ve DB 9/9 + 9/9, diğer senaryolar sürüyor |
 | C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
 | C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
 | C8 Saha | NOT RUN | Fiziksel Android, LAN/WAN ve canlı Render |
 
 [Manifest doğrulaması](evidence/save8-iliski-nan0/verify-release.log)
+
+DA ve DB, gerçek Chromium’da yerel relay ile aynı odaya yeniden bağlanma ve Save8’den yeni oda yollarını geçti. DB’de gün ve RNG eşit, iki yükleme kendi arasında kararlı. İlk kayıt ile yeni oda arasında önceki PR #107’de de bulunan tek alan farkı boş `world.council.pariahs` nesnesi. [DA](evidence/save8-iliski-nan0/mp/DA.txt) · [DB](evidence/save8-iliski-nan0/mp/DB.txt) · [DB kayıt farkı](evidence/save8-iliski-nan0/mp/DB-save8-fark.json) · [Misafir dönüş ekranı](evidence/save8-iliski-nan0/mp/DA-donus.png)
 
 ## Ayrı Save8 kararları
 

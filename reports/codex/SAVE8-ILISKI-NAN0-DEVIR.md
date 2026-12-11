@@ -20,3 +20,37 @@ python3 tools/verify-release.py
 ```
 
 İkinci hedefli Node komutu K0'da beklenen başarısızlığı üretir. C2 doğrulanmadan geniş koşu başlatılmadı. Kaynak ve araştırma araçları Save8 biçimi, MP paketi/protokolü ve sürüm kimliğini korur. Canlı yayın için ayrı karar gerekir.
+
+## Kabul koşuları
+
+C4 arşiv listeleri PR #107'nin denetlenmiş 34 + 8 Save8 v8 girdisini kullanır. Sonraki komut ayrıca bu işte yeniden üretilen, iki `null` ilişki taşıyan K0 kaydını adayda yükle–kaydet–yükle olarak izler.
+
+```bash
+mapfile -t eski < <(node -e 'for(const f of ["girdiler","ek-girdiler"]) for(const x of require("./reports/codex/evidence/save8-genel-onarim0/eski/"+f+".json")) console.log(x.file)')
+node research/save8-genel-onarim0/eski-kayit.cjs "$PWD" "$K0" "$K/eski-42.json" "${eski[@]}"
+GOZLEM=ay node research/save8-genel-onarim0/nr.cjs "$PWD" "$K/k0-7215.5.save.gz" 0 60 "$K/eski-K0-devam.json"
+
+mkdir -p "$K/ek"
+for tohum in 42 123; do
+  node research/save8-iliski-nan0/dogal.cjs "$PWD" ulu 9 "$tohum" 60,120,180,204,240 "$K/ek/ulu-$tohum.json"
+  node research/save8-iliski-nan0/dogal.cjs "$PWD" s500 16 "$tohum" 60,120,180,204,240 "$K/ek/s500-$tohum.json"
+done
+node research/save8-iliski-nan0/matris.cjs reports/codex/evidence/save8-genel-onarim0/e2 "$K/ek" > "$K/matris.json"
+```
+
+Chromium yerel relay koşuları sırayla ve ayrı host/misafir tarayıcı bağlamlarında çalışır. Her iki Node çalışma ağacında aynı `tests` bağımlılıkları erişilebilir olmalı.
+
+```bash
+STARS_CHROMIUM_PATH=/usr/bin/chromium bash research/ticaret-saha-mp-tamamlama0/regresyon.sh "$K/mp" DA DB N R J I TD TD500 BR BR500 AM AM500 TE TE500
+(cd "$K0" && STARS_TEST_WORKERS=3 STARS_TEST_TIMEOUT_MS=180000 STARS_TEST_LOGS="$K/node-k0" node tests/run-all.js)
+STARS_TEST_WORKERS=3 STARS_TEST_TIMEOUT_MS=180000 STARS_TEST_LOGS="$K/node-aday" node tests/run-all.js
+```
+
+Node çıktısında FAIL, TIMEOUT ve NOT RUN durumları ayrıdır. Ağ yalıtımlı ilk çalıştırma `spawnSync git EPERM` verdiği için koşu kesildi. Karşılaştırma aynı Node sürümünde ve iki ağaçta aynı ayarlarla başlatıldı.
+
+```bash
+p=reports/codex/evidence/p56-kabul0/perf/girdi
+N=12 OUT="$K/ay-aa.json" node research/save8-genel-onarim0/yukleme-abba.cjs "$K0" "$K0" "$p/ulu-11-m120.save.gz" "$p/s500-11-m120.save.gz"
+N=12 OUT="$K/ay-ab.json" node research/save8-genel-onarim0/yukleme-abba.cjs "$K0" "$PWD" "$p/ulu-11-m120.save.gz" "$p/s500-11-m120.save.gz"
+node research/save8-iliski-nan0/iliski-cpu.cjs "$K0" "$PWD" "$K/iliski.json"
+```

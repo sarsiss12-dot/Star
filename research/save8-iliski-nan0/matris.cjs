@@ -8,13 +8,14 @@ const rows = [];
 for (const name of ['ulu-42','ulu-123','s500-42','s500-123']) {
   const k0 = read(archive, name);
   const aday = read(candidate, name);
+  if (aday.checkpoints.length !== 5) throw new Error(`Eksik aday koşusu: ${name}`);
   for (const c of aday.checkpoints) {
     const prior = k0.checkpoints.find(row => row.month === c.month);
     const samples = c.samples;
     const delta = samples.flatMap(s => {
       const k = prior.samples.find(row => row.day === s.day);
       return k ? [{day:s.day, same:[k.N,k.R,k.R2].map((hash, i) => hash === s.sha[i]),
-        rng:s.rng.every(x => x === k.rng)}] : [];
+        rng:s.rng.every((x, i) => x === k.rng[i])}] : [];
     });
     rows.push({name, month:c.month,
       saveDiffBefore:prior.samples.some(s => !s.NR.save || !s.NR2.save),
