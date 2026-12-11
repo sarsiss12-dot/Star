@@ -46,7 +46,7 @@ Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya �
 | Kapı | Durum | Kanıt |
 |---|---|---|
 | C4 Eski v8 | TAMAM | 42/42 yükleme, ikinci yükleme ve 30 gün. Beş arşiv misafir kaydındaki fark yalnız eksik ilişki puanları |
-| C5 Doğal matris | KISMEN | Tohum 11 ve 100/9 tohum 42/123 tamam. İki 500/16 koşusu ve K0 ile alan karşılaştırmaları sürüyor |
+| C5 Doğal matris | KISMEN | Tohum 11, 100/9 tohum 42/123 ve 500/16 tohum 42 tamam. 500/16 tohum 123 sürüyor |
 | C6 Chromium | TAMAM (tekrarla) | 14 senaryonun her biri adayda geçti. İlk 99 PASS / 2 FAIL. TD ilk aday 8/10, aday tekrarı 9/10, K0 8/10 ve sınırı koruyan aday tanısı 10/10 |
 | C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
 | C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
@@ -69,6 +69,8 @@ TE ve TE500’de yetkisiz komut ve bozuk kimlik reddedildi. TE4 öncesi ve sonra
 ## C5 · Ek doğal galaksiler
 
 100/9 tohum 42’nin 180 aylık kesintisiz K0/aday karşılaştırmasında ilk fark gün 4710. Küllerden Doğan Konfederasyon (11) → Boşluk Akbabaları (10) ilişkisi K0 belleğinde `NaN`, adayda 1,2. Temas ve savaş iki kolda kapalı. Sonraki 23 ay sınırında fark aynı ilişki alanıyla sınırlı ve 180 aylık RNG bütünüyle eşit. N/R/R2 gözleminde ay 120, 180, 204 ve 240’ta kalan Save8 bayt farklarının ayrıştırılan verisinde alan farkı yok. Tohum 123’te adayın beş kontrol noktasında ve 25 örneğinde N/R/R2 Save8 ve RNG eşit. Bu tohumun kesintisiz K0/aday karşılaştırmasında ilk fark gün 1950. Hür Yıldızlar Meclisi (11) → Kızıl Pençe Çetesi (10) ilişkisi K0’da `NaN`, adayda 0,3. Temas ve savaş iki tarafta kapalı. Ölçülen 120 ay sonunda, RNG her ay eşit ve alan farkı yalnız bu ilişki puanı. [42 kesintisiz alan izi](evidence/save8-iliski-nan0/dogal/ek/ulu-42-kapsam.json) · [42 N/R/R2](evidence/save8-iliski-nan0/dogal/ek/ulu-42.json) · [123 N/R/R2](evidence/save8-iliski-nan0/dogal/ek/ulu-123.json) · [123 kesintisiz alan izi](evidence/save8-iliski-nan0/dogal/ek/ulu-123-kapsam.json)
+
+500/16 tohum 42'nin beş kontrol noktası ve 25 örneğinde RNG ve R/R2 baytları eşit. Arşivlenmiş K0 ile karşılaştırılabilen 20 örneğin tamamında, üç kolun her birinin kendi Save8 SHA ve RNG değeri adayda eşit. Ay 180/204/240'taki N/R bayt farkı ayrıştırılmış alan farkı vermedi. Stok/Etki, temas, savaş, pakt, geçiş/transit izinleri, ambargo, vasallık ve filo/cephe imzaları N/R/R2 içinde korundu. [500/16 tohum 42](evidence/save8-iliski-nan0/dogal/ek/s500-42.json)
 
 ## C7 · Node regresyonu
 

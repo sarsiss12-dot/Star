@@ -62,3 +62,11 @@ node research/save8-iliski-nan0/eski-fark.cjs "$K0" "$PWD" "$K/eski-42.json" "$K
 node research/save8-iliski-nan0/dogal-fark.cjs "$K0" "$PWD" ulu 9 42 180 "$K/ulu-42-kapsam.json"
 N=24 node research/save8-iliski-nan0/ay-cpu-tekrar.cjs "$K0" "$PWD" "$p/ulu-11-m120.save.gz" "$K/ulu-tekrar24.json"
 ```
+
+```bash
+node research/save8-iliski-nan0/node-fark.cjs "$K/node-k0/summary.json" "$K/node-aday/summary.json" > "$K/node-fark.json"
+NODE_OPTIONS=--require="$PWD/research/save8-iliski-nan0/td8-tani.cjs" STARS_CHROMIUM_PATH=/usr/bin/chromium \
+  bash research/ticaret-saha-mp-tamamlama0/regresyon.sh "$K/mp-tani" TD
+```
+
+TD8 tanısı 5 saniye sınırını ve sonucu korur. Hücreler süresinde temizlenmezse ek gözlemler yazılır ve aynı hata fırlatılır. Mevcut aday tanısı 3.575 ms'de geçti.
