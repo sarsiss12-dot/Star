@@ -1,0 +1,180 @@
+{
+ "root": "/workspace/Star-save8-iliski-nan",
+ "src": {
+  "file": "k0-7215.5.save.gz",
+  "sha": "a048a3a688f3d45f"
+ },
+ "pre": 0,
+ "post": 60,
+ "saveDay": 7215.5,
+ "saveSha": "a048a3a688f3d45f",
+ "saveRng": -1707075182,
+ "load": {
+  "R": {
+   "sha": "a048a3a688f3d45f",
+   "rng": -1707075182
+  },
+  "R2": {
+   "sha": "a048a3a688f3d45f",
+   "rng": -1707075182
+  }
+ },
+ "steps": [
+  {
+   "day": 7216,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7216.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7217,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7217.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7230,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7260,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7275.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  }
+ ],
+ "first": {
+  "R": {},
+  "R2": {}
+ },
+ "months": [
+  {
+   "day": 7230,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 989362189
+  },
+  {
+   "day": 7260,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 718444801
+  }
+ ],
+ "atLoad": {
+  "save": true,
+  "rng": true,
+  "reach": true,
+  "saveDiff": null,
+  "reachDiff": [],
+  "reachDiffN": 0,
+  "r2Save": true,
+  "r2Rng": true,
+  "r2Reach": true,
+  "r2Diff": null
+ },
+ "ms": 78999,
+ "final": {
+  "day": 7275.5,
+  "N": "d2f729f36d4485b0",
+  "R": "d2f729f36d4485b0",
+  "R2": "d2f729f36d4485b0",
+  "rng": [
+   718444801,
+   718444801,
+   718444801
+  ]
+ }
+}

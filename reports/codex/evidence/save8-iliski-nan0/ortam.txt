@@ -1,0 +1,4 @@
+Linux 6.18.64 x86_64 GNU/Linux
+v24.22.1
+Chromium 155.0.8059.79 built on Debian GNU/Linux 13 (trixie)
+200000 100000

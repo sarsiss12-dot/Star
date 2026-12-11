@@ -1,0 +1,59 @@
+# SAVE8-İLİŞKİ-NaN.0 — Sonuç
+
+## Kaynak ve karar
+
+| Kaynak | Commit |
+|---|---|
+| PR #107 kanonik kontrolü (K0) | `2b36e7229e93c778900ca1d3aaa6fb055467953a` |
+| PR #107 son ürün commit'i | `395697fa425347efae54d5b7b65e3f68debe6e62` |
+| Sabit görev başı | `b12dc6e4ac57c78510ecbdacee15536410047a40` |
+| Aday ürün ve hedefli testler | `c198ff55c07775777d1a3a93819ae06eec5243ec` |
+
+PR #107'nin ürün ve rapor commit'leri arasında çalışma zamanı aynıdır. Görev commit'i 2b36e72 üzerine görev belgesini ekler. GitHub'da iki başlangıç referansı doğrulandı. Teslim dalı `codex/stars-save8-iliski-nan0`, hedefi `codex/stars-save8-iliski-nan0-gorev`. Oyun `96h10p58 / MP.8.9b57`, Save8 v8, MP paket 4 ve protokol 1. Yayın kapalı. [Sabit görev](../../SAVE8-ILISKI-NAN0.md) · [Taslak PR #108](https://github.com/sarsiss12-dot/Star/pull/108)
+
+**Hedeflenen ilişki kusuru kapandı.** 100 sistem / 9 AI / tohum 11'de gün 6690'daki iki geçersiz ilişki yazımı kaynağında düzeltildi. Gün 7230 ve 60 günlük devam kesitindeki Save8/RNG eşitliği doğrulandı. Önceden bilinen canlı görüş farkı hedef senaryoda yeniden görüldü. Genel Save8 kabulü açık. [K0 ve aday ham ölçümleri](evidence/save8-iliski-nan0/dogal/)
+
+## C1 · K0 ve kök neden — TAMAM
+
+K0'da gün 6690'da Bağımsız Kolonyal Lig (Eshdeth I, devlet 12), ay geçişinde `monthTick → economyTick → advanceMonthlyWorld → secessionTick → secede → makeEmpire` çağrı zinciriyle doğuyor. `rel` boş bir nesne. `secede` yaşayan normal devletler için iki yönlü temas ve nötr puan açıyor. Ölü, korsan ve kriz devletlerini atlıyor. `balkanize` aynı iki istisnayı kullanıyor ve kontrollü fikstürde aynı kusura ulaşıyor. Doğal koşudaki doğum `secede` üzerinden. [Doğum izi](evidence/save8-iliski-nan0/dogal/k0-iz.json) · [Ayrılıkçı doğuş](../../economy.js#L2759) · [Bölünme](../../diplomacy.js#L9071)
+
+Devlet 12'nin ilk aylık `aiTurn` turunda Enkaz Avcıları (10, korsan) ve Kadim Açlık (11, kriz) yaşıyor. Temas ve savaş iki yönde kapalı. Devlet 12'nin ilişki anahtarları ilk yazımdan önce 0–9. İlk okuma `undefined`, ilk yazım her iki çiftte de K0 `ai.js:2234` satırında `NaN`. `clamp` karşılaştırmaları `NaN`'yi geçerli sayıya çevirmiyor. Doğal kurulum, ilk temas ve kriz doğumunda ayrı politikalar bulunuyor. Hata ilişki sürüklenmesi bu doğum istisnasını okuduğunda oluşuyor. [İlk yazım ve yığın](evidence/save8-iliski-nan0/dogal/k0-iz.json) · [İlişki nesnesi ve ilk temas](../../main.js#L2797)
+
+Gün 7215,5'te K0 kesintisiz N kolu bellekte `NaN`, R ve R2 `null` tutuyor. `JSON.stringify`, `NaN`'yi `null` yazdığı için o anda dosyalar bayt bayt eşit. İlk ayda `null + 0,3` sonlu sonuç üretince eşitlik gün 7230'da bozuluyor. N'de iki değer `NaN`, R/R2'de ikisi de 0,3. Gün 7260 ve 7275,5'te R/R2 0,6. RNG tüm ölçümlerde eşit. K0 gözlemcili ve çıplak koşu 242 aylık örnekte ve beş N/R/R2 örneğinin tamamında aynı. [Çıplak K0](evidence/save8-iliski-nan0/dogal/k0-yalin.json) · [Gözlemci ve kapsam karşılaştırması](evidence/save8-iliski-nan0/dogal/kapsam.json)
+
+## C2 · Dar düzeltme ve doğal tanık — TAMAM
+
+Mevcut aylık ilişki döngüsü okunan değer sonluysa onu kullanıyor. Eksik veya sonlu olmayan değer için doğum politikasındaki nötr 0 tabanını alıyor ve mevcut savaş −2 / barış +1,2 veya +0,3 sürüklenmesini uyguluyor. Aynı ilişki sınırları ve ölü/kendi devleti istisnası kullanılıyor. Diplomatik temas, savaş, pakt ve izin durumunu atayan kod bu işte değişmedi. Serileştirme veya yükleme adımı müdahale etmiyor. Kayda alan veya RNG çekimi eklenmedi. [Düzeltme](../../ai.js#L2230)
+
+| Gün | K0 N/R/R2, iki ilişki de | Aday N/R/R2, iki ilişki de | Aday ortak Save8 SHA-256 öneki | N/R/R2 RNG |
+|---:|---|---|---|---:|
+| 7215,5 | NaN / null / null | 5,4 / 5,4 / 5,4 | `76ba1e71ab7c00f3` | −1707075182 |
+| 7216 | NaN / null / null | 5,4 / 5,4 / 5,4 | `88775a9a1c3d8cfe` | −1707075182 |
+| 7230 | NaN / 0,3 / 0,3 | 5,7 / 5,7 / 5,7 | `6be071c8fdccfa5a` | 989362189 |
+| 7260 | NaN / 0,6 / 0,6 | 6,0 / 6,0 / 6,0 | `dbe22efff674b7b9` | 718444801 |
+| 7275,5 | NaN / 0,6 / 0,6 | 6,0 / 6,0 / 6,0 | `e8be181092de142c` | 718444801 |
+
+Yuvarlanmış tablonun tam değerleri ve üç kolun ayrı SHA'ları ham JSON'da. Aday ilk yazımda 0,3 üretir. Gün 6689,5'te K0/aday ham kaydı aynı. Gün 7215,5'te K0/aday karşılaştırmasının tek alan farkı iki hedef ilişkidir. 242 aylık RNG, oyuncu enerjisi ve Etki, devlet/filo/cephe sayılarında fark görülmedi. 60 günlük aday devamında N/R/R2 stok ve Etki, filo/cephe içeriği, savaş, temas, ittifak, pakt, sınır geçişi, ticari transit, ambargo ve vasallık özetleri eşit. PR #107 oyuncu tanığında iki AI puanı oyuncuya yansımadı. Adayda da oyuncu ilişkisi hedefli testte değişmedi. [Aday iz](evidence/save8-iliski-nan0/dogal/aday-iz.json) · [K0/aday alan farkı](evidence/save8-iliski-nan0/dogal/kapsam.json) · [Önceki oyuncu tanığı](evidence/save8-genel-onarim0/e2/ulu-11-m240-etki.json)
+
+**Bağımsız görüş farkı.** Adayda gün 7215,5 ve 7216'da N ile R/R2 canlı oyuncu görüşü (`G.vis`) farklı. Gün 7230'da kümeler eşit. K0 oyuncu tanığında beş sistem (5, 13, 73, 82, 84) ve dört yabancı filo yüklenmiş kolda görünüyordu. Adayda ölçülen görüş kümesi farkı ayrı bir açık olarak sürüyor. Bu tanıkta yüklemede `_reach` ve sağlayıcı sensör kümeleri eşit. [Aday ölçümleri](evidence/save8-iliski-nan0/dogal/aday-iz.json) · [Önceki görünürlük tanığı](evidence/save8-genel-onarim0/e2/ulu-11-m240-etki.json)
+
+## C3 · Kontrollü kapsam ve bozuk girdiler — TAMAM
+
+Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya ölü devlet ve temassız korsan/kriz hedefi konarak sınandı. Kurucu puanı −75/−70, ölü devlet istisnası, iki yönlü temas/savaş, pakt/ambargo, federasyon, vasallık ve oyuncunun hedefe ilişkin puanı korundu. K0'da yalnız eksik iki girdisi nötr hazırlanmış ayrı kontrolle bütün aday Save8 baytları ve RNG eşit. Yapay null, eksik/sparse ilişki, metin ve sonlu olmayan sayı testlerinde geçerli yükleme, aynı stok/RNG ve aylık nötr sürüklenme görüldü. Aday 4 PASS, K0 4 beklenen FAIL. Tarihsel PERF.2 kaynak denetimi yalnız bu tam kod bloğunu eski karşılığıyla kıyaslayabiliyor. [Hedefli test](../../tests/save8_iliski_nan0_test.js) · [Aday](evidence/save8-iliski-nan0/dogal/hedef-aday.log) · [Negatif kontrol](evidence/save8-iliski-nan0/dogal/hedef-k0.log)
+
+## C4–C8 · Kabul durumu
+
+| Kapı | Durum | Kanıt |
+|---|---|---|
+| C4 Eski v8 | Sürüyor | 42 arşiv kaydı, ayrıca gün 7215,5 gerçek K0 kaydının adayda 60 gün devamı |
+| C5 Doğal matris | KISMEN | Tohum 11 tamam, 100/9 ve 500/16 tohum 42/123 koşuları sürüyor |
+| C6 Chromium | Sürüyor | Ayrı host/B/C bağlamları, yerel relay, görevdeki sıra |
+| C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
+| C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
+| C8 Saha | NOT RUN | Fiziksel Android, LAN/WAN ve canlı Render |
+
+[Manifest doğrulaması](evidence/save8-iliski-nan0/verify-release.log)
+
+## Ayrı Save8 kararları
+
+PR #107 genel matriste 48 kontrol noktasının 22'sinde Save8 ayrışması bildirdi. Yapılan düzeltme o kümedeki ay 240 ilişki tanığına yöneliktir. `sys._reach`, `G.vis` / `G._sensorVision`, `_incomeDetail` / `e.incNet` ve diğer Save8 farkları ayrı karar gerektirir. D-1 liman görünürlüğü, E-1 süre göstergesi, AFL-1 ticaret tahmini ve genel ilk yükleme/host CPU kabulü aynı şekilde açık. [PR #107 sonuç raporu](SAVE8-GENEL-ONARIM0-SONUC.md)
