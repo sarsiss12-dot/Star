@@ -47,7 +47,7 @@ Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya �
 |---|---|---|
 | C4 Eski v8 | TAMAM | 42/42 yükleme, ikinci yükleme ve 30 gün. Beş arşiv misafir kaydındaki fark yalnız eksik ilişki puanları |
 | C5 Doğal matris | KISMEN | Tohum 11 ve 100/9 tohum 42/123 tamam. İki 500/16 koşusu ve K0 ile alan karşılaştırmaları sürüyor |
-| C6 Chromium | KISMEN | DA 9/9, DB 9/9, N 9/9, R 5/5, J 5/5, I 4/4, TD500 10/10, BR/BR500 ve AM/AM500 ayrı ayrı 7/7, TE/TE500 ayrı ayrı 6/6. TD ilk aday 8/10, aday tekrarı 9/10 ve K0 8/10. TD8 sayacı tanısı sürüyor |
+| C6 Chromium | TAMAM (tekrarla) | 14 senaryonun her biri adayda geçti. İlk 99 PASS / 2 FAIL. TD ilk aday 8/10, aday tekrarı 9/10, K0 8/10 ve sınırı koruyan aday tanısı 10/10 |
 | C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
 | C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
 | C8 Saha | NOT RUN | Fiziksel Android, LAN/WAN ve canlı Render |
@@ -62,13 +62,17 @@ DA ve DB, gerçek Chromium’da yerel relay ile aynı odaya yeniden bağlanma ve
 
 I, yerel üretim relay ve iki Chromium misafiriyle 500 sistem / 16 AI üzerinde sekiz dakika koştu. Pencere kapalıyken uzun misafir durması gözlenmedi. Beklemeye yol açan açık pencere uyarı gösterdi. Ayna ve yeni sensör görüşü, gizlilik, arka plana geçiş, yeniden bağlantı ve kayıt sonrası kabul geçti. [I ham günlük](evidence/save8-iliski-nan0/mp/I.txt)
 
-TD ilk 100 sistem koşusunda iki zaman aşımı verdi. TD6 yeni sekmenin katılım önkoşulunu 30 saniyede göremedi. TD8 pakt iptali sonrası misafir formunun beklenen hücre durumunu 5 saniyede göremedi. Aynı koşuda TD7 yeni oda Save8/RNG ve gerçek kargoların tek teslimi geçti. 500 sistem TD, TD6 ve TD8 dahil 10/10 geçti. Aynı sınırlarla aday tekrarı TD6’yı geçti ve TD8’de kaldı (9/10). Sabit K0 iki aynı kontrolü de aynı satırlarda zaman aşımıyla bitirdi (8/10). Beş saniyelik TD8 kabulü 100 sistemde açık. Ham kanıtlardaki sentetik oda kodları maskelendi, karar ve zamanlar korundu. [TD 100 ilk koşu](evidence/save8-iliski-nan0/mp/TD.txt) · [TD 500](evidence/save8-iliski-nan0/mp/TD500.txt) · [TD aday tekrarı](evidence/save8-iliski-nan0/mp/TD-tekrar-aday.txt) · [TD K0 tekrarı](evidence/save8-iliski-nan0/mp/TD-tekrar-k0.txt)
+TD ilk 100 sistem koşusunda iki zaman aşımı verdi. TD6 yeni sekmenin katılım önkoşulunu 30 saniyede göremedi. TD8 pakt iptali sonrası misafir formunun beklenen hücre durumunu 5 saniyede göremedi. Aynı koşuda TD7 yeni oda Save8/RNG ve gerçek kargoların tek teslimi geçti. 500 sistem TD, TD6 ve TD8 dahil 10/10 geçti. Aynı sınırlarla aday tekrarı TD6’yı geçti ve TD8’de kaldı (9/10). Sabit K0 iki aynı kontrolü de aynı satırlarda zaman aşımıyla bitirdi (8/10). Üçüncü aday koşusu, 5 saniye sınırını değiştirmeyen salt okunur tanıyla 10/10 geçti ve TD8 formu 3.575 ms’de temizlendi. İlk zaman aşımları K0’da da görüldüğü için yeni gerileme olarak sınıflandırılmadı. Bu koşu, zaman aşımının iç nedenini saptamadı. Ham kanıtlardaki sentetik oda kodları maskelendi, karar ve zamanlar korundu. [TD 100 ilk koşu](evidence/save8-iliski-nan0/mp/TD.txt) · [TD 500](evidence/save8-iliski-nan0/mp/TD500.txt) · [TD aday tekrarı](evidence/save8-iliski-nan0/mp/TD-tekrar-aday.txt) · [TD K0 tekrarı](evidence/save8-iliski-nan0/mp/TD-tekrar-k0.txt) · [TD aday tanısı](evidence/save8-iliski-nan0/mp/TD-tani-aday.txt)
 
 TE ve TE500’de yetkisiz komut ve bozuk kimlik reddedildi. TE4 öncesi ve sonrası Save8 SHA ve RNG eşit. Geçerli hediyede konvoy oluştu. [TE](evidence/save8-iliski-nan0/mp/TE.txt) · [TE500](evidence/save8-iliski-nan0/mp/TE500.txt)
 
 ## C5 · Ek doğal galaksiler
 
 100/9 tohum 42’nin 180 aylık kesintisiz K0/aday karşılaştırmasında ilk fark gün 4710. Küllerden Doğan Konfederasyon (11) → Boşluk Akbabaları (10) ilişkisi K0 belleğinde `NaN`, adayda 1,2. Temas ve savaş iki kolda kapalı. Sonraki 23 ay sınırında fark aynı ilişki alanıyla sınırlı ve 180 aylık RNG bütünüyle eşit. N/R/R2 gözleminde ay 120, 180, 204 ve 240’ta kalan Save8 bayt farklarının ayrıştırılan verisinde alan farkı yok. Tohum 123’te adayın beş kontrol noktasında ve 25 örneğinde N/R/R2 Save8 ve RNG eşit. Bu tohumun kesintisiz K0/aday karşılaştırmasında ilk fark gün 1950. Hür Yıldızlar Meclisi (11) → Kızıl Pençe Çetesi (10) ilişkisi K0’da `NaN`, adayda 0,3. Temas ve savaş iki tarafta kapalı. Ölçülen 120 ay sonunda, RNG her ay eşit ve alan farkı yalnız bu ilişki puanı. [42 kesintisiz alan izi](evidence/save8-iliski-nan0/dogal/ek/ulu-42-kapsam.json) · [42 N/R/R2](evidence/save8-iliski-nan0/dogal/ek/ulu-42.json) · [123 N/R/R2](evidence/save8-iliski-nan0/dogal/ek/ulu-123.json) · [123 kesintisiz alan izi](evidence/save8-iliski-nan0/dogal/ek/ulu-123-kapsam.json)
+
+## C7 · Node regresyonu
+
+İki kökte Node v24.22.1, 3 işçi ve paket başına 180.000 ms ile aynı komut. Taze K0 taraması 285 paket, 6.867 PASS ve çalıştırıcı toplamında 53 FAIL. 12 pakette 46 assertion FAIL, 7 paket TIMEOUT, 19 paket harici karşılaştırma parametresi bulunmadığı için NOT RUN. Aday tam taraması başladı. PR #107’nin 6.699 PASS / 57 FAIL arşivi ayrı tarihsel referans. [K0 özet](evidence/save8-iliski-nan0/node/k0-summary.json) · [K0 ham konsol](evidence/save8-iliski-nan0/node/k0-console.txt) · [Paket günlükleri](evidence/save8-iliski-nan0/node/k0-paketler.tar.gz)
 
 ## C7 · CPU
 
