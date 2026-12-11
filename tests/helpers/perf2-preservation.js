@@ -38,6 +38,11 @@ function strip(source,blocks,marker,label){
 }
 exports.reviewedP2Blocks={ai:ai.map(([c])=>c),main:main.map(([c])=>c)};
 exports.stripReviewedP2Ai=source=>{
+ const relationMarker='// Ayrılıkçı doğuş bazı çiftleri temassız ve ilişki anahtarı olmadan bırakabilir.';
+ source=strip(source,[[
+  '    const current = e.rel[o.id];\n    '+relationMarker+'\n    const base = Number.isFinite(current) ? current : 0;\n    const drift = e.war[o.id] ? -2 : (race.dip > .5 ? 1.2 : 0.3);\n    e.rel[o.id] = clamp(base + drift, -100, 100);\n',
+  '    if (e.war[o.id]) e.rel[o.id] = clamp(e.rel[o.id]-2, -100, 100);\n    else e.rel[o.id] = clamp(e.rel[o.id] + (race.dip>.5?1.2:0.3), -100, 100);\n'
+ ]],relationMarker,'ai.js (Save8 ilişki sürüklenmesi)');
  const replacementWrap='aiReplacementFirstBuilding=aiIncomeWindow(aiReplacementFirstBuilding);\n';
  if(source.includes(replacementWrap)){
   assert.equal(source.split(replacementWrap).length,2,'one reviewed PERF.2 wrapper for replacement');
