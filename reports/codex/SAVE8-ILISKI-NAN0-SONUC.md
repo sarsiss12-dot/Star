@@ -47,18 +47,31 @@ Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya �
 |---|---|---|
 | C4 Eski v8 | TAMAM | 42/42 yükleme, ikinci yükleme ve 30 gün. Beş arşiv misafir kaydındaki fark yalnız eksik ilişki puanları |
 | C5 Doğal matris | KISMEN | Tohum 11 ve 100/9 tohum 42 tamam. Tohum 42’nin K0 ile sonraki aylardaki alan karşılaştırması ve diğer üç koşu sürüyor |
-| C6 Chromium | KISMEN | DA 9/9, DB 9/9, N 9/9, R 5/5 ve J 5/5. Kalan senaryolar sürüyor |
+| C6 Chromium | KISMEN | DA 9/9, DB 9/9, N 9/9, R 5/5, J 5/5 ve I 4/4. Kalan senaryolar sürüyor |
 | C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
 | C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
 | C8 Saha | NOT RUN | Fiziksel Android, LAN/WAN ve canlı Render |
 
 [Manifest doğrulaması](evidence/save8-iliski-nan0/verify-release.log)
 
-**Eski kayıtlar.** 45, 100, 200 ve 500 sistemden 42 farklı arşiv dosyasının tamamı K0 ve adayda iki kez açıldı. İlk yüklemede stok ve RNG eşit, iki yükleme sonrası kayıt baytları kararlı, otoriter filo/savaş/konsey/ticaret özeti eşit. 30 gün sonunda tamamında stoklar sonlu ve RNG aynı. 37 dosya K0 ile bayt eşit. Beş tarihsel misafir anlık görüntüsünün laboratuvarda simüle edilen devamında yalnız `emps[].rel[]` alanlarında fark vardı (9 / 9 / 343 / 381 / 342 girdi). Eksik AI ilişkilerini K0 `null` kodlarken aday sonlu sürüklenme yazıyor. İki ürün ilk yüklemede bu beş dosyanın her birinde eşit, 30. günde diğer alanların semantiği de eşit. Tarayıcıda misafir simülasyonunu sınayan C6 ayrı. Gün 7215,5 gerçek K0 kaydı ilk açılışta aynı baytları verdi ve üç yüklenmiş kol gün 7275,5’te eşit kaldı. Kayda daha önce yazılamayan tarihî NaN süresi bu dosyadan çıkarılamaz. [42 arşiv ölçümü](evidence/save8-iliski-nan0/eski/eski-42.json) · [Beş dosyanın alan farkı](evidence/save8-iliski-nan0/eski/eski-5-fark.json) · [Eski K0 kaydından devam](evidence/save8-iliski-nan0/eski/k0-7215.5-aday.json)
+**Eski kayıtlar.** 45, 100, 200 ve 500 sistemden 42 farklı arşiv dosyasının tamamı K0 ve adayda iki kez açıldı. İlk yüklemede stok ve RNG eşit, iki yükleme sonrası kayıt baytları kararlı, otoriter filo/savaş/konsey/ticaret özeti eşit. 30 gün sonunda tamamında stoklar sonlu ve RNG aynı. 37 dosya K0 ile bayt eşit. Beş tarihsel misafir anlık görüntüsünün laboratuvarda simüle edilen devamında yalnız `emps[].rel[]` alanlarında fark vardı (9 / 9 / 343 / 381 / 342 girdi). Eksik AI ilişkilerini K0 `null` kodlarken aday sonlu sürüklenme yazıyor. İki ürün ilk yüklemede bu beş dosyanın her birinde eşit, 30. günde diğer alanların semantiği de eşit. Tarayıcıda misafirin ayna ve yetki davranışı C6’da ayrıca sınanıyor. Gün 7215,5 gerçek K0 kaydı ilk açılışta aynı baytları verdi ve üç yüklenmiş kol gün 7275,5’te eşit kaldı. Kayda daha önce yazılamayan tarihî NaN süresi bu dosyadan çıkarılamaz. [42 arşiv ölçümü](evidence/save8-iliski-nan0/eski/eski-42.json) · [Beş dosyanın alan farkı](evidence/save8-iliski-nan0/eski/eski-5-fark.json) · [Eski K0 kaydından devam](evidence/save8-iliski-nan0/eski/k0-7215.5-aday.json)
 
-**Hedefli regresyon.** PERF.2 eşdeğerliği 5/5, host arayüzü kayıt bütünlüğü 5/5. [PERF.2](evidence/save8-iliski-nan0/hedefli/perf2_equivalence.log) · [Host Save8](evidence/save8-iliski-nan0/hedefli/mp88_host_hash.log)
+**Hedefli regresyon.** PERF.2 eşdeğerliği 5/5, host arayüzü kayıt bütünlüğü 5/5 ve genel onarımın Save8 paketi 12/12. Sonuncu paketteki negatif kontrol, bilinen ay ortası `_reach` farkını yeniden gösterdi. [PERF.2](evidence/save8-iliski-nan0/hedefli/perf2_equivalence.log) · [Host Save8](evidence/save8-iliski-nan0/hedefli/mp88_host_hash.log) · [Genel onarım testi](evidence/save8-iliski-nan0/hedefli/save8_genel_onarim0.log)
 
 DA ve DB, gerçek Chromium’da yerel relay ile aynı odaya yeniden bağlanma ve Save8’den yeni oda yollarını geçti. DB’de gün ve RNG eşit, iki yükleme kendi arasında kararlı. İlk kayıt ile yeni oda arasında önceki PR #107’de de bulunan tek alan farkı boş `world.council.pariahs` nesnesi. [DA](evidence/save8-iliski-nan0/mp/DA.txt) · [DB](evidence/save8-iliski-nan0/mp/DB.txt) · [DB kayıt farkı](evidence/save8-iliski-nan0/mp/DB-save8-fark.json) · [Misafir dönüş ekranı](evidence/save8-iliski-nan0/mp/DA-donus.png)
+
+I, yerel üretim relay ve iki Chromium misafiriyle 500 sistem / 16 AI üzerinde sekiz dakika koştu. Pencere kapalıyken uzun misafir durması gözlenmedi. Beklemeye yol açan açık pencere uyarı gösterdi. Ayna ve yeni sensör görüşü, gizlilik, arka plana geçiş, yeniden bağlantı ve kayıt sonrası kabul geçti. [I ham günlük](evidence/save8-iliski-nan0/mp/I.txt)
+
+## C7 · CPU
+
+Aynı ay 120 arşiv girdilerinde A/A ve dengeli A/B/B/A. Aşağıdaki değerler Node işlem CPU süresi, milisaniye. Her kolda 12 tam ay örneği alındı. İki ölçekte de ay sonu Save8 SHA ve RNG K0/aday eşit.
+
+| Ölçek | K0 → aday medyan ms | K0 → aday p95 ms | A/B medyan / p95 | A/A medyan / p95 |
+|---|---:|---:|---:|---:|
+| 100 / 9 | 967,7 → 1.033,5 | 1.093,4 → 1.284,9 | +%6,8 / +%17,5 | +%0,5 / +%4,7 |
+| 500 / 16 | 4.600,4 → 4.538,1 | 5.163,9 → 5.151,2 | −%1,4 / −%0,2 | +%0,6 / −%2,4 |
+
+100/9 ısıtılmış 10 örneklik tekrarında işlem CPU medyanı −%0,8, p95 +%28,0. A/A +%1,3 p95 farkı verdi. Dahili `aiTurn` çağrı sayısı 10/10 ve medyan süre 191,9 → 192,1 ms. Testte tek yüksek aday örneğinde ay CPU 1.140,3 ms ve `aiTurn` 417,3 ms. Bu örnek kanıtta tutuldu. Daha uzun tekrar sürüyor. İlişki döngüsü kaynak düzeyinde ayrıca ölçüldü. 9 ve 16 AI'da normal sentetik ay medyanı sırasıyla 0,58→0,61 µs ve 2,09→2,31 µs. Eksik girdili durumda 0,61→0,70 µs ve 2,12→2,59 µs. Sentetik süre ve bütün ay ölçümü farklı sorulara cevap verir. Kod yeni tarama veya kare başına iş eklemiyor. [A/A](evidence/save8-iliski-nan0/cpu/ay-aa.json) · [A/B](evidence/save8-iliski-nan0/cpu/ay-ab.json) · [Isıtılmış tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar.json) · [İlişki döngüsü](evidence/save8-iliski-nan0/cpu/iliski.json)
 
 ## Ayrı Save8 kararları
 

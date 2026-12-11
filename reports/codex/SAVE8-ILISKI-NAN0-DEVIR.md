@@ -54,3 +54,11 @@ N=12 OUT="$K/ay-aa.json" node research/save8-genel-onarim0/yukleme-abba.cjs "$K0
 N=12 OUT="$K/ay-ab.json" node research/save8-genel-onarim0/yukleme-abba.cjs "$K0" "$PWD" "$p/ulu-11-m120.save.gz" "$p/s500-11-m120.save.gz"
 node research/save8-iliski-nan0/iliski-cpu.cjs "$K0" "$PWD" "$K/iliski.json"
 ```
+
+Arşivde 30. gün SHA farkı olan beş vaka için alan izi ve 100/9 tohum 42 için iki kesintisiz motorun ilk ayrışması ayrı ölçülür. Isıtılmış CPU tekrarı aynı kayıt girdisini kullanır.
+
+```bash
+node research/save8-iliski-nan0/eski-fark.cjs "$K0" "$PWD" "$K/eski-42.json" "$K/eski-5-fark.json"
+node research/save8-iliski-nan0/dogal-fark.cjs "$K0" "$PWD" ulu 9 42 180 "$K/ulu-42-kapsam.json"
+N=24 node research/save8-iliski-nan0/ay-cpu-tekrar.cjs "$K0" "$PWD" "$p/ulu-11-m120.save.gz" "$K/ulu-tekrar24.json"
+```

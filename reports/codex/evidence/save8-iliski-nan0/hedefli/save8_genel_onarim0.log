@@ -1,0 +1,16 @@
+PASS A1 N / R / R2 kilit adım: orta / 6 AI, 3 tohum, ay 8 + 15,5 gün kayıt, 75 gün her yarım gün Save8 + RNG, ay sonundan sonra _reach
+PASS A2 yükle → kaydet bayt bayt aynı (ulu / 9, ay 24 sonu ve +12,5 gün; ikinci yük)
+  ambargo çifti [1,4]
+PASS A3 ay ortası ambargo: yükleme uygulanmış lüks / mod / gelir / ticaret ağını erken düşürmez (N ile aynı); ilk ay sonu ikisi de günceller
+PASS A4 bozuk / düşmanca ekonomi alanı → yalnız o devlet eski yeniden hesap yolu; dünya yüklenir, değerler sonlu
+PASS A5 misafir aynası (mpVisible) eski yeniden hesap yolunda kalır
+PASS A6 sunum yolları (UI.refresh sistem / filo, View.draw seçili filo + lojistik, runRecovery) Save8 / RNG / _reach yazmaz
+PASS A8 sonradan değişen devlet rengi (ayrılıkçı / ardıl deseni) ve mizaç önbelleği damgası yükle → kaydet bayt eşit; görünüm aynı
+PASS A9 düşmanca Save8: sahte _reach / sahte sahip / bozuk stok / sahte ticaret bağı → çökme yok, sahte sınır yetkisi yok, sonlu stok, RNG yüklemede aynı
+PASS A10 ay ortası lüks hakkını veren elenir: yükleme hakkı erken silmez / günlüğe yükleme gününü yazmaz; N / R Save8 + RNG ay sonu ötesi aynı
+PASS A12 bozuk ticaret uçları / yol kimliği → eski hesap, harita çizilir, RNG ve stok aynı
+PASS A11 eski MP host kaydı (p36, federasyon reformu haberi): UI.instInfoRows çökmez (K0: const atama TypeError) ve tür adını gösterir
+  {"seed":11,"pick":[1,27,1,41],"N":"[-1,\"1111111111\"]","R":"[1,\"0100000000\"]"}
+PASS A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / canEnter N'den farklı (_reach kaydedilmiyor; BLOKE)
+GEÇEN: 12 KALAN: 0
+EXIT 0
