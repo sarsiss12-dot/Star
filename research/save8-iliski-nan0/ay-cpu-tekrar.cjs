@@ -1,6 +1,7 @@
 'use strict';
 // node ay-cpu-tekrar.cjs <K0> <aday> <Save8.gz> <çıktı.json>
-// Aynı VM'leri ısıtıp aynı kayıttan tekrar başlatır. İşlem/ana iş parçacığı CPU'su ve aiTurn ayrıdır.
+// Aynı VM'leri ısıtıp aynı kayıttan tekrar başlatır. SOGUK=1 her örnek için yeni VM açar.
+// İşlem/ana iş parçacığı CPU'su ve aiTurn ayrıdır.
 const fs=require('node:fs');
 const zlib=require('node:zlib');
 const {createHash}=require('node:crypto');
@@ -8,10 +9,11 @@ const {runtime}=require('../../tests/helpers/runtime');
 const [k0,aday,file,out]=process.argv.slice(2);
 const input=zlib.gunzipSync(fs.readFileSync(file)).toString('utf8');
 const N=Number(process.env.N??10);
+const cold=process.env.SOGUK==='1';
 const cpu=()=>{const t=process.threadCpuUsage();return t.user+t.system;};
 const sha=x=>createHash('sha256').update(x).digest('hex');
 
-function arm(root){
+function trial(root){
   const h=runtime({root});
   h.sb.raw=input;
   h.sb.cpu=cpu;
@@ -38,6 +40,10 @@ function arm(root){
   };
 }
 
+function arm(root){
+  return cold?()=>trial(root)():trial(root);
+}
+
 const q=(rows,k,p)=>rows.map(x=>x[k]).sort((a,b)=>a-b)[Math.round(p*(rows.length-1))];
 function compare(A,B){
   A();B();
@@ -53,5 +59,5 @@ function compare(A,B){
   return {same:left.every((x,i)=>x.sha===right[i].sha&&x.rng===right[i].rng&&x.aiCalls===right[i].aiCalls),
     measures,left,right};
 }
-const result={inputSha:sha(input),N,aa:compare(arm(k0),arm(k0)),ab:compare(arm(k0),arm(aday))};
+const result={inputSha:sha(input),N,cold,aa:compare(arm(k0),arm(k0)),ab:compare(arm(k0),arm(aday))};
 fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n');
