@@ -1,0 +1,148 @@
+{
+  "k0": {
+    "suites": 285,
+    "pass": 6867,
+    "rawFail": 53,
+    "durationMs": 3375930,
+    "assertionFail": 46,
+    "packages": {
+      "PASS": 247,
+      "FAIL": 12,
+      "TIMEOUT": 7,
+      "NOT RUN": 19
+    }
+  },
+  "aday": {
+    "suites": 286,
+    "pass": 7114,
+    "rawFail": 46,
+    "durationMs": 1458335,
+    "assertionFail": 46,
+    "packages": {
+      "PASS": 255,
+      "FAIL": 12,
+      "TIMEOUT": 0,
+      "NOT RUN": 19
+    }
+  },
+  "changed": [
+    {
+      "name": "beta_galaxy0_test.js",
+      "k0": {
+        "status": "TIMEOUT",
+        "pass": 0,
+        "fail": 1,
+        "exit": 1
+      },
+      "aday": {
+        "status": "PASS",
+        "pass": 9,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    {
+      "name": "faz86c_3_ai_negotiation_test.js",
+      "k0": {
+        "status": "TIMEOUT",
+        "pass": 0,
+        "fail": 1,
+        "exit": 1
+      },
+      "aday": {
+        "status": "PASS",
+        "pass": 90,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    {
+      "name": "faz86c_4_reciprocal_offers_test.js",
+      "k0": {
+        "status": "TIMEOUT",
+        "pass": 0,
+        "fail": 1,
+        "exit": 1
+      },
+      "aday": {
+        "status": "PASS",
+        "pass": 98,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    {
+      "name": "faz86f_ai_balance_test.js",
+      "k0": {
+        "status": "TIMEOUT",
+        "pass": 0,
+        "fail": 1,
+        "exit": 1
+      },
+      "aday": {
+        "status": "PASS",
+        "pass": 25,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    {
+      "name": "faz93d1_navy_campaign_test.js",
+      "k0": {
+        "status": "TIMEOUT",
+        "pass": 0,
+        "fail": 1,
+        "exit": 1
+      },
+      "aday": {
+        "status": "PASS",
+        "pass": 8,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    {
+      "name": "mp73_council_equiv_test.js",
+      "k0": {
+        "status": "TIMEOUT",
+        "pass": 0,
+        "fail": 1,
+        "exit": 1
+      },
+      "aday": {
+        "status": "PASS",
+        "pass": 1,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    {
+      "name": "save8_genel_onarim0_test.js",
+      "k0": {
+        "status": "TIMEOUT",
+        "pass": 0,
+        "fail": 1,
+        "exit": 1
+      },
+      "aday": {
+        "status": "PASS",
+        "pass": 12,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    {
+      "name": "save8_iliski_nan0_test.js",
+      "k0": null,
+      "aday": {
+        "status": "PASS",
+        "pass": 4,
+        "fail": 0,
+        "exit": 0
+      }
+    }
+  ],
+  "differentFailures": [],
+  "removed": [],
+  "newTimeouts": []
+}

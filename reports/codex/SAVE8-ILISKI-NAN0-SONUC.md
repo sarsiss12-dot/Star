@@ -11,7 +11,7 @@
 
 PR #107'nin ürün ve rapor commit'leri arasında çalışma zamanı aynıdır. Görev commit'i 2b36e72 üzerine görev belgesini ekler. GitHub'da iki başlangıç referansı doğrulandı. Teslim dalı `codex/stars-save8-iliski-nan0`, hedefi `codex/stars-save8-iliski-nan0-gorev`. Oyun `96h10p58 / MP.8.9b57`, Save8 v8, MP paket 4 ve protokol 1. Yayın kapalı. [Sabit görev](../../SAVE8-ILISKI-NAN0.md) · [Taslak PR #108](https://github.com/sarsiss12-dot/Star/pull/108)
 
-**Hedeflenen ilişki kusuru kapandı.** 100 sistem / 9 AI / tohum 11'de gün 6690'daki iki geçersiz ilişki yazımı kaynağında düzeltildi. Gün 7230 ve 60 günlük devam kesitindeki Save8/RNG eşitliği doğrulandı. Önceden bilinen canlı görüş farkı hedef senaryoda yeniden görüldü. Genel Save8 kabulü açık. [K0 ve aday ham ölçümleri](evidence/save8-iliski-nan0/dogal/)
+**Dar kabul tamamlandı.** 100 sistem / 9 AI / tohum 11'de gün 6690'daki iki geçersiz ilişki yazımı kaynağında düzeltildi. Gün 7230 ve 60 günlük devam kesitindeki Save8/RNG eşitliği doğrulandı. Node ve Chromium karşılaştırmaları yeni bir hata göstermedi. Yalıtılmış CPU tekrarında aday p95 artışı yeniden görülmedi. Önceden bilinen canlı görüş farkı hedef senaryoda yeniden görüldü. Genel Save8 kabulü açık. [K0 ve aday ham ölçümleri](evidence/save8-iliski-nan0/)
 
 ## C1 · K0 ve kök neden — TAMAM
 
@@ -46,9 +46,10 @@ Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya �
 | Kapı | Durum | Kanıt |
 |---|---|---|
 | C4 Eski v8 | TAMAM | 42/42 yükleme, ikinci yükleme ve 30 gün. Beş arşiv misafir kaydındaki fark yalnız eksik ilişki puanları |
-| C5 Doğal matris | KISMEN | Tohum 11, 100/9 tohum 42/123 ve 500/16 tohum 42 tamam. 500/16 tohum 123 sürüyor |
+| C5 Doğal matris | TAMAM (ölçüm) | 21 kontrol noktası ve 105 örnek. RNG ve R/R2 baytları 105/105. N/R/R2 baytları 55/105. Kalan farklar aşağıda |
 | C6 Chromium | TAMAM (tekrarla) | 14 senaryonun her biri adayda geçti. İlk 99 PASS / 2 FAIL. TD ilk aday 8/10, aday tekrarı 9/10, K0 8/10 ve sınırı koruyan aday tanısı 10/10 |
-| C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
+| C7 Tam Node | TAMAM (karşılaştırma) | Aday 286 paket / 7.114 PASS / 46 tarihsel assertion FAIL / 0 TIMEOUT / 19 NOT RUN |
+| C7 CPU | TAMAM (bu değişiklik) | 500/16 p95 −%0,2. 100/9 yalıtılmış p95 −%4,6, A/A +%18,7. Önceki genel CPU kabulü açık |
 | C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
 | C8 Saha | NOT RUN | Fiziksel Android, LAN/WAN ve canlı Render |
 
@@ -72,9 +73,20 @@ TE ve TE500’de yetkisiz komut ve bozuk kimlik reddedildi. TE4 öncesi ve sonra
 
 500/16 tohum 42'nin beş kontrol noktası ve 25 örneğinde RNG ve R/R2 baytları eşit. Arşivlenmiş K0 ile karşılaştırılabilen 20 örneğin tamamında, üç kolun her birinin kendi Save8 SHA ve RNG değeri adayda eşit. Ay 180/204/240'taki N/R bayt farkı ayrıştırılmış alan farkı vermedi. Stok/Etki, temas, savaş, pakt, geçiş/transit izinleri, ambargo, vasallık ve filo/cephe imzaları N/R/R2 içinde korundu. [500/16 tohum 42](evidence/save8-iliski-nan0/dogal/ek/s500-42.json)
 
+500/16 tohum 123'ün beş kontrol noktası ve 25 örneğinde de RNG, R/R2 baytları ve ölçülen dünya imzaları eşit. Ay 120'deki K0 N/R bayt farkı adayda kapandı. Ay 180 ve 204'te ayrıştırılmış alan farkı bulunmadı. Ay 240, gün 7230'da K0 arşivindeki üç AI ilişki ayrışması adayda yok. Aynı gün Konsey gündem yaşı (`world.council.campaign.agenda.age`) K0 ve adayda aynı şekilde N=0, R/R2=4. Kalan bayt sırası ve gündem yaşı farkları ayrı Save8 açıklarıdır. [500/16 tohum 123 aday](evidence/save8-iliski-nan0/dogal/ek/s500-123.json) · [500/16 tohum 123 arşiv K0](evidence/save8-genel-onarim0/e2/s500-123.json)
+
+Yeniden koşulan 21 kontrol noktasında görülen N/R veya N/R2 bayt ayrışmaları K0'da 14, adayda 10. Adayın 105 örneğinin 55'inde üç kolun Save8 baytları eşit. R/R2 baytları, üç kolun RNG'si ve karşılaştırılan stok, filo, cephe ve diplomasi imzaları 105/105 eşit. Ayrıştırılmış tek alan farkı yukarıdaki Konsey gündem yaşıdır. [Ek matris](evidence/save8-iliski-nan0/dogal/matris.json) · [Gün 7230 ana tanığı](evidence/save8-iliski-nan0/dogal/aday-iz.json)
+
 ## C7 · Node regresyonu
 
-İki kökte Node v24.22.1, 3 işçi ve paket başına 180.000 ms ile aynı komut. Taze K0 taraması 285 paket, 6.867 PASS ve çalıştırıcı toplamında 53 FAIL. 12 pakette 46 assertion FAIL, 7 paket TIMEOUT, 19 paket harici karşılaştırma parametresi bulunmadığı için NOT RUN. Aday tam taraması başladı. PR #107’nin 6.699 PASS / 57 FAIL arşivi ayrı tarihsel referans. [K0 özet](evidence/save8-iliski-nan0/node/k0-summary.json) · [K0 ham konsol](evidence/save8-iliski-nan0/node/k0-console.txt) · [Paket günlükleri](evidence/save8-iliski-nan0/node/k0-paketler.tar.gz)
+İki kökte Node v24.22.1, 3 işçi ve paket başına 180.000 ms ile aynı komut kullanıldı.
+
+| Motor | Paket | PASS | Assertion FAIL (paket) | TIMEOUT paket | NOT RUN paket | Çalıştırıcı ham FAIL |
+|---|---:|---:|---:|---:|---:|---:|
+| Taze K0 | 285 | 6.867 | 46 (12) | 7 | 19 | 53 |
+| Aday | 286 | 7.114 | 46 (12) | 0 | 19 | 46 |
+
+Adaydaki 46 assertion aynı 12 pakette, aynı hata imzalarıyla kaldı. Yeni assertion FAIL, yeni TIMEOUT veya çıkarılan paket yok. PASS farkının 243'ü K0 zaman aşımına uğrayan yedi paketin adayda tamamlanmasından, 4'ü yeni hedefli paketten geliyor. K0 koşusu diğer ağır testlerle örtüştü. Koşu süreleri ve PASS farkı CPU karşılaştırması olarak kullanılmadı. PR #107’nin 6.699 PASS / 57 FAIL arşivi ayrı tarihsel referans. [K0 özet ve günlük](evidence/save8-iliski-nan0/node/k0-summary.json) · [Aday özet](evidence/save8-iliski-nan0/node/aday-summary.json) · [Aday ham konsol](evidence/save8-iliski-nan0/node/aday-console.txt) · [Aday paket günlükleri](evidence/save8-iliski-nan0/node/aday-paketler.tar.gz) · [Paket farkı](evidence/save8-iliski-nan0/node/fark.json)
 
 ## C7 · CPU
 
@@ -85,8 +97,19 @@ Aynı ay 120 arşiv girdilerinde A/A ve dengeli A/B/B/A. Aşağıdaki değerler 
 | 100 / 9 | 967,7 → 1.033,5 | 1.093,4 → 1.284,9 | +%6,8 / +%17,5 | +%0,5 / +%4,7 |
 | 500 / 16 | 4.600,4 → 4.538,1 | 5.163,9 → 5.151,2 | −%1,4 / −%0,2 | +%0,6 / −%2,4 |
 
-100/9 ısıtılmış 10 örneklik tekrarında işlem CPU medyanı −%0,8, p95 +%28,0. A/A +%1,3 p95 farkı verdi. Dahili `aiTurn` çağrı sayısı 10/10 ve medyan süre 191,9 → 192,1 ms. Testte tek yüksek aday örneğinde ay CPU 1.140,3 ms ve `aiTurn` 417,3 ms. Bu örnek kanıtta tutuldu. Ayrı 24 örneklik ısıtılmış ölçümde işlem CPU medyanı +%0,7, p95 +%1,6. A/A p95 −%4,8. Ana iş parçacığı p95 −%7,4 ve `aiTurn` p95 −%4,9. İlk p95 sıçraması ısıtılmış uzun tekrarda yeniden görülmedi. 100 sistemde ayrı 20 örnekli soğuk VM tekrarında işlem CPU medyanı +%6,2, p95 +%5,5. Adayın soğuk ay p95 artışı ısıtılmış ölçüme taşınmadı. Soğuk VM’de dilim profili alındığında A/A işlem CPU medyanı +%7,1 ve p95 +%6,4 oynadı. A/B +%7,1 ve +%9,0. Ana iş parçacığı A/B p95 +%0,5, `aiTurn` medyanı −%1,0. Bütün ay p95 artışının bu yamadan kaynaklandığı doğrulanamadı. 100 sistem ilk ay CPU kabulü açık. 500 sistem ay ölçümünde +%5 üstü bir gerileme görülmedi. İlişki döngüsü kaynak düzeyinde ayrıca ölçüldü. 9 ve 16 AI'da normal sentetik ay medyanı sırasıyla 0,58→0,61 µs ve 2,09→2,31 µs. Eksik girdili durumda 0,61→0,70 µs ve 2,12→2,59 µs. Sentetik süre ve bütün ay ölçümü farklı sorulara cevap verir. Kod yeni tarama veya kare başına iş eklemiyor. [A/A](evidence/save8-iliski-nan0/cpu/ay-aa.json) · [A/B](evidence/save8-iliski-nan0/cpu/ay-ab.json) · [Isıtılmış 10 tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar.json) · [Isıtılmış 24 tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar24.json) · [Soğuk 20 tekrar](evidence/save8-iliski-nan0/cpu/ulu-soguk20.json) · [Soğuk dilim profili](evidence/save8-iliski-nan0/cpu/ulu-soguk-profil.json) · [İlişki döngüsü](evidence/save8-iliski-nan0/cpu/iliski.json)
+100/9 ısıtılmış 10 örneklik tekrarında işlem CPU medyanı −%0,8, p95 +%28,0. A/A +%1,3 p95 farkı verdi. Dahili `aiTurn` çağrı sayısı 10/10 ve medyan süre 191,9 → 192,1 ms. Tek yüksek aday örneğinde ay CPU 1.140,3 ms ve `aiTurn` 417,3 ms. Bu örnek kanıtta tutuldu. Ayrı 24 örneklik ısıtılmış ölçümde işlem CPU medyanı +%0,7, p95 +%1,6. A/A p95 −%4,8. Ana iş parçacığı p95 −%7,4 ve `aiTurn` p95 −%4,9. İlk p95 sıçraması ısıtılmış uzun tekrarda yeniden görülmedi. 100 sistemde eşzamanlı testler sırasında alınan 20 örnekli soğuk VM tekrarında işlem CPU medyanı +%6,2, p95 +%5,5. Soğuk VM dilim profilinde A/A işlem CPU medyanı +%7,1 ve p95 +%6,4 oynadı. A/B +%7,1 ve +%9,0. Ana iş parçacığı A/B p95 +%0,5, `aiTurn` medyanı −%1,0. [Isıtılmış 10 tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar.json) · [Isıtılmış 24 tekrar](evidence/save8-iliski-nan0/cpu/ulu-tekrar24.json) · [Soğuk 20 tekrar](evidence/save8-iliski-nan0/cpu/ulu-soguk20.json) · [Soğuk dilim profili](evidence/save8-iliski-nan0/cpu/ulu-soguk-profil.json)
 
-## Ayrı Save8 kararları
+Son 100/9 soğuk VM tekrarında kampanya, Chromium ve Node taramaları kapanmıştı. Aynı kayıt, aynı çekirdek ve her kolda 20 örnek kullanıldı. Dengeli A/B/B/A ayında CPU medyanı 690,8 → 688,9 ms (−%0,3), p95 784,7 → 748,9 ms (−%4,6). A/A medyan +%4,0, p95 +%18,7 oynadı. A/A ve A/B'de ay sonu Save8 ve RNG eşit. Önceki yüksek p95 adayda tekrarlanmadı ve aynı motorun kontrol kollarında benzer oynaklık görüldü. Bu kapsamda tekrarlanabilir bir ilk ay CPU gerilemesi saptanmadı. 500/16 tam ay p95 farkı −%0,2. [Yalıtılmış A/A](evidence/save8-iliski-nan0/cpu/ulu-izole-aa.json) · [Yalıtılmış A/B](evidence/save8-iliski-nan0/cpu/ulu-izole-ab.json) · [İki ölçek A/A](evidence/save8-iliski-nan0/cpu/ay-aa.json) · [İki ölçek A/B](evidence/save8-iliski-nan0/cpu/ay-ab.json)
 
-PR #107 genel matriste 48 kontrol noktasının 22'sinde Save8 ayrışması bildirdi. Yapılan düzeltme o kümedeki ay 240 ilişki tanığına yöneliktir. `sys._reach`, `G.vis` / `G._sensorVision`, `_incomeDetail` / `e.incNet` ve diğer Save8 farkları ayrı karar gerektirir. D-1 liman görünürlüğü, E-1 süre göstergesi, AFL-1 ticaret tahmini ve genel ilk yükleme/host CPU kabulü aynı şekilde açık. [PR #107 sonuç raporu](SAVE8-GENEL-ONARIM0-SONUC.md)
+İlişki döngüsü kaynak düzeyinde ayrıca ölçüldü. 9 ve 16 AI'da normal sentetik ay medyanı sırasıyla 0,58→0,61 µs ve 2,09→2,31 µs. Eksik girdili durumda 0,61→0,70 µs ve 2,12→2,59 µs. Mevcut aylık döngüde bir sonluluk denetimi var. Yeni gezegen taraması veya kare başına işlem yok. [İlişki döngüsü](evidence/save8-iliski-nan0/cpu/iliski.json)
+
+## Açık bulgular
+
+PR #107 genel matriste 48 kontrol noktasının 22'sinde Save8 ayrışması bildirdi. Bu aşamanın ayrı 21 noktalık ölçümünde canlı görüş, `_reach`, Konsey gündem yaşı ve kayıt bayt sırası farkları sürüyor. Multiplayer DB'de ilk kayıt ile yeni oda arasında boş parya nesnesi farkı var. `_incomeDetail` / `e.incNet` için önceki karar gereksinimi açık. Kalıcı alan veya biçim değişikliği ayrı onay gerektirir. D-1 liman görünürlüğü, E-1 süre göstergesi, AFL-1 ticaret tahmini ve genel ilk yükleme/host CPU kabulü önceki kapsamda açık. [PR #107 sonuç raporu](SAVE8-GENEL-ONARIM0-SONUC.md)
+
+100 sistem TD6/TD8 zaman aşımları K0 ve adayda görüldü. Adayın 10/10 tekrarındaki başarıya rağmen dalgalanmanın iç nedeni açık. Tam Node'daki 46 tarihsel assertion FAIL kendi paket günlüklerinde duruyor. [TD kayıtları](evidence/save8-iliski-nan0/mp/) · [Node paket farkı](evidence/save8-iliski-nan0/node/fark.json)
+
+## NOT RUN
+
+- İki Node taramasında 19 tarihsel eşdeğerlik paketi kendi eski `STARS_CONTROL_ROOT` girdisini istiyor. NOT RUN listesi iki özette aynı. [Aday ham konsol](evidence/save8-iliski-nan0/node/aday-console.txt)
+- Fiziksel Android, LAN, WAN ve canlı Render.

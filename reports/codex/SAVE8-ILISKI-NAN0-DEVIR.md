@@ -1,6 +1,18 @@
 # SAVE8-İLİŞKİ-NaN.0 — Devir
 
-Çalışma dalı `codex/stars-save8-iliski-nan0`, [taslak PR #108](https://github.com/sarsiss12-dot/Star/pull/108). Ürün commit'i `c198ff55c07775777d1a3a93819ae06eec5243ec`. K0 `2b36e7229e93c778900ca1d3aaa6fb055467953a`. Kabul durumunun ve bilinen diğer Save8 açıklarının kaydı [sonuç raporunda](SAVE8-ILISKI-NAN0-SONUC.md).
+Çalışma dalı `codex/stars-save8-iliski-nan0`, PR hedefi `codex/stars-save8-iliski-nan0-gorev`. Ürün commit'i `c198ff55c07775777d1a3a93819ae06eec5243ec`. K0 `2b36e7229e93c778900ca1d3aaa6fb055467953a`. [Taslak PR #108](https://github.com/sarsiss12-dot/Star/pull/108) · [Sonuç raporu](SAVE8-ILISKI-NAN0-SONUC.md)
+
+## Tamamlanan kabul
+
+- Tohum 11 gün 7230 ve 60 günlük devam örneklerinde adayın N/R/R2 Save8 ve RNG verileri eşit. Hedefli aday 4/4, eski v8 kayıtları 42/42. [Kayıt kanıtları](evidence/save8-iliski-nan0/dogal/) · [Eski kayıtlar](evidence/save8-iliski-nan0/eski/)
+- 21 doğal kontrol noktasında 105/105 RNG ve R/R2 bayt eşitliği. 500/16 tohum 123 gün 7230'da önceki Konsey gündem yaşı farkı kalıyor. Üç önceki AI ilişki farkı kapanmış. [Matris](evidence/save8-iliski-nan0/dogal/matris.json) · [500/16 tohum 123](evidence/save8-iliski-nan0/dogal/ek/s500-123.json)
+- 14 yerel Chromium senaryosunun her biri adayda geçti. İlk TD zaman aşımları K0'da da görüldü. Aynı sınırlarla aday tanısı 10/10. [Chromium kanıtları](evidence/save8-iliski-nan0/mp/)
+- Tam Node adayı 286 paket, 7.114 PASS ve 12 pakette önceki 46 assertion FAIL. Adayda yeni hata ve zaman aşımı yok. [Paket farkı](evidence/save8-iliski-nan0/node/fark.json)
+- Yalıtılmış 100/9 ay CPU p95 farkı −%4,6, 500/16 p95 farkı −%0,2. Önceki 100/9 ay CPU sıçraması adayın yalıtılmış tekrarında görülmedi. Ay sonu K0/aday Save8 ve RNG eşit. [CPU kanıtları](evidence/save8-iliski-nan0/cpu/)
+
+## Açık ve koşulmayan kontroller
+
+Genel Save8 kabulü açık. Canlı görüş, askerî erişim, gelir ağı ayrıntısı, Konsey gündem yaşı ve kayıt bayt sırası için önceki kararlar ayrı. TD6/TD8 zaman aşımlarının iç nedeni açık. 19 tarihsel Node eşdeğerlik paketi kendi eski kontrol kökü olmadan NOT RUN. Fiziksel Android, LAN, WAN ve canlı Render NOT RUN. [Açık bulgular](SAVE8-ILISKI-NAN0-SONUC.md#açık-bulgular) · [Aday Node özeti](evidence/save8-iliski-nan0/node/aday-summary.json)
 
 ## Yeniden üretim
 
@@ -55,12 +67,15 @@ N=12 OUT="$K/ay-ab.json" node research/save8-genel-onarim0/yukleme-abba.cjs "$K0
 node research/save8-iliski-nan0/iliski-cpu.cjs "$K0" "$PWD" "$K/iliski.json"
 ```
 
-Arşivde 30. gün SHA farkı olan beş vaka için alan izi ve 100/9 tohum 42 için iki kesintisiz motorun ilk ayrışması ayrı ölçülür. Isıtılmış CPU tekrarı aynı kayıt girdisini kullanır.
+Arşivde 30. gün SHA farkı olan beş vaka için alan izi ve 100/9 tohum 42/123 için iki kesintisiz motorun ilk ayrışması ayrı ölçülür. Son 100/9 CPU tekrarını kampanya, Chromium ve Node taramaları kapandıktan sonra çalıştır. Örnekte makinede kullanılan çekirdek 2.
 
 ```bash
 node research/save8-iliski-nan0/eski-fark.cjs "$K0" "$PWD" "$K/eski-42.json" "$K/eski-5-fark.json"
 node research/save8-iliski-nan0/dogal-fark.cjs "$K0" "$PWD" ulu 9 42 180 "$K/ulu-42-kapsam.json"
+node research/save8-iliski-nan0/dogal-fark.cjs "$K0" "$PWD" ulu 9 123 120 "$K/ulu-123-kapsam.json"
 N=24 node research/save8-iliski-nan0/ay-cpu-tekrar.cjs "$K0" "$PWD" "$p/ulu-11-m120.save.gz" "$K/ulu-tekrar24.json"
+N=20 OUT="$K/ulu-izole-aa.json" taskset -c 2 node research/save8-genel-onarim0/yukleme-abba.cjs "$K0" "$K0" "$p/ulu-11-m120.save.gz"
+N=20 OUT="$K/ulu-izole-ab.json" taskset -c 2 node research/save8-genel-onarim0/yukleme-abba.cjs "$K0" "$PWD" "$p/ulu-11-m120.save.gz"
 ```
 
 ```bash

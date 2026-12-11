@@ -1,6 +1,6 @@
 # Son Codex raporu
 
-[SAVE8-İLİŞKİ-NaN.0 · 100/9 tohum 11’de gün 6690 çift ilişki hatası düzeltildi. Gün 7230 ve 60 günlük N/R/R2 hedefi eşit. Genel Save8 kabulü açık.](reports/codex/SAVE8-ILISKI-NAN0-SONUC.md)
+[SAVE8-İLİŞKİ-NaN.0 · Gün 6690’daki çift AI ilişki hatası düzeldi. Gün 7230 ve 60 günlük N/R/R2 hedefi eşit. Eski kayıt 42/42, Chromium 14 senaryo, Node yeni FAIL 0. Genel Save8 kabulü açık.](reports/codex/SAVE8-ILISKI-NAN0-SONUC.md)
 
 [SAVE8-GENEL-ONARIM.0 · Save8 hedefli 12/12, eski kayıt 42/42, yerel Chromium 32/32. Doğal matriste RNG 240/240 eşit, 22/48 kontrol noktasında Save8 farkı var. Ay 240 ilişki değeri dönüşümü ve ayrı canlı görüş farkı doğrulandı. Genel kabul ve CPU kapısı kısmen.](reports/codex/SAVE8-GENEL-ONARIM0-SONUC.md)
 
