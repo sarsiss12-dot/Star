@@ -1,0 +1,13 @@
+=== AM 2026-12-11T18:28:07Z env MP8_SCEN=AM STARS_OUTPUT=/tmp/stars-iliski/mp/AM node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":675,"buildMs":768,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1187,"buildMs":1460,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":58.7,"p95":58.7,"max":58.7},"longtask":{"n":32,"med":96,"p95":171,"max":283},"heapMB":19,"dom":755,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":69.1,"p95":301.3,"max":301.3},"refresh":{"n":2,"med":8.5,"p95":8.5,"max":8.5},"longtask":{"n":31,"med":66,"p95":107,"max":109},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":41,"joinErrors":0},"C":{"build":{"n":4,"med":72,"p95":300.1,"max":300.1},"refresh":{"n":2,"med":43.3,"p95":43.3,"max":43.3},"longtask":{"n":29,"med":102,"p95":150,"max":168},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0}}}
+PASS AM0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS AM0 fikstür (host motoru): B / C ile iki AI (X, Y) temas + istihbarat, oyun duraklı
+PASS AM1 AI X → B ambargosu: B İLİŞKİ etiketinde neden + kalkınca gereken; sayı yok; C'de etiket yok
+PASS AM2 gizlilik: AI bekleme kaydı / anıları misafir aynasına ve dünyasına gitmez
+PASS AM3 kötü niyetli ham embargo komutları host'ta etkisiz: bayrak / Save8 aynı
+PASS AM4 B'nin elle ambargosu: tek yön, X aynı turda misilleme yazmaz; B kaldırınca X'in ambargosu sürer
+PASS AM5 kriz döngüsü: kaldırmadan sonra kriz sürerken 6 ay aynı çifte yeniden ambargo / haber yok; misafirler eşit
+GEÇEN: 7 KALAN: 0
+EXIT 0

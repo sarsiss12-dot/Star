@@ -1,0 +1,5 @@
+{"month":60,"load":{"save":true,"rng":true,"reach":0,"vis":true,"sensor":true,"material":[],"fleets":true,"fronts":true},"first":null,"end":true}
+{"month":120,"load":{"save":false,"rng":true,"reach":2,"vis":true,"sensor":true,"data":{"n":0,"groups":{},"examples":[]},"material":[],"fleets":true,"fronts":true},"first":3615.5,"end":false}
+{"month":180,"load":{"save":false,"rng":true,"reach":4,"vis":true,"sensor":true,"data":{"n":0,"groups":{},"examples":[]},"material":[],"fleets":true,"fronts":true},"first":5415.5,"end":false}
+{"month":204,"load":{"save":false,"rng":true,"reach":0,"vis":false,"sensor":true,"data":{"n":0,"groups":{},"examples":[]},"material":[],"fleets":true,"fronts":true},"first":6135.5,"end":false}
+{"month":240,"load":{"save":false,"rng":true,"reach":1,"vis":false,"sensor":true,"data":{"n":0,"groups":{},"examples":[]},"material":[],"fleets":true,"fronts":true},"first":7215.5,"end":false}

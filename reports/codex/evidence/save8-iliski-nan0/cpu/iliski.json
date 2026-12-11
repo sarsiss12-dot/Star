@@ -1,0 +1,921 @@
+{
+  "iterations": 24000,
+  "samples": 12,
+  "unit": "µs/sentetik ay",
+  "aa": [
+    {
+      "ai": 9,
+      "birth": false,
+      "p50": {
+        "a": 0.589375,
+        "b": 0.5934583333333333,
+        "deltaPercent": 0.6928243195475359
+      },
+      "p95": {
+        "a": 0.8116666666666666,
+        "b": 0.6850833333333334,
+        "deltaPercent": -15.595482546201222
+      },
+      "left": [
+        {
+          "usPerMonth": 0.59025,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.9978333333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.76725,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.569875,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5702916666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.8116666666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.7015833333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.589375,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5796666666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5614166666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.575,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.560625,
+          "relation": 100
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 0.6098333333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.71125,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.63,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5607916666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.59125,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.6850833333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.6081666666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5673333333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5669583333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.585875,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5895416666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5934583333333333,
+          "relation": 100
+        }
+      ]
+    },
+    {
+      "ai": 9,
+      "birth": true,
+      "p50": {
+        "a": 0.6174166666666666,
+        "b": 0.6547916666666667,
+        "deltaPercent": 6.053448508570658
+      },
+      "p95": {
+        "a": 0.780375,
+        "b": 0.9945,
+        "deltaPercent": 27.43873137914463
+      },
+      "left": [
+        {
+          "usPerMonth": 0.6452916666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.9679583333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.5889166666666666,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.780375,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6059583333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6174166666666666,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6044166666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6044166666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.614375,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6174166666666666,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.637125,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.65275,
+          "relation": "NaN"
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 0.6204583333333333,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.2040833333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.761625,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.9945,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.655625,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.606,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.60125,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.8985416666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.615875,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6255416666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6283333333333333,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6547916666666667,
+          "relation": "NaN"
+        }
+      ]
+    },
+    {
+      "ai": 16,
+      "birth": false,
+      "p50": {
+        "a": 1.9040833333333333,
+        "b": 2.0284166666666668,
+        "deltaPercent": 6.529826250601789
+      },
+      "p95": {
+        "a": 2.4204583333333334,
+        "b": 2.158916666666667,
+        "deltaPercent": -10.805460398340527
+      },
+      "left": [
+        {
+          "usPerMonth": 1.8155833333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.7282916666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.6447083333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.1344166666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.4204583333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.8390833333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.5432083333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.9040833333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.0797083333333335,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.125541666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.626375,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.6545833333333333,
+          "relation": 100
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 1.7097083333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.7375833333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.0284166666666668,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.1515416666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.1301666666666668,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.7912083333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.1346666666666665,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.6389583333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.7504166666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.158916666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.694875,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 3.1340833333333333,
+          "relation": 100
+        }
+      ]
+    },
+    {
+      "ai": 16,
+      "birth": true,
+      "p50": {
+        "a": 2.3397916666666667,
+        "b": 2.6871666666666667,
+        "deltaPercent": 14.846407265604133
+      },
+      "p95": {
+        "a": 2.728291666666667,
+        "b": 2.9289583333333336,
+        "deltaPercent": 7.355029856900686
+      },
+      "left": [
+        {
+          "usPerMonth": 1.80675,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.3789166666666666,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.3397916666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.9382916666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.0515,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.4499166666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.262166666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.728291666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.75625,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.5974583333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.0977916666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.0381666666666667,
+          "relation": "NaN"
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 1.7539166666666666,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.7498333333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.9542083333333333,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.0535,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.7504583333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.835166666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.2965833333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.4627916666666665,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.9289583333333336,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.8813333333333335,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.6871666666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.3743333333333334,
+          "relation": "NaN"
+        }
+      ]
+    }
+  ],
+  "ab": [
+    {
+      "ai": 9,
+      "birth": false,
+      "p50": {
+        "a": 0.5804583333333333,
+        "b": 0.6140416666666667,
+        "deltaPercent": 5.785657885291817
+      },
+      "p95": {
+        "a": 0.6390833333333333,
+        "b": 0.8194583333333333,
+        "deltaPercent": 28.224018776893978
+      },
+      "left": [
+        {
+          "usPerMonth": 0.5914166666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.6390833333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.572,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.575375,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5828333333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5686666666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5680416666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5737916666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5804583333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.605125,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.8411666666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.557,
+          "relation": 100
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 0.6140416666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.597875,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5944166666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.6074583333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.8194583333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.7315,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.58925,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.602375,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.5937916666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.616875,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.0763333333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 0.6435,
+          "relation": 100
+        }
+      ]
+    },
+    {
+      "ai": 9,
+      "birth": true,
+      "p50": {
+        "a": 0.6082083333333334,
+        "b": 0.7034166666666667,
+        "deltaPercent": 15.653901486606836
+      },
+      "p95": {
+        "a": 0.7003333333333334,
+        "b": 0.97875,
+        "deltaPercent": 39.75487862922418
+      },
+      "left": [
+        {
+          "usPerMonth": 0.6189166666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.5985833333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.5806666666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.578625,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6082083333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.61675,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.5856666666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.5863333333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6054583333333333,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.769375,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.6506666666666666,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 0.7003333333333334,
+          "relation": "NaN"
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 0.7516666666666667,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.8217083333333334,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.646,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.6505,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.97875,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.6055416666666666,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.9657083333333333,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.6287083333333333,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.7034166666666667,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 1.1465416666666666,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.6389583333333333,
+          "relation": 1.2
+        },
+        {
+          "usPerMonth": 0.6758333333333333,
+          "relation": 1.2
+        }
+      ]
+    },
+    {
+      "ai": 16,
+      "birth": false,
+      "p50": {
+        "a": 2.08975,
+        "b": 2.3085,
+        "deltaPercent": 10.467759301351842
+      },
+      "p95": {
+        "a": 2.36325,
+        "b": 2.742166666666667,
+        "deltaPercent": 16.033710638598
+      },
+      "left": [
+        {
+          "usPerMonth": 1.6775,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.04025,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.08975,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.1079166666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.9702916666666668,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.7112083333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.9118333333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.7477083333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.36325,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.28125,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.9876666666666667,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.27225,
+          "relation": 100
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 1.7658333333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.06525,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 1.9699583333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.6530833333333335,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.3085,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.23725,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.6540833333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.1552083333333334,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.4745416666666666,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.242583333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 3.0515833333333333,
+          "relation": 100
+        },
+        {
+          "usPerMonth": 2.742166666666667,
+          "relation": 100
+        }
+      ]
+    },
+    {
+      "ai": 16,
+      "birth": true,
+      "p50": {
+        "a": 2.1165416666666665,
+        "b": 2.588875,
+        "deltaPercent": 22.31627852038507
+      },
+      "p95": {
+        "a": 2.9972083333333335,
+        "b": 2.8172916666666667,
+        "deltaPercent": -6.0028081687125585
+      },
+      "left": [
+        {
+          "usPerMonth": 2.032958333333333,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 3.1207083333333334,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.8654166666666665,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.495875,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.9972083333333335,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.1165416666666665,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.8268333333333333,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.82625,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.83875,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 2.651666666666667,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.9885,
+          "relation": "NaN"
+        },
+        {
+          "usPerMonth": 1.8002083333333334,
+          "relation": "NaN"
+        }
+      ],
+      "right": [
+        {
+          "usPerMonth": 2.1313333333333335,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.8172916666666667,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.5959166666666667,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 1.9867916666666667,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.8754166666666667,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.457125,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.5616666666666665,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.588875,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.468875,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 1.8805416666666666,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.664833333333333,
+          "relation": 0.3
+        },
+        {
+          "usPerMonth": 2.71575,
+          "relation": 0.3
+        }
+      ]
+    }
+  ]
+}

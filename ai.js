@@ -2230,8 +2230,11 @@ function aiTurn(e){
   /* --- 8. ilişki sürüklenmesi --- */
   for (const o of G.emps){
     if (o.dead || o.id === e.id) continue;
-    if (e.war[o.id]) e.rel[o.id] = clamp(e.rel[o.id]-2, -100, 100);
-    else e.rel[o.id] = clamp(e.rel[o.id] + (race.dip>.5?1.2:0.3), -100, 100);
+    const current = e.rel[o.id];
+    // Ayrılıkçı doğuş bazı çiftleri temassız ve ilişki anahtarı olmadan bırakabilir.
+    const base = Number.isFinite(current) ? current : 0;
+    const drift = e.war[o.id] ? -2 : (race.dip > .5 ? 1.2 : 0.3);
+    e.rel[o.id] = clamp(base + drift, -100, 100);
   }
 }
 

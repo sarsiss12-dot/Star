@@ -1,0 +1,5 @@
+{"month":60,"load":{"save":true,"rng":true,"reach":0,"vis":true,"sensor":true,"material":[],"fleets":true,"fronts":true},"first":null,"end":true}
+{"month":120,"load":{"save":true,"rng":true,"reach":0,"vis":true,"sensor":true,"material":[],"fleets":true,"fronts":true},"first":null,"end":true}
+{"month":180,"load":{"save":true,"rng":true,"reach":0,"vis":true,"sensor":true,"material":[],"fleets":true,"fronts":true},"first":null,"end":true}
+{"month":204,"load":{"save":true,"rng":true,"reach":2,"vis":true,"sensor":true,"material":[],"fleets":true,"fronts":true},"first":null,"end":true}
+{"month":240,"load":{"save":true,"rng":true,"reach":1,"vis":true,"sensor":true,"material":[],"fleets":true,"fronts":true},"first":null,"end":true}

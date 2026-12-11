@@ -1,0 +1,512 @@
+[
+  {
+    "file": "reports/codex/evidence/mp86/capture-guest-m120.save",
+    "mpVisible": false,
+    "atLoad": {
+      "sameBytes": true,
+      "groups": {},
+      "examples": []
+    },
+    "samples": [
+      {
+        "day": 3644.7329999999893,
+        "rng": [
+          376070883,
+          376070883
+        ],
+        "sameBytes": false,
+        "groups": {
+          "$.emps.#.rel.#": 9
+        },
+        "examples": [
+          {
+            "path": "$.emps.3.rel.0",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.4",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.5",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.6",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.7",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.5.rel.0",
+            "k0": null,
+            "aday": 1.2
+          },
+          {
+            "path": "$.emps.5.rel.3",
+            "k0": null,
+            "aday": 1.2
+          },
+          {
+            "path": "$.emps.5.rel.6",
+            "k0": null,
+            "aday": 1.2
+          },
+          {
+            "path": "$.emps.5.rel.7",
+            "k0": null,
+            "aday": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reports/codex/evidence/mp86/profile-guest-m120.save",
+    "mpVisible": false,
+    "atLoad": {
+      "sameBytes": true,
+      "groups": {},
+      "examples": []
+    },
+    "samples": [
+      {
+        "day": 3631.361599999986,
+        "rng": [
+          -1519436127,
+          -1519436127
+        ],
+        "sameBytes": false,
+        "groups": {
+          "$.emps.#.rel.#": 9
+        },
+        "examples": [
+          {
+            "path": "$.emps.3.rel.0",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.4",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.5",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.6",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.3.rel.7",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.5.rel.0",
+            "k0": null,
+            "aday": 1.2
+          },
+          {
+            "path": "$.emps.5.rel.3",
+            "k0": null,
+            "aday": 1.2
+          },
+          {
+            "path": "$.emps.5.rel.6",
+            "k0": null,
+            "aday": 1.2
+          },
+          {
+            "path": "$.emps.5.rel.7",
+            "k0": null,
+            "aday": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reports/claude/evidence/mp-waron0/regresyon/P-run1/P/stars-misafir-oyun-ici.sav",
+    "mpVisible": false,
+    "atLoad": {
+      "sameBytes": true,
+      "groups": {},
+      "examples": []
+    },
+    "samples": [
+      {
+        "day": 7164.121560000167,
+        "rng": [
+          -1782777215,
+          -1782777215
+        ],
+        "sameBytes": false,
+        "groups": {
+          "$.emps.#.rel.#": 343
+        },
+        "examples": [
+          {
+            "path": "$.emps.1.rel.2",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.3",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.4",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.5",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.6",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.7",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.8",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.9",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.10",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.11",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.12",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.13",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.14",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.15",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.16",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.17",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.18",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.19",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.20",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.2.rel.1",
+            "k0": null,
+            "aday": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reports/claude/evidence/mp-waron0/regresyon/P/P/stars-misafir-oyun-ici.sav",
+    "mpVisible": false,
+    "atLoad": {
+      "sameBytes": true,
+      "groups": {},
+      "examples": []
+    },
+    "samples": [
+      {
+        "day": 7011.979320000331,
+        "rng": [
+          -1463071230,
+          -1463071230
+        ],
+        "sameBytes": false,
+        "groups": {
+          "$.emps.#.rel.#": 381
+        },
+        "examples": [
+          {
+            "path": "$.emps.1.rel.2",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.3",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.4",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.5",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.6",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.7",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.8",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.9",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.10",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.11",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.12",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.13",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.14",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.15",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.16",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.17",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.18",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.19",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.20",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.21",
+            "k0": null,
+            "aday": 0.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reports/claude/evidence/war-coalition0/regresyon/P-normal/P/stars-misafir-oyun-ici.sav",
+    "mpVisible": false,
+    "atLoad": {
+      "sameBytes": true,
+      "groups": {},
+      "examples": []
+    },
+    "samples": [
+      {
+        "day": 6415.780160000473,
+        "rng": [
+          1184577544,
+          1184577544
+        ],
+        "sameBytes": false,
+        "groups": {
+          "$.emps.#.rel.#": 342
+        },
+        "examples": [
+          {
+            "path": "$.emps.1.rel.2",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.3",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.4",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.5",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.6",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.7",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.8",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.9",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.10",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.11",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.12",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.13",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.14",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.15",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.16",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.17",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.18",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.19",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.1.rel.20",
+            "k0": null,
+            "aday": 0.3
+          },
+          {
+            "path": "$.emps.2.rel.1",
+            "k0": null,
+            "aday": 1.2
+          }
+        ]
+      }
+    ]
+  }
+]

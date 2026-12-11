@@ -1,0 +1,38 @@
+{
+  "observer": {
+    "timeline": true,
+    "measurements": true
+  },
+  "preBirthSha256": [
+    "2f47dea5f23624ea3218159a1188d4ee17d599930619f63ecd0ebfa01139e457",
+    "2f47dea5f23624ea3218159a1188d4ee17d599930619f63ecd0ebfa01139e457"
+  ],
+  "saveSha256": [
+    "a048a3a688f3d45fcc2bc1067870b5c8a15f84a3bd735eb7bb7a0ca05845dc0d",
+    "76ba1e71ab7c00f3bb77ec58cf0b115c0031b2435df69a1d4b97ff6147d57e22"
+  ],
+  "beforeBirth": {
+    "count": 0,
+    "groups": {},
+    "examples": []
+  },
+  "atSave": {
+    "count": 2,
+    "groups": {
+      "$.emps.#.rel.#": 2
+    },
+    "examples": [
+      {
+        "key": "$.emps.12.rel.10",
+        "k0": null,
+        "aday": 5.399999999999999
+      },
+      {
+        "key": "$.emps.12.rel.11",
+        "k0": null,
+        "aday": 5.399999999999999
+      }
+    ]
+  },
+  "monthlyDifferences": []
+}

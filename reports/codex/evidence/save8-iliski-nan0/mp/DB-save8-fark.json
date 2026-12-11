@@ -1,0 +1,12 @@
+{
+ "count": 1,
+ "groups": {
+  "$.world.council.pariahs": 1
+ },
+ "sample": [
+  {
+   "p": "$.world.council.pariahs",
+   "b": "{}"
+  }
+ ]
+}

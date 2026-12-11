@@ -1,0 +1,1064 @@
+[
+  {
+    "name": "ulu-42",
+    "month": 60,
+    "saveDiffBefore": false,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 0,
+    "delta": [
+      {
+        "day": 1815.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1816,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1830,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1875.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-42",
+    "month": 120,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 3615.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 2,
+    "delta": [
+      {
+        "day": 3615.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 3616,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 3630,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 3675.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-42",
+    "month": 180,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 5415.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 4,
+    "delta": [
+      {
+        "day": 5415.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5416,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5430,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5475.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-42",
+    "month": 204,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 6135.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": false,
+    "loadReach": 0,
+    "delta": [
+      {
+        "day": 6135.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6136,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6150,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6195.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-42",
+    "month": 240,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 7215.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": false,
+    "loadReach": 1,
+    "delta": [
+      {
+        "day": 7215.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7216,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7230,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7275.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-123",
+    "month": 60,
+    "saveDiffBefore": false,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 0,
+    "delta": [
+      {
+        "day": 1815.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1816,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1830,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1875.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-123",
+    "month": 120,
+    "saveDiffBefore": true,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 0,
+    "delta": [
+      {
+        "day": 3615.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 3616,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 3630,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 3675.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-123",
+    "month": 180,
+    "saveDiffBefore": true,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 0,
+    "delta": [
+      {
+        "day": 5415.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5416,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5430,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5475.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-123",
+    "month": 204,
+    "saveDiffBefore": false,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 2,
+    "delta": [
+      {
+        "day": 6135.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6136,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6150,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6195.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "ulu-123",
+    "month": 240,
+    "saveDiffBefore": false,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 1,
+    "delta": [
+      {
+        "day": 7215.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7216,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7230,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7275.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-42",
+    "month": 60,
+    "saveDiffBefore": false,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 0,
+    "delta": [
+      {
+        "day": 1815.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1816,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1830,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1875.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-42",
+    "month": 120,
+    "saveDiffBefore": false,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 1,
+    "delta": [
+      {
+        "day": 3615.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 3616,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 3630,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 3675.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-42",
+    "month": 180,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 5415.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 3,
+    "delta": [
+      {
+        "day": 5415.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 5416,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 5430,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 5475.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-42",
+    "month": 204,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 6135.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 3,
+    "delta": [
+      {
+        "day": 6135.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 6136,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 6150,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 6195.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-42",
+    "month": 240,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 7215.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 3,
+    "delta": [
+      {
+        "day": 7215.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 7216,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 7230,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 7275.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-123",
+    "month": 60,
+    "saveDiffBefore": false,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 0,
+    "delta": [
+      {
+        "day": 1815.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1816,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1830,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      },
+      {
+        "day": 1875.5,
+        "same": [
+          true,
+          true,
+          true
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-123",
+    "month": 120,
+    "saveDiffBefore": true,
+    "saveDiffAfter": false,
+    "first": null,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 1,
+    "delta": [
+      {
+        "day": 3615.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 3616,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 3630,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 3675.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-123",
+    "month": 180,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 5415.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 6,
+    "delta": [
+      {
+        "day": 5415.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5416,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5430,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 5475.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-123",
+    "month": 204,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 6135.5,
+    "groups": [],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 7,
+    "delta": [
+      {
+        "day": 6135.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6136,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6150,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 6195.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  },
+  {
+    "name": "s500-123",
+    "month": 240,
+    "saveDiffBefore": true,
+    "saveDiffAfter": true,
+    "first": 7215.5,
+    "groups": [
+      "$.world.council.campaign.agenda.age"
+    ],
+    "rng": true,
+    "repeatBytes": true,
+    "material": [],
+    "fleets": true,
+    "fronts": true,
+    "loadVis": true,
+    "loadReach": 5,
+    "delta": [
+      {
+        "day": 7215.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7216,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7230,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      },
+      {
+        "day": 7275.5,
+        "same": [
+          false,
+          false,
+          false
+        ],
+        "rng": true
+      }
+    ]
+  }
+]
