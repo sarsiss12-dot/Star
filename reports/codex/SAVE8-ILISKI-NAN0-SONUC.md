@@ -45,14 +45,18 @@ Orta/42 gerçek `balkanize` ve büyük/123 gerçek `secede` çağrısı, araya �
 
 | Kapı | Durum | Kanıt |
 |---|---|---|
-| C4 Eski v8 | Sürüyor | 42 arşiv kaydı, ayrıca gün 7215,5 gerçek K0 kaydının adayda 60 gün devamı |
-| C5 Doğal matris | KISMEN | Tohum 11 tamam, 100/9 ve 500/16 tohum 42/123 koşuları sürüyor |
-| C6 Chromium | KISMEN | DA ve DB 9/9 + 9/9, diğer senaryolar sürüyor |
+| C4 Eski v8 | TAMAM | 42/42 yükleme, ikinci yükleme ve 30 gün. Beş arşiv misafir kaydındaki fark yalnız eksik ilişki puanları |
+| C5 Doğal matris | KISMEN | Tohum 11 ve 100/9 tohum 42 tamam. Tohum 42’nin K0 ile sonraki aylardaki alan karşılaştırması ve diğer üç koşu sürüyor |
+| C6 Chromium | KISMEN | DA 9/9, DB 9/9, N 9/9, R 5/5 ve J 5/5. Kalan senaryolar sürüyor |
 | C7 Tam Node / CPU | KISMEN | Tam tarama sürüyor. CPU iki ölçek ve A/A kontrolü henüz sonuçlanmadı |
 | C8 Manifest | TAMAM | 19 dosya, manifest girdisinde yalnız `ai.js` SHA değişti |
 | C8 Saha | NOT RUN | Fiziksel Android, LAN/WAN ve canlı Render |
 
 [Manifest doğrulaması](evidence/save8-iliski-nan0/verify-release.log)
+
+**Eski kayıtlar.** 45, 100, 200 ve 500 sistemden 42 farklı arşiv dosyasının tamamı K0 ve adayda iki kez açıldı. İlk yüklemede stok ve RNG eşit, iki yükleme sonrası kayıt baytları kararlı, otoriter filo/savaş/konsey/ticaret özeti eşit. 30 gün sonunda tamamında stoklar sonlu ve RNG aynı. 37 dosya K0 ile bayt eşit. Beş tarihsel misafir anlık görüntüsünün laboratuvarda simüle edilen devamında yalnız `emps[].rel[]` alanlarında fark vardı (9 / 9 / 343 / 381 / 342 girdi). Eksik AI ilişkilerini K0 `null` kodlarken aday sonlu sürüklenme yazıyor. İki ürün ilk yüklemede bu beş dosyanın her birinde eşit, 30. günde diğer alanların semantiği de eşit. Tarayıcıda misafir simülasyonunu sınayan C6 ayrı. Gün 7215,5 gerçek K0 kaydı ilk açılışta aynı baytları verdi ve üç yüklenmiş kol gün 7275,5’te eşit kaldı. Kayda daha önce yazılamayan tarihî NaN süresi bu dosyadan çıkarılamaz. [42 arşiv ölçümü](evidence/save8-iliski-nan0/eski/eski-42.json) · [Beş dosyanın alan farkı](evidence/save8-iliski-nan0/eski/eski-5-fark.json) · [Eski K0 kaydından devam](evidence/save8-iliski-nan0/eski/k0-7215.5-aday.json)
+
+**Hedefli regresyon.** PERF.2 eşdeğerliği 5/5, host arayüzü kayıt bütünlüğü 5/5. [PERF.2](evidence/save8-iliski-nan0/hedefli/perf2_equivalence.log) · [Host Save8](evidence/save8-iliski-nan0/hedefli/mp88_host_hash.log)
 
 DA ve DB, gerçek Chromium’da yerel relay ile aynı odaya yeniden bağlanma ve Save8’den yeni oda yollarını geçti. DB’de gün ve RNG eşit, iki yükleme kendi arasında kararlı. İlk kayıt ile yeni oda arasında önceki PR #107’de de bulunan tek alan farkı boş `world.council.pariahs` nesnesi. [DA](evidence/save8-iliski-nan0/mp/DA.txt) · [DB](evidence/save8-iliski-nan0/mp/DB.txt) · [DB kayıt farkı](evidence/save8-iliski-nan0/mp/DB-save8-fark.json) · [Misafir dönüş ekranı](evidence/save8-iliski-nan0/mp/DA-donus.png)
 

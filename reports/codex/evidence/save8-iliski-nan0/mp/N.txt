@@ -1,0 +1,33 @@
+=== N 2026-12-11T17:57:38Z env MP8_SCEN=N STARS_OUTPUT=/tmp/stars-iliski/mp/N node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[12,12],"mirrorEq":true,"revMs":1060,"buildMs":1293,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":1749,"buildMs":2143,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":4,"p95":16.6,"max":16.6},"longtask":{"n":38,"med":95,"p95":156,"max":184},"heapMB":20,"dom":741,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":11,"med":25.3,"p95":193.4,"max":193.4},"refresh":{"n":1,"med":12.5,"p95":12.5,"max":12.5},"longtask":{"n":33,"med":90,"p95":151,"max":174},"builds":11,"deltas":11,"resyncs":0,"minGap":600,"heapMB":23,"dom":734,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":63,"joinErrors":0},"C":{"build":{"n":3,"med":41.3,"p95":300.3,"max":300.3},"refresh":{"n":2,"med":1.1,"p95":1.1,"max":1.1},"longtask":{"n":31,"med":104,"p95":194,"max":197},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":17,"dom":743,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":39,"joinErrors":0}}}
+PASS N0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+SYNC {"label":"N1","who":"B","e":1,"rev":[14,14],"mirrorEq":true,"revMs":793,"buildMs":915,"diff":[],"leak":[]}
+SYNC {"label":"N1","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":1244,"buildMs":1593,"diff":[],"leak":[]}
+PASS N1 misafir B 5 s kopar → aynı devlete döner; ayna yeniden eşitlenir; başka koltuk açılmaz
+SYNC {"label":"N2","who":"B","e":1,"rev":[17,17],"mirrorEq":true,"revMs":937,"buildMs":1133,"diff":[],"leak":[]}
+SYNC {"label":"N2","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":1582,"buildMs":1792,"diff":[],"leak":[]}
+PASS N2 misafir B 30 s kopar (host 10 gün ilerler) → aynı devlet; kaçırılan farklar tam aynayla kapanır
+SYNC {"label":"N3","who":"B","e":1,"rev":[20,20],"mirrorEq":true,"revMs":701,"buildMs":934,"diff":[],"leak":[]}
+SYNC {"label":"N3","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":1050,"buildMs":1305,"diff":[],"leak":[]}
+PASS N3 teklif açıkken kopma: C → B teklif; B kopar/döner; teklif hâlâ bekliyor; B tam bir kez kabul eder
+SYNC {"label":"N4","who":"B","e":1,"rev":[24,24],"mirrorEq":true,"revMs":521,"buildMs":745,"diff":[],"leak":[]}
+SYNC {"label":"N4","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":1045,"buildMs":1326,"diff":[],"leak":[]}
+PASS N4 komuttan hemen sonra kopma: B bina komutu gönderir ve hat aynı anda kesilir → host tam bir kez uygular (ya da hiç), yanıt kaybı yeniden eşitlemeyle görünür
+SYNC {"label":"N5","who":"B","e":1,"rev":[29,29],"mirrorEq":true,"revMs":1177,"buildMs":1410,"diff":[],"leak":[]}
+SYNC {"label":"N5","who":"C","e":2,"rev":[16,16],"mirrorEq":true,"revMs":1706,"buildMs":1914,"diff":[],"leak":[]}
+PASS N5 host 8 s kopar: misafirler "host yok" görür, komut gönderilmez; host'ta zaman durur; dönünce aynı oda, senkron
+SYNC {"label":"N6","who":"B","e":1,"rev":[29,29],"mirrorEq":true,"revMs":631,"buildMs":783,"diff":[],"leak":[]}
+SYNC {"label":"N6","who":"C","e":2,"rev":[16,16],"mirrorEq":true,"revMs":985,"buildMs":1176,"diff":[],"leak":[]}
+PASS N6 aynı oyuncu iki sekme: B aynı profilde ikinci sekmeyle aynı odaya gelir → tek koltuk, başka devlet açılmaz; komut yalnız kendi devletine
+SYNC {"label":"N8a","who":"B","e":1,"rev":[30,30],"mirrorEq":true,"revMs":707,"buildMs":1003,"diff":[],"leak":[]}
+SYNC {"label":"N8a","who":"C","e":2,"rev":[16,16],"mirrorEq":true,"revMs":1226,"buildMs":1411,"diff":[],"leak":[]}
+SYNC {"label":"N8b","who":"B","e":1,"rev":[32,32],"mirrorEq":true,"revMs":1008,"buildMs":1260,"diff":[],"leak":[]}
+SYNC {"label":"N8b","who":"C","e":2,"rev":[16,16],"mirrorEq":true,"revMs":1580,"buildMs":1812,"diff":[],"leak":[]}
+SYNC {"label":"N8c","who":"B","e":1,"rev":[33,33],"mirrorEq":true,"revMs":816,"buildMs":1012,"diff":[],"leak":[]}
+SYNC {"label":"N8c","who":"C","e":2,"rev":[17,17],"mirrorEq":true,"revMs":1470,"buildMs":1612,"diff":[],"leak":[]}
+PASS N8 karar ölü sokete gider (sessiz kopma): host komutu hiç almaz; yeniden bağlanınca teklif hâlâ bekliyor ve misafir gerçek gelen kutusu yolundan (DiplomaticInbox.resolve) YENİDEN karar verebilir; host tam bir kez uygular
+PASS N7 relay yeniden başlatma: oda kaybolur (bellekte); misafirler açık hata görür; host dünyası değişmez (duraklar) — devam yalnız kayıt + yeni oda ile (R senaryosu)
+GEÇEN: 9 KALAN: 0
+EXIT 0
