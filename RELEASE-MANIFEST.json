@@ -26,7 +26,7 @@
     "map.js": "4bf6c5bb7d6c9bb9cbfc01220dc3017eda21220b79e907a6395b9369cb5c8ece",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "ffe95c7a33f5e132adaf420e9866f0809258af1ca2336c3b162e33bc5e0fb33d",
-    "ui.js": "cb016a9d5886d436783fc2b2e169aacd63b0e23305e3269ff3b542238609fd1f"
+    "ui.js": "1880803c966faa4e39e444faa0baaa80b45c921edbb10e9de4c96436504618d6"
   },
   "description": "p58 yayın adayı: PR #87 stratejik kaynak pilotu (Nulllit / Aether yatağı, çıkarma, fiziksel stratejik kargo, Hiperkalkan Zırhlısı, Aether Reaktörü) + PR #88 STRATEJİK-TALEP.1 AI talebi (önkoşul araştırması, satıcı ilanı, yakın liman çifti, mineral ufku) + p57 geri dönüş kaydı için ekonomi defteri uyumu."
 }

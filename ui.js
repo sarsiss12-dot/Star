@@ -4280,13 +4280,17 @@ const UI = {
       fedInner:'İç yasa için gündem açar. Üyeler kendi oylarını verir.',
       fedRepeal:'Yürürlükteki yasanın kaldırılmasını oylamaya sunar.',
       closeFed:'Federasyon panelini kapatır.',closem:'Pencereyi kapatır.'};
+    const motionHelp={
+      elect:'Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer.',
+      newWar:'Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır.',
+      joinWar:'Mevcut savaşa destek kararında uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Ayrı uygulamaya yalnız evet oyu veren uygun üyeler katılır.'};
     return html.replace(/<button\b[^>]*>/g,tag=>{
       const action=tag.match(/\bdata-a="([^"]+)"/)?.[1];if(!action)return tag;
       const value=tag.match(/\bdata-x="([^"]+)"/)?.[1]||'',disabled=/\sdisabled(?=\s|>)/.test(tag);
-      const motion=action==='fedMotion'?FED_MOTIONS[value.split(':')[0]]:null;
+      const motionKind=action==='fedMotion'?value.split(':')[0]:null,motion=motionKind?FED_MOTIONS[motionKind]:null;
       const law=action==='fedLawPropose'||action==='fedLawRepeal' ? FED_LAWS[value]||FED_INNER_LAWS[value] : null;
       const status=tag.match(/\bdata-help-reason="([^"]*)"/)?.[1];
-      const description=motion?motion.n+' · Açılış bedeli '+motion.c+' Etki. '+fedMotionLabel({motion:value.split(':')[0]}).d:
+      const description=motion?motion.n+' · Açılış bedeli '+motion.c+' Etki. '+(motionHelp[motionKind]||fedMotionLabel({motion:motionKind}).d):
         law ? law.n+' · '+(action==='fedLawRepeal'?'Kaldırma':'Öneri')+' bedeli '+fedLawCost(value,action==='fedLawRepeal')+
           ' Etki. Üyeler oy verir. '+law.d : rules[action]||(action==='fedTab'?'Federasyonun seçilen bölümünü açar.':'Bu düğme seçilen federasyon işlemini açar veya mevcut taslağı günceller.');
       const detail=esc(description+(f&&action==='fedExecute'?' · '+fedDutyText(f):'')+(disabled?' · Kullanılamıyor'+(status?'':' · Panelde gösterilen koşullar geçerli'):''))+(disabled&&status?' · '+status:'');
