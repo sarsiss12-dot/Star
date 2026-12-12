@@ -1,0 +1,38 @@
+# 04 — İnşaat
+
+**ÖNERİ.** Yörünge Yerleşimleri yeni yaşanacak mekân açar. Mega Endüstri dış uzaydaki üretim, enerji ve tersane kapasitesini uzmanlaştırır. Mevcut İnşaat Gemisi ikisine de fiziksel araçtır. Ayrıca standart altyapı, kendi `STRUCTS` ve teknoloji kapıları içinde korunur. [Uzay yapıları](../../../main.js#L5487) · [İnşaat Gemisi işleri](../../../construction.js#L10)
+
+## Ortak yol
+
+| Düğüm · K/ay · ikon | Aşama ve ön koşul | Açılış, komut ve işletme | Oyuncu, AI, karşı hamle ve uyum |
+|---|---|---|---|
+| I0 Kamu İşleri · 40/6 · pergel | Yol, zorunlu, başlangıç | **İnşa Fizibilitesi** sahibi, ulaşım, fiili enerji ve zaman tahminini İnşaat Gemisi panelinde gösterir. Salt okuma. | Oyuncu boş yere tehlikeli yola çıkmaz. AI mevcut adayları aynı verilerden sıralar. Rakip inşa iznini/toprak denetimini değiştirebilir. U1 rota ve alıntı. |
+| I1 Modüler Yapı · 60/3 · birbirine geçen blok | Ortak, zorunlu, I0 | 200 M/65 A, 8 ay/5 E’lik Montaj İskelesi, **Modül Taşı**. Tek devredilemez parça 60 M/20 A, gerçek proje malzeme bedelinin bu kısmını karşılar. Taşıyıcı yoksa modül bekler. | Oyuncu uzak işlerle malzemeyi bir araya getirir. AI bir uygun rota arar, düşman gemiyi durdurur. U2 gerçek inşaat sırası, eşsiz modül. |
+
+## Yörünge Yerleşimleri
+
+| Düğüm · K/ay · ikon | Aşama ve ön koşul | Açılış, komut ve işletme | Oyuncu, AI, karşı hamle ve uyum |
+|---|---|---|---|
+| IY0 Yörünge Yerleşimleri · 90/6 · boş yörünge | Uzmanlık, I1, IM0 kilitlenir | **Yörünge Etüdü**, İnşaat Gemisi bilinen uygun gezegen çevresinde 30 gün/45 E. Yalnız aday etüt eder. Teknik plan normal `t_habitat` araştırmasını ayrıca ister. | Oyuncu doğal dünya bulamadığında yeni aday kazanır. AI gerçek artan nüfus ve altyapıyı arar. Rakip erişim veya etüt gemisine baskı kurar. U2 rota/iş farkı. |
+| IY1 Yaşam Destek Modülü · 75/3 · hava kilidi | Zorunlu kardeş, IY0. Kurulumda `t_habitat` ve etüt | **Habitat Kur**. 540 M/180 A, 12 ay/14 E, 2 başlangıç nüfusu, 7 kapasite, mevcut bina limitine uyan 3 başlangıç slotu önerisi. Kurulum sonunda tek koloni. | Oyuncu boş komşuda yaşam alanı açar. AI net tüketim ve savunmayı önden hesaplar. Abluka, kuşatma, fetih karşılık. U2 gezegen ve İnşaat Gemisi işi. |
+| IY2 Yörünge İkmali · 105/6 · iki bağlı halka | Zorunlu kardeş, IY0 | Habitat varsa 280 M/100 A, 8 ay/8 E ile Tedarik Düğümü. **Acil Stok Ayır**, 60 E/40 Y veya tür uygun rezerv. Bağımsız depodan tek kullanım, malzeme oluşmaz. | Oyuncu savaşta ikinci bir nefes kazanır. AI tür tüketimini ve yerel yedeği hesaplar. Blokaj uzun sürede üstün gelir. U2 depo ve mevcut ekonomi. |
+| IY3 Yaşam Dairesi · 65/3 · iç içe odalar | İsteğe bağlı kardeş, IY0 | 300 M/100 A, 10 ay, 10 E/ay. **Daireyi Kur** var olan habitatın kapasitesini 7→10, işgücü yeteneği varsa slotu 3→4 açar. Sistem başına bir daire. | Oyuncu yeni habitat yerine yoğunlaştırır. AI en uygun ve güvenli merkezi seçer. Fazla nüfus yeniden iskân ister. U2 kapasite ve yerel stok. |
+| IY4 Yörünge Uygarlığı · 300/18 · üç dönen yerleşim | Nihai, IY1 + IY2 | 1300 M/460 A, 22 ay, 42 E Yörünge Merkezi. **Yerleşim Ağı Kur**, **Nüfus Nakli**, **Güvenli Mod**. | Oyuncu iki mevcut yaşam alanını besler veya yoğunlaştırır. AI nüfus hareketini net iş ve enerji üzerinden yapar. Rakip ikmal merkezini ve yaşam desteğini vurur. U2 yerleşim, U3 nüfus/tesis ağı. |
+
+**IY4 paketi.** Merkez iki gerçek habitatı birbirine ve bir dost doğal dünyaya bağlar. İlk bileşen ortak fakat depo bilançosu sınırlı yaşam desteği. İkincisi rızalı aynı devlet kolonileri arasında gerçek taşıma ve 90 gün boyunca bir nüfus birimi, varışta boş hacim yeniden doğrulanır. Üçüncüsü bu taşımaya bağlı tahliye emri. Dördüncüsü yedek jeneratör ile 60 günlük güvenli mod, üretimce küçülen ama yaşayan yerleşimler. Merkez kapanırsa yerel habitatlar bir anda yok olmaz, orta vade enerji açığı ve taşınma kararı doğar. Filo baskısı, uzun abluka ve gerçek kuşatma ile ele geçirilebilir. İşgalde haklar yeni sahibin kültür yetkisine göre pasife alınabilir, nüfus ve tesis mülkiyeti gerçek fetih akışından geçer. Yıkım önerisi mevcut kuşatma/tesis hedefi yoluna ayrı savaş şartıyla eklenir, otomatik silme yok.
+
+### Habitat geçişi
+
+**KESİNLEŞMİŞ.** Yeni kültürel habitat kabiliyeti İnşaat'ın ileri uzmanlığına bağlı ve İnşaat Gemisiyle kurulabilir. **AÇIK KARAR.** Mevcut `t_habitat` eski oyunda kendisi yerleşim komutu veriyor. Öneri, kültür etkin yeni oyunda *yeni habitat kuruluşu* için IY1 ve gerçek yerinde inşaat şartı. Teknoloji katalogda kalır, `t_terraform` ve sonraki bilim ön koşulu olarak işler. Mevcut habitat, koloniler, devam eden işler, eski kayıt ve kurallar kapalı senaryolar korunur. Kültür kapısı açılmadan önce eski habitat kolaylığı dengede ayrı ölçülür. Kültürden bağımsız gas-üstü Aether ayırma ihtiyacı `m_aether` için nüfussuz ve ayrı bir tesis yolu olarak değerlendirilir. Mevcut çıkarımın bu değişikliğe ihtiyacı kaynak dağılımı ve stratejik OFF/ON'da test edilmeden geniş kural kilitlenmez. [Bugünkü habitat kapısı](../../../economy.js#L1320) · [Bugünkü habitat işlemi](../../../economy.js#L1333) · [Mevcut MP komutu](../../../research/mp0/mp-core.js#L1059)
+
+## Mega Endüstri
+
+| Düğüm · K/ay · ikon | Aşama ve ön koşul | Açılış, komut ve işletme | Oyuncu, AI, karşı hamle ve uyum |
+|---|---|---|---|
+| IM0 Mega Endüstri · 90/6 · dev vinç | Uzmanlık, I1, IY0 kilitlenir | **Zincir Proje Etüdü**, yıldız/asteroit/tersane kaynaklarını haritalar. 80 E ve iki ayrı uygun inşa hedefi doğrulanır. | Oyuncu darboğaza göre dev yatırım seçer. AI yaratacağı somut üretim işini tahmin eder. Rakip en zayıf erişim düğümünü kesebilir. U2 inşa işleri/rota. |
+| IM1 Asteroit Haddehanesi · 75/3 · asteroit ve merdane | Zorunlu kardeş, IM0 | 680 M/240 A, 14 ay, 19 E/ay uzay yapısı. **Hammadde veya Gövde** kipini seç. Öneri 40 M/20 E için 12 A eşdeğeri proje parçası, tek teslim. | Oyuncu M ile iskelenin darboğazını açar. AI dünya fabrikası maliyetiyle kıyaslar. Liman veya asteroit erişimi kesilebilir. U2 inşa ve üretim. |
+| IM2 Yıldız Kolektör Alanı · 105/6 · güneş panelleri | Zorunlu kardeş, IM0 | 900 M/380 A, 18 ay, 16 E bakım. **Gücü Tahsis Et** mevcut 48 E brütünden en çok 30'u görünür sabit kısıtla yerel projeye ayırır. Dağıtılmayan kaynak genel bütçeye girebilir. | Oyuncu mega projeyi karartmadan çalıştırır. AI yaşam ve tersane açığını kıyaslar. Karartma veya alan fethi etkilidir. U2 yapı/enerji defteri. |
+| IM3 Yörünge Gemi Havuzu · 65/3 · kuru havuz | İsteğe bağlı kardeş, IM0 | 540 M/240 A, 14 ay, 20 E. **Mega Projeye Havuz Ayır** standart tersanedeki bir uzun gövde işini gerçek ücretiyle alternatif yuvaya alır. | Oyuncu darboğazı çözer ve standart üretim için gemi kuyruğu kaybeder. AI sadece birikmiş hazır iş varsa kurar. Havuzu kuşatmak ilerlemeyi durdurur. U2 tersane kuyruk ve kontrol. |
+| IM4 Galaktik Sanayi Tezgâhı · 300/18 · yıldız ve dişliler | Nihai, IM1 + IM2 | 1.600 M/760 A, 26 ay/60 E, **Mega Sözleşme Planla**, **Modül Tahsis Et**, **Kademeli Devreye Al**. | Oyuncu hedef mega projeyi birden çok tersaneye yayar. AI fiili iş listesi ve beklenen geri dönüşle kurar. Rakip parçaları ve tek merkez dışındaki bağlantıları keser. U3 parçalı proje defteri. |
+
+**IM4 paketi.** Haddehane ham modülleri, kolektör güç payını, proje merkezi ise satın alma ve gerçek teslimi yönetir. Bir defada iki altyapı modülüne seri iş emri. Her modül o kurucunun defterinde tüketilir. Merkezde önce kısmi işlev (bakım/ikmal), sonra tam tersane veya mega proje. Mevcut standart gemiler serbest, kültürel Titan yetkisi aynen aranır. Gemi havuzu varsa proje amacıyla sıra tahsis edilebilir, yoksa mevcut tersane ile çalışabilir. Sürekli E ve malzeme ödeyemeyen devlet durur. Rakip sıkı bir megayapıyı daha erken vurabilir veya hızlı saldırıyla alt yapıları ayırabilir.
