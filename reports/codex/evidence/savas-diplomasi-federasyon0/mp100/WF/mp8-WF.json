@@ -1,0 +1,295 @@
+{
+ "results": [
+  {
+   "name": "WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11317
+  },
+  {
+   "name": "WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi",
+   "status": "PASS",
+   "ms": 4902
+  },
+  {
+   "name": "WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye",
+   "status": "PASS",
+   "ms": 5001
+  },
+  {
+   "name": "WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire",
+   "status": "PASS",
+   "ms": 1788
+  }
+ ],
+ "metrics": {
+  "scen": "WF",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 466,
+    "buildMs": 497,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 577,
+    "buildMs": 689,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ilan",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 682,
+    "buildMs": 721,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ilan",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 834,
+    "buildMs": 977,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-katilim",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     8,
+     8
+    ],
+    "mirrorEq": true,
+    "revMs": 548,
+    "buildMs": 637,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-katilim",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     8,
+     8
+    ],
+    "mirrorEq": true,
+    "revMs": 761,
+    "buildMs": 834,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ux",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 502,
+    "buildMs": 566,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ux",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 664,
+    "buildMs": 720,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 7.4,
+      "p95": 7.4,
+      "max": 7.4
+     },
+     "longtask": {
+      "n": 8,
+      "med": 54,
+      "p95": 71,
+      "max": 71
+     },
+     "heapMB": 20,
+     "dom": 798,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 43.6,
+       "p95": 43.6,
+       "max": 43.6
+      },
+      "refresh": {
+       "n": 0
+      },
+      "longtask": {
+       "n": 6,
+       "med": 58,
+       "p95": 73,
+       "max": 73
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 767,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 55.4,
+       "p95": 55.4,
+       "max": 55.4
+      },
+      "refresh": {
+       "n": 0
+      },
+      "longtask": {
+       "n": 6,
+       "med": 53,
+       "p95": 62,
+       "max": 62
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 775,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 50665,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "warFed": {
+   "fixture": {
+    "fid": 1,
+    "target": 3,
+    "site": 16,
+    "fleet": {
+     "1": 45,
+     "2": 46
+    }
+   },
+   "vote": {
+    "eligible": [
+     1,
+     2
+    ],
+    "initialYes": [],
+    "duplicate": "rejected",
+    "unauthorized": "rejected"
+   },
+   "campaigns": [
+    1,
+    1,
+    1
+   ],
+   "ux": {
+    "site": 0,
+    "bWarning": true,
+    "cWarning": false,
+    "bChart": true,
+    "cChart": false
+   }
+  },
+  "errors": []
+ }
+}

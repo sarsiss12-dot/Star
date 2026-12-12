@@ -1,0 +1,11 @@
+  {"p":true,"n":false,"start":true,"quote":false,"reasons":["Zirorn Şurası → Belirli Savaşa Destek: o devlete savaş açamaz"],"applied":false,"side":false,"again":false}
+FAIL Arındırıcı hedefle ambargo sürer; üçüncü tarafın gerçek cephe desteği uygulanır · Expected values to be strictly equal:
+
+false !== true
+
+  {"shadow":{"ok":false,"why":"o devlete savaş açamaz"},"universal":{"ok":false,"why":"o devlete savaş açamaz"},"nap":{"ok":false,"why":"Mevcut ittifak veya saldırmazlık katılımı engelliyor"},"council":{"ok":false,"why":"o devlete savaş açamaz"}}
+FAIL Gölge, Evrensel Barış, saldırmazlık ve Konsey ayrı savaş engelleridir · The input did not match the regular expression /doktrin/i. Input:
+
+'o devlete savaş açamaz'
+
+GEÇEN: 0 KALAN: 2

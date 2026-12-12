@@ -1,0 +1,122 @@
+  {"p":true,"n":false,"start":true,"quote":false,"reasons":["Zirorn Şurası → Belirli Savaşa Destek: o devlete savaş açamaz"],"applied":false,"side":false,"again":false}
+FAIL Arındırıcı hedefle ambargo sürer; üçüncü tarafın gerçek cephe desteği uygulanır · Expected values to be strictly equal:
+
+false !== true
+
+  {"shadow":{"ok":false,"why":"doktrini vekâlet savaşını yasaklar"},"universal":{"ok":false,"why":"o devlete savaş açamaz"},"nap":{"ok":false,"why":"Mevcut ittifak veya saldırmazlık katılımı engelliyor"},"council":{"ok":false,"why":"o devlete savaş açamaz"}}
+FAIL Gölge, Evrensel Barış, saldırmazlık ve Konsey ayrı savaş engelleridir · The input did not match the regular expression /Evrensel Barış/. Input:
+
+'o devlete savaş açamaz'
+
+FAIL Rota durumları savaş sonrasındaki gerçek geçişle eşleşir ve önizleme saftır · warSupportRouteState is not defined
+  {"ok":true,"preview":[],"joined":false,"notJoined":true,"consumed":true}
+FAIL Saha benzeri Arındırıcı hedef: onaylı otomatik saldırı ve onaysız üye ayrımı · Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    consumed: true,
++   joined: false,
+-   joined: true,
+    notJoined: true,
+    ok: true,
++   preview: []
+-   preview: [
+-     2
+-   ]
+  }
+
+  {"started":true,"joined":true,"peace":true,"reason":"Önce bağımsızlık gerekir"}
+PASS Arındırıcı saldırısına otomatik savunmada barış doktrini ve vasallık korunur
+FAIL Dış davet reddedilir, çekimser kalır veya sponsor iptal ederse katılım açılmaz · fedExternalWarInvite is not defined
+  {"accepted":false,"noPay":true,"noWar":true,"joined":false,"launch":true,"next":[]}
+FAIL Federal izni bekleyen imza ödeme yapmaz ve izin çıkmadan cepheye girmez · Expected values to be strictly equal:
+
+false !== true
+
+FAIL Dış federasyon oyunda dış sponsor oy veremez, izinli üyeler kaynak cepheye ulaşır · fedExternalWarInvite is not defined
+  {"show":[[1,null],[1,null],[1,null],[1,null],[10,null],[10,null],[10,null],[10,null],[50,null],[50,null],[50,null],[50,null]],"msgs":["⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında","⏸ Fenedor I otomasyonu bekliyor — Alaşım 300 altında"],"rng":true,"total":540}
+FAIL Otomasyon tek neden bildirimi, 180 gün, eşik dönüşü ve benzersiz gezegen sayısı · Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      1,
++     null
+-     1
+    ],
+    [
+      1,
++     null
+-     1
+    ],
+    [
+-     2,
+      1,
++     null
+    ],
+    [
+-     3,
+      1,
++     null
+    ],
+    [
+-     4,
+      10,
++     null
+    ],
+    [
+-     4,
+      10,
++     null
+    ],
+    [
+-     5,
+      10,
++     null
+    ],
+    [
+-     6,
+      10,
++     null
+    ],
+    [
+-     7,
+      50,
++     null
+    ],
+    [
+-     7,
+      50,
++     null
+    ],
+    [
+-     8,
+      50,
++     null
+    ],
+    [
+-     9,
+      50,
++     null
+    ]
+  ]
+
+  {"seen":[null,null,null],"retained":true,"notifications":0,"rng":true}
+FAIL Otomasyon tekrar yüklemede susar; 300 ve 301 alaşım engeli kaldırır · Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    notifications: 0,
+    retained: true,
+    rng: true,
+    seen: [
+-     'ala',
+      null,
+      null,
++     null
+    ]
+  }
+
+FAIL Bilinen yedi materyal: tarama, çoklu yatak, sahiplik ve hasar · strategicMapDeposits is not defined
+FAIL Aday N/R/R2 dış federasyon onayı ve uygulaması, Save8 v8 ve RNG · fedExternalWarInvite is not defined
+GEÇEN: 1 KALAN: 11

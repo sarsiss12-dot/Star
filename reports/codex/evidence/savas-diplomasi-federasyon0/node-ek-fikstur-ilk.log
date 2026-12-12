@@ -1,0 +1,26 @@
+  {"p":true,"n":false,"start":true,"quote":true,"reasons":[],"applied":true,"side":true,"again":false}
+PASS Arındırıcı hedefle ambargo sürer; üçüncü tarafın gerçek cephe desteği uygulanır
+  {"shadow":{"ok":false,"why":"doktrini vekâlet savaşını yasaklar"},"universal":{"ok":false,"why":"Evrensel Barış doktrini savaş ilanını yasaklar"},"nap":{"ok":false,"why":"Mevcut ittifak veya saldırmazlık katılımı engelliyor"},"council":{"ok":false,"why":"Konsey savaş yasağı yürürlükte"}}
+PASS Gölge, Evrensel Barış, saldırmazlık ve Konsey ayrı savaş engelleridir
+  {"blocked":"passage","pure":true,"withPermit":"open","beforePath":null,"unseen":"unknown","isolated":"unreachable","auth":null,"war":true,"afterPath":[1,2]}
+PASS Rota durumları savaş sonrasındaki gerçek geçişle eşleşir ve önizleme saftır
+  {"ok":true,"preview":[2],"joined":true,"notJoined":true,"consumed":true}
+PASS Saha benzeri Arındırıcı hedef: onaylı otomatik saldırı ve onaysız üye ayrımı
+  {"started":false,"joined":false,"peace":true,"reason":"Önce bağımsızlık gerekir"}
+FAIL Arındırıcı saldırısına otomatik savunmada barış doktrini ve vasallık korunur · Expected values to be strictly equal:
+
+false !== true
+
+FAIL Dış davet reddedilir, çekimser kalır veya sponsor iptal ederse katılım açılmaz · Cannot read properties of null (reading 'expires')
+  {"accepted":true,"waiting":"Federasyon savaş izni bekleniyor; bedel alınmaz","noPay":true,"noWar":true,"joined":true,"launch":true,"next":[2]}
+PASS Federal izni bekleyen imza ödeme yapmaz ve izin çıkmadan cepheye girmez
+  {"invite":{"ok":true,"pending":false,"gecti":true,"evet":2,"hayir":0},"denied":{"ok":false,"why":"Karar veya uygulama yetkisi geçerli değil"},"repeat":{"ok":false,"why":"Bu savaş için bekleyen karar veya davet bekleme süresi var"},"sameRng":true,"yes":[2,3],"approval":[2,3],"apply":{"ok":true,"joined":[2,3],"blocked":[]},"sameCampaign":true,"move":true,"dest":20,"arrived":true,"version":8}
+PASS Dış federasyon oyunda dış sponsor oy veremez, izinli üyeler kaynak cepheye ulaşır
+  {"show":[[1,1],[1,1],[2,1],[3,1],[4,10],[4,10],[5,10],[6,10],[7,50],[7,50],[8,50],[9,50]],"msgs":["⏸ 1 gezegenin otomasyonu bekliyor · Alaşım 300 altında","⏸ 1 gezegenin otomasyonu bekliyor · Alaşım 300 altında","⏸ 1 gezegenin otomasyonu bekliyor · Mineral 400 altında","⏸ 10 gezegenin otomasyonu bekliyor · Alaşım 300 altında","⏸ 10 gezegenin otomasyonu bekliyor · Alaşım 300 altında","⏸ 10 gezegenin otomasyonu bekliyor · Mineral 400 altında","⏸ 50 gezegenin otomasyonu bekliyor · Alaşım 300 altında","⏸ 50 gezegenin otomasyonu bekliyor · Alaşım 300 altında","⏸ 50 gezegenin otomasyonu bekliyor · Mineral 400 altında"],"right":"min","rng":true,"total":540}
+PASS Otomasyon tek neden bildirimi, 180 gün, eşik dönüşü ve benzersiz gezegen sayısı
+  {"seen":["ala",null,null],"retained":true,"notifications":0,"rng":true}
+PASS Otomasyon tekrar yüklemede susar; 300 ve 301 alaşım engeli kaldırır
+PASS Bilinen yedi materyal: tarama, çoklu yatak, sahiplik ve hasar
+  {"N":{"ok":true,"joined":[2,3],"blocked":[]},"R":{"ok":true,"joined":[2,3],"blocked":[]},"R2":{"ok":true,"joined":[2,3],"blocked":[]},"rng":[494488554,494488554,494488554],"sha":["297ac6704fc5bf851411be847031e5769c96c2e5a0fe4b6e7454fad25aa5e41d","297ac6704fc5bf851411be847031e5769c96c2e5a0fe4b6e7454fad25aa5e41d","297ac6704fc5bf851411be847031e5769c96c2e5a0fe4b6e7454fad25aa5e41d"]}
+PASS Aday N/R/R2 dış federasyon onayı ve uygulaması, Save8 v8 ve RNG
+GEÇEN: 10 KALAN: 2

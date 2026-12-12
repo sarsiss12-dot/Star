@@ -1,0 +1,423 @@
+{
+  "inputSha": "30b15d102f8faccf2307a8fbcaceca5117b6b380504e5802877ddbfb54965164",
+  "N": 8,
+  "cold": false,
+  "aa": {
+    "same": true,
+    "measures": {
+      "wallMs": [
+        {
+          "p": 0.5,
+          "a": 2236.834090999997,
+          "b": 2266.8122540000004,
+          "deltaPercent": 1.3402050299851087
+        },
+        {
+          "p": 0.95,
+          "a": 2562.428728,
+          "b": 2430.1133999999984,
+          "deltaPercent": -5.1636686146301125
+        }
+      ],
+      "threadMs": [
+        {
+          "p": 0.5,
+          "a": 2229.873,
+          "b": 2257.585,
+          "deltaPercent": 1.2427613590549669
+        },
+        {
+          "p": 0.95,
+          "a": 2546.433,
+          "b": 2391.632,
+          "deltaPercent": -6.079131082577072
+        }
+      ],
+      "processMs": [
+        {
+          "p": 0.5,
+          "a": 2523.823,
+          "b": 2567.508,
+          "deltaPercent": 1.7309058519555443
+        },
+        {
+          "p": 0.95,
+          "a": 3255.293,
+          "b": 2857.065,
+          "deltaPercent": -12.233245978165408
+        }
+      ],
+      "aiMs": [
+        {
+          "p": 0.5,
+          "a": 922.744,
+          "b": 889.435,
+          "deltaPercent": -3.6097769262113943
+        },
+        {
+          "p": 0.95,
+          "a": 1024.776,
+          "b": 993.261,
+          "deltaPercent": -3.075306213260276
+        }
+      ]
+    },
+    "left": [
+      {
+        "wallMs": 2562.428728,
+        "threadMs": 2546.433,
+        "processMs": 3255.293,
+        "aiCalls": 17,
+        "aiMs": 1024.776,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2368.155570000001,
+        "threadMs": 2351.281,
+        "processMs": 2620.545,
+        "aiCalls": 17,
+        "aiMs": 930.792,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2323.0267190000013,
+        "threadMs": 2303.706,
+        "processMs": 2681.391,
+        "aiCalls": 17,
+        "aiMs": 983.696,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2177.4772980000016,
+        "threadMs": 2173.989,
+        "processMs": 2422.546,
+        "aiCalls": 17,
+        "aiMs": 878.929,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2177.230911999999,
+        "threadMs": 2167.543,
+        "processMs": 2475.982,
+        "aiCalls": 17,
+        "aiMs": 902.169,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2236.834090999997,
+        "threadMs": 2229.873,
+        "processMs": 2523.823,
+        "aiCalls": 17,
+        "aiMs": 922.744,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2223.787872000001,
+        "threadMs": 2193.358,
+        "processMs": 2446.782,
+        "aiCalls": 17,
+        "aiMs": 884.937,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2127.764971000004,
+        "threadMs": 2090.741,
+        "processMs": 2275.6,
+        "aiCalls": 17,
+        "aiMs": 837.928,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      }
+    ],
+    "right": [
+      {
+        "wallMs": 2347.315401,
+        "threadMs": 2331.099,
+        "processMs": 2857.065,
+        "aiCalls": 17,
+        "aiMs": 889.435,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2233.312194,
+        "threadMs": 2200.445,
+        "processMs": 2483.292,
+        "aiCalls": 17,
+        "aiMs": 885.917,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2430.1133999999984,
+        "threadMs": 2391.632,
+        "processMs": 2847.179,
+        "aiCalls": 17,
+        "aiMs": 993.261,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2266.8122540000004,
+        "threadMs": 2257.585,
+        "processMs": 2565.278,
+        "aiCalls": 17,
+        "aiMs": 883.369,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2256.852494999999,
+        "threadMs": 2241.776,
+        "processMs": 2571.618,
+        "aiCalls": 17,
+        "aiMs": 895.418,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2159.4047049999936,
+        "threadMs": 2100.913,
+        "processMs": 2331.459,
+        "aiCalls": 17,
+        "aiMs": 881.574,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2319.4812029999957,
+        "threadMs": 2295.319,
+        "processMs": 2567.508,
+        "aiCalls": 17,
+        "aiMs": 944.422,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2105.8964759999944,
+        "threadMs": 2089.085,
+        "processMs": 2248.893,
+        "aiCalls": 17,
+        "aiMs": 851.232,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      }
+    ]
+  },
+  "ab": {
+    "same": true,
+    "measures": {
+      "wallMs": [
+        {
+          "p": 0.5,
+          "a": 2240.7863719999878,
+          "b": 2259.1376660000096,
+          "deltaPercent": 0.8189666908605231
+        },
+        {
+          "p": 0.95,
+          "a": 2363.4400840000017,
+          "b": 2324.057237000001,
+          "deltaPercent": -1.6663357479046903
+        }
+      ],
+      "threadMs": [
+        {
+          "p": 0.5,
+          "a": 2226.577,
+          "b": 2240.67,
+          "deltaPercent": 0.632944650016598
+        },
+        {
+          "p": 0.95,
+          "a": 2333.003,
+          "b": 2290.857,
+          "deltaPercent": -1.806512893468215
+        }
+      ],
+      "processMs": [
+        {
+          "p": 0.5,
+          "a": 2467.185,
+          "b": 2542.268,
+          "deltaPercent": 3.04326590831252
+        },
+        {
+          "p": 0.95,
+          "a": 2763.03,
+          "b": 2712.084,
+          "deltaPercent": -1.84384534369878
+        }
+      ],
+      "aiMs": [
+        {
+          "p": 0.5,
+          "a": 896.538,
+          "b": 903.367,
+          "deltaPercent": 0.7617078138349997
+        },
+        {
+          "p": 0.95,
+          "a": 987.415,
+          "b": 1031.459,
+          "deltaPercent": 4.4605358435916065
+        }
+      ]
+    },
+    "left": [
+      {
+        "wallMs": 2347.0621699999974,
+        "threadMs": 2333.003,
+        "processMs": 2763.03,
+        "aiCalls": 17,
+        "aiMs": 987.415,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2234.047440999995,
+        "threadMs": 2226.577,
+        "processMs": 2500.747,
+        "aiCalls": 17,
+        "aiMs": 902.098,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2263.928461999996,
+        "threadMs": 2235.95,
+        "processMs": 2467.185,
+        "aiCalls": 17,
+        "aiMs": 896.538,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2240.7863719999878,
+        "threadMs": 2213.858,
+        "processMs": 2442.644,
+        "aiCalls": 17,
+        "aiMs": 882.688,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2180.473159000001,
+        "threadMs": 2165.836,
+        "processMs": 2379.407,
+        "aiCalls": 17,
+        "aiMs": 838.574,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2363.4400840000017,
+        "threadMs": 2329.868,
+        "processMs": 2567.536,
+        "aiCalls": 17,
+        "aiMs": 875.19,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2125.9735050000018,
+        "threadMs": 2111.896,
+        "processMs": 2333.486,
+        "aiCalls": 17,
+        "aiMs": 862.095,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2196.274502,
+        "threadMs": 2193.779,
+        "processMs": 2354.071,
+        "aiCalls": 17,
+        "aiMs": 938.876,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      }
+    ],
+    "right": [
+      {
+        "wallMs": 2244.3340190000017,
+        "threadMs": 2233.604,
+        "processMs": 2712.084,
+        "aiCalls": 17,
+        "aiMs": 900.503,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2181.365672,
+        "threadMs": 2170.066,
+        "processMs": 2504.95,
+        "aiCalls": 17,
+        "aiMs": 921.732,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2259.1376660000096,
+        "threadMs": 2250.124,
+        "processMs": 2535.694,
+        "aiCalls": 17,
+        "aiMs": 918.984,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2243.746213999999,
+        "threadMs": 2222.436,
+        "processMs": 2526.111,
+        "aiCalls": 17,
+        "aiMs": 880.543,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2324.057237000001,
+        "threadMs": 2290.857,
+        "processMs": 2542.268,
+        "aiCalls": 17,
+        "aiMs": 1031.459,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2280.5956689999875,
+        "threadMs": 2257.5,
+        "processMs": 2551.047,
+        "aiCalls": 17,
+        "aiMs": 903.367,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2123.5785990000004,
+        "threadMs": 2115.527,
+        "processMs": 2348.171,
+        "aiCalls": 17,
+        "aiMs": 860.601,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      },
+      {
+        "wallMs": 2279.824114999996,
+        "threadMs": 2240.67,
+        "processMs": 2583.871,
+        "aiCalls": 17,
+        "aiMs": 890.89,
+        "sha": "35bed3e62331d8682233cfb32744c9e5c2dfdaf6595ecad6afd2fb735912dfda",
+        "rng": -157315006
+      }
+    ]
+  }
+}

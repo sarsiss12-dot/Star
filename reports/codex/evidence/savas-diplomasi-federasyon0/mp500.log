@@ -1,0 +1,14 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":658,"buildMs":767,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":887,"buildMs":984,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":17.3,"p95":17.3,"max":17.3},"longtask":{"n":12,"med":57,"p95":73,"max":73},"heapMB":27,"dom":801,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":52,"p95":56.5,"max":56.5},"refresh":{"n":2,"med":9.4,"p95":9.4,"max":9.4},"longtask":{"n":13,"med":55,"p95":67,"max":67},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":25,"dom":762,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":29,"joinErrors":0},"C":{"build":{"n":3,"med":38.6,"p95":64.6,"max":64.6},"refresh":{"n":1,"med":17.8,"p95":17.8,"max":17.8},"longtask":{"n":16,"med":63,"p95":84,"max":84},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":20,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":25,"joinErrors":0}}}
+PASS WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+PASS WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi
+SYNC {"label":"wf-ilan","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":661,"buildMs":778,"diff":[],"leak":[]}
+SYNC {"label":"wf-ilan","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":881,"buildMs":970,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":798,"buildMs":910,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":1047,"buildMs":1157,"diff":[],"leak":[]}
+PASS WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye
+SYNC {"label":"wf-ux","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":367,"buildMs":499,"diff":[],"leak":[]}
+SYNC {"label":"wf-ux","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":662,"buildMs":788,"diff":[],"leak":[]}
+PASS WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire
+GEÇEN: 4 KALAN: 0
