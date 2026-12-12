@@ -1,0 +1,457 @@
+{
+  "completed": true,
+  "k0": {
+    "suites": 289,
+    "pass": 7133,
+    "fail": 49,
+    "durationMs": 1218338,
+    "byStatus": {
+      "PASS": 255,
+      "FAIL": 15,
+      "TIMEOUT": 0,
+      "NOT RUN": 19
+    }
+  },
+  "aday": {
+    "suites": 290,
+    "pass": 7154,
+    "fail": 52,
+    "durationMs": 1471612,
+    "byStatus": {
+      "PASS": 256,
+      "FAIL": 15,
+      "TIMEOUT": 0,
+      "NOT RUN": 19
+    }
+  },
+  "changed": [
+    {
+      "suite": "filo_hizli_secim0_test.js",
+      "k0": {
+        "pass": 0,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 0,
+        "assertions": []
+      },
+      "aday": {
+        "pass": 9,
+        "fail": 0,
+        "status": "PASS",
+        "exit": 0,
+        "assertions": []
+      }
+    },
+    {
+      "suite": "galaktik_borsa_v2_test.js",
+      "k0": null,
+      "aday": {
+        "pass": 15,
+        "fail": 0,
+        "status": "PASS",
+        "exit": 0,
+        "assertions": []
+      }
+    },
+    {
+      "suite": "mp64_market_test.js",
+      "k0": {
+        "pass": 5,
+        "fail": 0,
+        "status": "PASS",
+        "exit": 0,
+        "assertions": []
+      },
+      "aday": {
+        "pass": 1,
+        "fail": 4,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ kapalı borsa: motorun gerekçesi; görünümde open 0; reddedilen komut Save8/RNG değiştirmez",
+          "✗ alım-satım kapalı: B ve C market komutu motor gerekçesiyle reddedilir; stok, fiyat, Save8, RNG aynı; görünüm açık fiyatları ve ilan defterini verir",
+          "✗ eşzamanlı: B ve C aynı anda aynı fiyatla market ister",
+          "✗ geçersiz: sıfır/negatif/ondalık miktar, aynı kaynak, bilinmeyen kaynak, fazla alan"
+        ]
+      }
+    },
+    {
+      "suite": "ticaret_saha_mp_borsa_test.js",
+      "k0": {
+        "pass": 8,
+        "fail": 0,
+        "status": "PASS",
+        "exit": 0,
+        "assertions": []
+      },
+      "aday": {
+        "pass": 9,
+        "fail": 0,
+        "status": "PASS",
+        "exit": 0,
+        "assertions": []
+      }
+    }
+  ],
+  "sharedFails": [
+    {
+      "suite": "beta_fed_found0_events_test.js",
+      "k0": {
+        "pass": 10,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": []
+      },
+      "aday": {
+        "pass": 10,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": []
+      }
+    },
+    {
+      "suite": "faz85e_event_inbox_continuity_test.js",
+      "k0": {
+        "pass": 125,
+        "fail": 26,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ kind \"sqOffer\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"pact\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"submit\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"cncvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"aideal\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"fedvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"peace\": codec var ve tüketici rotası çalışıyor",
+          "✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)",
+          "✗ modal teklifi yapan devleti gösteriyor",
+          "✗ modal statüko sonucunu ve donma uyarısını gösteriyor",
+          "✗ Kabul / Reddet / Daha sonra düğmeleri var",
+          "✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı",
+          "✗ çift dokunuş İKİNCİ barış üretmedi",
+          "✗ savaş gerçekten bitti",
+          "✗ RET statusQuoPeace çağırmadı",
+          "✗ RET sahiplik veya kaynak değiştirmedi",
+          "✗ RET yeni ceza uydurmadı (ilişki değişmedi)",
+          "✗ RET sonrası savaş sürüyor",
+          "✗ mevcut AI cooldown davranışı korundu",
+          "✗ eskimiş sqOffer \"geçersiz\" ekranı gösterdi",
+          "✗ eskimiş teklif statusQuoPeace ÇAĞIRMADI",
+          "✗ açılınca bildirim kutudan çıktı",
+          "✗ DAHA SONRA bildirimi TAM BİR KOPYA olarak geri koydu",
+          "✗ bildirim açılınca kutudan çıktı ve _openNote'a alındı",
+          "✗ serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı",
+          "✗ yüklemede açık bildirim inbox'a TEK KOPYA döndü"
+        ]
+      },
+      "aday": {
+        "pass": 125,
+        "fail": 26,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ kind \"sqOffer\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"pact\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"submit\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"cncvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"aideal\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"fedvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"peace\": codec var ve tüketici rotası çalışıyor",
+          "✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)",
+          "✗ modal teklifi yapan devleti gösteriyor",
+          "✗ modal statüko sonucunu ve donma uyarısını gösteriyor",
+          "✗ Kabul / Reddet / Daha sonra düğmeleri var",
+          "✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı",
+          "✗ çift dokunuş İKİNCİ barış üretmedi",
+          "✗ savaş gerçekten bitti",
+          "✗ RET statusQuoPeace çağırmadı",
+          "✗ RET sahiplik veya kaynak değiştirmedi",
+          "✗ RET yeni ceza uydurmadı (ilişki değişmedi)",
+          "✗ RET sonrası savaş sürüyor",
+          "✗ mevcut AI cooldown davranışı korundu",
+          "✗ eskimiş sqOffer \"geçersiz\" ekranı gösterdi",
+          "✗ eskimiş teklif statusQuoPeace ÇAĞIRMADI",
+          "✗ açılınca bildirim kutudan çıktı",
+          "✗ DAHA SONRA bildirimi TAM BİR KOPYA olarak geri koydu",
+          "✗ bildirim açılınca kutudan çıktı ve _openNote'a alındı",
+          "✗ serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı",
+          "✗ yüklemede açık bildirim inbox'a TEK KOPYA döndü"
+        ]
+      }
+    },
+    {
+      "suite": "faz86e_diplomacy_center_test.js",
+      "k0": {
+        "pass": 44,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil)"
+        ]
+      },
+      "aday": {
+        "pass": 44,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil)"
+        ]
+      }
+    },
+    {
+      "suite": "faz93e_specialization_test.js",
+      "k0": {
+        "pass": 33,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ all eight original specialized buildings can be paid and completed; real catalog effects exist"
+        ]
+      },
+      "aday": {
+        "pass": 33,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ all eight original specialized buildings can be paid and completed; real catalog effects exist"
+        ]
+      }
+    },
+    {
+      "suite": "faz95c1_diplomacy_test.js",
+      "k0": {
+        "pass": 25,
+        "fail": 7,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ askeri founding: live validator permits real paid founding and no automatic offense",
+          "✗ askeri candidate exclusion and all founder blockers are visible",
+          "✗ bilimsel founding: live validator permits real paid founding and no automatic offense",
+          "✗ bilimsel candidate exclusion and all founder blockers are visible",
+          "✗ ticaret founding: live validator permits real paid founding and no automatic offense",
+          "✗ ticaret candidate exclusion and all founder blockers are visible",
+          "✗ exact influence succeeds; failure then refreshed balance has no cached founder lock"
+        ]
+      },
+      "aday": {
+        "pass": 25,
+        "fail": 7,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ askeri founding: live validator permits real paid founding and no automatic offense",
+          "✗ askeri candidate exclusion and all founder blockers are visible",
+          "✗ bilimsel founding: live validator permits real paid founding and no automatic offense",
+          "✗ bilimsel candidate exclusion and all founder blockers are visible",
+          "✗ ticaret founding: live validator permits real paid founding and no automatic offense",
+          "✗ ticaret candidate exclusion and all founder blockers are visible",
+          "✗ exact influence succeeds; failure then refreshed balance has no cached founder lock"
+        ]
+      }
+    },
+    {
+      "suite": "faz95e_news_test.js",
+      "k0": {
+        "pass": 19,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ real war ledger edge and peace engine generate one readable event each"
+        ]
+      },
+      "aday": {
+        "pass": 19,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ real war ledger edge and peace engine generate one readable event each"
+        ]
+      }
+    },
+    {
+      "suite": "faz96c2_rebuild_test.js",
+      "k0": {
+        "pass": 23,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ ledger and construction remain unchanged; cargo receipt memory is audited in 96F"
+        ]
+      },
+      "aday": {
+        "pass": 23,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ ledger and construction remain unchanged; cargo receipt memory is audited in 96F"
+        ]
+      }
+    },
+    {
+      "suite": "faz96e_federation_test.js",
+      "k0": {
+        "pass": 28,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ admission rejects allies and preserves world"
+        ]
+      },
+      "aday": {
+        "pass": 28,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ admission rejects allies and preserves world"
+        ]
+      }
+    },
+    {
+      "suite": "faz96f3_demolition_test.js",
+      "k0": {
+        "pass": 8,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ actual day2370 AI queues safe demolition, actual completion keeps mineral production"
+        ]
+      },
+      "aday": {
+        "pass": 8,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ actual day2370 AI queues safe demolition, actual completion keeps mineral production"
+        ]
+      }
+    },
+    {
+      "suite": "faz96h10_army_safety_test.js",
+      "k0": {
+        "pass": 9,
+        "fail": 2,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ invasion, combat and diplomacy rules keep their 96H.9 bytes",
+          "✗ only the reviewed 96H.10 army-safety blocks differ from 96H.9 ai.js"
+        ]
+      },
+      "aday": {
+        "pass": 9,
+        "fail": 2,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ invasion, combat and diplomacy rules keep their 96H.9 bytes",
+          "✗ only the reviewed 96H.10 army-safety blocks differ from 96H.9 ai.js"
+        ]
+      }
+    },
+    {
+      "suite": "faz96h31_compact_construction_test.js",
+      "k0": {
+        "pass": 14,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ H3 simulation bytes are preserved except the separately tested H5 market guard AssertionError [ERR_ASSERTION]: ai.js"
+        ]
+      },
+      "aday": {
+        "pass": 14,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ H3 simulation bytes are preserved except the separately tested H5 market guard AssertionError [ERR_ASSERTION]: ai.js"
+        ]
+      }
+    },
+    {
+      "suite": "faz96h8_campaign_cost_test.js",
+      "k0": {
+        "pass": 10,
+        "fail": 2,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ natural 24 months from seed11 month 40: actor3 keeps its navy instead of the 12-ship wartime disband",
+          "✗ only the reviewed 96H.8 campaign blocks differ from 96H.7.1 ai.js"
+        ]
+      },
+      "aday": {
+        "pass": 10,
+        "fail": 2,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ natural 24 months from seed11 month 40: actor3 keeps its navy instead of the 12-ship wartime disband",
+          "✗ only the reviewed 96H.8 campaign blocks differ from 96H.7.1 ai.js"
+        ]
+      }
+    },
+    {
+      "suite": "faz96h9_invasion_test.js",
+      "k0": {
+        "pass": 9,
+        "fail": 2,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ invasion, combat and diplomacy rules keep their 96H.8 bytes",
+          "✗ only the reviewed 96H.9 invasion blocks differ from 96H.8 ai.js"
+        ]
+      },
+      "aday": {
+        "pass": 9,
+        "fail": 2,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ invasion, combat and diplomacy rules keep their 96H.8 bytes",
+          "✗ only the reviewed 96H.9 invasion blocks differ from 96H.8 ai.js"
+        ]
+      }
+    },
+    {
+      "suite": "perf1_equivalence_test.js",
+      "k0": {
+        "pass": 3,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ arındırılmış kaynaklar PERF.1 öncesi baytların kendisi: economy.js 96H.9/96H.10 özeti, economic-ledger.js MP.6.4 özeti"
+        ]
+      },
+      "aday": {
+        "pass": 3,
+        "fail": 1,
+        "status": "FAIL",
+        "exit": 1,
+        "assertions": [
+          "✗ arındırılmış kaynaklar PERF.1 öncesi baytların kendisi: economy.js 96H.9/96H.10 özeti, economic-ledger.js MP.6.4 özeti"
+        ]
+      }
+    }
+  ],
+  "pending": []
+}

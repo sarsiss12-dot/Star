@@ -23,16 +23,105 @@ function fixture(){
  Object.assign(G.p.res,{ene:2000,min:2000,ala:2000,yiy:2000,tuk:2000});
  UI.act('mktTrade','');
 }
+async function federationMatrix(page,ctx,touch){
+ await page.evaluate(()=>{
+  UI.act('closeMarket','');
+  for(const members of [[0,1,2],[3,4,5]]){
+   const leader=members[0];
+   const f={id:++G.fedUid,name:'Sınama Birliği '+leader,type:'bilimsel',members,leader,founder:leader,
+    laws:{savasOnay:true},charter:fedDefaultCharter('bilimsel'),nextVote:G.day+90,vote:null,
+    treasury:0,founded:G.day,typeSince:G.day,cohesion:100};
+   for(const id of members)for(const o of G.emps){
+    if(id===o.id)continue;
+    const e=G.emps[id];
+    (e.contact||={})[o.id]=true;(e.intel||={})[o.id]=3;e.rel[o.id]=70;
+    if(members.includes(o.id))(e.ally||={})[o.id]=true;
+   }
+   G.feds.push(f);fedNormalize(f);fedRefreshRepresentation(f,true);
+  }
+  G.p.res.etk=0;G.p.res.ene=40;G.p.res.ala=10;
+  G.emps[1].war[6]=true;G.emps[6].war[1]=true;
+  UI.openFed();
+ });
+ const activate=control=>touch?control.tap():control.click();
+ const state=()=>page.evaluate(()=>JSON.stringify({fed:G.feds,stocks:G.p.res,war:G.p.war,rng:RND_STATE}));
+ const cdp=touch?await ctx.newCDPSession(page):null;
+ const choose=tab=>activate(page.locator('.fedTabs [data-x="'+tab+'"]'));
+ const rows=[];
+ async function check(action,selector,matches,{details=false,root='#diploPane'}={}){
+  const grouping=page.locator(root);
+  if(details){
+   const captions=grouping.locator('details:not([open]) > summary').filter({hasText:details});
+   if(await captions.count())await activate(captions.first());
+  }
+  const button=grouping.locator(selector).first();
+  await button.scrollIntoViewIfNeeded();
+  const expect=await button.getAttribute('aria-description');
+  assert.match(expect,matches,action+' · '+expect);
+  const prior=await state();
+  const tip=page.getByRole('tooltip');
+  if(touch){
+   const target=await button.boundingBox();
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:target.x+target.width/2,y:target.y+target.height/2}]});
+   await tip.waitFor({state:'visible'});
+   assert.equal(await tip.innerText(),expect);
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }else{
+   await button.focus();
+   await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');
+   await tip.waitFor({state:'visible'});
+   assert.equal(await tip.innerText(),expect);
+  }
+  assert.equal(await state(),prior,action);
+  rows.push({action,description:expect,unchanged:true});
+ }
+ await check('fon ve acil hibe','[data-a="fedGrant"]',/500 alaşım.*1.000 enerji.*Kullanılamıyor/);
+ await choose('members');
+ await check('üyeler','[data-a="fedMember"]:not([aria-disabled])',/Üyenin bilinen diplomatik bilgilerini/);
+ await check('başkan seçimi','[data-x^="elect:"]',/Başkanlık.*federal gemi/i);
+ await check('üyelik önerisi','[data-x^="admit:"]',/adayın ayrıca kabulü/,{details:/Üyelik önerisi gönder/});
+ await check('ihraç','[data-x^="expel:"]',/Hedef oy kullanamaz/);
+ await choose('laws');
+ await check('yasa','[data-a="fedLawPropose"]',/60 Etki.*Kullanılamıyor/);
+ await choose('manage');
+ await check('anayasa','[data-x^="charter:"]',/100 Etki/,{details:/Anayasa ve tür reformu/});
+ await check('tür reformu','[data-x^="reform:"]',/150 Etki/);
+ await check('ayrılma','[data-a="fedLeave"]',/Üyeliği bırakır/);
+ await choose('military');
+ await check('ortak savaş','[data-x^="newWar:"]',/onay savaşı başlatmaz.*evet oyu/i,{details:/Ortak savaş kararları/});
+ await check('mevcut savaşa katılım','[data-x^="joinWar:"]',/mevcut savaşa destek.*evet oyu/i);
+ await check('dış federasyona karşı öneri','[data-a="fedWarOpen"]',/ortak savaş önerisinin koşullarını/);
+ await check('savaş izni','[data-a="fedWarRequest"]',/savaş izni ister/,{details:/Savaş izni önerileri/});
+ await page.evaluate(()=>{
+  G.p.res.etk=400;
+  const key=Object.keys(FED_LAWS).find(k=>k!=='savasOnay');
+  if(!proposeFedLaw(G.p,key).ok)throw new Error('Açık pusula oluşturulamadı');
+  UI.openFed();
+ });
+ await choose('votes');
+ await check('açık oylama','[data-a="fedVoteNow"]',/Açık pusulayı/);
+ await activate(page.locator('#diploPane .fedTabBody [data-a="fedVoteNow"]').last());
+ await check('arşiv pusulası','[data-a="inboxYes"], [data-a="fedYes"]',/evet oyu/i,{root:'#modal'});
+ return rows;
+}
 async function run(){
  await fs.mkdir(out,{recursive:true});await new Promise(done=>server.listen(0,'127.0.0.1',done));
  const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const [width,height] of [[800,360],[844,390],[915,412],[1280,720]]){
+  const matrix=process.env.BV_FED_MATRIX==='1';
+  for(const [width,height] of matrix?[[915,412],[1280,720]]:[[800,360],[844,390],[915,412],[1280,720]]){
    const touch=width<1000,ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
    try{
     const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto('http://127.0.0.1:'+server.address().port);
     await page.evaluate(fixture);
+    if(matrix){
+     const rows=await federationMatrix(page,ctx,touch);
+     assert.deepEqual(errors,[]);
+     await page.screenshot({path:path.join(out,'federasyon-pusula-'+width+'x'+height+'.png')});
+     console.log(JSON.stringify({width,height,touch,rows}));
+     continue;
+    }
     const btn=(a,x)=>page.locator('#instantMarket [data-a="'+a+'"]'+(x?'[data-x="'+x+'"]':''));
     const hit=(a,x)=>touch?btn(a,x).tap():btn(a,x).click();
     const picks=await btn('instantSelect').evaluateAll(xs=>xs.map(x=>x.dataset.x));

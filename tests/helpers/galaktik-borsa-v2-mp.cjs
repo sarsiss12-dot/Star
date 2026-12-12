@@ -3,6 +3,105 @@ const assert=require('node:assert/strict');
 module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd,sleep,lanes,origin,open,ctx,getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS})=>{
  const {H,B,C}=pg,M=metrics.borsaV2={};
  const ids=[await B.evaluate(()=>MP1Join.empireId),await C.evaluate(()=>MP1Join.empireId)];
+ if(process.env.MP8_BV_FED_HELP==='1'){
+  await test('BVF · host ve iki misafirde federasyon yardımının yetki ve işlem sınırı',async()=>{
+   const fid=await H.evaluate(([b,c])=>{
+    MP1Host.host.local({kind:'speed',value:0});
+    const members=[0,b,c],f={id:++G.fedUid,name:'Sınama Birliği',type:'bilimsel',members,leader:0,founder:0,
+     laws:{},charter:fedDefaultCharter('bilimsel'),nextVote:G.day+90,vote:null,treasury:0,fund:{ala:0,ene:0},
+     founded:G.day,typeSince:G.day,cohesion:100};
+    for(const id of members){
+     const e=G.emps[id];e.res.etk=0;
+     for(const o of members)if(o!==id){
+      (e.contact||={})[o]=true;(e.ally||={})[o]=true;e.rel[o]=70;
+     }
+    }
+    G.feds.push(f);fedNormalize(f);fedRefreshRepresentation(f,true);
+    MP1Host.host.publish();return f.id;
+   },ids);
+   await syncCheck('BVF-federasyon');
+   const before=await H.evaluate(([fid,b,c])=>JSON.stringify({f:fedOf(fid),etk:[0,b,c].map(i=>G.emps[i].res.etk),rng:RND_STATE}),[fid,...ids]);
+   M.fedHelp=[];
+   for(const [seat,p] of Object.entries(pg)){
+    await p.evaluate(()=>{UI.closeModal();UI.openFed();});
+    await tap(p,'.fedTabs [data-x="members"]');
+    const el=p.locator('#diploPane [data-x^="elect:"]').first();
+    await el.scrollIntoViewIfNeeded();
+    const desc=await el.getAttribute('aria-description');
+    assert.match(desc,/50 Etki.*başkanlık.*federal gemi.*Kullanılamıyor/i);
+    const cdp=await p.context().newCDPSession(p),box=await el.boundingBox();
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
+    const tip=p.getByRole('tooltip');await tip.waitFor({state:'visible'});
+    assert.equal(await tip.innerText(),desc);
+    await shot(p,'bvf-baskan-'+seat);
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();
+    M.fedHelp.push({seat,desc});
+   }
+   await settle('BVF-yardim');
+   assert.equal(await H.evaluate(([fid,b,c])=>JSON.stringify({f:fedOf(fid),etk:[0,b,c].map(i=>G.emps[i].res.etk),rng:RND_STATE}),[fid,...ids]),before);
+  });
+  return;
+ }
+ if(process.env.MP8_BV_PORTS==='1'){
+  await test('BVP · istihbaratla tanınan liman seçilir; ambargo açık formu gerekçeli günceller',async()=>{
+   const fixture=await H.evaluate(([b,c])=>{
+    MP1Host.host.local({kind:'speed',value:0});
+    const buyer=G.emps[b],observer=G.emps[c],seller=G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide&&!isPurifier(e));
+    const {col:template}=G.sys[buyer.home].planets.find(p=>p.col&&p.owner===b);
+    const free=G.sys.filter(s=>s.owner<0&&s.planets.length&&!s.planets.some(p=>p.col)).slice(0,4);
+    if(free.length!==4)throw Error('Dört boş sistem gerekli');
+    const chain=new Set(free.map(s=>s.id));
+    for(const e of [buyer,observer]){
+     e.civics=[];e.mizac='tuccar';e.mods.sensor=0;e.visionFrom={};e.shareVis={};
+     for(const f of G.fleets)if(f.e===e.id&&chain.has(f.sys))f.sys=e.home;
+    }
+    for(const s of G.sys){s.lanes=s.lanes.filter(id=>!chain.has(id));for(const p of s.planets)if(p.col?.b)delete p.col.b.liman;}
+    for(const [i,s] of free.entries()){
+     s.x=-40000+i*90;s.y=-40000;s.cr=0;s.nebulaS=false;s.surv=[];s.seen=[b,c,seller.id];
+     s.lanes=[free[i-1]?.id,free[i+1]?.id].filter(Number.isInteger);
+    }
+    for(const [e,s] of [[buyer,free[0]],[seller,free[3]]]){
+     const p=s.planets[0];p.owner=s.owner=e.id;p.col={...structuredClone(template),e:e.id,b:{liman:2},pop:180,q:[]};
+     e.colonies.push({s:s.id,p:0});
+    }
+    for(const e of [buyer,observer])for(const [a,o] of [[e,seller],[seller,e]]){
+     (a.contact||={})[o.id]=true;(a.intel||={})[o.id]=a===buyer?2:0;a.rel[o.id]=90;
+     (a.pact||={})[o.id]=true;delete a.war?.[o.id];delete a.embargo?.[o.id];
+    }
+    buyer.res.min=4000;buyer.inc.min=80;updateVision();
+    const target=free[3].id,visible=explorationContext(buyer).visible.has(target);
+    const known=Commerce.identifiedPort(buyer,G.sys[target],seller);
+    const authorized=Commerce.portSelectionView(buyer,humanVisionContext(buyer).visible)[seller.id];
+    MP1Host.host.publish();
+    return {seller:seller.id,name:seller.name,source:free[0].id,target,visible,known,authorized};
+   },ids);
+   assert.equal(fixture.visible,false);assert.equal(fixture.known,true);
+   assert.deepEqual(fixture.authorized?.ids,[fixture.target],JSON.stringify(fixture));
+   await syncCheck('BVP-taninan');
+   for(const p of [B,C])await p.evaluate(name=>{
+    UI.closeModal();UI.act('commerceNew',String(G.emps.find(e=>e.name===name).id));
+   },fixture.name);
+   const selected=await B.evaluate(()=>{
+    const id=+$('cargoPartner').value;
+    return {id,ports:G.p.mpTradePorts?.[id],mirror:MP6Stars.S.mirror?.emps?.[0]?.mpTradePorts?.[id],
+     options:[...$('cargoTarget').options].map(o=>+o.value),info:$('cargoReason').textContent};
+   });
+   assert.deepEqual(selected.options,[fixture.target],JSON.stringify(selected));
+   assert.equal(await C.locator('#cargoTarget option').count(),0);
+   await B.selectOption('#cargoTarget',String(fixture.target));
+   await B.fill('#cargoGiveN','33');await B.locator('#cargoGiveN').dispatchEvent('change');
+   const before=await B.locator('#cargoReason').innerText();
+   await shot(B,'bvp-taninmis-liman');
+   await H.evaluate(([b,z])=>{(G.emps[b].embargo||={})[z]=G.day+60;MP1Host.host.publish();},[ids[0],fixture.seller]);
+   await wait(B,()=>document.querySelector('#cargoTarget')?.options.length===0&&/ambargo/i.test(document.querySelector('#cargoReason')?.textContent));
+   assert.equal(await B.locator('#cargoGiveN').inputValue(),'33');
+   const blocked=await B.locator('#cargoReason').innerText();
+   await shot(B,'bvp-ambargo-form');
+   await syncCheck('BVP-ambargo');
+   M.portView={fixture,before,blocked,preservedAmount:33,couldSeeThirdParty:false};
+  });
+  return;
+ }
  const snapshot=()=>pg.H.evaluate(([b,c])=>({
   stocks:[G.p,G.emps[b],G.emps[c]].map(e=>({min:e.res.min,ene:e.res.ene})),
   seq:G.market.instantSeq||0,rng:RND_STATE,rate:marketPrice('ene'),quota:marketVolumeLeft(G.emps[b])

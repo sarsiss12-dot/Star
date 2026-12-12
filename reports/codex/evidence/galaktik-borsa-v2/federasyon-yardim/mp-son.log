@@ -1,0 +1,8 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":540,"buildMs":679,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":856,"buildMs":989,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":15.9,"p95":15.9,"max":15.9},"longtask":{"n":16,"med":54,"p95":71,"max":71},"heapMB":19,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":47,"p95":137.2,"max":137.2},"refresh":{"n":1,"med":41.4,"p95":41.4,"max":41.4},"longtask":{"n":19,"med":62,"p95":96,"max":96},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":33,"joinErrors":0},"C":{"build":{"n":3,"med":18.9,"p95":116.5,"max":116.5},"refresh":{"n":2,"med":18.5,"p95":18.5,"max":18.5},"longtask":{"n":19,"med":67,"p95":79,"max":79},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":20,"dom":775,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"BVF-federasyon","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":843,"buildMs":1017,"diff":[],"leak":[]}
+SYNC {"label":"BVF-federasyon","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1288,"buildMs":1382,"diff":[],"leak":[]}
+PASS BVF · host ve iki misafirde federasyon yardımının yetki ve işlem sınırı
+GEÇEN: 2 KALAN: 0

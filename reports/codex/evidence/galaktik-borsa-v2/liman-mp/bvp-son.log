@@ -1,0 +1,10 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":758,"buildMs":869,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":984,"buildMs":1087,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":38.4,"p95":38.4,"max":38.4},"longtask":{"n":15,"med":57,"p95":76,"max":76},"heapMB":18,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":27.9,"p95":67.2,"max":67.2},"refresh":{"n":2,"med":12.1,"p95":12.1,"max":12.1},"longtask":{"n":16,"med":55,"p95":72,"max":72},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0},"C":{"build":{"n":3,"med":24.1,"p95":132.7,"max":132.7},"refresh":{"n":2,"med":5.8,"p95":5.8,"max":5.8},"longtask":{"n":17,"med":56,"p95":90,"max":90},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":775,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"BVP-taninan","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":671,"buildMs":777,"diff":[],"leak":[]}
+SYNC {"label":"BVP-taninan","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":868,"buildMs":917,"diff":[],"leak":[]}
+SYNC {"label":"BVP-ambargo","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":198,"buildMs":243,"diff":[],"leak":[]}
+SYNC {"label":"BVP-ambargo","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":401,"buildMs":436,"diff":[],"leak":[]}
+PASS BVP · istihbaratla tanınan liman seçilir; ambargo açık formu gerekçeli günceller
+GEÇEN: 2 KALAN: 0

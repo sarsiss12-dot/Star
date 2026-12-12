@@ -1,0 +1,252 @@
+{
+ "results": [
+  {
+   "name": "BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 13896
+  },
+  {
+   "name": "BVP · istihbaratla tanınan liman seçilir; ambargo açık formu gerekçeli günceller",
+   "status": "PASS",
+   "ms": 4222
+  }
+ ],
+ "metrics": {
+  "scen": "BV",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 758,
+    "buildMs": 869,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 984,
+    "buildMs": 1087,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BVP-taninan",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 671,
+    "buildMs": 777,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BVP-taninan",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 868,
+    "buildMs": 917,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BVP-ambargo",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 198,
+    "buildMs": 243,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BVP-ambargo",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 401,
+    "buildMs": 436,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 38.4,
+      "p95": 38.4,
+      "max": 38.4
+     },
+     "longtask": {
+      "n": 15,
+      "med": 57,
+      "p95": 76,
+      "max": 76
+     },
+     "heapMB": 18,
+     "dom": 798,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 27.9,
+       "p95": 67.2,
+       "max": 67.2
+      },
+      "refresh": {
+       "n": 2,
+       "med": 12.1,
+       "p95": 12.1,
+       "max": 12.1
+      },
+      "longtask": {
+       "n": 16,
+       "med": 55,
+       "p95": 72,
+       "max": 72
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 767,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 30,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 3,
+       "med": 24.1,
+       "p95": 132.7,
+       "max": 132.7
+      },
+      "refresh": {
+       "n": 2,
+       "med": 5.8,
+       "p95": 5.8,
+       "max": 5.8
+      },
+      "longtask": {
+       "n": 17,
+       "med": 56,
+       "p95": 90,
+       "max": 90
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 775,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 103353,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "borsaV2": {
+   "portView": {
+    "fixture": {
+     "seller": 4,
+     "name": "Tharrar Lejyonu",
+     "source": 0,
+     "target": 3,
+     "visible": false,
+     "known": true,
+     "authorized": {
+      "ids": [
+       3
+      ]
+     }
+    },
+    "before": "Rota denetleniyor…",
+    "blocked": "Ambargo / ticari yaptırım",
+    "preservedAmount": 33,
+    "couldSeeThirdParty": false
+   }
+  },
+  "errors": []
+ }
+}
