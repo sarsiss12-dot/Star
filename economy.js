@@ -3044,6 +3044,8 @@ const DIRECTIVE_PLAN = {
 };
 const DIRECTIVE_ALA_FLOOR = 300;   // bu altında otomasyon uyur
 const DIRECTIVE_MIN_FLOOR = 400;
+const DIRECTIVE_WARNINGS={min:'Mineral '+DIRECTIVE_MIN_FLOOR+' altında',ala:'Alaşım '+DIRECTIVE_ALA_FLOOR+' altında'};
+function directiveWarningText(reason,count){return '⏸ '+count+' gezegenin otomasyonu bekliyor · '+DIRECTIVE_WARNINGS[reason];}
 
 const COLONY_AUTO_DELAY=60;
 function initializeColonyAutomation(col){if(!col)return;col.auto=true;col.autoAfter=G.day+COLONY_AUTO_DELAY;delete col._dirWarn;}
@@ -3058,9 +3060,9 @@ function directiveStatus(e, col){
   const bos = (col.cap || 0) - colonyUsed(col);
   if (bos < 1) return {aktif:true, dur:true, why:'Boş yapı alanı yok'};
   if ((e.res.min || 0) < DIRECTIVE_MIN_FLOOR)
-    return {aktif:true, dur:true, why:'Mineral ' + DIRECTIVE_MIN_FLOOR + ' altında'};
+    return {aktif:true,dur:true,resource:'min',why:DIRECTIVE_WARNINGS.min};
   if ((e.res.ala || 0) < DIRECTIVE_ALA_FLOOR)
-    return {aktif:true, dur:true, why:'Alaşım ' + DIRECTIVE_ALA_FLOOR + ' altında'};
+    return {aktif:true,dur:true,resource:'ala',why:DIRECTIVE_WARNINGS.ala};
 
   /* Plandaki ilk uygun binayı seç: az olandan çoğa doğru tamamla */
   for (const k of plan){
@@ -3085,6 +3087,7 @@ function directiveStatus(e, col){
 function directiveTick(){
   for (const e of G.emps){
     if (e.dead || e.wild || e.crisisSide) continue;
+    const waiting=e.id===0||!e.ai?new Map():null;
     for (const c of (e.colonies || [])){
       const sys = G.sys[c.s];
       const pl = sys && sys.planets[c.p];
@@ -3092,12 +3095,9 @@ function directiveTick(){
 
       const st = directiveStatus(e, pl.col);
       if (st.dur){
-        /* Yalnız kaynak sıkıntısını bildir, "alan yok"u değil */
-        if (e.id === 0 && st.why && /altında/.test(st.why) &&
-            pl.col._dirWarn !== (G.memAge || 0)){
-          pl.col._dirWarn = G.memAge || 0;
-          say('⏸ ' + (pl.col.name || pl.name) + ' otomasyonu bekliyor — ' +
-              st.why, 'war');
+        if(waiting&&st.resource){
+          if(!waiting.has(st.resource))waiting.set(st.resource,new Set());
+          waiting.get(st.resource).add(c.s+':'+c.p);
         }
         continue;
       }
@@ -3109,6 +3109,16 @@ function directiveTick(){
           break;
         }
       }
+    }
+    if(waiting){
+      const previous=e.directiveWarnings||{},next={};
+      for(const [reason,planets] of waiting){
+        const last=previous[reason]?.day,show=!Number.isFinite(last)||G.day-last>=180;
+        next[reason]={day:show?G.day:last,count:planets.size};
+        if(show&&e.id===0)say(directiveWarningText(reason,planets.size),'war');
+      }
+      if(waiting.size)e.directiveWarnings=next;
+      else if(e.directiveWarnings)delete e.directiveWarnings;
     }
   }
 }

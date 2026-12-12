@@ -50,6 +50,9 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
       assert.deepEqual(await selected(p),{id,panel:'filo',owner:0});
       assert.deepEqual(await camera(p),cam);
       assert.deepEqual(await localWorld(p),prev);
+      const strength=await pg.H.evaluate(id=>fleetPower(G.fleets.find(f=>f.id===id)),id);
+      const expected=strength>=1000?(strength/1000).toFixed(1).replace('.',',')+'K':String(strength);
+      assert.equal(await p.locator(bar(id)+' b').innerText(),expected,'host yetkili güç değeri');
       const clicks=await p.evaluate(()=>window.fqClicks);
       assert(clicks.length>=2&&clicks.every(Boolean));
       evidence.local[n]={id,cam,clicks,localSaveSame:true};

@@ -900,8 +900,10 @@ function canPromiseWarOn(a, b, skipFed = false){
   /* Savaş ilanını yasaklayan doktrinler */
   if (typeof hasCivic === 'function' && hasCivic(a, 'shadow'))
     return {ok:false, why:'doktrini vekâlet savaşını yasaklar'};
-  if (typeof isPurifier === 'function' && isPurifier(b))
-    return {ok:false, why:'o devlete savaş açamaz'};
+  if (hasCivic(a,'universal')) return {ok:false,why:'Evrensel Barış doktrini savaş ilanını yasaklar'};
+  if (!warVassalAccess(a,b)) return {ok:false,why:'Vasallık sözleşmesi savaş için senyör onayı gerektiriyor'};
+  // Arındırıcı hedef anlaşmanın tarafı değildir. Tarafların diplomasi
+  // yetkisi dealQuote ve warSupportGate içinde ayrıca doğrulanır.
   /* Konsey yasağı: DETERMİNİSTİK sınanır (rnd() KULLANILMAZ). */
   if (typeof councilBlocksWar === 'function' && councilBlocksWar(a,b))
     return {ok:false, why:'Konsey savaş yasağı yürürlükte'};
@@ -912,7 +914,7 @@ function canPromiseWarOn(a, b, skipFed = false){
 }
 function canDeclareWarOn(a, b){
   if (!a || !b || a.dead || b.dead || a.id === b.id || sovereignPair(a,b) || !fedWarAllowed(a,b)) return false;
-  if(isVassal(a)&&a.vassalContract&&vassalContractOf(a)?.terms.autonomy==='consent'&&!overlordOf(a).war[b.id]&&!fedDefensiveWar(a,b))return false;
+  if(!warVassalAccess(a,b))return false;
   if (false) return false;          // sürgüne kimse savaş açamaz
   if (!a || !a.ai) return true;                   // oyuncu kendi kararını verir
   if (G._dealAuth) return true;                   // anlaşmada verilmiş söz
@@ -921,6 +923,10 @@ function canDeclareWarOn(a, b){
      buradan geçemez. AI savaşları YALNIZCA aiWarReview() üzerinden,
      yani hafıza ve Casus Belli değerlendirmesiyle açılır. */
   return G._warAuth === (a.id + '>' + b.id);
+}
+function warVassalAccess(a,b){
+  return !isVassal(a)||!a.vassalContract||vassalContractOf(a)?.terms.autonomy!=='consent'||
+    !!overlordOf(a)?.war[b.id]||fedDefensiveWar(a,b);
 }
 /* Bir tarafın "senin için" girdiği vekil savaşlar, asıl savaş bitince
    kendiliğinden sona erer. Aksi hâlde müttefikin savaşta kalıp kalıyordu. */
@@ -2826,6 +2832,7 @@ function proposeFedMotion(e,kind,options={}){
 }
 function fedMotionLabel(v){
  const M=FED_MOTIONS[v.motion];if(!M)return null;
+ if(v.externalWar)return {n:'Dış federasyon savaş desteği',ico:'⚔',d:'Davet eden oy kullanamaz. Çoğunluktan ve kaynak savaş başladıktan sonra başkan geçerli evet oylarını uygular.'};
  const suffix=v.motion==='reform'?' — '+(FED_TYPES[v.type]?.n||'?'):v.motion==='charter'?' — '+v.field+' / '+v.value:'';
  return {n:M.n+suffix,ico:'🏛',d:v.motion==='reform'?'En az %75 üye onayı; 12 ay geçiş; 120 ay reform beklemesi. Yeni yükümlülükler eski savaşlara uygulanmaz.':v.motion==='charter'?'En az %75 üye onayı. Yeni saldırı yükümlülüğü yalnız açıkça onay veren üyeye uygulanır.':v.motion==='expel'?'Hedef oy kullanamaz. Kalan seçmenlerin mutlak çoğunluğu gerekir.':'Uygun üyelerin mutlak çoğunluğu gerekir. Üyelikte adayın ayrıca kabulü; kabulde eksik ittifaklar bütün üyelerle birlikte kurulur (ön ittifak gerekmez). Savaşta ayrıca uygulama gerekir.'};
 }
@@ -2844,12 +2851,14 @@ function fedApplyMotion(f,v,c){
   if(v.field==='offense')for(const id of f.members)f.dutyConsent[id]={offense:v.value==='auto'&&v.yes.includes(id),since:G.day};
  }
  if(v.motion==='fedWar')f.decisions[fedVoteToken(v)]={id:fedVoteToken(v),kind:'fedWar',sponsor:v.proposer,target:v.target,targetFed:v.targetFed,goal:v.goal,...(v.targets?{targets:v.targets.slice()}:{vtype:v.vtype,war:v.war}),by:v.proposer,approved:v.yes.filter(id=>c.eligible.includes(id)),expires:G.day+180,state:'ready'};   // BETA-WAR-GOALS.0
- if(v.motion==='joinWar'||v.motion==='newWar')f.decisions[fedVoteToken(v)]={id:fedVoteToken(v),kind:v.motion,sponsor:v.sponsor??v.proposer,target:v.target,by:v.proposer,...(v.defenseFront?{defenseFront:v.defenseFront}:{}),approved:v.yes.filter(id=>c.eligible.includes(id)),expires:G.day+180,state:'ready'};
+ if(v.motion==='joinWar'||v.motion==='newWar')f.decisions[fedVoteToken(v)]={id:fedVoteToken(v),kind:v.motion,sponsor:v.sponsor??v.proposer,target:v.target,by:v.proposer,...(v.defenseFront?{defenseFront:v.defenseFront}:{}),...(v.externalWar?{externalWar:v.externalWar}:{}),approved:v.yes.filter(id=>c.eligible.includes(id)),expires:G.day+180,state:'ready'};
  fedPoliticalRecord(f,'motion',{kind:v.motion,target:v.target,type:v.type});
 }
 function fedSupportGate(e,target,voluntary=true){
  if(!e||!target||e.dead||target.dead||e===target||e.war[target.id]||e.ally[target.id]||sovereignPair(e,target)||(e.nap?.[target.id]||0)>G.day)return {ok:false,why:'Savaş, müttefiklik, saldırmazlık veya vasallık koşulu değişti'};
- if(hasCivic(e,'shadow')||hasCivic(e,'universal')||voluntary&&councilBlocksWar(e,target))return {ok:false,why:'Doktrin veya Konsey savaş engeli'};
+ if(hasCivic(e,'shadow'))return {ok:false,why:'Gölge Konseyi resmî savaş ilan etmez'};
+ if(hasCivic(e,'universal'))return {ok:false,why:'Evrensel Barış doktrini savaş ilanını yasaklar'};
+ if(voluntary&&councilBlocksWar(e,target))return {ok:false,why:'Konsey savaş yasağı yürürlükte'};
  return voluntary?canPromiseWarOn(e,target,true):{ok:true};
 }
 function fedJoinSide(f,e,target,sponsor){
@@ -2863,6 +2872,11 @@ function executeFedDecision(e,fid,id){
  const f=fedOf(fid),d=f?.decisions?.[id];
  if(d?.kind==='fedWar'){const r=fedWarExecute(e,fid,id);if(r.ok&&e.id===0&&typeof DiplomaticInbox!=='undefined')DiplomaticInbox.settleSource('decision',fid,id,'accepted');return r;}   // BETA-WAR-GOALS.0
  if(!f||!e||!f.members.includes(e.id)||!d||d.state!=='ready'||d.expires<=G.day||!(e.id===d.by||e.id===f.leader))return {ok:false,why:'Karar veya uygulama yetkisi geçerli değil'};
+ if(d.externalWar){
+  const result=executeFedExternalWar(f,d);
+  if(result.ok&&e.id===0&&typeof DiplomaticInbox!=='undefined')DiplomaticInbox.settleSource('decision',fid,id,'accepted');
+  return result;
+ }
  const target=G.emps[d.target],sponsor=G.emps[d.sponsor];
  if(d.defenseFront&&fedEmergencyId(f,e,'joinWar',{target:d.target,sponsor:d.sponsor})!==d.defenseFront)return {ok:false,why:'Acil savunma kaynağı artık geçerli değil'};
  if(!target||target.dead||f.members.includes(target.id)||!sponsor||sponsor.dead||!f.members.includes(sponsor.id)||d.kind==='joinWar'&&!sponsor.war[target.id])return {ok:false,why:'Savaş veya desteklenen üye artık geçerli değil'};
@@ -2878,8 +2892,11 @@ function executeFedDecision(e,fid,id){
  d.state='applied';d.applied=G.day;d.joined=joined;fedPoliticalRecord(f,'warDecision',{target:d.target,joined});return {ok:true,joined};
 }
 function fedAttack(a,b,support){
- if(support)return;const f=findFed(a);if(!f||!fedDuty(f,'offense')||G.day<(f.dutySince?.offense||0))return;
- for(const id of f.members)if(id!==a.id&&f.dutyConsent?.[id]?.offense)fedJoinSide(f,G.emps[id],b,a.id);
+ if(support)return;const f=findFed(a);if(!f)return;
+ for(const id of f.members)if(id!==a.id&&fedAutoAttackSupport(f,G.emps[id],b))fedJoinSide(f,G.emps[id],b,a.id);
+}
+function fedAutoAttackSupport(f,e,target){
+ return !!(f&&e&&f.members.includes(e.id)&&fedDuty(f,'offense')&&G.day>=(f.dutySince?.offense||0)&&f.dutyConsent?.[e.id]?.offense&&fedSupportGate(e,target).ok);
 }
 
 function findFed(e){
@@ -3253,7 +3270,7 @@ function fedResolveVote(f){
     return {ok:true, pending:true};
   const warGate = v.kind === 'war' ? canFedWarRequest(G.emps[v.proposer], G.emps[v.target], true) : {ok:true};
   if (v.kind === 'war' && warGate.ok && warGate.fed !== f){ warGate.ok = false; warGate.why = 'Öneren üye federasyondan ayrıldı'; }
-  const motionGate=v.kind==='motion'?canFedMotion(G.emps[v.proposer],v.motion,v,true):{ok:true};
+  const motionGate=v.kind==='motion'?(v.externalWar?fedExternalWarGate(G.emps[v.proposer],f,v.externalWar):canFedMotion(G.emps[v.proposer],v.motion,v,true)):{ok:true};
   if(motionGate.ok&&v.kind==='motion'&&motionGate.fed!==f){motionGate.ok=false;motionGate.why='Öneren üye ayrıldı';}
   const yesHeads=c.eligible.filter(id=>v.yes.includes(id)).length;
   const modern=v.ballotSnapshot?.modern;
@@ -3262,7 +3279,7 @@ function fedResolveVote(f){
   const passed = warGate.ok && motionGate.ok && weightQuorum && c.yes > c.no && c.eligible.length > 0 && yesHeads>=quorum;
   f.lastVote = {id:fedVoteToken(v), law:v.law, kind:v.kind || 'basic',
     reasons:v.reasons,assessments:v.assessments,ballotSnapshot:v.ballotSnapshot,rule:fedVoteRule(f,c),proposer:v.proposer, target:v.target, sponsor:v.sponsor, motion:v.motion,type:v.type,field:v.field,value:v.value, repeal:!!v.repeal, invalid:!warGate.ok?warGate.why:!motionGate.ok?motionGate.why:'',yesMembers:v.yes.filter(id=>c.eligible.includes(id)),noMembers:v.no.filter(id=>c.eligible.includes(id)),
-    day:G.day,passed,yes:c.yes,no:c.no,abstain:c.waiting.length,why:passed?'Gerekli üye ve oy çoğunluğu sağlandı':!warGate.ok?warGate.why:!motionGate.ok?motionGate.why:fedVoteRule(f,c)};
+    day:G.day,passed,yes:c.yes,no:c.no,abstain:c.waiting.length,why:passed?'Gerekli üye ve oy çoğunluğu sağlandı':!warGate.ok?warGate.why:!motionGate.ok?motionGate.why:fedVoteRule(f,c),...(v.externalWar?{externalWar:v.externalWar}:{})};
   f.vote = null;
   const queued=f.agenda?.history.find(r=>r.status==='active'&&r.vote===fedVoteToken(v));if(queued){queued.status='resolved';queued.updated=G.day;queued.why=f.lastVote.why;}
   if(v.kind==='motion'&&v.motion==='admit'&&!passed)fedAdmissionResult(f,v.id,!motionGate.ok?'invalid':c.waiting.length&&G.day>=v.expires?'expired':'rejected',motionGate.why||(c.waiting.length&&G.day>=v.expires?'Oylama süresi doldu; gereken çoğunluk yok. ':'')+'Üye oylaması reddetti: '+c.yes+' evet / '+c.no+' hayır; mutlak üye çoğunluğu gerekli. '+(v.no||[]).slice(0,3).map(id=>v.reasons?.[id]||'Üye ret oyu').join(' / '));
@@ -3319,6 +3336,7 @@ function fedOpenVote(f, law, proposer, options = {}){
     ...(law==='motion'?{applicant:options.applicant,motion:options.kind,type:options.type,field:options.field,value:options.value,sponsor:options.sponsor}:{}),
     ...(law==='motion'&&options.kind==='fedWar'?{targetFed:options.targetFed,goal:options.goal,...(options.targets?{targets:options.targets.slice()}:{vtype:options.vtype,war:options.war})}:{}),   // BETA-WAR-GOALS.0
     ...(options.defenseFront?{defenseFront:options.defenseFront}:{}),
+    ...(options.externalWar?{externalWar:options.externalWar}:{}),
     repeal:!!options.repeal, target:options.target,
     proposer:proposer ? proposer.id : null, opened:G.day, expires:G.day + 90,
     eligible:[...new Set(f.members)].filter(id => G.emps[id] && !G.emps[id].dead && !(law==='motion'&&options.kind==='expel'&&id===options.target)), yes:[], no:[]};
@@ -3333,7 +3351,7 @@ function fedOpenVote(f, law, proposer, options = {}){
     const assessment=aiFedVoteAssessment(e,f,v);v.assessments[id]=assessment;v.reasons[id]=assessment.why;
     // Preserve the old shared RNG schedule for pre-existing vote actions.
     // The reserved value never decides a vote; new regime proposals reserve none.
-    if(!(v.kind==='motion'&&v.motion==='admit')&&!(v.kind==='motion'&&v.motion==='charter'&&v.field==='ballot')){rnd();v.legacyRngSlots=(v.legacyRngSlots||0)+1;}
+    if(!v.externalWar&&!(v.kind==='motion'&&v.motion==='admit')&&!(v.kind==='motion'&&v.motion==='charter'&&v.field==='ballot')){rnd();v.legacyRngSlots=(v.legacyRngSlots||0)+1;}
     (assessment.score>=.5?v.yes:v.no).push(id);
   }
   return fedResolveVote(f);
@@ -3370,6 +3388,7 @@ function castFedVote(e, fid, token, yes){
       !fedVoteLaw(v) || fedVoteToken(v) !== String(token)) return {ok:false, why:'Oylama artık geçerli değil'};
   if (Number.isFinite(v.expires) && G.day >= v.expires) return {ok:false, why:'Oy süresi doldu'};
   if (!fedVoteCounts(f).waiting.includes(e.id)) return {ok:false, why:'Bu gündemde oy hakkın yok veya zaten kullandın'};
+  if(v.externalWar&&yes&&(!e.contact[v.sponsor]||!e.contact[v.target]))return {ok:false,why:'Olumlu oy için savaşın iki tarafıyla temas gerekli'};
   const result = fedChange(() => {
     (yes ? v.yes : v.no).push(e.id);
     return fedResolveVote(f);
@@ -10715,7 +10734,7 @@ function warDeclarationAccess(a,b,options={}){
  if(!a||!b||a.dead||b.dead||a.id===b.id)return no('Geçerli ve yaşayan iki devlet gerekli');
  if(a.war[b.id])return no('Savaş zaten sürüyor');
  if(sovereignPair(a,b))return no('Önce bağımsızlık gerekir');
- if(!options.defensive&&!fedWarAllowed(a,b))return no('Federasyon savaş izni gerekli — diplomasi veya federasyon panelinden öner.');
+ if(!options.defensive&&!options.collective&&!fedWarAllowed(a,b))return no('Federasyon savaş izni gerekli — diplomasi veya federasyon panelinden öner.');
  if(hasCivic(a,'shadow'))return no('Gölge Konseyi resmî savaş ilan etmez — operasyonları kullan');
  if(hasCivic(a,'universal'))return no('Evrensel Barış doktrini savaş ilanını yasaklar');
  if(!options.authorized&&!canDeclareWarOn(a,b))return no('Savaş ilanı yetkisi veya hedef koşulları uygun değil');
@@ -10734,14 +10753,14 @@ function warDeclarationPreview(actor,target,key,opts=null){
  const seen=new Set([actor.id,target.id]),queue=[{victim:target,enemy:actor,side:'defense'}];
  const add=(e,enemy,side,why,automatic,defensive=false)=>{
   if(!e||e.dead||e.wild||seen.has(e.id)||!actor.contact[e.id]||e.id===actor.id||e.id===target.id)return;
-  const gate=warDeclarationAccess(e,enemy,{authorized:true,defensive}),council=councilBlocksWar(e,enemy);
+  const gate=warDeclarationAccess(e,enemy,{authorized:true,defensive,collective:side==='attack'&&automatic}),council=councilBlocksWar(e,enemy);
   const certainty=automatic&&gate.ok&&!council;
   const row={id:e.id,name:e.name,side,why:why+(council?' · Konsey engeli: katılım kesin değil':'')};
   (certainty?p.certain:p.conditional).push(row);seen.add(e.id);
   if(certainty)queue.push({victim:enemy,enemy:e,side:side==='defense'?'attack':'defense'});
  };
  const attackFed=findFed(actor);
- if(attackFed)for(const id of attackFed.members){if(id===actor.id||!knownFederationBond(actor,attackFed,id))continue;const e=G.emps[id],auto=fedDuty(attackFed,'offense')&&G.day>=(attackFed.dutySince?.offense||0)&&attackFed.dutyConsent?.[id]?.offense&&fedSupportGate(e,target).ok;
+ if(attackFed)for(const id of attackFed.members){if(id===actor.id||!knownFederationBond(actor,attackFed,id))continue;const e=G.emps[id],auto=fedAutoAttackSupport(attackFed,e,target);
   add(e,target,'attack',auto?'Kabul edilmiş saldırı yükümlülüğü':'Federasyon oylaması veya ayrı yardım taahhüdü gerekli',!!auto);}
  // Follow only known obligations. A queue item represents the victim of a
  // future declaration, just like fedDefend / overlordDefend in the motor.
@@ -10958,7 +10977,7 @@ function warCenterIndex(e){
   /* SAHA-ENTEGRE.0: kendi açık cephende savaş yorgunluğu (düşman başına tek değer; rakibinki yalnız SIZILMIŞ istihbaratla — warExhaustionForecast) */
   ...(f.ended===null&&f.sides.includes(e.id)&&typeof warExhaustionForecast==='function'?{exh:warExhaustionForecast(e,G.emps[f.sides.find(id=>id!==e.id)])}:{})}));
 }
-function warSupportGate(joiner,sponsor,it){
+function warSupportGate(joiner,sponsor,it,collective=false){
  const no=why=>({ok:false,why}),f=(G.warLedger?.fronts||[]).find(x=>x.id===it?.front);
  if(!joiner||!sponsor||G.emps[joiner.id]!==joiner||G.emps[sponsor.id]!==sponsor||joiner===sponsor||joiner.dead||sponsor.dead||joiner.wild||sponsor.wild||joiner.crisisSide||sponsor.crisisSide)return no('Geçerli iki devlet gerekir');
  const plan=it?.plan&&warPreparation(it.plan);
@@ -10974,20 +10993,131 @@ function warSupportGate(joiner,sponsor,it){
  if(joiner.ally[enemy.id]||enemy.ally[joiner.id]||joiner.nap?.[enemy.id]>G.day||enemy.nap?.[joiner.id]>G.day)return no('Mevcut ittifak veya saldırmazlık katılımı engelliyor');
  const peace=Math.max(joiner.peaceAt?.[enemy.id]??-9999,enemy.peaceAt?.[joiner.id]??-9999);
  if(G.day-peace<720-grudgeOf(joiner,enemy.id)*5)return no('Barış sonrası mevcut savaş değerlendirme süresi dolmadı');
- const promise=canPromiseWarOn(joiner,enemy);if(!promise.ok)return promise;
- const access=warDeclarationAccess(joiner,enemy,{authorized:true});if(!access.ok)return access;
- return {ok:true,why:'Kabulde yalnız bu cepheye katılım ve anlaşma şartları birlikte uygulanır',campaign:f?.campaign??null};
+ const preparation=!!plan||it?.draft===true;
+ const promise=canPromiseWarOn(joiner,enemy,preparation||collective);if(!promise.ok)return promise;
+ const requiresVote=preparation&&!fedWarAllowed(joiner,enemy);
+ const access=warDeclarationAccess(joiner,enemy,{authorized:true,collective:requiresVote||collective});if(!access.ok)return access;
+ return {ok:true,requiresVote,why:requiresVote?'Taahhüt koşullu; savaş izni çıkmadan katılım ve ödeme yok':
+  'Kabulde yalnız bu cepheye katılım ve anlaşma şartları birlikte uygulanır',campaign:f?.campaign??null};
 }
-function warSupportReach(e,enemy,other,terms=[]){
- const targets=G.sys.filter(s=>(s.seen||[]).includes(e.id)&&s.owner===enemy.id),fleets=G.fleets.filter(f=>f.e===e.id&&isArmed(f));
- const passage=terms.some(x=>x.t==='passage');
- return fleets.some(f=>targets.some(s=>findPath(f.mv?f.mv.to:f.sys,s.id,e,(v,u)=>{const t=G.sys[v];return (t.seen||[]).includes(e.id)&&(t.owner===enemy.id||canEnter(e,t)||passage&&t.owner===other.id||hasUsableGate(e,G.sys[u])&&hasUsableGate(e,t));})!==null));
+function warSupportRouteState(e,enemy,other,terms=[],observer=e,diagnose=true,visible=null){
+ if(!e||!enemy||!other)return 'unknown';
+ // Yabancı filo güzergâhı ancak gözlemcinin gördüğü kuvvet ve güncel sınırla tahmin edilir.
+ const sight=observer===e?null:(visible||humanVisionContext(observer).visible);
+ const known=s=>!!s&&(sight?sight.has(s.id):(s.seen||[]).includes(e.id));
+ const starts=G.fleets.filter(f=>f.e===e.id&&!f.retreating&&isArmed(f)).map(f=>f.mv?f.mv.to:f.sys).filter(id=>known(G.sys[id]));
+ if(!starts.length||!G.sys.some(s=>s.owner===enemy.id&&known(s)))return 'unknown';
+ const passage=terms.some(x=>x.t==='passage'),nodes=gateSupplyNodes(e).filter(id=>G.sys[id].owner!==enemy.id),gates=new Set(nodes);
+ let frontier=false;
+ const scan=(ignoreBorders)=>{
+  const queue=[...new Set(starts)],seen=new Set(queue);let usedGates=false;
+  for(let i=0;i<queue.length;i++){
+   const id=queue[i],s=G.sys[id];if(s.owner===enemy.id)return true;
+   for(const next of s.lanes){
+    if(seen.has(next))continue;
+    const t=G.sys[next];if(!known(t)){frontier=true;continue;}
+    // İlan yalnız hedefin sınırını açar; hedefin kullanılabilir kapı ağını genişletmez.
+    const owner=t.owner>=0?t.owner:claimOf(t);
+    // Bir gözlemci ancak üçüncü devletsiz açık güzergâhı doğrulayabilir.
+    if(!ignoreBorders&&owner!==enemy.id&&(!passage||owner!==other.id)&&
+       (sight&&owner>=0&&owner!==e.id?true:!canEnter(e,t)))continue;
+    queue.push(next);seen.add(next);
+   }
+   if(!usedGates&&gates.has(id)&&(!sight||G.sys[id].owner===e.id)){
+    usedGates=true;for(const next of nodes)if(known(G.sys[next])&&!seen.has(next)&&(!sight||G.sys[next].owner===e.id)){queue.push(next);seen.add(next);}
+   }
+  }
+  return false;
+ };
+ if(scan(false))return 'open';
+ if(!diagnose)return 'blocked';
+ if(sight)return 'unknown';
+ if(scan(true))return 'passage';
+ return frontier?'unknown':'unreachable';
 }
+function warSupportReach(e,enemy,other,terms=[]){return warSupportRouteState(e,enemy,other,terms,e,false)==='open';}
 
 /* Preparations are conditional signed deal terms inside the same ledger, not
    a second offer queue. Existing inbox/MP offers perform all negotiations. */
 function warPreparation(id){return G.warLedger?.preparations?.find(p=>p.id===id)||null;}
 function warPreparationState(p){return p.state==='pending'&&G.day>=p.expires?'expired':p.state;}
+
+// Dış destek de aynı federasyon pusulası ve aynı karar uygulamasından geçer.
+// Dış sponsor oylamayı ister, fakat üyelerin oyuna veya karar düğmesine sahip değildir.
+function fedExternalWarGate(sponsor,f,source){
+ const deny=why=>({ok:false,why});
+ const leader=G.emps[f?.leader];
+ if(!sponsor||G.emps[sponsor.id]!==sponsor||sponsor.dead||sponsor.wild||!leader||leader.dead||
+    !f.members.includes(leader.id)||f.members.includes(sponsor.id)||!knownFederationBond(sponsor,f,leader.id)||
+    !leader.contact[sponsor.id]||diploBlocked(sponsor,leader)||sponsor.war[leader.id]||leader.war[sponsor.id])return deny('Bilinen ve temaslı dış federasyon temsilcisi gerekli');
+ if(!source||!Number.isSafeInteger(source.plan??source.front)||(source.plan===undefined)===(source.front===undefined))return deny('Geçerli tek savaş hazırlığı veya kaynak cephe gerekli');
+ const plan=source.plan===undefined?null:warPreparation(source.plan);
+ if(source.plan!==undefined&&(!plan||plan.owner!==sponsor.id||!['pending','launched'].includes(warPreparationState(plan))||source.sig!==warPrepSig(plan)))return deny('Savaş hazırlığı kapandı veya koşulları değişti');
+ const frontId=plan?plan.front:source.front;
+ const front=frontId===undefined?null:(G.warLedger?.fronts||[]).find(x=>x.id===frontId);
+ if(frontId!==undefined&&(!front||front.ended!==null||!front.sides.includes(sponsor.id)||!warLedgerPair(...front.sides)))return deny('Kaynak savaş sona erdi veya tarafı değişti');
+ const target=G.emps[plan?.target??front?.sides.find(id=>id!==sponsor.id)];
+ if(!target||target.dead||target.wild||target.crisisSide||f.members.includes(target.id)||!sponsor.contact[target.id]||!leader.contact[target.id])return deny('Federasyonun bilinen, yaşayan bir dış savaş hedefi olmalı');
+ if(!front){const q=canPromiseWarOn(sponsor,target);if(!q.ok)return q;}
+ if(!f.members.some(id=>id!==sponsor.id&&G.emps[id]&&!G.emps[id].dead&&G.emps[id].contact[sponsor.id]&&G.emps[id].contact[target.id]))return deny('Tarafları bilen federasyon seçmeni yok');
+ return {ok:true,fed:f,target,front,plan};
+}
+function fedExternalWarInvite(sponsor,fid,ref){
+ const f=fedOf(fid),plan=ref?.plan!==undefined?warPreparation(ref.plan):null;
+ const source=plan?{plan:plan.id,sig:warPrepSig(plan)}:{front:ref?.front};
+ const q=fedExternalWarGate(sponsor,f,source);if(!q.ok)return q;
+ const key='externalWar:'+sponsor.id+':'+q.target.id;
+ if(f.vote||fedAgendaWaiting(f))return {ok:false,why:'Federasyon gündemi dolu; yeni davet için oylamanın bitmesini bekle'};
+ if((f.requestAfter?.[key]||0)>G.day||Object.values(f.decisions||{}).some(d=>d.externalWar&&d.sponsor===sponsor.id&&d.target===q.target.id&&d.state==='ready'&&d.expires>G.day))return {ok:false,why:'Bu savaş için bekleyen karar veya davet bekleme süresi var'};
+ const result=fedChange(()=>{
+  f.requestAfter||={};f.requestAfter[key]=G.day+180;
+  return fedOpenVote(f,'motion',sponsor,{kind:'joinWar',target:q.target.id,sponsor:sponsor.id,externalWar:source});
+ });
+ fedPresentVote(f,result);
+ return result;
+}
+function executeFedExternalWar(f,d){
+ const sponsor=G.emps[d.sponsor],q=fedExternalWarGate(sponsor,f,d.externalWar);
+ if(!q.ok)return q;
+ if(!q.front)return {ok:false,why:'Kaynak savaşın ilanı bekleniyor'};
+ const joined=[],blocked=[];
+ for(const id of d.approved){
+  if(!f.members.includes(id))continue;
+  const m=G.emps[id];
+  const gate=warSupportGate(m,sponsor,{front:q.front.id,target:q.target.id},true);
+  if(!gate.ok){blocked.push({id,why:gate.why});continue;}
+  if(!aiFedHelp(m,q.target,true)){blocked.push({id,why:'Bilinen ulaşılabilir askerî yardım rotası yok'});continue;}
+  if(fedJoinSide(f,m,q.target,sponsor.id))joined.push(id);
+  else blocked.push({id,why:fedSupportGate(m,q.target).why||'Geçerli savaş koşulları uygulanamadı'});
+ }
+ if(!joined.length)return {ok:false,why:'Geçerli ve ulaşılabilir katılımcı kalmadı',blocked};
+ d.state='applied';d.applied=G.day;d.joined=joined;d.blocked=blocked;
+ fedPoliticalRecord(f,'warDecision',{target:d.target,joined});
+ return {ok:true,joined,blocked};
+}
+function fedExternalWarRows(sponsor,ref,target=null){
+ const plan=ref?.plan!==undefined?warPreparation(ref.plan):null;
+ const source=plan?{plan:plan.id,sig:warPrepSig(plan)}:ref?.front!==undefined?{front:ref.front}:null;
+ return (G.feds||[]).filter(f=>!f.members.includes(sponsor.id)&&knownFederationBond(sponsor,f,f.leader)).map(f=>{
+  const q=source?fedExternalWarGate(sponsor,f,source):null,t=q?.target||target;
+  if(!t||f.members.includes(t.id)||!G.emps[f.leader]?.contact[t.id])return null;
+  const key='externalWar:'+sponsor.id+':'+t.id;
+  const matches=x=>{
+   const war=x?.externalWar;
+   if(!war||!source||x.sponsor!==sponsor.id||x.target!==t.id)return false;
+   if(source.plan!==undefined)return war.plan===source.plan&&war.sig===source.sig;
+   return war.front===source.front||(war.plan!==undefined&&warPreparation(war.plan)?.front===source.front);
+  };
+  const d=Object.values(f.decisions||{}).findLast(x=>matches(x)&&(x.state==='applied'||x.expires>G.day));
+  const ownVote=matches(f.vote);
+  const ownResult=matches(f.lastVote)?f.lastVote:null;
+  const wait=(f.requestAfter?.[key]||0)>G.day;
+  const why=ownVote?'Federasyonun kendi oylaması sürüyor':d?.state==='applied'?'Katıldı · bilinen üyeler: '+d.joined.filter(id=>sponsor.contact[id]).map(id=>G.emps[id].name).join(', '):d?'Onaylandı · uygulama federasyon başkanına ait':
+    wait&&ownResult&&!ownResult.passed?'Oylama reddedildi veya çoğunluk oluşmadı':wait?'Yeni davet için bekleme süresi':q&&!q.ok?q.why:f.vote||fedAgendaWaiting(f)?'Federasyon gündemi dolu':'';
+  return {id:f.id,name:f.name,ok:!why,why};
+ }).filter(Boolean);
+}
+
 function warPreparationsValid(rows){
  if(!Array.isArray(rows)||rows.length>64)return false;const ids=new Set();
  for(const p of rows){if(!p||!Number.isSafeInteger(p.id)||p.id<1||ids.has(p.id)||!G.emps[p.owner]||!G.emps[p.target]||p.owner===p.target||!Object.hasOwn(WAR_GOALS,p.goal)||!['pending','cancelled','launched'].includes(p.state)||!Number.isFinite(p.opened)||!Number.isFinite(p.expires)||p.opened<0||p.expires<=p.opened||!Array.isArray(p.commitments)||p.commitments.length>8||!warCoalitionFieldsValid(p))return false;ids.add(p.id);
@@ -11014,9 +11144,10 @@ function warPrepareQuote(e,id,mode=null){
  if(mode==='partial')return warCoalitionQuote(e,id);   /* WAR-COALITION.0 */
  const p=warPreparation(id),no=why=>({ok:false,why,stamp:''});if(!p||p.owner!==e.id||warPreparationState(p)!=='pending')return no('Hazırlık açık değil veya yetkin yok');
  const preview=warDeclarationPreview(e,G.emps[p.target],p.goal,p.opts||null);if(!preview.ok||councilBlocksWar(e,G.emps[p.target]))return no(preview.blockers.join(' · ')||'Konsey yasağı');
- const contracts=p.commitments.filter(c=>c.state==='accepted');if(!contracts.length)return no('En az bir açık kabul gerekli; basit ilan yolu ayrı kullanılabilir');
+ const contracts=p.commitments.filter(c=>c.state==='accepted'&&!fedAutoAttackSupport(findFed(e),G.emps[c.member],G.emps[p.target]));if(!contracts.length)return no('En az bir açık kabul gerekli; basit ilan yolu ayrı kullanılabilir');
  const sums=new Map(),add=(id,r,n)=>{const k=id+':'+r;sums.set(k,(sums.get(k)||0)+n);};add(e.id,'etk',preview.cost);
  for(const c of contracts){const q=dealQuote(c.terms);if(!q.ok)return no('Bir katılımcının savaş veya anlaşma koşulları değişti; kabulü geri çekip yeniden müzakere et');
+  if(!fedWarAllowed(G.emps[c.member],G.emps[p.target]))return no('Bir katılımcının federasyon savaş izni bekleniyor');
   for(const [id,items]of[[q.norm.from,q.norm.effectiveGive],[q.norm.to,q.norm.effectiveWant]])for(const i of items)if(i.t==='res')add(id,i.r,i.v);
   add(q.norm.from,'etk',q.cost);
  }
@@ -11036,7 +11167,7 @@ function warPrepareLaunch(e,id,stamp,mode=null){
   if(!declareWar(e,G.emps[p.target])||!setWarGoal(e,G.emps[p.target],p.goal,p.opts||null))throw Error('Savaş ilanı uygulanamadı');
   commitSideBuffer(G._sideBuf);buf.push(...G._sideBuf);delete G._sideBuf;
   const front=warLedgerFind(e.id,p.target);if(!front)throw Error('Cephe oluşturulamadı');
-  for(const c of p.commitments.filter(c=>c.state==='accepted'&&(mode!=='partial'||q.members.includes(c.member)))){const n=encodeOffer(c.terms);for(const list of[n.give,n.want])for(let i=0;i<list.length;i++)if(list[i].t==='warJoin')list[i]={t:'warJoin',front:front.id,target:p.target};
+  for(const c of p.commitments.filter(c=>c.state==='accepted'&&q.members.includes(c.member))){const n=encodeOffer(c.terms);for(const list of[n.give,n.want])for(let i=0;i<list.length;i++)if(list[i].t==='warJoin')list[i]={t:'warJoin',front:front.id,target:p.target};
    if(!executeDeal(n))throw Error('Katılım şartları son anda değişti');c.state='applied';}
   p.state='launched';p.front=front.id;p.finished=G.day;if(p.invites)warInviteCloseAll(p,'Savaş ilan edildi; ilan öncesi teklif kapandı');
  }catch(err){dealTxRollback(tx);return {ok:false,why:'Hazırlık uygulanamadı; savaş ve bütün bedeller geri alındı'};}
@@ -11709,6 +11840,8 @@ function warCoalitionQuote(e,id){
  let valid=[];const invalid=[];
  for(const c of p.commitments.filter(c=>c.state==='accepted')){
   if(warCommitStale(p,c)){invalid.push({member:c.member,why:'Savaş hedefi değişti; güncel koşulları yeniden onaylaması gerekir'});continue;}
+  if(fedAutoAttackSupport(findFed(e),G.emps[c.member],target))continue;
+  if(!fedWarAllowed(G.emps[c.member],target)){invalid.push({member:c.member,why:'Federasyon savaş izni bekleniyor; bedel alınmaz'});continue;}
   const q=dealQuote(c.terms);if(!q.ok){invalid.push({member:c.member,why:(q.reasons&&q.reasons[0])||'Koşulları değişti'});continue;}
   valid.push({c,q});
  }
@@ -11772,12 +11905,7 @@ function warCoalitionReply(e,id,member,action){
  const q=dealQuote(v.counter);if(!q.ok)return {ok:false,why:(q.reasons&&q.reasons[0])||'Karşı teklif artık uygulanamıyor'};
  return executeDeal(v.counter)?{ok:true}:{ok:false,why:'Karşı teklif uygulanamadı; koşullar değişti'};
 }
-const WAR_COAL_REACH=new WeakMap();
-function warCoalitionReach(m,target,e){
- let c=WAR_COAL_REACH.get(G.sys);if(!c){c=new Map();WAR_COAL_REACH.set(G.sys,c);}
- const k=Math.floor(G.day)+':'+m.id+':'+target.id+':'+e.id;if(c.has(k))return c.get(k);if(c.size>512)c.clear();
- const v=warPure(()=>warSupportReach(m,target,e,[]));c.set(k,v);return v;
-}
+function warCoalitionReach(m,target,e,visible){return warSupportRouteState(m,target,e,[],e,true,visible);}
 function warCoalitionWhy(m,target,e,why){
  if(/ittifak veya saldırmazlık/.test(why))return m.ally[target.id]||target.ally[m.id]?'Hedefle ittifakı var':'Hedefle saldırmazlık paktı var';
  if(/temas gerekli/.test(why))return !m.contact[target.id]?'Hedefle teması yok':'Seninle teması yok';
@@ -11786,6 +11914,7 @@ function warCoalitionWhy(m,target,e,why){
 }
 function warCoalitionCandidates(e,target,p,preview){
  const fed=findFed(e),rows=[],order={accepted:0,countered:1,pending:2,stale:3,invitable:4,rejected:5,expired:6,closed:7,auto:8,sameSide:9,blocked:10};
+ let visible;
  for(const m of G.emps){if(m===e||m===target||m.dead||m.wild||m.crisisSide||!e.contact[m.id])continue;
   const near=!!(e.ally[m.id]&&m.ally[e.id])||!!(fed&&fed.members.includes(m.id)&&knownFederationBond(e,fed,m.id));
   const known=preview.certain.concat(preview.conditional).find(r=>r.id===m.id);
@@ -11805,7 +11934,10 @@ function warCoalitionCandidates(e,target,p,preview){
    if(!gate.ok){if(!ist){row.state='blocked';}row.why=(ist?row.why+' · ':'')+warCoalitionWhy(m,target,e,gate.why);}
    else{row.invitable=true;if(!ist){row.state='invitable';row.why=near?'Müttefik / federasyon ortağı':'Temaslı devlet';}
     if(known)row.why+=' · '+known.why;
-    if(!warCoalitionReach(m,target,e))row.why+=' · Bilinen bilgilerle erişilebilir rota görünmüyor; geçiş izni gerekebilir (tahmin)';}
+    const route=warCoalitionReach(m,target,e,visible||=humanVisionContext(e).visible);
+    const why={unknown:'Askerî rota bilgisi eksik',passage:'Askerî geçiş izni gerekiyor',unreachable:'Bilinen güzergâhlar erişilemiyor'}[route];
+    if(why)row.why+=' · '+why;
+    if(gate.requiresVote)row.why+=' · Federasyon oyu beklenir; ödeme ve katılım izne bağlı';}
   }
   rows.push(row);
  }
@@ -11819,7 +11951,7 @@ function warCoalitionView(e,targetId,goal,opts){
   const preview=warDeclarationPreview(e,target,g,o);
   if(!p&&opts&&!o){preview.blockers.push('Geçersiz savaş hedefi seçimi');preview.ok=false;}   /* geçersiz seçim sessizce hedefsiz ilana dönmez */
   return {ok:true,target:targetId,goal:g,opts:o,preview,prep:p?warPrepareView(e).find(x=>x.id===p.id):null,quote:p?warCoalitionQuote(e,p.id):null,
-   candidates:warCoalitionCandidates(e,target,p,preview),limit:8,council:councilBlocksWar(e,target),day:Math.floor(G.day)};
+   candidates:warCoalitionCandidates(e,target,p,preview),externalFeds:fedExternalWarRows(e,p?{plan:p.id}:null,target),limit:8,council:councilBlocksWar(e,target),day:Math.floor(G.day)};
  }));
 }
 /* Ortak komut uygulayıcı: tek oyunculu arayüz, host (MP1Host.local) ve mp-core aynı işlevi çağırır. Biçim {ok,extra|why}. */
@@ -11828,6 +11960,17 @@ function warCoalitionPending(e,target){return (G.warLedger?.preparations||[]).fi
 function warCoalitionCommand(e,c,hooks={}){
  const fail=r=>({ok:false,why:r&&r.why||'İşlem reddedildi'}),wrap=r=>r&&r.ok?{ok:true,extra:r}:fail(r);
  if(c.kind==='warCoalition'){const v=warCoalitionView(e,c.target,c.goal,warCoalOpts(c));return v.ok?{ok:true,extra:v}:fail(v);}
+ if(c.kind==='warInviteFederation'){
+  if(c.front!==undefined)return wrap(fedExternalWarInvite(e,c.fid,{front:c.front}));
+  const target=G.emps[c.target],p=warCoalitionPending(e,c.target);
+  if(p)return wrap(fedExternalWarInvite(e,c.fid,{plan:p.id}));
+  if(!target||!e.contact[target.id]||!fedExternalWarRows(e,null,target).some(row=>row.id===c.fid&&row.ok))return fail({why:'Davet edilebilir bilinen dış federasyon yok'});
+  const old=G.warLedger.preparations;
+  const created=warPrepareCreate(e,c.target,c.goal,warCoalOpts(c));if(!created.ok)return fail(created);
+  const result=fedExternalWarInvite(e,c.fid,{plan:created.id});
+  if(!result.ok)G.warLedger.preparations=old;
+  return wrap(result);
+ }
  if(c.kind==='warInvite'){
   const opts=warCoalOpts(c);let p=warCoalitionPending(e,c.target);
   if(!p){const r=warPrepareCreate(e,c.target,c.goal,opts);if(!r.ok)return fail(r);p=warPreparation(r.id);}

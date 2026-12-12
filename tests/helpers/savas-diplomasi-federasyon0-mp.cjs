@@ -1,0 +1,85 @@
+'use strict';
+const assert=require('node:assert/strict');
+module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd})=>{
+  const [b,c]=await Promise.all([pg.B,pg.C].map(p=>p.evaluate(()=>MP1Join.empireId)));
+  const rows=metrics.warFed={};
+  let fx;
+  const modalVote=p=>p.locator('#modal [data-a="inboxYes"],#modal [data-a="fedYes"]').first();
+  await test('WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi',async()=>{
+    fx=await pg.H.evaluate(([b,c])=>{
+      const enemy=G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide);enemy.mizac='izolasyonist';
+      const a=G.p,site=G.sys[enemy.home];a.res.etk=5000;
+      for(const id of [a.id,b,c,enemy.id])for(const other of [a.id,b,c,enemy.id])if(id!==other){
+        const e=G.emps[id];e.contact[other]=true;e.rel[other]=40;(e.intel||={})[other]=3;
+        delete e.nap?.[other];e.ally[other]=false;
+      }
+      const f={id:++G.fedUid,name:'Sınama Federasyonu',type:'bilimsel',charter:fedDefaultCharter('bilimsel'),leader:b,founder:b,
+        members:[b,c],laws:{},treasury:0,nextVote:G.day+90,vote:null,founded:G.day,typeSince:G.day,dutyConsent:{},decisions:{},cohesion:100};
+      G.feds.push(f);fedNormalize(f);fedRefreshRepresentation(f,true);
+      const fleet={};
+      for(const id of [b,c]){
+        const e=G.emps[id],home=G.sys[e.home];if(!home.lanes.includes(site.id))home.lanes.push(site.id);if(!site.lanes.includes(home.id))site.lanes.push(home.id);
+        newFleet(e,home.id,Array.from({length:12},()=>({c:'kor'})),'Sınama destek filosu');
+        if(!site.seen.includes(id))site.seen.push(id);
+        fleet[id]=G.fleets.at(-1).id;
+      }
+      if(!site.seen.includes(a.id))site.seen.push(a.id);
+      return {fid:f.id,target:enemy.id,site:site.id,fleet};
+    },[b,c]);
+    rows.fixture=fx;
+    await settle('wf-fixture');
+    await pg.H.evaluate(f=>UI.warDeclarationPreview(f.target,'fetih',{targets:[f.site]}),fx);
+    await pg.H.getByText('Dış federasyondan destek iste',{exact:true}).tap();
+    await tap(pg.H,'[data-a="coalFedInvite"]');
+    const vote=await (await wait(pg.H,id=>{const v=fedOf(id)?.vote;return v?.externalWar?{id:v.id,yes:v.yes,no:v.no,eligible:v.eligible}:null;},fx.fid,35000)).jsonValue();
+    assert.deepEqual(vote.yes,[]);assert.deepEqual(vote.no,[]);assert.deepEqual(vote.eligible,[b,c]);
+    await wait(pg.C,id=>fedOf(id)?.vote?.id,fx.fid);
+    const unauthorized=await cmd('B',{kind:'warInviteFederation',fid:fx.fid,front:1});
+    assert.notEqual(unauthorized.status,'ok');
+    for(const n of ['B','C']){
+      await wait(pg[n],id=>fedOf(id)?.vote?.externalWar,fx.fid);
+      await pg[n].evaluate(id=>UI.fedVoteOpen(id),fx.fid);
+      await modalVote(pg[n]).tap();
+      const id=n==='B'?b:c;
+      await wait(pg.H,([fid,id])=>{const f=fedOf(fid);return f.vote?.yes.includes(id)||f.lastVote?.yesMembers?.includes(id);},[fx.fid,id],45000);
+    }
+    await wait(pg.H,id=>fedOf(id)?.lastVote?.passed,fx.fid);
+    const duplicate=await cmd('C',{kind:'fedVote',fed:fx.fid,token:String(vote.id),yes:true});
+    assert.notEqual(duplicate.status,'ok');
+    rows.vote={eligible:vote.eligible,initialYes:vote.yes,duplicate:duplicate.status,unauthorized:unauthorized.status};
+    await shot(pg.H,'wf-davet');
+  });
+
+  await test('WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye',async()=>{
+    const target=fx.target;
+    assert.equal(await pg.H.evaluate(([id,t])=>executeFedDecision(G.p,id,String(fedOf(id)?.lastVote?.id)).ok,[fx.fid,target]),false);
+    await tap(pg.H,'#warFinalConfirm');
+    await wait(pg.H,t=>!!G.p.war[t],target,35000);
+    await syncCheck('wf-ilan');
+    assert.deepEqual(await pg.H.evaluate(([b,c,t])=>[G.emps[b].war[t]||false,G.emps[c].war[t]||false],[b,c,target]),[false,false]);
+    await pg.B.evaluate(()=>UI.openFed());
+    await tap(pg.B,'#diploPane .fedPending [data-a="fedExecute"]');
+    await wait(pg.H,([b,c,t])=>!!G.emps[b].war[t]&&!!G.emps[c].war[t],[b,c,target],45000);
+    await syncCheck('wf-katilim');
+    const campaigns=await pg.H.evaluate(([b,c,t])=>[0,b,c].map(id=>warLedgerFind(id,t)?.campaign),[b,c,target]);
+    assert(campaigns[0]&&campaigns.every(x=>x===campaigns[0]));rows.campaigns=campaigns;
+    await shot(pg.B,'wf-katilim');
+  });
+
+  await test('WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire',async()=>{
+    await settle('wf-ux-baslangic');
+    const place=await pg.H.evaluate(([b,c])=>{
+      const e=G.emps[b],own=e.colonies[0],col=G.sys[own.s].planets[own.p].col;
+      Object.assign(col,{auto:true,autoAfter:0,cap:100,q:[]});e.res.min=600;e.res.ala=299;
+      const site=G.sys.find(s=>s.owner<0&&s.planets.length&&(!G.sys[G.emps[c].home].lanes.includes(s.id)));
+      G.cfg.strategic=true;site.planets=site.planets.map((p,i)=>i? p:{...p,strategic:'nul'});site.surv=[b];site.seen=[b];
+      directiveTick();return site.id;
+    },[b,c]);
+    await syncCheck('wf-ux');
+    await wait(pg.B,id=>G.sys[id].planets.some(p=>p.strategic==='nul')&&G.p.directiveWarnings?.ala?.count===1,place,45000);
+    assert.equal(await pg.C.evaluate(id=>G.sys[id].planets.some(p=>p.strategic==='nul'),place),false);
+    assert.equal(await pg.C.evaluate(()=>!!G.p.directiveWarnings?.ala),false);
+    assert.equal(await pg.B.locator('#alerts').innerText().then(x=>x.includes('1 gezegenin otomasyonu bekliyor')),true);
+    rows.ux={site:place,bWarning:true,cWarning:false,bChart:true,cChart:false};
+  });
+};

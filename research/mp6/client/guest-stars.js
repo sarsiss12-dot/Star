@@ -88,7 +88,7 @@ function restoreObservation(m){
 /* ---- 1. eylem kapısı ---- */
 /* Yalnız görünüm/gezinme (dünyayı değiştirmeyen) eylemler yerelde çalışır. MP.6.1: arşiv/gelen kutusu görünümleri, anlaşma,
    vasallık ve federasyon taslak ekranları da görünümdür (gönderim motor işlevinde MP komutuna çevrilir). */
-const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalTerms','coalTermsDone','coalAmt','coalPassage','coalEdit','coalReply','coalWithdraw','coalSend','coalLaunch','coalSave','coalCancel','coalOthersFold','coalAlliesFold','warCenter','warCenterTab','warCenterDetail','warCenterAsk','warCenterAskAll','warCenterSupport','warCenterCompose','warCenterPeace','warPrepare','warPreparation','warPrepareInvite','warPrepareCompose','warPrepareLaunchAsk','warPrepareLaunch','warPrepareWithdraw','colonies','colonySelect','colonyMap','colonySort','colonyDetails','borderDiplo','noteOptions','noteChoice','activeWars','activeWarDiplo','noteQuick','noteSwipe','tab','full','cameraReset','cameraFocus','home','fit','topStatus','diploPane','globalPane','advClose','advShow','advNever','planetFold',
+const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','coalFedInvite','coalTerms','coalTermsDone','coalAmt','coalPassage','coalEdit','coalReply','coalWithdraw','coalSend','coalLaunch','coalSave','coalCancel','coalOthersFold','coalAlliesFold','warCenter','warCenterTab','warCenterDetail','warCenterAsk','warCenterAskAll','warCenterAskFed','warCenterSupport','warCenterCompose','warCenterPeace','warPrepare','warPreparation','warPrepareInvite','warPrepareCompose','warPrepareLaunchAsk','warPrepareLaunch','warPrepareWithdraw','colonies','colonySelect','colonyMap','colonySort','colonyDetails','borderDiplo','noteOptions','noteChoice','activeWars','activeWarDiplo','noteQuick','noteSwipe','tab','full','cameraReset','cameraFocus','home','fit','topStatus','diploPane','globalPane','advClose','advShow','advNever','planetFold',
   'radarTog','fleetNamesToggle','grpTog','fedLinksToggle','allyLinksToggle','warLinksToggle','logiToggle','mapMode','bgTog','diploView','diploPick',
   'diploRelation','diploNav','diploFilter','bmPick','bmCancel','vsCurrent','vsInspect','vsType','vsEdit','vsBack','fleetFilter','fedTab','fedMember',
   'closeFed','closeDeal','closeMarket','closeDiplo','memTog','intelView','intelGroup','upInfo','crisInfo','selsys','selfleet','fleetQuickPin','fleetQuickSelect','route','fedPane',
@@ -814,6 +814,10 @@ function rebuild0(){
   if(S.started&&UI._fedFoundWorld===oldEmps)UI._fedFoundWorld=G.emps;
   if(S.started&&UI._fedTabsWorld)UI._fedTabsWorld=G.emps;
   if(S.started)UI.fleetQuickMirror(oldEmps);
+  if(S.started)for(const [reason,row] of Object.entries(G.p.directiveWarnings||{})){
+    if(Object.hasOwn(DIRECTIVE_WARNINGS,reason)&&Number.isFinite(row?.day)&&Number.isSafeInteger(row.count)&&row.count>0&&
+       oldEmps?.[0]?.directiveWarnings?.[reason]?.day!==row.day)UI.alert(directiveWarningText(reason,row.count),'war');
+  }
   /* MP.7.5 kök neden (misafirde Konsey / federasyon / ekonomi / sağ panel sürekli yenileniyordu): UI.surfaceRender açık paneli yalnız
      aynı dünya nesnesinde (el._surfaceWorld===G.emps) yerinde günceller; deserialize her kurulumda yeni G.emps yaratınca panel baştan
      yazılıyordu (titreme, kaydırma ve açık bölüm kaybı, dokunurken düğme kayması). Ayna aynı oyunun yeni hâlidir: önceki dünyaya bağlı
@@ -1072,7 +1076,7 @@ function reconnect(){const J=S.J,y=S.sync;y.reconnects++;syncLog('reconnect');sy
    üstüne uygulanır ve sınırlı aralıkla yeniden denenir), dünyayı değiştiren yeni emirler gönderilmez (gönderilmiş emirler kendiliğinden
    yeniden gönderilmez). İlk tepki TAM ayna istemektir (fark birikimi bozulmuş olabilir). TAM ayna da aynı nedenle reddedilirse sorun host
    verisindedir: en çok 3 otomatik istek, sonra istek durur (sonsuz yeniden bağlanma yok); oyuncu YENİDEN EŞİTLE ile tekrar isteyebilir. */
-const RO_CMDS=new Set(['quote','warQuote','warCenterRead','warCoalition','warDealRead','warSupportList','fedFoundPlan','fedFoundQuote','vassalQuote','internalQuote','spyQuote','settleQuote','remoteQuote','speed']);
+const RO_CMDS=new Set(['quote','warQuote','warCenterRead','warCoalition','warCenterFedList','warDealRead','warSupportList','fedFoundPlan','fedFoundQuote','vassalQuote','internalQuote','spyQuote','settleQuote','remoteQuote','speed']);
 const DS_WAIT=[0,3000,10000,30000];
 function staleWorld(why){
   const d=S.desync,now=Date.now(),rj=S.lastReject||{stage:'unknown',code:'false',path:''},code=rj.stage+':'+rj.code;

@@ -277,6 +277,7 @@ const WarCenterUI={
    if(e.ai===false)tags.push('oyuncu');return {tier,rel,tags};};
   const rows=candidates.map(e=>({e,g:joinedHere(e)?{ok:false,joined:true,why:'Cepheye katıldı'}:gateOf(e),i:info(e)})).sort((a,b)=>(b.g.ok?1:0)-(a.g.ok?1:0)||b.i.tier-a.i.tier||b.i.rel-a.i.rel||a.e.id-b.e.id);
   const ready=rows.filter(r=>r.g.ok&&['','error'].includes(this.supState(front,r.e.id).state));
+  const external=this.fedSupportRows(front);
   const card=({e,g,i})=>{const st=this.supState(front,e.id),busy=st.state==='sending'||st.state==='pending';
    return `<section class="box supCand" data-cand="${e.id}" data-tier="${i.tier}"><div class="bt"><b style="color:${e.col}">${esc(this.label(e.id))}</b> <span class="mini">ilişki ${i.rel}${i.tags.length?' · '+esc(i.tags.join(' · ')):''}</span></div>
     <div class="mini supGate" data-ok="${g.ok?1:g.wait?'w':g.joined?'j':0}">${g.joined?'✔ Cepheye katıldı':g.ok?'✔ Uygun: Cephe #'+front+' · '+esc(this.label(enemy))+' karşısında katılım istenebilir':(g.wait?'… ':'⛔ ')+esc(g.why||'Uygun değil')}</div>
@@ -286,6 +287,7 @@ const WarCenterUI={
   const h=`<div class="mhd">DESTEK DAVETİ · Cephe #${front}<button class="riX" data-a="closem">✕</button></div><div class="mbd" id="warSupportRoot"><p>Yalnız seçtiğin devlete teklif gider; kabul diğer adayları savaşa sokmaz. Katılım ve varsa ödeme kabulde bir kez uygulanır.</p>
    <p class="mini">Şartlı teklifte verebileceklerin: ${res}${lands?' · toprak vaadine uygun bilinen düşman sistemi: '+lands:' · toprak vaadine uygun bilinen düşman sistemi yok'}</p>
    ${ready.length>1?`<div class="act2"><button class="abtn pri" id="warSupportAll" data-a="warCenterAskAll" data-x="${front}:${enemy}">⚔ UYGUN ${ready.length} ADAYA DESTEK İSTE</button></div><p class="mini">Her adaya ayrı karşılıksız katılım teklifi gider; her biri kendi kararını verir. Bu cephe için daha önce sorulmuş adaya (bekleyen, kabul, ret, karşı teklif) toplu teklif yeniden gitmez; tek tek Destek İste ya da Şartlı Teklif… kullan.</p>`:''}
+   ${external.length?`<details class="dcDetails"><summary>Dış federasyondan destek iste</summary>${WarCoal.fedRows(external,'warCenterAskFed',front)}</details>`:''}
    ${rows.map(card).join('')||'<p>Temaslı uygun aday yok.</p>'}
    <button class="abtn" data-a="warCenterDetail" data-x="${front}">CEPHEYE DÖN</button></div>`;
   if($('warSupportRoot'))UI.surfaceRender(WarCenterUI.box(),h,'war-support:'+front,true);else UI.openModal(h,'war');
@@ -308,7 +310,9 @@ const WarCenterUI={
   const to=sponsor===0?joiner:sponsor;this.request++;UI.closeModal();UI.openDeal(to);UI.deal.give=sponsor===0?[]:[{t:'warJoin',front,target:enemy}];UI.deal.want=sponsor===0?[{t:'warJoin',front,target:enemy}]:[];
   UI.dealMsg='Cephe #'+front+' · Kaynak ve geçiş şartlarını mevcut masada düzenle. Kabulde ödeme ve katılım birlikte, bir kez uygulanır. Karşı teklif aynı cephe kimliğini korur.';UI.drawDeal();
  },
- act(a,x){if(this.prepAct(a,x))return true;if(!['warCenter','warCenterTab','warCenterDetail','warCenterSupport','warCenterCompose','warCenterPeace','warCenterAsk','warCenterAskAll'].includes(a))return false;
+ act(a,x){if(this.prepAct(a,x))return true;if(!['warCenter','warCenterTab','warCenterDetail','warCenterSupport','warCenterCompose','warCenterPeace','warCenterAsk','warCenterAskAll','warCenterAskFed'].includes(a))return false;
+  if(a==='warCenterAskFed'){const[front,fid]=String(x).split(':').map(Number);if(this._fedSending)return true;this._fedSending=true;
+   this.command({kind:'warInviteFederation',front,fid},r=>{this._fedSending=false;this._fedList=null;say(r.ok?'Federasyon daveti oylamaya gitti':r.why||r.code||'Davet reddedildi','dip');if($('warSupportRoot')&&this._supCtx?.front===front)this.support(front,this._supCtx.sponsor);});return true;}
   if(a==='warCenterAsk'){const[f,en,to]=String(x).split(':').map(Number);this.ask(f,en,to);return true;}
   if(a==='warCenterAskAll'){const[f,en]=String(x).split(':').map(Number);this.askAll(f,en);return true;}
   if(a==='warCenterPeace'){UI.closeModal();UI.selectDiplo(+x,'relation');}
@@ -319,9 +323,21 @@ const WarCenterUI={
 };
 
 Object.assign(WarCenterUI,{
+ fedSupportRows(front){
+  if(!this.guest())return fedExternalWarRows(G.p,{front});
+  const prev=this._fedList,rev=MP6Stars.S.rev;
+  if(prev?.front===front&&prev.rev===rev&&prev.day===G.day)return prev.rows;
+  const request=this._fedList={front,rev,day:G.day,rows:prev?.front===front?prev.rows:[]};
+  this.command({kind:'warCenterFedList',front},r=>{
+   if(this._fedList!==request||!r.ok)return;
+   request.rows=r.extra.rows;if($('warSupportRoot')&&this._supCtx?.front===front)this.support(front,this._supCtx.sponsor);
+  });
+  return request.rows;
+ },
  command(c,done){
   if(this.guest()){if(!MP6Stars.warCommand(c,done))done({ok:false,why:'Host bağlı değil'});return;}
   if(typeof MP1Host!=='undefined'&&MP1Host.host&&MP1Host.started){done(MP1Host.host.local(c));return;}
+  if(c.kind==='warInviteFederation'){done(warCoalitionCommand(G.p,c));return;}
   if(c.kind==='offer'){const o={from:G.p.id,to:c.to,give:c.give,want:c.want,born:G.day,expires:G.day+180},q=dealQuote(o),b=G.emps[c.to];if(!q.ok||!b?.ai){done({ok:false,why:q.reasons?.[0]||'Bu insan bağlı değil'});return;}const r=aiRespond(b,q.norm);if(r.v==='kabul'){done({ok:executeDeal(o),extra:{ai:r.v}});return;}if(r.v==='karsi')UI.aiOffer({from:b.id,to:0,give:o.want,want:o.give.concat(r.add||[]),born:G.day,expires:G.day+180});done({ok:true,extra:{ai:r.v,why:r.why}});return;}
   const e=G.p,r=c.kind==='warPrepare'?warPrepareCreate(e,c.target,c.goal):c.kind==='warLaunch'?warPrepareLaunch(e,c.id,c.stamp):warPrepareWithdraw(e,c.id,c.member);
   done(r.ok?{ok:true,extra:r}:r);

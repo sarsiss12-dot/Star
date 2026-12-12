@@ -10,6 +10,7 @@ const {createHash}=require('crypto');
 // Historical referans-sha.json remains intact. Arbitrary changes still fail.
 // SAVE8-GENEL-ONARIM.0: draw → _drawBody sarmalayıcısı + mapHideCache; tam metin hunk geri alımı (save8-genel-onarim0-reviewed).
 function isMapInfrastructurePreserved(source){
+  source=require('./savas-diplomasi-federasyon0-reviewed.cjs').stripSavasDiplomasiFederasyon0('map.js',source);
   // ÖZEL MATERYALLER V2: yalnız gözden geçirilmiş etiket eki. Kamera, tıklama ve filo kısmı aynı hash'lerle sınanır.
   const label="        const systemLabel=s.name+(ports?' ⚓'+(ports>1?'×'+ports:''):'');";
   const ore=[
