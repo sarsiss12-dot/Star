@@ -95,6 +95,26 @@ test('C 150 birim iki gerçek konvoya ayrılır, tek tek teslim edilir; kapasite
  assert.equal(r.ok,true);assert.deepEqual(r.loaded,[100,50]);assert.equal(r.taken,150);assert.equal(r.credit,150);
  assert.equal(new Set(r.rec).size,2);assert.equal(r.duplicate,false);assert.equal(r.mass,true);
 });
+test('C AI açık ve liman kapasitesine göre 50/100 üstündeki aylık alışı açar',()=>{
+ const rows=[50,100,150].map(need=>{
+  const h=world(),r=J(h,`(()=>{
+   const a=G.emps[1],human=G.p;
+   Object.assign(a.res,{ene:9000,min:2500,ala:0,yiy:0,tuk:0});
+   Object.assign(a.inc,{ene:350,min:-${need},ala:0,yiy:0,tuk:0});
+   Object.assign(human.inc,{min:250,ene:-45});
+   const acts=Commerce.boardAiTick(a,{routes:Commerce.boardAiCfg.routes});
+   const L=Commerce.boardState()?.list.find(x=>x.by===a.id&&x.mode==='monthly');
+   if(!L)return {need:${need},acts};
+   const required=L.price||{r:'ene',v:Math.ceil(L.v*1.1)};
+   const reply=Commerce.boardBid(human,L.id,L.price?null:required);
+   Commerce.boardAiTick(a,{routes:Commerce.boardAiCfg.routes});
+   v2Sail(24);
+   return {need:${need},acts,v:L.v,price:L.price,reply,status:L.st,amount:Commerce.state().convoys.filter(c=>c.borsa===L.id&&c.r==='min').map(c=>c.delivered)};
+  })()`);
+  assert.equal(r.v,need,JSON.stringify(r));return r;
+ });
+ console.log(JSON.stringify(rows));
+});
 test('D yedi özel materyal düzenli fiziksel sözleşmede gerçekten teslim edilir',()=>{
  const h=world();
  const r=J(h,`STRATEGIC_IDS.map((key,i)=>{
@@ -139,6 +159,16 @@ test('C/D Save8 N/R/R2 · yoldaki parçalar ve özel yük, tek teslim ve tek kay
  }
  assert.deepEqual(results[1],results[0]);assert.deepEqual(results[2],results[0]);
  const {save,...row}=results[0];console.log(JSON.stringify(row));
+});
+test('D aktif özel ihracat sonraki AI ayında çalışır ve uygun sözleşme sürer',()=>{
+ const h=world(),r=J(h,`(()=>{
+  const n=terms(),seller=G.emps[1],r=STRATEGIC_IDS[0];
+  n.want[0].r=r;n.want[0].v=2;seller.res[r]=40;seller.inc[r]=2;
+  if(!executeDeal(n))return {why:dealQuote(n).reasons};
+  v2Sail(24);const c=G.commerce.contracts[0];
+  Commerce.aiTick();return {cycle:c.cycle,status:c.status,delivered:c.delivered[r],remaining:seller.res[r]};
+ })()`);
+ assert.deepEqual(r,{cycle:1,status:'active',delivered:2,remaining:38});
 });
 test('D kapalı stratejik ayar, savaş ve ambargo düzenli kargoyu atomik reddeder',()=>{
  const h=world();

@@ -1120,7 +1120,7 @@ const Commerce={
   for(const a of G.emps){if(!normal(a)||!a.ai||a.id===0||st.aiAt[a.id]===month)continue;st.aiAt[a.id]=month;
    for(const c of st.contracts)if(!c.once&&[c.a,c.b].includes(a.id)&&!this.closed(c)){
     const leg=c.legs.find(l=>l.e===a.id),row=balances.get(a.id)[leg.r];
-    if(c.cycle>0&&(Object.values(c.lost).reduce((x,y)=>x+y,0)>Object.values(c.delivered).reduce((x,y)=>x+y,0)+20||row.net<0&&row.stock<row.reserve)){
+    if(c.cycle>0&&(Object.values(c.lost).reduce((x,y)=>x+y,0)>Object.values(c.delivered).reduce((x,y)=>x+y,0)+20||row&&row.net<0&&row.stock<row.reserve)){
      this.cancel(c.id,a);AIDiagnostics.note('trade-review-cancel',a,null,'Loss or outgoing reserve pressure; existing cargo remains physical');
     }
    }
