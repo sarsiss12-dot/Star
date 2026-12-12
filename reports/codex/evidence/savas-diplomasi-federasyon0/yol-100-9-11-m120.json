@@ -1,0 +1,66 @@
+{
+  "input": "6a243769bc0a535e690fc6901a09e046a079d5ee5094cf2eabcf3d51bdbb4a00",
+  "a": {
+    "monthlyUs": 785977,
+    "table": {
+      "warSupportReach": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "warSupportGate": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "aiWarHelpAsk": {
+        "calls": 9,
+        "microseconds": 0
+      },
+      "directiveTick": {
+        "calls": 1,
+        "microseconds": 0
+      }
+    },
+    "rng": 820683748,
+    "sha": "e529a26042eff86cc3c31769c0c49c3ca1f8f7877e86869b83bf0047b50db355"
+  },
+  "b": {
+    "monthlyUs": 575976,
+    "table": {
+      "warSupportRouteState": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "warSupportReach": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "warSupportGate": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "fedExternalWarRows": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "fedAutoAttackSupport": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "aiWarAidPassage": {
+        "calls": 0,
+        "microseconds": 0
+      },
+      "aiWarHelpAsk": {
+        "calls": 9,
+        "microseconds": 0
+      },
+      "directiveTick": {
+        "calls": 1,
+        "microseconds": 0
+      }
+    },
+    "rng": 820683748,
+    "sha": "e529a26042eff86cc3c31769c0c49c3ca1f8f7877e86869b83bf0047b50db355"
+  },
+  "paired": true
+}

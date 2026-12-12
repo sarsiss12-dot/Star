@@ -109,9 +109,18 @@ Ortak doğal başlangıç SHA’ları aynı. İki ölçekte de fark oluşmadığ
 | 100/9, tohum 11 | 459,59 → 462,48 ms (+%0,63) | 481,44 → 567,50 ms (+%17,87) | −%7,31 | 8/8 eşit |
 | 500/16, tohum 11 | 2.226,58 → 2.240,67 ms (+%0,63) | 2.333,00 → 2.290,86 ms (−%1,81) | −%6,08 | 8/8 eşit |
 
-Aynı eski Save8 açıldıktan sonra yarım gün adımlarıyla bir ay ilerletildi. İki kol sekizer örnek, sıra dönüşümlü. Yukarıdaki kısa seride p95 en büyük örneğe denk gelir. 100 sistemde +%5 p95 kapısı ilk koşuda geçmedi. A/A oynaklığı nedeniyle tekrar gerekli. [100 CPU](evidence/savas-diplomasi-federasyon0/cpu-100-9-11-m120.json) · [500 CPU](evidence/savas-diplomasi-federasyon0/cpu-500-16-11-m120.json)
+Aynı eski Save8 açıldıktan sonra yarım gün adımlarıyla bir ay ilerletildi. İki kol sekizer örnek, sıra dönüşümlü. Yukarıdaki kısa seride p95 en büyük örneğe denk gelir. 100 sistemde +%5 p95 kapısı ilk koşuda geçmedi. A/A oynaklığı nedeniyle ölçüm tekrarlandı. [100 CPU](evidence/savas-diplomasi-federasyon0/cpu-100-9-11-m120.json) · [500 CPU](evidence/savas-diplomasi-federasyon0/cpu-500-16-11-m120.json)
 
-<!-- SON_OLCUMLER -->
+Yalıtılmış 100/9 tekrarında kol başına 16 örnekle medyan **426,60 → 434,75 ms (+%1,91)**, p95 **477,10 → 491,58 ms (+%3,03)** ve A/A p95 **+%3,87**. İlk +%17,87 tekrar etmedi. Düzenli ay örneklerindeki Save8/RNG eşit. 100 sistemde yeni savaş rotası çağrısı sıfır, 500 sistemde iki. Dış davet ve askerî geçiş değerlendirmesi iki kayıtta da tetiklenmedi. Dolayısıyla bu matris yeni savaş zincirinin yoğun yükünü ölçmüyor. [100 CPU tekrar](evidence/savas-diplomasi-federasyon0/cpu-100-9-11-m120-tekrar.json) · [100 çağrı](evidence/savas-diplomasi-federasyon0/yol-100-9-11-m120.json) · [500 çağrı](evidence/savas-diplomasi-federasyon0/yol-500-16-11-m120.json)
+
+| Dokuz sabitlenmiş kart, eş kamera ve dünya | Kare p95 | Canvas p95 | UI tick p95 | Hızlı çubuk toplu örnek p95 |
+|---|---:|---:|---:|---:|
+| 100/9 | 16,7 → 16,7 ms | 1,1 → 1,0 ms | 2,1 → 1,3 ms | 0,005 → 0,011 ms |
+| 500/16 | 16,7 → 16,7 ms | 1,3 → 1,5 ms | 1,3 → 1,5 ms | 0,006 → 0,009 ms |
+
+Chromium kare ölçümü ABBA/BAAB ve A/A bloklarıyla yapıldı. 500 sistem Canvas A/A p95 aralığı 1,1–3,3 ms. İki ölçekte kare p95 aynı ve Save8/RNG eşit. Hızlı çubuk güç gösterimi mikrosaniye ölçeğinde ek iş oluşturuyor. 500 sistem Canvas/UI farkı A/A örnekleri içinde. Yoğun savaş daveti/rota yükü ve fiziksel mobil cihaz için genel performans kabulü açık. [Kare örnekleri](evidence/savas-diplomasi-federasyon0/kare/performans.json) · [Konsol](evidence/savas-diplomasi-federasyon0/kare.log)
+
+<!-- NODE_TAM -->
 
 Fiziksel Android, WAN/LAN, canlı Render ve özgün kullanıcı kaydı **NOT RUN**. Yerel Chromium üretim kipi relay, TLS vekili ve ayrı profiller kullandı. Mevcut genel Save8 farklarının kapatıldığı varsayılmadı. Oyun sürümü, kayıt biçimi ve protokol kimliği korunuyor. PR taslak kabul kanıtı olarak tutulmalı.
 

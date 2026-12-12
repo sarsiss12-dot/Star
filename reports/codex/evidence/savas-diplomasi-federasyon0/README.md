@@ -54,3 +54,12 @@ Eski kayıt yükleme ve otorite karşılaştırması
 mapfile -t eski < <(node -e 'for(const f of ["girdiler","ek-girdiler"]) for(const x of require("./reports/codex/evidence/save8-genel-onarim0/eski/"+f+".json")) console.log(x.file)')
 ESKI_YETKI=1 node research/save8-genel-onarim0/eski-kayit.cjs "$PWD" "$STARS_K0" /tmp/sdf-eski-42.json "${eski[@]}"
 ```
+
+CPU tekrarları ve çağrı sayımları
+
+```sh
+N=16 node research/save8-iliski-nan0/ay-cpu-tekrar.cjs "$STARS_K0" "$PWD"   reports/codex/evidence/perf-sinir0/100-9-11-m120.save.gz /tmp/sdf-cpu100-tekrar.json
+for save in 100-9-11-m120 500-16-11-m120; do
+  node research/savas-diplomasi-federasyon0/cpu-yol.cjs "$STARS_K0" "$PWD"     "reports/codex/evidence/perf-sinir0/$save.save.gz" "/tmp/sdf-yol-$save.json"
+done
+```
