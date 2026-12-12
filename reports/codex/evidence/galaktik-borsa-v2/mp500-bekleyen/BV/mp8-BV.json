@@ -1,0 +1,836 @@
+{
+ "results": [
+  {
+   "name": "BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 27191
+  },
+  {
+   "name": "BV0 · gerçek oda ve izleyiciye özel başlangıç aynası",
+   "status": "PASS",
+   "ms": 4035
+  },
+  {
+   "name": "BV1 · iki misafir aynı kuru okur; B gerçek dokunuşla yalnız bir kez öder",
+   "status": "PASS",
+   "ms": 7092
+  },
+  {
+   "name": "BV2 · eski önizleme, yabancı aktör ve yedi özel materyal ağdan reddedilir",
+   "status": "PASS",
+   "ms": 7097
+  },
+  {
+   "name": "BV4 · gerçek teklif ve onayla 100+50 mineral ve 2 Nulllit tek kez yüklenir",
+   "status": "PASS",
+   "ms": 14012
+  },
+  {
+   "name": "BV5 · aynı odaya dönüşte bekleyen özel teklif ve yüklü konvoylar korunur",
+   "status": "PASS",
+   "ms": 4164
+  },
+  {
+   "name": "BV3 · kayıttan yeni oda; kur, kota, stok ve eski emir korunur",
+   "status": "PASS",
+   "ms": 45034
+  }
+ ],
+ "metrics": {
+  "scen": "BV",
+  "conf": {
+   "size": "s500",
+   "ai": 16,
+   "seed": 404,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 846,
+    "buildMs": 1052,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 1275,
+    "buildMs": 1379,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 1003,
+    "buildMs": 1171,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 1559,
+    "buildMs": 1875,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV1",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 510,
+    "buildMs": 630,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV1",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 827,
+    "buildMs": 987,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV4-yuk",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     10,
+     10
+    ],
+    "mirrorEq": true,
+    "revMs": 1083,
+    "buildMs": 1105,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV4-yuk",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 1489,
+    "buildMs": 1757,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV5-ayni-oda",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     12,
+     12
+    ],
+    "mirrorEq": true,
+    "revMs": 1112,
+    "buildMs": 1320,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV5-ayni-oda",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 1488,
+    "buildMs": 1592,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV3-yeni-oda",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 202,
+    "buildMs": 287,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV3-yeni-oda",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 390,
+    "buildMs": 425,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV4-teslim",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 747,
+    "buildMs": 797,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV4-teslim",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 851,
+    "buildMs": 875,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 137.2,
+      "p95": 137.2,
+      "max": 137.2
+     },
+     "longtask": {
+      "n": 25,
+      "med": 84,
+      "p95": 161,
+      "max": 234
+     },
+     "heapMB": 24,
+     "dom": 800,
+     "intervals": 2,
+     "timeouts": 1,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 269,
+       "p95": 334.4,
+       "max": 334.4
+      },
+      "refresh": {
+       "n": 2,
+       "med": 18.3,
+       "p95": 18.3,
+       "max": 18.3
+      },
+      "longtask": {
+       "n": 27,
+       "med": 74,
+       "p95": 112,
+       "max": 112
+      },
+      "builds": 3,
+      "deltas": 4,
+      "resyncs": 0,
+      "minGap": 1076,
+      "heapMB": 23,
+      "dom": 762,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 39,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 4,
+       "med": 200.1,
+       "p95": 227.6,
+       "max": 227.6
+      },
+      "refresh": {
+       "n": 2,
+       "med": 5,
+       "p95": 5,
+       "max": 5
+      },
+      "longtask": {
+       "n": 29,
+       "med": 73,
+       "p95": 128,
+       "max": 162
+      },
+      "builds": 4,
+      "deltas": 4,
+      "resyncs": 0,
+      "minGap": 800,
+      "heapMB": 24,
+      "dom": 761,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 34,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 92482,
+  "actualWorld": {
+   "seed": 404,
+   "size": "s500",
+   "systems": 500,
+   "states": 19
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "borsaV2": {
+   "fixture": {
+    "systems": 500,
+    "b": 1,
+    "c": 2
+   },
+   "valid": {
+    "quote": "100 Mineral ver → 99.01 Enerji al · stok 2400.00 · kalan 30 gün hacmi 1800\nKur 1.40 → 1.00 · komisyon %28 (38.85 ortak değer) · hacim fiyatları etkiler",
+    "stamp": "0:0:min:ene:100:1:1:0.28",
+    "before": {
+     "stocks": [
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      }
+     ],
+     "seq": 0,
+     "rng": -824994532,
+     "rate": 1,
+     "quota": 1800
+    },
+    "after": {
+     "stocks": [
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 2400,
+       "ene": 2599.01
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      }
+     ],
+     "seq": 1,
+     "rng": -824994532,
+     "rate": 1.0179815559124457,
+     "quota": 1660
+    },
+    "rates": [
+     1.0179815559124457,
+     1.0179815559124457,
+     1.0179815559124457
+    ]
+   },
+   "rejected": {
+    "stale": {
+     "status": "rejected",
+     "code": "rules:engine",
+     "ms": 94,
+     "cid": "j1_2_byth1np0fa"
+    },
+    "forged": {
+     "status": "rejected",
+     "code": "bad-params",
+     "ms": 136,
+     "cid": "j1_3_xf81c7dc7a"
+    },
+    "rejected": [
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 178,
+      "cid": "j1_4_4jr9acjzsb"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 161,
+      "cid": "j1_5_fc31wjk0l3"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 72,
+      "cid": "j1_6_up31zhe4qf"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 103,
+      "cid": "j1_7_ygs9elj4tq"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 81,
+      "cid": "j1_8_v07h8kkvk3"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 133,
+      "cid": "j1_9_h85iod95f9"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 59,
+      "cid": "j1_10_cwbpxw91r8"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 160,
+      "cid": "j1_11_se4k7cg9cm"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 81,
+      "cid": "j1_12_so2n9bd95x"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 111,
+      "cid": "j1_13_r2actj4594"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 88,
+      "cid": "j1_14_7twnnct32h"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 82,
+      "cid": "j1_15_3fudtjhz03"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 49,
+      "cid": "j1_16_t6bvtl4kuz"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 93,
+      "cid": "j1_17_t7ndek4d7i"
+     }
+    ]
+   },
+   "cargo": {
+    "id": 1,
+    "before": {
+     "contract": {
+      "id": 1,
+      "a": 1,
+      "b": 0,
+      "signature": "[1,0,[{\"t\":\"freight\",\"source\":131,\"target\":396,\"every\":30,\"months\":3,\"r\":\"min\",\"v\":150}],[{\"t\":\"freight\",\"source\":396,\"target\":131,\"every\":30,\"months\":3,\"r\":\"nul\",\"v\":2}]]",
+      "legs": [
+       {
+        "t": "freight",
+        "source": 131,
+        "target": 396,
+        "every": 30,
+        "months": 3,
+        "r": "min",
+        "v": 150,
+        "e": 1,
+        "to": 0
+       },
+       {
+        "t": "freight",
+        "source": 396,
+        "target": 131,
+        "every": 30,
+        "months": 3,
+        "r": "nul",
+        "v": 2,
+        "e": 0,
+        "to": 1
+       }
+      ],
+      "born": 4.1936,
+      "until": 94.1936,
+      "next": 6.1936,
+      "cycle": 0,
+      "status": "active",
+      "reason": "İmzalandı · ilk yükleme bekleniyor",
+      "delivered": {},
+      "lost": {},
+      "lastDelivery": null
+     },
+     "loads": [],
+     "stock": [
+      2500,
+      5000,
+      14.5,
+      0.25
+     ],
+     "day": 4.1936
+    },
+    "loaded": {
+     "contract": {
+      "id": 1,
+      "a": 1,
+      "b": 0,
+      "signature": "[1,0,[{\"t\":\"freight\",\"source\":131,\"target\":396,\"every\":30,\"months\":3,\"r\":\"min\",\"v\":150}],[{\"t\":\"freight\",\"source\":396,\"target\":131,\"every\":30,\"months\":3,\"r\":\"nul\",\"v\":2}]]",
+      "legs": [
+       {
+        "t": "freight",
+        "source": 131,
+        "target": 396,
+        "every": 30,
+        "months": 3,
+        "r": "min",
+        "v": 150,
+        "e": 1,
+        "to": 0
+       },
+       {
+        "t": "freight",
+        "source": 396,
+        "target": 131,
+        "every": 30,
+        "months": 3,
+        "r": "nul",
+        "v": 2,
+        "e": 0,
+        "to": 1
+       }
+      ],
+      "born": 4.1936,
+      "until": 94.1936,
+      "next": 36.1936,
+      "cycle": 1,
+      "status": "active",
+      "reason": "İki yön ayrı teslim edilir; kayıp karşı seferi geri almaz",
+      "delivered": {},
+      "lost": {},
+      "lastDelivery": null
+     },
+     "loads": [
+      [
+       1,
+       "min",
+       100,
+       100,
+       "preparing",
+       0,
+       0,
+       null,
+       0
+      ],
+      [
+       2,
+       "min",
+       50,
+       50,
+       "preparing",
+       0,
+       0,
+       null,
+       0
+      ],
+      [
+       3,
+       "nul",
+       2,
+       2,
+       "preparing",
+       0,
+       0,
+       null,
+       0
+      ]
+     ],
+     "stock": [
+      2500,
+      4850,
+      12.5,
+      0.25
+     ],
+     "day": 6.1936
+    },
+    "unauthorized": {
+     "status": "rejected",
+     "code": "no-offer",
+     "ms": 49,
+     "cid": "j1_1_hwychgj8qr"
+    },
+    "delivered": {
+     "contract": {
+      "id": 1,
+      "a": 1,
+      "b": 0,
+      "signature": "[1,0,[{\"t\":\"freight\",\"source\":131,\"target\":396,\"every\":30,\"months\":3,\"r\":\"min\",\"v\":150}],[{\"t\":\"freight\",\"source\":396,\"target\":131,\"every\":30,\"months\":3,\"r\":\"nul\",\"v\":2}]]",
+      "legs": [
+       {
+        "t": "freight",
+        "source": 131,
+        "target": 396,
+        "every": 30,
+        "months": 3,
+        "r": "min",
+        "v": 150,
+        "e": 1,
+        "to": 0
+       },
+       {
+        "t": "freight",
+        "source": 396,
+        "target": 131,
+        "every": 30,
+        "months": 3,
+        "r": "nul",
+        "v": 2,
+        "e": 0,
+        "to": 1
+       }
+      ],
+      "born": 4.1936,
+      "until": 94.1936,
+      "next": 36.1936,
+      "cycle": 1,
+      "status": "active",
+      "reason": "İki yön ayrı teslim edilir; kayıp karşı seferi geri almaz",
+      "delivered": {
+       "min": 150,
+       "nul": 2
+      },
+      "lost": {},
+      "lastDelivery": 34.1936
+     },
+     "loads": [
+      [
+       1,
+       "min",
+       100,
+       0,
+       "delivered",
+       1,
+       0,
+       1,
+       100
+      ],
+      [
+       2,
+       "min",
+       50,
+       0,
+       "delivered",
+       1,
+       0,
+       2,
+       50
+      ],
+      [
+       3,
+       "nul",
+       2,
+       0,
+       "delivered",
+       1,
+       0,
+       3,
+       2
+      ]
+     ],
+     "stock": [
+      2650,
+      4850,
+      12.5,
+      2.25
+     ],
+     "day": 34.1936
+    }
+   },
+   "pending": {
+    "id": 2,
+    "before": {
+     "id": 2,
+     "from": 1,
+     "to": 0,
+     "status": "pending",
+     "give": [
+      {
+       "t": "freight",
+       "r": "min",
+       "v": 50,
+       "source": 131,
+       "target": 396,
+       "every": 30,
+       "months": 3
+      }
+     ],
+     "want": [
+      {
+       "t": "freight",
+       "r": "nul",
+       "v": 1,
+       "source": 396,
+       "target": 131,
+       "every": 30,
+       "months": 3
+      }
+     ]
+    }
+   },
+   "resume": {
+    "before": {
+     "stocks": [
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 4850,
+       "ene": 2599.01
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      }
+     ],
+     "seq": 2,
+     "rng": -824994532,
+     "rate": 1.0179815559124457,
+     "quota": 1660
+    },
+    "after": {
+     "stocks": [
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 4850,
+       "ene": 2599.01
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      }
+     ],
+     "seq": 2,
+     "rng": -824994532,
+     "rate": 1.0179815559124457,
+     "quota": 1660
+    },
+    "afterExtra": {
+     "seq": 2,
+     "rate": 1.1141903301227194,
+     "payment": 2.1802888333003443,
+     "stock": 2571.21
+    },
+    "replay": {
+     "status": "rejected",
+     "code": "rules:engine",
+     "ms": 24,
+     "cid": "j1_29_t822cnsgfg"
+    }
+   }
+  },
+  "errors": []
+ }
+}

@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd,sleep,origin,open,ctx,getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS})=>{
+module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd,sleep,lanes,origin,open,ctx,getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS})=>{
  const {H,B,C}=pg,M=metrics.borsaV2={};
  const ids=[await B.evaluate(()=>MP1Join.empireId),await C.evaluate(()=>MP1Join.empireId)];
  const snapshot=()=>pg.H.evaluate(([b,c])=>({
@@ -108,6 +108,29 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd,sleep,o
   const other=await C.evaluate(id=>[G.commerce.contracts.some(c=>c.id===id),G.commerce.convoys.some(v=>v.contract===id)],id);
   assert.deepEqual(other,[false,false]);M.cargo={id,before,loaded,unauthorized};
  });
+ const pending=id=>pg.H.evaluate(id=>{
+  const o=MP1Host.host.dip.offers.find(x=>x.id===id);
+  return o?{id:o.id,from:o.from,to:o.to,status:o.status,give:o.give,want:o.want}:null;
+ },id);
+ if(process.env.MP8_BV_RETURN==='1')await test('BV5 · aynı odaya dönüşte bekleyen özel teklif ve yüklü konvoylar korunur',async()=>{
+  const cid=M.cargo.id,loaded=await cargoSnapshot(cid),ports=loaded.contract.legs[0];
+  const term=(r,v,source,target)=>({t:'freight',r,v,source,target,every:30,months:3});
+  const give=[term('min',50,ports.source,ports.target)],want=[term('nul',1,ports.target,ports.source)];
+  const reply=await cmd('B',{kind:'offer',to:0,give,want});
+  assert.equal(reply.status,'ok',JSON.stringify(reply));
+  const id=await H.evaluate(from=>MP1Host.host.dip.offers.find(o=>
+   o.from===from&&o.to===0&&o.status==='pending'&&o.give.some(i=>i.t==='freight'&&i.v===50))?.id,ids[0]);
+  assert(id);const before=await pending(id),room=await B.evaluate(()=>MP1Join.saveId);
+  await lanes.B.down();
+  try{await wait(B,()=>!MP1Join.ws||MP1Join.ws.readyState!==1,undefined,30000);}
+  finally{await lanes.B.up();}
+  await wait(B,()=>MP1Join.hostOnline&&MP1Join.ws?.readyState===1&&MP6Stars.S.started,undefined,60000);
+  await syncCheck('BV5-ayni-oda');
+  assert.equal(await B.evaluate(()=>MP1Join.saveId),room);
+  assert.deepEqual(await pending(id),before);
+  assert.deepEqual(await cargoSnapshot(cid),loaded);
+  M.pending={id,before};
+ });
  if(process.env.MP8_BV_RESUME==='1')await test('BV3 · kayıttan yeni oda; kur, kota, stok ve eski emir korunur',async()=>{
   const hostTrade=await H.evaluate(()=>{
    const q=marketQuote('tuk','yiy',50),r=MP1Host.host.local({kind:'market',sat:'tuk',al:'yiy',amount:50,expect:q.stamp});
@@ -143,6 +166,7 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd,sleep,o
   const again=await cmd('B',{kind:'market',sat:'min',al:'ene',amount:100,expect:M.valid.stamp});
   assert.notEqual(again.status,'ok');assert.notEqual(again.status,'no-reply');
   const after=await snapshot(),afterExtra=await durable();assert.deepEqual(after,before);assert.deepEqual(afterExtra,beforeExtra);M.resume={before,after,afterExtra,replay:again};
+  if(M.pending)assert.deepEqual(await pending(M.pending.id),M.pending.before);
   if(beforeCargo){
    assert.deepEqual(await cargoSnapshot(M.cargo.id),beforeCargo);
    await h.evaluate(id=>{
