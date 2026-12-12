@@ -1,0 +1,17 @@
+✓ T1 · Aether: hazır olmayan uygulama seçilmez; önce f_sensor, açılınca f_aether, sonra klasik araştırma
+✓ T1 · Nulllit: Zırhlı zinciri gelir ufku içindeyse rota sırasıyla izlenir, uygulama hazır olmadan asla rq olmaz
+✓ T2 · tedarikçi canlı görülmüyor ya da araştırma geliri zinciri karşılamıyor → plan yok, klasik araştırma sürer
+✓ T8 · kriz, kıtlık ve savaş odağında plan yok; Nulllit zinciri düşük gelirde reddedilir, bilim sürer
+✓ T1b · uzun klasik araştırma dalı tutarken gerekçeli halka araya girer, ilerleme bankada kalır ve sonra geri döner
+✓ C1 · ilan: görülmeyen satıcı ilanla tedarikçi olur, alıcı önkoşulu planlar; kayıtta stok / tesis yok
+✓ C2 · ilan kapıları: fazla yok, uygulama teknolojisi varken kendi siparişini ayırır, ticaret anlaşmasız / limansız / liman tanınmıyor / insan alıcıya yok
+✓ C3 · ilan sonrası ilişki bugün yeniden denetlenir: savaş / ambargo / anlaşma kaybı / süre sonu tedarikçiyi düşürür
+✓ C4 · çift sayım yok: hem canlı görülen hem ilanlı satıcı tek tedarikçi; aiStrategicTrade tek sözleşme
+✓ C5 · gizlilik: ilan aiTalk içinde; misafir aynası aiTalk ayıklar (STRIP_ME), satıcı stoğu alıcı kaydına girmez
+T6 [{"gap":145,"eta":148.99999999999997,"ok":true,"arr":147.49999999999997,"paid":60,"aet":3,"sellerAet":3},{"gap":145.5,"eta":149.5,"ok":true,"arr":147.99999999999997,"paid":60,"aet":3,"sellerAet":3},{"gap":146,"eta":150.00000000000003,"ok":false,"arr":null,"paid":0,"aet":0,"sellerAet":6},{"gap":147,"eta":151,"ok":false,"arr":null,"paid":0,"aet":0,"sellerAet":6},{"gap":148.5,"eta":152.5,"ok":false,"arr":null,"paid":0,"aet":0,"sellerAet":6}]
+✓ T6 · 149 / 149,5 / 150 / 151 / 152,5 gün: karar ETA, kabul ve gerçek varış günü
+T9 {"satici-muh":"m_aether","tesis-sirada":true,"satici-stok":6.25,"alici-ara-dusuk":"f_lazer1","ilan-oncesi-alici":"f_lazer1","ilan":["strategic-ilan:1:aet"],"alici-1":"f_sensor","alici-2":"f_aether","konvoy":3,"varis":3,"reaktor":1,"kalan":0}
+✓ T9 · uçtan uca: satıcı çıkarır ve ilan eder, alıcı zinciri araştırır, satın alır, kargo varır, Aether reaktörü kurulur
+✓ D1 · ekonomik kapı: mineral stoğu düşük ama 6 aylık gelirle 320 karşılanıyorsa hazır; gelir yoksa değil; kriz / enerji aynen
+✓ D2 · freightPlan near: verilmezse tüm liman çiftleri aynen; near=2 yalnız karşı tarafa en yakın çiftleri rotalar
+GEÇEN: 14 KALAN: 0

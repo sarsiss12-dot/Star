@@ -1,0 +1,80 @@
+{
+  "first": -1,
+  "xCount": 731,
+  "yCount": 731,
+  "k0": [
+    [
+      3600.5,
+      null,
+      -1596742651,
+      [
+        "at battleRound",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3600.5,
+      null,
+      234823162,
+      [
+        "at battleRound",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3600.5,
+      null,
+      2066388975,
+      [
+        "at battleRound",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ]
+  ],
+  "aday": [
+    [
+      3600.5,
+      null,
+      -1596742651,
+      [
+        "at battleRound",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3600.5,
+      null,
+      234823162,
+      [
+        "at battleRound",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3600.5,
+      null,
+      2066388975,
+      [
+        "at battleRound",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ]
+  ],
+  "saveSame": true,
+  "rng": [
+    -288528217,
+    -288528217
+  ]
+}
