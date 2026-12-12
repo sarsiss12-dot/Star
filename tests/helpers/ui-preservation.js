@@ -5,6 +5,15 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 // block must restore the untouched canonical 93A.1/93C HTML hash.
 // Historical referans-sha.json remains intact; neither half is exempted.
 exports.isReviewedUI=source=>{
+ // FİLO-HIZLI-SEÇİM.0: yalnız doğrulanan HUD ekleri çıkarılınca PR #109 HTML'i geri gelir.
+ const quickStart=source.indexOf('#fleetQuickbar{position');
+ if(quickStart>=0){
+  const end=source.indexOf('#inbox{position',quickStart);
+  if(end<0||hash(source.slice(quickStart,end))!=='f6aeba2060d1c72533286006f6d8bbfaa25de36d79ced06685cfc62bcde31fcf')return false;
+  source=(source.slice(0,quickStart)+source.slice(end))
+   .replace('html[data-ui-scaled] #fleetQuickbar{zoom:var(--ui-scale)}\n','')
+   .replace('    <div id="fleetQuickbar" role="group" aria-label="Filo hızlı seçimi" hidden></div>\n','');
+ }
  // LİMAN-HARİTA-SEÇİM.0: yalnız haritadan liman seçimi şeridi / form / masa / hediye CSS bloğu; tam metin hash'iyle çıkarılınca PR #102 (a27ddfa5) HTML'i birebir döner.
  const lhsStart=source.indexOf('/* LİMAN-HARİTA-SEÇİM.0 —');
  if(lhsStart>=0){const marker='/* END LİMAN-HARİTA-SEÇİM.0 */\n',end=source.indexOf(marker,lhsStart)+marker.length;

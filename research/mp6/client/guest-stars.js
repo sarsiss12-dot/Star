@@ -91,7 +91,7 @@ function restoreObservation(m){
 const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalTerms','coalTermsDone','coalAmt','coalPassage','coalEdit','coalReply','coalWithdraw','coalSend','coalLaunch','coalSave','coalCancel','coalOthersFold','coalAlliesFold','warCenter','warCenterTab','warCenterDetail','warCenterAsk','warCenterAskAll','warCenterSupport','warCenterCompose','warCenterPeace','warPrepare','warPreparation','warPrepareInvite','warPrepareCompose','warPrepareLaunchAsk','warPrepareLaunch','warPrepareWithdraw','colonies','colonySelect','colonyMap','colonySort','colonyDetails','borderDiplo','noteOptions','noteChoice','activeWars','activeWarDiplo','noteQuick','noteSwipe','tab','full','cameraReset','cameraFocus','home','fit','topStatus','diploPane','globalPane','advClose','advShow','advNever','planetFold',
   'radarTog','fleetNamesToggle','grpTog','fedLinksToggle','allyLinksToggle','warLinksToggle','logiToggle','mapMode','bgTog','diploView','diploPick',
   'diploRelation','diploNav','diploFilter','bmPick','bmCancel','vsCurrent','vsInspect','vsType','vsEdit','vsBack','fleetFilter','fedTab','fedMember',
-  'closeFed','closeDeal','closeMarket','closeDiplo','memTog','intelView','intelGroup','upInfo','crisInfo','selsys','selfleet','route','fedPane',
+  'closeFed','closeDeal','closeMarket','closeDiplo','memTog','intelView','intelGroup','upInfo','crisInfo','selsys','selfleet','fleetQuickPin','fleetQuickSelect','route','fedPane',
   'scienceTab','scienceNode','scienceFocus','scienceFilter','scienceMode','scienceQueue','scienceRoute','scienceMove','scienceRemove','scienceZoom',
   'tech','build','sInfo','bInfo','showEv','minModal','restoreModal','openNote','instNote','instDecide','closem','marketPane','mktSel','mute','save','diagShow','opLogMenu',
   /* MP.6.1 — görünüm / taslak */
@@ -813,6 +813,7 @@ function rebuild0(){
   if(S.started&&UI._noteOptionsWorld===oldEmps)UI._noteOptionsWorld=G.emps;
   if(S.started&&UI._fedFoundWorld===oldEmps)UI._fedFoundWorld=G.emps;
   if(S.started&&UI._fedTabsWorld)UI._fedTabsWorld=G.emps;
+  if(S.started)UI.fleetQuickMirror(oldEmps);
   /* MP.7.5 kök neden (misafirde Konsey / federasyon / ekonomi / sağ panel sürekli yenileniyordu): UI.surfaceRender açık paneli yalnız
      aynı dünya nesnesinde (el._surfaceWorld===G.emps) yerinde günceller; deserialize her kurulumda yeni G.emps yaratınca panel baştan
      yazılıyordu (titreme, kaydırma ve açık bölüm kaybı, dokunurken düğme kayması). Ayna aynı oyunun yeni hâlidir: önceki dünyaya bağlı

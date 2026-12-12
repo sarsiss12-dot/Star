@@ -1,0 +1,401 @@
+{
+ "results": [
+  {
+   "name": "FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11403
+  },
+  {
+   "name": "FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit",
+   "status": "PASS",
+   "ms": 9727
+  },
+  {
+   "name": "FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz",
+   "status": "PASS",
+   "ms": 2161
+  },
+  {
+   "name": "FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir",
+   "status": "PASS",
+   "ms": 2694
+  },
+  {
+   "name": "FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir",
+   "status": "PASS",
+   "ms": 4731
+  }
+ ],
+ "metrics": {
+  "scen": "FQ",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 380,
+    "buildMs": 472,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 545,
+    "buildMs": 592,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-move",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 692,
+    "buildMs": 731,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-move",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 822,
+    "buildMs": 944,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-rejoin",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 699,
+    "buildMs": 790,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-rejoin",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 881,
+    "buildMs": 972,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-destroyed",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     8,
+     8
+    ],
+    "mirrorEq": true,
+    "revMs": 213,
+    "buildMs": 239,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-destroyed",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 309,
+    "buildMs": 408,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 5.7,
+      "p95": 10.1,
+      "max": 10.1
+     },
+     "longtask": {
+      "n": 4,
+      "med": 57,
+      "p95": 57,
+      "max": 57
+     },
+     "heapMB": 18,
+     "dom": 795,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 19.5,
+       "p95": 35.6,
+       "max": 35.6
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.7,
+       "p95": 1.7,
+       "max": 1.7
+      },
+      "longtask": {
+       "n": 3,
+       "med": 54,
+       "p95": 59,
+       "max": 59
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 764,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 30,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 3,
+       "med": 15.9,
+       "p95": 75.4,
+       "max": 75.4
+      },
+      "refresh": {
+       "n": 1,
+       "med": 44.2,
+       "p95": 44.2,
+       "max": 44.2
+      },
+      "longtask": {
+       "n": 6,
+       "med": 59,
+       "p95": 60,
+       "max": 60
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 772,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 26,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 40440,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "fleetQuick": {
+   "emp": {
+    "H": 0,
+    "B": 1,
+    "C": 2
+   },
+   "fixture": {
+    "H": {
+     "id": 45,
+     "other": 46,
+     "target": 4
+    },
+    "B": {
+     "id": 47,
+     "other": 48,
+     "target": 87
+    },
+    "C": {
+     "id": 49,
+     "other": 50,
+     "target": 90
+    }
+   },
+   "local": {
+    "H": {
+     "id": 45,
+     "cam": {
+      "x": 1306.568216828416,
+      "y": 4308.115128001564,
+      "z": 0.4,
+      "pan": null,
+      "aim": null
+     },
+     "clicks": [
+      true,
+      true
+     ],
+     "localSaveSame": true
+    },
+    "B": {
+     "id": 47,
+     "cam": {
+      "x": 3254.690487989027,
+      "y": 4914.948080518541,
+      "z": 0.4,
+      "pan": null,
+      "aim": null
+     },
+     "clicks": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "localSaveSame": true
+    },
+    "C": {
+     "id": 49,
+     "cam": {
+      "x": 5303.6863979940645,
+      "y": 952.9300662636556,
+      "z": 0.4,
+      "pan": null,
+      "aim": null
+     },
+     "clicks": [
+      true,
+      true
+     ],
+     "localSaveSame": true
+    }
+   },
+   "pure": {
+    "before": {
+     "sha": "0a6e5252cae5f223ecc5c1613d06db0fe00d597f5c1377419eaa5c546a1003ba",
+     "rng": 1958112829
+    },
+    "after": {
+     "sha": "0a6e5252cae5f223ecc5c1613d06db0fe00d597f5c1377419eaa5c546a1003ba",
+     "rng": 1958112829
+    },
+    "seq0": [
+     0,
+     0
+    ],
+    "seq1": [
+     0,
+     0
+    ]
+   },
+   "move": {
+    "id": 47,
+    "target": 87,
+    "point": {
+     "x": 400,
+     "y": 180
+    },
+    "seq0": 0,
+    "seq1": 1,
+    "rev": {
+     "B": {
+      "e": 1,
+      "rev": 5,
+      "revMs": 692,
+      "buildMs": 731
+     },
+     "C": {
+      "e": 2,
+      "rev": 4,
+      "revMs": 822,
+      "buildMs": 944
+     }
+    }
+   },
+   "reconnect": {
+    "before": {
+     "e": 1,
+     "rev": 5
+    },
+    "after": {
+     "e": 1,
+     "rev": 7
+    },
+    "samePlayer": true,
+    "destroyed": true
+   }
+  },
+  "errors": []
+ }
+}

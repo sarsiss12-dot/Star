@@ -1,0 +1,38 @@
+{
+ "root": "/workspace/Star-ozel-materyaller-v2",
+ "results": [
+  {
+   "name": "S1 sipariş sınırdan önce (FİLO TAKVİYESİ dokunuşu), ana filo düşman sistemine geçer; gerçek oyun döngüsünde tersane çıkışı → hareket → ana filo büyür",
+   "status": "FAIL",
+   "error": "locator.tap: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-a=\"reinf\"][data-x=\"24\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-x=\"24\" data-a=\"reinf\" class=\"abtn pri\">↵          ⚓ TAKVİYE SİPARİŞİ · 1 gemi</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <b>Bir ikonun ne olduğunu öğrenmek için üstüne↵     …</b> from <div class=\"\" id=\"modal\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying tap action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"\" id=\"modal\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <b>Bir ikonun ne olduğunu öğrenmek için üstüne↵     …</b> from <div class=\"\" id=\"modal\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"mhd\">…</div> from <div class=\"\" id=\"modal\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  4 × retrying tap action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[2"
+  },
+  {
+   "name": "S2 ana filo yok → Haberler → Sevkiyatlar tek kart (dokunuş); kayıt → yenile → OYUNA DEVAM ET → aynı kart ve toplam",
+   "status": "PASS",
+   "c0": {
+    "n": 1,
+    "head": [
+     "Filo #24 · Hedef kayıp · 7 takviye gemisi"
+    ],
+    "at": [
+     [
+      "Ithkrim-95: 5 gemi",
+      "Wynaevos: 2 gemi"
+     ]
+    ]
+   },
+   "c1": {
+    "n": 1,
+    "head": [
+     "Filo #24 · Hedef kayıp · 7 takviye gemisi"
+    ],
+    "at": [
+     [
+      "Ithkrim-95: 5 gemi",
+      "Wynaevos: 2 gemi"
+     ]
+    ]
+   }
+  }
+ ]
+}

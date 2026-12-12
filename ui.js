@@ -1727,6 +1727,8 @@ const UI = {
         if (f){ View.sel=f; View.center(f.x,f.y); this.tab('filo'); }
         break;
       }
+      case 'fleetQuickPin': this.fleetQuickPin(x); break;
+      case 'fleetQuickSelect': this.fleetQuickSelect(x); break;
       case 'sendhere': {
         const [fid, sid] = x.split(':').map(Number);
         const f = G.fleets.find(f=>f.id===fid);
@@ -2253,7 +2255,87 @@ const UI = {
 
   /* ---------- panel yönlendirme ---------- */
 
+  fleetQuickOwn(f){ return !!(f && G.p && f.e===G.p.id && isArmed(f)); },
+
+  fleetQuickState(){
+    let q=this._fleetQuick;
+    if(q?.world!==G.emps || q?.player!==G.p){
+      q=this._fleetQuick={world:G.emps,player:G.p,pins:new Map(),highlight:null,markup:''};
+    }
+    return q;
+  },
+
+  // Misafir aynası aynı odada yenilendiğinde doğrulanmış yeni dünya nesnesine geç.
+  fleetQuickMirror(world){
+    const q=this._fleetQuick;
+    if(q?.world!==world)return;
+    q.world=G.emps;
+    q.player=G.p;
+    const bar=$('fleetQuickbar');
+    if(bar?._surfaceWorld===world)bar._surfaceWorld=G.emps;
+  },
+
+  fleetQuickPin(id){
+    const f=View.sel;
+    if(!this.fleetQuickOwn(f) || String(f.id)!==id || !G.fleets.includes(f))return;
+    const q=this.fleetQuickState();
+    if(q.pins.has(f.id))q.pins.delete(f.id);
+    else q.pins.set(f.id,f);
+    this.refresh(true);
+  },
+
+  fleetQuickSelect(id){
+    const q=this.fleetQuickState(), key=Number(id);
+    if(!q.pins.has(key) || String(key)!==id)return;
+    const f=G.fleets.find(f=>f.id===key);
+    if(!this.fleetQuickOwn(f)){ this.fleetQuickRefresh(); return; }
+    View.sel=f;
+    View.selSys=null;
+    View.route=false;
+    View.routed=false;
+    q.highlight=key;
+    this.tab('filo');
+  },
+
+  fleetQuickRefresh(){
+    const bar=$('fleetQuickbar');
+    if(!bar)return;
+    const q=this.fleetQuickState(), {pins}=q;
+    // Yalnız filo koleksiyonu değiştiğinde sabitlenmiş kimlikleri yeniden çöz.
+    if(pins.size && (q.fleets!==G.fleets || q.count!==G.fleets.length || q.next!==G.nextFleet)){
+      for(const id of pins.keys())pins.set(id,null);
+      for(const f of G.fleets)if(pins.has(f.id))pins.set(f.id,f);
+    }
+    q.fleets=G.fleets;
+    q.count=G.fleets.length;
+    q.next=G.nextFleet;
+    for(const [id,f] of pins)if(!this.fleetQuickOwn(f))pins.delete(id);
+    if(q.highlight!==View.sel?.id || !pins.has(q.highlight))q.highlight=null;
+    bar.hidden=!pins.size;
+    const markup=[...pins].map(([id,f])=>{
+      const name=esc(f.name), selected=View.sel===f;
+      return `<button type="button" data-a="fleetQuickSelect" data-x="${id}" aria-pressed="${selected}" title="${name}"><span aria-hidden="true">⚔</span><span>${name}</span></button>`;
+    }).join('');
+    if(bar._surfaceWorld!==q.world || markup!==q.markup){
+      this.surfaceRender(bar,markup,'fleet-quick');
+      q.markup=markup;
+    }
+  },
+
+  fleetQuickRing(g,f,p){
+    const q=this._fleetQuick;
+    if(q?.world!==G.emps || q?.highlight!==f.id)return;
+    g.save();
+    g.strokeStyle='#ffe299';
+    g.lineWidth=2;
+    g.beginPath();
+    g.arc(p.x,p.y,20,0,Math.PI*2);
+    g.stroke();
+    g.restore();
+  },
+
   tick(){
+    this.fleetQuickRefresh();
     this.topbar();
     this.drawInbox();
     const fb = $('fedBtn');
@@ -2283,6 +2365,7 @@ const UI = {
   },
   /* Yenilemenin asıl gövdesi (sarmalayıcı kendini yeniden çağırmaz: UI.refresh'i saran kod iki kez koşmaz). */
   _refreshBody(immediateSelection = false){
+    this.fleetQuickRefresh();
     if (this._diploWorld && this._diploWorld!==G.p){
       this.ensureDiploWorld();
       if (G.p && $('diploPane').classList.contains('show')) this.openDiplo();
@@ -3048,6 +3131,9 @@ const UI = {
     const f = View.sel && View.sel.e===0 ? View.sel : null;
     if (f && f.ships.length){
       const e = G.p;
+      const pin=this.fleetQuickOwn(f), pinned=pin && this.fleetQuickState().pins.has(f.id);
+      const pinLabel=pinned?'Hızlı seçimden kaldır':'Hızlı seçime ekle';
+      h += `<div class="fleetQuickHead"><div class="ph">${esc(f.name)}</div>${pin?`<button type="button" data-a="fleetQuickPin" data-x="${f.id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}">${pinned?'★':'☆'}</button>`:''}</div>`;
       if(f.ships.some(sh=>sh.c==='ins')&&typeof ArchiveUI!=='undefined')h+=ArchiveUI.construction(f);
       /* ═══════════════════════════════════════════════════════════
          FAZ 76 — SİSTEM FİLO LİSTESİ (ROSTER)
@@ -3086,7 +3172,6 @@ const UI = {
           if(ayni.length>5)h+='</details>';
         }
       }
-      h += `<div class="ph">${esc(f.name)}</div>`;
       const st = fleetStatus(f);
       h += `<div class="row"><span>Durum</span><b><span class="stt ${st.c}">${st.t}</span></b></div>`;
       if (st.d) h += `<div class="row"><span>Hedef</span><b>${esc(st.d)}</b></div>`;

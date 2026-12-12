@@ -22,7 +22,8 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
   const closeAll=()=>page.evaluate(()=>{for(let i=0;i<6&&!document.getElementById('modal').classList.contains('hidden');i++){if(document.querySelector('#modal [data-a="advClose"]'))UI.act('advClose');else UI.closeModal();}UI.setSpeed(0);});
   let fx;
   await test('S1 sipariş sınırdan önce (FİLO TAKVİYESİ dokunuşu), ana filo düşman sistemine geçer; gerçek oyun döngüsünde tersane çıkışı → hareket → ana filo büyür',async()=>{
-   await page.goto(url);await page.evaluate(()=>{try{localStorage.clear();}catch{}resetSetupNaming();leaveTitle('setup');Object.assign(CFG,{seed:22,size:'orta',aiCount:5,pirates:false});startGame();});
+   // İlk tur danışmanı gecikmeli açılır. Takviye fikstüründe dokunmayı örtmesin.
+   await page.goto(url);await page.evaluate(()=>{try{localStorage.clear();}catch{}ADVISOR_OFF=true;resetSetupNaming();leaveTitle('setup');Object.assign(CFG,{seed:22,size:'orta',aiCount:5,pirates:false});startGame();});
    await page.waitForFunction(()=>typeof G!=='undefined'&&G.p&&!document.getElementById('game').classList.contains('hidden'),undefined,{timeout:60000});await closeAll();
    fx=await page.evaluate(()=>{const e=G.p,b=0;for(const k of ['min','ene','ala','etk'])e.res[k]=Math.max(e.res[k]||0,20000);AUTO_EVENT=false;
      const yard=G.sys.find(s=>s.owner===0&&yardCount(s)>0);
