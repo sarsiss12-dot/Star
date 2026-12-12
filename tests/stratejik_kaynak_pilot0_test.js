@@ -22,7 +22,8 @@ test('K1 · yatak, lüks, harita ve RNG aynı tohumda kararlı, eski kayıtta ya
     assert.deepEqual(J(h,'classic()'),baseline);
     assert.equal(first.filter(p=>p[2]==='nul').length,count);
     assert.equal(first.filter(p=>p[2]==='aet').length,count);
-    assert.equal(new Set(first.map(p=>p[0])).size,count*2);
+    assert.equal(new Set(first.filter(p=>p[2]==='nul'||p[2]==='aet').map(p=>p[0])).size,count*2);
+    assert.equal(new Set(first.map(p=>p[0])).size,first.length);
     assert(first.every(p=>p[3]===-1));
     h.run(`generate('${size}',${ai},${seed},true); var save=serialize(); if(!deserialize(save))throw Error('Yatak kaydı açılmadı');`);
     assert.deepEqual(J(h,'deposits()'),first);

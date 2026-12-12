@@ -1,8 +1,9 @@
 'use strict';
 /* 96B observer. No resource setter, RNG call, economic decision or payment lives here. */
 const EconomyLedger={
- basicKeys:['ene','min','yiy','ala','tuk','ara','etk'],pilotKeys:['ene','min','yiy','ala','tuk','ara','etk','nul','aet'],
- get keys(){return G.cfg?.strategic?this.pilotKeys:this.basicKeys;},
+ basicKeys:['ene','min','yiy','ala','tuk','ara','etk'],pilotKeys:['ene','min','yiy','ala','tuk','ara','etk',...PILOT_STRATEGIC_IDS],
+ materialKeys:['ene','min','yiy','ala','tuk','ara','etk',...STRATEGIC_IDS],
+ get keys(){return G.cfg?.strategic?(strategicWorldV2()?this.materialKeys:this.pilotKeys):this.basicKeys;},
  eventLimit:192,monthLimit:12,stack:[],muted:0,atomic:0,freightDepth:0,colonyDepth:0,
  clean(n){return Number.isFinite(n)?n:0;},
  stock(e){const res=e.res,o={};for(const k of this.keys)o[k]=this.clean(res?.[k]);return o;},   // PERF.1: aynı nesne, ara dizi yok
@@ -49,6 +50,9 @@ const EconomyLedger={
  restore(raw){
   if(!raw){this.start();return;}
   raw=this.legacyStrategic(raw);
+  // A limited guest mirror can contain a V2 ledger before the first known deposit.
+  if(G.cfg?.strategic&&Object.values(raw.empires||{}).some(r=>V2_STRATEGIC_IDS.every(k=>Object.hasOwn(r?.balance||{},k))))
+    STRATEGIC_V2_WORLDS.set(G.sys,true);
   const number=n=>Number.isFinite(n)&&Math.abs(n)<=Number.MAX_SAFE_INTEGER,vector=o=>o&&typeof o==='object'&&!Array.isArray(o)&&this.keys.every(k=>number(o[k]));
   if(raw.lastClosed!==null&&!number(raw.lastClosed))throw Error('Bozuk ekonomi dönem tarihi');
   if(raw.v!==1||!Number.isSafeInteger(raw.next)||raw.next<1||!number(raw.started)||!raw.empires||typeof raw.empires!=='object'||Array.isArray(raw.empires)||Object.keys(raw.empires).length>128)throw Error('Geçersiz ekonomi geçmişi');

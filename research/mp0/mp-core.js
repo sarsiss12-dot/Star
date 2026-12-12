@@ -134,7 +134,7 @@ const warGoalOpts=c=>Array.isArray(c.targets)?{targets:c.targets.slice()}:typeof
 const warGoalArgs=c=>(c.targets===undefined||Array.isArray(c.targets)&&c.targets.length>=1&&c.targets.length<=256&&c.targets.every(n=>int(n,0,4095)))&&(c.vtype===undefined||WAR_VTYPE.includes(c.vtype))&&(c.war===undefined||c.vtype!==undefined&&WAR_VWAR.includes(c.war))&&!(c.targets!==undefined&&c.vtype!==undefined);
 const transitItemOk=it=>onlyKeys(it,['t','term'])&&(!has(it,'term')||it.term==='five'||it.term==='permanent');
 const RES_K=['min','ene','yiy','ala','tuk','ara','etk'];
-const PILOT_CARGO=['nul','aet'];
+const strategicCargoId=r=>typeof isStrategicResource==='function'?isStrategicResource(r):['nul','aet'].includes(r);
 /* LİMAN-HARİTA-SEÇİM.0: fiziksel kargoda isteğe bağlı açık liman çifti; ikisi birlikte ya da hiç (gerçek sistem kimliği, dönüştürülmez) */
 const cargoPortsOk=it=>!has(it,'source')&&!has(it,'target')||int(it.source,0,100000)&&int(it.target,0,100000)&&it.source!==it.target;
 const CARGO_KEYS=['t','r','v','source','target'];
@@ -144,7 +144,7 @@ function pkgItem(it){if(!plain(it)||!ITEM_T.includes(it.t)||Object.keys(it).leng
   if(it.t==='portTransit'&&!transitItemOk(it))return 'items';
   if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan'])||!int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
   if(it.t==='cargo'&&!cargoPortsOk(it))return 'items';
-  if(it.t==='cargo'&&PILOT_CARGO.includes(it.r))return onlyKeys(it,CARGO_KEYS)&&int(it.v,1,12)?null:'amount';
+  if(it.t==='cargo'&&strategicCargoId(it.r))return onlyKeys(it,CARGO_KEYS)&&int(it.v,1,12)?null:'amount';
   if((it.t==='res'||it.t==='cargo')&&(!RES_K.includes(it.r)||!Number.isFinite(it.v)||it.v<=0||it.v>1e7))return 'amount';return null;}
 /* Paketi doğrula (yan etkisiz). Metin ya da nesne alır. Önce boyut ve bütünlük, sonra şema. */
 const SQ_LIFE=180;   // MP.6.2 statüko teklifinin ömrü (gün)
@@ -161,7 +161,8 @@ function validatePackage(input,o={}){
   if(pkg.format!==PKG_FORMAT)return fail('format');
   if(pkg.mpVersion!==PKG_VERSION)return fail('version');
   const build=has(o,'build')?o.build:(typeof BUILD_ID==='string'?BUILD_ID:null);
-  const sameSaveFormat=['96h10p41','96h10p42','96h10p43','96h10p44','96h10p45','96h10p46','96h10p47','96h10p48','96h10p49','96h10p50','96h10p51','96h10p52','96h10p53','96h10p54','96h10p55','96h10p56','96h10p57','96h10p58'].includes(build)&&typeof pkg.build==='string'&&(
+  const materialBuild=build==='96h10p58m2'&&typeof pkg.build==='string'&&/^96h10p(?:[6-9]|[1-4][0-9]|5[0-8]|25u1|27s1)$/.test(pkg.build);
+  const sameSaveFormat=materialBuild||['96h10p41','96h10p42','96h10p43','96h10p44','96h10p45','96h10p46','96h10p47','96h10p48','96h10p49','96h10p50','96h10p51','96h10p52','96h10p53','96h10p54','96h10p55','96h10p56','96h10p57','96h10p58'].includes(build)&&typeof pkg.build==='string'&&(
     /^96h10p(?:[6-9]|[1-3][0-9]|40)$/.test(pkg.build)||['96h10p25u1','96h10p27s1'].includes(pkg.build)||
     build==='96h10p43'&&['96h10p41','96h10p42'].includes(pkg.build)||
     build==='96h10p44'&&['96h10p41','96h10p42','96h10p43'].includes(pkg.build)||
@@ -1249,7 +1250,7 @@ function createHost(opts){
     if(!Array.isArray(list)||list.length>8)return null;const out=[];
     for(const it of list){if(!plain(it))return null;
       if(it.t==='res'&&onlyKeys(it,['t','r','v'])&&DIP_RES.includes(it.r)&&int(it.v,1,10000000))out.push({t:'res',r:it.r,v:it.v});
-      else if(it.t==='cargo'&&onlyKeys(it,CARGO_KEYS)&&cargoPortsOk(it)&&Commerce.cargoResource(it.r)&&int(it.v,1,PILOT_CARGO.includes(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v,...(has(it,'source')?{source:it.source,target:it.target}:{})});   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti host'ta dealQuote / executeDeal ile denetlenir */
+      else if(it.t==='cargo'&&onlyKeys(it,CARGO_KEYS)&&cargoPortsOk(it)&&Commerce.cargoResource(it.r)&&int(it.v,1,strategicCargoId(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v,...(has(it,'source')?{source:it.source,target:it.target}:{})});   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti host'ta dealQuote / executeDeal ile denetlenir */
       else if(it.t==='warJoin'&&onlyKeys(it,['t','target','front','plan'])&&int(it.target,0,63)&&((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front'))))out.push({t:'warJoin',target:it.target,...(it.plan?{plan:it.plan}:{front:it.front})});
       else if(it.t==='freight'&&onlyKeys(it,['t','r','v','source','target','every','months'])&&['ene','min','yiy','ala','tuk'].includes(it.r)&&int(it.v,1,1000)&&int(it.source,0,100000)&&int(it.target,0,100000)&&int(it.every,30,180)&&int(it.months,3,120))out.push({...it});
       else if(it.t==='portTransit'&&transitItemOk(it))out.push({...it});

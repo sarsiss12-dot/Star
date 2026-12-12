@@ -152,6 +152,50 @@ function setupWorld(){
     assert.ok(r,'şerit yok');assert.ok(r.bar.t>r.titleY+6,'şerit başlık satırının altında: '+JSON.stringify(r));assert.equal(r.tools,0,'araç düğmeleriyle kesişim');assert.equal(r.speed,0);
     await page.evaluate(()=>PortPick.cancel(null,false));await closeAll();return r;});
 
+  if(!BASE)await test(view+' T8 özel hediye ve stok gerekçesi · gerçek dokunma, tek teslim',async()=>{
+    await closeAll();await page.evaluate(F=>{G.p.res.qcr=0;G.p.res.nul=4;UI._giftPorts={to:F.o,source:F.home,target:F.t1};UI.giftMenu(F.o);},F);
+    await tap('#giftRare summary');
+    await page.locator('#giftRareRes').selectOption('qcr');
+    assert.ok(await page.locator('#giftRareSend').isDisabled());
+    assert.match(await page.locator('#giftRareWhy').innerText(),/Yetersiz stok/);
+    await page.locator('#giftRareRes').selectOption('nul');await page.locator('#giftRareN').selectOption('3');
+    const before=await page.evaluate(F=>G.emps[F.o].res.nul||0,F);
+    await tap('#giftRareSend');
+    const r=await page.evaluate(([F,before])=>{
+      const c=G.commerce.contracts.findLast(c=>c.giftDo&&c.legs[0].r==='nul');
+      const initial=(G.emps[F.o].res.nul||0)-before;
+      for(let i=0;i<120&&!c?.delivered.nul;i++){G.day+=1;Commerce.tick(1);}
+      const ship=G.commerce.convoys.find(v=>v.contract===c?.id);
+      return {initial,spent:4-G.p.res.nul,gained:(G.emps[F.o].res.nul||0)-before,receipt:ship?.receipt,duplicate:ship&&Commerce.finish(ship,'delivered','replay')};
+    },[F,before]);
+    assert.deepEqual([r.initial,r.spent,r.gained,r.duplicate],[0,3,3,false]);assert.ok(r.receipt>0);return r;
+  });
+
+  if(!BASE)await test(view+' T9 taranmış yatak, gezegen ayrıntısı ve inşaat gemisi kilidi',async()=>{
+    await closeAll();
+    const fixture=await page.evaluate(F=>{
+      const sy=G.sys[F.st],pl=sy.planets[0];pl.strategic='qcr';pl.owner=-1;
+      sy.surv=sy.surv.filter(id=>id!==0);delete G.p.techs.m_robot;
+      View.selSys=sy;UI.tab('sistem');UI.refresh(true);
+      return {hidden:!document.querySelector('.materialDeposit'),id:newFleet(G.p,sy.id,[{c:'ins'}]).id};
+    },F);
+    assert(fixture.hidden,'sırf bilinen sistem yatağı göstermemeli');
+    await page.evaluate(F=>{const sy=G.sys[F.st];sy.surv.push(0);View.selSys=sy;UI.refresh(true);},F);
+    assert.match(await page.locator('.materialDeposit').first().innerText(),/Kuantum Kristali/);
+    await page.evaluate(id=>ArchiveUI.build(id),fixture.id);
+    await page.locator('#remoteStructure').selectOption('kuantum_madeni');
+    assert.match(await page.locator('#remoteQuote').innerText(),/Gereken araştırma/);
+    assert(await page.locator('#remoteConfirm').isDisabled());
+    await page.evaluate(()=>{G.p.techs.m_robot=true;document.getElementById('remoteStructure').dispatchEvent(new Event('change'));});
+    const before=await page.evaluate(()=>G.p.res.min);
+    await tap('#remoteConfirm');
+    const r=await page.evaluate(({F,fixture,before})=>{
+      const f=G.fleets.find(f=>f.id===fixture.id),task=RemoteConstruction.tasks(f)[0];
+      return {key:task?.key,site:task?.system,spent:before-G.p.res.min,expected:F.st};
+    },{F,fixture,before});
+    assert.deepEqual(r,{key:'kuantum_madeni',site:F.st,spent:0,expected:F.st});return r;
+  });
+
   M.errors=errors;await ctx.close();}}
  finally{await browser.close();srv.close();}
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({results,metrics},null,1));
