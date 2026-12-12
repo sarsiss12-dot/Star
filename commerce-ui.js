@@ -10,7 +10,7 @@ const CommerceUI={selected:null,hits:[],token:null,
  },
  modal(html){UI.openModal(html);$('modal').classList.add('commerceHost');},
  buttons(){const b=$('convoyToggle');if(b){const on=Commerce.state().visible;b.setAttribute('aria-pressed',String(on));b.className='tool'+(on?' on':'');}
-  const ore=$('strategicMapToggle');if(ore){const on=View.strategicLabels!==false;ore.hidden=!G.cfg?.strategic;ore.setAttribute('aria-pressed',String(on));ore.className='tool'+(on?' on':'');}},
+  const ore=$('strategicMapToggle');if(ore){const on=View.strategicLabels!==false;ore.hidden=!G.cfg?.strategic;ore.style.display=ore.hidden?'none':'';ore.setAttribute('aria-pressed',String(on));ore.className='tool'+(on?' on':'');}},
 
  draw(g){this.hits=[];if(!Commerce.state().visible)return;let count=0;g.save();
   for(const c of Commerce.state().convoys){if(!Commerce.visible(c))continue;const p=View.w2s(c.x,c.y);if(p.x<-15||p.y<-15||p.x>View.vw+15||p.y>View.vh+15)continue;if(count++>=128)break;

@@ -383,9 +383,10 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
       metrics.materialOff=await pg.H.evaluate(()=>{
         const pack=MP1Host.host.snapshot();
         return {flag:G.cfg.strategic,count:G.sys.flatMap(s=>s.planets).filter(p=>p.strategic).length,
-          settings:pack.pkg?.session.settings.strategic,compatible:pack.ok&&StarsMP.validatePackage(pack.pkg).ok};
+          settings:pack.pkg?.session.settings.strategic,compatible:pack.ok&&StarsMP.validatePackage(pack.pkg).ok,
+          mapHidden:getComputedStyle(document.getElementById('strategicMapToggle')).display==='none'};
       });
-      assert.deepEqual(metrics.materialOff,{flag:false,count:0,settings:false,compatible:true});
+      assert.deepEqual(metrics.materialOff,{flag:false,count:0,settings:false,compatible:true,mapHidden:true});
       for(const n of guestNames())assert.equal(await pg[n].evaluate(()=>G.cfg.strategic),false);
     }
     const seats=await pg.H.evaluate(()=>__mp8.seats());metrics.seats=seats.map(s=>({e:s.e,conn:s.conn}));assert.equal(seats.length,CONF.guests);
