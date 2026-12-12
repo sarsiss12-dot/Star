@@ -186,7 +186,11 @@ test('V10 · onaylı harita etiketi geçer, taramayı atlayan etiket kaynak koru
  const {readFileSync}=require('node:fs'),{isMapInfrastructurePreserved}=require('./helpers/map-preservation');
  const map=readFileSync(path.join(__dirname,'../map.js'),'utf8');
  assert(isMapInfrastructurePreserved(map));
- assert(!isMapInfrastructurePreserved(map.replace('if(strategicDepositKnown(G.p,s,pl))','if(pl.strategic)')));
+ const mutation=map.includes('function strategicMapDeposits(')?
+   map.replace('strategicDepositKnown(e,s,p)','true'):
+   map.replace('if(strategicDepositKnown(G.p,s,pl))','if(pl.strategic)');
+ assert.notEqual(mutation,map,'negatif kontrol kaynağı değiştirmeli');
+ assert(!isMapInfrastructurePreserved(mutation));
 });
 if(controlRoot)test('V11 · 500 sistem eski etkin pilot kaydında tam ay Save8 ve RNG eşitliği',()=>{
  const fs=require('node:fs'),zlib=require('node:zlib');
