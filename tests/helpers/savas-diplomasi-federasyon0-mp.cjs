@@ -82,4 +82,32 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd})=>{
     assert.equal(await pg.B.locator('#alerts').innerText().then(x=>x.includes('1 gezegenin otomasyonu bekliyor')),true);
     rows.ux={site:place,bWarning:true,cWarning:false,bChart:true,cChart:false};
   });
+  await test('WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir',async()=>{
+    await pg.H.evaluate(()=>{
+      const a=G.p,id=G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide&&!findFed(e)).id;
+      const f={id:++G.fedUid,name:'Sınama Host Federasyonu',type:'askeri',charter:fedDefaultCharter('askeri'),
+        leader:a.id,founder:a.id,members:[a.id,id],laws:{},treasury:0,nextVote:G.day+90,vote:null,
+        founded:G.day,typeSince:G.day,cohesion:100};
+      G.feds.push(f);fedNormalize(f);fedRefreshRepresentation(f,true);
+    });
+    rows.help={};
+    for(const n of ['H','B','C']){
+      const p=pg[n];
+      await p.evaluate(()=>{UI.fedTab='overview';UI.openFed();});
+      const tab=p.locator('#diploPane [data-a="fedTab"][data-x="members"]');
+      const b=await tab.boundingBox();assert(b);
+      const session=await p.context().newCDPSession(p);
+      try{
+        await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2}]});
+        const tooltip=p.getByRole('tooltip');await tooltip.waitFor({state:'visible'});
+        assert.match(await tooltip.innerText(),/seçilen bölüm/i);
+        const rect=await tooltip.boundingBox(),v=p.viewportSize();
+        assert(rect.x>=0&&rect.y>=0&&rect.x+rect.width<=v.width+1&&rect.y+rect.height<=v.height+1);
+        await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        assert.notEqual(await p.evaluate(()=>UI.fedTab),'members');
+        await tab.tap();assert.equal(await p.evaluate(()=>UI.fedTab),'members');
+        rows.help[n]={tooltip:true,shortTap:true};
+      }finally{await session.detach();}
+    }
+  });
 };
