@@ -1,0 +1,146 @@
+{
+  "first": 554,
+  "xCount": 731,
+  "yCount": 732,
+  "k0": [
+    [
+      3630,
+      4,
+      110271565,
+      [
+        "at aiTurn",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3630,
+      5,
+      1941837378,
+      [
+        "at aiTurn",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3630,
+      5,
+      -521564105,
+      [
+        "at ai.js:1659:70",
+        "at ai.js:1869:86",
+        "at aiColonyBuildingNeeds",
+        "at aiTurn"
+      ]
+    ],
+    [
+      3630,
+      5,
+      1310001708,
+      [
+        "at ai.js:1659:70",
+        "at ai.js:1869:86",
+        "at aiColonyBuildingNeeds",
+        "at aiTurn"
+      ]
+    ],
+    [
+      3630,
+      5,
+      -1153399775,
+      [
+        "at ai.js:1659:70",
+        "at ai.js:1869:86",
+        "at aiColonyBuildingNeeds",
+        "at aiTurn"
+      ]
+    ],
+    [
+      3630,
+      5,
+      678166038,
+      [
+        "at ai.js:1659:70",
+        "at ai.js:1869:86",
+        "at aiColonyBuildingNeeds",
+        "at aiTurn"
+      ]
+    ]
+  ],
+  "aday": [
+    [
+      3630,
+      4,
+      110271565,
+      [
+        "at aiTurn",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3630,
+      5,
+      1941837378,
+      [
+        "at aiTurn",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3630,
+      5,
+      -521564105,
+      [
+        "at aiTurn",
+        "at EconomyLedger.observe.sy.system",
+        "at Object.observe",
+        "at obj.<computed>"
+      ]
+    ],
+    [
+      3630,
+      5,
+      1310001708,
+      [
+        "at ai.js:1659:70",
+        "at ai.js:1898:86",
+        "at aiColonyBuildingNeeds",
+        "at aiTurn"
+      ]
+    ],
+    [
+      3630,
+      5,
+      -1153399775,
+      [
+        "at ai.js:1659:70",
+        "at ai.js:1898:86",
+        "at aiColonyBuildingNeeds",
+        "at aiTurn"
+      ]
+    ],
+    [
+      3630,
+      5,
+      678166038,
+      [
+        "at ai.js:1659:70",
+        "at ai.js:1898:86",
+        "at aiColonyBuildingNeeds",
+        "at aiTurn"
+      ]
+    ]
+  ],
+  "saveSame": false,
+  "rng": [
+    -288528217,
+    1543037596
+  ]
+}

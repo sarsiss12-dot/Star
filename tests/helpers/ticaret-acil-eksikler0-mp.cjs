@@ -152,4 +152,25 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
    const c1=await hostC();const g=c1.list.filter(c=>c.gift&&c.a===EB);assert.equal(g.length,1);assert.deepEqual(g[0].legs.map(l=>l.slice(0,3)),[[EB,F.st,F.t1]]);
    await H.evaluate(()=>{G.day+=3;Commerce.tick(3);});const cv=(await hostC()).conv.filter(v=>v.c===g[0].id);M.te4={rows,gift:g[0],conv:cv};
    assert.ok(cv.length===1&&cv[0].s===F.st,'konvoy istasyondan: '+JSON.stringify(cv));});
+
+ if(process.env.MP8_MATERIAL_V2==='1')await test('TE5 özel materyal · B arayüzünden C’ye gerçek hediye ve tek varış',async()=>{
+   await closeAll(B);
+   await H.evaluate(([eb,ec])=>{G.emps[eb].res.qcr=6;G.emps[ec].res.qcr=0;},[EB,EC]);await settle('mat-prefix');
+   const cLocal=await localId(B,F.cName);
+   await B.evaluate(({cLocal,st,t1})=>{UI._giftPorts={to:cLocal,source:st,target:t1};UI.giftMenu(cLocal);},{cLocal,st:F.st,t1:F.t1});
+   await tap(B,'#giftRare summary');await B.locator('#giftRareRes').selectOption('qcr');await B.locator('#giftRareN').selectOption('3');
+   await tap(B,'#giftRareSend');
+   await wait(H,()=>G.commerce.contracts.some(c=>c.giftDo&&c.legs[0].r==='qcr'));
+   M.te5=await H.evaluate(([eb,ec])=>{
+     const c=G.commerce.contracts.find(c=>c.giftDo&&c.legs[0].r==='qcr'),before=G.emps[ec].res.qcr||0;
+     for(let i=0;i<160&&!c.delivered.qcr;i++){G.day+=1;Commerce.tick(1);}
+     const serial=serialize(),pack=MP1Host.host.snapshot(),ship=G.commerce.convoys.find(v=>v.contract===c.id);
+     return {before,from:G.emps[eb].res.qcr,to:G.emps[ec].res.qcr,receipts:G.commerce.convoys.filter(v=>v.contract===c.id&&v.receipt).length,
+       duplicate:Commerce.finish(ship,'delivered','tekrar'),save:pack.ok&&pack.pkg.save8===serial};
+   },[EB,EC]);await settle('mat-delivered');
+   await wait(C,()=>G.p.res.qcr===3);await wait(B,()=>G.p.res.qcr===3);
+   const foreign=await C.evaluate(b=>G.emps.find(e=>e.name===b)?.res.qcr,F.bName);
+   assert.deepEqual(M.te5,{before:0,from:3,to:3,receipts:1,duplicate:false,save:true});
+   assert.equal(foreign,undefined);console.log('TE5 '+JSON.stringify(M.te5));
+ });
 };

@@ -1,0 +1,10 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":724,"buildMs":795,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":905,"buildMs":931,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":7.8,"p95":7.8,"max":7.8},"longtask":{"n":12,"med":53,"p95":72,"max":72},"heapMB":20,"dom":1374,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":14,"p95":44.6,"max":44.6},"refresh":{"n":2,"med":1.5,"p95":1.5,"max":1.5},"longtask":{"n":2,"med":55,"p95":55,"max":55},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":714,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0},"C":{"build":{"n":3,"med":19.2,"p95":100.1,"max":100.1},"refresh":{"n":1,"med":1.5,"p95":1.5,"max":1.5},"longtask":{"n":7,"med":55,"p95":104,"max":104},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":722,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0}}}
+PASS TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+NOT RUN TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu
+NOT RUN TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?
+NOT RUN TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz
+NOT RUN TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan
+NOT RUN TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy
+GEÇEN: 1 KALAN: 0

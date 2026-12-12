@@ -23,7 +23,7 @@ function rivalSummary(lobby){
   const help=lobby.settings?.aiRivals
     ?'Seçilen aralıkta Militarist, Kriminal veya İzolasyonist AI devletleri oluşabilir. Büyük federasyonların genişlemesi daha az cazip olur.'
     :'AI doktrinleri galaksinin doğal dağılımıyla belirlenir.';
-  return '<div class="mp1-rivals"><b>Rakip Doktrinler: '+esc(label)+'</b><div class="mp1-sub">'+esc(help)+'</div></div>';
+  return '<div class="mp1-rivals"><b>Rakip Doktrinler: '+esc(label)+'</b><div class="mp1-sub">'+esc(help)+'</div></div><div class="mp1-sub" data-strategic="'+(lobby.settings?.strategic===false?'off':'on')+'">Özel Materyaller · '+(lobby.settings?.strategic===false?'Kapalı':'Açık')+'</div>';
 }
 function players(L){
   return '<div class="mp1-plist">'+L.players.map(p=>{
@@ -52,7 +52,7 @@ function apply(st,m){
   return null;
 }
 /* MP.7.3: salt okunur sürüm işareti — telefonda (bilgisayarsız) doğru dağıtımın açıldığını görmek için; relay /mp/version ile aynı */
-const MP_VERSION='MP.8.9b57';
+const MP_VERSION='MP.8.9b57m2';
 const verLine=()=>'STARS '+MP_VERSION+' · oyun '+(typeof BUILD_ID==='string'?BUILD_ID:'?');
 /* MP.7.5: kapalı çok oyunculu düğmesi sol araç sütununun (#tools) son öğesi olur; açık panel eski kaplama konumunda (#app).
    Sütun yeniden çizilirse düğme bir sonraki durum güncellemesinde geri eklenir. */

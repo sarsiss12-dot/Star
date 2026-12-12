@@ -1,0 +1,31 @@
+800x360 fikstür {"o":1,"home":30,"st":0,"t1":36,"rare":"nul","strategic":true,"depth":[1,2]}
+NOT RUN 800x360 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi
+NOT RUN 800x360 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı
+NOT RUN 800x360 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir
+NOT RUN 800x360 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta
+NOT RUN 800x360 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı
+NOT RUN 800x360 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler
+NOT RUN 800x360 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır
+NOT RUN 800x360 T8 özel hediye ve stok gerekçesi · gerçek dokunma, tek teslim
+✓ 800x360 T9 taranmış yatak, gezegen ayrıntısı ve inşaat gemisi kilidi {"key":"kuantum_madeni","site":0,"spent":0,"expected":0}
+844x390 fikstür {"o":1,"home":30,"st":0,"t1":36,"rare":"nul","strategic":true,"depth":[1,2]}
+NOT RUN 844x390 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi
+NOT RUN 844x390 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı
+NOT RUN 844x390 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir
+NOT RUN 844x390 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta
+NOT RUN 844x390 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı
+NOT RUN 844x390 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler
+NOT RUN 844x390 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır
+NOT RUN 844x390 T8 özel hediye ve stok gerekçesi · gerçek dokunma, tek teslim
+✓ 844x390 T9 taranmış yatak, gezegen ayrıntısı ve inşaat gemisi kilidi {"key":"kuantum_madeni","site":0,"spent":0,"expected":0}
+915x412 fikstür {"o":1,"home":30,"st":0,"t1":36,"rare":"nul","strategic":true,"depth":[1,2]}
+NOT RUN 915x412 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi
+NOT RUN 915x412 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı
+NOT RUN 915x412 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir
+NOT RUN 915x412 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta
+NOT RUN 915x412 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı
+NOT RUN 915x412 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler
+NOT RUN 915x412 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır
+NOT RUN 915x412 T8 özel hediye ve stok gerekçesi · gerçek dokunma, tek teslim
+✓ 915x412 T9 taranmış yatak, gezegen ayrıntısı ve inşaat gemisi kilidi {"key":"kuantum_madeni","site":0,"spent":0,"expected":0}
+GEÇEN: 3 KALAN: 0

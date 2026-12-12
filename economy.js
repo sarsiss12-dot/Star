@@ -1136,9 +1136,21 @@ function strategicExtraction(e){
     const sys=G.sys[site.s],pl=sys?.planets[site.p],key=pl?.strategic;
     if(!key||pl.owner!==e.id||!pl.col||sys.cr>0)continue;
     const material=STRATEGIC[key];
-    if(!pl.col.b[material.mine]||!e.techs[material.extract])continue;
-    const yieldAmount=material.rate*colonyStaffing(pl.col);
+    if(!material?.mine||!pl.col.b[material.mine]||!e.techs[material.extract]||pl.shattered)continue;
+    const staffing=colonyStaffing(pl.col);
+    if(key==='bio'){
+      if(staffing<=0||e.res.yiy<2*staffing)continue;
+      e.res.yiy-=2*staffing;
+    }
+    const yieldAmount=material.rate*staffing;
     e.res[key]=Math.min(Number.MAX_SAFE_INTEGER,(e.res[key]??0)+yieldAmount);
+    extracted=true;
+  }
+  for(const key of strategicOrbitalSites(e)){
+    const material=STRATEGIC[key];
+    if(e.res.ene<material.energy)continue;
+    e.res.ene-=material.energy;
+    e.res[key]=Math.min(Number.MAX_SAFE_INTEGER,(e.res[key]??0)+material.rate);
     extracted=true;
   }
   if(extracted&&typeof EconomyLedger!=='undefined')EconomyLedger.sync('Stratejik hammadde çıkarma','production');

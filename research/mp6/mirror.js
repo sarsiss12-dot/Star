@@ -45,7 +45,13 @@ function build(meId,o={}){
       return q;});
     if(mine){x.b=J(s.built);x.w=J(s.work);if(Array.isArray(x.w))for(const w of x.w)if(w&&Number.isInteger(w.e))w.e=piN(w.e);
       x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);}
-    else if(v)x.b=J(s.built);                                       // görünen yabancı uzay yapıları haritada görünür
+    else if(v&&s.built){
+      x.b=J(s.built);
+      for(const key of Object.keys(x.b)){
+        const ore=STRUCTS[key]?.deposit;
+        if(ore&&!s.planets.some(p=>p.strategic===ore&&strategicDepositKnown(me,s,p)))delete x.b[key];
+      }
+    }                                       // görünen yabancı uzay yapıları haritada görünür
     if(x.b)for(const k of Object.keys(x.b))x.b[k]=piN(x.b[k]); // same ID space as system owner and construction work
     return x;});
   /* ---- devletler ---- */

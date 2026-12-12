@@ -67,7 +67,10 @@ const Commerce={
    for(const k of STRATEGIC_IDS){
     const amount=Math.floor(o.res[k]||0),detail=level!=='pact';let deposit=false,produce=false;
     for(const c of o.colonies){const sy=G.sys[c.s],p=sy?.planets[c.p];if(!p||p.owner!==o.id||p.strategic!==k)continue;
-     if(v===o||strategicDepositKnown(v,sy,p))deposit=true;if(p.col?.b?.[STRATEGIC[k].mine]>0)produce=true;}
+     if(v===o||strategicDepositKnown(v,sy,p)){deposit=true;if(p.col?.b?.[STRATEGIC[k].mine]>0)produce=true;}}
+    if(STRATEGIC[k].orbit)for(const sy of strategicSiteSystems(k)){
+     if(sy.built?.[STRATEGIC[k].orbit]!==o.id||!sy.planets.some(p=>p.strategic===k&&strategicDepositKnown(v,sy,p)))continue;
+     deposit=true;produce=true;break;}
     out.strat[k]={deposit,stock:amount>0,produce,sell:v!==o&&amount>0&&!!this.strategicLogistics(v,o)&&!this.pairGate(o,v,true),amount:detail?amount:null,inc:detail?r1(o.inc?.[k]):null};
    }}
   if(level==='self'){const out0={},in0={};
@@ -218,6 +221,7 @@ const Commerce={
     if(!best||best.extended&&!extended||best.extended===extended&&(cost<best.cost||cost===best.cost&&(source<best.source||source===best.source&&target<best.target)))
      best={source,target,cost,extended,path};
    }
+   if(!best&&rare&&!this.strategicLogistics(from,to))return {why:'Kısa hat uygun değil. Genişletilmiş hat için iki tarafın Galaktik Lojistik araştırması ve açık rota gerekir'};
    if(!best)return {why:fixed?'Seçilen limanlar arasında beş sıçramalık etaplarla açık ve izinli hat yok':'Tek seferlik yük için yeterli kapasiteli, açık ve izinli liman hattı yok'};
    for(const it of goods)legs.push({...it,source:best.source,target:best.target,e:from.id,to:to.id,every:30,months:3,
     ...(best.extended?{extended:true,fuel:this.fuel(best.path)}:{})});
@@ -930,7 +934,7 @@ const Commerce={
   if(!aiStrategicEconomyReady(buyer)||buyer.res.etk<160||!tradeHubs(buyer).length)return false;
   for(const key of STRATEGIC_IDS){
    const material=STRATEGIC[key],qty=aiStrategicNeed(buyer,key);
-   if(!qty||!buyer.techs[material.apply]||aiStrategicSites(buyer,key).some(x=>x.p.col.b[material.mine]||x.p.col.q?.some(q=>q.key===material.mine&&!q.dem)))continue;
+   if(!qty||!buyer.techs[material.apply]||material.sites&&(!aiMaterialProject(buyer,key)||aiMaterialOrbitInUse(buyer,key))||aiStrategicSites(buyer,key).some(x=>x.p.col.b[material.mine]||x.p.col.q?.some(q=>q.key===material.mine&&!q.dem)))continue;
    const st=this.state();
    if(st.convoys.some(v=>v.to===buyer.id&&v.r===key&&!this.terminal(v))||
       st.contracts.some(c=>!this.closed(c)&&c.legs.some(l=>l.to===buyer.id&&l.r===key)))continue;
@@ -968,7 +972,7 @@ const Commerce={
  aiStrategicAnnounce0(seller){
   let told=0;
   for(const key of STRATEGIC_IDS){
-   const order=key==='nul'?4:3,keep=seller.techs[STRATEGIC[key].apply]?order:0,out='strategic-ilan-out:'+key;
+   const order=strategicBatch(key),keep=seller.techs[STRATEGIC[key].apply]?order:0,out='strategic-ilan-out:'+key;
    if((seller.res[key]||0)<order+keep||seller.aiTalk?.[out]?.until>G.day)continue;
    let n=0;
    for(const b of G.emps){
@@ -982,7 +986,7 @@ const Commerce={
  },
  aiStrategicPlayerOffer(seller,budget){
   if(!aiStrategicEconomyReady(seller)||!tradeHubs(seller).length)return false;
-  const key=STRATEGIC_IDS.find(k=>seller.res[k]>=(k==='nul'?8:6));
+  const key=STRATEGIC_IDS.find(k=>seller.res[k]>=2*strategicBatch(k));
   if(!key)return false;
   for(const human of G.emps){
    if(human.ai||human.dead||(human.id!==0&&(typeof __mpHumanVoter!=='function'||!__mpHumanVoter(human.id)))||this.pairGate(seller,human))continue;
@@ -991,7 +995,7 @@ const Commerce={
    const cost=6*tradeHubs(seller).length*tradeHubs(human).length+6;
    if(budget.routes<cost)continue;
    budget.routes-=cost;
-   const qty=key==='nul'?4:3,give=[{t:'cargo',r:key,v:qty}],want=[{t:'res',r:'etk',v:qty*20}];
+   const qty=strategicBatch(key),give=[{t:'cargo',r:key,v:qty}],want=[{t:'res',r:'etk',v:qty*20}];
    // This proposal leaves the human's funds, research and consent to the normal offer path.
    (seller.aiTalk||={})[wait]={until:G.day+360};
    return !!this.aiHumanOffer(seller,human,{from:seller.id,to:human.id,give,want});
@@ -1154,6 +1158,7 @@ Object.assign(Commerce,{
  /* P59 R1: HEDİYE düğmesi (SP / MP host) — tek yönlü fiziksel kargo; executeDeal tek işlem, ilişki varışta. */
  /* LİMAN-HARİTA-SEÇİM.0: ports={source,target} isteğe bağlı (haritadan seçim); verilmezse eski otomatik liman seçimi */
  sendGift(e,o,r,v,ports){
+  if(!e||!o||!this.cargoResource(r)||!Number.isInteger(v)||v<1||v>(isStrategicResource(r)?12:1000))return {ok:false,why:'Geçersiz hediye kaynağı veya miktarı'};
   const it={t:'cargo',r,v};
   if(ports!==undefined&&ports!==null){if(typeof ports!=='object'||ports.source===undefined||ports.target===undefined)return {ok:false,why:'Hediye için çıkış ve varış limanı birlikte seçilmeli'};it.source=ports.source;it.target=ports.target;}
   const n={from:e.id,to:o.id,give:[it],want:[]},q=dealQuote(n);if(!q.ok)return {ok:false,why:q.reasons[0]||'Liman / rota yok'};
@@ -1440,7 +1445,7 @@ Object.assign(Commerce,{
  boardAiCanGive(e,A,x,L){
   if(!x)return false;
   if(x.r==='etk')return (e.res.etk||0)-x.v>=60;
-  if(isStrategicResource(x.r)){const keep=STRATEGIC[x.r]&&e.techs[STRATEGIC[x.r].apply]?(x.r==='nul'?4:3):0;return (e.res[x.r]||0)-keep>=x.v;}
+  if(isStrategicResource(x.r)){const keep=STRATEGIC[x.r]&&e.techs[STRATEGIC[x.r].apply]?strategicBatch(x.r):0;return (e.res[x.r]||0)-keep>=x.v;}
   const row=A[x.r];if(!row)return false;
   return L.mode==='monthly'?x.v*30/L.every<=row.export+1e-9&&row.stock-row.reserve>=x.v:row.stock-row.reserve>=x.v;
  },

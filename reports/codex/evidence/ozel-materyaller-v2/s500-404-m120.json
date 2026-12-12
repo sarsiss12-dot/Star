@@ -1,0 +1,286 @@
+{
+  "size": "s500",
+  "seed": 404,
+  "strategic": true,
+  "ai": 16,
+  "requested": 120,
+  "elapsed": 3600,
+  "sha": "7b9b5b5bd62a93224d4f5ce3c1497b49150d993604f863f5dfa37bc6664d7afb",
+  "loaded": true,
+  "rngAfterLoad": true,
+  "sameBytesOnLoad": true,
+  "captures": [
+    {
+      "day": 900,
+      "resources": {
+        "nul": {
+          "stocked": [],
+          "owned": [
+            13
+          ],
+          "built": [],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [
+            15
+          ],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "bio": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        }
+      },
+      "rng": 1870200106,
+      "active": 0
+    },
+    {
+      "day": 1800,
+      "resources": {
+        "nul": {
+          "stocked": [],
+          "owned": [
+            13
+          ],
+          "built": [],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [
+            15
+          ],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "bio": {
+          "stocked": [],
+          "owned": [
+            5
+          ],
+          "built": [],
+          "available": true
+        }
+      },
+      "rng": 1728597122,
+      "active": 1
+    },
+    {
+      "day": 2700,
+      "resources": {
+        "nul": {
+          "stocked": [],
+          "owned": [
+            13
+          ],
+          "built": [],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [
+            15
+          ],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "bio": {
+          "stocked": [
+            [
+              5,
+              16.5
+            ]
+          ],
+          "owned": [
+            5
+          ],
+          "built": [
+            5
+          ],
+          "available": true
+        }
+      },
+      "rng": -333329836,
+      "active": 5
+    },
+    {
+      "day": 3600,
+      "resources": {
+        "nul": {
+          "stocked": [
+            [
+              13,
+              27
+            ]
+          ],
+          "owned": [
+            13
+          ],
+          "built": [
+            13
+          ],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [
+            13,
+            15
+          ],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "bio": {
+          "stocked": [
+            [
+              5,
+              61.5
+            ],
+            [
+              10,
+              13.5
+            ],
+            [
+              16,
+              4.5
+            ]
+          ],
+          "owned": [
+            16,
+            5,
+            10
+          ],
+          "built": [
+            16,
+            5,
+            10
+          ],
+          "available": true
+        }
+      },
+      "rng": 388765380,
+      "active": 0
+    }
+  ],
+  "ever": {
+    "bio": {
+      "day": 2280,
+      "state": 5,
+      "amount": 1.5
+    },
+    "nul": {
+      "day": 2820,
+      "state": 13,
+      "amount": 1
+    }
+  },
+  "projects": {
+    "bio": {
+      "day": 2520,
+      "state": 5
+    }
+  },
+  "signed": {},
+  "lastDelivery": {}
+}

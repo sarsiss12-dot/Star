@@ -1,0 +1,28 @@
+800x360 fikstür {"o":1,"home":30,"st":0,"t1":36,"rare":"nul","strategic":true,"depth":[1,2]}
+✓ 800x360 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi {"level":"pact","station":"Wynaevos · 🏪 istasyon","cap":"248"}
+NOT RUN 800x360 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı
+NOT RUN 800x360 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir
+NOT RUN 800x360 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta
+✓ 800x360 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı {"why13":"✕ Miktar 1–12 tam birim olmalı · Deponda yeterli Nulllit yok (6)","quote":true}
+NOT RUN 800x360 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler
+NOT RUN 800x360 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır
+✓ 800x360 T8 özel hediye ve stok gerekçesi · gerçek dokunma, tek teslim {"initial":0,"spent":3,"gained":3,"receipt":1,"duplicate":false}
+844x390 fikstür {"o":1,"home":30,"st":0,"t1":36,"rare":"nul","strategic":true,"depth":[1,2]}
+✓ 844x390 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi {"level":"pact","station":"Wynaevos · 🏪 istasyon","cap":"248"}
+NOT RUN 844x390 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı
+NOT RUN 844x390 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir
+NOT RUN 844x390 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta
+✓ 844x390 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı {"why13":"✕ Miktar 1–12 tam birim olmalı · Deponda yeterli Nulllit yok (6)","quote":true}
+NOT RUN 844x390 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler
+NOT RUN 844x390 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır
+✓ 844x390 T8 özel hediye ve stok gerekçesi · gerçek dokunma, tek teslim {"initial":0,"spent":3,"gained":3,"receipt":1,"duplicate":false}
+915x412 fikstür {"o":1,"home":30,"st":0,"t1":36,"rare":"nul","strategic":true,"depth":[1,2]}
+✓ 915x412 T1 form: istasyon seçeneği + stok / aylık tablo (kendi + pakt) + özel materyal + hat kapasitesi {"level":"pact","station":"Wynaevos · 🏪 istasyon","cap":"248"}
+NOT RUN 915x412 T2 pakt bozulunca ortak sayıları ? (0 değil); istihbarat ≥3 ile yeniden sayı
+NOT RUN 915x412 T3 alt çubuk: Teklif et görünür, ≥44 px; sanal klavye + odak → ulaşılabilir
+NOT RUN 915x412 T4 istasyondan düzenli sözleşme: TEKLİF ET → legs + konvoy source = istasyon, teslim stokta
+✓ 915x412 T5 özel materyal: MASADA TEKLİF HAZIRLA → cargo + liman çifti, dealQuote ok; 13 birim kapalı {"why13":"✕ Miktar 1–12 tam birim olmalı · Deponda yeterli Nulllit yok (6)","quote":true}
+NOT RUN 915x412 T6 hediye: 1000 alaşım önizlemesi + elle hatta kapasite satırı / kapalı düğmeler
+NOT RUN 915x412 T7 PortPick şeridi lojistik başlığını ve araç düğmelerini örtmez; hız 0 kalır
+✓ 915x412 T8 özel hediye ve stok gerekçesi · gerçek dokunma, tek teslim {"initial":0,"spent":3,"gained":3,"receipt":1,"duplicate":false}
+GEÇEN: 9 KALAN: 0

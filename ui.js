@@ -1838,7 +1838,6 @@ const UI = {
         const [id, r, v] = x.split(':');
         const o = G.emps[+id], e = G.p;
         const amt = +v;
-        if ((e.res[r]||0) < amt){ say('Yetersiz ' + RES[r].n); break; }
         /* P59-BORSA-İLAN.0 R1: hediye anlık aktarım değil, tek yönlü fiziksel kargo; ilişki kazancı yalnız varışta (Commerce.finish gift) */
         const sent=Commerce.sendGift(e,o,r,amt,typeof this.giftPortsFor==='function'?this.giftPortsFor(+id):undefined);   /* LİMAN-HARİTA-SEÇİM.0: elle seçilmişse açık liman çifti */
         if(!sent.ok){say('Hediye gönderilemedi: '+sent.why,'war');break;}
@@ -2525,7 +2524,13 @@ const UI = {
       h += `<div class="bd">${def.n}${def.k==='hab'?` · yaşanabilirlik <b style="color:${hab>=60?'#65e08a':hab>=35?'#ff9b3d':'#ff5f6d'}">%${hab}</b>`:''}${pl.sz?` · boyut ${pl.sz}`:''}</div>`;
       if(strategicDepositKnown(e,s,pl)){
         const ore=STRATEGIC[pl.strategic];
-        h+=`<div class="mini" style="color:${ore.c}">${ore.ico} ${ore.n} yatağı · ${ore.rate}/ay, tam işgücü · ${esc(TECHS[ore.extract].n)}</div>`;
+        const plant=ore.orbit?STRUCTS[ore.orbit]:BUILDINGS[ore.mine];
+        const own=ore.orbit?s.built?.[ore.orbit]===e.id:pl.owner===e.id;
+        const current=own||pVis(s);
+        const built=current&&(ore.orbit?s.built?.[ore.orbit]!==undefined:pl.col?.b?.[ore.mine]>0);
+        const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':built?'Tesis kurulu':ore.orbit?'İnşaat gemisi gerekli':pl.col?'Tesis kurulabilir':'Koloni gerekli';
+        const way=ore.orbit?'Taranmış yatak · '+ore.energy+' enerji/ay':PLANETS[pl.t].k==='gaz'?'Yörünge habitatı ve koloni':'Koloni, işgücü ve enerji bakımı';
+        h+=`<div class="mini materialDeposit" style="color:${ore.c}">${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[ore.extract].n)}</div>`;
       }
       if(typeof ColonyUI!=='undefined')h+=ColonyUI.planet(e,s,pl);
       if(pl.col){
@@ -6234,7 +6239,7 @@ const UI = {
   },
   /* hediye ekranı — ne göndereceğini ve ne kadar olduğunu seçersin */
   giftMenu(id){
-    const e = G.p, o = G.emps[id];
+    const e = G.p, o = G.emps[id];if(!o)return;
     let h = `<div class="mhd"><span>🎁 HEDİYE · ${esc(o.name)}</span></div>
       <div class="mbd"><div class="lead">Hediye gerçek kargo konvoyuyla gider (liman ve açık rota gerekir); ilişki varışta artar.
       Değeri karşı tarafın o kaynağa ne kadar ihtiyaç duyduğuna göre değişir.</div>`;
@@ -6254,13 +6259,19 @@ const UI = {
       for (const v of [200, 500, 1000].filter(v => v <= have)) opts.push({r, v, have});
     }
     const sel0 = this._giftSel && this._giftSel.to===id && opts.find(x=>x.r===this._giftSel.r&&x.v===this._giftSel.v);
-    const sel = sel0 || opts[0];
+    const rareSel=this._giftSel?.to===id&&G.cfg.strategic&&isStrategicResource(this._giftSel.r)?this._giftSel:null;
+    const sel = rareSel || sel0 || opts[0];
     if (sel) this._giftSel = {to:id, r:sel.r, v:sel.v};
     const P = typeof this.giftPortsFor==='function' ? this.giftPortsFor(id) : undefined;
     const cap = P && typeof Commerce!=='undefined' && Commerce.port(e,P.source) ? Math.floor(Commerce.volume(e,P.source,P.target)) : null;
     if (opts.length) h += `<label class="row giftPreviewRow">Liman önizlemesi için hediye <select id="giftPreviewSel">${opts.map(x=>`<option value="${x.r}:${x.v}"${x===sel?' selected':''}>${RES[x.r].ico} ${x.v} ${RES[x.r].n}</option>`).join('')}</select></label>`;
     h += `${typeof this.giftPortsHtml==='function'?this.giftPortsHtml(id):''}`;
     if (cap !== null) h += `<div class="mini giftCap" data-cap="${cap}">Seçilen hattın sefer kapasitesi: ${cap} birim · daha büyük hediye bu hatla gönderilemez</div>`;
+    if(G.cfg.strategic)h+=`<details id="giftRare"${rareSel?' open':''}><summary>Özel materyal hediyesi</summary><div class="mini">Tek yönlü fiziksel kargo. Genişletilmiş hat iki tarafta Galaktik Lojistik ve yakıt ister.</div>
+      <label class="row">Materyal <select id="giftRareRes">${STRATEGIC_IDS.map(r=>`<option value="${r}"${rareSel?.r===r?' selected':''}>${RES[r].ico} ${RES[r].n} · stok ${Math.floor(e.res[r]||0)}</option>`).join('')}</select></label>
+      <label class="row">Miktar <select id="giftRareN">${Array.from({length:12},(_,i)=>`<option${rareSel?.v===i+1?' selected':''}>${i+1}</option>`).join('')}</select></label>
+      <div id="giftRareWhy" class="mini" role="status"></div><button id="giftRareSend" class="abtn pri" data-a="giftDo" disabled>Materyali gönder</button></details>`;
+    else h+='<div class="mini">Bu galakside özel materyaller kapalı.</div>';
     h += `</div><div class="mft">`;
     for (const x of opts){
       const {r, v, have} = x;
@@ -6274,8 +6285,18 @@ const UI = {
     }
     h += `<button class="ch" data-a="closem"><div class="cht">Vazgeç</div></button></div>`;
     this.openModal(h);
-    const ps = document.getElementById('giftPreviewSel');
-    if (ps) ps.addEventListener('change', ()=>{const [r,v]=ps.value.split(':');this._giftSel={to:id,r,v:+v};});
+    const ps=$('giftPreviewSel'),rare=$('giftRare'),rs=$('giftRareRes'),ns=$('giftRareN'),send=$('giftRareSend'),why=$('giftRareWhy');
+    if(ps)ps.addEventListener('change',()=>{const [r,v]=ps.value.split(':');this._giftSel={to:id,r,v:+v};if(rare)rare.open=false;});
+    if(rare){
+      const update=()=>{
+        const r=rs.value,v=+ns.value,have=Math.floor(e.res[r]||0);
+        if(rare.open)this._giftSel={to:id,r,v};
+        const error=Commerce.pairGate(e,o,true)||(have<v?'Yetersiz stok · '+have+' '+RES[r].n:cap!==null&&v>cap?'Seçilen hattın kapasitesi '+cap+' birim':!Commerce.terminals(e).length?'Çıkış için kendi limanın veya istasyonun gerekli':null);
+        send.dataset.x=id+':'+r+':'+v;send.disabled=!!error;
+        why.textContent=error||'Varış limanı, kapasite ve izinler gönderimde denetlenir. Mal yalnız yüklemede kesilir.';
+      };
+      rs.addEventListener('change',update);ns.addEventListener('change',update);rare.addEventListener('toggle',update);update();
+    }
   },
   /* FAZ 5: oyuncunun fısıltı operasyonu — iki hedef seçimi */
   whisperMenu(){
@@ -9769,6 +9790,7 @@ function renderSetup(){
              'togPirate', c.pirates !== false);
     h += tog('🌀 Yıldız Kapıları', 'Hazır ağ vermez. Açıkken devletler kapı inşa edebilir; izinli kapılar hızlı ulaşım ve ikmal sağlar. Kapalıyken yeni inşa ve kullanım yok',
              'togGate', c.gates !== false);
+    h += tog('✧ Özel Materyaller', 'Stratejik yataklar, çıkarma tesisleri ve özel kargo. Kapalıyken standart ekonomi ve üretim sürer', 'togStrategic', c.strategic !== false);
     h += tog('🎲 Rastgele Hikâye Olayları',
       'Maden kazası, salgın, tesadüfi hikâye zincirleri ve galaktik çalkantılar; diplomasi, casusluk, savaş ve keşif devam eder. Bilim anomalileri ayrı ayardır (aşağıda)',
       'togRandomEvents', c.randomEvents !== false);
@@ -9979,6 +10001,7 @@ function setupClickHandler(e){
   else if (a === 'aiOriginChance'){ if([20,35,60,100].includes(+x))CFG.aiOriginChance=+x;safeRenderSetup(); }
   else if (a === 'togPirate'){ CFG.pirates = (CFG.pirates === false); safeRenderSetup(); }
   else if (a === 'togGate'){ CFG.gates = (CFG.gates === false); safeRenderSetup(); }
+  else if (a === 'togStrategic'){ CFG.strategic=CFG.strategic===false;safeRenderSetup(); }
   else if (a === 'togRandomEvents'){ CFG.randomEvents = (CFG.randomEvents === false); safeRenderSetup(); }
   else if (a === 'crisisPower'){
     CFG.crisisPower = x;

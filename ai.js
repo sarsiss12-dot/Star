@@ -1650,7 +1650,7 @@ function aiColonyBuildingNeeds(e,sys,pl,prof,atWar,choose,observer=e,plan){
   if (e.inc.tuk < 1 || e.shortage) need.unshift('fabrika');
   if ((pl.col.b.liman||0) < (prof.eco > .7 ? 2 : 1)) need.push('liman');
   if(!e.crisis && e.inc.ene>8 && e.inc.min>15 && !e.shortage){
-    for(const [key,b] of Object.entries(BUILDINGS))if(b.tech&&e.techs[b.tech] && (!b.u||Object.entries(b.u).every(([res,v])=>(e.inc[res]||0)>v)) && !(pl.col.b[key]||0) && !colonyQueuedOf(pl.col,key))need.push(key);
+    for(const [key,b] of Object.entries(BUILDINGS))if(!b.materialV2&&b.tech&&e.techs[b.tech] && (!b.u||Object.entries(b.u).every(([res,v])=>(e.inc[res]||0)>v)) && !(pl.col.b[key]||0) && !colonyQueuedOf(pl.col,key))need.push(key);
   }
   // bilimci profiller laboratuvarı ciddiye alır, savaşçılar dökümhaneyi
   if (prof.sci > .7) need.push('lab', 'lab');
@@ -1709,7 +1709,7 @@ function aiStrategicEconomyReady(e){
   !e.crisis&&!e.shortage&&e.res.ene>=160&&e.res.min+6*Math.max(0,e.inc?.min||0)>=320&&(e.inc.ene||0)>=0;   /* STRATEJİK-TALEP.1: stok + 6 aylık mineral geliri */
 }
 function aiStrategicNeed(e,key){
- const amount=key==='nul'?4:3;
+ const amount=strategicBatch(key);
  return Math.max(0,Math.ceil(amount-(e.res[key]||0)));
 }
 function aiStrategicSites(e,key){
@@ -1734,6 +1734,8 @@ function aiStrategicSuppliers(e,key){
    const owner=G.emps[p.owner];
    if(owner?.ai&&owner!==e&&p.strategic===key&&p.col?.b?.[STRATEGIC[key].mine]&&!Commerce.pairGate(owner,e))ids.add(owner.id);
   }
+  const orbit=STRATEGIC[key].orbit,owner=orbit?G.emps[s.built?.[orbit]]:null;
+  if(owner?.ai&&owner!==e&&s.planets.some(p=>p.strategic===key&&!p.shattered)&&!Commerce.pairGate(owner,e))ids.add(owner.id);
  }
  // STRATEJİK-TALEP.1: satıcının geçerli ticari ilanı (Commerce.aiStrategicAnnounce); ilişki kapısı bugün yeniden denetlenir.
  for(const [k,v] of Object.entries(e.aiTalk||{})){
@@ -1745,7 +1747,7 @@ function aiStrategicSuppliers(e,key){
 }
 function aiStrategicResearch(e,branch){
  if(!aiStrategicEconomyReady(e)||branch==='top')return null;
- for(const key of STRATEGIC_IDS){
+ for(const key of PILOT_STRATEGIC_IDS){
   const material=STRATEGIC[key],id=branch==='muh'?material.extract:material.apply;
   if(!researchReady(e,id))continue;
   const local=aiStrategicSites(e,key);
@@ -1771,7 +1773,7 @@ function aiStrategicPrerequisite(e,branch){
 }
 function aiStrategicPrerequisitePure(e,branch){
  const ara=Math.max(0,e.inc?.ara||0);
- for(const key of STRATEGIC_IDS){
+ for(const key of PILOT_STRATEGIC_IDS){
   const apply=STRATEGIC[key].apply;
   if(e.techs[apply]||researchReady(e,apply))continue;
   const route=researchRoute(e,apply);if(!route.ok)continue;
@@ -1789,11 +1791,32 @@ function aiStrategicRefocus(e,branch){
  const pick=aiStrategicResearch(e,branch);
  return !!pick&&pick!==e.rq[branch]&&setResearchCurrent(e,branch,pick);
 }
+function aiMaterialProject(e,key){
+ const material=STRATEGIC[key];
+ if(!e.techs[material.apply]||e.res.min<440||e.res.ala<150)return null;
+ if(key==='bio'&&['makine','litoit'].includes(RACES[e.race].bio))return null;
+ const B=BUILDINGS[material.project];
+ for(const c of e.colonies){
+  const s=G.sys[c.s],p=s?.planets[c.p];
+  if(!p?.col||p.owner!==e.id||s.cr>0||p.col.q?.length)continue;
+  if(!B){if(!strategicStructureIssue(e,s,material.project))return {s,p};continue;}
+  if((p.col.b[material.project]||0)>=B.max||colonyStaffing(p.col)<.7||colonyUsed(p.col)>=colonySlots(p.col,e,p))continue;
+  if(key==='exp'&&(e.inc.ene||0)>40||key==='bio'&&(e.inc.yiy||0)>18||
+     key==='nan'&&(e.inc.min||0)<5||key==='qcr'&&(e.inc.ara||0)>140)continue;
+  return {s,p};
+ }
+ return null;
+}
+function aiMaterialOrbitInUse(e,key){
+ return !!STRATEGIC[key].orbit&&(strategicOrbitalSites(e).includes(key)||
+    Object.values(G.construction?.queues||{}).some(q=>q.some(t=>t.empire===e.id&&t.key===STRATEGIC[key].orbit)));
+}
 function aiStrategicBuild(e){
  if(!aiStrategicEconomyReady(e))return;
  for(const key of STRATEGIC_IDS){
   const material=STRATEGIC[key];
-  if(!e.techs[material.extract]||(e.res[key]||0)>=12)continue;
+  if(!material.mine||!e.techs[material.extract]||(e.res[key]||0)>=(material.sites?strategicBatch(key)*2:12))continue;
+  if(material.sites&&(!aiMaterialProject(e,key)||key==='bio'&&((e.res.yiy||0)<40||(e.inc.yiy||0)<2)))continue;
   const site=aiStrategicSites(e,key).find(x=>!x.s.cr&&!x.p.col.q?.length&&colonyStaffing(x.p.col)>=.65&&buildingOrderCost(e,x.p,material.mine));
   if(site&&e.res.ala>=100&&e.res.min-buildingCost(e,material.mine).min>=250&&queueBuilding(e,site.s,site.p,material.mine))return;
  }
@@ -1806,6 +1829,12 @@ function aiStrategicBuild(e){
    const s=G.sys[c.s],p=s.planets[c.p];
    if(p.owner===e.id&&!s.cr&&!p.col?.q?.length&&queueBuilding(e,s,p,'aether_reaktor'))return;
   }
+ }
+ if(strategicWorldV2())for(const key of V2_STRATEGIC_IDS){
+  const material=STRATEGIC[key];
+  if(!BUILDINGS[material.project]||aiStrategicNeed(e,key))continue;
+  const site=aiMaterialProject(e,key);
+  if(site&&queueBuilding(e,site.s,site.p,material.project))return;
  }
  if(e.techs.f_hiperkalkan&&!aiStrategicNeed(e,'nul')&&e.res.ala>=500&&e.inc.ene>=SHIPS.hzir.up&&fleetUsage(e)+SHIPS.hzir.sz<=e.cap*.9){
   const yard=e.colonies.map(c=>G.sys[c.s]).find(s=>s.owner===e.id&&!s.cr&&!s.queue.length&&hasYard(s));
@@ -3231,8 +3260,18 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
   const karsilar = k => {
     const c = structCost(e, k);
     const pay = STRUCTS[k].mega ? 1.02 : 1.25;   // harikada tam bütçe yeter
-    return Object.keys(c).every(r => (e.res[r] || 0) >= c[r] * pay);
+    return Object.keys(c).every(r => (e.res[r] || 0) >= c[r] * (isStrategicResource(r)?1:pay));
   };
+  if(sys.surv.includes(e.id)&&strategicWorldV2()&&aiStrategicEconomyReady(e)&&!plan.critical){
+    if(sys.owner===e.id&&(e.res.neu||0)>=strategicBatch('neu')&&allowed('notron_kale')&&karsilar('notron_kale'))return 'notron_kale';
+    for(const p of sys.planets){
+      const key=p.strategic,m=STRATEGIC[key];
+      if(m?.orbit&&aiStrategicNeed(e,key)&&allowed(m.orbit)&&karsilar(m.orbit)&&!aiMaterialOrbitInUse(e,key)&&aiMaterialProject(e,key)){
+        const upkeep=strategicOrbitalSites(e).reduce((sum,k)=>sum+STRATEGIC[k].energy,0);
+        if((e.inc.ene||0)>=upkeep+m.energy+5)return m.orbit;
+      }
+    }
+  }
   const P = (typeof personaOf === 'function') ? personaOf(e) : null;
   const prof = aiProfile(e);
 
@@ -3305,6 +3344,8 @@ function aiConstructionCandidate(e,f,budget={routes:6}){
   let benefit=0;for(const [r,v]of Object.entries(S.g||{}))benefit+=v*(1+(plan.rows[r]?.urgency||0)/8);
   if(key==='dyson')benefit+=45*(1+plan.rows.ene.urgency/8);
   if(key==='platform')benefit+=threatAtKnown(sy)*.05;
+  if(S.deposit)benefit+=STRATEGIC[S.deposit].rate*9;
+  if(S.material)benefit+=S.def/30;
   if(key==='tersane_h'&&!inventory.yards.length)benefit+=25;
   if(key==='karakol')benefit+=5; // claim has a real access benefit, no fabricated income
   const distance=dist(G.sys[f.sys],sy),score=benefit*20+(record.owner===e.id?40:0)-distance*.2-(cost.min||0)*.03-(cost.ala||0)*.08;

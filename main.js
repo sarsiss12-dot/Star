@@ -77,13 +77,39 @@ const RES = {
 const BASE_RESOURCE_IDS = Object.freeze(Object.keys(RES));
 const STRATEGIC = Object.freeze({
   nul:{n:'Nulllit',k:'NUL',c:'#9bb7ff',ico:'✧',terrain:'hab',mine:'nullit_ocagi',extract:'m_nullit',apply:'f_hiperkalkan',rate:1},
-  aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',fallback:'olu',mine:'aether_ayirici',extract:'m_aether',apply:'f_aether',rate:1.25}
+  aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',fallback:'olu',mine:'aether_ayirici',extract:'m_aether',apply:'f_aether',rate:1.25},
+  qcr:{n:'Kuantum Kristali',k:'KUA',c:'#c6b1ff',ico:'◇',sites:[['buz'],['cor','alp','kut']],orbit:'kuantum_madeni',extract:'m_robot',apply:'f_sensor',project:'kuantum_lab',amount:3,rate:0.75,energy:5},
+  neu:{n:'Nötroniyum',k:'NÖT',c:'#c6d2e3',ico:'▣',sites:[['ast'],['cor','vol']],orbit:'notron_platformu',extract:'m_dokum',apply:'m_zirh2',project:'notron_kale',amount:4,rate:0.5,energy:8},
+  nan:{n:'Nanomateryal',k:'NAN',c:'#ffd195',ico:'✣',sites:[['mak','kur','col'],['sav','tun','alp']],mine:'nano_isleme',extract:'m_robot',apply:'m_dokum',project:'nano_dokum',amount:3,rate:1},
+  exp:{n:'Egzotik Plazma',k:'PLZ',c:'#ff8f82',ico:'ϟ',sites:[['gaz','bzd'],['vol','tok']],orbit:'plazma_toplayici',extract:'f_reaktor',apply:'f_sensor',project:'plazma_hucresi',amount:3,rate:1.25,energy:7},
+  bio:{n:'Biyomadde',k:'BİY',c:'#9be8a7',ico:'✿',sites:[['oky','tro','sul','gay'],['sav','col','kur']],mine:'biyomadde_tesisi',extract:'t_tarim',apply:'t_yonetim',project:'biyomadde_bahcesi',amount:3,rate:1.5}
 });
 const STRATEGIC_IDS = Object.freeze(Object.keys(STRATEGIC));
+const PILOT_STRATEGIC_IDS = Object.freeze(['nul','aet']);
+const V2_STRATEGIC_IDS = Object.freeze(STRATEGIC_IDS.filter(k=>STRATEGIC[k].sites));
+const STRATEGIC_V2_WORLDS = new WeakMap();
+const STRATEGIC_SITE_SYSTEMS = new WeakMap();
+function strategicSiteSystems(key){
+  let byKey=STRATEGIC_SITE_SYSTEMS.get(G.sys);
+  if(!byKey){
+    byKey=Object.create(null);
+    for(const s of G.sys)for(const p of s.planets)if(isStrategicResource(p.strategic)){
+      (byKey[p.strategic]||=new Set()).add(s);
+    }
+    STRATEGIC_SITE_SYSTEMS.set(G.sys,byKey);
+  }
+  return byKey[key]||[];
+}
+function strategicWorldV2(){
+  if(!G.cfg?.strategic)return false;
+  if(!STRATEGIC_V2_WORLDS.has(G.sys))STRATEGIC_V2_WORLDS.set(G.sys,G.sys.some(s=>s.planets.some(p=>!!STRATEGIC[p.strategic]?.sites)));
+  return STRATEGIC_V2_WORLDS.get(G.sys);
+}
+function strategicBatch(key){return STRATEGIC[key]?.amount||(key==='nul'?4:3);}
 Object.assign(RES,STRATEGIC);
 function isStrategicResource(key){return Object.hasOwn(STRATEGIC,key);}
 function strategicDepositKnown(e,sys,pl){
-  return !!pl.strategic && (pl.owner===e.id || sys.surv.includes(e.id));
+  return !!G.cfg?.strategic&&isStrategicResource(pl.strategic)&&(pl.owner===e.id||sys.surv?.includes(e.id)===true);
 }
 /* kaynak rozeti — her yerde aynı görünsün */
 function resTag(r, v){
@@ -283,7 +309,13 @@ const BUILDINGS = {
   liman  :{n:'Ticaret Limanı',     c:{min:180}, up:0, g:{ene:4,etk:.4}, max:3, d:'Enerji ve etki üretir, ticaret ağı kapasitesini +2 artırır.'},
   nullit_ocagi:{n:'Nulllit Ocağı',c:{min:180,ala:30},up:2,g:{},max:1,tech:'m_nullit',deposit:'nul',d:'Nulllit yatağında ayda 1 birim. İşgücüne göre azalır.'},
   aether_ayirici:{n:'Aether Ayırıcısı',c:{min:220,ala:35},up:3,g:{},max:1,tech:'m_aether',deposit:'aet',d:'Aether yatağında ayda 1,25 birim. İşgücüne göre azalır.'},
-  aether_reaktor:{n:'Aether Reaktörü',c:{min:240,ala:45,aet:3},up:1,g:{ene:12,ara:4},max:1,tech:'f_aether',strategic:true,d:'Ayda 12 enerji ve 4 araştırma üretir. İnşa sırasında 3 Aether Gazı tüketir.'}
+  aether_reaktor:{n:'Aether Reaktörü',c:{min:240,ala:45,aet:3},up:1,g:{ene:12,ara:4},max:1,tech:'f_aether',strategic:true,d:'Ayda 12 enerji ve 4 araştırma üretir. İnşa sırasında 3 Aether Gazı tüketir.'},
+  kuantum_lab:{materialV2:true,n:'Kuantum Ölçüm Laboratuvarı',c:{min:200,ala:35,qcr:3},up:3,g:{ara:9},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 9 araştırma. İnşa ederken 3 Kuantum Kristali harcar.'},
+  nano_isleme:{materialV2:true,n:'Nanomateryal İşleme Tesisi',c:{min:150,ala:35},up:3,g:{},max:1,tech:'m_robot',deposit:'nan',d:'Ayda 1 Nanomateryal. Gezegenin işgücüne bağlı.'},
+  nano_dokum:{materialV2:true,n:'Nanolif Döküm Hattı',c:{min:180,ala:40,nan:3},up:3,g:{ala:7},u:{min:5},max:1,tech:'m_dokum',strategic:true,d:'Tam işgücünde ayda 5 mineral işler ve 7 alaşım üretir. İnşa ederken 3 Nanomateryal harcar.'},
+  plazma_hucresi:{materialV2:true,n:'Plazma Depolama Hücresi',c:{min:210,ala:45,exp:3},up:2,g:{ene:18},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 18 enerji. İnşa ederken 3 Egzotik Plazma harcar.'},
+  biyomadde_tesisi:{materialV2:true,n:'Biyomadde Kültür Tesisi',c:{min:130,ala:25},up:2,g:{},max:1,tech:'t_tarim',deposit:'bio',d:'Ayda 1,5 Biyomadde; üretim için 2 yiyecek gerekir. Gezegenin işgücüne bağlı.'},
+  biyomadde_bahcesi:{materialV2:true,n:'Kapalı Yaşam Bahçesi',c:{min:160,ala:25,bio:3},up:2,g:{yiy:12},max:1,tech:'t_yonetim',strategic:true,d:'Tam işgücünde ayda 12 yiyecek. İnşa ederken 3 Biyomadde harcar.'}
 };
 
 /* ---------- teknoloji ---------- */
@@ -1488,6 +1520,7 @@ function assignRivalPersonas(cfg){
  });
 }
 function setupConfigError(cfg){
+ if(cfg.strategic!==undefined&&typeof cfg.strategic!=='boolean')return 'Özel materyal ayarı geçersiz.';
  if(!SIZES[cfg.size]||SIZES[cfg.size].available===false||(cfg.shape!==undefined&&!SHAPES[cfg.shape]))return 'Geçersiz galaksi boyutu veya şekli.';
  if(cfg.planetMul!==undefined&&!PLANET_MULS.includes(cfg.planetMul))return 'Kolonileştirilebilir gezegen çarpanı geçersiz.';
  if(cfg.tension!==undefined&&!(Object.hasOwn(TENSION_LEVELS,cfg.tension)&&cfg.tension!=='dengeli'))return 'Galaktik gerilim geçersiz.';   // BETA-WAR-GOALS.0
@@ -2313,7 +2346,7 @@ function assignStrategicDeposits(seed){
   // An independent stream leaves the galaxy, luxuries and simulation RNG intact.
   const rnd=mulberry32(seed^0x61c09fea),used=new Set();
   const count=Math.max(2,Math.round(G.sys.length/45));
-  for(const key of STRATEGIC_IDS){
+  for(const key of PILOT_STRATEGIC_IDS){
     let remaining=count;
     const material=STRATEGIC[key];
     for(const terrain of [material.terrain,material.fallback]){
@@ -2326,6 +2359,22 @@ function assignStrategicDeposits(seed){
         planets[Math.floor(rnd()*planets.length)].strategic=key;
         used.add(s.id);
         if(--remaining===0)break;
+      }
+    }
+  }
+
+  for(const [index,key] of V2_STRATEGIC_IDS.entries()){
+    const material=STRATEGIC[key],roll=mulberry32(seed^Math.imul(index+1,0x6a09e667));
+    let remaining=Math.max(2,Math.round(G.sys.length/(key==='neu'?54:44)));
+    for(const terrain of material.sites){
+      if(!remaining)break;
+      const sites=G.sys.filter(s=>s.owner<0&&!used.has(s.id)&&s.planets.some(p=>!p.col&&terrain.includes(p.t)));
+      shuffle(roll,sites);
+      for(const s of sites){
+        const bodies=s.planets.filter(p=>!p.col&&terrain.includes(p.t));
+        bodies[Math.floor(roll()*bodies.length)].strategic=key;
+        used.add(s.id);
+        if(!--remaining)break;
       }
     }
   }
@@ -5273,6 +5322,14 @@ function territoryOwnerSet(place, owner){
   }
   if (place.owner !== owner){place.shareRev = (place.shareRev || 0) + 1;if(place.col&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive)){delete place.col.crisisPolicy;delete place.col.internalWarning;}if(typeof DIPLO_MAP_CACHE!=='undefined')DIPLO_MAP_CACHE=null;}
   if(place.owner!==owner&&owner>=0&&place.col&&typeof place.col==='object'&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive))initializeColonyAutomation(place.col);
+  if(place.planets&&place.owner!==owner&&place.built){
+    for(const key of Object.keys(place.built)){
+      const S=STRUCTS[key];
+      if(!S?.deposit&&!S?.material)continue;
+      if(owner>=0)place.built[key]=owner;
+    }
+    G._structAt=-1;
+  }
   place.owner = owner;
 }
 function captureSystem(sys, byId, cause = 'conquest', onlyPlanet = null){
@@ -5519,6 +5576,10 @@ const STRUCTS = {
               d:'MEGA YAPI · Uzak bir sisteme kilitlenir: o sistem ve 2 hiperyol ' +
                 'mesafesindeki her şey canlı görünür. Gözlenen taraf fark ederse ' +
                 'sensörleri körleyebilir.'},
+  kuantum_madeni:{n:'Kuantum Kristali Madeni',ico:'◇',c:{min:190,ala:40},ay:7,on:['sys'],tech:'m_robot',deposit:'qcr',d:'Taranan kristal yatağında, kolonisiz yörüngeden ayda 0,75 kristal. Ayda 5 enerji.'},
+  notron_platformu:{n:'Nötroniyum Çıkarma Platformu',ico:'▣',c:{min:270,ala:65},ay:10,on:['sys'],tech:'m_dokum',deposit:'neu',d:'Ayda 0,5 Nötroniyum, 8 enerji. Ağır cevher çıkarma işi daha uzun sürer.'},
+  plazma_toplayici:{n:'Egzotik Plazma Toplayıcısı',ico:'ϟ',c:{min:210,ala:45},ay:8,on:['sys'],tech:'f_reaktor',deposit:'exp',d:'Gaz veya sıcak gezegenin yörüngesinden ayda 1,25 plazma. Ayda 7 enerji.'},
+  notron_kale:{n:'Nötroniyum Kalkan Platformu',ico:'▣',c:{min:300,ala:135,neu:4},ay:10,on:['sys'],tech:'m_zirh2',sp:'def',def:300,material:'neu',d:'4 Nötroniyumla kurulan alternatif platform. +300 sistem savunması.'},
   dyson    :{n:'Dyson Küresi',          ico:'☀', c:{min:1800, ala:700}, ay:30,
               on:['star'], sp:'dyson', mega:1,
               d:'MEGA YAPI · Yıldızı kuşatır, devasa enerji üretir (+45 enerji).'}
@@ -5528,6 +5589,7 @@ function structAllowed(e, sys, key){
   const S = STRUCTS[key];
   if (key === 'kapi' && G.cfg?.gates === false) return false;
   if (!S || (S.tech&&!e.techs[S.tech])) return false;
+  if ((S.deposit||S.material)&&strategicStructureIssue(e,sys,key)) return false;
   if (sys.work && sys.work.some(w=>w.key===key)) return false;
   if (sys.built && sys.built[key] !== undefined) return false;
   // sahiplik: karakol dışındaki yapılar kendi ya da sahipsiz sistemde
@@ -5539,6 +5601,19 @@ function structAllowed(e, sys, key){
   if (S.on.includes('star')) return !sys.star.ozel;
   // gezegen türü gerektirenler
   return sys.planets.some(p => S.on.includes(PLANETS[p.t].k));
+}
+function strategicStructureIssue(e,sys,key){
+  const S=STRUCTS[key];
+  if(!S?.deposit&&!S?.material)return null;
+  if(!G.cfg.strategic)return 'Özel materyaller bu galakside kapalı';
+  if(!strategicWorldV2())return 'Bu eski galakside yeni materyal yatakları üretilmedi';
+  if(!sys||sys.owner>=0&&sys.owner!==e.id)return 'Yalnız kendi veya sahipsiz sisteminde kurulabilir';
+  if(sys.cr>0)return 'Çatışma / abluka sürüyor';
+  if(S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&strategicDepositKnown(e,sys,p)))return 'Bu sistemde taranmış uygun yatak yok';
+  if(!e.techs[S.tech])return 'Gereken araştırma: '+TECHS[S.tech].n;
+  if(sys.built?.[key]!==undefined)return 'Tesis zaten kurulu';
+  if(sys.work?.some(w=>w.key===key))return 'Tesis inşa ediliyor';
+  return null;
 }
 /* ═══ FAZ 77C: KALE DOKTRİNİ TAM BAĞLANTI ═══
    Savunma yapılarının maliyeti −%40. Hangi yapıların "kale"
@@ -5609,11 +5684,12 @@ function structTick(dt){
       sys.work.splice(i, 1);
       const e = G.emps[w.e];
       if (!e || e.dead) continue;
+      const S = STRUCTS[w.key];
+      if((S.deposit||S.material)&&(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)))continue;
       sys.built = sys.built || {};
       sys.built[w.key] = e.id;
       if(Number.isSafeInteger(w.remoteTask)&&typeof RemoteConstruction!=='undefined')RemoteConstruction.completed(sys,w);
       G._structAt = -1;                     // indeks geçersiz
-      const S = STRUCTS[w.key];
       if (S.sp === 'claim' && sys.owner < 0) territoryOwnerSet(sys, e.id);
       if (S.sp === 'def') sys.def = sysDefense(sys);
       recalcMods(e);
@@ -5624,6 +5700,8 @@ function structTick(dt){
 /* Yapıların imparatorluk geneli etkileri.
    Eskiden her imparatorluk için TÜM galaksi taranıyordu (9×88 geçiş).
    Artık ay başına tek geçişte hepsi birden hesaplanıp önbelleğe alınır. */
+const STRUCT_MATERIAL_SITES=new WeakMap();
+function strategicOrbitalSites(e){return STRUCT_MATERIAL_SITES.get(structBonus(e))||[];}
 function rebuildStructIndex(){
   const idx = {};
   for (const sys of G.sys){
@@ -5634,6 +5712,10 @@ function rebuildStructIndex(){
       const S = STRUCTS[k];
       if (!S) continue;
       const b = idx[owner] || (idx[owner] = {min:0, ene:0, ara:0, role:0, sensor:0, gate:[], dyson:0});
+      if(S.deposit&&G.cfg.strategic&&G.emps[owner]?.techs[S.tech]&&(sys.owner<0||sys.owner===owner)&&!sys.cr&&sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)){
+        if(!STRUCT_MATERIAL_SITES.has(b))STRUCT_MATERIAL_SITES.set(b,[]);
+        STRUCT_MATERIAL_SITES.get(b).push(S.deposit);
+      }
       if (S.g) for (const r in S.g){
         let kat = 1;
         /* ═══ FAZ 77C: YILDIZ YİYEN CEZASI ═══
@@ -5670,7 +5752,7 @@ function structDefense(sys){
   if (sys.built) for (const k in sys.built){
     if (sys.built[k] === undefined) continue;
     const S = STRUCTS[k];
-    if (S && S.def) d += S.def;
+    if (S && S.def && (!S.material||G.cfg.strategic&&G.emps[sys.built[k]]?.techs[S.tech])) d += S.def;
   }
   return d;
 }
@@ -9241,7 +9323,7 @@ function forceRedraw(sebep){
    Son 40 olay/hata. Üretim ekranını kaplamaz; Ayarlar → 🩺
    Tanılama'dan görülür. runRecovery'den ÖNCE tanımlı olmalı. */
 /* FAZ 86C.4H-R4: çalışan sürüm kimliği — tanı raporunun başında. */
-const BUILD_ID = '96h10p58';
+const BUILD_ID = '96h10p58m2';
 const DIAG_MAX = 40;
 const DIAG = [];
 function logDiag(tur, mesaj){

@@ -1,0 +1,67 @@
+{
+  "size": "ulu",
+  "seed": 11,
+  "strategic": false,
+  "ai": 9,
+  "requested": 30,
+  "elapsed": 900,
+  "sha": "d38cf6f1de3d13e7ae695de45bf65f287ad6b3f60973881c768a9b2cfc786db1",
+  "loaded": true,
+  "rngAfterLoad": true,
+  "sameBytesOnLoad": true,
+  "captures": [
+    {
+      "day": 900,
+      "resources": {
+        "nul": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "bio": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        }
+      },
+      "rng": 581383668,
+      "active": 4
+    }
+  ],
+  "ever": {},
+  "projects": {},
+  "signed": {},
+  "lastDelivery": {}
+}
