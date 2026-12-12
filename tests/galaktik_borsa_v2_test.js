@@ -13,6 +13,7 @@ function world(){
  G.council={name:'Sınama',founder:0,members:G.emps.map(e=>e.id),laws:{borsaKur:true},targeted:{},treasury:0,president:0,termStart:G.day,terms:{0:1},voteIn:12,vote:null,dead:false};
  for(const e of G.emps){Object.assign(e.res,{ene:5000,min:5000,ala:5000,yiy:5000,tuk:5000,etk:500});Object.assign(e.inc,{ene:25,min:25,ala:25,yiy:25,tuk:25});}
  for(const id of [0,3]){G.sys[id].planets[0].col.pop=180;G.sys[id].planets[0].col.b.liman=5;}
+ EconomyLedger.start();
  const v2Sail=n=>{for(let i=0;i<n;i++)advanceCargo(1);};
  const v2Quick=(sat,al,v)=>marketTrade(G.p,sat,al,v,marketQuote(sat,al,v).stamp);`);
  return h;
@@ -114,6 +115,43 @@ test('A Save8 yeni kur sayacı ve hacim kotası tekrar yüklemede tek',()=>{
  })()`);
  assert.equal(r.ok,true);assert.equal(r.R,true);assert.equal(r.R2,true);assert.equal(r.stable,true);
  assert.equal(r.left,r.left2);assert.equal(r.rng,true);assert.equal(r.repeat.ok,false);
+});
+test('C/D Save8 N/R/R2 · yoldaki parçalar ve özel yük, tek teslim ve tek kayıp',()=>{
+ const results=[];
+ for(const arm of ['N','R','R2']){
+  const h=world();
+  const r=J(h,`(()=>{const n=terms();n.give[0].v=150;n.want[0].r=STRATEGIC_IDS[0];n.want[0].v=1;
+   const key=n.want[0].r;G.emps[1].res[key]=25;G.p.res[key]=.75;G.emps[1].inc[key]=2;
+   if(!executeDeal(n))return {why:dealQuote(n).reasons};
+   v2Sail(3);const start=serialize(),rng=RND_STATE;
+   for(let i=0;i<${{N:0,R:1,R2:2}[arm]};i++)if(!deserialize(serialize()))return {load:false,error:SAVE_LOAD_REJECT};
+   const parts=G.commerce.convoys.filter(v=>v.r==='min'),remaining=G.emps[0].res.min;
+   const lost=Commerce.finish(parts[0],'destroyed','Kontrollü parça kaybı');
+   v2Sail(24);const end=JSON.parse(serialize());
+   return {started:true,res:G.emps.slice(0,2).map(e=>[e.res.min,e.res[key]]),lost,remaining,
+    convoy:G.commerce.convoys.map(v=>[v.id,v.amount,v.loaded,v.delivered,v.lost,v.receipt,v.status]),
+    rng:RND_STATE,rngStable:rng===RND_STATE,repeat:Commerce.finish(parts[0],'destroyed','yinelenen'),
+    save:JSON.stringify([end.commerce,end.emps.slice(0,2).map(e=>e.res),end.rs])};
+  })()`);
+  assert.equal(r.started,true,JSON.stringify(r));assert.equal(r.lost,true);assert.equal(r.repeat,false);
+  assert.equal(r.res[1][0],5050);assert.equal(r.res[0][1],1.75);assert.equal(r.remaining,4850);
+  results.push(r);
+ }
+ assert.deepEqual(results[1],results[0]);assert.deepEqual(results[2],results[0]);
+ const {save,...row}=results[0];console.log(JSON.stringify(row));
+});
+test('D kapalı stratejik ayar, savaş ve ambargo düzenli kargoyu atomik reddeder',()=>{
+ const h=world();
+ const r=J(h,`(()=>{const a=G.p,b=G.emps[1],key=STRATEGIC_IDS[0];a.res[key]=20;a.inc[key]=2;
+  const n=terms();n.give[0].r=key;n.give[0].v=2;
+  const attempt=()=>{const before=serialize(),ok=executeDeal(n),after=serialize();
+   return {ok,same:before===after,diff:Object.keys(JSON.parse(before)).filter(k=>JSON.stringify(JSON.parse(before)[k])!==JSON.stringify(JSON.parse(after)[k]))};};
+  G.cfg.strategic=false;EconomyLedger.start();dealQuote(n);const off=attempt();G.cfg.strategic=true;EconomyLedger.start();
+  a.war[b.id]=true;const war=attempt();a.war[b.id]=false;
+  a.embargo[b.id]=G.day+30;const embargo=attempt();
+  return {off,war,embargo};
+ })()`);
+ console.log(JSON.stringify(r));for(const row of Object.values(r))assert.deepEqual(row,{ok:false,same:true,diff:[]});
 });
 test('A AI gerçek açık için fiyat ve eldeki rezervle tek acil işlem yapar',()=>{
  const h=world();

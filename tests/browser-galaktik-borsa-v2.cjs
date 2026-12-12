@@ -42,7 +42,7 @@ async function run(){
     const before=await page.evaluate(()=>({tuk:G.p.res.tuk,min:G.p.res.min,rng:RND_STATE,seq:G.market.instantSeq||0}));
     const quote=await page.locator('#instantQuote').innerText();
     assert.match(quote,/100 Tüketim Malı ver/);assert.match(quote,/komisyon %28/);
-    const state=await page.evaluate(()=>({form:UI.instantState().amount,entry:$('instantMarket'),body:document.querySelector('.mktHome .dpBody')}).form);
+    const state=await page.evaluate(()=>UI.instantState().amount);
     assert.equal(state,100);
     await btn('instantCommit').scrollIntoViewIfNeeded();
     const crop=await btn('instantCommit').boundingBox();
@@ -59,6 +59,35 @@ async function run(){
     const entry=page.locator('[data-a="mktTab"][data-x="list"]');
     if(touch)await entry.tap();else await entry.click();
     assert.equal(await page.locator('.mktBoard[data-view="list"]').count(),1);
+    if(width===800){
+     const f=await page.evaluate(()=>{
+      const a=G.p,b=G.emps[1],home=G.sys[a.home],origin=home.planets.find(p=>p.col&&p.owner===a.id);
+      const neighbor=home.lanes.map(i=>G.sys[i]).find(s=>s.owner<0&&s.planets.length&&!s.planets.some(p=>p.col));
+      origin.col.b.liman=2;origin.col.pop=120;const p=neighbor.planets[0];
+      p.owner=b.id;p.col=JSON.parse(JSON.stringify(origin.col));p.col.e=b.id;
+      b.colonies.push({s:neighbor.id,p:0});neighbor.owner=b.id;
+      for(const s of [home,neighbor])for(const id of [a.id,b.id])if(!s.seen.includes(id))s.seen.push(id);
+      for(const [e,o] of [[a,b],[b,a]]){
+       (e.contact||={})[o.id]=true;(e.rel||={})[o.id]=80;(e.intel||={})[o.id]=3;
+       (e.war||={})[o.id]=false;e.civics=[];
+      }
+      b.ai=false;b.res.ene=5000;b.inc.ene=200;a.res.yiy=3200;a.inc.yiy=-15;a.res.etk=300;
+      const r=Commerce.boardPost(a,{side:'buy',r:'ene',v:100,mode:'monthly',every:30,months:12,price:{r:'yiy',v:78},days:0});
+      const bid=Commerce.boardBid(b,r.id,null);a.res.yiy=0;
+      return {r,bid,count:Commerce.state().contracts.length};
+     });
+     assert(f.r.ok&&f.bid.ok,JSON.stringify(f));
+     await page.locator('[data-a="mktTab"][data-x="offers"]').tap();
+     const pay=page.locator('.mktPay').first();
+     assert.match(await pay.innerText(),/78 gerekli · 0 mevcut · 78 eksik/);
+     const accept=page.locator('[data-a="mktAccept"]').first();
+     assert.equal(await accept.getAttribute('aria-disabled'),'true');
+     await accept.tap({force:true});
+     const pending=await page.evaluate(id=>({st:Commerce.boardGet(id).st,food:G.p.res.yiy,count:Commerce.state().contracts.length}),f.r.id);
+     assert.deepEqual(pending,{st:'open',food:0,count:f.count});
+     await page.screenshot({path:path.join(out,'ilk-yuk-800x360.png')});
+     console.log(JSON.stringify({firstLoad:await pay.innerText(),pending}));
+    }
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({width,height,touch,quote,result,before,after,crop}));
    }finally{await ctx.close();}

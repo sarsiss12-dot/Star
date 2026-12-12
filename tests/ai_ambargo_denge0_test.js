@@ -38,7 +38,11 @@ var A=G.emps[1],B=G.emps[2],H=G.p;
 function pers(e,k){e.mizac=k;e._pers=null;e._persAt=-1;}
 function trust(e,o,t,k){e.mem[o.id]=[{k:k||'kervanYagma',v:t-((o.mods&&o.mods.trustStart)||0),t:G.memAge}];}
 function portOf(e){return e.id===0?0:e.id===1?3:2;}
-function ties(a,b,kind){if(kind==='none')return;a.pact[b.id]=b.pact[a.id]=true;if(kind==='contract'){const ok=executeDeal(terms(a.id,b.id,portOf(a),portOf(b)));if(!ok)throw Error('fikstür sözleşmesi');}}
+function ties(a,b,kind){if(kind==='none')return;a.pact[b.id]=b.pact[a.id]=true;if(kind==='contract'){
+ const deal=terms(a.id,b.id,portOf(a),portOf(b));
+ a.res.min=Math.max(a.res.min,12*12);b.res.ene=Math.max(b.res.ene,8*12);
+ if(!executeDeal(deal))throw Error('Fikstür sözleşmesi: '+dealQuote(deal).reasons.join(' / '));
+}}
 function emb(a,b){return !!(a.embargo&&a.embargo[b.id]);}
 function yaptirim(e,o){return (e.mem[o.id]||[]).filter(m=>m.k==='yaptirim').length;}
 function month(n=1){for(let i=0;i<n;i++){G.day+=30;G.memAge++;embargoTick();}}
@@ -194,7 +198,7 @@ test('C2 · iki yön temiz: izin geri döner, pakt kendiliğinden dönmez; AI–
   if(r.pact)assert.deepEqual(r.st1,['active'],'pakt dönünce sözleşme mevcut 10 günlük denetimle canlanır');
   /* insan ortak: yalnız gelen kutusu teklifi, pakt yok */
   const h2=world();
-  const q=J(h2,`(()=>{H.pact[A.id]=A.pact[H.id]=true;if(!executeDeal(terms(1,0,3,0)))throw Error('fikstür');trust(A,H,-90,'ihanet');embargoTick();for(const c of G.commerce.contracts)c.next=G.day+1;advanceCargo(1);
+  const q=J(h2,`(()=>{ties(A,H,'contract');trust(A,H,-90,'ihanet');embargoTick();for(const c of G.commerce.contracts)c.next=G.day+1;advanceCargo(1);
     A.mem={};setEmbargo(A,H,false);const n0=(G.inbox||[]).length;AIDiagnostics.reset();Commerce.aiTick();
     return {pact:!!(A.pact[H.id]||H.pact[A.id]),inbox:(G.inbox||[]).length-n0,n:notes().filter(s=>s.actor===1&&s.partner===0).map(s=>s.code),st:G.commerce.contracts.map(c=>c.status)};})()`);
   console.log('C2 insan '+JSON.stringify(q));

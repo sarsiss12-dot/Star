@@ -100,4 +100,20 @@ test('B8 yayın sınırı (tembel sıra) = Commerce.boardOnceCap: fikstür varya
   const rows=JSON.parse(n.run('JSON.stringify(res)'));const bad=rows.filter(x=>x[2]!==x[3]);
   assert.equal(bad.length,0,'eşitsiz: '+JSON.stringify(bad.slice(0,5)));assert(rows.length>=30&&rows.some(x=>x[2]>0),'doğal dünyada pozitif sınır da sınandı: '+JSON.stringify(rows.slice(0,8)));});
 
+test('B9 liman seçimi yalnız izleyicinin tanıdığı limanı taşır; ambargo kullanımı durdurur',()=>{
+  const h=mpWorld();
+  const r=J(h,`(()=>{const get=e=>{
+     const peer=MP.state.players.get(MP.state.slots.get(e.id));peer.ui='stars';peer.lastMirror=null;
+     MP.publishTo(peer,MP.state.worldRevision);return peer.lastMirror.emps[0].mpTradePorts||{};
+    };
+    const hostVisible=aiView(B).ctx.visible.has(FX.zp);
+    get(B);get(C);
+    const before=serialize(),rng=RND_STATE,bm=get(B),cm=get(C),saved=before===serialize()&&rng===RND_STATE;
+    (B.embargo||={})[Z.id]=G.day+60;const blocked=get(B);
+    return {bm,cm,blocked,saved,hostVisible,...FX};})()`);
+  console.log(JSON.stringify(r));assert.equal(r.hostVisible,false);assert.deepEqual(r.bm[r.z].ids,[r.zp]);
+  assert.equal(r.cm[r.z],undefined);assert.equal(r.saved,true);
+  assert.deepEqual(r.blocked[r.z].ids,[]);assert.match(r.blocked[r.z].why,/ambargo/i);
+});
+
 console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;

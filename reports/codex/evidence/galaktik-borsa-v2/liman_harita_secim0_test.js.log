@@ -1,0 +1,14 @@
+✓ E1 açık çift normalize / rota / imza / konvoy boyunca korunur; çiftsiz teklif eski otomatik seçimi kullanır
+✓ E2 kötü liman girdileri reddedilir, dünya baytları aynı (tek kimlik, NaN, eksi, metin, bilinmeyen, aynı, yabancı, gizli)
+✓ E3 aynı yönde karışık / farklı çiftler red; aynı çiftte iki kaynak tek çift; aynı kaynak + çift toplanır
+✓ E4 seçilen hat kapasitesi / abluka → gerekçeli red, başka çifte sessiz geçiş yok
+✓ E5 hediye: açık çift konvoya iner; eksik çift red (kaynak düşmez); aynı hediye ikinci kez imzalanmaz
+✓ E6 encodeOffer çifti korur, dealLabel gösterir; Save8 kaydı yükleme sonrası aynı sözleşme / konvoy
+✓ E7 6 sıçrama aktarmayla; aktarma limanı yoksa gerekçeli red (otomatiğe düşmez); ambargo / savaş red
+✓ E8 TOCTOU: önizleme geçerliyken varış limanı kaybolursa onayda red, başka limana sessiz geçiş yok
+✓ E9 düzenli iki yönlü sözleşme (freight) otomatik olmayan çift: sözleşme bacakları ve iki konvoy seçilen limanlarda; stratejik kargo açık çiftle
+✓ M1 MP: misafirin açık çiftli teklifi host'ta aynen bekler; kabulde sözleşme / konvoy aynı çift; üçüncü taraf aynası görmez
+✓ M2 MP kötü niyetli kargo maddeleri reddedilir: bekleyen teklif yok, dünya aynı
+✓ M3 MP hediye source/port: açık çift konvoya; eksik çift `bad`; aynı cid tekrarı tek sözleşme
+✓ M4 MP paket (Save8 → yeni oda): bekleyen açık çiftli teklif yeni host'ta aynen, kabul tek sözleşme; pkgItem yarım çifti / fazla anahtarı reddeder
+GEÇEN: 13 KALAN: 0

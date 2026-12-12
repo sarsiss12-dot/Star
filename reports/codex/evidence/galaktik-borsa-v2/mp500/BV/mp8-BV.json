@@ -1,0 +1,395 @@
+{
+ "results": [
+  {
+   "name": "BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 12519
+  },
+  {
+   "name": "BV0 · gerçek oda ve izleyiciye özel başlangıç aynası",
+   "status": "PASS",
+   "ms": 2202
+  },
+  {
+   "name": "BV1 · iki misafir aynı kuru okur; B gerçek dokunuşla yalnız bir kez öder",
+   "status": "PASS",
+   "ms": 3763
+  },
+  {
+   "name": "BV2 · eski önizleme, yabancı aktör ve yedi özel materyal ağdan reddedilir",
+   "status": "PASS",
+   "ms": 4898
+  }
+ ],
+ "metrics": {
+  "scen": "BV",
+  "conf": {
+   "size": "s500",
+   "ai": 16,
+   "seed": 404,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 420,
+    "buildMs": 548,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 689,
+    "buildMs": 825,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 740,
+    "buildMs": 906,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 1036,
+    "buildMs": 1109,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV1",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 846,
+    "buildMs": 878,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "BV1",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 986,
+    "buildMs": 1064,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 12.4,
+      "p95": 12.4,
+      "max": 12.4
+     },
+     "longtask": {
+      "n": 17,
+      "med": 58,
+      "p95": 82,
+      "max": 82
+     },
+     "heapMB": 18,
+     "dom": 801,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 71.7,
+       "p95": 116.8,
+       "max": 116.8
+      },
+      "refresh": {
+       "n": 1,
+       "med": 1.6,
+       "p95": 1.6,
+       "max": 1.6
+      },
+      "longtask": {
+       "n": 11,
+       "med": 60,
+       "p95": 84,
+       "max": 84
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 22,
+      "dom": 762,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 29,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 3,
+       "med": 65.7,
+       "p95": 70,
+       "max": 70
+      },
+      "refresh": {
+       "n": 2,
+       "med": 3.1,
+       "p95": 3.1,
+       "max": 3.1
+      },
+      "longtask": {
+       "n": 15,
+       "med": 60,
+       "p95": 90,
+       "max": 90
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 25,
+      "dom": 767,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 25,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 72549,
+  "actualWorld": {
+   "seed": 404,
+   "size": "s500",
+   "systems": 500,
+   "states": 19
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "borsaV2": {
+   "fixture": {
+    "systems": 500,
+    "b": 1,
+    "c": 2
+   },
+   "valid": {
+    "quote": "100 Mineral ver → 99.01 Enerji al · stok 2400.00 · kalan 30 gün hacmi 1800\nKur 1.40 → 1.00 · komisyon %28 (38.85 ortak değer) · hacim fiyatları etkiler",
+    "stamp": "0:0:min:ene:100:1:1:0.28",
+    "before": {
+     "stocks": [
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      }
+     ],
+     "seq": 0,
+     "rng": -824994532,
+     "rate": 1
+    },
+    "after": {
+     "stocks": [
+      {
+       "min": 2500,
+       "ene": 2500
+      },
+      {
+       "min": 2400,
+       "ene": 2599.01
+      },
+      {
+       "min": 2500,
+       "ene": 2500
+      }
+     ],
+     "seq": 1,
+     "rng": -824994532,
+     "rate": 1.0179815559124457
+    },
+    "rates": [
+     1.0179815559124457,
+     1.0179815559124457,
+     1.0179815559124457
+    ]
+   },
+   "rejected": {
+    "stale": {
+     "status": "rejected",
+     "code": "rules:engine",
+     "ms": 72,
+     "cid": "j1_2_5sqpx0dz6i"
+    },
+    "forged": {
+     "status": "rejected",
+     "code": "bad-params",
+     "ms": 69,
+     "cid": "j1_3_nwai44bywq"
+    },
+    "rejected": [
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 88,
+      "cid": "j1_4_gm1g33fuy0"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 18,
+      "cid": "j1_5_pmemtgo2op"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 23,
+      "cid": "j1_6_3qg64wbfj5"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 17,
+      "cid": "j1_7_tjde4y0xk8"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 60,
+      "cid": "j1_8_ozaan6ul4v"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 85,
+      "cid": "j1_9_0fuj67d1o1"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 70,
+      "cid": "j1_10_nw083kmmuk"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 60,
+      "cid": "j1_11_kiq7xi3hak"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 31,
+      "cid": "j1_12_zw1mbqudjo"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 62,
+      "cid": "j1_13_ul3hmvom09"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 38,
+      "cid": "j1_14_c2fq16own1"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 77,
+      "cid": "j1_15_n822oz2xm6"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 87,
+      "cid": "j1_16_8y9d7uiew5"
+     },
+     {
+      "status": "rejected",
+      "code": "bad-params",
+      "ms": 25,
+      "cid": "j1_17_l2pot2ybnw"
+     }
+    ]
+   }
+  },
+  "errors": []
+ }
+}

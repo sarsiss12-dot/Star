@@ -1,0 +1,10 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":455,"buildMs":487,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":755,"buildMs":902,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":6.5,"p95":7.3,"max":7.3},"longtask":{"n":11,"med":53,"p95":75,"max":75},"heapMB":17,"dom":784,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":9.8,"p95":45.8,"max":45.8},"refresh":{"n":1,"med":1.3,"p95":1.3,"max":1.3},"longtask":{"n":10,"med":59,"p95":65,"max":65},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":17,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":32,"joinErrors":0},"C":{"build":{"n":3,"med":43.1,"p95":121.1,"max":121.1},"refresh":{"n":1,"med":5.2,"p95":5.2,"max":5.2},"longtask":{"n":11,"med":60,"p95":123,"max":123},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":17,"dom":785,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS BS0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS BS0 fikstür: Konsey + borsaKur, host / B / C limanları, 4 temaslı AI ilanı + 1 temassız (PR #96 yardımcısı)
+PASS BS1 B: sade ana ekran → tek İLANLAR → 4 ilan → İLAN OLUŞTUR; 30 form dokunuşu yerinde (panel değiştirme 0, host komutu 0); host ve C bağımsız gezinir
+PASS BS2 host ilan defteri değişir → B aynası güncellenir; B formu yerinde (düğüm / taslak / kaydırma aynı); LİSTE 5 ilan
+PASS BS3 B hattı kopar: senkron bekleme (form yok); host temas düşürür; hat geri → aynı taslakla form, gizlilik; temas geri → yeniden görünür
+PASS BS4 B İLAN VER (insan son onayı) → host'ta tek ilan (ücret eşleşmede), Etki / stok aynı; C görür, C taslağı aynı
+GEÇEN: 6 KALAN: 0

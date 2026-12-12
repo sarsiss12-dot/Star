@@ -154,13 +154,14 @@ test('C1 econView: kendi tam; paktsız ?; pakt standart + stratejik var/yok; ist
   h.run('G.p.intel[1]=2;breakPact(G.p,G.emps[1]);');assert.equal(J(h,'Commerce.econView(G.p,G.emps[1]).level'),null,'pakt bitti');
   h.run('G.cfg.strategic=false;makePact(G.p,G.emps[1]);');assert.equal(J(h,'Commerce.econView(G.p,G.emps[1]).strat??null'),null,'stratejik kapalı: liste yok');});
 
-test('D1 özel materyal yalnız tek seferlik 1–12 tam birim; düzenli freight ve kapalı ayar reddedilir',()=>{
+test('D1 özel materyal tek ve düzenli fiziksel sevkte 1–12 tam birim; kapalı ayarda ikisi de reddedilir',()=>{
   const h=world();h.run('makePact(G.p,G.emps[1]);G.cfg.strategic=true;G.p.res.nul=20;');
   const f=`({from:0,to:1,give:[{t:'freight',r:'nul',v:2,source:0,target:3,every:30,months:6}],want:[{t:'freight',r:'ene',v:8,source:3,target:0,every:30,months:6}]})`;
-  assert.equal(J(h,`dealQuote(${f}).ok`),false,'aylık stratejik freight yok');
+  assert.equal(J(h,`dealQuote(${f}).ok`),true,'altı aylık stratejik yük stokla karşılanır');
+  h.run('G.p.res.nul=5;');assert.equal(J(h,`dealQuote(${f}).ok`),false,'ilk yük var, altı aylık stok yetmez');h.run('G.p.res.nul=20;');
   assert.equal(J(h,`dealQuote(${once(0,1,[{t:'cargo',r:'nul',v:4,source:0,target:3}])}).ok`),true);
   for(const v of [13,0,2.5])assert.equal(J(h,`dealQuote(${once(0,1,[{t:'cargo',r:'nul',v,source:0,target:3}])}).ok`),false,'miktar '+v);
-  h.run('G.cfg.strategic=false;');assert.equal(J(h,`dealQuote(${once(0,1,[{t:'cargo',r:'nul',v:4,source:0,target:3}])}).ok`),false,'kapalı');});
+  h.run('G.cfg.strategic=false;');assert.equal(J(h,`dealQuote(${f}).ok`),false,'düzenli kapalı');assert.equal(J(h,`dealQuote(${once(0,1,[{t:'cargo',r:'nul',v:4,source:0,target:3}])}).ok`),false,'tek sefer kapalı');});
 
 test('E1 kapasite gerekçesi: yön, miktar, kapasite; aylık dolu hat zaten taşınanı söyler',()=>{
   const h=world();h.run('makePact(G.p,G.emps[1]);');const cap=h.run('Math.floor(Commerce.volume(G.p,0,3))');
