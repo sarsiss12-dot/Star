@@ -200,4 +200,18 @@ if(controlRoot)test('V11 · 500 sistem eski etkin pilot kaydında tam ay Save8 v
  assert.equal(B.run('RND_STATE'),A.run('RND_STATE'));
  assert.equal(B.run('serialize()'),A.run('serialize()'));
 });
+test('V12 · gerçek ayar doğrulaması ve lobi misafire yalnız kapalı bilgisini açıklar',()=>{
+ const h=runtime(),fs=require('node:fs');
+ h.run(fs.readFileSync(path.join(__dirname,'../research/mp0/mp-core.js'),'utf8'));
+ h.run(`var messages=[],M=StarsMP.createHost({roomId:'matv2',random:k=>'1'.repeat(k*2),send(conn,text){messages.push(JSON.parse(text));},lobby:{generate(s){setupGame({...CFG,...s});return {ok:true};}}});
+    var initial=M.lobby.galaxyRev,params={size:'ulu',aiCount:9,seed:11};
+    var bad=M.configure({...params,strategic:'false'}),unchanged=M.lobby.galaxyRev===initial;
+    var ok=M.configure({...params,strategic:false});
+    M.onMessage('guest',JSON.stringify({v:1,type:'hello',name:'Misafir'}));
+    var view=messages.findLast(m=>m.type==='lobby');`);
+ assert.equal(h.run('bad.ok'),false);
+ assert(h.run('ok.ok&&unchanged&&view.settings.strategic===false&&!Object.hasOwn(view.settings,"seed")'));
+ assert(h.run('G.cfg.strategic===false&&G.sys.every(s=>s.planets.every(p=>!p.strategic))'));
+ assert(h.run('setupConfigError({...CFG,strategic:0}).includes("geçersiz")'));
+});
 end();

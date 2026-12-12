@@ -1520,6 +1520,7 @@ function assignRivalPersonas(cfg){
  });
 }
 function setupConfigError(cfg){
+ if(cfg.strategic!==undefined&&typeof cfg.strategic!=='boolean')return 'Özel materyal ayarı geçersiz.';
  if(!SIZES[cfg.size]||SIZES[cfg.size].available===false||(cfg.shape!==undefined&&!SHAPES[cfg.shape]))return 'Geçersiz galaksi boyutu veya şekli.';
  if(cfg.planetMul!==undefined&&!PLANET_MULS.includes(cfg.planetMul))return 'Kolonileştirilebilir gezegen çarpanı geçersiz.';
  if(cfg.tension!==undefined&&!(Object.hasOwn(TENSION_LEVELS,cfg.tension)&&cfg.tension!=='dengeli'))return 'Galaktik gerilim geçersiz.';   // BETA-WAR-GOALS.0

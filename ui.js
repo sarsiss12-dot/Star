@@ -9790,6 +9790,7 @@ function renderSetup(){
              'togPirate', c.pirates !== false);
     h += tog('🌀 Yıldız Kapıları', 'Hazır ağ vermez. Açıkken devletler kapı inşa edebilir; izinli kapılar hızlı ulaşım ve ikmal sağlar. Kapalıyken yeni inşa ve kullanım yok',
              'togGate', c.gates !== false);
+    h += tog('✧ Özel Materyaller', 'Stratejik yataklar, çıkarma tesisleri ve özel kargo. Kapalıyken standart ekonomi ve üretim sürer', 'togStrategic', c.strategic !== false);
     h += tog('🎲 Rastgele Hikâye Olayları',
       'Maden kazası, salgın, tesadüfi hikâye zincirleri ve galaktik çalkantılar; diplomasi, casusluk, savaş ve keşif devam eder. Bilim anomalileri ayrı ayardır (aşağıda)',
       'togRandomEvents', c.randomEvents !== false);
@@ -10000,6 +10001,7 @@ function setupClickHandler(e){
   else if (a === 'aiOriginChance'){ if([20,35,60,100].includes(+x))CFG.aiOriginChance=+x;safeRenderSetup(); }
   else if (a === 'togPirate'){ CFG.pirates = (CFG.pirates === false); safeRenderSetup(); }
   else if (a === 'togGate'){ CFG.gates = (CFG.gates === false); safeRenderSetup(); }
+  else if (a === 'togStrategic'){ CFG.strategic=CFG.strategic===false;safeRenderSetup(); }
   else if (a === 'togRandomEvents'){ CFG.randomEvents = (CFG.randomEvents === false); safeRenderSetup(); }
   else if (a === 'crisisPower'){
     CFG.crisisPower = x;

@@ -175,6 +175,12 @@ async function room({cutAtStart}={}){
     await H.evaluate(seed=>{CFG.seed=seed;},CONF.seed);
     await tap(H,'#setup [data-a="start"]');
   }
+  if(process.env.MP8_MATERIAL_OFF==='1'){
+    await tap(H,'#mp7GalaxyBtn');
+    await tap(H,'#setup [data-a="togStrategic"]');
+    await wait(H,()=>CFG.strategic===false);
+    await tap(H,'#setup [data-a="start"]');
+  }
   if(SCEN==='R'&&process.env.MP8_RIVAL_RESUME){
     await tap(H,'#mp7GalaxyBtn');
     await tap(H,'#setup [data-a="rivalPreset"][data-x="orta"]');
@@ -184,6 +190,9 @@ async function room({cutAtStart}={}){
     await wait(p,()=>MP1Join.screen==='lobby'&&MP1Join.lobby&&MP1Join.lobby.mode==='design'&&document.getElementById('jEditMe'),undefined,40000);
     await tap(p,'#jEditMe');await wait(p,()=>document.getElementById('mp7Head'));await design(p,designFor(n));
     await wait(p,()=>/kaydedildi/.test(document.getElementById('jDraft').textContent));await tap(p,'#jReady');}
+  if(process.env.MP8_MATERIAL_OFF==='1'){
+    for(const n of ['H',...guestNames()])await wait(pg[n],()=>document.querySelector('[data-strategic="off"]'));
+  }
   if(SCEN==='RD'){
     metrics.rivalLobby=await require('./helpers/mp-rakip-doktrinler0-browser.cjs')({pg,tap,wait,shot,lanes,code,mode:process.env.MP8_RIVAL_MODE});
     await H.evaluate(()=>{
@@ -370,6 +379,15 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
     await room(SCEN==='N'?{cutAtStart:'C'}:{});for(const n of guestNames())await pg[n].evaluate(GUESTLIB);
     metrics.actualWorld=await pg.H.evaluate(()=>({seed:G.seed,size:G.cfg.size,systems:G.sys.length,states:G.emps.filter(e=>!e.wild).length}));
     assert.equal(metrics.actualWorld.seed,CONF.seed,'gerçek seed yapılandırmayla eşleşmeli');assert.equal(metrics.actualWorld.size,CONF.size,'gerçek boyut yapılandırmayla eşleşmeli');
+    if(process.env.MP8_MATERIAL_OFF==='1'){
+      metrics.materialOff=await pg.H.evaluate(()=>{
+        const pack=MP1Host.host.snapshot();
+        return {flag:G.cfg.strategic,count:G.sys.flatMap(s=>s.planets).filter(p=>p.strategic).length,
+          settings:pack.pkg?.session.settings.strategic,compatible:pack.ok&&StarsMP.validatePackage(pack.pkg).ok};
+      });
+      assert.deepEqual(metrics.materialOff,{flag:false,count:0,settings:false,compatible:true});
+      for(const n of guestNames())assert.equal(await pg[n].evaluate(()=>G.cfg.strategic),false);
+    }
     const seats=await pg.H.evaluate(()=>__mp8.seats());metrics.seats=seats.map(s=>({e:s.e,conn:s.conn}));assert.equal(seats.length,CONF.guests);
     assert.equal(new Set(seats.map(s=>s.e)).size,CONF.guests,'distinct empires');
     for(const n of guestNames()){const g=await pg[n].evaluate(()=>({e:MP1Join.empireId,name:G.p.name,url:location.pathname,engineRuns:G.speed}));

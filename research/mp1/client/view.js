@@ -23,7 +23,7 @@ function rivalSummary(lobby){
   const help=lobby.settings?.aiRivals
     ?'Seçilen aralıkta Militarist, Kriminal veya İzolasyonist AI devletleri oluşabilir. Büyük federasyonların genişlemesi daha az cazip olur.'
     :'AI doktrinleri galaksinin doğal dağılımıyla belirlenir.';
-  return '<div class="mp1-rivals"><b>Rakip Doktrinler: '+esc(label)+'</b><div class="mp1-sub">'+esc(help)+'</div></div>';
+  return '<div class="mp1-rivals"><b>Rakip Doktrinler: '+esc(label)+'</b><div class="mp1-sub">'+esc(help)+'</div></div><div class="mp1-sub" data-strategic="'+(lobby.settings?.strategic===false?'off':'on')+'">Özel Materyaller · '+(lobby.settings?.strategic===false?'Kapalı':'Açık')+'</div>';
 }
 function players(L){
   return '<div class="mp1-plist">'+L.players.map(p=>{
