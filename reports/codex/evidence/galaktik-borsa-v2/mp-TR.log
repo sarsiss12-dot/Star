@@ -1,0 +1,10 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":544,"buildMs":732,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1015,"buildMs":1216,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":18.9,"p95":18.9,"max":18.9},"longtask":{"n":26,"med":92,"p95":144,"max":150},"heapMB":17,"dom":777,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":77.4,"p95":152.7,"max":152.7},"refresh":{"n":2,"med":1.9,"p95":1.9,"max":1.9},"longtask":{"n":21,"med":90,"p95":177,"max":183},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":37,"joinErrors":0},"C":{"build":{"n":4,"med":56.4,"p95":147.3,"max":147.3},"refresh":{"n":2,"med":5.9,"p95":5.9,"max":5.9},"longtask":{"n":29,"med":84,"p95":145,"max":145},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":779,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":32,"joinErrors":0}}}
+PASS TR0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS R0 TB fikstürü + C → B Transit İzni (MP komutu); izinle B → host rotası açık
+PASS R1 B gerçek masadan ▣ kargo → host gelen kutusundan KABUL; konvoy yolda (yüklendi, teslim edilmedi), B'den bir kez düştü
+PASS R2 host kaydeder → kapanış → relay yeniden → YENİ oda → DEVAM ET: ticaret durumu (sözleşme / konvoy / makbuz) ve stoklar kayıt öncesiyle birebir
+PASS R3 B ana menü ODAYA KATIL + yeni kod, C davet bağlantısı → kendi devletleri; B aynasında konvoy host ile aynı
+PASS R4 oyun ilerler: kargo BİR kez teslim (host +80 min, B yeniden ödemez); 60 gün sonra ikinci teslim yok
+GEÇEN: 6 KALAN: 0

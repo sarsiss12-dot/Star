@@ -1,0 +1,34 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":671,"buildMs":780,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":886,"buildMs":993,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":7.4,"p95":15.3,"max":15.3},"longtask":{"n":7,"med":57,"p95":69,"max":69},"heapMB":20,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":37.9,"p95":145.9,"max":145.9},"refresh":{"n":1,"med":12.6,"p95":12.6,"max":12.6},"longtask":{"n":14,"med":57,"p95":82,"max":82},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":17,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0},"C":{"build":{"n":3,"med":17.1,"p95":90.8,"max":90.8},"refresh":{"n":2,"med":3.2,"p95":3.2,"max":3.2},"longtask":{"n":9,"med":57,"p95":69,"max":69},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":775,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"BV0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":803,"buildMs":1004,"diff":[],"leak":[]}
+SYNC {"label":"BV0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1105,"buildMs":1205,"diff":[],"leak":[]}
+PASS BV0 · gerçek oda ve izleyiciye özel başlangıç aynası
+SYNC {"label":"BV1","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":710,"buildMs":778,"diff":[],"leak":[]}
+SYNC {"label":"BV1","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":924,"buildMs":1074,"diff":[],"leak":[]}
+PASS BV1 · iki misafir aynı kuru okur; B gerçek dokunuşla yalnız bir kez öder
+PASS BV2 · eski önizleme, yabancı aktör ve yedi özel materyal ağdan reddedilir
+SYNC {"label":"BV3-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":371,"buildMs":388,"diff":[],"leak":[]}
+SYNC {"label":"BV3-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":677,"buildMs":775,"diff":[],"leak":[]}
+FAIL BV3 · kayıttan yeni oda; kur, kota, stok ve eski emir korunur
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    quota: 1660,
+    rate: 1.0179815559124457,
+    rng: 1958112829,
++   seq: 0,
+-   seq: 1,
+    stocks: [
+      {
+        ene: 2500,
+        min: 2500
+      },
+
+    at /workspace/Star-galaktik-borsa-v2/tests/helpers/galaktik-borsa-v2-mp.cjs:79:39
+    at async test (/workspace/Star-galaktik-borsa-v2/tests/browser-mp8.cjs:102:162)
+    at async module.exports (/workspace/Star-galaktik-borsa-v2/tests/helpers/galaktik-borsa-v2-mp.cjs:51:37)
+    at async /workspace/Star-galaktik-borsa-v2/tests/browser-mp8.cjs:615:18
+GEÇEN: 4 KALAN: 1

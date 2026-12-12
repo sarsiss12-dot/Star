@@ -612,7 +612,8 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='SE')await require('./helpers/saha-entegre0-mp.cjs')({test,pg,metrics,sleep,shot,assert,wait,tap,settle,advance});
   if(SCEN==='SG')await require('./helpers/saha-guvence1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TI')await require('./helpers/ticari-transit-ilan0.cjs').multiplayer({test,pg,metrics,wait,tap,lanes});
-  if(SCEN==='BV')await require('./helpers/galaktik-borsa-v2-mp.cjs')({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd});
+  if(SCEN==='BV')await require('./helpers/galaktik-borsa-v2-mp.cjs')({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd,sleep,
+    origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='BI')await require('./helpers/p59-borsa-ilan0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='BS')await require('./helpers/borsa-sade-panel0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='BP')await require('./helpers/bilim-panel-yenileme0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});

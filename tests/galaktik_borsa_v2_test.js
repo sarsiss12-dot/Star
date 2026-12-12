@@ -187,10 +187,14 @@ test('D gerçek stratejik çıkarım AI aylık ilanını tetikler ve yük fiziks
   if(!row)return {produced,rows:Commerce.boardState()?.list.map(l=>[l.r,l.mode])};
   const bid=Commerce.boardBid(buyer,row.id,{r:'ene',v:60});
   Commerce.boardAiTick(seller,{routes:16});
-  v2Sail(27);
-  return {produced,bid:bid.ok,state:row.st,delivered:buyer.res.nan,left:seller.res.nan};
+  v2Sail(90);
+  const home=G.sys[0],owned=home.planets[0],delivered=buyer.res.nan;
+  buyer.techs.m_dokum=true;owned.col.b={liman:5};
+  const used=queueBuilding(buyer,home,owned,'nano_dokum');
+  return {produced,bid:bid.ok,state:row.st,delivered,left:seller.res.nan,used,buyerStock:buyer.res.nan};
  })()`);
- assert.deepEqual(r,{produced:6,bid:true,state:'matched',delivered:1,left:5},JSON.stringify(r));
+ console.log(JSON.stringify(r));
+ assert.deepEqual(r,{produced:6,bid:true,state:'matched',delivered:3,left:3,used:true,buyerStock:0},JSON.stringify(r));
 });
 test('D kapalı stratejik ayar, savaş ve ambargo düzenli kargoyu atomik reddeder',()=>{
  const h=world();

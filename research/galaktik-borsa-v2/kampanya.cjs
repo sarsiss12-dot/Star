@@ -2,7 +2,7 @@
 const fs=require('node:fs'),{gunzipSync}=require('node:zlib'),{createHash}=require('node:crypto');
 const {runtime}=require('../../tests/helpers/runtime');
 const [root,size,ai,seed,months,out,file]=process.argv.slice(2);
-const h=runtime({root});
+const h=runtime({root,processGlobal:process.env.BV_PROCESS_GLOBAL==='1'});
 h.sb.args={size,aiCount:+ai,seed:+seed,months:+months,forced:process.env.ZORLA==='1'};
 h.sb.raw=file?gunzipSync(fs.readFileSync(file)).toString():null;
 h.sb.hash=s=>createHash('sha256').update(s).digest('hex');

@@ -1,0 +1,133 @@
+✗ actual 1 edge distance, preparation and arrival timing — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+100 !== 112
+
+    at eq (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:2:177)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:3:395
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:3:27)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ actual 2 edge distance, preparation and arrival timing — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+100 !== 112
+
+    at eq (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:2:177)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:3:395
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:3:27)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ actual 3 edge distance, preparation and arrival timing — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+100 !== 112
+
+    at eq (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:2:177)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:3:395
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:3:27)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ delivery API cannot credit a load before its physical arrival — commerce.js:15
+ terminal(c){return ['delivered','destroyed','raided'].includes(c.status);},
+                                                                  ^
+
+TypeError: Cannot read properties of undefined (reading 'status')
+    at Object.terminal (commerce.js:15:67)
+    at Object.finish (commerce.js:476:34)
+    at EconomyLedger.observe.v.convoy (economic-ledger.js:159:257)
+    at Object.observe (economic-ledger.js:28:14)
+    at Commerce.<computed> [as finish] (economic-ledger.js:159:230)
+    at evalmachine.<anonymous>:1:40
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:4:98
+✗ aggregate promised and loaded amounts respect shared route capacity — evalmachine.<anonymous>:1
+advanceCargo(2);var c=G.commerce.contracts[0];c.next=G.day+1;for(const v of G.commerce.convoys){v.at=v.target;v.step=v.route.length-1;Commerce.finish(v,"delivered","completed");}advanceCargo(1)
+                                                    ^
+
+TypeError: Cannot set properties of undefined (setting 'next')
+    at evalmachine.<anonymous>:1:53
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:5:246
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:5:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ shared-system port follows owning colony and a seized colony ceases to be a port — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:2:177)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:6:217
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:6:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ dead partner expires contract and destroys both real outgoing loads — evalmachine.<anonymous>:1
+G.commerce.contracts[0].status
+                        ^
+
+TypeError: Cannot read properties of undefined (reading 'status')
+    at evalmachine.<anonymous>:1:25
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:7:175
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:7:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✓ freight inbox codec and signature retain ports, duration, frequency and amount
+✓ identical seed and operations produce identical convoy ids, amounts, movements and receipts
+✓ total cargo ledger equals delivered plus real loss plus in-transit load after raids and reload
+✗ active battle blockade prevents credit and resumes after the battle ends — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:2:177)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:11:262
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:11:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ disabled convoy layer reads no cargo array and selected drawing performs no path search — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:2:177)
+    at /workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:12:470
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/faz96a_integrity_test.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+GEÇEN: 3 KALAN: 9

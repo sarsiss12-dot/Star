@@ -87,6 +87,51 @@ async function run(){
      assert.deepEqual(pending,{st:'open',food:0,count:f.count});
      await page.screenshot({path:path.join(out,'ilk-yuk-800x360.png')});
      console.log(JSON.stringify({firstLoad:await pay.innerText(),pending}));
+     await page.evaluate(()=>{
+      UI.act('closeMarket','');
+      (G.p.pact||={})[1]=true;(G.emps[1].pact||={})[0]=true;
+      G.p.res.nul=20;G.p.inc.nul=3;
+      UI.act('commerceNew','1');
+     });
+     const options=await page.locator('#cargoGive option').evaluateAll(rows=>rows.map(o=>o.value));
+     const strategic=await page.evaluate(()=>[...STRATEGIC_IDS]);assert(strategic.every(k=>options.includes(k)));
+     await page.locator('#cargoGive').selectOption('nul');
+     await page.locator('#cargoWant').selectOption('aet');
+     await page.locator('#cargoGiveN').fill('2');await page.locator('#cargoGiveN').dispatchEvent('change');
+     await page.evaluate(()=>{
+      const s=G.sys[+$('cargoTarget').value];
+      const p=s.planets.find(p=>p.col&&p.owner===1);delete p.col.b.liman;
+      CommerceUI.refreshTarget();
+     });
+     assert.equal(await page.locator('#cargoTarget').inputValue(),'');
+     await page.locator('[data-a="commercePropose"]').tap();
+     assert.match(await page.locator('#cargoReason').innerText(),/Çıkış ve varış limanı geçerli seçilmeli/);
+     const count=await page.evaluate(()=>Commerce.state().contracts.length);assert.equal(count,f.count);
+     console.log(JSON.stringify({monthlyMaterials:strategic,removedTerminal:true,contracts:count}));
+    }
+    if(width===915){
+     await page.evaluate(()=>{
+      UI.act('closeMarket','');
+      const members=[0,1,2],f={id:++G.fedUid,name:'Sınama Federasyonu',type:'bilimsel',members,leader:0,founder:0,laws:{},
+       charter:fedDefaultCharter('bilimsel'),nextVote:G.day+90,vote:null,treasury:0,founded:G.day,typeSince:G.day,cohesion:100};
+      for(const id of members)for(const other of members)if(id!==other){
+       (G.emps[id].contact||={})[other]=true;(G.emps[id].ally||={})[other]=true;G.emps[id].rel[other]=70;
+      }
+      G.feds.push(f);fedNormalize(f);fedRefreshRepresentation(f,true);G.p.res.etk=0;UI.openFed();
+     });
+     await page.locator('#diploPane [data-a="fedTab"][data-x="laws"]').tap();
+     const laws=page.locator('.fedLawTable [data-a="fedLawPropose"][aria-disabled="true"]').first();
+     assert.match(await laws.getAttribute('aria-description'),/Etki/);
+     await laws.scrollIntoViewIfNeeded();const target=await laws.boundingBox();
+     const cdp=await ctx.newCDPSession(page);
+     const before=await page.evaluate(()=>({vote:findFed(G.p).vote,etk:G.p.res.etk}));
+     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:target.x+target.width/2,y:target.y+target.height/2}]});
+     const tip=page.getByRole('tooltip');await tip.waitFor({state:'visible'});
+     const help=await tip.innerText();assert.match(help,/Kullanılamıyor/);
+     await page.screenshot({path:path.join(out,'federasyon-yardim-915x412.png')});
+     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+     assert.deepEqual(await page.evaluate(()=>({vote:findFed(G.p).vote,etk:G.p.res.etk})),before);
+     console.log(JSON.stringify({help,unchanged:before}));
     }
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({width,height,touch,quote,result,before,after,crop}));

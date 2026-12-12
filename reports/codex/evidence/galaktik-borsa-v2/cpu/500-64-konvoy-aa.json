@@ -1,0 +1,22 @@
+{
+ "ra": "/workspace/Star-savas-diplomasi-federasyon0",
+ "rb": "/workspace/Star-savas-diplomasi-federasyon0",
+ "N": 6,
+ "clock": "threadCPU",
+ "rows": [
+  {
+   "n": 64,
+   "A": {
+    "med": 504.41,
+    "p95": 579.12
+   },
+   "B": {
+    "med": 501.07,
+    "p95": 548.86
+   },
+   "esit": true,
+   "proof": "8a490f8f96e15dda",
+   "dMed": -0.7
+  }
+ ]
+}

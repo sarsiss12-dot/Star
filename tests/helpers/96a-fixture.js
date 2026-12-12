@@ -12,5 +12,10 @@ function advanceCargo(days){G.day+=days;Commerce.tick(days);}
 function sign(){return executeDeal(terms());}
 function total(r){return G.emps.reduce((n,e)=>n+(e.res[r]||0),0)+Commerce.state().convoys.reduce((n,c)=>n+(c.r===r?c.amount:0),0);}
 `;
-function cargoWorld(){const h=fresh();h.run(setup);return h;}
+function cargoWorld(){
+ const h=fresh();h.run(setup);
+ // 100 mineral stokuna eklenen aylık gelir, 12 aylık varsayılan seferi karşılar.
+ h.run('G.p.inc.min=5;');
+ return h;
+}
 module.exports={cargoWorld,setup};

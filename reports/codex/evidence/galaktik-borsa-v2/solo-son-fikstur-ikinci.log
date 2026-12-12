@@ -1,0 +1,13 @@
+{"firstLoad":"Senin ilk yükün · Yiyecek: 78 gerekli · 0 mevcut · 78 eksik\n12 planlı sefer · toplam 936 · baz aylık net -15\nİlk eşleşmede bir kez 8 ◈","pending":{"st":"open","food":0,"count":0}}
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Geçerli çıkış ve hedef liman seç/. Input:
+
+'Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez.'
+
+    at run (/workspace/Star-galaktik-borsa-v2/tests/browser-galaktik-borsa-v2.cjs:108:13) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Çıkış ve varış limanı geçerli seçilmeli; geçersiz elle seçim otomatik değiştirilmez.',
+  expected: /Geçerli çıkış ve hedef liman seç/,
+  operator: 'match',
+  diff: 'simple'
+}

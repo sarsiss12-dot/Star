@@ -58,6 +58,37 @@ async function run(){
    await page[arm].goto('http://127.0.0.1:'+server.address().port+'/'+arm+'/');
    await page[arm].evaluate(instrument);
   }
+  if(process.env.FRAME==='1'){
+   for(const arm of ['A','B'])await page[arm].evaluate(save=>{
+    if(!deserialize(save))throw Error('Save8');
+    G.autoSave=false;ADVISOR_OFF=true;
+    $('title').classList.add('hidden');enterGame(true);UI.setSpeed(0);UI.act('marketPane');
+   },raw);
+   const rows={A:[],B:[]};
+   for(const arm of ['A','B','B','A','B','A','A','B']){
+    await page[arm].bringToFront();
+    rows[arm].push(...await page[arm].evaluate(async()=>{
+     const raf=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+     for(let i=0;i<4;i++)await raf();
+     const times=[];let previous=await raf();
+     for(let i=0;i<20;i++){
+      const stamp=await raf(),clock=performance.now();
+      View.draw();
+      const draw=performance.now()-clock;
+      if(i%4===0)UI.marketRender();
+      times.push({interval:stamp-previous,draw,ui:i%4===0?performance.now()-clock-draw:null});
+      previous=stamp;
+     }
+     return times;
+    }));
+   }
+   const stats=results=>Object.fromEntries(['interval','draw','ui'].map(key=>{
+    const a=results.map(r=>r[key]).filter(Number.isFinite).sort((x,y)=>x-y);
+    return [key,a[Math.round(.95*(a.length-1))]];
+   }));
+   await fs.writeFile(out,JSON.stringify({fixture,rows,p95:{A:stats(rows.A),B:stats(rows.B)}},null,2)+'\n');
+   return;
+  }
   const cdp={};
   for(const arm of ['A','B']){cdp[arm]=await page[arm].context().newCDPSession(page[arm]);await cdp[arm].send('Performance.enable',{timeDomain:'threadTicks'});}
   const meter=async arm=>(await cdp[arm].send('Performance.getMetrics')).metrics.find(x=>x.name==='TaskDuration').value*1000;

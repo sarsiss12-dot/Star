@@ -1,0 +1,22 @@
+{
+ "ra": "/workspace/Star-savas-diplomasi-federasyon0",
+ "rb": "/workspace/Star-galaktik-borsa-v2",
+ "N": 6,
+ "clock": "threadCPU",
+ "rows": [
+  {
+   "n": 64,
+   "A": {
+    "med": 493.83,
+    "p95": 563.78
+   },
+   "B": {
+    "med": 544.72,
+    "p95": 572.19
+   },
+   "esit": true,
+   "proof": "8a490f8f96e15dda",
+   "dMed": 10.3
+  }
+ ]
+}
