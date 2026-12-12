@@ -9134,7 +9134,7 @@ const UI = {
       return i.why?`<span class="mini mktEta" data-ok="0" style="color:#ff9f6d">Teslim yolu yok: ${esc(i.why)}</span>`:`<span class="mini mktEta" data-ok="1">Rota uygun · ≈${i.eta} gün · ${i.hops} sıçrama${i.eta>150?' (150 günü aşıyor)':''}</span>`;};
     const bidLine=(L,B)=>{const pay=B.ctr&&(B.st==='countered'||B.st==='agreed')?B.ctr:{r:B.r,v:B.v};return `${esc(C.boardTerms({r:B.r,v:B.v}))}${B.ctr?' · karşı teklif: '+esc(C.boardTerms(B.ctr)):''} — <i>${esc(C.bidStates[B.st]||B.st)}</i>${B.why?' · '+esc(B.why):''}`;};
     if(M.tab==='list'){
-      h+=`<div class="mini">Anlık takas yok: kabul edilen ilan ticaret konvoyuyla teslim edilir; ilan ve teklif mal ayırmaz. İlan ücreti ${C.boardFee()} ◈ yalnız eşleşmede (son onayda) bir kez alınır.</div>`;
+      h+=`<div class="mini">Kabul edilen ilan ticaret konvoyuyla teslim edilir. İlan ve teklif mal ayırmaz. İlan ücreti ${C.boardFee()} ◈ yalnız eşleşmede (son onayda) bir kez alınır.</div>`;
       h+=`<div class="act2">${[['all','Tümü'],['sell','Satılık'],['buy','Aranıyor'],['once','Tek sefer'],['monthly','Aylık']].map(([k,t])=>`<button class="abtn ${M.filter===k?'pri':''}" data-a="mktSel" data-x="filter:${k}">${t}</button>`).join('')}</div>`;
       const active=rows.filter(L=>L.st==='open'&&L.until>day&&L.by!==e.id);
       const list=active.filter(L=>M.filter==='all'||L.side===M.filter||L.mode===M.filter);
@@ -9241,7 +9241,7 @@ const UI = {
       <div role="status" class="mini" id="instantResult">${esc(M.note||q.why||'')}</div>
       <button class="abtn pri" data-a="instantCommit" data-x="${esc(q.stamp||'')}" ${!q.ok||M.busy?'disabled':''}>${M.busy?'HOST YANITI BEKLENİYOR':'HIZLI İŞLEMİ ONAYLA'}</button></section>`;
   },
-  /* BORSA-SADE-PANEL.0 — sade Galaktik Borsa ana ekranı (eski p58 "GALAKTİK PİYASA" düzeni: kısa açıklama + güncel kurlar; anlık TAKAS yok).
+  /* Galaktik Borsa ana ekranı: hızlı işlem, ilan girişi ve güncel kurlar.
      Tek ana giriş İLANLAR (→ Liste). Sayılar yalnız mevcut görünümden (SP: boardView, misafir: host görünümü); G.commerce yoksa yaratılmaz. */
   boardHomeHtml(rows,waiting){
     const C=Commerce,e=G.p,day=G.day;

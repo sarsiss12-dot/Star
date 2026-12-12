@@ -1231,7 +1231,7 @@ const Commerce={
  },
 };
 /* ═══ P59-BORSA-İLAN.0 — GALAKTİK BORSA İLAN DEFTERİ ═══
-   Galaktik Konsey borsaKur yasasını çıkardıktan sonra açılır. Borsa artık kaynak dönüştürücü değil (marketTrade kapalı): devletler
+   Galaktik Konsey borsaKur yasasını çıkardıktan sonra açılır. İlan defteri ayrı fiziksel akış: devletler
    ilan verir, karşı taraflar teklif verir, ilan sahibi karşı teklif yapabilir ve SON ONAYI verir. Kabul edilen eşleşme mevcut
    diplomasi yolundan (dealQuote → executeDeal) Commerce sözleşmesine dönüşür: tek seferlik → 'cargo' konvoyu, aylık → iki yönlü
    'freight' sözleşmesi. Normal kaynak hiçbir aşamada anlık aktarılmaz; Etki (◈) ödemesi siyasi para olarak anlıktır.
@@ -1348,7 +1348,8 @@ Object.assign(Commerce,{
     if(L.mode==='monthly'){const check=this.supplyForecast(b,give.r,give.v,L.every,L.months);if(!check.ok)return {why:check.why};}
     return {n,p};});};
   if(L.mode==='once')return try1(null);
-  const pairs=this.autoTerminals(a).flatMap(source=>this.autoTerminals(b).map(target=>({source,target,d:dist(G.sys[source],G.sys[target])}))).sort((x,y)=>x.d-y.d||x.source-y.source||x.target-y.target).slice(0,6);
+  const targets=this.autoTerminals(b);
+  const pairs=this.autoTerminals(a).flatMap(source=>targets.map(target=>({source,target,d:dist(G.sys[source],G.sys[target])}))).sort((x,y)=>x.d-y.d||x.source-y.source||x.target-y.target).slice(0,6);
   let last={why:'Ortak liman hattı yok'};
   for(const ports of pairs){if(budget){if(budget.routes<1)return {why:'Rota bütçesi'};budget.routes--;}const r=try1(ports);if(!r.why)return r;last=r;}
   return last;
