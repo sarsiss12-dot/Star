@@ -1,0 +1,21 @@
+✓ A1 · borsa referans kuru salt okunur; kapalı borsa ve geçersiz aktör atomik reddedilir
+✓ A2 · anlık normal kaynak takası ve ticari aylık ödeme reddedilir; dünya değişmez
+✓ A3 · siyasi istisna (barış tazminatı) ve Etki ödemesi geçer; Etki + kargo karışığında mal yalnız konvoyla gider
+✓ A4 · hediye (HEDİYE düğmesi) tek yönlü fiziksel kargo: alıcıya ve ilişkiye (eski hediye kuralı) yalnız varışta yazılır
+✓ A5 · AI ticari teklif terimleri normal kaynak istemez; siyasi tazminat yolu korunur
+✓ A6 · masa: boş masada zorunlu kargo kalıcı kilit değildir — siyasi madde eklenince anlık ödeme seçilebilir, çıkarılınca yine kargo
+✓ B1 · sabit fiyatlı aylık ilan: teklif, son onay, iki yönlü borsa sözleşmesi, imzada stok aynı, her sefer konvoyla
+B2 {"bids":[{"id":1,"by":1,"r":"ene","v":113,"st":"pending"},{"id":2,"by":2,"r":"tuk","v":108,"st":"pending"},{"id":3,"by":3,"r":"tuk","v":106,"st":"pending"}],"after":["closed","closed","accepted"]}
+✓ B2 · serbest fiyat: üç AI farklı karşılık önerir; AI turu insan ilanını kabul etmez; insan seçer; tek sözleşme, konvoyla teslim
+B3 {"lo":51,"bid":{"ok":true,"id":1,"rev":2},"c1":{"st":"countered","ctr":{"r":"ene","v":70}},"s2":"agreed","L":{"st":"matched","terms":{"r":"ene","v":70},"bid":"accepted"},"paid":70,"got":90}
+✓ B3 · AI–AI karşı teklif: düşük teklif → karşı teklif → kabul → ilan sahibinin son onayı → teslim
+B9 {"none":{"posted":0,"etk":0,"cool":90},"L":{"side":"sell","v":136,"mode":"once","price":null},"fee":0,"vol":152}
+✓ B9 · AI ilan ücretini yalnız uygulanabilir ilana öder: ortak yoksa ilan / ücret yok (90 gün bekler); varsa tek seferlik miktar hat hacmine iner
+B10 {"need0":[],"need":["ala"],"L":[{"side":"buy","r":"ala","v":28,"mode":"monthly"}]}
+✓ B10 · gerçek açığı olan AI satılabilir malı olsa da önce alış ilanı açar (§6.1 devamlı ihtiyaç); açık yoksa fazlasını satar
+✓ B4 · ret durumları ve onaysız teklifin hiçbir şey tüketmemesi
+✓ B5 · süre dolumu, borsanın kapanması, ölen ilan sahibi kapatır; kaybolan konvoy mal yaratmaz
+✓ B6 · Save8: defter kayıt → yükleme aynı; bozuk ilan / teklif temizlenir; kullanılmayan defter kayda yazılmaz
+✓ B7 · gizlilik: üçüncü taraf başkasının teklifini görmez; teklif gerekçesi ilan sahibinin stoğunu sızdırmaz
+✓ B8 · piyasaReg ilan ücretini 8 → 3 Etki düşürür (P60: ücret eşleşmede, bir kez)
+GEÇEN: 16 KALAN: 0

@@ -63,6 +63,7 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   TA:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
   TB:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},TR:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},TZ:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
   /* P59-BORSA-İLAN.0: Galaktik Borsa ilan panosu host + B + C */
+  BV:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   BI:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
   BS:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},   /* BORSA-SADE-PANEL-İLANLAR.0 */
   BZ:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},   /* BORSA-İLAN-SÜRESİ-SÜRESİZ.0 */
@@ -89,6 +90,7 @@ if(SCEN==='BP'&&process.env.MP8_BP500==='1')Object.assign(CONF,{size:'s500',ai:1
 if(SCEN==='LH'&&process.env.MP8_LH500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='AM'&&process.env.MP8_AM500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='TE'&&process.env.MP8_TE500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
+if(SCEN==='BV'&&process.env.MP8_BV500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='FQ'&&process.env.MP8_FQ500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='WF'&&process.env.MP8_WF500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='BR'&&process.env.MP8_BR500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
@@ -610,6 +612,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='SE')await require('./helpers/saha-entegre0-mp.cjs')({test,pg,metrics,sleep,shot,assert,wait,tap,settle,advance});
   if(SCEN==='SG')await require('./helpers/saha-guvence1-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='TI')await require('./helpers/ticari-transit-ilan0.cjs').multiplayer({test,pg,metrics,wait,tap,lanes});
+  if(SCEN==='BV')await require('./helpers/galaktik-borsa-v2-mp.cjs')({test,pg,metrics,shot,wait,tap,settle,syncCheck,cmd});
   if(SCEN==='BI')await require('./helpers/p59-borsa-ilan0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle});
   if(SCEN==='BS')await require('./helpers/borsa-sade-panel0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='BP')await require('./helpers/bilim-panel-yenileme0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});

@@ -1,0 +1,27 @@
+# Galaktik Borsa V2 · Devir
+
+K0 `adb5ec612791997f6142db132a33ea3e97328263`, sabit istek `00a91c4606c34da026a320b0bc27b53cc1a32e3f`. Ürün commit'i `737d4b6ad9011d5f243b654cbea8a933d650cdc1`. Geliştirme dalı `codex/stars-galaktik-borsa-v2`, hedef `codex/stars-savas-diplomasi-federasyon0`. [Taslak PR #112](https://github.com/sarsiss12-dot/Star/pull/112) · [Kabul matrisi](GALAKTIK-BORSA-V2-SONUC.md)
+
+- Beş normal ticaret kaynağının tek giriş listesi `MARKET_RES`. Ağ `market` emri yalnız oturum oyuncusu ve güncel fiyat imzasıyla yürür. Yedi özel materyal için fiziksel sözleşme ve mevcut hediye yolları kullanılır.
+- `Commerce.supplyForecast` tahmininde aktif ihracat bir kez hesaba girer. `dispatch` ortak yükü bir kez ayırır ve her parça kendi kimliğine bağlanır. 150 mineralden 100 kaybedildiğinde kalan 50'nin teslimi ve karşı özel yük Save8 ile eşdeğer.
+- Hassas terminal uygunluğu host aynasındaki `mpTradePorts` içinde kişinin kendi görünümü. Misafir hedef formunda mevcut seçim hâlâ uygunsa korunur. Taşıma, yetki ve nihai kapasiteyi host yeniden denetler.
+- Devam önceliği canlı bekleyen özel sözleşme ve parça yüklü MP paketinin yeni oda/yeniden bağlanma testi, ekonomik farkların uzun dönem ölçümü ve federasyon yardım alt ekranlarının matrisi. 35 maddenin açık alt testleri sonuç raporunda.
+- Eski kabul arşivi #111 başlangıcına aittir. Önceki savaş kapsamını, bilinmeyen özel yatakları ve genel Save8 açıklarını bu değişiklikten çıkarım yaparak kapatma.
+
+## Tekrarlama
+
+K0'yı ayrı bir worktree içinde sabit SHA'da tut. Node v24.22.1 ve kurulu Playwright/Chromium ile çalıştır.
+
+```bash
+node tests/galaktik_borsa_v2_test.js
+STARS_ROOT="$k0" node tests/galaktik_borsa_v2_test.js
+node tests/ticaret_saha_mp_borsa_test.js
+STARS_CHROMIUM_PATH=/usr/bin/chromium STARS_OUTPUT=/tmp/borsa-solo node tests/browser-galaktik-borsa-v2.cjs
+STARS_CHROMIUM_PATH=/usr/bin/chromium STARS_OUTPUT=/tmp/borsa-mp100 MP8_SCEN=BV node tests/browser-mp8.cjs
+STARS_CHROMIUM_PATH=/usr/bin/chromium STARS_OUTPUT=/tmp/borsa-mp500 MP8_SCEN=BV MP8_BV500=1 node tests/browser-mp8.cjs
+N=6 STARS_CHROMIUM_PATH=/usr/bin/chromium node tests/browser-galaktik-borsa-v2-cpu.cjs "$k0" "$PWD" "$girdi" /tmp/borsa-cpu.json
+node research/galaktik-borsa-v2/kampanya.cjs "$PWD" s500 16 123 36 /tmp/borsa-kampanya.json "$girdi"
+python tools/verify-release.py
+```
+
+Kampanya aracında yapay açılış için `ZORLA=1`. Kaydedilmiş doğal borsa devamında bu değişken kapalı. [Ham kanıtlar](evidence/galaktik-borsa-v2/)

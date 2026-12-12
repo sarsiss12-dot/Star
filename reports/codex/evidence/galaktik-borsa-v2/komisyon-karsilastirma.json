@@ -1,0 +1,206 @@
+[
+  {
+    "fee": 18,
+    "early": {
+      "ok": true,
+      "alinan": 56.85,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.18,
+      "komisyon": 12.543469717962873,
+      "satMul": 0.9910403787728836,
+      "alMul": 1.010285536192535,
+      "volume": 70,
+      "stamp": "0:0:min:ene:50:1:1:0.18"
+    },
+    "middle": {
+      "ok": true,
+      "alinan": 325.53,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.18,
+      "komisyon": 73.59505089748238,
+      "satMul": 0.9474321065017983,
+      "alMul": 1.0603461378911156,
+      "volume": 420,
+      "stamp": "0:0:min:ene:300:1:1:0.18"
+    },
+    "late": {
+      "ok": true,
+      "alinan": 962.24,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.18,
+      "komisyon": 230.62170402421918,
+      "satMul": 0.835270211411272,
+      "alMul": 1.1891077072225311,
+      "volume": 1400,
+      "stamp": "0:0:min:ene:1000:1:1:0.18"
+    },
+    "expensiveEnergy": {
+      "ok": true,
+      "alinan": 1131.27,
+      "kurSat": 3.2,
+      "kurAl": 1,
+      "fee": 0.18,
+      "komisyon": 275.42020713206983,
+      "satMul": 0.9139311852712282,
+      "alMul": 1.2258427908880802,
+      "volume": 1600,
+      "stamp": "0:0:ala:ene:500:1:1:0.18"
+    }
+  },
+  {
+    "fee": 23,
+    "early": {
+      "ok": true,
+      "alinan": 53.4,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.23,
+      "komisyon": 16.02776686184145,
+      "satMul": 0.9910403787728836,
+      "alMul": 1.0096583436380036,
+      "volume": 70,
+      "stamp": "0:0:min:ene:50:1:1:0.23"
+    },
+    "middle": {
+      "ok": true,
+      "alinan": 306.22,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.23,
+      "komisyon": 94.0381205912275,
+      "satMul": 0.9474321065017983,
+      "alMul": 1.0566669844897738,
+      "volume": 420,
+      "stamp": "0:0:min:ene:300:1:1:0.23"
+    },
+    "late": {
+      "ok": true,
+      "alinan": 908.11,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.23,
+      "komisyon": 294.6832884753912,
+      "satMul": 0.835270211411272,
+      "alMul": 1.1775780155996758,
+      "volume": 1400,
+      "stamp": "0:0:min:ene:1000:1:1:0.23"
+    },
+    "expensiveEnergy": {
+      "ok": true,
+      "alinan": 1068.51,
+      "kurSat": 3.2,
+      "kurAl": 1,
+      "fee": 0.23,
+      "komisyon": 351.9258202243115,
+      "satMul": 0.9139311852712282,
+      "alMul": 1.2120726159469617,
+      "volume": 1600,
+      "stamp": "0:0:ala:ene:500:1:1:0.23"
+    }
+  },
+  {
+    "fee": 28,
+    "early": {
+      "ok": true,
+      "alinan": 49.94,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.28,
+      "komisyon": 19.512064005720028,
+      "satMul": 0.9910403787728836,
+      "alMul": 1.0090297241939996,
+      "volume": 70,
+      "stamp": "0:0:min:ene:50:1:1:0.28"
+    },
+    "middle": {
+      "ok": true,
+      "alinan": 286.84,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.28,
+      "komisyon": 114.48119028497261,
+      "satMul": 0.9474321065017983,
+      "alMul": 1.0529873291673493,
+      "volume": 420,
+      "stamp": "0:0:min:ene:300:1:1:0.28"
+    },
+    "late": {
+      "ok": true,
+      "alinan": 853.44,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.28,
+      "komisyon": 358.74487292656323,
+      "satMul": 0.835270211411272,
+      "alMul": 1.1660467716136484,
+      "volume": 1400,
+      "stamp": "0:0:min:ene:1000:1:1:0.28"
+    },
+    "expensiveEnergy": {
+      "ok": true,
+      "alinan": 1005.03,
+      "kurSat": 3.2,
+      "kurAl": 1,
+      "fee": 0.28,
+      "komisyon": 428.4314333165532,
+      "satMul": 0.9139311852712282,
+      "alMul": 1.198301814579474,
+      "volume": 1600,
+      "stamp": "0:0:ala:ene:500:1:1:0.28"
+    }
+  },
+  {
+    "fee": 38,
+    "early": {
+      "ok": true,
+      "alinan": 43.03,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.38,
+      "komisyon": 26.480658293477177,
+      "satMul": 0.9910403787728836,
+      "alMul": 1.007775473203436,
+      "volume": 70,
+      "stamp": "0:0:min:ene:50:1:1:0.38"
+    },
+    "middle": {
+      "ok": true,
+      "alinan": 247.88,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.38,
+      "komisyon": 155.36732967246283,
+      "satMul": 0.9474321065017983,
+      "alMul": 1.0456287718282244,
+      "volume": 420,
+      "stamp": "0:0:min:ene:300:1:1:0.38"
+    },
+    "late": {
+      "ok": true,
+      "alinan": 742.46,
+      "kurSat": 1.4,
+      "kurAl": 1,
+      "fee": 0.38,
+      "komisyon": 486.86804182890717,
+      "satMul": 0.835270211411272,
+      "alMul": 1.1429844726645824,
+      "volume": 1400,
+      "stamp": "0:0:min:ene:1000:1:1:0.38"
+    },
+    "expensiveEnergy": {
+      "ok": true,
+      "alinan": 875.85,
+      "kurSat": 3.2,
+      "kurAl": 1,
+      "fee": 0.38,
+      "komisyon": 581.4426595010364,
+      "satMul": 0.9139311852712282,
+      "alMul": 1.1707598705394262,
+      "volume": 1600,
+      "stamp": "0:0:ala:ene:500:1:1:0.38"
+    }
+  }
+]

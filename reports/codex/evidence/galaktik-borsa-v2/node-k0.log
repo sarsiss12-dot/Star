@@ -1,0 +1,141 @@
+✗ A fiyat, yüzde 28/23, beş fiziksel kaynak, eski önizlemeyle tekrarlama yok — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:30:9
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:21:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✓ A yedi özel materyal alış, satış, ödeme ve yanlış kimlikte kapalı; ret saf
+✗ A çift, üçgen, bölünmüş ve hacim sınırı: net kaynak üretilmez — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(r.pair<120)
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:55:9
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:44:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ B #37 benzeri 78 yiyecek sıfır stokta nedenli ve atomik; 12 aylık açık da ret — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /78 gerekli · 0 mevcut · 78 eksik/. Input:
+
+'Depoda yeterli Yiyecek yok — teklif bekliyor (yükleme anında yeniden denetlenir)'
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:71:92
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:59:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ B ilk sözleşme sonraki onayı sınırlar; öngörü depoya gelen kargoyu saymaz — evalmachine.<anonymous>:3
+  const before=Commerce.supplyForecast(a,'min',22,30,12);
+                        ^
+
+TypeError: Commerce.supplyForecast is not a function
+    at evalmachine.<anonymous>:3:25
+    at evalmachine.<anonymous>:6:4
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:8:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:77:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:75:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+✗ C 150 birim iki gerçek konvoya ayrılır, tek tek teslim edilir; kapasite sınırı sürer — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   150
+-   100,
+-   50
+  ]
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:95:33
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:86:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ D yedi özel materyal düzenli fiziksel sözleşmede gerçekten teslim edilir — AssertionError [ERR_ASSERTION]: {"key":"nul","why":["Stratejik hammadde yalnız fiziksel kargoyla taşınır","Stratejik hammadde yalnız fiziksel kargoyla taşınır"],"stable":true}
++ actual - expected
+
++ undefined
+- true
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:109:52
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:98:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ A Save8 yeni kur sayacı ve hacim kotası tekrar yüklemede tek — evalmachine.<anonymous>:1
+JSON.stringify((()=>{const x=v2Quick('min','ene',100),raw=serialize(),rng=RND_STATE,left=marketVolumeLeft(G.p);
+                                                                                         ^
+
+ReferenceError: marketVolumeLeft is not defined
+    at evalmachine.<anonymous>:1:90
+    at evalmachine.<anonymous>:4:4
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:8:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:112:26
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:111:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+✗ C/D Save8 N/R/R2 · yoldaki parçalar ve özel yük, tek teslim ve tek kayıp — AssertionError [ERR_ASSERTION]: {"why":["Stratejik hammadde yalnız fiziksel kargoyla taşınır"]}
++ actual - expected
+
++ undefined
+- true
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:136:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:119:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"off":{"ok":false,"same":true,"diff":[]},"war":{"ok":false,"same":true,"diff":[]},"embargo":{"ok":false,"same":true,"diff":[]}}
+✓ D kapalı stratejik ayar, savaş ve ambargo düzenli kargoyu atomik reddeder
+✗ A AI gerçek açık için fiyat ve eldeki rezervle tek acil işlem yapar — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(r.energy>0&&r.pay>0)
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:162:9
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:156:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+GEÇEN: 2 KALAN: 9

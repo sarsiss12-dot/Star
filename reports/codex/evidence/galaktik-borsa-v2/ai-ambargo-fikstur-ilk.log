@@ -1,0 +1,89 @@
+✗ A1 · mizaç × güven × ticaret bağı: tek tip değil; ithalat / Tüccar paktı orta güvensizliği caydırır; derin çöküş ve ihanet her zaman — evalmachine.<anonymous>:11
+function ties(a,b,kind){if(kind==='none')return;a.pact[b.id]=b.pact[a.id]=true;if(kind==='contract'){const ok=executeDeal(terms(a.id,b.id,portOf(a),portOf(b)));if(!ok)throw Error('fikstür sözleşmesi');}}
+                                                                                                                                                                       ^
+
+Error: fikstür sözleşmesi
+    at ties (evalmachine.<anonymous>:11:174)
+    at evalmachine.<anonymous>:1:39
+    at evalmachine.<anonymous>:1:121
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:30:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:60:15
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:56:1)
+A2 {"savas":{"a":false,"b":false,"y":0,"rel":0},"parya":{"a":false,"b":false,"y":0,"rel":0},"kacakcilik":{"a":false,"b":false,"y":0,"rel":0},"doktrin":{"a":false,"b":false,"y":0,"rel":0},"ittifak":{"a":false,"b":false,"y":0,"rel":0},"vasal":{"a":false,"b":false,"y":0,"rel":0}}
+A2 insan {"ai":{"a":true,"h":false},"ok":true,"hb":true,"bh":false,"player":true}
+✓ A2 · zaten kapalı ticaret ve bağlı çift: ambargo yazılmaz; insan adına karar yok; insanın elle ambargosu aynen
+✗ A3 · Tüccar: ticari zarar caydırır (pakt + sözleşme sürer); ihanet ambargo + pakt kırılır; haber gizli güven sayısı vermez — evalmachine.<anonymous>:11
+function ties(a,b,kind){if(kind==='none')return;a.pact[b.id]=b.pact[a.id]=true;if(kind==='contract'){const ok=executeDeal(terms(a.id,b.id,portOf(a),portOf(b)));if(!ok)throw Error('fikstür sözleşmesi');}}
+                                                                                                                                                                       ^
+
+Error: fikstür sözleşmesi
+    at ties (evalmachine.<anonymous>:11:174)
+    at evalmachine.<anonymous>:1:39
+    at evalmachine.<anonymous>:3:162
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:30:29)
+    at go (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:97:42)
+    at /workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:100:14
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+✗ A4 · çiftlik yok: reddedilen karar 12 ayda anı / ilişki cezası üretmez; ittifak −90 güvende de korunur — evalmachine.<anonymous>:11
+function ties(a,b,kind){if(kind==='none')return;a.pact[b.id]=b.pact[a.id]=true;if(kind==='contract'){const ok=executeDeal(terms(a.id,b.id,portOf(a),portOf(b)));if(!ok)throw Error('fikstür sözleşmesi');}}
+                                                                                                                                                                       ^
+
+Error: fikstür sözleşmesi
+    at ties (evalmachine.<anonymous>:11:174)
+    at evalmachine.<anonymous>:1:22
+    at evalmachine.<anonymous>:3:114
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:30:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:107:11
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:105:1)
+B1 {"yuksek1":[true,false,false,"embargo-no-retaliation:guven-yuksek"],"cokus1":[true,true,true,"embargo-retaliate:güven çöktü"],"ara1":[true,false,false,"embargo-no-retaliation:diplomatik-tepki"],"araPakt1":[true,true,true,"embargo-retaliate:ticari zarar"],"araMil1":[true,true,true,"embargo-retaliate:karşı baskı"],"araTuc1":[true,false,false,"embargo-no-retaliation:tuccar-ticaret-bekler"],"yuksek2":[true,false,false,"embargo-no-retaliation:guven-yuksek"],"cokus2":[true,true,true,"embargo-retaliate:güven çöktü"],"ara2":[true,false,false,"embargo-no-retaliation:diplomatik-tepki"],"araPakt2":[true,true,true,"embargo-retaliate:ticari zarar"],"araMil2":[true,true,true,"embargo-retaliate:karşı baskı"],"araTuc2":[true,false,false,"embargo-no-retaliation:tuccar-ticaret-bekler"]}
+✓ B1 · misilleme hedefin kararı: yüksek güven yok, çöküş var, ara bölge mizaç / ticari zarar; iki id sırası; hemen kalkmaz
+B2 {"sur":{"start":3,"lifted":0,"seq":[0,0,0,0,0]},"bitti":{"start":3,"lifted":0,"seq":[0,0,0,3,3]},"ihanet":{"start":3,"lifted":0,"seq":[0,3,3,3,3]},"dusus":{"start":3,"lifted":0,"seq":[0,3,3,3,3]}}
+✓ B2 · kriz kaldırması: kriz sürerken 30–360. gün yeniden ambargo yok; kriz bitince 180 gün sonra mümkün; yeni ağır olay / güven düşüşü istisna
+B3 {"a":[0,0,0,0,0,3,3,3],"b":[0,0,0,0,0,3,3,3],"rec":null,"ha":"95ef94384e0c0819","hb":"95ef94384e0c0819"}
+✓ B3 · bekleme kaydı Save8 içinde: kaydet → yükle → devam = kesintisiz koşu (karar ve kanonik Save8)
+B4 {"blocked":true,"pr":false,"pr2":false}
+✓ B4 · tek yön kaldırma: diğer yön sürerken ticaret ve liman hakkı kapalı
+✗ C2 · iki yön temiz: izin geri döner, pakt kendiliğinden dönmez; AI–AI pakt yeniden müzakere; insan yalnız teklif — evalmachine.<anonymous>:11
+function ties(a,b,kind){if(kind==='none')return;a.pact[b.id]=b.pact[a.id]=true;if(kind==='contract'){const ok=executeDeal(terms(a.id,b.id,portOf(a),portOf(b)));if(!ok)throw Error('fikstür sözleşmesi');}}
+                                                                                                                                                                       ^
+
+Error: fikstür sözleşmesi
+    at ties (evalmachine.<anonymous>:11:174)
+    at evalmachine.<anonymous>:1:22
+    at evalmachine.<anonymous>:8:40
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:30:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:180:11
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:178:1)
+C5 {"blocked":false,"pr":false}
+✓ C5 · kaçakçılık hattı ambargoyu deler ama liman hakkı açmaz
+✗ H1 · karar yardımcıları salt okunur: RNG ve Save8 aynı — evalmachine.<anonymous>:11
+function ties(a,b,kind){if(kind==='none')return;a.pact[b.id]=b.pact[a.id]=true;if(kind==='contract'){const ok=executeDeal(terms(a.id,b.id,portOf(a),portOf(b)));if(!ok)throw Error('fikstür sözleşmesi');}}
+                                                                                                                                                                       ^
+
+Error: fikstür sözleşmesi
+    at ties (evalmachine.<anonymous>:11:174)
+    at evalmachine.<anonymous>:1:22
+    at evalmachine.<anonymous>:3:56
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:30:29)
+    at /workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:212:11
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/ai_ambargo_denge0_test.js:209:1)
+GEÇEN: 6 KALAN: 5

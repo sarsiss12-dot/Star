@@ -1,0 +1,136 @@
+✗ A fiyat, yüzde 28/23, beş fiziksel kaynak, eski önizlemeyle tekrarlama yok — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:21:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:20:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ A yedi özel materyal alış, satış, ödeme ve yanlış kimlikte kapalı; ret saf — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:36:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:35:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ A çift, üçgen, bölünmüş ve hacim sınırı: net kaynak üretilmez — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:44:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:43:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ B #37 benzeri 78 yiyecek sıfır stokta nedenli ve atomik; 12 aylık açık da ret — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:59:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:58:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ B ilk sözleşme sonraki onayı sınırlar; öngörü depoya gelen kargoyu saymaz — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:75:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:74:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ C 150 birim iki gerçek konvoya ayrılır, tek tek teslim edilir; kapasite sınırı sürer — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:86:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:85:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ D yedi özel materyal düzenli fiziksel sözleşmede gerçekten teslim edilir — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:98:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:97:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ A Save8 yeni kur sayacı ve hacim kotası tekrar yüklemede tek — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:111:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:110:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ A AI gerçek açık için fiyat ve eldeki rezervle tek acil işlem yapar — evalmachine.<anonymous>:1
+G.cfg.strategic=true;G.autoSave=false;
+^
+
+SyntaxError: Identifier 'sail' has already been declared
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-galaktik-borsa-v2/tests/helpers/runtime.js:116:29)
+    at world (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:12:4)
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:119:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:118:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+GEÇEN: 0 KALAN: 9

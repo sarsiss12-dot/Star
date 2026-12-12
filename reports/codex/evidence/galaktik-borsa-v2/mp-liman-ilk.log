@@ -1,0 +1,11 @@
+✓ B1 host görünümü: cap = Commerce.boardOnceCap(izleyici), tek sayı; C görünümü kendi sınırı (B'ninki değil); B Z limanını görmüyor ama tanıyor
+✓ B2 borsa kapalıyken mkt görünümünde cap yok (eski biçim aynen)
+✓ B3 boardSpecIssue: null sınır kesin rota reddi vermez; sayı sınırında eski metinler aynen
+✓ B4 host yeniden denetler: rota yokken boardPost reddedilir; sınır altı ilan kabul edilir (misafir komut yolu)
+✓ B5 yayın görünümü (pure(viewFor), publishTo ile aynı) salt okunur: Save8 baytları, RNG ve AI görüş önbelleği (B girdisi) değişmez
+✓ B6 aynı gün içinde host'un yerel değişikliği bir sonraki görünümde (hafıza yok): Z limanı kapanınca sınır 0
+✓ B7 gizlilik: yalnız ortak kur ve oyuncunun hacim kotası; mkt görünümünde yabancı liman yok
+✓ B8 yayın sınırı (tembel sıra) = Commerce.boardOnceCap: fikstür varyantları (istihbarat 2 / 0 görünmez / 0 görünür) + doğal ulu/9 36 ay, her devlet bakışı
+{"bm":{"2":{"ids":[3]}},"cm":{},"blocked":{"2":{"ids":[],"why":"Ambargo / ticari yaptırım"}},"saved":false,"hostVisible":false,"bp":0,"zp":3,"z":2}
+✗ B9 liman seçimi yalnız izleyicinin tanıdığı limanı taşır; ambargo kullanımı durdurur — Expected values to be strictly equal:
+GEÇEN: 8 KALAN: 1

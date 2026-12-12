@@ -1306,7 +1306,7 @@ function itemValue(e, it, other){
       }
       return it.v * .38 * need(it.r);
     case 'res': return it.v * .38 * need(it.r);
-    case 'freight': return it.v*.38*need(it.r)*Math.min(24,it.months*30/it.every);
+    case 'freight': return itemValue(e,{...it,t:'cargo'},other)*Math.min(24,it.months*30/it.every);
     case 'tribute': return it.v * 16 * need(it.r);         // 10 yıllık akış
     case 'sys': {
       const sy = G.sys[it.id];
@@ -1863,7 +1863,7 @@ function normalizeDeal(offer){
           errors.push(it.t + ': eksik kaynak veya miktar'); continue; }
         if (!Object.hasOwn(RES,it.r)){
           errors.push(it.t + ': bilinmeyen kaynak "' + String(it.r) + '"'); continue; }
-        if(isStrategicResource(it.r)&&it.t!=='cargo'){
+        if(isStrategicResource(it.r)&&!['cargo','freight'].includes(it.t)){
           errors.push('Stratejik hammadde yalnız fiziksel kargoyla taşınır');continue;
         }
         if (it.t==='cargo' && !Commerce.cargoResource(it.r)){
