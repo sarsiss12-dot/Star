@@ -1705,7 +1705,10 @@ Object.assign(Commerce,{
    const ref=r=>MARKET_RES.includes(r)?marketPrice(r):1;
    const specs=[];
    if(G.cfg.strategic&&!mine.some(L=>L.mode==='monthly')){
-    const rare=STRATEGIC_IDS.find(r=>!cool(r)&&!mine.some(L=>L.r===r)&&(a.inc?.[r]||0)>=1.2&&
+    // Strategic extraction is credited separately from the recurring e.inc balance.
+    const produced=EconomyLedger.state()?.empires[a.id]?.events.findLast(ev=>
+      ev.day===G.day&&ev.kind==='production'&&ev.label==='Stratejik hammadde çıkarma')?.changes;
+    const rare=produced&&STRATEGIC_IDS.find(r=>!cool(r)&&!mine.some(L=>L.r===r)&&(produced[r]||0)>=1&&
       (a.res[r]||0)>=2*strategicBatch(r)&&this.supplyForecast(a,r,1,30,3).ok);
     if(rare)specs.push({side:'sell',r:rare,v:1,mode:'monthly',every:30,months:3,price:null,days:120,tag:'monthly-material'});
    }

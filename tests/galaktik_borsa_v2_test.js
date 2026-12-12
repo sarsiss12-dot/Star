@@ -173,6 +173,25 @@ test('D aktif özel ihracat sonraki AI ayında çalışır ve uygun sözleşme s
  })()`);
  assert.deepEqual(r,{cycle:1,status:'active',delivered:2,remaining:38});
 });
+test('D gerçek stratejik çıkarım AI aylık ilanını tetikler ve yük fiziksel teslim edilir',()=>{
+ const h=world(),r=J(h,`(()=>{
+  const buyer=G.p,seller=G.emps[1],p=G.sys[3].planets[0];
+  STRATEGIC_V2_WORLDS.set(G.sys,true);
+  p.strategic='nan';p.col.b.nano_isleme=1;seller.techs.m_robot=true;
+  seller.res.nan=0;buyer.res.nan=0;delete seller.inc.nan;
+  EconomyLedger.start();
+  for(let i=0;i<6;i++){G.day+=30;strategicExtraction(seller);}
+  const produced=seller.res.nan;
+  Commerce.boardAiTick(seller,{routes:16});
+  const row=Commerce.boardState()?.list.find(l=>l.by===seller.id&&l.mode==='monthly'&&l.r==='nan');
+  if(!row)return {produced,rows:Commerce.boardState()?.list.map(l=>[l.r,l.mode])};
+  const bid=Commerce.boardBid(buyer,row.id,{r:'ene',v:60});
+  Commerce.boardAiTick(seller,{routes:16});
+  v2Sail(27);
+  return {produced,bid:bid.ok,state:row.st,delivered:buyer.res.nan,left:seller.res.nan};
+ })()`);
+ assert.deepEqual(r,{produced:6,bid:true,state:'matched',delivered:1,left:5},JSON.stringify(r));
+});
 test('D kapalı stratejik ayar, savaş ve ambargo düzenli kargoyu atomik reddeder',()=>{
  const h=world();
  const r=J(h,`(()=>{const a=G.p,b=G.emps[1],key=STRATEGIC_IDS[0];a.res[key]=20;a.inc[key]=2;
