@@ -845,7 +845,7 @@ function createHost(opts){
       why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';return !!(e.embargo&&e.embargo[o.id])===c.on?'same':null;},
       roots:()=>[],
       apply(e,at,c){if(!setEmbargo(e,G.emps[c.target],c.on,c.on?'kararın':undefined))return false;G.emps.forEach(z=>{if(!z.dead)recalcMods(z);});return true;}},
-    gift:{say:'actor',keys:['kind','target','r','v','source','port'],check:c=>int(c.target,0,63)&&['min','ene','ala','tuk','yiy'].includes(c.r)&&int(c.v,1,10000000)&&(c.source===undefined&&c.port===undefined||int(c.source,0,100000)&&int(c.port,0,100000)&&c.source!==c.port),locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},
+    gift:{say:'actor',keys:['kind','target','r','v','source','port'],check:c=>int(c.target,0,63)&&Commerce.cargoResource(c.r)&&int(c.v,1,isStrategicResource(c.r)?12:1000)&&(c.source===undefined&&c.port===undefined||int(c.source,0,100000)&&int(c.port,0,100000)&&c.source!==c.port),locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},
       /* P59-BORSA-İLAN.0 R1: hediye tek yönlü fiziksel kargo (Commerce; ilişki varışta), anlık aktarım yok */
       why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';if((e.res[c.r]||0)<c.v)return 'resources';const q=dealQuote({from:e.id,to:o.id,give:[giftItem(c)],want:[]});return q.ok?null:{code:'rules',detail:[String(q.reasons[0]||'route')]};},
       roots:()=>[],

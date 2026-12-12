@@ -2277,7 +2277,11 @@ const View = {
         g.textAlign = 'center';
         g.textBaseline = 'top';
         const ports=z>.38?s.planets.reduce((n,pl)=>n+((pl.owner===0||pVis(s))?(pl.col?.b?.liman||0):0),0):0;
-        const systemLabel=s.name+(ports?' ⚓'+(ports>1?'×'+ports:''):'');
+        let ore='';
+        if(z>.38&&G.cfg.strategic&&this.strategicLabels!==false){
+          for(const pl of s.planets){if(strategicDepositKnown(G.p,s,pl))ore+=' '+STRATEGIC[pl.strategic].ico;}
+        }
+        const systemLabel=s.name+(ports?' ⚓'+(ports>1?'×'+ports:''):'')+ore;
         const labelWidth=g.measureText(systemLabel).width;
         const box=this.placeMapLabel(p.x-labelWidth/2-3,p.y+sr+4,labelWidth+6,16);
         if(box){
