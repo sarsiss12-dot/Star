@@ -310,12 +310,12 @@ const BUILDINGS = {
   nullit_ocagi:{n:'Nulllit Ocağı',c:{min:180,ala:30},up:2,g:{},max:1,tech:'m_nullit',deposit:'nul',d:'Nulllit yatağında ayda 1 birim. İşgücüne göre azalır.'},
   aether_ayirici:{n:'Aether Ayırıcısı',c:{min:220,ala:35},up:3,g:{},max:1,tech:'m_aether',deposit:'aet',d:'Aether yatağında ayda 1,25 birim. İşgücüne göre azalır.'},
   aether_reaktor:{n:'Aether Reaktörü',c:{min:240,ala:45,aet:3},up:1,g:{ene:12,ara:4},max:1,tech:'f_aether',strategic:true,d:'Ayda 12 enerji ve 4 araştırma üretir. İnşa sırasında 3 Aether Gazı tüketir.'},
-  kuantum_lab:{n:'Kuantum Ölçüm Laboratuvarı',c:{min:200,ala:35,qcr:3},up:3,g:{ara:9},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 9 araştırma. İnşa ederken 3 Kuantum Kristali harcar.'},
-  nano_isleme:{n:'Nanomateryal İşleme Tesisi',c:{min:150,ala:35},up:3,g:{},max:1,tech:'m_robot',deposit:'nan',d:'Ayda 1 Nanomateryal. Gezegenin işgücüne bağlı.'},
-  nano_dokum:{n:'Nanolif Döküm Hattı',c:{min:180,ala:40,nan:3},up:3,g:{ala:7},u:{min:5},max:1,tech:'m_dokum',strategic:true,d:'Tam işgücünde ayda 5 mineral işler ve 7 alaşım üretir. İnşa ederken 3 Nanomateryal harcar.'},
-  plazma_hucresi:{n:'Plazma Depolama Hücresi',c:{min:210,ala:45,exp:3},up:2,g:{ene:18},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 18 enerji. İnşa ederken 3 Egzotik Plazma harcar.'},
-  biyomadde_tesisi:{n:'Biyomadde Kültür Tesisi',c:{min:130,ala:25},up:2,g:{},max:1,tech:'t_tarim',deposit:'bio',d:'Ayda 1,5 Biyomadde; üretim için 2 yiyecek gerekir. Gezegenin işgücüne bağlı.'},
-  biyomadde_bahcesi:{n:'Kapalı Yaşam Bahçesi',c:{min:160,ala:25,bio:3},up:2,g:{yiy:12},max:1,tech:'t_yonetim',strategic:true,d:'Tam işgücünde ayda 12 yiyecek. İnşa ederken 3 Biyomadde harcar.'}
+  kuantum_lab:{materialV2:true,n:'Kuantum Ölçüm Laboratuvarı',c:{min:200,ala:35,qcr:3},up:3,g:{ara:9},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 9 araştırma. İnşa ederken 3 Kuantum Kristali harcar.'},
+  nano_isleme:{materialV2:true,n:'Nanomateryal İşleme Tesisi',c:{min:150,ala:35},up:3,g:{},max:1,tech:'m_robot',deposit:'nan',d:'Ayda 1 Nanomateryal. Gezegenin işgücüne bağlı.'},
+  nano_dokum:{materialV2:true,n:'Nanolif Döküm Hattı',c:{min:180,ala:40,nan:3},up:3,g:{ala:7},u:{min:5},max:1,tech:'m_dokum',strategic:true,d:'Tam işgücünde ayda 5 mineral işler ve 7 alaşım üretir. İnşa ederken 3 Nanomateryal harcar.'},
+  plazma_hucresi:{materialV2:true,n:'Plazma Depolama Hücresi',c:{min:210,ala:45,exp:3},up:2,g:{ene:18},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 18 enerji. İnşa ederken 3 Egzotik Plazma harcar.'},
+  biyomadde_tesisi:{materialV2:true,n:'Biyomadde Kültür Tesisi',c:{min:130,ala:25},up:2,g:{},max:1,tech:'t_tarim',deposit:'bio',d:'Ayda 1,5 Biyomadde; üretim için 2 yiyecek gerekir. Gezegenin işgücüne bağlı.'},
+  biyomadde_bahcesi:{materialV2:true,n:'Kapalı Yaşam Bahçesi',c:{min:160,ala:25,bio:3},up:2,g:{yiy:12},max:1,tech:'t_yonetim',strategic:true,d:'Tam işgücünde ayda 12 yiyecek. İnşa ederken 3 Biyomadde harcar.'}
 };
 
 /* ---------- teknoloji ---------- */
@@ -5605,6 +5605,7 @@ function strategicStructureIssue(e,sys,key){
   const S=STRUCTS[key];
   if(!S?.deposit&&!S?.material)return null;
   if(!G.cfg.strategic)return 'Özel materyaller bu galakside kapalı';
+  if(!strategicWorldV2())return 'Bu eski galakside yeni materyal yatakları üretilmedi';
   if(!sys||sys.owner>=0&&sys.owner!==e.id)return 'Yalnız kendi veya sahipsiz sisteminde kurulabilir';
   if(sys.cr>0)return 'Çatışma / abluka sürüyor';
   if(S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&strategicDepositKnown(e,sys,p)))return 'Bu sistemde taranmış uygun yatak yok';

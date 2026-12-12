@@ -10,6 +10,16 @@ const {createHash}=require('crypto');
 // Historical referans-sha.json remains intact. Arbitrary changes still fail.
 // SAVE8-GENEL-ONARIM.0: draw → _drawBody sarmalayıcısı + mapHideCache; tam metin hunk geri alımı (save8-genel-onarim0-reviewed).
 function isMapInfrastructurePreserved(source){
+  // ÖZEL MATERYALLER V2: yalnız gözden geçirilmiş etiket eki. Kamera, tıklama ve filo kısmı aynı hash'lerle sınanır.
+  const label="        const systemLabel=s.name+(ports?' ⚓'+(ports>1?'×'+ports:''):'');";
+  const ore=[
+    "        let ore='';",
+    "        if(z>.38&&G.cfg.strategic&&this.strategicLabels!==false){",
+    "          for(const pl of s.planets){if(strategicDepositKnown(G.p,s,pl))ore+=' '+STRATEGIC[pl.strategic].ico;}",
+    "        }",
+    label.slice(0,-1)+'+ore;'
+  ].join('\n');
+  source=source.replace(ore,label);
   source=require('./save8-genel-onarim0-reviewed.cjs').stripSave8Onarim0('map.js',source);
   // The pilot's shield variant reuses the exact battleship sprite.
   source=source.replace("    const art = ART_MAP[cls==='hzir'?'zir':cls] || ART_MAP.kor;",

@@ -8,7 +8,7 @@
   "parent_zip_sha256": "b259c00c90987d9e33e45909882cf9868003ee583eaf901100f0215df62d0022",
   "file_count": 19,
   "files": {
-    "ai.js": "a76599aea3b6ff5492038b5e647eb8b86f9e0e8bdbc79b4def34799ed5a405cf",
+    "ai.js": "26f5e91450bcf186218f313d922c005cbfffd346335d401dbb49d42d9cd0edf2",
     "archive-ui.js": "c96ec93e0375a1c40e6a7a457b28d16ccaee8f037acc37e0320662b5fc27a0c4",
     "audio.js": "6ddf6e388fa404394fee6220c2bfeeb3d1f9601c51a35ccdfe3181a8781942f7",
     "combat.js": "08971a0bd1b67f6d3dab1a24a0c3dc9d0bcb045c00c29c01735be9fd083be2d6",
@@ -21,7 +21,7 @@
     "economy.js": "f2e101b80b2212452b689d39f2bc2ffa339c0a6036afe7433eef81bb889f4f65",
     "inbox.js": "514c4392e3a3f8d6d5f0fe8c1c643c757b1bae9a69db96622c8e468b144e58b9",
     "index.html": "d7a992b2160c4d3f59afb52eab8dbeb71c9d34a103175f49f48b216aaf5f793e",
-    "main.js": "33faecfb2d5be313af82eb1b492827511f189af8b3fce3a9910d37099c6bb1fd",
+    "main.js": "5feaee99ce3c790d30640645b7cf83223f3897da73a553ba63e11baa44eb8d55",
     "manifest.json": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310",
     "map.js": "ec50b820b780f6f37268e8ff1e0b7c24b9f45e0c2019e4923a4ac697fd3ad5f3",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",

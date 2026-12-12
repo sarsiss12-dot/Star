@@ -168,4 +168,36 @@ if(controlRoot)test('V8 · eski MP4 paketi yeni adayda açılır; aday paketi es
  assert(B.run('StarsMP.loadWorld(JSON.parse(P)).ok'));assert(!B.run('strategicWorldV2()'));
  A.sb.P=JSON.stringify(current.pkg);assert.equal(A.run('StarsMP.validatePackage(P).why'),'build');
 });
+test('V9 · Nulllit ve Aether hediye, liman ve tek teslim; kapalı ayar yazmaz',()=>{
+ for(const key of ['nul','aet']){
+  const h=fresh();h.run(strategicCorridor);
+  h.sb.K=key;
+  h.run(`seller.res[K]=6;buyer.res[K]=0;G.cfg.strategic=false;
+    var blocked=Commerce.sendGift(seller,buyer,K,3,{source:0,target:18});
+    G.cfg.strategic=true;var before=seller.res[K],accepted=Commerce.sendGift(seller,buyer,K,3,{source:0,target:18}),signed=[seller.res[K],buyer.res[K]];
+    sailHalf(400);`);
+  assert.equal(h.run('blocked.ok'),false);
+  assert(h.run('accepted.ok'));
+  assert.deepEqual(J(h,'signed'),[6,0]);
+  assert.deepEqual(J(h,'[before-seller.res[K],buyer.res[K],G.commerce.stats[1].deliveries]'),[3,3,1]);
+ }
+});
+test('V10 · onaylı harita etiketi geçer, taramayı atlayan etiket kaynak korumasında düşer',()=>{
+ const {readFileSync}=require('node:fs'),{isMapInfrastructurePreserved}=require('./helpers/map-preservation');
+ const map=readFileSync(path.join(__dirname,'../map.js'),'utf8');
+ assert(isMapInfrastructurePreserved(map));
+ assert(!isMapInfrastructurePreserved(map.replace('if(strategicDepositKnown(G.p,s,pl))','if(pl.strategic)')));
+});
+if(controlRoot)test('V11 · 500 sistem eski etkin pilot kaydında tam ay Save8 ve RNG eşitliği',()=>{
+ const fs=require('node:fs'),zlib=require('node:zlib');
+ const saved=zlib.gunzipSync(fs.readFileSync(path.join(__dirname,'../reports/codex/evidence/stratejik-kaynak-pilot0/perf/etkin-s500-23-m120.save.gz'))).toString();
+ const A=runtime({root:controlRoot}),B=runtime();
+ for(const h of [A,B]){
+  h.sb.S=saved;
+  assert(h.run('deserialize(S)'));
+  h.run('G.autoSave=false;const prior=Math.floor(G.day/30);while(Math.floor(G.day/30)===prior){G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();}monthTick();');
+ }
+ assert.equal(B.run('RND_STATE'),A.run('RND_STATE'));
+ assert.equal(B.run('serialize()'),A.run('serialize()'));
+});
 end();

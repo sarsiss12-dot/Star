@@ -1650,7 +1650,7 @@ function aiColonyBuildingNeeds(e,sys,pl,prof,atWar,choose,observer=e,plan){
   if (e.inc.tuk < 1 || e.shortage) need.unshift('fabrika');
   if ((pl.col.b.liman||0) < (prof.eco > .7 ? 2 : 1)) need.push('liman');
   if(!e.crisis && e.inc.ene>8 && e.inc.min>15 && !e.shortage){
-    for(const [key,b] of Object.entries(BUILDINGS))if(b.tech&&e.techs[b.tech] && (!b.u||Object.entries(b.u).every(([res,v])=>(e.inc[res]||0)>v)) && !(pl.col.b[key]||0) && !colonyQueuedOf(pl.col,key))need.push(key);
+    for(const [key,b] of Object.entries(BUILDINGS))if(!b.materialV2&&b.tech&&e.techs[b.tech] && (!b.u||Object.entries(b.u).every(([res,v])=>(e.inc[res]||0)>v)) && !(pl.col.b[key]||0) && !colonyQueuedOf(pl.col,key))need.push(key);
   }
   // bilimci profiller laboratuvarı ciddiye alır, savaşçılar dökümhaneyi
   if (prof.sci > .7) need.push('lab', 'lab');
