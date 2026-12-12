@@ -1,0 +1,17 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":900,"buildMs":1029,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":1113,"buildMs":1224,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":16.6,"p95":16.6,"max":16.6},"longtask":{"n":16,"med":63,"p95":91,"max":91},"heapMB":23,"dom":801,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":132.1,"p95":213,"max":213},"refresh":{"n":2,"med":6.3,"p95":6.3,"max":6.3},"longtask":{"n":15,"med":63,"p95":120,"max":120},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":27,"dom":762,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0},"C":{"build":{"n":3,"med":73.2,"p95":237.8,"max":237.8},"refresh":{"n":2,"med":6.7,"p95":6.7,"max":6.7},"longtask":{"n":16,"med":61,"p95":83,"max":83},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":22,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+SYNC {"label":"wf-kayit-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":155,"buildMs":193,"diff":[],"leak":[]}
+SYNC {"label":"wf-kayit-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":280,"buildMs":338,"diff":[],"leak":[]}
+PASS WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi
+SYNC {"label":"wf-ilan","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":795,"buildMs":850,"diff":[],"leak":[]}
+SYNC {"label":"wf-ilan","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":877,"buildMs":880,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":512,"buildMs":573,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":622,"buildMs":684,"diff":[],"leak":[]}
+PASS WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye
+SYNC {"label":"wf-ux","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":635,"buildMs":704,"diff":[],"leak":[]}
+SYNC {"label":"wf-ux","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":825,"buildMs":910,"diff":[],"leak":[]}
+PASS WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire
+PASS WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir
+GEÇEN: 5 KALAN: 0

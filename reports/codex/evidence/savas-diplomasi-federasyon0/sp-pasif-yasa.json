@@ -1,0 +1,110 @@
+[
+  {
+    "arm": "A",
+    "width": 800,
+    "height": 360,
+    "card": {
+      "width": 116,
+      "height": 44
+    },
+    "visible": 380,
+    "content": 1076
+  },
+  {
+    "arm": "B",
+    "width": 800,
+    "height": 360,
+    "card": {
+      "width": 86,
+      "height": 40
+    },
+    "visible": 380,
+    "content": 806,
+    "tooltip": "Federasyonun seçilen bölümünü açar.",
+    "disabledLaw": "Savunma Paktı · Öneri bedeli 60 Etki. Üyeler oy verir. Bir üyeye savaş açılırsa tüm üyeler otomatik savaşa girer. · Kullanılamıyor · 60 etki gerekir",
+    "camera": {
+      "x": 2608.8520660115205,
+      "y": 1501.7673212365207,
+      "z": 0.85,
+      "pan": null,
+      "aim": null
+    },
+    "known": [
+      "nul",
+      "aet"
+    ],
+    "power0": "426"
+  },
+  {
+    "arm": "A",
+    "width": 844,
+    "height": 390,
+    "card": {
+      "width": 116,
+      "height": 44
+    },
+    "visible": 380,
+    "content": 1076
+  },
+  {
+    "arm": "B",
+    "width": 844,
+    "height": 390,
+    "card": {
+      "width": 86,
+      "height": 40
+    },
+    "visible": 380,
+    "content": 806,
+    "tooltip": "Federasyonun seçilen bölümünü açar.",
+    "disabledLaw": "Savunma Paktı · Öneri bedeli 60 Etki. Üyeler oy verir. Bir üyeye savaş açılırsa tüm üyeler otomatik savaşa girer. · Kullanılamıyor · 60 etki gerekir",
+    "camera": {
+      "x": 2608.8520660115205,
+      "y": 1501.7673212365207,
+      "z": 0.85,
+      "pan": null,
+      "aim": null
+    },
+    "known": [
+      "nul",
+      "aet"
+    ],
+    "power0": "426"
+  },
+  {
+    "arm": "A",
+    "width": 915,
+    "height": 412,
+    "card": {
+      "width": 116,
+      "height": 44
+    },
+    "visible": 380,
+    "content": 1076
+  },
+  {
+    "arm": "B",
+    "width": 915,
+    "height": 412,
+    "card": {
+      "width": 86,
+      "height": 40
+    },
+    "visible": 380,
+    "content": 806,
+    "tooltip": "Federasyonun seçilen bölümünü açar.",
+    "disabledLaw": "Savunma Paktı · Öneri bedeli 60 Etki. Üyeler oy verir. Bir üyeye savaş açılırsa tüm üyeler otomatik savaşa girer. · Kullanılamıyor · 60 etki gerekir",
+    "camera": {
+      "x": 2608.8520660115205,
+      "y": 1501.7673212365207,
+      "z": 0.85,
+      "pan": null,
+      "aim": null
+    },
+    "known": [
+      "nul",
+      "aet"
+    ],
+    "power0": "426"
+  }
+]

@@ -881,6 +881,12 @@ function createHost(opts){
       why:(e,at,c)=>{const t=G.emps[c.target];return !t||t===e||!e.contact[t.id]?'no-target':null;},roots:()=>[],
       apply(e,at,c){return warCoalitionCommand(e,c,{human:(m,o)=>{if(D.offers.filter(r=>r.status==='pending'&&r.from===e.id).length>=DIP_PENDING_OUT)return {ok:false,why:'Bekleyen teklif sınırı'};const r=dipSend(e,m,dipItems(o.give),dipItems(o.want),null);return r&&r.ok?{ok:true,offer:r.extra&&r.extra.offer}:{ok:false,why:'Teklif gönderilemedi'};}});}},
     warInviteReply:{keys:['kind','id','member','action'],check:c=>int(c.id,1,2147483647)&&int(c.member,0,63)&&['accept','reject'].includes(c.action),locate:()=>({}),why:()=>null,roots:()=>[],apply:(e,at,c)=>warCoalitionCommand(e,c)},
+    warInviteFederation:{keys:['kind','fid','front','target','goal','targets','vtype','war'],check:c=>int(c.fid,0,2147483647)&&
+      (c.front!==undefined?int(c.front,1,2147483647)&&c.target===undefined&&c.goal===undefined&&c.targets===undefined&&c.vtype===undefined&&c.war===undefined:int(c.target,0,63)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c)),
+      locate:()=>({}),why:()=>null,roots:()=>[],apply:(e,at,c)=>warCoalitionCommand(e,c)},
+    warCenterFedList:{ro:true,keys:['kind','front'],check:c=>int(c.front,1,2147483647),locate:()=>({}),
+      why:(e,at,c)=>!warCenterIndex(e).some(f=>f.id===c.front&&f.mine&&f.ended===null)?'no-target':null,roots:()=>[],
+      apply:(e,at,c)=>({ok:true,extra:{rows:pure(()=>fedExternalWarRows(e,{front:c.front}))}})},
     /* MP-FIELD-FIX.0: müzakere masası "Savaşa Destek İste" — karşı tarafın katılabileceği belirli savaşlar (motorun warSupportOptions'ı; aynı warSupportGate) */
     /* MP-TECHLUX.0: müzakere masası "İstiyorum" listesi — karşı tarafın teknoloji ve lüks malları yalnız İZLENİYOR (≥2) istihbaratla (tek oyunculu
        masa kuralı); altında liste DÖNMEZ (gizli ağaç / varlık sızmaz). Teknoloji satırı isteyenin kendi erişim koşulunu da söyler. */

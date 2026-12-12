@@ -9166,11 +9166,21 @@ const LOOP = {on:false, last:0, acc:0, uiAcc:0, panAcc:0, touch:0, aiIdx:0};
    pointer olay zincirine eklenir — yeni dinleyici katmanı kurulmaz. */
 (function(){
   let hintEl = null, hintTimer = null;
+  let fedHeld=null,fedBlock=null,fedPoint=null;
   const kapat = () => {
     if (hintTimer){ clearTimeout(hintTimer); hintTimer = null; }
     if (hintEl){ hintEl.classList.remove('hint', 'hintL'); hintEl = null; }
+    if(fedHeld){fedHeld=null;UI.showFedHelp(null);}
+    fedPoint=null;
   };
   document.addEventListener('pointerdown', ev => {
+    fedBlock=null;
+    const fed=ev.target?.closest?.('[data-fed-help]');
+    if(fed){
+      fedPoint=[ev.clientX,ev.clientY];
+      hintTimer=setTimeout(()=>{if(fed.isConnected){fedHeld=fed;fedBlock=fed;UI.showFedHelp(fed);}},450);
+      return;
+    }
     /* Yalnızca dokunmatikte; farede zaten hover var */
     if (ev.pointerType === 'mouse') return;
     const t = ev.target && ev.target.closest ? ev.target.closest('[title]') : null;
@@ -9183,6 +9193,12 @@ const LOOP = {on:false, last:0, acc:0, uiAcc:0, panAcc:0, touch:0, aiIdx:0};
       t.classList.add('hint');
     }, 450);
   }, {passive:true});
+  document.addEventListener('pointermove',ev=>{if(fedPoint&&Math.hypot(ev.clientX-fedPoint[0],ev.clientY-fedPoint[1])>10)kapat();},{passive:true});
+  document.addEventListener('click',ev=>{
+    if(fedBlock&&ev.detail&&fedBlock.contains(ev.target)){fedBlock=null;ev.preventDefault();ev.stopImmediatePropagation();}
+  },true);
+  document.addEventListener('focusin',ev=>{if(ev.target?.matches?.('[data-fed-help]:focus-visible'))UI.showFedHelp(ev.target);});
+  document.addEventListener('focusout',ev=>{if(ev.target?.matches?.('[data-fed-help]'))UI.showFedHelp(null);});
   ['pointerup','pointercancel','pointerleave','scroll'].forEach(ev =>
     document.addEventListener(ev, kapat, {passive:true, capture:true}));
 })();

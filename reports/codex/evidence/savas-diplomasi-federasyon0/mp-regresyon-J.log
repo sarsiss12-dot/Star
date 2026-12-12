@@ -1,0 +1,9 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":965,"buildMs":1021,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1200,"buildMs":1403,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":11.1,"p95":45.1,"max":45.1},"longtask":{"n":24,"med":68,"p95":78,"max":78},"heapMB":15,"dom":778,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":48.1,"p95":121.5,"max":121.5},"refresh":{"n":2,"med":1.2,"p95":1.2,"max":1.2},"longtask":{"n":19,"med":63,"p95":95,"max":95},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":19,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":36,"joinErrors":0},"C":{"build":{"n":4,"med":57.8,"p95":114.7,"max":114.7},"refresh":{"n":3,"med":9.8,"p95":10.3,"max":10.3},"longtask":{"n":23,"med":65,"p95":82,"max":128},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":785,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0}}}
+PASS J0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS J1 kayıt → kapanış → yeni oda → host tek başına: kayıt öncesi bekleyen/gizli olay korunur; tarih ilerler; host ve B için yeni olay/anomali/bilim zinciri üretilir
+PASS J2 misafirler yeni kodla döner (B ana menü ODAYA KATIL, C davet bağlantısı): B'nin kayıt öncesi ve host-tek-başına kararları B'de; host / C olayları B'de değil
+PASS J3 B'nin ilk gemi siparişi gerçek dokunuşla: host kabulü, host tersane kuyruğu ve B'nin tersane ekranı ayrı ölçülür; kaynak bir kez düşer
+PASS J4 yanıt kaybı + AYNI cid ile yeniden gönderim: tek sipariş, tek kaynak kesintisi, yinelenen yanıt; B tersane ekranında tek yeni satır
+GEÇEN: 5 KALAN: 0

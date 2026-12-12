@@ -264,6 +264,8 @@ const UI = {
              aria-pressed="${FLEET_NAMES_ON}" title="Görünen filoların hangi devlete ait olduğunu göster — bağımsız aç/kapat">🏷<span>Filo sahipleri</span></button>
            <button class="tool bigEmblemsBtn${BIG_EMBLEMS_ON?' on':''}" id="bigEmblemsBtn" data-a="bigEmblemsToggle"
              aria-pressed="${BIG_EMBLEMS_ON}" title="Devletin görünür toprağının ortasına saydam büyük arma (filigran) — kapalıyken küçük armalar">🛡<span>Büyük armalar</span></button>
+           <button class="tool${View.strategicLabels===false?'':' on'}" id="strategicMapBtn" data-a="strategicMapToggle"
+             aria-pressed="${View.strategicLabels!==false}" title="Yalnız bilinen özel materyal yataklarını göster">✦<span>Özel materyaller</span></button>
          </div>
        </div>
 
@@ -293,7 +295,7 @@ const UI = {
 `;
     document.body.addEventListener('click', e=>{
       const el = e.target.closest('[data-a]');
-      if (!el || el.disabled) return;
+      if (!el || el.disabled || el.getAttribute?.('aria-disabled')==='true') return;
       if(this.constructionClickBlocked(el,e)){e.preventDefault();e.stopImmediatePropagation();return;}
       this.act(el.dataset.a, el.dataset.x, el);
     });
@@ -1729,6 +1731,12 @@ const UI = {
       }
       case 'fleetQuickPin': this.fleetQuickPin(x); break;
       case 'fleetQuickSelect': this.fleetQuickSelect(x); break;
+      case 'strategicMapToggle': {
+        View.strategicLabels=View.strategicLabels===false;
+        const b=$('strategicMapBtn');b.classList.toggle('on',View.strategicLabels);b.setAttribute('aria-pressed',String(View.strategicLabels));
+        try{localStorage.setItem('stars:strategicLabels',View.strategicLabels?'on':'off');}catch{}
+        break;
+      }
       case 'sendhere': {
         const [fid, sid] = x.split(':').map(Number);
         const f = G.fleets.find(f=>f.id===fid);
@@ -2314,7 +2322,9 @@ const UI = {
     bar.hidden=!pins.size;
     const markup=[...pins].map(([id,f])=>{
       const name=esc(f.name), selected=View.sel===f;
-      return `<button type="button" data-a="fleetQuickSelect" data-x="${id}" aria-pressed="${selected}" title="${name}"><span aria-hidden="true">⚔</span><span>${name}</span></button>`;
+      const power=globalThis.MP6Stars?.S.started?globalThis.MP1Join?.game?.view?.fleets?.[id]?.pw:fleetPower(f);
+      const label=Number.isFinite(power)?(power>=1000?(power/1000).toFixed(1).replace('.',',')+'K':String(power)):'—';
+      return `<button type="button" data-a="fleetQuickSelect" data-x="${id}" aria-pressed="${selected}" title="${name}" aria-label="${name} · ${label} askerî güç"><span>${name}</span><b>${label}</b></button>`;
     }).join('');
     if(bar._surfaceWorld!==q.world || markup!==q.markup){
       this.surfaceRender(bar,markup,'fleet-quick');
@@ -2613,7 +2623,7 @@ const UI = {
         const built=current&&(ore.orbit?s.built?.[ore.orbit]!==undefined:pl.col?.b?.[ore.mine]>0);
         const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':built?'Tesis kurulu':ore.orbit?'İnşaat gemisi gerekli':pl.col?'Tesis kurulabilir':'Koloni gerekli';
         const way=ore.orbit?'Taranmış yatak · '+ore.energy+' enerji/ay':PLANETS[pl.t].k==='gaz'?'Yörünge habitatı ve koloni':'Koloni, işgücü ve enerji bakımı';
-        h+=`<div class="mini materialDeposit" style="color:${ore.c}">${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[ore.extract].n)}</div>`;
+        h+=`<div class="mini materialDeposit" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[ore.extract].n)}</div>`;
       }
       if(typeof ColonyUI!=='undefined')h+=ColonyUI.planet(e,s,pl);
       if(pl.col){
@@ -4117,13 +4127,13 @@ const UI = {
     const f=findFed(G.p);if(!f)return;
     const world=G.emps,player=G.p,token={};
     const laws=Object.keys(f.laws||{}).filter(k=>f.laws[k]).map(k=>(FED_LAWS[k]||FED_INNER_LAWS[k])?.n||k);
-    this.openModal(`<div class="mhd"><span>FEDERASYONDAN AYRIL · ${esc(f.name)}</span></div><div class="mbd"><p>${esc(fedType(f).n)} üyeliğin ve üyeliğe bağlı bonuslar sona erer.</p><p>Yürürlükteki yasalar: ${esc(laws.join(', ')||'yok')}. Kalan üyelerle karşılıklı ittifakların sonlanır.</p><p>Yeniden federasyon üyeliği için 24 ay beklenir. Devam eden savaşların ve mevcut bağımsız sözleşmelerin bu işlemle sona ermez.</p><p>Yeni federasyon savunma/saldırı yükümlülüklerin biter. Federal gemiler federasyonda kalır; başkansan mevcut ardıllık kuralı uygulanır. Federasyon iki üyeden az kalırsa dağılır; federal gemilerin özel statüsü kaldırılır.</p></div><div class="mft"><button class="ch" data-a="closem">VAZGEÇ</button><button id="fedLeaveConfirm" data-a="fedLeaveConfirm" class="ch">AYRILMAYI ONAYLA</button></div>`);
+    this.openModal(this.fedHelpMarkup(`<div class="mhd"><span>FEDERASYONDAN AYRIL · ${esc(f.name)}</span></div><div class="mbd"><p>${esc(fedType(f).n)} üyeliğin ve üyeliğe bağlı bonuslar sona erer.</p><p>Yürürlükteki yasalar: ${esc(laws.join(', ')||'yok')}. Kalan üyelerle karşılıklı ittifakların sonlanır.</p><p>Yeniden federasyon üyeliği için 24 ay beklenir. Devam eden savaşların ve mevcut bağımsız sözleşmelerin bu işlemle sona ermez.</p><p>Yeni federasyon savunma/saldırı yükümlülüklerin biter. Federal gemiler federasyonda kalır; başkansan mevcut ardıllık kuralı uygulanır. Federasyon iki üyeden az kalırsa dağılır; federal gemilerin özel statüsü kaldırılır.</p></div><div class="mft"><button class="ch" data-a="closem">VAZGEÇ</button><button id="fedLeaveConfirm" data-a="fedLeaveConfirm" class="ch">AYRILMAYI ONAYLA</button></div>`,f));
     this._archiveToken=token;
     this._hook('fedLeaveConfirm',()=>{if(this._archiveToken!==token||world!==G.emps||player!==G.p||findFed(player)!==f)return;const q=leaveFederation(player);if(!q.ok)say(q.why,'war');this.closeModal();this.openFed();});
   },
   fedMotionButton(kind,opts,label){
     const q=canFedMotion(G.p,kind,opts),x=kind==='reform'?kind+':'+opts.type:kind==='charter'?kind+':'+opts.field+':'+opts.value:kind==='joinWar'?kind+':'+opts.target+':'+opts.sponsor:kind+':'+opts.target;
-    return `<button class="abtn" data-a="fedMotion" data-x="${esc(x)}" ${q.ok?'':'disabled'}>${esc(label)}</button>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}`;
+    return `<button class="abtn" data-a="fedMotion" data-x="${esc(x)}" ${q.ok?'':`disabled data-help-reason="${esc(q.why)}"`}>${esc(label)}</button>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}`;
   },
   fedMembers(f){
     const counts=f.vote?fedVoteCounts(f):null,w=counts?counts.weights:fedLiveWeights(f);
@@ -4225,6 +4235,45 @@ const UI = {
         if(!this.fedResultSeen(key))this.notify({kind:'fedagenda',data:f.id,key,title,sub,pause:false,ico:'🏛'});
       }
     }
+  },
+  fedHelpMarkup(html,f){
+    const rules={fedLeave:'Üyeliği bırakır. Ortak geçiş ve yasalar sona erer, süren savaşlar devam eder.',
+      fedLeaveConfirm:'Üyelikten ayrılmayı uygular. Mevcut savaşlar kapanmaz.',
+      fedGrant:'Ortak fona aktarır. Yalnız seçilen stoktan kesilir ve birlik hesabına eklenir.',
+      fedShip:'Federal gemi siparişi verir. Tersane, ortak fon, kota ve başkan yetkisi denetlenir.',
+      fedVoteNow:'Açık pusulayı gösterir. Oy kararı sonraki düğmede verilir.',
+      fedExecute:'Onaylı kararı uygular. Uygun evet oyları, üyelik, geçerli savaş ve uygulama yetkisi yeniden denetlenir.',
+      fedWarRequest:'Federasyonun Savaş Onayı yasası altında bu hedefe tek savaş izni ister. Çoğunluk onayı izin verir, savaş ilanı ayrı yapılır.',
+      fedAgendaWithdraw:'Kendi bekleyen önerini gündemden çıkarır. Açık oylamaya dokunmaz.',
+      fedInviteAccept:'Üyeliği ve yürürlükteki anayasa yükümlülüklerini kabul eder.',
+      fedInviteReject:'Üyelik davetini reddeder. Üyelik ve kaynaklar değişmez.',
+      fedFoundFinish:'Güncel bütün kurucu onayları ve ücretler uygunsa birliği kurar.',
+      fedFoundStart:'Seçilen ortaklardan kuruluş onayı ister. Bedel kuruluşta kesilir.',
+      fedFoundUpdate:'Değişen kuruluş şartları için kuruculardan yeniden onay ister.',
+      fedFoundCancel:'Kuruluş sürecini ve açık rızaları kapatır.',
+      fedYes:'Geçerli pusulaya bir evet oyu verir.',fedNo:'Geçerli pusulaya bir hayır oyu verir.',
+      inboxYes:'Güncel öneriyi kabul eder veya açık pusulaya evet oyu verir.',
+      inboxNo:'Öneriyi reddeder veya açık pusulaya hayır oyu verir.',
+      fedInner:'İç yasa için gündem açar. Üyeler kendi oylarını verir.',
+      fedRepeal:'Yürürlükteki yasanın kaldırılmasını oylamaya sunar.',
+      closeFed:'Federasyon panelini kapatır.',closem:'Pencereyi kapatır.'};
+    return html.replace(/<button\b[^>]*>/g,tag=>{
+      const action=tag.match(/\bdata-a="([^"]+)"/)?.[1];if(!action)return tag;
+      const value=tag.match(/\bdata-x="([^"]+)"/)?.[1]||'',disabled=/\sdisabled(?=\s|>)/.test(tag);
+      const motion=action==='fedMotion'?FED_MOTIONS[value.split(':')[0]]:null;
+      const law=action==='fedLawPropose'||action==='fedLawRepeal' ? FED_LAWS[value]||FED_INNER_LAWS[value] : null;
+      const status=tag.match(/\bdata-help-reason="([^"]*)"/)?.[1];
+      const description=motion?motion.n+' · Açılış bedeli '+motion.c+' Etki. '+fedMotionLabel({motion:value.split(':')[0]}).d:
+        law ? law.n+' · '+(action==='fedLawRepeal'?'Kaldırma':'Öneri')+' bedeli '+fedLawCost(value,action==='fedLawRepeal')+
+          ' Etki. Üyeler oy verir. '+law.d : rules[action]||(action==='fedTab'?'Federasyonun seçilen bölümünü açar.':'Bu düğme seçilen federasyon işlemini açar veya mevcut taslağı günceller.');
+      const detail=esc(description+(f&&action==='fedExecute'?' · '+fedDutyText(f):'')+(disabled?' · Kullanılamıyor'+(status?'':' · Panelde gösterilen koşullar geçerli'):''))+(disabled&&status?' · '+status:'');
+      const accessible=disabled?tag.replace(/\sdisabled(?=\s|>)/,' aria-disabled="true"'):tag;
+      return accessible.slice(0,-1)+` data-fed-help="${detail}" aria-description="${detail}">`;
+    });
+  },
+  showFedHelp(el){
+    const tip=$('fedHoldHelp');if(!tip)return;
+    tip.hidden=!el;tip.textContent=el?.dataset.fedHelp||'';
   },
   fedResultSeen(key){this._fedResultsSeen=this._fedResultsSeen||new Set();const seen=this._fedResultsSeen.has(key);this._fedResultsSeen.add(key);if(this._fedResultsSeen.size>256)this._fedResultsSeen.delete(this._fedResultsSeen.values().next().value);return seen;},
   fedFoundCards(){
@@ -4337,7 +4386,7 @@ const UI = {
         tüm yasalara tabi olur — geçmiş oylamaları yeniden yapmaya gerek yoktur.</div>`;
       h+='<table class="fedTable fedLawTable"><thead><tr><th>Yasa / ayrıntı</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>';
       for(const k in FED_LAWS){const L=FED_LAWS[k],on=!!f.laws[k],q=canFedLaw(e,k,on);
-        h+=`<tr><td><details><summary>${L.ico} ${esc(L.n)}</summary><p class="mini">${esc(L.d)}</p></details></td><td>${on?'Yürürlükte':'Oylanmadı'}</td><td><button class="abtn" data-a="${on?'fedLawRepeal':'fedLawPropose'}" data-x="${k}" ${q.ok?'':'disabled'}>${on?'Kaldırmayı öner · 30 ◈':'Öner · 60 ◈'}</button>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}</td></tr>`;
+        h+=`<tr><td><details><summary>${L.ico} ${esc(L.n)}</summary><p class="mini">${esc(L.d)}</p></details></td><td>${on?'Yürürlükte':'Oylanmadı'}</td><td><button class="abtn" data-a="${on?'fedLawRepeal':'fedLawPropose'}" data-x="${k}" ${q.ok?'':'disabled data-help-reason="'+esc(q.why)+'"'}>${on?'Kaldırmayı öner · 30 ◈':'Öner · 60 ◈'}</button>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}</td></tr>`;
       }
       h+='</tbody></table>';
 
@@ -4354,7 +4403,7 @@ const UI = {
             <b>${on ? 'YÜRÜRLÜKTE' : L.c + ' ◈'}</b></div><div class="bd">${L.d}</div>
             ${!on && conflicts.length ? `<div class="mini">Kabul edilirse yerine geçer: ${conflicts.map(k=>esc(FED_INNER_LAWS[k].n)).join(', ')}</div>` : ''}
             <button class="abtn ${gate.ok ? 'pri' : 'dis'}" data-a="${on?'fedLawRepeal':'fedLawPropose'}" data-x="${k}"
-              ${gate.ok ? '' : 'disabled'}>${on?'KALDIRMAYI ÖNER · '+fedLawCost(k,true)+' ◈':'YASA ÖNER'}</button>
+              ${gate.ok ? '' : 'disabled data-help-reason="'+esc(gate.why)+'"'}>${on?'KALDIRMAYI ÖNER · '+fedLawCost(k,true)+' ◈':'YASA ÖNER'}</button>
             ${gate.ok ? '' : `<div class="mini">${esc(gate.why)}</div>`}</div>`;
         }
         h += '</details>';
@@ -4404,7 +4453,7 @@ const UI = {
         h += `<div class="mini" style="color:#6ff2c8">✧ Konsey Mimarı: oyun iki kat ağırlıkta sayılıyor</div>`;
     }
     h += `</div></div>`;
-    this.surfaceRender($('diploPane'),h,'federation:'+tab,automatic);
+    this.surfaceRender($('diploPane'),this.fedHelpMarkup(h,f),'federation:'+tab,automatic);
     const body=$('diploPane').querySelector('.fedTabBody');if(body){for(const d of body.querySelectorAll('details'))d.open=(this._fedOpen[tab]||[]).includes(d.querySelector('summary')?.textContent);body.scrollTop=this._fedScroll[tab]||0;}
     this._fedRenderedTab=tab;
     paintEmblems();
@@ -6970,7 +7019,7 @@ const UI = {
   fedGovernance(f,section='all'){
     const e=G.p,T=fedType(f),charter=fedCharter(f);
     const button=(kind,opts,label)=>{const q=canFedMotion(e,kind,opts);const x=kind==='reform'?kind+':'+opts.type:kind==='charter'?kind+':'+opts.field+':'+opts.value:kind==='joinWar'?kind+':'+opts.target+':'+opts.sponsor:kind+':'+opts.target;
-      return `<button class="abtn" data-a="fedMotion" data-x="${esc(x)}" ${q.ok?'':'disabled'}>${esc(label)}</button>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}`;};
+      return `<button class="abtn" data-a="fedMotion" data-x="${esc(x)}" ${q.ok?'':`disabled data-help-reason="${esc(q.why)}"`}>${esc(label)}</button>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}`;};
     let h='';if(section!=='military'){
     h+=`<div class="box"><b>${T.ico} ${T.n}</b><div class="mini">${T.d}</div><div class="mini">Başkan: ${esc(G.emps[f.leader]?.name||'İlk bakımda belirlenir')}</div><div class="mini">${fedDutyText(f)}</div></div>`;
     h+=this.fedRepresentation(f);
@@ -10967,7 +11016,9 @@ const WarCoal={st:null,req:0,last:0,view:null,
   h+=`<div class="mini">Önce müttefiklerin ve federasyon ortakların. Davet bedelsiz katılımdır; istersen şart eklersin. Gönderme ayrı onaydır; ilan ekranı tek başına teklif göndermez. En çok ${v.limit} destekçi / bekleyen davet.</div>`;
   h+=near.length?near.map(c=>this.card(c)).join(''):'<div class="mini">Erişilebilen müttefik veya federasyon ortağı yok.</div>';
   if(other.length){h+=`<details class="dcDetails coalOthers" ${st.others?'open':''}><summary data-a="coalOthersFold">Diğer devletler</summary><div class="mini">${other.length} temaslı devlet</div>${other.map(c=>this.card(c)).join('')}</details>`;}
+  if(near.filter(c=>c.invitable).length>1)h+='<button class="abtn" data-a="coalPickAll">Uygun müttefikleri seç</button>';
   h+=`<button class="abtn pri" id="coalSend" data-a="coalSend" ${st.picks.length&&!st.busy&&!v.council?'':'disabled'}>Davetleri Gönder (${st.picks.length})</button></details>`;
+  if(v.externalFeds?.length)h+=`<details class="dcDetails"><summary>Dış federasyondan destek iste</summary>${this.fedRows(v.externalFeds,'coalFedInvite',null,st.busy||v.council)}</details>`;
   /* 3 — son onay */
   h+=`<section class="box coalSummary"><b>3 · SON ONAY</b>`;
   h+=`<div class="row"><span>Hedef</span><b>${esc(o.name)} · ${esc(WAR_GOALS[v.goal]?.n||v.goal)}</b></div>`;
@@ -11029,7 +11080,13 @@ const WarCoal={st:null,req:0,last:0,view:null,
    const res=r.extra.results||[],L={accepted:'kabul etti',countered:'karşı teklif verdi',rejected:'reddetti',pending:'cevap bekleniyor',blocked:'gönderilemedi',skip:'zaten davetli'};
    st.msg=res.map(x=>(G.emps[x.member]?.name||'?')+' '+(L[x.result]||x.result)).join(' · ');st.picks=[];st.editing=null;this.load();});
  },
+ fedRows(rows,action,front,disabled=false){
+  return rows.map(r=>`<div class="box"><b>${esc(r.name)}</b><div class="mini">${esc(r.why||'Üyeler kendi oyunu verir · savaş ilanı gerekir')}</div><button class="abtn" data-a="${action}" data-x="${front===null?r.id:front+':'+r.id}" ${r.ok&&!disabled?'':'disabled'}>Federasyonu davet et</button></div>`).join('');
+ },
  act(a,x){const st=this.st;if(!st&&a!=='coalOpen')return false;
+  if(a==='coalPickAll'){st.picks=[...new Set(st.picks.concat((this.view?.candidates||[]).filter(c=>c.invitable&&c.group==='near').map(c=>c.id)))].slice(0,8);this.render();return true;}
+  if(a==='coalFedInvite'){if(st.busy)return true;st.busy=true;this.render();
+   this.cmd({kind:'warInviteFederation',fid:+x,target:st.id,...this.cmdOpts(st)},r=>{st.busy=false;st.msg=r.ok?'Federasyon daveti oylamaya gitti':r.why;this.load();});return true;}
   if(a==='coalPick'){const id=+x,i=st.picks.indexOf(id);if(i>=0)st.picks.splice(i,1);else if(st.picks.length<8){st.picks.push(id);const c=(this.view?.candidates||[]).find(c=>c.id===id);if(c&&c.prior&&c.prior.length&&!(st.terms[id]&&st.terms[id].give.length))st.terms[id]={give:c.prior.map(i=>({...i}))};}else st.msg='En çok 8 devlet seçebilirsin';this.render();return true;}
   if(a==='coalTerms'){st.editing=st.editing===+x?null:+x;this.render();return true;}
   if(a==='coalTermsDone'){st.editing=null;if(!st.picks.includes(+x)&&st.picks.length<8)st.picks.push(+x);this.render();return true;}

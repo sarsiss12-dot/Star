@@ -136,6 +136,7 @@ async function checks(browser,url){
 async function perf(browser,url){
   assert(baseline,'STARS_FQ_LEGACY gerekli');
   const phases=[['AA','AAAA'],['ABBA','ABBA'],['BAAB','BAAB']];
+  const matchPins=process.env.STARS_FQ_MATCH_PINS==='1';
   const all=[];
   function percentile(samples,p){
     const a=[...samples].sort((a,b)=>a-b);
@@ -149,8 +150,8 @@ async function perf(browser,url){
         const page=await ctx.newPage();
         await page.goto(url+arm+'/');
         await page.evaluate(setup,{size,ai});
-        const observed=await page.evaluate(async arm=>{
-          if(arm==='B'){
+        const observed=await page.evaluate(async pinned=>{
+          if(pinned){
             for(const f of [fq.near,fq.distant,...fq.extra]){View.sel=f;UI.act('fleetQuickPin',String(f.id));}
             UI.act('fleetQuickSelect',String(fq.near.id));
           }
@@ -172,11 +173,11 @@ async function perf(browser,url){
           });
           for(const f of undo)f();
           const batch=[];
-          if(arm==='B')for(let i=0;i<20;i++){
+          if(pinned)for(let i=0;i<20;i++){
             const t=performance.now();for(let j=0;j<300;j++)UI.fleetQuickRefresh();batch.push((performance.now()-t)/300);
           }
-          return {hash,rng,draw,frame,ui,quick,batch,systems:G.sys.length,pins:arm==='B'?UI.fleetQuickState().pins.size:0};
-        },arm);
+          return {hash,rng,draw,frame,ui,quick,batch,systems:G.sys.length,pins:pinned?UI.fleetQuickState().pins.size:0};
+        },matchPins||arm==='B');
         runs.push({phase,arm,...observed});
         console.log(size,phase,arm,'draw p95',percentile(observed.draw,.95),'frame p95',percentile(observed.frame,.95));
       }finally{await ctx.close();}

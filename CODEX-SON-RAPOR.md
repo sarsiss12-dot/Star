@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[SAVAŞ-DİPLOMASİ-FEDERASYON.0 · Arındırıcı hedefe karşı destek, dış federasyon oyu, toplu otomasyon uyarısı, kompakt filo çubuğu ve özel materyal katmanı. Taslak PR #111. 12/12 hedefli Node, 42/42 eski kayıt, 360/360 doğal ay Save8 ve RNG eşit. Tam Node taramasında yeni assertion FAIL yok. Kabul kısmen tamamlandı.](reports/codex/SAVAS-DIPLOMASI-FEDERASYON0-SONUC.md)
+
 [FİLO-HIZLI-SEÇİM.0 · Kamera sabitken askerî filo seçimi, üç yatay Chromium boyutu, 100 ve 500 sistem multiplayer kabulü, Save8/RNG eşitliği.](reports/codex/FILO-HIZLI-SECIM0-SONUC.md)
 
 [Özel Materyaller V2 · Yedi materyal, özel hediye ve kısa/uzak kargo, solo/MP galaksi ayarı ve Save8 uyumu.](reports/codex/OZEL-MATERYALLER-V2-SONUC.md)

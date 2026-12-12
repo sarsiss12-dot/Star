@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(size.card.height<output.at(-1).card.height&&size.card.width<output.at(-1).card.width)
+
+    at run (/workspace/Star-savas-diplomasi-federasyon0/tests/browser-savas-diplomasi-federasyon0.cjs:49:11) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

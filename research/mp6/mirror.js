@@ -128,7 +128,7 @@ function build(meId,o={}){
      davetleri ve son oy sonucu (gerçek STARS federasyon penceresi ve gelen kutusu); davet edilen misafire yalnız KENDİ daveti;
      başvuran misafire yalnız kendi başvuru sonucu. AI değerlendirmeleri (assessments/reasons), hazine ve ortak savaş kararları girmez. ---- */
   const vote=v=>v&&{id:v.id,kind:v.kind,law:v.law,motion:v.motion,type:v.type,field:v.field,value:v.value,repeal:!!v.repeal,opened:v.opened,expires:v.expires,
-    ...(v.defenseFront?{defenseFront:v.defenseFront}:{}),proposer:piN(v.proposer),target:piN(v.target),sponsor:piN(v.sponsor),yes:(v.yes||[]).map(piN),no:(v.no||[]).map(piN),...(Array.isArray(v.eligible)?{eligible:v.eligible.map(piN)}:{}),
+    ...(v.defenseFront?{defenseFront:v.defenseFront}:{}),...(v.externalWar?{externalWar:true}:{}),proposer:piN(v.proposer),target:piN(v.target),sponsor:piN(v.sponsor),yes:(v.yes||[]).map(piN),no:(v.no||[]).map(piN),...(Array.isArray(v.eligible)?{eligible:v.eligible.map(piN)}:{}),
     ...(v.ballotSnapshot?{ballotSnapshot:{mode:v.ballotSnapshot.mode,modern:!!v.ballotSnapshot.modern,source:v.ballotSnapshot.source,weights:remapKeys(v.ballotSnapshot.weights||{})}}:{})};
   const agendaRow=r=>({...J(r),by:piN(r.by),options:{...J(r.options),...(Number.isInteger(r.options.target)?{target:piN(r.options.target)}:{}),...(Number.isInteger(r.options.sponsor)?{sponsor:piN(r.options.sponsor)}:{}),...(Number.isInteger(r.options.applicant)?{applicant:piN(r.options.applicant)}:{})}});
   const inv=x=>x&&{expires:x.expires,by:piN(x.by),terms:x.terms,...(x.admission==='vote'?{admission:'vote'}:{})};
@@ -146,7 +146,7 @@ function build(meId,o={}){
      aylık sipariş hakkı). Üye olmayana gitmez; katkı kaydı (f.contrib) ve siparişlerin tersane konumları hiç gitmez. */
   function fundView(f){const L=fedFleetLedger(f);return {ships:L.ships,fleets:L.fleets,queued:L.queued,cap:L.cap,upkeep:{ene:L.upkeep.ene,ala:L.upkeep.ala},monthUsed:!!L.monthUsed,reserveMonths:L.reserveMonths,orders:(L.orders||[]).map(o=>({cls:o.cls,left:o.left,cost:o.cost}))};}
   /* MP.6.4: federasyonun kabul edilmiş savaş kararları üyeye (gerçek STARS "uygula" düğmesi); kimlikler numaralandırılır */
-  function decs(d){const o={};for(const [k,x] of Object.entries(d||{})){if(!x)continue;o[k]={...J(x),sponsor:piN(x.sponsor),target:piN(x.target),by:piN(x.by),approved:(x.approved||[]).map(piN),...(Array.isArray(x.joined)?{joined:x.joined.map(piN)}:{}),...(Array.isArray(x.blocked)?{blocked:x.blocked.map(b=>({...b,id:piN(b.id)}))}:{})};}return o;}
+  function decs(d){const o={};for(const [k,x] of Object.entries(d||{})){if(!x)continue;o[k]={...J(x),...(x.externalWar?{externalWar:true}:{}),sponsor:piN(x.sponsor),target:piN(x.target),by:piN(x.by),approved:(x.approved||[]).map(piN),...(Array.isArray(x.joined)?{joined:x.joined.map(piN)}:{}),...(Array.isArray(x.blocked)?{blocked:x.blocked.map(b=>({...b,id:piN(b.id)}))}:{})};}return o;}
   /* ---- kök ---- */
   const cfg={...J(G.cfg),seed:o.cosmeticSeed|0,name:me.name,race:me.race,look:me.look,physio:me.physio,sigil:me.sigil,ethics:J(me.ethics),civics:J(me.civics),
     origin:me.origin,monoRes:me.monoRes,mizac:me.mizac,traits:J(me.traits),color:me.col,portraitVariant:me.portraitVariant||0};

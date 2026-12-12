@@ -5111,6 +5111,12 @@ function aiFedWarBurden(e){
 }
 function aiFedVoteAssessment(e,f,v){
  const factors=[],add=(n,value)=>{factors.push({n,v:value});return value;};let score;
+ if(v.externalWar){
+  const sponsor=G.emps[v.sponsor],target=G.emps[v.target];
+  if(!sponsor||!target||!e.contact[sponsor.id]||!e.contact[target.id])return {score:0,factors:[],why:'Savaşın iki tarafıyla temas gerekli'};
+  const q=aiWarJoinGate(e,target,sponsor);
+  if(!q.ok)return {score:0,factors:[],why:q.why};
+ }
  if(v.kind==='motion'){
   score=aiFedVoteWant(e,f,v);add('Gündem çıkarı',score-.5);
   if(v.motion==='admit'){const q=aiFedAdmissionScore(e,G.emps[v.target],f.type,f);return {...q,score,why:q.why};}
@@ -5276,6 +5282,21 @@ function aiCoalitionSend(e,o,give,want){
  if(o.id===0)return {karar:UI.aiOffer(offer)?'bekliyor':'bekle',uygulandi:false};
  return aiNegotiate(e,o,give,want,true);
 }
+function aiWarAidPassage(e,enemy,front){
+ if(warSupportRouteState(e,enemy,e)!=='passage'||!aiWarBudget(e,enemy).ok)return false;
+ const key='aidPassage:'+front.id;
+ if(e.aiTalk?.[key]?.until>G.day)return false;
+ const known=aiView(e),owners=new Set(Object.values(known.systems).map(s=>s.owner));
+ const candidates=G.emps.filter(o=>o!==e&&o!==enemy&&!o.dead&&e.contact[o.id]&&owners.has(o.id)&&!e.war[o.id]&&!diploBlocked(e,o))
+  .sort((a,b)=>(e.rel[b.id]||0)-(e.rel[a.id]||0)||a.id-b.id).slice(0,3);
+ const owner=candidates.find(o=>warSupportReach(e,enemy,o,[{t:'passage'}]));
+ if(!owner)return false;
+ const gift=Math.min(30,Math.floor(Math.max(0,(e.res.etk||0)-100)*.1));
+ const r=aiCoalitionSend(e,owner,gift?[{t:'res',r:'etk',v:gift}]:[],[{t:'passage'}]);
+ (e.aiTalk||={})[key]={until:G.day+180,reason:'Yardım güzergâhı için geçiş istendi'};
+ aiPlanEvent(e,'support-passage',{front:front.id,other:owner.id,result:r.karar,applied:!!r.uygulandi});
+ return true;
+}
 function aiPendingPoliticalCommitment(e,except=null){
  return !!G.fedFounding?.proposals.some(p=>p.id!==except&&p.status==='pending'&&G.day<p.expires&&(p.by===e.id||p.members.includes(e.id)&&p.replies[e.id]?.status==='accepted'));
 }
@@ -5314,7 +5335,11 @@ function aiWarHelpAsk(e){
   const pool=G.emps.filter(o=>o!==e&&o!==enemy&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]&&!isPurifier(o)&&!aiKnownWar(e,o,enemy)&&!(e.aiTalk?.['warHelp:'+f.id+':'+o.id]?.until>G.day)&&
    (e.ally[o.id]||fed&&fed===findFed(o)||(e.rel[o.id]||0)>=40)&&warSupportGate(o,e,{t:'warJoin',front:f.id,target:enemy.id}).ok)
    .map(o=>({o,score:(e.ally[o.id]?3:0)+(fed&&fed===findFed(o)?2:0)+((e.rel[o.id]||0)>=40?1:0)})).sort((a,b)=>b.score-a.score||aiKnownPower(e,b.o)-aiKnownPower(e,a.o)||a.o.id-b.o.id);
-  if(!pool.length)continue;const o=pool[0].o;
+  if(!pool.length){
+   const bloc=fedExternalWarRows(e,{front:f.id}).find(r=>r.ok&&e.ally[fedOf(r.id)?.leader]);
+   if(bloc){const r=fedExternalWarInvite(e,bloc.id,{front:f.id});if(r.ok){(e.aiTalk||={}).warHelp={until:G.day+180,reason:'Dış federasyon desteği istendi'};aiPlanEvent(e,'war-fed-invite',{front:f.id,fed:bloc.id,pending:!!r.pending});return true;}}
+   continue;
+  }const o=pool[0].o;
   const r=(e.res.ala||0)>=400?'ala':'min',v=Math.min(300,Math.floor(Math.max(0,(e.res[r]||0)-200)*.06)),give=v>=20?[{t:'res',r,v}]:[];
   (e.aiTalk||={}).warHelp={until:G.day+30,reason:'Savaş desteği isteği'};e.aiTalk['warHelp:'+f.id+':'+o.id]={until:G.day+180,reason:'Cepheye destek istendi'};
   const res=aiCoalitionSend(e,o,give,[{t:'warJoin',front:f.id,target:enemy.id}]);
@@ -5355,7 +5380,8 @@ function aiCoalitionDiplomacy(e){
   if(!sponsor||!enemy||!e.ally[sponsor.id]||(e.rel[enemy.id]||0)>-25||!warSupportGate(e,sponsor,{front:f.id,target:enemy.id}).ok||!aiWarBudget(e,enemy).ok)continue;
   const signature=[f.id,sponsor.id,Math.floor(aiKnownPower(e,e)/100),Math.floor(aiKnownPower(e,enemy)/100),Math.floor((e.rel[sponsor.id]||0)/20)].join(':');
   if(s.supportOpportunity?.signature===signature||(s.supportOpportunity?.after||0)>G.day)continue;
-  const reachable=warSupportReach(e,enemy,sponsor,[]),via=reachable||warSupportReach(e,enemy,sponsor,[{t:'passage'}]);if(!via)continue;
+  const reachable=warSupportReach(e,enemy,sponsor,[]),via=reachable||warSupportReach(e,enemy,sponsor,[{t:'passage'}]);
+  if(!via){if(aiWarAidPassage(e,enemy,f))return;continue;}
   const ask=Math.min(240,Math.max(40,Math.ceil(fleetUpkeep(e)*3))),give=[{t:'warJoin',front:f.id,target:enemy.id}],want=[{t:'res',r:'min',v:ask},...(!reachable?[{t:'passage'}]:[])];
   s.supportOpportunity={signature,front:f.id,after:G.day+Math.round(360/tensionMul())};const r=aiCoalitionSend(e,sponsor,give,want);aiPlanEvent(e,'support-opportunity',{front:f.id,other:sponsor.id,payment:ask,passage:!reachable,result:r.karar,applied:!!r.uygulandi});return;
  }

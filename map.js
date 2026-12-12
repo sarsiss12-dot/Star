@@ -680,6 +680,20 @@ function territoryColonyOwners(s){
   return [...counts].sort((a,b)=>a[0]-b[0]).map(([id,count])=>({...territoryOwnerInfo(id),count}));
 }
 
+const MAP_STRATEGIC_SITES=new WeakMap();
+function strategicMapDeposits(e,s){
+  let row=MAP_STRATEGIC_SITES.get(s);
+  if(row?.planets!==s.planets||row?.size!==s.planets.length){
+    row={planets:s.planets,size:s.planets.length,sites:s.planets.filter(p=>isStrategicResource(p.strategic)),keys:[]};
+    MAP_STRATEGIC_SITES.set(s,row);
+  }
+  if(!row.sites.length)return row.keys;
+  let mask=0;
+  for(const p of row.sites){const i=STRATEGIC_IDS.indexOf(p.strategic);if(i>=0&&!p.shattered&&strategicDepositKnown(e,s,p))mask|=1<<i;}
+  if(mask!==row.mask){row.mask=mask;row.keys=STRATEGIC_IDS.filter((k,i)=>mask&(1<<i));}
+  return row.keys;
+}
+
 const View = {
   cam:{x:2100, y:2100, z:.30}, vw:0, vh:0, dpr:1,
   sel:null, selSys:null, route:false, routed:false, hl:null, stars:[], flash:[],
@@ -689,6 +703,7 @@ const View = {
     this.cv = $('map'); this.g = this.cv.getContext('2d');
     this.resize();
     if (this._inited) return;
+    try{this.strategicLabels=localStorage.getItem('stars:strategicLabels')!=='off';}catch{}
     this._inited = true;
     /* ═══ FAZ 46: ARKA PLAN YAYILIMI ═══
        ÖLÇÜM: yıldızlar G.W×1.3 alanında üretiliyordu ama paralaks
@@ -2277,11 +2292,9 @@ const View = {
         g.textAlign = 'center';
         g.textBaseline = 'top';
         const ports=z>.38?s.planets.reduce((n,pl)=>n+((pl.owner===0||pVis(s))?(pl.col?.b?.liman||0):0),0):0;
-        let ore='';
-        if(z>.38&&G.cfg.strategic&&this.strategicLabels!==false){
-          for(const pl of s.planets){if(strategicDepositKnown(G.p,s,pl))ore+=' '+STRATEGIC[pl.strategic].ico;}
-        }
-        const systemLabel=s.name+(ports?' ⚓'+(ports>1?'×'+ports:''):'')+ore;
+        const ores=z>.38&&G.cfg.strategic&&this.strategicLabels!==false?strategicMapDeposits(G.p,s):null;
+        const name=s.name+(ports?' ⚓'+(ports>1?'×'+ports:''):'');
+        const systemLabel=name+(ores?.length?' '+ores.map(k=>STRATEGIC[k].ico).join(' '):'');
         const labelWidth=g.measureText(systemLabel).width;
         const box=this.placeMapLabel(p.x-labelWidth/2-3,p.y+sr+4,labelWidth+6,16);
         if(box){
@@ -2302,6 +2315,12 @@ const View = {
               ? diploColor(G.emps[s.owner]) : G.emps[s.owner].col)
           : 'rgba(214,228,246,.95)';
         g.fillText(systemLabel, tx, ty);
+        if(ores?.length){
+          let x=tx-labelWidth/2+g.measureText(name).width;
+          g.textAlign='left';
+          for(const k of ores){const ore=STRATEGIC[k],glyph=' '+ore.ico;g.fillStyle=ore.c;g.fillText(glyph,x,ty);x+=g.measureText(glyph).width;}
+          g.textAlign='center';
+        }
         g.textBaseline = 'alphabetic';
       }
         } // admitted name label

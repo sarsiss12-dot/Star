@@ -80,4 +80,4 @@ if(legacy)check('PR #109 ile mevcut Save8 açılır; eski oynanabilir sürümün
   assert.equal(h.run(`UI.fleetQuickRefresh();$('fleetQuickbar').hidden`),true);
   assert.equal(JSON.parse(raw).v,8);
 });
-console.log(`${checks.length} PASS`);
+console.log(`GEÇEN: ${checks.length} KALAN: 0`);

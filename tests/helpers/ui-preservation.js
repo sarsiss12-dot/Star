@@ -5,6 +5,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 // block must restore the untouched canonical 93A.1/93C HTML hash.
 // Historical referans-sha.json remains intact; neither half is exempted.
 exports.isReviewedUI=source=>{
+  source=require('./savas-diplomasi-federasyon0-reviewed.cjs').stripSavasDiplomasiFederasyon0('index.html',source);
  // FİLO-HIZLI-SEÇİM.0: yalnız doğrulanan HUD ekleri çıkarılınca PR #109 HTML'i geri gelir.
  const quickStart=source.indexOf('#fleetQuickbar{position');
  if(quickStart>=0){

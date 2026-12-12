@@ -1,0 +1,196 @@
+[
+  {
+    "name": "beta_fed_found0_events_test.js",
+    "exit": 1,
+    "summary": [
+      10,
+      1
+    ],
+    "assertions": [
+      "FAIL anomali a5 açıklaması ve gerçek ödül 15; zincir gelecekteki ödülü şimdiki gibi göstermez"
+    ]
+  },
+  {
+    "name": "faz85e_event_inbox_continuity_test.js",
+    "exit": 1,
+    "summary": [
+      125,
+      26
+    ],
+    "assertions": [
+      "✗ kind \"sqOffer\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+      "✗ kind \"pact\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+      "✗ kind \"submit\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+      "✗ kind \"cncvote\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+      "✗ kind \"aideal\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+      "✗ kind \"fedvote\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+      "✗ kind \"peace\": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK",
+      "✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)",
+      "✗ modal teklifi yapan devleti gösteriyor",
+      "✗ modal statüko sonucunu ve donma uyarısını gösteriyor",
+      "✗ Kabul / Reddet / Daha sonra düğmeleri var",
+      "✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı — undefined",
+      "✗ çift dokunuş İKİNCİ barış üretmedi — ilk undefined → ikinci undefined",
+      "✗ savaş gerçekten bitti",
+      "✗ RET statusQuoPeace çağırmadı — undefined",
+      "✗ RET sahiplik veya kaynak değiştirmedi",
+      "✗ RET yeni ceza uydurmadı (ilişki değişmedi)",
+      "✗ RET sonrası savaş sürüyor",
+      "✗ mevcut AI cooldown davranışı korundu",
+      "✗ eskimiş sqOffer \"geçersiz\" ekranı gösterdi",
+      "✗ eskimiş teklif statusQuoPeace ÇAĞIRMADI — undefined",
+      "✗ açılınca bildirim kutudan çıktı",
+      "✗ DAHA SONRA bildirimi TAM BİR KOPYA olarak geri koydu — kopya=undefined toplam=undefined",
+      "✗ bildirim açılınca kutudan çıktı ve _openNote'a alındı",
+      "✗ serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı",
+      "✗ yüklemede açık bildirim inbox'a TEK KOPYA döndü — 0"
+    ]
+  },
+  {
+    "name": "faz86e_diplomacy_center_test.js",
+    "exit": 1,
+    "summary": [
+      44,
+      1
+    ],
+    "assertions": [
+      "✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil) — AssertionError [ERR_ASSERTION]: --ui-scale"
+    ]
+  },
+  {
+    "name": "faz93e_specialization_test.js",
+    "exit": 1,
+    "summary": [
+      33,
+      1
+    ],
+    "assertions": [
+      "✗ all eight original specialized buildings can be paid and completed; real catalog effects exist — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "faz95c1_diplomacy_test.js",
+    "exit": 1,
+    "summary": [
+      25,
+      7
+    ],
+    "assertions": [
+      "✗ askeri founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "✗ askeri candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+      "✗ bilimsel founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "✗ bilimsel candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+      "✗ ticaret founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "✗ ticaret candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+      "✗ exact influence succeeds; failure then refreshed balance has no cached founder lock — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "faz95e_news_test.js",
+    "exit": 1,
+    "summary": [
+      19,
+      1
+    ],
+    "assertions": [
+      "✗ real war ledger edge and peace engine generate one readable event each — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "faz96c2_rebuild_test.js",
+    "exit": 1,
+    "summary": [
+      23,
+      1
+    ],
+    "assertions": [
+      "✗ ledger and construction remain unchanged; cargo receipt memory is audited in 96F — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+    ]
+  },
+  {
+    "name": "faz96e_federation_test.js",
+    "exit": 1,
+    "summary": [
+      28,
+      1
+    ],
+    "assertions": [
+      "✗ admission rejects allies and preserves world — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "faz96f3_demolition_test.js",
+    "exit": 1,
+    "summary": [
+      8,
+      1
+    ],
+    "assertions": [
+      "✗ actual day2370 AI queues safe demolition, actual completion keeps mineral production — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "faz96h10_army_safety_test.js",
+    "exit": 1,
+    "summary": [
+      9,
+      2
+    ],
+    "assertions": [
+      "✗ invasion, combat and diplomacy rules keep their 96H.9 bytes — AssertionError [ERR_ASSERTION]: one reviewed PERF.1 block: economy.js",
+      "✗ only the reviewed 96H.10 army-safety blocks differ from 96H.9 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "faz96h31_compact_construction_test.js",
+    "exit": 1,
+    "summary": [
+      14,
+      1
+    ],
+    "assertions": [
+      "✗ H3 simulation bytes are preserved except the separately tested H5 market guard AssertionError [ERR_ASSERTION]: ai.js"
+    ]
+  },
+  {
+    "name": "faz96h8_campaign_cost_test.js",
+    "exit": 1,
+    "summary": [
+      10,
+      2
+    ],
+    "assertions": [
+      "✗ natural 24 months from seed11 month 40: actor3 keeps its navy instead of the 12-ship wartime disband — AssertionError [ERR_ASSERTION]: {\"dis\":[],\"ships\":28}",
+      "✗ only the reviewed 96H.8 campaign blocks differ from 96H.7.1 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "faz96h9_invasion_test.js",
+    "exit": 1,
+    "summary": [
+      9,
+      2
+    ],
+    "assertions": [
+      "✗ invasion, combat and diplomacy rules keep their 96H.8 bytes — AssertionError [ERR_ASSERTION]: one reviewed PERF.1 block: economy.js",
+      "✗ only the reviewed 96H.9 invasion blocks differ from 96H.8 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "name": "filo_hizli_secim0_test.js",
+    "exit": 0,
+    "summary": null,
+    "assertions": []
+  },
+  {
+    "name": "perf1_equivalence_test.js",
+    "exit": 1,
+    "summary": [
+      3,
+      1
+    ],
+    "assertions": [
+      "✗ arındırılmış kaynaklar PERF.1 öncesi baytların kendisi: economy.js 96H.9/96H.10 özeti, economic-ledger.js MP.6.4 özeti — AssertionError [ERR_ASSERTION]: economy.js exact source before the strategic pilot (TİCARET-MENZİL-3TEN5E.0 katmanı özeti, PR #96)"
+    ]
+  }
+]
