@@ -1,0 +1,82 @@
+ai_ambargo_denge0_equivalence_test.js: 0/0 (exit 0) NOT RUN
+beta_fed_fleet0_compat_test.js: 3/0 (exit 0) PASS
+beta_fed_fleet0_mp_test.js: 7/0 (exit 0) PASS
+beta_fed_fleet0_test.js: 11/0 (exit 0) PASS
+beta_fed_found0_compat_test.js: 6/0 (exit 0) PASS
+beta_fed_found0_core_test.js: 10/0 (exit 0) PASS
+ai_ambargo_denge0_test.js: 11/0 (exit 0) PASS
+beta_fed_found0_events_test.js: 10/1 (exit 1) FAIL
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+beta_fed_found0_mp_test.js: 11/0 (exit 0) PASS
+beta_galaxy0_fedfleet_test.js: 6/0 (exit 0) PASS
+beta_p01_ballot_test.js: 3/0 (exit 0) PASS
+beta_p01_compat_test.js: 4/0 (exit 0) PASS
+beta_p01_embargo_test.js: 5/0 (exit 0) PASS
+beta_p01_mirror_test.js: 3/0 (exit 0) PASS
+beta_p01_news_test.js: 4/0 (exit 0) PASS
+beta_p01_war_end_test.js: 5/0 (exit 0) PASS
+beta_p02_news_return_test.js: 3/0 (exit 0) PASS
+beta_p02_news_test.js: 8/0 (exit 0) PASS
+beta_rival_blocs0_build_test.js: 7/0 (exit 0) PASS
+beta_rival_blocs0_mp_test.js: 3/0 (exit 0) PASS
+beta_rival_blocs0_setup_test.js: 5/0 (exit 0) PASS
+beta_galaxy0_test.js: 9/0 (exit 0) PASS
+beta_war_goals0_mp_test.js: 5/0 (exit 0) PASS
+beta_rival_blocs0_test.js: 10/0 (exit 0) PASS
+bilim_panel_yenileme0_equivalence_test.js: 0/0 (exit 0) NOT RUN
+bilim_panel_yenileme0_test.js: 9/0 (exit 0) PASS
+beta_war_goals0_test.js: 13/0 (exit 0) PASS
+faz83_2_brand_test.js: 71/0 (exit 0) PASS
+borsa_ilan_suresiz0_test.js: 8/0 (exit 0) PASS
+faz83_3_render_recovery_test.js: 62/0 (exit 0) PASS
+faz83_4_redraw_leaders_test.js: 79/0 (exit 0) PASS
+faz84a_intel_dedup_test.js: 88/0 (exit 0) PASS
+faz84b_vassal_state_dedup_test.js: 126/0 (exit 0) PASS
+faz84c_state_visibility_gate_test.js: 122/0 (exit 0) PASS
+faz85a_political_save_integrity_test.js: 177/0 (exit 0) PASS
+faz85b_load_idempotency_test.js: 136/0 (exit 0) PASS
+faz85c_crisis_save_continuity_test.js: 144/0 (exit 0) PASS
+faz85e_event_inbox_continuity_test.js: 125/26 (exit 1) FAIL
+  ✗ kind "sqOffer": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+  ✗ kind "pact": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+  ✗ kind "submit": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+  ✗ kind "cncvote": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+  ✗ kind "aideal": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+  ✗ kind "fedvote": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+  ✗ kind "peace": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+  ✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)
+  ✗ modal teklifi yapan devleti gösteriyor
+  ✗ modal statüko sonucunu ve donma uyarısını gösteriyor
+  ✗ Kabul / Reddet / Daha sonra düğmeleri var
+  ✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı — undefined
+  ✗ çift dokunuş İKİNCİ barış üretmedi — ilk undefined → ikinci undefined
+  ✗ savaş gerçekten bitti
+  ✗ RET statusQuoPeace çağırmadı — undefined
+  ✗ RET sahiplik veya kaynak değiştirmedi
+  ✗ RET yeni ceza uydurmadı (ilişki değişmedi)
+  ✗ RET sonrası savaş sürüyor
+  ✗ mevcut AI cooldown davranışı korundu
+  ✗ eskimiş sqOffer "geçersiz" ekranı gösterdi
+  ✗ eskimiş teklif statusQuoPeace ÇAĞIRMADI — undefined
+  ✗ açılınca bildirim kutudan çıktı
+  ✗ DAHA SONRA bildirimi TAM BİR KOPYA olarak geri koydu — kopya=undefined toplam=undefined
+  ✗ bildirim açılınca kutudan çıktı ve _openNote'a alındı
+  ✗ serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı
+  ✗ yüklemede açık bildirim inbox'a TEK KOPYA döndü — 0
+faz85d_campaign_save_continuity_test.js: 187/0 (exit 0) PASS
+faz86a_intel_command_center_test.js: 127/0 (exit 0) PASS
+faz85f_spatial_simulation_continuity_test.js: 168/0 (exit 0) PASS
+faz86b_deal_engine_test.js: 143/0 (exit 0) PASS
+faz86c_1_quote_effective_plan_test.js: 102/0 (exit 0) PASS
+faz86c_2_transaction_test.js: 111/0 (exit 0) PASS
+faz86c_3_ai_negotiation_test.js: 90/0 (exit 0) PASS
+faz86c_4h_map_input_test.js: 83/0 (exit 0) PASS
+faz86c_4h_r1_exact_regression_test.js: 112/0 (exit 0) PASS
+faz86c_4_reciprocal_offers_test.js: 98/0 (exit 0) PASS
+faz86c_4h_r3_surface_lifecycle_test.js: 97/0 (exit 0) PASS
+faz86c_4h_r2_surface_camera_layers_test.js: 85/0 (exit 0) PASS
+faz86c_4h_r4_diagnosis_test.js: 93/0 (exit 0) PASS
+faz86c_4h_r4_targeted_diag_test.js: 95/0 (exit 0) PASS
+faz86c_5_1_ui_portraits_native_canvas_test.js: 48/0 (exit 0) PASS
+faz86c_5_diagnostics_test.js: 38/0 (exit 0) PASS
+faz86c_5_native_canvas_test.js: 66/0 (exit 0) PASS

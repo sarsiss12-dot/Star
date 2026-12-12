@@ -1,0 +1,16 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":676,"buildMs":792,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":959,"buildMs":1063,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":8.8,"p95":8.8,"max":8.8},"longtask":{"n":19,"med":56,"p95":78,"max":78},"heapMB":19,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":22.2,"p95":82.2,"max":82.2},"refresh":{"n":2,"med":39.2,"p95":39.2,"max":39.2},"longtask":{"n":16,"med":58,"p95":79,"max":79},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":20,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0},"C":{"build":{"n":3,"med":68.7,"p95":130.7,"max":130.7},"refresh":{"n":2,"med":8.3,"p95":8.3,"max":8.3},"longtask":{"n":18,"med":62,"p95":138,"max":138},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":775,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"BVP-taninan","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":595,"buildMs":696,"diff":[],"leak":[]}
+SYNC {"label":"BVP-taninan","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":815,"buildMs":996,"diff":[],"leak":[]}
+SYNC {"label":"BVP-ambargo","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":877,"buildMs":995,"diff":[],"leak":[]}
+SYNC {"label":"BVP-ambargo","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1073,"buildMs":1118,"diff":[],"leak":[]}
+FAIL BVP · istihbaratla tanınan liman seçilir; ambargo açık formu gerekçeli günceller
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/workspace/Star-galaktik-borsa-v2/tests/browser-mp8.cjs:107:40)
+    at /workspace/Star-galaktik-borsa-v2/tests/helpers/galaktik-borsa-v2-mp.cjs:97:10
+    at async test (/workspace/Star-galaktik-borsa-v2/tests/browser-mp8.cjs:102:162)
+    at async module.exports (/workspace/Star-galaktik-borsa-v2/tests/helpers/galaktik-borsa-v2-mp.cjs:46:3)
+    at async /workspace/Star-galaktik-borsa-v2/tests/browser-mp8.cjs:615:18
+GEÇEN: 1 KALAN: 1

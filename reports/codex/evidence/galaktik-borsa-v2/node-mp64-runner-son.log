@@ -1,0 +1,6 @@
+✓ kapalı borsa: motorun gerekçesi; görünümde open 0; reddedilen komut Save8/RNG değiştirmez
+✓ B ve C kendi stokundan öder; ortak kur ve izleyiciye özel kota aynada doğru
+✓ eşzamanlı eski önizlemede yalnız ilk alım geçer; ikinci misafir güncel kurla yeniden onaylar
+✓ geçersiz, yetkisiz, eski biçimli ve mükerrer komut yan etkisiz; geçerli bakiye hatası motor gerekçeli
+✓ MP.4: fiyat çarpanları (Save8 G.market) kayıt/yükleme sonrası aynı; görünüm yeniden kurulur
+GEÇEN: 5 KALAN: 0

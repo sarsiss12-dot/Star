@@ -1,0 +1,14 @@
+L1 [30,90,180,360]
+✓ L1 · sonlu 30/90/180/360: until−1 açık, until sınırında süresi doldu, boardTick expired + teklifler closed, ücret yok
+✓ L2 · süresiz: until 9e15; 360+ ve 1.800+ gün sonra açık / görünür / teklif alır; sahibin iptali → cancelled, ücret 0
+L3 {"p":{"ok":true,"id":1,"fee":8,"feeAt":"match"},"acc":true,"fee":8,"yiyAtSign":0,"twice":false,"st":"matched","paid":8,"conv":["delivered:40","delivered:30"],"m":true,"mUntil":9000000000000000,"ma":true,"maWhy":"","mb":true,"legs":["min:15:60:6","ene:20:60:6"],"cSpan":180,"cFinite":true}
+✓ L3 · süresiz eşleşme: tek ücret, ikinci kabul ret, stok yüklemede, tek teslim; aylıkta sözleşme ay / sefer sonlu ve ayrı
+L4 {"ok":[true,true,true,true],"fifth":"Açık ilan sınırın dolu (4)","fifthFinite":"Açık ilan sınırın dolu (4)","more":[true,"ok"],"recent":"30 günde en çok 6 yeni ilan verilebilir","ai":"Süresiz ilan yalnız oyuncunun açık seçimiyle","full":"Borsa ilan defteri dolu (64)","ai2":[{"span":120,"f":false}],"talk":[210]}
+✓ L4 · kota: 4 süresiz → 5. ret; 30 günde 6; defter 64; AI süresiz veremez; AI turu 120 gün + aiTalk 210 aynı
+✓ L5 · kapanış kapıları: borsa kapanınca cancelled, sahip ölünce invalid, temas kopunca yabancıdan gizli, iptal yetkisi sürer
+L6 bozuk [{"u":"null","ok":true,"has":false,"n":2},{"u":"9e15","ok":true,"has":false,"n":2},{"u":"NaN","ok":true,"has":false,"n":2},{"u":"Infinity","ok":true,"has":false,"n":2},{"u":"1e+300","ok":true,"has":false,"n":2},{"u":"born+5000","ok":true,"has":false,"n":2},{"u":"9000000000000002","ok":true,"has":false,"n":2},{"u":"-1","ok":true,"has":false,"n":2}]
+✓ L6 · Save8: süresiz + sonlu iki tur bayt eşit; eski sonlu aynı gün dolar; bozuk until atılır; sözleşme / transit ayrı
+✓ L7 · days 0 dışındaki geçersiz süre K0 iletisiyle reddedilir (29, 361, −1, 1.5, "0x", null → varsayılan 180)
+L8 {"stale":"İlan değişti; yeniden bak (stale)","ctr":true,"wd":true,"wSt":"withdrawn","mid":"open","rep":true,"repWhy":"","acc":true,"accWhy":"","fee":8,"again":false,"st":"matched","qKept":true,"qSt":"open","qForever":true,"done":48,"hist":48}
+✓ L8 · süresiz ilanda pazarlık: eski rev ret, karşı teklif / kabul / son onay yıllar sonra; teklif geri çekme; boardTrim açık süresizi atmaz
+GEÇEN: 8 KALAN: 0

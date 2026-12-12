@@ -1,0 +1,1936 @@
+{
+  "100-11-erken": {
+    "world": {
+      "systems": 100,
+      "seed": 11,
+      "ai": 9
+    },
+    "start": 0,
+    "end": 360,
+    "equalMonths": 12,
+    "firstDifference": null,
+    "equalRng": 13,
+    "k0": {
+      "start": 0,
+      "end": 360,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 2935.5063222709764,
+          "net": 158.12083861374165,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 1237.4175500728934,
+          "net": 247.91873563052695,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 1719.6765991925004,
+          "net": 50.23257608,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 3363.887155685052,
+          "net": 144.32942831554493,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 2890.8527740155555,
+          "net": 142.02912538200002,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": -1638661509
+    },
+    "aday": {
+      "start": 0,
+      "end": 360,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 2935.5063222709764,
+          "net": 158.12083861374165,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 1237.4175500728934,
+          "net": 247.91873563052695,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 1719.6765991925004,
+          "net": 50.23257608,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 3363.887155685052,
+          "net": 144.32942831554493,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 2890.8527740155555,
+          "net": 142.02912538200002,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": -1638661509
+    }
+  },
+  "100-11": {
+    "world": {
+      "systems": 100,
+      "seed": 11,
+      "ai": 9
+    },
+    "start": 0,
+    "end": 2160,
+    "equalMonths": 72,
+    "firstDifference": null,
+    "equalRng": 73,
+    "k0": {
+      "start": 0,
+      "end": 2160,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 35975.50563902193,
+          "net": 719.9446435613527,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 14294.536501637347,
+          "net": 1028.2053305679356,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 2041.6637248256986,
+          "net": 285.8032449581144,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 13841.297543165701,
+          "net": 203.77326968384432,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 10394.406825115115,
+          "net": 141.08085434303356,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": 759228017
+    },
+    "aday": {
+      "start": 0,
+      "end": 2160,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 35975.50563902193,
+          "net": 719.9446435613527,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 14294.536501637347,
+          "net": 1028.2053305679356,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 2041.6637248256986,
+          "net": 285.8032449581144,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 13841.297543165701,
+          "net": 203.77326968384432,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 10394.406825115115,
+          "net": 141.08085434303356,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": 759228017
+    }
+  },
+  "100-11-yapay": {
+    "world": {
+      "systems": 100,
+      "seed": 11,
+      "ai": 9
+    },
+    "start": 3600,
+    "end": 4680,
+    "equalMonths": 1,
+    "firstDifference": 3660,
+    "equalRng": 37,
+    "k0": {
+      "start": 3600,
+      "end": 4680,
+      "open": [
+        3600,
+        3630,
+        3660,
+        3690,
+        3720,
+        3750,
+        3780,
+        3810,
+        3840,
+        3870,
+        3900,
+        3930,
+        3960,
+        3990,
+        4020,
+        4050,
+        4080,
+        4110,
+        4140,
+        4170,
+        4200,
+        4230,
+        4260,
+        4290,
+        4320,
+        4350,
+        4380,
+        4410,
+        4440,
+        4470,
+        4500,
+        4530,
+        4560,
+        4590,
+        4620,
+        4650,
+        4680
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 49,
+          "p50": 25,
+          "p90": 54,
+          "max": 54
+        },
+        "monthly": {
+          "n": 6,
+          "p50": 5,
+          "p90": 8,
+          "max": 8
+        }
+      },
+      "matched": {
+        "once": {
+          "n": 8,
+          "p50": 20,
+          "p90": 40,
+          "max": 40
+        },
+        "monthly": {
+          "n": 6,
+          "p50": 5,
+          "p90": 8,
+          "max": 8
+        }
+      },
+      "lost": {},
+      "delivered": 47,
+      "deliveryUnits": {
+        "yiy": 40,
+        "min": 84,
+        "ene": 207,
+        "ala": 148,
+        "tuk": 40
+      },
+      "fail": {
+        "Hattın son 30 günlük taşıma kapasitesi dolu — teklif bekliyor (sonraki ay yeniden denenir)": 2
+      },
+      "resources": {
+        "ene": {
+          "stock": 133866.4434426906,
+          "net": 3806.7152223542485,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 54313.71511948816,
+          "net": 2655.8995646491194,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 7134.817031757766,
+          "net": 462.14150742802343,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 32699.33935650846,
+          "net": 352.2304721269822,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 22090.293563236697,
+          "net": 151.14010944454867,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 1,
+      "endRng": 932170809
+    },
+    "aday": {
+      "start": 3600,
+      "end": 4680,
+      "open": [
+        3600,
+        3630,
+        3660,
+        3690,
+        3720,
+        3750,
+        3780,
+        3810,
+        3840,
+        3870,
+        3900,
+        3930,
+        3960,
+        3990,
+        4020,
+        4050,
+        4080,
+        4110,
+        4140,
+        4170,
+        4200,
+        4230,
+        4260,
+        4290,
+        4320,
+        4350,
+        4380,
+        4410,
+        4440,
+        4470,
+        4500,
+        4530,
+        4560,
+        4590,
+        4620,
+        4650,
+        4680
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 49,
+          "p50": 25,
+          "p90": 54,
+          "max": 54
+        },
+        "monthly": {
+          "n": 6,
+          "p50": 5,
+          "p90": 8,
+          "max": 8
+        }
+      },
+      "matched": {
+        "once": {
+          "n": 7,
+          "p50": 40,
+          "p90": 40,
+          "max": 40
+        },
+        "monthly": {
+          "n": 6,
+          "p50": 5,
+          "p90": 8,
+          "max": 8
+        }
+      },
+      "lost": {},
+      "delivered": 46,
+      "deliveryUnits": {
+        "yiy": 20,
+        "min": 84,
+        "ene": 207,
+        "ala": 148,
+        "tuk": 40
+      },
+      "fail": {
+        "Hattın son 30 günlük taşıma kapasitesi dolu — teklif bekliyor (sonraki ay yeniden denenir)": 2
+      },
+      "resources": {
+        "ene": {
+          "stock": 133858.19561788542,
+          "net": 3806.7152223542485,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 54309.126961723436,
+          "net": 2655.8995646491194,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 7134.817031757766,
+          "net": 462.14150742802343,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 32699.33935650846,
+          "net": 352.2304721269822,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 22091.613563236697,
+          "net": 151.14010944454867,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 1,
+      "endRng": 932170809
+    }
+  },
+  "100-11-yapay-kisa": {
+    "world": {
+      "systems": 100,
+      "seed": 11,
+      "ai": 9
+    },
+    "start": 3600,
+    "end": 3780,
+    "equalMonths": 1,
+    "firstDifference": 3660,
+    "equalRng": 7,
+    "k0": {
+      "start": 3600,
+      "end": 3780,
+      "open": [
+        3600,
+        3630,
+        3660,
+        3690,
+        3720,
+        3750,
+        3780
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 5,
+          "p50": 33,
+          "p90": 54,
+          "max": 54
+        }
+      },
+      "matched": {
+        "once": {
+          "n": 8,
+          "p50": 20,
+          "p90": 40,
+          "max": 40
+        }
+      },
+      "lost": {},
+      "delivered": 6,
+      "deliveryUnits": {
+        "yiy": 40,
+        "min": 60,
+        "ene": 40,
+        "ala": 20
+      },
+      "fail": {
+        "Hattın son 30 günlük taşıma kapasitesi dolu — teklif bekliyor (sonraki ay yeniden denenir)": 2
+      },
+      "resources": {
+        "ene": {
+          "stock": 72546.84577383618,
+          "net": 1216.4921427892468,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 28863.091612260832,
+          "net": 1616.4973139813796,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 4787.821840959686,
+          "net": 488.8052685689005,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 23571.011706057667,
+          "net": 216.17299313365558,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 17503.062904540053,
+          "net": 186.5926955134768,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 1,
+      "endRng": 257949484
+    },
+    "aday": {
+      "start": 3600,
+      "end": 3780,
+      "open": [
+        3600,
+        3630,
+        3660,
+        3690,
+        3720,
+        3750,
+        3780
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 5,
+          "p50": 33,
+          "p90": 54,
+          "max": 54
+        }
+      },
+      "matched": {
+        "once": {
+          "n": 7,
+          "p50": 40,
+          "p90": 40,
+          "max": 40
+        }
+      },
+      "lost": {},
+      "delivered": 5,
+      "deliveryUnits": {
+        "yiy": 20,
+        "min": 60,
+        "ene": 40,
+        "ala": 20
+      },
+      "fail": {
+        "Hattın son 30 günlük taşıma kapasitesi dolu — teklif bekliyor (sonraki ay yeniden denenir)": 2
+      },
+      "resources": {
+        "ene": {
+          "stock": 72546.84577383618,
+          "net": 1216.4921427892468,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 28863.091612260832,
+          "net": 1616.4973139813796,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 4787.821840959686,
+          "net": 488.8052685689005,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 23571.011706057667,
+          "net": 216.17299313365558,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 17503.062904540053,
+          "net": 186.5926955134768,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 1,
+      "endRng": 257949484
+    }
+  },
+  "100-99-erken": {
+    "world": {
+      "systems": 100,
+      "seed": 99,
+      "ai": 9
+    },
+    "start": 0,
+    "end": 360,
+    "equalMonths": 12,
+    "firstDifference": null,
+    "equalRng": 13,
+    "k0": {
+      "start": 0,
+      "end": 360,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 3646.5394575099162,
+          "net": 216.51082346277508,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 982.1520153610492,
+          "net": 206.76078415080127,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 1582.3875011665389,
+          "net": 45.553469037499994,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 3840.937418059657,
+          "net": 197.78991072592146,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 2726.492454677239,
+          "net": 116.92773305519995,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": -224378787
+    },
+    "aday": {
+      "start": 0,
+      "end": 360,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 3646.5394575099162,
+          "net": 216.51082346277508,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 982.1520153610492,
+          "net": 206.76078415080127,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 1582.3875011665389,
+          "net": 45.553469037499994,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 3840.937418059657,
+          "net": 197.78991072592146,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 2726.492454677239,
+          "net": 116.92773305519995,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": -224378787
+    }
+  },
+  "100-99": {
+    "world": {
+      "systems": 100,
+      "seed": 99,
+      "ai": 9
+    },
+    "start": 0,
+    "end": 2160,
+    "equalMonths": 72,
+    "firstDifference": null,
+    "equalRng": 73,
+    "k0": {
+      "start": 0,
+      "end": 2160,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 49933.62723342213,
+          "net": 1079.742243299839,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 16860.688460495698,
+          "net": 988.4772605763658,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 1420.869220722037,
+          "net": 289.2472389869546,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 18634.544688036432,
+          "net": 250.63934228504866,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 8756.976490802947,
+          "net": 94.0448329330446,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": 607115426
+    },
+    "aday": {
+      "start": 0,
+      "end": 2160,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 49933.62723342213,
+          "net": 1079.742243299839,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 16860.688460495698,
+          "net": 988.4772605763658,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 1420.869220722037,
+          "net": 289.2472389869546,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 18634.544688036432,
+          "net": 250.63934228504866,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 8756.976490802947,
+          "net": 94.0448329330446,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": 607115426
+    }
+  },
+  "500-11-erken": {
+    "world": {
+      "systems": 500,
+      "seed": 11,
+      "ai": 16
+    },
+    "start": 0,
+    "end": 90,
+    "equalMonths": 3,
+    "firstDifference": null,
+    "equalRng": 4,
+    "k0": {
+      "start": 0,
+      "end": 90,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 4517.5998013375,
+          "net": -166.77597092403838,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 5102.78708221827,
+          "net": 149.562603560577,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 3841.6140542374997,
+          "net": 88.4933401375,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 3782.50094206,
+          "net": 240.38875526000004,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 3049.3555630200003,
+          "net": 151.52262546000003,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": 39876919
+    },
+    "aday": {
+      "start": 0,
+      "end": 90,
+      "open": [],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {},
+      "matched": {},
+      "lost": {},
+      "delivered": 0,
+      "deliveryUnits": {},
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 4517.5998013375,
+          "net": -166.77597092403838,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 5102.78708221827,
+          "net": 149.562603560577,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 3841.6140542374997,
+          "net": 88.4933401375,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 3782.50094206,
+          "net": 240.38875526000004,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 3049.3555630200003,
+          "net": 151.52262546000003,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": 39876919
+    }
+  },
+  "500-123": {
+    "world": {
+      "systems": 500,
+      "seed": 123,
+      "ai": 16
+    },
+    "start": 5400,
+    "end": 6480,
+    "equalMonths": 1,
+    "firstDifference": 5460,
+    "equalRng": 24,
+    "k0": {
+      "start": 5400,
+      "end": 6480,
+      "open": [
+        5400,
+        5430,
+        5460,
+        5490,
+        5520,
+        5550,
+        5580,
+        5610,
+        5640,
+        5670,
+        5700,
+        5730,
+        5760,
+        5790,
+        5820,
+        5850,
+        5880,
+        5910,
+        5940,
+        5970,
+        6000,
+        6030,
+        6060,
+        6090,
+        6120,
+        6150,
+        6180,
+        6210,
+        6240,
+        6270,
+        6300,
+        6330,
+        6360,
+        6390,
+        6420,
+        6450,
+        6480
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 99,
+          "p50": 46,
+          "p90": 72,
+          "max": 90
+        },
+        "monthly": {
+          "n": 36,
+          "p50": 6,
+          "p90": 11,
+          "max": 13
+        }
+      },
+      "matched": {
+        "monthly": {
+          "n": 21,
+          "p50": 6,
+          "p90": 11,
+          "max": 13
+        },
+        "once": {
+          "n": 1,
+          "p50": 58,
+          "p90": 58,
+          "max": 58
+        }
+      },
+      "lost": {
+        "raided": 6,
+        "destroyed": 2
+      },
+      "delivered": 284,
+      "deliveryUnits": {
+        "yiy": 70,
+        "ala": 673,
+        "ene": 1527,
+        "min": 341,
+        "tuk": 176
+      },
+      "fail": {
+        "Yeni Cumhuriyet (Pyrudeth III) teklifini artık sürdürmüyor": 1
+      },
+      "resources": {
+        "ene": {
+          "stock": 1538311.6943420079,
+          "net": 21893.20607396988,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 345534.0135471536,
+          "net": 8535.152734191754,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 50061.86043835703,
+          "net": 2110.298950048304,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 159928.3068734578,
+          "net": 1535.8420768086435,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 94092.74639711958,
+          "net": 644.9978327084216,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 59.963736263736266,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 12.416666666666657,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": -1905251108
+    },
+    "aday": {
+      "start": 5400,
+      "end": 6480,
+      "open": [
+        5400,
+        5430,
+        5460,
+        5490,
+        5520,
+        5550,
+        5580,
+        5610,
+        5640,
+        5670,
+        5700,
+        5730,
+        5760,
+        5790,
+        5820,
+        5850,
+        5880,
+        5910,
+        5940,
+        5970,
+        6000,
+        6030,
+        6060,
+        6090,
+        6120,
+        6150,
+        6180,
+        6210,
+        6240,
+        6270,
+        6300,
+        6330,
+        6360,
+        6390,
+        6420,
+        6450,
+        6480
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 95,
+          "p50": 55,
+          "p90": 72,
+          "max": 90
+        },
+        "monthly": {
+          "n": 44,
+          "p50": 6,
+          "p90": 10,
+          "max": 15
+        }
+      },
+      "matched": {
+        "monthly": {
+          "n": 22,
+          "p50": 6,
+          "p90": 11,
+          "max": 13
+        },
+        "once": {
+          "n": 2,
+          "p50": 54,
+          "p90": 58,
+          "max": 58
+        }
+      },
+      "lost": {
+        "raided": 6,
+        "destroyed": 2
+      },
+      "delivered": 298,
+      "deliveryUnits": {
+        "yiy": 107,
+        "ala": 710,
+        "ene": 1663,
+        "min": 431,
+        "tuk": 193
+      },
+      "fail": {
+        "Yeni Cumhuriyet (Pyrudeth III) teklifini artık sürdürmüyor": 1
+      },
+      "resources": {
+        "ene": {
+          "stock": 1542577.568397773,
+          "net": 22755.883166387757,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 345520.0409248947,
+          "net": 8590.108698994914,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 50454.165981602855,
+          "net": 2111.59784926188,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 160145.82514544265,
+          "net": 1566.4635995902827,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 94100.72066591485,
+          "net": 683.941771436105,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 59.963736263736266,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 6.416666666666657,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 0,
+      "endRng": -1313782404
+    }
+  },
+  "500-123-kisa": {
+    "world": {
+      "systems": 500,
+      "seed": 123,
+      "ai": 16
+    },
+    "start": 5400,
+    "end": 5580,
+    "equalMonths": 1,
+    "firstDifference": 5460,
+    "equalRng": 7,
+    "k0": {
+      "start": 5400,
+      "end": 5580,
+      "open": [
+        5400,
+        5430,
+        5460,
+        5490,
+        5520,
+        5550,
+        5580
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 13,
+          "p50": 54,
+          "p90": 84,
+          "max": 84
+        },
+        "monthly": {
+          "n": 5,
+          "p50": 6,
+          "p90": 10,
+          "max": 10
+        }
+      },
+      "matched": {
+        "monthly": {
+          "n": 3,
+          "p50": 8,
+          "p90": 10,
+          "max": 10
+        }
+      },
+      "lost": {},
+      "delivered": 11,
+      "deliveryUnits": {
+        "yiy": 50,
+        "ala": 30,
+        "ene": 18
+      },
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 1026213.6103188513,
+          "net": 13140.973463283339,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 210953.47767230982,
+          "net": 7158.078191656043,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 25659.037913662938,
+          "net": 1879.6966812757853,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 114789.48086640498,
+          "net": 1322.266248775724,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 73758.21011055773,
+          "net": 641.4026270126878,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 27.963736263736266,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 2.416666666666662,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 1,
+      "endRng": 561897422
+    },
+    "aday": {
+      "start": 5400,
+      "end": 5580,
+      "open": [
+        5400,
+        5430,
+        5460,
+        5490,
+        5520,
+        5550,
+        5580
+      ],
+      "quick": 0,
+      "quickFee": 0,
+      "quickEnergy": 0,
+      "posted": {
+        "once": {
+          "n": 14,
+          "p50": 54,
+          "p90": 84,
+          "max": 84
+        },
+        "monthly": {
+          "n": 6,
+          "p50": 5,
+          "p90": 10,
+          "max": 10
+        }
+      },
+      "matched": {
+        "monthly": {
+          "n": 4,
+          "p50": 6,
+          "p90": 10,
+          "max": 10
+        },
+        "once": {
+          "n": 1,
+          "p50": 54,
+          "p90": 54,
+          "max": 54
+        }
+      },
+      "lost": {},
+      "delivered": 11,
+      "deliveryUnits": {
+        "yiy": 50,
+        "ala": 30,
+        "ene": 18
+      },
+      "fail": {},
+      "resources": {
+        "ene": {
+          "stock": 1026213.6103188513,
+          "net": 13140.973463283339,
+          "zeroMonths": 0
+        },
+        "min": {
+          "stock": 210899.47767230982,
+          "net": 7158.078191656043,
+          "zeroMonths": 0
+        },
+        "ala": {
+          "stock": 25659.037913662938,
+          "net": 1879.6966812757853,
+          "zeroMonths": 0
+        },
+        "yiy": {
+          "stock": 114752.48086640498,
+          "net": 1322.266248775724,
+          "zeroMonths": 0
+        },
+        "tuk": {
+          "stock": 73758.21011055773,
+          "net": 641.4026270126878,
+          "zeroMonths": 0
+        },
+        "nul": {
+          "stock": 27.963736263736266,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "aet": {
+          "stock": 2.416666666666662,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "qcr": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "neu": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "nan": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "exp": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        },
+        "bio": {
+          "stock": 0,
+          "net": 0,
+          "zeroMonths": 0
+        }
+      },
+      "war": 1,
+      "endRng": 561897422
+    }
+  }
+}

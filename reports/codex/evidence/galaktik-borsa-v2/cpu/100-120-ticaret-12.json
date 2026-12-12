@@ -1,0 +1,3396 @@
+{
+  "fixture": "reports/codex/evidence/ticari-transit-ilan-gorunurluk0/perf/100-ay120-64.save.gz",
+  "count": 12,
+  "aa": {
+    "left": [
+      {
+        "wall": 1276.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 151.90000002086163
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 11.600000008940697
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 7.4000000059604645
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 86.09999997913837
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 272.3999999910593
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 6.600000008940697
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 333.18000000000006
+      },
+      {
+        "wall": 679.0999999940395,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 62.400000005960464
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 3.5999999940395355
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 59.50000001490116
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 43.5
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 163.80000001192093
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 226.12899999999945
+      },
+      {
+        "wall": 752.2000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 104.00000004470348
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 6.9000000059604645
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 18.5
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 46.8999999910593
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 159.69999998807907
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.20000000298023224
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 235.12599999999975
+      },
+      {
+        "wall": 680.2999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 123.20000007748604
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.199999988079071
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 15.900000020861626
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 79.29999999701977
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 203.1000000089407
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 226.82200000000057
+      },
+      {
+        "wall": 649.2000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 104.09999994933605
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.300000011920929
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 4.700000002980232
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 74.5
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 167.19999998807907
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 213.9940000000006
+      },
+      {
+        "wall": 969.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 108.80000004172325
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 14.099999994039536
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 24.700000002980232
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 108.5
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 176.6000000089407
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 269.2460000000001
+      },
+      {
+        "wall": 645.5,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 97.20000004768372
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.2000000029802322
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 9.400000005960464
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 55.099999994039536
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 131.20000000298023
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 237.4410000000007
+      },
+      {
+        "wall": 717.7000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 69.30000002682209
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 5.5
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 6.700000002980232
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 157.70000000298023
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 217.3000000268221
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 250.01700000000073
+      },
+      {
+        "wall": 626.3000000119209,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 76.7999999821186
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.2999999970197678
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 27.50000001490116
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 45
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 126.89999997615814
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.09999999403953552
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 212.34000000000015
+      },
+      {
+        "wall": 564.6000000089407,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 68.69999994337559
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 4.699999988079071
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 4.600000008940697
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 74.09999997913837
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 114.39999997615814
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.09999999403953552
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 203.51699999999983
+      },
+      {
+        "wall": 523.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 102.1000000089407
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 6.9000000059604645
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 9.299999982118607
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 45.50000001490116
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 142
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 193.22900000000118
+      },
+      {
+        "wall": 725.2000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 68.20000006258488
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 7
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 12.200000017881393
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 67.69999998807907
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 134.1000000089407
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.09999999403953552
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 263.9220000000005
+      }
+    ],
+    "right": [
+      {
+        "wall": 764.2999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 84.80000004172325
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.2000000029802322
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 11.799999967217445
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 60.20000001788139
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 149.59999999403954
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 243.80600000000004
+      },
+      {
+        "wall": 823.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 78.80000004172325
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.1000000089406967
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 12.799999997019768
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 74.1000000089407
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 149.00000001490116
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 217.29200000000014
+      },
+      {
+        "wall": 846.7000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 63.90000005066395
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.4000000059604645
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 13.100000008940697
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 98.6000000089407
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 146.8999999910593
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 244.39199999999983
+      },
+      {
+        "wall": 608,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 49
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 2
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 13.400000005960464
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 74.3999999910593
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 117.39999996125698
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.20000001788139343
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 210.47899999999981
+      },
+      {
+        "wall": 932.7000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 108.59999999403954
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.1000000089406967
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 21.200000017881393
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 101
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 161.09999999403954
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 288.2669999999989
+      },
+      {
+        "wall": 567.5,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 86.99999997019768
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.2000000029802322
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 10.400000005960464
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 54.29999998211861
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 135.89999997615814
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 215.23499999999967
+      },
+      {
+        "wall": 579.1000000089407,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 93.7000000178814
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 0.9000000059604645
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 8.700000032782555
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 82.50000002980232
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 162.20000000298023
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.20000000298023224
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 199.4900000000007
+      },
+      {
+        "wall": 611.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 94.29999993741512
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 5.399999991059303
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 9.599999979138374
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 56.5
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 133.5
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 215.59699999999975
+      },
+      {
+        "wall": 515,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 47.80000001192093
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 3.3999999910593033
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 4.5999999940395355
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 75.70000000298023
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 117.7999999821186
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.20000001788139343
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 189.7520000000004
+      },
+      {
+        "wall": 747.5,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 110.6000000089407
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.2000000029802322
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 30.100000023841858
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 45.79999999701977
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 143.29999999701977
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 249.77000000000044
+      },
+      {
+        "wall": 596.8999999910593,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 61.89999997615814
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 4.300000011920929
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 9.100000008940697
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 81.19999998807907
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 131.5
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 212.19900000000052
+      },
+      {
+        "wall": 756.4000000059605,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 123.90000003576279
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 0.9000000059604645
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 47.19999998807907
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 68.29999999701977
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 195.20000000298023
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 199.91499999999905
+      }
+    ],
+    "p95": [
+      269.2460000000001,
+      249.77000000000044
+    ],
+    "med": [
+      235.12599999999975,
+      215.59699999999975
+    ],
+    "delta95": -7.2335336458107635,
+    "deltaMed": -8.305759465137852
+  },
+  "ab": {
+    "left": [
+      {
+        "wall": 839,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 95.80000001192093
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 6.0999999940395355
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 39.40000003576279
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 68.20000000298023
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 177.7999999821186
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.20000000298023224
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 239.64099999999985
+      },
+      {
+        "wall": 623,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 75.09999997913837
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 0.9000000059604645
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 8.599999994039536
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 59.900000020861626
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 115.2000000178814
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 218.54700000000003
+      },
+      {
+        "wall": 651.7000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 108.49999991059303
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 25.399999991059303
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 9.999999985098839
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 67.8999999910593
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 128.49999998509884
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 228.07500000000027
+      },
+      {
+        "wall": 625.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 73.70000000298023
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.199999988079071
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 13.300000011920929
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 97.09999999403954
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 154.5
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 228.08500000000004
+      },
+      {
+        "wall": 622.4000000059605,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 79.59999997913837
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 2.2999999970197678
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 26.19999998807907
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 90.1000000089407
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 167.00000001490116
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.09999999403953552
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 201.01000000000022
+      },
+      {
+        "wall": 1090.1000000089407,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 101.60000002384186
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 6
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 16.50000001490116
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 108.2000000178814
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 197.90000000596046
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 328.67199999999957
+      },
+      {
+        "wall": 742,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 94.89999997615814
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 7.299999982118607
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 18.19999997317791
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 104.90000000596046
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 186.7000000178814
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 247.375
+      },
+      {
+        "wall": 755.1999999880791,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 107.89999996125698
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 4.5999999940395355
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 53.19999998807907
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 126.69999998807907
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 249.99999997019768
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 238.61099999999897
+      },
+      {
+        "wall": 661.6000000089407,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 61.29999999701977
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 3.300000011920929
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 11.000000014901161
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 86.2000000178814
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 153.50000002980232
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 219.29999999999927
+      },
+      {
+        "wall": 613.7000000029802,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 112.20000000298023
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.9000000208616257
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 20.200000002980232
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 94.99999998509884
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 148.5
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 208.02599999999984
+      },
+      {
+        "wall": 577.5999999940395,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 96.00000004470348
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 2.499999985098839
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 28.00000001490116
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 84
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 144.6000000089407
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 204.5599999999995
+      },
+      {
+        "wall": 733.0999999940395,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 100.69999997317791
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 4.199999988079071
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 12.800000011920929
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 67.80000001192093
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 193.90000000596046
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 245.40300000000025
+      }
+    ],
+    "right": [
+      {
+        "wall": 1139.8999999910593,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 187
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 3.1000000089406967
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 52.900000005960464
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 145.50000001490116
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 293.09999999403954
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.3999999910593033
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.20000000298023224
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 297.328
+      },
+      {
+        "wall": 800.4000000059605,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 82.50000001490116
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.300000011920929
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 9.399999991059303
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 71
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 144.1000000089407
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.7000000178813934
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 262.39200000000005
+      },
+      {
+        "wall": 752.8999999910593,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 79.2000000178814
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 10.599999994039536
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 43.39999997615814
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 57.70000000298023
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 142.09999999403954
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 8.299999997019768
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 2.7999999970197678
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 233.69499999999994
+      },
+      {
+        "wall": 721.2999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 84.10000003874302
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 4.800000011920929
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 38.80000001192093
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 46.8999999910593
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 129.29999999701977
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.10000000894069672
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.10000000894069672
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 223.70899999999983
+      },
+      {
+        "wall": 994.8000000119209,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 112.09999996423721
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.2999999970197678
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 42.1000000089407
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 72
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 193.19999998807907
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.4000000059604645
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 275.31100000000015
+      },
+      {
+        "wall": 705,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 55.300000071525574
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 3.500000014901161
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 13.400000035762787
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 88.40000000596046
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 139
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 225.2100000000005
+      },
+      {
+        "wall": 656,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 73.19999995827675
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1.1000000089406967
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 14.299999997019768
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 83
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 139.29999999701977
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.19999998807907104
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.09999999403953552
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 221.6520000000005
+      },
+      {
+        "wall": 711.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 118
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 22.299999997019768
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 65.59999996423721
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 56.29999999701977
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 168.1000000089407
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.20000000298023224
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 223.2149999999997
+      },
+      {
+        "wall": 656.5,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 99.19999998807907
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 3.6000000089406967
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 14
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 49.400000005960464
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 139.49999998509884
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.10000000894069672
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 224.2420000000002
+      },
+      {
+        "wall": 647.1000000089407,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 104.69999997317791
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 1
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 5.100000008940697
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 44.30000002682209
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 135.59999999403954
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 226.65900000000056
+      },
+      {
+        "wall": 973.2999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 216.89999993145466
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 7.899999991059303
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 19.200000032782555
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 212.49999998509884
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 420.0000000298023
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.5
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 304.1129999999994
+      },
+      {
+        "wall": 604.7999999970198,
+        "market": true,
+        "active": 0,
+        "day": 3630,
+        "systems": 100,
+        "trade": {
+          "route": {
+            "n": 518,
+            "ms": 78.10000002384186
+          },
+          "dispatch": {
+            "n": 4,
+            "ms": 2
+          },
+          "boardBid": {
+            "n": 8,
+            "ms": 11.300000011920929
+          },
+          "boardAccept": {
+            "n": 3,
+            "ms": 50.79999998211861
+          },
+          "boardAiTick": {
+            "n": 9,
+            "ms": 126.00000002980232
+          },
+          "supplyForecast": {
+            "n": 18,
+            "ms": 0.30000001192092896
+          },
+          "finish": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketTrade": {
+            "n": 0,
+            "ms": 0
+          },
+          "marketQuote": {
+            "n": 0,
+            "ms": 0
+          }
+        },
+        "war": {
+          "warSupportRouteState": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportReach": {
+            "n": 0,
+            "ms": 0
+          },
+          "warSupportGate": {
+            "n": 0,
+            "ms": 0
+          },
+          "fedAutoAttackSupport": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarAidPassage": {
+            "n": 0,
+            "ms": 0
+          },
+          "aiWarHelpAsk": {
+            "n": 9,
+            "ms": 0.09999999403953552
+          }
+        },
+        "rng": 2061039509,
+        "cpu": 214.23199999999997
+      }
+    ],
+    "p95": [
+      247.375,
+      297.328
+    ],
+    "med": [
+      228.08500000000004,
+      226.65900000000056
+    ],
+    "delta95": 20.193228903486606,
+    "deltaMed": -0.6252055154874148
+  }
+}

@@ -1,0 +1,18 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":722,"buildMs":906,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":1031,"buildMs":1282,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":44.1,"p95":44.1,"max":44.1},"longtask":{"n":27,"med":70,"p95":109,"max":110},"heapMB":19,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":38.2,"p95":121.7,"max":121.7},"refresh":{"n":2,"med":3.4,"p95":3.4,"max":3.4},"longtask":{"n":22,"med":66,"p95":90,"max":118},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0},"C":{"build":{"n":3,"med":71.4,"p95":157.7,"max":157.7},"refresh":{"n":2,"med":8.5,"p95":8.5,"max":8.5},"longtask":{"n":25,"med":71,"p95":104,"max":104},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":17,"dom":769,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":29,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"BVF-federasyon","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":694,"buildMs":748,"diff":[],"leak":[]}
+SYNC {"label":"BVF-federasyon","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":936,"buildMs":1055,"diff":[],"leak":[]}
+FAIL BVF · host ve iki misafirde federasyon yardımının yetki ve işlem sınırı
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '{"f":{"id":1,"name":"Sınama Birliği","type":"bilimsel","members":[0,1,2],"leader":0,"founder":0,"laws":{},"charter":{"defense":"vote","offense":"vote","admission":"allies","ballot":"weighted"},"nextVote":92.38040000000001,"vote":null,"treasury":0,"founded":2.380400000000005,"typeSince":2.380400000000005,"cohesion":100,"identityType":"bilimsel","emblem":{"v":1,"shape":"diamond","symbol":"orbit","pattern":"plain","primary":"#5cf5d6","secondary":"#f5665c","federation":true},"dutySince":{"defense":0,"offense":2.380400000000005},"invites":{},"decisions":{},"dutyConsent":{},"fund":{"ala":0,"ene":0}},"etk":[0,0,0],"rng":1958112829}'
+- '{"f":{"id":1,"name":"Sınama Birliği","type":"bilimsel","members":[0,1,2],"leader":0,"founder":0,"laws":{},"charter":{"defense":"vote","offense":"vote","admission":"allies","ballot":"weighted"},"nextVote":92.38040000000001,"vote":null,"treasury":0,"founded":2.380400000000005,"typeSince":2.380400000000005,"cohesion":100,"identityType":"bilimsel","emblem":{"v":1,"shape":"diamond","symbol":"orbit","pattern":"plain","primary":"#5cf5d6","secondary":"#f5665c","federation":true},"dutySince":{"defense":0,"offense":2.380400000000005},"invites":{},"decisions":{},"dutyConsent":{}},"etk":[0,0,0],"rng":1958112829}'
+
+    at /workspace/Star-galaktik-borsa-v2-yardim/tests/helpers/galaktik-borsa-v2-mp.cjs:41:11
+    at async test (/workspace/Star-galaktik-borsa-v2-yardim/tests/browser-mp8.cjs:102:162)
+    at async module.exports (/workspace/Star-galaktik-borsa-v2-yardim/tests/helpers/galaktik-borsa-v2-mp.cjs:7:3)
+    at async /workspace/Star-galaktik-borsa-v2-yardim/tests/browser-mp8.cjs:615:18
+GEÇEN: 1 KALAN: 1

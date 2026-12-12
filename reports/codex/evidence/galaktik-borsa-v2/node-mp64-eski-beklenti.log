@@ -1,0 +1,61 @@
+✗ kapalı borsa: motorun gerekçesi; görünümde open 0; reddedilen komut Save8/RNG değiştirmez — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'bad-params'
+- 'rules:market'
+
+    at /workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:34:73
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:32:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ alım-satım kapalı: B ve C market komutu motor gerekçesiyle reddedilir; stok, fiyat, Save8, RNG aynı; görünüm açık fiyatları ve ilan defterini verir — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'bad-params'
+- 'rules:market'
+
+    at /workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:41:162
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:38:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✗ eşzamanlı: B ve C aynı anda aynı fiyatla market ister — ikisi de reddedilir, hiçbir şey uygulanmaz, fiyat kaymaz — SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at J (/workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:24:21)
+    at quote (/workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:29:27)
+    at /workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:45:40
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:44:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+✗ geçersiz: sıfır/negatif/ondalık miktar, aynı kaynak, bilinmeyen kaynak, fazla alan — bad-params; geçerli biçimli istek kapalı takasla reddedilir; aynı cid ikinci kez uygulanmaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'bad-params'
+- 'rules:market'
+
+    at /workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:51:74
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/mp64_market_test.js:49:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✓ MP.4: fiyat çarpanları (Save8 G.market) kayıt/yükleme sonrası aynı; görünüm yeniden kurulur
+GEÇEN: 1 KALAN: 4

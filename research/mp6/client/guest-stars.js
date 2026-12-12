@@ -117,7 +117,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   /* MP.6.4 — casusluk: ağ, standart operasyonlar (onay ekranı → host), özel operasyonlar; son çağrılar MP komutuna iner */
   'internalColonyGo','internalRisk','crisisManage','internalPolicyAsk','internalPolicyGo','spyTargetSet','intelCategory','spy','spySel','spyOpen','spyClear','ops','opDone','runop','opAsk','opGo','saboPick','saboCancel','saboGo','incite','deepInv','ffTarget','ffPatsy','ffGo','stealTech',
   /* MP.6.4 — Galaktik Borsa (seçim görünüm, TAKAS ET → 'market') */
-  'mktTrade',
+  'mktTrade','instantSelect','instantStep','instantFlip','instantCommit',
   /* P59-BORSA-İLAN.0 — ilan panosu: sekme / form / ± görünüm; karar düğmeleri UI.boardDo sarmalayıcısıyla 'board' host komutuna iner */
   'mktTab','mktHome','mktStep','mktQuick','mktBidOpen','mktCtrOpen','mktPost','mktBid','mktCounter','mktAccept','mktReject','mktReply','mktWithdraw','mktCancel',
   /* MP.6.4 — kalan filo / koloni işlemleri (motor işlevi MP komutuna iner) */
@@ -465,21 +465,26 @@ function gate(){
   wrap('marketOpen',o=>{const m=mv();return m?!!m.open:o();});
   wrap('marketFeeNow',o=>{const m=mv();return m&&typeof m.fee==='number'?m.fee:o();});
   wrap('marketInit',o=>{const m=mv();if(m&&m.mul){G.market={mul:{...m.mul},hist:[],acildi:0};return G.market;}return o();});
-  wrap('marketTrade',(o,e,sat,al,mik)=>{if(!mine(e))return o(e,sat,al,mik);const q=marketQuote(sat,al,+mik);
-    const cid=send({kind:'market',sat:String(sat),al:String(al),amount:Math.round(+mik)||0,...(q&&q.ok?{expect:Math.round(q.alinan*100)/100}:{})});
-    if(!cid)return {ok:false,why:'Host bağlı değil; takas gönderilmedi.'};
-    waits[cid]=res=>{toast(res.status==='ok'?'Takas host\'ta uygulandı: '+Math.round(res.extra.alinan)+' '+(RES[al]?RES[al].n:al):'Host reddetti: '+why(res),res.status!=='ok');try{if(doc.getElementById('diploPane').classList.contains('show'))UI.openMarket();}catch{}};
-    return {ok:true};});
+  wrap('marketListings',o=>mv()||o());
+  wrap('marketVolumeLeft',(o,e)=>mine(e)?mv()?.instantLeft??0:o(e));
+  wrap('marketTrade',(o,...args)=>S.on?{ok:false,why:'İşlem host onayı gerektirir'}:o(...args));
+  UI.marketExecute=function(sat,al,amount,expect,done){
+    if(!S.on)return done(marketTrade(G.p,sat,al,amount,expect));
+    const cid=send({kind:'market',sat,al,amount,expect});
+    if(!cid)return done({ok:false,why:'Host bağlı değil; işlem gönderilmedi'});
+    waits[cid]=res=>done({ok:res.status==='ok',alinan:res.extra?.alinan,why:why(res)});
+  };
   /* P59-BORSA-İLAN.0 — ilan defteri host görünümünden (devlet kimlikleri misafir bakışına çevrilir); karar → 'board' komutu, sonuç yalnız
      host yanıtıyla (iyimser durum yok). Teklif / ilan kimlikleri geneldir (çevrilmez). */
   UI.boardRows=function(){const m=mv();const b=m&&Array.isArray(m.board)?m.board:[];
     return b.map(L=>({...L,by:real(L.by),bids:(L.bids||[]).map(B=>({...B,by:real(B.by)}))}));};
   const boardDo0=UI.boardDo;
   UI.boardDo=function(op,a){if(!S.on||S.building)return boardDo0.call(this,op,a);
+    const M=UI.boardUi();if(M.pendingBoard)return {ok:false};
     const c={kind:'board',op};for(const k of ['id','bid','rev','spec','offer','answer'])if(a&&a[k]!==undefined)c[k]=a[k];
-    const cid=send(c);if(!cid){toast('Host bağlı değil; borsa işlemi gönderilmedi.',true);return {ok:false};}
-    waits[cid]=res=>{toast(res.status==='ok'?'💱 Host işledi'+(op==='accept'?' — anlaşma imzalandı, teslim konvoy varışında':''):'💱 Host reddetti: '+why(res),res.status!=='ok');
-      if(res.status==='ok'&&op==='post')UI.boardUi().tab='mine';try{if(doc.getElementById('diploPane').classList.contains('show'))UI.openMarket();}catch{}};
+    const cid=send(c);if(!cid){UI.boardDone(op,{ok:false,why:'Host bağlı değil; borsa işlemi gönderilmedi'});return {ok:false};}
+    M.pendingBoard=true;UI.marketRender();
+    waits[cid]=res=>UI.boardDone(op,{ok:res.status==='ok',why:why(res)});
     return {ok:true,pending:true};};
   /* TİCARET-SAHA-MP-TAMAMLAMA.0: Borsa tek seferlik ilan sınırı host'un hesabı (görünüm mkt.cap); host verisi yoksa ya da host bağlı değilse
      null (form "denetleniyor"; kesin ret yalnız host'tan). Kendi devleti dışında yerel işlev aynen. */
@@ -771,8 +776,13 @@ function rebuild(){
    mpEcon alanı) bekleyen aynadan yerinde alınır: pakt bozulunca açık ticaret formundaki ortak sayıları aynı anda '?' olur, yeni hak gelince
    görünür. Başka alana, dünya kimliğine ve onay pencerelerinin denetimine dokunmaz. */
 function liveEcon(){try{const me=S.mirror&&S.mirror.emps&&S.mirror.emps[0];if(!me||typeof G==='undefined'||!G.p)return;
-  const nv=me.mpEcon&&typeof me.mpEcon==='object'?JSON.parse(JSON.stringify(me.mpEcon)):undefined;if(JSON.stringify(nv)===JSON.stringify(G.p.mpEcon))return;
-  if(nv)G.p.mpEcon=nv;else delete G.p.mpEcon;S.stats.liveEcon=(S.stats.liveEcon|0)+1;}catch{}}
+  for(const key of ['mpEcon','mpTradePorts']){
+    const value=me[key];
+    if(JSON.stringify(value)===JSON.stringify(G.p[key]))continue;
+    if(value)G.p[key]=JSON.parse(JSON.stringify(value));else delete G.p[key];
+    if(key==='mpTradePorts'&&typeof CommerceUI!=='undefined')CommerceUI.refreshTarget();
+    S.stats.liveEcon=(S.stats.liveEcon|0)+1;
+  }}catch{}}
 function rebuild0(){
   S.timer=null;if(!loadNoticePrefs()){S.timer=setTimeout(rebuild,50);return;}
   if(!S.mirror)return;

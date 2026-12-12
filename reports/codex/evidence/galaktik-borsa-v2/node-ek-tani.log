@@ -1,0 +1,54 @@
+{"quote":{"ok":true,"alinan":103.86,"kurSat":1.4,"kurAl":1,"fee":0.28,"komisyon":40.773476925802626,"satMul":0.9812774850850906,"alMul":1.0188706418402982,"volume":147,"stamp":"0:4:min:ene:105:1:1:0.28"},"regulation":{"ok":true,"alinan":19.13,"kurSat":1.1,"kurAl":2.2,"fee":0.23,"komisyon":12.593245391446855,"satMul":0.9910403787728836,"alMul":1.0034493353123763,"volume":56,"stamp":"1:4:yiy:tuk:50:1:1:0.23"}}
+✓ A fiyat, yüzde 28/23, beş fiziksel kaynak, eski önizlemeyle tekrarlama yok
+✓ A yedi özel materyal alış, satış, ödeme ve yanlış kimlikte kapalı; ret saf
+{"pair":61.79,"triangle":36.95,"single":286.84,"split":286.69000000000005,"limit":{"ok":false,"alinan":1710.08,"kurSat":3.2,"kurAl":1.0529588988932719,"fee":0.28,"komisyon":819.9882809750017,"satMul":0.835270211411272,"alMul":1.4324963190430486,"volume":3200,"stamp":"36:4:ala:ene:1000:1:1.0529588988932719:0.28","why":"30 günlük hızlı işlem sınırı dolu · kalan değer 1380","left":1380,"stockLeft":4000.13},"same":true}
+✓ A çift, üçgen, bölünmüş ve hacim sınırı: net kaynak üretilmez
+{"p":{"ok":true,"id":1,"fee":8,"feeAt":"match"},"bid":{"ok":true,"id":1,"rev":2},"bad":{"ok":false,"why":"Depoda yeterli Yiyecek yok — teklif bekliyor · Yiyecek: 78 gerekli · 0 mevcut · 78 eksik"},"stable":true,"view":{"id":1,"by":1,"r":"yiy","v":78,"born":9268.701939996945,"st":"pending","rounds":0,"payment":{"stock":0,"short":78,"net":-15,"rate":78,"count":12,"total":936,"ok":false,"why":"Yiyecek: 78 gerekli · 0 mevcut · 78 eksik","r":"yiy","v":78,"fee":8}},"long":{"ok":false,"why":"Yiyecek · 12 sefer / 12 ay karşılanamıyor · tahmini 931 eksik — teklif bekliyor"},"accept":{"ok":true,"contract":1,"rev":3,"fee":8},"again":{"ok":false,"why":"İlan sonuçlandı: Anlaşıldı"},"stock":3200}
+✓ B #37 benzeri 78 yiyecek sıfır stokta nedenli ve atomik; 12 aylık açık da ret
+{"before":{"stock":310,"short":0,"net":-2,"rate":22,"count":12,"total":264,"after":-24,"reserve":2,"already":0,"ok":true,"remaining":22,"deficit":0,"why":null},"after":{"stock":310,"short":0,"net":-2,"rate":22,"count":12,"total":264,"after":-46,"reserve":2,"already":22,"ok":false,"remaining":-242,"deficit":244,"why":"Mineral · 12 sefer / 12 ay karşılanamıyor · tahmini 244 eksik"},"accepted":true}
+✓ B ilk sözleşme sonraki onayı sınırlar; öngörü depoya gelen kargoyu saymaz
+✓ C 150 birim iki gerçek konvoya ayrılır, tek tek teslim edilir; kapasite sınırı sürer
+✓ D yedi özel materyal düzenli fiziksel sözleşmede gerçekten teslim edilir
+✓ A Save8 yeni kur sayacı ve hacim kotası tekrar yüklemede tek
+✗ C/D Save8 N/R/R2 · yoldaki parçalar ve özel yük, tek teslim ve tek kayıp — AssertionError [ERR_ASSERTION]: {"load":false,"error":{"stage":"apply","code":"exception","path":"Bozuk ekonomi dönemi"}}
++ actual - expected
+
++ undefined
+- true
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:135:10
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:118:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"off":{"ok":false,"same":false,"diff":["world"]},"war":{"ok":false,"same":true,"diff":[]},"embargo":{"ok":false,"same":true,"diff":[]}}
+✗ D kapalı stratejik ayar, savaş ve ambargo düzenli kargoyu atomik reddeder — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   diff: [
++     'world'
++   ],
+-   diff: [],
+    ok: false,
++   same: false
+-   same: true
+  }
+
+    at /workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:153:74
+    at test (/workspace/Star-galaktik-borsa-v2/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/workspace/Star-galaktik-borsa-v2/tests/galaktik_borsa_v2_test.js:142:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✓ A AI gerçek açık için fiyat ve eldeki rezervle tek acil işlem yapar
+GEÇEN: 9 KALAN: 2

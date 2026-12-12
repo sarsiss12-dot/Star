@@ -1,0 +1,15 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":865,"buildMs":917,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":1081,"buildMs":1158,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":7.5,"p95":7.5,"max":7.5},"longtask":{"n":15,"med":53,"p95":59,"max":59},"heapMB":17,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":19.4,"p95":126.7,"max":126.7},"refresh":{"n":2,"med":1.9,"p95":1.9,"max":1.9},"longtask":{"n":18,"med":57,"p95":77,"max":77},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0},"C":{"build":{"n":3,"med":64.2,"p95":114.4,"max":114.4},"refresh":{"n":1,"med":1.4,"p95":1.4,"max":1.4},"longtask":{"n":22,"med":59,"p95":75,"max":96},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":20,"dom":775,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"BV0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":677,"buildMs":820,"diff":[],"leak":[]}
+SYNC {"label":"BV0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1084,"buildMs":1199,"diff":[],"leak":[]}
+PASS BV0 · gerçek oda ve izleyiciye özel başlangıç aynası
+SYNC {"label":"BV1","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":705,"buildMs":753,"diff":[],"leak":[]}
+SYNC {"label":"BV1","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":945,"buildMs":1040,"diff":[],"leak":[]}
+PASS BV1 · iki misafir aynı kuru okur; B gerçek dokunuşla yalnız bir kez öder
+PASS BV2 · eski önizleme, yabancı aktör ve yedi özel materyal ağdan reddedilir
+SYNC {"label":"BV3-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":222,"buildMs":321,"diff":[],"leak":[]}
+SYNC {"label":"BV3-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":472,"buildMs":577,"diff":[],"leak":[]}
+PASS BV3 · kayıttan yeni oda; kur, kota, stok ve eski emir korunur
+GEÇEN: 5 KALAN: 0

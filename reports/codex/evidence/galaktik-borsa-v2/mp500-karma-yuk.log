@@ -1,0 +1,20 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":586,"buildMs":864,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1161,"buildMs":1402,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":106.1,"p95":106.1,"max":106.1},"longtask":{"n":34,"med":100,"p95":172,"max":196},"heapMB":29,"dom":800,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":165,"p95":248.7,"max":248.7},"refresh":{"n":2,"med":12,"p95":12,"max":12},"longtask":{"n":31,"med":94,"p95":184,"max":187},"builds":4,"deltas":4,"resyncs":0,"minGap":660,"heapMB":25,"dom":762,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":39,"joinErrors":0},"C":{"build":{"n":4,"med":146.6,"p95":233.7,"max":233.7},"refresh":{"n":2,"med":48.2,"p95":48.2,"max":48.2},"longtask":{"n":30,"med":78,"p95":150,"max":175},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":23,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+SYNC {"label":"BV0","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":730,"buildMs":1000,"diff":[],"leak":[]}
+SYNC {"label":"BV0","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":1223,"buildMs":1423,"diff":[],"leak":[]}
+PASS BV0 · gerçek oda ve izleyiciye özel başlangıç aynası
+SYNC {"label":"BV1","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":696,"buildMs":923,"diff":[],"leak":[]}
+SYNC {"label":"BV1","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":1185,"buildMs":1399,"diff":[],"leak":[]}
+PASS BV1 · iki misafir aynı kuru okur; B gerçek dokunuşla yalnız bir kez öder
+PASS BV2 · eski önizleme, yabancı aktör ve yedi özel materyal ağdan reddedilir
+SYNC {"label":"BV4-yuk","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":599,"buildMs":698,"diff":[],"leak":[]}
+SYNC {"label":"BV4-yuk","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":904,"buildMs":1104,"diff":[],"leak":[]}
+PASS BV4 · gerçek teklif ve onayla 100+50 mineral ve 2 Nulllit tek kez yüklenir
+SYNC {"label":"BV3-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":253,"buildMs":342,"diff":[],"leak":[]}
+SYNC {"label":"BV3-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":450,"buildMs":551,"diff":[],"leak":[]}
+SYNC {"label":"BV4-teslim","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":296,"buildMs":330,"diff":[],"leak":[]}
+SYNC {"label":"BV4-teslim","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":431,"buildMs":512,"diff":[],"leak":[]}
+PASS BV3 · kayıttan yeni oda; kur, kota, stok ve eski emir korunur
+GEÇEN: 6 KALAN: 0

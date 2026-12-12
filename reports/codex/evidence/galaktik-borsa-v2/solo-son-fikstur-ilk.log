@@ -1,0 +1,8 @@
+{"firstLoad":"Senin ilk yükün · Yiyecek: 78 gerekli · 0 mevcut · 78 eksik\n12 planlı sefer · toplam 936 · baz aylık net -15\nİlk eşleşmede bir kez 8 ◈","pending":{"st":"open","food":0,"count":0}}
+page.evaluate: TypeError: Cannot set properties of undefined (setting '0')
+    at eval (eval at evaluate (:311:30), <anonymous>:3:36)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at run (/workspace/Star-galaktik-borsa-v2/tests/browser-galaktik-borsa-v2.cjs:90:17) {
+  log: []
+}

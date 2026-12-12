@@ -4742,46 +4742,31 @@ function aiForwardBaseTick(){
 /* FAZ 73: ÖLÇÜM (60 yıl) — 9 AI'da bolluk vardı ama hiçbirinde
    darlık yoktu, eşik çok yüksekti ve pazar hiç kullanılmadı.
    2000/500'e çekildi. */
-const AI_MARKET_BOL   = 2000;   // bu üstü "fazla"
-const AI_MARKET_DAR   = 500;    // bu altı "dar"
-const AI_MARKET_DILIM = .22;    // fazlanın bu kadarı satılır
-
 function aiMarketTick(){
-  /* P59-BORSA-İLAN.0 R1: AI artık anlık borsa takası yapmaz; Galaktik Borsa ilanlarını Commerce.boardAiTick kullanır.
-     Aşağısı erişilemez eski davranış (RNG çekmezdi; kaldırılması RNG sırasını değiştirmez). */
-  return;
-  if (typeof marketTrade !== 'function') return;
-  if (typeof marketOpen === 'function' && !marketOpen()) return;   // FAZ 78
-  for (const e of G.emps){
-    if (e.dead || e.wild || e.crisisSide || !e.ai) continue;
-    /* FAZ 73: Fanatik Arındırıcılar pazara girmez — kimseyle
-       alışveriş yapmazlar, doktrin bunu yasaklar. */
-    if (typeof isPurifier === 'function' && isPurifier(e)) continue;
-    if (e._mktCd && e._mktCd > (G.memAge || 0)) continue;
-
-    /* En bol ve en dar kaynağı bul */
-    let bol = null, bolV = 0, dar = null, darV = 1e9;
-    for (const r of MARKET_RES){
-      const v = e.res[r] || 0;
-      if (v > bolV){ bolV = v; bol = r; }
-      if (v < darV){ darV = v; dar = r; }
+  if(!marketOpen())return;
+  for(const e of G.emps){
+    if(!e.ai||!Commerce.boardActor(e)||G.day<(e.aiTalk?.instantMarket?.until||0))continue;
+    const urgent=MARKET_RES.filter(r=>(e.inc?.[r]||0)<-8&&(e.res[r]||0)<-(e.inc?.[r]||0)*.5);
+    if(!urgent.length)continue;
+    const rows=Commerce.aiBalance(e);
+    const al=urgent.sort((a,b)=>rows[a].stock/-rows[a].net-rows[b].stock/-rows[b].net)[0],need=Math.ceil(-rows[al].net-rows[al].stock);
+    const inPort=(G.commerce?.convoys||[]).some(v=>v.to===e.id&&v.r===al&&v.target===v.at&&v.status==='moving'&&v.amount>=need);
+    if(need<=0||inPort)continue;
+    const choices=[];
+    for(const sat of MARKET_RES){
+      const row=rows[sat];if(sat===al||row.net<0)continue;
+      const probe=marketQuote(sat,al,100);
+      if(!probe.ok||probe.alinan*MARKET_BASE[al]/(100*MARKET_BASE[sat])<.50)continue;
+      const volume=Math.floor(marketVolumeLeft(e)/MARKET_BASE[sat]);
+      const amount=Math.min(MARKET_INSTANT_MAX,volume,Math.ceil(need*100/probe.alinan),Math.floor((row.stock-row.reserve)*.25));
+      const q=marketActorQuote(e,sat,al,amount);
+      if(q.ok&&q.alinan>=Math.min(need,Math.max(4,need*.35)))choices.push({sat,amount,q});
     }
-    if (!bol || !dar || bol === dar) continue;
-    if (bolV < AI_MARKET_BOL || darV > AI_MARKET_DAR) continue;
-
-    /* Ne kadar satsın? Fazlanın bir dilimi, tavanlı */
-    const miktar = Math.min(2500, Math.floor((bolV - AI_MARKET_BOL) * AI_MARKET_DILIM));
-    if (miktar < 150) continue;
-
-    /* Kur çok kötüyse bekle — AI da aptal tüccar değil */
-    const q = marketQuote(bol, dar, miktar);
-    if (!q.ok) continue;
-    const oran = q.alinan / miktar;
-    const adilOran = (MARKET_BASE[bol] || 1) / (MARKET_BASE[dar] || 1) * .75;
-    if (oran < adilOran) { e._mktCd = (G.memAge || 0) + 6; continue; }
-
-    marketTrade(e, bol, dar, miktar);
-    e._mktCd = (G.memAge || 0) + 4;      // 4 ay bekleme
+    choices.sort((a,b)=>b.q.alinan/b.q.volume-a.q.alinan/a.q.volume||b.q.alinan-a.q.alinan);
+    if(!choices.length)continue;
+    const {sat,amount,q}=choices[0],r=marketTrade(e,sat,al,amount,q.stamp);
+    if(r.ok){(e.aiTalk||={}).instantMarket={until:G.day+90,reason:'Aylık üretim ve stok açığı'};
+      AIDiagnostics.note('borsa-instant',e,null,amount+' '+sat+' → '+r.alinan+' '+al+' · %'+Math.round(r.fee*100)+' · açık '+need);}
   }
 }
 

@@ -1,0 +1,14 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":779,"buildMs":876,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1047,"buildMs":1172,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":8,"p95":20.5,"max":20.5},"longtask":{"n":24,"med":65,"p95":86,"max":99},"heapMB":21,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":70.2,"p95":219.6,"max":219.6},"refresh":{"n":2,"med":20,"p95":20,"max":20},"longtask":{"n":22,"med":66,"p95":80,"max":81},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":19,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0},"C":{"build":{"n":4,"med":24.4,"p95":114.4,"max":114.4},"refresh":{"n":2,"med":5.9,"p95":5.9,"max":5.9},"longtask":{"n":21,"med":61,"p95":74,"max":74},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":19,"dom":775,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+FAIL BVP · istihbaratla tanınan liman seçilir; ambargo açık formu gerekçeli günceller
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at /workspace/Star-galaktik-borsa-v2-yardim/tests/helpers/galaktik-borsa-v2-mp.cjs:73:11
+    at async test (/workspace/Star-galaktik-borsa-v2-yardim/tests/browser-mp8.cjs:102:162)
+    at async module.exports (/workspace/Star-galaktik-borsa-v2-yardim/tests/helpers/galaktik-borsa-v2-mp.cjs:46:3)
+    at async /workspace/Star-galaktik-borsa-v2-yardim/tests/browser-mp8.cjs:615:18
+GEÇEN: 1 KALAN: 1

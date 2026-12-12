@@ -1,0 +1,20 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":592,"buildMs":693,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":855,"buildMs":980,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":8.9,"p95":8.9,"max":8.9},"longtask":{"n":15,"med":56,"p95":70,"max":70},"heapMB":17,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":19.8,"p95":171.2,"max":171.2},"refresh":{"n":2,"med":4.9,"p95":4.9,"max":4.9},"longtask":{"n":17,"med":55,"p95":72,"max":72},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0},"C":{"build":{"n":3,"med":19,"p95":158.2,"max":158.2},"refresh":{"n":1,"med":39.8,"p95":39.8,"max":39.8},"longtask":{"n":17,"med":64,"p95":101,"max":101},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":16,"dom":775,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"BVP-taninan","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":869,"buildMs":966,"diff":[],"leak":[]}
+SYNC {"label":"BVP-taninan","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1114,"buildMs":1263,"diff":[],"leak":[]}
+FAIL BVP · istihbaratla tanınan liman seçilir; ambargo açık formu gerekçeli günceller
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   3
+- ]
+
+    at /workspace/Star-galaktik-borsa-v2-yardim/tests/helpers/galaktik-borsa-v2-mp.cjs:82:11
+    at async test (/workspace/Star-galaktik-borsa-v2-yardim/tests/browser-mp8.cjs:102:162)
+    at async module.exports (/workspace/Star-galaktik-borsa-v2-yardim/tests/helpers/galaktik-borsa-v2-mp.cjs:46:3)
+    at async /workspace/Star-galaktik-borsa-v2-yardim/tests/browser-mp8.cjs:615:18
+GEÇEN: 1 KALAN: 1

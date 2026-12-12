@@ -3230,9 +3230,10 @@ function schismTick(){
    zamanla taban değere geri süzülür (mean reversion) — böylece
    piyasa ne donar ne de sonsuza kadar bozulur.
    ═══════════════════════════════════════════════════════════════════ */
-const MARKET_RES = ['ene', 'min', 'ala'];
+const MARKET_LEGACY_RES = ['ene', 'min', 'ala'];
+const MARKET_RES = Object.freeze(['ene', 'min', 'ala', 'yiy', 'tuk']);
 /* Taban değerler: alaşım en kıymetli, enerji en bol */
-const MARKET_BASE = {ene: 1.0, min: 1.4, ala: 3.2};
+const MARKET_BASE = {ene: 1.0, min: 1.4, ala: 3.2, yiy: 1.1, tuk: 2.2};
 const MARKET_FEE  = .08;      // %8 komisyon — takas bedava değil
 const MARKET_DRIFT = .04;     // aylık taban değere dönüş oranı
 const MARKET_IMPACT = .00018; // birim başına fiyat kayması
@@ -3252,60 +3253,69 @@ function marketInit(){
   return G.market;
 }
 
-/* Bir kaynağın güncel birim fiyatı */
+/* Fiyat okuması Save8'e fiyat veya sayaç eklemez. */
+const MARKET_INSTANT_MAX = 1000, MARKET_INSTANT_VOLUME = 1800;
+function marketListings(){return G.market;}
+function marketMul(r, market=marketListings()){
+  const m=market?.mul?.[r];
+  return Number.isFinite(m)&&m>0?clamp(m,MARKET_MIN,MARKET_MAX):1;
+}
 function marketPrice(r){
-  const m = marketInit();
-  return (MARKET_BASE[r] || 1) * (m.mul[r] || 1);
+  return MARKET_RES.includes(r)?MARKET_BASE[r]*marketMul(r):null;
 }
-
-/* miktar kadar `sat` verip `al` almak kaç birim getirir? */
-function marketQuote(sat, al, miktar){
-  if (!MARKET_RES.includes(sat) || !MARKET_RES.includes(al) || sat === al)
-    return {ok: false, why: 'Geçersiz takas'};
-  if (!(miktar > 0)) return {ok: false, why: 'Miktar geçersiz'};
-  const deger = miktar * marketPrice(sat);
-  const brut = deger / marketPrice(al);
-  /* FAZ 72: Piyasa Regülasyonu yasası komisyonu düşürür */
-  const fee = (typeof marketFeeNow === 'function') ? marketFeeNow() : MARKET_FEE;
-  const net = brut * (1 - fee);
-  return {ok: true, alinan: net, komisyon: brut - net,
-          kurSat: marketPrice(sat), kurAl: marketPrice(al)};
+function marketInstantFee(){return marketFeeNow()+.20;}
+function marketVolumeLeft(e){
+  const entry=e?.marketInstant;
+  return entry?.period===Math.floor(G.day/30)&&Number.isSafeInteger(entry.used)?
+    clamp(MARKET_INSTANT_VOLUME-entry.used,0,MARKET_INSTANT_VOLUME):MARKET_INSTANT_VOLUME;
 }
-
-/* P59-BORSA-İLAN.0 R1 — TEK KANONİK KAPI: borsa artık kaynak dönüştürücüsü DEĞİLDİR. marketTrade hiçbir çağrıda (UI, AI,
-   MP host komutu, eski kayıt / eski istemci) stok eksiltip başka kaynak yaratmaz; ticaret Galaktik Borsa ilan defteri
-   (MarketBoard, commerce.js) üzerinden gerçek Commerce konvoyuyla yapılır. Fiyat tablosu (marketQuote / marketTick)
-   salt okunur referans olarak kalır. */
-const MARKET_INSTANT_CLOSED='Anlık borsa takası kapalı: Galaktik Borsa ilanları gerçek konvoyla teslim edilir (İlan Oluştur)';
-function marketTrade(e, sat, al, miktar){
-  /* FAZ 78: borsa kurulmadan takas yok */
-  if (!marketOpen())
-    return {ok:false, why:'Galaktik Borsa henüz kurulmadı — konseyin ' +
-            'karar vermesi gerekiyor'};
+function marketQuote(sat, al, amount){
+  if (!MARKET_RES.includes(sat)||!MARKET_RES.includes(al)||sat===al)
+    return {ok:false,why:'Anlık borsada yalnız farklı standart fiziksel kaynaklar kullanılabilir'};
+  if(!Number.isSafeInteger(amount)||amount<1||amount>MARKET_INSTANT_MAX)
+    return {ok:false,why:'Miktar 1–'+MARKET_INSTANT_MAX+' arasında tam sayı olmalı'};
+  const state=marketListings(),s=marketMul(sat,state),a=marketMul(al,state),fee=marketInstantFee();
+  const kurSat=MARKET_BASE[sat]*s,kurAl=MARKET_BASE[al]*a;
+  /* Sınırlı fiyat eğrisinin integrali. Aynı satışı bölmek toplam değerini artırmaz;
+     her küçük alım ayrıca aşağı yuvarlandığından bölerek komisyon atlanamaz. */
+  const slope=MARKET_IMPACT,saleBase=MARKET_BASE[sat],buyBase=MARKET_BASE[al];
+  const saleCurve=Math.min(amount,Math.log(s/MARKET_MIN)/slope);
+  const value=saleBase*(-s*Math.expm1(-slope*saleCurve)/slope+(amount-saleCurve)*MARKET_MIN);
+  const satMul=clamp(s*Math.exp(-slope*amount),MARKET_MIN,MARKET_MAX);
+  const money=value*(1-fee),buyCurve=buyBase*(MARKET_MAX-a)/slope;
+  const raw=Math.log1p(Math.min(money,buyCurve)*slope/kurAl)/slope+Math.max(0,money-buyCurve)/(buyBase*MARKET_MAX);
+  const alinan=Math.floor(100*raw+1e-8)/100;
+  if(!Number.isFinite(alinan)||alinan<=0)return {ok:false,why:'İşlem net bir kaynak üretmiyor; miktarı artır'};
+  return {ok:true,alinan,kurSat,kurAl,fee,komisyon:value*fee,satMul,
+    alMul:clamp(a*Math.exp(alinan*MARKET_IMPACT),MARKET_MIN,MARKET_MAX),
+    volume:Math.ceil(amount*MARKET_BASE[sat]),stamp:[state?.instantSeq||0,Math.floor(G.day/30),sat,al,amount,s,a,fee].join(':')};
+}
+function marketActorQuote(e,sat,al,amount){
+  if(!e||G.emps[e.id]!==e||e.dead||e.wild||e.crisisSide)return {ok:false,why:'Geçerli bir devlet gerekli'};
+  if(!marketOpen())return {ok:false,why:'Galaktik Borsa henüz kurulmadı — konseyin karar vermesi gerekiyor'};
   /* The engine shares the existing doctrine ban with UI and AI callers.
      Reject before quoting: a forbidden request cannot initialize prices. */
   if (typeof isPurifier === 'function' && isPurifier(e))
     return {ok:false, why:'Fanatik Arındırıcılar Galaktik Borsayı kullanamaz'};
-  return {ok:false, why:MARKET_INSTANT_CLOSED};   /* P59 R1: aşağısı erişilemez eski anlık takas (tarih için korunur) */
-  const q = marketQuote(sat, al, miktar);
-  if (!q.ok) return q;
-  if ((e.res[sat] || 0) < miktar)
-    return {ok: false, why: 'Yeterli ' + (RES[sat] ? RES[sat].n : sat) + ' yok'};
-
-  e.res[sat] -= miktar;
-  e.res[al] = (e.res[al] || 0) + q.alinan;
-
-  /* ═══ ARZ-TALEP KAYMASI ═══
-     Sattığın bollaşır → ucuzlar. Aldığın kıtlaşır → pahalanır. */
-  const m = marketInit();
-  m.mul[sat] = clamp(m.mul[sat] * (1 - miktar * MARKET_IMPACT), MARKET_MIN, MARKET_MAX);
-  m.mul[al]  = clamp(m.mul[al]  * (1 + q.alinan * MARKET_IMPACT), MARKET_MIN, MARKET_MAX);
-
-  if (e.id === 0)
-    say('💱 ' + Math.round(miktar) + ' ' + (RES[sat] ? RES[sat].n : sat) +
-        ' → ' + Math.round(q.alinan) + ' ' + (RES[al] ? RES[al].n : al) +
-        ' (komisyon %' + Math.round(MARKET_FEE * 100) + ')', 'sci');
-  return {ok: true, alinan: q.alinan};
+  const q=marketQuote(sat,al,amount);
+  if(!q.ok)return q;
+  const stock=e.res[sat],left=marketVolumeLeft(e);
+  const why=!Number.isFinite(stock)||stock<amount?'Yeterli '+RES[sat].n+' yok':
+    q.volume>left?'30 günlük hızlı işlem sınırı dolu · kalan değer '+left:null;
+  return {...q,ok:!why,why,left,stockLeft:Number.isFinite(stock)?stock-amount:0};
+}
+function marketTrade(e,sat,al,amount,expect){
+  const q=marketActorQuote(e,sat,al,amount);
+  if(!q.ok)return q;
+  if(expect!==undefined&&expect!==q.stamp)return {ok:false,code:'stale',why:'Kur veya işlem sırası değişti. Güncel tutarı yeniden onayla',quote:q};
+  const balance=e.res[al]??0,next=balance+q.alinan;
+  if(!Number.isFinite(balance)||!Number.isFinite(next)||next<=balance)return {ok:false,why:'Hedef kaynak stoku geçersiz'};
+  const m=marketInit();
+  e.res[sat]-=amount;e.res[al]=next;
+  e.marketInstant={period:Math.floor(G.day/30),used:MARKET_INSTANT_VOLUME-q.left+q.volume};
+  m.mul[sat]=q.satMul;m.mul[al]=q.alMul;
+  m.instantSeq=(m.instantSeq||0)+1;
+  return q;
 }
 
 /* Aylık: fiyatlar taban değere doğru süzülür + AI işlemleri
@@ -3313,7 +3323,7 @@ function marketTrade(e, sat, al, miktar){
 function marketTick(){
   if (!marketOpen()) return;        // FAZ 78: kapalı borsada fiyat oynamaz
   const m = marketInit();
-  for (const r of MARKET_RES){
+  for (const r of MARKET_LEGACY_RES){
     m.mul[r] += (1 - m.mul[r]) * MARKET_DRIFT;
     m.mul[r] = clamp(m.mul[r], MARKET_MIN, MARKET_MAX);
   }
@@ -3323,18 +3333,23 @@ function marketTick(){
   for (const e of G.emps){
     if (e.dead || e.wild || e.crisisSide) continue;
     n++;
-    for (const r of MARKET_RES) stok[r] += (e.res[r] || 0);
+    for (const r of MARKET_LEGACY_RES) stok[r] += (e.res[r] || 0);
   }
   if (n){
     const ort = (stok.ene + stok.min + stok.ala) / 3 || 1;
-    for (const r of MARKET_RES){
+    for (const r of MARKET_LEGACY_RES){
       const oran = stok[r] / ort;           // 1 = dengede
       if (oran < .7) m.mul[r] = clamp(m.mul[r] * 1.012, MARKET_MIN, MARKET_MAX);
       else if (oran > 1.4) m.mul[r] = clamp(m.mul[r] * .990, MARKET_MIN, MARKET_MAX);
     }
   }
-  /* Grafik için son 40 ay */
-  m.hist.push({t: G.memAge || 0, ene: m.mul.ene, min: m.mul.min, ala: m.mul.ala});
+  /* Eski kayıt ve tetiklenmeyen ekonomi aynı üç tarihsel seriyle devam eder. */
+  const next={t:G.memAge||0,ene:m.mul.ene,min:m.mul.min,ala:m.mul.ala};
+  for(const r of ['yiy','tuk'])if(Object.hasOwn(m.mul,r)){
+    m.mul[r]+= (1-m.mul[r])*MARKET_DRIFT;
+    next[r]=m.mul[r];
+  }
+  m.hist.push(next);
   if (m.hist.length > 40) m.hist.shift();
 }
 

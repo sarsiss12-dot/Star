@@ -3,7 +3,9 @@
 // ara limanlar 3. devlette, iki taşıyıcıya izinli), aynı sözleşmenin konvoyundan 0/1/8/32/64 kopya. Her örnek aynı Save8'den 60 yarım günlük
 // Commerce.tick; ABBA; gerçek saat (yalnız tick döngüsü; kayıt açma hariç). Kollar arası eşdeğerlik: her ölçekte son Save8 SHA-256 ve RNG iki kolda aynı olmalı.
 const fs=require('fs'),path=require('path'),crypto=require('crypto');const {runtime}=require(path.resolve(__dirname,'../../tests/helpers/runtime'));
-const [ra,rb,save]=process.argv.slice(2);const N=+(process.env.N||12),SCALES=[0,1,8,32,64];const now=()=>Number(process.hrtime.bigint())/1e6;
+const [ra,rb,save]=process.argv.slice(2);const N=+(process.env.N||12),SCALES=process.env.SCALES?process.env.SCALES.split(',').map(Number):[0,1,8,32,64];
+const thread=process.env.TICARET_SAAT==='thread';
+const now=thread?()=>{const t=process.threadCpuUsage();return (t.user+t.system)/1000;}:()=>Number(process.hrtime.bigint())/1e6;
 function arm(root){const h=runtime({root:path.resolve(root)});h.sb.S=fs.readFileSync(save,'utf8');h.sb.__rt=now;
  h.run(`var INPUTS=(()=>{if(!deserialize(S))throw Error('Save8');G.speed=0;G.autoSave=false;
   const [a,b,d]=G.emps,normal=[a,b,d];for(const e of normal){e.dead=e.wild=e.crisisSide=false;e.civics=[];e.war={};e.pact={};e.embargo={};e.intel={};e.contact={};e.colonies=[];e.mizac=e._pers='yayilmaci';for(const o of normal){e.contact[o.id]=true;e.intel[o.id]=3;}}
@@ -24,4 +26,4 @@ for(let rep=0;rep<N;rep++)for(const n of (rep%2?[...SCALES].reverse():SCALES))fo
 const med=xs=>[...xs].sort((x,y)=>x-y)[xs.length>>1],p95=xs=>[...xs].sort((x,y)=>x-y)[Math.min(xs.length-1,Math.floor(xs.length*.95))];
 const rows=SCALES.map(n=>({n,A:{med:+med(R[0][n]).toFixed(2),p95:+p95(R[0][n]).toFixed(2)},B:{med:+med(R[1][n]).toFixed(2),p95:+p95(R[1][n]).toFixed(2)},esit:proof[0][n]===proof[1][n],proof:proof[0][n]}));
 for(const r of rows)r.dMed=r.A.med?+((r.B.med/r.A.med-1)*100).toFixed(1):null;
-console.log(JSON.stringify(rows));if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify({ra,rb,N,rows},null,1));
+console.log(JSON.stringify(rows));if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify({ra,rb,N,clock:thread?'threadCPU':'wall',rows},null,1));

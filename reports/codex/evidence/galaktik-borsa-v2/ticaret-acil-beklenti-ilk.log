@@ -1,0 +1,19 @@
+✓ A1 karşılıklı pakt iki yönde ticari transit açar; tek taraflı / paktsız / üçüncü devlet açmaz
+✓ A2 paktlı aktarma: üçüncü ülke rotası pakt ortağının limanından izinsiz ve ücretsiz geçer
+✓ A3 savaş / ambargo / pakt feshi pakt kaynaklı hakkı kapatır; rota s3'ten geçemez
+✓ A4 bağımsız izin pakt feshinde kalır; revoke yalnız bağımsız kaydı kaldırır
+✓ A5 AI pakt ortağından liman izni yenilemesi istemez
+✓ B1 Ticaret İstasyonu gerçek uç liman: port / terminals / PortPick; kolonili limanla aynı sistemde tek kez
+✓ B2 istasyondan tek seferlik kargo: aynı kimlik sözleşme / konvoy; stok bir kez düşer, alıcıya bir kez yazılır
+✓ B3 düzenli iki yönlü sözleşme istasyon ucuyla: iki konvoy, gelen yük devlet stoğuna
+✓ B4 istasyon kapasitesi yalnız istasyon ucunda; aşan miktar sayılarla red
+✓ B5 geçersiz istasyon liman değildir; açık seçim gerekçeyle reddedilir, başka limana sessiz geçiş yok
+✓ B6 yalnız istasyonu olan devletin otomatik kargosu istasyondan çıkar
+✓ B7 gerçek inşaat gemisi istasyonu kurar (startStruct → structTick) → seçilebilir uç, kargo istasyondan teslim
+✓ C1 econView: kendi tam; paktsız ?; pakt standart + stratejik var/yok; istihbarat ≥3 miktar; pakt bitince ?
+✗ D1 özel materyal yalnız tek seferlik 1–12 tam birim; düzenli freight ve kapalı ayar reddedilir — aylık stratejik freight yok
+✓ E1 kapasite gerekçesi: yön, miktar, kapasite; aylık dolu hat zaten taşınanı söyler
+✓ E2 hediye liman önizlemesi seçilen gerçek mal + miktarla
+✓ M1 MP aynası: pakt ortağı mpEcon alır; paktsız / üçüncü taraf almaz; yabancı kabuk res sıfır; pakt bitince düşer
+✓ M2 MP host: istasyon uçlu hediye konvoya; başkasının / yıkılmış istasyonu reddedilir, dünya aynı
+GEÇEN: 17 KALAN: 1

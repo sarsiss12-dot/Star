@@ -1,0 +1,77 @@
+{
+ "ra": "/workspace/Star-savas-diplomasi-federasyon0",
+ "rb": "/workspace/Star-galaktik-borsa-v2",
+ "N": 6,
+ "rows": [
+  {
+   "n": 0,
+   "A": {
+    "med": 0.28,
+    "p95": 2.34
+   },
+   "B": {
+    "med": 0.23,
+    "p95": 4.41
+   },
+   "esit": true,
+   "proof": "4386608aa4cff98a",
+   "dMed": -17.9
+  },
+  {
+   "n": 1,
+   "A": {
+    "med": 92.16,
+    "p95": 123.12
+   },
+   "B": {
+    "med": 104.2,
+    "p95": 254.87
+   },
+   "esit": true,
+   "proof": "04448be552739bc1",
+   "dMed": 13.1
+  },
+  {
+   "n": 8,
+   "A": {
+    "med": 356.64,
+    "p95": 702.63
+   },
+   "B": {
+    "med": 335,
+    "p95": 1026.03
+   },
+   "esit": true,
+   "proof": "abde6aadebb3d4dc",
+   "dMed": -6.1
+  },
+  {
+   "n": 32,
+   "A": {
+    "med": 1205.12,
+    "p95": 1570.63
+   },
+   "B": {
+    "med": 758.26,
+    "p95": 1274.13
+   },
+   "esit": true,
+   "proof": "1095d1f25e5cb943",
+   "dMed": -37.1
+  },
+  {
+   "n": 64,
+   "A": {
+    "med": 1734.55,
+    "p95": 2855.04
+   },
+   "B": {
+    "med": 2690.04,
+    "p95": 3600
+   },
+   "esit": true,
+   "proof": "8a490f8f96e15dda",
+   "dMed": 55.1
+  }
+ ]
+}
