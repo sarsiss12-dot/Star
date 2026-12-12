@@ -1,0 +1,5 @@
+PASS orta/42 balkanize: iki eksik ilişki nötr tabandan sürüklenir, yetki eklenmez
+PASS buyuk/123 secede: iki eksik ilişki nötr tabandan sürüklenir, yetki eklenmez
+PASS K0 nötr girdiyle kıyas: gerçek AI turunun diğer Save8 alanları ve RNG eşit
+PASS eski v8 null, eksik anahtar ve sayı olmayan slot: yalnız gerçek turda nötr sürüklenme
+GEÇEN: 4 KALAN: 0

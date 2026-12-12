@@ -1,0 +1,3 @@
+PASS S1 sipariş sınırdan önce (FİLO TAKVİYESİ dokunuşu), ana filo düşman sistemine geçer; gerçek oyun döngüsünde tersane çıkışı → hareket → ana filo büyür
+PASS S2 ana filo yok → Haberler → Sevkiyatlar tek kart (dokunuş); kayıt → yenile → OYUNA DEVAM ET → aynı kart ve toplam
+GEÇEN: 2 KALAN: 0

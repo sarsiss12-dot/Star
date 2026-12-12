@@ -1,0 +1,548 @@
+[
+  {
+    "width": 800,
+    "height": 360,
+    "ids": {
+      "near": 39,
+      "distant": 40,
+      "extra": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    "camera": {
+      "before": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 40,
+        "panel": "filo"
+      },
+      "near": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 39,
+        "panel": "filo"
+      },
+      "far": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 40,
+        "panel": "filo"
+      }
+    },
+    "layout": {
+      "bar": {
+        "left": 46,
+        "right": 426,
+        "top": 36,
+        "bottom": 80,
+        "width": 380,
+        "height": 44
+      },
+      "width": 380,
+      "scrollWidth": 1015,
+      "buttons": [
+        {
+          "left": 46,
+          "right": 147.140625,
+          "top": 36,
+          "bottom": 80,
+          "width": 101.140625,
+          "height": 44
+        },
+        {
+          "left": 151.140625,
+          "right": 267.140625,
+          "top": 36,
+          "bottom": 80,
+          "width": 116,
+          "height": 44
+        },
+        {
+          "left": 271.140625,
+          "right": 380.5625,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 384.5625,
+          "right": 493.984375,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 497.984375,
+          "right": 607.40625,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 611.40625,
+          "right": 720.828125,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 724.828125,
+          "right": 834.25,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 838.25,
+          "right": 947.671875,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 951.671875,
+          "right": 1061.09375,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        }
+      ],
+      "tools": {
+        "left": 6,
+        "right": 33,
+        "top": 36,
+        "bottom": 225,
+        "width": 27,
+        "height": 189
+      },
+      "top": {
+        "left": 0,
+        "right": 800,
+        "top": 0,
+        "bottom": 30,
+        "width": 800,
+        "height": 30
+      },
+      "sidebar": {
+        "left": 498,
+        "right": 800,
+        "top": 30,
+        "bottom": 360,
+        "width": 302,
+        "height": 330
+      },
+      "time": {
+        "left": 6,
+        "right": 251,
+        "top": 316,
+        "bottom": 354,
+        "width": 245,
+        "height": 38
+      },
+      "alert": {
+        "left": 44,
+        "right": 182.859375,
+        "top": 86,
+        "bottom": 102.875,
+        "width": 138.859375,
+        "height": 16.875
+      }
+    },
+    "touches": 16
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "ids": {
+      "near": 39,
+      "distant": 40,
+      "extra": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    "camera": {
+      "before": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 40,
+        "panel": "filo"
+      },
+      "near": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 39,
+        "panel": "filo"
+      },
+      "far": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 40,
+        "panel": "filo"
+      }
+    },
+    "layout": {
+      "bar": {
+        "left": 46,
+        "right": 426,
+        "top": 36,
+        "bottom": 80,
+        "width": 380,
+        "height": 44
+      },
+      "width": 380,
+      "scrollWidth": 1015,
+      "buttons": [
+        {
+          "left": 46,
+          "right": 147.140625,
+          "top": 36,
+          "bottom": 80,
+          "width": 101.140625,
+          "height": 44
+        },
+        {
+          "left": 151.140625,
+          "right": 267.140625,
+          "top": 36,
+          "bottom": 80,
+          "width": 116,
+          "height": 44
+        },
+        {
+          "left": 271.140625,
+          "right": 380.5625,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 384.5625,
+          "right": 493.984375,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 497.984375,
+          "right": 607.40625,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 611.40625,
+          "right": 720.828125,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 724.828125,
+          "right": 834.25,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 838.25,
+          "right": 947.671875,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 951.671875,
+          "right": 1061.09375,
+          "top": 36,
+          "bottom": 80,
+          "width": 109.421875,
+          "height": 44
+        }
+      ],
+      "tools": {
+        "left": 6,
+        "right": 33,
+        "top": 36,
+        "bottom": 225,
+        "width": 27,
+        "height": 189
+      },
+      "top": {
+        "left": 0,
+        "right": 844,
+        "top": 0,
+        "bottom": 30,
+        "width": 844,
+        "height": 30
+      },
+      "sidebar": {
+        "left": 542,
+        "right": 844,
+        "top": 30,
+        "bottom": 390,
+        "width": 302,
+        "height": 360
+      },
+      "time": {
+        "left": 6,
+        "right": 251,
+        "top": 346,
+        "bottom": 384,
+        "width": 245,
+        "height": 38
+      },
+      "alert": {
+        "left": 44,
+        "right": 182.859375,
+        "top": 86,
+        "bottom": 102.875,
+        "width": 138.859375,
+        "height": 16.875
+      }
+    },
+    "touches": 16
+  },
+  {
+    "width": 915,
+    "height": 412,
+    "ids": {
+      "near": 39,
+      "distant": 40,
+      "extra": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    "camera": {
+      "before": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 40,
+        "panel": "filo"
+      },
+      "near": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 39,
+        "panel": "filo"
+      },
+      "far": {
+        "cam": [
+          2608.8520660115205,
+          1501.7673212365207,
+          1
+        ],
+        "pan": null,
+        "aim": null,
+        "rng": 1454159553,
+        "select": 40,
+        "panel": "filo"
+      }
+    },
+    "layout": {
+      "bar": {
+        "left": 46,
+        "right": 426,
+        "top": 40,
+        "bottom": 84,
+        "width": 380,
+        "height": 44
+      },
+      "width": 380,
+      "scrollWidth": 1015,
+      "buttons": [
+        {
+          "left": 46,
+          "right": 147.140625,
+          "top": 40,
+          "bottom": 84,
+          "width": 101.140625,
+          "height": 44
+        },
+        {
+          "left": 151.140625,
+          "right": 267.140625,
+          "top": 40,
+          "bottom": 84,
+          "width": 116,
+          "height": 44
+        },
+        {
+          "left": 271.140625,
+          "right": 380.5625,
+          "top": 40,
+          "bottom": 84,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 384.5625,
+          "right": 493.984375,
+          "top": 40,
+          "bottom": 84,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 497.984375,
+          "right": 607.40625,
+          "top": 40,
+          "bottom": 84,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 611.40625,
+          "right": 720.828125,
+          "top": 40,
+          "bottom": 84,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 724.828125,
+          "right": 834.25,
+          "top": 40,
+          "bottom": 84,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 838.25,
+          "right": 947.671875,
+          "top": 40,
+          "bottom": 84,
+          "width": 109.421875,
+          "height": 44
+        },
+        {
+          "left": 951.671875,
+          "right": 1061.09375,
+          "top": 40,
+          "bottom": 84,
+          "width": 109.421875,
+          "height": 44
+        }
+      ],
+      "tools": {
+        "left": 6,
+        "right": 38,
+        "top": 40,
+        "bottom": 269,
+        "width": 32,
+        "height": 229
+      },
+      "top": {
+        "left": 0,
+        "right": 915,
+        "top": 0,
+        "bottom": 34,
+        "width": 915,
+        "height": 34
+      },
+      "sidebar": {
+        "left": 613,
+        "right": 915,
+        "top": 34,
+        "bottom": 412,
+        "width": 302,
+        "height": 378
+      },
+      "time": {
+        "left": 6,
+        "right": 251,
+        "top": 368,
+        "bottom": 406,
+        "width": 245,
+        "height": 38
+      },
+      "alert": {
+        "left": 44,
+        "right": 182.859375,
+        "top": 90,
+        "bottom": 106.875,
+        "width": 138.859375,
+        "height": 16.875
+      }
+    },
+    "touches": 16
+  }
+]

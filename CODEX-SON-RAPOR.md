@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[FİLO-HIZLI-SEÇİM.0 · Kamera sabitken askerî filo seçimi, üç yatay Chromium boyutu, 100 ve 500 sistem multiplayer kabulü, Save8/RNG eşitliği.](reports/codex/FILO-HIZLI-SECIM0-SONUC.md)
+
 [Özel Materyaller V2 · Yedi materyal, özel hediye ve kısa/uzak kargo, solo/MP galaksi ayarı ve Save8 uyumu.](reports/codex/OZEL-MATERYALLER-V2-SONUC.md)
 
 [SAVE8-İLİŞKİ-NaN.0 · Gün 6690’daki çift AI ilişki hatası düzeldi. Gün 7230 ve 60 günlük N/R/R2 hedefi eşit. Eski kayıt 42/42, Chromium 14 senaryo, Node yeni FAIL 0. Genel Save8 kabulü açık.](reports/codex/SAVE8-ILISKI-NAN0-SONUC.md)

@@ -1,0 +1,7 @@
+✓ B2.1 eskortsuz ordu: 3 korvet + 12 Taarruz Ordusu, güçlü düşman filosu → korvetler muharebede, 12 ordu gemisi aynı adımda kural ile; kayıt "combat"
+✓ B2.2 oyuncuya neden söylenir: muharebe raporunda "12 silahsız gemi (Taarruz Ordusu ×12) eskortu kalmayınca hasar almadan imha edildi"; okuma dünyayı / RNG'yi değiştirmez
+✓ B2.3 kazanılan muharebe: 8 zırhlı + 12 ordu (karma 15K) zayıf düşmana karşı — sağ kalan hiçbir gemi kural ile silinmez, ordu sayısı aynı
+✓ B2.4 ordu ayrı filoda, savaş filosu ayrı filoda (aynı sistem): taraf silahlı sayılır, ordu filosu silinmez
+✓ B2.5 iki büyük savaş filosu: kayıplar yalnız muharebe hasarından, kaybeden filo "combat" kaydıyla; kazananın sağ gemisi silinmez
+✓ B2.6 MP: uzak insan (misafir B, devlet 1) muharebeyi kaybeder → B'nin bildirim listesine YENİLGİ + eskortsuz imha açıklaması; host günlüğüne değil
+GEÇEN: 6 KALAN: 0

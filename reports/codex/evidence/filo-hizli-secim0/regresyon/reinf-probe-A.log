@@ -1,0 +1,79 @@
+HIT {"button":{"x":552,"y":210,"w":183.359375,"h":27,"disabled":false},"hit":{"id":"","tag":"B","classes":""},"panelScroll":624}
+FAIL S1 sipariş sınırdan önce (FİLO TAKVİYESİ dokunuşu), ana filo düşman sistemine geçer; gerçek oyun döngüsünde tersane çıkışı → hareket → ana filo büyür
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="reinf"][data-x="24"]').first()[22m
+[2m    - locator resolved to <button data-x="24" data-a="reinf" class="abtn pri">↵          ⚓ TAKVİYE SİPARİŞİ · 1 gemi</button>[22m
+[2m  - attempting tap action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <b>Bir ikonun ne olduğunu öğrenmek için üstüne↵     …</b> from <div class="" id="modal">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <div class="" id="modal">…</div> intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <b>Bir ikonun ne olduğunu öğrenmek için üstüne↵     …</b> from <div class="" id="modal">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="mhd">…</div> from <div class="" id="modal">…</div> subtree intercepts pointer events[22m
+[2m  4 × retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="" id="modal">…</div> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <b>Bir ikonun ne olduğunu öğrenmek için üstüne↵     …</b> from <div class="" id="modal">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="mhd">…</div> from <div class="" id="modal">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="mhd">…</div> from <div class="" id="modal">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <div class="" id="modal">…</div> intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+
+    at tap (/workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:21:453)
+    at async /workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:38:4
+    at async test (/workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:11:42)
+    at async /workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:24:3
+PASS S2 ana filo yok → Haberler → Sevkiyatlar tek kart (dokunuş); kayıt → yenile → OYUNA DEVAM ET → aynı kart ve toplam
+GEÇEN: 1 KALAN: 1

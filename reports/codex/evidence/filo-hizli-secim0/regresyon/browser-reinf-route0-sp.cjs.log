@@ -1,0 +1,8 @@
+FAIL S1 sipariş sınırdan önce (FİLO TAKVİYESİ dokunuşu), ana filo düşman sistemine geçer; gerçek oyun döngüsünde tersane çıkışı → hareket → ana filo büyür
+Error: dokunma noktası başka öğede: [data-a="reinf"][data-x="24"]
+    at tap (/workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:21:19)
+    at async /workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:38:4
+    at async test (/workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:11:42)
+    at async /workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:24:3
+PASS S2 ana filo yok → Haberler → Sevkiyatlar tek kart (dokunuş); kayıt → yenile → OYUNA DEVAM ET → aynı kart ve toplam
+GEÇEN: 1 KALAN: 1

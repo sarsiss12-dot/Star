@@ -1,0 +1,2 @@
+PASS HTML koruması doğrulanmış eki kabul eder, hızlı çubuk ve komşu araç konumu mutasyonunu reddeder
+PASS Harita koruması doğrulanmış çizim ekini kabul eder, merkezleme mutasyonlarını reddeder

@@ -1,0 +1,10 @@
+FAIL S1 sipariş sınırdan önce (FİLO TAKVİYESİ dokunuşu), ana filo düşman sistemine geçer; gerçek oyun döngüsünde tersane çıkışı → hareket → ana filo büyür
+AssertionError [ERR_ASSERTION]: sipariş kuyrukta
+
+0 !== 1
+
+    at /workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:39:144
+    at async test (/workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:11:42)
+    at async /workspace/Star-filo-hizli-secim0/tests/browser-reinf-route0-sp.cjs:24:3
+PASS S2 ana filo yok → Haberler → Sevkiyatlar tek kart (dokunuş); kayıt → yenile → OYUNA DEVAM ET → aynı kart ve toplam
+GEÇEN: 1 KALAN: 1
