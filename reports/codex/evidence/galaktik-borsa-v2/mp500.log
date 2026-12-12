@@ -1,0 +1,12 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":420,"buildMs":548,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":689,"buildMs":825,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":12.4,"p95":12.4,"max":12.4},"longtask":{"n":17,"med":58,"p95":82,"max":82},"heapMB":18,"dom":801,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":71.7,"p95":116.8,"max":116.8},"refresh":{"n":1,"med":1.6,"p95":1.6,"max":1.6},"longtask":{"n":11,"med":60,"p95":84,"max":84},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":22,"dom":762,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":29,"joinErrors":0},"C":{"build":{"n":3,"med":65.7,"p95":70,"max":70},"refresh":{"n":2,"med":3.1,"p95":3.1,"max":3.1},"longtask":{"n":15,"med":60,"p95":90,"max":90},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":25,"dom":767,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":25,"joinErrors":0}}}
+PASS BV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+SYNC {"label":"BV0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":740,"buildMs":906,"diff":[],"leak":[]}
+SYNC {"label":"BV0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1036,"buildMs":1109,"diff":[],"leak":[]}
+PASS BV0 · gerçek oda ve izleyiciye özel başlangıç aynası
+SYNC {"label":"BV1","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":846,"buildMs":878,"diff":[],"leak":[]}
+SYNC {"label":"BV1","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":986,"buildMs":1064,"diff":[],"leak":[]}
+PASS BV1 · iki misafir aynı kuru okur; B gerçek dokunuşla yalnız bir kez öder
+PASS BV2 · eski önizleme, yabancı aktör ve yedi özel materyal ağdan reddedilir
+GEÇEN: 4 KALAN: 0
