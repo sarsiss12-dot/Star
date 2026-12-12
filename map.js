@@ -2615,6 +2615,7 @@ const View = {
       /* FAZ 64: 40 → 120. Filo ikonunun ALTINA güç ve durum
          yazısı düşüyor; 40 px payla o yazılar kenarda kesiliyordu. */
       if (p.x<-120||p.y<-120||p.x>this.vw+120||p.y>this.vh+120) continue;
+      if (f === this.sel) UI.fleetQuickRing(g, f, p);
       /* FAZ 45: siyasi haritada filo modelleri çizilmez — bu
          zoom'da zaten birkaç piksel. Yalnız hareket hâlindekiler
          renkli birer nokta olarak görünür ki cepheler okunsun. */

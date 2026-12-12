@@ -20,6 +20,8 @@ function isMapInfrastructurePreserved(source){
     label.slice(0,-1)+'+ore;'
   ].join('\n');
   source=source.replace(ore,label);
+  // FİLO-HIZLI-SEÇİM.0: görünür, seçili filo için tek Canvas halkası; kamera korumasına dahil değil.
+  source=source.replace('      if (f === this.sel) UI.fleetQuickRing(g, f, p);\n','');
   source=require('./save8-genel-onarim0-reviewed.cjs').stripSave8Onarim0('map.js',source);
   // The pilot's shield variant reuses the exact battleship sprite.
   source=source.replace("    const art = ART_MAP[cls==='hzir'?'zir':cls] || ART_MAP.kor;",

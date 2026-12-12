@@ -754,6 +754,20 @@ body.fauxFull canvas#map{width:100vw !important;height:100dvh !important}
   color:var(--dim);font-size:14px;display:flex;align-items:center;justify-content:center}
 .tool.on{color:var(--phos);border-color:var(--phos)}
 
+#fleetQuickbar{position:absolute;left:calc(46px + env(safe-area-inset-left));top:calc(var(--top) + 6px + env(safe-area-inset-top));z-index:24;
+  display:flex;gap:4px;max-width:min(380px,calc((100vw - 82px) / var(--ui-scale,1) - min(var(--sb),65vw / var(--ui-scale,1))));
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain;touch-action:pan-x}
+#fleetQuickbar[hidden]{display:none}
+#fleetQuickbar button,.fleetQuickHead button{background:#111928;color:var(--bone);border:1px solid var(--line);border-radius:5px;min-height:44px;cursor:pointer}
+#fleetQuickbar button{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-width:64px;max-width:116px;padding:4px 8px;font-size:11px}
+#fleetQuickbar button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fleetQuickbar button[aria-pressed="true"],.fleetQuickHead button[aria-pressed="true"]{color:#ffe299;border-color:#ffe299;background:#302b23}
+.fleetQuickHead{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:6px}
+.fleetQuickHead .ph{min-width:0;overflow-wrap:anywhere}
+.fleetQuickHead button{flex:0 0 44px;min-width:44px;font-size:17px}
+#game:has(#fleetQuickbar:not([hidden])) :is(#inbox,#alerts){top:calc(var(--top) + 56px + env(safe-area-inset-top))}
+#game:has(#fleetQuickbar:not([hidden])) #mapToast{top:calc(var(--top) + 64px + env(safe-area-inset-top))}
+
 #inbox{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + 6px);z-index:26;
   display:flex;flex-direction:column;gap:4px;width:min(420px,72%)}
 .nCard{display:flex;align-items:center;gap:9px;width:100%;text-align:left;
@@ -1343,6 +1357,7 @@ body.fauxFull canvas#map{width:100vw !important;height:100dvh !important}
 /* Native zoom on explicit UI islands updates layout and hit boxes, unlike a transform.
    Viewport constraints are divided by scale. Never zoom #app, #game or any map Canvas. */
 html[data-ui-scaled] :is(#topbar,#tools,#sidebar,#sbToggle,#timepod,#inbox,#alerts,#seltag,#mapToast,.tWrap,#menu .mwrap,.dpBox,.mbox,.riBox){zoom:var(--ui-scale)}
+html[data-ui-scaled] #fleetQuickbar{zoom:var(--ui-scale)}
 html[data-ui-scaled] :is(#mp1,#mp6App) .mp1-wrap{zoom:var(--ui-scale);max-width:min(560px,calc((100vw - 32px) / var(--ui-scale)))}
 html[data-ui-scaled] #topbar{width:auto;right:0}
 html[data-ui-scaled] #sidebar{height:calc((100dvh - var(--top)*var(--ui-scale)) / var(--ui-scale));top:var(--top);bottom:auto;max-width:calc(65vw / var(--ui-scale))}
@@ -1529,6 +1544,7 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
     <canvas id="map"></canvas>
     <div id="topbar"></div>
     <div id="tools"></div>
+    <div id="fleetQuickbar" role="group" aria-label="Filo hızlı seçimi" hidden></div>
 <!-- FAZ 80: harita modu bildirimi -->
 <div id="mapToast"></div>
       <div id="inbox" class="hidden"></div>

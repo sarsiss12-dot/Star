@@ -20,13 +20,13 @@
     "economy-ui.js": "68025b1bb388188435a51cca2319e92e7eb9ec6517b4e3c8437f335e2916763f",
     "economy.js": "f2e101b80b2212452b689d39f2bc2ffa339c0a6036afe7433eef81bb889f4f65",
     "inbox.js": "514c4392e3a3f8d6d5f0fe8c1c643c757b1bae9a69db96622c8e468b144e58b9",
-    "index.html": "d7a992b2160c4d3f59afb52eab8dbeb71c9d34a103175f49f48b216aaf5f793e",
+    "index.html": "60bf7acb76ec024f7b638a602ee3d6866f401bfd23124371795e5e07175c7341",
     "main.js": "8f795f6e7cbb9ebd34326f2aad9aa6d92ca713ddf818170f9e88a34ec7f8affc",
     "manifest.json": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310",
-    "map.js": "ec50b820b780f6f37268e8ff1e0b7c24b9f45e0c2019e4923a4ac697fd3ad5f3",
+    "map.js": "8bf7848d21595fc8169592d5e9d94bc0c5b1793645847ea7ff616ce323338704",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "ffe95c7a33f5e132adaf420e9866f0809258af1ca2336c3b162e33bc5e0fb33d",
-    "ui.js": "7a6aa2d67267086dfe79a9e2e00f20a3601d5e21441afce165cbcbd5119fb571"
+    "ui.js": "c77d840f5dfd471c346d339fe8f06b35c0bf5fff507abf361ab6ca6b35e174a2"
   },
   "description": "p58 yayın adayı: PR #87 stratejik kaynak pilotu (Nulllit / Aether yatağı, çıkarma, fiziksel stratejik kargo, Hiperkalkan Zırhlısı, Aether Reaktörü) + PR #88 STRATEJİK-TALEP.1 AI talebi (önkoşul araştırması, satıcı ilanı, yakın liman çifti, mineral ufku) + p57 geri dönüş kaydı için ekonomi defteri uyumu."
 }
