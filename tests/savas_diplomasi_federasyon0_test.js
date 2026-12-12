@@ -80,6 +80,49 @@ test('Saha benzeri Arındırıcı hedef: onaylı otomatik saldırı ve onaysız 
  console.log('  '+JSON.stringify(r));
  assert.deepEqual(r,{ok:true,preview:[2],joined:true,notJoined:true,consumed:true});
 });
+test('Arındırıcı saldırısına otomatik savunmada barış doktrini ve vasallık korunur',h=>{
+ h.run(putFed);
+ const result=JSON.parse(h.run(`JSON.stringify((()=>{
+   const f=sdfFed([SDF_A,SDF_M,SDF_X],'askeri');
+   f.charter.defense='auto';SDF_M.ai=false;SDF_X.ai=false;
+   CIVICS.__sdfPeace={flag:'universal'};SDF_X.civics=['__sdfPeace'];
+   warAuthorize(SDF_T,SDF_A,{n:'Sınama saldırısı'});const started=declareWar(SDF_T,SDF_A);warAuthClear();
+   const original=warLedgerFind(SDF_A.id,SDF_T.id),support=warLedgerFind(SDF_M.id,SDF_T.id);
+   SDF_X.civics=[];SDF_X.overlord=SDF_T.id;
+   const reason=canPromiseWarOn(SDF_X,SDF_T).why;
+   return {started,joined:!!support&&support.campaign===original.campaign,peace:!SDF_X.war[SDF_T.id],reason};
+ })())`));
+ console.log('  '+JSON.stringify(result));
+ assert.equal(result.started,true);assert.equal(result.joined,true);assert.equal(result.peace,true);
+ assert.match(result.reason,/bağımsızlık|vasal/i);
+});
+test('Dış davet reddedilir, çekimser kalır veya sponsor iptal ederse katılım açılmaz',h=>{
+ h.run(putFed);
+ const result=JSON.parse(h.run(`JSON.stringify((()=>{
+   const f=sdfFed([SDF_A,SDF_X]);(SDF_M.intel||={})[SDF_A.id]=3;
+   aiFedVoteAssessment=()=>({score:1,why:'Fikstür: AI evet',factors:[]});
+   const offer=()=>{
+    warAuthorize(SDF_M,SDF_T,{n:'Sınama hazırlığı'});
+    const p=warPrepareCreate(SDF_M,SDF_T.id,'harac');warAuthClear();sdfAssert(p.ok,p.why);
+    const r=fedExternalWarInvite(SDF_M,f.id,{plan:p.id});sdfAssert(r.ok&&r.pending,r.why);return p;
+   };
+   let p=offer(),token=fedVoteToken(f.vote);
+   castFedVote(SDF_A,f.id,token,false);
+   const initial={passed:f.lastVote.passed,no:f.lastVote.noMembers};
+   warPrepareWithdraw(SDF_M,p.id);G.day+=181;
+   p=offer();G.day=f.vote.expires;finishFedVote(f);
+   const timeout={passed:f.lastVote.passed,abstain:f.lastVote.abstain};
+   warPrepareWithdraw(SDF_M,p.id);G.day+=181;
+   p=offer();token=fedVoteToken(f.vote);
+   warPrepareWithdraw(SDF_M,p.id);castFedVote(SDF_A,f.id,token,true);
+   const cancelled={passed:f.lastVote.passed,reason:f.lastVote.invalid};
+   return {initial,timeout,cancelled,decisions:Object.keys(f.decisions),war:!!SDF_X.war[SDF_T.id]};
+ })())`));
+ console.log('  '+JSON.stringify(result));
+ assert.deepEqual(result.initial,{passed:false,no:[0]});assert.deepEqual(result.timeout,{passed:false,abstain:1});
+ assert.equal(result.cancelled.passed,false);assert.match(result.cancelled.reason,/hazırlığı kapandı/);
+ assert.deepEqual(result.decisions,[]);assert.equal(result.war,false);
+});
 test('Federal izni bekleyen imza ödeme yapmaz ve izin çıkmadan cepheye girmez',h=>{
  h.run(putFed);
  const r=JSON.parse(h.run(`JSON.stringify((()=>{
