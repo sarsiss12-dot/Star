@@ -111,7 +111,8 @@ test('C AI açık ve liman kapasitesine göre 50/100 üstündeki aylık alışı
    v2Sail(24);
    return {need:${need},acts,v:L.v,price:L.price,reply,status:L.st,amount:Commerce.state().convoys.filter(c=>c.borsa===L.id&&c.r==='min').map(c=>c.delivered)};
   })()`);
-  assert.equal(r.v,need,JSON.stringify(r));return r;
+  assert.equal(r.v,need,JSON.stringify(r));assert.equal(r.status,'matched');
+  assert.equal(r.amount.reduce((sum,value)=>sum+value,0),need);return r;
  });
  console.log(JSON.stringify(rows));
 });
@@ -129,12 +130,14 @@ test('D yedi özel materyal düzenli fiziksel sözleşmede gerçekten teslim edi
  assert.equal(r.length,7);for(const x of r){assert.equal(x.signed,true,JSON.stringify(x));assert.equal(x.atSign,.5);assert.equal(x.stock,2.5);assert(x.receipts.every(Number.isSafeInteger));}
 });
 test('A Save8 yeni kur sayacı ve hacim kotası tekrar yüklemede tek',()=>{
- const h=world();const r=J(h,`(()=>{const x=v2Quick('min','ene',100),raw=serialize(),rng=RND_STATE,left=marketVolumeLeft(G.p);
-  const R=deserialize(raw),second=serialize(),R2=deserialize(second),next=serialize(),repeat=marketTrade(G.p,'min','ene',100,x.stamp);
-  return {ok:x.ok,R,R2,left,stable:second===next,left2:marketVolumeLeft(G.p),rng:RND_STATE===rng,repeat};
+ const h=world();const r=J(h,`(()=>{const x=v2Quick('min','ene',100);v2Quick('tuk','yiy',50);marketTick();
+  const before=JSON.stringify(G.market),stamp=marketQuote('tuk','yiy',40).stamp,raw=serialize(),rng=RND_STATE,left=marketVolumeLeft(G.p);
+  const R=deserialize(raw),equal=before===JSON.stringify(G.market),second=serialize();
+  const R2=deserialize(second),next=serialize(),repeat=marketTrade(G.p,'min','ene',100,x.stamp);
+  return {ok:x.ok,R,R2,left,equal,stampEqual:stamp===marketQuote('tuk','yiy',40).stamp,stable:second===next,left2:marketVolumeLeft(G.p),rng:RND_STATE===rng,repeat};
  })()`);
  assert.equal(r.ok,true);assert.equal(r.R,true);assert.equal(r.R2,true);assert.equal(r.stable,true);
- assert.equal(r.left,r.left2);assert.equal(r.rng,true);assert.equal(r.repeat.ok,false);
+ assert.equal(r.left,r.left2);assert.equal(r.rng,true);assert.equal(r.repeat.ok,false);assert.equal(r.equal,true);assert.equal(r.stampEqual,true);
 });
 test('C/D Save8 N/R/R2 · yoldaki parçalar ve özel yük, tek teslim ve tek kayıp',()=>{
  const results=[];
@@ -190,5 +193,20 @@ test('A AI gerçek açık için fiyat ve eldeki rezervle tek acil işlem yapar',
  const chosen={energy:e.res.ene,pay:a-e.res.min-e.res.ala-e.res.yiy-e.res.tuk,cool:e.aiTalk?.instantMarket?.until};
  const before=serialize();aiMarketTick();return {...chosen,same:before===serialize()};})()`);
  assert.ok(r.energy>0&&r.pay>0);assert.ok(r.cool>120);assert.equal(r.same,true);
+});
+test('E yinelenen ilan uyarısı kişi ve neden bazında seyreltilir',()=>{
+ const h=world(),r=J(h,`(()=>{
+  const calls=[],previous=boardNote;
+  boardNote=(ids,text,cls,id)=>calls.push({ids,text,cls,id});
+  try{
+   Commerce.boardTell([0,1],'Rota kapalı','war',12);
+   Commerce.boardTell([0,1,2],'Rota kapalı','war',12);
+   Commerce.boardTell([0,1],'Liman değişti','war',12);
+   Commerce.boardTell([0,1],'Teslim','win',12);
+   G.day+=30;Commerce.boardTell([0],'Rota kapalı','war',12);
+  }finally{boardNote=previous;}
+  return calls.map(c=>[c.cls,c.ids,c.text]);
+ })()`);
+ assert.deepEqual(r,[['war',[0,1],'Rota kapalı'],['war',[2],'Rota kapalı'],['war',[0,1],'Liman değişti'],['win',[0,1],'Teslim'],['war',[0],'Rota kapalı']]);
 });
 end();

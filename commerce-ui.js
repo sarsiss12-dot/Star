@@ -188,7 +188,6 @@ const CommerceUI={selected:null,hits:[],token:null,
  propose(){
   if(this.token!==G.sys)return;
   const reason=$('cargoReason'),source=$('cargoSource').value,target=$('cargoTarget').value;
-  if(source===''||target===''){reason.textContent='Geçerli çıkış ve hedef liman seç';return;}
   const every=+$('cargoEvery').value,months=+$('cargoMonths').value;
   const n={from:G.p.id,to:+$('cargoPartner').value,
    give:[{t:'freight',r:$('cargoGive').value,v:+$('cargoGiveN').value,source:+source,target:+target,every,months}],

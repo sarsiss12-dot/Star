@@ -7888,8 +7888,10 @@ function validMarket(m){
   if (Array.isArray(m.hist)){
     for (const h of m.hist){
       if (!h || typeof h !== 'object') continue;
-      hist.push({t: (typeof h.t === 'number' && isFinite(h.t)) ? h.t : 0,
-                 ene: say(h.ene), min: say(h.min), ala: say(h.ala)});
+      const row = {t: (typeof h.t === 'number' && isFinite(h.t)) ? h.t : 0,
+                   ene: say(h.ene), min: say(h.min), ala: say(h.ala)};
+      for (const k of ['yiy','tuk']) if (Number.isFinite(h[k]) && h[k] > 0) row[k] = h[k];
+      hist.push(row);
     }
   }
   /* Mevcut 40 kayıt sınırı korunur — en yeniler tutulur. */
@@ -7897,8 +7899,16 @@ function validMarket(m){
   const out = {mul:{ene:say(mul.ene), min:say(mul.min), ala:say(mul.ala)},
           hist:kirp,
           acildi:(typeof m.acildi === 'number' && isFinite(m.acildi)) ? m.acildi : 0};
-  /* P59-BORSA-İLAN.0: ilan defteri yalnız kullanıldığında vardır; sınırlanır ve temizlenir (bozuk ilan / teklif atılır). */
-  if (m.board !== undefined && typeof Commerce !== 'undefined'){ const b = Commerce.boardRestore(m.board); if (b) out.board = b; }
+  /* İsteğe bağlı Save8 alanları yalnız geçerli değeri varsa korunur. Kayıttaki yazım sırası da korunur. */
+  for (const k of Object.keys(mul))
+    if ((k === 'yiy' || k === 'tuk') && Number.isFinite(mul[k]) && mul[k] > 0) out.mul[k] = mul[k];
+  for (const k of Object.keys(m)) {
+    if (k === 'instantSeq' && Number.isSafeInteger(m.instantSeq) && m.instantSeq > 0) out.instantSeq = m.instantSeq;
+    if (k === 'board' && typeof Commerce !== 'undefined') {
+      const b = Commerce.boardRestore(m.board);
+      if (b) out.board = b;
+    }
+  }
   return out;
 }
 /* chainQueue yalnız sade {id, at} girdileri taşır. Geçerli aynı-id
