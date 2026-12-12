@@ -78,10 +78,10 @@ test('B6 aynı gün içinde host\'un yerel değişikliği bir sonraki görünüm
   const h=mpWorld();const a=J(h,`MP.viewFor(B).mkt.cap`);h.run(`G.sys[FX.zp].planets[0].col.b.liman=0;`);const b=J(h,`MP.viewFor(B).mkt.cap`);
   assert(a>0);assert.equal(b,0);});
 
-test('B7 gizlilik: mkt görünümüne yalnız cap sayısı eklenir; yabancı liman / sistem kimliği yok',()=>{
-  const h=mpWorld();const v=J(h,`MP.viewFor(B).mkt`);const keys=Object.keys(v).filter(k=>!['open','fee','mul','board','cap'].includes(k));
-  assert.deepEqual(keys,[]);const raw=JSON.stringify({...v,board:undefined});const zp=J(h,'FX.zp');
-  assert(!new RegExp('[^0-9]'+zp+'[^0-9]').test(raw.replace(/"cap":\d+/,'')),'Z limanı kimliği görünümde yok: '+raw.slice(0,200));});
+test('B7 gizlilik: yalnız ortak kur ve oyuncunun hacim kotası; mkt görünümünde yabancı liman yok',()=>{
+  const h=mpWorld();const v=J(h,`MP.viewFor(B).mkt`);const keys=Object.keys(v).filter(k=>!['open','fee','mul','board','cap','instantSeq','instantLeft'].includes(k));
+  assert.deepEqual(keys,[]);assert.equal(v.instantSeq,0);assert.equal(v.instantLeft,1800);const raw=JSON.stringify({...v,board:undefined});const zp=J(h,'FX.zp');
+  assert(!new RegExp('[^0-9]'+zp+'[^0-9]').test(raw.replace(/"(?:cap|instantSeq|instantLeft)":\d+/g,'')),'Z limanı kimliği görünümde yok: '+raw.slice(0,200));});
 
 test('B8 yayın sınırı (tembel sıra) = Commerce.boardOnceCap: fikstür varyantları (istihbarat 2 / 0 görünmez / 0 görünür) + doğal ulu/9 36 ay, her devlet bakışı',()=>{
   const h=mpWorld();const r=J(h,`(()=>{const out=[];const cmp=(l,e)=>{const v=MP.viewFor(e).mkt.cap,d=Commerce.boardOnceCap(e);out.push({l,e:e.id,v,d});};

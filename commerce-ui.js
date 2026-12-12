@@ -128,10 +128,25 @@ const CommerceUI={selected:null,hits:[],token:null,
   const days=path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/Commerce.speed),2*Commerce.prepareDays);
   return names.join(' → ')+' · ~'+Math.ceil(days)+' gün';
  },
+ refreshTarget(){
+  const target=$('cargoTarget'),partner=$('cargoPartner');
+  if(!target||!partner||!G.p)return;
+  const other=G.emps[+partner.value];if(!other)return;
+  const ids=Commerce.knownTerminals(G.p,other).filter(id=>G.sys[id]).map(String);
+  if(ids.join(',')===[...target.options].map(o=>o.value).join(',')){
+   if(!ids.length)target.dispatchEvent(new Event('change'));
+   return;
+  }
+  const selected=target.value;
+  target.replaceChildren(...ids.map(id=>new Option(G.sys[id].name+(Commerce.stationOnly(+id)?' · 🏪 istasyon':''),id)));
+  if(ids.includes(selected))target.value=selected;
+  else if(selected!=='')target.selectedIndex=-1;
+  target.dispatchEvent(new Event('change'));
+ },
  form(partner){
   const e=G.p,partners=G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]);const o=partners.find(o=>o.id===+partner)||partners[0];if(!o){this.modal('<div class="mhd">KAYNAK SÖZLEŞMESİ</div><div class="mbd">Diplomatik temasta olduğun ticaret ortağı yok.</div><div class="mft"><button class="ch" data-a="commerce">Geri</button></div>');return;}
-  const options=xs=>xs.map(id=>`<option value="${id}">${esc(G.sys[id].name)}${Commerce.stationOnly(id)?' · 🏪 istasyon':''}</option>`).join(''),res=(selected)=>Commerce.resources.map(k=>`<option value="${k}" ${k===selected?'selected':''}>${RES[k].n}</option>`).join('');
-  this.modal(`<div class="mhd">YENİ KAYNAK SÖZLEŞMESİ</div><div class="mbd"><div class="mini commerceKind">Düzenli fiziksel ticaret: seçilen sıklıkta tekrarlanan gerçek sevkiyat. Her seferde mal verenin limanından yüklenir, yolda kaybolabilir, yalnız varışta alıcıya yazılır. İptal yeni yüklemeyi durdurur; yoldaki kargo kurala göre yoluna devam eder. </div>${G.cfg.strategic?'<button class="abtn" data-a="commerceRareShow">Tek seferlik özel materyal</button>':'<div class="mini">Bu galakside özel materyaller kapalı.</div>'}<div class="row">Ortak <select id="cargoPartner">${partners.map(x=>`<option value="${x.id}" ${x===o?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="row">Çıkış limanı <select id="cargoSource">${options(Commerce.terminals(e))}</select></div><div class="row">Hedef limanı <select id="cargoTarget">${options(Commerce.terminals(o).filter(id=>Commerce.identifiedPort(e,G.sys[id],o)))}</select></div><div class="row">Gönder <select id="cargoGive">${res('min')}</select><input id="cargoGiveN" type="number" min="1" max="1000" value="12" style="width:65px"></div><div class="row">Karşılık <select id="cargoWant">${res('ene')}</select><input id="cargoWantN" type="number" min="1" max="1000" value="8" style="width:65px"></div><div class="row">Sıklık (gün) <input id="cargoEvery" type="number" min="30" max="180" value="30" style="width:70px"></div><div class="row">Süre (ay) <input id="cargoMonths" type="number" min="3" max="120" value="12" style="width:70px"></div><div class="mini">İki yön aynı anda yüklenir, ayrı varışlarda teslim edilir. İptal yeni yüklemeyi durdurur; yoldaki yük teslimata devam eder. Savaş/liman engelinde 180 gün sonra yük kaybedilir.</div><div id="cargoReason" class="mini" role="status"></div><div id="cargoPermit" hidden><div id="cargoPermitLegs"></div><label class="row">İzin süresi <select id="cargoPermitTerm">${this.termOptions()}</select></label><button class="abtn" id="cargoTransitAsk" data-a="transitAsk" disabled>Talepleri gönder</button></div></div><div class="mft"><button class="ch" data-a="commercePropose">Teklif et</button><button class="ch" data-a="commerce">Vazgeç</button></div>`);this.token=G.sys;
+  const options=xs=>xs.map(id=>`<option value="${id}">${esc(G.sys[id].name)}${Commerce.stationOnly(id)?' · 🏪 istasyon':''}</option>`).join(''),res=(selected)=>Commerce.cargoResources().map(k=>`<option value="${k}" ${k===selected?'selected':''}>${RES[k].n}</option>`).join('');
+  this.modal(`<div class="mhd">YENİ KAYNAK SÖZLEŞMESİ</div><div class="mbd"><div class="mini commerceKind">Düzenli fiziksel ticaret: seçilen sıklıkta tekrarlanan gerçek sevkiyat. Her seferde mal verenin limanından yüklenir, yolda kaybolabilir, yalnız varışta alıcıya yazılır. İptal yeni yüklemeyi durdurur; yoldaki kargo kurala göre yoluna devam eder. </div>${G.cfg.strategic?'<button class="abtn" data-a="commerceRareShow">Tek seferlik özel materyal</button>':'<div class="mini">Bu galakside özel materyaller kapalı.</div>'}<div class="row">Ortak <select id="cargoPartner">${partners.map(x=>`<option value="${x.id}" ${x===o?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="row">Çıkış limanı <select id="cargoSource">${options(Commerce.terminals(e))}</select></div><div class="row">Hedef limanı <select id="cargoTarget">${options(Commerce.knownTerminals(e,o))}</select></div><div class="row">Gönder <select id="cargoGive">${res('min')}</select><input id="cargoGiveN" type="number" min="1" max="1000" value="12" style="width:65px"></div><div class="row">Karşılık <select id="cargoWant">${res('ene')}</select><input id="cargoWantN" type="number" min="1" max="1000" value="8" style="width:65px"></div><div class="row">Sıklık (gün) <input id="cargoEvery" type="number" min="30" max="180" value="30" style="width:70px"></div><div class="row">Süre (ay) <input id="cargoMonths" type="number" min="3" max="120" value="12" style="width:70px"></div><div class="mini">İki yön aynı anda yüklenir, ayrı varışlarda teslim edilir. İptal yeni yüklemeyi durdurur; yoldaki yük teslimata devam eder. Savaş/liman engelinde 180 gün sonra yük kaybedilir.</div><div id="cargoReason" class="mini" role="status"></div><div id="cargoPermit" hidden><div id="cargoPermitLegs"></div><label class="row">İzin süresi <select id="cargoPermitTerm">${this.termOptions()}</select></label><button class="abtn" id="cargoTransitAsk" data-a="transitAsk" disabled>Talepleri gönder</button></div></div><div class="mft"><button class="ch" data-a="commercePropose">Teklif et</button><button class="ch" data-a="commerce">Vazgeç</button></div>`);this.token=G.sys;
   let seq=0;const ask=$('cargoTransitAsk'),section=$('cargoPermit'),box=$('cargoReason');
   const updateButton=()=>{
    ask.disabled=!this.quote||!portTransitTerm($('cargoPermitTerm').value)||
@@ -140,14 +155,21 @@ const CommerceUI={selected:null,hits:[],token:null,
   const update=()=>{
    const src=$('cargoSource').value,dst=$('cargoTarget').value,volA=+$('cargoGiveN').value,volB=+$('cargoWantN').value,every=+$('cargoEvery').value,token=++seq;
    this.quote=null;section.hidden=true;updateButton();
-   if(src===''||dst===''){box.textContent=src===''?'Geçerli çıkış limanın yok.':'Ortağın bilinen bir varış limanı yok.';return;}
+   if(src===''||dst===''){box.textContent=src===''?'Geçerli çıkış limanın yok.':e.mpTradePorts?.[o.id]?.why||Commerce.pairGate(e,o,true)||'Ortağın bilinen bir varış limanı yok.';return;}
    if(!Commerce.previewVolumes(volA,volB)||!Commerce.previewInterval(every)){box.textContent='Sefer miktarı geçersiz.';return;}
-   const source=+src,target=+dst;
+   const source=+src,target=+dst,give=$('cargoGive').value,want=$('cargoWant').value,months=+$('cargoMonths').value;
+   if(give===want){box.textContent='Karşılık farklı kaynak olmalı.';return;}
+   if((isStrategicResource(give)&&(!Number.isInteger(volA)||volA>12))||(isStrategicResource(want)&&(!Number.isInteger(volB)||volB>12))){
+    box.textContent='Özel materyal seferi 1–12 tam birim olmalı.';return;
+   }
+   if(!Number.isInteger(months)||months<3||months>120){box.textContent='Sözleşme süresi 3–120 ay olmalı.';return;}
+   const own=Commerce.supplyForecast(e,give,volA,every,months);
    const paint=row=>{
     if(token!==seq||!box.isConnected)return;
     box.dataset.code=row?.code||'';
     const names=row?.stops.map(l=>G.sys[l.id]?.name||'Bilinmeyen sistem')||[];
     box.textContent=(row?.why||'Host önizlemesi bekleniyor')+(names.length?' · '+names.join(' → '):'')+(row?.days?' · ~'+row.days+' gün':'');
+    if(!own.ok)box.textContent+=' · '+own.why;
     if(row?.code!=='permitNeeded')return;
     const nm=id=>esc(G.emps[id]?.name||'Bilinmeyen devlet');
     $('cargoPermitLegs').innerHTML=row.missingPermitOwners.map(l=>`<label class="row"><input type="checkbox" class="cargoPermitLeg" checked> ${nm(l.o)} · ${esc(G.sys[l.s]?.name||'Bilinmeyen sistem')} → ${nm(l.c)} taşıyıcısı · ${l.pay} ◈${l.end===null?'':' · önceki bitiş '+portTransitEndLabel(l.end)}</label>`).join('')+
@@ -158,7 +180,7 @@ const CommerceUI={selected:null,hits:[],token:null,
    box.textContent='Rota denetleniyor…';
    if(!UI.guestCargoPreview?.(o.id,source,target,volA,volB,every,paint))paint(Commerce.preview(e,o,source,target,volA,volB,every));
   };
-  for(const id of ['cargoSource','cargoTarget','cargoGiveN','cargoWantN','cargoEvery'])$(id).addEventListener('change',update);
+  for(const id of ['cargoSource','cargoTarget','cargoGive','cargoWant','cargoGiveN','cargoWantN','cargoEvery','cargoMonths'])$(id).addEventListener('change',update);
   section.addEventListener('change',updateButton);
   update();
   $('cargoPartner').addEventListener('change',()=>this.form($('cargoPartner').value));
@@ -215,7 +237,7 @@ const commerceTap96=View.tap;View.tap=function(screenPos){if(!this.route&&this.r
    Kare başına yalnız kadraj içindeki aday işaretleri çizilir; rota sorgusu yalnız seçimde (önizleme), çizimde YOK.
    Kesin karar host'ta: SP/host Commerce.preview / freightPlan, misafir mevcut salt-okunur cargoPreview / quote komutları. */
 const PortPick={s:null,drawn:0,
- cands(owner){const me=G.p;if(!owner||owner.dead||!me)return [];return owner===me?Commerce.terminals(me):Commerce.terminals(owner).filter(id=>G.sys[id]&&Commerce.identifiedPort(me,G.sys[id],owner));},   /* TİCARET-ACİL-EKSİKLER.0: istasyon uçları dahil */
+ cands(owner){const me=G.p;if(!owner||owner.dead||!me)return [];return Commerce.knownTerminals(me,owner);},   /* TİCARET-ACİL-EKSİKLER.0: istasyon uçları dahil */
  guest(){return typeof MP6Stars!=='undefined'&&!!MP6Stars.S?.on;},
  alive(){const s=this.s;if(!s)return false;const o=G.emps[s.partner];if(!o||o.dead||!G.p||G.p.dead)return false;
   if(this.guest()){const J=MP6Stars.S.J;return !!(J?.ws&&J.ws.readyState===1&&J.hostOnline);}

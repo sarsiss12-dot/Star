@@ -41,11 +41,14 @@ function world(open=true){
   return h;
 }
 
-test('A1 · marketTrade borsa açıkken bile kaynak yaratmaz; stok ve fiyat geçmişi aynı',()=>{
+test('A1 · borsa referans kuru salt okunur; kapalı borsa ve geçersiz aktör atomik reddedilir',()=>{
   const h=world();
-  const r=J(h,`(()=>{marketInit();const s0=snap(),hist=JSON.stringify(G.market);const q=marketTrade(G.p,'min','ene',300);return {q,same:JSON.stringify(snap())===JSON.stringify(s0),hist:JSON.stringify(G.market)===hist,quote:marketQuote('min','ene',300).ok};})()`);
-  assert.equal(r.q.ok,false,'anlık takas kapalı '+JSON.stringify(r.q));assert.equal(r.same,true,'stok aynı');assert.equal(r.hist,true,'piyasa kaydı aynı');
-  assert.equal(r.quote,true,'fiyat tablosu salt okunur referans olarak kalır');});
+  const r=J(h,`(()=>{marketInit();const s0=JSON.stringify([snap(),G.market]),quote=marketQuote('min','ene',300);
+    const other=marketTrade({...G.p},'min','ene',300,quote.stamp);
+    G.council.laws.borsaKur=false;const closed=marketTrade(G.p,'min','ene',300,quote.stamp);
+    return {quote,other,closed,same:JSON.stringify([snap(),G.market])===s0};})()`);
+  assert.equal(r.quote.ok,true);assert.equal(r.other.ok,false);assert.equal(r.closed.ok,false);assert.equal(r.same,true);
+});
 
 test('A2 · anlık normal kaynak takası ve ticari aylık ödeme reddedilir; dünya değişmez',()=>{
   const h=world();

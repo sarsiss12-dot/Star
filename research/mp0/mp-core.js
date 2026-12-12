@@ -519,7 +519,7 @@ function createHost(opts){
        Misafir aynası görünmeyen yabancı limanı (istihbaratla tanınan) taşımadığından yerel tahmin yanlış "Uygun rota yok" diyordu. Yalnız sayı;
        liman / rota / sahip listesi gitmez. Borsa kapalıyken hesaplanmaz. */
     const cap=e&&open&&typeof Commerce!=='undefined'&&Commerce.boardOpen&&Commerce.boardOpen()&&Commerce.boardOnceCap?boardCapOf(e,ctx):null;
-    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null,...(board?{board}:{}),...(Number.isFinite(cap)?{cap}:{})};}
+    return {open:open?1:0,fee:typeof marketFeeNow==='function'?marketFeeNow():null,mul:open&&G.market?{...G.market.mul}:null,...(e&&open?{instantSeq:G.market?.instantSeq||0,instantLeft:marketVolumeLeft(e)}:{}),...(board?{board}:{}),...(Number.isFinite(cap)?{cap}:{})};}
   /* MP.6.4 oyuncuya özel haberler: motorun GalacticNews.visibility kuralının adımları, devlet 0 / host görüşü yerine o oyuncunun
      kendi teması, keşfi (s.seen) ve görüşüyle (actorVision). Paylaşılan sensörün "keşif" yolu dahil edilmez (daha az gösterir,
      asla daha fazla değil). Bilgi olay anında donar (motor gibi). Oturumda tutulur, oyuncu başına en çok NEWS_MAX kayıt. */
@@ -1098,18 +1098,11 @@ function createHost(opts){
         case 'post':return C.boardPost(e,c.spec);case 'bid':return C.boardBid(e,c.id,c.offer||null,c.rev);case 'counter':return C.boardCounter(e,c.id,c.bid,c.offer,c.rev);
         case 'reply':return C.boardReply(e,c.id,c.bid,c.answer,c.rev);case 'withdraw':return C.boardWithdraw(e,c.id,c.bid);case 'reject':return C.boardReject(e,c.id,c.bid,c.rev);
         case 'accept':{const r=C.boardAccept(e,c.id,c.bid,c.rev);return r.ok?{ok:true,extra:{contract:r.contract}}:r;}case 'cancel':return C.boardCancel(e,c.id);}return false;}},
-    market:{keys:['kind','sat','al','amount','expect'],check:c=>typeof MARKET_RES!=='undefined'&&MARKET_RES.includes(c.sat)&&MARKET_RES.includes(c.al)&&c.sat!==c.al&&int(c.amount,1,1000000)&&
-        (c.expect===undefined||typeof c.expect==='number'&&Number.isFinite(c.expect)&&c.expect>=0),locate:()=>({}),
-      why(e,at,c){if(!marketOpen())return {code:'market',detail:['Galaktik Borsa henüz kurulmadı — konseyin karar vermesi gerekiyor']};
-        if(typeof MARKET_INSTANT_CLOSED==='string')return {code:'market',detail:[MARKET_INSTANT_CLOSED]};   /* P59 R1: anlık takas kapalı (eski istemci); motor kapısı da reddeder */
-        if(typeof isPurifier==='function'&&isPurifier(e))return {code:'market',detail:['Fanatik Arındırıcılar Galaktik Borsayı kullanamaz']};
-        const q=marketQuote(c.sat,c.al,c.amount);if(!q.ok)return {code:'market',detail:[String(q.why)]};
-        if((e.res[c.sat]||0)<c.amount)return {code:'market',detail:['Yeterli '+(RES[c.sat]?RES[c.sat].n:c.sat)+' yok']};
-        if(c.expect!==undefined&&Math.abs(q.alinan-c.expect)>Math.max(.5,c.expect*.005))return {code:'stale',detail:['Fiyat değişti — güncel: '+Math.round(q.alinan)+' '+(RES[c.al]?RES[c.al].n:c.al),String(Math.round(q.alinan*100)/100)]};
-        return null;},
-      roots:()=>[],apply(e,at,c){const r=marketTrade(e,c.sat,c.al,c.amount);if(!r||!r.ok)return r||false;
-        if(remoteHuman(e))note(e.id,'💱 '+c.amount+' '+(RES[c.sat]?RES[c.sat].n:c.sat)+' → '+Math.round(r.alinan)+' '+(RES[c.al]?RES[c.al].n:c.al)+' (komisyon %'+Math.round(marketFeeNow()*100)+')','sci');
-        return {ok:true,extra:{alinan:Math.round(r.alinan*100)/100}};}},
+    market:{keys:['kind','sat','al','amount','expect'],check:c=>MARKET_RES.includes(c.sat)&&MARKET_RES.includes(c.al)&&c.sat!==c.al&&
+        int(c.amount,1,MARKET_INSTANT_MAX)&&typeof c.expect==='string'&&c.expect.length>0&&c.expect.length<=160,locate:()=>({}),
+      why:()=>null,roots:()=>[],apply(e,at,c){
+        const r=marketTrade(e,c.sat,c.al,c.amount,c.expect);
+        return r.ok?{ok:true,extra:{alinan:r.alinan}}:{ok:false,code:r.code||'market',why:r.why};}},
     /* ═══ MP.6.3 — federasyonun kalan kararları: motorun kendi önerge yolu (canFedMotion / proposeFedMotion) ihraç, reform,
        anayasa/oy rejimi, başkan seçimi, mevcut savaşa katılma ve ortak savaş izni için; oylama ve kabul kuralları federasyonun
        anayasasından (motor). Kabul edilen savaş kararını yalnız önerici ya da başkan uygular (executeFedDecision). Acil hibe
@@ -1261,7 +1254,7 @@ function createHost(opts){
       if(it.t==='res'&&onlyKeys(it,['t','r','v'])&&DIP_RES.includes(it.r)&&int(it.v,1,10000000))out.push({t:'res',r:it.r,v:it.v});
       else if(it.t==='cargo'&&onlyKeys(it,CARGO_KEYS)&&cargoPortsOk(it)&&Commerce.cargoResource(it.r)&&int(it.v,1,strategicCargoId(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v,...(has(it,'source')?{source:it.source,target:it.target}:{})});   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti host'ta dealQuote / executeDeal ile denetlenir */
       else if(it.t==='warJoin'&&onlyKeys(it,['t','target','front','plan'])&&int(it.target,0,63)&&((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front'))))out.push({t:'warJoin',target:it.target,...(it.plan?{plan:it.plan}:{front:it.front})});
-      else if(it.t==='freight'&&onlyKeys(it,['t','r','v','source','target','every','months'])&&['ene','min','yiy','ala','tuk'].includes(it.r)&&int(it.v,1,1000)&&int(it.source,0,100000)&&int(it.target,0,100000)&&int(it.every,30,180)&&int(it.months,3,120))out.push({...it});
+      else if(it.t==='freight'&&onlyKeys(it,['t','r','v','source','target','every','months'])&&Commerce.cargoResource(it.r)&&int(it.v,1,isStrategicResource(it.r)?12:1000)&&int(it.source,0,100000)&&int(it.target,0,100000)&&int(it.every,30,180)&&int(it.months,3,120))out.push({...it});
       else if(it.t==='portTransit'&&transitItemOk(it))out.push({...it});
       else if(DIP_TREATY.includes(it.t)&&onlyKeys(it,['t']))out.push({t:it.t});   // MP.6.2: barış + antlaşmalar (motorun dealQuote / executeDeal'i)
       else if((it.t==='vassal'||it.t==='landPromise'||it.t==='fedPeace')&&warItemOk(it))out.push({...it});   // BETA-WAR-GOALS.0
