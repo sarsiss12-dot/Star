@@ -185,9 +185,20 @@ const CommerceUI={selected:null,hits:[],token:null,
   update();
   $('cargoPartner').addEventListener('change',()=>this.form($('cargoPartner').value));
  },
- propose(){if(this.token!==G.sys)return;const n={from:G.p.id,to:+$('cargoPartner').value,give:[{t:'freight',r:$('cargoGive').value,v:+$('cargoGiveN').value,source:+$('cargoSource').value,target:+$('cargoTarget').value,every:+$('cargoEvery').value,months:+$('cargoMonths').value}],want:[{t:'freight',r:$('cargoWant').value,v:+$('cargoWantN').value,source:+$('cargoTarget').value,target:+$('cargoSource').value,every:+$('cargoEvery').value,months:+$('cargoMonths').value}]};
-  if(UI.mpQuickOffer?.(n.to,n.give,n.want,result=>{if($('cargoReason'))$('cargoReason').textContent=result?.status==='ok'?'Teklif host tarafından işlendi':(result?.why||'Host teklifi reddetti');}))return;
-  const q=dealQuote(n);if(!q.ok){$('cargoReason').textContent=q.reasons.join(' · ');return;}const result=aiRespond(G.emps[n.to],n);if(result.v==='kabul'&&executeDeal(n))this.open();else $('cargoReason').textContent=result.why||'Ortak bu teklifi kabul etmedi; miktarları yeniden değerlendir.';},
+ propose(){
+  if(this.token!==G.sys)return;
+  const reason=$('cargoReason'),source=$('cargoSource').value,target=$('cargoTarget').value;
+  if(source===''||target===''){reason.textContent='Geçerli çıkış ve hedef liman seç';return;}
+  const every=+$('cargoEvery').value,months=+$('cargoMonths').value;
+  const n={from:G.p.id,to:+$('cargoPartner').value,
+   give:[{t:'freight',r:$('cargoGive').value,v:+$('cargoGiveN').value,source:+source,target:+target,every,months}],
+   want:[{t:'freight',r:$('cargoWant').value,v:+$('cargoWantN').value,source:+target,target:+source,every,months}]};
+  if(UI.mpQuickOffer?.(n.to,n.give,n.want,result=>{if(reason.isConnected)reason.textContent=result?.status==='ok'?'Teklif host tarafından işlendi':(result?.why||'Host teklifi reddetti');}))return;
+  const q=dealQuote(n);if(!q.ok){reason.textContent=q.reasons.join(' · ');return;}
+  const result=aiRespond(G.emps[n.to],n);
+  if(result.v==='kabul'&&executeDeal(n))this.open();
+  else reason.textContent=result.why||'Ortak bu teklifi kabul etmedi. Miktarları yeniden değerlendir.';
+ },
  locate(id){const c=Commerce.state().convoys.find(c=>c.id===+id&&(c.e===G.p.id||c.to===G.p.id));if(!c)return;this.selected=c.id;UI.closeModal();UI.act('closeDiplo');View.panTo(c.x,c.y);if(typeof forceRedraw==='function')forceRedraw('commerce');},
 };
 const commerceBoot96=UI.boot;UI.boot=function(){const r=commerceBoot96.apply(this,arguments);CommerceUI.boot();return r;};

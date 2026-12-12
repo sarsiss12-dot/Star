@@ -9104,9 +9104,10 @@ const UI = {
   boardPaymentHtml(p){
     if(!p)return '';
     const pd=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2});
-    return `<div class="mini mktPay">Senin ilk yükün · ${esc(Commerce.loadText(p.r,p.v,p.stock,p.short))}
+    const load=Commerce.loadText(p.r,p.v,p.stock,p.short);
+    return `<div class="mini mktPay">Senin ilk yükün · ${esc(load)}
       ${p.count>1?`<br>${p.count} planlı sefer · toplam ${pd(p.total)} · baz aylık net ${pd(p.net)}`:''}${Number.isFinite(p.after)?` · mevcut taahhüt ${pd(p.already||0)} · tahmini yeni net ${pd(p.after)} · süre sonu tahmini stok ${pd(p.remaining)}`:''}
-      ${p.fee?`<br>İlk eşleşmede bir kez ${p.fee} ◈`:''}${p.why?`<br><b>${esc(p.why)}</b>`:''}</div>`;
+      ${p.fee?`<br>İlk eşleşmede bir kez ${p.fee} ◈`:''}${p.why&&p.why!==load?`<br><b>${esc(p.why)}</b>`:''}</div>`;
   },
   boardStep(alan,val,steps){return `<span class="mktStep">${steps.map(d=>`<button class="abtn" data-a="mktStep" data-x="${alan}:${-d}">−${d}</button>`).join('')}<b>${esc(String(val))}</b>${steps.slice().reverse().map(d=>`<button class="abtn" data-a="mktStep" data-x="${alan}:${d}">+${d}</button>`).join('')}</span>`;},
   boardPick(alan,cur,list){return `<div class="act2">${list.map(r=>`<button class="abtn ${cur===r?'pri':''}" data-a="mktSel" data-x="${alan}:${r}">${r==='etk'?'◈ Etki':esc(RES[r]?RES[r].n:r)}</button>`).join('')}</div>`;},
