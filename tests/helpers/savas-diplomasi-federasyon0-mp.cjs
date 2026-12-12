@@ -1,10 +1,48 @@
 'use strict';
 const assert=require('node:assert/strict');
-module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd})=>{
+module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,origin,open,ctx,getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS})=>{
   const [b,c]=await Promise.all([pg.B,pg.C].map(p=>p.evaluate(()=>MP1Join.empireId)));
   const rows=metrics.warFed={};
   let fx;
   const modalVote=p=>p.locator('#modal [data-a="inboxYes"],#modal [data-a="fedYes"]').first();
+  async function resumeBallot(fid,voteId){
+    const checkpoint=()=>pg.H.evaluate(id=>{
+      const f=fedOf(id),v=f?.vote;
+      if(!v)return null;
+      return {token:fedVoteToken(v),eligible:v.eligible,yes:v.yes,no:v.no,ref:v.externalWar,day:G.day,rng:RND_STATE};
+    },fid);
+    const before=await checkpoint(),oldCode=getCode();
+    assert.equal(before?.token,String(voteId));assert.deepEqual(before.yes,[b]);
+    await pg.H.evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});
+    await wait(pg.H,()=>MP1Host.lastSave?.ok);
+    await ctx.H.close();
+    const h=await open('H');
+    await h.addInitScript(TIMERS);await h.goto(origin.H+'/');
+    await wait(h,()=>typeof setupGame==='function'&&document.getElementById('mp1Btn'));
+    await tap(h,'#mp1Btn');await wait(h,()=>MP1Host.screen==='menu');
+    await tap(h,'[data-m="saves"][data-mode="resume"]');await wait(h,()=>document.querySelector('#mp1 [data-save]'));
+    await tap(h,'#mp1 [data-save] [data-m="resume"]');await wait(h,()=>document.getElementById('mp1Sheet'));
+    await tap(h,'#mp1Sheet [data-m="sheetOk"]');await wait(h,()=>MP1Host.lobby?.phase==='resume');
+    const code=await h.evaluate(()=>MP1Host.code);assert.notEqual(code,oldCode);setCode(code);
+    await h.evaluate(CANON);await h.evaluate(HOSTLIB);
+    for(const [n,id] of [['B',b],['C',c]]){
+      const p=pg[n];await p.goto(origin[n]+'/mp/play?code='+code);
+      await wait(p,()=>window.MP1Join&&(MP1Join.ws||document.getElementById('jName')));
+      if(await p.evaluate(()=>!MP1Join.ws&&!!document.querySelector('[data-j="go"]')))await tap(p,'[data-j="go"]');
+      await wait(p,e=>MP1Join.empireId===e,id,40000);
+    }
+    await tap(h,'[data-m="resumeGo"]');await sleep(800);
+    if(await h.evaluate(()=>!!document.getElementById('mp1Sheet')))await tap(h,'#mp1Sheet [data-m="sheetOk"]');
+    await wait(h,()=>MP1Host.started&&MP1Host.host.lobby.phase==='ingame',undefined,40000);
+    for(const n of ['B','C']){
+      await wait(pg[n],id=>MP6Stars.S.started&&fedOf(id)?.vote?.externalWar,fid,40000);
+      await pg[n].evaluate(CANON+GUESTLIB);
+    }
+    await h.evaluate(()=>MP1Host.host.local({kind:'speed',value:0}));await syncCheck('wf-kayit-yeni-oda');
+    const after=await checkpoint();assert.deepEqual(after,before);
+    rows.resume={before,after,newRoom:true};
+    await h.evaluate(f=>UI.warDeclarationPreview(f.target,'fetih',{targets:[f.site]}),fx);
+  }
   await test('WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi',async()=>{
     fx=await pg.H.evaluate(([b,c])=>{
       const enemy=G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide);enemy.mizac='izolasyonist';
@@ -42,6 +80,7 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd})=>{
       await modalVote(pg[n]).tap();
       const id=n==='B'?b:c;
       await wait(pg.H,([fid,id])=>{const f=fedOf(fid);return f.vote?.yes.includes(id)||f.lastVote?.yesMembers?.includes(id);},[fx.fid,id],45000);
+      if(n==='B'&&process.env.MP8_WF_RESUME==='1')await resumeBallot(fx.fid,vote.id);
     }
     await wait(pg.H,id=>fedOf(id)?.lastVote?.passed,fx.fid);
     const duplicate=await cmd('C',{kind:'fedVote',fed:fx.fid,token:String(vote.id),yes:true});

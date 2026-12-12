@@ -1,0 +1,287 @@
+{
+  "tamTarama": {
+    "suites": 289,
+    "pass": 7133,
+    "fail": 49,
+    "timeoutMs": 180000,
+    "durationMs": 1218338
+  },
+  "assertionFail": 48,
+  "yeniAssertionFail": 0,
+  "notRun": [
+    "ai_ambargo_denge0_equivalence_test.js",
+    "bilim_panel_yenileme0_equivalence_test.js",
+    "fed_ai_siyaset0_equivalence_test.js",
+    "liman_harita_secim0_equivalence_test.js",
+    "mp_deal_sys0_equivalence_test.js",
+    "mp_sync_fed1_equivalence_test.js",
+    "mp_techlux0_equivalence_test.js",
+    "mp_waron0_equivalence_test.js",
+    "p59_borsa_ilan_equivalence_test.js",
+    "p60_borsa_dogal_equivalence_test.js",
+    "reinf_route0_equivalence_test.js",
+    "saha_entegre0_equivalence_test.js",
+    "saha_guvence1_equivalence_test.js",
+    "savas_destek_ai0_equivalence_test.js",
+    "save8_genel_onarim0_equivalence_test.js",
+    "stratejik_talep1_equivalence_test.js",
+    "ticaret_acil_eksikler0_equivalence_test.js",
+    "ticaret_saha_mp_equivalence_test.js",
+    "ticaret_son_eksikler0_equivalence_test.js"
+  ],
+  "timeout": [],
+  "failPaketleri": [
+    {
+      "paket": "beta_fed_found0_events_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          10,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz85e_event_inbox_continuity_test.js",
+      "aday": {
+        "assertionFail": 26,
+        "runnerFail": 26,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 26,
+        "runnerOzeti": [
+          125,
+          26
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz86e_diplomacy_center_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          44,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz93e_specialization_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          33,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz95c1_diplomacy_test.js",
+      "aday": {
+        "assertionFail": 7,
+        "runnerFail": 7,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 7,
+        "runnerOzeti": [
+          25,
+          7
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz95e_news_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          19,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz96c2_rebuild_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          23,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz96e_federation_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          28,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz96f3_demolition_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          8,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz96h10_army_safety_test.js",
+      "aday": {
+        "assertionFail": 2,
+        "runnerFail": 2,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 2,
+        "runnerOzeti": [
+          9,
+          2
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz96h31_compact_construction_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          14,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz96h8_campaign_cost_test.js",
+      "aday": {
+        "assertionFail": 2,
+        "runnerFail": 2,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 2,
+        "runnerOzeti": [
+          10,
+          2
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "faz96h9_invasion_test.js",
+      "aday": {
+        "assertionFail": 2,
+        "runnerFail": 2,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 2,
+        "runnerOzeti": [
+          9,
+          2
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "filo_hizli_secim0_test.js",
+      "aday": {
+        "assertionFail": 0,
+        "runnerFail": 1,
+        "exit": 0
+      },
+      "k0": {
+        "assertionFail": 0,
+        "runnerOzeti": null,
+        "exit": 0
+      },
+      "imzalarEsit": true
+    },
+    {
+      "paket": "perf1_equivalence_test.js",
+      "aday": {
+        "assertionFail": 1,
+        "runnerFail": 1,
+        "exit": 1
+      },
+      "k0": {
+        "assertionFail": 1,
+        "runnerOzeti": [
+          3,
+          1
+        ],
+        "exit": 1
+      },
+      "imzalarEsit": true
+    }
+  ]
+}

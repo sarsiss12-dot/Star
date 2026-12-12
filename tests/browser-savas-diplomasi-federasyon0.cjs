@@ -66,6 +66,22 @@ async function run(){
           await tab.tap();assert.equal(await page.evaluate(()=>UI.fedTab),'members');
           const annotated=await page.locator('#diploPane button[data-a]').evaluateAll(buttons=>buttons.every(b=>!!b.dataset.fedHelp));
           assert(annotated);
+          await page.evaluate(()=>{G.p.res.etk=0;});
+          await page.locator('#diploPane [data-a="fedTab"][data-x="laws"]').tap();
+          const disabledLaw=page.locator('.fedLawTable button[data-a="fedLawPropose"][aria-disabled="true"]').first();
+          await disabledLaw.scrollIntoViewIfNeeded();
+          const lawRect=await disabledLaw.boundingBox();
+          await devtools.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:lawRect.x+lawRect.width/2,y:lawRect.y+lawRect.height/2}]});
+          await tip.waitFor({state:'visible'});
+          const lawHelp=await tip.innerText();
+          assert.match(lawHelp,/60 Etki/);assert.match(lawHelp,/Kullanılamıyor/);
+          const reason=await disabledLaw.getAttribute('data-help-reason');
+          assert(reason);assert(lawHelp.includes(await page.evaluate(s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value;},reason)));
+          await devtools.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+          assert.equal(await page.evaluate(()=>sdf.f.vote),null);
+          await disabledLaw.focus();
+          await page.keyboard.press('Enter');
+          assert.equal(await page.evaluate(()=>sdf.f.vote),null);
           await page.locator('#diploPane [data-a="closeFed"]').tap();
           await page.evaluate(()=>{
             const s=sdf.home,ids=Object.keys(STRATEGIC);s.planets=s.planets.map((p,i)=>i<Math.min(2,s.planets.length)?{...p,strategic:ids[i]}:p);
@@ -79,7 +95,7 @@ async function run(){
           await page.locator('[data-a="grpTog"][data-x="map"]').tap();
           await page.screenshot({path:path.join(out,`yatak-${width}x${height}.png`)});
           assert.deepEqual(errors,[]);
-          output.push({arm,width,height,...size,tooltip:shown,camera:before,known,power0});
+          output.push({arm,width,height,...size,tooltip:shown,disabledLaw:lawHelp,camera:before,known,power0});
           console.log('PASS '+width+'×'+height+' · '+JSON.stringify(output.at(-1)));
         }finally{await ctx.close();}
       }

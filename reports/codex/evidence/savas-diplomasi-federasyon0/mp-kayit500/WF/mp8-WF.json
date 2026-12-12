@@ -1,0 +1,385 @@
+{
+ "results": [
+  {
+   "name": "WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 13297
+  },
+  {
+   "name": "WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi",
+   "status": "PASS",
+   "ms": 48843
+  },
+  {
+   "name": "WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye",
+   "status": "PASS",
+   "ms": 10072
+  },
+  {
+   "name": "WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire",
+   "status": "PASS",
+   "ms": 1587
+  },
+  {
+   "name": "WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir",
+   "status": "PASS",
+   "ms": 10717
+  }
+ ],
+ "metrics": {
+  "scen": "WF",
+  "conf": {
+   "size": "s500",
+   "ai": 16,
+   "seed": 404,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 900,
+    "buildMs": 1029,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 1113,
+    "buildMs": 1224,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-kayit-yeni-oda",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 155,
+    "buildMs": 193,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-kayit-yeni-oda",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 280,
+    "buildMs": 338,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ilan",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 795,
+    "buildMs": 850,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ilan",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 877,
+    "buildMs": 880,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-katilim",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 512,
+    "buildMs": 573,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-katilim",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 622,
+    "buildMs": 684,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ux",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 635,
+    "buildMs": 704,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "wf-ux",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 825,
+    "buildMs": 910,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 16.6,
+      "p95": 16.6,
+      "max": 16.6
+     },
+     "longtask": {
+      "n": 16,
+      "med": 63,
+      "p95": 91,
+      "max": 91
+     },
+     "heapMB": 23,
+     "dom": 801,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 132.1,
+       "p95": 213,
+       "max": 213
+      },
+      "refresh": {
+       "n": 2,
+       "med": 6.3,
+       "p95": 6.3,
+       "max": 6.3
+      },
+      "longtask": {
+       "n": 15,
+       "med": 63,
+       "p95": 120,
+       "max": 120
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 27,
+      "dom": 762,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 30,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 3,
+       "med": 73.2,
+       "p95": 237.8,
+       "max": 237.8
+      },
+      "refresh": {
+       "n": 2,
+       "med": 6.7,
+       "p95": 6.7,
+       "max": 6.7
+      },
+      "longtask": {
+       "n": 16,
+       "med": 61,
+       "p95": 83,
+       "max": 83
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 22,
+      "dom": 767,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 68098,
+  "actualWorld": {
+   "seed": 404,
+   "size": "s500",
+   "systems": 500,
+   "states": 19
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "warFed": {
+   "fixture": {
+    "fid": 1,
+    "target": 3,
+    "site": 146,
+    "fleet": {
+     "1": 92,
+     "2": 93
+    }
+   },
+   "resume": {
+    "before": {
+     "token": "1",
+     "eligible": [
+      1,
+      2
+     ],
+     "yes": [
+      1
+     ],
+     "no": [],
+     "ref": {
+      "plan": 1,
+      "sig": "[\"fetih\",{\"targets\":[146]}]"
+     },
+     "day": 2.379999999999993,
+     "rng": -824994532
+    },
+    "after": {
+     "token": "1",
+     "eligible": [
+      1,
+      2
+     ],
+     "yes": [
+      1
+     ],
+     "no": [],
+     "ref": {
+      "plan": 1,
+      "sig": "[\"fetih\",{\"targets\":[146]}]"
+     },
+     "day": 2.379999999999993,
+     "rng": -824994532
+    },
+    "newRoom": true
+   },
+   "vote": {
+    "eligible": [
+     1,
+     2
+    ],
+    "initialYes": [],
+    "duplicate": "rejected",
+    "unauthorized": "rejected"
+   },
+   "campaigns": [
+    1,
+    1,
+    1
+   ],
+   "ux": {
+    "site": 0,
+    "bWarning": true,
+    "cWarning": false,
+    "bChart": true,
+    "cChart": false
+   },
+   "help": {
+    "H": {
+     "tooltip": true,
+     "shortTap": true
+    },
+    "B": {
+     "tooltip": true,
+     "shortTap": true
+    },
+    "C": {
+     "tooltip": true,
+     "shortTap": true
+    }
+   }
+  },
+  "errors": []
+ }
+}

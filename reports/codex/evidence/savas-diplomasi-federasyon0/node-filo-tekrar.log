@@ -1,0 +1,13 @@
+PASS Sivil ve yabancı filolar elenir; silahlı karma filo tek kayıt alır
+PASS Seçim ve halkanın kimliği; kamera, pan ve takip aynı
+PASS Hareket, savaş, takviye ve yeniden adlandırmada kimlik korunur
+PASS Ayırma, birleşme ve yeni filo kayıp bağlantıyı devralmaz
+PASS Tam kayıp ve sahiplik değişiminde eski bağ temizlenir
+PASS Terhis ve artı filo aynı toplam sayıda da eski bağı kaldırır
+PASS Kaydet/yükle ve aynı tohumla yeni galaksi kimlikleri eşleştirmez
+  {"size":"ulu","ai":9,"days":90,"target":11,"saveSha256":"6bbee9913856c738e657e5c80fa3636d5978ceb8face2d4df46544e968ec9fc1","rng":-975605933}
+PASS ulu/9 üç ay sonunda Save8 ve RNG birebir eşit
+  {"size":"s500","ai":16,"days":90,"target":362,"saveSha256":"f183159bb334c3936ca3547f84be001157371c1fa6b641e28ad19d03fd64c986","rng":-1159853224}
+PASS s500/16 üç ay sonunda Save8 ve RNG birebir eşit
+PASS PR #109 ile mevcut Save8 açılır; eski oynanabilir sürümün kısayol verisi yok
+GEÇEN: 10 KALAN: 0

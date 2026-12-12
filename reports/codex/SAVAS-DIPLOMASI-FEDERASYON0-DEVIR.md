@@ -6,7 +6,7 @@
 
 - Özgün `stars-2235-09.sav.json` alınabilirse SHA-256 kaydet. Qirinis/Dalvex hedefine gözlenen Konsey yasağının kimliğini karşılaştır. Mevcut sentetik örnekten saha kimliği çıkarma.
 - Aktif bireysel destek ile ilan öncesi imzanın ayrımını koru. Aktif savaşta federal izne takılan teklif için kalıcı taahhüt tasarlanacaksa, cephe sonu/ret/iptal ve tek ödeme şartlarını önce testle tanımla. Federal başkan ve üye rızası ayrı kalmalı.
-- Dış davette insan ret/çekimser, başkan değişimi, sonradan üyelik ve yeni odaya dönüşte bekleyen pusula için gerçek dokunma ve kayıt senaryoları ekle. AI ve insan oyunu ayrı ölç.
+- Dış davette başkan değişimini ve sonradan üyeliği doğrula. İki ölçeğin yeni oda testlerinde bekleyen pusulanın ilk oyu, imzası, oy sahipleri, gün ve RNG korundu. Ret ve çekimser Node’da geçti. İnsan ret/çekimseri için ayrı gerçek dokunuş ve doğal AI oyu açık.
 - Ortak harekât iddiası için doğal AI emri, toplanma, gerçek varış ve çatışmayı izle. Node fikstüründeki manuel hareket oynanış motorunu doğruluyor. Ölçülen doğal seferi temsil etmiyor.
 - Federasyon alt pencereleri ve fon/ortak donanmanın gerçek maliyet ve pasiflik metinleri için host/misafir dokunma matrisi tamamlanmalı. Fiziksel Android ile kullanıcıya ait kayıt ayrı kabul koşullarıdır.
 

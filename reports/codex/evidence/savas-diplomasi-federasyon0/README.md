@@ -63,3 +63,17 @@ for save in 100-9-11-m120 500-16-11-m120; do
   node research/savas-diplomasi-federasyon0/cpu-yol.cjs "$STARS_K0" "$PWD"     "reports/codex/evidence/perf-sinir0/$save.save.gz" "/tmp/sdf-yol-$save.json"
 done
 ```
+
+Tam Node taraması iki işçi ve varsayılan 180 saniye paket sınırıyla yürütüldü. İlk küçük galaksi CPU tekrarında ölçüm çakışmasını önlemek için Node işçileri ve çalıştırıcı 55 saniye durdurulup sürdürüldü. Hiçbir paket süre aşımına uğramadı. Tam tarama ham kayıtları, K0'ın 15 doğrudan paketi ve özet biçimi düzeltildikten sonraki filo paketi ayrı kaydedildi.
+
+```sh
+STARS_TEST_WORKERS=2 STARS_TEST_LOGS=/tmp/sdf-node-tam node tests/run-all.js
+STARS_FQ_LEGACY="$STARS_PR109" STARS_TEST_FILTER=filo_hizli_secim0 STARS_TEST_LOGS=/tmp/sdf-node-filo node tests/run-all.js
+```
+
+Bekleyen pusulayla yeni oda kabulü, ilk gerçek insan oyu ve ikinci gerçek insan oyu arasına kayıt/yeni oda adımı koyar. Elde edilen MP4 paketinde kapalı pusula, kabul edilmiş karar veya teslim edilmiş kaynak varsayılmaz.
+
+```sh
+MP8_SCEN=WF MP8_WF_RESUME=1 STARS_OUTPUT=/tmp/sdf-wf-kayit100 node tests/browser-mp8.cjs
+MP8_SCEN=WF MP8_WF_RESUME=1 MP8_WF500=1 STARS_OUTPUT=/tmp/sdf-wf-kayit500 node tests/browser-mp8.cjs
+```

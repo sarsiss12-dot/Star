@@ -617,7 +617,8 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='AM')await require('./helpers/ai-ambargo-denge0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='TE')await require('./helpers/ticaret-acil-eksikler0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='FQ')await require('./helpers/filo-hizli-secim0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advance,lanes});
-  if(SCEN==='WF')await require('./helpers/savas-diplomasi-federasyon0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advance,lanes,cmd});
+  if(SCEN==='WF')await require('./helpers/savas-diplomasi-federasyon0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,cmd,
+    origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='BR')await require('./helpers/ticaret-saha-mp-borsa.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='DA')await require('./helpers/mp-donus-kabul0-a.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,getCode:()=>code,CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
   if(SCEN==='DB')await require('./helpers/mp-donus-kabul0-b.cjs')({test,pg,metrics,out,sleep,shot,wait,tap,lanes,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS,settle,syncCheck,advance,cmd,errors});
