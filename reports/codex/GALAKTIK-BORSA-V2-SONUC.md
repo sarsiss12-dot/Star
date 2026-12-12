@@ -1,12 +1,12 @@
 # STARS · Galaktik Borsa V2
 
-**Karar KISMEN TAMAM.** Anlık borsa, aylık ödeme denetimi, normal yükün parçalanması ve yedi özel materyalin düzenli fiziksel sevkiyatı ürün dalında. Doğal ekonomi, performans, federasyon yardım matrisi ve uçtan uca kayıt/MP kabulünün açık parçaları aşağıda. [Taslak PR #112](https://github.com/sarsiss12-dot/Star/pull/112)
+**Karar KISMEN TAMAM.** Anlık borsa, aylık ödeme denetimi, normal yükün parçalanması ve yedi özel materyalin düzenli fiziksel sevkiyatı ürün dalında. Kayıt ve çok oyunculu sevkiyat kontrollü kabulde geçti. Performans ve kalan kabul maddeleri aşağıda. [Taslak PR #112](https://github.com/sarsiss12-dot/Star/pull/112)
 
 ## Kaynak ve kapsam
 
-- Sabit görev `00a91c4606c34da026a320b0bc27b53cc1a32e3f`. K0 ve PR #111 başı `adb5ec612791997f6142db132a33ea3e97328263`. Ürün uygulaması `737d4b6ad9011d5f243b654cbea8a933d650cdc1`. Teslim başı taslak PR'da kayıtlıdır. [Sabit görev](https://github.com/sarsiss12-dot/Star/blob/00a91c4606c34da026a320b0bc27b53cc1a32e3f/GALAKTIK-BORSA-V2.md)
+- Sabit görev `00a91c4606c34da026a320b0bc27b53cc1a32e3f`. K0 ve PR #111 başı `adb5ec612791997f6142db132a33ea3e97328263`. İlk ürün uygulaması `737d4b6ad9011d5f243b654cbea8a933d650cdc1`. Yükten sonraki AI düzeltmesi `23d8d8388f3c194fdb1d92964357da644f2228a8`. Save8 düzeltmesi `d8015a12f1fa16f9e288cf92a8f6d0cf1f282711`, son ürün kodu `165769d80bd5487900462b297ae21d97462df016`. Teslim başı taslak PR'da kayıtlıdır. [Sabit görev](https://github.com/sarsiss12-dot/Star/blob/00a91c4606c34da026a320b0bc27b53cc1a32e3f/GALAKTIK-BORSA-V2.md)
 - Dal `codex/stars-galaktik-borsa-v2`. PR hedefi `codex/stars-savas-diplomasi-federasyon0`. Aday kimliği 96h10p58m2 / MP.8.9b57m2, Save8 v8, MP paket 4, protokol 1.
-- Çalışma zamanı `economy.js`, `ai.js`, `commerce.js`, `commerce-ui.js`, `diplomacy.js`, `ui.js`, `archive-ui.js` ve MP host/ayna/misafir adaptörleri. Manifest kapsamındaki 19 dosya doğrulandı. [Ham kanıt ve tekrarlama](evidence/galaktik-borsa-v2/) · [Devir](GALAKTIK-BORSA-V2-DEVIR.md)
+- Çalışma zamanı `main.js`, `economy.js`, `ai.js`, `commerce.js`, `commerce-ui.js`, `diplomacy.js`, `ui.js`, `archive-ui.js` ve MP host/ayna/misafir adaptörleri. Manifest kapsamındaki 19 dosya doğrulandı. [Ham kanıt ve tekrarlama](evidence/galaktik-borsa-v2/) · [Devir](GALAKTIK-BORSA-V2-DEVIR.md)
 
 ## Ekonomik kararlar
 
@@ -30,7 +30,7 @@ Düzenli normal sevkiyat 100 birimlik konvoylara ayrılabiliyor. 150 birimin iki
 | 8 | KISMEN | BI fiziksel teklif, imza, çıkış, varış ve tek teslim. Anlık borsanın uzun savaş enerji zincirindeki doğal etkisi kısmen ölçülebiliyor. |
 | 9 | KISMEN | Üç yatay dokunma boyutu ve PC PASS. Tüm açık form/odak/yeniden açma kombinasyonları çalıştırılmadı. |
 | 10 | KISMEN | Kontrollü AI ihtiyaç, rezerv ve 90 gün bekleme PASS. Doğal kullanım ve ikame etkisi kampanya bölümünde. |
-| 11 | KISMEN | K0 ve aday sentetik #37/#48, ilk stok sıfır, fiziki teslim yapılmaz. Aday görünür ödeme nedeni ve panel sonucu. Görevdeki özgün kayıt erişilebilir değildi. |
+| 11 | KISMEN | K0 sentetik #37/#48 eşleşmesini ilk stokta reddeder. Aday Chromium 800×360 ekranında 78 eksiği gösterdi ve dokunma sonrası ilan açık kaldı. Özgün kayıt erişilebilir değildi. |
 | 12 | PASS | Node B, 78 gerekli · 0 mevcut · 78 eksik. Borsa ayna yükümlülüğü yalnız kişiye ait. |
 | 13 | PASS | İlk stok, 12 aylık açık, yeterli stokla negatif net ve aynı kaynak için mevcut sözleşmeler. Node B/D. |
 | 14 | PASS | İlk imza sonraki açık yükümlülüğü engelliyor. Ret stok/ücret ayırmıyor. Node B ve P60. |
@@ -38,34 +38,69 @@ Düzenli normal sevkiyat 100 birimlik konvoylara ayrılabiliyor. 150 birimin iki
 | 16 | PASS | Gerçek dokunuşla teklif, karşı teklif, karşı taraf onayı ve son onay. BI. |
 | 17 | KISMEN | Sıklık, süre ve planlanan toplam; ilan süresizliği ayrı. Bütün MP ve dar ekran kombinasyonları koşulmadı. |
 | 18 | PASS | Aylık 20 ve satış 16 sabit tavanları kaldırıldı. Miktar ihraç payı, açık, hat ve fiyatla belirleniyor. |
-| 19 | PASS | Kontrollü 150 normal kaynak. Girdiyle orantılı hesap, alt hacimli ihtiyaçta zorunlu yüksek miktar yok. |
+| 19 | PASS | Kontrollü AI açığı 50/100/150. Gerçek ilan ve insan karşılığı sonrası 50/100/100+50 teslim. |
 | 20 | KISMEN | İhtiyaçtan taahhütlü geliş düşülüyor, ihracat rezerv ve sevk denetiminden geçiyor. Tam doğal AI ekonomik kabul açık. |
-| 21 | KISMEN | 150 iki gerçek parça, BI gerçek oyuncular arası teslim. 50/100+ ayrı AI–AI ve AI–insan matrisi eksik. |
+| 21 | KISMEN | 50, 100, 150 AI–insan ilanı gerçek teslim edildi. Doğal 500/123 en büyük aylık ilan 15, imza 13; doğal büyük AI–AI eşleşme gösterilemedi. |
 | 22 | KISMEN | Kapasite `volume`, gerçek terminal, istasyon ucu, 5 sıçrama ve kayıtlı stratejik uzun rota. Tüm istasyon/uzun rota matrisinin aday karşılaştırması eksik. |
-| 23 | KISMEN | 150 için 100+50, tek tahsilat ve parça kaybı N/R/R2. Dönem kapasitesi üstünde ayrı dağıtım ve bütün rota kesintisi matrisi açık. |
+| 23 | KISMEN | 150 için 100+50, tek tahsilat ve parça kaybı N/R/R2. Yerel MP’de imza, yeni oda ve tek teslimat da sınandı. Dönem kapasitesi üstünde ayrı dağıtım ve bütün rota kesintisi matrisi açık. |
 | 24 | PASS | AI ve insan aynı nihai sevk ve imza kontrollerinde. P60 ve Node B. |
 | 25 | KISMEN | Bekleyen canlı teklif yokken en az 60 gün sonra anlamsız açık ilan iptal edilebiliyor. Doğal revizyon/iptal oranı tam ölçülmedi. |
-| 26 | KISMEN | Yedi özel ürün iki karşılıklı düzenli fiziksel yük ayağında çalışıyor. Uzun rotadaki tüm gerçek arayüz teklif kombinasyonları açık. |
+| 26 | KISMEN | Yedi özel ürün iki karşılıklı düzenli fiziksel yük ayağında çalışıyor ve Chromium formunda seçilebiliyor. 100 ve 500 sistemde MP karma sevkiyatı geçti. Uzun rota ve diğer ikame kombinasyonları açık. |
 | 27 | PASS | Yedi anahtar, kesirli stok, kapalı ayar, aynı kaynağın yasaklanması ve 1–12 tam birim. Node D ve önceki Özel Materyaller paketleri. |
-| 28 | KISMEN | AI öz üretim ve muhafazakâr stok hesabıyla aylık özel ürün ilanı hedefliyor. Yeni doğal üretim→imza→kullanım kanıtı yok. |
-| 29 | KISMEN | Savaş/ambargo/kapalı ayar retleri ve yoldaki yük kayıt devamı PASS. Birden çok alıcı, proje stok yarışı ve özel fiziksel MP dönüşü bütünüyle ölçülmedi. |
+| 28 | KISMEN | Kontrollü AI 6 Nanomateryal çıkardı, aylık ilan açtı ve 3 birim teslim etti. Alıcı bunları Nanolif Döküm Hattı’nda harcadı. Doğal eşdeğer olay görülmedi. |
+| 29 | KISMEN | Savaş/ambargo/kapalı ayar retleri ve yoldaki yük kayıt devamı PASS. Karma özel/fiziksel MP dönüşü iki ölçekte geçti. Birden çok alıcı ve proje stok yarışı matrisi açık. |
 | 30 | PASS | Yedi mal anlık borsanın her mal ve ödeme yönünde reddedildi. Eski kargo, hediye ve harita kuralları seçilmiş testlerde. Node D, BV2, Özel Materyaller. |
-| 31 | KISMEN | Yardım ve arşiv pusulası kapsaması genişletildi. Her alt ekran, klavye ve misafir matrisi eksik. |
-| 32 | KISMEN | Maliyet/uygunluk kontrolleri için canlı nedenler mevcut. Savaş ve temsil matrisinin tamamı açık. |
+| 31 | KISMEN | 915×412 dokunmada yasa yardımı açıldı, oy ve Etki değişmedi. Arşiv pusulası yardım kapsamına alındı. Tüm alt ekran, klavye ve misafir matrisi eksik. |
+| 32 | KISMEN | 915×412: sıfır Etki ile Savunma Paktı yardımında 60 Etki gerekçesi ekranda. Savaş ve temsil matrisinin tamamı açık. |
 | 33 | KISMEN | Tanınan liman sahibine göre filtreli terminal listesi ve açık formda yerinde güncelleme. Tanınan fakat görünmeyen liman için Node B9. Tüm istemci akışlarıyla uçtan uca özel materyal matrisi eksik. |
-| 34 | KISMEN | Kişi/ilan/neden başına 30 günlük uyarı azaltımı. Panel yanıtı ayrı. Bütün yeniden bağlanma/kayıt senaryoları eksik. |
+| 34 | KISMEN | Kişi/ilan/neden başına 30 günlük uyarı azaltımı. Node E ayrı kayıp, teslim ve nedenlerin korunmasını doğruladı. MP ve kayıt sonrası kapsam açık. |
 | 35 | KISMEN | Borsa formunu koruyan DOM eşitleme, bekleyen kabulde taslağın korunması, açık ticaret formunda hedef listesini yerinde güncelleme. BS ve solo. Tüm ekran ve klavye senaryoları eksik. |
 
 ## Teknik kabul
 
-- **Hedefli Node** V2 11 PASS, 0 FAIL. Sentetik testte başlangıçta kurgu ekonomisi kapalı materyal defteriyle uyuşmadı. Fikstür stratejik ayarına uygun gerçek defterle tekrar açıldı. İlk çıktı kanıt dizininde. K0 beklenen özellik retleri ayrı kaydedildi. P59'da artık değişen hızlı borsa beklentisi kapalı borsa/yetkisiz aktör kontrolüne döndü. MP borsa görünümünde yalnız açıkken yayınlanan yeni iki sayaç test edildi. Tam Node taraması NOT RUN. #111 arşiv referansı 7.133 PASS ve 48 tarihsel assertion FAIL.
-- **Save8/RNG** Eski 42/42 yüklemede stok, RNG ve yetki bölümleri K0'la uyumlu. Hızlı işlem için yeniden yükleme kota/kur/tekrar denetimi, sevkteki karma normal/özel sözleşme için N/R/R2 kargo, stok, makbuz ve RNG aynı. Genel Save8 devam eşdeğerliği bu kontrollere indirgenemez. [Eski 42](evidence/galaktik-borsa-v2/eski-42.json)
-- **Chromium** 800×360, 844×390 ve 915×412 dokunma ile 1280×720 fare 4/4. Örnekte 100 tüketim malı için 111,01 mineral, tek stok düşümü, aynı RNG. BV 100/9 ve 500/16 her biri 4/0. B ile C'nin borsa anlık kuru ve ayna revizyonu eşit. B'nin stokları değişirken host ve C stokları sabit. Yedi materyal mal ve ödeme olarak ağdan ret. [Solo](evidence/galaktik-borsa-v2/solo.log) · [100/9 BV](evidence/galaktik-borsa-v2/mp100.log) · [500/16 BV](evidence/galaktik-borsa-v2/mp500.log)
+- **Hedefli Node** Son ürün hedefli V2 15 PASS, 0 FAIL. K0, bir önceki 14 senaryoluk negatif kontrol paketinde 2 PASS / 12 beklenen test farkı. Sentetik testte başlangıçta kurgu ekonomisi kapalı materyal defteriyle uyuşmadı. Fikstür stratejik ayarına uygun gerçek defterle tekrar açıldı. İlk çıktı kanıt dizininde. K0 beklenen özellik retleri ayrı kaydedildi. P59'da artık değişen hızlı borsa beklentisi kapalı borsa/yetkisiz aktör kontrolüne döndü. MP borsa görünümünde yalnız açıkken yayınlanan yeni iki sayaç test edildi. Önceki paketler P59 16/0, P60 20/0, süresiz ilan 8/0, Özel Materyaller V2 9/0, borsa MP liman 9/0, liman harita 13/0, ticaret acil 18/0, ambargo 11/0, filo 9/0, savaş federasyon 12/0, Save8 ilişki 4/0 ve MP6 K0 ile aday 8/0. Ambargo ve navlun fikstürleri 12 aylık sözleşmeyi karşılayan girdiyle kuruldu. Gerçek yük ve tahsilat beklentileri aynı. P59 tarihsel kapalı borsa beklentisi, yeni borsa kuralına uygun olarak ödeme, defter ve doktrin kontrolleriyle güncellendi.
+- **Save8/RNG** Eski 42/42 yüklemede stok, RNG ve yetki bölümleri K0'la uyumlu. Hızlı işlem için yeniden yükleme kota/kur/tekrar denetimi, sevkteki karma normal/özel sözleşme için N/R/R2 kargo, stok, makbuz ve RNG aynı. Yeni isteğe bağlı kota ve sıra mevcut Save8 v8 içindeki oyuncu ve borsa nesnelerinde. Genel Save8 devam eşdeğerliği açık. [Eski 42](evidence/galaktik-borsa-v2/eski-42-son.json)
+- **Chromium** 800×360, 844×390 ve 915×412 dokunma ile 1280×720 fare 4/4. Örnekte 100 tüketim malı için 111,01 mineral, tek stok düşümü, aynı RNG. Son karma yük BV kabulü 100/9 ve 500/16 için ayrı ayrı 6/0. Misafirden gerçek teklif, host dokunuşuyla onay ve 100+50 mineral ile 2 Nulllit yükleme. Taraf olmayan misafir C’nin kabul emri reddedildi ve yükler C’nin aynasına gitmedi. Yeni odada üç konvoy ve stok aynıydı. Her yük bir kez teslim edildi. B’nin aynası host ile eşleşti. B ile C'nin borsa anlık kuru ve ayna revizyonu eşit. B'nin stokları değişirken host ve C stokları sabit. Yedi materyal mal ve ödeme olarak ağdan ret. BI 7/0, BS 6/0, LH 8/0, FQ 5/0 ve TR 6/0. TR gerçek normal kargo ile relay yeniden başlatma, yeni oda ve tek teslim PASS. [Solo](evidence/galaktik-borsa-v2/solo-son.log) · [100/9 BV](evidence/galaktik-borsa-v2/mp100-karma-yuk.log) · [500/16 BV](evidence/galaktik-borsa-v2/mp500-karma-yuk.log)
 - **Saha** Özgün `stars-2235-09.sav.json`, fiziksel Android, gerçek WAN/LAN ve canlı Render NOT RUN. Yerel tarayıcı testleri üretim relay ve TLS vekiliyle yapıldı.
 
 ## Doğal ekonomi ve CPU
 
-<!-- Olgun kampanyaların ve dengeli CPU örneklerinin sayıları ham çıktı tamamlanınca yazılır. -->
+### Ekonomi
+
+| Koşu | Borsa | K0 → aday |
+|---|---|---|
+| 100/9, 11 ve 99, ay 0–72 | İki dünyada kapalı | Her tohumda 72 devam ayı ve 73 RNG noktası eşit. |
+| 500/16, 11, ay 0–3 | Kapalı | Üç devam ayı ve dört RNG noktası eşit. |
+| 100/9, 11, ay 120–156 | Yapay açılış fikstürü | 55 → 55 ilan, 14 → 13 imza, 47 → 46 fiziksel teslim. Teslim yiyecek 40 → 20. Diğer teslim edilen miktarlar aynı. |
+| 500/16, 123, ay 180–216 | P60 doğal açılış kaydından devam | 135 → 137 ilan, 22 → 24 imza, 284 → 298 fiziksel teslim. Teslim edilen enerji 1.527 → 1.663. Altı yağma, iki konvoy imhası her iki kolda. |
+
+500/123 doğal devamında aylık ilan p50/p90/maksimum 6/11/13 → 6/11/15. Tek seferlik 46/72/90 → 54/72/90. Aylık imza iki kolda 6/11/13. İlk Save8 farkı 5460. günde, aday devlet 3’ün 67 minerallik tek sefer ilanıyla birlikte görüldü. 37 RNG noktasının 24’ü eşitti. İki açık kesitte de hızla takas edilen kaynak sıfır. Ay 216 toplam enerji stoku 1.538.311,69 → 1.542.577,57, neti 21.893,21 → 22.755,88. Bu kesitler acil alımın doğal savaş ekonomisindeki etkisini göstermedi. [Özet ve dağılımlar](evidence/galaktik-borsa-v2/ekonomi-ozet.json) · [Kampanya ham verisi](evidence/galaktik-borsa-v2/kampanya/)
+
+Sabit kurla (1,4 mineral, 1 enerji) 18/28/38 komisyon adayları 50 mineralde 56,85 / 49,94 / 43,03 enerji, 300 mineralde 325,53 / 286,84 / 247,88 ve 1.000 mineralde 962,24 / 853,44 / 742,46 hesapladı. %28 sınırlı bir acil takasa alan bırakıyor. %23 mevcut Piyasa Düzenlemesi farkını koruyor. 300 mineralin tek işleminde 286,84, otuz küçük işlemde 286,69 enerji alındı. 120 enerjiyle başlayan çift çevrim sonunda 61,79 enerji kaldı. Aday oranlar aynı kontrollü hesapla karşılaştırıldı. [Komisyon duyarlılığı](evidence/galaktik-borsa-v2/komisyon-karsilastirma.json)
+
+### Performans
+
+Chromium 155.0.8059.79, Node 24.22.1 ve Linux x86_64. Tam ay CPU, Chromium CDP ana iş parçacığı `TaskDuration`. ABBA ve A/A, aynı Save8. Bu çalıştırmalarda diğer kampanya süreçleri de açıktı.
+
+| Fikstür ve sayaç | K0 → aday p95 ms | A/B p95 | A/A p95 |
+|---|---:|---:|---:|
+| 100, ay 120, yoğun ilan ilk ölçüm | 281,67 → 306,88 | +%8,95 | +%2,59 |
+| 100, ay 120, yinelenen terminal araması sonrası | 320,69 → 421,76 | +%31,51 | −%14,32 |
+| 500, ay 180, yoğun ilan | 3.040,59 → 2.945,25 | −%3,14 | +%1,32 |
+| 500, ay 180, savaş kuyruğu | 2.519,11 → 2.546,19 | +%1,07 | +%0,91 |
+| 500, 64 sentetik konvoy, yalnız taşıma tiki, Node CPU | 563,78 → 572,19 | +%1,49 | −%5,22 |
+
+100/120 ilk ve sonraki örnekte 518 rota ve üç son onay vardı. İkinci A/B medyanı +%2,93. Bu iki p95 tekrarı nedeniyle 100 sistem CPU kapısı açık. 500 yoğun ilan örneğinde başlangıçta yolda konvoy yoktu ve 3.707 → 3.050 rota çağrısı oldu. 64 aktif konvoy ayrı bir sentetik yük. 64 konvoyun Save8/RNG kanıtı iki kolda aynı. Duvar saati karşılaştırması yüksek oynaklık gösterdi. Savaş kuyruğu örneğinde 2 yolda konvoy, 56 ticaret rotası, 15 yardım değerlendirmesi ve sıfır savaş desteği rota çözümü kaydedildi. Aktif destek rotası hesap maliyeti bu örnekte tetiklenmedi.
+
+Açık borsa paneliyle Chromium kare aralığı p95 100 sistemde 116,6 → 150 ms, 500 sistemde 150 → 116,7 ms. Zorunlu tek panel güncellemesi p95 5,4 → 4,2 ve 8,7 → 35,1 ms. Yazılım çizimli ortamın yüksek kare aralıkları ve yönü değişen sonuçlar, mobil akıcılık kabulünü açık bırakıyor. [Ham CPU, işlem ve kare sonuçları](evidence/galaktik-borsa-v2/cpu/)
+
+## Adayda düzeltilen sınır vakalar
+
+- Düzenli özel yük ilk seferini tamamladıktan sonra AI aylık incelemesi standart kaynak bilançosunda olmayan materyalin `net` alanını okuyor ve `TypeError` veriyordu. Geçerli bilanço satırı kontrolü eklendi. Aynı sözleşme üretim ve stokla aktif kaldı. Kayıp denetimi hâlâ geçerli. Önceki aday 12/1, son hedefli aday 15/0. [Hata izi](evidence/galaktik-borsa-v2/node-stratejik-ai-oncesi.log) · [Aday](evidence/galaktik-borsa-v2/node-aday.log)
+- Misafire açılan terminal listesi izleyiciye göre iletiliyor. D-1 fikstüründe liman B'nin görüşü dışında. B istihbaratla limanı biliyor, C'ye terminal kimliği gitmiyor. Ambargoda B'nin seçimi düşüyor ve neden beliriyor. Chromium'da açılmış formun seçili limanı silindiğinde boş hedefle işlem gönderilmedi. [Node B9](evidence/galaktik-borsa-v2/ticaret_saha_mp_borsa_test.js.log) · [Chromium](evidence/galaktik-borsa-v2/solo-son.log)
+
+- İlk Chromium yeni oda denemesinde fiyat ve kota korunurken işlem sıra numarası yüklemede sıfırlandı. Kayıt okuyucusu geçerli sıra alanını ve yiyecek/tüketim malı fiyatlarını geri alacak şekilde düzeltildi. İki ölçeğin gerçek yeni oda testinde stok, fiyat, kota ve eski emrin reddi doğrulandı. [İlk başarısızlık](evidence/galaktik-borsa-v2/mp100-yeni-oda-ilk.log) · [100/9 tekrar](evidence/galaktik-borsa-v2/mp100-yeni-oda.log) · [500/16 tekrar](evidence/galaktik-borsa-v2/mp500-yeni-oda.log)
+- AI ayrıntılı bilançosu stratejik çıkarım yerine yalnız standart `e.inc` akışını okuyordu. Altı birim gerçek Nanomateryal üretildiği hâlde aday yalnız bir tüketim malı ilanı açtı. AI aynı ayın kendi çıkarım defterini okuyunca aylık ilanı açtı ve üç gerçek teslimat tamamlandı. [Üretici öncesi](evidence/galaktik-borsa-v2/node-uretici-once.log) · [Son hedefli sonuç](evidence/galaktik-borsa-v2/node-aday.log)
 
 ## Açık kalanlar
 
