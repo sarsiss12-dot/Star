@@ -1,0 +1,6 @@
+✓ C9-1 · iki kendi kapısı arası 0,1 maliyetli atlama; ayar kapalı / savaş / sahipsiz sistem kapalı; müttefik v
+✓ C9-2 · ikmal: kapılı kendi sistemi zaten ikmal noktası (kapı ek menzil vermez); ek ikmal yalnız vasal–derebe
+✓ C9-3 · takviye rotası kapıdan geçer; inşa tamamlanınca aynı gün yeni yol (önbellek yok), kapı kaldırılı
+✗ C10 · Hiper Röle: devletin her filosuna ×1,4 hız (süre ×1/1,4 ≈ −%28,6), ikinci röle eklemez, sistem el d
+✗ C11 · ayar kapalıyken kapı kurulamaz / AI seçmez; açıklama sahipsiz sistem kuralını söyler — AssertionErr
+GEÇEN: 3 KALAN: 2
