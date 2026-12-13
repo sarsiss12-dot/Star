@@ -11,7 +11,7 @@ Devir: `OZEL-MATERYAL-EKONOMISI0-DEVIR.md`. Kanıt: `evidence/ozel-materyal-ekon
 | A — üretim erişimi | 1–4 | `8d7eb8af` | TAMAM |
 | B — denge, sahiplik, stok | 5–8, 37–38 | `a6aed55d` | TAMAM |
 | C — AI kararları | 9–12 | `d0acbdc1` | TAMAM |
-| D — doğal ekonomi | 13, 40 | bu teslim (son commit) | 13 PASS · 40 KISMEN |
+| D — doğal ekonomi | 13, 40 | `60266dfa` (taslak PR #115) | 13 PASS · 40 KISMEN |
 
 ## 2. Madde durumu (16)
 

@@ -9,7 +9,7 @@ K0 ürün tabanı PR #114 `593aae53526d4f21d05b9f48e83cd5c3124fa441` (`claude/st
 | A | 1–4 | Commit edildi `8d7eb8af` |
 | B | 5–8, 37–38 | Commit edildi `a6aed55d` |
 | C | 9–12 | Commit edildi `d0acbdc1` |
-| D | 13, 40 | Commit edildi (bu devir) — 13 PASS, 40 KISMEN |
+| D | 13, 40 | Commit edildi `60266dfa` — 13 PASS, 40 KISMEN · taslak PR #115 → `claude/stars-fed-harita-ticaret-ux0` |
 
 ## A — yapılanlar
 
