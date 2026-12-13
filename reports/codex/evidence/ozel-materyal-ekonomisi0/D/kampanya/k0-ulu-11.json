@@ -1,0 +1,162 @@
+{
+ "root": "k0",
+ "size": "ulu",
+ "seed": 11,
+ "months": 240,
+ "elapsedDays": 7200,
+ "seconds": 97,
+ "sha": "4b35c2745490de1cef98c3f9cee2fc92bfa5fa24483443d34f886df86abaf799",
+ "loaded": true,
+ "rngAfterLoad": true,
+ "first": {
+  "nan": {
+   "day": 4320,
+   "e": 8
+  },
+  "nul": {
+   "day": 4860,
+   "e": 6
+  },
+  "aet": {
+   "day": 5610,
+   "e": 8
+  }
+ },
+ "sites": {
+  "94:nan": {
+   "day": 4320,
+   "e": 8,
+   "way": "koloni"
+  },
+  "96:nul": {
+   "day": 4860,
+   "e": 6,
+   "way": "koloni"
+  },
+  "19:nan": {
+   "day": 5490,
+   "e": 5,
+   "way": "koloni"
+  },
+  "15:aet": {
+   "day": 5610,
+   "e": 8,
+   "way": "koloni"
+  }
+ },
+ "projects": {
+  "8:nan": {
+   "n": 6,
+   "day": 6510,
+   "last": 7200
+  },
+  "5:nan": {
+   "n": 1,
+   "day": 6780,
+   "last": 6780
+  }
+ },
+ "chain": {
+  "signed": 2,
+  "aiAi": 2,
+  "loaded": 2,
+  "delivered": 2,
+  "units": 6,
+  "used": 0,
+  "lost": 0
+ },
+ "deals": [
+  {
+   "id": 59,
+   "born": 5160,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 8,
+     "to": 5,
+     "r": "nan",
+     "v": 3,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "427": {
+     "loadDay": 5160,
+     "loaded": 3,
+     "hops": 2,
+     "status": "delivered",
+     "delivered": 3,
+     "finished": 5218,
+     "useBase": 0,
+     "stockAt": 3
+    }
+   }
+  },
+  {
+   "id": 108,
+   "born": 6840,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 5,
+     "to": 6,
+     "r": "nan",
+     "v": 3,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "866": {
+     "loadDay": 6840,
+     "loaded": 3,
+     "hops": 1,
+     "status": "delivered",
+     "delivered": 3,
+     "finished": 6876.5,
+     "useBase": 0,
+     "stockAt": 3
+    }
+   }
+  }
+ ],
+ "trade": {
+  "months": 240,
+  "contracts": {
+   "p50": 4,
+   "p90": 11,
+   "max": 14
+  },
+  "aiAiContracts": {
+   "p50": 4,
+   "p90": 11,
+   "max": 14
+  },
+  "convoys": {
+   "p50": 6,
+   "p90": 14,
+   "max": 24
+  },
+  "loadedPerMonth": {
+   "p50": 51,
+   "p90": 145,
+   "max": 289
+  },
+  "atCap20": 0
+ }
+}

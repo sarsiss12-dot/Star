@@ -1,0 +1,31 @@
+{
+ "root": "candC",
+ "size": "ulu",
+ "seed": 11,
+ "months": 120,
+ "terms": 116,
+ "v": {
+  "p50": 16,
+  "p90": 16,
+  "max": 16
+ },
+ "at16": {
+  "give": 60,
+  "want": 0
+ },
+ "binding": {
+  "give": 1,
+  "want": 0
+ },
+ "bindingFree": {
+  "p50": 28,
+  "p90": 28,
+  "max": 28
+ },
+ "bindingNeed": {
+  "p50": 19,
+  "p90": 19,
+  "max": 19
+ },
+ "sha": "c7fb8b4a412f48ea"
+}

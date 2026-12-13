@@ -1,0 +1,138 @@
+{
+ "root": "k0",
+ "size": "s500",
+ "seed": 123,
+ "months": 240,
+ "elapsedDays": 7200,
+ "seconds": 885,
+ "sha": "a9de094b0a79bbdefcff0ee1620c7fd46117e85770afbaa947cf047c88dab345",
+ "loaded": true,
+ "rngAfterLoad": true,
+ "first": {
+  "nan": {
+   "day": 5190,
+   "e": 7
+  },
+  "nul": {
+   "day": 6000,
+   "e": 7
+  },
+  "neu": {
+   "day": 7110,
+   "e": 13
+  }
+ },
+ "sites": {
+  "276:nan": {
+   "day": 5190,
+   "e": 7,
+   "way": "koloni"
+  },
+  "304:nan": {
+   "day": 5880,
+   "e": 5,
+   "way": "koloni"
+  },
+  "155:nul": {
+   "day": 6000,
+   "e": 7,
+   "way": "koloni"
+  },
+  "343:nul": {
+   "day": 6180,
+   "e": 5,
+   "way": "koloni"
+  },
+  "272:nul": {
+   "day": 6900,
+   "e": 13,
+   "way": "koloni"
+  },
+  "481:neu": {
+   "day": 7110,
+   "e": 13,
+   "way": "yörünge"
+  }
+ },
+ "projects": {
+  "7:nan": {
+   "n": 6,
+   "day": 5670,
+   "last": 6210
+  },
+  "5:nan": {
+   "n": 4,
+   "day": 6150,
+   "last": 7140
+  }
+ },
+ "chain": {
+  "signed": 1,
+  "aiAi": 1,
+  "loaded": 1,
+  "delivered": 1,
+  "units": 4,
+  "used": 0,
+  "lost": 0
+ },
+ "deals": [
+  {
+   "id": 28,
+   "born": 6930,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 7,
+     "to": 3,
+     "r": "nul",
+     "v": 4,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "161": {
+     "loadDay": 6930,
+     "loaded": 4,
+     "hops": 6,
+     "status": "delivered",
+     "delivered": 4,
+     "finished": 7048.5,
+     "useBase": 0,
+     "stockAt": 0
+    }
+   }
+  }
+ ],
+ "trade": {
+  "months": 240,
+  "contracts": {
+   "p50": 1,
+   "p90": 3,
+   "max": 7
+  },
+  "aiAiContracts": {
+   "p50": 1,
+   "p90": 3,
+   "max": 7
+  },
+  "convoys": {
+   "p50": 2,
+   "p90": 6,
+   "max": 11
+  },
+  "loadedPerMonth": {
+   "p50": 0,
+   "p90": 31,
+   "max": 107
+  },
+  "atCap20": 0
+ }
+}

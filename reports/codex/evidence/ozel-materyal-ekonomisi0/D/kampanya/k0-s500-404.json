@@ -1,0 +1,345 @@
+{
+ "root": "k0",
+ "size": "s500",
+ "seed": 404,
+ "months": 240,
+ "elapsedDays": 7200,
+ "seconds": 713,
+ "sha": "814d00a26aae29d2a26d3d81567bd5690ec1fa84eb4bb6b205c9efbee551a91c",
+ "loaded": true,
+ "rngAfterLoad": true,
+ "first": {
+  "nul": {
+   "day": 2790,
+   "e": 13
+  },
+  "neu": {
+   "day": 4950,
+   "e": 5
+  },
+  "bio": {
+   "day": 5220,
+   "e": 10
+  },
+  "nan": {
+   "day": 5400,
+   "e": 8
+  },
+  "aet": {
+   "day": 6750,
+   "e": 16
+  }
+ },
+ "sites": {
+  "239:nul": {
+   "day": 2790,
+   "e": 13,
+   "way": "koloni"
+  },
+  "429:nul": {
+   "day": 4290,
+   "e": 12,
+   "way": "koloni"
+  },
+  "350:nul": {
+   "day": 4620,
+   "e": 1,
+   "way": "koloni"
+  },
+  "129:neu": {
+   "day": 4950,
+   "e": 5,
+   "way": "yörünge"
+  },
+  "184:bio": {
+   "day": 5220,
+   "e": 10,
+   "way": "koloni"
+  },
+  "359:nan": {
+   "day": 5400,
+   "e": 8,
+   "way": "koloni"
+  },
+  "357:nul": {
+   "day": 6000,
+   "e": 13,
+   "way": "koloni"
+  },
+  "449:nul": {
+   "day": 6210,
+   "e": 4,
+   "way": "koloni"
+  },
+  "212:neu": {
+   "day": 6540,
+   "e": 7,
+   "way": "yörünge"
+  },
+  "33:nan": {
+   "day": 6570,
+   "e": 13,
+   "way": "koloni"
+  },
+  "455:neu": {
+   "day": 6570,
+   "e": 12,
+   "way": "yörünge"
+  },
+  "81:aet": {
+   "day": 6750,
+   "e": 16,
+   "way": "koloni"
+  },
+  "424:nan": {
+   "day": 7140,
+   "e": 5,
+   "way": "koloni"
+  }
+ },
+ "projects": {
+  "10:bio": {
+   "n": 4,
+   "day": 5340,
+   "last": 7080
+  },
+  "5:neu": {
+   "n": 8,
+   "day": 5490,
+   "last": 7110
+  },
+  "8:nan": {
+   "n": 6,
+   "day": 5760,
+   "last": 7170
+  },
+  "5:nan": {
+   "n": 2,
+   "day": 5790,
+   "last": 6240
+  },
+  "7:bio": {
+   "n": 1,
+   "day": 6450,
+   "last": 6450
+  },
+  "7:neu": {
+   "n": 1,
+   "day": 7020,
+   "last": 7020
+  },
+  "12:neu": {
+   "n": 1,
+   "day": 7140,
+   "last": 7140
+  }
+ },
+ "chain": {
+  "signed": 5,
+  "aiAi": 5,
+  "loaded": 5,
+  "delivered": 5,
+  "units": 17,
+  "used": 3,
+  "lost": 0
+ },
+ "deals": [
+  {
+   "id": 14,
+   "born": 5610,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 8,
+     "to": 5,
+     "r": "nan",
+     "v": 3,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "43": {
+     "loadDay": 5610,
+     "loaded": 3,
+     "hops": 2,
+     "status": "delivered",
+     "delivered": 3,
+     "finished": 5659.5,
+     "useBase": 0,
+     "stockAt": 0,
+     "used": 5790
+    }
+   }
+  },
+  {
+   "id": 15,
+   "born": 6060,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 8,
+     "to": 5,
+     "r": "nan",
+     "v": 3,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "46": {
+     "loadDay": 6060,
+     "loaded": 3,
+     "hops": 2,
+     "status": "delivered",
+     "delivered": 3,
+     "finished": 6109.5,
+     "useBase": 1,
+     "stockAt": 0,
+     "used": 6240
+    }
+   }
+  },
+  {
+   "id": 16,
+   "born": 6060,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 10,
+     "to": 7,
+     "r": "bio",
+     "v": 3,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "47": {
+     "loadDay": 6060,
+     "loaded": 3,
+     "hops": 2,
+     "status": "delivered",
+     "delivered": 3,
+     "finished": 6111.5,
+     "useBase": 0,
+     "stockAt": 3,
+     "used": 6450
+    }
+   }
+  },
+  {
+   "id": 22,
+   "born": 6810,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 1,
+     "to": 2,
+     "r": "nul",
+     "v": 4,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "66": {
+     "loadDay": 6810,
+     "loaded": 4,
+     "hops": 5,
+     "status": "delivered",
+     "delivered": 4,
+     "finished": 6916,
+     "useBase": 0,
+     "stockAt": 0
+    }
+   }
+  },
+  {
+   "id": 23,
+   "born": 6960,
+   "once": true,
+   "gift": false,
+   "borsa": null,
+   "legs": [
+    {
+     "e": 1,
+     "to": 2,
+     "r": "nul",
+     "v": 4,
+     "ai": [
+      true,
+      true
+     ]
+    }
+   ],
+   "status": [
+    "expired"
+   ],
+   "convoys": {
+    "71": {
+     "loadDay": 6960,
+     "loaded": 4,
+     "hops": 5,
+     "status": "delivered",
+     "delivered": 4,
+     "finished": 7066,
+     "useBase": 0,
+     "stockAt": 4
+    }
+   }
+  }
+ ],
+ "trade": {
+  "months": 240,
+  "contracts": {
+   "p50": 1,
+   "p90": 2,
+   "max": 3
+  },
+  "aiAiContracts": {
+   "p50": 1,
+   "p90": 2,
+   "max": 3
+  },
+  "convoys": {
+   "p50": 0,
+   "p90": 4,
+   "max": 8
+  },
+  "loadedPerMonth": {
+   "p50": 0,
+   "p90": 28,
+   "max": 89
+  },
+  "atCap20": 0
+ }
+}

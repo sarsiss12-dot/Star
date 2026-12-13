@@ -1,0 +1,44 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":890,"buildMs":960,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":1076,"buildMs":1144,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":7.1,"p95":7.1,"max":7.1},"longtask":{"n":2,"med":76,"p95":76,"max":76},"heapMB":21,"dom":807,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":66,"p95":66,"max":66},"refresh":{"n":1,"med":1.8,"p95":1.8,"max":1.8},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":23,"dom":768,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":55.1,"p95":55.1,"max":55.1},"refresh":{"n":1,"med":4.1,"p95":4.1,"max":4.1},"longtask":{"n":4,"med":69,"p95":79,"max":79},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":21,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+SYNC {"label":"FH-A35-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":707,"buildMs":762,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":834,"buildMs":877,"diff":[],"leak":[]}
+PASS FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı
+PASS FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+PASS FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+SYNC {"label":"FH-A35-uygula","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":695,"buildMs":748,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-uygula","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":810,"buildMs":855,"diff":[],"leak":[]}
+PASS FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez
+SYNC {"label":"FH-B34-fikstur","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":979,"buildMs":1034,"diff":[],"leak":[]}
+SYNC {"label":"FH-B34-fikstur","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1141,"buildMs":1239,"diff":[],"leak":[]}
+PASS FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)
+PASS FH-B34 · H orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+PASS FH-B34 · B orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+PASS FH-B34 · C orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+SYNC {"label":"FH-C36-fikstur","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":646,"buildMs":663,"diff":[],"leak":[]}
+SYNC {"label":"FH-C36-fikstur","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":784,"buildMs":839,"diff":[],"leak":[]}
+PASS FH-C36 · host fikstürü: Konsey borsası, host / B / C limanları, C ilanı (40 Mineral, tek sefer)
+PASS FH-C36 · B borsa satırında host kanonik rota / ETA ("tahmini · host hesabı"); host dünyası değişmez
+PASS FH-C36 · uyuşmayan rev / karşılık: eski değer "yeniden hesaplanıyor"; gerçek teklif sonrası yeni karşılığın host rotası
+PASS FH-C36 · yanıt gelip panel yeniden çizilince teklif taslağı (miktar) ve kaydırma korunur
+SYNC {"label":"FH-C39-29","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":522,"buildMs":573,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-29","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":659,"buildMs":721,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-kopma","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":790,"buildMs":846,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-kopma","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":936,"buildMs":982,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-yenileme","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":549,"buildMs":622,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-yenileme","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":711,"buildMs":773,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-31","who":"B","e":1,"rev":[16,16],"mirrorEq":true,"revMs":633,"buildMs":689,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-31","who":"C","e":2,"rev":[15,15],"mirrorEq":true,"revMs":801,"buildMs":845,"diff":[],"leak":[]}
+PASS FH-C39 · aynı kişi + ilan + neden 0 / 29 / 30 / 31: B GÜNLÜK ve host kartı 0 ve 30. günde; aynı oda kopma ve sayfa yenileme tekrar üretmez
+SYNC {"label":"FH-C39-iptal","who":"B","e":1,"rev":[17,17],"mirrorEq":true,"revMs":356,"buildMs":414,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-iptal","who":"C","e":2,"rev":[17,17],"mirrorEq":true,"revMs":535,"buildMs":601,"diff":[],"leak":[]}
+PASS FH-C39 · başka ilan / başka neden görünür; gizlenen kart bekleyen teklifi reddetmez, Borsa'dan erişilir
+SYNC {"label":"FH-C39-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":178,"buildMs":245,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":328,"buildMs":398,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-40","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":657,"buildMs":712,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-40","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":811,"buildMs":869,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-60","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":301,"buildMs":370,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-60","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":478,"buildMs":535,"diff":[],"leak":[]}
+PASS FH-C39 · kayıttan yeni oda: B için aynı neden 10. gün kısılır, 30. gün görünür; bekleyen teklif ve geçmiş korunur
+GEÇEN: 16 KALAN: 0

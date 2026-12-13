@@ -1,0 +1,170 @@
+{
+ "root": "k0",
+ "size": "s500",
+ "seed": 11,
+ "months": 240,
+ "elapsedDays": 7200,
+ "seconds": 678,
+ "sha": "7694b5c092ac489c4675cfd33209711bae547589c9123eab19e730c49ca0291a",
+ "loaded": true,
+ "rngAfterLoad": true,
+ "first": {
+  "nan": {
+   "day": 2550,
+   "e": 8
+  },
+  "nul": {
+   "day": 4140,
+   "e": 16
+  },
+  "bio": {
+   "day": 4470,
+   "e": 5
+  },
+  "aet": {
+   "day": 4830,
+   "e": 8
+  },
+  "neu": {
+   "day": 6060,
+   "e": 4
+  },
+  "exp": {
+   "day": 7050,
+   "e": 14
+  }
+ },
+ "sites": {
+  "460:nan": {
+   "day": 2550,
+   "e": 8,
+   "way": "koloni"
+  },
+  "355:nul": {
+   "day": 4140,
+   "e": 16,
+   "way": "koloni"
+  },
+  "309:bio": {
+   "day": 4470,
+   "e": 5,
+   "way": "koloni"
+  },
+  "393:nul": {
+   "day": 4620,
+   "e": 6,
+   "way": "koloni"
+  },
+  "449:aet": {
+   "day": 4830,
+   "e": 8,
+   "way": "koloni"
+  },
+  "3:nan": {
+   "day": 5130,
+   "e": 8,
+   "way": "koloni"
+  },
+  "219:nul": {
+   "day": 5400,
+   "e": 10,
+   "way": "koloni"
+  },
+  "34:nul": {
+   "day": 5670,
+   "e": 10,
+   "way": "koloni"
+  },
+  "253:nul": {
+   "day": 6000,
+   "e": 3,
+   "way": "koloni"
+  },
+  "412:neu": {
+   "day": 6060,
+   "e": 4,
+   "way": "yörünge"
+  },
+  "37:nan": {
+   "day": 6150,
+   "e": 10,
+   "way": "koloni"
+  },
+  "279:nul": {
+   "day": 6270,
+   "e": 1,
+   "way": "koloni"
+  },
+  "0:nul": {
+   "day": 6510,
+   "e": 4,
+   "way": "koloni"
+  },
+  "485:neu": {
+   "day": 6750,
+   "e": 11,
+   "way": "yörünge"
+  },
+  "188:neu": {
+   "day": 6840,
+   "e": 6,
+   "way": "yörünge"
+  },
+  "126:exp": {
+   "day": 7050,
+   "e": 14,
+   "way": "yörünge"
+  }
+ },
+ "projects": {
+  "8:nan": {
+   "n": 28,
+   "day": 3180,
+   "last": 6810
+  },
+  "10:nan": {
+   "n": 2,
+   "day": 6330,
+   "last": 6720
+  },
+  "4:neu": {
+   "n": 2,
+   "day": 6600,
+   "last": 6960
+  }
+ },
+ "chain": {
+  "signed": 0,
+  "aiAi": 0,
+  "loaded": 0,
+  "delivered": 0,
+  "units": 0,
+  "used": 0,
+  "lost": 0
+ },
+ "deals": [],
+ "trade": {
+  "months": 240,
+  "contracts": {
+   "p50": 2,
+   "p90": 4,
+   "max": 6
+  },
+  "aiAiContracts": {
+   "p50": 2,
+   "p90": 4,
+   "max": 6
+  },
+  "convoys": {
+   "p50": 2,
+   "p90": 6,
+   "max": 12
+  },
+  "loadedPerMonth": {
+   "p50": 0,
+   "p90": 56,
+   "max": 116
+  },
+  "atCap20": 0
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "root": "candC",
+ "size": "s500",
+ "seed": 11,
+ "months": 240,
+ "elapsedDays": 7200,
+ "seconds": 704,
+ "sha": "7e13149a6fe04f0dbd11be3cb26603bc644d7b8955de3bc961fe2140ad4158e6",
+ "loaded": true,
+ "rngAfterLoad": true,
+ "first": {
+  "exp": {
+   "day": 1440,
+   "e": 7
+  },
+  "aet": {
+   "day": 2190,
+   "e": 5
+  },
+  "qcr": {
+   "day": 2280,
+   "e": 12
+  },
+  "nan": {
+   "day": 3420,
+   "e": 8
+  },
+  "bio": {
+   "day": 3960,
+   "e": 12
+  },
+  "neu": {
+   "day": 3990,
+   "e": 11
+  },
+  "nul": {
+   "day": 4620,
+   "e": 10
+  }
+ },
+ "sites": {
+  "274:exp": {
+   "day": 1440,
+   "e": 7,
+   "way": "yörünge"
+  },
+  "349:exp": {
+   "day": 1800,
+   "e": 5,
+   "way": "yörünge"
+  },
+  "381:aet": {
+   "day": 2190,
+   "e": 5,
+   "way": "yörünge"
+  },
+  "233:qcr": {
+   "day": 2280,
+   "e": 12,
+   "way": "yörünge"
+  },
+  "433:exp": {
+   "day": 2880,
+   "e": 6,
+   "way": "yörünge"
+  },
+  "43:aet": {
+   "day": 3090,
+   "e": 10,
+   "way": "yörünge"
+  },
+  "67:qcr": {
+   "day": 3330,
+   "e": 14,
+   "way": "yörünge"
+  },
+  "179:nan": {
+   "day": 3420,
+   "e": 8,
+   "way": "koloni"
+  },
+  "150:exp": {
+   "day": 3480,
+   "e": 16,
+   "way": "yörünge"
+  },
+  "92:qcr": {
+   "day": 3630,
+   "e": 11,
+   "way": "yörünge"
+  },
+  "392:qcr": {
+   "day": 3690,
+   "e": 2,
+   "way": "yörünge"
+  },
+  "287:aet": {
+   "day": 3810,
+   "e": 12,
+   "way": "yörünge"
+  },
+  "305:aet": {
+   "day": 3810,
+   "e": 2,
+   "way": "yörünge"
+  },
+  "194:exp": {
+   "day": 3900,
+   "e": 13,
+   "way": "yörünge"
+  },
+  "461:bio": {
+   "day": 3960,
+   "e": 12,
+   "way": "koloni"
+  },
+  "485:neu": {
+   "day": 3990,
+   "e": 11,
+   "way": "yörünge"
+  },
+  "460:nan": {
+   "day": 4230,
+   "e": 8,
+   "way": "koloni"
+  },
+  "99:qcr": {
+   "day": 4320,
+   "e": 13,
+   "way": "yörünge"
+  },
+  "451:exp": {
+   "day": 4440,
+   "e": 11,
+   "way": "yörünge"
+  },
+  "309:bio": {
+   "day": 4530,
+   "e": 5,
+   "way": "koloni"
+  },
+  "219:nul": {
+   "day": 4620,
+   "e": 10,
+   "way": "koloni"
+  },
+  "393:nul": {
+   "day": 4710,
+   "e": 6,
+   "way": "koloni"
+  },
+  "126:exp": {
+   "day": 4890,
+   "e": 14,
+   "way": "yörünge"
+  },
+  "226:exp": {
+   "day": 5040,
+   "e": 8,
+   "way": "yörünge"
+  },
+  "27:aet": {
+   "day": 5100,
+   "e": 3,
+   "way": "yörünge"
+  },
+  "449:aet": {
+   "day": 5310,
+   "e": 8,
+   "way": "koloni"
+  },
+  "253:nul": {
+   "day": 5370,
+   "e": 3,
+   "way": "koloni"
+  },
+  "59:neu": {
+   "day": 5550,
+   "e": 4,
+   "way": "yörünge"
+  },
+  "0:nul": {
+   "day": 5790,
+   "e": 3,
+   "way": "koloni"
+  },
+  "436:qcr": {
+   "day": 5880,
+   "e": 8,
+   "way": "yörünge"
+  },
+  "355:nul": {
+   "day": 6720,
+   "e": 6,
+   "way": "koloni"
+  },
+  "279:nul": {
+   "day": 7050,
+   "e": 1,
+   "way": "koloni"
+  },
+  "382:nan": {
+   "day": 7140,
+   "e": 6,
+   "way": "koloni"
+  }
+ },
+ "projects": {
+  "12:qcr": {
+   "n": 15,
+   "day": 3480,
+   "last": 7110
+  },
+  "5:exp": {
+   "n": 16,
+   "day": 3600,
+   "last": 6390
+  },
+  "8:nan": {
+   "n": 16,
+   "day": 3690,
+   "last": 5490
+  },
+  "6:exp": {
+   "n": 46,
+   "day": 3780,
+   "last": 7080
+  },
+  "11:qcr": {
+   "n": 4,
+   "day": 4260,
+   "last": 6600
+  },
+  "12:bio": {
+   "n": 12,
+   "day": 4350,
+   "last": 7200
+  },
+  "4:exp": {
+   "n": 1,
+   "day": 4410,
+   "last": 4410
+  },
+  "14:qcr": {
+   "n": 8,
+   "day": 4470,
+   "last": 6660
+  },
+  "5:bio": {
+   "n": 16,
+   "day": 4770,
+   "last": 6540
+  },
+  "11:exp": {
+   "n": 2,
+   "day": 4860,
+   "last": 5550
+  },
+  "13:qcr": {
+   "n": 12,
+   "day": 4980,
+   "last": 6570
+  },
+  "13:exp": {
+   "n": 7,
+   "day": 5160,
+   "last": 5670
+  },
+  "7:exp": {
+   "n": 2,
+   "day": 5550,
+   "last": 6630
+  },
+  "8:exp": {
+   "n": 26,
+   "day": 5550,
+   "last": 7110
+  },
+  "2:qcr": {
+   "n": 2,
+   "day": 5730,
+   "last": 5730
+  },
+  "11:neu": {
+   "n": 3,
+   "day": 5970,
+   "last": 6870
+  },
+  "8:qcr": {
+   "n": 9,
+   "day": 6300,
+   "last": 7200
+  },
+  "14:exp": {
+   "n": 6,
+   "day": 6540,
+   "last": 6720
+  },
+  "1:qcr": {
+   "n": 1,
+   "day": 6780,
+   "last": 6780
+  },
+  "1:exp": {
+   "n": 1,
+   "day": 6780,
+   "last": 6780
+  },
+  "4:neu": {
+   "n": 1,
+   "day": 6930,
+   "last": 6930
+  },
+  "3:exp": {
+   "n": 2,
+   "day": 7200,
+   "last": 7200
+  }
+ },
+ "chain": {
+  "signed": 0,
+  "aiAi": 0,
+  "loaded": 0,
+  "delivered": 0,
+  "units": 0,
+  "used": 0,
+  "lost": 0
+ },
+ "deals": [],
+ "trade": {
+  "months": 240,
+  "contracts": {
+   "p50": 1,
+   "p90": 2,
+   "max": 2
+  },
+  "aiAiContracts": {
+   "p50": 1,
+   "p90": 2,
+   "max": 2
+  },
+  "convoys": {
+   "p50": 0,
+   "p90": 3,
+   "max": 6
+  },
+  "loadedPerMonth": {
+   "p50": 0,
+   "p90": 29,
+   "max": 55
+  },
+  "atCap20": 0
+ }
+}

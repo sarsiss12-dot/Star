@@ -1,0 +1,4 @@
+K0:
+{"in":0,"T":{"total":1,"colonyUsed":0.1,"colonyStaffing":0.2,"colonySlots":0.1,"strategicStructureIssue":0},"N":{"colonyUsed":241,"colonyStaffing":123,"colonySlots":118,"strategicStructureIssue":3}}
+aday:
+{"in":0,"T":{"strategicStructureIssue":0.1,"total":55.4,"colonyUsed":1.1,"colonyStaffing":2.7,"colonySlots":0.1,"aiBuildingDelta":52,"aiEconomyPlan":26.8,"aiDemolitionChoice":54,"empireIncome":46.4},"N":{"strategicStructureIssue":4,"colonyUsed":2438,"colonyStaffing":2333,"colonySlots":105,"aiBuildingDelta":200,"aiEconomyPlan":17,"aiDemolitionChoice":17,"empireIncome":208}}
