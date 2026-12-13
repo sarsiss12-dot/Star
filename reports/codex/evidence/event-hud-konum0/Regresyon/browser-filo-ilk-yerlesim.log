@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: geçici uyarı filo düğmelerini örtmüyor
+    at checks (/workspace/Star-event-hud-konum0/tests/browser-filo-hizli-secim0.cjs:115:7)
+    at async main (/workspace/Star-event-hud-konum0/tests/browser-filo-hizli-secim0.cjs:228:7) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

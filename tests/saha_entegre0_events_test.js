@@ -37,14 +37,14 @@ test('F1 TÜMÜNÜ KENARA AL: karar verilmez, ödül uygulanmaz, teklif reddedil
   const h=game({});const r=J(h,`(()=>{AUTO_EVENT=false;const evs=EVENTS.filter(e=>e.ch&&e.ch.length>1&&!e.chain);UI.event(evs[0]);UI.closeModal();UI.event(evs[1]);UI.closeModal();
     const an=ANOMALIES.find(a=>a.ch&&a.ch.length>1)||ANOMALIES[0];UI.anomaly(an,G.sys[G.p.home]);UI.closeModal();
     const O=G.emps.find(o=>o.ai&&!o.dead&&!o.wild);UI.notify({kind:'wardec',title:'SAVAŞ İLANI',sub:'test',ico:'⚔',cls:'war',data:O.id,key:'wardec:t'});
-    UI.drawInbox();const card=/data-a="noteStashAll"/.test(document.getElementById('inbox').innerHTML);
+    UI.drawInbox();const compact=!/data-a="noteStashAll"/.test(document.getElementById('inbox').innerHTML);
     const res=JSON.stringify(G.p.res),before=G.inbox.map(n=>n.uid),pend=typeof DiplomaticInbox!=='undefined'?DiplomaticInbox.pending():0;
     const out=UI.noteStashAll();UI.drawInbox();
     const keep=before.every(u=>G.inbox.some(n=>n.uid===u)||false),hidden=G.inbox.filter(n=>before.includes(n.uid)).every(n=>n.hidden);
     UI.act('topStatus');const list=document.getElementById('modal').innerHTML;UI.closeModal();
-    return {card,out,keep,hidden,res:res===JSON.stringify(G.p.res),pend2:typeof DiplomaticInbox!=='undefined'?DiplomaticInbox.pending():0,pend,
+    return {compact,out,keep,hidden,res:res===JSON.stringify(G.p.res),pend2:typeof DiplomaticInbox!=='undefined'?DiplomaticInbox.pending():0,pend,
       strip:(G.inbox||[]).filter(n=>!n.hidden).length,inList:/SAVAŞ İLANI/.test(list)&&list.includes(evs[0].n)};})()`);
-  assert.equal(r.card,true,'şeritte TÜMÜNÜ KENARA AL kartı');assert.equal(r.res,true,'kaynak / ödül değişmedi');assert.equal(r.keep,true,'kayıt silinmedi');assert.equal(r.hidden,true,'kartlar gizlendi');
+  assert.equal(r.compact,true,'büyük toplu gizleme kartı artık şeritte değil');assert.equal(r.res,true,'kaynak / ödül değişmedi');assert.equal(r.keep,true,'kayıt silinmedi');assert.equal(r.hidden,true,'kartlar gizlendi');
   assert.equal(r.strip,0,'şerit boş');assert.ok(r.pend2>=r.pend,'bekleyen teklif sayısı düşmedi');assert.equal(r.inList,true,'☰ listesinde olay ve savaş bildirimi');});
 test('E6 MP lobi: BİLİM ANOMALİLERİ host configure ile kabul / ret; "normal" yazılmaz; Kapalı oyunda normal anomali yok; 500 sistemde Seyrek ≈ %10, Normal ≈ %42',()=>{
   const fs=require('fs');const h=runtime({root:ROOT});let n=0;h.sb.rand=k=>crypto.createHash('sha256').update(String(n++)).digest('hex').slice(0,k*2);

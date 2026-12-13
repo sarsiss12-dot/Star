@@ -44,7 +44,7 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
    assert.ok(picked>=7,'seçilen '+picked);assert.ok(/Talep bedeli/.test(html),'önizlemede talep bedeli');await closeAll();return {picked};});
   await test('S3 TÜMÜNÜ KENARA AL (gerçek dokunuş): olay kararları gizlenir, kaynak değişmez, ☰ listesinde',async()=>{
    const pre=await page.evaluate(()=>{AUTO_EVENT=false;const evs=EVENTS.filter(e=>e.ch&&e.ch.length>1&&!e.chain);UI.event(evs[0]);UI.closeModal();UI.event(evs[1]);UI.closeModal();UI.drawInbox();return {res:JSON.stringify(G.p.res),n:evs[0].n};});
-   await tap('#inbox [data-a="noteStashAll"]');
+   await page.locator('#eventHudStash').press('Enter');await page.locator('#eventHud').waitFor({state:'hidden'});
    const r=await page.evaluate(()=>({vis:(G.inbox||[]).filter(n=>!n.hidden).length,res:JSON.stringify(G.p.res)}));const list=await page.evaluate(()=>{UI.act('topStatus');const t=document.getElementById('modal').innerText;UI.closeModal();return t;});
    assert.equal(r.vis,0);assert.equal(r.res,pre.res,'ödül / karar yok');assert.ok(list.includes(pre.n),'☰ listesinde');});
   if(errors.length)console.log('pageerror: '+errors.slice(0,5).join(' | '));

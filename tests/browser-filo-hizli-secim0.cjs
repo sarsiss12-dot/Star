@@ -27,8 +27,8 @@ function setup({size,ai}){
   $('title').classList.add('hidden');
   enterGame(true);
   LOOP.on=false;
-  UI.setSpeed(0);
   UI.closeModal();
+  UI.setSpeed(0);
   const home=G.sys[G.p.home];
   const far=G.sys.reduce((a,b)=>Math.hypot(b.x-home.x,b.y-home.y)>Math.hypot(a.x-home.x,a.y-home.y)?b:a,home);
   const add=(name,sys=home.id,e=G.p,ships=['kor'])=>newFleet(e,sys,ships.map(c=>({c})),name);
@@ -58,9 +58,11 @@ async function checks(browser,url){
       assert.equal(await page.locator('#fleetQuickbar').isHidden(),true);
       const select=(id)=>page.evaluate(id=>{View.sel=G.fleets.find(f=>f.id===id);UI.tab('filo');},id);
       const touch=selector=>page.locator(selector).tap();
-      await page.evaluate(()=>document.body.addEventListener('click',e=>{
-        if(e.target.closest('#fleetQuickbar,.fleetQuickHead'))(window.fqInput??=[]).push(e.isTrusted);
-      }));
+      await page.evaluate(()=>{
+        const record=(selector,e)=>{if(e.target.closest(selector))(window.fqInput??=[]).push(e.isTrusted);};
+        document.body.addEventListener('click',e=>record('.fleetQuickHead',e));
+        document.body.addEventListener('pointerup',e=>record('#fleetQuickbar button',e));
+      });
       await touch(pin);
       assert.equal(await page.locator(pin).getAttribute('aria-pressed'),'true');
       await touch(pin);
@@ -101,6 +103,7 @@ async function checks(browser,url){
       for(const id of ids.extra){await select(id);await touch(pin);}
       await touch(pick(ids.near));
       await page.evaluate(()=>{UI.alert('Bildirim konumu kontrolü','sci');});
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
       const layout=await page.locator('#fleetQuickbar').evaluate(el=>{
         const box=n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
         return {bar:box(el),width:el.clientWidth,scrollWidth:el.scrollWidth,
@@ -110,7 +113,17 @@ async function checks(browser,url){
       assert(layout.scrollWidth>layout.width,'yatay taşma kaydırılabilir');
       assert(layout.bar.left>=layout.tools.right-1 && layout.bar.right<layout.sidebar.left);
       assert(layout.bar.top>=layout.top.bottom && layout.bar.bottom<=layout.time.top);
-      assert(layout.bar.bottom<=layout.alert.top && layout.buttons.every(b=>b.height>=44));
+      const overlap=layout.bar.left<layout.alert.right&&layout.bar.right>layout.alert.left&&
+        layout.bar.top<layout.alert.bottom&&layout.bar.bottom>layout.alert.top;
+      assert(!overlap,'geçici uyarı filo düğmelerini örtmüyor '+JSON.stringify(layout));
+      assert(layout.buttons.every(b=>b.width===86&&b.height===40),'K0 kompakt filo kartları 86×40');
+      const trace=await page.evaluateHandle(()=>{
+        const rows=[];
+        for(const type of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(type,e=>{
+          rows.push([type,e.target.closest('#fleetQuickbar button')?.dataset.x||e.target.id||e.target.tagName,e.clientX,e.clientY,e.detail,e.pointerId]);
+        },true);
+        return rows;
+      });
       const devtools=await ctx.newCDPSession(page);
       const y=layout.bar.top+22,x=layout.bar.right-22,fingers=[{x,y}];
       await devtools.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:fingers});
@@ -119,7 +132,9 @@ async function checks(browser,url){
       await page.waitForFunction(()=>$('fleetQuickbar').scrollLeft>30);
       assert.equal(await page.evaluate(()=>View.sel.id),ids.near,'kaydırma filo değiştirmedi');
       await touch(pick(ids.extra.at(-1)));
-      assert.equal(await page.evaluate(()=>View.sel.id),ids.extra.at(-1));
+      await page.waitForFunction(id=>View.sel.id===id,ids.extra.at(-1),{timeout:1000}).catch(async error=>{
+        console.error('Kaydırmadan sonra seçim',JSON.stringify(await trace.jsonValue()));throw error;
+      });
       await touch(pick(ids.near));
       const trusted=await page.evaluate(()=>window.fqInput);
       assert(trusted.length>=15 && trusted.every(Boolean));
@@ -136,7 +151,7 @@ async function checks(browser,url){
 async function perf(browser,url){
   assert(baseline,'STARS_FQ_LEGACY gerekli');
   const phases=[['AA','AAAA'],['ABBA','ABBA'],['BAAB','BAAB']];
-  const matchPins=process.env.STARS_FQ_MATCH_PINS==='1';
+  const matchPins=process.env.STARS_FQ_MATCH_PINS==='1',eventHud=process.env.STARS_FQ_EVENT_HUD==='1';
   const all=[];
   function percentile(samples,p){
     const a=[...samples].sort((a,b)=>a-b);
@@ -150,15 +165,19 @@ async function perf(browser,url){
         const page=await ctx.newPage();
         await page.goto(url+arm+'/');
         await page.evaluate(setup,{size,ai});
-        const observed=await page.evaluate(async pinned=>{
+        const observed=await page.evaluate(async ({pinned,eventHud})=>{
           if(pinned){
             for(const f of [fq.near,fq.distant,...fq.extra]){View.sel=f;UI.act('fleetQuickPin',String(f.id));}
             UI.act('fleetQuickSelect',String(fq.near.id));
           }
           View.selSys=null;
+          if(eventHud){
+            for(let i=0;i<6;i++)UI.notify({kind:'hudPerf',key:'hud-perf-'+i,title:'HUD ölçümü '+i,sub:'Açık bildirim'});
+            UI.drawInbox();
+          }
           const save=serialize(),rng=RND_STATE;
           const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(save)))].map(n=>n.toString(16).padStart(2,'0')).join('');
-          await new Promise(done=>setTimeout(done,650));
+          await new Promise(done=>setTimeout(done,eventHud?240:650));
           const draw=[],frame=[],ui=[],quick=[];
           const track=(o,name,rows)=>{
             const fn=o[name];
@@ -168,22 +187,42 @@ async function perf(browser,url){
           const undo=[track(View,'draw',draw),track(UI,'tick',ui),track(UI,'fleetQuickRefresh',quick)];
           await new Promise(done=>{
             let prev;
-            const sample=t=>{if(prev!==undefined)frame.push(t-prev);prev=t;if(frame.length<72)requestAnimationFrame(sample);else done();};
+            const sample=t=>{if(prev!==undefined)frame.push(t-prev);prev=t;if(frame.length<(eventHud?28:72))requestAnimationFrame(sample);else done();};
             requestAnimationFrame(sample);
           });
           for(const f of undo)f();
-          const batch=[];
-          if(pinned)for(let i=0;i<20;i++){
+          const batch=[],hudTick=[];
+          if(eventHud)for(let i=0;i<16;i++){
+            const t=performance.now();
+            for(let j=0;j<25;j++)UI.tick();
+            hudTick.push((performance.now()-t)/25);
+          }
+          if(pinned&&!eventHud)for(let i=0;i<20;i++){
             const t=performance.now();for(let j=0;j<300;j++)UI.fleetQuickRefresh();batch.push((performance.now()-t)/300);
           }
-          return {hash,rng,draw,frame,ui,quick,batch,systems:G.sys.length,pins:pinned?UI.fleetQuickState().pins.size:0};
-        },matchPins||arm==='B');
+          return {hash,rng,draw,frame,ui,quick,batch,hudTick,systems:G.sys.length,pins:pinned?UI.fleetQuickState().pins.size:0,
+            notices:document.querySelectorAll('#inbox .nCard:not(.nStash)').length};
+        },{pinned:matchPins||arm==='B',eventHud});
+        if(eventHud&&arm==='B'&&!runs.some(r=>r.drag)){
+          const grip=await page.locator('#eventHudGrip').boundingBox();
+          const x=grip.x+grip.width/2,y=grip.y+grip.height/2;
+          await page.mouse.move(x,y);await page.mouse.down();
+          await page.evaluate(()=>{
+            window.hudFrames=[];let t0;
+            window.hudSampling=true;
+            function frame(t){if(t0!==undefined)hudFrames.push(t-t0);t0=t;if(hudSampling)requestAnimationFrame(frame);}
+            requestAnimationFrame(frame);
+          });
+          const t=process.hrtime.bigint();
+          await page.mouse.move(x-65,y+100,{steps:18});await page.mouse.up();
+          observed.drag={wallMs:Number(process.hrtime.bigint()-t)/1e6,frames:await page.evaluate(()=>{hudSampling=false;return hudFrames;})};
+        }
         runs.push({phase,arm,...observed});
         console.log(size,phase,arm,'draw p95',percentile(observed.draw,.95),'frame p95',percentile(observed.frame,.95));
       }finally{await ctx.close();}
     }
     assert(runs.every(r=>r.hash===runs[0].hash&&r.rng===runs[0].rng),'karşılaştırma aynı Save8 ve RNG ile başlamalı');
-    const stats=rows=>Object.fromEntries(['draw','frame','ui','quick','batch'].filter(k=>rows.some(r=>r[k].length)).map(k=>{
+    const stats=rows=>Object.fromEntries(['draw','frame','ui','quick','batch','hudTick'].filter(k=>rows.some(r=>r[k].length)).map(k=>{
       const samples=rows.flatMap(r=>r[k]);return [k,{n:samples.length,median:percentile(samples,.5),p95:percentile(samples,.95)}];
     }));
     const summary={AA:runs.filter(r=>r.phase==='AA').map(r=>stats([r])),

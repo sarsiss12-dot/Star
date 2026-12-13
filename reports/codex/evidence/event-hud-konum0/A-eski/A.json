@@ -1,0 +1,118 @@
+[
+  {
+    "stage": "A",
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "before": {
+      "x": 38,
+      "y": 36,
+      "width": 408,
+      "height": 38
+    },
+    "moved": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 38
+    },
+    "next": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 80
+    },
+    "returned": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 38
+    },
+    "remembered": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 38
+    },
+    "clipped": {
+      "x": 43,
+      "y": 330,
+      "width": 239,
+      "height": 108
+    },
+    "actualOpacity": "0.2",
+    "interruption": "pointercancel + multitouch",
+    "saveRngEqual": true,
+    "cameraEqual": true,
+    "oldSaveProof": {
+      "event": "ev:e1",
+      "speed": 0,
+      "sha256": "1a1cafc21fe20009519703ef2deb9ea8f3de7f82eb9047cd3d45081e488b302c",
+      "loaded": {
+        "x": 38,
+        "y": 148,
+        "width": 408,
+        "height": 96
+      },
+      "saveRngEqual": true
+    }
+  },
+  {
+    "stage": "A",
+    "width": 1280,
+    "height": 720,
+    "touch": false,
+    "before": {
+      "x": 273,
+      "y": 44,
+      "width": 423,
+      "height": 38
+    },
+    "moved": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 38
+    },
+    "next": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 80
+    },
+    "returned": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 38
+    },
+    "remembered": {
+      "x": 245,
+      "y": 98,
+      "width": 423,
+      "height": 38
+    },
+    "clipped": {
+      "x": 275,
+      "y": 130,
+      "width": 423,
+      "height": 133.25
+    },
+    "actualOpacity": "0.2",
+    "interruption": "window blur",
+    "saveRngEqual": true,
+    "cameraEqual": true,
+    "oldSaveProof": {
+      "event": "ev:e1",
+      "speed": 0,
+      "sha256": "1a1cafc21fe20009519703ef2deb9ea8f3de7f82eb9047cd3d45081e488b302c",
+      "loaded": {
+        "x": 267,
+        "y": 140,
+        "width": 423,
+        "height": 96
+      },
+      "saveRngEqual": true
+    }
+  }
+]

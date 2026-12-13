@@ -1,0 +1,3 @@
+PASS: İncelenen HUD değişiklikleri çıkarıldığında arşivlenmiş koruma zinciri eşit.
+PASS negatif kontrol: Yetkisiz outline-offset:-3px değişikliği reddedildi.
+PASS negatif kontrol: Yetkisiz #timepod{ değişikliği reddedildi.

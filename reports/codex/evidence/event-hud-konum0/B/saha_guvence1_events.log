@@ -1,0 +1,5 @@
+✓ D1 MP: host CFG.randomEvents=false → G.cfg.randomEvents false; 24 ayda rastgele hikâye olayı yok; anomali sistemleri (Normal) yerinde; paket kaydı → yükleme ayarı korur
+✓ D1b karşı kontrol: randomEvents açık + BİLİM ANOMALİLERİ Kapalı → anomali sistemi yok, hikâye olayları açık (iki ayar bağımsız)
+✓ D2 TÜMÜNÜ KENARA AL: karar bekleyen iki olay sonuçlanmaz; Save8 → yükleme sonrası iki kayıt hâlâ yerinde, karar verilmemiş
+✓ D3 akıllı duraklatma: kenara alınan karar kartı (G.inbox'ta gizli) belirteci kalıcı kilit değildir — açık hız komutu görür; varsayılan karar sınırı 1×
+GEÇEN: 4 KALAN: 0

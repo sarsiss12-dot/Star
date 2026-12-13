@@ -1,0 +1,7 @@
+Kaydırmadan sonra seçim [["pointerdown","43",396,79,0,16],["pointerup","fleetQuickbar",236,79,0,16],["pointerdown","47",375,77,0,17],["pointerup","47",375,77,0,17]]
+page.waitForFunction: Timeout 1000ms exceeded.
+    at checks (/workspace/Star-event-hud-konum0/tests/browser-filo-hizli-secim0.cjs:133:18)
+    at async main (/workspace/Star-event-hud-konum0/tests/browser-filo-hizli-secim0.cjs:238:7) {
+  log: [],
+  name: 'TimeoutError'
+}

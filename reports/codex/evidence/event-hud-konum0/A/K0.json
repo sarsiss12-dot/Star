@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "K0",
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "before": {
+      "x": 57,
+      "y": 36,
+      "width": 380,
+      "height": 44
+    },
+    "after": {
+      "x": 57,
+      "y": 36,
+      "width": 380,
+      "height": 44
+    },
+    "shifted": {
+      "x": 57,
+      "y": 82,
+      "width": 380,
+      "height": 44
+    },
+    "fleet": {
+      "x": 46,
+      "y": 36,
+      "width": 86,
+      "height": 40
+    }
+  }
+]

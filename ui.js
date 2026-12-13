@@ -2331,6 +2331,7 @@ const UI = {
     for(const [id,f] of pins)if(!this.fleetQuickOwn(f))pins.delete(id);
     if(q.highlight!==View.sel?.id || !pins.has(q.highlight))q.highlight=null;
     bar.hidden=!pins.size;
+    this.fleetHudVisible?.(!bar.hidden);
     const markup=[...pins].map(([id,f])=>{
       const name=esc(f.name), selected=View.sel===f;
       const power=globalThis.MP6Stars?.S.started?globalThis.MP1Join?.game?.view?.fleets?.[id]?.pw:fleetPower(f);
@@ -8080,10 +8081,10 @@ const UI = {
     if (!box) return;
     const list = (G.inbox || []).filter(n=>!n.hidden);   // MP.7.5: kaydırılarak gizlenen olay kartı çizilmez
     const info=this.instInfo();   // BETA-EVENT-UX.0: federasyon / Konsey bilgi kartları (Save8 ve G.inbox dışında)
+    this.eventHudVisible?.(!!(list.length||info.length));
     if (!list.length&&!info.length){this.surfaceReplace(box,'','inbox');box._inboxMarkup96d=null;box.classList.add('hidden');return; }
     box.classList.remove('hidden');
-    const stash=list.length+info.length>=2?`<button class="nCard nStash" data-a="noteStashAll" aria-label="Bütün bildirimleri kenara al"><span class="nIco">⤓</span><span class="nTxt"><b>TÜMÜNÜ KENARA AL · ${list.length+info.length}</b><i>Karar verilmez, hiçbir şey silinmez · ☰ / Gelen kutusundan aç</i></span></button>`:'';   /* SAHA-ENTEGRE.0 */
-    const markup = stash+list.map(it =>{const brief=this.diplomaticBrief(it);return `<button class="nCard ${it.cls||''}" data-a="openNote" data-x="${it.uid}">
+    const markup = list.map(it =>{const brief=this.diplomaticBrief(it);return `<button class="nCard ${it.cls||''}" data-a="openNote" data-x="${it.uid}">
          <span class="nIco">${it.ico||'✉'}</span>
          <span class="nTxt"><b>${esc(brief?.title||it.title)}</b><i>${esc(brief?.sub||it.sub||'')}</i></span>
          <span class="nGo">›</span>
@@ -8225,7 +8226,7 @@ const UI = {
       st.live=st.live.filter(r=>day-r.day<=60).slice(-3);}
     /* karar kartları: koşul sürdükçe görünür (60 gün kuralı yok); aynı anahtar tek kart, bekleme durumu korunur */
     const inv=this.instInviteRows(),old=new Map((st.dec||[]).map(d=>[d.key,d]));st.dec=inv.map(r=>old.get(r.key)||{...r,id:'i'+(st.next++)});
-    return st.dec.concat(st.live);
+    return st.dec.filter(r=>!r.hidden).concat(st.live);
   },
   instInfoDismiss(id){const st=this._instInfo;if(!st)return false;const n=st.live.length;st.live=st.live.filter(r=>r.id!==String(id));if(st.live.length!==n)this.drawInbox();return st.live.length!==n;},
   instInfoOpen(id){
@@ -8272,21 +8273,30 @@ const UI = {
     say(out.ok?(out.pending?'Karar gönderildi — yanıt bekleniyor':'Diplomatik karar kaydedildi'):(out.why||'Karar verilemedi'),out.ok?'win':'war');
     this.noteResume();this.drawInbox();this.topbar();
   },
-  /* SAHA-ENTEGRE.0 — TÜMÜNÜ KENARA AL: şeritteki bütün kartlar kenara alınır. Hiçbir karar verilmez / onaylanmaz / reddedilmez, ödül
-     uygulanmaz, hiçbir kayıt silinmez: diplomatik kayıt Gelen kutusuna alınır (DiplomaticInbox.capture — teklif bekler), öteki kartlar
-     (olay / anomali kararı, savaş bildirimi dahil) gizlenir ve ☰ listesinden aynı pencereyle açılır. Açık olay penceresi küçültülür.
-     Duraklatan kart kalmayınca önceki hız (noteResume; MP'de host akıllı duraklatma aynı yoldan). */
-  noteStashAll(){
-    const list=G.inbox||[];let hid=0,cap=0;
-    if(this._openNote&&!$('modal').classList.contains('hidden')){try{this.act('minModal');}catch(_){}}
-    for(const it of list.slice()){if(it.hidden)continue;
-      const dip=typeof DiplomaticInbox!=='undefined'&&DiplomaticInbox.supported(it.kind);
-      if(dip&&(DiplomaticInbox.capture(it)||this.noteRecord(it))){const i=list.indexOf(it);if(i>=0)list.splice(i,1);cap++;continue;}
-      it.hidden=true;hid++;if(G.minNote===it.uid){G.minNote=null;}
+  /* Görünür kartları olay geçmişine alır. Siyasi karar ve oyun hızı oyuncuya kalır. */
+  noteStashAll(selection){
+    let hid=0,cap=0;
+    const stashed=[];
+    for(const it of (G.inbox||[]).slice()){
+      if(it.hidden||selection&&!selection.notes.has(it.key||it.uid))continue;
+      const dip=DiplomaticInbox.supported(it.kind);
+      if(dip&&!DiplomaticInbox.capture(it)&&!this.noteRecord(it))continue;
+      if(it.kind==='fedfound'){if(!this._fedFoundDismissed)this._fedFoundDismissed=new Set();this._fedFoundDismissed.add(it.key);}
+      if(dip){const index=G.inbox.indexOf(it);if(index>=0)G.inbox.splice(index,1);cap++;}
+      else{it.hidden=true;hid++;}
+      if(G.minNote===it.uid)G.minNote=null;
+      stashed.push(it);
     }
-    for(const r of this.instInfo())if(/^i\d+$/.test(String(r.id))&&!r.decision){this.instInfoDismiss(r.id);hid++;}
-    say('Kenara alındı — '+(hid?hid+' kart ☰ listesinde':'')+(hid&&cap?' · ':'')+(cap?cap+' teklif Gelen kutusunda':'')+' (karar verilmedi)','sci');
-    this.noteResume();this.drawInbox();this.topbar();return {hid,cap};
+    const info=this.instInfo();
+    for(const row of info){
+      if(selection&&!selection.info.has(row.id))continue;
+      if(row.decision&&!this.instInviteRecord(row))continue;
+      row.hidden=true;hid++;
+    }
+    if(this._instInfo)this._instInfo.live=this._instInfo.live.filter(r=>!r.hidden);
+    this.rememberStashedNotices?.(stashed);
+    if(hid||cap)this.alert('Kenara alındı · ☰ veya Gelen kutusundan aç','sci');
+    this.drawInbox();this.topbar();return {hid,cap};
   },
   noteSwipe(uid){
     if(/^i\d+$/.test(String(uid)))return this.instInfoDismiss(uid);
@@ -8320,7 +8330,7 @@ const UI = {
     },{passive:true});
     const end=e=>{
       if(!st||e.pointerId!==st.id)return;const s=st;st=null;if(!s.on)return;box._swipeAt74=Date.now();
-      const w=s.c.getBoundingClientRect().width||240,go=Math.abs(s.dx)>=Math.max(80,w*.35);
+      const w=s.c.getBoundingClientRect().width||240,go=e.type==='pointerup'&&Math.abs(s.dx)>=Math.max(80,w*.35);
       s.c.style.transition='transform .18s ease,opacity .18s ease';
       if(go){s.c.style.transform='translateX('+(s.dx>0?w:-w)+'px)';s.c.style.opacity='0';setTimeout(()=>{if(!UI.act('noteSwipe',s.c.dataset.x)){s.c.style.transform='';s.c.style.opacity='';}},170);}
       else{s.c.style.transform='';s.c.style.opacity='';}
@@ -9381,6 +9391,7 @@ const UI = {
 
     this.bindAlertOpacity?.();
     this.bindTerritoryEmblemOpacity?.();
+    this.hudSettings?.();
 
     /* MP.8.9: local presentation controls; hooks remain visible to the guest gate. */
     if(this.uiScaleControls){
@@ -11207,3 +11218,260 @@ const WarCoal={st:null,req:0,last:0,view:null,
   const pa=WarCenterUI.prepAct;WarCenterUI.prepAct=function(a,x){if(a==='warPreparation'){const p=this.preparations.find(p=>p.id===+x);if(p&&p.owner===0&&p.state==='pending'&&p.opts&&WAR_GOAL_MAIN.includes(p.goal)){WarCoal.open(p.target,p.goal,p.opts);return true;}}return pa.apply(this,arguments);};};
 })();
 /* END WAR-COALITION.0 UI */
+
+/* EVENT-HUD-KONUM.0 — cihaz tercihi; konum ve jest durumu oyun dünyasının dışında. */
+(()=>{
+  if(typeof ResizeObserver!=='function')return;
+  const event=$('eventHud'),safe=$('hudSafe'),sidebar=$('sidebar'),toast=$('mapToast');
+  if(!event||!safe||!sidebar)return;
+  const items=[];
+  const controls=['topbar','timepod','tools','sbToggle','alerts','mapToast'].map($).filter(Boolean);
+  const clampTo=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+  const write=(el,name,value)=>{if(el.style.getPropertyValue(name)!==value)el.style.setProperty(name,value);};
+  const rect=el=>el.getBoundingClientRect();
+  const shown=el=>{const r=rect(el);return r.width>0&&r.height>0?r:null;};
+  const intersects=(x,y,w,h,r)=>x<r.right+4&&x+w>r.left-4&&y<r.bottom+4&&y+h>r.top-4;
+  const suppressedClicks=new Set();
+  let layoutFrame=0,gesture=null;
+
+  function area(){
+    const edge=rect(safe),right=rect(sidebar),toggle=rect($('sbToggle'));
+    const x=Math.max(edge.left+6,rect($('tools')).right+5);
+    const y=Math.max(edge.top+6,rect($('topbar')).bottom+6);
+    const r=Math.min(edge.right-6,sidebar.classList.contains('off')?toggle.left-4:right.left-4);
+    const bottom=Math.min(edge.bottom-6,rect($('timepod')).top-5);
+    return {x,y,w:Math.max(0,r-x),h:Math.max(0,bottom-y)};
+  }
+
+  function place(item,a,avoid){
+    const {width:w,height:h}=rect(item.el),maxX=a.x+Math.max(0,a.w-w),maxY=a.y+Math.max(0,a.h-h);
+    const target=item.point||item.pref.position;
+    const x=clampTo(target?a.x+a.w*target[0]:item.center?(a.x+maxX)/2:a.x,a.x,maxX);
+    const y=clampTo(target?a.y+a.h*target[1]:a.y,a.y,maxY);
+    const xs=[x],ys=[y];
+    for(const r of avoid){
+      xs.push(clampTo(r.left-w-4,a.x,maxX),clampTo(r.right+4,a.x,maxX));
+      ys.push(clampTo(r.top-h-4,a.y,maxY),clampTo(r.bottom+4,a.y,maxY));
+    }
+    let best={x,y,cost:Infinity};
+    for(const u of xs)for(const v of ys){
+      const cost=(x-u)**2+(y-v)**2;
+      if(cost<best.cost&&!avoid.some(r=>intersects(u,v,w,h,r)))best={x:u,y:v,cost};
+    }
+    write(item.el,'--hud-x',Math.round(best.x)+'px');write(item.el,'--hud-y',Math.round(best.y)+'px');
+  }
+
+  function layout(){
+    layoutFrame=0;
+    if(gesture?.handle===stash)write(event,'--hud-slide',Math.round(gesture.dx)+'px');
+    if(gesture?.scrolling)gesture.strip.scrollLeft=gesture.scrollTo;
+    const a=area();
+    if(!a.w||!a.h)return;
+    const alerts=$('alerts'),alertBox=alerts.childElementCount&&shown(alerts);
+    const avoid=alertBox?[alertBox]:[];
+    const style=getComputedStyle(toast);
+    if(toast.classList.contains('show')||style.visibility==='visible'){
+      const r=rect(toast);
+      const y=style.transform==='none'?0:new DOMMatrixReadOnly(style.transform).m42*(Number(style.zoom)||1);
+      // Geçiş sırasında hem bugünkü hem de tamamlanmış toast konumunu ayır.
+      avoid.push({left:r.left,right:r.right,top:Math.min(r.top,r.top-y),bottom:Math.max(r.bottom,r.bottom-y)});
+    }
+    for(const item of [fleets,events]){
+      if(item.el.hidden)continue;
+      write(item.el,'--hud-width',Math.floor(Math.min(item.width,a.w))+'px');
+      write(item.el,'--hud-height',Math.floor(a.h)+'px');
+      place(item,a,avoid);
+      const r=shown(item.el);if(r)avoid.push(r);
+    }
+  }
+  function schedule(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layout);}
+  const resize=new ResizeObserver(schedule);
+  for(const el of [safe,sidebar,...controls])resize.observe(el);
+  const appearance=new MutationObserver(schedule);
+  for(const el of [sidebar,toast,document.documentElement])appearance.observe(el,{attributes:true,attributeFilter:['class','data-ui-scaled','style']});
+  toast.addEventListener('transitionend',e=>{if(e.propertyName==='visibility')schedule();});
+  addEventListener('resize',schedule);
+  sidebar.addEventListener('transitionend',schedule);
+
+  const validPosition=p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1)?p:null;
+  function apply(item){
+    write(item.el,'--hud-opacity',String(item.pref.opacity/100));
+    const input=$(item.el.id+'Opacity');
+    if(input){input.value=item.pref.opacity;$(item.el.id+'OpacityValue').textContent='%'+item.pref.opacity;}
+    schedule();
+  }
+  function save(item){
+    item.edited=true;
+    const snapshot=JSON.stringify(item.pref);
+    item.writes=item.writes.catch(()=>false).then(()=>storeSet(item.key,snapshot));
+    return item.writes;
+  }
+  function normalized(a,x,y){return [clampTo((x-a.x)/Math.max(1,a.w),0,1),clampTo((y-a.y)/Math.max(1,a.h),0,1)];}
+  function finish(accept){
+    if(!gesture)return;
+    const g=gesture;gesture=null;
+    clearTimeout(g.timer);
+    const {item,handle,id}=g;
+    if(handle.hasPointerCapture(id))handle.releasePointerCapture(id);
+    item.el.classList.remove('hudDragging');
+    if(g.scrolling)g.strip.scrollLeft=g.scrollTo;
+    if(!g.strip||!accept||g.started||g.ready)suppressedClicks.add(id);
+    if(g.complete){g.complete(accept);return;}
+    if(accept&&g.started&&item.point){
+      item.pref.position=item.point;save(item);
+    }
+    item.point=null;schedule();
+  }
+  function bindMovement(item,handle,strip=null){
+    const fleetButton=e=>e.target.closest('[data-a="fleetQuickSelect"]');
+    handle.addEventListener('pointerdown',e=>{
+      const button=strip&&fleetButton(e);
+      if(!e.isPrimary||e.button!==0||item.el.hidden||strip&&!button)return;
+      if(gesture)finish(false);
+      const left=rect(item.el),a=area();
+      const g=gesture={item,handle,id:e.pointerId,x:e.clientX,y:e.clientY,left:left.left,top:left.top,a,strip,button,
+        ready:!strip&&e.pointerType==='mouse',started:false,timer:0};
+      if(strip)g.scrollFrom=strip.scrollLeft;
+      else{e.preventDefault();e.stopPropagation();handle.setPointerCapture(g.id);}
+      if(!g.ready)g.timer=setTimeout(()=>{g.ready=true;},320);
+    });
+    handle.addEventListener('pointermove',e=>{
+      const g=gesture;
+      if(!g||g.id!==e.pointerId)return;
+      const dx=e.clientX-g.x,dy=e.clientY-g.y;
+      if(!g.started&&Math.hypot(dx,dy)<6)return;
+      if(!g.started){
+        if(!g.ready){
+          if(!strip||Math.abs(dx)<=Math.abs(dy)){finish(false);return;}
+          g.scrolling=true;clearTimeout(g.timer);
+        }else item.el.classList.add('hudDragging');
+        g.started=true;
+        if(strip)handle.setPointerCapture(g.id);
+      }
+      if(g.scrolling)g.scrollTo=g.scrollFrom-dx;
+      else item.point=normalized(g.a,g.left+dx,g.top+dy);
+      schedule();
+    });
+    handle.addEventListener('pointerup',e=>{
+      const g=gesture;
+      if(!g||g.id!==e.pointerId)return;
+      // Chromium bir şerit kaydırmasından sonraki kısa dokunuşta click üretmeyebilir.
+      const select=strip&&e.pointerType==='touch'&&!g.started&&!g.ready&&g.button===fleetButton(e)&&
+        Math.hypot(e.clientX-g.x,e.clientY-g.y)<6;
+      finish(true);
+      if(select){suppressedClicks.add(e.pointerId);UI.act('fleetQuickSelect',g.button.dataset.x,g.button);}
+    });
+    for(const type of ['pointercancel','lostpointercapture'])handle.addEventListener(type,e=>{
+      if(gesture?.id===e.pointerId&&(type!=='lostpointercapture'||e.target===handle))finish(false);
+    });
+    if(strip){
+      handle.addEventListener('contextmenu',e=>e.preventDefault());
+      return;
+    }
+    handle.addEventListener('keydown',e=>{
+      const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},dir=dirs[e.key];
+      if(!dir)return;
+      const r=rect(item.el),a=area(),step=e.shiftKey?64:16;
+      e.preventDefault();e.stopPropagation();
+      item.pref.position=normalized(a,r.left+dir[0]*step,r.top+dir[1]*step);
+      save(item);schedule();
+    });
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(e.isPrimary)suppressedClicks.clear();
+    if(gesture&&e.pointerId!==gesture.id){
+      suppressedClicks.add(e.pointerId);
+      e.preventDefault();e.stopPropagation();finish(false);
+    }
+  },true);
+  document.addEventListener('click',e=>{
+    if(e.detail&&suppressedClicks.delete(e.pointerId)){e.preventDefault();e.stopPropagation();}
+  },true);
+  addEventListener('blur',()=>finish(false));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(false);});
+
+  function register(el,handle,{key,label,width,center=false}){
+    const item={el,key,label,width,center,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
+    items.push(item);resize.observe(el);bindMovement(item,handle);
+    storeGet(key).then(raw=>{
+      if(!raw||item.edited)return;
+      const p=JSON.parse(raw);
+      item.pref.position=validPosition(p?.position);
+      if(Number.isInteger(p?.opacity)&&p.opacity>=20&&p.opacity<=100)item.pref.opacity=p.opacity;
+      apply(item);
+    }).catch(()=>{});
+    return item;
+  }
+  const events=register(event,$('eventHudGrip'),{key:'stars:eventHud',label:'Event',width:423,center:true});
+  const stash=$('eventHudStash');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function slideNotices(accept){
+    event.classList.add('hudStashing');
+    const selection=accept?{
+      world:G.emps,
+      notes:new Set((G.inbox||[]).filter(it=>!it.hidden).map(it=>it.key||it.uid)),
+      info:new Set(UI.instInfo().map(row=>row.id))
+    }:null;
+    const offset=parseFloat(event.style.getPropertyValue('--hud-slide'))||0;
+    write(event,'--hud-slide',accept?(offset-rect(event).right-12)+'px':'0px');
+    const complete=()=>{
+      if(selection?.world===G.emps)UI.noteStashAll(selection);
+      event.classList.remove('hudStashing');event.style.removeProperty('--hud-slide');
+    };
+    if(reduced.matches)complete();else setTimeout(complete,165);
+  }
+  stash.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||event.classList.contains('hudStashing'))return;
+    e.preventDefault();e.stopPropagation();
+    if(gesture)finish(false);
+    const g=gesture={item:events,handle:stash,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,started:false,
+      complete:accept=>{if(g.started)slideNotices(accept&&g.dx<=-g.threshold);},
+      threshold:Math.max(24,Math.min(Math.max(58,rect(event).width*.20),e.clientX-rect(safe).left-8))};
+    stash.setPointerCapture(g.id);
+  });
+  stash.addEventListener('pointermove',e=>{
+    const g=gesture;
+    if(!g||g.id!==e.pointerId)return;
+    const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.started){
+      if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)||dx>12){finish(false);return;}
+      if(dx>-8)return;
+      g.started=true;event.classList.add('hudDragging');
+    }
+    g.dx=Math.min(0,dx);schedule();
+  });
+  stash.addEventListener('pointerup',e=>{if(gesture?.id===e.pointerId)finish(true);});
+  for(const type of ['pointercancel','lostpointercapture'])stash.addEventListener(type,e=>{if(gesture?.id===e.pointerId)finish(false);});
+  stash.addEventListener('click',e=>{
+    if(e.detail===0&&!event.classList.contains('hudStashing'))slideNotices(true);
+  });
+  const fleets=register($('fleetHud'),$('fleetHudGrip'),{key:'stars:fleetHud',label:'Filo çubuğu',width:421});
+  bindMovement(fleets,$('fleetQuickbar'),$('fleetQuickbar'));
+  function visible(item,show){
+    if(item.el.hidden===!show)return;
+    if(!show&&gesture?.item===item)finish(false);
+    item.el.hidden=!show;schedule();
+  }
+  UI.eventHudVisible=show=>visible(events,show);
+  UI.fleetHudVisible=show=>visible(fleets,show);
+  UI.hudSettings=()=>{
+    const body=$('modal')?.querySelector('.mbd');if(!body)return;
+    const panel=document.createElement('section');panel.className='hudSettings';
+    for(const item of items){
+      const id=item.el.id;
+      panel.insertAdjacentHTML('beforeend','<div class="alertOpacity"><label for="'+id+'Opacity">'+item.label+
+        ' opaklığı</label><output for="'+id+'Opacity" id="'+id+'OpacityValue"></output><input type="range" id="'+id+
+        'Opacity" min="20" max="100" step="5"></div><button type="button" class="abtn" id="'+id+'Reset">'+
+        item.label+' konumunu sıfırla</button>');
+    }
+    body.append(panel);
+    for(const item of items){
+      const input=$(item.el.id+'Opacity');
+      input.addEventListener('input',()=>{item.edited=true;item.pref.opacity=Number(input.value);apply(item);});
+      input.addEventListener('change',()=>save(item));
+      $(item.el.id+'Reset').addEventListener('click',()=>{item.pref.position=null;save(item);schedule();});
+      apply(item);
+    }
+  };
+  schedule();
+})();

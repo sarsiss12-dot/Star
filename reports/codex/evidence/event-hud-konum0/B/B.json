@@ -1,0 +1,40 @@
+[
+  {
+    "stage": "B",
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "before": [
+      "event"
+    ],
+    "hidden": [
+      "event",
+      "anomaly"
+    ],
+    "archived": [
+      "aideal",
+      "fedvote"
+    ],
+    "zeroSpeed": true,
+    "decisionOnce": true
+  },
+  {
+    "stage": "B",
+    "width": 1280,
+    "height": 720,
+    "touch": false,
+    "before": [
+      "event"
+    ],
+    "hidden": [
+      "event",
+      "anomaly"
+    ],
+    "archived": [
+      "aideal",
+      "fedvote"
+    ],
+    "zeroSpeed": true,
+    "decisionOnce": true
+  }
+]

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const pin='#panel [data-a="fleetQuickPin"]';
 const bar=id=>`#fleetQuickbar [data-x="${id}"]`;
 
-module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advance,lanes})=>{
+module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advance,lanes,cmd,origin,open,ctx,getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS})=>{
   const players=['H','B','C'],emp={H:0,B:await pg.B.evaluate(()=>MP1Join.empireId),C:await pg.C.evaluate(()=>MP1Join.empireId)};
   const hostWorld=()=>pg.H.evaluate(async()=>({sha:await __sha(serialize()),rng:RND_STATE}));
   const localWorld=p=>p.evaluate(()=>({save:serialize(),rng:RND_STATE}));
@@ -37,9 +37,11 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     for(const n of players){
       const p=pg[n],{id,other}=fleet[n];
       await choose(p,id);
-      await p.evaluate(()=>document.body.addEventListener('click',e=>{
-        if(e.target.closest('#fleetQuickbar,.fleetQuickHead'))(window.fqClicks??=[]).push(e.isTrusted);
-      }));
+      await p.evaluate(()=>{
+        const record=(selector,e)=>{if(e.target.closest(selector))(window.fqClicks??=[]).push(e.isTrusted);};
+        document.body.addEventListener('click',e=>record('.fleetQuickHead',e));
+        document.body.addEventListener('pointerup',e=>record('#fleetQuickbar button',e),true);
+      });
       await tap(p,pin);
       assert.deepEqual(await list(p),[id]);
       if(n==='B')await tap(p,pin);
@@ -100,6 +102,75 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     evidence.move={id,target,point,seq0,seq1,rev};
   });
 
+  const prefs=p=>p.evaluate(()=>[localStorage.getItem('stars:eventHud'),localStorage.getItem('stars:fleetHud')]);
+  const hudOn=process.env.MP8_FQHUD==='1';
+  const offerStatus=id=>pg.H.evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id)?.status,id);
+  const beforeHide=(n,i)=>pg[n].evaluate(i=>G.inbox.some(x=>x.key==='mp71:'+i&&!x.hidden),i);
+  let offerIds;
+  async function move(p,selector,dx,dy,hold){
+    const r=await p.locator(selector).boundingBox();
+    assert(r,selector);
+    const x=r.x+r.width/2,y=r.y+r.height/2,session=await p.context().newCDPSession(p);
+    try{
+      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+      if(hold)await p.waitForTimeout(390);
+      for(let i=1;i<=8;i++)await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/8,y:y+dy*i/8}]});
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    }finally{await session.detach();}
+  }
+  if(hudOn)await test('EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez',async()=>{
+    offerIds=await pg.H.evaluate(({B,C})=>{
+      MP1Host.host.local({kind:'speed',value:0});
+      const host=G.p;
+      host.res.etk=500;
+      const result={};
+      for(const [seat,id] of [['B',B],['C',C]]){
+        const guest=G.emps[id];guest.res.etk=500;
+        for(const [a,b] of [[host,guest],[guest,host]]){
+          a.mizac='tuccar';a.contact[b.id]=true;a.rel[b.id]=80;
+        }
+        const reply=MP1Host.host.local({kind:'offer',to:id,give:[{t:'res',r:'etk',v:7}],want:[]});
+        if(!reply.ok)throw new Error(JSON.stringify(reply));
+        result[seat]=MP1Host.host.dip.offers.at(-1).id;
+      }
+      return result;
+    },emp);
+    await syncCheck('eh-teklif');
+    for(const n of ['B','C'])await wait(pg[n],id=>G.inbox.some(x=>x.key==='mp71:'+id&&!x.hidden),offerIds[n]);
+    const b=pg.B,hostBefore=await hostWorld(),state=await localWorld(b),cam=await camera(b),seq0=await seq();
+    const otherBefore=await Promise.all([prefs(pg.H),prefs(pg.C)]);
+    const bounds=id=>b.locator(id).boundingBox();
+    const e0=await bounds('#eventHud'),f0=await bounds('#fleetHud');
+    await move(b,'#eventHudGrip',0,75,true);
+    await wait(b,y=>$('eventHud').getBoundingClientRect().top>=y+45,e0.y);
+    await move(b,'#fleetHudGrip',0,95,true);
+    await wait(b,y=>$('fleetHud').getBoundingClientRect().top>=y+70,f0.y);
+    await wait(b,()=>localStorage.getItem('stars:eventHud')&&localStorage.getItem('stars:fleetHud'));
+    await tap(b,'#tools [data-a="save"]');
+    const opacity=b.locator('#eventHudOpacity');
+    await opacity.scrollIntoViewIfNeeded();
+    const slider=await opacity.boundingBox();assert(slider);
+    await opacity.tap({position:{x:Math.round(slider.width/3),y:Math.round(slider.height/2)}});
+    assert(Number(await opacity.inputValue())<100);
+    await tap(b,'#modal .mhd [data-a="closem"]');
+    await wait(b,()=>JSON.parse(localStorage.getItem('stars:eventHud')).opacity<100);
+    assert.equal(JSON.parse((await prefs(b))[1]).opacity,100);
+    assert.deepEqual(await localWorld(b),state);
+    assert.deepEqual(await camera(b),cam);
+    const saved=await prefs(b),strip=await bounds('#eventHudStash');
+    await shot(b,'eh-surukleme');
+    await move(b,'#eventHudStash',-(strip.x+strip.width/2-3),0,false);
+    await wait(b,id=>MP6Stars.S.swiped.has('mp71:'+id)&&!G.inbox.some(n=>n.key==='mp71:'+id&&!n.hidden),offerIds.B);
+    await syncCheck('eh-gizli');
+    assert.equal(await beforeHide('B',offerIds.B),false);
+    assert.equal(await beforeHide('C',offerIds.C),true);
+    assert.deepEqual(await Promise.all([prefs(pg.H),prefs(pg.C)]),otherBefore);
+    assert.deepEqual(await hostWorld(),hostBefore);
+    assert.deepEqual(await seq(),seq0);
+    assert.equal(await offerStatus(offerIds.B),'pending');
+    evidence.hud={prefs:saved,eventBefore:e0,fleetBefore:f0,pure:true,hostStable:true,seq:seq0,offerIds};
+  });
+
   await test('FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir',async()=>{
     const p=pg.B,{id}=fleet.B;
     const identity=()=>p.evaluate(()=>({room:MP1Join.code,pid:MP1Join.playerId,e:MP1Join.empireId,rev:MP6Stars.S.appliedRev}));
@@ -125,6 +196,62 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     await syncCheck('fq-destroyed');
     await p.locator('#fleetQuickbar').waitFor({state:'hidden',timeout:30000});
     assert.deepEqual(await list(pg.C),[fleet.C.id]);
+    if(hudOn){
+      assert.deepEqual(await prefs(p),evidence.hud.prefs);
+      assert.equal(await beforeHide('B',offerIds.B),false);
+      assert.equal(await offerStatus(offerIds.B),'pending');
+      evidence.hud.sameRoom=true;
+    }
     evidence.reconnect={before:{...before,room:undefined,pid:undefined},after:{...after,room:undefined,pid:undefined},samePlayer:true,destroyed:true};
+  });
+  if(hudOn)await test('EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır',async()=>{
+    const old=getCode(),b=pg.B;
+    const stocks=()=>pg.H.evaluate(id=>[G.p.res.etk,G.emps[id].res.etk],emp.B);
+    const before=await stocks(),pref=await prefs(b);
+    await pg.H.evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});
+    await wait(pg.H,()=>MP1Host.lastSave?.ok);
+    await ctx.H.close();
+    const h=await open('H');
+    await h.addInitScript(TIMERS);await h.goto(origin.H+'/');
+    await wait(h,()=>typeof setupGame==='function'&&document.getElementById('mp1Btn'));
+    await tap(h,'#mp1Btn');await wait(h,()=>MP1Host.screen==='menu');
+    await tap(h,'[data-m="saves"][data-mode="resume"]');await wait(h,()=>document.querySelector('#mp1 [data-save]'));
+    await tap(h,'#mp1 [data-save] [data-m="resume"]');await wait(h,()=>document.getElementById('mp1Sheet'));
+    await tap(h,'#mp1Sheet [data-m="sheetOk"]');await wait(h,()=>MP1Host.lobby?.phase==='resume');
+    const code=await h.evaluate(()=>MP1Host.code);assert.notEqual(code,old);setCode(code);
+    await h.evaluate(CANON);await h.evaluate(HOSTLIB);
+    for(const n of ['B','C']){
+      const p=pg[n];
+      await p.goto(origin[n]+'/mp/play?code='+code);
+      await wait(p,()=>window.MP1Join&&(MP1Join.ws||document.getElementById('jName')));
+      if(await p.evaluate(()=>!MP1Join.ws&&!!document.querySelector('[data-j="go"]')))await tap(p,'[data-j="go"]');
+      await wait(p,e=>MP1Join.empireId===e,emp[n],40000);
+    }
+    await tap(h,'[data-m="resumeGo"]');await sleep(800);
+    if(await h.evaluate(()=>!!document.getElementById('mp1Sheet')))await tap(h,'#mp1Sheet [data-m="sheetOk"]');
+    await wait(h,()=>MP1Host.started&&MP1Host.host.lobby.phase==='ingame',undefined,40000);
+    for(const n of ['B','C']){
+      await wait(pg[n],()=>MP6Stars.S.started,undefined,40000);
+      await pg[n].evaluate(CANON+GUESTLIB);
+    }
+    await syncCheck('eh-yeni-oda');
+    assert.deepEqual(await prefs(b),pref);
+    assert.equal(await offerStatus(offerIds.B),'pending');assert.equal(await offerStatus(offerIds.C),'pending');
+    assert.equal(await beforeHide('B',offerIds.B),false);
+    assert.deepEqual(await stocks(),before);
+    const opened=await b.evaluate(id=>{
+      const rec=DiplomaticInbox.state().records.find(r=>r.mp===id&&r.status==='pending');
+      if(!rec)return false;
+      ArchiveUI.open('inbox');ArchiveUI.record(rec.id);return true;
+    },offerIds.B);
+    assert.equal(opened,true);
+    await tap(b,'#inboxYes');
+    await wait(h,id=>MP1Host.host.dip.offers.find(o=>o.id===id)?.status==='accepted',offerIds.B);
+    const after=await stocks();
+    assert.deepEqual(after.map((v,i)=>v-before[i]),[-7,7]);
+    const replay=await cmd('B',{kind:'respond',offer:offerIds.B,action:'accept'});
+    assert.notEqual(replay.status,'ok');assert.notEqual(replay.status,'no-reply');
+    assert.deepEqual(await stocks(),after);
+    evidence.hud.newRoom={localPrefs:true,sameOffer:true,once:true,replay:replay.status,before,after};
   });
 };
