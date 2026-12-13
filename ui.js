@@ -11231,7 +11231,8 @@ const WarCoal={st:null,req:0,last:0,view:null,
   const rect=el=>el.getBoundingClientRect();
   const shown=el=>{const r=rect(el);return r.width>0&&r.height>0?r:null;};
   const intersects=(x,y,w,h,r)=>x<r.right+4&&x+w>r.left-4&&y<r.bottom+4&&y+h>r.top-4;
-  let layoutFrame=0,gesture=null,interruptedPointer=null;
+  const suppressedClicks=new Set();
+  let layoutFrame=0,gesture=null;
 
   function area(){
     const edge=rect(safe),right=rect(sidebar),toggle=rect($('sbToggle'));
@@ -11305,10 +11306,8 @@ const WarCoal={st:null,req:0,last:0,view:null,
     const {item,handle,id}=g;
     if(handle.hasPointerCapture(id))handle.releasePointerCapture(id);
     item.el.classList.remove('hudDragging');
-    if(g.strip){
-      if(g.scrolling)g.strip.scrollLeft=g.scrollTo;
-      if(!accept||g.started||g.ready)item.skipSelect=true;
-    }
+    if(g.scrolling)g.strip.scrollLeft=g.scrollTo;
+    if(!g.strip||!accept||g.started||g.ready)suppressedClicks.add(id);
     if(g.complete){g.complete(accept);return;}
     if(accept&&g.started&&item.point){
       item.pref.position=item.point;save(item);
@@ -11316,13 +11315,15 @@ const WarCoal={st:null,req:0,last:0,view:null,
     item.point=null;schedule();
   }
   function bindMovement(item,handle,strip=null){
+    const fleetButton=e=>e.target.closest('[data-a="fleetQuickSelect"]');
     handle.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary||e.button!==0||item.el.hidden||strip&&!e.target.closest('[data-a="fleetQuickSelect"]'))return;
+      const button=strip&&fleetButton(e);
+      if(!e.isPrimary||e.button!==0||item.el.hidden||strip&&!button)return;
       if(gesture)finish(false);
       const left=rect(item.el),a=area();
-      const g=gesture={item,handle,id:e.pointerId,x:e.clientX,y:e.clientY,left:left.left,top:left.top,a,strip,
+      const g=gesture={item,handle,id:e.pointerId,x:e.clientX,y:e.clientY,left:left.left,top:left.top,a,strip,button,
         ready:!strip&&e.pointerType==='mouse',started:false,timer:0};
-      if(strip){g.scrollFrom=strip.scrollLeft;item.skipSelect=false;}
+      if(strip)g.scrollFrom=strip.scrollLeft;
       else{e.preventDefault();e.stopPropagation();handle.setPointerCapture(g.id);}
       if(!g.ready)g.timer=setTimeout(()=>{g.ready=true;},320);
     });
@@ -11333,7 +11334,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
       if(!g.started&&Math.hypot(dx,dy)<6)return;
       if(!g.started){
         if(!g.ready){
-          if(!strip||Math.abs(dx)<=Math.abs(dy)){if(strip)item.skipSelect=true;finish(false);return;}
+          if(!strip||Math.abs(dx)<=Math.abs(dy)){finish(false);return;}
           g.scrolling=true;clearTimeout(g.timer);
         }else item.el.classList.add('hudDragging');
         g.started=true;
@@ -11343,14 +11344,19 @@ const WarCoal={st:null,req:0,last:0,view:null,
       else item.point=normalized(g.a,g.left+dx,g.top+dy);
       schedule();
     });
-    handle.addEventListener('pointerup',e=>{if(gesture?.id===e.pointerId)finish(true);});
+    handle.addEventListener('pointerup',e=>{
+      const g=gesture;
+      if(!g||g.id!==e.pointerId)return;
+      // Chromium bir şerit kaydırmasından sonraki kısa dokunuşta click üretmeyebilir.
+      const select=strip&&e.pointerType==='touch'&&!g.started&&!g.ready&&g.button===fleetButton(e)&&
+        Math.hypot(e.clientX-g.x,e.clientY-g.y)<6;
+      finish(true);
+      if(select){suppressedClicks.add(e.pointerId);UI.act('fleetQuickSelect',g.button.dataset.x,g.button);}
+    });
     for(const type of ['pointercancel','lostpointercapture'])handle.addEventListener(type,e=>{
       if(gesture?.id===e.pointerId&&(type!=='lostpointercapture'||e.target===handle))finish(false);
     });
     if(strip){
-      handle.addEventListener('click',e=>{
-        if(e.detail&&item.skipSelect){e.preventDefault();e.stopImmediatePropagation();item.skipSelect=false;}
-      },true);
       handle.addEventListener('contextmenu',e=>e.preventDefault());
       return;
     }
@@ -11364,15 +11370,14 @@ const WarCoal={st:null,req:0,last:0,view:null,
     });
   }
   document.addEventListener('pointerdown',e=>{
+    if(e.isPrimary)suppressedClicks.clear();
     if(gesture&&e.pointerId!==gesture.id){
-      interruptedPointer=e.pointerId;
+      suppressedClicks.add(e.pointerId);
       e.preventDefault();e.stopPropagation();finish(false);
-    }else if(e.pointerId===interruptedPointer)interruptedPointer=null;
+    }
   },true);
   document.addEventListener('click',e=>{
-    if(e.detail&&e.pointerId===interruptedPointer){
-      interruptedPointer=null;e.preventDefault();e.stopPropagation();
-    }
+    if(e.detail&&suppressedClicks.delete(e.pointerId)){e.preventDefault();e.stopPropagation();}
   },true);
   addEventListener('blur',()=>finish(false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(false);});

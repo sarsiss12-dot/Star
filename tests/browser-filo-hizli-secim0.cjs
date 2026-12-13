@@ -58,9 +58,11 @@ async function checks(browser,url){
       assert.equal(await page.locator('#fleetQuickbar').isHidden(),true);
       const select=(id)=>page.evaluate(id=>{View.sel=G.fleets.find(f=>f.id===id);UI.tab('filo');},id);
       const touch=selector=>page.locator(selector).tap();
-      await page.evaluate(()=>document.body.addEventListener('click',e=>{
-        if(e.target.closest('#fleetQuickbar,.fleetQuickHead'))(window.fqInput??=[]).push(e.isTrusted);
-      }));
+      await page.evaluate(()=>{
+        const record=(selector,e)=>{if(e.target.closest(selector))(window.fqInput??=[]).push(e.isTrusted);};
+        document.body.addEventListener('click',e=>record('.fleetQuickHead',e));
+        document.body.addEventListener('pointerup',e=>record('#fleetQuickbar button',e));
+      });
       await touch(pin);
       assert.equal(await page.locator(pin).getAttribute('aria-pressed'),'true');
       await touch(pin);
@@ -101,6 +103,7 @@ async function checks(browser,url){
       for(const id of ids.extra){await select(id);await touch(pin);}
       await touch(pick(ids.near));
       await page.evaluate(()=>{UI.alert('Bildirim konumu kontrolü','sci');});
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
       const layout=await page.locator('#fleetQuickbar').evaluate(el=>{
         const box=n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
         return {bar:box(el),width:el.clientWidth,scrollWidth:el.scrollWidth,
@@ -112,8 +115,15 @@ async function checks(browser,url){
       assert(layout.bar.top>=layout.top.bottom && layout.bar.bottom<=layout.time.top);
       const overlap=layout.bar.left<layout.alert.right&&layout.bar.right>layout.alert.left&&
         layout.bar.top<layout.alert.bottom&&layout.bar.bottom>layout.alert.top;
-      assert(!overlap,'geçici uyarı filo düğmelerini örtmüyor');
+      assert(!overlap,'geçici uyarı filo düğmelerini örtmüyor '+JSON.stringify(layout));
       assert(layout.buttons.every(b=>b.width===86&&b.height===40),'K0 kompakt filo kartları 86×40');
+      const trace=await page.evaluateHandle(()=>{
+        const rows=[];
+        for(const type of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(type,e=>{
+          rows.push([type,e.target.closest('#fleetQuickbar button')?.dataset.x||e.target.id||e.target.tagName,e.clientX,e.clientY,e.detail,e.pointerId]);
+        },true);
+        return rows;
+      });
       const devtools=await ctx.newCDPSession(page);
       const y=layout.bar.top+22,x=layout.bar.right-22,fingers=[{x,y}];
       await devtools.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:fingers});
@@ -122,7 +132,9 @@ async function checks(browser,url){
       await page.waitForFunction(()=>$('fleetQuickbar').scrollLeft>30);
       assert.equal(await page.evaluate(()=>View.sel.id),ids.near,'kaydırma filo değiştirmedi');
       await touch(pick(ids.extra.at(-1)));
-      assert.equal(await page.evaluate(()=>View.sel.id),ids.extra.at(-1));
+      await page.waitForFunction(id=>View.sel.id===id,ids.extra.at(-1),{timeout:1000}).catch(async error=>{
+        console.error('Kaydırmadan sonra seçim',JSON.stringify(await trace.jsonValue()));throw error;
+      });
       await touch(pick(ids.near));
       const trusted=await page.evaluate(()=>window.fqInput);
       assert(trusted.length>=15 && trusted.every(Boolean));

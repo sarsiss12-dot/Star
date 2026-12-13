@@ -8,6 +8,7 @@ const {chromium}=require('playwright');
 const root=path.resolve(process.env.STARS_ROOT||path.join(__dirname,'..'));
 const out=path.resolve(process.env.STARS_OUTPUT||'/tmp/stars-event-hud');
 const stage=process.env.HUD_STAGE||'A';
+const oldSave=process.env.STARS_HUD_OLD_SAVE;
 const server=createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
  const file=path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
@@ -51,7 +52,17 @@ async function baseline(page){
  await settled(page);const fleet=await box(page,'fleetQuickbar'),shifted=await box(page,'inbox');
  assert(shifted.y-before.y>=40);
  await page.screenshot({path:path.join(out,'k0-800x360.png')});
- return {before,after,shifted,fleet};
+ let oldSaveEvent;
+ if(oldSave){
+  const data=await page.evaluate(()=>{
+   G.inbox=[];AUTO_EVENT=false;UI.event(EVENTS.find(e=>e.ch?.length>1&&!e.chain));
+   const note=G.inbox.find(n=>n.kind==='event');
+   return {save:serialize(),event:note.key};
+  });
+  assert(data.event);oldSaveEvent=data.event;
+  await fs.writeFile(oldSave,data.save);
+ }
+ return {before,after,shifted,fleet,oldSaveEvent};
 }
 async function stageA(page,touch){
  const grip=page.locator('#eventHudGrip');await grip.waitFor();
@@ -107,6 +118,20 @@ async function stageA(page,touch){
  await page.reload();await page.evaluate(start,{});await settled(page);
  await page.waitForFunction(()=>getComputedStyle($('inbox')).opacity==='0.2');
  near((await box(page,'eventHud')).y,remembered.y);
+ let oldSaveProof;
+ if(oldSave){
+  const save=await fs.readFile(oldSave,'utf8');
+  const old=await page.evaluate(save=>{
+   deserialize(save);UI.refresh();UI.drawInbox();
+   return {event:G.inbox.find(n=>n.kind==='event')?.key,speed:G.speed};
+  },save);
+  assert(old.event);await settled(page);near((await box(page,'eventHud')).y,remembered.y);
+  const saved=await snap(),loadedCamera=await camera(page);
+  await drag(page,'eventHudGrip',22,42,{touch});await settled(page);
+  const loaded=await box(page,'eventHud');assert(loaded.y>=remembered.y+35);
+  assert.deepEqual(await snap(),saved);assert.equal(await camera(page),loadedCamera);
+  oldSaveProof={...old,sha256:require('node:crypto').createHash('sha256').update(save).digest('hex'),loaded,saveRngEqual:true};
+ }
  const preferred=await page.evaluate(()=>localStorage.getItem('stars:eventHud'));
  await page.locator('#sbToggle').click();
  await settled(page);
@@ -122,7 +147,7 @@ async function stageA(page,touch){
  await page.evaluate(()=>localStorage.setItem('stars:eventHud','{"position":[1e9,2],"opacity":-8}'));
  await page.reload();await page.evaluate(start,{});await settled(page);
  assert.equal(await page.locator('#inbox').evaluate(el=>getComputedStyle(el).opacity),'1');
- return {before,moved,next,returned,remembered,clipped,actualOpacity,interruption:touch?'pointercancel + multitouch':'window blur',saveRngEqual:true,cameraEqual:true};
+ return {before,moved,next,returned,remembered,clipped,actualOpacity,interruption:touch?'pointercancel + multitouch':'window blur',saveRngEqual:true,cameraEqual:true,oldSaveProof};
 }
 async function stageB(page,touch){
  const snap=()=>page.evaluate(()=>{
@@ -150,6 +175,13 @@ async function stageB(page,touch){
   UI.drawInbox();UI.topbar();
  },kind);
  const stash=page.locator('#eventHudStash');
+ const trace=await page.evaluateHandle(()=>{
+  const rows=[];
+  for(const type of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(type,e=>{
+   rows.push([type,e.target.id||e.target.closest('button')?.dataset.a||e.target.tagName,e.clientX,e.clientY,e.detail,e.pointerId]);
+  },true);
+  return rows;
+ });
  async function move(cancel=false,small=false){
   const r=await stash.boundingBox();
   const startX=r.x+r.width/2,dx=small?-15:-(startX-3);
@@ -158,14 +190,37 @@ async function stageB(page,touch){
  await setup('one');await page.locator('#inbox .nCard').first().waitFor();
  const before=await snap(),oldCam=await camera(page);
  assert.equal(before.cards,1);assert.equal(before.speed,0);
+ const options=page.locator('#inbox [data-a="noteOptions"]');
+ const hit=locator=>touch?locator.tap():locator.click();
+ await hit(options);
+ const choices=page.locator('#inbox .nOptions.expanded [data-a="noteChoice"]');
+ await choices.last().waitFor();
+ await page.evaluate(()=>UI.mapToast('Siyasi','Harita modu sınaması'));
+ await page.waitForFunction(()=>{
+  const toast=$('mapToast').getBoundingClientRect(),r=$('eventHud').getBoundingClientRect();
+  return $('mapToast').classList.contains('show')&&r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&
+    (r.left>=toast.right-1||r.right<=toast.left+1||r.top>=toast.bottom-1||r.bottom<=toast.top+1);
+ });
+ await choices.last().scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>{
+  const last=[...document.querySelectorAll('#inbox .nOptions.expanded [data-a="noteChoice"]')].at(-1),r=last.getBoundingClientRect();
+  return !!document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('[data-a="noteChoice"]');
+ });
+ const expanded=await box(page,'eventHud'),toast=await box(page,'mapToast');
+ await hit(options);await settled(page);
+ await page.evaluate(()=>$('mapToast').classList.remove('show'));await settled(page);
+ assert.deepEqual(await snap(),before);
  if(touch){
   await move(false,true);await page.waitForTimeout(190);
   assert.deepEqual(await snap(),before);
+  assert(await page.locator('#modal').isHidden(),'gizleme denemesi kaydetme düğmesini tetikledi');
   await move(true);await page.waitForTimeout(190);
   assert.deepEqual(await snap(),before);
   await move();
  }else await stash.press('Enter');
- await page.locator('#eventHud').waitFor({state:'hidden'});
+ await page.locator('#eventHud').waitFor({state:'hidden'}).catch(async error=>{
+  console.error('B ayrı jestler',JSON.stringify(await trace.jsonValue()));throw error;
+ });
  const one=await snap();assert.equal(one.state,before.state);assert.equal(one.speed,0);assert.equal(one.rng,before.rng);
  assert.equal(one.notes.length,before.notes.length);assert.equal(one.notes[0].hidden,true);
  assert.equal(await camera(page),oldCam);
@@ -191,7 +246,7 @@ async function stageB(page,touch){
  await page.evaluate(()=>{UI.closeModal();UI.setSpeed(0);UI.notify({kind:'hudTest',key:'hud-new',title:'Gizlemeden sonra yeni olay'});});
  await page.locator('#inbox .nCard').filter({hasText:'Gizlemeden sonra yeni olay'}).waitFor();
  assert.equal(await page.locator('#inbox .nStash').count(),0);
- return {before:before.notes.map(n=>n.kind),hidden:after.notes.map(n=>n.kind),archived:access.pending,zeroSpeed:true,decisionOnce:true};
+ return {before:before.notes.map(n=>n.kind),hidden:after.notes.map(n=>n.kind),archived:access.pending,expanded,toast,zeroSpeed:true,decisionOnce:true};
 }
 
 async function stageC(page,touch){

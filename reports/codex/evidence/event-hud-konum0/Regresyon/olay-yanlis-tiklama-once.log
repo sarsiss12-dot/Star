@@ -1,0 +1,14 @@
+B ayrı jestler [["pointerdown","noteOptions",238,105,0],["pointerup","noteOptions",238,105,0],["click","noteOptions",238,105,1],["pointerdown","noteOptions",238,264,0],["pointerup","noteOptions",238,264,0],["click","noteOptions",238,264,1],["pointerdown","eventHudStash",53,143,0],["pointerup","eventHudStash",38,143,0],["click","save",29,141,1],["pointerdown","modal",53,84,0],["pointercancel","modal",3,84,0],["pointerdown","modal",53,84,0],["pointerup","modal",3,84,0]]
+locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#eventHud') to be hidden[22m
+[2m    24 × locator resolved to visible <div role="group" id="eventHud" class="hudFloating" aria-label="Olay bildirimleri">…</div>[22m
+
+    at stageB (/workspace/Star-event-hud-konum0/tests/browser-event-hud-konum0.cjs:220:34)
+    at async run (/workspace/Star-event-hud-konum0/tests/browser-event-hud-konum0.cjs:322:64) {
+  log: [
+    "  - waiting for locator('#eventHud') to be hidden",
+    '    24 × locator resolved to visible <div role="group" id="eventHud" class="hudFloating" aria-label="Olay bildirimleri">…</div>'
+  ],
+  name: 'TimeoutError'
+}

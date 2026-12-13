@@ -37,9 +37,11 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     for(const n of players){
       const p=pg[n],{id,other}=fleet[n];
       await choose(p,id);
-      await p.evaluate(()=>document.body.addEventListener('click',e=>{
-        if(e.target.closest('#fleetQuickbar,.fleetQuickHead'))(window.fqClicks??=[]).push(e.isTrusted);
-      }));
+      await p.evaluate(()=>{
+        const record=(selector,e)=>{if(e.target.closest(selector))(window.fqClicks??=[]).push(e.isTrusted);};
+        document.body.addEventListener('click',e=>record('.fleetQuickHead',e));
+        document.body.addEventListener('pointerup',e=>record('#fleetQuickbar button',e),true);
+      });
       await tap(p,pin);
       assert.deepEqual(await list(p),[id]);
       if(n==='B')await tap(p,pin);
