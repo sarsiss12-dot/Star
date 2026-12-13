@@ -1,0 +1,19 @@
+1 beta_fed_found0_events_test GEÇEN: 10 KALAN: 1
+1 beta_galaxy0_test GEÇEN: 8 KALAN: 1
+1 faz85e_event_inbox_continuity_test   GEÇEN: 125   KALAN: 26
+1 faz95c1_diplomacy_test GEÇEN: 25 KALAN: 7
+1 faz95e_news_test GEÇEN: 19 KALAN: 1
+1 faz96c2_rebuild_test GEÇEN: 23 KALAN: 1
+1 faz96e_federation_test GEÇEN: 28 KALAN: 1
+1 faz96h10_army_safety_test GEÇEN: 9 KALAN: 2
+1 faz96h31_compact_construction_test GEÇEN: 14 KALAN: 1
+1 faz96h8_campaign_cost_test GEÇEN: 10 KALAN: 2
+1 faz96h9_invasion_test GEÇEN: 9 KALAN: 2
+1 mp89_ui_integrity_test 
+1 perf1_equivalence_test GEÇEN: 3 KALAN: 1
+1 perf2_equivalence_test GEÇEN: 4 KALAN: 1
+1 faz86e_diplomacy_center_test GEÇEN: 44 KALAN: 1
+1 faz93e_specialization_test GEÇEN: 33 KALAN: 1
+1 faz95d_identity_test GEÇEN: 19 KALAN: 4
+1 faz96f3_demolition_test GEÇEN: 8 KALAN: 1
+1 faz96h71_closed_joint_save_test GEÇEN: 8 KALAN: 2

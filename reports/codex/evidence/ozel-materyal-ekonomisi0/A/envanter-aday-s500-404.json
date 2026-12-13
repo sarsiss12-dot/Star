@@ -1,0 +1,710 @@
+{
+ "root": "Star",
+ "size": "s500",
+ "seed": 404,
+ "rows": {
+  "neu": {
+   "n": 9,
+   "types": {
+    "ast": 9
+   },
+   "hab": 0,
+   "nonhab": 9,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "exp": {
+   "n": 11,
+   "types": {
+    "gaz": 5,
+    "tok": 1,
+    "bzd": 3,
+    "vol": 2
+   },
+   "hab": 0,
+   "nonhab": 11,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "nan": {
+   "n": 11,
+   "types": {
+    "kur": 4,
+    "col": 7
+   },
+   "hab": 11,
+   "nonhab": 0,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "aet": {
+   "n": 11,
+   "types": {
+    "bzd": 6,
+    "gaz": 5
+   },
+   "hab": 0,
+   "nonhab": 11,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "bio": {
+   "n": 11,
+   "types": {
+    "tro": 3,
+    "gay": 3,
+    "sul": 2,
+    "oky": 3
+   },
+   "hab": 11,
+   "nonhab": 0,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "qcr": {
+   "n": 11,
+   "types": {
+    "buz": 11
+   },
+   "hab": 0,
+   "nonhab": 11,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "nul": {
+   "n": 11,
+   "types": {
+    "oky": 2,
+    "kur": 2,
+    "tro": 1,
+    "tun": 1,
+    "sul": 3,
+    "gay": 1,
+    "kut": 1
+   },
+   "hab": 11,
+   "nonhab": 0,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  }
+ },
+ "det": [
+  {
+   "k": "neu",
+   "sys": 18,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 21,
+   "pl": 0,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 33,
+   "pl": 0,
+   "t": "kur",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 36,
+   "pl": 2,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 45,
+   "pl": 1,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 47,
+   "pl": 0,
+   "t": "tro",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 67,
+   "pl": 0,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 71,
+   "pl": 1,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 80,
+   "pl": 0,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 81,
+   "pl": 3,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 93,
+   "pl": 1,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 95,
+   "pl": 1,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 99,
+   "pl": 0,
+   "t": "gay",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 100,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 106,
+   "pl": 2,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 110,
+   "pl": 0,
+   "t": "gay",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 112,
+   "pl": 2,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 113,
+   "pl": 0,
+   "t": "oky",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 129,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 144,
+   "pl": 2,
+   "t": "sul",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 164,
+   "pl": 2,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 169,
+   "pl": 0,
+   "t": "kur",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 173,
+   "pl": 2,
+   "t": "tok",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 184,
+   "pl": 1,
+   "t": "tro",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 189,
+   "pl": 3,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 192,
+   "pl": 0,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 196,
+   "pl": 2,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 200,
+   "pl": 2,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 202,
+   "pl": 2,
+   "t": "vol",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 204,
+   "pl": 0,
+   "t": "tro",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 212,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 213,
+   "pl": 1,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 216,
+   "pl": 3,
+   "t": "kur",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 234,
+   "pl": 0,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 236,
+   "pl": 2,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 239,
+   "pl": 2,
+   "t": "tro",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 243,
+   "pl": 2,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 247,
+   "pl": 2,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 266,
+   "pl": 1,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 268,
+   "pl": 2,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 270,
+   "pl": 0,
+   "t": "tun",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 273,
+   "pl": 0,
+   "t": "kur",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 279,
+   "pl": 2,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 284,
+   "pl": 1,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 309,
+   "pl": 1,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 316,
+   "pl": 1,
+   "t": "sul",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 318,
+   "pl": 1,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 323,
+   "pl": 1,
+   "t": "oky",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 336,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 338,
+   "pl": 0,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 340,
+   "pl": 4,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 342,
+   "pl": 3,
+   "t": "oky",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 350,
+   "pl": 2,
+   "t": "gay",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 351,
+   "pl": 1,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 357,
+   "pl": 0,
+   "t": "kut",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 359,
+   "pl": 0,
+   "t": "kur",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 361,
+   "pl": 0,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 382,
+   "pl": 1,
+   "t": "kur",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 424,
+   "pl": 1,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 429,
+   "pl": 2,
+   "t": "sul",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 437,
+   "pl": 1,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 439,
+   "pl": 1,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 446,
+   "pl": 1,
+   "t": "sul",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 449,
+   "pl": 1,
+   "t": "sul",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 454,
+   "pl": 1,
+   "t": "gay",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 455,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 465,
+   "pl": 0,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 470,
+   "pl": 0,
+   "t": "oky",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 472,
+   "pl": 2,
+   "t": "vol",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 474,
+   "pl": 0,
+   "t": "oky",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 480,
+   "pl": 2,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 490,
+   "pl": 0,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 492,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 495,
+   "pl": 1,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 498,
+   "pl": 2,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  }
+ ],
+ "v2": true,
+ "sys": 500,
+ "rng": -1328947808
+}

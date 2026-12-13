@@ -15,7 +15,7 @@ const RemoteConstruction = {
     return explorationPath(explorationGraph(e,probe,ctx),s.id);
   },
   gate(f,sid,key,{route=true,from}={}){
-    const no=why=>({ok:false,why}),e=f&&G.emps[f.e],s=G.sys[sid];
+    const e=f&&G.emps[f.e],s=G.sys[sid],info=STRUCTS[key]?.deposit&&typeof strategicStructInfo==='function'?strategicStructInfo(e,key):null,no=why=>({ok:false,why,...(info?{info}:{})});
     if(!f||!G.fleets.includes(f)||!e||e.dead||!f.ships.some(sh=>sh.c==='ins'))return no('Geçerli inşaat gemisi yok');
     if(!this.known(e,s))return no('Hedef keşfedilmedi');
     if(key==='kapi'&&G.cfg?.gates===false)return no('Bu galakside yıldız kapısı inşası kapalı.');
@@ -27,7 +27,7 @@ const RemoteConstruction = {
     if(!afford)return no('Kaynaklar yetersiz');
     const start=from??(f.mv?f.mv.to:f.sys),path=route?this.route(e,f,s,start):null;
     if(route&&!path)return no('Güvenli, ikmalli ve erişilebilir rota yok');
-    return {ok:true,cost,path,why:'Kaynaklar varışta, inşaat başladığında harcanır'};
+    return {ok:true,cost,path,why:'Kaynaklar varışta, inşaat başladığında harcanır',...(info?{info}:{})};
   },
   enqueue(f,sid,key){
     const st=this.state(),list=this.tasks(f);if(list.length>=this.queueLimit)return {ok:false,why:'Gemi başına en çok 16 görev'};

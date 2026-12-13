@@ -1155,10 +1155,21 @@ function strategicExtraction(e){
   }
   if(extracted&&typeof EconomyLedger!=='undefined')EconomyLedger.sync('Stratejik hammadde çıkarma','production');
 }
+/* ÖZEL-MATERYAL-EKONOMİSİ.0: yatak binasının yol / tek aktif üretim kapısı (gerekçe metni; yoksa null). Yalnız deposit binaları. */
+function strategicBuildingIssue(e,pl,key){
+  const B=BUILDINGS[key];if(!B?.deposit)return null;
+  if(!G.cfg.strategic||pl?.strategic!==B.deposit)return 'Bu konumda gerekli stratejik yatak yok';
+  if(B.habOnly&&!strategicDepositColonizable(pl))return 'Kolonileştirilemeyen dünya: yatak inşaat gemisinin yörünge tesisiyle işlenir';
+  const orbit=STRATEGIC[B.deposit].orbit;if(!orbit)return null;
+  const c=e.colonies.find(c=>G.sys[c.s]?.planets[c.p]===pl),sys=c?G.sys[c.s]:G.sys.find(s=>s.planets.includes(pl));
+  if(sys&&(sys.built?.[orbit]===e.id||sys.work?.some(w=>w.key===orbit&&w.e===e.id)))return 'Bu yatakta '+STRUCTS[orbit].n+' var (tek yatak, tek aktif üretim)';
+  return null;
+}
 function buildingOrderCost(e, pl, key){
   const B = BUILDINGS[key], col = pl.col;
   if (!B || !col || pl.owner !== e.id || (B.tech&&!e.techs[B.tech])) return null;
   if(B.deposit&&(!G.cfg.strategic||pl.strategic!==B.deposit))return null;
+  if(B.deposit&&strategicBuildingIssue(e,pl,key))return null;
   if(B.strategic&&!G.cfg.strategic)return null;
   /* Kuyruktakiler de sayılır: aynı binadan max'ı aşacak sipariş verilemez */
   if ((col.b[key]||0) + colonyQueuedOf(col, key) >= B.max) return null;

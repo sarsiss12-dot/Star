@@ -1,0 +1,106 @@
+✗ A1 · yedi tür × gezegen sınıfı yol matrisi ve doğal galakside her yatağın üretim yolu (100/11, 500/404) — evalmachine.<anonymous>:3
+   for(const t of types){const p={strategic:k,t};const w=strategicDepositPath(p);out[k][t]=w?w.kind+':'+w.key:null;}}return out;})())
+                                                         ^
+
+ReferenceError: strategicDepositPath is not defined
+    at evalmachine.<anonymous>:3:58
+    at evalmachine.<anonymous>:3:131
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:10:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:21:10
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:19:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+✗ A2 · Aether gaz devinde habitatsız yörünge toplayıcısı: tarama, araştırma, tek ödeme, aylık stok ve enerji — main.js:5638
+  for (const r in S.c)
+                    ^
+
+TypeError: Cannot read properties of undefined (reading 'c')
+    at structCost (main.js:5638:21)
+    at evalmachine.<anonymous>:8:42
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:42:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:40:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+✗ A3 · Kuantum: kolonileştirilebilir alpin yatakta yörünge reddi + koloni ocağı; buzulda koloni ocağı reddi (habitat dahil) — evalmachine.<anonymous>:5
+  b.s.owner=E.id;b.p.hab=true;colony(b.s,b.p);n.buzMine=strategicBuildingIssue(E,b.p,'kuantum_ocagi');n.buzQueue=queueBuilding(E,b.s,b.p,'kuantum_ocagi');
+                                              ^
+
+ReferenceError: strategicBuildingIssue is not defined
+    at evalmachine.<anonymous>:5:47
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:67:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:65:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ A4 · tek yatak — tek aktif üretim: habitat+ayırıcı ile toplayıcı karşılıklı ret, eski çift kayıtta tek verim — evalmachine.<anonymous>:8
+  y.s.owner=E.id;n.habitat2=buildHabitat(E,y.s,y.p);n.sepBlocked=strategicBuildingIssue(E,y.p,'aether_ayirici');n.sepQueue=queueBuilding(E,y.s,y.p,'aether_ayirici');
+                                                    ^
+
+ReferenceError: strategicBuildingIssue is not defined
+    at evalmachine.<anonymous>:8:53
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:82:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:80:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ A5 · eski geçerli tesis korunur: alpin yataktaki eski Kuantum Madeni ve habitatlı Aether üretmeye devam eder — evalmachine.<anonymous>:3
+  E.res.qcr=E.res.aet=0;month();var n={qcr:E.res.qcr,aet:E.res.aet,staff:colonyStaffing(x.p.col),built:a.s.built.kuantum_madeni,card:strategicDepositPath(a.p)};
+                                                                                                                                     ^
+
+ReferenceError: strategicDepositPath is not defined
+    at evalmachine.<anonymous>:3:134
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:100:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:98:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ A6 · araştırma ve sahiplik: yeni sahibe geçen toplayıcı teknoloji olmadan üretmez; yabancı toprağa düşen iş yazılmaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1.25
+
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:115:75
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:108:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✗ A7 · uzaktan inşaat önizlemesi süre/araştırma/verim/bakım gösterir; gerçek gemi kuyruğu varışta bir kez öder — main.js:5638
+  for (const r in S.c)
+                    ^
+
+TypeError: Cannot read properties of undefined (reading 'c')
+    at structCost (main.js:5638:21)
+    at evalmachine.<anonymous>:3:29
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:121:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_test.js:119:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+NOT RUN A8 · MP yardımcısı STARS_ROOT desteklemiyor
+GEÇEN: 0 KALAN: 7

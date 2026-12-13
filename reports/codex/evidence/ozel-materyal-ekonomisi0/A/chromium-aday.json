@@ -1,0 +1,116 @@
+{
+ "root": "/home/user/Star",
+ "stage": "A",
+ "passed": 12,
+ "failed": 0,
+ "rows": [
+  {
+   "name": "A 800x360 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": true,
+   "r": {
+    "pl": "gaz",
+    "text": "Pyroosha-91 II · ◌ Aether Gazı · Tesis durumu bilinmiyor Aether Yörünge Toplayıcısı · 1.25/ay taban · Kolonileştirilemez dünya · inşaat gemisi, 8 ay · 7 enerji/"
+   }
+  },
+  {
+   "name": "A 800x360 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": true,
+   "r": {
+    "started": true,
+    "aet0": 0,
+    "aetBuilding": 0,
+    "built": 0,
+    "month": 1.25,
+    "hab": false,
+    "paidMin": 230,
+    "task": "aether_toplayici:building",
+    "dupWhy": "Tesis inşa ediliyor"
+   }
+  },
+  {
+   "name": "A 800x360 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A 844x390 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": true,
+   "r": {
+    "pl": "gaz",
+    "text": "Pyroosha-91 II · ◌ Aether Gazı · Tesis durumu bilinmiyor Aether Yörünge Toplayıcısı · 1.25/ay taban · Kolonileştirilemez dünya · inşaat gemisi, 8 ay · 7 enerji/"
+   }
+  },
+  {
+   "name": "A 844x390 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": true,
+   "r": {
+    "started": true,
+    "aet0": 0,
+    "aetBuilding": 0,
+    "built": 0,
+    "month": 1.25,
+    "hab": false,
+    "paidMin": 230,
+    "task": "aether_toplayici:building",
+    "dupWhy": "Tesis inşa ediliyor"
+   }
+  },
+  {
+   "name": "A 844x390 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A 915x412 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": true,
+   "r": {
+    "pl": "gaz",
+    "text": "Pyroosha-91 II · ◌ Aether Gazı · Tesis durumu bilinmiyor Aether Yörünge Toplayıcısı · 1.25/ay taban · Kolonileştirilemez dünya · inşaat gemisi, 8 ay · 7 enerji/"
+   }
+  },
+  {
+   "name": "A 915x412 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": true,
+   "r": {
+    "started": true,
+    "aet0": 0,
+    "aetBuilding": 0,
+    "built": 0,
+    "month": 1.25,
+    "hab": false,
+    "paidMin": 230,
+    "task": "aether_toplayici:building",
+    "dupWhy": "Tesis inşa ediliyor"
+   }
+  },
+  {
+   "name": "A 915x412 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A 1280x720 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": true,
+   "r": {
+    "pl": "gaz",
+    "text": "Pyroosha-91 II · ◌ Aether Gazı · Tesis durumu bilinmiyor Aether Yörünge Toplayıcısı · 1.25/ay taban · Kolonileştirilemez dünya · inşaat gemisi, 8 ay · 7 enerji/"
+   }
+  },
+  {
+   "name": "A 1280x720 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": true,
+   "r": {
+    "started": true,
+    "aet0": 0,
+    "aetBuilding": 0,
+    "built": 0,
+    "month": 1.25,
+    "hab": false,
+    "paidMin": 230,
+    "task": "aether_toplayici:building",
+    "dupWhy": "Tesis inşa ediliyor"
+   }
+  },
+  {
+   "name": "A 1280x720 sayfa hatası yok",
+   "ok": true
+  }
+ ]
+}

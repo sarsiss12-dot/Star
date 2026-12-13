@@ -2631,13 +2631,18 @@ const UI = {
       h += `<div class="bd">${def.n}${def.k==='hab'?` · yaşanabilirlik <b style="color:${hab>=60?'#65e08a':hab>=35?'#ff9b3d':'#ff5f6d'}">%${hab}</b>`:''}${pl.sz?` · boyut ${pl.sz}`:''}</div>`;
       if(strategicDepositKnown(e,s,pl)){
         const ore=STRATEGIC[pl.strategic];
-        const plant=ore.orbit?STRUCTS[ore.orbit]:BUILDINGS[ore.mine];
-        const own=ore.orbit?s.built?.[ore.orbit]===e.id:pl.owner===e.id;
+        /* ÖZEL-MATERYAL-EKONOMİSİ.0: yol gezegen sınıfından (strategicDepositPath); eski geçerli tesis ayrıca görünür */
+        const path=strategicDepositPath(pl),orbitWay=path?.kind==='orbit';
+        const plant=orbitWay?STRUCTS[ore.orbit]:BUILDINGS[ore.mine];
+        const mineBuilt=pl.col?.b?.[ore.mine]>0,orbitOwner=ore.orbit?s.built?.[ore.orbit]:undefined;
+        const own=orbitOwner===e.id||pl.owner===e.id;
         const current=own||pVis(s);
-        const built=current&&(ore.orbit?s.built?.[ore.orbit]!==undefined:pl.col?.b?.[ore.mine]>0);
-        const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':built?'Tesis kurulu':ore.orbit?'İnşaat gemisi gerekli':pl.col?'Tesis kurulabilir':'Koloni gerekli';
-        const way=ore.orbit?'Taranmış yatak · '+ore.energy+' enerji/ay':PLANETS[pl.t].k==='gaz'?'Yörünge habitatı ve koloni':'Koloni, işgücü ve enerji bakımı';
-        h+=`<div class="mini materialDeposit" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[ore.extract].n)}</div>`;
+        const built=current&&(mineBuilt||orbitOwner!==undefined);
+        const legacy=current&&(orbitWay?mineBuilt:orbitOwner!==undefined);
+        const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':built?(legacy?'Eski tesis kurulu':'Tesis kurulu'):orbitWay?'İnşaat gemisi gerekli':pl.col?'Tesis kurulabilir':'Koloni gerekli';
+        const way=orbitWay?'Kolonileştirilemez dünya · inşaat gemisi, '+STRUCTS[ore.orbit].ay+' ay · '+ore.energy+' enerji/ay'+(pl.strategic==='aet'?' · habitat gerekmez':''):'Kolonileştirilebilir dünya · koloni, işgücü ve enerji bakımı';
+        const tech=orbitWay?STRUCTS[ore.orbit].tech:BUILDINGS[ore.mine].tech;
+        h+=`<div class="mini materialDeposit" data-way="${orbitWay?'orbit':'colony'}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[tech].n)}${e.techs[tech]?'':' 🔒'}</div>`;
       }
       if(typeof ColonyUI!=='undefined')h+=ColonyUI.planet(e,s,pl);
       if(pl.col){
@@ -2854,15 +2859,15 @@ const UI = {
           for (const k in BUILDINGS){
             const B = BUILDINGS[k], n = c.b[k]||0;
             if(B.deposit&&pl.strategic!==B.deposit||B.strategic&&!G.cfg.strategic)continue;
-            const queued=colonyQueuedOf(c,k);
-            const full = (B.tech&&!e.techs[B.tech]) || n+queued >= B.max || colonyUsed(c)+colonyQueued(c) >= colonySlots(c, e, pl);
+            const queued=colonyQueuedOf(c,k),depositLock=B.deposit&&typeof strategicBuildingIssue==='function'?strategicBuildingIssue(e,pl,k):null;
+            const full = (B.tech&&!e.techs[B.tech]) || n+queued >= B.max || colonyUsed(c)+colonyQueued(c) >= colonySlots(c, e, pl) || !!depositLock;
             const cost=buildingCost(e,k),afford=Object.keys(cost).every(r=>e.res[r]>=cost[r]);
             /* FAZ 62: 'i' butonu kaldırıldı — bilgi için binaya
                UZUN BAS (data-hold). Mobilde parmak yeri kazandırır
                ve yanlışlıkla bilgi açılması biter. */
             const label={maden:'Maden',santral:'Santral',ciftlik:'Çiftlik',lab:'Laboratuvar',dokum:'Dökümhane',tersane:'Tersane',kale:'Savunma',arsiv:'Arşiv',klinik:'Klinik',kuyu:'Termal Kuyu',asansor:'Uzay Asansörü',habitat:'Habitat',fabrika:'Tüketim',liman:'Ticaret Limanı',iktisat_b:'İktisat',sinod_e:'Sinod Evi',oto_lab:'Otomasyon',birlik_k:'Birlik',sentetik_h:'Üretim Hücresi',sinaps_m:'Sinaps',derin_s:'Derin Sondaj',biyom_b:'Biyom'}[k]||B.n;
             h += `<div class="bWrap ${n>0?'has-dem':''}" data-building="${k}">
-              <button class="abtn ${full||!afford?'dis':''}" data-a="build" data-hold="${k}" data-x="${s.id}:${pl.i}:${k}" title="${esc(B.n+' — '+B.d)}" aria-label="${esc(B.n)} inşa et · ${n}/${B.max}">` +
+              <button class="abtn ${full||!afford?'dis':''}" data-a="build" data-hold="${k}" data-x="${s.id}:${pl.i}:${k}" title="${esc(B.n+' — '+B.d+(depositLock?' · 🔒 '+depositLock:''))}" aria-label="${esc(B.n)} inşa et · ${n}/${B.max}">` +
                  `<span class="buildingName">${B.tech&&!e.techs[B.tech]?'🔒 ':''}${esc(label)}</span><span class="buildingMeta"><span class="buildingCount">${n}/${B.max}${queued?' +'+queued:''}</span><span class="buildingCost">` +
                  Object.entries(cost).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ') +
                  `</span></span></button>` +
