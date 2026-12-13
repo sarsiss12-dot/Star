@@ -7,8 +7,8 @@
 | Kapı | Commit | Durum |
 |---|---|---|
 | A · 32 + 33 | `b25c48f7` | Hedefli Node + Chromium geçti, K0 negatif yeniden üretildi |
-| A · 35 | (bu commit; SHA sonraki devir satırında) | Node 7/0 (K0 2/5), SP Chromium 18/0 (K0 6/12), misafir MP8 FH 5/0 (K0 2/3), Node regresyonu K0 ile aynı |
-| B · 34 | — | Başlamadı |
+| A · 35 | `27a1f5a4` | Node 7/0 (K0 2/5), SP Chromium 18/0 (K0 6/12), misafir MP8 FH 5/0 (K0 2/3), Node regresyonu K0 ile aynı |
+| B · 34 | (bu commit; SHA sonraki devir satırında) | SP Chromium aday 18/0 (K0 3/12 + NOT RUN 1, %125 vakasından önce), kare süresi ulu / s500 aday ↔ K0, misafir MP8 FH 9/0 (B34 4/4), Node regresyonu 119 paket K0 ile aynı |
 | C · 36 / 39 | — | Başlamadı |
 
 ## A · 32 + 33 uygulaması
@@ -39,6 +39,24 @@ MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-
 STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium node tests/browser-fed-fleet0-sp.cjs        # 4/0
 ```
 
+## B · 34 uygulaması
+
+- `map.js`: `MAP_ORE_NEAR=.38`, `MAP_ORE_MID=.12`. Yakın ölçek (z > .38) mevcut ad etiketi ekiyle aynen kalır (kod yolu dokunulmadı); orta ölçek (.12 < z ≤ .38) yeni `View.drawOreMid` + `flushOreMid`; uzak (z ≤ .12) simge yok. Koşul `G.cfg.strategic && View.strategicLabels!==false` (katman anahtarı ve oyun ayarı aynen kapatır).
+- Bilgi yalnız `strategicMapDeposits(G.p,s)` (sahiplik ya da yüzey araştırması = `strategicDepositKnown`), sistem başına bellekli maske; sensör dışında da kalır. Misafirde ayna zaten yalnız bilinen yatağı taşır; host / öteki misafirin yatağı aynaya da haritaya da girmez (FH-B34).
+- Boyut: yazı `700 11px ui-monospace`, kutu yüksekliği 14 CSS px, tek simge ≈ 12,6 px, 4 tür kümesi ≈ 37,5 px (2 simge + "+2"; 3 türe kadar tümü). Renk / glif `STRATEGIC[k]` (7 tür). Canvas CSS pikseli: DPR 2'de fiziksel 2× (keskin), arayüz ölçeği haritayı değiştirmez (%125'te kutular aynı).
+- Yer: yıldız bloğunun (`p.x-sr-8`) solunda önce üst, sonra orta (sağ taraf tersane / yapı rozetlerinin). İki sabit yer de etiket bloklarıyla çakışıyorsa simge çizilmez (sayaç `View._oreMid.skipped`); `placeMapLabel`'in ±54 px kaydırması simgeyi yıldızından koparacağı için kullanılmadı. Çakışma denetimi kare içi 64 px ızgara (artımlı dizin), çizim tek font / tek `save` ile kuyruktan.
+- Ölçek eşikleri ve ekran mesafesi: komşu sistem ortanca uzaklığı ≈ 330 dünya birimi → z .12 ≈ 40 px, .25 ≈ 83 px, .38 ≈ 125 px.
+- Koruma: `tests/helpers/fed-harita-ticaret-ux0-map-reviewed.json` (5 tam metin hunk, `node tools/fht-reviewed-gen.cjs <K0 map.js> map.js <json>`), `map-preservation.js isMapInfrastructurePreserved` başında; yalnız aday SHA eşleşince geri alınır, sonuç K0 SHA'sı olmak zorunda.
+- Bilinen sınır: her sistemde yatak olan yapay yoğun fikstürde orta ölçekte simgelerin çoğu etiket çakışmasıyla atlanır (ulu 39 çizildi / 51 atlandı, s500 56 / 78). Gerçek oyunda stratejik sistem oranı ulu 14/100, s500 75/500.
+
+### B · 34 tekrar komutları
+
+```bash
+FHT_STAGE=B34 STARS_CONTROL_ROOT="$k0" STARS_OUTPUT=/tmp/fht-b34 node tests/browser-fed-harita-ticaret-ux0.cjs   # aday 18/0 (kare süresi dahil)
+FHT_STAGE=B34 STARS_ROOT="$k0" STARS_OUTPUT=/tmp/fht-b34-k0 node tests/browser-fed-harita-ticaret-ux0.cjs        # K0 3/12 + NOT RUN 1
+MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-mp node tests/browser-mp8.cjs       # 9/0 (A35 + B34)
+```
+
 ## Tekrar komutları
 
 ```bash
@@ -55,4 +73,4 @@ Node regresyon listesi (113 paket + yeni paket) `evidence/fed-harita-ticaret-ux0
 
 ## Sonraki adım
 
-B · 34 (orta ölçek materyal simgeleri), ardından C · 36/39. Kota yaklaşırsa yeni kapı açılmaz.
+C · 36 (misafir borsa rota / ETA) ve C · 39 (ticaret bildirimi tekrarı). Kota yaklaşırsa yeni kapı açılmaz.

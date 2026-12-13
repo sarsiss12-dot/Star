@@ -1,0 +1,5 @@
+0 faz83_3_render_recovery_test   GEÇEN: 62   KALAN: 0
+0 faz83_4_redraw_leaders_test   GEÇEN: 79   KALAN: 0
+0 faz86c_5_diagnostics_test GEÇEN: 38 KALAN: 0
+0 faz90rc_release_candidate_test GEÇEN: 15 KALAN: 0
+0 save8_genel_onarim0_test GEÇEN: 12 KALAN: 0

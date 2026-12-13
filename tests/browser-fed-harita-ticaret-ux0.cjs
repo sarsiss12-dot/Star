@@ -6,6 +6,9 @@
    FHT_STAGE=A35 : 35 — uzun basma / klavye yardımı: ortak filo (aktif + pasif), dış federasyon daveti (Savaş Merkezi, aktif + pasif),
                    temsil (anayasa oy rejimi), arşiv pusulası, bir aktif karar; yardım yalnız bilgi, ekran içinde, durum değişmez;
                    normal dokunuş / Enter eylemi ayrı ve çalışır. 800×360, 844×390 dokunma; 1280×720 fare + klavye.
+   FHT_STAGE=B34 : 34 — orta ölçek bilinen materyal simgeleri: yakın / orta / uzak eşikleri, bilgi sınırı (sahiplik / yüzey araştırması,
+                   sensör dışı kalıcı), katman anahtarı ve oyun ayarı, 7 tür + çoklu yatak + çakışma, DPR 1/2, Save8/RNG eşitliği;
+                   100 / 500 sistem yoğun simge fikstüründe kare süresi aday ↔ K0 (STARS_CONTROL_ROOT, aynı tarayıcıda ABBA).
    STARS_ROOT=<kök> başka kökü (K0) aynı testle koşar; STARS_OUTPUT ekran görüntüsü ve ölçüm dizini.
    Chromium: STARS_CHROMIUM_PATH (yoksa /opt/pw-browsers/chromium). Sıralı çalıştırın. */
 const assert=require('node:assert/strict');
@@ -304,12 +307,139 @@ async function stageA35(browser){
   }finally{await ctx.close();}
  }
 }
+
+/* B34 fikstürü: X (4 tür, +N), W (X'in 25 birim yanında: çakışma), Y (bilinen, sensör dışı), Z (keşfedilmiş ama araştırılmamış),
+   H (başkent, sahiplikle bilinen). Diğer sistemlerin yatakları temizlenir (ölçüm yalnız bu beş sistem). */
+function oreFixture(){
+ setupGame({...CFG,size:'ulu',aiCount:9,seed:11,strategic:true});
+ G.autoSave=false;ADVISOR_OFF=true;
+ $('title').classList.add('hidden');enterGame(true);UI.closeModal();UI.setSpeed(0);
+ for(const s of G.sys)for(const p of s.planets)if(p.strategic)delete p.strategic;
+ const H=G.sys[G.p.home],by=G.sys.filter(s=>s!==H&&s.owner<0).sort((a,b)=>dist(H,a)-dist(H,b));
+ const X=by.find(s=>s.planets.length>=4),rest=by.filter(s=>s!==X);
+ const [W,Y,Z]=rest.slice(0,3);
+ const put=(s,keys,known)=>{keys.forEach((k,i)=>{s.planets[i%s.planets.length].strategic=k;});if(!s.seen.includes(0))s.seen.push(0);s.surv=(s.surv||[]).filter(id=>id!==0);if(known)s.surv.push(0);};
+ put(X,['nul','aet','qcr','neu'],true);put(W,['nan'],true);put(Y,['exp'],true);put(Z,['bio'],false);
+ W.x=X.x+25;W.y=X.y;
+ const hp=H.planets.find(p=>p.owner===0);hp.strategic='bio';
+ /* Y'yi sensör dışına it: görünürlük haritasından çıkar (yüzey araştırması kalıcı) */
+ for(const [dx,dy] of [[-220,140],[260,220],[-320,-240],[340,-260],[-420,300],[460,320]]){
+  Y.x=X.x+dx;Y.y=X.y+dy;updateVision();
+  if(!pVis(Y)&&G.sys.every(o=>o===Y||dist(o,Y)>150))break;
+ }
+ return {X:X.id,W:W.id,Y:Y.id,Z:Z.id,H:H.id,yVis:pVis(Y),zSeen:pSeen(Z)};
+}
+function oreDraw([z,cx,cy]){
+ View._pan=null;View.cam.x=cx;View.cam.y=cy;View.cam.z=z;
+ View.draw(performance.now());View.draw(performance.now());
+ const o=View._oreMid||{drawn:0,skipped:0,boxes:[]};return {z,drawn:o.drawn,skipped:o.skipped,boxes:o.boxes.map(b=>({...b}))};
+}
+function oreDense([size,ai,seed]){
+ setupGame({...CFG,size,aiCount:ai,seed,strategic:true});
+ G.autoSave=false;ADVISOR_OFF=true;
+ $('title').classList.add('hidden');enterGame(true);UI.closeModal();UI.setSpeed(0);
+ /* yoğun: her sistem keşfedilmiş, her sistemin bir gezegeninde araştırılmış yatak (7 tür döngüsü) */
+ G.sys.forEach((s,i)=>{if(!s.planets.length)return;s.planets[0].strategic=STRATEGIC_IDS[i%STRATEGIC_IDS.length];if(!s.seen.includes(0))s.seen.push(0);if(!(s.surv||[]).includes(0))(s.surv||=[]).push(0);});
+ const xs=G.sys.map(s=>s.x),ys=G.sys.map(s=>s.y);
+ return {cx:(Math.min(...xs)+Math.max(...xs))/2,cy:(Math.min(...ys)+Math.max(...ys))/2,n:G.sys.length};
+}
+function oreTime([z,cx,cy,n]){
+ View._pan=null;View.cam.x=cx;View.cam.y=cy;View.cam.z=z;View.draw(performance.now());
+ const t=[];for(let i=0;i<n;i++){const a=performance.now();View.draw(a);t.push(performance.now()-a);}
+ return {t,drawn:View._oreMid?View._oreMid.drawn:0,skipped:View._oreMid?View._oreMid.skipped:0};
+}
+async function stageB34(browser){
+ const port=server.address().port;
+ for(const [width,height,dpr] of [[844,390,1],[844,390,2],[1280,720,1]]){
+  const tag=width+'x'+height+'@'+dpr;
+  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,serviceWorkers:'block'});
+  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  try{
+   await page.goto('http://127.0.0.1:'+port);
+   const fx=await page.evaluate(oreFixture);
+   await page.evaluate('window.oreDraw='+oreDraw.toString());
+   const c=await page.evaluate(id=>({x:G.sys[id].x,y:G.sys[id].y}),fx.X);
+   const at=z=>page.evaluate(oreDraw,[z,c.x,c.y]);
+   const save=()=>page.evaluate(()=>serialize()+'|'+RND_STATE);
+   await test('B34 '+tag+' eşikler: yakın (>.38) ad eki, orta (.12,.38] simge, uzak (≤.12) yok',async()=>{
+    const s0=await save(),rows={};
+    for(const z of [.6,.381,.38,.25,.13,.12,.08,.04]){rows[z]=await at(z);if(dpr===1&&[.6,.25,.08].includes(z))await page.screenshot({path:path.join(out,'B34-z'+z+'-'+tag+'.png')});}
+    if(dpr===2)await at(.25),await page.screenshot({path:path.join(out,'B34-z0.25-'+tag+'.png')});
+    for(const z of [.6,.381,.12,.08,.04])assert.equal(rows[z].drawn,0,'z='+z+' simge çizildi');
+    for(const z of [.38,.25,.13]){const ids=rows[z].boxes.map(b=>b.s);assert.ok(ids.includes(fx.X),'z='+z+' X yok '+JSON.stringify(ids));}
+    assert.equal(await save(),s0,'çizim Save8/RNG değiştirdi');
+    return Object.fromEntries(Object.entries(rows).map(([z,r])=>[z,r.drawn+'/'+r.skipped]));
+   });
+   await test('B34 '+tag+' bilgi sınırı: araştırılmış / sahip olunan görünür, araştırılmamış yok, sensör dışı kalıcı; 4 tür → 2 simge + "+2"',async()=>{
+    const r=await at(.25),by=Object.fromEntries(r.boxes.map(b=>[b.s,b]));
+    assert.equal(by[fx.X]?.keys,'nul,aet,qcr,neu');assert.ok(!by[fx.Z],'araştırılmamış yatak gösterildi');
+    assert.equal(fx.yVis,false,'Y sensör içinde (fikstür)');assert.equal(by[fx.Y]?.keys,'exp','sensör dışı bilinen yatak yok');
+    for(const b of r.boxes)assert.equal(b.h,14);
+    /* +N: dar kutu = 2 simge + "+2" (4 simge genişliğinden dar) */
+    const wX=by[fx.X].w,wY=by[fx.Y].w;assert.ok(wX>wY&&wX<wY*4,'küme genişliği '+wX+' / '+wY);
+    return {X:by[fx.X],Y:by[fx.Y],n:r.boxes.length};
+   });
+   await test('B34 '+tag+' çakışma: X ve W (25 birim) kutuları kesişmez; pikselde simge var',async()=>{
+    const r=await at(.25);
+    for(let i=0;i<r.boxes.length;i++)for(let j=i+1;j<r.boxes.length;j++){const a=r.boxes[i],b=r.boxes[j];
+     assert.ok(!(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y),'kesişen kutular '+a.s+'/'+b.s);}
+    const lit=await page.evaluate(b=>{const cv=$('map'),g=cv.getContext('2d'),k=cv.width/cv.clientWidth,d=g.getImageData(Math.round(b.x*k),Math.round(b.y*k),Math.max(1,Math.round(b.w*k)),Math.round(b.h*k)).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]+d[i+1]+d[i+2]>360)n++;return n;},r.boxes.find(b=>b.s===fx.X));
+    assert.ok(lit>4*dpr,'X kutusunda simge pikseli yok '+lit);
+    return {boxes:r.boxes.length,skipped:r.skipped,lit,W:r.boxes.some(b=>b.s===fx.W)};
+   });
+   if(width===1280)await test('B34 '+tag+' arayüz ölçeği %125: harita simgesi aynı boyut ve yerde (ölçek yalnız arayüz)',async()=>{
+    const a=await at(.25);
+    const scale=await page.evaluate(()=>{UI.setUIScale(125);return getComputedStyle(document.documentElement).getPropertyValue('--ui-scale').trim();});
+    await page.waitForTimeout(150);const b=await at(.25);await page.screenshot({path:path.join(out,'B34-z0.25-ui125-'+tag+'.png')});
+    await page.evaluate(()=>UI.setUIScale(100));
+    assert.equal(scale,'1.25');assert.deepEqual(b.boxes,a.boxes);return {scale,boxes:b.boxes.length};
+   });
+   await test('B34 '+tag+' katman anahtarı ve oyun ayarı kapatır',async()=>{
+    const off=await page.evaluate(([x,y])=>{View.strategicLabels=false;const a=oreDraw([.25,x,y]);View.strategicLabels=true;G.cfg.strategic=false;const b=oreDraw([.25,x,y]);G.cfg.strategic=true;const c=oreDraw([.25,x,y]);return [a.drawn,b.drawn,c.drawn];},[c.x,c.y]);
+    assert.equal(off[0],0);assert.equal(off[1],0);assert.ok(off[2]>0);return off;
+   });
+   await test('B34 '+tag+' sayfa hatası yok',async()=>{assert.deepEqual(errors,[]);return null;});
+  }finally{await ctx.close();}
+ }
+ /* Yoğun fikstür kare süresi: aday ↔ K0 aynı tarayıcıda, iki sayfa, ABBA blokları */
+ const control=process.env.STARS_CONTROL_ROOT?path.resolve(process.env.STARS_CONTROL_ROOT):null;
+ if(!control){console.log('NOT RUN B34 kare süresi K0 karşılaştırması · STARS_CONTROL_ROOT verilmedi');return;}
+ const k0srv=createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost');const file=path.resolve(control,'.'+(url.pathname==='/'?'/index.html':url.pathname));
+  if(!file.startsWith(control+path.sep))return res.writeHead(403).end();
+  try{const data=await fs.readFile(file);res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':'application/octet-stream'}).end(data);}catch{res.writeHead(404).end();}});
+ await new Promise(r=>k0srv.listen(0,'127.0.0.1',r));
+ try{
+  for(const [size,ai,seed] of [['ulu',9,11],['s500',16,404]]){
+   const ctx=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,serviceWorkers:'block'});
+   try{
+    const A=await ctx.newPage(),B=await ctx.newPage();
+    await A.goto('http://127.0.0.1:'+port);await B.goto('http://127.0.0.1:'+k0srv.address().port);
+    const cfgA=await A.evaluate(oreDense,[size,ai,seed]);await B.evaluate(oreDense,[size,ai,seed]);
+    const res={};
+    for(const z of [.25,.5]){
+     const ta=[],tb=[];let drawnA=0,drawnB=0;
+     for(const order of ['AB','BA','AB','BA','AB','BA','AB','BA']){for(const who of order){const p=who==='A'?A:B;const r=await p.evaluate(oreTime,[z,cfgA.cx,cfgA.cy,30]);(who==='A'?ta:tb).push(...r.t);if(who==='A')drawnA=r.drawn+'/'+r.skipped;else drawnB=r.drawn;}}
+     const q=(a,p)=>{const s=a.slice().sort((x,y)=>x-y);return +s[Math.floor(p*(s.length-1))].toFixed(3);};
+     res[z]={aday:{p50:q(ta,.5),p95:q(ta,.95),simge:drawnA},k0:{p50:q(tb,.5),p95:q(tb,.95),simge:drawnB},n:ta.length};
+    }
+    await test('B34 kare süresi '+size+' ('+cfgA.n+' sistem, yoğun simge) aday ↔ K0',async()=>{
+     await fs.writeFile(path.join(out,'B34-perf-'+size+'.json'),JSON.stringify(res,null,1));
+     assert.ok(parseInt(res[.25].aday.simge)>0,'orta ölçekte simge yok');assert.equal(parseInt(res[.5].aday.simge),0);
+     /* yakın ölçekte kod yolu aynı; orta ölçekte ek çizim maliyeti p95'te ≤ %15 veya ≤ 1,5 ms */
+     for(const z of [.25,.5]){const a=res[z].aday.p95,b=res[z].k0.p95;assert.ok(a<=Math.max(b*1.15,b+1.5),'z='+z+' p95 '+a+' > K0 '+b);}
+     return res;
+    });
+   }finally{await ctx.close();}
+  }
+ }finally{k0srv.close();}
+}
 (async()=>{
  await fs.mkdir(out,{recursive:true});await new Promise(done=>server.listen(0,'127.0.0.1',done));
  const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH||'/opt/pw-browsers/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   if(stage==='A')await stageA(browser);
   else if(stage==='A35')await stageA35(browser);
+  else if(stage==='B34')await stageB34(browser);
   else throw new Error('Bilinmeyen FHT_STAGE '+stage);
  }finally{await browser.close();server.close();
   await fs.writeFile(path.join(out,'sonuc-'+stage+'.json'),JSON.stringify({root,stage,passed,failed,rows},null,1));

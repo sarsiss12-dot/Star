@@ -1,0 +1,72 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":831,"buildMs":876,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":935,"buildMs":994,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":4.9,"p95":5.6,"max":5.6},"longtask":{"n":0},"heapMB":18,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":39.9,"p95":39.9,"max":39.9},"refresh":{"n":1,"med":2.1,"p95":2.1,"max":2.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":48.9,"p95":48.9,"max":48.9},"refresh":{"n":1,"med":10.6,"p95":10.6,"max":10.6},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"FH-A35-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":683,"buildMs":727,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":768,"buildMs":816,"diff":[],"leak":[]}
+PASS FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı
+FAIL FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+AssertionError [ERR_ASSERTION]: temsil açıklaması kanonik değil
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:47:66
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:43:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+FAIL FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+AssertionError [ERR_ASSERTION]: temsil açıklaması kanonik değil
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:47:66
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:43:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+FAIL FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a="fedExecute"]').first()[22m
+
+    at tap (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:111:244)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:65:3
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:62:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+SYNC {"label":"FH-B34-fikstur","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":743,"buildMs":795,"diff":[],"leak":[]}
+SYNC {"label":"FH-B34-fikstur","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":872,"buildMs":907,"diff":[],"leak":[]}
+PASS FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)
+FAIL FH-B34 · H orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+AssertionError [ERR_ASSERTION]: H kendi yatağını görmüyor
++ actual - expected
+
++ []
+- [
+-   'nul'
+- ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:95:24
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:89:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+FAIL FH-B34 · B orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+AssertionError [ERR_ASSERTION]: B kendi yatağını görmüyor
++ actual - expected
+
++ []
+- [
+-   'exp'
+- ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:95:24
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:89:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+FAIL FH-B34 · C orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+AssertionError [ERR_ASSERTION]: C kendi yatağını görmüyor
++ actual - expected
+
++ []
+- [
+-   'bio'
+- ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:95:24
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:89:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+GEÇEN: 3 KALAN: 6

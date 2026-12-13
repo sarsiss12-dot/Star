@@ -1,7 +1,9 @@
 'use strict';
 /* FED-HARITA-TICARET-UX.0 (Paket 2) — MP8_SCEN=FH: host + B + C gerçek STARS misafir arayüzü.
    A35: misafirde federasyon uzun basma yardımı gerçek dokunuşla (CDP touch); pasif seçenek, arşiv pusulası ve bir aktif karar.
-   Yardım yalnız bilgi: host dünyası (federasyon, savaş, kaynak, RNG) değişmez; normal dokunuş host komutuyla uygulanır. */
+   Yardım yalnız bilgi: host dünyası (federasyon, savaş, kaynak, RNG) değişmez; normal dokunuş host komutuyla uygulanır.
+   B34: orta ölçek materyal simgeleri misafirde yalnız o oyuncunun bildiği yataklar (ayna kuralı strategicDepositKnown);
+   host / öteki misafirin bildiği yatak ne aynaya ne haritaya girer. Çizim host dünyasını değiştirmez. */
 const assert=require('node:assert/strict');
 module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep})=>{
  const {H,B,C}=pg,M=metrics.fht={};
@@ -66,4 +68,37 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep})=>{
   assert.equal(r.state,'applied');assert.equal(r.war,true);
   await syncCheck('FH-A35-uygula');return r;
  });
+ /* ── B34 ── */
+ await test('FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)',async()=>{
+  const fx=await H.evaluate(([b,c])=>{
+   G.cfg.strategic=true;
+   const free=G.sys.filter(s=>s.owner<0&&s.planets.length>=2&&!s.planets.some(p=>p.col));
+   const pick=[];for(const s of free){if(pick.every(o=>dist(o,s)>500))pick.push(s);if(pick.length===3)break;}
+   const [X,Y,Z]=pick,who=[0,b,c],keys=['nul','exp','bio'];
+   for(const s of G.sys)for(const p of s.planets)if(p.strategic&&p.owner<0)delete p.strategic;
+   pick.forEach((s,i)=>{s.planets[0].strategic=keys[i];for(const id of who)if(!s.seen.includes(id))s.seen.push(id);s.surv=(s.surv||[]).filter(id=>!who.includes(id));s.surv.push(who[i]);});
+   updateVision();MP1Host.host.publish();
+   return {X:X.id,Y:Y.id,Z:Z.id};
+  },ids);
+  M.b34={fx};await syncCheck('FH-B34-fikstur');return fx;
+ });
+ const oreAt=(p,id,z)=>p.evaluate(([id,z])=>{UI.closeModal();UI.closeDiplo&&UI.closeDiplo();const s=G.sys[id];View._pan=null;View.cam.x=s.x;View.cam.y=s.y;View.cam.z=z;
+  View.draw(performance.now());View.draw(performance.now());const o=View._oreMid||{boxes:[]};
+  return {cfg:!!G.cfg.strategic,mine:o.boxes.filter(b=>b.s===id).map(b=>b.keys),planet:(s.planets||[]).map(q=>q.strategic||null).filter(Boolean)};},[id,z]);
+ for(const [seat,p,own] of [['H',H,'X'],['B',B,'Y'],['C',C,'Z']]){
+  await test('FH-B34 · '+seat+' orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok',async()=>{
+   const fx=M.b34.fx,s0=await hostState(),r={},key={X:'nul',Y:'exp',Z:'bio'};
+   await wait(p,()=>G.cfg.strategic===true,null,15000);
+   for(const k of ['X','Y','Z']){
+    const a=await oreAt(p,fx[k],.25);r[k]=a;
+    assert.equal(a.cfg,true,'misafirde strategic ayarı yok');
+    if(k===own){assert.deepEqual(a.mine,[key[k]],seat+' kendi yatağını görmüyor');assert.deepEqual(a.planet,[key[k]]);}
+    else{assert.deepEqual(a.mine,[],seat+' '+k+' yatağını gördü (sızıntı)');if(seat!=='H')assert.deepEqual(a.planet,[],seat+' aynasında '+k+' yatağı var');}
+   }
+   for(const z of [.6,.08]){const a=await oreAt(p,fx[own],z);assert.deepEqual(a.mine,[],'z='+z+' simge çizildi');}
+   await oreAt(p,fx[own],.25);await shot(p,'fh-b34-'+seat);
+   assert.equal(await hostState(),s0,'çizim host dünyasını değiştirdi');
+   M.b34[seat]=Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v.mine.join(',')||'-']));return M.b34[seat];
+  });
+ }
 };

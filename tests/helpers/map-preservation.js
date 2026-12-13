@@ -10,6 +10,13 @@ const {createHash}=require('crypto');
 // Historical referans-sha.json remains intact. Arbitrary changes still fail.
 // SAVE8-GENEL-ONARIM.0: draw → _drawBody sarmalayıcısı + mapHideCache; tam metin hunk geri alımı (save8-genel-onarim0-reviewed).
 function isMapInfrastructurePreserved(source){
+  // FED-HARITA-TICARET-UX.0 (34): orta ölçek materyal simgeleri; tam metin hunk geri alımı → PR #113 (f5bf7200) map.js baytları.
+  // Yalnız aday SHA'sı tam eşleşince uygulanır; sonucun K0 SHA'sına dönmesi zorunlu (gevşek normalizasyon yok).
+  {const fht=require('./fed-harita-ticaret-ux0-map-reviewed.json'),h=s=>createHash('sha256').update(s).digest('hex');
+   if(h(source)===fht.afterSha256){
+    for(const {before,after} of fht.hunks){if(source.split(after).length!==2)return false;source=source.replace(after,()=>before);}
+    if(h(source)!==fht.beforeSha256)return false;
+   }}
   source=require('./savas-diplomasi-federasyon0-reviewed.cjs').stripSavasDiplomasiFederasyon0('map.js',source);
   // ÖZEL MATERYALLER V2: yalnız gözden geçirilmiş etiket eki. Kamera, tıklama ve filo kısmı aynı hash'lerle sınanır.
   const label="        const systemLabel=s.name+(ports?' ⚓'+(ports>1?'×'+ports:''):'');";

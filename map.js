@@ -681,6 +681,9 @@ function territoryColonyOwners(s){
 }
 
 const MAP_STRATEGIC_SITES=new WeakMap();
+/* FED-HARITA-TICARET-UX.0 (34): materyal simgesi ölçek eşikleri. Yakın > .38 (ad etiketi eki, değişmedi); orta (.12, .38];
+   uzak ≤ .12 (komşu sistem ortancası ~330 dünya birimi → ≤ ~40 px, simge kümesi sığmaz). Yazı 10 px, kutu 13 px (CSS px; dpr dönüşümü kanvasta). */
+const MAP_ORE_NEAR=.38,MAP_ORE_MID=.12,MAP_ORE_FONT='700 11px ui-monospace,monospace',MAP_ORE_BOX=14,MAP_ORE_W=new Map();
 function strategicMapDeposits(e,s){
   let row=MAP_STRATEGIC_SITES.get(s);
   if(row?.planets!==s.planets||row?.size!==s.planets.length){
@@ -1863,7 +1866,7 @@ const View = {
     this._drawCv = this.cv;             // hangi yüzeye çiziliyor
     this._drawN = (this._drawN || 0) + 1;
     const g = this.g;
-    this._mapLabelBlocks=[];
+    this._mapLabelBlocks=[];this._oreMid={drawn:0,skipped:0,boxes:[],q:[],grid:null,n:0};   /* FED-HARITA-TICARET-UX.0 (34): orta ölçek materyal sayacı (test / ölçüm) */
     this.panStep();                     // FAZ 47: yumuşak kaydırma
     const z = this.cam.z;
     this.updateFrustum();
@@ -2324,6 +2327,14 @@ const View = {
         g.textBaseline = 'alphabetic';
       }
         } // admitted name label
+      /* FED-HARITA-TICARET-UX.0 (34): orta ölçekte (MAP_ORE_MID < z ≤ MAP_ORE_NEAR) bilinen stratejik yatakların küçük simgeleri.
+         Yakın ölçek (z > MAP_ORE_NEAR) ad etiketi ekiyle aynen kalır; uzak ölçekte (z ≤ MAP_ORE_MID) çizilmez. Bilgi yalnız
+         strategicMapDeposits (sahiplik / yüzey araştırması: strategicDepositKnown) — misafirde host'un ayna kuralı. Katman anahtarı
+         (strategicLabels) ve oyun ayarı (G.cfg.strategic) aynı. Yalnız görünür, keşfedilmiş sistem; sistem başına bellekli maske. */
+      if (z>MAP_ORE_MID&&z<=MAP_ORE_NEAR&&G.cfg.strategic&&this.strategicLabels!==false){
+        const ores=strategicMapDeposits(G.p,s);
+        if(ores.length)this.drawOreMid(g,s,p,sr,ores);
+      }
       // sistem dayanıklılığı: savunma + koloni morali
       const sdef = sysDefense(s);
       if (seen && z > .19 && (sdef > 0 || s.cr > 0)){
@@ -2472,6 +2483,7 @@ const View = {
       }
       g.globalAlpha = 1;
     }
+    if(this._oreMid.q.length)this.flushOreMid(g);   /* FED-HARITA-TICARET-UX.0 (34): materyal simgeleri tek geçişte */
 
     /* ═══════════════════════════════════════════════════════════
        FAZ 47 — ASKERİ MOD: İSTİHBARAT KADEMELİ ROTA VEKTÖRLERİ
@@ -3039,6 +3051,51 @@ const View = {
     this._drawEnd = (typeof performance !== 'undefined')
                     ? performance.now() : Date.now();
     try { if (typeof nextSeq === 'function') this._drawSeq = nextSeq(); } catch(e){}
+  },
+
+  /* FED-HARITA-TICARET-UX.0 (34): orta ölçek simge kümesi — en çok 3 simge (4+ türde 2 simge + "+N"); yıldızın sağ / sol üstü,
+     sonra mevcut etiket yerleşimi (placeMapLabel) aşağı / yukarı dener; hiçbir yer yoksa çizilmez (yakınlaşınca ad ekinde görünür). */
+  drawOreMid(g,s,p,sr,ores){
+    /* Yerleşim burada (etiket blok listesiyle sırayla), çizim flushOreMid'de tek font / tek save ile. Genişlik sabit
+       fonttan bellekli (MAP_ORE_W; anahtar küme ≤ 7 tür birleşimi). Yer: yıldız bloğunun solunda önce üst, sonra orta; sağ taraf
+       tersane / yapı rozetlerinindir. Yer yoksa çizilmez (skipped). */
+    const key=ores.join(',');let m=MAP_ORE_W.get(key);
+    if(!m){
+      const shown=ores.length>3?ores.slice(0,2):ores,more=ores.length-shown.length;
+      g.save();g.font=MAP_ORE_FONT;
+      const widths=shown.map(k=>g.measureText(STRATEGIC[k].ico).width),extra=more?'+'+more:'',ew=extra?g.measureText(extra).width:0;
+      g.restore();
+      m={shown,widths,extra,w:widths.reduce((a,b)=>a+b,0)+(shown.length-1)*2+(extra?ew+3:0)+6};
+      if(MAP_ORE_W.size<512)MAP_ORE_W.set(key,m);
+    }
+    const w=m.w,h=MAP_ORE_BOX,x=p.x-sr-10-w,B=this._mapLabelBlocks,o=this._oreMid;   /* yıldız bloğu p.x-sr-8'e dek */
+    /* placeMapLabel'in ±54 px kaydırması simgeyi yıldızından koparır: yalnız iki sabit yer denenir. Çakışma denetimi
+       etiket bloklarının kare içi 64 px ızgarasından (bloklar eklendikçe artımlı dizinlenir; doğrusal tarama 500 sistemde
+       kare başına O(n²) idi). Aynı kesişim kuralı (2 px pay). */
+    const grid=o.grid||(o.grid=new Map()),cell=(r)=>{const x0=Math.floor((r.x-2)/64),x1=Math.floor((r.x+r.w+2)/64),y0=Math.floor((r.y-2)/64),y1=Math.floor((r.y+r.h+2)/64);
+      for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const k=cx*4096+cy;let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(r);}};
+    for(;o.n<B.length;o.n++)cell(B[o.n]);
+    const fit=y=>{if(y<4||y+h>this.vh-4||x<4||x+w>this.vw-4)return false;
+      const x0=Math.floor((x-2)/64),x1=Math.floor((x+w+2)/64),y0=Math.floor((y-2)/64),y1=Math.floor((y+h+2)/64);
+      for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const a=grid.get(cx*4096+cy);if(a)for(const r of a)if(x<r.x+r.w+2&&x+w+2>r.x&&y<r.y+r.h+2&&y+h+2>r.y)return false;}
+      return true;};
+    let box=null;for(const y of [p.y-sr-h+3,p.y-h/2])if(fit(y)){box={x,y,w,h};B.push(box);break;}
+    if(!box){o.skipped++;return;}
+    o.drawn++;o.q.push(box.x,box.y,m);
+    if(o.boxes.length<256)o.boxes.push({s:s.id,keys:key,x:box.x,y:box.y,w,h});
+  },
+  flushOreMid(g){
+    const q=this._oreMid.q,h=MAP_ORE_BOX;
+    g.save();g.font=MAP_ORE_FONT;g.textAlign='left';g.textBaseline='middle';
+    g.fillStyle='rgba(5,8,16,.78)';
+    for(let i=0;i<q.length;i+=3)g.fillRect(q[i],q[i+1],q[i+2].w,h);
+    g.lineWidth=2;g.lineJoin='round';g.strokeStyle='rgba(4,7,14,.9)';
+    for(let i=0;i<q.length;i+=3){
+      const m=q[i+2];let x=q[i]+3;const y=q[i+1]+h/2+.5;
+      for(let k=0;k<m.shown.length;k++){const ore=STRATEGIC[m.shown[k]];g.strokeText(ore.ico,x,y);g.fillStyle=ore.c;g.fillText(ore.ico,x,y);x+=m.widths[k]+2;}
+      if(m.extra){x+=1;g.strokeText(m.extra,x,y);g.fillStyle='rgba(214,228,246,.95)';g.fillText(m.extra,x,y);}
+    }
+    g.restore();q.length=0;
   },
 
   drawFleet(g, f, p, t){

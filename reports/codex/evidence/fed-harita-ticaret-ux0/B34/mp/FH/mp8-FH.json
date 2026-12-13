@@ -1,0 +1,353 @@
+{
+ "results": [
+  {
+   "name": "FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 9892
+  },
+  {
+   "name": "FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı",
+   "status": "PASS",
+   "ms": 1123
+  },
+  {
+   "name": "FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez",
+   "status": "PASS",
+   "ms": 6417
+  },
+  {
+   "name": "FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez",
+   "status": "PASS",
+   "ms": 6227
+  },
+  {
+   "name": "FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez",
+   "status": "PASS",
+   "ms": 1661
+  },
+  {
+   "name": "FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)",
+   "status": "PASS",
+   "ms": 575
+  },
+  {
+   "name": "FH-B34 · H orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
+   "status": "PASS",
+   "ms": 657
+  },
+  {
+   "name": "FH-B34 · B orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
+   "status": "PASS",
+   "ms": 645
+  },
+  {
+   "name": "FH-B34 · C orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
+   "status": "PASS",
+   "ms": 876
+  }
+ ],
+ "metrics": {
+  "scen": "FH",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 854,
+    "buildMs": 905,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 967,
+    "buildMs": 1016,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 686,
+    "buildMs": 705,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 739,
+    "buildMs": 786,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-uygula",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 776,
+    "buildMs": 808,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-uygula",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 871,
+    "buildMs": 937,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-B34-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 187,
+    "buildMs": 220,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-B34-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 285,
+    "buildMs": 323,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 4.8,
+      "p95": 4.8,
+      "max": 4.8
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 20,
+     "dom": 804,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 50,
+       "p95": 50,
+       "max": 50
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.4,
+       "p95": 3.4,
+       "max": 3.4
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 773,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 51.5,
+       "p95": 51.5,
+       "max": 51.5
+      },
+      "refresh": {
+       "n": 1,
+       "med": 2.3,
+       "p95": 2.3,
+       "max": 2.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 781,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 6449,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "fht": {
+   "fixture": {
+    "fid": 1,
+    "t": 3
+   },
+   "B": {
+    "temsil": [
+     160,
+     239,
+     480,
+     109
+    ],
+    "arsiv": [
+     217,
+     309,
+     365,
+     39
+    ],
+    "karar": [
+     160,
+     256,
+     480,
+     92
+    ]
+   },
+   "C": {
+    "temsil": [
+     218,
+     291,
+     480,
+     109
+    ],
+    "arsiv": [
+     275,
+     361,
+     365,
+     39
+    ],
+    "karar": [
+     218,
+     291,
+     480,
+     109
+    ]
+   },
+   "b34": {
+    "fx": {
+     "X": 0,
+     "Y": 1,
+     "Z": 2
+    },
+    "H": {
+     "X": "nul",
+     "Y": "-",
+     "Z": "-"
+    },
+    "B": {
+     "X": "-",
+     "Y": "exp",
+     "Z": "-"
+    },
+    "C": {
+     "X": "-",
+     "Y": "-",
+     "Z": "bio"
+    }
+   }
+  },
+  "errors": []
+ }
+}
