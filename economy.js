@@ -1168,10 +1168,17 @@ function strategicExtraction(e){
 function strategicBuildingIssue(e,pl,key){
   const B=BUILDINGS[key];if(!B?.deposit)return null;
   if(!G.cfg.strategic||pl?.strategic!==B.deposit)return 'Bu konumda gerekli stratejik yatak yok';
-  if(B.habOnly&&!strategicDepositColonizable(pl)&&!(B.deposit==='nul'&&!strategicWorldV2()))return 'Kolonileştirilemeyen dünya: yatak inşaat gemisinin yörünge tesisiyle işlenir';
+  /* habOnly: gerçek koloni binası uygunluğu (yüzey kolonisi; habitat kolonisinde kurulmaz — Aether ayırıcısı istisnası korunur).
+     ÇIKARIM-TERRAFORM.0: bu yalnız koloni tesisinin kapısıdır, yörünge yolunu etkilemez. */
+  if(B.habOnly&&!strategicDepositColonizable(pl)&&!(B.deposit==='nul'&&!strategicWorldV2()))return 'Kolonileştirilemeyen dünya: '+B.n+' yüzey kolonisi ister; yatak yörünge tesisiyle işlenebilir';
   const orbit=STRATEGIC[B.deposit].orbit;if(!orbit)return null;
   const c=e.colonies.find(c=>G.sys[c.s]?.planets[c.p]===pl),sys=c?G.sys[c.s]:G.sys.find(s=>s.planets.includes(pl));
-  if(sys&&(sys.built?.[orbit]===e.id||sys.work?.some(w=>w.key===orbit&&w.e===e.id)))return 'Bu yatakta '+STRUCTS[orbit].n+' var (tek yatak, tek aktif üretim)';
+  if(!sys)return 'Bu konumda gerekli stratejik yatak yok';
+  /* ÇIKARIM-TERRAFORM.0 A3: yatağın yörünge tesisi (HER sahipte — yetkisiz yabancı tesis yanında ikinci tesisle atlama yok;
+     kurulu, inşadaki ya da gemi görevi) koloni tesisini kilitler; aynı sistemde aynı türden birden çok yatak varken yörünge
+     tesisi belirsiz → fail-closed. */
+  const h=strategicDepositHolder(sys,pl,B.deposit,'colony');
+  if(h)return strategicDepositSites(sys,B.deposit).length>1?'Bu sistemde aynı türden birden çok yatak ve bir yörünge tesisi var: yatak belirsiz':strategicDepositHolderText(h,B.deposit);
   return null;
 }
 function buildingOrderCost(e, pl, key){
@@ -1251,13 +1258,16 @@ function colonyBuildTick(dt){
         continue;
       }
 
-      /* Bitiş anında slot hâlâ uygun mu? (nüfus düşmüş olabilir) */
-      if ((col.b[w.key]||0) >= B.max ||
+      /* Bitiş anında slot hâlâ uygun mu? (nüfus düşmüş olabilir)
+         ÇIKARIM-TERRAFORM.0 A4: yatak binası tamamlanırken aynı yatağın yörünge tesisi kurulu / inşadaysa (eski / çakışmalı kayıt)
+         ikinci çıkarıcı kurulmaz; peşin ödeme aynı iade yoluyla bir kez geri verilir. */
+      const depositLock=B.deposit&&STRATEGIC[B.deposit]?.orbit&&(sys.built?.[STRATEGIC[B.deposit].orbit]!==undefined||sys.work?.some(x=>x.key===STRATEGIC[B.deposit].orbit));
+      if ((col.b[w.key]||0) >= B.max || depositLock ||
           colonyUsed(col) >= colonySlots(col, e, pl)){
         /* Yer kalmadı: kaynak iade edilir, inşaat düşer */
         for (const r in w.paid) e.res[r] = (e.res[r]||0) + w.paid[r];
         if (pl.owner === 0)
-          say(B.n + ' tamamlanamadı — yer kalmadı, kaynak iade edildi', 'war');
+          say(B.n + ' tamamlanamadı — '+(depositLock?'yatakta yörünge tesisi var':'yer kalmadı')+', kaynak iade edildi', 'war');
         continue;
       }
       col.b[w.key] = (col.b[w.key]||0) + 1;

@@ -2631,18 +2631,20 @@ const UI = {
       h += `<div class="bd">${def.n}${def.k==='hab'?` · yaşanabilirlik <b style="color:${hab>=60?'#65e08a':hab>=35?'#ff9b3d':'#ff5f6d'}">%${hab}</b>`:''}${pl.sz?` · boyut ${pl.sz}`:''}</div>`;
       if(strategicDepositKnown(e,s,pl)){
         const ore=STRATEGIC[pl.strategic];
-        /* ÖZEL-MATERYAL-EKONOMİSİ.0: yol gezegen sınıfından (strategicDepositPath); eski geçerli tesis ayrıca görünür */
-        const path=strategicDepositPath(pl),orbitWay=path?.kind==='orbit';
-        const plant=orbitWay?STRUCTS[ore.orbit]:BUILDINGS[ore.mine];
+        /* ÇIKARIM-TERRAFORM.0 A2: bir gerçek yatak, iki alternatif yöntem (koloni tesisi / yörünge tesisi), tek çıkarma tesisi.
+           Sınıf zorunlu yol göstermez; iki seçenek kanonik kapıların gerekçesiyle (strategicExtractionOptions). Tesis durumu yalnız
+           kendi ya da şu an görünür yatakta; bilinmeyende kilit gerekçesi gösterilmez (sızıntı yok). */
         const mineBuilt=pl.col?.b?.[ore.mine]>0,orbitOwner=ore.orbit?s.built?.[ore.orbit]:undefined;
         const own=orbitOwner===e.id||pl.owner===e.id;
         const current=own||pVis(s);
         const built=current&&(mineBuilt||orbitOwner!==undefined);
-        const legacy=current&&(orbitWay?mineBuilt:orbitOwner!==undefined);
-        const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':built?(legacy?'Eski tesis kurulu':'Tesis kurulu'):orbitWay?'İnşaat gemisi gerekli':pl.col?'Tesis kurulabilir':'Koloni gerekli';
-        const way=orbitWay?'Kolonileştirilemez dünya · inşaat gemisi, '+STRUCTS[ore.orbit].ay+' ay · '+ore.energy+' enerji'+(ore.food?' + '+ore.food+' yiyecek':'')+'/ay'+(pl.strategic==='aet'?' · habitat gerekmez':''):'Kolonileştirilebilir dünya · koloni, işgücü ve enerji bakımı';
-        const tech=orbitWay?STRUCTS[ore.orbit].tech:BUILDINGS[ore.mine].tech;
-        h+=`<div class="mini materialDeposit" data-way="${orbitWay?'orbit':'colony'}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[tech].n)}${e.techs[tech]?'':' 🔒'}</div>`;
+        const both=current&&mineBuilt&&orbitOwner!==undefined;
+        const way=built?(mineBuilt?'colony':'orbit'):'choice';
+        const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':both?'Eski çift tesis: yalnız koloni tesisi üretir':built?(mineBuilt?BUILDINGS[ore.mine].n:STRUCTS[ore.orbit].n)+' kurulu':'Tesis yok · iki yöntemden biri seçilebilir';
+        const opts=current&&!pl.shattered?strategicExtractionOptions(e,s,pl):[ore.mine&&{method:'colony',key:ore.mine,n:BUILDINGS[ore.mine].n,tech:BUILDINGS[ore.mine].tech,techOk:!!e.techs[BUILDINGS[ore.mine].tech],rate:ore.rate,staff:1,energy:BUILDINGS[ore.mine].up||0,food:ore.food||0,cost:buildingCost(e,ore.mine),days:buildDays(e,ore.mine),why:'Tesis durumu bilinmiyor'},ore.orbit&&{method:'orbit',key:ore.orbit,n:STRUCTS[ore.orbit].n,tech:STRUCTS[ore.orbit].tech,techOk:!!e.techs[STRUCTS[ore.orbit].tech],rate:ore.rate,staff:1,energy:ore.energy,food:ore.food||0,cost:structCost(e,ore.orbit),days:Math.round(STRUCTS[ore.orbit].ay*30/(1+(e.mods?.buildMul||0))),ship:true,why:'Tesis durumu bilinmiyor'}].filter(Boolean);
+        const costTxt=c=>Object.entries(c).map(([r,v])=>Math.ceil(v)+' '+RES[r].k).join(' · ');
+        const optHtml=opts.map(o=>`<span class="materialOption" data-method="${o.method}" data-ok="${o.ok?1:0}" style="display:block;color:${o.ok?ore.c:'#8b98ad'}">${o.method==='orbit'?'🛰 Yörünge':'⛏ Koloni'} · ${esc(o.n)} · ${o.rate}/ay${o.method==='colony'&&o.staff<1?' (işgücü %'+Math.round(o.staff*100)+')':''} · bakım ${o.energy} enerji${o.food?' + '+o.food+' yiyecek':''}/ay · ${esc(costTxt(o.cost))} · ${Math.max(1,Math.round(o.days/30))} ay${o.ship?' · inşaat gemisi'+(pl.strategic==='aet'?' · habitat gerekmez':''):' · koloni yuvası + işgücü'} · ${esc(TECHS[o.tech].n)}${o.techOk?' ✓':' 🔒'}<br><b style="color:${o.ok?'#65e08a':'#ff9b3d'}">${o.ok?'Kurulabilir':'✕ '+esc(o.why||'')}</b></span>`).join('');
+        h+=`<div class="mini materialDeposit" data-way="${way}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${esc(state)}${optHtml}</div>`;
       }
       if(typeof ColonyUI!=='undefined')h+=ColonyUI.planet(e,s,pl);
       if(pl.col){

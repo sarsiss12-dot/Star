@@ -52,9 +52,11 @@ async function stageA(browser){
    await page.evaluate('window.monthOnce='+monthOnce.toString());
    const fx=await page.evaluate(aetherFixture);
    await test('A '+tag+' gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi',async()=>{
-    const t=await page.evaluate(()=>[...document.querySelectorAll('.materialDeposit')].map(x=>({way:x.dataset.way,text:x.innerText})));
+    const t=await page.evaluate(()=>[...document.querySelectorAll('.materialDeposit')].map(x=>({way:x.dataset.way,text:x.innerText,opts:[...x.querySelectorAll('.materialOption')].map(o=>o.dataset.method+':'+o.dataset.ok)})));
     const row=t.find(x=>/Aether/.test(x.text));assert.ok(row,'Aether satırı yok: '+JSON.stringify(t));
-    assert.equal(row.way,'orbit');assert.match(row.text,/Aether Yörünge Toplayıcısı/);assert.match(row.text,/habitat gerekmez/);assert.match(row.text,/🔒/);
+    /* ÇIKARIM-TERRAFORM.0 A2: tesis yokken kart iki yöntemi birlikte gösterir (data-way="choice"); şu an görünmeyen yabancı
+       olmayan sistemde tesis / kilit durumu sızdırılmaz ("Tesis durumu bilinmiyor"), yörünge seçeneği araştırma kilidiyle. */
+    assert.equal(row.way,'choice');assert.deepEqual(row.opts,['colony:0','orbit:0']);assert.match(row.text,/Aether Yörünge Toplayıcısı/);assert.match(row.text,/habitat gerekmez/);assert.match(row.text,/🔒/);assert.match(row.text,/Tesis durumu bilinmiyor/);
     return {pl:fx.pl,text:row.text.replace(/\s+/g,' ').slice(0,160)};
    });
    await test('A '+tag+' uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme',async()=>{

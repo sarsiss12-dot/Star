@@ -26,10 +26,12 @@ for(const [k,[key,t]] of Object.entries(ORB))test('A5-'+k+' yörünge · aiPickS
   if(M.food){A.inc.yiy=1;n.noFood=P();A.inc.yiy=8;}
   G.sys[25].owner=0;n.foreign=P();G.sys[25].owner=-1;g.s.surv=[];n.unknown=P();g.s.surv=[A.id];
   A.res[k]=strategicBatch(k)+1;n.stocked=P();A.res[k]=0;delete A.techs[M.extract];n.noTech=P();A.techs[M.extract]=true;
-  g.p.t='col';n.colonizable=P();g.p.t=t;
-  G.cfg.strategic=false;n.off=P();G.cfg.strategic=true;`);
+  G.cfg.strategic=false;n.off=P();G.cfg.strategic=true;
+  /* ÇIKARIM-TERRAFORM.0 A7: sınıf kilidi kalktı — kolonileştirilebilir dünyada da yörünge adayı; aynı yatakta koloni tesisi
+     (kurulu) varsa ikinci çıkarıcı seçilmez. */
+  g.p.t='col';n.colonizable=P();colony(g.s,g.p);g.p.col.b[M.mine]=1;n.mineHeld=P();`);
  const n=J(h,'n');
- assert.equal(n.pick,key);for(const x of ['lowEnergy','noFood','foreign','unknown','stocked','noTech','colonizable','off'])if(x in n)assert.notEqual(n[x],key,x);
+ assert.equal(n.pick,key);assert.equal(n.colonizable,key);for(const x of ['lowEnergy','noFood','foreign','unknown','stocked','noTech','mineHeld','off'])if(x in n)assert.notEqual(n[x],key,x);
  return n;
 });
 const COL={neu:['notron_isleme','col'],exp:['plazma_ayirici','col']};

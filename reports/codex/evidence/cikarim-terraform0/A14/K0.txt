@@ -1,0 +1,134 @@
+✗ A1-1 · Nulllit kolonileştirilebilir sınıfta %20 (koloni kurulamaz) ve %80: yörünge platformu sınıf yüzünden reddedilmez; gerçek emir, tek ödeme, aylık verim — AssertionError [ERR_ASSERTION]: %20: yörünge sınıf yüzünden reddedildi → Kolonileştirilebilir dünya: yatak koloni tesisiyle (Nulllit Ocağı) işlenir
++ actual - expected
+
++ 'Kolonileştirilebilir dünya: yatak koloni tesisiyle (Nulllit Ocağı) işlenir'
+- null
+
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:41:10
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a_test.js:30:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A1-2 · yedi materyal kolonileştirilebilir sınıfta: kolonisiz yörünge açık; kolonili ve çıkarıcısız yatakta iki yöntem de açık (koloni kurulu yatağa yörünge serbest) — evalmachine.<anonymous>:4
+   o.opts=strategicExtractionOptions(E,a.s,a.p).map(x=>x.method+':'+x.ok);out[k]=o;
+   ^
+
+ReferenceError: strategicExtractionOptions is not defined
+    at evalmachine.<anonymous>:4:4
+    at evalmachine.<anonymous>:5:103
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_a_test.js:17:29)
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:48:10
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+✗ A1-3 · güvenlik kapıları gevşemedi: yabancı sistem, abluka, kapalı ayar, gizli yatak, parçalanmış yatak, araştırmasız (kolonileştirilebilir sınıfta) — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Gereken araştırma/. Input:
+
+'Kolonileştirilebilir dünya: yatak koloni tesisiyle (Nulllit Ocağı) işlenir'
+
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:68:9
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a_test.js:59:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A1-4 · eski pilot galaksi: gerçek Nulllit (kolonileştirilebilir) ve Aether yatağına yörünge yolu açık; V2 yapı eski galakside kapalı; yatak eklenmez — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Bu eski galakside yeni materyal yatakları üretilmedi'
+- null
+
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:80:9
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a_test.js:73:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A2 · iki seçenek gerçek değerlerle: işgücüyle koloni verimi, Biyomadde yiyeceği, bedel, süre, araştırma; kurulu tesiste diğeri gerekçeli kapalı — evalmachine.<anonymous>:2
+  const op=strategicExtractionOptions(E,a.s,a.p);o.colony=op[0];o.orbit=op[1];o.staff=colonyStaffing(a.p.col);
+           ^
+
+ReferenceError: strategicExtractionOptions is not defined
+    at evalmachine.<anonymous>:2:12
+    at evalmachine.<anonymous>:5:101
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_a_test.js:17:29)
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:86:10
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+✗ A3 · çift yönlü kilit: pasif yörünge tesisi, yabancı tesis, inşaat, gemi görevi, pasif / kuyruktaki koloni tesisi; başka yatak serbest; belirsiz yatak; koloni kurmak serbest — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Nulllit Çıkarma Platformu zaten kurulu — tek yatak/. Input:
+
+'Bu yatakta Nulllit Çıkarma Platformu var (tek yatak, tek aktif üretim)'
+
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:120:9
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a_test.js:100:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A4-1 · sıra yarışı: aynı gün iki gemi / iki devlet tek inşaat ve tek ödeme; uzak görev yatağı ayırır, iptal serbest bırakır; kuyruktaki koloni tesisi uzak görevi reddeder — evalmachine.<anonymous>:7
+  RemoteConstruction.cancel(f,q.task.id);o.afterCancel=strategicBuildingIssue(E,b.p,'nullit_ocagi');
+                                     ^
+
+TypeError: Cannot read properties of undefined (reading 'id')
+    at evalmachine.<anonymous>:7:38
+    at evalmachine.<anonymous>:9:128
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_a_test.js:17:29)
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:130:10
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+✗ A4-2 · varışta atomik denetim: görev sonrası (eski / yarış) koloni tesisi kuyruğa girmişse gemi ödemesiz başarısız; koloni kuyruğu tamamlanırken yörünge tesisi varsa tek iade — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:157:9
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a_test.js:145:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A4-3 · Save8 turu: uzak görev ve kuyruktaki koloni tesisi kilitleri yüklemeden sonra aynı; R2 birebir — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:170:9
+    at /home/user/Star/tests/cikarim_terraform0_a_test.js:15:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a_test.js:15:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a_test.js:162:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+GEÇEN: 0 KALAN: 9

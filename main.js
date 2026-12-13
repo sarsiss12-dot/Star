@@ -118,13 +118,71 @@ function strategicDepositKnown(e,sys,pl){
    yörünge tesisi üretmez (eski kayıttaki geçerli tesis silinmez, yalnız pasif kalır). Aether için eski habitat + ayırıcı yolu korunur. */
 function strategicDepositColonizable(pl){return !!pl&&PLANETS[pl.t]?.k==='hab';}
 function strategicDepositPlanet(sys,key){return sys?.planets.find(p=>p.strategic===key&&!p.shattered)||null;}
+/* ÇIKARIM-TERRAFORM.0 A1: bu işlev artık bir İZİN KAPISI DEĞİL, yalnız eski API için doğal ÖNERİ (gösterim / eski çağıran uyumu):
+   kolonileştirilebilir sınıfta koloni tesisi, diğerlerinde yörünge tesisi. Kullanıcı kararı: bir gerçek yatak, iki alternatif yöntem,
+   tek kurulu veya inşadaki çıkarma tesisi; gezegen sınıfı / yaşanabilirlik yörünge çıkarımında koşul değildir. Gerçek izin
+   strategicExtractionOptions / strategicStructureIssue / strategicBuildingIssue + strategicDepositHolder kilidinden gelir. */
 function strategicDepositPath(pl){
   const m=STRATEGIC[pl?.strategic];if(!m)return null;
-  /* UZAY-ALTYAPI.0 A4: yedi materyalin her birinde iki yol var; yol yalnız gezegen sınıfından (eski "yörünge yoksa koloni"
-     geri dönüşü kalktı). Eski kayıttaki ters yol tesisi silinmez ve üretir (strategicExtraction / rebuildStructIndex yolu sormaz). */
-  /* Eski (V2 olmayan) galakside yörünge tesisi yolu kapalıdır: pilot Nulllit yatağı orada eskisi gibi koloni ocağıyla işlenir. */
   const colony=strategicDepositColonizable(pl)||pl.strategic==='nul'&&!strategicWorldV2(),key=colony?m.mine:m.orbit;
   return key?{kind:colony?'colony':'orbit',key}:null;
+}
+/* ÇIKARIM-TERRAFORM.0 A3: yatak başına kanonik çift yönlü kilit. Sistem başına türde bir yatak doğal dağılımda geçerli
+   (assignStrategicDeposits); aynı sistemde aynı türden birden çok sağlam yatak varsa yörünge tesisinin hangi yatağa ait olduğu
+   belirsizdir → yörünge yolu kapalı (fail-closed), yörünge tesisi varken o sistemdeki her o tür yatağın koloni tesisi kapalı.
+   Tutucular: yörünge tesisi kurulu (sahibi kim olursa olsun; aktif üretmese de), yörüngede inşaatta (sys.work), yolda / sırada
+   uzak inşaat görevi (G.construction — o sistemde hâlâ kurabilecek devletin; yalnız koloni tarafına), koloni tesisi kurulu
+   (pl.col.b, işgücü / bakım yoksa da) ya da koloni kuyruğunda. side: 'orbit' (yörünge isteniyor) | 'colony'. Salt okunur. */
+function strategicDepositSites(sys,key){return sys?sys.planets.filter(p=>p.strategic===key&&!p.shattered):[];}
+function strategicDepositHolder(sys,pl,key,side){
+  const m=STRATEGIC[key];if(!m||!sys)return null;
+  const orbit=m.orbit,mine=m.mine;
+  if(side==='orbit'){
+    if(mine)for(const p of strategicDepositSites(sys,key)){
+      if(p.col?.b?.[mine]>0)return {method:'colony',state:'built',owner:p.owner,planet:p};
+      if(p.col?.q?.some(q=>q.key===mine&&!q.dem))return {method:'colony',state:'queued',owner:p.owner,planet:p};
+    }
+    return null;
+  }
+  if(!orbit)return null;
+  if(sys.built?.[orbit]!==undefined)return {method:'orbit',state:'built',owner:sys.built[orbit]};
+  const w=sys.work?.find(w=>w.key===orbit);if(w)return {method:'orbit',state:'work',owner:w.e};
+  for(const list of Object.values(G.construction?.queues||{}))for(const t of list)
+    if(t.system===sys.id&&t.key===orbit&&t.state!=='building'&&(sys.owner<0||sys.owner===t.empire))return {method:'orbit',state:'task',owner:t.empire};
+  return null;
+}
+function strategicDepositHolderText(h,key){
+  const m=STRATEGIC[key],n=h.method==='orbit'?STRUCTS[m.orbit].n:BUILDINGS[m.mine].n;
+  return 'Bu yatakta '+n+' '+({built:'zaten kurulu',work:'inşa ediliyor',task:'için inşaat gemisi görevi var',queued:'inşa ediliyor'})[h.state]+' — tek yatak, tek çıkarma tesisi';
+}
+/* ÇIKARIM-TERRAFORM.0 A2: gezegen kartının iki alternatifi (koloni tesisi / yörünge tesisi) tek yerden — açık/kapalı gerekçe,
+   araştırma, gerçek verim (koloni: işgücüyle), bakım, bedel, süre. Salt okunur; kanonik kapıları (strategicBuildingIssue,
+   strategicStructureIssue, structAllowed) çağırır, kendi kuralı yok. Yalnız tesis durumu bilinen (kendi / görünür) yatakta çağrılır. */
+function strategicExtractionOptions(e,sys,pl){
+  const key=pl?.strategic,m=STRATEGIC[key];if(!m||!sys||!e)return [];
+  const out=[];
+  if(m.mine&&BUILDINGS[m.mine]){
+    const B=BUILDINGS[m.mine],own=pl.col&&pl.owner===e.id,staff=own?colonyStaffing(pl.col):1;
+    let why=null;
+    if(!pl.col)why=B.habOnly&&!strategicDepositColonizable(pl)?'Kolonileştirilemeyen dünya: '+B.n+' yüzey kolonisi ister':key==='aet'&&!strategicDepositColonizable(pl)?'Önce habitat kolonisi gerekli':'Önce bu gezegende koloni gerekli';
+    else if(!own)why='Gezegen başka devletin kolonisi';
+    else why=strategicBuildingIssue(e,pl,m.mine);
+    if(!why&&!e.techs[B.tech])why='Gereken araştırma: '+TECHS[B.tech].n;
+    if(!why&&(pl.col.b[m.mine]||0)+colonyQueuedOf(pl.col,m.mine)>=B.max)why='Tesis zaten kurulu';
+    if(!why&&colonyUsed(pl.col)+colonyQueued(pl.col)>=colonySlots(pl.col,e,pl))why='Kolonide boş yuva yok';
+    const cost=buildingCost(e,m.mine);
+    if(!why&&missingStock(e,cost))why='Kaynak yetersiz';
+    out.push({method:'colony',key:m.mine,n:B.n,ok:!why,why,tech:B.tech,techOk:!!e.techs[B.tech],rate:+(m.rate*staff).toFixed(2),staff,energy:B.up||0,food:key==='bio'?+(2*staff).toFixed(2):0,cost,days:buildDays(e,m.mine)});
+  }
+  if(m.orbit&&STRUCTS[m.orbit]){
+    const S=STRUCTS[m.orbit];
+    let why=strategicStructureIssue(e,sys,m.orbit);
+    if(!why&&!structAllowed(e,sys,m.orbit))why='Yapı, sahiplik, araştırma veya hak iddiası koşulu uygun değil';
+    const cost=structCost(e,m.orbit);
+    if(!why&&Object.keys(cost).some(r=>(e.res[r]||0)<cost[r]))why='Kaynak yetersiz';
+    out.push({method:'orbit',key:m.orbit,n:S.n,ok:!why,why,tech:S.tech,techOk:!!e.techs[S.tech],rate:m.rate,staff:1,energy:m.energy,food:m.food||0,cost,days:Math.round(S.ay*30/(1+(e.mods?.buildMul||0))),ship:true});
+  }
+  return out;
 }
 function strategicColonyMineActive(pl,key){const m=STRATEGIC[key];return !!(m?.mine&&pl?.col?.b?.[m.mine]>0);}
 function strategicStructInfo(e,key){
@@ -5645,15 +5703,17 @@ function strategicStructureIssue(e,sys,key){
   const S=STRUCTS[key];
   if(!S?.deposit&&!S?.material)return null;
   if(!G.cfg.strategic)return 'Özel materyaller bu galakside kapalı';
-  if(!strategicWorldV2())return 'Bu eski galakside yeni materyal yatakları üretilmedi';
+  /* ÇIKARIM-TERRAFORM.0 A1: eski galaksi kapısı yalnız yeni (V2) materyal yapılarını keser; pilot kayıtta var olan gerçek
+     Nulllit / Aether yatağının yörünge yolu açıktır (eski kayda yatak eklenmez). */
+  if(!strategicWorldV2()&&!(S.deposit&&PILOT_STRATEGIC_IDS.includes(S.deposit)))return 'Bu eski galakside yeni materyal yatakları üretilmedi';
   if(!sys||sys.owner>=0&&sys.owner!==e.id)return 'Yalnız kendi veya sahipsiz sisteminde kurulabilir';
   if(sys.cr>0)return 'Çatışma / abluka sürüyor';
   if(S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&strategicDepositKnown(e,sys,p)))return 'Bu sistemde taranmış uygun yatak yok';
   if(S.deposit){
-    const pl=strategicDepositPlanet(sys,S.deposit),mine=STRATEGIC[S.deposit].mine;
-    if(mine&&strategicDepositColonizable(pl))return 'Kolonileştirilebilir dünya: yatak koloni tesisiyle ('+BUILDINGS[mine].n+') işlenir';
-    if(strategicColonyMineActive(pl,S.deposit))return 'Bu yatakta '+BUILDINGS[mine].n+' zaten üretiyor';
-    if(mine&&pl?.col?.q?.some(q=>q.key===mine))return 'Bu yatakta '+BUILDINGS[mine].n+' inşa ediliyor';
+    /* ÇIKARIM-TERRAFORM.0 A1/A3: gezegen sınıfı / yaşanabilirlik yörünge çıkarımında koşul değil (eski "Kolonileştirilebilir
+       dünya" reddi kalktı); yalnız aynı yatağın koloni tesisi (kurulu, pasif ya da kuyrukta) kilit tutar. */
+    if(strategicDepositSites(sys,S.deposit).length>1)return 'Bu sistemde aynı türden birden çok yatak var: yörünge tesisinin yatağı belirsiz';
+    const h=strategicDepositHolder(sys,null,S.deposit,'orbit');if(h)return strategicDepositHolderText(h,S.deposit);
   }
   if(!e.techs[S.tech])return 'Gereken araştırma: '+TECHS[S.tech].n;
   if(sys.built?.[key]!==undefined)return 'Tesis zaten kurulu';

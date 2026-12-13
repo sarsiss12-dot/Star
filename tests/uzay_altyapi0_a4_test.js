@@ -52,13 +52,15 @@ for(const k of KEYS){
    G.cfg.strategic=false;n.offQueue=buildingOrderCost(E,a.p,M.mine)===null;G.cfg.strategic=true;
    n.demolish=queueDemolish(E,a.s,a.p,M.mine);colonyBuildTick(900);var v=E.res[k];month();n.afterDemolish=E.res[k]-v;n.orbitFree=strategicStructureIssue(E,a.s,M.orbit);`);
   const n=J(h,'n');
-  assert.equal(n.noTech,true);assert.match(n.orbitReject,/Kolonileştirilebilir dünya/);
-  assert.equal(n.q,true);assert.equal(n.paid,true);assert.equal(n.q2,false);assert.match(n.orbitQueued,/Kolonileştirilebilir dünya/);
+  /* ÇIKARIM-TERRAFORM.0: sınıf kilidi kalktı — kolonili, çıkarıcısız yatakta yörünge de açık; koloni tesisi kuyruğa girince
+     yatak kilidi, yıkım bitince yeniden açık (koloni → yörünge yöntem değişimi). */
+  assert.equal(n.noTech,true);assert.equal(n.orbitReject,null);
+  assert.equal(n.q,true);assert.equal(n.paid,true);assert.equal(n.q2,false);assert.match(n.orbitQueued,/inşa ediliyor — tek yatak, tek çıkarma tesisi/);
   assert.equal(n.beforeBuilt,0);assert.equal(n.built,1);
   assert.ok(Math.abs(n.yield-n.expect)<1e-9,'verim '+n.yield+' ≠ '+n.expect);assert.ok(n.staff>0&&n.staff<1,'kesirli işgücü sınaması');
   assert.ok(Math.abs(n.food-(k==='bio'?2*n.staff:0))<1e-6||k!=='bio','Biyomadde yiyeceği');
   assert.equal(n.siege,n.yield,'ablukada üretim');assert.equal(n.offQueue,true);
-  assert.equal(n.demolish!==false,true);assert.equal(n.afterDemolish,0);assert.match(n.orbitFree,/Kolonileştirilebilir dünya/);
+  assert.equal(n.demolish!==false,true);assert.equal(n.afterDemolish,0);assert.equal(n.orbitFree,null);
   return {yield:+n.yield.toFixed(4),staff:+n.staff.toFixed(3),food:+n.food.toFixed(3)};
  });
  test('A4-'+k+' yörünge yolu · '+DEAD[k]+': araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir',()=>{
@@ -128,7 +130,7 @@ test('A4-eski galaksi · V2 olmayan (pilot) galakside kolonileştirilemez dünya
  const n=J(h,`(()=>{STRATEGIC_V2_WORLDS.set(G.sys,false);E.techs.m_nullit=true;const a=site(6,'nul','vol');colony(a.s,a.p);
   const n={path:strategicDepositPath(a.p),issue:strategicBuildingIssue(E,a.p,'nullit_ocagi'),orbit:strategicStructureIssue(E,a.s,'nul_platformu'),q:queueBuilding(E,a.s,a.p,'nullit_ocagi')};
   STRATEGIC_V2_WORLDS.set(G.sys,true);n.v2=strategicDepositPath(a.p);return n;})()`);
- assert.deepEqual(n.path,{kind:'colony',key:'nullit_ocagi'});assert.equal(n.issue,null);assert.equal(n.q,true);assert.match(n.orbit,/eski galakside/);
+ assert.deepEqual(n.path,{kind:'colony',key:'nullit_ocagi'});assert.equal(n.issue,null);assert.equal(n.q,true);/* ÇIKARIM-TERRAFORM.0 A1: pilot kayıttaki gerçek Nulllit yatağına yörünge yolu açık */assert.equal(n.orbit,null);
  assert.deepEqual(n.v2,{kind:'orbit',key:'nul_platformu'});
  return n;
 });
