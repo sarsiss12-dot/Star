@@ -1,0 +1,7 @@
+✗ A5-nul yörünge · aiPickStruct nul_platformu seçer; düşük enerji / yabancı / taranmamış / araştırmasız /
+✗ A5-nan yörünge · aiPickStruct nano_madeni seçer; düşük enerji / yabancı / taranmamış / araştırmasız / s
+✗ A5-bio yörünge · aiPickStruct biyomadde_istasyonu seçer; düşük enerji / yabancı / taranmamış / araştırma
+✗ A5-neu koloni · aiStrategicBuild notron_isleme kuyruklar; habitat kolonisinde / araştırmasız / kapalı kuyruklam
+✗ A5-exp koloni · aiStrategicBuild plazma_ayirici kuyruklar; habitat kolonisinde / araştırmasız / kapalı kuyrukla
+✗ A5-araştırma · yatak yalnız yeni yolla işlenebilirken aiStrategicResearch çıkarma araştırmasını seçer (n
+GEÇEN: 0 KALAN: 6

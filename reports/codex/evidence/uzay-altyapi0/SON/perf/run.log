@@ -1,0 +1,31 @@
++ cd /home/user/Star
++ P=research/ticaret-teslim-degeri0/perf-abba.cjs
++ O=/tmp/claude-0/s/200774718855/scratchpad/sonperf
++ N=16
++ OUT=/tmp/claude-0/s/200774718855/scratchpad/sonperf/ulu-k-1.json
++ node research/ticaret-teslim-degeri0/perf-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/k0 /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/perf/k0-ulu-11.sav
+k0-ulu-11.sav {"d":{"p50":-0.84,"p95":0.75,"mean":-0.32,"oppMean":-1.78,"tickMean":-1.83},"A":{"n":16,"mean":862.43,"p50":869.42,"p95":898.62,"min":801.8,"max":923.16},"B":{"n":16,"mean":859.7,"p50":862.1,"p95":905.35,"min":764.63,"max":941.77},"oppA":44.45,"oppB":42.67,"sha":[["5e19c8c1e04f41ec"],["3b1862b0ee970dc2"]]}
++ N=16
++ OUT=/tmp/claude-0/s/200774718855/scratchpad/sonperf/ulu-k0.json
++ node research/ticaret-teslim-degeri0/perf-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/k1 /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/perf/k0-ulu-11.sav
+k0-ulu-11.sav {"d":{"p50":-3.25,"p95":-4.03,"mean":-4.84,"oppMean":-39.58,"tickMean":-39.37},"A":{"n":16,"mean":899.24,"p50":899.79,"p95":948.13,"min":831.65,"max":958.6},"B":{"n":16,"mean":855.68,"p50":870.55,"p95":909.88,"min":743.01,"max":944.95},"oppA":83.24,"oppB":43.66,"sha":[["3b1862b0ee970dc2"],["3b1862b0ee970dc2"]]}
++ N=16
++ OUT=/tmp/claude-0/s/200774718855/scratchpad/sonperf/ulu-aa.json
++ node research/ticaret-teslim-degeri0/perf-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/perf/k0-ulu-11.sav
+k0-ulu-11.sav {"d":{"p50":2.21,"p95":2.36,"mean":2.26,"oppMean":-1.62,"tickMean":-1.54},"A":{"n":16,"mean":838.91,"p50":847.32,"p95":891.57,"min":770.66,"max":909.95},"B":{"n":16,"mean":857.89,"p50":866.05,"p95":912.57,"min":760.91,"max":947.62},"oppA":44.5,"oppB":42.88,"sha":[["3b1862b0ee970dc2"],["3b1862b0ee970dc2"]]}
++ N=8
++ OUT=/tmp/claude-0/s/200774718855/scratchpad/sonperf/s500-k-1.json
++ node research/ticaret-teslim-degeri0/perf-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/k0 /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/perf/k0-s500-11.sav
+k0-s500-11.sav {"d":{"p50":0.74,"p95":1.14,"mean":1.18,"oppMean":0.59,"tickMean":0.79},"A":{"n":8,"mean":10088.28,"p50":10151.34,"p95":10287.31,"min":9646.5,"max":10346.86},"B":{"n":8,"mean":10207.13,"p50":10226.96,"p95":10404.87,"min":10014.7,"max":10419.98},"oppA":18.63,"oppB":19.22,"sha":[["b5dd5c7441226ce3"],["bb3fa9d8057fa970"]]}
++ N=8
++ OUT=/tmp/claude-0/s/200774718855/scratchpad/sonperf/s500-k0.json
++ node research/ticaret-teslim-degeri0/perf-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/k1 /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/perf/k0-s500-11.sav
+k0-s500-11.sav {"d":{"p50":-1.84,"p95":-2.09,"mean":-1.69,"oppMean":-320.48,"tickMean":-320.29},"A":{"n":8,"mean":9888.71,"p50":9861.09,"p95":10228.39,"min":9529.97,"max":10319.27},"B":{"n":8,"mean":9721.8,"p50":9679.7,"p95":10014.23,"min":9366.86,"max":10020.01},"oppA":339.14,"oppB":18.66,"sha":[["bb3fa9d8057fa970"],["bb3fa9d8057fa970"]]}
++ N=8
++ OUT=/tmp/claude-0/s/200774718855/scratchpad/sonperf/s500-aa.json
++ node research/ticaret-teslim-degeri0/perf-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/final /tmp/claude-0/s/200774718855/scratchpad/perf/k0-s500-11.sav
+k0-s500-11.sav {"d":{"p50":2.12,"p95":1.88,"mean":1.69,"oppMean":-0.4,"tickMean":-0.26},"A":{"n":8,"mean":9601.67,"p50":9532.87,"p95":9876.04,"min":9419.53,"max":9932.28},"B":{"n":8,"mean":9764.25,"p50":9734.86,"p95":10061.69,"min":9485.97,"max":10067.09},"oppA":17.71,"oppB":17.31,"sha":[["bb3fa9d8057fa970"],["bb3fa9d8057fa970"]]}
++ node reports/codex/evidence/fed-harita-ticaret-ux0/SON/perf/publish-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/k1 /tmp/claude-0/s/200774718855/scratchpad/final ulu
++ node reports/codex/evidence/fed-harita-ticaret-ux0/SON/perf/publish-abba.cjs /tmp/claude-0/s/200774718855/scratchpad/k1 /tmp/claude-0/s/200774718855/scratchpad/final s500
++ echo BITTI
+BITTI

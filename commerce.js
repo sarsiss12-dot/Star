@@ -1035,9 +1035,24 @@ const Commerce={
  },
  aiStrategicTrade(buyer,budget){
   if(!aiStrategicEconomyReady(buyer)||buyer.res.etk<160||!tradeHubs(buyer).length)return false;
+  return aiMaterialMemo(()=>this.aiStrategicTrade0(buyer,budget));   /* UZAY-ALTYAPI.0 A1: salt okunur ön değerlendirme not defteri */
+ },
+ /* UZAY-ALTYAPI.0 A1: aiStrategicTrade0 satıcı döngüsünün deneme koşulu (bekleme, satıcı limanı, rota bütçesi); salt okunur. */
+ aiStrategicTry(buyer,seller,key,budget){
+  if(buyer.aiTalk?.['strategic:'+seller.id+':'+key]?.until>G.day)return false;
+  const near=this.strategicNear;
+  return !!tradeHubs(seller).length&&budget.routes>=6*Math.min(near,tradeHubs(buyer).length)*Math.min(near,tradeHubs(seller).length)+6;
+ },
+ aiStrategicTrade0(buyer,budget){
   for(const key of STRATEGIC_IDS){
-   const material=STRATEGIC[key],qty=aiStrategicNeed(buyer,key);
+   const material=STRATEGIC[key],qty=aiStrategicNeed(buyer,key);aiMaterialMemoFresh();
+   /* UZAY-ALTYAPI.0 A1: denenecek satıcı yoksa (tedarikçi yok ya da ilk üçünün hepsi bekleme / limansız / rota bütçesi dışı) bu
+      anahtarın turu hiçbir şey yazmadan biter (proje değerlendirmesi saf, state() kurulu, tedarikçi araması önbellekli görünümle
+      yan etkisiz, atlanan satıcı bütçeyi değiştirmez); aynı sonuç pahalı aiMaterialProject(…,replace) olmadan. */
+   if(qty&&material.sites&&buyer.techs[material.apply]&&G.commerce&&aiViewCached(buyer)&&
+      !aiStrategicSuppliers(buyer,key).slice(0,3).some(seller=>this.aiStrategicTry(buyer,seller,key,budget)))continue;
    if(!qty||!buyer.techs[material.apply]||material.sites&&(!aiMaterialProject(buyer,key,strategicWorldV2()?2:false,strategicWorldV2())||aiMaterialOrbitInUse(buyer,key))||aiStrategicSites(buyer,key).some(x=>x.p.col.b[material.mine]||x.p.col.q?.some(q=>q.key===material.mine&&!q.dem)))continue;
+   if(!G.commerce)aiMaterialMemoEnd();   /* UZAY-ALTYAPI.0 A1: ticaret durumu kurulursa not defteri kapanır */
    const st=this.state();
    if(st.convoys.some(v=>v.to===buyer.id&&v.r===key&&!this.terminal(v))||
       st.contracts.some(c=>!this.closed(c)&&c.legs.some(l=>l.to===buyer.id&&l.r===key)))continue;
@@ -1048,6 +1063,7 @@ const Commerce={
        tahminiyle aylık 96'lık bütçeye hiç sığmıyordu); bağlayıcı sözleşme dealQuote / executeDeal'de tüm çiftlerle yeniden planlanır. */
     const near=this.strategicNear,calls=6*Math.min(near,tradeHubs(buyer).length)*Math.min(near,tradeHubs(seller).length)+6;
     if(!tradeHubs(seller).length||budget.routes<calls)continue;
+    aiMaterialMemoEnd();   /* UZAY-ALTYAPI.0 A1: satıcı denemesi dünyayı değiştirebilir (aiTalk, sözleşme); sonraki anahtar boş defterle */
     budget.routes-=calls;
     const give=[{t:'res',r:'etk',v:qty*20}],want=[{t:'cargo',r:key,v:qty}];
     const plan=this.freightPlan({from:buyer.id,to:seller.id,give,want},{proposal:true,near});

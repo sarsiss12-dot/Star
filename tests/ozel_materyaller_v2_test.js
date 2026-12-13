@@ -50,6 +50,8 @@ test('V3 · üç yörünge tesisi: tarama, ödeme, enerji, abluka, devir ve yık
     const s=G.sys[id],m=STRATEGIC[key],p=s.planets[0];s.owner=-1;s.surv=[];s.cr=0;p.strategic=key;p.owner=-1;
     /* ÖZEL-MATERYAL-EKONOMİSİ.0: kristal yatağı doğal birincil türünde (buzul); kolonileştirilebilir okyanus dünyasında artık koloni yolu */
     if(key==='qcr')p.t='buz';
+    /* UZAY-ALTYAPI.0 A4: Nötroniyum / Egzotik Plazmanın da koloni tesisi var; yörünge yolu yalnız kolonileştirilemez sınıfta (doğal birincil tür) */
+    if(key==='neu')p.t='ast';if(key==='exp')p.t='gaz';
     const f=newFleet(E,id,[{c:'ins'}]),off=!startStruct(E,s,m.orbit,f);
     s.surv=[E.id];const cost=structCost(E,m.orbit),stock=E.res.min;
     const ordered=startStruct(E,s,m.orbit,f),paid=stock-E.res.min;

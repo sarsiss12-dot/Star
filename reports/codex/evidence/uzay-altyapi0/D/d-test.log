@@ -1,0 +1,9 @@
+  ↳ D13-1 {"hopLimit":5,"tradeHops":5,"tradeEta":25,"fleetPath":[5],"far":{"trade":null,"fleet":[7]}}
+✓ D13-1 · ticaret konvoyu kapı / röle kullanmaz (rota, ETA, sıçrama sınırı aynı); filo aynı iki sistem arasında kapıyla atlar
+  ↳ D13-2 {"reroute":{"sys":0,"mv":null,"path":[1,2,3,4,5,6,7,8,9]},"arrived":9,"shipment":{"ordered":[9],"sys":0,"mv":false,"path":[]}}
+✓ D13-2 · yolda kapı yıkımı: sonraki bacakta hat üzerinden yeniden rota, atlama yok; hat da yoksa bekler
+  ↳ D13-3 {"none":9,"noneGate":false,"trade":false,"tradePath":9,"passage":true,"passagePath":1,"warWithPassage":false,"warPath":9,"ally":true,"ordered":[9],"afterRevoke":{"sys":0,"gateLeg":false,"to":null,"path":[]}}
+✓ D13-3 · savaş / izin matrisi: düşman kapısı kapalı, müttefik ve askerî geçiş açık, ticari transit askerî kapı açmaz; izin yolda iptal → atlama yok
+  ↳ D13-4 {"mid":{"t":0.4784,"gate":true},"steps":2}
+✓ D13-4 · kapı bacağının ortasında Save8 kaydet / yükle: aynı konum, aynı varış günü, aynı RNG (R ve R2)
+GEÇEN: 4 KALAN: 0

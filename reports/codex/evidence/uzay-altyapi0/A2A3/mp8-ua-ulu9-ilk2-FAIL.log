@@ -1,0 +1,128 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":234,"buildMs":266,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":362,"buildMs":405,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":7.6,"p95":7.6,"max":7.6},"longtask":{"n":0},"heapMB":18,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":39.8,"p95":39.8,"max":39.8},"refresh":{"n":1,"med":4.4,"p95":4.4,"max":4.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":33.8,"p95":33.8,"max":33.8},"refresh":{"n":1,"med":2.9,"p95":2.9,"max":2.9},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS UA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"UA-A2-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":746,"buildMs":780,"diff":[],"leak":[]}
+SYNC {"label":"UA-A2-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":861,"buildMs":910,"diff":[],"leak":[]}
+PASS UA-A2 · host fikstürü: özel materyaller açık V2 dünyası, B taramış X (Aether, gaz devi) ve Y (Nanomateryal, kolonileştirilemez), B inşaat gemileri
+FAIL UA-A2 · B aet: araştırma yokken gerçek pencerede kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#panel [data-a="selfleet"][data-x="45"]').first()[22m
+[2m    - locator resolved to <div data-x="45" class="pchip" data-a="selfleet">…</div>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    17 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+
+    at tap (/home/user/Star/tests/browser-mp8.cjs:113:244)
+    at async openRemote (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:49:3)
+    at async /home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:57:15
+    at async test (/home/user/Star/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:55:3)
+    at async /home/user/Star/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · B nan: araştırma yokken gerçek pencerede kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#panel [data-a="selfleet"][data-x="45"]').first()[22m
+[2m    - locator resolved to <div data-x="45" class="pchip" data-a="selfleet">…</div>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    17 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+
+    at tap (/home/user/Star/tests/browser-mp8.cjs:113:244)
+    at async openRemote (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:49:3)
+    at async /home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:57:15
+    at async test (/home/user/Star/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:55:3)
+    at async /home/user/Star/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · B gerçek dokunuşla X Aether toplayıcı emri: host kuyruğa alır, kaynak varışta; aynı emir tekrarı ve C reddedilir, sızıntı yok
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#panel [data-a="selfleet"][data-x="45"]').first()[22m
+[2m    - locator resolved to <div data-x="45" class="pchip" data-a="selfleet">…</div>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    18 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+
+    at tap (/home/user/Star/tests/browser-mp8.cjs:113:244)
+    at async openRemote (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:49:3)
+    at async /home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:69:3
+    at async test (/home/user/Star/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:67:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · host yolu + inşaatı yürütür: bedel tek kez, yapı B adına; ilk aylık üretim tek kez ve B aynasında
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/home/user/Star/tests/browser-mp8.cjs:111:40)
+    at /home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:88:9
+    at async test (/home/user/Star/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:84:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · stok yetersiz / abluka / yabancı toprak gerekçeleri; iptal ödemesiz; iki eşzamanlı emirden yalnız biri
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Kaynaklar yetersiz/. Input:
+
+'Gereken araştırma: Robotik İşçiler'
+
+    at /home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:109:10
+    at async test (/home/user/Star/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:103:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · aynı oda kopma: süren Y görevi B'de görünür; kayıt → yeni oda: süren iş tek kez tamamlanır, bedel tekrarlanmaz
+AssertionError [ERR_ASSERTION]: kopma sonrası görev kayboldu
+
+0 !== 1
+
+    at /home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:122:10
+    at async test (/home/user/Star/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:118:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:623:18
+SYNC {"label":"UA-A3-fikstur","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":705,"buildMs":740,"diff":[],"leak":[]}
+SYNC {"label":"UA-A3-fikstur","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":791,"buildMs":834,"diff":[],"leak":[]}
+PASS UA-A3 · fikstür: B ↔ C limanlı ticaret ortağı, ortak hat; B'nin Aether (A2 üretimi + sentetik ek) ve Nanomateryal stoğu
+PASS UA-A3 · B gerçek HEDİYE penceresinden 3 Aether: host fiziksel kargo sözleşmesi, 3 birim ayrılır; hızlı borsa kapalı
+PASS UA-A3 · ayrılmış stok: ikinci 4 Aether penceresi gerekçe gösterir / host reddeder; C yetkisiz; aynı cid tekrarı ikinci sözleşme açmaz; 13 birim geçersiz
+PASS UA-A3 · fiziksel yükleme / yol / varış; C hattı yolda kopar; tek teslim, iki yanda stok; C 3 Aether ile Aether Reaktörü kurar
+SYNC {"label":"UA-A3-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":94,"buildMs":132,"diff":[],"leak":[]}
+SYNC {"label":"UA-A3-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":186,"buildMs":231,"diff":[],"leak":[]}
+FAIL UA-A3 · kayıt → yeni oda yolda Nanomateryal kargosu: tek teslim
+AssertionError [ERR_ASSERTION]: yeni odada tek teslim değil
+
+0 !== 2
+
+    at /home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:222:51
+    at async test (/home/user/Star/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/home/user/Star/tests/helpers/uzay-altyapi0-mp.cjs:213:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:623:18
+PASS UA-D14 · B silahlı filosu C'nin iki kapısı arasından izinsiz atlayamaz; ittifakla atlar; C'nin görünmeyen kapısı B aynasında yok
+GEÇEN: 7 KALAN: 7
+EXIT 1

@@ -1,0 +1,414 @@
+{
+ "root": "a4cand",
+ "seed": 123,
+ "size": "ulu",
+ "ai": 9,
+ "months": 120,
+ "snaps": {
+  "1": {
+   "day": 30,
+   "built": {},
+   "relayOwners": {},
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {},
+   "sum": {
+    "col": 9,
+    "ships": 43,
+    "min": 2022,
+    "ala": 2090,
+    "ene": 2679,
+    "ara": 0,
+    "alive": 9
+   }
+  },
+  "12": {
+   "day": 360,
+   "built": {
+    "work:undefined": 1,
+    "karakol": 2,
+    "maden_ist": 1
+   },
+   "relayOwners": {},
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 2,
+    "maden_ist:done": 1
+   },
+   "sum": {
+    "col": 15,
+    "ships": 59,
+    "min": 2114,
+    "ala": 1859,
+    "ene": 4207,
+    "ara": 0,
+    "alive": 9
+   }
+  },
+  "24": {
+   "day": 720,
+   "built": {
+    "work:undefined": 1,
+    "karakol": 3,
+    "bilim_ist": 1,
+    "maden_ist": 1
+   },
+   "relayOwners": {},
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 3,
+    "maden_ist:done": 1,
+    "bilim_ist:done": 1
+   },
+   "sum": {
+    "col": 16,
+    "ships": 95,
+    "min": 1080,
+    "ala": 1273,
+    "ene": 6710,
+    "ara": 0,
+    "alive": 9
+   }
+  },
+  "36": {
+   "day": 1080,
+   "built": {
+    "bilim_ist": 3,
+    "karakol": 6,
+    "work:undefined": 4,
+    "maden_ist": 1
+   },
+   "relayOwners": {},
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 6,
+    "maden_ist:done": 1,
+    "bilim_ist:done": 3
+   },
+   "sum": {
+    "col": 19,
+    "ships": 107,
+    "min": 2386,
+    "ala": 2130,
+    "ene": 13738,
+    "ara": 0,
+    "alive": 9
+   }
+  },
+  "48": {
+   "day": 1440,
+   "built": {
+    "bilim_ist": 3,
+    "karakol": 7,
+    "work:undefined": 5,
+    "plazma_toplayici": 1,
+    "maden_ist": 2,
+    "tic_ist": 2
+   },
+   "relayOwners": {},
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 7,
+    "maden_ist:done": 2,
+    "bilim_ist:done": 3,
+    "plazma_toplayici:done": 1,
+    "tic_ist:done": 2
+   },
+   "sum": {
+    "col": 19,
+    "ships": 200,
+    "min": 5205,
+    "ala": 1212,
+    "ene": 24147,
+    "ara": 34,
+    "alive": 9
+   }
+  },
+  "60": {
+   "day": 1800,
+   "built": {
+    "karakol": 10,
+    "bilim_ist": 4,
+    "plazma_toplayici": 1,
+    "work:undefined": 8,
+    "maden_ist": 3,
+    "tic_ist": 3,
+    "role": 1
+   },
+   "relayOwners": {
+    "3": 1
+   },
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 10,
+    "maden_ist:done": 3,
+    "bilim_ist:done": 4,
+    "plazma_toplayici:done": 1,
+    "tic_ist:done": 3,
+    "role:done": 1
+   },
+   "sum": {
+    "col": 23,
+    "ships": 195,
+    "min": 8445,
+    "ala": 2343,
+    "ene": 36460,
+    "ara": 42,
+    "alive": 9
+   }
+  },
+  "72": {
+   "day": 2160,
+   "built": {
+    "karakol": 14,
+    "bilim_ist": 9,
+    "plazma_toplayici": 1,
+    "maden_ist": 6,
+    "work:undefined": 8,
+    "tic_ist": 3,
+    "role": 1,
+    "sensor": 1
+   },
+   "relayOwners": {
+    "3": 1
+   },
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 14,
+    "maden_ist:done": 6,
+    "bilim_ist:done": 9,
+    "plazma_toplayici:done": 1,
+    "tic_ist:done": 3,
+    "role:done": 1,
+    "sensor:done": 1
+   },
+   "sum": {
+    "col": 28,
+    "ships": 259,
+    "min": 10205,
+    "ala": 3734,
+    "ene": 51837,
+    "ara": 52,
+    "alive": 9
+   }
+  },
+  "84": {
+   "day": 2520,
+   "built": {
+    "karakol": 18,
+    "bilim_ist": 12,
+    "work:undefined": 8,
+    "plazma_toplayici": 1,
+    "maden_ist": 8,
+    "sensor": 3,
+    "tic_ist": 4,
+    "role": 1
+   },
+   "relayOwners": {
+    "3": 1
+   },
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 18,
+    "maden_ist:done": 8,
+    "bilim_ist:done": 12,
+    "plazma_toplayici:done": 1,
+    "tic_ist:done": 4,
+    "role:done": 1,
+    "sensor:done": 3
+   },
+   "sum": {
+    "col": 32,
+    "ships": 325,
+    "min": 14948,
+    "ala": 4628,
+    "ene": 74743,
+    "ara": 102,
+    "alive": 9
+   }
+  },
+  "96": {
+   "day": 2880,
+   "built": {
+    "karakol": 23,
+    "work:undefined": 10,
+    "bilim_ist": 15,
+    "tic_ist": 5,
+    "plazma_toplayici": 2,
+    "maden_ist": 9,
+    "sensor": 5,
+    "role": 2
+   },
+   "relayOwners": {
+    "3": 1,
+    "9": 1
+   },
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 23,
+    "maden_ist:done": 9,
+    "bilim_ist:done": 15,
+    "plazma_toplayici:done": 2,
+    "tic_ist:done": 5,
+    "role:done": 2,
+    "sensor:done": 5
+   },
+   "sum": {
+    "col": 34,
+    "ships": 356,
+    "min": 24643,
+    "ala": 6933,
+    "ene": 105359,
+    "ara": 116,
+    "alive": 10
+   }
+  },
+  "108": {
+   "day": 3240,
+   "built": {
+    "karakol": 26,
+    "tic_ist": 7,
+    "bilim_ist": 20,
+    "work:undefined": 8,
+    "aether_toplayici": 1,
+    "maden_ist": 11,
+    "plazma_toplayici": 2,
+    "sensor": 6,
+    "role": 3
+   },
+   "relayOwners": {
+    "1": 1,
+    "3": 1,
+    "9": 1
+   },
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 26,
+    "maden_ist:done": 11,
+    "bilim_ist:done": 20,
+    "plazma_toplayici:done": 2,
+    "tic_ist:done": 7,
+    "role:done": 3,
+    "sensor:done": 6,
+    "aether_toplayici:done": 1,
+    "karakol:failed": 1
+   },
+   "sum": {
+    "col": 35,
+    "ships": 394,
+    "min": 35860,
+    "ala": 9012,
+    "ene": 142913,
+    "ara": 117,
+    "alive": 10
+   }
+  },
+  "120": {
+   "day": 3600,
+   "built": {
+    "karakol": 30,
+    "tic_ist": 7,
+    "bilim_ist": 24,
+    "sensor": 7,
+    "aether_toplayici": 1,
+    "maden_ist": 11,
+    "work:undefined": 9,
+    "plazma_toplayici": 2,
+    "kuantum_madeni": 2,
+    "role": 3
+   },
+   "relayOwners": {
+    "1": 1,
+    "3": 1,
+    "9": 1
+   },
+   "extraRelays": 0,
+   "gates": {},
+   "gateDead": [],
+   "lonelyGates": 0,
+   "gateHops": 0,
+   "gateMoves": 0,
+   "gateFleets": 0,
+   "hist": {
+    "karakol:done": 30,
+    "maden_ist:done": 11,
+    "bilim_ist:done": 24,
+    "plazma_toplayici:done": 2,
+    "tic_ist:done": 7,
+    "role:done": 3,
+    "sensor:done": 7,
+    "aether_toplayici:done": 1,
+    "karakol:failed": 1,
+    "kuantum_madeni:done": 2
+   },
+   "sum": {
+    "col": 36,
+    "ships": 400,
+    "min": 50294,
+    "ala": 12451,
+    "ene": 191349,
+    "ara": 124,
+    "alive": 10
+   }
+  }
+ }
+}
