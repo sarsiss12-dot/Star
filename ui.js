@@ -9186,6 +9186,18 @@ const UI = {
   boardPick(alan,cur,list){return `<div class="act2">${list.map(r=>`<button class="abtn ${cur===r?'pri':''}" data-a="mktSel" data-x="${alan}:${r}">${r==='etk'?'◈ Etki':esc(RES[r]?RES[r].n:r)}</button>`).join('')}</div>`;},
   boardWho(id){const o=G.emps[id];return o?`<span style="color:${o.col||'#cfe'}">${esc(o.name)}</span>`:'Bilinmeyen devlet';},
   boardStateText(L){const C=Commerce;return C.boardStates[L.st]||L.st;},
+  /* FED-HARITA-TICARET-UX.0 (36): borsa satırı rota / ETA metni. m yoksa (SP / host) motorun kesin sonucu, K0 ile aynı baytlar. Misafirde m =
+     {online,busy,err,age}: veri yoksa "bilinmiyor" (host bağlı değil / hesaplıyor / yanıt alınamadı), varsa host'un hesabı "tahmini" ve
+     yaşıyla, yenilenirken "yeniden hesaplanıyor". Misafir yerelde rota hesaplamaz, uydurma değer yazılmaz. */
+  boardRouteHtml(i,m){
+    const sp=(st,ok,t)=>`<span class="mini mktEta" data-ok="${ok}"${st?` data-state="${st}"`:''}${ok==='0'?' style="color:#ff9f6d"':''}>${t}</span>`;
+    const okText=(i,pre)=>`Rota uygun · ${pre}≈${i.eta} gün · ${i.hops} sıçrama${i.eta>150?' (150 günü aşıyor)':''}`;
+    if(!m)return i.why?sp('','0','Teslim yolu yok: '+esc(i.why)):sp('','1',okText(i,''));
+    if(!i){const st=!m.online?'offline':m.err?'error':'pending';
+      return sp(st,'?',st==='offline'?'Rota bilinmiyor · host bağlı değil':st==='error'?'Rota bilinmiyor · host yanıtı alınamadı':'Rota bilinmiyor · host hesaplıyor…');}
+    const st=m.busy?'refresh':'host',tail=m.busy?' · yeniden hesaplanıyor…':' · host hesabı'+(m.age>0?`, ${m.age} gün önce`:'');
+    return i.why?sp(st,'0','Teslim yolu yok: '+esc(i.why)+tail):sp(st,'1',okText(i,'tahmini ')+tail);
+  },
   boardHtml(){
     const C=Commerce,M=this.boardUi(),e=G.p,rows=this.boardRows(),day=G.day;
     if(!['all','sell','buy','once','monthly'].includes(M.filter))M.filter='all';
@@ -9203,9 +9215,10 @@ const UI = {
     const left=L=>C.boardForever(L)?'Süresiz':Math.max(0,Math.ceil(L.until-day-1e-9))+' gün';   /* SÜRESİZ.0: süresiz ilanda geri sayım yok */
     /* P60: gerçek yapılabilirlik (rota / izin / kapasite) + ETA — SP ve host'ta motorla; misafirde host doğrular (yerel kesinleştirme yok) */
     const guest=typeof MP6Stars!=='undefined'&&!!MP6Stars.S?.started;
-    const route=(L,bidder,pay)=>{if(guest)return '<span class="mini mktEta">Rota ve varış süresi host tarafından doğrulanır</span>';
-      const i=C.boardRouteInfo(L,bidder,pay||C.boardProbePay(L));
-      return i.why?`<span class="mini mktEta" data-ok="0" style="color:#ff9f6d">Teslim yolu yok: ${esc(i.why)}</span>`:`<span class="mini mktEta" data-ok="1">Rota uygun · ≈${i.eta} gün · ${i.hops} sıçrama${i.eta>150?' (150 günü aşıyor)':''}</span>`;};
+    /* FED-HARITA-TICARET-UX.0 (36): misafirde host'un kanonik hesabı (UI.boardRouteMp, guest-stars; salt okunur 'boardRoute' komutu) */
+    const route=(L,bidder,pay)=>{pay=pay||C.boardProbePay(L);
+      if(guest)return typeof this.boardRouteMp==='function'?this.boardRouteMp(L,bidder,pay):'<span class="mini mktEta">Rota ve varış süresi host tarafından doğrulanır</span>';
+      return this.boardRouteHtml(C.boardRouteInfo(L,bidder,pay));};
     const bidLine=(L,B)=>{const pay=B.ctr&&(B.st==='countered'||B.st==='agreed')?B.ctr:{r:B.r,v:B.v};return `${esc(C.boardTerms({r:B.r,v:B.v}))}${B.ctr?' · karşı teklif: '+esc(C.boardTerms(B.ctr)):''} — <i>${esc(C.bidStates[B.st]||B.st)}</i>${B.why?' · '+esc(B.why):''}`;};
     if(M.tab==='list'){
       h+=`<div class="mini">Kabul edilen ilan ticaret konvoyuyla teslim edilir. İlan ve teklif mal ayırmaz. İlan ücreti ${C.boardFee()} ◈ yalnız eşleşmede (son onayda) bir kez alınır.</div>`;

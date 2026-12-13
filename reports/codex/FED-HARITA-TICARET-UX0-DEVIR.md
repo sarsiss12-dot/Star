@@ -8,8 +8,9 @@
 |---|---|---|
 | A · 32 + 33 | `b25c48f7` | Hedefli Node + Chromium geçti, K0 negatif yeniden üretildi |
 | A · 35 | `27a1f5a4` | Node 7/0 (K0 2/5), SP Chromium 18/0 (K0 6/12), misafir MP8 FH 5/0 (K0 2/3), Node regresyonu K0 ile aynı |
-| B · 34 | (bu commit; SHA sonraki devir satırında) | SP Chromium aday 18/0 (K0 3/12 + NOT RUN 1, %125 vakasından önce), kare süresi ulu / s500 aday ↔ K0, misafir MP8 FH 9/0 (B34 4/4), Node regresyonu 119 paket K0 ile aynı |
-| C · 36 / 39 | — | Başlamadı |
+| B · 34 | `6041fe13` | SP Chromium aday 18/0 (K0 3/12 + NOT RUN 1, %125 vakasından önce), kare süresi ulu / s500 aday ↔ K0, misafir MP8 FH 9/0 (B34 4/4), Node regresyonu 119 paket K0 ile aynı |
+| C · 36 | (bu commit; SHA sonraki devir satırında) | Node `fed_harita_ticaret_ux0_mp_test` 4/0 (K0 0/4), misafir MP8 FH 13/0 (C36 4/4), Node regresyonu 73 paket K0 ile aynı; K0 misafir koşusu C39 ile birlikte yapılacak |
+| C · 39 | — | Başlamadı |
 
 ## A · 32 + 33 uygulaması
 
@@ -57,6 +58,20 @@ FHT_STAGE=B34 STARS_ROOT="$k0" STARS_OUTPUT=/tmp/fht-b34-k0 node tests/browser-f
 MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-mp node tests/browser-mp8.cjs       # 9/0 (A35 + B34)
 ```
 
+## C · 36 uygulaması
+
+- `research/mp0/mp-core.js` salt okunur `boardRoute` komutu (`{id,rev,to?,r,v}`): host'un kanonik `Commerce.boardRouteInfo`'su `pure()` içinde (SP / host panelindeki hesapla aynı). Kapı: ilan izleyiciye görünür (`boardSees`); teklifçi kendisi (to yok) ya da ilan sahibi + canlı teklifi olan teklifçi; ilan sahibi kendi ilanına teklifçi olamaz. Yanıt yalnız `{id,rev,day,eta,hops}` ya da `{why}` (plan / kapasite / bacaklar gitmez). Gerekçede izleyicinin temas kurmadığı devletin adı geçerse genel metin.
+- `ui.js UI.boardRouteHtml(info,m)`: SP / host metni K0 baytlarıyla aynı; misafir durumları `data-state` = `offline` / `pending` / `error` ("Rota bilinmiyor · …"), `host` ("tahmini ≈N gün · … · host hesabı[, n gün önce]"), `refresh` ("… · yeniden hesaplanıyor…"). Misafir yerel rota hesaplamaz.
+- `research/mp6/client/guest-stars.js UI.boardRouteMp`: anahtar ilan + rev + teklifçi + karşılık; anahtar başına tek istek, yanıt yalnız son isteğin `q`'su ve aynı ilan / rev ile uygulanır; host günü 5+ ilerleyince yeniden sorulur (eski değer "yeniden hesaplanıyor" ile kalır); yanıt sonrası `marketRender` (yerinde: taslak, kaydırma, odak korunur). Oturumluk önbellek ≤ 200 anahtar; Save8 / ayna / protokol değişmez (`RO_CMDS`'e eklendi).
+- Not: Konsey kaydında `pariahs` yoksa motorun tembel başlatıcısı (diplomacy.js) ilk okumada `{}` yazar; gerçek kayıtta alan zaten var. Node fikstürü bu yüzden `pariahs:{}` ile kurulur; boardRoute sonrası host Save8 / RNG özeti aynı.
+
+### C · 36 tekrar komutları
+
+```bash
+node tests/fed_harita_ticaret_ux0_mp_test.js                                # 4/0 (K0 ağacında 0/4)
+MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-mp node tests/browser-mp8.cjs   # 13/0 (A35 + B34 + C36)
+```
+
 ## Tekrar komutları
 
 ```bash
@@ -73,4 +88,4 @@ Node regresyon listesi (113 paket + yeni paket) `evidence/fed-harita-ticaret-ux0
 
 ## Sonraki adım
 
-C · 36 (misafir borsa rota / ETA) ve C · 39 (ticaret bildirimi tekrarı). Kota yaklaşırsa yeni kapı açılmaz.
+C · 39 (ticaret bildirimi tekrarı), ardından K0 misafir negatif koşusu (C36 + C39), son entegrasyon ve rapor. Kota yaklaşırsa yeni kapı açılmaz.

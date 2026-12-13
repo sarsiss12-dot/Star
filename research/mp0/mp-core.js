@@ -897,6 +897,18 @@ function createHost(opts){
     /* MP-DIPLO5 NF-6: Barıştırma seçimi — `side:'give'` isteyenin kendi savaşları, `'want'` karşı tarafın İSTEYENİN BİLDİĞİ savaşları (knownWarPairs) */
     peaceWithList:{ro:true,keys:['kind','to','side'],check:c=>int(c.to,0,63)&&['give','want'].includes(c.side),locate:()=>({}),why:(e,at,c)=>{const o=G.emps[c.to];return !o||o===e||!e.contact[o.id]?'no-target':null;},roots:()=>[],
       apply(e,at,c){const o=G.emps[c.to],giver=c.side==='give'?e:o,other=c.side==='give'?o:e;return {ok:true,extra:{rows:pure(()=>peaceWithChoices(e,giver)).filter(x=>x.target!==other.id)}};}},
+    /* FED-HARITA-TICARET-UX.0 (36): misafirin borsa satırı için rota / ETA — host'un kanonik Commerce.boardRouteInfo'su (SP ve host paneliyle
+       aynı hesap), salt okuma (pure; dünyaya yazmaz, RNG yok). Yalnız izleyicinin gördüğü ilan (boardSees) ve yalnız iki taraf: kendisi teklif
+       verecekse to yok; ilan sahibiyse to = canlı teklifi olan teklifçi. Gerekçe metninde izleyicinin temas kurmadığı devletin adı geçerse
+       genel metinle değiştirilir (üçüncü tarafa sızıntı yok). Yanıt ilan rev'i ve host gününü taşır; misafir eski yanıtı istek kimliğiyle eler. */
+    boardRoute:{ro:true,keys:['kind','id','rev','to','r','v'],check:c=>int(c.id,1,1e9)&&int(c.rev,0,1e9)&&(c.to===undefined||int(c.to,0,63))&&(c.r==='etk'||(typeof Commerce!=='undefined'&&Commerce.resources.includes(c.r))||(typeof isStrategicResource==='function'&&isStrategicResource(c.r)))&&int(c.v,1,1e7),
+      locate:()=>({}),why:(e,at,c)=>{const C=typeof Commerce!=='undefined'?Commerce:null,L=C&&C.boardState&&(C.boardState()?.list||[]).find(x=>x.id===c.id);
+        if(!L||!C.boardSees(e,L))return 'no-target';const b=c.to===undefined?e.id:c.to;if(b===L.by)return 'no-target';
+        if(b!==e.id&&(L.by!==e.id||!L.bids.some(B=>B.by===b&&['pending','countered','agreed'].includes(B.st))))return 'no-target';return null;},
+      roots:()=>[],apply(e,at,c){const C=Commerce,L=C.boardState().list.find(x=>x.id===c.id),b=c.to===undefined?e.id:c.to;
+        const i=pure(()=>C.boardRouteInfo(L,b,{r:c.r,v:c.v}))||{why:'Rota hesaplanamadı'};
+        let why=i.why?String(i.why):null;if(why&&G.emps.some(o=>o!==e&&!o.wild&&o.name&&!(e.contact&&e.contact[o.id])&&why.includes(o.name)))why='Teslim yolu bulunamadı (ayrıntı bilinmeyen bir devlete bağlı)';
+        return {ok:true,extra:{id:L.id,rev:L.rev|0,day:Math.floor(G.day),...(why?{why}:{eta:i.eta|0,hops:i.hops|0})}};}},
     warSupportList:{ro:true,keys:['kind','to','dir'],check:c=>int(c.to,0,63)&&(c.dir===undefined||c.dir==='offer'),locate:()=>({}),why:(e,at,c)=>{const o=G.emps[c.to];return !o||o===e||!e.contact[o.id]?'no-target':null;},roots:()=>[],apply(e,at,c){return {ok:true,extra:{rows:pure(()=>c.dir==='offer'?warHelpOptions(e,G.emps[c.to]):warSupportOptions(e,G.emps[c.to]))}};}},   /* SAHA-ENTEGRE.0: dir:'offer' = Savaşa Yardım Teklif Et */
     warDealRead:{ro:true,keys:['kind','to'],check:c=>int(c.to,0,63),locate:()=>({}),why:(e,at,c)=>{const o=G.emps[c.to];return !o||o===e||!e.contact[o.id]?'no-target':null;},roots:()=>[],apply(e,at,c){return {ok:true,extra:pure(()=>warDealLedger(e,G.emps[c.to]))};}},
     warPrepareGoal:{keys:['kind','id','goal','targets','vtype','war'],check:c=>int(c.id,1,2147483647)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c),locate:()=>({}),why:()=>null,roots:()=>[],apply(e,at,c){const r=warCoalitionCommand(e,c);if(r.ok)coalCloseOffers(c.id,'Savaş hedefi değişti; güncel şartlarla yeniden davet gerekir');return r;}},

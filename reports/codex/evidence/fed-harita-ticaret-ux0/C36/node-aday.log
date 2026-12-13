@@ -1,0 +1,5 @@
+PASS C36-1 teklifçi B: host kanonik rota / ETA, doğrudan çağrıyla aynı; yalnız eta / hops / gün; host Save8 / RNG değişmez
+PASS C36-2 görüş ve taraf kapısı: temassız D, sahibi olmadığı ilanda başkası adına B, teklifsiz teklifçi adına sahip C reddedilir; teklif sonrası C görür
+PASS C36-3 gerekçe süzgeci: temassız devletin adı genel metne döner; temaslıysa motor metni aynen
+PASS C36-4 misafir metni (ui.js boardRouteHtml): SP baytları K0 ile aynı; misafir durumları bilinmiyor / tahmini / yeniden hesaplanıyor
+GEÇEN: 4 KALAN: 0
