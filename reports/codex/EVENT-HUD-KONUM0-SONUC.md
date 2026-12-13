@@ -12,4 +12,4 @@ Paket 1. Ürün tabanı PR #112, `a510f594427487393fc80dd8c06e0d9328f8c4fb`. Gö
 
 ## C · Filo çubuğu
 
-**NOT RUN**. Yerel relay, performans ve fiziksel cihaz kabulü açık.
+**PASS** solo Chromium 4/4. 800×360, 844×390, 915×412 ve 1280×720. On filo ve altı kartla 86×40 px düğmeler, kısa seçim, yatay kaydırma, uzun basmayla çubuğu taşıma, aynı noktada çakışma ve ayrı opaklık/konum sıfırlama geçti. Kamera, rota, Save8 ve RNG eşitliği doğrulandı. **NOT RUN** yerel relay ve performans kapıları. [Ham sonuçlar](evidence/event-hud-konum0/C/)

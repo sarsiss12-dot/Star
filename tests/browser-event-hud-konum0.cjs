@@ -173,18 +173,78 @@ async function stageB(page,touch){
  return {before:before.notes.map(n=>n.kind),hidden:after.notes.map(n=>n.kind),archived:access.pending,zeroSpeed:true,decisionOnce:true};
 }
 
+async function stageC(page,touch){
+ const ids=await page.evaluate(()=>{
+  const ids=[];
+  const q=UI.fleetQuickState();
+  for(let i=0;i<10;i++){
+   const f=newFleet(G.p,G.p.home,[{c:'kor'}],'Muhafız Filosu '+(i+1));
+   ids.push(f.id);q.pins.set(f.id,f);
+  }
+  View.sel=null;UI.fleetQuickRefresh();return ids;
+ });
+ const bar=page.locator('#fleetQuickbar');
+ const fleet=()=>box(page,'fleetHud'),event=()=>box(page,'eventHud');
+ const hit=locator=>touch?locator.tap():locator.click();
+ const snapshot=()=>page.evaluate(()=>[serialize(),RND_STATE,G.fleets.map(f=>[f.id,f.path,f.mv])]);
+ const safe=async()=>{
+  const f=await fleet(),e=await event(),vp=page.viewportSize();
+  for(const r of [f,e])assert(r.x>=0&&r.y>=0&&r.x+r.width<=vp.width+1&&r.y+r.height<=vp.height+1,JSON.stringify({r,vp}));
+  assert(f.x+f.width<=e.x+1||e.x+e.width<=f.x+1||f.y+f.height<=e.y+1||e.y+e.height<=f.y+1,JSON.stringify({f,e}));
+  return {fleet:f,event:e};
+ };
+ await page.locator('#fleetHudGrip').waitFor();await settled(page);
+ const first=await safe(),button=bar.locator('button').first(),card=await button.boundingBox();
+ assert.equal(card.width,86);assert.equal(card.height,40);
+ const cam=()=>page.evaluate(()=>JSON.stringify([View.cam,View._pan,View.aimFleet,View.route]));
+ const originalCam=await cam(),save=await snapshot();
+ await hit(button);assert.equal(await page.evaluate(()=>View.sel.id),ids[0]);assert.equal(await cam(),originalCam);
+ const clip=await bar.boundingBox();
+ const scrollOrigin={x:clip.x+clip.width*.55-4,y:clip.y+10,width:8,height:14};
+ await drag(page,scrollOrigin,-Math.min(140,clip.width*.40),0,{touch,hold:false});await settled(page);
+ const scrolled=await bar.evaluate(el=>el.scrollLeft);
+ assert.ok(scrolled>=30,JSON.stringify({scrolled,clip,first}));assert.equal(await page.evaluate(()=>View.sel.id),ids[0]);
+ const beforeDrag=await fleet();
+ const start={x:clip.x+clip.width*.36-4,y:clip.y+10,width:8,height:14};
+ await drag(page,start,0,95,{touch});await settled(page);
+ const moved=await fleet();
+ assert(moved.y>=beforeDrag.y+85,JSON.stringify({moved,beforeDrag,scrolled}));
+ assert.equal(await page.evaluate(()=>View.sel.id),ids[0]);assert.deepEqual(await snapshot(),save);assert.equal(await cam(),originalCam);
+ const a=await safe();
+ if(touch){
+  await drag(page,'fleetHudGrip',25,-70,{touch:true,cancel:true});await settled(page);
+  near((await fleet()).x,a.fleet.x);near((await fleet()).y,a.fleet.y);
+ }
+ const fPref=await page.evaluate(()=>localStorage.getItem('stars:fleetHud'));
+ const eBefore=await event(),fBefore=await fleet();
+ await drag(page,'eventHudGrip',fBefore.x-eBefore.x,fBefore.y-eBefore.y,{touch});await settled(page);
+ const constrained=await safe();
+ assert.equal(await page.evaluate(()=>localStorage.getItem('stars:fleetHud')),fPref);
+ near(constrained.fleet.x,fBefore.x);near(constrained.fleet.y,fBefore.y);
+ assert.equal(await cam(),originalCam);assert.deepEqual(await snapshot(),save);
+ await page.screenshot({path:path.join(out,'c-'+page.viewportSize().width+'x'+page.viewportSize().height+'.png')});
+ await page.evaluate(()=>UI.saveMenu());
+ const opacity=page.locator('#fleetHudOpacity');await opacity.focus();await page.keyboard.press('Home');
+ assert.equal(await opacity.inputValue(),'20');assert.equal(await page.locator('#eventHudOpacity').inputValue(),'100');
+ await page.locator('#fleetHudReset').click();
+ await page.waitForFunction(()=>{const p=JSON.parse(localStorage.getItem('stars:fleetHud')||'{}');return p.position===null&&p.opacity===20;});
+ assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('stars:eventHud')).position));
+ return {card:{width:card.width,height:card.height},before:first,after:constrained,scrolled,saveRngEqual:true,cameraEqual:true};
+}
+
 async function run(){
  await fs.mkdir(out,{recursive:true});await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
  const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
  const rows=[];
  try{
-  for(const touch of stage==='K0'?[true]:[true,false]){
-   const width=touch?800:1280,height=touch?360:720,errors=[];
+  const views=stage==='K0'?[[800,360,true]]:stage==='C'?[[800,360,true],[844,390,true],[915,412,true],[1280,720,false]]:[[800,360,true],[1280,720,false]];
+  for(const [width,height,touch] of views){
+   const errors=[];
    const context=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch,serviceWorkers:'block'});
    try{
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(10000);
-    await page.goto('http://127.0.0.1:'+server.address().port);await page.evaluate(start,{});await settled(page);
-    const result=stage==='K0'?await baseline(page):stage==='B'?await stageB(page,touch):await stageA(page,touch);
+    await page.goto('http://127.0.0.1:'+server.address().port);await page.evaluate(start,{notes:stage==='C'?6:1});await settled(page);
+    const result=stage==='K0'?await baseline(page):stage==='B'?await stageB(page,touch):stage==='C'?await stageC(page,touch):await stageA(page,touch);
     assert.deepEqual(errors,[]);rows.push({stage,width,height,touch,...result});
     console.log('PASS '+stage+' '+width+'×'+height);
    }finally{await context.close();}

@@ -2331,6 +2331,7 @@ const UI = {
     for(const [id,f] of pins)if(!this.fleetQuickOwn(f))pins.delete(id);
     if(q.highlight!==View.sel?.id || !pins.has(q.highlight))q.highlight=null;
     bar.hidden=!pins.size;
+    this.fleetHudVisible?.(!bar.hidden);
     const markup=[...pins].map(([id,f])=>{
       const name=esc(f.name), selected=View.sel===f;
       const power=globalThis.MP6Stars?.S.started?globalThis.MP1Join?.game?.view?.fleets?.[id]?.pw:fleetPower(f);
@@ -11224,7 +11225,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   const event=$('eventHud'),safe=$('hudSafe'),sidebar=$('sidebar');
   if(!event||!safe||!sidebar)return;
   const items=[];
-  const controls=['topbar','timepod','tools','sbToggle','alerts','mapToast','fleetQuickbar'].map($).filter(Boolean);
+  const controls=['topbar','timepod','tools','sbToggle','alerts','mapToast'].map($).filter(Boolean);
   const clampTo=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
   const write=(el,name,value)=>{if(el.style.getPropertyValue(name)!==value)el.style.setProperty(name,value);};
   const rect=el=>el.getBoundingClientRect();
@@ -11262,12 +11263,12 @@ const WarCoal={st:null,req:0,last:0,view:null,
   function layout(){
     layoutFrame=0;
     if(gesture?.handle===stash)write(event,'--hud-slide',Math.round(gesture.dx)+'px');
+    if(gesture?.scrolling)gesture.strip.scrollLeft=gesture.scrollTo;
     const a=area();
     if(!a.w||!a.h)return;
-    const avoid=[$('alerts'),$('mapToast'),$('fleetQuickbar')].filter(el=>el&&
-      (el.id==='alerts'?el.childElementCount:el.id==='mapToast'?el.classList.contains('show'):!el.hidden))
-      .map(shown).filter(Boolean);
-    for(const item of items){
+    const avoid=[$('alerts'),$('mapToast')].filter(el=>el&&
+      (el.id==='alerts'?el.childElementCount:el.classList.contains('show'))).map(shown).filter(Boolean);
+    for(const item of [fleets,events]){
       if(item.el.hidden)continue;
       write(item.el,'--hud-width',Math.floor(Math.min(item.width,a.w))+'px');
       write(item.el,'--hud-height',Math.floor(a.h)+'px');
@@ -11304,21 +11305,25 @@ const WarCoal={st:null,req:0,last:0,view:null,
     const {item,handle,id}=g;
     if(handle.hasPointerCapture(id))handle.releasePointerCapture(id);
     item.el.classList.remove('hudDragging');
+    if(g.strip){
+      if(g.scrolling)g.strip.scrollLeft=g.scrollTo;
+      if(g.started||g.ready)item.skipSelect=true;
+    }
     if(g.complete){g.complete(accept);return;}
     if(accept&&g.started&&item.point){
       item.pref.position=item.point;save(item);
     }
     item.point=null;schedule();
   }
-  function bindMovement(item,handle){
+  function bindMovement(item,handle,strip=null){
     handle.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary||e.button!==0||item.el.hidden)return;
-      e.preventDefault();e.stopPropagation();
+      if(!e.isPrimary||e.button!==0||item.el.hidden||strip&&!e.target.closest('[data-a="fleetQuickSelect"]'))return;
       if(gesture)finish(false);
       const left=rect(item.el),a=area();
-      const g=gesture={item,handle,id:e.pointerId,x:e.clientX,y:e.clientY,left:left.left,top:left.top,a,
-        ready:e.pointerType==='mouse',started:false,timer:0};
-      handle.setPointerCapture(g.id);
+      const g=gesture={item,handle,id:e.pointerId,x:e.clientX,y:e.clientY,left:left.left,top:left.top,a,strip,
+        ready:!strip&&e.pointerType==='mouse',started:false,timer:0};
+      if(strip){g.scrollFrom=strip.scrollLeft;item.skipSelect=false;}
+      else{e.preventDefault();e.stopPropagation();handle.setPointerCapture(g.id);}
       if(!g.ready)g.timer=setTimeout(()=>{g.ready=true;},320);
     });
     handle.addEventListener('pointermove',e=>{
@@ -11326,12 +11331,29 @@ const WarCoal={st:null,req:0,last:0,view:null,
       if(!g||g.id!==e.pointerId)return;
       const dx=e.clientX-g.x,dy=e.clientY-g.y;
       if(!g.started&&Math.hypot(dx,dy)<6)return;
-      if(!g.ready){finish(false);return;}
-      if(!g.started){g.started=true;item.el.classList.add('hudDragging');}
-      item.point=normalized(g.a,g.left+dx,g.top+dy);schedule();
+      if(!g.started){
+        if(!g.ready){
+          if(!strip||Math.abs(dx)<=Math.abs(dy)){if(strip)item.skipSelect=true;finish(false);return;}
+          g.scrolling=true;clearTimeout(g.timer);
+        }else item.el.classList.add('hudDragging');
+        g.started=true;
+        if(strip)handle.setPointerCapture(g.id);
+      }
+      if(g.scrolling)g.scrollTo=g.scrollFrom-dx;
+      else item.point=normalized(g.a,g.left+dx,g.top+dy);
+      schedule();
     });
     handle.addEventListener('pointerup',e=>{if(gesture?.id===e.pointerId)finish(true);});
-    for(const type of ['pointercancel','lostpointercapture'])handle.addEventListener(type,e=>{if(gesture?.id===e.pointerId)finish(false);});
+    for(const type of ['pointercancel','lostpointercapture'])handle.addEventListener(type,e=>{
+      if(gesture?.id===e.pointerId&&(type!=='lostpointercapture'||e.target===handle))finish(false);
+    });
+    if(strip){
+      handle.addEventListener('click',e=>{
+        if(e.detail&&item.skipSelect){e.preventDefault();e.stopImmediatePropagation();item.skipSelect=false;}
+      },true);
+      handle.addEventListener('contextmenu',e=>e.preventDefault());
+      return;
+    }
     handle.addEventListener('keydown',e=>{
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},dir=dirs[e.key];
       if(!dir)return;
@@ -11400,11 +11422,15 @@ const WarCoal={st:null,req:0,last:0,view:null,
   stash.addEventListener('click',e=>{
     if(e.detail===0&&!event.classList.contains('hudStashing'))slideNotices(true);
   });
-  UI.eventHudVisible=show=>{
-    if(event.hidden===!show)return;
-    if(!show&&gesture?.item===events)finish(false);
-    event.hidden=!show;schedule();
-  };
+  const fleets=register($('fleetHud'),$('fleetHudGrip'),{key:'stars:fleetHud',label:'Filo çubuğu',width:421});
+  bindMovement(fleets,$('fleetQuickbar'),$('fleetQuickbar'));
+  function visible(item,show){
+    if(item.el.hidden===!show)return;
+    if(!show&&gesture?.item===item)finish(false);
+    item.el.hidden=!show;schedule();
+  }
+  UI.eventHudVisible=show=>visible(events,show);
+  UI.fleetHudVisible=show=>visible(fleets,show);
   UI.hudSettings=()=>{
     const body=$('modal')?.querySelector('.mbd');if(!body)return;
     const panel=document.createElement('section');panel.className='hudSettings';

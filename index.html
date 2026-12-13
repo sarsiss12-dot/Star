@@ -1522,6 +1522,11 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 #eventHud .nQuick{padding:2px 4px;gap:3px;margin:0}
 #eventHud .nOptions{margin:0}
 @media(prefers-reduced-motion:reduce){#eventHud.hudStashing{transition:none}}
+#fleetHud{z-index:24;display:flex;gap:3px;align-items:start;width:max-content;max-width:var(--hud-width,421px);pointer-events:none}
+#fleetHud #fleetQuickbar{position:relative;left:auto;top:auto;max-width:none;min-width:0;touch-action:none;user-select:none;
+  opacity:var(--hud-opacity,1);pointer-events:auto}
+#fleetHud .hudGrip{height:40px;flex:0 0 38px}
+#fleetHud:is(.hudDragging,:focus-within) #fleetQuickbar{opacity:1}
 .hudSettings{display:grid;gap:8px;margin:0 0 12px}
 </style>
 </head>
@@ -1572,7 +1577,10 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
     <canvas id="map"></canvas>
     <div id="topbar"></div>
     <div id="tools"></div>
-    <div id="fleetQuickbar" role="group" aria-label="Filo hızlı seçimi" hidden></div>
+    <div id="fleetHud" class="hudFloating" role="group" aria-label="Filo hızlı seçimi" hidden>
+      <div id="fleetQuickbar" hidden></div>
+      <button type="button" id="fleetHudGrip" class="hudGrip" aria-label="Filo çubuğunu taşı" aria-description="Basılı tutup sürükle veya ok tuşlarını kullan">✥</button>
+    </div>
 <!-- FAZ 80: harita modu bildirimi -->
 <div id="mapToast"></div>
     <div id="hudSafe" aria-hidden="true"></div>
