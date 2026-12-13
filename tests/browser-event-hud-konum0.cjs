@@ -103,6 +103,76 @@ async function stageA(page,touch){
  assert.equal(await page.locator('#inbox').evaluate(el=>getComputedStyle(el).opacity),'1');
  return {before,moved,next,returned,remembered,clipped,actualOpacity,saveRngEqual:true,cameraEqual:true};
 }
+async function stageB(page,touch){
+ const snap=()=>page.evaluate(()=>{
+  const save=JSON.parse(serialize()),notes=save.events.inbox;
+  delete save.events.inbox;
+  return {state:JSON.stringify(save),notes,cards:G.inbox.filter(n=>!n.hidden).length,speed:G.speed,rng:RND_STATE};
+ });
+ const setup=kind=>page.evaluate(kind=>{
+  G.inbox=[];AUTO_EVENT=false;
+  if(kind==='one'){UI.setSpeed(2);UI.event(EVENTS.find(e=>e.ch?.length>1&&!e.chain));}
+  else{
+   UI.event(EVENTS.find(e=>e.ch?.length>1&&!e.chain));
+   UI.anomaly(ANOMALIES.find(a=>a.ch?.length>1),G.sys[G.p.home]);
+   const o=G.emps.find(e=>e.ai&&!e.dead&&!e.wild);
+   G.p.contact[o.id]=o.contact[G.p.id]=true;
+   (G.p.rel||={})[o.id]=70;(o.rel||={})[G.p.id]=70;
+   UI.aiOffer({from:o.id,to:G.p.id,give:[{t:'res',r:'etk',v:2}],want:[],born:G.day,expires:G.day+180});
+   const ids=[G.p.id,o.id,G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&e!==o).id];
+   const f={id:++G.fedUid,name:'HUD sınama',type:'bilimsel',members:ids,leader:G.p.id,
+    charter:fedDefaultCharter('bilimsel'),laws:{},fund:{ala:0,ene:0},vote:null,nextVote:G.day+92,founded:G.day,typeSince:G.day};
+   G.feds.push(f);fedNormalize(f);fedRefreshRepresentation(f,true);G.p.res.etk=300;
+   const law=Object.keys(FED_LAWS).find(k=>k!=='savasOnay');
+   if(!proposeFedLaw(G.p,law).ok)throw Error('Açık oy oluşturulamadı');
+  }
+  UI.drawInbox();UI.topbar();
+ },kind);
+ const stash=page.locator('#eventHudStash');
+ async function move(cancel=false,small=false){
+  const r=await stash.boundingBox();
+  const startX=r.x+r.width/2,dx=small?-15:-(startX-3);
+  await drag(page,r,dx,0,{touch,hold:false,cancel});
+ }
+ await setup('one');await page.locator('#inbox .nCard').first().waitFor();
+ const before=await snap(),oldCam=await camera(page);
+ assert.equal(before.cards,1);assert.equal(before.speed,0);
+ if(touch){
+  await move(false,true);await page.waitForTimeout(190);
+  assert.deepEqual(await snap(),before);
+  await move(true);await page.waitForTimeout(190);
+  assert.deepEqual(await snap(),before);
+  await move();
+ }else await stash.press('Enter');
+ await page.locator('#eventHud').waitFor({state:'hidden'});
+ const one=await snap();assert.equal(one.state,before.state);assert.equal(one.speed,0);assert.equal(one.rng,before.rng);
+ assert.equal(one.notes.length,before.notes.length);assert.equal(one.notes[0].hidden,true);
+ assert.equal(await camera(page),oldCam);
+ await setup('many');await page.locator('#inbox [data-a="noteQuick"]').last().waitFor();
+ const many=await snap();assert(many.cards>=4,JSON.stringify({cards:many.cards,notes:many.notes.map(x=>x.kind)}));
+ const access=await page.evaluate(()=>({pending:DiplomaticInbox.state().records.filter(r=>r.status==='pending').map(r=>r.kind),top:UI.topStatusItems().items.map(x=>x.label)}));
+ assert(access.pending.includes('aideal')&&access.pending.includes('fedvote'));
+ await page.screenshot({path:path.join(out,'b-before-'+page.viewportSize().width+'.png')});
+ if(touch)await move();else await stash.press('Enter');
+ await page.locator('#eventHud').waitFor({state:'hidden'});
+ const after=await snap();assert.equal(after.state,many.state);assert.equal(after.speed,0);
+ assert.deepEqual(after.notes.map(n=>[n.kind,n.hidden]),[['event',true],['anomaly',true]]);
+ const check=await page.evaluate(()=>({top:UI.topStatusItems().items.map(x=>x.label),pending:DiplomaticInbox.state().records.filter(r=>r.status==='pending').map(r=>r.kind)}));
+ assert.deepEqual(check.pending,access.pending);
+ assert(check.top.some(x=>x.includes('Anomali')));
+ await page.locator('#topbar [data-a="topStatus"]').click();
+ await page.locator('#modal .ch').filter({hasText:'Anomali'}).first().click();
+ const choice=page.locator('#modal [data-a="anomch"]').first();await choice.waitFor();
+ const chosen=await page.evaluate(()=>{window.stashedAnomaly=UI._openNote;return UI._openNote.key;});
+ await choice.click();
+ assert.equal(await page.evaluate(key=>G.inbox.some(it=>it.key===key),chosen),false);
+ assert.equal(await page.evaluate(()=>UI.applyEventChoice(window.stashedAnomaly,0).ok),false);
+ await page.evaluate(()=>{UI.closeModal();UI.setSpeed(0);UI.notify({kind:'hudTest',key:'hud-new',title:'Gizlemeden sonra yeni olay'});});
+ await page.locator('#inbox .nCard').filter({hasText:'Gizlemeden sonra yeni olay'}).waitFor();
+ assert.equal(await page.locator('#inbox .nStash').count(),0);
+ return {before:before.notes.map(n=>n.kind),hidden:after.notes.map(n=>n.kind),archived:access.pending,zeroSpeed:true,decisionOnce:true};
+}
+
 async function run(){
  await fs.mkdir(out,{recursive:true});await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
  const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -114,7 +184,7 @@ async function run(){
    try{
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(10000);
     await page.goto('http://127.0.0.1:'+server.address().port);await page.evaluate(start,{});await settled(page);
-    const result=stage==='K0'?await baseline(page):await stageA(page,touch);
+    const result=stage==='K0'?await baseline(page):stage==='B'?await stageB(page,touch):await stageA(page,touch);
     assert.deepEqual(errors,[]);rows.push({stage,width,height,touch,...result});
     console.log('PASS '+stage+' '+width+'×'+height);
    }finally{await context.close();}

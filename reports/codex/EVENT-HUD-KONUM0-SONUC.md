@@ -6,6 +6,10 @@ Paket 1. Ürün tabanı PR #112, `a510f594427487393fc80dd8c06e0d9328f8c4fb`. Gö
 
 **PASS**. 800×360 gerçek dokunma ve 1280×720 fare/klavye kabulü 2/2. K0’da aynı dokunma çubuğu hareket ettirmedi. Tek filo sabitlenince event üstü 36 → 82 px oldu. Adayda sağ üst tutamak tüm kartları hareket ettiriyor. Yerleşim boşken alan kayboluyor. Yeni kart geldiğinde hizası korunuyor. Sağ panel, UI ölçeği ve dönüş sınırları, yerel konumun yenileme ve bozuk ayar davranışı, bağımsız event opaklığı ve konum sıfırlama çalıştı. Kasıtlı sürüklemede kamera, Save8 SHA-256 ve RNG eşit. Üretim manifesti 19 dosyada doğrulandı. [A ham ölçümleri](evidence/event-hud-konum0/A/)
 
-## B ve C
+## B · Toplu gizleme ve kompakt kartlar
 
-**NOT RUN**. Toplu gizleme, kompakt kartlar ve filo çubuğu uygulaması A sonrasındaki bağımsız kapılarda ele alınacak. Yerel relay, performans ve fiziksel cihaz kabulü henüz açık.
+**PASS** solo Chromium 2/2 ve hedefli Node 32/32. Soldaki çizgi bir veya birden çok kartı kenara alıyor. Kısa sürükleme ve iptal kartları yerinde bıraktı. Toplu gizlemeden sonra duraklama, Save8 görünürlük bölümü dışındaki dünya, RNG ve kaynaklar eşit. Olay ve anomali durum listesinde, diplomatik teklif ve federasyon oyu Gelen Kutusu’nda bekledi. Anomali durum listesinden gerçek dokunuşla yeniden açıldı ve bir kez uygulandı. Yeni olay göründü. [Ham sonuçlar](evidence/event-hud-konum0/B/)
+
+## C · Filo çubuğu
+
+**NOT RUN**. Yerel relay, performans ve fiziksel cihaz kabulü açık.

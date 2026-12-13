@@ -57,8 +57,8 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,assert,wait,tap,settl
 
  await test('H5 misafir TÜMÜNÜ KENARA AL: kartlar gizlenir, karar verilmez',async()=>{
    await closeB();const r=await B.evaluate(()=>{UI.notify({kind:'info',title:'Test bildirimi 1',sub:'a',ico:'ℹ',cls:'sci',key:'t1'});UI.notify({kind:'info',title:'Test bildirimi 2',sub:'b',ico:'ℹ',cls:'sci',key:'t2'});UI.drawInbox();
-     return {card:!!document.querySelector('#inbox [data-a="noteStashAll"]')};});
-   assert.equal(r.card,true,'kart');await tap(B,'#inbox [data-a="noteStashAll"]');await sleep(300);
+     return {card:!!document.querySelector('#eventHudStash')};});
+   assert.equal(r.card,true,'kart');await B.locator('#eventHudStash').press('Enter');await B.locator('#eventHud').waitFor({state:'hidden'});
    const after=await B.evaluate(()=>(G.inbox||[]).filter(n=>!n.hidden).length);M.h5={...r,after};assert.equal(after,0);});
 
  await test('H6 misafir Savaşa Yardım Teklif Et: müttefik O\'nun X savaşına katılım VER + 300 alaşım İSTE → host kaydı',async()=>{

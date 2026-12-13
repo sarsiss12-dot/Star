@@ -1462,7 +1462,6 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 .warExh .exhBar{height:8px;background:#16233a;border-radius:4px;overflow:hidden;margin:3px 0}.warExh .exhBar i{display:block;height:100%}
 /* END SAHA-ENTEGRE.0 EXH */
 /* SAHA-ENTEGRE.0 — TÜMÜNÜ KENARA AL kartı */
-#inbox .nCard.nStash{border-color:#6ff2c8;background:rgba(111,242,200,.08)}
 /* END SAHA-ENTEGRE.0 STASH */
 .dealSupport .abtn{display:block;width:100%;text-align:left;margin:3px 0}
 .dealSupport .dis,.dealWarOnOff{opacity:.45}
@@ -1502,7 +1501,7 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 #hudSafe{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none}
 .hudFloating{position:absolute;left:0;top:0;transform:translate(var(--hud-x,46px),var(--hud-y,calc(var(--top) + 6px)));box-sizing:border-box}
 .hudFloating[hidden]{display:none!important}
-#eventHud{z-index:26;display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:start;gap:3px;width:var(--hud-width,320px);pointer-events:none}
+#eventHud{z-index:26;display:grid;grid-template-columns:30px minmax(0,1fr) 38px;align-items:start;gap:3px;width:var(--hud-width,320px);pointer-events:none}
 #eventHud #inbox{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:none;
   max-height:min(144px,30vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)));opacity:var(--hud-opacity,1);pointer-events:auto}
 #eventHud #inbox:has(.nOptions.expanded){max-height:min(310px,65vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)))}
@@ -1510,7 +1509,19 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
   cursor:grab;touch-action:none;user-select:none;pointer-events:auto}
 .hudGrip:focus-visible{outline:2px solid var(--phos);outline-offset:-3px}
 .hudFloating.hudDragging .hudGrip{cursor:grabbing}
-#eventHud:is(.hudDragging,:focus-within) #inbox{opacity:1}
+#eventHud:is(.hudDragging,.hudStashing,:focus-within) #inbox{opacity:1}
+#eventHud{transform:translate(calc(var(--hud-x,46px) + var(--hud-slide,0px)),var(--hud-y,calc(var(--top) + 6px)))}
+#eventHud.hudStashing{transition:transform .16s ease-out}
+#eventHudStash{align-self:stretch;min-height:38px;background:transparent;border:none;color:var(--phos);touch-action:none;
+  cursor:ew-resize;user-select:none;pointer-events:auto}
+#eventHudStash::before{content:"";display:block;width:3px;height:100%;min-height:26px;margin:auto;border-radius:3px;background:currentColor}
+#eventHudStash:focus-visible{outline:2px solid var(--phos);outline-offset:-3px}
+#eventHud .nCard{min-height:38px;padding:4px 7px;gap:6px}
+#eventHud .nIco{font-size:14px}
+#eventHud .nTxt{gap:1px}
+#eventHud .nQuick{padding:2px 4px;gap:3px;margin:0}
+#eventHud .nOptions{margin:0}
+@media(prefers-reduced-motion:reduce){#eventHud.hudStashing{transition:none}}
 .hudSettings{display:grid;gap:8px;margin:0 0 12px}
 </style>
 </head>
@@ -1566,6 +1577,7 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 <div id="mapToast"></div>
     <div id="hudSafe" aria-hidden="true"></div>
     <div id="eventHud" class="hudFloating" role="group" aria-label="Olay bildirimleri" hidden>
+      <button type="button" id="eventHudStash" aria-label="Görünür bildirimleri kenara al" aria-description="Sola sürükle veya Enter tuşuna bas"></button>
       <div id="inbox" class="hidden"></div>
       <button type="button" id="eventHudGrip" class="hudGrip" aria-label="Olay bildirimlerini taşı" aria-description="Basılı tutup sürükle veya ok tuşlarını kullan">✥</button>
     </div>
