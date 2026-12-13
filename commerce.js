@@ -192,13 +192,30 @@ const Commerce={
   }
   return null;
  },
- firstLoad(e,r,v){
-  const stock=Number.isFinite(e.res[r])?Math.max(0,e.res[r]):0;
-  return {stock,short:Math.max(0,v-stock)};
+ /* ÖZEL-MATERYAL-EKONOMİSİ.0 (37–38): özel materyalde imzalı ama henüz yüklenmemiş çıkış ayrılmış sayılır. Tek seferlik
+    sözleşme ilk yüklemesine dek, düzenli sözleşmenin 30 gün içindeki sıradaki seferi. before=<sözleşme id> yükleme sırasında
+    yalnız ondan ÖNCE imzalananları sayar (önce imzalanan önce yüklenir; karşılıklı kilit yok). Bekleyen teklif sayılmaz.
+    Normal mallar aynen (0). */
+ committed(e,r,before){
+  if(!isStrategicResource(r)||!e)return 0;
+  let n=0;
+  for(const c of G.commerce?.contracts||[]){
+   if(this.closed(c)||before!==undefined&&c.id>=before)continue;
+   for(const l of c.legs){
+    if(l.e!==e.id||l.r!==r)continue;
+    if(c.once){if(!c.cycle)n+=l.v;}
+    else if(c.next<c.until&&c.next<=G.day+30)n+=l.v;
+   }
+  }
+  return n;
  },
- loadText(r,v,stock,short){
+ firstLoad(e,r,v,before){
+  const own=Number.isFinite(e.res[r])?Math.max(0,e.res[r]):0,held=this.committed(e,r,before),stock=Math.max(0,own-held);
+  return held?{stock,short:Math.max(0,v-stock),held}:{stock,short:Math.max(0,v-stock)};
+ },
+ loadText(r,v,stock,short,held){
   const fmt=x=>String(Math.round(x*100)/100);
-  return RES[r].n+': '+fmt(v)+' gerekli · '+fmt(stock)+' mevcut · '+fmt(short)+' eksik';
+  return RES[r].n+': '+fmt(v)+' gerekli · '+fmt(stock)+' '+(held?'kullanılabilir ('+fmt(held)+' imzalı sevkiyata ayrılmış)':'mevcut')+' · '+fmt(short)+' eksik';
  },
  supplyForecast(e,r,v,every,months){
   const {stock,short}=this.firstLoad(e,r,v),day=G.day,first=day+this.prepareDays,end=day+months*30;
@@ -233,7 +250,7 @@ const Commerce={
   return {...out,ok:deficit<=1e-7,remaining,deficit,why:deficit>1e-7?
    RES[r].n+' · '+count+' sefer / '+months+' ay karşılanamıyor · tahmini '+(Math.ceil(deficit*100)/100)+' eksik':null};
  },
- legGate(a,b,it,{stock=false,once=false,pact=false,grants,live=false,plan=null,viewer=null}={}){
+ legGate(a,b,it,{stock=false,once=false,pact=false,grants,live=false,plan=null,viewer=null,before}={}){
   const why=this.pairGate(a,b,once||pact);if(why)return why;
   const rare=isStrategicResource(it.r);
   if(!this.cargoResource(it.r)||!Number.isFinite(it.v)||it.v<=0||it.v>1000||rare&&(!Number.isInteger(it.v)||it.v>12))return 'Geçersiz kargo kaynağı / miktarı';
@@ -250,8 +267,8 @@ const Commerce={
   }
   if(!route)return rare?'Stratejik kargo için açık ve izinli bağlantı bulunamadı':'Limanlar arasında beş sıçrama içinde açık ve izinli bağlantı bulunamadı';
   if(stock){
-   const row=this.firstLoad(a,it.r,it.v);
-   if(row.short>0)return viewer===a?this.loadText(it.r,it.v,row.stock,row.short):'İlk sefer için depoda yeterli '+RES[it.r].n+' yok';
+   const row=this.firstLoad(a,it.r,it.v,before);
+   if(row.short>0)return viewer===a?this.loadText(it.r,it.v,row.stock,row.short,row.held):'İlk sefer için depoda yeterli '+RES[it.r].n+' yok';
   }
   return null;
  },
@@ -439,7 +456,7 @@ const Commerce={
   if(st.convoys.filter(v=>!this.terminal(v)).length+c.legs.reduce((n,l)=>n+this.packets(l,c.once),0)>this.maxConvoys){c.status='waiting';c.reason='256 aktif konvoy sınırı; yük depoda, sevkiyat bekliyor';return false;}
   const legs=[];
   for(const l of c.legs){
-   const a=G.emps[l.e],b=G.emps[l.to],why=this.legGate(a,b,l,{stock:true,once:c.once,pact:this.boardContractRight(c)});
+   const a=G.emps[l.e],b=G.emps[l.to],why=this.legGate(a,b,l,{stock:true,once:c.once,pact:this.boardContractRight(c),before:c.id});
    if(why){c.status='blocked';c.reason=why;return false;}
    const sameLine=i=>i.e===l.e&&i.source===l.source&&i.target===l.target;
    const used=st.convoys.filter(v=>sameLine(v)&&v.started>G.day-30).reduce((sum,v)=>sum+v.loaded,0);
@@ -1578,7 +1595,7 @@ Object.assign(Commerce,{
  boardAiCanGive(e,A,x,L){
   if(!x)return false;
   if(x.r==='etk')return (e.res.etk||0)-x.v>=60;
-  if(isStrategicResource(x.r)){const keep=STRATEGIC[x.r]&&e.techs[STRATEGIC[x.r].apply]?strategicBatch(x.r):0;return (e.res[x.r]||0)-keep>=x.v&&(L.mode!=='monthly'||this.supplyForecast(e,x.r,x.v,L.every,L.months).ok);}
+  if(isStrategicResource(x.r)){const keep=STRATEGIC[x.r]&&e.techs[STRATEGIC[x.r].apply]?strategicBatch(x.r):0;return (e.res[x.r]||0)-keep-this.committed(e,x.r)>=x.v&&(L.mode!=='monthly'||this.supplyForecast(e,x.r,x.v,L.every,L.months).ok);}
   const row=A[x.r];if(!row)return false;
   return L.mode==='monthly'?x.v*30/L.every<=row.export+1e-9&&row.stock-row.reserve>=x.v&&this.supplyForecast(e,x.r,x.v,L.every,L.months).ok:row.stock-row.reserve>=x.v;
  },

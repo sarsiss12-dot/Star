@@ -5670,6 +5670,7 @@ function startStruct(e, sys, key, fleet){
   if ((STRUCTS[key].tech||fleet) && (!fleet || !G.fleets.includes(fleet) || fleet.e!==e.id || fleet.sys!==sys.id || fleet.mv || fleet.combat || fleet.building!==undefined || !fleet.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)))return false;
   const c = structCost(e, key);
   for (const r in c) if ((e.res[r]||0) < c[r]) return false;
+  if (typeof missingStock === 'function' && missingStock(e, c)) return false;   /* ÖZEL-MATERYAL-EKONOMİSİ.0: imzalı sevkiyata ayrılmış özel materyal */
   for (const r in c) e.res[r] -= c[r];
   const S = STRUCTS[key];
   const days = Math.round(S.ay * 30 / (1 + (e.mods.buildMul || 0)));
@@ -5711,7 +5712,11 @@ function structTick(dt){
       const e = G.emps[w.e];
       if (!e || e.dead) continue;
       const S = STRUCTS[w.key];
-      if((S.deposit||S.material)&&(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)))continue;
+      if((S.deposit||S.material)&&(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered))){
+        /* ÖZEL-MATERYAL-EKONOMİSİ.0 (8): yabancı toprağa / parçalanmış yatağa yapı yazılmaz; ödenen bedel iade edilmez, sahibi bilgilendirilir. */
+        if (w.e === 0) say(S.n + ' tamamlanamadı — ' + sys.name + (sys.owner>=0&&sys.owner!==e.id?' artık yabancı toprak':' yatağı kalmadı') + '; ödenen bedel geri gelmez', 'war');
+        continue;
+      }
       sys.built = sys.built || {};
       sys.built[w.key] = e.id;
       if(Number.isSafeInteger(w.remoteTask)&&typeof RemoteConstruction!=='undefined')RemoteConstruction.completed(sys,w);

@@ -1,0 +1,20 @@
+B1 {"nul":{"path":"colony","off":0,"on":1,"staff":1,"food":0},"nan":{"path":"colony","off":0,"on":1,"staff":1,"food":0},"bio":{"path":"colony","off":0,"on":1.5,"staff":1,"food":2},"qcr":{"path":"colony","off":0,"on":0.75,"staff":1,"food":0},"bioNoFood":0,"qcrO":{"path":"orbit","off":0,"poor":0,"on":0.75,"ene":5},"neuO":{"path":"orbit","off":0,"poor":0,"on":0.5,"ene":8},"expO":{"path":"orbit","off":0,"poor":0,"on":1.25,"ene":7},"aetO":{"path":"orbit","off":0,"poor":0,"on":1.25,"ene":7},"nulNegEne":0}
+✓ B1 · madde 5–7: her tür doğru yolda üretir; yanlış teknoloji / enerji / yiyecek eksiği üretimi durdurur
+B2 {"a":true,"b":false,"other":false,"otherWhy":"Tesis inşa ediliyor","work":1,"otherBuilt":"Tesis zaten kurulu","otherAfter":false,"sameMonth":0.4,"oneMonth":1.65,"blocked":"Bu yatakta Aether Ayırıcısı zaten üretiyor","dem":true,"during":"Bu yatakta Aether Ayırıcısı zaten üretiyor","after":null,"rebuild":true,"sepAgain":"Bu yatakta Aether Yörünge Toplayıcısı var (tek yatak, tek aktif üretim)","frac":2.75}
+✓ B2 · madde 6: tek aktif üretim — iki gemi, iki devlet, aynı ay çift tik, yıkım + yeniden kurma, kesirli stok
+B3 {"conquest":{"built":null,"paid":0,"note":true},"shipLost":0,"siege":0,"lifted":1.25,"ownE":0,"ownO":1,"oNoTech":0,"eAfterLoss":1.25,"oldStock":1.25,"oTech":1.25,"back":0,"eBack":2.5,"shattered":0,"shatteredWork":null,"shatterNote":true}
+✓ B3 · madde 8: sahiplik — iş sürerken fetih, gemi kaybı, abluka, parçalanma, bağımsızlık / geri alma, eski stok
+B4 {"offerOnly":true,"heldAfterQuote":0,"g1":{"ok":true},"held":3,"text":"stok 5 · ayrılmış 3 · kullanılabilir 2","g2":{"ok":false,"why":"İlk sefer için depoda yeterli Kuantum Kristali yok"},"g2small":{"ok":true},"held2":5,"g3":{"ok":false,"why":"İlk sefer için depoda yeterli Kuantum Kristali yok"},"contracts":[{"id":1,"to":0,"v":3},{"id":2,"to":3,"v":2}],"after":{"seller":0,"b1":3,"b2":2,"held":0},"statuses":["expired","expired"]}
+✓ B4 · madde 37: iki alıcı aynı stoğa — ikinci imza ayrılmış stokla reddedilir; bekleyen teklif ayırmaz; sıra korunur
+B5 {"q1":true,"q2":true,"x1":true,"after1":1,"x2":false,"after2":1,"etk":[480,500],"bad":[false,false,false,false,false,false],"market":{"ok":false,"why":"Galaktik Borsa henüz kurulmadı — konseyin karar vermesi gerekiyor"},"marketRes":1}
+✓ B5 · madde 37: karşılıklı son onay (anlık Etki + kargo) atomik; sıfır / negatif / NaN / kesirli / 13 ve anlık borsa reddi
+B6 {"free":true,"gift":true,"held":3,"project":false,"projectWhy":"qcr","stock":5,"loaded":true,"heldAfter":0,"stockAfter":2,"project2":true,"paid":0,"cancel":true,"refund":3,"delivered":3}
+✓ B6 · madde 38: proje ↔ ihracat — imzalı sevkiyat stoğu proje ödemesinden korunur, sevkten sonra serbest, iptal iadesi
+B7 {"access":{"ok":true},"canShip0":true,"gift":true,"canShip":false,"queue":false,"nul":6,"packets":[2,1,1],"got":{"nul":4,"deliveries":1},"convoys":[{"r":"nul","loaded":4,"st":"delivered"}]}
+✓ B7 · madde 38: ayrılmış Nulllit ile aynı tikte gemi siparişi reddi; #112 normal kargo paket bölmesi (100+50) ve tek teslim korunur
+B8 {"before":{"rng":-951432214,"held":3,"from":5,"work":1,"built":null,"stats":null},"expected":{"rng":-951432214,"held":0,"from":3.25,"to":3,"work":0,"built":1,"stats":{"loaded":{"exp":3},"sent":{"exp":3},"received":{},"lost":{},"destroyed":{},"plundered":{},"lootReceived":{},"deliveries":1,"lastDay":250.67336000000412}}}
+✓ B8 · Save8 N/R/R2: yolda ayrılmış hediye + yarım yörünge işi; iki bağımsız devam aynı stok / RNG / tek teslim
+NOT RUN B9 · eski kayıt uyumu (STARS_CONTROL_ROOT=<K0 kökü> gerekir)
+B10 {"bad":["rejected:bad-params","rejected:bad-params","rejected:bad-params","rejected:bad-params"],"market":"rejected","held":3,"count":2,"replay":"ok","second":["rejected","İlk sefer için depoda yeterli Kuantum Kristali yok"],"small":"ok","stock":4,"held2":4}
+✓ B10 · MP host: misafir hediyesi geçersiz miktar / ayrılmış stokla reddedilir; aynı cid tekrarı ikinci kez yazmaz; anlık borsa yok
+GEÇEN: 9 KALAN: 0

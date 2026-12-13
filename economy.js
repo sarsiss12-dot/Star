@@ -975,7 +975,13 @@ function canBuildShip(e, cls){
   if (!shipBuildAccess(e, cls).ok) return false;
   return !missingStock(e,shipCost(e,cls));
 }
-function missingStock(e,cost){return Object.keys(cost).find(r=>(e.res[r]??0)<cost[r]);}
+/* ÖZEL-MATERYAL-EKONOMİSİ.0 (38): proje / gemi / yapı ödemesi imzalı özel materyal sevkiyatına ayrılmış stoğu harcamaz
+   (Commerce.committed; normal mal ve sözleşmesiz durum 0 → eski davranış). */
+function strategicCommitted(e,r){return isStrategicResource(r)&&typeof Commerce!=='undefined'&&G.commerce?Commerce.committed(e,r):0;}
+function stockAvailable(e,r){return (e.res[r]??0)-strategicCommitted(e,r);}
+function strategicStockText(e,r){const own=Math.floor((e.res[r]||0)*100)/100,held=strategicCommitted(e,r);
+  return held?'stok '+Math.floor(own)+' · ayrılmış '+held+' · kullanılabilir '+Math.max(0,Math.floor(own-held)):'stok '+Math.floor(own);}
+function missingStock(e,cost){return Object.keys(cost).find(r=>stockAvailable(e,r)<cost[r]);}
 function shipCost(e, cls){
   const d = SHIPS[cls], out = {};
   let disc = (cls === 'kol') ? (1 + e.mods.colCost) : 1;

@@ -6483,7 +6483,7 @@ const UI = {
     h += `${typeof this.giftPortsHtml==='function'?this.giftPortsHtml(id):''}`;
     if (cap !== null) h += `<div class="mini giftCap" data-cap="${cap}">Seçilen hattın sefer kapasitesi: ${cap} birim · daha büyük hediye bu hatla gönderilemez</div>`;
     if(G.cfg.strategic)h+=`<details id="giftRare"${rareSel?' open':''}><summary>Özel materyal hediyesi</summary><div class="mini">Tek yönlü fiziksel kargo. Genişletilmiş hat iki tarafta Galaktik Lojistik ve yakıt ister.</div>
-      <label class="row">Materyal <select id="giftRareRes">${STRATEGIC_IDS.map(r=>`<option value="${r}"${rareSel?.r===r?' selected':''}>${RES[r].ico} ${RES[r].n} · stok ${Math.floor(e.res[r]||0)}</option>`).join('')}</select></label>
+      <label class="row">Materyal <select id="giftRareRes">${STRATEGIC_IDS.map(r=>`<option value="${r}"${rareSel?.r===r?' selected':''}>${RES[r].ico} ${RES[r].n} · ${typeof strategicStockText==='function'?strategicStockText(e,r):'stok '+Math.floor(e.res[r]||0)}</option>`).join('')}</select></label>
       <label class="row">Miktar <select id="giftRareN">${Array.from({length:12},(_,i)=>`<option${rareSel?.v===i+1?' selected':''}>${i+1}</option>`).join('')}</select></label>
       <div id="giftRareWhy" class="mini" role="status"></div><button id="giftRareSend" class="abtn pri" data-a="giftDo" disabled>Materyali gönder</button></details>`;
     else h+='<div class="mini">Bu galakside özel materyaller kapalı.</div>';

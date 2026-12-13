@@ -1,0 +1,110 @@
+✗ B1 · madde 5–7: her tür doğru yolda üretir; yanlış teknoloji / enerji / yiyecek eksiği üretimi durdurur — evalmachine.<anonymous>:6
+   E.techs[tech]=true;const yiy=E.res.yiy;month();rows[k]={path:strategicDepositPath(x.p).kind,off,on:E.res[k],staff:colonyStaffing(x.p.col),food:yiy-E.res.yiy};
+                                                                                         ^
+
+ReferenceError: strategicDepositPath is not defined
+    at evalmachine.<anonymous>:6:90
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:34:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:32:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ B2 · madde 6: tek aktif üretim — iki gemi, iki devlet, aynı ay çift tik, yıkım + yeniden kurma, kesirli stok — evalmachine.<anonymous>:11
+  n.sepAgain=strategicBuildingIssue(E,y.p,'aether_ayirici');E.res.aet=.25;month();n.frac=E.res.aet;
+  ^
+
+ReferenceError: strategicBuildingIssue is not defined
+    at evalmachine.<anonymous>:11:3
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:65:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:63:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ B3 · madde 8: sahiplik — iş sürerken fetih, gemi kaybı, abluka, parçalanma, bağımsızlık / geri alma, eski stok — main.js:5638
+  for (const r in S.c)
+                    ^
+
+TypeError: Cannot read properties of undefined (reading 'c')
+    at structCost (main.js:5638:21)
+    at evalmachine.<anonymous>:3:53
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:87:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:85:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+✗ B4 · madde 37: iki alıcı aynı stoğa — ikinci imza ayrılmış stokla reddedilir; bekleyen teklif ayırmaz; sıra korunur — evalmachine.<anonymous>:2
+  n.offerOnly=dealQuote({from:1,to:0,give:[{t:'cargo',r:'qcr',v:3,source:0,target:18}],want:[]}).ok;n.heldAfterQuote=Commerce.committed(seller,'qcr');
+                                                                                                                              ^
+
+TypeError: Commerce.committed is not a function
+    at evalmachine.<anonymous>:2:127
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:114:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:112:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+B5 {"q1":true,"q2":true,"x1":true,"after1":1,"x2":false,"after2":1,"etk":[480,500],"bad":[false,false,false,false,false,false],"market":{"ok":false,"why":"Galaktik Borsa henüz kurulmadı — konseyin karar vermesi gerekiyor"},"marketRes":1}
+✓ B5 · madde 37: karşılıklı son onay (anlık Etki + kargo) atomik; sıfır / negatif / NaN / kesirli / 13 ve anlık borsa reddi
+✗ B6 · madde 38: proje ↔ ihracat — imzalı sevkiyat stoğu proje ödemesinden korunur, sevkten sonra serbest, iptal iadesi — evalmachine.<anonymous>:3
+  n.gift=Commerce.sendGift(seller,buyer,'qcr',3,{source:0,target:18}).ok;n.held=Commerce.committed(seller,'qcr');
+                                                                                         ^
+
+TypeError: Commerce.committed is not a function
+    at evalmachine.<anonymous>:3:90
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:148:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:146:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ B7 · madde 38: ayrılmış Nulllit ile aynı tikte gemi siparişi reddi; #112 normal kargo paket bölmesi (100+50) ve tek teslim korunur — evalmachine.<anonymous>:6
+  sailHalf(400);n.got={nul:buyer.res.nul,deliveries:G.commerce.stats[1].deliveries};
+                                                                        ^
+
+TypeError: Cannot read properties of undefined (reading 'deliveries')
+    at evalmachine.<anonymous>:6:73
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:167:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:165:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ B8 · Save8 N/R/R2: yolda ayrılmış hediye + yarım yörünge işi; iki bağımsız devam aynı stok / RNG / tek teslim — evalmachine.<anonymous>:1
+JSON.stringify(({rng:RND_STATE,held:Commerce.committed(G.emps[1],'exp'),from:G.emps[1].res.exp,to:G.p.res.exp,work:G.sys[3].work.length,built:G.sys[3].built.plazma_toplayici??null,stats:G.commerce.stats[1]||null}))
+                                             ^
+
+TypeError: Commerce.committed is not a function
+    at evalmachine.<anonymous>:1:46
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:11:29)
+    at get (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:188:15)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:189:15
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_b_test.js:180:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+NOT RUN B9 · eski kayıt uyumu (STARS_CONTROL_ROOT=<K0 kökü> gerekir)
+NOT RUN B10 · MP yardımcısı STARS_ROOT desteklemiyor
+GEÇEN: 1 KALAN: 7
