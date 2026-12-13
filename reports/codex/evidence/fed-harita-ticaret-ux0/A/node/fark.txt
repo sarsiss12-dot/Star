@@ -1,0 +1,2 @@
+60a61
+> 0 fed_harita_ticaret_ux0_test GEÇEN: 3 KALAN: 0 NOT RUN: 1

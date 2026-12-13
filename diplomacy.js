@@ -2549,7 +2549,7 @@ const FED_TYPES={
  ticaret:{n:'Ticaret Federasyonu',ico:'🤝',d:'Filo bakım değiştiricisi −5 yüzde puan; taban fon kesintisi %4; araştırma −%3. Teslimatsız ticaret geliri eklemez.',cap:0,up:-.05,ara:.97,ene:1,tithe:.04},
  yagmaci:{n:'Yağmacı Federasyon',ico:'⚔',d:'+8 filo kapasitesi; bakım +6 yüzde puan, araştırma −%5, taban fon %6. Gerçek savaş fethinde düşman stokundan koloni başına en çok120 maden/40 alaşım, cephe ve üye başına240/80; aynı koloni bir kez. Savunma ve saldırı oylamayla.',cap:8,up:.06,ara:.95,ene:1,tithe:.06}
 };
-const FED_MOTIONS={admit:{n:'Üye Kabulü',c:60},expel:{n:'Üye İhracı',c:80},reform:{n:'Tür Reformu',c:150},charter:{n:'Anayasa Değişikliği',c:100},elect:{n:'Başkan Seçimi',c:50},joinWar:{n:'Mevcut Savaşa Katılma',c:0},newWar:{n:'Ortak Savaş İzni',c:0},fedWar:{n:'Federasyona Karşı Savaş',c:0}};   // BETA-WAR-GOALS.0: +fedWar
+const FED_MOTIONS={admit:{n:'Üye Kabulü',c:60},expel:{n:'Üye İhracı',c:80},reform:{n:'Tür Reformu',c:150},charter:{n:'Anayasa Değişikliği',c:100},elect:{n:'Başkan Seçimi',c:50},joinWar:{n:'Mevcut Savaşa Katılım',c:0},newWar:{n:'Ortak Saldırı',c:0},fedWar:{n:'Federasyona Karşı Savaş',c:0}};   // BETA-WAR-GOALS.0: +fedWar
 /* 96G extends the existing charter and ballot. Members publish bounded
    representation mandates; foreign applicants are assessed through observed
    intelligence only. Mandates contain no fleet locations, technologies or stocks. */
@@ -2619,7 +2619,7 @@ function fedLawRetryAllowed(f,law,proposer=null){
    political effect is applied while waiting. Opening reuses the canonical gates. */
 const FED_AGENDA_OPENING=new Set();
 function fedAgendaKey(kind,law,o={}){if(kind==='application'||kind==='motion'&&o.kind==='admit')return JSON.stringify(['admission',o.target]);return JSON.stringify([kind,law||'',!!o.repeal,o.kind||'',o.target??null,kind==='war'?(o.sponsor??o.proposer??null):o.sponsor??null,o.type??null,o.field??null,o.value??null]);}
-function fedAgendaLabel(r){return r.kind==='law'?((FED_LAWS[r.law]||FED_INNER_LAWS[r.law])?.n||r.law)+(r.options.repeal?' (kaldırma)':''):r.kind==='war'?'Savaş İzni':FED_MOTIONS[r.options.kind]?.n||'Üyelik Başvurusu';}
+function fedAgendaLabel(r){return r.kind==='law'?((FED_LAWS[r.law]||FED_INNER_LAWS[r.law])?.n||r.law)+(r.options.repeal?' (kaldırma)':''):r.kind==='war'?'Bireysel Savaş İzni':FED_MOTIONS[r.options.kind]?.n||'Üyelik Başvurusu';}
 function fedAgendaCheck(f,kind,law,o={}){
  if(FED_AGENDA_OPENING.has(f))return {ok:true};
  const key=fedAgendaKey(kind,law,o),items=f.agenda?.items||[];
@@ -2834,7 +2834,16 @@ function fedMotionLabel(v){
  const M=FED_MOTIONS[v.motion];if(!M)return null;
  if(v.externalWar)return {n:'Dış federasyon savaş desteği',ico:'⚔',d:'Davet eden oy kullanamaz. Çoğunluktan ve kaynak savaş başladıktan sonra başkan geçerli evet oylarını uygular.'};
  const suffix=v.motion==='reform'?' — '+(FED_TYPES[v.type]?.n||'?'):v.motion==='charter'?' — '+v.field+' / '+v.value:'';
- return {n:M.n+suffix,ico:'🏛',d:v.motion==='reform'?'En az %75 üye onayı; 12 ay geçiş; 120 ay reform beklemesi. Yeni yükümlülükler eski savaşlara uygulanmaz.':v.motion==='charter'?'En az %75 üye onayı. Yeni saldırı yükümlülüğü yalnız açıkça onay veren üyeye uygulanır.':v.motion==='expel'?'Hedef oy kullanamaz. Kalan seçmenlerin mutlak çoğunluğu gerekir.':'Uygun üyelerin mutlak çoğunluğu gerekir. Üyelikte adayın ayrıca kabulü; kabulde eksik ittifaklar bütün üyelerle birlikte kurulur (ön ittifak gerekmez). Savaşta ayrıca uygulama gerekir.'};
+ return {n:M.n+suffix,ico:'🏛',d:v.motion==='reform'?'En az %75 üye onayı; 12 ay geçiş; 120 ay reform beklemesi. Yeni yükümlülükler eski savaşlara uygulanmaz.':v.motion==='charter'?'En az %75 üye onayı. Yeni saldırı yükümlülüğü yalnız açıkça onay veren üyeye uygulanır.':v.motion==='expel'?'Hedef oy kullanamaz. Kalan seçmenlerin mutlak çoğunluğu gerekir.':v.motion==='newWar'?'Ortak saldırı oylaması: uygun üyelerin mutlak çoğunluğu gerekir. Onay savaşı başlatmaz; karar 180 gün geçerlidir. Başkan veya öneren uyguladığında öneren hedefe savaş ilan eder, evet oyu veren uygun üyeler katılır. Bireysel savaş izninden ayrıdır.':v.motion==='joinWar'?'Mevcut savaşa katılım oylaması: uygun üyelerin mutlak çoğunluğu gerekir. Karar 180 gün geçerlidir; başkan veya öneren uyguladığında evet oyu veren uygun üyeler desteklenen üyenin süren savaşına katılır.':'Uygun üyelerin mutlak çoğunluğu gerekir. Üyelikte adayın ayrıca kabulü; kabulde eksik ittifaklar bütün üyelerle birlikte kurulur (ön ittifak gerekmez). Savaşta ayrıca uygulama gerekir.'};
+}
+/* FED-HARITA-TICARET-UX.0 (32): onaylı federasyon savaş kararının görünen adı ve uygulama düğmesi. Yalnız metin;
+   karar kimliği, uygulama yolu (executeFedDecision / fedWarExecute / executeFedExternalWar) ve yetki değişmez. */
+function fedDecisionLabel(d){
+ if(d?.kind==='fedWar')return {n:'Federasyona karşı savaş kararı',act:'FEDERASYONA KARŞI SAVAŞI BAŞLAT',d:'Uygulandığında öneren seçilen hedef üyeye savaş ilan eder; evet oyu veren uygun üyeler aynı savaşa katılır.'};
+ if(d?.externalWar)return {n:'Dış federasyon savaş desteği kararı',act:'DIŞ DESTEĞİ UYGULA',d:'Uygulandığında evet oyu veren uygun üyeler davet eden federasyonun kaynak savaşına katılır. Kaynak savaş başlamadan uygulanamaz.'};
+ if(d?.kind==='newWar')return {n:'Ortak saldırı kararı',act:'ORTAK SAVAŞI BAŞLAT',d:'Uygulandığında öneren hedefe savaş ilan eder; evet oyu veren uygun üyeler aynı savaşa katılır.'};
+ if(d?.kind==='joinWar')return {n:d.defenseFront?'Acil savunmaya katılım kararı':'Mevcut savaşa katılım kararı',act:'MEVCUT SAVAŞA KATIL',d:'Uygulandığında evet oyu veren uygun üyeler desteklenen üyenin süren savaşına katılır; yeni savaş ilanı yalnız onlar içindir.'};
+ return {n:'Federasyon kararı',act:'KARARI UYGULA',d:''};
 }
 function fedApplyMotion(f,v,c){
  if(v.motion==='admit'){
@@ -3234,7 +3243,7 @@ function proposeFedWar(a, b){
 function fedVoteLaw(v){
   if (!v) return null;
   if(v.kind==='motion')return fedMotionLabel(v);
-  if (v.kind === 'war') return {n:'Savaş İzni', ico:'⚔', d:'Yalnız öneren üyenin seçilen hedefe bir kez savaş ilan etmesine izin verir. Kabul sonrası 180 gün içinde kullanılmalıdır; savaş kendiliğinden başlamaz.'};
+  if (v.kind === 'war') return {n:'Bireysel Savaş İzni', ico:'⚔', d:'Yalnız öneren üyenin seçilen hedefe bir kez savaş ilan etmesine izin verir. Kabul sonrası 180 gün içinde kullanılmalıdır; savaş kendiliğinden başlamaz.'};
   if (Object.prototype.hasOwnProperty.call(FED_INNER_LAWS, v.law)) return FED_INNER_LAWS[v.law];
   return Object.prototype.hasOwnProperty.call(FED_LAWS, v.law) ? FED_LAWS[v.law] : null;
 }

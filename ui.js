@@ -4167,7 +4167,7 @@ const UI = {
         else if(p.members.every(id=>p.replies[id]?.status==='accepted'))out.push({kind:'found',text:'Bütün kurucular kabul etti — son kuruluş onayı bekliyor',a:'fedFoundFinish',x:p.id+(p.revision?':'+p.revision:''),btn:'SON ONAY'});}
       else if(p.replies[e.id]?.status==='pending')out.push({kind:'found',text:'Kuruluş daveti yanıt bekliyor — '+(G.emps[p.by]?.name||'?'),a:'fedTab',x:'general',btn:'DAVETİ GÖR'});}
     if(f)for(const d of Object.values(f.decisions||{}))if(d.state==='ready'&&d.expires>G.day&&(e.id===f.leader||e.id===d.by))
-      out.push({kind:'decision',text:'Onaylı karar uygulanabilir: '+(d.kind==='fedWar'?'Federasyona karşı savaş':d.kind==='newWar'?'Ortak savaş izni':'Mevcut savaşa destek')+' · '+(e.contact[d.target]?G.emps[d.target]?.name:'Temassız hedef')+' · '+Math.ceil(d.expires-G.day)+' gün',a:'fedExecute',x:f.id+':'+d.id,btn:'KARARI UYGULA'});
+      out.push({kind:'decision',text:'Onaylı karar uygulanabilir: '+fedDecisionLabel(d).n+' · '+(e.contact[d.target]?G.emps[d.target]?.name:'Temassız hedef')+' · '+Math.ceil(d.expires-G.day)+' gün',a:'fedExecute',x:f.id+':'+d.id,btn:fedDecisionLabel(d).act});
     return out;
   },
   fedPendingHtml(f){
@@ -4255,7 +4255,7 @@ const UI = {
       fedShip:'Federal gemi siparişi verir. Tersane, ortak fon, kota ve başkan yetkisi denetlenir.',
       fedVoteNow:'Açık pusulayı gösterir. Oy kararı sonraki düğmede verilir.',
       fedExecute:'Onaylı kararı uygular. Uygun evet oyları, üyelik, geçerli savaş ve uygulama yetkisi yeniden denetlenir.',
-      fedWarRequest:'Federasyonun Savaş Onayı yasası altında bu hedefe tek savaş izni ister. Çoğunluk onayı izin verir, savaş ilanı ayrı yapılır.',
+      fedWarRequest:'Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı değildir. Çoğunluk onayı izin verir, savaş ilanı ayrı yapılır.',
       fedAgendaWithdraw:'Kendi bekleyen önerini gündemden çıkarır. Açık oylamaya dokunmaz.',
       fedInviteAccept:'Üyeliği ve yürürlükteki anayasa yükümlülüklerini kabul eder.',
       fedInviteReject:'Üyelik davetini reddeder. Üyelik ve kaynaklar değişmez.',
@@ -4283,8 +4283,8 @@ const UI = {
       closeFed:'Federasyon panelini kapatır.',closem:'Pencereyi kapatır.'};
     const motionHelp={
       elect:'Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer.',
-      newWar:'Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır.',
-      joinWar:'Mevcut savaşa destek kararında uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Ayrı uygulamaya yalnız evet oyu veren uygun üyeler katılır.'};
+      newWar:'Ortak saldırı oylaması açar. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz; karar 180 gün geçerlidir. Başkan veya öneren uyguladığında öneren hedefe savaş ilan eder, son uygulamaya yalnız evet oyu veren uygun üyeler katılır.',
+      joinWar:'Mevcut savaşa destek kararında uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Karar 180 gün geçerlidir; başkan veya öneren uyguladığında yalnız evet oyu veren uygun üyeler süren savaşa katılır.'};
     return html.replace(/<button\b[^>]*>/g,tag=>{
       const action=tag.match(/\bdata-a="([^"]+)"/)?.[1];if(!action)return tag;
       const value=tag.match(/\bdata-x="([^"]+)"/)?.[1]||'',disabled=/\sdisabled(?=\s|>)/.test(tag);
@@ -4438,11 +4438,11 @@ const UI = {
       }
       }
       if (tab==='military'&&f.laws.savasOnay){
-        h += '<details class="dcDetails"><summary>⚔ Savaş izni önerileri</summary><div class="mini">İzin önerisi ücretsizdir. Aynı hedef için 90 gün beklenir. Kabul savaşı başlatmaz.</div>';
+        h += '<details class="dcDetails"><summary>⚔ Savaş izni önerileri · bireysel, yalnız öneren</summary><div class="mini">Yalnız sana bu hedefe bir kez savaş ilan etme izni verir; diğer üyeleri savaşa sokmaz ve ortak saldırı değildir. İzin önerisi ücretsizdir. Aynı hedef için 90 gün beklenir. Kabul savaşı başlatmaz; izin 180 gün içinde kullanılır.</div>';
         for (const target of G.emps.filter(o=>!o.dead && !o.wild && !o.crisisSide && !f.members.includes(o.id) && e.contact[o.id])){
           const gate = canFedWarRequest(e,target), p = f.warPermits && f.warPermits[e.id+'>'+target.id];
-          h += `<div class="box"><b>${esc(target.name)}</b><div class="mini">${p && p.expires>G.day ? 'İzin: '+(p.expires-G.day)+' gün kaldı' : esc(gate.why || 'Federasyonun onayına sun')}</div>
-            <button class="abtn" data-a="fedWarRequest" data-x="${target.id}" ${gate.ok?'':'disabled data-help-reason="'+esc(gate.why)+'"'}>İZİN ÖNER</button></div>`;
+          h += `<div class="box fedWarTarget" data-target="${target.id}"><b class="fedWarName">${esc(target.name)}</b><div class="mini">${p && p.expires>G.day ? 'İzin: '+(p.expires-G.day)+' gün kaldı' : esc(gate.why || 'Federasyonun onayına sun')}</div>
+            <div class="fedWarActs"><div class="fedWarAct"><button class="abtn" data-a="fedWarRequest" data-x="${target.id}" ${gate.ok?'':'disabled data-help-reason="'+esc(gate.why)+'"'}>BİREYSEL İZİN ÖNER</button></div></div></div>`;
         }
         h += '</details>';
       }
@@ -7048,6 +7048,8 @@ const UI = {
     const e=G.p,T=fedType(f),charter=fedCharter(f);
     const button=(kind,opts,label)=>{const q=canFedMotion(e,kind,opts);const x=kind==='reform'?kind+':'+opts.type:kind==='charter'?kind+':'+opts.field+':'+opts.value:kind==='joinWar'?kind+':'+opts.target+':'+opts.sponsor:kind+':'+opts.target;
       return `<button class="abtn" data-a="fedMotion" data-x="${esc(x)}" ${q.ok?'':`disabled data-help-reason="${esc(q.why)}"`}>${esc(label)}</button>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}`;};
+    /* FED-HARITA-TICARET-UX.0 (33): ad ayrı satırda, her öneri kendi hücresinde (düğme + pasiflik nedeni) — dar yatay ekranda sarılır */
+    const act=html=>`<div class="fedWarAct">${html}</div>`;
     let h='';if(section!=='military'){
     h+=`<div class="box"><b>${T.ico} ${T.n}</b><div class="mini">${T.d}</div><div class="mini">Başkan: ${esc(G.emps[f.leader]?.name||'İlk bakımda belirlenir')}</div><div class="mini">${fedDutyText(f)}</div></div>`;
     h+=this.fedRepresentation(f);
@@ -7067,16 +7069,24 @@ const UI = {
       h+='<div class="box fedDefCalls"><b>🛡 Savunma çağrıları</b><div class="mini">Saldırıya uğrayan üyenin savunma savaşı için federasyondan destek talebi. Yalnız savunulan üye, saldırgan ve çağrının durumu gösterilir; filo ve istihbarat bilgisi değişmez. Gerçek acil savunma sırada öne alınır; aktif oy kesilmez.</div>';
       for(const r of calls){const who=r.sponsor===e.id?'Sen':this.diploName(r.sponsor),foe=r.known?this.diploName(r.enemy):'Bilinmeyen saldırgan';
         h+=`<div class="fedDefCall" data-front="${r.front}" data-state="${r.state}"><div class="mini"><b>${esc(who)}</b> ← ${esc(foe)} · Cephe #${r.front} · ${esc(ST[r.state]||r.state)}${r.position?' · sıra '+r.position:''}</div>`;
-        h+=r.state==='open'?button('joinWar',{target:r.enemy,sponsor:r.sponsor},'Savunma desteği talep et'):`<div class="mini">${esc(r.why)}</div>`;h+='</div>';}
+        h+=r.state==='open'?`<div class="fedWarActs">${act(button('joinWar',{target:r.enemy,sponsor:r.sponsor},'Savunma desteği talep et'))}</div>`:`<div class="mini">${esc(r.why)}</div>`;h+='</div>';}
       h+='</div>';}
-    h+='<details class="dcDetails"><summary>Ortak savaş kararları</summary><div class="mini">Onay savaş başlatmaz. Yalnız evet oyu veren üyeler uygulama listesine girer; uygulamada antlaşma, Konsey, vasallık ve hedef yeniden denetlenir.</div>';
+    const nameOf=id=>id===e.id?'Sen':f.members.includes(id)||e.contact[id]?G.emps[id]?.name||'Ayrılmış üye':'Temassız devlet';
+    const ready=Object.values(f.decisions||{}).filter(d=>d.state==='ready');
+    if(ready.length){
+      h+='<div class="box fedReady"><b>⚖ Onaylı savaş kararları</b><div class="mini">Oylama tamamlandı; karar kendiliğinden savaş başlatmaz. Başkan veya öneren uygular, yalnız evet oyu veren uygun üyeler katılır. Uygulamada antlaşma, Konsey, vasallık, hedef ve ulaşım yeniden denetlenir.</div>';
+      for(const d of ready){const L=fedDecisionLabel(d),left=Math.ceil(Math.max(0,d.expires-G.day)),can=e.id===f.leader||e.id===d.by;
+        h+=`<div class="fedWarTarget" data-decision="${esc(String(d.id))}"><b class="fedWarName">${esc(L.n)} · ${esc(e.contact[d.target]?G.emps[d.target]?.name:'Temassız hedef')}</b><div class="mini">${esc(L.d)}</div><div class="mini">Öneren: ${esc(nameOf(d.by))} · Evet veren katılımcılar: ${esc((d.approved||[]).map(nameOf).join(', ')||'yok')} · ${d.expires<=G.day?'Süresi doldu':left+' gün geçerli'}</div>`;
+        h+=`<div class="fedWarActs">${act(`<button class="abtn" data-a="fedExecute" data-x="${f.id}:${d.id}" ${d.expires<=G.day?'disabled data-help-reason="Karar süresi doldu"':can?'':'disabled data-help-reason="Başkan veya yetkili önerici gerekli"'}>${esc(L.act)}</button>`)}</div></div>`;}
+      h+='</div>';}
+    h+='<details class="dcDetails"><summary>Ortak savaş kararları · ortak saldırı ve mevcut savaşa katılım</summary><div class="mini"><b>Ortak saldırı öner:</b> federasyon oylaması açar; onay savaş başlatmaz, karar 180 gün geçerlidir. Başkan veya öneren uyguladığında öneren hedefe savaş ilan eder, evet oyu veren uygun üyeler katılır. <b>Mevcut savaşa katılım öner:</b> bir üyenin süren savaşına aynı kurallarla katılım oylatır. Bireysel savaş izni bu iki öneriden ayrıdır ve yalnız önerene geçici izin verir.</div>';
     for(const target of G.emps.filter(o=>e.contact[o.id]&&!o.dead&&!o.wild&&!o.crisisSide&&!f.members.includes(o.id))){
-      h+=`<div class="box"><b>${esc(target.name)}</b>`;
-      if(!e.war[target.id])h+=button('newWar',{target:target.id},'Ortak savaş izni öner');
-      for(const id of f.members)if(G.emps[id].war[target.id]&&(id===e.id||intelOf(e,id)>=3)&&!callKey.has(target.id+':'+id))h+=button('joinWar',{target:target.id,sponsor:id},G.emps[id].name+' savaşına destek öner');h+='</div>';
+      let acts='';
+      if(!e.war[target.id])acts+=act(button('newWar',{target:target.id},'Ortak saldırı öner'));
+      for(const id of f.members)if(G.emps[id].war[target.id]&&(id===e.id||intelOf(e,id)>=3)&&!callKey.has(target.id+':'+id))acts+=act(button('joinWar',{target:target.id,sponsor:id},'Mevcut savaşa katılım öner · '+(id===e.id?'senin savaşın':G.emps[id].name+' cephesi')));
+      h+=`<div class="box fedWarTarget" data-target="${target.id}"><b class="fedWarName">${esc(target.name)}</b>${acts?`<div class="fedWarActs">${acts}</div>`:'<div class="mini">Bu hedefle zaten savaştasın; desteklenecek bilinen üye cephesi yok.</div>'}</div>`;
     }
     h+=this.fedWarListHtml(f,e);   // BETA-WAR-GOALS.0
-    for(const d of Object.values(f.decisions||{}))if(d.state==='ready')h+=`<div class="box"><b>${d.kind==='fedWar'?'Federasyona karşı savaş':d.kind==='newWar'?'Ortak savaş izni':'Mevcut savaşa destek'} · ${esc(e.contact[d.target]?G.emps[d.target]?.name:'Temassız hedef')}</b><div class="mini">${Math.ceil(Math.max(0,d.expires-G.day))} gün geçerli. Katılımcılar kendi evet oylarını verdi.</div><button class="abtn" data-a="fedExecute" data-x="${f.id}:${d.id}" ${d.expires<=G.day?'disabled data-help-reason="Karar süresi doldu"':e.id===f.leader||e.id===d.by?'':'disabled data-help-reason="Başkan veya yetkili önerici gerekli"'}>KARARI UYGULA</button></div>`;
     h+='</details>';
     }
     return h;
@@ -7093,13 +7103,13 @@ const UI = {
     if(!v)return '';
     const f=findFed(G.p),label=fedVoteLaw(v),name=id=>esc(id===G.p.id||G.p.contact[id]||f?.members.includes(id)?G.emps[id]?.name||'Ayrılmış üye':'Temassız devlet');
     let effect=v.repeal?'Yasa kaldırılır; etkileri sona erer.':label?.d||'';
-    if(v.kind==='motion')effect=({admit:'Üyelik daveti açılır; adayın ayrıca yükümlülükleri kabul etmesi gerekir.',expel:'Hedefin üyeliği ve üye ittifakları sonlanır; mevcut savaşları sürer. Yeniden üyelik 24 ay bekler.',elect:'Başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer.',newWar:'Onay tek başına savaş başlatmaz. Ayrı uygulamada yalnız evet oyu veren uygun üyeler katılır.',joinWar:'Mevcut savaşa destek kararı hazırlanır. Ayrı uygulamada yalnız evet oyu veren uygun üyeler katılır.'})[v.motion]||effect;
+    if(v.kind==='motion')effect=({admit:'Üyelik daveti açılır; adayın ayrıca yükümlülükleri kabul etmesi gerekir.',expel:'Hedefin üyeliği ve üye ittifakları sonlanır; mevcut savaşları sürer. Yeniden üyelik 24 ay bekler.',elect:'Başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer.',newWar:'Ortak saldırı kararı hazırlanır; onay tek başına savaş başlatmaz. Karar 180 gün geçerlidir; başkan veya öneren uyguladığında öneren hedefe savaş ilan eder ve yalnız evet oyu veren uygun üyeler katılır.',joinWar:'Mevcut savaşa katılım kararı hazırlanır. Karar 180 gün geçerlidir; başkan veya öneren uyguladığında yalnız evet oyu veren uygun üyeler desteklenen üyenin süren savaşına katılır.'})[v.motion]||effect;
     if(v.motion==='charter'){
       const choices={defense:{auto:'Yeni saldırılarda otomatik federasyon savunması',vote:'Savunma için oylama'},offense:{auto:'Açık onay veren üyelerin yeni saldırı savaşlarına katılım taahhüdü',vote:'Saldırıya katılım için oylama'},admission:{allies:'Yalnız bütün üyelerle karşılıklı müttefik adayların kabulü',contact:'Temaslı bağımsız adayların oylamayla kabulü'},ballot:Object.fromEntries(Object.entries(FED_BALLOTS).map(([k,b])=>[k,b.n]))};
       effect='Anayasa değişikliği: '+(choices[v.field]?.[v.value]||v.value)+'. '+effect;
     }
     if(v.motion==='reform')effect=(FED_TYPES[v.type]?.n||'Federasyon türü')+' türüne reform. '+effect;
-    if(v.kind==='war')effect='Öneren devletin bu hedefe savaş açmasına geçici izin verilir. Onay savaşı başlatmaz; üyelerin katılımı mevcut anayasa ve yükümlülüklere bağlıdır.';
+    if(v.kind==='war')effect='Bireysel savaş izni: yalnız öneren devletin bu hedefe savaş açmasına geçici izin verilir (ortak saldırı değildir). Onay savaşı başlatmaz; üyelerin katılımı mevcut anayasa ve yükümlülüklere bağlıdır.';
     let h=`<div class="box"><b>KABUL EDİLİRSE</b><p class="mini">${esc(effect)}</p><div class="mini">Öneren: ${name(v.proposer)}${Number.isInteger(v.target)?' · Hedef: '+name(v.target):''}${f?' · Federasyon: '+esc(f.name):''}</div><div class="mini">Hayır oyu öneriye karşıdır; sonuç mevcut çoğunluk hesabıyla belirlenir. Oy kullanmak için ek kaynak bedeli yoktur; öneri bedeli önerenden alınmıştır.</div>`;
     if(f&&f.vote===v){const c=fedVoteCounts(f);h+=`<div class="mini">${esc(fedVoteRule(f,c))}</div><div class="mini">Destekleyenler: ${(Array.isArray(v.yes)?v.yes:[]).map(name).join(', ')||'yok'} · Karşı çıkanlar: ${(Array.isArray(v.no)?v.no:[]).map(name).join(', ')||'yok'} · Beklenen: ${c.waiting.map(name).join(', ')||'yok'}</div>`;}
     if(f&&(v.kind==='war'||['newWar','joinWar'].includes(v.motion)))h+=`<div class="mini">${esc(fedDutyText(f))} Üyeler: ${f.members.map(name).join(', ')}</div>`;
@@ -10993,7 +11003,7 @@ UI.warDealAct=function(a,x){
 UI.fedWarListHtml=function(f,e){
   const others=(G.feds||[]).filter(x=>x!==f&&x.members.some(id=>e.contact[id]));if(!others.length)return '';
   let h='<div class="mini">Federasyona karşı savaş: hedef karşı federasyon olarak kaydedilir; ilan seçilen üyeye yapılır, karşı tarafın gerçek savunma yükümlülükleri uygulanır.</div>';
-  for(const o of others)h+=`<button class="abtn" data-a="fedWarOpen" data-x="${o.id}">⚔ Federasyona Karşı Savaş Öner: ${esc(o.name)}</button>`;
+  for(const o of others)h+=`<div class="box fedWarTarget" data-fed="${o.id}"><b class="fedWarName">${esc(o.name)}</b><div class="fedWarActs"><div class="fedWarAct"><button class="abtn" data-a="fedWarOpen" data-x="${o.id}">⚔ Federasyona karşı savaş öner</button></div></div></div>`;
   return h;
 };
 UI.fedWarPick=function(){

@@ -33,7 +33,7 @@ test('A1 savunma oyu açıkken başka destek talepleri kuyruğa girer (sıra/dur
   /* misafir B kendi aynasında kuyruğu ve sırayı görür (π: kendisi 0) */
   const m=J(h,'StarsMirror.build(1).world.feds[0].agenda.items');assert.equal(m.length,3);assert(m.some(r=>r.by===0&&r.defenseFront),'B kendi acil satırını görür');
   /* gerçek STARS gündem listesi (aynı ui.js işlevi) iki acil + olağan, sıra numarası ve ACİL etiketi */
-  const html=h.run('UI.fedAgendaList(F)');assert.equal((html.match(/🚨 ACİL SAVUNMA/g)||[]).length,2);assert.match(html,/1\. 🚨 ACİL SAVUNMA · Mevcut Savaşa Katılma/);assert.match(html,/3\. /);});
+  const html=h.run('UI.fedAgendaList(F)');assert.equal((html.match(/🚨 ACİL SAVUNMA/g)||[]).length,2);assert.match(html,/1\. 🚨 ACİL SAVUNMA · Mevcut Savaşa Katıl(?:ma|ım)/);assert.match(html,/3\. /);});
 
 test('A2 acil savunma ile başlamamış savaş için saldırı izni ayrı; saldırı izni acil değildir',()=>{const h=world();
   h.run('var f1=attack(2,1);');assert.equal(cmd(h,'C',{kind:'fedLaw',law:h.run('laws[0]')}).status,'ok');
@@ -42,8 +42,8 @@ test('A2 acil savunma ile başlamamış savaş için saldırı izni ayrı; sald�
   const rows=J(h,'fedAgendaOrder(F).map(r=>({k:r.options.kind||r.kind,acil:!!r.defenseFront,label:fedAgendaLabel(r)}))');
   assert.equal(h.run('F.vote.law'),h.run('laws[0]'),'C\'nin yasası aktif oy');
   assert.deepEqual(rows.map(r=>[r.k,r.acil]),[['joinWar',true],['newWar',false]],'acil öne; saldırı izni olağan FIFO');
-  assert.equal(rows[0].label,'Mevcut Savaşa Katılma');assert.equal(rows[1].label,'Ortak Savaş İzni');
-  const html=h.run('UI.fedAgendaList(F)');assert.match(html,/1\. 🚨 ACİL SAVUNMA · Mevcut Savaşa Katılma/);assert.match(html,/2\. Ortak Savaş İzni/);assert(!h.run('!!G.emps[1].war[5]'),'kuyrukta savaş başlamaz');});
+  /* FED-HARITA-TICARET-UX.0 (32): yalnız görünen ad değişti (Mevcut Savaşa Katılım / Ortak Saldırı); eski kökler eski adla geçer */assert.match(rows[0].label,/^Mevcut Savaşa Katıl(ma|ım)$/);assert.match(rows[1].label,/^(Ortak Savaş İzni|Ortak Saldırı)$/);
+  const html=h.run('UI.fedAgendaList(F)');assert.match(html,/1\. 🚨 ACİL SAVUNMA · Mevcut Savaşa Katıl(?:ma|ım)/);assert.match(html,/2\. (?:Ortak Savaş İzni|Ortak Saldırı)/);assert(!h.run('!!G.emps[1].war[5]'),'kuyrukta savaş başlamaz');});
 
 test('A3 açık oy + olağan kuyruk + acil öneri MP paketiyle yeni host: sıra, kimlik, belirteç aynı; kalan oylar tamamlanır ve sıradaki açılır',()=>{const a=world();
   a.run(`if(!proposeFedLaw(G.p,laws[0]).ok)throw Error('active');var f1=attack(2,1);`);

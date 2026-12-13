@@ -5,6 +5,15 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 // block must restore the untouched canonical 93A.1/93C HTML hash.
 // Historical referans-sha.json remains intact; neither half is exempted.
 exports.isReviewedUI=source=>{
+  // FED-HARITA-TICARET-UX.0: yalnız doğrulanan Paket 2 ekleri tam metinle geri alınınca PR #113 HTML'i döner.
+  const fht=require('./fed-harita-ticaret-ux0-reviewed.json');
+  if(hash(source)===fht.afterSha256){
+    for(const {before,after} of fht.hunks){
+      if(source.split(after).length!==2)return false;
+      source=source.replace(after,()=>before);
+    }
+    if(hash(source)!==fht.beforeSha256)return false;
+  }
   const hud=require('./event-hud-konum0-reviewed.json');
   if(hash(source)===hud.afterSha256){
     for(const {before,after} of hud.hunks){
