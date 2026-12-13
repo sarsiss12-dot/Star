@@ -1,0 +1,10 @@
+{
+  "beforeSha256": "2ca67b3650e115bd7b0df201274cd310a3622b7833a2223c0581abddda1058ab",
+  "afterSha256": "973a938b1b561ac4ec7a65e8dba0f8026306a6c95a81e1a25d9b99f918b90866",
+  "hunks": [
+    {
+      "before": ".hudSettings{display:grid;gap:8px;margin:0 0 12px}\n</style>",
+      "after": ".hudSettings{display:grid;gap:8px;margin:0 0 12px}\n/* FED-HARITA-TICARET-UX.0 — federasyon savaş önerileri: devlet adı ayrı satırda, öneriler aralıklı ve sarılır */\n.fedWarTarget{display:flex;flex-direction:column;gap:6px;min-width:0}\n.fedWarName{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.35}\n.fedWarActs{display:flex;flex-wrap:wrap;gap:8px;min-width:0}\n.fedWarAct{flex:1 1 220px;min-width:0;max-width:min(100%,380px);display:flex;flex-direction:column;gap:3px}\n.fedWarAct .abtn{width:100%;min-width:0;min-height:44px;margin:0;padding:6px 10px;text-align:left;font-size:11px;line-height:1.35}\n.fedReady>.fedWarTarget{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}\n.fedPendRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;min-width:0}.fedPendRow>.mini{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}.fedPendRow>.abtn{flex:0 1 auto;min-height:44px;margin:0;font-size:11px}\n/* END FED-HARITA-TICARET-UX.0 FED */\n</style>"
+    }
+  ]
+}

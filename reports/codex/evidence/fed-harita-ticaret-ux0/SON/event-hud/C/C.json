@@ -1,0 +1,166 @@
+[
+  {
+    "stage": "C",
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "card": {
+      "width": 86,
+      "height": 40
+    },
+    "before": {
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 408,
+        "height": 40
+      },
+      "event": {
+        "x": 38,
+        "y": 80,
+        "width": 408,
+        "height": 108
+      }
+    },
+    "after": {
+      "fleet": {
+        "x": 38,
+        "y": 131,
+        "width": 421,
+        "height": 40
+      },
+      "event": {
+        "x": 38,
+        "y": 175,
+        "width": 423,
+        "height": 108
+      }
+    },
+    "scrolled": 140,
+    "saveRngEqual": true,
+    "cameraEqual": true
+  },
+  {
+    "stage": "C",
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "card": {
+      "width": 86,
+      "height": 40
+    },
+    "before": {
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 421,
+        "height": 40
+      },
+      "event": {
+        "x": 53,
+        "y": 80,
+        "width": 423,
+        "height": 117
+      }
+    },
+    "after": {
+      "fleet": {
+        "x": 38,
+        "y": 131,
+        "width": 421,
+        "height": 40
+      },
+      "event": {
+        "x": 38,
+        "y": 175,
+        "width": 423,
+        "height": 117
+      }
+    },
+    "scrolled": 140,
+    "saveRngEqual": true,
+    "cameraEqual": true
+  },
+  {
+    "stage": "C",
+    "width": 915,
+    "height": 412,
+    "touch": true,
+    "card": {
+      "width": 86,
+      "height": 40
+    },
+    "before": {
+      "fleet": {
+        "x": 43,
+        "y": 40,
+        "width": 421,
+        "height": 40
+      },
+      "event": {
+        "x": 91,
+        "y": 84,
+        "width": 423,
+        "height": 123.59375
+      }
+    },
+    "after": {
+      "fleet": {
+        "x": 43,
+        "y": 135,
+        "width": 421,
+        "height": 40
+      },
+      "event": {
+        "x": 43,
+        "y": 179,
+        "width": 423,
+        "height": 123.59375
+      }
+    },
+    "scrolled": 140,
+    "saveRngEqual": true,
+    "cameraEqual": true
+  },
+  {
+    "stage": "C",
+    "width": 1280,
+    "height": 720,
+    "touch": false,
+    "card": {
+      "width": 86,
+      "height": 40
+    },
+    "before": {
+      "fleet": {
+        "x": 43,
+        "y": 44,
+        "width": 421,
+        "height": 40
+      },
+      "event": {
+        "x": 273,
+        "y": 88,
+        "width": 423,
+        "height": 144
+      }
+    },
+    "after": {
+      "fleet": {
+        "x": 43,
+        "y": 139,
+        "width": 421,
+        "height": 40
+      },
+      "event": {
+        "x": 43,
+        "y": 183,
+        "width": 423,
+        "height": 144
+      }
+    },
+    "scrolled": 140,
+    "saveRngEqual": true,
+    "cameraEqual": true
+  }
+]

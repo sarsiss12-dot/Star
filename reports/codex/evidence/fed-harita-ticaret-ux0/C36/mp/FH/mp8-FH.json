@@ -1,0 +1,415 @@
+{
+ "results": [
+  {
+   "name": "FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 9952
+  },
+  {
+   "name": "FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı",
+   "status": "PASS",
+   "ms": 1467
+  },
+  {
+   "name": "FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez",
+   "status": "PASS",
+   "ms": 5687
+  },
+  {
+   "name": "FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez",
+   "status": "PASS",
+   "ms": 6266
+  },
+  {
+   "name": "FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez",
+   "status": "PASS",
+   "ms": 1799
+  },
+  {
+   "name": "FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)",
+   "status": "PASS",
+   "ms": 1315
+  },
+  {
+   "name": "FH-B34 · H orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
+   "status": "PASS",
+   "ms": 651
+  },
+  {
+   "name": "FH-B34 · B orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
+   "status": "PASS",
+   "ms": 534
+  },
+  {
+   "name": "FH-B34 · C orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
+   "status": "PASS",
+   "ms": 794
+  },
+  {
+   "name": "FH-C36 · host fikstürü: Konsey borsası, host / B / C limanları, C ilanı (40 Mineral, tek sefer)",
+   "status": "PASS",
+   "ms": 1206
+  },
+  {
+   "name": "FH-C36 · B borsa satırında host kanonik rota / ETA (\"tahmini · host hesabı\"); host dünyası değişmez",
+   "status": "PASS",
+   "ms": 1204
+  },
+  {
+   "name": "FH-C36 · uyuşmayan rev / karşılık: eski değer \"yeniden hesaplanıyor\"; gerçek teklif sonrası yeni karşılığın host rotası",
+   "status": "PASS",
+   "ms": 6122
+  },
+  {
+   "name": "FH-C36 · yanıt gelip panel yeniden çizilince teklif taslağı (miktar) ve kaydırma korunur",
+   "status": "PASS",
+   "ms": 2069
+  }
+ ],
+ "metrics": {
+  "scen": "FH",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 837,
+    "buildMs": 879,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 950,
+    "buildMs": 1010,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 817,
+    "buildMs": 864,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 949,
+    "buildMs": 993,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-uygula",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 760,
+    "buildMs": 797,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-uygula",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 844,
+    "buildMs": 885,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-B34-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 863,
+    "buildMs": 898,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-B34-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 961,
+    "buildMs": 998,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-C36-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 653,
+    "buildMs": 699,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-C36-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 754,
+    "buildMs": 768,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 4.7,
+      "p95": 4.7,
+      "max": 4.7
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 17,
+     "dom": 804,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 40.6,
+       "p95": 40.6,
+       "max": 40.6
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.4,
+       "p95": 3.4,
+       "max": 3.4
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 20,
+      "dom": 773,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 65.8,
+       "p95": 65.8,
+       "max": 65.8
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.1,
+       "p95": 3.1,
+       "max": 3.1
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 781,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 23,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 11761,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "fht": {
+   "fixture": {
+    "fid": 1,
+    "t": 3
+   },
+   "B": {
+    "temsil": [
+     160,
+     239,
+     480,
+     109
+    ],
+    "arsiv": [
+     217,
+     309,
+     365,
+     39
+    ],
+    "karar": [
+     160,
+     256,
+     480,
+     92
+    ]
+   },
+   "C": {
+    "temsil": [
+     218,
+     291,
+     480,
+     109
+    ],
+    "arsiv": [
+     275,
+     361,
+     365,
+     39
+    ],
+    "karar": [
+     218,
+     291,
+     480,
+     109
+    ]
+   },
+   "b34": {
+    "fx": {
+     "X": 0,
+     "Y": 1,
+     "Z": 2
+    },
+    "H": {
+     "X": "nul",
+     "Y": "-",
+     "Z": "-"
+    },
+    "B": {
+     "X": "-",
+     "Y": "exp",
+     "Z": "-"
+    },
+    "C": {
+     "X": "-",
+     "Y": "-",
+     "Z": "bio"
+    }
+   },
+   "c36": {
+    "fx": {
+     "id": 1,
+     "rev": 1,
+     "eta": 26,
+     "hops": 1,
+     "why": null
+    },
+    "B": {
+     "st": "host",
+     "ok": "1",
+     "t": "Rota uygun · tahmini ≈26 gün · 1 sıçrama · host hesabı"
+    }
+   }
+  },
+  "errors": []
+ }
+}

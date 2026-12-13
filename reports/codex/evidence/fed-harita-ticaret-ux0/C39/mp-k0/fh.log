@@ -1,0 +1,139 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":753,"buildMs":798,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":850,"buildMs":864,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":4.6,"p95":4.8,"max":4.8},"longtask":{"n":0},"heapMB":19,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":37.7,"p95":37.7,"max":37.7},"refresh":{"n":1,"med":2.7,"p95":2.7,"max":2.7},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":62.8,"p95":62.8,"max":62.8},"refresh":{"n":1,"med":3.5,"p95":3.5,"max":3.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"FH-A35-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":687,"buildMs":723,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":776,"buildMs":820,"diff":[],"leak":[]}
+PASS FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı
+FAIL FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+AssertionError [ERR_ASSERTION]: temsil açıklaması kanonik değil
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:53:66
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:49:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+FAIL FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+AssertionError [ERR_ASSERTION]: temsil açıklaması kanonik değil
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:53:66
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:49:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+FAIL FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a="fedExecute"]').first()[22m
+
+    at tap (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:111:244)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:71:3
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:68:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+SYNC {"label":"FH-B34-fikstur","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":848,"buildMs":900,"diff":[],"leak":[]}
+SYNC {"label":"FH-B34-fikstur","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":919,"buildMs":952,"diff":[],"leak":[]}
+PASS FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)
+FAIL FH-B34 · H orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+AssertionError [ERR_ASSERTION]: H kendi yatağını görmüyor
++ actual - expected
+
++ []
+- [
+-   'nul'
+- ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:101:24
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:95:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+FAIL FH-B34 · B orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+AssertionError [ERR_ASSERTION]: B kendi yatağını görmüyor
++ actual - expected
+
++ []
+- [
+-   'exp'
+- ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:101:24
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:95:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+FAIL FH-B34 · C orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
+AssertionError [ERR_ASSERTION]: C kendi yatağını görmüyor
++ actual - expected
+
++ []
+- [
+-   'bio'
+- ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:101:24
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:95:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+SYNC {"label":"FH-C36-fikstur","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":775,"buildMs":816,"diff":[],"leak":[]}
+SYNC {"label":"FH-C36-fikstur","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":895,"buildMs":933,"diff":[],"leak":[]}
+PASS FH-C36 · host fikstürü: Konsey borsası, host / B / C limanları, C ilanı (40 Mineral, tek sefer)
+FAIL FH-C36 · B borsa satırında host kanonik rota / ETA ("tahmini · host hesabı"); host dünyası değişmez
+page.waitForFunction: Timeout 20000ms exceeded.
+    at wait (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:109:40)
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:134:23
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:132:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+FAIL FH-C36 · uyuşmayan rev / karşılık: eski değer "yeniden hesaplanıyor"; gerçek teklif sonrası yeni karşılığın host rotası
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'r')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:63)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:141:19
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:168)
+    at module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:139:8)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+FAIL FH-C36 · yanıt gelip panel yeniden çizilince teklif taslağı (miktar) ve kaydırma korunur
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'day')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:44)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:169:20
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:159:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+SYNC {"label":"FH-C39-29","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":831,"buildMs":889,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-29","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":944,"buildMs":994,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-kopma","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":728,"buildMs":770,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-kopma","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":822,"buildMs":861,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-yenileme","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":535,"buildMs":567,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-yenileme","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":608,"buildMs":633,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-31","who":"B","e":1,"rev":[12,12],"mirrorEq":true,"revMs":560,"buildMs":592,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-31","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":666,"buildMs":702,"diff":[],"leak":[]}
+FAIL FH-C39 · aynı kişi + ilan + neden 0 / 29 / 30 / 31: B GÜNLÜK ve host kartı 0 ve 30. günde; aynı oda kopma ve sayfa yenileme tekrar üretmez
+AssertionError [ERR_ASSERTION]: host kartı 30. günde tazelenir
+
+2 !== 32
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:214:69
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:195:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+SYNC {"label":"FH-C39-iptal","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":604,"buildMs":638,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-iptal","who":"C","e":2,"rev":[14,14],"mirrorEq":true,"revMs":705,"buildMs":753,"diff":[],"leak":[]}
+PASS FH-C39 · başka ilan / başka neden görünür; gizlenen kart bekleyen teklifi reddetmez, Borsa'dan erişilir
+SYNC {"label":"FH-C39-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":183,"buildMs":218,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":302,"buildMs":335,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-40","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":217,"buildMs":262,"diff":[],"leak":[]}
+SYNC {"label":"FH-C39-40","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":335,"buildMs":376,"diff":[],"leak":[]}
+FAIL FH-C39 · kayıttan yeni oda: B için aynı neden 10. gün kısılır, 30. gün görünür; bekleyen teklif ve geçmiş korunur
+AssertionError [ERR_ASSERTION]: yeni odada 10. gün aynı uyarı tekrar üretildi
++ actual - expected
+
+  [
+    2,
+    32,
++   42
+  ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:264:10
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:237:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.cjs:619:18
+GEÇEN: 5 KALAN: 11
+EXIT 1

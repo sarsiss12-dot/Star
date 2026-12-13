@@ -1,0 +1,228 @@
+{
+ "body": [
+  1,
+  115,
+  1038,
+  604
+ ],
+ "hOverflow": false,
+ "scrollable": true,
+ "minGap": 0,
+ "minNameGap": 0,
+ "minH": 44,
+ "minFont": 10,
+ "issues": [
+  "ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner",
+  "ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner",
+  "düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser",
+  "ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner",
+  "ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner",
+  "düğme–düğme 0px: Veliri Konseyi",
+  "ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner",
+  "ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner",
+  "ad–düğme 0px: Elyna Tahtı / Ortak savaş izni öner",
+  "dar: KARARI UYGULA 93",
+  "dar: İZİN ÖNER 68"
+ ],
+ "count": 17,
+ "boxes": [
+  {
+   "label": "Kelank Direktörlüğü",
+   "name": [
+    33,
+    424,
+    126,
+    16
+   ],
+   "btns": [
+    {
+     "t": "Ortak savaş izni öner",
+     "r": [
+      159,
+      412,
+      145,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Büyük Kuzey Yıldız Cumhuriyetleri ve Ser",
+   "name": [
+    33,
+    492,
+    494,
+    16
+   ],
+   "btns": [
+    {
+     "t": "Ortak savaş izni öner",
+     "r": [
+      527,
+      480,
+      145,
+      44
+     ],
+     "dis": false
+    },
+    {
+     "t": "Torrien Egemenliği savaşına destek öner",
+     "r": [
+      672,
+      480,
+      260,
+      44
+     ],
+     "dis": false
+    },
+    {
+     "t": "Feniava Hanedanı savaşına destek öner",
+     "r": [
+      33,
+      524,
+      248,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Navvive Birliği",
+   "name": [
+    33,
+    604,
+    91,
+    16
+   ],
+   "btns": [
+    {
+     "t": "Ortak savaş izni öner",
+     "r": [
+      124,
+      592,
+      145,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Veliri Konseyi",
+   "name": [
+    33,
+    672,
+    87,
+    16
+   ],
+   "btns": [
+    {
+     "t": "Ortak savaş izni öner",
+     "r": [
+      120,
+      660,
+      145,
+      44
+     ],
+     "dis": false
+    },
+    {
+     "t": "Torrien Egemenliği savaşına destek öner",
+     "r": [
+      265,
+      660,
+      260,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Maroen Mafyası",
+   "name": [
+    33,
+    740,
+    102,
+    16
+   ],
+   "btns": [
+    {
+     "t": "Ortak savaş izni öner",
+     "r": [
+      135,
+      728,
+      145,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Alyon Uzlaşısı",
+   "name": [
+    33,
+    808,
+    90,
+    16
+   ],
+   "btns": [
+    {
+     "t": "Ortak savaş izni öner",
+     "r": [
+      123,
+      796,
+      145,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Elyna Tahtı",
+   "name": [
+    33,
+    876,
+    70,
+    16
+   ],
+   "btns": [
+    {
+     "t": "Ortak savaş izni öner",
+     "r": [
+      103,
+      864,
+      145,
+      44
+     ],
+     "dis": true
+    }
+   ]
+  },
+  {
+   "label": "Ortak savaş izni · Navvive Birliği",
+   "name": [
+    33,
+    1026,
+    203,
+    16
+   ],
+   "btns": [
+    {
+     "t": "KARARI UYGULA",
+     "r": [
+      33,
+      1061,
+      93,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  }
+ ]
+}

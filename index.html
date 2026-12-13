@@ -1528,6 +1528,15 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 #fleetHud .hudGrip{height:40px;flex:0 0 38px}
 #fleetHud:is(.hudDragging,:focus-within,:active) #fleetQuickbar{opacity:1}
 .hudSettings{display:grid;gap:8px;margin:0 0 12px}
+/* FED-HARITA-TICARET-UX.0 — federasyon savaş önerileri: devlet adı ayrı satırda, öneriler aralıklı ve sarılır */
+.fedWarTarget{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fedWarName{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.fedWarActs{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.fedWarAct{flex:1 1 220px;min-width:0;max-width:min(100%,380px);display:flex;flex-direction:column;gap:3px}
+.fedWarAct .abtn{width:100%;min-width:0;min-height:44px;margin:0;padding:6px 10px;text-align:left;font-size:11px;line-height:1.35}
+.fedReady>.fedWarTarget{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.fedPendRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;min-width:0}.fedPendRow>.mini{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}.fedPendRow>.abtn{flex:0 1 auto;min-height:44px;margin:0;font-size:11px}
+/* END FED-HARITA-TICARET-UX.0 FED */
 </style>
 </head>
 <body>

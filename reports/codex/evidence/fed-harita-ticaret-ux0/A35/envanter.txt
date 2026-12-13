@@ -1,0 +1,75 @@
+fed:general | closeFed |  | ✕ |  | özel | Federasyon panelini kapatır.
+fed:general | fedTab | general | GENEL |  | özel | Genel bölüm: tür, başkan, oy rejimi, ortak fon ve (başkana) acil hibe.
+fed:general | fedTab | members | ÜYELER |  | özel | Üyeler bölümü: temsil ağırlıkları, üye ihracı ve başkan seçimi önerileri.
+fed:general | fedTab | votes | OYLAMALAR |  | özel | Oylamalar bölümü: açık pusula, gündem kuyruğu, temsil ağırlıkları ve son sonuç.
+fed:general | fedTab | laws | YASALAR |  | özel | Yasalar bölümü: yürürlükteki yasalar, iç yasa önerileri ve kaldırma önerileri.
+fed:general | fedTab | military | ASKERÎ |  | özel | Askerî bölüm: federal donanma, onaylı savaş kararları, ortak saldırı / mevcut savaşa katılım önerileri, bireys
+fed:general | fedTab | manage | YÖNETİM |  | özel | Yönetim bölümü: anayasa (savunma, saldırı, üye kabulü, temsil) ve tür reformu önerileri; federasyondan ayrılma
+fed:general | fedExecute | 1:k1 | ORTAK SAVAŞI BAŞLAT |  | özel | Ortak saldırı kararı · ORTAK SAVAŞI BAŞLAT. Uygulandığında öneren hedefe savaş ilan eder; evet oyu veren uygun
+fed:general | fedGrant |  | 🏛 ACİL HİBE 500 ala · 1000 ene |  | özel | Acil hibe · 500 alaşım ve 1000 enerji kendi stoğundan ortak fona aktarılır; katkı defterine senin adına yazılı
+fed:members | fedMember | 0 | Yeni Hanedan (sen) | aria-dis | özel | Üyenin bilinen diplomatik bilgilerini açar. · Kullanılamıyor · Panelde gösterilen koşullar geçerli
+fed:members | fedMember | 1 | Torrien Egemenliği |  | özel | Üyenin bilinen diplomatik bilgilerini açar.
+fed:members | fedMotion | expel:1 | İHRAÇ ÖNER · 80 ◈ |  | özel | Üye İhracı · Açılış bedeli 80 Etki. Hedef oy kullanamaz. Kalan seçmenlerin mutlak çoğunluğu gerekir.
+fed:members | fedMotion | elect:1 | Başkan öner · 50 ◈ |  | özel | Başkan Seçimi · Açılış bedeli 50 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. On
+fed:members | fedMember | 2 | Feniava Hanedanı |  | özel | Üyenin bilinen diplomatik bilgilerini açar.
+fed:members | fedMotion | admit:4 | Üyelik öner · 60 ◈ |  | özel | Üye Kabulü · Açılış bedeli 60 Etki. Uygun üyelerin mutlak çoğunluğu gerekir. Üyelikte adayın ayrıca kabulü; ka
+fed:members | fedMotion | admit:6 | Üyelik öner · 60 ◈ | aria-dis | özel | Üye Kabulü · Açılış bedeli 60 Etki. Uygun üyelerin mutlak çoğunluğu gerekir. Üyelikte adayın ayrıca kabulü; ka
+fed:laws | fedLawPropose | savunma | Öner · 60 ◈ |  | özel | Savunma Paktı · Öneri bedeli 60 Etki. Üyeler oy verir. Bir üyeye savaş açılırsa tüm üyeler otomatik savaşa gir
+fed:laws | fedLawPropose | arastirma | Öner · 60 ◈ |  | özel | Ortak Araştırma Fonu · Öneri bedeli 60 Etki. Üyeler oy verir. Üyeler araştırma çıktısının %10'unu paylaşır.
+fed:laws | fedLawPropose | ticaret | Öner · 60 ◈ |  | özel | Ticaret Birliği · Öneri bedeli 60 Etki. Üyeler oy verir. Üye limanları otomatik olarak birbirine bağlanır.
+fed:laws | fedLawRepeal | filo | Kaldırmayı öner · 30 ◈ |  | özel | Ortak Filo · Kaldırma bedeli 30 Etki. Üyeler oy verir. Her üye ayda en çok 4 alaşımı federal fona katar (katkı
+fed:laws | fedLawPropose | serbest | YASA ÖNER |  | özel | Serbest Dolaşım · Öneri bedeli 80 Etki. Üyeler oy verir. Üyeler birbirinin sınırlarından geçebilir; uyum +8.
+fed:laws | fedLawRepeal | savasOnay | KALDIRMAYI ÖNER · 50 ◈ |  | özel | Savaş Onayı · Kaldırma bedeli 50 Etki. Üyeler oy verir. Yeni dış saldırı savaşları federasyon izni ister. İzin
+fed:laws | fedLawPropose | uyumProgrami | YASA ÖNER |  | özel | Uzlaşma Programı · Öneri bedeli 90 Etki. Üyeler oy verir. Federasyon uyumuna ayda +0,6; her üyenin aylık Etki 
+fed:laws | fedLawPropose | ortakDon | YASA ÖNER |  | özel | Ortak Donanma · Öneri bedeli 140 Etki. Üyeler oy verir. Pozitif aylık alaşım ve enerji gelirinden federal fon 
+fed:laws | fedLawPropose | sivilFon | YASA ÖNER |  | özel | Sivil Bütçe · Öneri bedeli 100 Etki. Üyeler oy verir. Federal fon kesintisi %3 olur. Pozitif aylık enerji geli
+fed:laws | fedLawPropose | bilimAgi | YASA ÖNER |  | özel | Bilim Ağı · Öneri bedeli 110 Etki. Üyeler oy verir. Tüm üyelerin aylık araştırma geliri +%12.
+fed:laws | fedLawPropose | patentOzerk | YASA ÖNER |  | özel | Patent Özerkliği · Öneri bedeli 90 Etki. Üyeler oy verir. Araştırma geliri +%4, aylık Etki +2. Bilim Ağı yerin
+fed:laws | fedLawPropose | seriUretim | YASA ÖNER |  | özel | Ortak Sanayi Standartları · Öneri bedeli 120 Etki. Üyeler oy verir. Pozitif aylık alaşım geliri +%10; pozitif 
+fed:laws | fedLawPropose | refah | YASA ÖNER |  | özel | Refah Şartı · Öneri bedeli 100 Etki. Üyeler oy verir. Pozitif aylık yiyecek ve tüketim malı gelirleri +%10; po
+fed:laws | fedLawPropose | ortakDoktrin | YASA ÖNER |  | özel | Ortak Muharebe Doktrini · Öneri bedeli 130 Etki. Üyeler oy verir. Gemi hasar değiştiricisi +8 yüzde puan; filo
+fed:laws | fedLawPropose | ikmalStandardi | YASA ÖNER |  | özel | Ortak Seyir Standartları · Öneri bedeli 110 Etki. Üyeler oy verir. Filo hız değiştiricisi +8 yüzde puan; filo 
+fed:military | fedExecute | 1:k2 | MEVCUT SAVAŞA KATIL | aria-dis | özel | Mevcut savaşa katılım kararı · MEVCUT SAVAŞA KATIL. Uygulandığında evet oyu veren uygun üyeler desteklenen üye
+fed:military | fedMotion | newWar:3 | Ortak saldırı öner |  | özel | Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyelerin mutlak çoğunluğu ve ağırlıkl
+fed:military | fedMotion | joinWar:6:1 | Mevcut savaşa katılım öner · Torrien |  | özel | Mevcut Savaşa Katılım · Açılış bedeli 0 Etki. Mevcut savaşa destek kararında uygun üyelerin mutlak çoğunluğu v
+fed:military | fedWarOpen | 2 | ⚔ Federasyona karşı savaş öner |  | özel | Başka bir federasyona karşı ortak savaş önerisinin koşullarını hazırlar.
+fed:military | jointChooseTarget |  | HARİTADAN FİLO / SİSTEM SEÇ |  | özel | Ortak askerî koordinasyon: haritaya geçer; kendi savaş filonu veya bilinen bir sistemi seçersin. Seçim yalnız 
+fed:military | fedWarRequest | 3 | BİREYSEL İZİN ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+fed:military | fedWarRequest | 4 | BİREYSEL İZİN ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+fed:military | fedWarRequest | 5 | BİREYSEL İZİN ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+fed:military | fedWarRequest | 6 | BİREYSEL İZİN ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+fed:military | fedWarRequest | 7 | BİREYSEL İZİN ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+fed:military | fedWarRequest | 8 | BİREYSEL İZİN ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+fed:military | fedWarRequest | 9 | BİREYSEL İZİN ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+fed:manage | fedMotion | charter:defense: | Savunma oylaması öner · 100 ◈ |  | özel | Anayasa Değişikliği · Açılış bedeli 100 Etki (önerenden, ret halinde iade yok). Savunmaya katılım için ayrı oy
+fed:manage | fedMotion | reform:bilimsel | Bilimsel Federasyon reformu · 150 ◈ |  | özel | Tür Reformu → Bilimsel Federasyon · Açılış bedeli 150 Etki. Pozitif araştırma +%8; pozitif enerji −%3. Savaş y
+fed:manage | fedLeave |  | FEDERASYONDAN AYRIL… |  | özel | Üyeliği bırakır. Ortak geçiş ve yasalar sona erer, süren savaşlar devam eder.
+fedOrder | fedShip | 33:kor | 🏛 KRV▰37 fon |  | özel | Ortak filo · Korvet federal siparişi. Bedel 37 alaşım ortak fondan, kabulde bir kez kesilir; kendi stoğun deği
+fedOrder | fedShip | 33:muh | 🏛 MHR▰83 fon | aria-dis | özel | Ortak filo · Muhrip federal siparişi. Bedel 83 alaşım ortak fondan, kabulde bir kez kesilir; kendi stoğun deği
+coal | coalFedInvite | 2 | Federasyonu davet et |  | özel | Dış federasyon daveti · bedel yok. Seçilen federasyonda bu savaşa katılım oylaması açar; yalnız o federasyonun
+coal | coalFedInvite | 3 | Federasyonu davet et | aria-dis | özel | Dış federasyon daveti · bedel yok. Seçilen federasyonda bu savaşa katılım oylaması açar; yalnız o federasyonun
+wcAsk | warCenterAskFed | 4:2 | Federasyonu davet et | aria-dis | özel | Dış federasyon daveti · bedel yok. Seçilen federasyonda bu savaşa katılım oylaması açar; yalnız o federasyonun
+diplo5 | closeDiplo |  | ✕ |  | YARDIM YOK | 
+diplo5 | diploNav | states | DEVLETLER |  | YARDIM YOK | 
+diplo5 | diploNav | relation | İLİŞKİ |  | YARDIM YOK | 
+diplo5 | diploNav | deal | MÜZAKERE |  | YARDIM YOK | 
+diplo5 | fedDipInvite | 5 | Federasyonuma Davet Et |  | YARDIM YOK | 
+diplo5 | jointChooseTarget |  | HARİTADAN FİLO / SİSTEM SEÇ |  | YARDIM YOK | 
+diplo5 | commerceNew | 5 | ▱ Kaynak sözleşmesi |  | YARDIM YOK | 
+diplo5 | commerce |  | Ticaret / konvoylar |  | YARDIM YOK | 
+diplo5 | quickTreaty | nap:5 | 🛡 Saldırmazlık | DISABLED | YARDIM YOK | 
+diplo5 | quickTreatyCond | nap:5 | Şartlı Teklif… |  | YARDIM YOK | 
+diplo5 | quickTreaty | pact:5 | 🤝 Ticaret Paktı | DISABLED | YARDIM YOK | 
+diplo5 | quickTreatyCond | pact:5 | Şartlı Teklif… |  | YARDIM YOK | 
+diplo5 | quickTreaty | passWant:5 | 🚪 Geçiş İste | DISABLED | YARDIM YOK | 
+diplo5 | quickTreatyCond | passWant:5 | Şartlı Teklif… |  | YARDIM YOK | 
+diplo5 | quickTreaty | passGive:5 | 🚪 Geçiş Ver | DISABLED | YARDIM YOK | 
+diplo5 | quickTreatyCond | passGive:5 | Şartlı Teklif… |  | YARDIM YOK | 
+diplo5 | deal | 5 | 📜 MÜZAKERE MASASI |  | YARDIM YOK | 
+diplo5 | spyOpen | 5 | 🕵 İSTİHBARAT MERKEZİ |  | YARDIM YOK | 
+diplo5 | envoy | 5 | 🎓 ELÇİ GÖNDER |  | YARDIM YOK | 
+diplo5 | gift | 5 | 🎁 HEDİYE |  | YARDIM YOK | 
+diplo5 | war | 5 | ⚔ SAVAŞ HEDEFİ SEÇ | aria-dis | özel | Savaş hedefi seçimini açar. Savaş kilidi: federasyonunda Savaş Onayı yasası yürürlükte; bu hedefe saldırı için
+diplo5 | fedWarRequest | 5 | ⚖ SAVAŞ İZNİ ÖNER |  | özel | Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı deği
+diplo5 | embargo | 5 | AMBARGO UYGULA |  | YARDIM YOK | 
+diplo5 | vsOpen | 5:demand | ⛓ BİAT İSTE |  | YARDIM YOK | 

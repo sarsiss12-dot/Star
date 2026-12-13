@@ -1,0 +1,17 @@
+FAIL B34 844x390@1 eşikler: yakın (>.38) ad eki, orta (.12,.38] simge, uzak (≤.12) yok · z=0.38 X yok []
+FAIL B34 844x390@1 bilgi sınırı: araştırılmış / sahip olunan görünür, araştırılmamış yok, sensör dışı kalıcı; 4 tür → 2 simge + "+2" · Expected values to be strictly equal: | + actual - expected |  | + undefined
+FAIL B34 844x390@1 çakışma: X ve W (25 birim) kutuları kesişmez; pikselde simge var · page.evaluate: TypeError: Cannot read properties of undefined (reading 'x') |     at eval (eval at evaluate (:311:30), <anonymous>:1:101) |     at UtilityScript.evaluate (<anonymous>:313:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL B34 844x390@1 katman anahtarı ve oyun ayarı kapatır · The expression evaluated to a falsy value: |  |   assert.ok(off[2]>0) | 
+PASS B34 844x390@1 sayfa hatası yok
+FAIL B34 844x390@2 eşikler: yakın (>.38) ad eki, orta (.12,.38] simge, uzak (≤.12) yok · z=0.38 X yok []
+FAIL B34 844x390@2 bilgi sınırı: araştırılmış / sahip olunan görünür, araştırılmamış yok, sensör dışı kalıcı; 4 tür → 2 simge + "+2" · Expected values to be strictly equal: | + actual - expected |  | + undefined
+FAIL B34 844x390@2 çakışma: X ve W (25 birim) kutuları kesişmez; pikselde simge var · page.evaluate: TypeError: Cannot read properties of undefined (reading 'x') |     at eval (eval at evaluate (:311:30), <anonymous>:1:101) |     at UtilityScript.evaluate (<anonymous>:313:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL B34 844x390@2 katman anahtarı ve oyun ayarı kapatır · The expression evaluated to a falsy value: |  |   assert.ok(off[2]>0) | 
+PASS B34 844x390@2 sayfa hatası yok
+FAIL B34 1280x720@1 eşikler: yakın (>.38) ad eki, orta (.12,.38] simge, uzak (≤.12) yok · z=0.38 X yok []
+FAIL B34 1280x720@1 bilgi sınırı: araştırılmış / sahip olunan görünür, araştırılmamış yok, sensör dışı kalıcı; 4 tür → 2 simge + "+2" · Expected values to be strictly equal: | + actual - expected |  | + undefined
+FAIL B34 1280x720@1 çakışma: X ve W (25 birim) kutuları kesişmez; pikselde simge var · page.evaluate: TypeError: Cannot read properties of undefined (reading 'x') |     at eval (eval at evaluate (:311:30), <anonymous>:1:101) |     at UtilityScript.evaluate (<anonymous>:313:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL B34 1280x720@1 katman anahtarı ve oyun ayarı kapatır · The expression evaluated to a falsy value: |  |   assert.ok(off[2]>0) | 
+PASS B34 1280x720@1 sayfa hatası yok
+NOT RUN B34 kare süresi K0 karşılaştırması · STARS_CONTROL_ROOT verilmedi
+GEÇEN: 3 KALAN: 12

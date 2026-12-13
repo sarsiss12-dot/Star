@@ -1,0 +1,122 @@
+{
+ "root": "/tmp/claude-0/s/200774718855/scratchpad/k0",
+ "stage": "A35",
+ "passed": 6,
+ "failed": 12,
+ "rows": [
+  {
+   "name": "A35 800x360 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir",
+   "ok": false,
+   "why": "yerel disabled kaldı (uzun basma çalışmaz)\n\n3 !== 0\n"
+  },
+  {
+   "name": "A35 800x360 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz",
+   "ok": false,
+   "why": "locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#fedHoldHelp') to be visible\u001b[22m\n\u001b[2m    10 × locator resolved to hidden <div hidden=\"\" role=\"tooltip\" id=\"fedHoldHelp\"></div>\u001b[22m\n"
+  },
+  {
+   "name": "A35 800x360 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75",
+   "ok": false,
+   "why": "temsil açıklaması kanonik değil"
+  },
+  {
+   "name": "A35 800x360 arşiv pusulası: EVET yardımı oy vermez",
+   "ok": true,
+   "r": {
+    "rec": 1,
+    "box": [
+     217,
+     309,
+     365,
+     39
+    ]
+   }
+  },
+  {
+   "name": "A35 800x360 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular",
+   "ok": false,
+   "why": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a=\"fedExecute\"][data-x$=\":k1\"]')\u001b[22m\n"
+  },
+  {
+   "name": "A35 800x360 sayfa hatası yok",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A35 844x390 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir",
+   "ok": false,
+   "why": "yerel disabled kaldı (uzun basma çalışmaz)\n\n3 !== 0\n"
+  },
+  {
+   "name": "A35 844x390 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz",
+   "ok": false,
+   "why": "locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#fedHoldHelp') to be visible\u001b[22m\n\u001b[2m    10 × locator resolved to hidden <div hidden=\"\" role=\"tooltip\" id=\"fedHoldHelp\"></div>\u001b[22m\n"
+  },
+  {
+   "name": "A35 844x390 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75",
+   "ok": false,
+   "why": "temsil açıklaması kanonik değil"
+  },
+  {
+   "name": "A35 844x390 arşiv pusulası: EVET yardımı oy vermez",
+   "ok": true,
+   "r": {
+    "rec": 1,
+    "box": [
+     239,
+     339,
+     365,
+     39
+    ]
+   }
+  },
+  {
+   "name": "A35 844x390 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular",
+   "ok": false,
+   "why": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a=\"fedExecute\"][data-x$=\":k1\"]')\u001b[22m\n"
+  },
+  {
+   "name": "A35 844x390 sayfa hatası yok",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A35 1280x720 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal Enter siparişi verir",
+   "ok": false,
+   "why": "yerel disabled kaldı (uzun basma çalışmaz)\n\n3 !== 0\n"
+  },
+  {
+   "name": "A35 1280x720 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz",
+   "ok": false,
+   "why": "locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#fedHoldHelp') to be visible\u001b[22m\n\u001b[2m    10 × locator resolved to hidden <div hidden=\"\" role=\"tooltip\" id=\"fedHoldHelp\"></div>\u001b[22m\n"
+  },
+  {
+   "name": "A35 1280x720 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75",
+   "ok": false,
+   "why": "temsil açıklaması kanonik değil"
+  },
+  {
+   "name": "A35 1280x720 arşiv pusulası: EVET yardımı oy vermez",
+   "ok": true,
+   "r": {
+    "rec": 1,
+    "box": [
+     457,
+     669,
+     365,
+     39
+    ]
+   }
+  },
+  {
+   "name": "A35 1280x720 aktif karar: uygulama yardımı savaş açmaz, normal tıklama uygular",
+   "ok": false,
+   "why": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a=\"fedExecute\"][data-x$=\":k1\"]')\u001b[22m\n"
+  },
+  {
+   "name": "A35 1280x720 sayfa hatası yok",
+   "ok": true,
+   "r": null
+  }
+ ]
+}

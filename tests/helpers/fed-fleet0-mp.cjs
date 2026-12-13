@@ -38,7 +38,7 @@ module.exports=async function({test,pg,metrics,out,sleep,shot,assert,lanes,wait,
 
   await test('L1 misafir başkan B gerçek sistem panelinde FEDERAL SİPARİŞ + gerçek ortak fonu görür; üye olmayan C fonu / defteri / düğmeyi görmez',async()=>{
     await openSys(B);await B.waitForSelector(btn,{timeout:15000});
-    const b=await B.evaluate(sel=>{const f=findFed(G.p);return {leader:f.leader,fund:{...f.fund},view:f.fundView||null,info:(document.getElementById('fedOrderInfo')||{}).textContent||'',disabled:document.querySelector(sel).disabled};},btn);
+    const b=await B.evaluate(sel=>{const f=findFed(G.p);return {leader:f.leader,fund:{...f.fund},view:f.fundView||null,info:(document.getElementById('fedOrderInfo')||{}).textContent||'',disabled:document.querySelector(sel).disabled||document.querySelector(sel).getAttribute('aria-disabled')==='true'};},btn);
     const h=await hostFed();M.L1={B:b,host:h.fund};
     assert.equal(b.leader,0,'misafir kendini başkan görür (π)');assert.deepEqual(b.fund,h.fund,'üye gerçek bakiyeyi görür');assert.ok(b.view&&b.view.cap===8,'üye × 4 sınırı defterde');
     assert.match(b.info,/3000 alaşım/);assert.equal(b.disabled,false);
@@ -89,7 +89,7 @@ module.exports=async function({test,pg,metrics,out,sleep,shot,assert,lanes,wait,
     assert.equal(b.length,1);assert.equal(b[0].e,0,'B kendi federal filosunu görür');await shot(B,'l4-b-federal-filo');});
 
   await test('L5 başkanlık host\'a geçer (B\'nin aynası henüz eski): B\'nin gerçek düğme dokunuşu host\'ta işlem anında reddedilir; fon ve kuyruk değişmez',async()=>{
-    await H.evaluate(()=>{G.day=(Math.floor(G.day/30)+1)*30+1;MP1Host.host.publish();});await synced(B);await openSys(B);await B.waitForSelector(btn+':not([disabled])',{timeout:15000});
+    await H.evaluate(()=>{G.day=(Math.floor(G.day/30)+1)*30+1;MP1Host.host.publish();});await synced(B);await openSys(B);await B.waitForSelector(btn+':not([disabled]):not([aria-disabled="true"])',{timeout:15000});
     const h0=await hostFed();await H.evaluate(()=>{const f=G.feds.find(x=>x.name==='Filo Testi');f.leader=0;});
     const n0=await B.evaluate(()=>MP1Join.results.length);await tap(B,btn);
     await B.waitForFunction(n=>MP1Join.results.length>n,n0,{timeout:15000,polling:100});const r=await B.evaluate(()=>MP1Join.results.slice(-1)[0]);

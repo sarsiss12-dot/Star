@@ -1,0 +1,31 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":225,"buildMs":291,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":361,"buildMs":408,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":4.8,"p95":4.8,"max":4.8},"longtask":{"n":0},"heapMB":20,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":28,"p95":28,"max":28},"refresh":{"n":1,"med":3.4,"p95":3.4,"max":3.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":38.6,"p95":38.6,"max":38.6},"refresh":{"n":1,"med":3.2,"p95":3.2,"max":3.2},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"FH-A35-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":769,"buildMs":813,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":865,"buildMs":924,"diff":[],"leak":[]}
+PASS FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı
+FAIL FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+AssertionError [ERR_ASSERTION]: temsil açıklaması kanonik değil
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:45:66
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:41:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+FAIL FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+AssertionError [ERR_ASSERTION]: temsil açıklaması kanonik değil
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:45:66
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:41:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+FAIL FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a="fedExecute"]').first()[22m
+
+    at tap (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:111:244)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:63:3
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:104:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/fed-harita-ticaret-ux0-mp.cjs:60:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k0/tests/browser-mp8.fht.cjs:619:18
+GEÇEN: 2 KALAN: 3
+exit 1

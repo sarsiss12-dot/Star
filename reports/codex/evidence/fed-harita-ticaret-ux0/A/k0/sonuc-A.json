@@ -1,0 +1,248 @@
+{
+ "root": "/tmp/claude-0/s/200774718855/scratchpad/k0",
+ "stage": "A",
+ "passed": 12,
+ "failed": 36,
+ "rows": [
+  {
+   "name": "A32 800x360 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 800x360 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 800x360 kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 800x360 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 800x360 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 800x360 gerçek dokunuşla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Ortak Savaş İzni'\n- 'Ortak Saldırı'\n           ^\n"
+  },
+  {
+   "name": "A33 800x360 HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 800x360-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 800x360-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 800x360-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 800x360-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 800x360-panel HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 844x390 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 844x390 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 844x390 kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 844x390 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 844x390 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 844x390 gerçek dokunuşla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Ortak Savaş İzni'\n- 'Ortak Saldırı'\n           ^\n"
+  },
+  {
+   "name": "A33 844x390 HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 844x390-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 844x390-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 844x390-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 844x390-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 844x390-panel HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 915x412 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 915x412 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 915x412 kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 915x412 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 915x412 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 915x412 gerçek dokunuşla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Ortak Savaş İzni'\n- 'Ortak Saldırı'\n           ^\n"
+  },
+  {
+   "name": "A33 915x412 HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 915x412-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 915x412-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 915x412-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 915x412-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 915x412-panel HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 1280x720 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 1280x720 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 1280x720 kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 1280x720 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 1280x720 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 1280x720 gerçek tıklamayla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Ortak Savaş İzni'\n- 'Ortak Saldırı'\n           ^\n"
+  },
+  {
+   "name": "A33 1280x720 HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A32 1280x720-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin",
+   "ok": false,
+   "why": "yanıltıcı \"Ortak savaş izni\" metni duruyor"
+  },
+  {
+   "name": "A33 1280x720-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px",
+   "ok": false,
+   "why": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ad–düğme 0px: Kelank Direktörlüğü / Ortak savaş izni öner',\n+   'ad–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Büyük Kuzey Yıldız Cumhuriyetleri ve Ser',\n+   'ad–düğme 0px: Navvive Birliği / Ortak savaş izni öner',\n+   'ad–düğme 0px: Veliri Konseyi / Ortak savaş izni öner',\n+   'düğme–düğme 0px: Veliri Konseyi',\n+   'ad–düğme 0px: Maroen Mafyası / Ortak savaş izni öner',\n+   'ad–düğme 0px: Alyon Uzlaşısı / Ortak savaş izni öner',\n+   'ad–düğme 0px: Elyna Tahtı / Ort"
+  },
+  {
+   "name": "A33 1280x720-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:12)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "A33 1280x720-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez",
+   "ok": false,
+   "why": "The input did not match the regular expression /Ortak Saldırı · Açılış bedeli 0 Etki\\. Ortak saldırı oylaması açar\\..*Kullanılamıyor/. Input:\n\n'Ortak Savaş İzni · Açılış bedeli 0 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onay savaşı başlatmaz. Son uygulamaya yalnız evet oyu veren uygun üyeler katılır. · Kullanılamıyor · Aynı öneri için bekleme süresi var'\n"
+  },
+  {
+   "name": "A33 1280x720-panel HUD tercihleri ve sayfa hatası",
+   "ok": true,
+   "r": null
+  }
+ ]
+}

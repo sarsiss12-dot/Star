@@ -512,9 +512,35 @@ function createHost(opts){
     for(const [v,t,o] of C){const sy=G.sys[t];if(!Commerce.known(e,sy))continue;if(intelOf(e,o.id)>=2)return v;
       if(e===G.p){if(pVis(sy))return v;continue;}if(!vis)vis=seen();if(vis.has(t))return v;}
     return 0;}
+  /* FED-HARITA-TICARET-UX.0 (36): misafirin borsa satırındaki rota / ETA mevcut 'mkt' görünümünde yetkili alan olarak (yeni ağ komutu yok):
+     host'un kanonik Commerce.boardRouteInfo'su (SP / host paneliyle aynı hesap, pure() içinde). Yalnız boardView'in izleyiciye verdiği satırlar:
+     açık yabancı ilanda izleyici teklifçi (karşılık = kendi canlı teklifi, sabit fiyat ya da boardProbePay — ui.js boardHtml ile aynı), kendi açık
+     ilanında canlı (pending / agreed) teklifçiler. Alan {rev,day,r,v,eta,hops} ya da {rev,day,r,v,why}: plan / kapasite / bacak gitmez; gerekçede
+     izleyicinin temas kurmadığı devletin adı geçerse genel metin. Oturumluk önbellek (Save8 / paket dışı): aynı izleyici + ilan + rev + teklifçi +
+     karşılık 5 oyun günü yeniden hesaplanmaz; yayın başına izleyici için en çok 8 yeni hesap (kalan satırda eski değer yaşıyla ya da alan yok →
+     misafirde "bilinmiyor / yeniden hesaplanıyor"). Kare başına rota sorgusu yok. */
+  const BOARD_ROUTE=new Map(),BOARD_ROUTE_MAX=2048;
+  function boardRouteFor(e,L,bidder,pay,budget){
+    const C=Commerce,k=e.id+'|'+L.id+'|'+(L.rev|0)+'|'+bidder+'|'+pay.r+':'+pay.v,d=Math.floor(G.day),c=BOARD_ROUTE.get(k);
+    if(c&&d-c.day<5)return c.x;
+    const old=c?c.x:null;if(budget.n<=0)return old;budget.n--;
+    const L0=(C.boardState()?.list||[]).find(x=>x.id===L.id);if(!L0)return old;
+    const i=C.boardRouteInfo(L0,bidder,pay)||{why:'Rota hesaplanamadı'};
+    let why=i.why?String(i.why):null;
+    if(why&&G.emps.some(o=>o!==e&&!o.wild&&o.name&&!(e.contact&&e.contact[o.id])&&why.includes(o.name)))why='Teslim yolu bulunamadı (ayrıntı bilinmeyen bir devlete bağlı)';
+    const x={rev:L0.rev|0,day:d,r:pay.r,v:pay.v,...(why?{why}:{eta:i.eta|0,hops:i.hops|0})};
+    BOARD_ROUTE.delete(k);BOARD_ROUTE.set(k,{day:d,x});while(BOARD_ROUTE.size>BOARD_ROUTE_MAX)BOARD_ROUTE.delete(BOARD_ROUTE.keys().next().value);
+    return x;}
+  function boardRoutes(e,board){const C=Commerce,budget={n:8},live=['pending','countered','agreed'];
+    for(const L of board){if(L.st!=='open')continue;
+      if(L.by!==e.id){const mine=L.bids.find(B=>B.by===e.id&&live.includes(B.st)),pay=mine?{r:mine.r,v:mine.v}:(L.price||C.boardProbePay(L));
+        const x=boardRouteFor(e,L,e.id,{r:pay.r,v:pay.v},budget);if(x)L.route=x;}
+      else for(const B of L.bids)if(['pending','agreed'].includes(B.st)){const pay=B.ctr&&B.st==='agreed'?B.ctr:{r:B.r,v:B.v};
+        const x=boardRouteFor(e,L,B.by,{r:pay.r,v:pay.v},budget);if(x)B.route=x;}}
+    return board;}
   function mktView(e,ctx){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
     /* P59: ilan defteri izleyicinin bakışıyla (Commerce.boardView: ilanlar temaslı devletlere, teklifler yalnız ilan sahibine / teklif verene) */
-    const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?Commerce.boardView(e):null;
+    const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?boardRoutes(e,Commerce.boardView(e)):null;
     /* TİCARET-SAHA-MP-TAMAMLAMA.0: tek seferlik ilan sınırı yalnız izleyicinin kendisi için, host'un kanonik hesabıyla (boardSpecIssue ile aynı).
        Misafir aynası görünmeyen yabancı limanı (istihbaratla tanınan) taşımadığından yerel tahmin yanlış "Uygun rota yok" diyordu. Yalnız sayı;
        liman / rota / sahip listesi gitmez. Borsa kapalıyken hesaplanmaz. */
@@ -1854,7 +1880,7 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
   function installGuards(){
     /* MP.4: aynı sayfada yeni oda ya da yüklenen kayıt yeni bir host örneği kurar. Korumalar bir kez sarılır ama
        her çağrıda ETKİN host'a yönlenir (eski odanın oyuncu tablosu kullanılmaz). */
-    root.__mpCur={remoteHuman,aiToHuman,note,stats,sqOffer,newsFan};
+    root.__mpCur={remoteHuman,aiToHuman,note,stats,sqOffer,newsFan,notes};
     root.__mpHumanVoter=id=>root.__mpCur.remoteHuman(G.emps[id]);
     if(root.__mp0Guards)return;root.__mp0Guards=true;
     /* MP.6.4: galaktik haberler — motor bilgiyi olay anında YALNIZ host'un bakışıyla donduruyor (GalacticNews.visibility, G.p).
@@ -1871,6 +1897,12 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
     /* MP-DEAL-SYS.0: haraç eksik ödeme / sona erme bildirimi uzak insan tarafa da (motorun metniyle; tek oyunculu oyuncu yolu aynen) */
     /* MP-WARON.0: savaş sözü bildirimleri uzak insan taraflara (motorun metniyle) */
     /* TİCARET-SON-EKSİKLER.0: transit onayı / izin süresi bildirimleri uzak insan taraflara (motorun metniyle; oturumda, dünyaya yazmaz) */
+    /* FED-HARITA-TICARET-UX.0 (39): yeni dünyada (kayıttan yeni oda / sayfa yenileme) borsa uyarı penceresi uzak insanların mevcut oturum
+       notlarından (MP paketi session.notes: gün + metin) yeniden kurulur; yalnız bu dünyada uzak insan olan devletler. Yeni alan / ileti yok. */
+    if(typeof Commerce!=='undefined'&&typeof Commerce.boardNoticeSeed==='function'&&!Commerce.boardNoticeSeed.__mp){const f0=Commerce.boardNoticeSeed,w=function(extra){
+      const rows=[...(extra||[])];for(const [id,a] of cur().notes||[]){const x=G.emps[id];if(!x||!RH(x))continue;
+        for(const n of a){const m=n&&n.c==='war'&&/^💱 İlan #(\d+)/.exec(n.m);if(m)rows.push({owner:+id,id:+m[1],text:n.m,day:n.d});}}
+      return f0.call(this,rows);};w.__mp=true;Commerce.boardNoticeSeed=w;}
     if(typeof root.boardNote==='function'&&!root.boardNote.__mp){const f0=root.boardNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'sci');}return m;};w.__mp=true;root.boardNote=w;}   /* P59 */
     if(typeof root.transitNote==='function'&&!root.transitNote.__mp){const f0=root.transitNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'sci');}return m;};w.__mp=true;root.transitNote=w;}
     if(typeof root.warPledgeNote==='function'&&!root.warPledgeNote.__mp){const f0=root.warPledgeNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'war');}return m;};w.__mp=true;root.warPledgeNote=w;}

@@ -1,0 +1,57 @@
+FAIL C39-1 SP / host aynı oturum: aynı kişi + ilan + neden 0 / 29 / 30 / 31. gün → uyarı 0 ve 30. günde; 30. gündeki yeni olay kartı tazeler (eski kart aynı kalmaz)
+AssertionError [ERR_ASSERTION]: 30. gündeki gerçek yeni olay kartı tazelemeli (eski kart d0)
+
+0 !== 30
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:50:68
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:11:42)
+    at Object.<anonymous> (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:46:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+PASS C39-2 başka ilan / başka neden / başka oyuncu / sci-win engellenmez; kullanıcı eylemi anlık sonuç döner; gizlenen kart teklifi reddetmez, geçmiş korunur
+FAIL C39-3 SP kayıt → yükleme: kart duruyorsa pencere yeni dünyada sürer (5. gün kayıt, 10. gün aynı neden kısılır, 30. gün görünür); yeni dünyada başka ilan / oyuncu görünür
+AssertionError [ERR_ASSERTION]: kayıttan sonra 10. gün aynı uyarı tekrar üretildi
++ actual - expected
+
++ [
++   10
++ ]
+- []
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:71:36
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:11:42)
+    at Object.<anonymous> (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:68:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+PASS C39-4 SP yeni dünya: eski dünyanın aynı ilan kimliği / metni yeni dünyada uyarıyı yutmaz
+PASS C39-5 MP host + B: uzak insanın uyarısı (session.notes / GÜNLÜK) 0 / 29 / 30 / 31; aynı oda yeniden bağlanma ve tam eşitleme tekrar üretmez
+FAIL C39-6 MP kayıt → yeni oda: B için aynı neden 10. gün kısılır, 30. gün görünür; host (yerel) ve D (başka oyuncu) engellenmez
+AssertionError [ERR_ASSERTION]: yeni odada 10. gün aynı uyarı B'ye tekrar üretildi
++ actual - expected
+
+  [
+    0,
++   10
+  ]
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:97:9
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:11:42)
+    at Object.<anonymous> (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_notice_test.js:92:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+GEÇEN: 3 KALAN: 3

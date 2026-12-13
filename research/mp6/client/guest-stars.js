@@ -486,6 +486,16 @@ function gate(){
     M.pendingBoard=true;UI.marketRender();
     waits[cid]=res=>UI.boardDone(op,{ok:res.status==='ok',why:why(res)});
     return {ok:true,pending:true};};
+  /* FED-HARITA-TICARET-UX.0 (36): borsa satırının rota / ETA'sı host görünümündeki yetkili alandan (mkt.board[].route ya da bids[].route; host'un
+     kanonik Commerce.boardRouteInfo'su, yeni ağ komutu yok). Değer yalnız aynı ilan rev'i ve aynı karşılıkla (r,v) hesaplanmışsa "host hesabı"
+     olarak gösterilir; ilan / karşılık değiştiyse eski değer "yeniden hesaplanıyor" ile kalır (yeni seçime uygulanmaz); alan yoksa "bilinmiyor".
+     Misafir yerelde rota hesaplamaz; panel görünüm değişince zaten yerinde yeniden çizilir (marketRender: taslak, kaydırma, odak korunur). */
+  UI.boardRouteMp=function(L,bidder,pay){
+    const online=!!(S.J&&S.J.hostOnline),me=bidder===G.p.id,B=me?null:(L.bids||[]).find(B=>B.by===bidder&&['pending','agreed'].includes(B.st)),x=me?L.route:B&&B.route;
+    if(!x)return UI.boardRouteHtml(null,{online});
+    const same=x.rev===(L.rev|0)&&x.r===pay.r&&x.v===pay.v,day=Math.floor((typeof G!=='undefined'&&G&&G.day)||0);
+    return UI.boardRouteHtml(x,{online,busy:!same,age:Math.max(0,day-(x.day|0))});
+  };
   /* TİCARET-SAHA-MP-TAMAMLAMA.0: Borsa tek seferlik ilan sınırı host'un hesabı (görünüm mkt.cap); host verisi yoksa ya da host bağlı değilse
      null (form "denetleniyor"; kesin ret yalnız host'tan). Kendi devleti dışında yerel işlev aynen. */
   if(typeof Commerce!=='undefined'&&typeof Commerce.boardOnceCap==='function'){const cap0=Commerce.boardOnceCap;

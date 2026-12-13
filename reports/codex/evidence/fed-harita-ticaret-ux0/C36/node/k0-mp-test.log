@@ -1,0 +1,53 @@
+FAIL C36-1 teklifçi B: görünüm satırında host kanonik rota / ETA, doğrudan çağrıyla aynı; yalnız rev / gün / karşılık / eta / hops; host Save8 / RNG değişmez
+AssertionError [ERR_ASSERTION]: route alanı yok
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:29:9
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:7:42)
+    at Object.<anonymous> (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:25:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+FAIL C36-2 görüş ve taraf: temassız D ilanı ve rotayı görmez; C (sahip) teklif yokken rota almaz, B teklif verince B'nin karşılığıyla alır; B'nin satırı kendi teklifine geçer
+AssertionError [ERR_ASSERTION]: sahip teklifçinin rotasını görmüyor
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:39:9
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:7:42)
+    at Object.<anonymous> (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:33:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+FAIL C36-3 gerekçe süzgeci ve önbellek: temassız ad genel metne döner; 5 gün içinde yeniden hesap yok, 5. günde yeniden; yayın başına en çok 8 hesap
+TypeError: Cannot read properties of undefined (reading 'why')
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:47:22
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:7:42)
+    at Object.<anonymous> (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:43:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+FAIL C36-4 misafir metni (ui.js boardRouteHtml): SP baytları K0 ile aynı; misafir durumları bilinmiyor / tahmini / yeniden hesaplanıyor
+evalmachine.<anonymous>:1
+JSON.stringify(UI.boardRouteHtml({"eta":24,"hops":1},null))
+                  ^
+
+TypeError: UI.boardRouteHtml is not a function
+    at evalmachine.<anonymous>:1:19
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/runtime.js:116:29)
+    at J (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/helpers/beta-fed-found0-mp-world.cjs:3:29)
+    at q (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:55:29)
+    at /tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:56:15
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:7:42)
+    at Object.<anonymous> (/tmp/claude-0/s/200774718855/scratchpad/k0/tests/fed_harita_ticaret_ux0_mp_test.js:54:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+GEÇEN: 0 KALAN: 4
