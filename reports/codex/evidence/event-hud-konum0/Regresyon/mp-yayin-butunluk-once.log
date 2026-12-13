@@ -1,0 +1,54 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":1074,"buildMs":1199,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":1375,"buildMs":1493,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":10.3,"p95":42.3,"max":42.3},"longtask":{"n":16,"med":55,"p95":70,"max":70},"heapMB":16,"dom":798,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":58.3,"p95":59.5,"max":59.5},"refresh":{"n":2,"med":2.7,"p95":2.7,"max":2.7},"longtask":{"n":15,"med":56,"p95":82,"max":82},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0},"C":{"build":{"n":3,"med":29.4,"p95":114.5,"max":114.5},"refresh":{"n":2,"med":1.3,"p95":1.3,"max":1.3},"longtask":{"n":18,"med":74,"p95":87,"max":87},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit
+PASS FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz
+SYNC {"label":"fq-move","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":704,"buildMs":737,"diff":[],"leak":[]}
+SYNC {"label":"fq-move","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":843,"buildMs":913,"diff":[],"leak":[]}
+PASS FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir
+SYNC {"label":"eh-teklif","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":734,"buildMs":806,"diff":[],"leak":[]}
+SYNC {"label":"eh-teklif","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":887,"buildMs":929,"diff":[],"leak":[]}
+SYNC {"label":"eh-gizli","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":191,"buildMs":238,"diff":[],"leak":[]}
+SYNC {"label":"eh-gizli","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":391,"buildMs":490,"diff":[],"leak":[]}
+PASS EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez
+SYNC {"label":"fq-rejoin","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":755,"buildMs":801,"diff":[],"leak":[]}
+SYNC {"label":"fq-rejoin","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":887,"buildMs":965,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":176,"buildMs":264,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":355,"buildMs":463,"diff":[],"leak":[]}
+PASS FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir
+FAIL EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-j="go"]').first()[22m
+[2m    - locator resolved to <button data-j="go" class="mp1-btn pri">KATIL</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <section id="mpReleaseNotice" aria-labelledby="mpReleaseMessage">…</section> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <section id="mpReleaseNotice" aria-labelledby="mpReleaseMessage">…</section> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    19 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <section id="mpReleaseNotice" aria-labelledby="mpReleaseMessage">…</section> intercepts pointer events[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+
+    at tap (/workspace/Star-event-hud-konum0/tests/browser-mp8.cjs:109:244)
+    at async /workspace/Star-event-hud-konum0/tests/helpers/filo-hizli-secim0-mp.cjs:227:87
+    at async test (/workspace/Star-event-hud-konum0/tests/browser-mp8.cjs:102:162)
+    at async module.exports (/workspace/Star-event-hud-konum0/tests/helpers/filo-hizli-secim0-mp.cjs:207:12)
+    at async /workspace/Star-event-hud-konum0/tests/browser-mp8.cjs:623:18
+SAYFA HATALARI ["B: UI is not defined","B: UI is not defined","B: UI is not defined","B: Cannot read properties of null (reading 'classList')"]
+GEÇEN: 6 KALAN: 1
