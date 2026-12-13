@@ -71,9 +71,30 @@ async function stageA(page,touch){
  if(touch){
   await drag(page,'eventHudGrip',12,50,{touch:true,cancel:true});await settled(page);
   const cancelled=await box(page,'eventHud');near(cancelled.x,moved.x);near(cancelled.y,moved.y);
+  const hand=await box(page,'eventHudGrip'),cdp=await page.context().newCDPSession(page);
+  const a={id:1,x:hand.x+hand.width/2,y:hand.y+hand.height/2};
+  const b={id:2,x:200,y:245};
+  const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+  try{
+   await send('touchStart',[a]);await page.waitForTimeout(390);
+   await send('touchMove',[{...a,y:a.y+30}]);
+   await send('touchStart',[{...a,y:a.y+30},b]);
+   await send('touchMove',[{...a,y:a.y+50},{...b,x:b.x+38,y:b.y+30}]);
+   await send('touchEnd',[]);
+  }finally{await cdp.detach();}
+  await settled(page);
+  const multitouch=await box(page,'eventHud');near(multitouch.x,moved.x);near(multitouch.y,moved.y);
+  assert.equal(await camera(page),cam);
  }else{
   await grip.focus();await page.keyboard.press('ArrowUp');await settled(page);
   const keyed=await box(page,'eventHud');assert(keyed.y<returned.y);
+  const r=await box(page,'eventHudGrip'),x=r.x+r.width/2,y=r.y+r.height/2;
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y+42,{steps:4});await settled(page);
+  assert((await box(page,'eventHud')).y>keyed.y);
+  await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+  await page.mouse.up();await settled(page);
+  const blurred=await box(page,'eventHud');near(blurred.x,keyed.x);near(blurred.y,keyed.y);
+  assert.equal(await camera(page),cam);
  }
  await page.evaluate(()=>UI.saveMenu());
  const opacity=page.locator('#eventHudOpacity');await opacity.focus();await page.keyboard.press('Home');
@@ -101,7 +122,7 @@ async function stageA(page,touch){
  await page.evaluate(()=>localStorage.setItem('stars:eventHud','{"position":[1e9,2],"opacity":-8}'));
  await page.reload();await page.evaluate(start,{});await settled(page);
  assert.equal(await page.locator('#inbox').evaluate(el=>getComputedStyle(el).opacity),'1');
- return {before,moved,next,returned,remembered,clipped,actualOpacity,saveRngEqual:true,cameraEqual:true};
+ return {before,moved,next,returned,remembered,clipped,actualOpacity,interruption:touch?'pointercancel + multitouch':'window blur',saveRngEqual:true,cameraEqual:true};
 }
 async function stageB(page,touch){
  const snap=()=>page.evaluate(()=>{

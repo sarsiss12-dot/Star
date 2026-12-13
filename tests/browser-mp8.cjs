@@ -620,7 +620,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='LH')await require('./helpers/liman-harita-secim0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='AM')await require('./helpers/ai-ambargo-denge0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
   if(SCEN==='TE')await require('./helpers/ticaret-acil-eksikler0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});
-  if(SCEN==='FQ')await require('./helpers/filo-hizli-secim0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advance,lanes});
+  if(SCEN==='FQ')await require('./helpers/filo-hizli-secim0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advance,lanes,cmd,origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='WF')await require('./helpers/savas-diplomasi-federasyon0-mp.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,cmd,
     origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='BR')await require('./helpers/ticaret-saha-mp-borsa.cjs')({test,pg,metrics,sleep,shot,wait,tap,settle,lanes});

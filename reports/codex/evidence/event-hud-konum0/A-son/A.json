@@ -1,0 +1,94 @@
+[
+  {
+    "stage": "A",
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "before": {
+      "x": 38,
+      "y": 36,
+      "width": 408,
+      "height": 38
+    },
+    "moved": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 38
+    },
+    "next": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 80
+    },
+    "returned": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 38
+    },
+    "remembered": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 38
+    },
+    "clipped": {
+      "x": 43,
+      "y": 221,
+      "width": 261,
+      "height": 38
+    },
+    "actualOpacity": "0.2",
+    "interruption": "pointercancel + multitouch",
+    "saveRngEqual": true,
+    "cameraEqual": true
+  },
+  {
+    "stage": "A",
+    "width": 1280,
+    "height": 720,
+    "touch": false,
+    "before": {
+      "x": 273,
+      "y": 44,
+      "width": 423,
+      "height": 38
+    },
+    "moved": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 38
+    },
+    "next": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 80
+    },
+    "returned": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 38
+    },
+    "remembered": {
+      "x": 245,
+      "y": 98,
+      "width": 423,
+      "height": 38
+    },
+    "clipped": {
+      "x": 258,
+      "y": 94,
+      "width": 423,
+      "height": 47.5
+    },
+    "actualOpacity": "0.2",
+    "interruption": "window blur",
+    "saveRngEqual": true,
+    "cameraEqual": true
+  }
+]

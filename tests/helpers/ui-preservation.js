@@ -5,6 +5,14 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 // block must restore the untouched canonical 93A.1/93C HTML hash.
 // Historical referans-sha.json remains intact; neither half is exempted.
 exports.isReviewedUI=source=>{
+  const hud=require('./event-hud-konum0-reviewed.json');
+  if(hash(source)===hud.afterSha256){
+    for(const {before,after} of hud.hunks){
+      if(source.split(after).length!==2)return false;
+      source=source.replace(after,()=>before);
+    }
+    if(hash(source)!==hud.beforeSha256)return false;
+  }
   source=require('./savas-diplomasi-federasyon0-reviewed.cjs').stripSavasDiplomasiFederasyon0('index.html',source);
  // FİLO-HIZLI-SEÇİM.0: yalnız doğrulanan HUD ekleri çıkarılınca PR #109 HTML'i geri gelir.
  const quickStart=source.indexOf('#fleetQuickbar{position');

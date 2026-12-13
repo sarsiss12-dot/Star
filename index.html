@@ -1509,7 +1509,7 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
   cursor:grab;touch-action:none;user-select:none;pointer-events:auto}
 .hudGrip:focus-visible{outline:2px solid var(--phos);outline-offset:-3px}
 .hudFloating.hudDragging .hudGrip{cursor:grabbing}
-#eventHud:is(.hudDragging,.hudStashing,:focus-within) #inbox{opacity:1}
+#eventHud:is(.hudDragging,.hudStashing,:focus-within,:active) #inbox{opacity:1}
 #eventHud{transform:translate(calc(var(--hud-x,46px) + var(--hud-slide,0px)),var(--hud-y,calc(var(--top) + 6px)))}
 #eventHud.hudStashing{transition:transform .16s ease-out}
 #eventHudStash{align-self:stretch;min-height:38px;background:transparent;border:none;color:var(--phos);touch-action:none;
@@ -1526,7 +1526,7 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 #fleetHud #fleetQuickbar{position:relative;left:auto;top:auto;max-width:none;min-width:0;touch-action:none;user-select:none;
   opacity:var(--hud-opacity,1);pointer-events:auto}
 #fleetHud .hudGrip{height:40px;flex:0 0 38px}
-#fleetHud:is(.hudDragging,:focus-within) #fleetQuickbar{opacity:1}
+#fleetHud:is(.hudDragging,:focus-within,:active) #fleetQuickbar{opacity:1}
 .hudSettings{display:grid;gap:8px;margin:0 0 12px}
 </style>
 </head>

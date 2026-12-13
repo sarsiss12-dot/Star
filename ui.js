@@ -11231,7 +11231,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   const rect=el=>el.getBoundingClientRect();
   const shown=el=>{const r=rect(el);return r.width>0&&r.height>0?r:null;};
   const intersects=(x,y,w,h,r)=>x<r.right+4&&x+w>r.left-4&&y<r.bottom+4&&y+h>r.top-4;
-  let layoutFrame=0,gesture=null;
+  let layoutFrame=0,gesture=null,interruptedPointer=null;
 
   function area(){
     const edge=rect(safe),right=rect(sidebar),toggle=rect($('sbToggle'));
@@ -11307,7 +11307,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
     item.el.classList.remove('hudDragging');
     if(g.strip){
       if(g.scrolling)g.strip.scrollLeft=g.scrollTo;
-      if(g.started||g.ready)item.skipSelect=true;
+      if(!accept||g.started||g.ready)item.skipSelect=true;
     }
     if(g.complete){g.complete(accept);return;}
     if(accept&&g.started&&item.point){
@@ -11363,14 +11363,24 @@ const WarCoal={st:null,req:0,last:0,view:null,
       save(item);schedule();
     });
   }
-  document.addEventListener('pointerdown',e=>{if(gesture&&e.pointerId!==gesture.id)finish(false);},true);
+  document.addEventListener('pointerdown',e=>{
+    if(gesture&&e.pointerId!==gesture.id){
+      interruptedPointer=e.pointerId;
+      e.preventDefault();e.stopPropagation();finish(false);
+    }else if(e.pointerId===interruptedPointer)interruptedPointer=null;
+  },true);
+  document.addEventListener('click',e=>{
+    if(e.detail&&e.pointerId===interruptedPointer){
+      interruptedPointer=null;e.preventDefault();e.stopPropagation();
+    }
+  },true);
   addEventListener('blur',()=>finish(false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(false);});
 
   function register(el,handle,{key,label,width,center=false}){
     const item={el,key,label,width,center,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
     items.push(item);resize.observe(el);bindMovement(item,handle);
-    item.ready=storeGet(key).then(raw=>{
+    storeGet(key).then(raw=>{
       if(!raw||item.edited)return;
       const p=JSON.parse(raw);
       item.pref.position=validPosition(p?.position);
