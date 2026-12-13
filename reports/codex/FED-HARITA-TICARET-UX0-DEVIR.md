@@ -9,8 +9,8 @@
 | A · 32 + 33 | `b25c48f7` | Hedefli Node + Chromium geçti, K0 negatif yeniden üretildi |
 | A · 35 | `27a1f5a4` | Node 7/0 (K0 2/5), SP Chromium 18/0 (K0 6/12), misafir MP8 FH 5/0 (K0 2/3), Node regresyonu K0 ile aynı |
 | B · 34 | `6041fe13` | SP Chromium aday 18/0 (K0 3/12 + NOT RUN 1, %125 vakasından önce), kare süresi ulu / s500 aday ↔ K0, misafir MP8 FH 9/0 (B34 4/4), Node regresyonu 119 paket K0 ile aynı |
-| C · 36 | `ede1b63b` (ilk, komutlu) → bu commit (görünüm alanı; SHA sonraki devir satırında) | Node `fed_harita_ticaret_ux0_mp_test` 4/0 (K0 0/4), misafir MP8 FH 13/0 (C36 4/4), Node regresyonu 73 paket K0 ile aynı; K0 misafir koşusu C39 ile birlikte yapılacak |
-| C · 39 | (bu commit; SHA sonraki devir satırında) | Node `fed_harita_ticaret_ux0_notice_test` 6/0 (K0 3/3), MP8 FH 16/0 (C39 3/3), Node regresyonu 190 paket K0 ile aynı (mp11 / mp1_relay manifest SHA sonrası 9/0, 14/0) |
+| C · 36 | `ede1b63b` (ilk, komutlu) → `e7c55734` (görünüm alanı) | Node `fed_harita_ticaret_ux0_mp_test` 4/0 (K0 0/4), misafir MP8 FH 13/0 (C36 4/4), Node regresyonu 73 paket K0 ile aynı; K0 misafir koşusu C39 ile birlikte yapılacak |
+| C · 39 | `bc8e2f72` | Node `fed_harita_ticaret_ux0_notice_test` 6/0 (K0 3/3), MP8 FH 16/0 (C39 3/3), Node regresyonu 190 paket K0 ile aynı (mp11 / mp1_relay manifest SHA sonrası 9/0, 14/0) |
 
 ## A · 32 + 33 uygulaması
 
@@ -110,6 +110,12 @@ python3 tools/verify-release.py
 
 Node regresyon listesi (113 paket + yeni paket) `evidence/fed-harita-ticaret-ux0/A/node/` içinde; K0 ile fark yalnız yeni paket.
 
+## Son entegrasyon
+
+- MP8 FH host + 2 misafir: 100 / 9 16/0 (`evidence/.../C39/mp/fh.log`), 500 / 16 16/0 (`SON/fh500/fh.log`, `MP8_FH500=1`); K0 5/11 (`C39/mp-k0/fh.log`; K0 ağacına test dosyaları geçici kopyalandı, sonra silindi).
+- Paket 1 HUD: `HUD_STAGE=A|B|C node tests/browser-event-hud-konum0.cjs` 2/0, 2/0, 4/0 (`SON/event-hud/`).
+- MP host yayın maliyeti: `node reports/codex/evidence/fed-harita-ticaret-ux0/SON/perf/publish-abba.cjs <K0> <aday> ulu|s500 8 30` (en kötü durum, her yayında +1 gün): 100/9 p95 ×1,07 (A/A 1,01), 500/16 p95 ×1,15 / ×1,15 (A/A 0,89 / 0,98) → KISMEN.
+
 ## Sonraki adım
 
-C · 39 (ticaret bildirimi tekrarı), ardından K0 misafir negatif koşusu (C36 + C39), son entegrasyon ve rapor. Kota yaklaşırsa yeni kapı açılmaz.
+Paket 2 tamamlandı; sonraki paket bu görevin kapsamı dışında. Açık: 39 açılmış yerel kart sınırı (yeni kalıcı alan kararı), 36 MP yayın maliyetinin gerçek oyun hızında ölçümü / gerekirse yayın başına bütçenin düşürülmesi. Fiziksel Android / WAN / LAN / Render NOT RUN.
