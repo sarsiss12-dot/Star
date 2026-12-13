@@ -1771,13 +1771,20 @@ function aiDepositIndex(){
  if(!list){list=[];for(const s of G.sys)for(const p of s.planets)if(p.strategic&&STRATEGIC[p.strategic])list.push({s,p,key:p.strategic});AI_DEPOSIT_INDEX.set(G.sys,list);}
  return list;
 }
-/* Erişilebilir yörünge yatağı: kendi ya da sahipsiz sistem, başka devletin iddiası yok, abluka yok, yörünge yolu, tesis yok. */
+/* ÇIKARIM-TERRAFORM.0 A7: AI kendi kolonisindeki yatakta koloni tesisini yeğler, yeter ki gerçekten kurulabilsin (habOnly yüzey
+   kolonisi, yatak kilidi yok, boş yuva, işgücü ≥ %65 — aiStrategicBuild'in kendi eşiği); öyleyse aynı yatağa yörünge adayı olmaz.
+   Gezegen sınıfı / yaşanabilirlik yörünge adaylığında koşul değildir. Salt okunur. */
+function aiPrefersColonyMine(e,p,key){
+ const mine=STRATEGIC[key]?.mine;
+ return !!(mine&&p.col&&p.owner===e.id&&!strategicBuildingIssue(e,p,mine)&&colonyUsed(p.col)+colonyQueued(p.col)<colonySlots(p.col,e,p)&&colonyStaffing(p.col)>=.65);
+}
+/* Erişilebilir yörünge yatağı: kendi ya da sahipsiz sistem, başka devletin iddiası yok, abluka yok, tesis / kilit yok. */
 function aiStrategicOrbitSite(e,key){
  const orbit=STRATEGIC[key]?.orbit;if(!orbit||!strategicWorldV2())return null;
  for(const x of aiDepositIndex()){
   const {s,p}=x;if(x.key!==key||p.shattered||!s.surv?.includes(e.id)||s.cr>0||s.owner>=0&&s.owner!==e.id)continue;
   const claim=claimOf(s);if(claim>=0&&claim!==e.id)continue;
-  if(strategicDepositPath(p)?.kind!=='orbit'||s.built?.[orbit]!==undefined)continue;
+  if(s.built?.[orbit]!==undefined||s.work?.some(w=>w.key===orbit)||strategicDepositSites(s,key).length>1||strategicDepositHolder(s,p,key,'orbit')||aiPrefersColonyMine(e,p,key))continue;
   return {s,p};
  }
  return null;
@@ -1791,7 +1798,8 @@ function aiStrategicV2Research(e,branch){
  if(!strategicWorldV2())return null;
  for(const key of V2_STRATEGIC_IDS){
   const M=STRATEGIC[key],orbitTech=M.orbit?STRUCTS[M.orbit]?.tech:null;
-  const colony=aiStrategicSites(e,key).some(x=>strategicDepositPath(x.p)?.kind==='colony');
+  /* ÇIKARIM-TERRAFORM.0 A7: sınıf yolu yerine koloni tesisinin gerçekten kurulabildiği kendi kolonisi (habOnly + yatak kilidi) */
+  const colony=aiStrategicSites(e,key).some(x=>!strategicBuildingIssue(e,x.p,M.mine));
   for(const id of [M.extract,orbitTech]){
    if(!id||e.techs[id]||TECHS[id]?.b!==branch||!researchReady(e,id))continue;
    if(id===M.extract&&colony||id===orbitTech&&aiStrategicOrbitSite(e,key))return id;
@@ -1898,7 +1906,8 @@ function aiStrategicBuild(e){
   if(!material.mine||!e.techs[material.extract]||(e.res[key]||0)>=(material.sites?strategicBatch(key)*2:12))continue;
   /* UZAY-ALTYAPI.0 A5: sınıf kapılı koloni tesisi (habOnly) yalnız kolonileştirilebilir dünyadaki kendi yatağında kurulabilir;
      yalnız habitat kolonisi olan yatakta değerlendirme yapılmaz (sonuç zaten buildingOrderCost reddiydi). */
-  if(BUILDINGS[material.mine]?.habOnly&&!aiStrategicSites(e,key).some(x=>strategicDepositPath(x.p)?.kind==='colony'))continue;
+  /* ÇIKARIM-TERRAFORM.0 A7: sınıf yolu yerine kanonik koloni tesisi kapısı (habOnly yüzey kolonisi + yatak kilidi) */
+  if(!aiStrategicSites(e,key).some(x=>!strategicBuildingIssue(e,x.p,material.mine)))continue;
   if(material.sites&&(!(aiMaterialProject(e,key)||aiStrategicPlanned(e,key)&&!(key==='bio'&&['makine','litoit'].includes(RACES[e.race].bio)))||key==='bio'&&((e.res.yiy||0)<40||(e.inc.yiy||0)<2)))continue;
   const site=aiStrategicSites(e,key).find(x=>!x.s.cr&&!x.p.col.q?.length&&colonyStaffing(x.p.col)>=.65&&buildingOrderCost(e,x.p,material.mine));
   if(site&&e.res.ala>=100&&e.res.min-buildingCost(e,material.mine).min>=250&&queueBuilding(e,site.s,site.p,material.mine))return;
@@ -2358,7 +2367,9 @@ function aiTurn(e){
 function aiDepositColonyBonus(e,s,p){
  if(!e.ai||!p.strategic||!G.cfg.strategic||!strategicWorldV2()||!strategicDepositKnown(e,s,p))return 0;
  const key=p.strategic,M=STRATEGIC[key];
- if(strategicDepositPath(p)?.kind!=='colony'||!(e.techs[M.extract]||researchReady(e,M.extract))||!aiStrategicPlanned(e,key))return 0;
+ /* ÇIKARIM-TERRAFORM.0 A7: koloni tesisi kurulabilecek yüzey (sınıf yalnız kolonileştirme planı girdisi) ve yatak başka
+    yöntemle kilitli değil (yörünge tesisi / görevi varsa koloni sırasında yatak öne alınmaz; koloni kurmak serbest). */
+ if(!strategicDepositColonizable(p)||strategicDepositHolder(s,p,key,'colony')||!(e.techs[M.extract]||researchReady(e,M.extract))||!aiStrategicPlanned(e,key))return 0;
  if(key==='bio'&&['makine','litoit'].includes(RACES[e.race].bio))return 0;
  return 8;
 }
@@ -3361,7 +3372,8 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
     if(sys.owner===e.id&&(e.res.neu||0)>=strategicBatch('neu')&&allowed('notron_kale')&&karsilar('notron_kale'))return 'notron_kale';
     for(const p of sys.planets){
       const key=p.strategic,m=STRATEGIC[key];
-      if(m?.orbit&&aiStrategicNeed(e,key)&&allowed(m.orbit)&&karsilar(m.orbit)&&!aiMaterialOrbitInUse(e,key)&&(aiMaterialProject(e,key)||aiStrategicPlanned(e,key))){
+      /* ÇIKARIM-TERRAFORM.0 A7: sınıf kilidi yok (structAllowed kanonik); kendi kolonisinde koloni tesisi kurulabiliyorsa yeğlenir */
+      if(m?.orbit&&aiStrategicNeed(e,key)&&allowed(m.orbit)&&karsilar(m.orbit)&&!aiMaterialOrbitInUse(e,key)&&!aiPrefersColonyMine(e,p,key)&&(aiMaterialProject(e,key)||aiStrategicPlanned(e,key))){
         const upkeep=strategicOrbitalSites(e).reduce((sum,k)=>sum+STRATEGIC[k].energy,0);
         /* UZAY-ALTYAPI.0 A5: Biyomadde istasyonu ayda 2 yiyecek de ister; yiyecek geliri yetmiyorsa kurulmaz. */
         if((e.inc.ene||0)>=upkeep+m.energy+5&&(!m.food||(e.inc.yiy||0)>=m.food+2))return m.orbit;

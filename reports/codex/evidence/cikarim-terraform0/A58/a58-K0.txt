@@ -1,0 +1,75 @@
+✗ A5-1 · yaşanabilirlik %20 → %80 → %20 ve koloni kurulması: kolonileştirilebilir dünyadaki yörünge platformu her ay aynı üretir; koloni tesisi kilitli — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Nulllit Çıkarma Platformu zaten kurulu/. Input:
+
+'Bu yatakta Nulllit Çıkarma Platformu var (tek yatak, tek aktif üretim)'
+
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:35:118
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:12:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a58_test.js:12:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a58_test.js:29:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+  ↳ A5-2 {"terra":1,"dh":12,"qcr":0.75,"built":0,"strategic":"qcr","mine":0}
+✓ A5-2 · normal terraform kademesi (aylık gerçek yol) tamamlanınca yörünge tesisi ve yatak aynen; otomatik dönüşüm yok
+  ↳ A5-3 {"owner1":1,"e1":5,"o1":1,"owner2":0,"e2":6,"o2":1,"strategic":"nul","deposits":1}
+✓ A5-3 · fetih ve geri alma: yatak tesisi yeni sistem sahibine geçer (tek devir), eski sahip üretmez, yatak ve stok korunur
+✗ A5-4 · Gaia canlanması: parçalanmış yatak dünyası canlanınca yatak aynen (silinmez / yaratılmaz), mevcut yörünge tesisi üretime döner — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /zaten kurulu/. Input:
+
+'Bu yatakta Nulllit Çıkarma Platformu var (tek yatak, tek aktif üretim)'
+
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:65:9
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:12:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a58_test.js:12:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a58_test.js:58:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A6 · yöntem değişimi: koloni tesisi yıkımı (tek hurda iadesi) kilidi kaldırır, yörünge kurulur ve tek üretim; yörünge tesisi durdukça koloni tesisi reddedilir — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /zaten kurulu/. Input:
+
+'Kolonileştirilebilir dünya: yatak koloni tesisiyle (Nanomateryal İşleme Tesisi) işlenir'
+
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:76:9
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:12:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a58_test.js:12:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a58_test.js:69:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A7-1 · AI: kendi kolonisinde kurulabilir koloni tesisi yeğlenir (yörünge adayı yok), kolonisiz %20 kolonileştirilebilir yatakta yörünge seçilir — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+null !== 26
+
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:89:35
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:12:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a58_test.js:12:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a58_test.js:81:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ A7-2 · AI: yörünge görevi / tesisi olan yatakta ikinci tesis yok, koloni tesisi kuyruklanmaz; yörünge tesisli yatak koloni sırasında öne alınmaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:99:9
+    at /home/user/Star/tests/cikarim_terraform0_a58_test.js:12:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_a58_test.js:12:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_a58_test.js:93:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+GEÇEN: 2 KALAN: 5

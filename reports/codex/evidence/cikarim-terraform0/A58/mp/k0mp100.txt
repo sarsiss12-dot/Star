@@ -1,0 +1,18 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":172,"buildMs":190,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":242,"buildMs":254,"diff":[],"leak":[]}
+PASS CT0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"CT-A0-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":688,"buildMs":738,"diff":[],"leak":[]}
+SYNC {"label":"CT-A0-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":771,"buildMs":798,"diff":[],"leak":[]}
+PASS CT-A0 · host fikstürü: V2 dünya, B başkentine yakın üç sahipsiz sistem; X düşük, Z yüksek yaşanabilirlik (kolonileştirilebilir sınıf) Nulllit, Y B kolonisi
+FAIL CT-A8 · X düşük yaşanabilirlik: B gerçek pencereden Nulllit platformu emri (sınıf reddi yok), host kuyruğa alır, varışta tek ödeme, yapı ve aylık üretim
+AssertionError [ERR_ASSERTION]: onay kapalı: Kolonileştirilebilir dünya: yatak koloni tesisiyle (Nulllit Ocağı) işlenir
+FAIL CT-A8 · Z yüksek yaşanabilirlik, kolonisiz: kart iki seçenek (koloni gerekli / yörünge açık), host emri kabul; aynı cid tekrarı ikinci görev açmaz
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+FAIL CT-A8 · Y B kolonisi: kartta iki seçenek açık; B gerçek dokunuşla Nulllit Ocağı kuyruklar → yörünge görünür gerekçeyle kapanır, host önizleme / emir reddeder
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+PASS CT-A8 · C yetkisiz: B gemisiyle emir ve taranmamış X önizlemesi reddedilir; C aynasında X yatağı / B kuyruğu yok
+SYNC {"label":"CT-A8-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":67,"buildMs":82,"diff":[],"leak":[]}
+SYNC {"label":"CT-A8-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":117,"buildMs":122,"diff":[],"leak":[]}
+FAIL CT-A8 · kayıt → yeni oda: X yapı, Z görevi, Y kuyruk kilidi aynı; ay üretimi tek kez
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+GEÇEN: 3 KALAN: 4

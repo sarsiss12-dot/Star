@@ -21,7 +21,7 @@ const mk=()=>{const h=fresh(0,root);h.run(`G.cfg.strategic=true;STRATEGIC_V2_WOR
 
 test('C1 · madde 10: araştırma — kendi kolonisindeki yatak çıkarma, yörünge Aether, eldeki stok uygulama; kapalı / eski galaksi yok',()=>{
  const h=mk();
- h.run(`var n={};var q=site(20,'qcr','alp');n.none=aiStrategicResearch(A,'muh');colony(q.s,q.p);n.colonyExtract=aiStrategicResearch(A,'muh');
+ h.run(`var n={};var q=site(20,'qcr','alp');q.s.surv=[];n.noneHidden=aiStrategicResearch(A,'muh');q.s.surv=[A.id];n.none=aiStrategicResearch(A,'muh');colony(q.s,q.p);n.colonyExtract=aiStrategicResearch(A,'muh');
   A.techs.m_robot=true;var g=site(21,'aet','gaz');n.aetOrbit=aiStrategicResearch(A,'muh');
   g.s.surv=[];n.aetUnknown=aiStrategicResearch(A,'muh');g.s.surv=[A.id];
   G.sys[21].owner=0;n.aetForeign=aiStrategicResearch(A,'muh');G.sys[21].owner=-1;
@@ -30,7 +30,9 @@ test('C1 · madde 10: araştırma — kendi kolonisindeki yatak çıkarma, yör�
   STRATEGIC_V2_WORLDS.set(G.sys,false);n.legacyApply=(A.res.qcr=2,aiStrategicResearch(A,'fiz'));n.legacyPre=aiStrategicPrerequisite(A,'fiz');n.legacyV2=aiStrategicV2Research(A,'fiz');A.res.qcr=0;STRATEGIC_V2_WORLDS.set(G.sys,true);
   delete A.techs.m_robot;n.human=(G.emps[0].colonies.length,aiStrategicResearch(G.emps[0],'muh'));`);
  const n=J(h,'n');console.log('C1 '+JSON.stringify(n));
- assert.notEqual(n.none,'m_robot');assert.equal(n.colonyExtract,'m_robot');assert.equal(n.aetOrbit,'m_aether');
+ /* ÇIKARIM-TERRAFORM.0 A7: sınıf kilidi kalktı — kolonisiz ama taranmış kolonileştirilebilir yatak yörünge yoluyla çıkarma
+    araştırmasını açar; taranmamış yatak açmaz. */
+ assert.notEqual(n.noneHidden,'m_robot');assert.equal(n.none,'m_robot');assert.equal(n.colonyExtract,'m_robot');assert.equal(n.aetOrbit,'m_aether');
  assert.notEqual(n.aetUnknown,'m_aether');assert.notEqual(n.aetForeign,'m_aether');
  assert.equal(n.apply,'f_sensor');assert.notEqual(n.applyNoStock,'f_sensor');assert.equal(n.closed,null);assert.equal(n.legacyV2,null);assert.equal(n.legacyApply,n.legacyPre,'eski galaksi: yalnız eski pilot önkoşul yolu');assert.equal(n.human,null);
 });
