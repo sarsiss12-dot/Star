@@ -1,0 +1,64 @@
+[
+  {
+    "stage": "B",
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "before": [
+      "event"
+    ],
+    "hidden": [
+      "event",
+      "anomaly"
+    ],
+    "archived": [
+      "aideal",
+      "fedvote"
+    ],
+    "expanded": {
+      "x": 38,
+      "y": 90,
+      "width": 408,
+      "height": 214
+    },
+    "toast": {
+      "x": 323.8984375,
+      "y": 44,
+      "width": 152.203125,
+      "height": 42
+    },
+    "zeroSpeed": true,
+    "decisionOnce": true
+  },
+  {
+    "stage": "B",
+    "width": 1280,
+    "height": 720,
+    "touch": false,
+    "before": [
+      "event"
+    ],
+    "hidden": [
+      "event",
+      "anomaly"
+    ],
+    "archived": [
+      "aideal",
+      "fedvote"
+    ],
+    "expanded": {
+      "x": 273,
+      "y": 98,
+      "width": 423,
+      "height": 214
+    },
+    "toast": {
+      "x": 563.8984375,
+      "y": 52,
+      "width": 152.203125,
+      "height": 42
+    },
+    "zeroSpeed": true,
+    "decisionOnce": true
+  }
+]

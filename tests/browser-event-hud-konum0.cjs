@@ -196,6 +196,8 @@ async function stageB(page,touch){
  const choices=page.locator('#inbox .nOptions.expanded [data-a="noteChoice"]');
  await choices.last().waitFor();
  await page.evaluate(()=>UI.mapToast('Siyasi','Harita modu sınaması'));
+ await page.waitForFunction(()=>$('mapToast').classList.contains('show')&&
+   $('mapToast').getAnimations().every(a=>a.playState==='finished'));
  await page.waitForFunction(()=>{
   const toast=$('mapToast').getBoundingClientRect(),r=$('eventHud').getBoundingClientRect();
   return $('mapToast').classList.contains('show')&&r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&
@@ -207,6 +209,8 @@ async function stageB(page,touch){
   return !!document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('[data-a="noteChoice"]');
  });
  const expanded=await box(page,'eventHud'),toast=await box(page,'mapToast');
+ assert(expanded.x>=toast.x+toast.width-1||expanded.x+expanded.width<=toast.x+1||
+   expanded.y>=toast.y+toast.height-1||expanded.y+expanded.height<=toast.y+1,JSON.stringify({expanded,toast}));
  await hit(options);await settled(page);
  await page.evaluate(()=>$('mapToast').classList.remove('show'));await settled(page);
  assert.deepEqual(await snap(),before);
