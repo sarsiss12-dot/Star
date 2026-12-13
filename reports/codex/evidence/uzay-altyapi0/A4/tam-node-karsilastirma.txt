@@ -1,0 +1,4 @@
+Karşılaştırma tabanı: #115 aday tam koşusunun FAIL listesi (22 paket; scratch candC-fail.txt)
+yeni FAIL: stratejik_kaynak_pilot0_test K2/K3, K4 (eski galakside Nulllit sınıf kapısı) → main.js strategicDepositPath + economy.js strategicBuildingIssue V2 kapısıyla düzeltildi, yeniden 9/0
+listede olup burada geçen: save8_genel_onarim0_test (tabanda 11/1, burada 12/0; taban listesi #115 son düzeltmesinden önce alınmış olabilir, ayrıca doğrulanmadı)
+Diğer 21 FAIL paket iki listede aynı.

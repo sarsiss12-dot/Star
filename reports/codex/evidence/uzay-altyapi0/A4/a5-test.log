@@ -1,0 +1,13 @@
+  ↳ A5-nul {"pick":"nul_platformu","lowEnergy":"tersane_h","foreign":null,"unknown":"tersane_h","stocked":"tersane_h","noTech":"tersane_h","colonizable":"tersane_h","off":"tersane_h"}
+✓ A5-nul yörünge · aiPickStruct nul_platformu seçer; düşük enerji / yabancı / taranmamış / araştırmasız / stoklu seçmez
+  ↳ A5-nan {"pick":"nano_madeni","lowEnergy":"tersane_h","foreign":null,"unknown":"tersane_h","stocked":"tersane_h","noTech":"tersane_h","colonizable":"tersane_h","off":"tersane_h"}
+✓ A5-nan yörünge · aiPickStruct nano_madeni seçer; düşük enerji / yabancı / taranmamış / araştırmasız / stoklu seçmez
+  ↳ A5-bio {"pick":"biyomadde_istasyonu","lowEnergy":"tersane_h","noFood":"tersane_h","foreign":null,"unknown":"tersane_h","stocked":"tersane_h","noTech":"tersane_h","colonizable":"tersane_h","off":"tersane_h"}
+✓ A5-bio yörünge · aiPickStruct biyomadde_istasyonu seçer; düşük enerji / yabancı / taranmamış / araştırmasız / stoklu / yiyeceksiz seçmez
+  ↳ A5-neu {"queued":1,"habitat":0}
+✓ A5-neu koloni · aiStrategicBuild notron_isleme kuyruklar; habitat kolonisinde / araştırmasız / kapalı kuyruklamaz
+  ↳ A5-exp {"queued":1,"habitat":0}
+✓ A5-exp koloni · aiStrategicBuild plazma_ayirici kuyruklar; habitat kolonisinde / araştırmasız / kapalı kuyruklamaz
+  ↳ A5-araştırma {"nul":{"want":"m_nullit","got":["m_nullit",null,null,null]},"neu":{"want":"m_dokum","got":["m_dokum",null,null,null]},"exp":{"want":"f_reaktor","got":[null,"f_reaktor",null,null]},"nan":{"want":"m_robot","got":["m_robot",null,null,null]},"bio":{"want":"t_tarim","got":[null,null,null,"t_tarim"]}}
+✓ A5-araştırma · yatak yalnız yeni yolla işlenebilirken aiStrategicResearch çıkarma araştırmasını seçer (nul cor, neu col, exp col, nan cor, bio cor)
+GEÇEN: 6 KALAN: 0

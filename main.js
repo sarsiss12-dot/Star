@@ -76,13 +76,13 @@ const RES = {
 };
 const BASE_RESOURCE_IDS = Object.freeze(Object.keys(RES));
 const STRATEGIC = Object.freeze({
-  nul:{n:'Nulllit',k:'NUL',c:'#9bb7ff',ico:'✧',terrain:'hab',mine:'nullit_ocagi',extract:'m_nullit',apply:'f_hiperkalkan',rate:1},
+  nul:{n:'Nulllit',k:'NUL',c:'#9bb7ff',ico:'✧',terrain:'hab',mine:'nullit_ocagi',extract:'m_nullit',apply:'f_hiperkalkan',rate:1,orbit:'nul_platformu',energy:6},
   aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',fallback:'olu',mine:'aether_ayirici',orbit:'aether_toplayici',extract:'m_aether',apply:'f_aether',rate:1.25,energy:7},
   qcr:{n:'Kuantum Kristali',k:'KUA',c:'#c6b1ff',ico:'◇',sites:[['buz'],['cor','alp','kut']],mine:'kuantum_ocagi',orbit:'kuantum_madeni',extract:'m_robot',apply:'f_sensor',project:'kuantum_lab',amount:3,rate:0.75,energy:5},
-  neu:{n:'Nötroniyum',k:'NÖT',c:'#c6d2e3',ico:'▣',sites:[['ast'],['cor','vol']],orbit:'notron_platformu',extract:'m_dokum',apply:'m_zirh2',project:'notron_kale',amount:4,rate:0.5,energy:8},
-  nan:{n:'Nanomateryal',k:'NAN',c:'#ffd195',ico:'✣',sites:[['mak','kur','col'],['sav','tun','alp']],mine:'nano_isleme',extract:'m_robot',apply:'m_dokum',project:'nano_dokum',amount:3,rate:1},
-  exp:{n:'Egzotik Plazma',k:'PLZ',c:'#ff8f82',ico:'ϟ',sites:[['gaz','bzd'],['vol','tok']],orbit:'plazma_toplayici',extract:'f_reaktor',apply:'f_sensor',project:'plazma_hucresi',amount:3,rate:1.25,energy:7},
-  bio:{n:'Biyomadde',k:'BİY',c:'#9be8a7',ico:'✿',sites:[['oky','tro','sul','gay'],['sav','col','kur']],mine:'biyomadde_tesisi',extract:'t_tarim',apply:'t_yonetim',project:'biyomadde_bahcesi',amount:3,rate:1.5}
+  neu:{n:'Nötroniyum',k:'NÖT',c:'#c6d2e3',ico:'▣',sites:[['ast'],['cor','vol']],mine:'notron_isleme',orbit:'notron_platformu',extract:'m_dokum',apply:'m_zirh2',project:'notron_kale',amount:4,rate:0.5,energy:8},
+  nan:{n:'Nanomateryal',k:'NAN',c:'#ffd195',ico:'✣',sites:[['mak','kur','col'],['sav','tun','alp']],mine:'nano_isleme',orbit:'nano_madeni',extract:'m_robot',apply:'m_dokum',project:'nano_dokum',amount:3,rate:1,energy:6},
+  exp:{n:'Egzotik Plazma',k:'PLZ',c:'#ff8f82',ico:'ϟ',sites:[['gaz','bzd'],['vol','tok']],mine:'plazma_ayirici',orbit:'plazma_toplayici',extract:'f_reaktor',apply:'f_sensor',project:'plazma_hucresi',amount:3,rate:1.25,energy:7},
+  bio:{n:'Biyomadde',k:'BİY',c:'#9be8a7',ico:'✿',sites:[['oky','tro','sul','gay'],['sav','col','kur']],mine:'biyomadde_tesisi',orbit:'biyomadde_istasyonu',extract:'t_tarim',apply:'t_yonetim',project:'biyomadde_bahcesi',amount:3,rate:1.5,energy:4,food:2}
 });
 const STRATEGIC_IDS = Object.freeze(Object.keys(STRATEGIC));
 const PILOT_STRATEGIC_IDS = Object.freeze(['nul','aet']);
@@ -120,14 +120,19 @@ function strategicDepositColonizable(pl){return !!pl&&PLANETS[pl.t]?.k==='hab';}
 function strategicDepositPlanet(sys,key){return sys?.planets.find(p=>p.strategic===key&&!p.shattered)||null;}
 function strategicDepositPath(pl){
   const m=STRATEGIC[pl?.strategic];if(!m)return null;
-  if(m.mine&&(strategicDepositColonizable(pl)||!m.orbit))return {kind:'colony',key:m.mine};
-  return m.orbit?{kind:'orbit',key:m.orbit}:null;
+  /* UZAY-ALTYAPI.0 A4: yedi materyalin her birinde iki yol var; yol yalnız gezegen sınıfından (eski "yörünge yoksa koloni"
+     geri dönüşü kalktı). Eski kayıttaki ters yol tesisi silinmez ve üretir (strategicExtraction / rebuildStructIndex yolu sormaz). */
+  /* Eski (V2 olmayan) galakside yörünge tesisi yolu kapalıdır: pilot Nulllit yatağı orada eskisi gibi koloni ocağıyla işlenir. */
+  const colony=strategicDepositColonizable(pl)||pl.strategic==='nul'&&!strategicWorldV2(),key=colony?m.mine:m.orbit;
+  return key?{kind:colony?'colony':'orbit',key}:null;
 }
 function strategicColonyMineActive(pl,key){const m=STRATEGIC[key];return !!(m?.mine&&pl?.col?.b?.[m.mine]>0);}
 function strategicStructInfo(e,key){
   const S=STRUCTS[key],m=STRATEGIC[S?.deposit];if(!m)return null;
   const days=Math.round(S.ay*30/(1+(e?.mods?.buildMul||0)));
-  return 'Süre '+days+' gün · Araştırma: '+TECHS[S.tech].n+(e?.techs?.[S.tech]?' ✓':' (eksik)')+' · Verim '+m.rate+' '+m.n+'/ay · Bakım '+m.energy+' enerji/ay · Kurulmadan üretim yok';
+  /* UZAY-ALTYAPI.0 A4: kartta bedel de görünür (structCost: devletin inşaat indirimi dahil, startStruct'ın aldığı tutar). */
+  const cost=e?.mods?structCost(e,key):S.c,bedel='Bedel '+Math.ceil(cost.min||0)+' Mineral · '+Math.ceil(cost.ala||0)+' Alaşım';
+  return 'Süre '+days+' gün · '+bedel+' · Araştırma: '+TECHS[S.tech].n+(e?.techs?.[S.tech]?' ✓':' (eksik)')+' · Verim '+m.rate+' '+m.n+'/ay · Bakım '+m.energy+' enerji'+(m.food?' + '+m.food+' yiyecek':'')+'/ay · Kurulmadan üretim yok';
 }
 /* kaynak rozeti — her yerde aynı görünsün */
 function resTag(r, v){
@@ -325,15 +330,15 @@ const BUILDINGS = {
   fabrika:{n:'Tüketim Fabrikası', c:{min:170}, up:2, g:{tuk:6}, u:{min:4}, max:5,
            d:'Nüfusun ihtiyaç duyduğu tüketim mallarını üretir.'},
   liman  :{n:'Ticaret Limanı',     c:{min:180}, up:0, g:{ene:4,etk:.4}, max:3, d:'Enerji ve etki üretir, ticaret ağı kapasitesini +2 artırır.'},
-  nullit_ocagi:{n:'Nulllit Ocağı',c:{min:180,ala:30},up:2,g:{},max:1,tech:'m_nullit',deposit:'nul',d:'Nulllit yatağında ayda 1 birim. İşgücüne göre azalır.'},
+  nullit_ocagi:{habOnly:true,n:'Nulllit Ocağı',c:{min:180,ala:30},up:2,g:{},max:1,tech:'m_nullit',deposit:'nul',d:'Nulllit yatağında ayda 1 birim. İşgücüne göre azalır.'},
   aether_ayirici:{n:'Aether Ayırıcısı',c:{min:220,ala:35},up:3,g:{},max:1,tech:'m_aether',deposit:'aet',d:'Aether yatağında ayda 1,25 birim. İşgücüne göre azalır.'},
   aether_reaktor:{n:'Aether Reaktörü',c:{min:240,ala:45,aet:3},up:1,g:{ene:12,ara:4},max:1,tech:'f_aether',strategic:true,d:'Ayda 12 enerji ve 4 araştırma üretir. İnşa sırasında 3 Aether Gazı tüketir.'},
   kuantum_lab:{materialV2:true,n:'Kuantum Ölçüm Laboratuvarı',c:{min:200,ala:35,qcr:3},up:3,g:{ara:9},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 9 araştırma. İnşa ederken 3 Kuantum Kristali harcar.'},
-  nano_isleme:{materialV2:true,n:'Nanomateryal İşleme Tesisi',c:{min:150,ala:35},up:3,g:{},max:1,tech:'m_robot',deposit:'nan',d:'Ayda 1 Nanomateryal. Gezegenin işgücüne bağlı.'},
+  nano_isleme:{materialV2:true,habOnly:true,n:'Nanomateryal İşleme Tesisi',c:{min:150,ala:35},up:3,g:{},max:1,tech:'m_robot',deposit:'nan',d:'Ayda 1 Nanomateryal. Gezegenin işgücüne bağlı.'},
   nano_dokum:{materialV2:true,n:'Nanolif Döküm Hattı',c:{min:180,ala:40,nan:3},up:3,g:{ala:7},u:{min:5},max:1,tech:'m_dokum',strategic:true,d:'Tam işgücünde ayda 5 mineral işler ve 7 alaşım üretir. İnşa ederken 3 Nanomateryal harcar.'},
   plazma_hucresi:{materialV2:true,n:'Plazma Depolama Hücresi',c:{min:210,ala:45,exp:3},up:2,g:{ene:18},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 18 enerji. İnşa ederken 3 Egzotik Plazma harcar.'},
   kuantum_ocagi:{materialV2:true,habOnly:true,n:'Kuantum Kristali Ocağı',c:{min:190,ala:40},up:3,g:{},max:1,tech:'m_robot',deposit:'qcr',d:'Kolonileştirilebilir dünyadaki Kuantum Kristali yatağında ayda 0,75 kristal. Gezegenin işgücüne bağlı.'},
-  biyomadde_tesisi:{materialV2:true,n:'Biyomadde Kültür Tesisi',c:{min:130,ala:25},up:2,g:{},max:1,tech:'t_tarim',deposit:'bio',d:'Ayda 1,5 Biyomadde; üretim için 2 yiyecek gerekir. Gezegenin işgücüne bağlı.'},
+  biyomadde_tesisi:{materialV2:true,habOnly:true,n:'Biyomadde Kültür Tesisi',c:{min:130,ala:25},up:2,g:{},max:1,tech:'t_tarim',deposit:'bio',d:'Ayda 1,5 Biyomadde; üretim için 2 yiyecek gerekir. Gezegenin işgücüne bağlı.'},
   biyomadde_bahcesi:{materialV2:true,n:'Kapalı Yaşam Bahçesi',c:{min:160,ala:25,bio:3},up:2,g:{yiy:12},max:1,tech:'t_yonetim',strategic:true,d:'Tam işgücünde ayda 12 yiyecek. İnşa ederken 3 Biyomadde harcar.'}
 };
 
@@ -440,6 +445,13 @@ Object.assign(BUILDINGS,{
  sinaps_m:{n:'Sinaps Merkezi',c:{min:270,ala:40},up:3,g:{ara:8},u:{yiy:3},max:1,tech:'x_hive',d:'Temel +8 bilim; 3 yiyecek ve 3 enerji bakım. İşgücü/üretim çarpanları uygulanır.'},
  derin_s:{n:'Derin Sondaj',c:{min:280,ala:50},up:4,g:{min:12},max:1,tech:'x_lithoid',d:'Temel +12 mineral; 4 enerji bakım. İşgücü/üretim çarpanları uygulanır.'},
  biyom_b:{n:'Biyom Bahçesi',c:{min:260,ala:35},up:3,g:{yiy:10,ara:2},max:1,tech:'x_biome',d:'Temel +10 yiyecek ve +2 bilim; 3 enerji bakım. İşgücü/üretim çarpanları uygulanır.'}
+});
+/* UZAY-ALTYAPI.0 A4: kolonileştirilebilir dünyadaki Nötroniyum / Egzotik Plazma yatağının koloni tesisleri (yalnız V2 galaksisi,
+   yalnız kolonileştirilebilir sınıf). Bedel / bakım yörünge eşdeğerinden (#115 denge tablosu: koloni yolu daha kısa sürer, daha az
+   enerji ister, işgücüne bağlıdır). Mevcut anahtarların sırası değişmez (sona eklenir). */
+Object.assign(BUILDINGS,{
+ notron_isleme:{materialV2:true,habOnly:true,n:'Nötroniyum İşleme Tesisi',c:{min:250,ala:60},up:4,g:{},max:1,tech:'m_dokum',deposit:'neu',d:'Kolonileştirilebilir dünyadaki Nötroniyum yatağında ayda 0,5 Nötroniyum. Gezegenin işgücüne bağlı.'},
+ plazma_ayirici:{materialV2:true,habOnly:true,n:'Plazma Ayırıcısı',c:{min:200,ala:40},up:3,g:{},max:1,tech:'f_reaktor',deposit:'exp',d:'Kolonileştirilebilir dünyadaki Egzotik Plazma yatağında ayda 1,25 plazma. Gezegenin işgücüne bağlı.'}
 });
 
 const STANCE = {
@@ -5570,7 +5582,7 @@ const STRUCTS = {
               d:'Yörüngeden bilimsel gözlem yapar.'},
   role     :{n:'Hiper Röle',            ico:'📡', c:{min:300, ala:80}, ay:10,
               on:['sys'], sp:'role',
-              d:'Röle ağındaki filoların hızını +%40 artırır.'},
+              d:'Devletin bütün filolarına +%40 hız (diğer hız bonuslarına eklenir; başka bonus yoksa yolculuk süresi 1/1,4 → yaklaşık %29 kısalır). Röle nerede olursa olsun etkili; birden çok röle üst üste binmez.'},
   karakol  :{n:'Sınır Karakolu',        ico:'🚩', c:{min:180, ala:30}, ay:6,
               on:['sys'], sp:'claim',
               d:'Sahipsiz sistemi sahiplenir ve sınır erişimini genişletir.'},
@@ -5588,7 +5600,7 @@ const STRUCTS = {
               d:'Koloni olmadan bu sistemde gemi inşa yuvası açar.'},
   kapi     :{n:'Yıldız Kapısı',         ico:'🌀', c:{min:900, ala:380}, ay:20,
               on:['sys'], sp:'gate', mega:1,
-              d:'MEGA YAPI · İzinli iki kapı arasında 0,1 rota mesafeli çok hızlı geçiş; kapı ve komşusu tam ikmal sağlar. Galaksi ayarı kapalıysa inşa ve kullanım yok.'},
+              d:'MEGA YAPI · İzinli iki kapı arasında 0,1 rota mesafeli çok hızlı geçiş (filo, takviye ve ikmal yolu). Kapının durduğu kendi / müttefik sistem zaten ikmal noktasıdır; kapı ek ikmal yalnız vasal ile derebeyi arasında sağlar. Kapı yalnız sahiplenilmiş sistemde çalışır (sahipsiz sistemde önce Sınır Karakolu). Galaksi ayarı kapalıysa inşa ve kullanım yok.'},
   /* ═══ FAZ 49: PANOPTİKON ═══ */
   panopt   :{n:'Panoptikon',            ico:'🛰', c:{min:1400, ala:520, ara:600}, ay:26,
               on:['sys'], sp:'panopt', mega:1,
@@ -5604,6 +5616,13 @@ const STRUCTS = {
               on:['star'], sp:'dyson', mega:1,
               d:'MEGA YAPI · Yıldızı kuşatır, devasa enerji üretir (+45 enerji).'}
 };
+/* UZAY-ALTYAPI.0 A4: kolonileştirilemeyen dünyadaki Nulllit / Nanomateryal / Biyomadde yataklarının yörünge tesisleri (inşaat
+   gemisi, kolonisiz). Sona eklenir: mevcut yapıların sırası (arayüz / AI taraması) değişmez. */
+Object.assign(STRUCTS,{
+  nul_platformu:{n:'Nulllit Çıkarma Platformu',ico:'✧',c:{min:200,ala:40},ay:8,on:['sys'],tech:'m_nullit',deposit:'nul',d:'Kolonileştirilemeyen dünyadaki taranmış Nulllit yatağının yörüngesinden ayda 1 Nulllit. Ayda 6 enerji.'},
+  nano_madeni:{n:'Nanomateryal Yörünge Madeni',ico:'✣',c:{min:170,ala:40},ay:7,on:['sys'],tech:'m_robot',deposit:'nan',d:'Kolonileştirilemeyen dünyadaki taranmış Nanomateryal yatağının yörüngesinden ayda 1 Nanomateryal. Ayda 6 enerji.'},
+  biyomadde_istasyonu:{n:'Biyomadde Toplama İstasyonu',ico:'✿',c:{min:150,ala:30},ay:6,on:['sys'],tech:'t_tarim',deposit:'bio',d:'Kolonileştirilemeyen dünyadaki taranmış Biyomadde yatağının yörüngesinden ayda 1,5 Biyomadde. Ayda 4 enerji ve 2 yiyecek.'}
+});
 
 function structAllowed(e, sys, key){
   const S = STRUCTS[key];

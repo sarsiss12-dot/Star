@@ -2640,7 +2640,7 @@ const UI = {
         const built=current&&(mineBuilt||orbitOwner!==undefined);
         const legacy=current&&(orbitWay?mineBuilt:orbitOwner!==undefined);
         const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':built?(legacy?'Eski tesis kurulu':'Tesis kurulu'):orbitWay?'İnşaat gemisi gerekli':pl.col?'Tesis kurulabilir':'Koloni gerekli';
-        const way=orbitWay?'Kolonileştirilemez dünya · inşaat gemisi, '+STRUCTS[ore.orbit].ay+' ay · '+ore.energy+' enerji/ay'+(pl.strategic==='aet'?' · habitat gerekmez':''):'Kolonileştirilebilir dünya · koloni, işgücü ve enerji bakımı';
+        const way=orbitWay?'Kolonileştirilemez dünya · inşaat gemisi, '+STRUCTS[ore.orbit].ay+' ay · '+ore.energy+' enerji'+(ore.food?' + '+ore.food+' yiyecek':'')+'/ay'+(pl.strategic==='aet'?' · habitat gerekmez':''):'Kolonileştirilebilir dünya · koloni, işgücü ve enerji bakımı';
         const tech=orbitWay?STRUCTS[ore.orbit].tech:BUILDINGS[ore.mine].tech;
         h+=`<div class="mini materialDeposit" data-way="${orbitWay?'orbit':'colony'}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[tech].n)}${e.techs[tech]?'':' 🔒'}</div>`;
       }

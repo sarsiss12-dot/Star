@@ -1,0 +1,28 @@
+FAIL A1-1 · not defteri şeffaf: dolu kolonide aiDemolitionChoice / aiMaterialProject(replace) aynı sonuç, Save8 + RNG aynı
+SyntaxError: "[object Object]" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at /home/user/Star/tests/uzay_altyapi0_a1_test.js:17:17
+    at test (/home/user/Star/tests/uzay_altyapi0_a1_test.js:11:36)
+    at Object.<anonymous> (/home/user/Star/tests/uzay_altyapi0_a1_test.js:15:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+FAIL A1-2 · aiViewCached: aiView sonrası doğru; gün / filo sayısı değişince yanlış
+SyntaxError: "[object Object]" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at /home/user/Star/tests/uzay_altyapi0_a1_test.js:31:15
+    at test (/home/user/Star/tests/uzay_altyapi0_a1_test.js:11:36)
+    at Object.<anonymous> (/home/user/Star/tests/uzay_altyapi0_a1_test.js:29:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+PASS A1-3 · K0 (#115) ile orta/6 seed 11 48 ay Save8 + RNG birebir; ön denetim / not defteri çalıştı {"try":0,"fresh":1517}
+PASS A1-3 · K0 (#115) ile ulu/9 seed 404 36 ay Save8 + RNG birebir; ön denetim / not defteri çalıştı {"try":0,"fresh":1221}
+GEÇEN: 2 KALAN: 2
+EXIT 1

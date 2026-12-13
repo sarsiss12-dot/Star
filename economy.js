@@ -1155,6 +1155,9 @@ function strategicExtraction(e){
   for(const key of strategicOrbitalSites(e)){
     const material=STRATEGIC[key];
     if(e.res.ene<material.energy)continue;
+    /* UZAY-ALTYAPI.0 A4: Biyomadde yörünge istasyonu koloni tesisi gibi 2 yiyecek ister (işgücü yok: tam verim); yoksa üretmez. */
+    if(material.food&&(e.res.yiy||0)<material.food)continue;
+    if(material.food)e.res.yiy-=material.food;
     e.res.ene-=material.energy;
     e.res[key]=Math.min(Number.MAX_SAFE_INTEGER,(e.res[key]??0)+material.rate);
     extracted=true;
@@ -1165,7 +1168,7 @@ function strategicExtraction(e){
 function strategicBuildingIssue(e,pl,key){
   const B=BUILDINGS[key];if(!B?.deposit)return null;
   if(!G.cfg.strategic||pl?.strategic!==B.deposit)return 'Bu konumda gerekli stratejik yatak yok';
-  if(B.habOnly&&!strategicDepositColonizable(pl))return 'Kolonileştirilemeyen dünya: yatak inşaat gemisinin yörünge tesisiyle işlenir';
+  if(B.habOnly&&!strategicDepositColonizable(pl)&&!(B.deposit==='nul'&&!strategicWorldV2()))return 'Kolonileştirilemeyen dünya: yatak inşaat gemisinin yörünge tesisiyle işlenir';
   const orbit=STRATEGIC[B.deposit].orbit;if(!orbit)return null;
   const c=e.colonies.find(c=>G.sys[c.s]?.planets[c.p]===pl),sys=c?G.sys[c.s]:G.sys.find(s=>s.planets.includes(pl));
   if(sys&&(sys.built?.[orbit]===e.id||sys.work?.some(w=>w.key===orbit&&w.e===e.id)))return 'Bu yatakta '+STRUCTS[orbit].n+' var (tek yatak, tek aktif üretim)';

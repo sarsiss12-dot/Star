@@ -1756,7 +1756,8 @@ function aiStrategicResearch(e,branch){
   const material=STRATEGIC[key],id=branch==='muh'?material.extract:material.apply;
   if(!researchReady(e,id))continue;
   const local=aiStrategicSites(e,key);
-  if(branch==='muh'?local.length||key==='aet'&&(aiStrategicHabitat(e)||strategicWorldV2()&&aiStrategicOrbitSite(e,'aet')):local.some(x=>x.p.col.b[material.mine])||!aiStrategicNeed(e,key)||tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return id;
+  /* UZAY-ALTYAPI.0 A5: kolonileştirilemeyen dünyadaki Nulllit yatağı yeni yörünge platformuyla işlenir (doğal dağılımda yok). */
+  if(branch==='muh'?local.length||key==='aet'&&(aiStrategicHabitat(e)||strategicWorldV2()&&aiStrategicOrbitSite(e,'aet'))||key==='nul'&&strategicWorldV2()&&aiStrategicOrbitSite(e,'nul'):local.some(x=>x.p.col.b[material.mine])||!aiStrategicNeed(e,key)||tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return id;
  }
  const v2=aiStrategicV2Research(e,branch);if(v2)return v2;
  return branch==='top'?null:aiStrategicPrerequisite(e,branch);
@@ -1895,6 +1896,9 @@ function aiStrategicBuild(e){
  for(const key of STRATEGIC_IDS){
   const material=STRATEGIC[key];
   if(!material.mine||!e.techs[material.extract]||(e.res[key]||0)>=(material.sites?strategicBatch(key)*2:12))continue;
+  /* UZAY-ALTYAPI.0 A5: sınıf kapılı koloni tesisi (habOnly) yalnız kolonileştirilebilir dünyadaki kendi yatağında kurulabilir;
+     yalnız habitat kolonisi olan yatakta değerlendirme yapılmaz (sonuç zaten buildingOrderCost reddiydi). */
+  if(BUILDINGS[material.mine]?.habOnly&&!aiStrategicSites(e,key).some(x=>strategicDepositPath(x.p)?.kind==='colony'))continue;
   if(material.sites&&(!(aiMaterialProject(e,key)||aiStrategicPlanned(e,key)&&!(key==='bio'&&['makine','litoit'].includes(RACES[e.race].bio)))||key==='bio'&&((e.res.yiy||0)<40||(e.inc.yiy||0)<2)))continue;
   const site=aiStrategicSites(e,key).find(x=>!x.s.cr&&!x.p.col.q?.length&&colonyStaffing(x.p.col)>=.65&&buildingOrderCost(e,x.p,material.mine));
   if(site&&e.res.ala>=100&&e.res.min-buildingCost(e,material.mine).min>=250&&queueBuilding(e,site.s,site.p,material.mine))return;
@@ -3359,7 +3363,8 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
       const key=p.strategic,m=STRATEGIC[key];
       if(m?.orbit&&aiStrategicNeed(e,key)&&allowed(m.orbit)&&karsilar(m.orbit)&&!aiMaterialOrbitInUse(e,key)&&(aiMaterialProject(e,key)||aiStrategicPlanned(e,key))){
         const upkeep=strategicOrbitalSites(e).reduce((sum,k)=>sum+STRATEGIC[k].energy,0);
-        if((e.inc.ene||0)>=upkeep+m.energy+5)return m.orbit;
+        /* UZAY-ALTYAPI.0 A5: Biyomadde istasyonu ayda 2 yiyecek de ister; yiyecek geliri yetmiyorsa kurulmaz. */
+        if((e.inc.ene||0)>=upkeep+m.energy+5&&(!m.food||(e.inc.yiy||0)>=m.food+2))return m.orbit;
       }
     }
   }

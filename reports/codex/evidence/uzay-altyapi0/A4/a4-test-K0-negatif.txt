@@ -1,0 +1,25 @@
+✗ A4-0 · her materyalde iki yol tanımlı; yol yalnız gezegen sınıfından; beş yeni yapı tablolarda, sıra sona eklendi — Assertio
+✗ A4-nul koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapal�
+✗ A4-nul yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım
+✗ A4-nul yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim — AssertionError [ER
+✓ A4-aet koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapal�
+✗ A4-aet yörünge yolu · gaz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım
+✓ A4-aet yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) İSTİSNA (Aether habitat yolu korunur); çift tesis tek
+✓ A4-qcr koloni yolu · alp: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapal�
+✗ A4-qcr yörünge yolu · buz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım
+✓ A4-qcr yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+✗ A4-neu koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapal�
+✗ A4-neu yörünge yolu · ast: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım
+✗ A4-neu yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim — AssertionError [ER
+✗ A4-nan koloni yolu · mak: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapal�
+✗ A4-nan yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım
+✗ A4-nan yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim — AssertionError [ER
+✗ A4-exp koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapal�
+✗ A4-exp yörünge yolu · gaz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım
+✗ A4-exp yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim — AssertionError [ER
+✗ A4-bio koloni yolu · oky: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapal�
+✗ A4-bio yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım
+✗ A4-bio yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim — AssertionError [ER
+✗ A4-eski · kolonileştirilebilir yataktaki eski yörünge tesisi (koloni tesisi yokken) üretmeye devam eder; yeni emir reddedilir — e
+✓ A4-doğal · yeni beş yapının yolu doğal yatak dağılımında hiç yok (100/9 ve 500/16, seed 11/404/123) — doğal kanıt değil,
+GEÇEN: 5 KALAN: 19
