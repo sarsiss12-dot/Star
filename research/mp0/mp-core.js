@@ -512,9 +512,35 @@ function createHost(opts){
     for(const [v,t,o] of C){const sy=G.sys[t];if(!Commerce.known(e,sy))continue;if(intelOf(e,o.id)>=2)return v;
       if(e===G.p){if(pVis(sy))return v;continue;}if(!vis)vis=seen();if(vis.has(t))return v;}
     return 0;}
+  /* FED-HARITA-TICARET-UX.0 (36): misafirin borsa satırındaki rota / ETA mevcut 'mkt' görünümünde yetkili alan olarak (yeni ağ komutu yok):
+     host'un kanonik Commerce.boardRouteInfo'su (SP / host paneliyle aynı hesap, pure() içinde). Yalnız boardView'in izleyiciye verdiği satırlar:
+     açık yabancı ilanda izleyici teklifçi (karşılık = kendi canlı teklifi, sabit fiyat ya da boardProbePay — ui.js boardHtml ile aynı), kendi açık
+     ilanında canlı (pending / agreed) teklifçiler. Alan {rev,day,r,v,eta,hops} ya da {rev,day,r,v,why}: plan / kapasite / bacak gitmez; gerekçede
+     izleyicinin temas kurmadığı devletin adı geçerse genel metin. Oturumluk önbellek (Save8 / paket dışı): aynı izleyici + ilan + rev + teklifçi +
+     karşılık 5 oyun günü yeniden hesaplanmaz; yayın başına izleyici için en çok 8 yeni hesap (kalan satırda eski değer yaşıyla ya da alan yok →
+     misafirde "bilinmiyor / yeniden hesaplanıyor"). Kare başına rota sorgusu yok. */
+  const BOARD_ROUTE=new Map(),BOARD_ROUTE_MAX=2048;
+  function boardRouteFor(e,L,bidder,pay,budget){
+    const C=Commerce,k=e.id+'|'+L.id+'|'+(L.rev|0)+'|'+bidder+'|'+pay.r+':'+pay.v,d=Math.floor(G.day),c=BOARD_ROUTE.get(k);
+    if(c&&d-c.day<5)return c.x;
+    const old=c?c.x:null;if(budget.n<=0)return old;budget.n--;
+    const L0=(C.boardState()?.list||[]).find(x=>x.id===L.id);if(!L0)return old;
+    const i=C.boardRouteInfo(L0,bidder,pay)||{why:'Rota hesaplanamadı'};
+    let why=i.why?String(i.why):null;
+    if(why&&G.emps.some(o=>o!==e&&!o.wild&&o.name&&!(e.contact&&e.contact[o.id])&&why.includes(o.name)))why='Teslim yolu bulunamadı (ayrıntı bilinmeyen bir devlete bağlı)';
+    const x={rev:L0.rev|0,day:d,r:pay.r,v:pay.v,...(why?{why}:{eta:i.eta|0,hops:i.hops|0})};
+    BOARD_ROUTE.delete(k);BOARD_ROUTE.set(k,{day:d,x});while(BOARD_ROUTE.size>BOARD_ROUTE_MAX)BOARD_ROUTE.delete(BOARD_ROUTE.keys().next().value);
+    return x;}
+  function boardRoutes(e,board){const C=Commerce,budget={n:8},live=['pending','countered','agreed'];
+    for(const L of board){if(L.st!=='open')continue;
+      if(L.by!==e.id){const mine=L.bids.find(B=>B.by===e.id&&live.includes(B.st)),pay=mine?{r:mine.r,v:mine.v}:(L.price||C.boardProbePay(L));
+        const x=boardRouteFor(e,L,e.id,{r:pay.r,v:pay.v},budget);if(x)L.route=x;}
+      else for(const B of L.bids)if(['pending','agreed'].includes(B.st)){const pay=B.ctr&&B.st==='agreed'?B.ctr:{r:B.r,v:B.v};
+        const x=boardRouteFor(e,L,B.by,{r:pay.r,v:pay.v},budget);if(x)B.route=x;}}
+    return board;}
   function mktView(e,ctx){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
     /* P59: ilan defteri izleyicinin bakışıyla (Commerce.boardView: ilanlar temaslı devletlere, teklifler yalnız ilan sahibine / teklif verene) */
-    const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?Commerce.boardView(e):null;
+    const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?boardRoutes(e,Commerce.boardView(e)):null;
     /* TİCARET-SAHA-MP-TAMAMLAMA.0: tek seferlik ilan sınırı yalnız izleyicinin kendisi için, host'un kanonik hesabıyla (boardSpecIssue ile aynı).
        Misafir aynası görünmeyen yabancı limanı (istihbaratla tanınan) taşımadığından yerel tahmin yanlış "Uygun rota yok" diyordu. Yalnız sayı;
        liman / rota / sahip listesi gitmez. Borsa kapalıyken hesaplanmaz. */
@@ -897,18 +923,6 @@ function createHost(opts){
     /* MP-DIPLO5 NF-6: Barıştırma seçimi — `side:'give'` isteyenin kendi savaşları, `'want'` karşı tarafın İSTEYENİN BİLDİĞİ savaşları (knownWarPairs) */
     peaceWithList:{ro:true,keys:['kind','to','side'],check:c=>int(c.to,0,63)&&['give','want'].includes(c.side),locate:()=>({}),why:(e,at,c)=>{const o=G.emps[c.to];return !o||o===e||!e.contact[o.id]?'no-target':null;},roots:()=>[],
       apply(e,at,c){const o=G.emps[c.to],giver=c.side==='give'?e:o,other=c.side==='give'?o:e;return {ok:true,extra:{rows:pure(()=>peaceWithChoices(e,giver)).filter(x=>x.target!==other.id)}};}},
-    /* FED-HARITA-TICARET-UX.0 (36): misafirin borsa satırı için rota / ETA — host'un kanonik Commerce.boardRouteInfo'su (SP ve host paneliyle
-       aynı hesap), salt okuma (pure; dünyaya yazmaz, RNG yok). Yalnız izleyicinin gördüğü ilan (boardSees) ve yalnız iki taraf: kendisi teklif
-       verecekse to yok; ilan sahibiyse to = canlı teklifi olan teklifçi. Gerekçe metninde izleyicinin temas kurmadığı devletin adı geçerse
-       genel metinle değiştirilir (üçüncü tarafa sızıntı yok). Yanıt ilan rev'i ve host gününü taşır; misafir eski yanıtı istek kimliğiyle eler. */
-    boardRoute:{ro:true,keys:['kind','id','rev','to','r','v'],check:c=>int(c.id,1,1e9)&&int(c.rev,0,1e9)&&(c.to===undefined||int(c.to,0,63))&&(c.r==='etk'||(typeof Commerce!=='undefined'&&Commerce.resources.includes(c.r))||(typeof isStrategicResource==='function'&&isStrategicResource(c.r)))&&int(c.v,1,1e7),
-      locate:()=>({}),why:(e,at,c)=>{const C=typeof Commerce!=='undefined'?Commerce:null,L=C&&C.boardState&&(C.boardState()?.list||[]).find(x=>x.id===c.id);
-        if(!L||!C.boardSees(e,L))return 'no-target';const b=c.to===undefined?e.id:c.to;if(b===L.by)return 'no-target';
-        if(b!==e.id&&(L.by!==e.id||!L.bids.some(B=>B.by===b&&['pending','countered','agreed'].includes(B.st))))return 'no-target';return null;},
-      roots:()=>[],apply(e,at,c){const C=Commerce,L=C.boardState().list.find(x=>x.id===c.id),b=c.to===undefined?e.id:c.to;
-        const i=pure(()=>C.boardRouteInfo(L,b,{r:c.r,v:c.v}))||{why:'Rota hesaplanamadı'};
-        let why=i.why?String(i.why):null;if(why&&G.emps.some(o=>o!==e&&!o.wild&&o.name&&!(e.contact&&e.contact[o.id])&&why.includes(o.name)))why='Teslim yolu bulunamadı (ayrıntı bilinmeyen bir devlete bağlı)';
-        return {ok:true,extra:{id:L.id,rev:L.rev|0,day:Math.floor(G.day),...(why?{why}:{eta:i.eta|0,hops:i.hops|0})}};}},
     warSupportList:{ro:true,keys:['kind','to','dir'],check:c=>int(c.to,0,63)&&(c.dir===undefined||c.dir==='offer'),locate:()=>({}),why:(e,at,c)=>{const o=G.emps[c.to];return !o||o===e||!e.contact[o.id]?'no-target':null;},roots:()=>[],apply(e,at,c){return {ok:true,extra:{rows:pure(()=>c.dir==='offer'?warHelpOptions(e,G.emps[c.to]):warSupportOptions(e,G.emps[c.to]))}};}},   /* SAHA-ENTEGRE.0: dir:'offer' = Savaşa Yardım Teklif Et */
     warDealRead:{ro:true,keys:['kind','to'],check:c=>int(c.to,0,63),locate:()=>({}),why:(e,at,c)=>{const o=G.emps[c.to];return !o||o===e||!e.contact[o.id]?'no-target':null;},roots:()=>[],apply(e,at,c){return {ok:true,extra:pure(()=>warDealLedger(e,G.emps[c.to]))};}},
     warPrepareGoal:{keys:['kind','id','goal','targets','vtype','war'],check:c=>int(c.id,1,2147483647)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c),locate:()=>({}),why:()=>null,roots:()=>[],apply(e,at,c){const r=warCoalitionCommand(e,c);if(r.ok)coalCloseOffers(c.id,'Savaş hedefi değişti; güncel şartlarla yeniden davet gerekir');return r;}},

@@ -3,67 +3,67 @@
   {
    "name": "FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
    "status": "PASS",
-   "ms": 8414
+   "ms": 9952
   },
   {
    "name": "FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı",
    "status": "PASS",
-   "ms": 1201
+   "ms": 1467
   },
   {
    "name": "FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez",
    "status": "PASS",
-   "ms": 5742
+   "ms": 5687
   },
   {
    "name": "FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez",
    "status": "PASS",
-   "ms": 6277
+   "ms": 6266
   },
   {
    "name": "FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez",
    "status": "PASS",
-   "ms": 1775
+   "ms": 1799
   },
   {
    "name": "FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)",
    "status": "PASS",
-   "ms": 1381
+   "ms": 1315
   },
   {
    "name": "FH-B34 · H orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
    "status": "PASS",
-   "ms": 603
+   "ms": 651
   },
   {
    "name": "FH-B34 · B orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
    "status": "PASS",
-   "ms": 615
+   "ms": 534
   },
   {
    "name": "FH-B34 · C orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok",
    "status": "PASS",
-   "ms": 735
+   "ms": 794
   },
   {
    "name": "FH-C36 · host fikstürü: Konsey borsası, host / B / C limanları, C ilanı (40 Mineral, tek sefer)",
    "status": "PASS",
-   "ms": 1276
+   "ms": 1206
   },
   {
    "name": "FH-C36 · B borsa satırında host kanonik rota / ETA (\"tahmini · host hesabı\"); host dünyası değişmez",
    "status": "PASS",
-   "ms": 1335
+   "ms": 1204
   },
   {
-   "name": "FH-C36 · yenileme \"yeniden hesaplanıyor\"; yerini alan isteğin eski yanıtı uygulanmaz; sonra yeni yanıt uygulanır",
+   "name": "FH-C36 · uyuşmayan rev / karşılık: eski değer \"yeniden hesaplanıyor\"; gerçek teklif sonrası yeni karşılığın host rotası",
    "status": "PASS",
-   "ms": 2705
+   "ms": 6122
   },
   {
    "name": "FH-C36 · yanıt gelip panel yeniden çizilince teklif taslağı (miktar) ve kaydırma korunur",
    "status": "PASS",
-   "ms": 2092
+   "ms": 2069
   }
  ],
  "metrics": {
@@ -86,8 +86,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 214,
-    "buildMs": 246,
+    "revMs": 837,
+    "buildMs": 879,
     "diff": [],
     "leak": []
    },
@@ -100,8 +100,8 @@
      2
     ],
     "mirrorEq": true,
-    "revMs": 299,
-    "buildMs": 331,
+    "revMs": 950,
+    "buildMs": 1010,
     "diff": [],
     "leak": []
    },
@@ -109,27 +109,27 @@
     "label": "FH-A35-fikstur",
     "who": "B",
     "e": 1,
-    "rev": [
-     3,
-     3
-    ],
-    "mirrorEq": true,
-    "revMs": 727,
-    "buildMs": 772,
-    "diff": [],
-    "leak": []
-   },
-   {
-    "label": "FH-A35-fikstur",
-    "who": "C",
-    "e": 2,
     "rev": [
      3,
      3
     ],
     "mirrorEq": true,
     "revMs": 817,
-    "buildMs": 852,
+    "buildMs": 864,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "FH-A35-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 949,
+    "buildMs": 993,
     "diff": [],
     "leak": []
    },
@@ -142,8 +142,8 @@
      4
     ],
     "mirrorEq": true,
-    "revMs": 893,
-    "buildMs": 946,
+    "revMs": 760,
+    "buildMs": 797,
     "diff": [],
     "leak": []
    },
@@ -156,8 +156,8 @@
      4
     ],
     "mirrorEq": true,
-    "revMs": 1028,
-    "buildMs": 1095,
+    "revMs": 844,
+    "buildMs": 885,
     "diff": [],
     "leak": []
    },
@@ -170,8 +170,8 @@
      5
     ],
     "mirrorEq": true,
-    "revMs": 931,
-    "buildMs": 1013,
+    "revMs": 863,
+    "buildMs": 898,
     "diff": [],
     "leak": []
    },
@@ -184,8 +184,8 @@
      5
     ],
     "mirrorEq": true,
-    "revMs": 1074,
-    "buildMs": 1117,
+    "revMs": 961,
+    "buildMs": 998,
     "diff": [],
     "leak": []
    },
@@ -198,8 +198,8 @@
      6
     ],
     "mirrorEq": true,
-    "revMs": 750,
-    "buildMs": 795,
+    "revMs": 653,
+    "buildMs": 699,
     "diff": [],
     "leak": []
    },
@@ -212,8 +212,8 @@
      6
     ],
     "mirrorEq": true,
-    "revMs": 856,
-    "buildMs": 886,
+    "revMs": 754,
+    "buildMs": 768,
     "diff": [],
     "leak": []
    }
@@ -228,15 +228,15 @@
       "n": 0
      },
      "publish": {
-      "n": 3,
-      "med": 2.4,
-      "p95": 15.3,
-      "max": 15.3
+      "n": 2,
+      "med": 4.7,
+      "p95": 4.7,
+      "max": 4.7
      },
      "longtask": {
       "n": 0
      },
-     "heapMB": 18,
+     "heapMB": 17,
      "dom": 804,
      "intervals": 2,
      "timeouts": 2,
@@ -250,15 +250,15 @@
      "B": {
       "build": {
        "n": 2,
-       "med": 24.6,
-       "p95": 24.6,
-       "max": 24.6
+       "med": 40.6,
+       "p95": 40.6,
+       "max": 40.6
       },
       "refresh": {
        "n": 1,
-       "med": 8,
-       "p95": 8,
-       "max": 8
+       "med": 3.4,
+       "p95": 3.4,
+       "max": 3.4
       },
       "longtask": {
        "n": 0
@@ -267,27 +267,27 @@
       "deltas": 1,
       "resyncs": 0,
       "minGap": 600,
-      "heapMB": 18,
+      "heapMB": 20,
       "dom": 773,
       "intervals": 3,
       "timeouts": 1,
       "notes": 0,
       "results": 0,
-      "packets": 26,
+      "packets": 27,
       "joinErrors": 0
      },
      "C": {
       "build": {
        "n": 2,
-       "med": 36.2,
-       "p95": 36.2,
-       "max": 36.2
+       "med": 65.8,
+       "p95": 65.8,
+       "max": 65.8
       },
       "refresh": {
        "n": 1,
-       "med": 1.5,
-       "p95": 1.5,
-       "max": 1.5
+       "med": 3.1,
+       "p95": 3.1,
+       "max": 3.1
       },
       "longtask": {
        "n": 0
@@ -296,7 +296,7 @@
       "deltas": 1,
       "resyncs": 0,
       "minGap": 600,
-      "heapMB": 16,
+      "heapMB": 17,
       "dom": 781,
       "intervals": 3,
       "timeouts": 1,
@@ -311,7 +311,7 @@
   "notes": [],
   "net": {},
   "resume": {},
-  "relayPid1": 8820,
+  "relayPid1": 11761,
   "actualWorld": {
    "seed": 11,
    "size": "ulu",

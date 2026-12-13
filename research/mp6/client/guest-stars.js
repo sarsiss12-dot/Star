@@ -486,22 +486,15 @@ function gate(){
     M.pendingBoard=true;UI.marketRender();
     waits[cid]=res=>UI.boardDone(op,{ok:res.status==='ok',why:why(res)});
     return {ok:true,pending:true};};
-  /* FED-HARITA-TICARET-UX.0 (36): borsa satırının rota / ETA'sı host'un kanonik hesabından (salt okunur 'boardRoute'). Anahtar ilan + rev +
-     teklifçi + karşılık; her anahtarda tek istek uçuşta, yanıt yalnız o anahtarın SON isteğiyle (q) ve aynı ilan / rev ile eşleşirse uygulanır
-     (eski yanıt atılır). Host günü 5+ ilerleyince yeniden sorulur; o arada eski değer "yeniden hesaplanıyor" ile kalır. Yanıt gelince panel
-     yerinde yeniden çizilir (marketRender: taslak, kaydırma, odak korunur). Önbellek oturumluk, Save8 / ayna dışı, en çok 200 anahtar. */
-  const BR=S.boardRoute=new Map();let brSeq=0;
+  /* FED-HARITA-TICARET-UX.0 (36): borsa satırının rota / ETA'sı host görünümündeki yetkili alandan (mkt.board[].route ya da bids[].route; host'un
+     kanonik Commerce.boardRouteInfo'su, yeni ağ komutu yok). Değer yalnız aynı ilan rev'i ve aynı karşılıkla (r,v) hesaplanmışsa "host hesabı"
+     olarak gösterilir; ilan / karşılık değiştiyse eski değer "yeniden hesaplanıyor" ile kalır (yeni seçime uygulanmaz); alan yoksa "bilinmiyor".
+     Misafir yerelde rota hesaplamaz; panel görünüm değişince zaten yerinde yeniden çizilir (marketRender: taslak, kaydırma, odak korunur). */
   UI.boardRouteMp=function(L,bidder,pay){
-    const k=L.id+':'+(L.rev|0)+':'+bidder+':'+pay.r+':'+pay.v,day=Math.floor((typeof G!=='undefined'&&G&&G.day)||0),online=!!(S.J&&S.J.hostOnline);let x=BR.get(k);
-    const due=!x||(!x.busy&&(x.err?Date.now()-x.at>5000:day-x.day>=5));
-    if(due&&online&&!S.building){const q=++brSeq,cid=send({kind:'boardRoute',id:L.id,rev:L.rev|0,...(bidder!==G.p.id?{to:real(bidder)}:{}),r:pay.r,v:pay.v});
-      if(cid){x={...(x||{}),busy:true,q};BR.set(k,x);
-        waits[cid]=res=>{const y=BR.get(k);if(!y||y.q!==q)return;
-          const e=res.extra;if(res.status==='ok'&&e&&e.id===L.id&&e.rev===(L.rev|0))BR.set(k,{q,busy:false,err:false,info:e,day:e.day|0,at:Date.now()});
-          else BR.set(k,{...y,busy:false,err:true,at:Date.now()});
-          while(BR.size>200)BR.delete(BR.keys().next().value);
-          const pane=document.getElementById('diploPane');if(pane&&pane._surfaceKey==='market'&&pane.classList.contains('show'))try{(UI.marketRender||UI.openMarket).call(UI);}catch{}};}}
-    return UI.boardRouteHtml(x&&x.info?x.info:null,{online,busy:!!(x&&x.busy),err:!!(x&&x.err&&!x.info),age:x&&x.info?day-x.day:null});
+    const online=!!(S.J&&S.J.hostOnline),me=bidder===G.p.id,B=me?null:(L.bids||[]).find(B=>B.by===bidder&&['pending','agreed'].includes(B.st)),x=me?L.route:B&&B.route;
+    if(!x)return UI.boardRouteHtml(null,{online});
+    const same=x.rev===(L.rev|0)&&x.r===pay.r&&x.v===pay.v,day=Math.floor((typeof G!=='undefined'&&G&&G.day)||0);
+    return UI.boardRouteHtml(x,{online,busy:!same,age:Math.max(0,day-(x.day|0))});
   };
   /* TİCARET-SAHA-MP-TAMAMLAMA.0: Borsa tek seferlik ilan sınırı host'un hesabı (görünüm mkt.cap); host verisi yoksa ya da host bağlı değilse
      null (form "denetleniyor"; kesin ret yalnız host'tan). Kendi devleti dışında yerel işlev aynen. */
@@ -1108,7 +1101,7 @@ function reconnect(){const J=S.J,y=S.sync;y.reconnects++;syncLog('reconnect');sy
    üstüne uygulanır ve sınırlı aralıkla yeniden denenir), dünyayı değiştiren yeni emirler gönderilmez (gönderilmiş emirler kendiliğinden
    yeniden gönderilmez). İlk tepki TAM ayna istemektir (fark birikimi bozulmuş olabilir). TAM ayna da aynı nedenle reddedilirse sorun host
    verisindedir: en çok 3 otomatik istek, sonra istek durur (sonsuz yeniden bağlanma yok); oyuncu YENİDEN EŞİTLE ile tekrar isteyebilir. */
-const RO_CMDS=new Set(['boardRoute','quote','warQuote','warCenterRead','warCoalition','warCenterFedList','warDealRead','warSupportList','fedFoundPlan','fedFoundQuote','vassalQuote','internalQuote','spyQuote','settleQuote','remoteQuote','speed']);
+const RO_CMDS=new Set(['quote','warQuote','warCenterRead','warCoalition','warCenterFedList','warDealRead','warSupportList','fedFoundPlan','fedFoundQuote','vassalQuote','internalQuote','spyQuote','settleQuote','remoteQuote','speed']);
 const DS_WAIT=[0,3000,10000,30000];
 function staleWorld(why){
   const d=S.desync,now=Date.now(),rj=S.lastReject||{stage:'unknown',code:'false',path:''},code=rj.stage+':'+rj.code;

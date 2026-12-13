@@ -1,25 +1,26 @@
-SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":214,"buildMs":246,"diff":[],"leak":[]}
-SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":299,"buildMs":331,"diff":[],"leak":[]}
-PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":2.4,"p95":15.3,"max":15.3},"longtask":{"n":0},"heapMB":18,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":24.6,"p95":24.6,"max":24.6},"refresh":{"n":1,"med":8,"p95":8,"max":8},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":36.2,"p95":36.2,"max":36.2},"refresh":{"n":1,"med":1.5,"p95":1.5,"max":1.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":837,"buildMs":879,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":950,"buildMs":1010,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":4.7,"p95":4.7,"max":4.7},"longtask":{"n":0},"heapMB":17,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":40.6,"p95":40.6,"max":40.6},"refresh":{"n":1,"med":3.4,"p95":3.4,"max":3.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":20,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":65.8,"p95":65.8,"max":65.8},"refresh":{"n":1,"med":3.1,"p95":3.1,"max":3.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
 PASS FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
-SYNC {"label":"FH-A35-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":727,"buildMs":772,"diff":[],"leak":[]}
-SYNC {"label":"FH-A35-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":817,"buildMs":852,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":817,"buildMs":864,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":949,"buildMs":993,"diff":[],"leak":[]}
 PASS FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı
 PASS FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
 PASS FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
-SYNC {"label":"FH-A35-uygula","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":893,"buildMs":946,"diff":[],"leak":[]}
-SYNC {"label":"FH-A35-uygula","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1028,"buildMs":1095,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-uygula","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":760,"buildMs":797,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-uygula","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":844,"buildMs":885,"diff":[],"leak":[]}
 PASS FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez
-SYNC {"label":"FH-B34-fikstur","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":931,"buildMs":1013,"diff":[],"leak":[]}
-SYNC {"label":"FH-B34-fikstur","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1074,"buildMs":1117,"diff":[],"leak":[]}
+SYNC {"label":"FH-B34-fikstur","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":863,"buildMs":898,"diff":[],"leak":[]}
+SYNC {"label":"FH-B34-fikstur","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":961,"buildMs":998,"diff":[],"leak":[]}
 PASS FH-B34 · host fikstürü: X yalnız host, Y yalnız B, Z yalnız C yüzey araştırmalı (hepsi keşfedilmiş)
 PASS FH-B34 · H orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
 PASS FH-B34 · B orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
 PASS FH-B34 · C orta ölçekte (z .25) yalnız kendi bildiği yatak; ayna yatağı taşımaz; yakın (.6) / uzak (.08) simge yok
-SYNC {"label":"FH-C36-fikstur","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":750,"buildMs":795,"diff":[],"leak":[]}
-SYNC {"label":"FH-C36-fikstur","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":856,"buildMs":886,"diff":[],"leak":[]}
+SYNC {"label":"FH-C36-fikstur","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":653,"buildMs":699,"diff":[],"leak":[]}
+SYNC {"label":"FH-C36-fikstur","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":754,"buildMs":768,"diff":[],"leak":[]}
 PASS FH-C36 · host fikstürü: Konsey borsası, host / B / C limanları, C ilanı (40 Mineral, tek sefer)
 PASS FH-C36 · B borsa satırında host kanonik rota / ETA ("tahmini · host hesabı"); host dünyası değişmez
-PASS FH-C36 · yenileme "yeniden hesaplanıyor"; yerini alan isteğin eski yanıtı uygulanmaz; sonra yeni yanıt uygulanır
+PASS FH-C36 · uyuşmayan rev / karşılık: eski değer "yeniden hesaplanıyor"; gerçek teklif sonrası yeni karşılığın host rotası
 PASS FH-C36 · yanıt gelip panel yeniden çizilince teklif taslağı (miktar) ve kaydırma korunur
 GEÇEN: 13 KALAN: 0
+EXIT 0

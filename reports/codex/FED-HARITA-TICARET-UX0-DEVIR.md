@@ -9,7 +9,7 @@
 | A · 32 + 33 | `b25c48f7` | Hedefli Node + Chromium geçti, K0 negatif yeniden üretildi |
 | A · 35 | `27a1f5a4` | Node 7/0 (K0 2/5), SP Chromium 18/0 (K0 6/12), misafir MP8 FH 5/0 (K0 2/3), Node regresyonu K0 ile aynı |
 | B · 34 | `6041fe13` | SP Chromium aday 18/0 (K0 3/12 + NOT RUN 1, %125 vakasından önce), kare süresi ulu / s500 aday ↔ K0, misafir MP8 FH 9/0 (B34 4/4), Node regresyonu 119 paket K0 ile aynı |
-| C · 36 | (bu commit; SHA sonraki devir satırında) | Node `fed_harita_ticaret_ux0_mp_test` 4/0 (K0 0/4), misafir MP8 FH 13/0 (C36 4/4), Node regresyonu 73 paket K0 ile aynı; K0 misafir koşusu C39 ile birlikte yapılacak |
+| C · 36 | `ede1b63b` (ilk, komutlu) → bu commit (görünüm alanı; SHA sonraki devir satırında) | Node `fed_harita_ticaret_ux0_mp_test` 4/0 (K0 0/4), misafir MP8 FH 13/0 (C36 4/4), Node regresyonu 73 paket K0 ile aynı; K0 misafir koşusu C39 ile birlikte yapılacak |
 | C · 39 | — | Başlamadı |
 
 ## A · 32 + 33 uygulaması
@@ -60,10 +60,11 @@ MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-
 
 ## C · 36 uygulaması
 
-- `research/mp0/mp-core.js` salt okunur `boardRoute` komutu (`{id,rev,to?,r,v}`): host'un kanonik `Commerce.boardRouteInfo`'su `pure()` içinde (SP / host panelindeki hesapla aynı). Kapı: ilan izleyiciye görünür (`boardSees`); teklifçi kendisi (to yok) ya da ilan sahibi + canlı teklifi olan teklifçi; ilan sahibi kendi ilanına teklifçi olamaz. Yanıt yalnız `{id,rev,day,eta,hops}` ya da `{why}` (plan / kapasite / bacaklar gitmez). Gerekçede izleyicinin temas kurmadığı devletin adı geçerse genel metin.
-- `ui.js UI.boardRouteHtml(info,m)`: SP / host metni K0 baytlarıyla aynı; misafir durumları `data-state` = `offline` / `pending` / `error` ("Rota bilinmiyor · …"), `host` ("tahmini ≈N gün · … · host hesabı[, n gün önce]"), `refresh` ("… · yeniden hesaplanıyor…"). Misafir yerel rota hesaplamaz.
-- `research/mp6/client/guest-stars.js UI.boardRouteMp`: anahtar ilan + rev + teklifçi + karşılık; anahtar başına tek istek, yanıt yalnız son isteğin `q`'su ve aynı ilan / rev ile uygulanır; host günü 5+ ilerleyince yeniden sorulur (eski değer "yeniden hesaplanıyor" ile kalır); yanıt sonrası `marketRender` (yerinde: taslak, kaydırma, odak korunur). Oturumluk önbellek ≤ 200 anahtar; Save8 / ayna / protokol değişmez (`RO_CMDS`'e eklendi).
-- Not: Konsey kaydında `pariahs` yoksa motorun tembel başlatıcısı (diplomacy.js) ilk okumada `{}` yazar; gerçek kayıtta alan zaten var. Node fikstürü bu yüzden `pariahs:{}` ile kurulur; boardRoute sonrası host Save8 / RNG özeti aynı.
+- İlk sürüm (`ede1b63b`) yeni salt okunur `boardRoute` ağ komutu ekliyordu; görev belgesinin "yeni ağ komutu yok, mevcut ağ mesajı / ayna beyaz listesi, yalnız ihtiyaç duyulan yetkili alan" kuralına aykırı olduğu için bir sonraki commit'te kaldırıldı ve aşağıdaki biçime getirildi.
+- `research/mp0/mp-core.js`: komut yok. Mevcut `mkt` görünümü (`mktView`, host'un `snapshot` / `delta` iletileri) ilan satırına yetkili `route` alanını ekler: `boardRoutes(e, Commerce.boardView(e))` — izleyicinin görebildiği açık yabancı ilanda kendi canlı teklifinin (pending / countered / agreed) karşılığı, yoksa ilan fiyatı ya da `boardProbePay`; kendi açık ilanında yalnız canlı tekliflerin `bids[].route`'u. Değer host'un kanonik `Commerce.boardRouteInfo`'su; yalnız `{rev,day,r,v,eta,hops}` ya da `{rev,day,r,v,why}` gider (plan / kapasite / bacaklar gitmez). Gerekçede izleyicinin temas kurmadığı devletin adı geçerse genel metin. Önbellek `BOARD_ROUTE` (anahtar izleyici + ilan + rev + teklifçi + karşılık, 5 oyun günü, ≤ 2048); yayın başına en çok 8 yeni hesap (bütçe dolunca eski değer kalır) → her kare / her yayın rota sorgusu yok.
+- `ui.js UI.boardRouteHtml(info,m)`: SP / host metni K0 baytlarıyla aynı; misafir durumları `data-state` = `offline` / `pending` ("Rota bilinmiyor · …"), `host` ("tahmini ≈N gün · … · host hesabı[, n gün önce]"), `refresh` ("… · yeniden hesaplanıyor…"). Misafir yerel rota hesaplamaz.
+- `research/mp6/client/guest-stars.js UI.boardRouteMp`: değer yalnız görünüm alanından; ilan `rev`'i ve karşılık (r, v) açık formdakiyle eşleşmezse eski değer "yeniden hesaplanıyor" ile gösterilir (açık formdaki eski cevap yeni seçime uygulanmaz). Görünüm değişince mevcut `marketRender` yerinde çizer (taslak, kaydırma, odak korunur). Save8 / ayna dünyası / protokol / komut tablosu değişmez.
+- Not: Konsey kaydında `pariahs` yoksa motorun tembel başlatıcısı (diplomacy.js) ilk okumada `{}` yazar; gerçek kayıtta alan zaten var. Node fikstürü bu yüzden `pariahs:{}` ile kurulur; görünüm yayını sonrası host Save8 / RNG özeti aynı.
 
 ### C · 36 tekrar komutları
 

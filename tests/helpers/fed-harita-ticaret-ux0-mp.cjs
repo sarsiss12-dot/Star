@@ -4,8 +4,9 @@
    Yardım yalnız bilgi: host dünyası (federasyon, savaş, kaynak, RNG) değişmez; normal dokunuş host komutuyla uygulanır.
    B34: orta ölçek materyal simgeleri misafirde yalnız o oyuncunun bildiği yataklar (ayna kuralı strategicDepositKnown);
    host / öteki misafirin bildiği yatak ne aynaya ne haritaya girer. Çizim host dünyasını değiştirmez.
-   C36: misafirin borsa satırında rota / ETA host'un kanonik hesabından (salt okunur 'boardRoute'): değer host'un doğrudan hesabıyla aynı,
-   host dünyası değişmez; yenilenirken "yeniden hesaplanıyor", yerini alan isteğin eski yanıtı uygulanmaz; taslak miktar ve kaydırma korunur. */
+   C36: misafirin borsa satırında rota / ETA host'un kanonik hesabından (mevcut 'mkt' görünümünde yetkili route alanı; yeni ağ komutu yok):
+   değer host'un doğrudan hesabıyla aynı, host dünyası değişmez; ilan rev'i / karşılık uyuşmazsa eski değer "yeniden hesaplanıyor" ile kalır
+   (yeni seçime uygulanmaz); gerçek teklif sonrası yeni karşılığın rotası gelir; görünüm değişip panel yeniden çizilince taslak ve kaydırma korunur. */
 const assert=require('node:assert/strict');
 module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep})=>{
  const {H,B,C}=pg,M=metrics.fht={};
@@ -130,30 +131,41 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep})=>{
   await pane(B);await wait(B,id=>!!document.querySelector('#diploPane .mktRow[data-id="'+id+'"] .mktEta[data-state="host"]'),fx.id,20000);
   const r=await eta(B,fx.id);await shot(B,'fh-c36-route');
   assert.equal(r.ok,'1');assert.ok(r.t.includes('tahmini ≈'+fx.eta+' gün · '+fx.hops+' sıçrama'),r.t);assert.match(r.t,/host hesabı/);
-  assert.equal(await hostHash(),h0,'boardRoute host dünyasını değiştirdi');M.c36.B=r;return r;
+  assert.equal(await hostHash(),h0,'rota görünümü host dünyasını değiştirdi');M.c36.B=r;return r;
  });
- await test('FH-C36 · yenileme "yeniden hesaplanıyor"; yerini alan isteğin eski yanıtı uygulanmaz; sonra yeni yanıt uygulanır',async()=>{
+ await test('FH-C36 · uyuşmayan rev / karşılık: eski değer "yeniden hesaplanıyor"; gerçek teklif sonrası yeni karşılığın host rotası',async()=>{
   const {fx}=M.c36;
-  const k=await B.evaluate(id=>{const BR=MP6Stars.S.boardRoute;const k=[...BR.keys()].find(k=>k.startsWith(id+':'));const x=BR.get(k);x.day-=10;UI.marketRender();
-   const y=BR.get(k);const q=y.q;y.q=q+1000;return {k,busy:y.busy,q};},fx.id);
-  assert.equal(k.busy,true,'yenileme isteği gitmedi');
-  const mid=await eta(B,fx.id);assert.equal(mid.st,'refresh');assert.match(mid.t,/yeniden hesaplanıyor/);assert.ok(mid.t.includes('≈'+fx.eta+' gün'),'eski değer korunmadı');
-  await sleep(2500);
-  const after=await B.evaluate(k=>{const x=MP6Stars.S.boardRoute.get(k);return {busy:x.busy,day:x.day};},k.k);
-  assert.equal(after.busy,true,'eski yanıt (yerini alan istek) uygulandı');
-  await B.evaluate(k=>{MP6Stars.S.boardRoute.delete(k);UI.marketRender();},k.k);
-  await wait(B,id=>!!document.querySelector('#diploPane .mktRow[data-id="'+id+'"] .mktEta[data-state="host"]'),fx.id,20000);
-  return {mid:mid.st,after};
+  const u=await B.evaluate(id=>{const L=UI.boardRows().find(L=>L.id===id),pay={r:L.route.r,v:L.route.v},d=document.createElement('div');
+   const f=(L2,p2)=>{d.innerHTML=UI.boardRouteMp(L2,G.p.id,p2);const x=d.firstChild;return {st:x.dataset.state,t:x.textContent};};
+   return {same:f(L,pay),rev:f({...L,rev:L.rev+1},pay),pay:f(L,{r:pay.r,v:pay.v+7}),none:f({...L,route:undefined},pay)};},fx.id);
+  assert.equal(u.same.st,'host');for(const k of ['rev','pay']){assert.equal(u[k].st,'refresh',k);assert.match(u[k].t,/yeniden hesaplanıyor/);assert.ok(u[k].t.includes('≈'+fx.eta+' gün'),k);}
+  assert.equal(u.none.st,'pending');assert.match(u.none.t,/Rota bilinmiyor/);
+  /* gerçek dokunuşla teklif: Etki 5 → host satırı yeni karşılıkla yeniden hesaplar */
+  await tap(B,'#diploPane .mktRow[data-id="'+fx.id+'"] [data-a="mktBidOpen"]');
+  await tap(B,'#diploPane [data-a="mktSel"][data-x="br:etk"]');
+  for(let n=0;n<40;n++){const cur=await B.evaluate(()=>UI.boardUi().bv);if(cur<=5)break;await tap(B,'#diploPane [data-a="mktStep"][data-x="bv:'+(cur-5>=10?-10:-1)+'"]');}
+  const want=await B.evaluate(()=>UI.boardUi().bv);
+  await tap(B,'#diploPane [data-a="mktBid"]');
+  await wait(H,([id,b])=>Commerce.boardState().list.find(L=>L.id===id).bids.some(B=>B.by===b),[fx.id,ids[0]],20000);
+  await H.evaluate(()=>MP1Host.host.publish());
+  await wait(B,([id,v])=>{const L=UI.boardRows().find(L=>L.id===id);return !!(L&&L.route&&L.route.r==='etk'&&L.route.v===v&&document.querySelector('#diploPane .mktRow[data-id="'+id+'"] .mktEta[data-state="host"]'));},[fx.id,want],20000);
+  const canon=await H.evaluate(([id,b,v])=>{const L=Commerce.boardState().list.find(L=>L.id===id),i=Commerce.boardRouteInfo(L,b,{r:'etk',v});return {eta:i.eta,hops:i.hops};},[fx.id,ids[0],want]);
+  const r=await eta(B,fx.id);assert.ok(r.t.includes('tahmini ≈'+canon.eta+' gün · '+canon.hops+' sıçrama'),r.t);
+  return {u,want,canon,r:r.t};
  });
  await test('FH-C36 · yanıt gelip panel yeniden çizilince teklif taslağı (miktar) ve kaydırma korunur',async()=>{
   const {fx}=M.c36;
-  await tap(B,'#diploPane .mktRow[data-id="'+fx.id+'"] [data-a="mktBidOpen"]');
+  const id2=await H.evaluate(c=>{const r=Commerce.boardPost(G.emps[c],{side:'sell',r:'ene',v:30,mode:'once',price:null});if(!r.ok)throw Error(r.why);MP1Host.host.publish();return r.id;},ids[1]);
+  await wait(B,id=>!!document.querySelector('#diploPane .mktRow[data-id="'+id+'"] [data-a="mktBidOpen"]'),id2,20000);
+  await tap(B,'#diploPane .mktRow[data-id="'+id2+'"] [data-a="mktBidOpen"]');
   await tap(B,'#diploPane [data-a="mktStep"][data-x="bv:10"]');await tap(B,'#diploPane [data-a="mktStep"][data-x="bv:10"]');
   /* gerçek kaydırıcı: satırın kaydırılabilir en yakın atası (yerinde çizimde aynı düğüm kalır) */
   const before=await B.evaluate(()=>{let n=document.querySelector('#diploPane .mktRow');while(n&&!(n.scrollHeight>n.clientHeight+4&&/auto|scroll/.test(getComputedStyle(n).overflowY)))n=n.parentElement;if(!n)return null;n.scrollTop=Math.min(80,n.scrollHeight-n.clientHeight);const M=UI.boardUi();return {bv:M.bv,bidFor:M.bidFor,top:n.scrollTop,max:n.scrollHeight-n.clientHeight};});
   assert.ok(before&&before.top>0,'kaydırılabilir borsa paneli yok '+JSON.stringify(before));
-  await B.evaluate(id=>{const BR=MP6Stars.S.boardRoute;for(const k of [...BR.keys()])if(k.startsWith(id+':'))BR.delete(k);UI.marketRender();},fx.id);
-  await wait(B,id=>!!document.querySelector('#diploPane .mktRow[data-id="'+id+'"] .mktEta[data-state="host"]'),fx.id,20000);await sleep(300);
+  /* host günü 5 ilerler → host rotayı yeniden hesaplar → mkt görünümü değişir → misafir paneli yerinde yeniden çizer */
+  const d0=await B.evaluate(id=>UI.boardRows().find(L=>L.id===id).route.day,id2);
+  await H.evaluate(()=>{G.day+=5;MP1Host.host.publish();});
+  await wait(B,([id,d])=>{const L=UI.boardRows().find(L=>L.id===id);return !!(L&&L.route&&L.route.day>d);},[id2,d0],20000);await sleep(400);
   const after=await B.evaluate(()=>{let n=document.querySelector('#diploPane .mktRow');while(n&&!(n.scrollHeight>n.clientHeight+4&&/auto|scroll/.test(getComputedStyle(n).overflowY)))n=n.parentElement;const M=UI.boardUi();return {bv:M.bv,bidFor:M.bidFor,top:n?n.scrollTop:-1,shown:document.querySelector('#diploPane [data-a="mktBid"]')?.textContent||''};});
   assert.equal(after.bv,before.bv);assert.equal(after.bidFor,before.bidFor);assert.ok(Math.abs(after.top-before.top)<=2,'kaydırma '+before.top+' → '+after.top);
   assert.ok(after.shown.includes(String(before.bv)),'taslak düğmesi miktarı');
