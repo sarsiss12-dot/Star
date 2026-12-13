@@ -1,0 +1,5 @@
+PASS A1-1 · not defteri şeffaf: dolu kolonide aiDemolitionChoice / aiMaterialProject(replace) aynı sonuç, Save8 + RNG aynı {"n":82,"bad":0,"same":true,"closed":true}
+PASS A1-2 · aiViewCached: aiView sonrası doğru; gün / filo sayısı değişince yanlış {"a":false,"b":true,"c":false,"d":true,"f":false}
+PASS A1-3 · K0 (#115) ile orta/6 seed 11 48 ay Save8 + RNG birebir; ön denetim / not defteri çalıştı {"try":0,"fresh":1517}
+PASS A1-3 · K0 (#115) ile ulu/9 seed 404 36 ay Save8 + RNG birebir; ön denetim / not defteri çalıştı {"try":0,"fresh":1221}
+GEÇEN: 4 KALAN: 0

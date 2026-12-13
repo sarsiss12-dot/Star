@@ -70,7 +70,8 @@ async function stageA(browser){
     try{await page.waitForFunction(()=>!document.getElementById('remoteConfirm').disabled,null,{timeout:8000});}
     catch(e){throw new Error('onay kapalı: '+await page.evaluate(()=>document.getElementById('remoteQuote')?.innerText));}
     const ok=await page.evaluate(()=>document.getElementById('remoteQuote').innerText);
-    assert.match(ok,/Süre \d+ gün · Araştırma: Egzotik Akışkan Mühendisliği ✓ · Verim 1\.25 Aether Gazı\/ay · Bakım 7 enerji\/ay/);
+    /* UZAY-ALTYAPI.0 A4: bilgi satırına gerçek bedel eklendi (Süre · Bedel · Araştırma); bedel parçası zorunlu */
+    assert.match(ok,/Süre \d+ gün · Bedel \d+ Mineral · \d+ Alaşım · Araştırma: Egzotik Akışkan Mühendisliği ✓ · Verim 1\.25 Aether Gazı\/ay · Bakım 7 enerji\/ay/);
     await page.screenshot({path:path.join(out,'A-onizleme-'+tag+'.png')});
     const before=await page.evaluate(()=>({min:G.p.res.min,ala:G.p.res.ala}));
     await press('#remoteConfirm');

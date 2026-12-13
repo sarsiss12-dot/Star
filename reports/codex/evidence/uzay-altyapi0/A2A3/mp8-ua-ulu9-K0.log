@@ -1,0 +1,64 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":686,"buildMs":750,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":813,"buildMs":871,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":6.9,"p95":6.9,"max":6.9},"longtask":{"n":2,"med":63,"p95":63,"max":63},"heapMB":18,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":68.3,"p95":68.3,"max":68.3},"refresh":{"n":1,"med":4.5,"p95":4.5,"max":4.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":57.1,"p95":57.1,"max":57.1},"refresh":{"n":1,"med":8.8,"p95":8.8,"max":8.8},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS UA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"UA-A2-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":782,"buildMs":813,"diff":[],"leak":[]}
+SYNC {"label":"UA-A2-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":884,"buildMs":928,"diff":[],"leak":[]}
+PASS UA-A2 · host fikstürü: özel materyaller açık V2 dünyası, B taramış X (Aether, gaz devi) ve Y (Nanomateryal, kolonileştirilemez), B inşaat gemileri
+FAIL UA-A2 · B aet: araştırma yokken gerçek pencerede kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Bedel \d+ Mineral/. Input:
+
+'Süre 214 gün · Araştırma: Egzotik Akışkan Mühendisliği (eksik) · Verim 1.25 Aether Gazı/ay · Bakım 7 enerji/ay · Kurulmadan üretim yok'
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:68:50
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:64:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · B nan: araştırma yokken gerçek pencerede kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır
+Error: yapı seçicisi: {"modal":"UZAKTAN İNŞAAT · UA İnşa 1","hidden":false,"sel":[{"vis":true,"dis":false,"n":17,"has":["platform","tic_ist","sensor","tersane_h","kapi","panopt","kuantum_madeni","aether_toplayici","notron_platformu","plazma_toplayici","notron_kale","dyson"]}],"body":"Rhaokar\nOrrlith\nCynaenex\nPyrsha\nGalopol-28\nUlvaepol-71\nCoryaphor-89\nUlvyalith\nJorzil\nEshdeth\nCoroodex-57\nBelrus\nPyrakrim\nDerin Gözlemevi\nMadencilik İstasyonu\nAraştırma İstasyonu\nHiper Röle\nSınır Karakolu\nSavunma Platformu\nTicaret İstasyonu\nSensör Dizisi\nTersane Halkası\nYıldız Kapısı\nPanoptikon\nKuant"} · locator.selectOption: Timeout 8000ms exceeded.
+    at openRemote (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:59:86)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:66:15
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:64:3)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · B gerçek dokunuşla X Aether toplayıcı emri: host kuyruğa alır, kaynak varışta; aynı emir tekrarı ve C reddedilir, sızıntı yok
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:111:40)
+    at /tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:78:35
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:76:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · host yolu + inşaatı yürütür: bedel tek kez, yapı B adına; ilk aylık üretim tek kez ve B aynasında
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:111:40)
+    at /tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:97:9
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:93:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · stok yetersiz / abluka / yabancı toprak gerekçeleri; iptal ödemesiz; iki eşzamanlı emirden yalnız biri
+TypeError: Cannot read properties of null (reading 'why')
+    at /tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:118:27
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:112:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:623:18
+FAIL UA-A2 · aynı oda kopma: süren Y görevi B'de görünür; kayıt → yeni oda: süren iş tek kez tamamlanır, bedel tekrarlanmaz
+AssertionError [ERR_ASSERTION]: kopma sonrası görev kayboldu
+
+0 !== 1
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:131:10
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:106:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k1/tests/helpers/uzay-altyapi0-mp.cjs:127:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k1/tests/browser-mp8.cjs:623:18
+SYNC {"label":"UA-A3-fikstur","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":658,"buildMs":699,"diff":[],"leak":[]}
+SYNC {"label":"UA-A3-fikstur","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":755,"buildMs":803,"diff":[],"leak":[]}
+PASS UA-A3 · fikstür: B ↔ C limanlı ticaret ortağı, ortak hat; B'nin Aether (A2 üretimi + sentetik ek) ve Nanomateryal stoğu
+PASS UA-A3 · B gerçek HEDİYE penceresinden 3 Aether: host fiziksel kargo sözleşmesi, 3 birim ayrılır; hızlı borsa kapalı
+PASS UA-A3 · ayrılmış stok: ikinci 4 Aether penceresi gerekçe gösterir / host reddeder; C yetkisiz; aynı cid tekrarı ikinci sözleşme açmaz; 13 birim geçersiz
+PASS UA-A3 · fiziksel yükleme / yol / varış; C hattı yolda kopar; tek teslim, iki yanda stok; C 3 Aether ile Aether Reaktörü kurar
+SYNC {"label":"UA-A3-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":122,"buildMs":148,"diff":[],"leak":[]}
+SYNC {"label":"UA-A3-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":212,"buildMs":255,"diff":[],"leak":[]}
+PASS UA-A3 · kayıt → yeni oda yolda Nanomateryal kargosu: tek teslim
+PASS UA-D14 · B silahlı filosu C'nin iki kapısı arasından izinsiz atlayamaz; ittifakla atlar; C'nin görünmeyen kapısı B aynasında yok
+GEÇEN: 8 KALAN: 6
+EXIT 1
