@@ -1,0 +1,212 @@
+{
+ "root": "k0",
+ "size": "ulu",
+ "seed": 11,
+ "rows": {
+  "qcr": {
+   "n": 2,
+   "types": {
+    "buz": 2
+   },
+   "hab": 0,
+   "nonhab": 2,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "aet": {
+   "n": 2,
+   "types": {
+    "gaz": 2
+   },
+   "hab": 0,
+   "nonhab": 2,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 2,
+   "noPathNoHabitat": 2,
+   "owned": 0
+  },
+  "nan": {
+   "n": 2,
+   "types": {
+    "col": 1,
+    "kur": 1
+   },
+   "hab": 2,
+   "nonhab": 0,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "exp": {
+   "n": 2,
+   "types": {
+    "gaz": 1,
+    "bzd": 1
+   },
+   "hab": 0,
+   "nonhab": 2,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "bio": {
+   "n": 2,
+   "types": {
+    "tro": 1,
+    "oky": 1
+   },
+   "hab": 2,
+   "nonhab": 0,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "nul": {
+   "n": 2,
+   "types": {
+    "kut": 1,
+    "tun": 1
+   },
+   "hab": 2,
+   "nonhab": 0,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  },
+  "neu": {
+   "n": 2,
+   "types": {
+    "ast": 2
+   },
+   "hab": 0,
+   "nonhab": 2,
+   "orbitOnHab": 0,
+   "mineOnNonhab": 0,
+   "noPathNoHabitat": 0,
+   "owned": 0
+  }
+ },
+ "det": [
+  {
+   "k": "qcr",
+   "sys": 14,
+   "pl": 1,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 15,
+   "pl": 1,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 19,
+   "pl": 0,
+   "t": "col",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 25,
+   "pl": 1,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "qcr",
+   "sys": 26,
+   "pl": 1,
+   "t": "buz",
+   "cls": "olu",
+   "sysOwner": -1
+  },
+  {
+   "k": "exp",
+   "sys": 29,
+   "pl": 1,
+   "t": "bzd",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 36,
+   "pl": 0,
+   "t": "tro",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "aet",
+   "sys": 39,
+   "pl": 1,
+   "t": "gaz",
+   "cls": "gaz",
+   "sysOwner": -1
+  },
+  {
+   "k": "bio",
+   "sys": 40,
+   "pl": 3,
+   "t": "oky",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 49,
+   "pl": 0,
+   "t": "kut",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 93,
+   "pl": 1,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "nan",
+   "sys": 94,
+   "pl": 1,
+   "t": "kur",
+   "cls": "hab",
+   "sysOwner": -1
+  },
+  {
+   "k": "neu",
+   "sys": 95,
+   "pl": 0,
+   "t": "ast",
+   "cls": "ast",
+   "sysOwner": -1
+  },
+  {
+   "k": "nul",
+   "sys": 96,
+   "pl": 2,
+   "t": "tun",
+   "cls": "hab",
+   "sysOwner": -1
+  }
+ ],
+ "v2": true,
+ "sys": 100,
+ "rng": 1454159553
+}

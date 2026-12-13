@@ -77,8 +77,8 @@ const RES = {
 const BASE_RESOURCE_IDS = Object.freeze(Object.keys(RES));
 const STRATEGIC = Object.freeze({
   nul:{n:'Nulllit',k:'NUL',c:'#9bb7ff',ico:'✧',terrain:'hab',mine:'nullit_ocagi',extract:'m_nullit',apply:'f_hiperkalkan',rate:1},
-  aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',fallback:'olu',mine:'aether_ayirici',extract:'m_aether',apply:'f_aether',rate:1.25},
-  qcr:{n:'Kuantum Kristali',k:'KUA',c:'#c6b1ff',ico:'◇',sites:[['buz'],['cor','alp','kut']],orbit:'kuantum_madeni',extract:'m_robot',apply:'f_sensor',project:'kuantum_lab',amount:3,rate:0.75,energy:5},
+  aet:{n:'Aether Gazı',k:'AET',c:'#6de4da',ico:'◌',terrain:'gaz',fallback:'olu',mine:'aether_ayirici',orbit:'aether_toplayici',extract:'m_aether',apply:'f_aether',rate:1.25,energy:7},
+  qcr:{n:'Kuantum Kristali',k:'KUA',c:'#c6b1ff',ico:'◇',sites:[['buz'],['cor','alp','kut']],mine:'kuantum_ocagi',orbit:'kuantum_madeni',extract:'m_robot',apply:'f_sensor',project:'kuantum_lab',amount:3,rate:0.75,energy:5},
   neu:{n:'Nötroniyum',k:'NÖT',c:'#c6d2e3',ico:'▣',sites:[['ast'],['cor','vol']],orbit:'notron_platformu',extract:'m_dokum',apply:'m_zirh2',project:'notron_kale',amount:4,rate:0.5,energy:8},
   nan:{n:'Nanomateryal',k:'NAN',c:'#ffd195',ico:'✣',sites:[['mak','kur','col'],['sav','tun','alp']],mine:'nano_isleme',extract:'m_robot',apply:'m_dokum',project:'nano_dokum',amount:3,rate:1},
   exp:{n:'Egzotik Plazma',k:'PLZ',c:'#ff8f82',ico:'ϟ',sites:[['gaz','bzd'],['vol','tok']],orbit:'plazma_toplayici',extract:'f_reaktor',apply:'f_sensor',project:'plazma_hucresi',amount:3,rate:1.25,energy:7},
@@ -110,6 +110,24 @@ Object.assign(RES,STRATEGIC);
 function isStrategicResource(key){return Object.hasOwn(STRATEGIC,key);}
 function strategicDepositKnown(e,sys,pl){
   return !!G.cfg?.strategic&&isStrategicResource(pl.strategic)&&(pl.owner===e.id||sys.surv?.includes(e.id)===true);
+}
+/* ÖZEL-MATERYAL-EKONOMİSİ.0 — yatak başına üretim yolu. Kanonik ayrım gezegen sınıfıdır (PLANETS.k==='hab' kolonileştirilebilir
+   dünya; yaşanabilirlik yüzdesi ırka göre değişir, sınıf değişmez). Kolonileştirilebilir yatak koloni tesisiyle, kolonileştirilemeyen
+   (gaz/buz devi, ölü dünya, asteroit) yatak inşaat gemisinin yörünge tesisiyle işlenir. Sistem başına en çok bir yatak olduğundan
+   (assignStrategicDeposits) sistem + tür yatağı belirsizsiz gösterir. Tek yatak — tek aktif üretim: koloni tesisi kuruluysa
+   yörünge tesisi üretmez (eski kayıttaki geçerli tesis silinmez, yalnız pasif kalır). Aether için eski habitat + ayırıcı yolu korunur. */
+function strategicDepositColonizable(pl){return !!pl&&PLANETS[pl.t]?.k==='hab';}
+function strategicDepositPlanet(sys,key){return sys?.planets.find(p=>p.strategic===key&&!p.shattered)||null;}
+function strategicDepositPath(pl){
+  const m=STRATEGIC[pl?.strategic];if(!m)return null;
+  if(m.mine&&(strategicDepositColonizable(pl)||!m.orbit))return {kind:'colony',key:m.mine};
+  return m.orbit?{kind:'orbit',key:m.orbit}:null;
+}
+function strategicColonyMineActive(pl,key){const m=STRATEGIC[key];return !!(m?.mine&&pl?.col?.b?.[m.mine]>0);}
+function strategicStructInfo(e,key){
+  const S=STRUCTS[key],m=STRATEGIC[S?.deposit];if(!m)return null;
+  const days=Math.round(S.ay*30/(1+(e?.mods?.buildMul||0)));
+  return 'Süre '+days+' gün · Araştırma: '+TECHS[S.tech].n+(e?.techs?.[S.tech]?' ✓':' (eksik)')+' · Verim '+m.rate+' '+m.n+'/ay · Bakım '+m.energy+' enerji/ay · Kurulmadan üretim yok';
 }
 /* kaynak rozeti — her yerde aynı görünsün */
 function resTag(r, v){
@@ -314,6 +332,7 @@ const BUILDINGS = {
   nano_isleme:{materialV2:true,n:'Nanomateryal İşleme Tesisi',c:{min:150,ala:35},up:3,g:{},max:1,tech:'m_robot',deposit:'nan',d:'Ayda 1 Nanomateryal. Gezegenin işgücüne bağlı.'},
   nano_dokum:{materialV2:true,n:'Nanolif Döküm Hattı',c:{min:180,ala:40,nan:3},up:3,g:{ala:7},u:{min:5},max:1,tech:'m_dokum',strategic:true,d:'Tam işgücünde ayda 5 mineral işler ve 7 alaşım üretir. İnşa ederken 3 Nanomateryal harcar.'},
   plazma_hucresi:{materialV2:true,n:'Plazma Depolama Hücresi',c:{min:210,ala:45,exp:3},up:2,g:{ene:18},max:1,tech:'f_sensor',strategic:true,d:'Tam işgücünde ayda 18 enerji. İnşa ederken 3 Egzotik Plazma harcar.'},
+  kuantum_ocagi:{materialV2:true,habOnly:true,n:'Kuantum Kristali Ocağı',c:{min:190,ala:40},up:3,g:{},max:1,tech:'m_robot',deposit:'qcr',d:'Kolonileştirilebilir dünyadaki Kuantum Kristali yatağında ayda 0,75 kristal. Gezegenin işgücüne bağlı.'},
   biyomadde_tesisi:{materialV2:true,n:'Biyomadde Kültür Tesisi',c:{min:130,ala:25},up:2,g:{},max:1,tech:'t_tarim',deposit:'bio',d:'Ayda 1,5 Biyomadde; üretim için 2 yiyecek gerekir. Gezegenin işgücüne bağlı.'},
   biyomadde_bahcesi:{materialV2:true,n:'Kapalı Yaşam Bahçesi',c:{min:160,ala:25,bio:3},up:2,g:{yiy:12},max:1,tech:'t_yonetim',strategic:true,d:'Tam işgücünde ayda 12 yiyecek. İnşa ederken 3 Biyomadde harcar.'}
 };
@@ -384,7 +403,7 @@ const TECHS = {
 const BASE_TECH_IDS = Object.freeze(Object.keys(TECHS));
 Object.assign(TECHS, {
  m_nullit:{b:'muh',t:2,n:'Sıfır Noktası Malzeme Bilimi',c:960,r:['m_robot'],e:{},strategic:true,d:'Nulllit yatağında çıkarma tesisi kurmayı açar.'},
- m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar. Gaz devinde yörünge habitatı gerekir.'},
+ m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar: inşaat gemisiyle Aether Yörünge Toplayıcısı ya da yörünge habitatında Aether Ayırıcısı.'},
  f_hiperkalkan:{b:'fiz',t:4,n:'Hiperkalkan Mühendisliği',c:4100,r:['m_zirhli','f_kalkan1'],e:{},strategic:true,d:'4 Nulllit ile 335 taban kalkanlı Hiperkalkan Zırhlısı üretilebilir.'},
  f_aether:{b:'fiz',t:3,n:'Gelişmiş Reaktör Katalizörleri',c:2400,r:['f_sensor'],e:{},strategic:true,d:'3 Aether Gazı tüketen Aether Reaktörü binasını açar.'},
  x_assault:{b:'muh',t:3,n:'Taarruz Eskortu',c:2600,r:['m_muhrip','t_doktrin'],e:{},unlock:'esk',d:'Taarruz Eskortu sınıfını açar.',requirements:[{kind:'ethic',key:'mil',sign:1}],origin:{kind:'ethic'}},
@@ -5577,6 +5596,7 @@ const STRUCTS = {
                 'mesafesindeki her şey canlı görünür. Gözlenen taraf fark ederse ' +
                 'sensörleri körleyebilir.'},
   kuantum_madeni:{n:'Kuantum Kristali Madeni',ico:'◇',c:{min:190,ala:40},ay:7,on:['sys'],tech:'m_robot',deposit:'qcr',d:'Taranan kristal yatağında, kolonisiz yörüngeden ayda 0,75 kristal. Ayda 5 enerji.'},
+  aether_toplayici:{n:'Aether Yörünge Toplayıcısı',ico:'◌',c:{min:230,ala:50},ay:8,on:['sys'],tech:'m_aether',deposit:'aet',d:'Gaz/buz devi ya da ölü dünyadaki taranmış Aether yatağının yörüngesinden, habitat olmadan ayda 1,25 Aether. Ayda 7 enerji.'},
   notron_platformu:{n:'Nötroniyum Çıkarma Platformu',ico:'▣',c:{min:270,ala:65},ay:10,on:['sys'],tech:'m_dokum',deposit:'neu',d:'Ayda 0,5 Nötroniyum, 8 enerji. Ağır cevher çıkarma işi daha uzun sürer.'},
   plazma_toplayici:{n:'Egzotik Plazma Toplayıcısı',ico:'ϟ',c:{min:210,ala:45},ay:8,on:['sys'],tech:'f_reaktor',deposit:'exp',d:'Gaz veya sıcak gezegenin yörüngesinden ayda 1,25 plazma. Ayda 7 enerji.'},
   notron_kale:{n:'Nötroniyum Kalkan Platformu',ico:'▣',c:{min:300,ala:135,neu:4},ay:10,on:['sys'],tech:'m_zirh2',sp:'def',def:300,material:'neu',d:'4 Nötroniyumla kurulan alternatif platform. +300 sistem savunması.'},
@@ -5610,6 +5630,12 @@ function strategicStructureIssue(e,sys,key){
   if(!sys||sys.owner>=0&&sys.owner!==e.id)return 'Yalnız kendi veya sahipsiz sisteminde kurulabilir';
   if(sys.cr>0)return 'Çatışma / abluka sürüyor';
   if(S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&strategicDepositKnown(e,sys,p)))return 'Bu sistemde taranmış uygun yatak yok';
+  if(S.deposit){
+    const pl=strategicDepositPlanet(sys,S.deposit),mine=STRATEGIC[S.deposit].mine;
+    if(mine&&strategicDepositColonizable(pl))return 'Kolonileştirilebilir dünya: yatak koloni tesisiyle ('+BUILDINGS[mine].n+') işlenir';
+    if(strategicColonyMineActive(pl,S.deposit))return 'Bu yatakta '+BUILDINGS[mine].n+' zaten üretiyor';
+    if(mine&&pl?.col?.q?.some(q=>q.key===mine))return 'Bu yatakta '+BUILDINGS[mine].n+' inşa ediliyor';
+  }
   if(!e.techs[S.tech])return 'Gereken araştırma: '+TECHS[S.tech].n;
   if(sys.built?.[key]!==undefined)return 'Tesis zaten kurulu';
   if(sys.work?.some(w=>w.key===key))return 'Tesis inşa ediliyor';
@@ -5644,6 +5670,7 @@ function startStruct(e, sys, key, fleet){
   if ((STRUCTS[key].tech||fleet) && (!fleet || !G.fleets.includes(fleet) || fleet.e!==e.id || fleet.sys!==sys.id || fleet.mv || fleet.combat || fleet.building!==undefined || !fleet.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)))return false;
   const c = structCost(e, key);
   for (const r in c) if ((e.res[r]||0) < c[r]) return false;
+  if (typeof missingStock === 'function' && missingStock(e, c)) return false;   /* ÖZEL-MATERYAL-EKONOMİSİ.0: imzalı sevkiyata ayrılmış özel materyal */
   for (const r in c) e.res[r] -= c[r];
   const S = STRUCTS[key];
   const days = Math.round(S.ay * 30 / (1 + (e.mods.buildMul || 0)));
@@ -5685,7 +5712,11 @@ function structTick(dt){
       const e = G.emps[w.e];
       if (!e || e.dead) continue;
       const S = STRUCTS[w.key];
-      if((S.deposit||S.material)&&(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)))continue;
+      if((S.deposit||S.material)&&(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered))){
+        /* ÖZEL-MATERYAL-EKONOMİSİ.0 (8): yabancı toprağa / parçalanmış yatağa yapı yazılmaz; ödenen bedel iade edilmez, sahibi bilgilendirilir. */
+        if (w.e === 0) say(S.n + ' tamamlanamadı — ' + sys.name + (sys.owner>=0&&sys.owner!==e.id?' artık yabancı toprak':' yatağı kalmadı') + '; ödenen bedel geri gelmez', 'war');
+        continue;
+      }
       sys.built = sys.built || {};
       sys.built[w.key] = e.id;
       if(Number.isSafeInteger(w.remoteTask)&&typeof RemoteConstruction!=='undefined')RemoteConstruction.completed(sys,w);
@@ -5712,7 +5743,7 @@ function rebuildStructIndex(){
       const S = STRUCTS[k];
       if (!S) continue;
       const b = idx[owner] || (idx[owner] = {min:0, ene:0, ara:0, role:0, sensor:0, gate:[], dyson:0});
-      if(S.deposit&&G.cfg.strategic&&G.emps[owner]?.techs[S.tech]&&(sys.owner<0||sys.owner===owner)&&!sys.cr&&sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)){
+      if(S.deposit&&G.cfg.strategic&&G.emps[owner]?.techs[S.tech]&&(sys.owner<0||sys.owner===owner)&&!sys.cr&&sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&!strategicColonyMineActive(p,S.deposit))){
         if(!STRUCT_MATERIAL_SITES.has(b))STRUCT_MATERIAL_SITES.set(b,[]);
         STRUCT_MATERIAL_SITES.get(b).push(S.deposit);
       }
@@ -8689,7 +8720,7 @@ function rebuildDerivedStateAfterLoad(deferRender){
 const LOAD_KEEP_FIELDS=['inc','mods','cap','luxury','luxOwn','luxImport','trade','fleetUp','fleetAlloyUp',
   'adminCost','foodNeed','cgNeed','structs','_prof','_powC','_powAt','_press','_pressAt','_supAt','_gateAt',
   '_trAt','_trCache','_trSig'];
-const LOAD_KEEP_DEAD=['mods','cap','_prof','_powAt','_pressAt','_supAt','_gateAt','_trAt','_trCache'];
+const LOAD_KEEP_DEAD=['mods','cap','_prof','_powAt','_pressAt','_supAt','_gateAt','_trAt','_trCache','_pers','_persAt'];   /* ÖZEL-MATERYAL-EKONOMİSİ.0: elenmiş devletin mizaç damgası da (yükleme personaOf ile yeniden damgalıyordu) */
 const LOAD_KEEP_MODS=['minMul','eneMul','yiyMul','alaMul','araMul','etkFlat','eneFlat','dmgMul','shMul','hullMul',
   'spdMul','growMul','upMul','buildMul','sensor','capFlat','tradeMul','stab'];
 function loadKeepValid(e,n,day){
@@ -8738,7 +8769,8 @@ function loadKeepCapture(d){
       const rec=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===undefined||x===null||typeof x==='number'&&!Number.isNaN(x);
       if((e._prof===undefined||e._prof===null||rec(e._prof)&&Object.values(e._prof).every(v=>typeof v==='number'&&Number.isFinite(v)))
         &&(e._trCache===undefined||e._trCache===null||rec(e._trCache)&&Array.isArray(e._trCache.links))&&['_powAt','_pressAt','_supAt','_gateAt','_trAt'].every(k=>ok(e[k]))
-        &&rec(e.mods)&&Object.values(e.mods).every(v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e6)&&(e.cap===undefined||typeof e.cap==='number'&&Number.isFinite(e.cap)))
+        &&rec(e.mods)&&Object.values(e.mods).every(v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e6)&&(e.cap===undefined||typeof e.cap==='number'&&Number.isFinite(e.cap))
+        &&(e._pers===undefined||Object.hasOwn(PERSONAS,e._pers))&&(e._persAt===undefined||Number.isInteger(e._persAt)&&e._persAt>=0&&e._persAt<=(G.memAge||0)))
         keep.dead.push([e,LOAD_KEEP_DEAD.map(k=>Object.getOwnPropertyDescriptor(e,k))]);
       continue;
     }

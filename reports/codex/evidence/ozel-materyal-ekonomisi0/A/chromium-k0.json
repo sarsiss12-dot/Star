@@ -1,0 +1,64 @@
+{
+ "root": "/tmp/claude-0/s/200774718855/scratchpad/k0",
+ "stage": "A",
+ "passed": 4,
+ "failed": 8,
+ "rows": [
+  {
+   "name": "A 800x360 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'orbit'\n"
+  },
+  {
+   "name": "A 800x360 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": false,
+   "why": "page.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#remoteStructure')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"remoteStructure\" aria-label=\"Yapı türü\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting"
+  },
+  {
+   "name": "A 800x360 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A 844x390 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'orbit'\n"
+  },
+  {
+   "name": "A 844x390 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": false,
+   "why": "page.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#remoteStructure')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"remoteStructure\" aria-label=\"Yapı türü\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting"
+  },
+  {
+   "name": "A 844x390 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A 915x412 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'orbit'\n"
+  },
+  {
+   "name": "A 915x412 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": false,
+   "why": "page.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#remoteStructure')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"remoteStructure\" aria-label=\"Yapı türü\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting"
+  },
+  {
+   "name": "A 915x412 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A 1280x720 gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'orbit'\n"
+  },
+  {
+   "name": "A 1280x720 uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme",
+   "ok": false,
+   "why": "page.selectOption: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('#remoteStructure')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"remoteStructure\" aria-label=\"Yapı türü\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[2"
+  },
+  {
+   "name": "A 1280x720 sayfa hatası yok",
+   "ok": true
+  }
+ ]
+}

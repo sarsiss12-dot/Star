@@ -1,5 +1,6 @@
 # Son Codex raporu
 
+[ÖZEL-MATERYAL-EKONOMİSİ.0 · Birleşik Paket 3–4 (Claude, p58m2 kimliği korunur, yayın yok): yatağa göre koloni / habitatsız yörünge üretimi, tek yatak-tek üretim, imzalı özel materyal ayırması, AI keşif-araştırma-yatırım-kullanım-ithalat; doğal 500/16'da yedi materyal ve borsa ilanından alıcı kullanımına fiziksel zincir. 14 PASS, 2 KISMEN (3, 40).](reports/codex/OZEL-MATERYAL-EKONOMISI0-SONUC.md)
 [FED-HARITA-TICARET-UX.0 · Paket 2 (Claude, p58m2 kimliği korunur, yayın yok): federasyon savaş önerisi adları ve ASKERÎ sekme (32, 33), orta ölçek bilinen materyal simgeleri (34), federasyon uzun basma (35), misafir borsa rotası / ETA host görünümünde (36), borsa uyarı penceresi kayıt / yeni odada (39). MP8 FH 16/0 (100/9 ve 500/16), K0 5/11; Node FAIL kümesi K0 ile aynı. KISMEN: 500/16 en kötü durum yayın p95 +%15, 39'da açılmış kart sınırı; saha NOT RUN. Taslak PR #113 dalına.](reports/codex/FED-HARITA-TICARET-UX0-SONUC.md)
 [EVENT-HUD-KONUM.0 · Paket 1: taşınabilir event ve filo HUD, kararları koruyan toplu gizleme, 100/500 yerel relay 7/7+7/7, taslak PR #113.](reports/codex/EVENT-HUD-KONUM0-SONUC.md)
 [Galaktik Borsa V2 · Yüksek komisyonlu hızlı takas, gerçek aylık taahhüt denetimi, yedi özel materyalle düzenli fiziksel teslimat. Taslak PR #112, kabul KISMEN.](reports/codex/GALAKTIK-BORSA-V2-SONUC.md)

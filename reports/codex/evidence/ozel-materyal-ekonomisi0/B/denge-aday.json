@@ -1,0 +1,303 @@
+{
+ "build": "96h10p58m2",
+ "ref109": {
+  "kuantum_madeni": [
+   190,
+   40,
+   5
+  ],
+  "notron_platformu": [
+   270,
+   65,
+   8
+  ],
+  "plazma_toplayici": [
+   210,
+   45,
+   7
+  ]
+ },
+ "rows": [
+  {
+   "material": "nul",
+   "way": "koloni:nullit_ocagi",
+   "cost": {
+    "min": 180,
+    "ala": 30
+   },
+   "days": 133,
+   "rate": 1,
+   "eneMonth": 3.2,
+   "tech": "m_nullit",
+   "staff": 1,
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 7,
+    "ene": 22.4,
+    "costPerUnit": 37
+   },
+   "m60": {
+    "units": 55,
+    "ene": 176,
+    "costPerUnit": 8
+   }
+  },
+  {
+   "material": "aet",
+   "way": "yörünge:aether_toplayici",
+   "cost": {
+    "min": 230,
+    "ala": 50
+   },
+   "days": 240,
+   "rate": 1.25,
+   "eneMonth": 7,
+   "tech": "m_aether",
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 5,
+    "ene": 28,
+    "costPerUnit": 72
+   },
+   "m60": {
+    "units": 65,
+    "ene": 364,
+    "costPerUnit": 11
+   }
+  },
+  {
+   "material": "aet",
+   "way": "koloni:aether_ayirici",
+   "cost": {
+    "min": 220,
+    "ala": 35
+   },
+   "days": 155,
+   "rate": 1.25,
+   "eneMonth": 4.8,
+   "tech": "m_aether",
+   "staff": 1,
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 7.5,
+    "ene": 28.8,
+    "costPerUnit": 43
+   },
+   "m60": {
+    "units": 67.5,
+    "ene": 259.2,
+    "costPerUnit": 8
+   }
+  },
+  {
+   "material": "aet",
+   "way": "habitat+aether_ayirici",
+   "cost": {
+    "min": 560,
+    "ala": 125
+   },
+   "days": 155,
+   "rate": 1.25,
+   "eneMonth": 4.8,
+   "tech": "m_aether",
+   "staff": 1,
+   "habitat": {
+    "min": 340,
+    "ala": 90
+   },
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 7.5,
+    "ene": 28.8,
+    "costPerUnit": 112
+   },
+   "m60": {
+    "units": 67.5,
+    "ene": 259.2,
+    "costPerUnit": 16
+   }
+  },
+  {
+   "material": "qcr",
+   "way": "yörünge:kuantum_madeni",
+   "cost": {
+    "min": 190,
+    "ala": 40
+   },
+   "days": 210,
+   "rate": 0.75,
+   "eneMonth": 5,
+   "tech": "m_robot",
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 3.75,
+    "ene": 25,
+    "costPerUnit": 79
+   },
+   "m60": {
+    "units": 39.75,
+    "ene": 265,
+    "costPerUnit": 13
+   }
+  },
+  {
+   "material": "qcr",
+   "way": "koloni:kuantum_ocagi",
+   "cost": {
+    "min": 190,
+    "ala": 40
+   },
+   "days": 147,
+   "rate": 0.75,
+   "eneMonth": 4.8,
+   "tech": "m_robot",
+   "staff": 1,
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 5.25,
+    "ene": 33.6,
+    "costPerUnit": 58
+   },
+   "m60": {
+    "units": 41.25,
+    "ene": 264,
+    "costPerUnit": 13
+   }
+  },
+  {
+   "material": "neu",
+   "way": "yörünge:notron_platformu",
+   "cost": {
+    "min": 270,
+    "ala": 65
+   },
+   "days": 300,
+   "rate": 0.5,
+   "eneMonth": 8,
+   "tech": "m_dokum",
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 1,
+    "ene": 16,
+    "costPerUnit": 416
+   },
+   "m60": {
+    "units": 25,
+    "ene": 400,
+    "costPerUnit": 32
+   }
+  },
+  {
+   "material": "nan",
+   "way": "koloni:nano_isleme",
+   "cost": {
+    "min": 150,
+    "ala": 35
+   },
+   "days": 125,
+   "rate": 1,
+   "eneMonth": 4.8,
+   "tech": "m_robot",
+   "staff": 1,
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 7,
+    "ene": 33.6,
+    "costPerUnit": 36
+   },
+   "m60": {
+    "units": 55,
+    "ene": 264,
+    "costPerUnit": 9
+   }
+  },
+  {
+   "material": "exp",
+   "way": "yörünge:plazma_toplayici",
+   "cost": {
+    "min": 210,
+    "ala": 45
+   },
+   "days": 240,
+   "rate": 1.25,
+   "eneMonth": 7,
+   "tech": "f_reaktor",
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 5,
+    "ene": 28,
+    "costPerUnit": 66
+   },
+   "m60": {
+    "units": 65,
+    "ene": 364,
+    "costPerUnit": 10
+   }
+  },
+  {
+   "material": "bio",
+   "way": "koloni:biyomadde_tesisi",
+   "cost": {
+    "min": 130,
+    "ala": 25
+   },
+   "days": 108,
+   "rate": 1.5,
+   "eneMonth": 3.2,
+   "tech": "t_tarim",
+   "staff": 1,
+   "note": "+2 yiyecek/birim işgücü",
+   "m1": {
+    "units": 0,
+    "ene": 0,
+    "costPerUnit": null
+   },
+   "m12": {
+    "units": 12,
+    "ene": 25.6,
+    "costPerUnit": 17
+   },
+   "m60": {
+    "units": 84,
+    "ene": 179.2,
+    "costPerUnit": 4
+   }
+  }
+ ]
+}

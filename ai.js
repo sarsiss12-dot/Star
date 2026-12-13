@@ -1687,6 +1687,9 @@ function aiCanFinishReplacement(e,sys,pl,job){
   return aiWithPreservedPowerCache(()=>{
     const wanted=job.replacement.key, pick=aiDemolitionChoice(e,sys,pl,[wanted]);
     if(pick?.key!==job.key)return false;
+    /* ÖZEL-MATERYAL-EKONOMİSİ.0 (12): özel materyal projesi ekonomik sıralamada yer almaz; elde ödeme (ayrılmış stok hariç)
+       ve geçerli yer varsa tamamlanır (queueBuilding bedeli yeniden denetler). Kayıt alanı yok: binanın kendi bayrağı. */
+    if(BUILDINGS[wanted]?.materialV2&&BUILDINGS[wanted].strategic)return !missingStock(e,buildingCost(e,wanted));
     const atWar=Object.values(e.war).some(Boolean);
     return aiReplacementFirstBuilding(e,sys,pl,pick,aiProfile(e),atWar,job.replacement.choices||{})===wanted;
   });
@@ -1746,14 +1749,58 @@ function aiStrategicSuppliers(e,key){
  return [...ids].sort((a,b)=>a-b).map(id=>G.emps[id]);
 }
 function aiStrategicResearch(e,branch){
- if(!aiStrategicEconomyReady(e)||branch==='top')return null;
- for(const key of PILOT_STRATEGIC_IDS){
+ if(!aiStrategicEconomyReady(e)||branch==='top'&&!strategicWorldV2())return null;
+ if(branch!=='top')for(const key of PILOT_STRATEGIC_IDS){
   const material=STRATEGIC[key],id=branch==='muh'?material.extract:material.apply;
   if(!researchReady(e,id))continue;
   const local=aiStrategicSites(e,key);
-  if(branch==='muh'?local.length||key==='aet'&&aiStrategicHabitat(e):local.some(x=>x.p.col.b[material.mine])||!aiStrategicNeed(e,key)||tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return id;
+  if(branch==='muh'?local.length||key==='aet'&&(aiStrategicHabitat(e)||strategicWorldV2()&&aiStrategicOrbitSite(e,'aet')):local.some(x=>x.p.col.b[material.mine])||!aiStrategicNeed(e,key)||tradeHubs(e).length&&aiStrategicSuppliers(e,key).length)return id;
  }
- return aiStrategicPrerequisite(e,branch);
+ const v2=aiStrategicV2Research(e,branch);if(v2)return v2;
+ return branch==='top'?null:aiStrategicPrerequisite(e,branch);
+}
+/* ÖZEL-MATERYAL-EKONOMİSİ.0 (9–11): AI yalnız kendi bildiği (taranmış) yataklarla karar verir. Yatak konumları galakside
+   sabittir → aday listesi G.sys başına bir kez (Save8 dışı WeakMap); sahiplik / iddia / abluka / parçalanma her çağrıda
+   bugünkü dünyadan denetlenir. Yeni kayıt alanı, RNG ve gizli bilgi yok. */
+const AI_DEPOSIT_INDEX=new WeakMap();
+function aiDepositIndex(){
+ let list=AI_DEPOSIT_INDEX.get(G.sys);
+ if(!list){list=[];for(const s of G.sys)for(const p of s.planets)if(p.strategic&&STRATEGIC[p.strategic])list.push({s,p,key:p.strategic});AI_DEPOSIT_INDEX.set(G.sys,list);}
+ return list;
+}
+/* Erişilebilir yörünge yatağı: kendi ya da sahipsiz sistem, başka devletin iddiası yok, abluka yok, yörünge yolu, tesis yok. */
+function aiStrategicOrbitSite(e,key){
+ const orbit=STRATEGIC[key]?.orbit;if(!orbit||!strategicWorldV2())return null;
+ for(const x of aiDepositIndex()){
+  const {s,p}=x;if(x.key!==key||p.shattered||!s.surv?.includes(e.id)||s.cr>0||s.owner>=0&&s.owner!==e.id)continue;
+  const claim=claimOf(s);if(claim>=0&&claim!==e.id)continue;
+  if(strategicDepositPath(p)?.kind!=='orbit'||s.built?.[orbit]!==undefined)continue;
+  return {s,p};
+ }
+ return null;
+}
+/* Planlı kullanım: uygulama araştırması tamam ya da şimdi araştırılabilir (sıradaki halka). Üretim kararını kullanıma bağlar;
+   yalnız stok yığmak için tesis kurulmaz. */
+function aiStrategicPlanned(e,key){const id=STRATEGIC[key]?.apply;return !!id&&(!!e.techs[id]||researchReady(e,id));}
+/* Kendi kolonisinde koloni yolu yatağı ya da erişilebilir yörünge yatağı → çıkarma araştırması; elde stok / kendi üretimi →
+   uygulama araştırması. Yalnız V2 galaksisinde (kapalı ayar ve eski kayıt aynı yol). */
+function aiStrategicV2Research(e,branch){
+ if(!strategicWorldV2())return null;
+ for(const key of V2_STRATEGIC_IDS){
+  const M=STRATEGIC[key],orbitTech=M.orbit?STRUCTS[M.orbit]?.tech:null;
+  const colony=aiStrategicSites(e,key).some(x=>strategicDepositPath(x.p)?.kind==='colony');
+  for(const id of [M.extract,orbitTech]){
+   if(!id||e.techs[id]||TECHS[id]?.b!==branch||!researchReady(e,id))continue;
+   if(id===M.extract&&colony||id===orbitTech&&aiStrategicOrbitSite(e,key))return id;
+  }
+  const a=M.apply;
+  if(a&&!e.techs[a]&&TECHS[a]?.b===branch&&researchReady(e,a)&&((e.res[key]||0)>0||aiStrategicProducing(e,key)))return a;
+ }
+ return null;
+}
+function aiStrategicProducing(e,key){
+ const M=STRATEGIC[key];
+ return aiStrategicSites(e,key).some(x=>x.p.col.b[M.mine])||!!M.orbit&&strategicOrbitalSites(e).includes(key);
 }
 /* STRATEJİK-TALEP.1: uygulama teknolojisi henüz researchReady değilken önkoşul zinciri. Yalnız somut ve meşru bir kullanım
    fırsatı varsa (kendi çalışan tesisi, elde tam sipariş stoğu ya da canlı görülen limanlı üretici), savaş / savunma odağında
@@ -1791,21 +1838,33 @@ function aiStrategicRefocus(e,branch){
  const pick=aiStrategicResearch(e,branch);
  return !!pick&&pick!==e.rq[branch]&&setResearchCurrent(e,branch,pick);
 }
-function aiMaterialProject(e,key){
+/* ÖZEL-MATERYAL-EKONOMİSİ.0 (12): loose=true (ya da elde iki parti fazla stok) ekonomik aciliyet kapısını (enerji / yiyecek /
+   mineral / araştırma geliri) atlar; yuva, işgücü, kuyruk ve bütçe kapıları aynen. Fazla kendi stoğu ikinci koloniye kullanılır;
+   ilanlı tedarikçiden alım (aiStrategicTrade) değer / pazarlık denetimiyle karar verir. */
+function aiMaterialProject(e,key,loose=false,replace=false){
  const material=STRATEGIC[key];
- if(!e.techs[material.apply]||e.res.min<440||e.res.ala<150)return null;
+ if(!loose&&strategicWorldV2()&&(e.res[key]||0)>=2*strategicBatch(key))loose=true;
+ let swap=null;
+ /* loose===2 (yalnız ithalat değerlendirmesi): bugünkü mineral / alaşım nakit eşiği atlanır — materyal kademeli yatırımda
+    elde bekler; bina kararı (aiStrategicBuild) aynı 440 / 150 eşiği ve gerçek ödemeyle verilir. */
+ if(!e.techs[material.apply]||loose!==2&&(e.res.min<440||e.res.ala<150))return null;
  if(key==='bio'&&['makine','litoit'].includes(RACES[e.race].bio))return null;
  const B=BUILDINGS[material.project];
  for(const c of e.colonies){
   const s=G.sys[c.s],p=s?.planets[c.p];
   if(!p?.col||p.owner!==e.id||s.cr>0||p.col.q?.length)continue;
   if(!B){if(!strategicStructureIssue(e,s,material.project))return {s,p};continue;}
-  if((p.col.b[material.project]||0)>=B.max||colonyStaffing(p.col)<.7||colonyUsed(p.col)>=colonySlots(p.col,e,p))continue;
-  if(key==='exp'&&(e.inc.ene||0)>40||key==='bio'&&(e.inc.yiy||0)>18||
-     key==='nan'&&(e.inc.min||0)<5||key==='qcr'&&(e.inc.ara||0)>140)continue;
+  if((p.col.b[material.project]||0)>=B.max||colonyStaffing(p.col)<.7)continue;
+  if(!loose&&(key==='exp'&&(e.inc.ene||0)>40||key==='bio'&&(e.inc.yiy||0)>18||
+     key==='nan'&&(e.inc.min||0)<5||key==='qcr'&&(e.inc.ara||0)>140))continue;
+  if(colonyUsed(p.col)>=colonySlots(p.col,e,p)){
+   /* ÖZEL-MATERYAL-EKONOMİSİ.0 (12): dolu kolonide yalnız güvenli yık-yerine-koy (aiDemolitionChoice) ile, ilk aday */
+   if(replace&&!swap){const pick=aiDemolitionChoice(e,s,p,[material.project]);if(pick)swap={s,p,replace:pick};}
+   continue;
+  }
   return {s,p};
  }
- return null;
+ return swap;
 }
 function aiMaterialOrbitInUse(e,key){
  return !!STRATEGIC[key].orbit&&(strategicOrbitalSites(e).includes(key)||
@@ -1816,7 +1875,7 @@ function aiStrategicBuild(e){
  for(const key of STRATEGIC_IDS){
   const material=STRATEGIC[key];
   if(!material.mine||!e.techs[material.extract]||(e.res[key]||0)>=(material.sites?strategicBatch(key)*2:12))continue;
-  if(material.sites&&(!aiMaterialProject(e,key)||key==='bio'&&((e.res.yiy||0)<40||(e.inc.yiy||0)<2)))continue;
+  if(material.sites&&(!(aiMaterialProject(e,key)||aiStrategicPlanned(e,key)&&!(key==='bio'&&['makine','litoit'].includes(RACES[e.race].bio)))||key==='bio'&&((e.res.yiy||0)<40||(e.inc.yiy||0)<2)))continue;
   const site=aiStrategicSites(e,key).find(x=>!x.s.cr&&!x.p.col.q?.length&&colonyStaffing(x.p.col)>=.65&&buildingOrderCost(e,x.p,material.mine));
   if(site&&e.res.ala>=100&&e.res.min-buildingCost(e,material.mine).min>=250&&queueBuilding(e,site.s,site.p,material.mine))return;
  }
@@ -1833,7 +1892,8 @@ function aiStrategicBuild(e){
  if(strategicWorldV2())for(const key of V2_STRATEGIC_IDS){
   const material=STRATEGIC[key];
   if(!BUILDINGS[material.project]||aiStrategicNeed(e,key))continue;
-  const site=aiMaterialProject(e,key);
+  const site=aiMaterialProject(e,key,false,true);
+  if(site?.replace){if(queueDemolish(e,site.s,site.p,site.replace.key,{key:material.project}))return;continue;}
   if(site&&queueBuilding(e,site.s,site.p,material.project))return;
  }
  if(e.techs.f_hiperkalkan&&!aiStrategicNeed(e,'nul')&&e.res.ala>=500&&e.inc.ene>=SHIPS.hzir.up&&fleetUsage(e)+SHIPS.hzir.sz<=e.cap*.9){
@@ -2267,6 +2327,15 @@ function aiTurn(e){
   }
 }
 
+/* ÖZEL-MATERYAL-EKONOMİSİ.0 (9): bilinen (taranmış) koloni yolu yatağı, çıkarma araştırması elde / sıradayken ve planlı kullanım
+   varken koloni sırasında +8 yaşanabilirlik puanı kadar öne alınır (≈ 176 uzaklık birimi). Kapalı ayar / V2 olmayan galaksi 0. */
+function aiDepositColonyBonus(e,s,p){
+ if(!e.ai||!p.strategic||!G.cfg.strategic||!strategicWorldV2()||!strategicDepositKnown(e,s,p))return 0;
+ const key=p.strategic,M=STRATEGIC[key];
+ if(strategicDepositPath(p)?.kind!=='colony'||!(e.techs[M.extract]||researchReady(e,M.extract))||!aiStrategicPlanned(e,key))return 0;
+ if(key==='bio'&&['makine','litoit'].includes(RACES[e.race].bio))return 0;
+ return 8;
+}
 function colonizeTargets(e){
   const out = [];
   for (const s of G.sys){
@@ -2275,7 +2344,7 @@ function colonizeTargets(e){
     for (const p of s.planets){
       if (p.owner >= 0) continue;
       const h = habOf(e, p);
-      if (h >= 40) out.push({s:s.id, p:p.i, h});
+      if (h >= 40) out.push({s:s.id, p:p.i, h:h+aiDepositColonyBonus(e,s,p)});
     }
   }
   return out.sort((a,b)=>b.h-a.h);
@@ -3266,7 +3335,7 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
     if(sys.owner===e.id&&(e.res.neu||0)>=strategicBatch('neu')&&allowed('notron_kale')&&karsilar('notron_kale'))return 'notron_kale';
     for(const p of sys.planets){
       const key=p.strategic,m=STRATEGIC[key];
-      if(m?.orbit&&aiStrategicNeed(e,key)&&allowed(m.orbit)&&karsilar(m.orbit)&&!aiMaterialOrbitInUse(e,key)&&aiMaterialProject(e,key)){
+      if(m?.orbit&&aiStrategicNeed(e,key)&&allowed(m.orbit)&&karsilar(m.orbit)&&!aiMaterialOrbitInUse(e,key)&&(aiMaterialProject(e,key)||aiStrategicPlanned(e,key))){
         const upkeep=strategicOrbitalSites(e).reduce((sum,k)=>sum+STRATEGIC[k].energy,0);
         if((e.inc.ene||0)>=upkeep+m.energy+5)return m.orbit;
       }

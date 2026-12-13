@@ -1,0 +1,135 @@
+{
+ "day": 3600,
+ "total": {
+  "pairs": 39,
+  "access": 7,
+  "extract": 5,
+  "apply": 1,
+  "ready": 1,
+  "need": 1,
+  "project": 0,
+  "producing": 0
+ },
+ "byKey": {
+  "qcr": {
+   "pairs": 2,
+   "access": 1,
+   "extract": 1,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "bio": {
+   "pairs": 1,
+   "access": 0,
+   "extract": 0,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "nul": {
+   "pairs": 5,
+   "access": 1,
+   "extract": 0,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "aet": {
+   "pairs": 10,
+   "access": 0,
+   "extract": 0,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "neu": {
+   "pairs": 7,
+   "access": 3,
+   "extract": 2,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "nan": {
+   "pairs": 5,
+   "access": 0,
+   "extract": 0,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "exp": {
+   "pairs": 9,
+   "access": 2,
+   "extract": 2,
+   "apply": 1,
+   "ready": 1,
+   "need": 1,
+   "project": 0,
+   "producing": 0
+  }
+ },
+ "byPath": {
+  "colony": {
+   "pairs": 21,
+   "access": 1
+  },
+  "orbit": {
+   "pairs": 18,
+   "access": 6,
+   "extract": 5,
+   "apply": 1,
+   "ready": 1,
+   "need": 1
+  }
+ },
+ "reasons": {
+  "qcr:orbit:access": 1,
+  "bio:colony:access": 1,
+  "nul:colony:extract": 1,
+  "aet:colony:access": 10,
+  "neu:orbit:apply": 2,
+  "nul:colony:access": 4,
+  "neu:orbit:extract": 1,
+  "nan:colony:access": 5,
+  "exp:orbit:access": 7,
+  "neu:orbit:access": 4,
+  "exp:orbit:project": 1,
+  "qcr:orbit:apply": 1,
+  "exp:orbit:apply": 1
+ },
+ "extractTechs": {
+  "m_robot": 16,
+  "f_reaktor": 8,
+  "t_tarim": 8,
+  "m_dokum": 6
+ },
+ "stocks": {},
+ "projects": {
+  "qcr": 0,
+  "neu": 0,
+  "nan": 0,
+  "exp": 0,
+  "bio": 0
+ },
+ "trade": {
+  "contracts": 0,
+  "aiAi": 0,
+  "delivered": 0,
+  "units": 0
+ },
+ "pure": true
+}

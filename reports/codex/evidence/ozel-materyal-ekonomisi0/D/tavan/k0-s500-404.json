@@ -1,0 +1,31 @@
+{
+ "root": "k0",
+ "size": "s500",
+ "seed": 404,
+ "months": 120,
+ "terms": 9,
+ "v": {
+  "p50": 13.8,
+  "p90": 16,
+  "max": 16
+ },
+ "at16": {
+  "give": 4,
+  "want": 0
+ },
+ "binding": {
+  "give": 0,
+  "want": 0
+ },
+ "bindingFree": {
+  "p50": 0,
+  "p90": 0,
+  "max": 0
+ },
+ "bindingNeed": {
+  "p50": 0,
+  "p90": 0,
+  "max": 0
+ },
+ "sha": "2cd1d6cc75cfbe97"
+}

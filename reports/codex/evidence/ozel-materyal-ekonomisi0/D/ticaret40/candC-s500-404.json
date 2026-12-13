@@ -1,0 +1,60 @@
+{
+ "day": 7200,
+ "historyLimit": 256,
+ "normal": {
+  "convoyLoad": {
+   "n": 124,
+   "p50": 15.8,
+   "p90": 16,
+   "max": 16,
+   "ge20": 0,
+   "ge50": 0,
+   "ge100": 0
+  },
+  "convoyAiAi": 124,
+  "delivered": 1566.6999999999996,
+  "lost": 194,
+  "status": {
+   "raided": 11,
+   "delivered": 111,
+   "destroyed": 2
+  },
+  "activeLegPerTrip": {
+   "n": 0,
+   "p50": 0,
+   "p90": 0,
+   "max": 0,
+   "ge20": 0,
+   "ge50": 0,
+   "ge100": 0
+  }
+ },
+ "special": {
+  "convoyLoad": {
+   "n": 14,
+   "p50": 3,
+   "p90": 3,
+   "max": 3,
+   "ge20": 0,
+   "ge50": 0,
+   "ge100": 0
+  },
+  "convoyAiAi": 14,
+  "delivered": 42,
+  "lost": 0,
+  "status": {
+   "delivered": 14
+  },
+  "activeLegPerTrip": {
+   "n": 0,
+   "p50": 0,
+   "p90": 0,
+   "max": 0,
+   "ge20": 0,
+   "ge50": 0,
+   "ge100": 0
+  }
+ },
+ "board": null,
+ "borsaKur": false
+}

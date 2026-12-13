@@ -715,6 +715,7 @@ function createHost(opts){
       why(e,{sys,pl},c){const B=BUILDINGS[c.key],col=pl.col;
         if(B.tech&&!e.techs[B.tech])return 'tech';
         if(B.deposit&&pl.strategic!==B.deposit)return {code:'access',detail:['Bu konumda gerekli stratejik yatak yok']};
+        {const lock=B.deposit&&typeof strategicBuildingIssue==='function'?strategicBuildingIssue(e,pl,c.key):null;if(lock)return {code:'access',detail:[lock]};}
         if((col.b[c.key]||0)+colonyQueuedOf(col,c.key)>=B.max)return 'max';
         if(colonyUsed(col)+colonyQueued(col)>=colonySlots(col,e,pl))return 'slots';
         const r=missingStock(e,buildingCost(e,c.key));return r?(isStrategicResource(r)?{code:'access',detail:[RES[r].n+' yetersiz']}: 'resources'):null;},
@@ -1185,7 +1186,7 @@ function createHost(opts){
     composition:{say:'actor',keys:['kind','fleet','counts','auto'],check:c=>int(c.fleet,0,2147483647)&&plain(c.counts)&&onlyKeys(c.counts,fleetTemplateClasses())&&
         Object.values(c.counts).every(v=>int(v,0,FLEET_TEMPLATE_LIMIT))&&typeof c.auto==='boolean',
       locate:ownFleet,why:()=>null,roots:()=>[],apply:(e,{f},c)=>setFleetTemplate(e,f,{...c.counts},c.auto)},
-    remoteQuote:{ro:true,keys:['kind','fleet','sys','key'],check:c=>int(c.fleet,0,2147483647)&&int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&has(STRUCTS,c.key),locate:ownFleet,why:()=>null,roots:()=>[],apply(e,{f},c){const q=pure(()=>RemoteConstruction.gate(f,c.sys,c.key,{from:RemoteConstruction.tasks(f).at(-1)?.system}));return {ok:true,extra:{ok:q.ok,why:q.why,cost:q.ok?q.cost:null,hops:q.ok?q.path.length:null}};}},
+    remoteQuote:{ro:true,keys:['kind','fleet','sys','key'],check:c=>int(c.fleet,0,2147483647)&&int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&has(STRUCTS,c.key),locate:ownFleet,why:()=>null,roots:()=>[],apply(e,{f},c){const q=pure(()=>RemoteConstruction.gate(f,c.sys,c.key,{from:RemoteConstruction.tasks(f).at(-1)?.system}));return {ok:true,extra:{ok:q.ok,why:q.why,cost:q.ok?q.cost:null,hops:q.ok?q.path.length:null,info:typeof q.info==='string'?q.info.slice(0,240):null}};}},
     remoteBuild:{keys:['kind','fleet','sys','key'],check:c=>int(c.fleet,0,2147483647)&&int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&has(STRUCTS,c.key),locate:ownFleet,why:()=>null,roots:()=>[],apply(e,{f},c){const r=RemoteConstruction.enqueue(f,c.sys,c.key);return r.ok?{ok:true,extra:{id:r.task.id}}:r;}},
     /* BETA-RIVAL-BLOCS.0: koloni panelinden otomatik gemi — host en erken varacak boş uygun gemiyi seçer (aynı gate/enqueue) */
     remoteAuto:{keys:['kind','sys','key','queue'],check:c=>int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&has(STRUCTS,c.key)&&typeof c.queue==='boolean',locate:()=>({}),why:()=>null,roots:()=>[],

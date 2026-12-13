@@ -2489,7 +2489,7 @@ function executeDeal(offer, inboxKey=null){
     applyItems(a, b, n.effectiveGive);
     applyItems(b, a, n.effectiveWant);
 
-    if(cargo)for(const l of cargo.legs){const why=Commerce.legGate(G.emps[l.e],G.emps[l.to],l,{stock:true,once:cargo.once,live:true,pact:Commerce.boardContractRight(cargo)});if(why)throw Error(why);}
+    if(cargo)for(const l of cargo.legs){const why=Commerce.legGate(G.emps[l.e],G.emps[l.to],l,{stock:true,once:cargo.once,live:true,pact:Commerce.boardContractRight(cargo),before:cargo.id});if(why)throw Error(why);}
     // A physical price for an immediately effective clause must leave the payer's control in the same transaction.
     const mixed=cargo?.once&&n.effectiveGive.concat(n.effectiveWant).some(it=>it.t!=='cargo');
     if(mixed&&!Commerce.dispatch(cargo))throw Error(cargo.reason);
