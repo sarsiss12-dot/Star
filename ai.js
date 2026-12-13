@@ -36,6 +36,8 @@ function aiView(e){
   }
   const view={day:G.day,intel:e.aiIntel,ctx,systems:records,fleets:G.fleets,count:G.fleets.length};AI_VIEW_CACHE.set(e,view);return view;
 }
+/* UZAY-ALTYAPI.0 A1: aiView bugünkü görünümü önbellekten döndürecekse (aynı koşul) çağrı hiçbir şey yazmaz. */
+function aiViewCached(e){const old=AI_VIEW_CACHE.get(e);return !!old&&old.day===G.day&&old.intel===e.aiIntel&&old.fleets===G.fleets&&old.count===G.fleets.length;}
 function aiObserve(e){
   if(!e||e.wild||e.crisisSide)return;
   AI_VIEW_CACHE.delete(e);const v=aiView(e);
@@ -1866,6 +1868,24 @@ function aiMaterialProject(e,key,loose=false,replace=false){
  }
  return swap;
 }
+/* UZAY-ALTYAPI.0 A1 (saf performans): Commerce.aiStrategicTrade aynı alıcı için her özel materyalde aiMaterialProject(…,replace)
+   → aiDemolitionChoice ile aynı dolu kolonide aynı aiEconomyPlan ve bina silme farklarını yeniden hesaplıyordu (100 sistem ~55 ms/ay).
+   Not defteri yalnız AI_MATERIAL_MEMO açıkken (aiMaterialMemo kapsamı) çalışır: dünyayı değiştirebilecek her adımdan (satıcı
+   denemesi, G.commerce kurulumu, bina emri) önce aiMaterialMemoEnd kapatır; sonraki anahtar aiMaterialMemoFresh ile boş defterle başlar. Sonuçlar aynı
+   girdilerin aynı nesneleridir (çağıranlar değiştirmez); kayıt alanı, RNG, karar sırası yok. */
+let AI_MATERIAL_MEMO=null;
+function aiMaterialMemo(run){const prev=AI_MATERIAL_MEMO;AI_MATERIAL_MEMO={plan:new Map(),delta:new Map()};try{return run();}finally{AI_MATERIAL_MEMO=prev;}}
+function aiMaterialMemoEnd(){AI_MATERIAL_MEMO=null;}
+function aiMaterialMemoFresh(){if(!AI_MATERIAL_MEMO)AI_MATERIAL_MEMO={plan:new Map(),delta:new Map()};}   /* kapsam içinde, olası yazmadan SONRA yeni boş defter */
+{const base=aiBuildingDelta;aiBuildingDelta=function(e,sys,pl,key,queued=false,direction=1){
+  const M=AI_MATERIAL_MEMO;if(!M)return base(e,sys,pl,key,queued,direction);
+  let row=M.delta.get(pl);if(!row)M.delta.set(pl,row=new Map());
+  const k=e.id+'|'+sys.id+'|'+key+'|'+(queued?1:0)+'|'+direction;
+  if(!row.has(k))row.set(k,base(e,sys,pl,key,queued,direction));return row.get(k);};}
+{const base=aiEconomyPlan;aiEconomyPlan=function(e){
+  const M=AI_MATERIAL_MEMO;if(!M||arguments.length!==1)return base.apply(this,arguments);
+  if(!M.plan.has(e))M.plan.set(e,base(e));return M.plan.get(e);};}
+/* END UZAY-ALTYAPI.0 A1 */
 function aiMaterialOrbitInUse(e,key){
  return !!STRATEGIC[key].orbit&&(strategicOrbitalSites(e).includes(key)||
     Object.values(G.construction?.queues||{}).some(q=>q.some(t=>t.empire===e.id&&t.key===STRATEGIC[key].orbit)));
@@ -1889,13 +1909,15 @@ function aiStrategicBuild(e){
    if(p.owner===e.id&&!s.cr&&!p.col?.q?.length&&queueBuilding(e,s,p,'aether_reaktor'))return;
   }
  }
- if(strategicWorldV2())for(const key of V2_STRATEGIC_IDS){
-  const material=STRATEGIC[key];
+ /* UZAY-ALTYAPI.0 A1: aynı devletin anahtarları arasında dünya ancak bir emir verilirken değişir; not defteri emirden önce kapanır. */
+ if(strategicWorldV2()&&aiMaterialMemo(()=>{for(const key of V2_STRATEGIC_IDS){
+  const material=STRATEGIC[key];aiMaterialMemoFresh();
   if(!BUILDINGS[material.project]||aiStrategicNeed(e,key))continue;
   const site=aiMaterialProject(e,key,false,true);
-  if(site?.replace){if(queueDemolish(e,site.s,site.p,site.replace.key,{key:material.project}))return;continue;}
-  if(site&&queueBuilding(e,site.s,site.p,material.project))return;
- }
+  if(site)aiMaterialMemoEnd();
+  if(site?.replace){if(queueDemolish(e,site.s,site.p,site.replace.key,{key:material.project}))return true;continue;}
+  if(site&&queueBuilding(e,site.s,site.p,material.project))return true;
+ }return false;}))return;
  if(e.techs.f_hiperkalkan&&!aiStrategicNeed(e,'nul')&&e.res.ala>=500&&e.inc.ene>=SHIPS.hzir.up&&fleetUsage(e)+SHIPS.hzir.sz<=e.cap*.9){
   const yard=e.colonies.map(c=>G.sys[c.s]).find(s=>s.owner===e.id&&!s.cr&&!s.queue.length&&hasYard(s));
   if(yard)queueShip(e,yard,'hzir',true);
