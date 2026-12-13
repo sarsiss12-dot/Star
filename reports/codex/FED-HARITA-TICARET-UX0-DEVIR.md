@@ -10,7 +10,7 @@
 | A · 35 | `27a1f5a4` | Node 7/0 (K0 2/5), SP Chromium 18/0 (K0 6/12), misafir MP8 FH 5/0 (K0 2/3), Node regresyonu K0 ile aynı |
 | B · 34 | `6041fe13` | SP Chromium aday 18/0 (K0 3/12 + NOT RUN 1, %125 vakasından önce), kare süresi ulu / s500 aday ↔ K0, misafir MP8 FH 9/0 (B34 4/4), Node regresyonu 119 paket K0 ile aynı |
 | C · 36 | `ede1b63b` (ilk, komutlu) → bu commit (görünüm alanı; SHA sonraki devir satırında) | Node `fed_harita_ticaret_ux0_mp_test` 4/0 (K0 0/4), misafir MP8 FH 13/0 (C36 4/4), Node regresyonu 73 paket K0 ile aynı; K0 misafir koşusu C39 ile birlikte yapılacak |
-| C · 39 | — | Başlamadı |
+| C · 39 | (bu commit; SHA sonraki devir satırında) | Node `fed_harita_ticaret_ux0_notice_test` 6/0 (K0 3/3), MP8 FH 16/0 (C39 3/3), Node regresyonu 190 paket K0 ile aynı (mp11 / mp1_relay manifest SHA sonrası 9/0, 14/0) |
 
 ## A · 32 + 33 uygulaması
 
@@ -71,6 +71,29 @@ MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-
 ```bash
 node tests/fed_harita_ticaret_ux0_mp_test.js                                # 4/0 (K0 ağacında 0/4)
 MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-mp node tests/browser-mp8.cjs   # 13/0 (A35 + B34 + C36)
+```
+
+## C · 39 uygulaması (borsa uyarı tekrarı)
+
+K0 ölçümü (`tests/fed_harita_ticaret_ux0_notice_test.js`, gerçek K0 ağacında 3/3):
+
+- Mevcut kimlik: `Commerce.boardTell(ids,text,cls,id)` yalnız `war` sınıfında oturumluk `_boardNoticeSeen` (anahtar `kişi:ilan:metin`, 30 gün, ≤256); dünya (`G.sys`) değişince boşalır. Uyarı yerel insana `boardNote` → `UI.notify` kartı (`G.inbox`, anahtar `borsa:<ilan>:<metin 80>`, Save8 `NOTE_FIELDS`), uzak insana MP host sarmalayıcısıyla oturum notu (`notes`, kişi başına son 12, MP paketi `session.notes` {d,m,c}; misafirin GÜNLÜK listesi = aynadaki `log`). Haber kaydı (`recordNews`) yok; teslim / kayıp ayrı kargo haberi.
+- Aynı oturum, UI yenilemesi, aynı oda kopma / tam eşitleme, misafir sayfa yenileme: tekrar YOK (K0'da da temiz; C39-2/4/5).
+- Tekrar VAR: (1) SP kayıt → yükleme ve (2) MP kayıt → yeni oda / host sayfa yenilemesi: pencere boşalır, 10. gündeki aynı neden yeniden üretilir (uzak insanın GÜNLÜK'üne ikinci satır; yerel kart açılmışsa ikinci kart). (3) 30. günde gerçek yeni olay, eski kart duruyorsa `UI.notify` anahtar eşitliğiyle sessizce düşüyordu (kart tazelenmiyordu).
+
+Düzeltme (dar; yeni Save8 alanı / ileti / komut yok):
+
+- `commerce.js`: `boardNoticeText` (anahtar metni oturum notuyla aynı biçim: etiketsiz, ≤160), `boardNoticeSeed(extra)` yeni dünyada pencereyi mevcut kalıcı kayıtlardan kurar: yerel insanın `war` borsa kartı (`born` + `data` + `sub`), son 30 gün, gün sırasıyla, ≤256. `boardNote`: aynı anahtarlı eski borsa kartı varsa (simge durumundaki kart hariç) gerçek yeni olay onu tazeler.
+- `research/mp0/mp-core.js`: `Commerce.boardNoticeSeed` sarmalayıcısı uzak insanların oturum notlarından (`war`, `💱 İlan #n` önekli) satır ekler; yalnız bu dünyada uzak insan olan devlet (`RH`). `__mpCur` artık `notes`'u da taşır.
+- Korunan: kişi + ilan + neden anahtarı ve 30 gün (0 / 29 kısılır, 30 görünür, 31 kısılır); başka kişi / ilan / neden, `sci` / `win` (teklif, karşı teklif, kabul, eşleşme) hiç kısılmaz; eylem sonucu (`ok` / `rev` / `why`) panelde anında. Gizlenen kart teklifi reddetmez; defter geçmişi aynı.
+- Sınır (blocker kaydı): kartı AÇILMIŞ (G.inbox'tan çıkmış) yerel uyarının kayıtta izi yok; tek oyunculuda yükleme sonrası 30 gün içindeki aynı neden bir kez daha görünebilir. Kapatmak yeni kalıcı alan ister; görev kuralı gereği yapılmadı. Uzak insanda iz oturum notlarının son 12 satırıyla sınırlı.
+
+### C · 39 tekrar komutları
+
+```bash
+node tests/fed_harita_ticaret_ux0_notice_test.js        # 6/0 (K0 ağacında 3/3)
+node tests/galaktik_borsa_v2_test.js                    # E: 30 günlük azaltım (madde 34) aynen
+MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-mp node tests/browser-mp8.cjs   # A35 + B34 + C36 + C39
 ```
 
 ## Tekrar komutları

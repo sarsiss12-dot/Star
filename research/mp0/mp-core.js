@@ -1880,7 +1880,7 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
   function installGuards(){
     /* MP.4: aynı sayfada yeni oda ya da yüklenen kayıt yeni bir host örneği kurar. Korumalar bir kez sarılır ama
        her çağrıda ETKİN host'a yönlenir (eski odanın oyuncu tablosu kullanılmaz). */
-    root.__mpCur={remoteHuman,aiToHuman,note,stats,sqOffer,newsFan};
+    root.__mpCur={remoteHuman,aiToHuman,note,stats,sqOffer,newsFan,notes};
     root.__mpHumanVoter=id=>root.__mpCur.remoteHuman(G.emps[id]);
     if(root.__mp0Guards)return;root.__mp0Guards=true;
     /* MP.6.4: galaktik haberler — motor bilgiyi olay anında YALNIZ host'un bakışıyla donduruyor (GalacticNews.visibility, G.p).
@@ -1897,6 +1897,12 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
     /* MP-DEAL-SYS.0: haraç eksik ödeme / sona erme bildirimi uzak insan tarafa da (motorun metniyle; tek oyunculu oyuncu yolu aynen) */
     /* MP-WARON.0: savaş sözü bildirimleri uzak insan taraflara (motorun metniyle) */
     /* TİCARET-SON-EKSİKLER.0: transit onayı / izin süresi bildirimleri uzak insan taraflara (motorun metniyle; oturumda, dünyaya yazmaz) */
+    /* FED-HARITA-TICARET-UX.0 (39): yeni dünyada (kayıttan yeni oda / sayfa yenileme) borsa uyarı penceresi uzak insanların mevcut oturum
+       notlarından (MP paketi session.notes: gün + metin) yeniden kurulur; yalnız bu dünyada uzak insan olan devletler. Yeni alan / ileti yok. */
+    if(typeof Commerce!=='undefined'&&typeof Commerce.boardNoticeSeed==='function'&&!Commerce.boardNoticeSeed.__mp){const f0=Commerce.boardNoticeSeed,w=function(extra){
+      const rows=[...(extra||[])];for(const [id,a] of cur().notes||[]){const x=G.emps[id];if(!x||!RH(x))continue;
+        for(const n of a){const m=n&&n.c==='war'&&/^💱 İlan #(\d+)/.exec(n.m);if(m)rows.push({owner:+id,id:+m[1],text:n.m,day:n.d});}}
+      return f0.call(this,rows);};w.__mp=true;Commerce.boardNoticeSeed=w;}
     if(typeof root.boardNote==='function'&&!root.boardNote.__mp){const f0=root.boardNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'sci');}return m;};w.__mp=true;root.boardNote=w;}   /* P59 */
     if(typeof root.transitNote==='function'&&!root.transitNote.__mp){const f0=root.transitNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'sci');}return m;};w.__mp=true;root.transitNote=w;}
     if(typeof root.warPledgeNote==='function'&&!root.warPledgeNote.__mp){const f0=root.warPledgeNote,w=function(ids,text,cls){const m=f0.apply(this,arguments);for(const id of ids||[]){const x=G.emps[id];if(x&&RH(x))NOTE(x.id,m,cls||'war');}return m;};w.__mp=true;root.warPledgeNote=w;}

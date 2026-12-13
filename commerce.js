@@ -1489,9 +1489,9 @@ Object.assign(Commerce,{
   if(done.length>this.boardCfg.history){const drop=new Set(done.slice(0,done.length-this.boardCfg.history).map(L=>L.id));st.list=st.list.filter(L=>!drop.has(L.id));}},
  boardTell(ids,text,cls,id){
   if(typeof boardNote!=='function')return text;
-  if(this._boardNoticeWorld!==G.sys){this._boardNoticeWorld=G.sys;this._boardNoticeSeen=new Map();}
+  if(this._boardNoticeWorld!==G.sys){this._boardNoticeWorld=G.sys;this._boardNoticeSeen=this.boardNoticeSeed();}
   if(cls==='war'){
-   const key=id+':'+text,list=this._boardNoticeSeen;
+   const key=id+':'+this.boardNoticeText(text),list=this._boardNoticeSeen;
    ids=ids.filter(owner=>{const k=owner+':'+key;if((list.get(k)??-Infinity)>G.day-30)return false;
     list.set(k,G.day);return true;});
    while(list.size>256)list.delete(list.keys().next().value);
@@ -1500,6 +1500,19 @@ Object.assign(Commerce,{
   return text;
  },
  /* Görünüm (UI / MP aynası): ilanlar yalnız temaslı devletlere; teklifler yalnız ilan sahibine ve teklif verene. */
+ /* FED-HARITA-TICARET-UX.0 (39): uyarı penceresinin anahtar metni MP oturum notuyla aynı biçimde (etiketsiz, ≤160) ve yeni dünyada
+    (kayıt yükleme / yeni oda) pencere mevcut kalıcı kayıtlardan yeniden kurulur: yerel insanın borsa kartı (G.inbox: born + data + sub).
+    MP host'u uzak insanların oturum notlarını (session.notes) extra olarak ekler. Yeni Save8 alanı yok; kartı açılmış uyarının izi kalmaz. */
+ boardNoticeText(text){return String(text).replace(/<[^>]*>/g,'').slice(0,160);},
+ boardNoticeSeed(extra){
+  const rows=[],p=typeof G!=='undefined'?G.p:null;
+  if(p&&p.ai===false)for(const n of G.inbox||[])if(n&&n.kind==='borsa'&&n.cls==='war'&&Number.isFinite(n.born))rows.push({owner:p.id,id:+n.data||0,text:n.sub,day:n.born});
+  for(const x of extra||[])if(x&&Number.isFinite(x.day))rows.push(x);
+  const list=new Map();
+  for(const x of rows.filter(x=>x.day>G.day-30).sort((a,b)=>a.day-b.day)){const k=x.owner+':'+x.id+':'+this.boardNoticeText(x.text);list.delete(k);list.set(k,x.day);}
+  while(list.size>256)list.delete(list.keys().next().value);
+  return list;
+ },
  boardView(viewer){
   const st=this.boardState();if(!viewer||!st||!this.boardOpen())return [];
   return st.list.filter(L=>this.boardSees(viewer,L)&&(L.by===viewer.id||!G.emps[L.by]?.dead&&
@@ -1765,8 +1778,12 @@ Object.assign(Commerce,{
 /* İlan bildirimleri: tek oyunculuda / host'ta oyuncunun bildirim kartı (karar Borsa penceresinde); MP host'u bu işlevi sarar ve uzak insan
    taraflara aynı metni iletir. AI'ya bildirim gitmez (AI defteri kendi turunda okur). */
 function boardNote(ids,text,cls,id){
-  if(typeof G!=='undefined'&&G.p&&G.p.ai===false&&Array.isArray(ids)&&ids.includes(G.p.id)&&typeof UI!=='undefined'&&typeof UI.notify==='function')
-    UI.notify({kind:'borsa',data:Number.isSafeInteger(+id)?+id:0,key:'borsa:'+(+id||0)+':'+String(text).slice(0,80),ico:'💱',cls:cls||'sci',title:String(text).slice(0,90),sub:String(text).slice(0,300)});
+  if(typeof G!=='undefined'&&G.p&&G.p.ai===false&&Array.isArray(ids)&&ids.includes(G.p.id)&&typeof UI!=='undefined'&&typeof UI.notify==='function'){
+    const key='borsa:'+(+id||0)+':'+String(text).slice(0,80);
+    /* FED-HARITA-TICARET-UX.0 (39): aynı anahtarlı eski kart duruyorsa gerçek yeni olay onu tazeler (eskiden UI.notify yenisini sessizce atıyordu) */
+    if(Array.isArray(G.inbox)&&G.inbox.some(n=>n.kind==='borsa'&&n.key===key)){G.inbox=G.inbox.filter(n=>!(n.kind==='borsa'&&n.key===key&&n.uid!==G.minNote));}
+    UI.notify({kind:'borsa',data:Number.isSafeInteger(+id)?+id:0,key,ico:'💱',cls:cls||'sci',title:String(text).slice(0,90),sub:String(text).slice(0,300)});
+  }
   return text;
 }
 /* TİCARET-SON-EKSİKLER.0: transit onayı / izin süresi bildirimleri. Tek oyunculuda ve host'ta oyuncunun bildirim kartı (Gelen kutusu

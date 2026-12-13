@@ -6,9 +6,12 @@
    host / öteki misafirin bildiği yatak ne aynaya ne haritaya girer. Çizim host dünyasını değiştirmez.
    C36: misafirin borsa satırında rota / ETA host'un kanonik hesabından (mevcut 'mkt' görünümünde yetkili route alanı; yeni ağ komutu yok):
    değer host'un doğrudan hesabıyla aynı, host dünyası değişmez; ilan rev'i / karşılık uyuşmazsa eski değer "yeniden hesaplanıyor" ile kalır
-   (yeni seçime uygulanmaz); gerçek teklif sonrası yeni karşılığın rotası gelir; görünüm değişip panel yeniden çizilince taslak ve kaydırma korunur. */
+   (yeni seçime uygulanmaz); gerçek teklif sonrası yeni karşılığın rotası gelir; görünüm değişip panel yeniden çizilince taslak ve kaydırma korunur.
+   C39: borsa uyarı tekrarı — gerçek board komutlarıyla (B teklif, C ret / iptal) aynı kişi + ilan + neden 0 / 29 / 30 / 31. gün; B'nin GÜNLÜK
+   listesi (host oturum notu) ve host'un bildirim kartı; aynı oda kopma / sayfa yenileme tekrar üretmez; gizlenen kart bekleyen teklifi
+   reddetmez ve Borsa'dan erişilir; kayıttan yeni odada pencere sürer (10. gün kısılır, 30. gün görünür), başka ilan / neden görünür. */
 const assert=require('node:assert/strict');
-module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep})=>{
+module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,lanes,origin,open,ctx,getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS})=>{
  const {H,B,C}=pg,M=metrics.fht={};
  const ids=[await B.evaluate(()=>MP1Join.empireId),await C.evaluate(()=>MP1Join.empireId)];
  const hostState=()=>H.evaluate(()=>JSON.stringify({feds:G.feds.map(f=>({v:f.vote&&{yes:f.vote.yes,no:f.vote.no,motion:f.vote.motion},d:f.decisions})),w:G.emps.map(e=>e.war),r:G.emps.map(e=>e.res),rng:RND_STATE}));
@@ -170,5 +173,98 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep})=>{
   assert.equal(after.bv,before.bv);assert.equal(after.bidFor,before.bidFor);assert.ok(Math.abs(after.top-before.top)<=2,'kaydırma '+before.top+' → '+after.top);
   assert.ok(after.shown.includes(String(before.bv)),'taslak düğmesi miktarı');
   await shot(B,'fh-c36-taslak');return {before,after};
+ });
+ /* ---------------- C39 ---------------- */
+ const REJ='teklifin reddedildi';
+ const Hp=()=>pg.H;
+ const bLines=(re)=>pg.B.evaluate(re=>(G.log||[]).filter(l=>String(l.m).includes(re)).map(l=>l.d),re);
+ const hostNotes=(who,re)=>Hp().evaluate(([who,re])=>{const r=MP1Host.host.snapshot();return r.ok?(r.pkg.session.notes[who]||[]).filter(n=>n.m.includes(re)).map(n=>n.d):null;},[who,re]);
+ const hostCards=(id,re)=>Hp().evaluate(([id,re])=>(G.inbox||[]).filter(n=>n.kind==='borsa'&&n.data===id&&String(n.sub).includes(re)).map(n=>({born:n.born,hidden:!!n.hidden,uid:n.uid})),[id,re]);
+ const setDay=d=>Hp().evaluate(d=>{G.day=d;MP1Host.host.publish();},d);
+ const live=(id,by)=>Hp().evaluate(([id,by])=>{const L=Commerce.boardState().list.find(L=>L.id===id);const B=L&&L.bids.find(B=>B.by===by&&['pending','countered','agreed'].includes(B.st));return {rev:L&&L.rev,bid:B?B.id:null};},[id,by]);
+ /* B (misafir) ya da host (yerel) teklif verir; C (misafir) gerçek 'board' komutuyla reddeder */
+ const bidRej=async(who,id)=>{
+  const rev=(await live(id,who)).rev;
+  const r=who===0?await Hp().evaluate(([id,rev])=>{const x=MP1Host.host.local({kind:'board',op:'bid',id,rev,offer:{r:'etk',v:5}});return {status:x&&x.ok?'ok':'fail',x};},[id,rev])
+   :await cmd('B',{kind:'board',op:'bid',id,rev,offer:{r:'etk',v:5}});
+  assert.equal(r.status,'ok','teklif '+JSON.stringify(r));
+  const L=await live(id,who);assert.ok(L.bid,'canlı teklif yok');
+  const j=await cmd('C',{kind:'board',op:'reject',id,bid:L.bid,rev:L.rev});assert.equal(j.status,'ok','ret '+JSON.stringify(j));
+  await Hp().evaluate(()=>MP1Host.host.publish());
+ };
+ await test('FH-C39 · aynı kişi + ilan + neden 0 / 29 / 30 / 31: B GÜNLÜK ve host kartı 0 ve 30. günde; aynı oda kopma ve sayfa yenileme tekrar üretmez',async()=>{
+  for(const p of [pg.B,pg.C,Hp()])await closeAll(p);
+  const fx=await Hp().evaluate(c=>{const r=Commerce.boardPost(G.emps[c],{side:'sell',r:'ala',v:20,mode:'once',price:null,days:360});if(!r.ok)throw Error('ilan: '+r.why);MP1Host.host.publish();return {id:r.id,d0:Math.ceil(G.day)};},ids[1]);
+  const {id,d0}=fx,rel=id+': '+REJ;M.c39={fx};
+  for(const d of [0,29]){await setDay(d0+d);await bidRej(ids[0],id);await bidRej(0,id);}
+  await syncCheck('FH-C39-29');
+  assert.deepEqual(await bLines(rel),[d0],'B GÜNLÜK 0 / 29');assert.deepEqual(await hostNotes(ids[0],rel),[d0]);
+  /* aynı oda: hat kopar / döner */
+  await lanes.B.down();try{await wait(pg.B,()=>!MP1Join.ws||MP1Join.ws.readyState!==1,undefined,30000);}finally{await lanes.B.up();}
+  await wait(pg.B,()=>MP1Join.hostOnline&&MP1Join.ws?.readyState===1&&MP6Stars.S.started,undefined,60000);await syncCheck('FH-C39-kopma');
+  assert.deepEqual(await bLines(rel),[d0],'kopma sonrası tekrar');
+  /* sayfa yenileme (aynı oda, aynı kimlik) */
+  await pg.B.goto(origin.B+'/mp/play?code='+getCode());await wait(pg.B,()=>window.MP1Join&&(MP1Join.ws||document.getElementById('jName')));
+  if(await pg.B.evaluate(()=>!MP1Join.ws&&!!document.querySelector('[data-j="go"]')))await tap(pg.B,'[data-j="go"]');
+  await wait(pg.B,e=>MP1Join.empireId===e&&MP6Stars.S.started,ids[0],60000);await pg.B.evaluate(CANON+GUESTLIB);await syncCheck('FH-C39-yenileme');
+  assert.deepEqual(await bLines(rel),[d0],'sayfa yenileme sonrası tekrar');
+  for(const d of [30,31]){await setDay(d0+d);await bidRej(ids[0],id);await bidRej(0,id);}
+  await syncCheck('FH-C39-31');
+  assert.deepEqual(await bLines(rel),[d0,d0+30],'B GÜNLÜK 30 / 31');
+  const hc=await hostCards(id,REJ);assert.equal(hc.length,1);assert.equal(hc[0].born,d0+30,'host kartı 30. günde tazelenir');
+  await shot(pg.B,'fh-c39-gunluk');return {fx,hc};
+ });
+ await test('FH-C39 · başka ilan / başka neden görünür; gizlenen kart bekleyen teklifi reddetmez, Borsa\'dan erişilir',async()=>{
+  const {id,d0}=M.c39.fx;
+  /* başka ilan, başka neden: B'nin canlı teklifi olan ilanı C iptal eder */
+  const id2=await Hp().evaluate(c=>{const r=Commerce.boardPost(G.emps[c],{side:'sell',r:'ene',v:25,mode:'once',price:null,days:360});if(!r.ok)throw Error(r.why);MP1Host.host.publish();return r.id;},ids[1]);
+  let rev=(await live(id2,ids[0])).rev;assert.equal((await cmd('B',{kind:'board',op:'bid',id:id2,rev,offer:{r:'etk',v:5}})).status,'ok');
+  const c=await cmd('C',{kind:'board',op:'cancel',id:id2});assert.equal(c.status,'ok',JSON.stringify(c));
+  await Hp().evaluate(()=>MP1Host.host.publish());await syncCheck('FH-C39-iptal');
+  assert.equal((await bLines(id2+' kapandı')).length,1,'başka ilan + başka neden');
+  /* host ilanına B teklif verir → host kartı; host kartı gizler → teklif bekler, Borsa'dan karar erişimi */
+  const own=await Hp().evaluate(()=>{const r=Commerce.boardPost(G.p,{side:'sell',r:'min',v:20,mode:'once',price:null,days:360});MP1Host.host.publish();return r;});
+  assert.equal(own.ok,true,JSON.stringify(own));
+  rev=(await live(own.id,ids[0])).rev;assert.equal((await cmd('B',{kind:'board',op:'bid',id:own.id,rev,offer:{r:'etk',v:6}})).status,'ok');
+  const card=await Hp().evaluate(id=>{const n=(G.inbox||[]).find(n=>n.kind==='borsa'&&n.data===id&&!n.hidden);if(!n)return null;UI.noteSwipe(n.uid);return {uid:n.uid,hidden:!!G.inbox.find(x=>x.uid===n.uid)?.hidden};},own.id);
+  assert.ok(card&&card.hidden,'kart gizlenmedi '+JSON.stringify(card));
+  const after=await live(own.id,ids[0]);assert.ok(after.bid,'gizlenen kart teklifi reddetti');
+  await Hp().evaluate(uid=>UI.openNote(uid),card.uid);await sleep(500);
+  const seen=await Hp().evaluate(([id,bid])=>{const row=document.querySelector('#diploPane .mktRow[data-id="'+id+'"]');return {row:!!row,txt:row?row.textContent.slice(0,200):''};},[own.id,after.bid]);
+  assert.ok(seen.row,'Borsa ilan satırı açılmadı');await shot(Hp(),'fh-c39-host-borsa');await closeAll(Hp());
+  M.c39.own={id:own.id,bid:after.bid};M.c39.id2=id2;return {id2,own:M.c39.own,seen};
+ });
+ await test('FH-C39 · kayıttan yeni oda: B için aynı neden 10. gün kısılır, 30. gün görünür; bekleyen teklif ve geçmiş korunur',async()=>{
+  const {id,d0}=M.c39.fx,rel=id+': '+REJ,oldCode=getCode();
+  await Hp().evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});await wait(Hp(),()=>MP1Host.lastSave?.ok);
+  await ctx.H.close();
+  const h=await open('H');pg.H=h;
+  await h.addInitScript(TIMERS);await h.goto(origin.H+'/');
+  await wait(h,()=>typeof setupGame==='function'&&document.getElementById('mp1Btn'));
+  await tap(h,'#mp1Btn');await wait(h,()=>MP1Host.screen==='menu');
+  await tap(h,'[data-m="saves"][data-mode="resume"]');await wait(h,()=>document.querySelector('#mp1 [data-save]'));
+  await tap(h,'#mp1 [data-save] [data-m="resume"]');await wait(h,()=>document.getElementById('mp1Sheet'));
+  await tap(h,'#mp1Sheet [data-m="sheetOk"]');await wait(h,()=>MP1Host.lobby?.phase==='resume');
+  const code=await h.evaluate(()=>MP1Host.code);assert.notEqual(code,oldCode);setCode(code);
+  await h.evaluate(CANON);await h.evaluate(HOSTLIB);
+  for(const [i,n] of ['B','C'].entries()){
+   const p=pg[n];await p.goto(origin[n]+'/mp/play?code='+code);
+   await wait(p,()=>window.MP1Join&&(MP1Join.ws||document.getElementById('jName')));
+   if(await p.evaluate(()=>!MP1Join.ws&&!!document.querySelector('[data-j="go"]')))await tap(p,'[data-j="go"]');
+   await wait(p,e=>MP1Join.empireId===e,ids[i],40000);
+  }
+  await tap(h,'[data-m="resumeGo"]');await sleep(800);
+  if(await h.evaluate(()=>!!document.getElementById('mp1Sheet')))await tap(h,'#mp1Sheet [data-m="sheetOk"]');
+  await wait(h,()=>MP1Host.started&&MP1Host.host.lobby.phase==='ingame',undefined,40000);
+  for(const n of ['B','C']){await wait(pg[n],()=>MP6Stars.S.started);await pg[n].evaluate(CANON+GUESTLIB);}
+  await h.evaluate(()=>MP1Host.host.local({kind:'speed',value:0}));await syncCheck('FH-C39-yeni-oda');
+  assert.deepEqual(await bLines(rel),[d0,d0+30],'notlar kayıttan geldi');
+  const pend=await live(M.c39.own.id,ids[0]);assert.equal(pend.bid,M.c39.own.bid,'bekleyen teklif korunmadı');
+  await setDay(d0+40);await bidRej(ids[0],id);await bidRej(0,id);await syncCheck('FH-C39-40');
+  assert.deepEqual(await bLines(rel),[d0,d0+30],'yeni odada 10. gün aynı uyarı tekrar üretildi');
+  assert.equal((await hostCards(id,REJ))[0].born,d0+30,'host kartı 10. günde tekrar');
+  await setDay(d0+60);await bidRej(ids[0],id);await syncCheck('FH-C39-60');
+  assert.deepEqual(await bLines(rel),[d0,d0+30,d0+60],'30. gün görünür');
+  await shot(pg.B,'fh-c39-yeni-oda');return {code};
  });
 };
