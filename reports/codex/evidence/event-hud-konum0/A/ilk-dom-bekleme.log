@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(next.height>moved.height)
+
+    at stageA (/workspace/Star-event-hud-konum0/tests/browser-event-hud-konum0.cjs:66:61)
+    at async run (/workspace/Star-event-hud-konum0/tests/browser-event-hud-konum0.cjs:116:52) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

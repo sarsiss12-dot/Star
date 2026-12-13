@@ -770,8 +770,6 @@ body.fauxFull canvas#map{width:100vw !important;height:100dvh !important}
   width:max-content;max-width:min(480px,calc(100vw - 24px));padding:10px 12px;background:#111928;color:var(--bone);
   border:1px solid var(--phos);border-radius:6px;font:12px/1.45 var(--sans);overflow-wrap:anywhere;pointer-events:none}
 [data-fed-help][aria-disabled="true"]{opacity:.5;cursor:default}
-#game:has(#fleetQuickbar:not([hidden])) :is(#inbox,#alerts){top:calc(var(--top) + 52px + env(safe-area-inset-top))}
-#game:has(#fleetQuickbar:not([hidden])) #mapToast{top:calc(var(--top) + 60px + env(safe-area-inset-top))}
 
 #inbox{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + 6px);z-index:26;
   display:flex;flex-direction:column;gap:4px;width:min(420px,72%)}
@@ -1500,6 +1498,20 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 .ppDeal>div,.ppGift>div{flex-basis:100%}.ppFormRow .abtn,.ppDeal .abtn,.ppGift .abtn{min-height:36px}
 .ppMode[data-mode="invalid"],.ppDeal[data-mode="invalid"],.ppGift[data-mode="invalid"]{color:#ff8a8a}
 /* END LİMAN-HARİTA-SEÇİM.0 */
+/* EVENT-HUD-KONUM.0 — görünüm koordinatları CSS pikseli, ölçek yalnız içeriğe uygulanır. */
+#hudSafe{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none}
+.hudFloating{position:absolute;left:0;top:0;transform:translate(var(--hud-x,46px),var(--hud-y,calc(var(--top) + 6px)));box-sizing:border-box}
+.hudFloating[hidden]{display:none!important}
+#eventHud{z-index:26;display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:start;gap:3px;width:var(--hud-width,320px);pointer-events:none}
+#eventHud #inbox{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:none;
+  max-height:min(144px,30vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)));opacity:var(--hud-opacity,1);pointer-events:auto}
+#eventHud #inbox:has(.nOptions.expanded){max-height:min(310px,65vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)))}
+.hudGrip{width:38px;height:38px;color:var(--bone);background:#111928;border:1px solid var(--line);border-radius:6px;
+  cursor:grab;touch-action:none;user-select:none;pointer-events:auto}
+.hudGrip:focus-visible{outline:2px solid var(--phos);outline-offset:-3px}
+.hudFloating.hudDragging .hudGrip{cursor:grabbing}
+#eventHud:is(.hudDragging,:focus-within) #inbox{opacity:1}
+.hudSettings{display:grid;gap:8px;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -1552,7 +1564,11 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
     <div id="fleetQuickbar" role="group" aria-label="Filo hızlı seçimi" hidden></div>
 <!-- FAZ 80: harita modu bildirimi -->
 <div id="mapToast"></div>
+    <div id="hudSafe" aria-hidden="true"></div>
+    <div id="eventHud" class="hudFloating" role="group" aria-label="Olay bildirimleri" hidden>
       <div id="inbox" class="hidden"></div>
+      <button type="button" id="eventHudGrip" class="hudGrip" aria-label="Olay bildirimlerini taşı" aria-description="Basılı tutup sürükle veya ok tuşlarını kullan">✥</button>
+    </div>
     <div id="alerts"></div>
     <div id="timepod"></div>
     <div id="seltag" class="hidden"></div>

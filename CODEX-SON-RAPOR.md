@@ -1,5 +1,6 @@
 # Son Codex raporu
 
+[EVENT-HUD-KONUM.0 · Paket 1 kabulü ve açık kontroller.](reports/codex/EVENT-HUD-KONUM0-SONUC.md)
 [Galaktik Borsa V2 · Yüksek komisyonlu hızlı takas, gerçek aylık taahhüt denetimi, yedi özel materyalle düzenli fiziksel teslimat. Taslak PR #112, kabul KISMEN.](reports/codex/GALAKTIK-BORSA-V2-SONUC.md)
 
 [SAVAŞ-DİPLOMASİ-FEDERASYON.0 · Arındırıcı hedefe karşı destek, dış federasyon oyu, toplu otomasyon uyarısı, kompakt filo çubuğu ve özel materyal katmanı. Taslak PR #111. 12/12 hedefli Node, 42/42 eski kayıt, 360/360 doğal ay Save8 ve RNG eşit. Tam Node taramasında yeni assertion FAIL yok. Kabul kısmen tamamlandı.](reports/codex/SAVAS-DIPLOMASI-FEDERASYON0-SONUC.md)

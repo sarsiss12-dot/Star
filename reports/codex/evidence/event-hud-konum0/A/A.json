@@ -1,0 +1,92 @@
+[
+  {
+    "stage": "A",
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "before": {
+      "x": 38,
+      "y": 36,
+      "width": 408,
+      "height": 44
+    },
+    "moved": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 44
+    },
+    "next": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 108
+    },
+    "returned": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 44
+    },
+    "remembered": {
+      "x": 38,
+      "y": 106,
+      "width": 408,
+      "height": 44
+    },
+    "clipped": {
+      "x": 43,
+      "y": 221,
+      "width": 261,
+      "height": 44
+    },
+    "actualOpacity": "0.2",
+    "saveRngEqual": true,
+    "cameraEqual": true
+  },
+  {
+    "stage": "A",
+    "width": 1280,
+    "height": 720,
+    "touch": false,
+    "before": {
+      "x": 273,
+      "y": 44,
+      "width": 423,
+      "height": 44
+    },
+    "moved": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 44
+    },
+    "next": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 140
+    },
+    "returned": {
+      "x": 245,
+      "y": 114,
+      "width": 423,
+      "height": 44
+    },
+    "remembered": {
+      "x": 245,
+      "y": 98,
+      "width": 423,
+      "height": 44
+    },
+    "clipped": {
+      "x": 260,
+      "y": 94,
+      "width": 423,
+      "height": 55
+    },
+    "actualOpacity": "0.2",
+    "saveRngEqual": true,
+    "cameraEqual": true
+  }
+]
