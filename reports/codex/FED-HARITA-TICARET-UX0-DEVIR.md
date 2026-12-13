@@ -6,8 +6,8 @@
 
 | Kapı | Commit | Durum |
 |---|---|---|
-| A · 32 + 33 | (bu commit; SHA sonraki devir satırında) | Hedefli Node + Chromium geçti, K0 negatif yeniden üretildi |
-| A · 35 | — | Başlamadı |
+| A · 32 + 33 | `b25c48f7` | Hedefli Node + Chromium geçti, K0 negatif yeniden üretildi |
+| A · 35 | (bu commit; SHA sonraki devir satırında) | Node 7/0 (K0 2/5), SP Chromium 18/0 (K0 6/12), misafir MP8 FH 5/0 (K0 2/3), Node regresyonu K0 ile aynı |
 | B · 34 | — | Başlamadı |
 | C · 36 / 39 | — | Başlamadı |
 
@@ -19,6 +19,25 @@
 - `index.html` CSS bloğu `/* FED-HARITA-TICARET-UX.0 … */ … /* END FED-HARITA-TICARET-UX.0 FED */`; koruma `tests/helpers/fed-harita-ticaret-ux0-reviewed.json` (`node tools/fht-reviewed-gen.cjs <K0 index.html> index.html <json>`), `ui-preservation.js` zincirinin başında.
 - `RELEASE-MANIFEST.json` yalnız SHA (`python3 tools/fht-manifest-sha.py`); build `96h10p58m2` aynı, ZIP yok.
 - `tests/mp_sync_fed0_agenda_test.js` yalnız iki etiket beklentisi eski/yeni adı kabul eder (eski kökler aynen geçer).
+
+## A · 35 uygulaması
+
+- Envanter (gerçek render, `evidence/.../A35/envanter.txt`): genel / üyeler / oylamalar / yasalar / askerî / yönetim sekmeleri, ortak filo (sistem paneli federal sipariş), dış federasyon daveti (savaş ilanı akışı `coalFedInvite` ve Savaş Merkezi `warCenterAskFed`), ilişki panelindeki savaş kilidi (`war`, `fedWarRequest`). Federasyon yüzeyindeki her etkileşimli düğmenin özel yardımı var; genel "Bu düğme seçilen federasyon işlemini…" metni kalmadı.
+- `ui.js UI.fedHelpSpecific(action,value,f)` değere bağlı açıklama (salt okur, yazmaz, RNG yok): sekme içerikleri; anayasa önerisi alan / değer (temsil = `FED_BALLOTS[v].d`) + `FED_MOTIONS.charter.c` + %75; tür reformu `FED_TYPES[t].d` + 12 ay / 120 ay; onaylı karar `fedDecisionLabel` + uygulayıcı + kalan gün (hedef adı yazılmaz); ortak filo `fedShipCost`, `FED_FLEET.perMember`, `reserveMonths`; acil hibe `GRANT_ALA` / `GRANT_ENE`; dış federasyon daveti (bedelsiz, davet eden oy kullanamaz, başkan uygular, 180 gün); ortak askerî koordinasyon talepleri; Savaş Onayı kilidi (`fedWarAllowed`).
+- Ortak filo (`fedOrderHtml`), dış davet (`WarCoal.fedRows`), ilişki panelindeki savaş kilidi düğmeleri ve federasyon panelinde yenilenen ortak koordinasyon bloğu (`refreshJointPanels`) artık `fedHelpMarkup`'tan geçer: pasif düğme `disabled` yerine `aria-disabled` + `data-help-reason` (gövde tıklama kapısı aria-disabled'ı zaten reddeder), uzun basma / klavye odağı gerçek engeli gösterir.
+- Eski `tests/browser-fed-fleet0-sp.cjs` ve `tests/helpers/fed-fleet0-mp.cjs` pasif federal sipariş denetimi `disabled || aria-disabled` olarak güncellendi (aynı güç; 4/0).
+- Ulaşım (`aiFedHelp`) SP A35 ve FH fikstürlerinde Node A32 ile aynı sabit erişime bağlandı (erken oyunda 180 gün içinde rota yok); uygulama ve savaş ilanı gerçek.
+- Kapsam dışı bırakıldı: ilişki panelindeki `fedDipInvite` / `fedDipRequest` (federasyon paneli değil; görünür neden metni zaten var, eski MP62 testi `disabled` bekliyor).
+
+### A · 35 tekrar komutları
+
+```bash
+node tests/fed_harita_ticaret_ux0_test.js                                   # aday 7/0 (+ NOT RUN 1 kontrol kökü yoksa)
+STARS_ROOT="$k0" node tests/fed_harita_ticaret_ux0_test.js                  # K0 2/5
+FHT_STAGE=A35 STARS_OUTPUT=/tmp/fht-a35 node tests/browser-fed-harita-ticaret-ux0.cjs   # aday 18/0, K0 6/12
+MP8_SCEN=FH STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium STARS_OUTPUT=/tmp/fht-mp node tests/browser-mp8.cjs   # host + B + C 5/0, K0 2/3
+STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium node tests/browser-fed-fleet0-sp.cjs        # 4/0
+```
 
 ## Tekrar komutları
 
@@ -36,4 +55,4 @@ Node regresyon listesi (113 paket + yeni paket) `evidence/fed-harita-ticaret-ux0
 
 ## Sonraki adım
 
-A · 35 (uzun basma açıklamaları envanteri), ardından B · 34 ve C · 36/39. Kota yaklaşırsa yeni kapı açılmaz.
+B · 34 (orta ölçek materyal simgeleri), ardından C · 36/39. Kota yaklaşırsa yeni kapı açılmaz.

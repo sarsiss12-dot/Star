@@ -1,0 +1,50 @@
+PASS A32 800x360 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 800x360 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 800x360 kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2634,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 800x360 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 800x360 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli
+PASS A32 800x360 gerçek dokunuşla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı · {"motion":"newWar","target":5,"label":"Ortak Saldırı","sub":"Ortak Saldırı — Navvive Birliği","inbox":["Ortak Saldırı — Navvive Birliği"]}
+PASS A33 800x360 HUD tercihleri ve sayfa hatası
+PASS A32 800x360-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 800x360-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 800x360-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2634,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 800x360-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 800x360-panel HUD tercihleri ve sayfa hatası
+PASS A32 844x390 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 844x390 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 844x390 kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2588,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 844x390 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 844x390 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli
+PASS A32 844x390 gerçek dokunuşla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı · {"motion":"newWar","target":5,"label":"Ortak Saldırı","sub":"Ortak Saldırı — Navvive Birliği","inbox":["Ortak Saldırı — Navvive Birliği"]}
+PASS A33 844x390 HUD tercihleri ve sayfa hatası
+PASS A32 844x390-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 844x390-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 844x390-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2588,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 844x390-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 844x390-panel HUD tercihleri ve sayfa hatası
+PASS A32 915x412 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 915x412 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 915x412 kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2520,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 915x412 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 915x412 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli
+PASS A32 915x412 gerçek dokunuşla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı · {"motion":"newWar","target":5,"label":"Ortak Saldırı","sub":"Ortak Saldırı — Navvive Birliği","inbox":["Ortak Saldırı — Navvive Birliği"]}
+PASS A33 915x412 HUD tercihleri ve sayfa hatası
+PASS A32 915x412-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 915x412-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 915x412-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2520,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 915x412-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 915x412-panel HUD tercihleri ve sayfa hatası
+PASS A32 1280x720 adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 1280x720 yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 1280x720 kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2199,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 1280x720 uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 1280x720 diğer alt sekmeler yatay taşmaz; seçili sekme işaretli
+PASS A32 1280x720 gerçek tıklamayla ortak saldırı önerisi oy açar; kart adı Ortak Saldırı · {"motion":"newWar","target":5,"label":"Ortak Saldırı","sub":"Ortak Saldırı — Navvive Birliği","inbox":["Ortak Saldırı — Navvive Birliği"]}
+PASS A33 1280x720 HUD tercihleri ve sayfa hatası
+PASS A32 1280x720-panel adlar: ortak saldırı / mevcut savaşa katılım / başlat / katıl / bireysel izin
+PASS A33 1280x720-panel yerleşim: ad ayrı, düğmeler ≥6px aralıklı, panel içinde, kırpılmaz, ≥44px · {"minGap":8,"minNameGap":6,"minH":44,"minFont":11,"count":18}
+PASS A33 1280x720-panel kaydırma: son öneri görünür alana gelir ve üstü örtülmez · {"top":2199,"hit":true,"text":"BİREYSEL İZİN ÖNER"}
+PASS A33 1280x720-panel uzun basma yalnız bilgi; pasif öneri nedeni görünür; durum değişmez · {"desc":"Ortak Saldırı · Açılış bedeli 0 Etki. Ortak saldırı oylaması açar. Uygun üyeleri"}
+PASS A33 1280x720-panel HUD tercihleri ve sayfa hatası
+GEÇEN: 48 KALAN: 0
+exit 0

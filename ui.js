@@ -83,7 +83,9 @@ const UI = {
     if(this._jointRenderKey===key&&this._jointRenderWorld===G.sys)return;
     this._jointRenderKey=key;this._jointRenderWorld=G.sys;
     const body=pane.querySelector('.dcBody'),scroll=body?body.scrollTop:0;
-    block.outerHTML=this.jointPanel(block.dataset.recipient===''?null:+block.dataset.recipient,block.dataset.surface);
+    const jh=this.jointPanel(block.dataset.recipient===''?null:+block.dataset.recipient,block.dataset.surface);
+    /* FED-HARITA-TICARET-UX.0 (35): federasyon panelindeki ortak koordinasyon yenilenince uzun basma yardımı düşmesin */
+    block.outerHTML=block.dataset.surface==='fed'?this.fedHelpMarkup(jh,findFed(G.p)):jh;
     if(body)body.scrollTop=scroll;
   },
   planetFolds(){
@@ -4064,11 +4066,12 @@ const UI = {
       const canWar=canDeclareWarOn(e,o);
       const w=typeof canWar==='object'?canWar:{ok:!!canWar};
       h+=`<details class="dcDetails"><summary>Savaş ve baskı</summary>
-        <button class="abtn dgr" data-a="war" data-x="${o.id}" ${w.ok?'':'disabled'}>⚔ SAVAŞ HEDEFİ SEÇ</button>
+        ${(b=>fedHasLaw(e,'savasOnay')?this.fedHelpMarkup(b,findFed(e)):b)(`<button class="abtn dgr" data-a="war" data-x="${o.id}" ${w.ok?'':'disabled data-help-reason="'+esc(w.why||'Savaş ilanı şu an mümkün değil')+'"'}>⚔ SAVAŞ HEDEFİ SEÇ</button>`)}
         ${w.ok?'':'<div class="mini">'+esc(w.why||'Savaş ilanı şu an mümkün değil')+'</div>'}`;
       if (fedHasLaw(e,'savasOnay') && !fedWarAllowed(e,o)){
         const gate = canFedWarRequest(e,o);
-        h += `<button class="abtn" data-a="fedWarRequest" data-x="${o.id}" ${gate.ok?'':'disabled'}>⚖ SAVAŞ İZNİ ÖNER</button>
+        /* FED-HARITA-TICARET-UX.0 (35): savaş kilidi — izin önerisi federasyon yardımını alır */
+        h += this.fedHelpMarkup(`<button class="abtn" data-a="fedWarRequest" data-x="${o.id}" ${gate.ok?'':'disabled data-help-reason="'+esc(gate.why)+'"'}>⚖ SAVAŞ İZNİ ÖNER</button>`,findFed(e))+`
           <div class="mini">${esc(gate.ok ? 'Kabul savaş başlatmaz; hedefi sonra seçersin.' : gate.why)}</div>`;
       }
       if (!blocked && !protectedDiplomaticPair(e,o) && !(typeof pariahMap==='function'&&(pariahMap()||{})[o.id])) h+=`<button class="abtn" data-a="${embargoOn(e,o.id)?'unembargo':'embargo'}" data-x="${o.id}">
@@ -4248,11 +4251,55 @@ const UI = {
       }
     }
   },
+  /* FED-HARITA-TICARET-UX.0 (35): uzun basma / klavye yardımının değere bağlı açıklaması. Yalnız okur; maliyet ve şartlar kanonik
+     sabit / işlevlerden (FED_MOTIONS, FED_BALLOTS, FED_TYPES, fedShipCost, GRANT_*, fedDecisionLabel) gelir. Dünyaya yazmaz, RNG çekmez. */
+  fedHelpSpecific(action,value,f){
+    const tabs={general:'Genel bölüm: tür, başkan, oy rejimi, ortak fon ve (başkana) acil hibe.',members:'Üyeler bölümü: temsil ağırlıkları, üye ihracı ve başkan seçimi önerileri.',
+      votes:'Oylamalar bölümü: açık pusula, gündem kuyruğu, temsil ağırlıkları ve son sonuç.',laws:'Yasalar bölümü: yürürlükteki yasalar, iç yasa önerileri ve kaldırma önerileri.',
+      military:'Askerî bölüm: federal donanma, onaylı savaş kararları, ortak saldırı / mevcut savaşa katılım önerileri, bireysel savaş izni ve ortak askerî koordinasyon.',
+      manage:'Yönetim bölümü: anayasa (savunma, saldırı, üye kabulü, temsil) ve tür reformu önerileri; federasyondan ayrılma.'};
+    if(action==='fedTab')return tabs[value]||null;
+    if(action==='fedMotion'){
+      const [kind,a,b]=String(value).split(':'),M=FED_MOTIONS[kind];if(!M)return null;
+      if(kind==='charter'){
+        const field={defense:{auto:'Yeni saldırıya uğrayan üyenin savunmasına otomatik katılım',vote:'Savunmaya katılım için ayrı oylama'},offense:{auto:'Açık onay veren üyelerin yeni saldırı savaşlarına katılım taahhüdü',vote:'Saldırıya katılım için ayrı oylama'},admission:{allies:'Yalnız bütün üyelerle karşılıklı müttefik adayların kabulü',contact:'Temaslı bağımsız adayların oylamayla kabulü'}}[a];
+        const what=a==='ballot'?'Temsil / oy rejimi → '+(FED_BALLOTS[b]?.n||b)+': '+(FED_BALLOTS[b]?.d||''):(field?.[b]||b);
+        return M.n+' · Açılış bedeli '+M.c+' Etki (önerenden, ret halinde iade yok). '+what+' Uygun üyelerin en az %75 onayı gerekir; her üye kendi oyunu verir. Kabulde anayasa hemen değişir; yeni saldırı yükümlülüğü yalnız açıkça onay veren üyeye uygulanır.';
+      }
+      if(kind==='reform'){const T=FED_TYPES[a];if(!T)return null;
+        return M.n+' → '+T.n+' · Açılış bedeli '+M.c+' Etki. '+T.d+' Uygun üyelerin en az %75 onayı; kabulden sonra 12 ay geçiş ve 120 ay yeni reform beklemesi. Eski yasalar korunur; geçmiş savaşlara yeni yükümlülük uygulanmaz.';}
+      return null;
+    }
+    if(action==='fedExecute'){
+      const [fid,id]=String(value).split(':'),F=fedOf(+fid),d=F?.decisions?.[id];if(!d)return null;
+      const L=fedDecisionLabel(d),left=Math.ceil(Math.max(0,(d.expires||0)-G.day));
+      return L.n+' · '+L.act+'. '+L.d+' Uygulayabilen: başkan veya öneren. Uygulamada antlaşma, Konsey, vasallık, hedef ve ulaşım yeniden denetlenir; geçemeyen üye katılmaz. Bedel yok. '+(d.expires<=G.day?'Karar süresi doldu.':left+' gün geçerli.');
+    }
+    if(action==='fedShip'){
+      const cls=String(value).split(':')[1],S=SHIPS[cls];if(!S)return null;
+      const R=FED_FLEET.reserveMonths;
+      return 'Ortak filo · '+S.n+' federal siparişi. Bedel '+fedShipCost(cls).ala+' alaşım ortak fondan, kabulde bir kez kesilir; kendi stoğun değişmez. Yalnız başkan, kendi tersanesinde, ayda bir sipariş; donanma sınırı üye × '+FED_FLEET.perMember+' gemi (kuyruk dahil); sipariş sonrası fonda '+R+' aylık bakım rezervi kalmalı. Gemi tamamlanınca o anki başkanın yönettiği federal donanmaya katılır, bakımı fondan düşer. İptal / kapanışta bedel fona döner.';
+    }
+    if(action==='fedGrant')return 'Acil hibe · '+GRANT_ALA+' alaşım ve '+GRANT_ENE+' enerji kendi stoğundan ortak fona aktarılır; katkı defterine senin adına yazılır ve geri alınamaz. Yalnız başkan, yeterli stokla.';
+    if(action==='coalFedInvite'||action==='warCenterAskFed')return 'Dış federasyon daveti · bedel yok. Seçilen federasyonda bu savaşa katılım oylaması açar; yalnız o federasyonun üyeleri oy verir, sen (davet eden) oy kullanamazsın. Çoğunluk onayında kaynak savaş başladıktan sonra o federasyonun başkanı uygular; yalnız evet oyu veren ve ulaşabilen uygun üyeler katılır. Davet tek başına savaş başlatmaz. Aynı savaş için yeni davet 180 gün sonra; gündemi dolu federasyona davet gönderilemez.';
+    if(action==='jointPrepare'){
+      const kind=String(value).split(':')[1],n={follow:'Filomu destekle: müttefikten seçili savaş filonu izlemesini ister.',capture:'Sistemi ele geçir: müttefikten seçili bilinen düşman sistemine saldırı desteği ister.',defend:'Bölgeyi savun: müttefikten seçili dost sistemi savunmasını ister.'}[kind];
+      return n?n+' Önce talep özeti açılır; gönderildiğinde müttefik gerçek güç, rota, ikmal ve savaş yükümlülüğünü yeniden değerlendirir. Yabancı filoların kontrolü müttefikte kalır; bedel yok. Yalnız aynı geçerli savaş seferindeki AI müttefiklere.':null;
+    }
+    if(action==='war'&&f&&f.laws?.savasOnay){const o=G.emps[+value];
+      return 'Savaş hedefi seçimini açar. Savaş kilidi: federasyonunda Savaş Onayı yasası yürürlükte; '+(o&&fedWarAllowed(G.p,o)?'bu hedef için geçerli izin veya savunma hakkın var.':'bu hedefe saldırı için önce federasyondan bireysel savaş izni alınmalı. Savunma savaşları kilitli değildir.');}
+    return null;
+  },
   fedHelpMarkup(html,f){
     const rules={fedLeave:'Üyeliği bırakır. Ortak geçiş ve yasalar sona erer, süren savaşlar devam eder.',
       fedLeaveConfirm:'Üyelikten ayrılmayı uygular. Mevcut savaşlar kapanmaz.',
-      fedGrant:'500 alaşım ve 1.000 enerji ortak fona aktarılır. Başkan yetkisi ve kendi stokun gereklidir.',
       fedShip:'Federal gemi siparişi verir. Tersane, ortak fon, kota ve başkan yetkisi denetlenir.',
+      jointChooseTarget:'Ortak askerî koordinasyon: haritaya geçer; kendi savaş filonu veya bilinen bir sistemi seçersin. Seçim yalnız talep taslağını hazırlar, emir göndermez.',
+      jointCancel:'Gönderdiğin ortak askerî destek talebini iptal eder. Müttefiklerin filoları kendi kontrollerinde kalır; bedel yok.',
+      allyInvite:'Standart ittifak teklifini doğrudan gönderir. Gösterilen Etki bedeli teklif önizlemesinden gelir; karar karşı tarafındır. Federasyon kuruluşu ön ittifak gerektirmez.',
+      ally:'İttifak için müzakere masasını açar; şartları sen hazırlarsın, hiçbir şey gönderilmez.',
+      envoy:'Bu devlete elçi görevlendirme penceresini açar.',
+      inboxReturn:'Gelen kutusunda açık olan karar kaydına geri döner.',
       fedVoteNow:'Açık pusulayı gösterir. Oy kararı sonraki düğmede verilir.',
       fedExecute:'Onaylı kararı uygular. Uygun evet oyları, üyelik, geçerli savaş ve uygulama yetkisi yeniden denetlenir.',
       fedWarRequest:'Bireysel savaş izni: Savaş Onayı yasası altında yalnız sana bu hedefe tek savaş izni ister; ortak saldırı değildir. Çoğunluk onayı izin verir, savaş ilanı ayrı yapılır.',
@@ -4291,10 +4338,11 @@ const UI = {
       const motionKind=action==='fedMotion'?value.split(':')[0]:null,motion=motionKind?FED_MOTIONS[motionKind]:null;
       const law=action==='fedLawPropose'||action==='fedLawRepeal' ? FED_LAWS[value]||FED_INNER_LAWS[value] : null;
       const status=tag.match(/\bdata-help-reason="([^"]*)"/)?.[1];
-      const description=motion?motion.n+' · Açılış bedeli '+motion.c+' Etki. '+(motionHelp[motionKind]||fedMotionLabel({motion:motionKind}).d):
+      const specific=this.fedHelpSpecific(action,value,f);
+      const description=specific?specific:motion?motion.n+' · Açılış bedeli '+motion.c+' Etki. '+(motionHelp[motionKind]||fedMotionLabel({motion:motionKind}).d):
         law ? law.n+' · '+(action==='fedLawRepeal'?'Kaldırma':'Öneri')+' bedeli '+fedLawCost(value,action==='fedLawRepeal')+
           ' Etki. Üyeler oy verir. '+law.d : rules[action]||(action==='fedTab'?'Federasyonun seçilen bölümünü açar.':'Bu düğme seçilen federasyon işlemini açar veya mevcut taslağı günceller.');
-      const detail=esc(description+(f&&action==='fedExecute'?' · '+fedDutyText(f):'')+(disabled?' · Kullanılamıyor'+(status?'':' · Panelde gösterilen koşullar geçerli'):''))+(disabled&&status?' · '+status:'');
+      const detail=esc(description+(f&&action==='fedExecute'&&!specific?' · '+fedDutyText(f):'')+(disabled?' · Kullanılamıyor'+(status?'':' · Panelde gösterilen koşullar geçerli'):''))+(disabled&&status?' · '+status:'');
       const accessible=disabled?tag.replace(/\sdisabled(?=\s|>)/,' aria-disabled="true"'):tag;
       return accessible.slice(0,-1)+` data-fed-help="${detail}" aria-description="${detail}">`;
     });
@@ -7711,9 +7759,10 @@ const UI = {
     for (const k of FED_FLEET.classes){
       const d = SHIPS[k], q = fedShipQuote(G.p, s.id, k), cost = fedShipCost(k);
       if (!q.ok && !firstWhy) firstWhy = q.why;
-      h += `<button class="abtn ${q.ok?'':'dis'}" ${q.ok?'':'disabled'} data-a="fedShip" data-x="${s.id}:${k}" title="${esc(q.ok?d.n+' · federal':q.why)}">🏛 ${d.ab}<br><span style="font-size:9px">▰${cost.ala} fon</span></button>`;
+      h += `<button class="abtn ${q.ok?'':'dis'}" ${q.ok?'':'disabled data-help-reason="'+esc(q.why)+'"'} data-a="fedShip" data-x="${s.id}:${k}" title="${esc(q.ok?d.n+' · federal':q.why)}">🏛 ${d.ab}<br><span style="font-size:9px">▰${cost.ala} fon</span></button>`;
     }
-    return h + `</div>` + (firstWhy ? `<div class="mini" id="fedOrderWhy" style="color:#ff9b3d">${esc(firstWhy)}</div>` : '');
+    /* FED-HARITA-TICARET-UX.0 (35): ortak filo düğmeleri federasyon uzun basma / klavye yardımını alır (pasif → aria-disabled + gerçek neden) */
+    return this.fedHelpMarkup(h + `</div>`,f) + (firstWhy ? `<div class="mini" id="fedOrderWhy" style="color:#ff9b3d">${esc(firstWhy)}</div>` : '');
   },
   setTech(x){
     const [b,id] = x.split(':');
@@ -11181,7 +11230,8 @@ const WarCoal={st:null,req:0,last:0,view:null,
    st.msg=res.map(x=>(G.emps[x.member]?.name||'?')+' '+(L[x.result]||x.result)).join(' · ');st.picks=[];st.editing=null;this.load();});
  },
  fedRows(rows,action,front,disabled=false){
-  return rows.map(r=>`<div class="box"><b>${esc(r.name)}</b><div class="mini">${esc(r.why||'Üyeler kendi oyunu verir · savaş ilanı gerekir')}</div><button class="abtn" data-a="${action}" data-x="${front===null?r.id:front+':'+r.id}" ${r.ok&&!disabled?'':'disabled'}>Federasyonu davet et</button></div>`).join('');
+  /* FED-HARITA-TICARET-UX.0 (35): dış federasyon daveti uzun basma / klavye yardımı; pasif → aria-disabled + gerçek neden */
+  return UI.fedHelpMarkup(rows.map(r=>`<div class="box"><b>${esc(r.name)}</b><div class="mini">${esc(r.why||'Üyeler kendi oyunu verir · savaş ilanı gerekir')}</div><button class="abtn" data-a="${action}" data-x="${front===null?r.id:front+':'+r.id}" ${r.ok&&!disabled?'':'disabled data-help-reason="'+esc(r.why||'Gönderim sürüyor veya Konsey savaşı engelliyor')+'"'}>Federasyonu davet et</button></div>`).join(''),null);
  },
  act(a,x){const st=this.st;if(!st&&a!=='coalOpen')return false;
   if(a==='coalPickAll'){st.picks=[...new Set(st.picks.concat((this.view?.candidates||[]).filter(c=>c.invitable&&c.group==='near').map(c=>c.id)))].slice(0,8);this.render();return true;}

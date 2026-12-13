@@ -1,0 +1,19 @@
+FAIL A35 800x360 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir · yerel disabled kaldı (uzun basma çalışmaz) |  | 3 !== 0 | 
+FAIL A35 800x360 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz · locator.waitFor: Timeout 3000ms exceeded. | Call log: | [2m  - waiting for locator('#fedHoldHelp') to be visible[22m | [2m    10 × locator resolved to hidden <div hidden="" role="tooltip" id="fedHoldHelp"></div>[22m
+FAIL A35 800x360 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75 · temsil açıklaması kanonik değil
+PASS A35 800x360 arşiv pusulası: EVET yardımı oy vermez · {"rec":1,"box":[217,309,365,39]}
+FAIL A35 800x360 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular · locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a="fedExecute"][data-x$=":k1"]')[22m | 
+PASS A35 800x360 sayfa hatası yok
+FAIL A35 844x390 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir · yerel disabled kaldı (uzun basma çalışmaz) |  | 3 !== 0 | 
+FAIL A35 844x390 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz · locator.waitFor: Timeout 3000ms exceeded. | Call log: | [2m  - waiting for locator('#fedHoldHelp') to be visible[22m | [2m    10 × locator resolved to hidden <div hidden="" role="tooltip" id="fedHoldHelp"></div>[22m
+FAIL A35 844x390 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75 · temsil açıklaması kanonik değil
+PASS A35 844x390 arşiv pusulası: EVET yardımı oy vermez · {"rec":1,"box":[239,339,365,39]}
+FAIL A35 844x390 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular · locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a="fedExecute"][data-x$=":k1"]')[22m | 
+PASS A35 844x390 sayfa hatası yok
+FAIL A35 1280x720 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal Enter siparişi verir · yerel disabled kaldı (uzun basma çalışmaz) |  | 3 !== 0 | 
+FAIL A35 1280x720 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz · locator.waitFor: Timeout 3000ms exceeded. | Call log: | [2m  - waiting for locator('#fedHoldHelp') to be visible[22m | [2m    10 × locator resolved to hidden <div hidden="" role="tooltip" id="fedHoldHelp"></div>[22m
+FAIL A35 1280x720 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75 · temsil açıklaması kanonik değil
+PASS A35 1280x720 arşiv pusulası: EVET yardımı oy vermez · {"rec":1,"box":[457,669,365,39]}
+FAIL A35 1280x720 aktif karar: uygulama yardımı savaş açmaz, normal tıklama uygular · locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locator('#diploPane .fedTabBody .fedReady [data-a="fedExecute"][data-x$=":k1"]')[22m | 
+PASS A35 1280x720 sayfa hatası yok
+GEÇEN: 6 KALAN: 12

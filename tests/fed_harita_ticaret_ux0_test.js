@@ -174,5 +174,69 @@ test('A32 oy kartı, gündem ve arşiv aynı adları kullanır; karar kimliği d
   assert.match(r.arch,/Kabul: Ortak saldırı kararı şimdi uygulanır\. Uygulandığında öneren hedefe savaş ilan eder/);
 });
 
+/* ── A35: uzun basma / klavye yardımı — envanter, kanonik maliyet, pasif neden, sızıntı ve yazmama ── */
+const A35=`JSON.stringify((()=>{
+  FX.laws.filo=true;FX.fund={ala:4000,ene:4000};G.p.res.ala=900;G.p.res.ene=2000;
+  const hidden=G.emps[8];G.p.contact[8]=false;
+  FX.decisions={h1:{id:'h1',kind:'newWar',sponsor:0,target:8,by:0,approved:[0,1],expires:G.day+40,state:'ready'},
+    h2:{id:'h2',kind:'joinWar',sponsor:1,target:4,by:1,approved:[1],expires:G.day-1,state:'ready'}};
+  let rows=[];
+  const scan=(where,html)=>{for(const m of html.matchAll(/<button\\b[^>]*>([\\s\\S]*?)<\\/button>/g)){const tag=m[0],a=(tag.match(/data-a="([^"]+)"/)||[])[1];if(!a)continue;
+    rows.push({where,a,x:(tag.match(/data-x="([^"]+)"/)||[])[1]||'',dis:/\\sdisabled(?=[\\s>])/.test(tag),aria:/aria-disabled="true"/.test(tag),
+      reason:(tag.match(/data-help-reason="([^"]*)"/)||[])[1]||null,help:(tag.match(/data-fed-help="([^"]*)"/)||[])[1]||null,desc:(tag.match(/aria-description="([^"]*)"/)||[])[1]||null});}};
+  /* ilk çizim mevcut panel önbelleklerini ısıtır; yazmama ölçümü ikinci tam çizim + ipucu çevresinde */
+  let before=null;
+  for(let pass=0;pass<2;pass++){rows=[];if(pass===1)before=serialize()+'|'+RND_STATE;
+  for(const t of ['general','members','votes','laws','military','manage']){UI.openFed();UI.fedTab=t;UI.openFed();scan('fed:'+t,document.getElementById('diploPane').innerHTML);}
+  scan('fedOrder',UI.fedOrderHtml(G.sys[G.p.home]));
+  scan('coal',WarCoal.fedRows([{id:7,name:'Dış Birlik',ok:true,why:''},{id:8,name:'Dolu Birlik',ok:false,why:'Federasyon gündemi dolu'}],'coalFedInvite',null));
+  scan('wc',WarCoal.fedRows([{id:7,name:'Dış Birlik',ok:false,why:'Yeni davet için bekleme süresi'}],'warCenterAskFed',4));
+  UI.act('diploPick','5');UI.act('diploNav','relation');scan('diplo',document.getElementById('diploPane').innerHTML.replace(/[\\s\\S]*?(<button[^>]*data-a="war"[\\s\\S]*)/,'$1'));}
+  /* gerçek DOM düğmesinde showFedHelp: yalnız ipucu metni değişir */
+  UI.openFed();UI.fedTab='manage';UI.openFed();const row=rows.find(r=>r.a==='fedMotion'&&r.x.startsWith('charter:ballot:')),btn=row&&{isConnected:true,dataset:{fedHelp:row.help.replace(/&quot;/g,'"').replace(/&amp;/g,'&')}};UI.showFedHelp(btn);
+  const tip=document.getElementById('fedHoldHelp'),shown=tip&&!tip.hidden?tip.textContent:null;UI.showFedHelp(null);
+  const after=serialize()+'|'+RND_STATE;
+  return {rows,same:before===after,shown,btnHelp:btn&&btn.dataset.fedHelp,hidden:hidden.name,
+    canon:{motions:Object.fromEntries(Object.entries(FED_MOTIONS).map(([k,v])=>[k,v.c])),ballots:Object.fromEntries(Object.entries(FED_BALLOTS).map(([k,v])=>[k,v.d])),
+      types:Object.fromEntries(Object.entries(FED_TYPES).map(([k,v])=>[k,v.d])),ship:Object.fromEntries(FED_FLEET.classes.map(k=>[k,fedShipCost(k).ala])),grant:[GRANT_ALA,GRANT_ENE],
+      laws:Object.fromEntries(Object.keys({...FED_LAWS,...FED_INNER_LAWS}).map(k=>[k,[fedLawCost(k,false),fedLawCost(k,true)]]))}};
+})())`;
+let a35=null;
+try{const h=runtime({root:candidate});h.run(FIXTURE);a35=JSON.parse(h.run(A35));}catch(e){a35={error:String(e&&e.stack||e)};}
+test('A35 federasyon yüzeylerindeki her etkileşimli düğmenin özel yardımı var (genel metin yok)',()=>{
+  assert.ok(!a35.error,a35.error);
+  const fed=a35.rows.filter(r=>r.where!=='diplo'||['war','fedWarRequest'].includes(r.a));
+  assert.ok(fed.length>=40,'envanter küçük: '+fed.length);
+  const bad=fed.filter(r=>!r.help||!r.desc||r.help!==r.desc||/Bu düğme seçilen federasyon işlemini/.test(r.help));
+  assert.deepEqual(bad.map(r=>r.where+':'+r.a+':'+r.x),[]);
+  for(const need of ['fed:general:fedGrant','fed:military:jointChooseTarget','fed:military:fedExecute','fed:manage:fedMotion','fedOrder:fedShip','coal:coalFedInvite','wc:warCenterAskFed','diplo:war','diplo:fedWarRequest'])
+    assert.ok(fed.some(r=>(r.where+':'+r.a).startsWith(need)),'envanterde yok: '+need);
+});
+test('A35 pasif seçenek: disabled yerine aria-disabled ve gerçek engel nedeni yardımda',()=>{
+  const pas=a35.rows.filter(r=>r.aria);
+  assert.ok(pas.length>=4,'pasif örnek az');
+  assert.deepEqual(a35.rows.filter(r=>r.help&&r.dis).map(r=>r.a),[],'yardımlı düğme hâlâ yerel disabled');
+  for(const r of pas){assert.match(r.help,/Kullanılamıyor/);if(r.reason)assert.ok(r.help.endsWith(r.reason.replace(/&quot;/g,'"'))||r.help.includes(r.reason),r.a+' nedeni yok');}
+  assert.ok(pas.some(r=>r.a==='coalFedInvite'&&/Federasyon gündemi dolu/.test(r.help)));
+  assert.ok(pas.some(r=>r.a==='warCenterAskFed'&&/Yeni davet için bekleme süresi/.test(r.help)));
+  assert.ok(pas.some(r=>r.a==='fedExecute'&&/Karar süresi doldu/.test(r.help)));
+});
+test('A35 maliyet ve şartlar kanonik kaynaktan (Etki, ortak filo, hibe, temsil, reform)',()=>{
+  const C=a35.canon,find=(a,re)=>a35.rows.filter(r=>r.a===a&&re.test(r.x));
+  for(const r of find('fedMotion',/^(admit|expel|elect|charter|reform):/)){const k=r.x.split(':')[0];assert.match(r.help,new RegExp('bedeli '+C.motions[k]+' Etki'),r.x);}
+  for(const [k,c] of Object.entries({admit:60,expel:80,elect:50,charter:100,reform:150}))assert.equal(C.motions[k],c,'kanonik Etki bedeli değişmiş: '+k);
+  for(const r of find('fedMotion',/^charter:ballot:/)){const v=r.x.split(':')[2];assert.ok(r.help.includes(C.ballots[v]),'temsil açıklaması kanonik değil: '+v);assert.match(r.help,/%75/);}
+  for(const r of find('fedMotion',/^reform:/))assert.ok(r.help.includes(C.types[r.x.split(':')[1]]),r.x);
+  for(const r of find('fedShip',/./)){const k=r.x.split(':')[1];assert.match(r.help,new RegExp('Bedel '+C.ship[k]+' alaşım ortak fondan'));assert.match(r.help,/üye × 4 gemi/);}
+  const g=a35.rows.find(r=>r.a==='fedGrant');assert.match(g.help,new RegExp(C.grant[0]+' alaşım ve '+C.grant[1]+' enerji'));
+  for(const r of a35.rows.filter(r=>r.a==='fedLawPropose'||r.a==='fedLawRepeal'))assert.match(r.help,new RegExp('bedeli '+C.laws[r.x][r.a==='fedLawRepeal'?1:0]+' Etki'),r.x);
+  for(const r of a35.rows.filter(r=>r.a==='coalFedInvite'||r.a==='warCenterAskFed'))assert.match(r.help,/bedel yok.*oy kullanamazsın.*başkanı uygular.*180 gün/);
+  assert.match(a35.rows.find(r=>r.where==='diplo'&&r.a==='war').help,/Savaş kilidi: .*Savaş Onayı/);
+});
+test('A35 yardım dünyaya yazmaz, gerçek ipucunda aynı metin, temassız hedefin adı sızmaz',()=>{
+  assert.equal(a35.same,true,'Save8/RNG değişti');
+  assert.ok(a35.shown&&a35.shown===a35.btnHelp.replace(/&quot;/g,'"').replace(/&amp;/g,'&'),'ipucu metni farklı');
+  assert.ok(!a35.rows.some(r=>r.help&&r.help.includes(a35.hidden)),'temassız devlet adı yardımda');
+});
 console.log(`GEÇEN: ${passed} KALAN: ${failed}${notRun?' NOT RUN: '+notRun:''}`);
 process.exitCode=failed?1:0;

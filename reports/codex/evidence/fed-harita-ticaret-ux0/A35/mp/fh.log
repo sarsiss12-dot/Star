@@ -1,0 +1,14 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":188,"buildMs":250,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":321,"buildMs":360,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":4.7,"p95":4.7,"max":4.7},"longtask":{"n":0},"heapMB":20,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":40.7,"p95":40.7,"max":40.7},"refresh":{"n":1,"med":2.6,"p95":2.6,"max":2.6},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":54.5,"p95":54.5,"max":54.5},"refresh":{"n":1,"med":9.2,"p95":9.2,"max":9.2},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS FH0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"FH-A35-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":743,"buildMs":794,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":858,"buildMs":902,"diff":[],"leak":[]}
+PASS FH-A35 · host fikstürü: host + B + C federasyonu, açık başkan oyu, B önerisinde onaylı ortak saldırı kararı
+PASS FH-A35 · B gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+PASS FH-A35 · C gerçek dokunuşla uzun basma: temsil (pasif/aktif), arşiv pusulası, karar yardımı; host dünyası değişmez
+SYNC {"label":"FH-A35-uygula","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":217,"buildMs":258,"diff":[],"leak":[]}
+SYNC {"label":"FH-A35-uygula","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":329,"buildMs":366,"diff":[],"leak":[]}
+PASS FH-A35 · B normal dokunuşla kararı uygular: host gerçek savaş ilanı, tek kez
+GEÇEN: 5 KALAN: 0
+exit 0

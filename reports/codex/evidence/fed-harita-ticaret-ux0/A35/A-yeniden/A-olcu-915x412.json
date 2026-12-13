@@ -1,0 +1,216 @@
+{
+ "body": [
+  0,
+  114,
+  914,
+  298
+ ],
+ "hOverflow": false,
+ "scrollable": true,
+ "minGap": 8,
+ "minNameGap": 6,
+ "minH": 44,
+ "minFont": 11,
+ "issues": [],
+ "count": 18,
+ "boxes": [
+  {
+   "label": "Ortak saldırı kararı · Navvive Birliği",
+   "name": [
+    21,
+    410,
+    872,
+    18
+   ],
+   "btns": [
+    {
+     "t": "ORTAK SAVAŞI BAŞLAT",
+     "r": [
+      21,
+      484,
+      380,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Mevcut savaşa katılım kararı · Büyük Kuz",
+   "name": [
+    21,
+    545,
+    872,
+    18
+   ],
+   "btns": [
+    {
+     "t": "MEVCUT SAVAŞA KATIL",
+     "r": [
+      21,
+      620,
+      380,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Mevcut savaşa katılım kararı · Veliri Ko",
+   "name": [
+    21,
+    681,
+    872,
+    18
+   ],
+   "btns": [
+    {
+     "t": "MEVCUT SAVAŞA KATIL",
+     "r": [
+      21,
+      755,
+      380,
+      44
+     ],
+     "dis": true
+    }
+   ]
+  },
+  {
+   "label": "Kelank Direktörlüğü",
+   "name": [
+    32,
+    926,
+    850,
+    18
+   ],
+   "btns": [
+    {
+     "t": "Ortak saldırı öner",
+     "r": [
+      32,
+      950,
+      380,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Büyük Kuzey Yıldız Cumhuriyetleri ve Ser",
+   "name": [
+    32,
+    1018,
+    850,
+    18
+   ],
+   "btns": [
+    {
+     "t": "Ortak saldırı öner",
+     "r": [
+      32,
+      1041,
+      278,
+      44
+     ],
+     "dis": false
+    },
+    {
+     "t": "Mevcut savaşa katılım öner · Torrien Egemenliği cephesi",
+     "r": [
+      318,
+      1041,
+      278,
+      44
+     ],
+     "dis": false
+    },
+    {
+     "t": "Mevcut savaşa katılım öner · Feniava Hanedanı cephesi",
+     "r": [
+      604,
+      1041,
+      278,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Navvive Birliği",
+   "name": [
+    32,
+    1109,
+    850,
+    18
+   ],
+   "btns": [
+    {
+     "t": "Ortak saldırı öner",
+     "r": [
+      32,
+      1133,
+      380,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Veliri Konseyi",
+   "name": [
+    32,
+    1201,
+    850,
+    18
+   ],
+   "btns": [
+    {
+     "t": "Ortak saldırı öner",
+     "r": [
+      32,
+      1224,
+      380,
+      44
+     ],
+     "dis": false
+    },
+    {
+     "t": "Mevcut savaşa katılım öner · Torrien Egemenliği cephesi",
+     "r": [
+      420,
+      1224,
+      380,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  },
+  {
+   "label": "Maroen Mafyası",
+   "name": [
+    32,
+    1292,
+    850,
+    18
+   ],
+   "btns": [
+    {
+     "t": "Ortak saldırı öner",
+     "r": [
+      32,
+      1316,
+      380,
+      44
+     ],
+     "dis": false
+    }
+   ]
+  }
+ ]
+}

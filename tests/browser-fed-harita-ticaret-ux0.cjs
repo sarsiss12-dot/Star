@@ -3,6 +3,9 @@
    FHT_STAGE=A   : 32 + 33 — federasyon ASKERÎ sekmesi adları ve yerleşimi (800×360, 844×390, 915×412 dokunma; 1280×720 fare/klavye),
                    sağ panel açık/kapalı, uzun ad, bir devlette birden çok öneri, pasif düğme, uzun basma yardımı, kaydırma,
                    gerçek dokunuşla ortak saldırı önerisi (aktif karar) ve diğer alt sekmelerde yatay taşma yok.
+   FHT_STAGE=A35 : 35 — uzun basma / klavye yardımı: ortak filo (aktif + pasif), dış federasyon daveti (Savaş Merkezi, aktif + pasif),
+                   temsil (anayasa oy rejimi), arşiv pusulası, bir aktif karar; yardım yalnız bilgi, ekran içinde, durum değişmez;
+                   normal dokunuş / Enter eylemi ayrı ve çalışır. 800×360, 844×390 dokunma; 1280×720 fare + klavye.
    STARS_ROOT=<kök> başka kökü (K0) aynı testle koşar; STARS_OUTPUT ekran görüntüsü ve ölçüm dizini.
    Chromium: STARS_CHROMIUM_PATH (yoksa /opt/pw-browsers/chromium). Sıralı çalıştırın. */
 const assert=require('node:assert/strict');
@@ -180,11 +183,133 @@ async function stageA(browser){
   }
  }
 }
+
+/* A35 fikstürü: oyuncu başkan (Savaş Onayı + Ortak Filo), dış federasyon [7,8], 5 ile gerçek savaş cephesi, ortak fon yalnız korvete yeter. */
+function fedFixture35(){
+ setupGame({...CFG,size:'ulu',aiCount:9,seed:11,strategic:true});
+ G.autoSave=false;ADVISOR_OFF=true;
+ $('title').classList.add('hidden');enterGame(true);UI.setSpeed(0);UI.closeModal();
+ for(const members of [[0,1,2],[7,8]]){
+  const leader=members[0];
+  const f={id:++G.fedUid,name:'Sınama Birliği '+leader,type:'askeri',members,leader,founder:leader,laws:{savasOnay:true,filo:true},
+   charter:fedDefaultCharter('askeri'),nextVote:G.day+900,vote:null,treasury:0,fund:{ala:60,ene:3000},founded:G.day,typeSince:G.day,cohesion:100};
+  for(const id of members)for(const o of G.emps){if(id===o.id)continue;const e=G.emps[id];
+   (e.contact||={})[o.id]=true;(e.intel||={})[o.id]=3;e.rel[o.id]=70;if(members.includes(o.id))(e.ally||={})[o.id]=true;}
+  G.feds.push(f);fedNormalize(f);fedRefreshRepresentation(f,true);
+ }
+ G.p.res.etk=500;G.p.res.ala=900;G.p.res.ene=2000;
+ const F=findFed(G.p);F.warPermits={'0>5':{by:0,target:5,expires:G.day+100}};
+ if(!declareWar(G.p,G.emps[5]))throw new Error('fikstür savaşı açılamadı');
+ /* Ulaşım bu kapının konusu değil ve erken oyunda hiçbir devletin 180 gün içinde rotası yok: Node A32 testindeki aynı sabit erişim.
+    Uygulama yolu (executeFedDecision → fedJoinSide → savaş ilanı) ve yetki denetimi gerçek. */
+ aiFedHelp=(e,o)=>e&&o?{ok:true,eta:30}:null;
+ const t=G.emps.find(o=>!o.dead&&!o.wild&&o.id>0&&o.id!==5&&!F.members.includes(o.id)&&!G.feds[1].members.includes(o.id)&&fedSupportGate(G.p,o).ok);
+ if(!t)throw new Error('fikstür: ulaşılabilir ortak saldırı hedefi yok');window.__k1t=t.id;
+ F.decisions={k1:{id:'k1',kind:'newWar',sponsor:0,target:t.id,by:0,approved:[0,1],expires:G.day+120,state:'ready'}};
+ return G.warLedger.fronts.find(f=>f.ended===null&&f.sides.includes(0)&&f.sides.includes(5)).id;
+}
+function world35(){const F=findFed(G.p);return JSON.stringify({feds:G.feds.map(f=>({v:f.vote,d:f.decisions,fund:f.fund,ra:f.requestAfter||null})),w:G.emps.map(e=>e.war),r:G.p.res,q:G.sys[G.p.home].queue,rng:RND_STATE,F:F.id});}
+async function stageA35(browser){
+ for(const [width,height] of [[800,360],[844,390],[1280,720]]){
+  const touch=width<1000,tag=width+'x'+height;
+  const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
+  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const tip=page.locator('#fedHoldHelp');
+  /* uzun basma (dokunma: CDP touch 700 ms; fare: basılı tut) veya klavye odağı → ipucu; bırakınca kapanır. Metin ve kutu döner. */
+  const hold=async(loc,how)=>{
+   await loc.scrollIntoViewIfNeeded();await page.waitForTimeout(250);
+   const bb=await loc.boundingBox(),x=bb.x+bb.width/2,y=bb.y+bb.height/2;let cdp=null;
+   if(how==='touch'){cdp=await ctx.newCDPSession(page);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});}
+   else if(how==='mouse'){await page.mouse.move(x,y);await page.mouse.down();}
+   else{await loc.focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');}
+   await tip.waitFor({state:'visible',timeout:3000});
+   const text=await tip.innerText(),box=await tip.boundingBox(),desc=await loc.getAttribute('aria-description');
+   if(cdp){await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();}
+   else if(how==='mouse')await page.mouse.up();
+   else await page.keyboard.press('Shift+Tab');
+   await page.waitForTimeout(150);
+   assert.equal(text,desc,'ipucu aria-description ile aynı değil');
+   assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1,'ipucu ekran dışı '+JSON.stringify(box));
+   if(how!=='key')assert.equal(await tip.isVisible(),false,'bırakınca ipucu kapanmadı');
+   return {text,box:[box.x,box.y,box.width,box.height].map(Math.round)};
+  };
+  const how=touch?'touch':'mouse';
+  try{
+   await page.goto('http://127.0.0.1:'+server.address().port);
+   const front=await page.evaluate(fedFixture35);
+   await test('A35 '+tag+' ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal '+(touch?'dokunuş':'Enter')+' siparişi verir',async()=>{
+    await page.evaluate(()=>{const s=G.sys[G.p.home];View.sel=null;View.selSys=s;UI.tab('sistem');UI.refresh();});
+    const pas=page.locator('#panel [data-a="fedShip"][aria-disabled="true"]').first(),act=page.locator('#panel [data-a="fedShip"]:not([aria-disabled="true"])').first();
+    assert.equal(await page.locator('#panel [data-a="fedShip"][disabled]').count(),0,'yerel disabled kaldı (uzun basma çalışmaz)');
+    const s0=await page.evaluate(world35);
+    const why=await pas.getAttribute('data-help-reason');
+    const a=await hold(pas,how);assert.match(a.text,/^Ortak filo · .* federal siparişi\. Bedel \d+ alaşım ortak fondan.*üye × 4 gemi.*Kullanılamıyor · /);assert.ok(why&&a.text.endsWith(why),'gerçek engel nedeni yok: '+why);
+    await pas.click({force:true}).catch(()=>{});await page.waitForTimeout(150);
+    const b=await hold(act,touch?'touch':'key');assert.match(b.text,/^Ortak filo · Korvet federal siparişi\. Bedel 37 alaşım/);
+    assert.equal(await page.evaluate(world35),s0,'yardım / pasif dokunuş dünyayı değiştirdi');
+    if(touch)await act.tap();else{await act.focus();await page.keyboard.press('Enter');}
+    await page.waitForFunction(()=>G.sys[G.p.home].queue.some(q=>q.fed!==undefined),null,{timeout:5000});
+    await page.screenshot({path:path.join(out,'A35-ortak-filo-'+tag+'.png')});
+    return {pasif:a.text.slice(0,60),aktif:b.box};
+   });
+   await test('A35 '+tag+' dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz',async()=>{
+    await page.evaluate(f=>{UI.closeModal();UI.act('warCenterDetail',String(f));UI.act('warCenterSupport',f+':0');for(const d of document.querySelectorAll('#warSupportRoot details'))d.open=true;},front);
+    const btn=page.locator('#warSupportRoot [data-a="warCenterAskFed"]').first();
+    await btn.waitFor({state:'attached',timeout:4000});
+    const s0=await page.evaluate(world35);
+    const a=await hold(btn,how);assert.match(a.text,/^Dış federasyon daveti · bedel yok\..*oy kullanamazsın.*başkanı uygular.*180 gün/);
+    assert.equal(await page.evaluate(world35),s0,'uzun basma davet açtı');
+    await page.evaluate(f=>{const o=G.feds[1];(o.requestAfter||={})['externalWar:0:5']=G.day+90;UI.act('warCenterDetail',String(f));UI.act('warCenterSupport',f+':0');for(const d of document.querySelectorAll('#warSupportRoot details'))d.open=true;},front);
+    const pas=page.locator('#warSupportRoot [data-a="warCenterAskFed"][aria-disabled="true"]').first();
+    const b=await hold(pas,how);assert.match(b.text,/Kullanılamıyor · Yeni davet için bekleme süresi$/);
+    await pas.click({force:true}).catch(()=>{});await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(()=>G.feds[1].vote),null,'pasif davet oy açtı');
+    await page.screenshot({path:path.join(out,'A35-dis-davet-'+tag+'.png')});
+    await page.evaluate(()=>{delete G.feds[1].requestAfter['externalWar:0:5'];UI.closeModal();});
+    return {aktif:a.box,pasif:b.box};
+   });
+   await test('A35 '+tag+' temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75',async()=>{
+    await page.evaluate(()=>{UI.closeModal();UI.openFed();UI.fedTab='manage';UI.openFed();for(const d of document.querySelectorAll('#diploPane .fedTabBody details'))d.open=true;});
+    const b=page.locator('#diploPane [data-a="fedMotion"][data-x="charter:ballot:equal"]');
+    const s0=await page.evaluate(world35);
+    const r=await hold(b,how),d=await page.evaluate(()=>FED_BALLOTS.equal.d+'|'+FED_MOTIONS.charter.c);
+    assert.ok(r.text.includes(d.split('|')[0]),'temsil açıklaması kanonik değil');assert.match(r.text,new RegExp('bedeli '+d.split('|')[1]+' Etki'));assert.match(r.text,/%75/);
+    assert.equal(await page.evaluate(world35),s0);
+    await page.screenshot({path:path.join(out,'A35-temsil-'+tag+'.png')});
+    return r.box;
+   });
+   await test('A35 '+tag+' arşiv pusulası: EVET yardımı oy vermez',async()=>{
+    const id=await page.evaluate(()=>{UI.closeDiplo&&UI.closeDiplo();const r=proposeFedMotion(G.p,'elect',{target:1});if(!r.ok)throw new Error(r.why);DiplomaticInbox.sync();
+     const rec=DiplomaticInbox.state().records.find(n=>n.kind==='fedvote'&&n.status==='pending');ArchiveUI.record(rec.id);return rec.id;});
+    const b=page.locator('[data-a="inboxYes"]').first();await b.waitFor({state:'attached',timeout:4000});
+    const s0=await page.evaluate(world35);
+    const r=await hold(b,how);assert.match(r.text,/açık pusulaya evet oyu verir/);
+    assert.equal(await page.evaluate(world35),s0,'uzun basma oy verdi');
+    assert.equal(await page.evaluate(()=>findFed(G.p).vote.yes.includes(0)),false);
+    await page.screenshot({path:path.join(out,'A35-arsiv-'+tag+'.png')});
+    await page.evaluate(()=>{const f=findFed(G.p);f.vote=null;UI.closeModal();});
+    return {rec:id,box:r.box};
+   });
+   await test('A35 '+tag+' aktif karar: uygulama yardımı savaş açmaz, normal '+(touch?'dokunuş':'tıklama')+' uygular',async()=>{
+    await page.evaluate(()=>{UI.closeModal();UI.openFed();UI.fedTab='military';UI.openFed();});
+    const b=page.locator('#diploPane .fedTabBody .fedReady [data-a="fedExecute"][data-x$=":k1"]');
+    const s0=await page.evaluate(world35);
+    const r=await hold(b,how);assert.match(r.text,/^Ortak saldırı kararı · ORTAK SAVAŞI BAŞLAT\..*Uygulayabilen: başkan veya öneren.*\d+ gün geçerli\.$/);
+    assert.equal(await page.evaluate(world35),s0,'uzun basma kararı uyguladı');
+    if(touch)await b.tap();else await b.click();
+    await page.waitForFunction(()=>G.p.war[window.__k1t]===true,null,{timeout:5000});
+    return r.box;
+   });
+   await test('A35 '+tag+' sayfa hatası yok',async()=>{assert.deepEqual(errors,[]);return null;});
+  }finally{await ctx.close();}
+ }
+}
 (async()=>{
  await fs.mkdir(out,{recursive:true});await new Promise(done=>server.listen(0,'127.0.0.1',done));
  const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH||'/opt/pw-browsers/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   if(stage==='A')await stageA(browser);
+  else if(stage==='A35')await stageA35(browser);
   else throw new Error('Bilinmeyen FHT_STAGE '+stage);
  }finally{await browser.close();server.close();
   await fs.writeFile(path.join(out,'sonuc-'+stage+'.json'),JSON.stringify({root,stage,passed,failed,rows},null,1));

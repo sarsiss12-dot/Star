@@ -1,0 +1,19 @@
+PASS A35 800x360 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir · {"pasif":"Ortak filo · Muhrip federal siparişi. Bedel 83 alaşım ortak ","aktif":[160,239,480,109]}
+PASS A35 800x360 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz · {"aktif":[160,222,480,126],"pasif":[160,204,480,144]}
+PASS A35 800x360 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75 · [160,239,480,109]
+PASS A35 800x360 arşiv pusulası: EVET yardımı oy vermez · {"rec":1,"box":[217,309,365,39]}
+PASS A35 800x360 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular · [160,256,480,92]
+PASS A35 800x360 sayfa hatası yok
+PASS A35 844x390 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir · {"pasif":"Ortak filo · Muhrip federal siparişi. Bedel 83 alaşım ortak ","aktif":[182,269,480,109]}
+PASS A35 844x390 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz · {"aktif":[182,252,480,126],"pasif":[182,234,480,144]}
+PASS A35 844x390 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75 · [182,269,480,109]
+PASS A35 844x390 arşiv pusulası: EVET yardımı oy vermez · {"rec":1,"box":[239,339,365,39]}
+PASS A35 844x390 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular · [182,286,480,92]
+PASS A35 844x390 sayfa hatası yok
+PASS A35 1280x720 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal Enter siparişi verir · {"pasif":"Ortak filo · Muhrip federal siparişi. Bedel 83 alaşım ortak ","aktif":[400,599,480,109]}
+PASS A35 1280x720 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz · {"aktif":[400,582,480,126],"pasif":[400,564,480,144]}
+PASS A35 1280x720 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75 · [400,599,480,109]
+PASS A35 1280x720 arşiv pusulası: EVET yardımı oy vermez · {"rec":1,"box":[457,669,365,39]}
+PASS A35 1280x720 aktif karar: uygulama yardımı savaş açmaz, normal tıklama uygular · [400,616,480,92]
+PASS A35 1280x720 sayfa hatası yok
+GEÇEN: 18 KALAN: 0

@@ -1,0 +1,215 @@
+{
+ "root": "/home/user/Star",
+ "stage": "A35",
+ "passed": 18,
+ "failed": 0,
+ "rows": [
+  {
+   "name": "A35 800x360 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir",
+   "ok": true,
+   "r": {
+    "pasif": "Ortak filo · Muhrip federal siparişi. Bedel 83 alaşım ortak ",
+    "aktif": [
+     160,
+     239,
+     480,
+     109
+    ]
+   }
+  },
+  {
+   "name": "A35 800x360 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz",
+   "ok": true,
+   "r": {
+    "aktif": [
+     160,
+     222,
+     480,
+     126
+    ],
+    "pasif": [
+     160,
+     204,
+     480,
+     144
+    ]
+   }
+  },
+  {
+   "name": "A35 800x360 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75",
+   "ok": true,
+   "r": [
+    160,
+    239,
+    480,
+    109
+   ]
+  },
+  {
+   "name": "A35 800x360 arşiv pusulası: EVET yardımı oy vermez",
+   "ok": true,
+   "r": {
+    "rec": 1,
+    "box": [
+     217,
+     309,
+     365,
+     39
+    ]
+   }
+  },
+  {
+   "name": "A35 800x360 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular",
+   "ok": true,
+   "r": [
+    160,
+    256,
+    480,
+    92
+   ]
+  },
+  {
+   "name": "A35 800x360 sayfa hatası yok",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A35 844x390 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal dokunuş siparişi verir",
+   "ok": true,
+   "r": {
+    "pasif": "Ortak filo · Muhrip federal siparişi. Bedel 83 alaşım ortak ",
+    "aktif": [
+     182,
+     269,
+     480,
+     109
+    ]
+   }
+  },
+  {
+   "name": "A35 844x390 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz",
+   "ok": true,
+   "r": {
+    "aktif": [
+     182,
+     252,
+     480,
+     126
+    ],
+    "pasif": [
+     182,
+     234,
+     480,
+     144
+    ]
+   }
+  },
+  {
+   "name": "A35 844x390 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75",
+   "ok": true,
+   "r": [
+    182,
+    269,
+    480,
+    109
+   ]
+  },
+  {
+   "name": "A35 844x390 arşiv pusulası: EVET yardımı oy vermez",
+   "ok": true,
+   "r": {
+    "rec": 1,
+    "box": [
+     239,
+     339,
+     365,
+     39
+    ]
+   }
+  },
+  {
+   "name": "A35 844x390 aktif karar: uygulama yardımı savaş açmaz, normal dokunuş uygular",
+   "ok": true,
+   "r": [
+    182,
+    286,
+    480,
+    92
+   ]
+  },
+  {
+   "name": "A35 844x390 sayfa hatası yok",
+   "ok": true,
+   "r": null
+  },
+  {
+   "name": "A35 1280x720 ortak filo: pasif ve aktif federal sipariş yardımı yalnız bilgi; normal Enter siparişi verir",
+   "ok": true,
+   "r": {
+    "pasif": "Ortak filo · Muhrip federal siparişi. Bedel 83 alaşım ortak ",
+    "aktif": [
+     400,
+     599,
+     480,
+     109
+    ]
+   }
+  },
+  {
+   "name": "A35 1280x720 dış federasyon daveti (Savaş Merkezi): aktif ve pasif yardım, bilgi dokunuşu oy açmaz",
+   "ok": true,
+   "r": {
+    "aktif": [
+     400,
+     582,
+     480,
+     126
+    ],
+    "pasif": [
+     400,
+     564,
+     480,
+     144
+    ]
+   }
+  },
+  {
+   "name": "A35 1280x720 temsil: anayasa oy rejimi önerisi kanonik açıklama ve %75",
+   "ok": true,
+   "r": [
+    400,
+    599,
+    480,
+    109
+   ]
+  },
+  {
+   "name": "A35 1280x720 arşiv pusulası: EVET yardımı oy vermez",
+   "ok": true,
+   "r": {
+    "rec": 1,
+    "box": [
+     457,
+     669,
+     365,
+     39
+    ]
+   }
+  },
+  {
+   "name": "A35 1280x720 aktif karar: uygulama yardımı savaş açmaz, normal tıklama uygular",
+   "ok": true,
+   "r": [
+    400,
+    616,
+    480,
+    92
+   ]
+  },
+  {
+   "name": "A35 1280x720 sayfa hatası yok",
+   "ok": true,
+   "r": null
+  }
+ ]
+}

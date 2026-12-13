@@ -43,7 +43,7 @@ async function run(){
       row.panelRefreshed=await page.waitForFunction(()=>!!document.querySelector('#panel .fedTag'),undefined,{timeout:5000}).then(()=>true,()=>false);
       const s1=await state(page);row.order={cost,s0:s0.fund,s1:s1.fund,q:s1.q};
       assert.equal(s1.q.length,1);assert.equal(s1.fund.ala,s0.fund.ala-cost,'bedel fondan bir kez');assert.equal(s1.ala,s0.ala,'kişisel alaşım aynı');assert.equal(s1.ene,s0.ene);
-      const ui=await page.evaluate(()=>({row:[...document.querySelectorAll('#panel .fedTag')].some(t=>{const b=t.closest('.box');return !!b&&/ortak fondan/.test(b.textContent)&&/kalan \d+ gün/.test(b.textContent)&&!!b.querySelector('[data-a="shipCancel"]');}),dis:[...document.querySelectorAll('#panel [data-a="fedShip"]')].every(b=>b.disabled),why:(document.getElementById('fedOrderWhy')||{}).textContent||''}));
+      const ui=await page.evaluate(()=>({row:[...document.querySelectorAll('#panel .fedTag')].some(t=>{const b=t.closest('.box');return !!b&&/ortak fondan/.test(b.textContent)&&/kalan \d+ gün/.test(b.textContent)&&!!b.querySelector('[data-a="shipCancel"]');}),dis:[...document.querySelectorAll('#panel [data-a="fedShip"]')].every(b=>b.disabled||b.getAttribute('aria-disabled')==='true'),why:(document.getElementById('fedOrderWhy')||{}).textContent||''}));
       row.ui=ui;assert.equal(ui.row,true,'kuyrukta FEDERAL satırı');assert.equal(ui.dis,true,'aynı ay düğmeler kapalı');assert.match(ui.why,/bu ay/i,'ret nedeni görünür');
       await page.screenshot({path:path.join(out,'sp-'+tag+'-siparis.png')});
       /* 3. gerçek iptal */
