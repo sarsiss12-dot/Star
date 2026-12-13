@@ -1,0 +1,490 @@
+{
+  "size": "s500",
+  "seed": 404,
+  "strategic": true,
+  "ai": 16,
+  "requested": 120,
+  "elapsed": 3600,
+  "sha": "fc5013fb3b71d02bb27acdf3400f4b53454e2e60f59f27c4ccbf846a8f202397",
+  "loaded": true,
+  "rngAfterLoad": true,
+  "sameBytesOnLoad": true,
+  "captures": [
+    {
+      "day": 900,
+      "resources": {
+        "nul": {
+          "stocked": [],
+          "owned": [
+            13
+          ],
+          "built": [],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [
+            15
+          ],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "bio": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        }
+      },
+      "rng": -1465649235,
+      "active": 0
+    },
+    {
+      "day": 1800,
+      "resources": {
+        "nul": {
+          "stocked": [],
+          "owned": [
+            13,
+            12
+          ],
+          "built": [],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [
+            [
+              8,
+              9.75
+            ],
+            [
+              16,
+              0.75
+            ]
+          ],
+          "owned": [],
+          "built": [
+            16,
+            8
+          ],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [
+            15
+          ],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [
+            [
+              5,
+              6.25
+            ]
+          ],
+          "owned": [],
+          "built": [
+            5
+          ],
+          "available": true
+        },
+        "bio": {
+          "stocked": [
+            [
+              5,
+              1.5
+            ]
+          ],
+          "owned": [
+            5
+          ],
+          "built": [
+            5
+          ],
+          "available": true
+        }
+      },
+      "rng": -729644152,
+      "active": 1
+    },
+    {
+      "day": 2700,
+      "resources": {
+        "nul": {
+          "stocked": [],
+          "owned": [
+            13,
+            12
+          ],
+          "built": [],
+          "available": false
+        },
+        "aet": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [
+            [
+              8,
+              32.25
+            ],
+            [
+              16,
+              20.25
+            ]
+          ],
+          "owned": [],
+          "built": [
+            16,
+            8
+          ],
+          "available": true
+        },
+        "neu": {
+          "stocked": [],
+          "owned": [],
+          "built": [],
+          "available": true
+        },
+        "nan": {
+          "stocked": [],
+          "owned": [
+            15
+          ],
+          "built": [],
+          "available": true
+        },
+        "exp": {
+          "stocked": [
+            [
+              4,
+              20
+            ],
+            [
+              5,
+              43.75
+            ],
+            [
+              12,
+              18.75
+            ],
+            [
+              16,
+              37.5
+            ]
+          ],
+          "owned": [],
+          "built": [
+            4,
+            5,
+            12,
+            16
+          ],
+          "available": true
+        },
+        "bio": {
+          "stocked": [
+            [
+              5,
+              37.5
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "owned": [
+            5,
+            10
+          ],
+          "built": [
+            5
+          ],
+          "available": true
+        }
+      },
+      "rng": 536701931,
+      "active": 0
+    },
+    {
+      "day": 3600,
+      "resources": {
+        "nul": {
+          "stocked": [
+            [
+              12,
+              6
+            ],
+            [
+              13,
+              19
+            ]
+          ],
+          "owned": [
+            13,
+            1,
+            12
+          ],
+          "built": [
+            12
+          ],
+          "available": false
+        },
+        "aet": {
+          "stocked": [
+            [
+              1,
+              1.25
+            ],
+            [
+              16,
+              36.25
+            ]
+          ],
+          "owned": [],
+          "built": [
+            1,
+            16
+          ],
+          "available": false
+        },
+        "qcr": {
+          "stocked": [
+            [
+              8,
+              54.75
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              16,
+              33.75
+            ]
+          ],
+          "owned": [],
+          "built": [
+            16,
+            8
+          ],
+          "available": true
+        },
+        "neu": {
+          "stocked": [
+            [
+              9,
+              4.5
+            ]
+          ],
+          "owned": [],
+          "built": [
+            9
+          ],
+          "available": true
+        },
+        "nan": {
+          "stocked": [
+            [
+              13,
+              2
+            ]
+          ],
+          "owned": [
+            13,
+            15
+          ],
+          "built": [
+            13
+          ],
+          "available": true
+        },
+        "exp": {
+          "stocked": [
+            [
+              4,
+              45.5
+            ],
+            [
+              5,
+              69.25
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              17.75
+            ],
+            [
+              12,
+              53.25
+            ],
+            [
+              16,
+              75
+            ]
+          ],
+          "owned": [],
+          "built": [
+            9,
+            4,
+            5,
+            12,
+            16
+          ],
+          "available": true
+        },
+        "bio": {
+          "stocked": [
+            [
+              5,
+              79.5
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "owned": [
+            2,
+            10,
+            5,
+            10
+          ],
+          "built": [
+            5
+          ],
+          "available": true
+        }
+      },
+      "rng": 416654489,
+      "active": 0
+    }
+  ],
+  "ever": {
+    "qcr": {
+      "day": 1440,
+      "state": 8,
+      "amount": 0.75
+    },
+    "exp": {
+      "day": 1680,
+      "state": 5,
+      "amount": 1.25
+    },
+    "bio": {
+      "day": 1800,
+      "state": 5,
+      "amount": 1.5
+    },
+    "nul": {
+      "day": 2760,
+      "state": 13,
+      "amount": 1
+    },
+    "aet": {
+      "day": 2760,
+      "state": 16,
+      "amount": 1.25
+    },
+    "nan": {
+      "day": 3120,
+      "state": 13,
+      "amount": 1
+    },
+    "neu": {
+      "day": 3360,
+      "state": 9,
+      "amount": 0.5
+    }
+  },
+  "projects": {
+    "bio": {
+      "day": 2070,
+      "state": 5
+    },
+    "qcr": {
+      "day": 2820,
+      "state": 16
+    },
+    "exp": {
+      "day": 3090,
+      "state": 5
+    },
+    "nan": {
+      "day": 3390,
+      "state": 13
+    }
+  },
+  "signed": {
+    "bio": {
+      "day": 2130,
+      "deal": 9
+    },
+    "exp": {
+      "day": 3030,
+      "deal": 12
+    },
+    "qcr": {
+      "day": 3060,
+      "deal": 14
+    }
+  },
+  "lastDelivery": {
+    "bio": {
+      "day": 2229.5,
+      "amount": 3
+    },
+    "exp": {
+      "day": 3129.5,
+      "amount": 3
+    },
+    "qcr": {
+      "day": 3164.5,
+      "amount": 3
+    }
+  }
+}

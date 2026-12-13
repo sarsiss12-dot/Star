@@ -1,0 +1,78 @@
+✗ C1 · madde 10: araştırma — kendi kolonisindeki yatak çıkarma, yörünge Aether, eldeki stok uygulama; kapalı / eski galaksi yok — evalmachine.<anonymous>:7
+  STRATEGIC_V2_WORLDS.set(G.sys,false);n.legacyApply=(A.res.qcr=2,aiStrategicResearch(A,'fiz'));n.legacyPre=aiStrategicPrerequisite(A,'fiz');n.legacyV2=aiStrategicV2Research(A,'fiz');A.res.qcr=0;STRATEGIC_V2_WORLDS.set(G.sys,true);
+                                                                                                                                             ^
+
+ReferenceError: aiStrategicV2Research is not defined
+    at evalmachine.<anonymous>:7:142
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:24:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:22:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ C2 · madde 9: koloni hedefi — bilinen, işlenebilir ve kullanımı planlı yatak +8; bilinmeyen / yörünge yolu / makine biyoloji 0 — evalmachine.<anonymous>:2
+  n.planned=aiDepositColonyBonus(A,x.s,x.p);A.techs.m_robot=false;A.techs.t_tarim=false;n.noExtractRoute=(A.techs.m_robot=false,aiDepositColonyBonus(A,x.s,x.p));A.techs.m_robot=true;
+  ^
+
+ReferenceError: aiDepositColonyBonus is not defined
+    at evalmachine.<anonymous>:2:3
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:40:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:38:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+C3 {"pick":"tersane_h","lowEnergy":"tersane_h","foreign":null,"stocked":"tersane_h","noTech":"tersane_h"}
+✗ C3 · madde 11: yörünge yatırımı planlı kullanımla (uygulama sırada), bakım geliri ve yabancı iddia kapısı — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'tersane_h'
+- 'plazma_toplayici'
+
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:60:9
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:51:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+C4 {"full":true,"job":[],"after":[],"paid":0}
+✗ C4 · madde 12: fazla stok kullanımı — dolu kolonide güvenli yık-yerine-koy, proje gerçek ödemeyle; ayrılmış stokla tamamlanmaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:72:35
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:63:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+✗ C5 · madde 12: düşük alaşımlı alıcı ilanlı tedarikçiden kademeli ithalat imzalar; uygulama araştırması yoksa almaz; konvoy teslim — evalmachine.<anonymous>:6
+  n.held=Commerce.committed(seller,'nan');n.sellerAfterSign=seller.res.nan;for(let i=0;i<400;i++){G.day+=.5;Commerce.tick(.5);}n.got=buyer.res.nan;
+                  ^
+
+TypeError: Commerce.committed is not a function
+    at evalmachine.<anonymous>:6:19
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at /home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:79:4
+    at test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at Object.<anonymous> (/home/user/Star/tests/ozel_materyal_ekonomisi0_c_test.js:76:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+GEÇEN: 0 KALAN: 5

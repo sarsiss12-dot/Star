@@ -1,0 +1,24 @@
+0 ai_ambargo_denge0_test GEÇEN: 11 KALAN: 0
+0 beta_rival_blocs0_test GEÇEN: 10 KALAN: 0
+0 faz84a_intel_dedup_test   GEÇEN: 88   KALAN: 0
+0 faz84b_vassal_state_dedup_test   GEÇEN: 126   KALAN: 0
+0 faz84c_state_visibility_gate_test   GEÇEN: 122   KALAN: 0
+0 faz85a_political_save_integrity_test   GEÇEN: 177   KALAN: 0
+0 faz85b_load_idempotency_test   GEÇEN: 136   KALAN: 0
+0 faz85c_crisis_save_continuity_test   GEÇEN: 144   KALAN: 0
+0 faz85d_campaign_save_continuity_test   GEÇEN: 187   KALAN: 0
+0 faz87b_ai_operation_selection_test GEÇEN: 26 KALAN: 0
+0 faz90rc_1_save_boundary_test GEÇEN: 19 KALAN: 0
+0 faz90rc_2_load_feedback_test GEÇEN: 14 KALAN: 0
+0 faz90rc_3_load_transaction_test GEÇEN: 48 KALAN: 0
+0 faz95a_strategic_ai_test GEÇEN: 51 KALAN: 0
+0 faz95b_federation_reform_test GEÇEN: 68 KALAN: 0
+0 faz95e_ui_save_test GEÇEN: 17 KALAN: 0
+0 faz96e1_identity_test GEÇEN: 22 KALAN: 0
+0 faz96h5_doctrine_engine_test GEÇEN: 43 KALAN: 0
+1 faz96h71_closed_joint_save_test GEÇEN: 8 KALAN: 2
+0 mp_sync_fed0_resume_test GEÇEN: 1 KALAN: 0 NOT RUN: 2
+0 savas_destek_ai0_test GEÇEN: 21 KALAN: 0
+0 save8_genel_onarim0_equivalence_test GEÇEN: 0 KALAN: 0
+0 save8_genel_onarim0_test GEÇEN: 12 KALAN: 0
+0 save8_iliski_nan0_test GEÇEN: 4 KALAN: 0

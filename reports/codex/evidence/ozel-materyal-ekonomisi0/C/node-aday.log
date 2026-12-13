@@ -1,0 +1,11 @@
+C1 {"none":null,"colonyExtract":"m_robot","aetOrbit":"m_aether","aetUnknown":null,"aetForeign":null,"apply":"f_sensor","applyNoStock":null,"closed":null,"legacyApply":null,"legacyPre":null,"legacyV2":null,"human":null}
+✓ C1 · madde 10: araştırma — kendi kolonisindeki yatak çıkarma, yörünge Aether, eldeki stok uygulama; kapalı / eski galaksi yok
+C2 {"planned":8,"noExtractRoute":0,"unknown":0,"orbitPath":0,"makineBio":0,"human":0,"closed":0,"target":8}
+✓ C2 · madde 9: koloni hedefi — bilinen, işlenebilir ve kullanımı planlı yatak +8; bilinmeyen / yörünge yolu / makine biyoloji 0
+C3 {"pick":"plazma_toplayici","lowEnergy":"tersane_h","foreign":null,"stocked":"tersane_h","noTech":"tersane_h"}
+✓ C3 · madde 11: yörünge yatırımı planlı kullanımla (uygulama sırada), bakım geliri ve yabancı iddia kapısı
+C4 {"full":true,"job":[{"key":"ciftlik","dem":true,"rep":"plazma_hucresi"}],"after":["plazma_hucresi"],"paid":3}
+✓ C4 · madde 12: fazla stok kullanımı — dolu kolonide güvenli yık-yerine-koy, proje gerçek ödemeyle; ayrılmış stokla tamamlanmaz
+C5 {"noApply":false,"signed":true,"again":false,"held":0,"sellerAfterSign":6,"got":3,"lowAlloyBuild":[],"build":["nano_dokum"]}
+✓ C5 · madde 12: düşük alaşımlı alıcı ilanlı tedarikçiden kademeli ithalat imzalar; uygulama araştırması yoksa almaz; konvoy teslim
+GEÇEN: 5 KALAN: 0

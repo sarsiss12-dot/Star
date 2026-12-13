@@ -1,0 +1,26 @@
+Tam Node taraması (aday C, main.js _persAt düzeltmesinden ÖNCE; 297 paket). Sıfır olmayan çıkışlar:
+1 beta_fed_fleet0_compat_test GEÇEN: 0 KALAN: 0
+1 beta_fed_found0_compat_test GEÇEN: 0 KALAN: 0
+1 beta_fed_found0_events_test GEÇEN: 10 KALAN: 1
+1 beta_galaxy0_test GEÇEN: 8 KALAN: 1
+1 faz85e_event_inbox_continuity_test   GEÇEN: 125   KALAN: 26
+1 faz86e_diplomacy_center_test GEÇEN: 44 KALAN: 1
+1 faz93e_specialization_test GEÇEN: 33 KALAN: 1
+1 faz95c1_diplomacy_test GEÇEN: 25 KALAN: 7
+1 faz95d_identity_test GEÇEN: 20 KALAN: 3
+1 faz95e_news_test GEÇEN: 19 KALAN: 1
+1 faz96c2_rebuild_test GEÇEN: 23 KALAN: 1
+1 faz96e_federation_test GEÇEN: 28 KALAN: 1
+1 faz96f3_demolition_test GEÇEN: 8 KALAN: 1
+1 faz96h10_army_safety_test GEÇEN: 9 KALAN: 2
+1 faz96h31_compact_construction_test GEÇEN: 14 KALAN: 1
+1 faz96h71_closed_joint_save_test GEÇEN: 8 KALAN: 2
+1 faz96h8_campaign_cost_test GEÇEN: 10 KALAN: 2
+1 faz96h9_invasion_test GEÇEN: 9 KALAN: 2
+1 mp89_ui_integrity_test 
+1 perf1_equivalence_test GEÇEN: 3 KALAN: 1
+1 perf2_equivalence_test GEÇEN: 4 KALAN: 1
+1 save8_genel_onarim0_test GEÇEN: 11 KALAN: 1
+
+A kapısı tam taramasıyla fark: yalnız save8_genel_onarim0_test (A7 yükle→kaydet: ölü devlet 7 _persAt 119→120).
+Kök neden K0 yükleme yolu (persat-yukleme.log: K0 aynı kaydı yükle→kaydet eşit değil). Düzeltme LOAD_KEEP_DEAD += _pers/_persAt; sonra save8_genel_onarim0 12/0 ve 24 kayıt paketi: yalnız K0'da da FAIL olan faz96h71_closed_joint_save_test.

@@ -7,8 +7,8 @@ K0 ürün tabanı PR #114 `593aae53526d4f21d05b9f48e83cd5c3124fa441` (`claude/st
 | Kapı | Maddeler | Durum |
 |---|---|---|
 | A | 1–4 | Commit edildi `8d7eb8af` |
-| B | 5–8, 37–38 | Commit edildi (bu devir) |
-| C | 9–12 | Başlanmadı |
+| B | 5–8, 37–38 | Commit edildi `a6aed55d` |
+| C | 9–12 | Commit edildi (bu devir) |
 | D | 13, 40 | Başlanmadı |
 
 ## A — yapılanlar
@@ -27,6 +27,16 @@ K0 ürün tabanı PR #114 `593aae53526d4f21d05b9f48e83cd5c3124fa441` (`claude/st
 - Sahiplik (8): iş sürerken yatak sistemi yabancı toprak olursa / yatak parçalanırsa yapı yazılmaz (mevcut kural); insana "tamamlanamadı … ödenen bedel geri gelmez" bildirimi eklendi. Devir `territoryOwnerSet` ile yeni sahibe (teknoloji gerekir), geri almada geri döner, eski stok yerinde kalır; abluka üretimi durdurur; gemi kaybı başlamış işi durdurmaz.
 - Denge (7): `research/ozel-materyal-ekonomisi0/denge.cjs` → `evidence/.../B/denge-tablo.md`. Aether yörünge toplayıcısı 230/50, 240 gün, 1,25/ay, 7 enerji; 60. ay birim maliyeti 11 (habitat + ayırıcı 16, Plazma 10, Kuantum 13). Taban verim / bakım değişmedi.
 
+## C — yapılanlar
+
+- Yatak bilgisi (9): `ai.js aiDepositIndex` (yatak konumları galaksi üretiminde sabit → G.sys başına bir kez, Save8 dışı WeakMap), `aiStrategicOrbitSite` (taranmış, kendi / sahipsiz, yabancı iddiasız, ablukasız yörünge yatağı). Koloni hedefi `aiDepositColonyBonus`: bilinen koloni yolu yatağı + çıkarma araştırması elde / sırada + planlı kullanım → `colonizeTargets` sırasında +8 (makine / litoit biyolojide Biyomadde 0). Kapalı ayar / V2 olmayan galaksi 0.
+- Araştırma (10): `aiStrategicV2Research` (yalnız V2): kendi kolonisinde koloni yolu yatağı → çıkarma, erişilebilir yörünge yatağı → yörünge tesisi araştırması, elde stok / kendi üretimi → uygulama araştırması; pilot Aether çıkarması yörünge yatağıyla da seçilir. `top` dalı yalnız V2'de. Eski galaksi yalnız eski pilot önkoşul yolu.
+- Yatırım (11): `aiStrategicPlanned` (uygulama araştırması tamam ya da şimdi araştırılabilir). `aiPickStruct` yörünge tesisi ve `aiStrategicBuild` koloni madeni proje yeri yerine planlı kullanımla da açılır (bakım geliri, iddia, bütçe kapıları aynen).
+- Kullanım / ihracat (12): `aiMaterialProject(e,key,loose,replace)` — elde iki parti fazla → ekonomik aciliyet kapısı atlanır; `replace` → dolu kolonide `aiDemolitionChoice` güvenli yık-yerine-koy (`aiCanFinishReplacement` proje binası için yalnız `missingStock` ödemesi; kayıt alanı yok). İthalat değerlendirmesi `loose===2` bugünkü 440 / 150 nakit eşiğini atlar (kademeli yatırım; bina yine eşik ve gerçek ödemeyle). 440 / 150 genel eşiği değişmedi.
+- Doğal ölçüm (120 ay, `research/ozel-materyaller-v2/kampanya.cjs` + `research/ozel-materyal-ekonomisi0/huni.cjs`): 500/16 tohum 404 K0 0 üretim tesisi / 0 proje / 0 ticaret; aday 9 tesis, 7 türün tamamı stokta, 19 proje, 3 AI–AI özel materyal sözleşmesi imzalanıp fiziksel konvoyla 9 birim teslim. 100/9 tohum 11 K0 0 → aday 2 tesis, 6 proje, ticaret 0 (alıcıların alaşımı 70–81, ayrıca dolu yuvalar).
+- Yükleme (Save8): elenmiş devletin mizaç damgası `_persAt` yüklemede `personaOf` ile yeniden damgalanıyordu (K0 yükleme yolu; aday C yörüngesi 100/9 tohum 11 ay 120+10,5'te devlet 7 elendiği için mevcut `save8_genel_onarim0_test` A7'ye düştü). `main.js LOAD_KEEP_DEAD` + `_pers` / `_persAt` (biçim doğrulamalı). Kanıt `C/persat-yukleme.log`: aynı kayıt K0'da yükle → kaydet eşit değil (119 → 120), adayda eşit.
+- Tam Node taraması (297 paket, düzeltmeden önce): A kapısıyla aynı 21 sıfır olmayan çıkış + `save8_genel_onarim0` (yukarıdaki kök). Düzeltmeden sonra 24 kayıt / yükleme paketi: yalnız K0'da da FAIL olan `faz96h71_closed_joint_save_test` (`C/tam-node-karsilastirma.txt`).
+
 ## Tekrarlama
 
 ```bash
@@ -40,7 +50,11 @@ node tests/ozel_materyal_ekonomisi0_b_test.js                       # 9/0 (B9 NO
 STARS_ROOT=$k0 node tests/ozel_materyal_ekonomisi0_b_test.js         # K0 negatif 1/7 (B5 korunan davranış)
 STARS_CONTROL_ROOT=$k0 node tests/ozel_materyal_ekonomisi0_b_test.js # B9 eski kayıt 10/0
 node research/ozel-materyal-ekonomisi0/denge.cjs > denge.json
+node tests/ozel_materyal_ekonomisi0_c_test.js                       # 5/0 (K0 0/5)
+STARS_CONTROL_ROOT=$k0 node tests/ozel_materyal_ekonomisi0_equivalence_test.js   # 4/0
+node research/ozel-materyaller-v2/kampanya.cjs <kök> s500 404 120 1 son.sav.gz > k.json
+node research/ozel-materyal-ekonomisi0/huni.cjs <kök> son.sav.gz
 python3 tools/verify-release.py
 ```
 
-Kanıt `reports/codex/evidence/ozel-materyal-ekonomisi0/A/` ve `B/` (B regresyon 98 paket: yalnız K0'da da olan 4 FAIL, satırlar aynı). Tam Node taraması aday FAIL kümesi K0 ile aynı (19 paket, aynı FAIL satırları).
+Kanıt `reports/codex/evidence/ozel-materyal-ekonomisi0/A/`, `B/` ve `C/` (B regresyon 98 paket: yalnız K0'da da olan 4 FAIL, satırlar aynı). Tam Node taraması aday FAIL kümesi K0 ile aynı (19 paket, aynı FAIL satırları).

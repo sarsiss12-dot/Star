@@ -1,0 +1,150 @@
+{
+ "day": 3600,
+ "total": {
+  "pairs": 243,
+  "access": 67,
+  "extract": 58,
+  "apply": 28,
+  "ready": 21,
+  "need": 21,
+  "project": 0,
+  "producing": 0
+ },
+ "byKey": {
+  "nan": {
+   "pairs": 35,
+   "access": 2,
+   "extract": 1,
+   "apply": 1,
+   "ready": 1,
+   "need": 1,
+   "project": 0,
+   "producing": 0
+  },
+  "aet": {
+   "pairs": 41,
+   "access": 0,
+   "extract": 0,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "qcr": {
+   "pairs": 36,
+   "access": 21,
+   "extract": 19,
+   "apply": 12,
+   "ready": 8,
+   "need": 8,
+   "project": 0,
+   "producing": 0
+  },
+  "bio": {
+   "pairs": 37,
+   "access": 4,
+   "extract": 4,
+   "apply": 4,
+   "ready": 4,
+   "need": 4,
+   "project": 0,
+   "producing": 0
+  },
+  "exp": {
+   "pairs": 31,
+   "access": 21,
+   "extract": 21,
+   "apply": 11,
+   "ready": 8,
+   "need": 8,
+   "project": 0,
+   "producing": 0
+  },
+  "nul": {
+   "pairs": 40,
+   "access": 3,
+   "extract": 1,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  },
+  "neu": {
+   "pairs": 23,
+   "access": 16,
+   "extract": 12,
+   "apply": 0,
+   "ready": 0,
+   "need": 0,
+   "project": 0,
+   "producing": 0
+  }
+ },
+ "byPath": {
+  "colony": {
+   "pairs": 153,
+   "access": 9,
+   "extract": 6,
+   "apply": 5,
+   "ready": 5,
+   "need": 5
+  },
+  "orbit": {
+   "pairs": 90,
+   "access": 58,
+   "extract": 52,
+   "apply": 23,
+   "ready": 16,
+   "need": 16
+  }
+ },
+ "reasons": {
+  "nan:colony:access": 33,
+  "aet:colony:access": 41,
+  "qcr:orbit:access": 15,
+  "bio:colony:access": 33,
+  "exp:orbit:ready": 3,
+  "nul:colony:access": 37,
+  "qcr:orbit:ready": 4,
+  "nul:colony:extract": 2,
+  "neu:orbit:apply": 12,
+  "qcr:orbit:project": 8,
+  "bio:colony:project": 4,
+  "exp:orbit:project": 8,
+  "exp:orbit:access": 10,
+  "exp:orbit:apply": 10,
+  "neu:orbit:extract": 4,
+  "qcr:orbit:apply": 7,
+  "nan:colony:project": 1,
+  "neu:orbit:access": 7,
+  "nul:colony:apply": 1,
+  "qcr:orbit:extract": 2,
+  "nan:colony:extract": 1
+ },
+ "extractTechs": {
+  "m_robot": 30,
+  "m_dokum": 12,
+  "f_reaktor": 17,
+  "t_tarim": 15,
+  "m_nullit": 1
+ },
+ "stocks": {
+  "nul": 28
+ },
+ "projects": {
+  "qcr": 0,
+  "neu": 0,
+  "nan": 0,
+  "exp": 0,
+  "bio": 0
+ },
+ "trade": {
+  "contracts": 0,
+  "aiAi": 0,
+  "delivered": 0,
+  "units": 0
+ },
+ "pure": true
+}

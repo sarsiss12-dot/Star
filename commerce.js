@@ -1037,7 +1037,7 @@ const Commerce={
   if(!aiStrategicEconomyReady(buyer)||buyer.res.etk<160||!tradeHubs(buyer).length)return false;
   for(const key of STRATEGIC_IDS){
    const material=STRATEGIC[key],qty=aiStrategicNeed(buyer,key);
-   if(!qty||!buyer.techs[material.apply]||material.sites&&(!aiMaterialProject(buyer,key)||aiMaterialOrbitInUse(buyer,key))||aiStrategicSites(buyer,key).some(x=>x.p.col.b[material.mine]||x.p.col.q?.some(q=>q.key===material.mine&&!q.dem)))continue;
+   if(!qty||!buyer.techs[material.apply]||material.sites&&(!aiMaterialProject(buyer,key,strategicWorldV2()?2:false,strategicWorldV2())||aiMaterialOrbitInUse(buyer,key))||aiStrategicSites(buyer,key).some(x=>x.p.col.b[material.mine]||x.p.col.q?.some(q=>q.key===material.mine&&!q.dem)))continue;
    const st=this.state();
    if(st.convoys.some(v=>v.to===buyer.id&&v.r===key&&!this.terminal(v))||
       st.contracts.some(c=>!this.closed(c)&&c.legs.some(l=>l.to===buyer.id&&l.r===key)))continue;
