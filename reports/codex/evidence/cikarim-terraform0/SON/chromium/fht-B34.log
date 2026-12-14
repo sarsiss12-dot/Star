@@ -1,0 +1,18 @@
+PASS B34 844x390@1 eşikler: yakın (>.38) ad eki, orta (.12,.38] simge, uzak (≤.12) yok · {"0.6":"0/0","0.381":"0/0","0.38":"3/1","0.25":"3/1","0.13":"3/1","0.12":"0/0","0.08":"0/0","0.04":"0/0"}
+PASS B34 844x390@1 bilgi sınırı: araştırılmış / sahip olunan görünür, araştırılmamış yok, sensör dışı kalıcı; 4 tür → 2 simge + "+2" · {"X":{"s":71,"keys":"nul,aet,qcr,neu","x":372.309765625,"y":181.8,"w":37.490234375,"h":14},"Y":{"s":11,"keys":"exp","x":462.17744140625,"y":236.8,"w":12.62255859375,"h":14},"n":3}
+PASS B34 844x390@1 çakışma: X ve W (25 birim) kutuları kesişmez; pikselde simge var · {"boxes":3,"skipped":1,"lit":39,"W":false}
+PASS B34 844x390@1 katman anahtarı ve oyun ayarı kapatır · [0,0,3]
+PASS B34 844x390@1 sayfa hatası yok
+PASS B34 844x390@2 eşikler: yakın (>.38) ad eki, orta (.12,.38] simge, uzak (≤.12) yok · {"0.6":"0/0","0.381":"0/0","0.38":"3/1","0.25":"3/1","0.13":"3/1","0.12":"0/0","0.08":"0/0","0.04":"0/0"}
+PASS B34 844x390@2 bilgi sınırı: araştırılmış / sahip olunan görünür, araştırılmamış yok, sensör dışı kalıcı; 4 tür → 2 simge + "+2" · {"X":{"s":71,"keys":"nul,aet,qcr,neu","x":372.309765625,"y":181.8,"w":37.490234375,"h":14},"Y":{"s":11,"keys":"exp","x":462.17744140625,"y":236.8,"w":12.62255859375,"h":14},"n":3}
+PASS B34 844x390@2 çakışma: X ve W (25 birim) kutuları kesişmez; pikselde simge var · {"boxes":3,"skipped":1,"lit":204,"W":false}
+PASS B34 844x390@2 katman anahtarı ve oyun ayarı kapatır · [0,0,3]
+PASS B34 844x390@2 sayfa hatası yok
+PASS B34 1280x720@1 eşikler: yakın (>.38) ad eki, orta (.12,.38] simge, uzak (≤.12) yok · {"0.6":"0/0","0.381":"0/0","0.38":"3/1","0.25":"3/1","0.13":"3/1","0.12":"0/0","0.08":"0/0","0.04":"0/0"}
+PASS B34 1280x720@1 bilgi sınırı: araştırılmış / sahip olunan görünür, araştırılmamış yok, sensör dışı kalıcı; 4 tür → 2 simge + "+2" · {"X":{"s":71,"keys":"nul,aet,qcr,neu","x":590.309765625,"y":346.8,"w":37.490234375,"h":14},"Y":{"s":11,"keys":"exp","x":680.17744140625,"y":401.8,"w":12.62255859375,"h":14},"n":3}
+PASS B34 1280x720@1 çakışma: X ve W (25 birim) kutuları kesişmez; pikselde simge var · {"boxes":3,"skipped":1,"lit":39,"W":false}
+PASS B34 1280x720@1 arayüz ölçeği %125: harita simgesi aynı boyut ve yerde (ölçek yalnız arayüz) · {"scale":"1.25","boxes":3}
+PASS B34 1280x720@1 katman anahtarı ve oyun ayarı kapatır · [0,0,3]
+PASS B34 1280x720@1 sayfa hatası yok
+NOT RUN B34 kare süresi K0 karşılaştırması · STARS_CONTROL_ROOT verilmedi
+GEÇEN: 16 KALAN: 0

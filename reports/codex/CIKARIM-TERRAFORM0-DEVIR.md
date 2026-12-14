@@ -1,4 +1,4 @@
-# ÇIKARIM-TERRAFORM.0 — devir (ara)
+# ÇIKARIM-TERRAFORM.0 — devir
 
 - Görev belgesi: `CIKARIM-TERRAFORM0.md` @ `a5da71203fd562a2cb7557b3630df63bad6a6e1b` (dal `claude/stars-cikarim-terraform0-gorev`).
 - K0 ürün tabanı: PR #116 `claude/stars-uzay-altyapi0` @ `0adc806e1baa8132d2567f93f3058ce8022749d0`.
@@ -15,6 +15,7 @@
 | C 16 (fetih sahipliği) | TAMAM (dar düzeltme) | `6f2dca3d` | `node tests/cikarim_terraform0_c_test.js` 6/0 (K0 2/4) |
 | C 17 (sensör) | UYGULAMA: AI dar uygunluk; ÖNERİ: görüş işlevi kullanıcı kararı | `6f2dca3d` | `node tests/cikarim_terraform0_sensor_test.js` 3/0 (K0 2/1) |
 | C 18–19 (röle / AI kapı) | İNCELEME (ürün değişikliği yok) | `6f2dca3d` (araçlar) | `role-koridor.cjs`, `ai-mega-dar.cjs` |
+| Son kabul | TAMAM (fiziksel / WAN / Render NOT RUN) | `c489a2a6` + rapor commit'i | Tam Node yeni FAIL 0; perf, Chromium, MP 100/500, eski 42 — `CIKARIM-TERRAFORM0-SONUC.md` §9 |
 
 ## A 1–4 ne değişti
 
@@ -58,5 +59,14 @@
 
 ## Sonraki oturum
 
-1. `git fetch origin claude/stars-cikarim-terraform0 && git checkout claude/stars-cikarim-terraform0`.
-2. Son kabul: tam Node koşusu (K0 FAIL kümesiyle), perf ABBA / A/A (#116'ya karşı 100 / 500), eski 42 kayıt + regresyon listesi, Chromium 4 görünüm, SONUÇ raporu (19 madde ayrı), CODEX-SON-RAPOR, taslak PR (#116 dalına).
+Bu görev teslim edildi (taslak PR #116 dalına). Yeni iş / Paket 6 bu belgeyle başlatılmaz. Açık kararlar (`SONUC` §6–§8, §10):
+yörünge → koloni söküm eylemi (A6), normal terraform AI planı (B14), `orbitDefenseAlive` kurucu kimliği çarpanı (C16), sensör görüş
+işlevi (C17), yerel röle koridoru (C18), AI kapı / ikinci röle yatırımı (C19).
+
+Yeniden koşum:
+
+- Hedefli: `node tests/cikarim_terraform0_{a,a58,b,c,sensor}_test.js`, `node tests/uzay_altyapi0_c_test.js`; K0 negatif
+  `STARS_ROOT=<git worktree 0adc806e>`.
+- Chromium: `node tests/browser-cikarim-terraform0-sp.cjs`, `MP8_SCEN=CT|CTT node tests/browser-mp8.cjs` (`MP8_CT500=1` /
+  `MP8_CTT500=1` → 500/16), `STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium`.
+- Doğal / ölçüm: `research/cikarim-terraform0/{esitlik,fetih-yapi,sensor-envanter,role-koridor,ai-mega-dar,terraform-dogal,perf-dokum,eski-kurucu-say}.cjs`.
