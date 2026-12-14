@@ -81,9 +81,11 @@ function isHumanActor(e){return !!e&&e.ai===false&&!e.wild&&!e.crisisSide;}
    aynı küme (tests/mp1_lobby_core_test.js). Yalnız okur. */
 function actorVision(e){
   if(hasCivic(e,'panopt'))return new Set(G.sys.map(s=>s.id));
-  const sensor=1+(e.mods.sensor|0),q=[];
-  for(const s of G.sys)if(s.owner===e.id)q.push({id:s.id,d:0});
+  const sensor=1+(e.mods.sensor|0),q=[],arrays=[];
+  for(const s of G.sys){if(s.owner===e.id)q.push({id:s.id,d:0});if(typeof sensorStructSeed==='function'&&sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id&&f.sys>=0)q.push({id:f.sys,d:0});
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: Sensör Dizisi varsa motorun kanonik çok kaynaklı görüşü (updateVision ile aynı); yoksa eski BFS aynen */
+  if(arrays.length)return sensorRangeVision(q.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+1])));
   const seen=new Set();
   while(q.length){const {id,d}=q.shift();if(seen.has(id)&&d>0)continue;seen.add(id);
     if(d<sensor&&!G.sys[id].nebulaS)for(const l of G.sys[id].lanes)if(!seen.has(l))q.push({id:l,d:d+1});}

@@ -4435,11 +4435,21 @@ function updateVision(mark = true){
     return;
   }
   const sensor = 1 + (G.p.mods.sensor|0);
-  const front = [];
+  const front = [], arrays = [];
   for (const s of G.sys){
     if (s.owner === 0) front.push({id:s.id, d:0});
+    if (sensorStructSeed(G.p, s)) arrays.push(s.id);
   }
   for (const f of G.fleets) if (f.e === 0 && f.sys >= 0) front.push({id:f.sys, d:0});
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: Sensör Dizisi varsa kanonik çok kaynaklı görüş; yoksa aşağıdaki eski BFS aynen. */
+  if (arrays.length){
+    G.vis = sensorRangeVision(front.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+1])));
+    refreshSharedVision(mark);
+    if (!mark) return;
+    for (const id of G.vis) rememberNativeChart(G.sys[id],0);
+    observePlayerHabitats();
+    return;
+  }
   const seen = new Set();
   const q = front.slice();
   while (q.length){
@@ -4469,10 +4479,28 @@ function sensorShareActive(taker,giver){
     !taker.war?.[giver.id] && !giver.war?.[taker.id] &&
     (taker.visionFrom?.[giver.id] || taker.shareVis?.[giver.id] || (typeof vassalSensorActive==='function'&&vassalSensorActive(taker,giver))));
 }
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 B4 — Sensör Dizisi yerel görüşü. Gerçek kurulu dizinin bulunduğu sistem (kendi ya da sahipsiz; yabancı
+   sistemde eski kurucu kaydı sayılmaz) kurucusu için ayrı bir doğal görüş kaynağıdır: yalnız bu kaynaktan normal 1+mods.sensor
+   menziline +1 hiperyol. Diğer koloni / filoların menzili değişmez; farklı dizilerin kapsamaları birleşir, menzilleri toplanmaz.
+   Bulutsu içinde (nebulaS) kaynak yalnız kendi sistemini görür; Panoptikon / paylaşım yönü / tarama (surv) kuralı aynen.
+   Kanonik çok kaynaklı yayılım: her düğümde en iyi KALAN menzil tutulur (tek "görüldü" kümesiyle erken durma yok). Dizi yoksa
+   dört görüş yolu (updateVision, nativeSensorVision, explorationContext, mp-core actorVision) eski BFS'i aynen yürütür. */
+function sensorStructSeed(e,s){return !!(e&&s.built&&s.built.sensor===e.id&&(s.owner===e.id||s.owner<0));}
+function sensorRangeVision(seeds){
+  const best=new Map(),q=seeds.slice();
+  for(let i=0;i<q.length;i++){
+    const [id,r]=q[i],s=G.sys[id];
+    if(!s||best.has(id)&&best.get(id)>=r)continue;
+    best.set(id,r);
+    if(r>0&&!s.nebulaS)for(const n of s.lanes)if(!(best.get(n)>=r-1))q.push([n,r-1]);
+  }
+  return new Set(best.keys());
+}
 function nativeSensorVision(e){
-  const visible=new Set(),depth=new Map(),q=[],range=1+(e.mods.sensor|0);
-  for(const s of G.sys)if(s.owner===e.id)q.push([s.id,0]);
+  const visible=new Set(),depth=new Map(),q=[],range=1+(e.mods.sensor|0),arrays=[];
+  for(const s of G.sys){if(s.owner===e.id)q.push([s.id,0]);if(sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id && f.sys>=0 && f.ships.length)q.push([f.sys,0]);
+  if(arrays.length)return sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+1])));
   for(let i=0;i<q.length;i++){
     const [id,d]=q[i],s=G.sys[id];
     if(!s || depth.has(id)&&depth.get(id)<=d)continue;
@@ -4754,12 +4782,13 @@ function explorationContext(e){
   const claims=borderClaimRows();
   const known=new Set(),visible=new Set(),blocked=reinforcementThreats(e,claims),pirates=new Set();
   // Aynı sensör menzili; görülmeyen düşman filoları veya yuvalar okunmaz.
-  const q=[];
-  for(const s of G.sys)if(s.owner===e.id)q.push([s.id,0]);
+  const q=[],arrays=[];
+  for(const s of G.sys){if(s.owner===e.id)q.push([s.id,0]);if(sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id&&f.sys>=0&&f.ships.length)q.push([f.sys,0]);
   if(hasCivic(e,'panopt'))for(const s of G.sys)q.push([s.id,0]);
   const depth=new Map(),range=1+(e.mods.sensor|0);
-  for(let i=0;i<q.length;i++){
+  if(arrays.length)for(const id of sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+1]))))visible.add(id);   /* B4 */
+  else for(let i=0;i<q.length;i++){
     const [id,d]=q[i],s=G.sys[id];
     if(!s || depth.has(id)&&depth.get(id)<=d)continue;
     depth.set(id,d);visible.add(id);
@@ -5664,7 +5693,7 @@ const STRUCTS = {
               d:'Ticaret Limanı olmayan kendi / sahipsiz sistemde konvoy uç ve aktarma noktası; aktarmalı rotada her uçta +8 hat kapasitesi. Yağmaya karşı koruma sağlamaz.'},
   sensor   :{n:'Sensör Dizisi',         ico:'👁', c:{min:240, ala:70}, ay:8,
               on:['sys'], sp:'sensor',
-              d:'Kurulduğu sistem kurucusu için ileri ikmal noktasıdır (her uzay yapısı gibi). Ek görüş menzili ya da casusluk etkisi YOK; sensör menzili araştırma / doktrinle artar.'},
+              d:'Kurulduğu sistemden (kendi ya da sahipsiz) kurucusuna normal sensör menzilinin bir hiperyol fazlası görüş verir; yalnız bu kaynak — diğer koloni / filoların menzili artmaz, diziler üst üste binmez (kapsama birleşir). Bulutsu içinde yalnız kendi sistemini görür. Sahipsiz sistemde ileri ikmal noktasıdır. Casusluk ya da devlet geneli menzil etkisi YOK.'},
   tersane_h:{n:'Tersane Halkası',       ico:'⚓', c:{min:420, ala:160}, ay:12,
               on:['sys'], sp:'yard',
               d:'Koloni olmadan bu sistemde gemi inşa yuvası açar.'},

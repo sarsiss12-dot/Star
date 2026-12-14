@@ -3421,15 +3421,23 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
   if((e.trade?.links||[]).some(l=>!l.bl&&l.path?.includes(sys.id)))oncelik.push('tic_ist');
   oncelik.push('maden_ist','bilim_ist');
   if(G.fleets.some(f=>f.e===e.id&&(f.path||[]).includes(sys.id)))oncelik.push('role');
-  /* ÇIKARIM-TERRAFORM.0 C17: Sensör Dizisi ek görüş vermez (b.sensor sayacını görüş kodu okumaz); tek gerçek işlevi sahipsiz sistemde
-     ileri ikmal. Kendi sisteminde görüş ve ikmal zaten var → işlevsiz yapıya yatırım yok (yalnız uygunluk; yeni menzil uydurulmadı). */
-  oncelik.push('karakol');if(sys.owner<0)oncelik.push('sensor');
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: dizi artık kurulduğu sistemden +1 hiperyol yerel görüş verir. AI yalnız gerçek ek görüş (şu an
+     görmediği, kendine ait olmayan sistem) varsa diker; zaten görülen kapsamada israf yok. Sahipsizde ileri ikmal de sürer. */
+  oncelik.push('karakol');if(allowed('sensor')&&karsilar('sensor')&&aiSensorGain(e,sys)>0)oncelik.push('sensor');
 
   for (const k of oncelik)
     if (allowed(k) && !STRUCTS[k].mega && karsilar(k)) return k;
   return null;
 }
 
+/* B4: bu sistemde Sensör Dizisi kurulursa AI'ın ŞU AN görmediği, kendisine ait olmayan kaç sistemi görür (kanonik menzil + 1, bulutsu
+   kuralı aynı). Salt okunur; AI yalnız kendi bilgisini (aiView görünürlüğü) kullanır. */
+function aiSensorGain(e,sys){
+  if(!sys||sys.built?.sensor!==undefined||sys.owner>=0&&sys.owner!==e.id)return 0;
+  const visible=aiView(e).ctx.visible,range=2+(e.mods.sensor|0);let n=0;
+  for(const id of sensorRangeVision([[sys.id,range]]))if(!visible.has(id)&&G.sys[id].owner!==e.id)n++;
+  return n;
+}
 /* İnşaatçı için hedef sistem seç: kendi bölgemizde, güvenli ve
    henüz yapısı olmayan bir yer. */
 /* Candidate search is bounded after inexpensive economic/safety ranking.
