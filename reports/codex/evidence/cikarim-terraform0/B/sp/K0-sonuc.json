@@ -1,0 +1,83 @@
+{
+ "root": "/tmp/claude-0/s/200774718855/scratchpad/k2",
+ "passed": 4,
+ "failed": 12,
+ "rows": [
+  {
+   "name": "B 800x360 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": false,
+   "why": "The input did not match the regular expression /yaşanabilirlik %38 → %50/. Input:\n\n'🌍 TERRAFORM (kademe 1)\\n◆420 ⚡260 · 14 ay · +12 yaşanabilirlik'\n"
+  },
+  {
+   "name": "B 800x360 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'terraJob')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:54)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "B 800x360 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'Yetersiz kaynak: 1200 Alaşım eksik'\n"
+  },
+  {
+   "name": "B 800x360 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "B 844x390 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": false,
+   "why": "The input did not match the regular expression /yaşanabilirlik %38 → %50/. Input:\n\n'🌍 TERRAFORM (kademe 1)\\n◆420 ⚡260 · 14 ay · +12 yaşanabilirlik'\n"
+  },
+  {
+   "name": "B 844x390 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'terraJob')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:54)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "B 844x390 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'Yetersiz kaynak: 1200 Alaşım eksik'\n"
+  },
+  {
+   "name": "B 844x390 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "B 915x412 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": false,
+   "why": "The input did not match the regular expression /yaşanabilirlik %38 → %50/. Input:\n\n'🌍 TERRAFORM (kademe 1)\\n◆420 ⚡260 · 14 ay · +12 yaşanabilirlik'\n"
+  },
+  {
+   "name": "B 915x412 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'terraJob')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:54)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "B 915x412 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'Yetersiz kaynak: 1200 Alaşım eksik'\n"
+  },
+  {
+   "name": "B 915x412 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "B 1280x720 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": false,
+   "why": "The input did not match the regular expression /yaşanabilirlik %38 → %50/. Input:\n\n'🌍 TERRAFORM (kademe 1)\\n◆420 ⚡260 · 14 ay · +12 yaşanabilirlik'\n"
+  },
+  {
+   "name": "B 1280x720 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": false,
+   "why": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'terraJob')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:54)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "name": "B 1280x720 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": false,
+   "why": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'Yetersiz kaynak: 1200 Alaşım eksik'\n"
+  },
+  {
+   "name": "B 1280x720 sayfa hatası yok",
+   "ok": true
+  }
+ ]
+}

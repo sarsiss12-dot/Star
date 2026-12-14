@@ -576,7 +576,7 @@ function economyTick(init){
         if (pl.terraJob.left <= 0){
           pl.terraJob = null;
           pl.terra = (pl.terra || 0) + 1;
-          if (!e.ai) say(esc(pl.name) + ' terraform edildi — yaşanabilirlik +' + TERRA_BONUS, 'win');
+          terraformNote(e, '🌍 ' + esc(pl.name) + ' terraform edildi — kademe ' + pl.terra + ' · yaşanabilirlik +' + TERRA_BONUS, 'win');
         }
       }
       const fg = focusMods(col);
@@ -1343,20 +1343,42 @@ function terraLevelMax(e){
   if (e.techs && e.techs.t_terra1) return 1;
   return 0;
 }
-function canTerraform(e, pl){
-  if (!pl.col || pl.owner !== e.id) return false;
-  if (PLANETS[pl.t].k !== 'hab') return false;
-  if (pl.terraJob) return false;
-  const lvl = pl.terra || 0;
-  return lvl < terraLevelMax(e) && lvl < TERRA_STEPS.length;
+/* ÇIKARIM-TERRAFORM.0: normal (koloni) terraform ile Gaia (ölü dünya) terraformu ayrı adlarla. Eski iki argümanlı
+   canTerraform / startTerraform aşağıdaki Gaia tanımlarınca gölgeleniyordu: koloni kartındaki TERRAFORM düğmesi Gaia işlevine
+   gidip sessizce başarısız oluyor, yine de "Terraform başladı" yazıyordu. Sonuç biçimi iki yolda {ok,why}. */
+function terraformMissing(e, cost){
+  const eksik = [];
+  for (const r in cost){ const d = cost[r] - (e.res[r] || 0); if (d > 0) eksik.push(Math.ceil(d) + ' ' + (RES[r] ? RES[r].n : r)); }
+  return eksik.length ? 'Yetersiz kaynak: ' + eksik.join(', ') + ' eksik' : '';
 }
-function startTerraform(e, pl){
-  if (!canTerraform(e, pl)) return false;
-  const step = TERRA_STEPS[pl.terra || 0];
-  if (e.res.min < step.min || e.res.ene < step.ene) return false;
+function terraformNote(e, msg, cls){ if (e && e.id === 0) say(msg, cls); }   /* MP: uzak insanın sahibi olduğu iş için mp-core sarar */
+function colonyTerraformInfo(e, sys, pl){
+  const lvl = pl ? (pl.terra || 0) : 0, max = e ? terraLevelMax(e) : 0;
+  const top = Math.min(max, TERRA_STEPS.length), step = lvl < TERRA_STEPS.length ? TERRA_STEPS[lvl] : null;
+  const fail = why => ({ok:false, why, lvl, max, step});
+  if (!e || !pl) return fail('Gezegen bulunamadı');
+  if (pl.shattered) return fail('Ölü dünya: Gaia terraformu gerekir');
+  if (!pl.col || pl.owner !== e.id || (sys && sys.planets && sys.planets[pl.i] !== pl)) return fail('Yalnız kendi kolonin terraform edilebilir');
+  if (PLANETS[pl.t].k !== 'hab') return fail('Yalnız yaşanabilir sınıf dünyada terraform yapılır');
+  if (pl.terraJob) return fail('Terraform zaten sürüyor — ' + Math.max(0, Math.ceil(pl.terraJob.left / 30)) + ' ay kaldı');
+  if (lvl >= TERRA_STEPS.length) return fail('Terraform en üst kademede');
+  if (lvl >= top){
+    const tek = max === 0 ? 't_terra1' : 't_terra2';
+    return fail((TECHS[tek] ? TECHS[tek].n : tek) + ' araştırması gerekir');
+  }
+  const eksik = terraformMissing(e, {min:step.min, ene:step.ene});
+  if (eksik) return fail(eksik);
+  return {ok:true, why:'', lvl, max, step};
+}
+function canColonyTerraform(e, sys, pl){ const r = colonyTerraformInfo(e, sys, pl); return {ok:r.ok, why:r.why}; }
+function startColonyTerraform(e, sys, pl){
+  const r = colonyTerraformInfo(e, sys, pl);
+  if (!r.ok) return {ok:false, why:r.why};
+  const step = r.step;
   e.res.min -= step.min; e.res.ene -= step.ene;
   pl.terraJob = {left: step.ay * 30, tot: step.ay * 30};
-  return true;
+  terraformNote(e, '🌍 Terraform başladı — ' + pl.name + ' · kademe ' + (r.lvl + 1) + ' · ' + step.ay + ' ay · +' + TERRA_BONUS + ' yaşanabilirlik', 'sci');
+  return {ok:true};
 }
 /* habitat: yaşanamaz gezegene küçük yerleşim */
 function canHabitat(e, sys, pl){
@@ -2519,7 +2541,7 @@ function swarmSpawnFromFeeding(sys, nufus){
 const TERRAFORM_COST = {ala: 2200, min: 3600, ene: 1800};
 const TERRAFORM_MONTHS = 60;      // 5 yıl
 
-function canTerraform(e, sys, pl){
+function canGaiaTerraform(e, sys, pl){
   if (!pl || !pl.shattered) return {ok:false, why:'Bu gezegen zaten yaşanabilir'};
   if (pl.terraform) return {ok:false, why:'Terraform zaten sürüyor'};
   /* Kriz sürerken diriltme yapılmaz */
@@ -2532,15 +2554,17 @@ function canTerraform(e, sys, pl){
     return {ok:false, why:'Sistem başka bir devletin elinde'};
   /* Teknoloji: gezegen mühendisliği */
   if (typeof TECHS !== 'undefined' && TECHS.m_gaia && !(e.techs && e.techs.m_gaia))
-    return {ok:false, why:'Gaia Mühendisliği teknolojisi gerekir'};
-  for (const r in TERRAFORM_COST)
-    if ((e.res[r] || 0) < TERRAFORM_COST[r])
-      return {ok:false, why:'Yetersiz kaynak: ' + TERRAFORM_COST[r] + ' ' + r};
+    return {ok:false, why:(TECHS.m_gaia.n || 'Gaia Mühendisliği') + ' araştırması gerekir'};
+  const eksik = terraformMissing(e, TERRAFORM_COST);
+  if (eksik) return {ok:false, why:eksik};
   return {ok:true};
 }
+/* eski 3 argümanlı ad: Gaia (AI aiTerraformTick ve eski MP istemcisi) */
+function canTerraform(e, sys, pl){ return canGaiaTerraform(e, sys, pl); }
+function startTerraform(e, sys, pl){ return startGaiaTerraform(e, sys, pl); }
 
-function startTerraform(e, sys, pl){
-  const chk = canTerraform(e, sys, pl);
+function startGaiaTerraform(e, sys, pl){
+  const chk = canGaiaTerraform(e, sys, pl);
   if (!chk.ok) return chk;
   for (const r in TERRAFORM_COST) e.res[r] -= TERRAFORM_COST[r];
   /* ═══ FAZ 36: UYUYAN KRALİÇE ═══
@@ -2552,8 +2576,7 @@ function startTerraform(e, sys, pl){
                   sleeper: uyuyanVar,
                   wakeAt: uyuyanVar
                     ? Math.floor(TERRAFORM_MONTHS * (.25 + rnd() * .55)) : 0};
-  if (e.id === 0)
-    say('🌱 TERRAFORM BAŞLADI — ' + pl.name + ' · ' +
+  terraformNote(e, '🌱 TERRAFORM BAŞLADI — ' + pl.name + ' · ' +
         Math.round(TERRAFORM_MONTHS / 12) + ' yıl', 'sci');
   return {ok:true};
 }
@@ -2582,8 +2605,10 @@ function terraformTick(){
           if (tf.by === 0)
             say('☣ UYUYAN KRALİÇE UYANDI — ' + pl.name + ' çekirdeğinden bir ' +
                 'Sürü kalıntısı çıktı! Projeyi korumazsan iptal olacak.', 'war');
-          else
+          else {
             say('Bir terraform projesinde uyuyan Sürü kalıntısı uyandı', 'war');
+            terraformNote(G.emps[tf.by], '☣ UYUYAN KRALİÇE UYANDI — ' + pl.name + ' çekirdeğinden bir Sürü kalıntısı çıktı! Projeyi korumazsan iptal olacak.', 'war');
+          }
           if (typeof UI !== 'undefined' && UI.eventArt && tf.by === 0)
             UI.eventArt('catlak', 'UYUYAN KRALİÇE',
               pl.name + ' gezegeninin çekirdeğinde uyuyan mutasyona uğramış bir ' +
@@ -2616,8 +2641,10 @@ function terraformTick(){
               if (tf.by === 0)
                 say('💀 TERRAFORM ÇÖKTÜ — ' + pl.name + ' yeniden biyolojik ' +
                     'enkaza döndü. Harcanan kaynaklar boşa gitti.', 'war');
-              else if (sahip)
+              else if (sahip){
                 say(sahip.name + ' terraform projesi Sürü kalıntısına yenildi', 'war');
+                terraformNote(sahip, '💀 TERRAFORM ÇÖKTÜ — ' + pl.name + ' yeniden biyolojik enkaza döndü. Harcanan kaynaklar boşa gitti.', 'war');
+              }
               continue;
             }
           } else tf.sabotajAy = 0;
@@ -2628,6 +2655,7 @@ function terraformTick(){
           tf.sabotajAy = 0;
           if (tf.by === 0)
             say('✓ Uyuyan Kraliçe yok edildi — terraform güvende', 'win');
+          else terraformNote(G.emps[tf.by], '✓ Uyuyan Kraliçe yok edildi — terraform güvende', 'win');
         }
       }
 
@@ -2648,8 +2676,10 @@ function terraformTick(){
       sy._shatBio = undefined;               // FAZ 36: biyolojik damga da silinir
       if (e && !e.dead && e.id === 0)
         say('🌱 ' + pl.name + ' YENİDEN DOĞDU — %100 yaşanabilir', 'win');
-      else if (e && !e.dead)
+      else if (e && !e.dead){
         say(e.name + ' ölü bir dünyayı diriltti: ' + pl.name, 'sci');
+        terraformNote(e, '🌱 ' + pl.name + ' YENİDEN DOĞDU — %100 yaşanabilir', 'win');
+      }
     }
   }
 }

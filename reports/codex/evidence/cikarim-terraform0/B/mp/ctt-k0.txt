@@ -1,0 +1,21 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":637,"buildMs":673,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":770,"buildMs":829,"diff":[],"leak":[]}
+PASS CTT0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"CTT-0-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":765,"buildMs":835,"diff":[],"leak":[]}
+SYNC {"label":"CTT-0-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":926,"buildMs":946,"diff":[],"leak":[]}
+PASS CTT-0 · host fikstürü: B başkenti yaşanabilir sınıf + İklim / Gaia Mühendisliği; B'nin taradığı (C'nin taramadığı) ölü dünya
+FAIL CTT-1 · B koloni kartında gerçek dokunuş: misafir yerel ödeme / iş yazmaz, "host onayı bekleniyor"; host tek iş + tek ödeme; misafir kartı %0 / 14 ay
+page.evaluate: TypeError: Cannot read properties of undefined (reading '__ct')
+FAIL CTT-2 · aynı cid tekrarı ikinci iş / ödeme açmaz; farklı cid "zaten sürüyor" reddi, durum aynı
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Terraform zaten sürüyor/. Input:
+FAIL CTT-3 · ilerleme yalnız host ayında: duraklatılmışken gerçek zaman ilerletmez; 2 ay sonra misafir %14 / 12 ay
+page.evaluate: TypeError: Cannot read properties of null (reading 'left')
+FAIL CTT-4 · tamamlanma: kademe 1, bildirim yalnız B listesinde ve bir kez; C ve host görmez
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+FAIL CTT-5 · Gaia: B ölü dünya kartında gerçek dokunuş; tek ödeme, ayrı çubuk %0 / 5 yıl; aynada uyuyan riski yok
+page.waitForFunction: Timeout 30000ms exceeded.
+FAIL CTT-6 · C yetkisiz: B kolonisinde koloni terraformu ve teknolojisiz Gaia reddedilir; durum aynı; C aynasında B işi yok
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Yalnız kendi kolonin terraform edilebilir/. Input:
+FAIL CTT-7 · kayıt → yeni oda: Gaia projesi aynı, bildirim tekrarlanmaz, ilerleme bir ay = bir adım
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'left')
+GEÇEN: 2 KALAN: 7

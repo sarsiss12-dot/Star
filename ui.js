@@ -479,11 +479,14 @@ const UI = {
       }
       case 'advShow': this.advisorOpen(); break;
       case 'terraform': {
+        /* ÇIKARIM-TERRAFORM.0: Gaia; başarı bildirimi motordan (yetkili emirden sonra), misafirde host onayı beklenir */
         const [sid, pi] = String(x).split(':');
         const sy = G.sys[+sid], pl2 = sy && sy.planets[+pi];
+        /* startTerraform = Gaia takma adı (ekonomi defteri bu adı sarar; AI yolu aynı) */
         const r = (typeof startTerraform === 'function')
           ? startTerraform(G.p, sy, pl2) : {ok:false, why:'—'};
-        if (!r.ok) say(r.why, 'war');
+        if (r && r.pending) say('Gaia terraform emri gönderildi — host onayı bekleniyor', 'sci');
+        else if (!r || !r.ok) say((r && r.why) || 'Terraform başlatılamadı', 'war');
         this.keepScroll = true; this.refresh();
         break;
       }
@@ -1821,10 +1824,12 @@ const UI = {
       case 'colonize': this.doColonizeOrder(x); break;
       case 'survey': this.doSurveyOrder(); break;
       case 'terra': {
-        const [sid, pi] = x.split(':').map(Number);
-        const pl = G.sys[sid].planets[pi];
-        if (startTerraform(G.p, pl)) say('Terraform başladı — ' + pl.name, 'sci');
-        else say('Terraform başlatılamadı');
+        /* ÇIKARIM-TERRAFORM.0: koloni terraformu (eskiden Gaia startTerraform'a gidip sessizce başarısız oluyordu) */
+        const [sid, pi] = String(x).split(':').map(Number);
+        const sy = G.sys[sid], pl = sy && sy.planets[pi];
+        const r = startColonyTerraform(G.p, sy, pl);
+        if (r && r.pending) say('Terraform emri gönderildi — host onayı bekleniyor', 'sci');
+        else if (!r || !r.ok) say((r && r.why) || 'Terraform başlatılamadı', 'war');
         this.keepScroll = true; this.refresh(); break;
       }
       case 'habitat': {
@@ -2661,27 +2666,28 @@ const UI = {
           ${bio ? '☣ Biyolojik enkaz — Sürü tarafından yutuldu'
                 : '☄ Parçalanmış dünya — Colossus enkazı'}</div>`;
         if (pl.terraform){
-          const tf = pl.terraform;
-          const yuzde = Math.round((1 - tf.left / tf.total) * 100);
-          h += `<div class="gDef"><div class="gRow">
+          /* ÇIKARIM-TERRAFORM.0: Gaia ilerlemesi ay cinsinden kalan süreyle; %0–100 sınırlı */
+          const tf = pl.terraform, tot = Math.max(1, tf.total || 1), left = clamp(tf.left, 0, tot);
+          const yuzde = clamp(Math.round((1 - left / tot) * 100), 0, 100);
+          const kalan = left >= 12 ? Math.floor(left / 12) + ' yıl' + (left % 12 ? ' ' + (left % 12) + ' ay' : '') : left + ' ay';
+          h += `<div class="gDef gaiaTerra" data-terra="gaia"><div class="gRow">
             <span class="gIco" style="color:#65e08a">🌱</span>
             <div class="gBarW"><div class="gBar" style="width:${yuzde}%;
               background:#65e08a"></div></div>
             <b style="color:#65e08a">%${yuzde}</b></div>
-            <div class="mini" style="grid-column:1/-1">Terraform sürüyor ·
-              ${Math.ceil(tf.left / 12)} yıl kaldı</div></div>`;
-        } else if (typeof canTerraform === 'function'){
-          const chk = canTerraform(e, s, pl);
+            <div class="mini" style="grid-column:1/-1">Gaia terraformu sürüyor · ${kalan} kaldı · hedef Gaia dünyası %100 yaşanabilirlik</div></div>`;
+        } else if (typeof canGaiaTerraform === 'function'){
+          const chk = canGaiaTerraform(e, s, pl);
           const C = (typeof TERRAFORM_COST !== 'undefined') ? TERRAFORM_COST : {};
           const bedel = Object.keys(C).map(r =>
             `<span style="color:${(e.res[r]||0) >= C[r] ? RES[r].c : '#ff5f6d'}">${
               RES[r].ico}${C[r]}</span>`).join(' ');
           h += `<div class="act2"><button class="abtn ${chk.ok?'pri':'dis'}"
-            data-a="terraform" data-x="${s.id}:${pl.i}">🌱 TERRAFORM
+            data-a="terraform" data-x="${s.id}:${pl.i}">🌱 GAIA TERRAFORM
             <br><span style="font-size:9px">${bedel} · ${
               typeof TERRAFORM_MONTHS !== 'undefined' ? Math.round(TERRAFORM_MONTHS/12) : 5
-            } yıl</span></button></div>`;
-          if (!chk.ok) h += `<div class="mini" style="color:#7d90ad">${esc(chk.why)}</div>`;
+            } yıl · hedef %100 yaşanabilir Gaia</span></button></div>`;
+          if (!chk.ok) h += `<div class="mini gaiaWhy" style="color:#7d90ad">${esc(chk.why)}</div>`;
         }
       }
       if (pl.lux){
@@ -2907,22 +2913,25 @@ const UI = {
           }
         }
         if (mine && PLANETS[pl.t].k === 'hab'){
-          const lvl = pl.terra || 0, max = terraLevelMax(e);
+          /* ÇIKARIM-TERRAFORM.0: koloni terraformu kendi adıyla (canColonyTerraform); gerekçe / eksik kaynak motorun metni */
+          const ti = colonyTerraformInfo(e, s, pl), lvl = ti.lvl, habNow = habOf(e, pl);
           if (pl.terraJob){
-            h += `<div class="mini" style="color:#6ff2c8">🌍 TERRAFORM SÜRÜYOR — ${Math.ceil(pl.terraJob.left/30)} ay</div>
-                  <div class="bar"><i style="width:${(1-pl.terraJob.left/pl.terraJob.tot)*100}%"></i></div>`;
-          } else if (max === 0){
-            h += `<div class="mini">Terraform için İklim Mühendisliği araştır.</div>`;
-          } else if (lvl >= Math.min(max, TERRA_STEPS.length)){
-            h += `<div class="mini" style="color:#65e08a">🌍 Terraform kademesi ${lvl} — bu teknolojiyle sınırda</div>`;
+            const tot = Math.max(1, pl.terraJob.tot || 1), left = clamp(pl.terraJob.left, 0, tot);
+            const yuzde = clamp(Math.round((1 - left / tot) * 100), 0, 100);
+            h += `<div class="mini colTerra" data-terra="job" style="color:#6ff2c8">🌍 TERRAFORM SÜRÜYOR — kademe ${lvl+1} · %${yuzde} · ${Math.ceil(left/30)} ay kaldı · hedef yaşanabilirlik %${habNow + TERRA_BONUS}</div>
+                  <div class="bar"><i style="width:${yuzde}%"></i></div>`;
+          } else if (ti.max === 0){
+            h += `<div class="mini colTerra" data-terra="tech">Terraform için ${esc(TECHS.t_terra1.n)} araştır.</div>`;
+          } else if (lvl >= Math.min(ti.max, TERRA_STEPS.length)){
+            h += `<div class="mini colTerra" data-terra="max" style="color:#65e08a">🌍 Terraform kademesi ${lvl} — ${esc(ti.why)}</div>`;
           } else {
-            const st = TERRA_STEPS[lvl];
-            const afford = e.res.min >= st.min && e.res.ene >= st.ene;
-            h += `<div class="act2"><button class="abtn ${afford?'pri':'dis'}" data-a="terra" data-x="${s.id}:${pl.i}">
+            const st = ti.step;
+            h += `<div class="act2"><button class="abtn ${ti.ok?'pri':'dis'}" data-a="terra" data-x="${s.id}:${pl.i}">
               🌍 TERRAFORM (kademe ${lvl+1})<br><span style="font-size:9px">
               <span style="color:${e.res.min>=st.min?RES.min.c:'#ff5f6d'}">${RES.min.ico}${st.min}</span>
               <span style="color:${e.res.ene>=st.ene?RES.ene.c:'#ff5f6d'}">${RES.ene.ico}${st.ene}</span>
-              · ${st.ay} ay · +${TERRA_BONUS} yaşanabilirlik</span></button></div>`;
+              · ${st.ay} ay · yaşanabilirlik %${habNow} → %${habNow + TERRA_BONUS}</span></button></div>`;
+            if (!ti.ok) h += `<div class="mini colTerra" data-terra="why" style="color:#7d90ad">${esc(ti.why)}</div>`;
           }
         }
       } else if (canColonize(e, s, pl)){

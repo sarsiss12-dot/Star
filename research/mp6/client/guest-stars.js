@@ -121,7 +121,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   /* P59-BORSA-İLAN.0 — ilan panosu: sekme / form / ± görünüm; karar düğmeleri UI.boardDo sarmalayıcısıyla 'board' host komutuna iner */
   'mktTab','mktHome','mktStep','mktQuick','mktBidOpen','mktCtrOpen','mktPost','mktBid','mktCounter','mktAccept','mktReject','mktReply','mktWithdraw','mktCancel',
   /* MP.6.4 — kalan filo / koloni işlemleri (motor işlevi MP komutuna iner) */
-  'fleetRecovery','fleetRecoveryDo','reinf','shipmentMenu','shipmentApply','shipmentRetryAll','shipCancel','shipCancelAll','shipCancelConfirm','rallySysSet','rallySysClear','rallySysCancel','terraform','habitat','ldrAssign','ldrHire',
+  'fleetRecovery','fleetRecoveryDo','reinf','shipmentMenu','shipmentApply','shipmentRetryAll','shipCancel','shipCancelAll','shipCancelConfirm','rallySysSet','rallySysClear','rallySysCancel','terraform','terra','habitat','ldrAssign','ldrHire',
   /* MP.7.1 — Ekonomi Merkezi görünüm eylemleri (runtime economy-ui.js UI.act sarmalayıcısında; kaynak seçimi, süzgeç, kendi sistemine / filosuna git) */
   'ecoPick','ecoFilter','ecoSystem','ecoFleet',
   /* MP.7.1 — salt gezinme: karşı teklif kartında "Düzenlemeye dön", eski diplomasi bağlantıları (ilişki / istihbarat sayfası) */
@@ -453,7 +453,13 @@ function gate(){
   wrap('cancelShipOrders',(o,e,sys,orders,all)=>{if(!mine(e)||!sys)return NOT_MP;const own=(sys.queue||[]).filter(q=>q.e===0),tokens=(orders||[]).map(q=>own.includes(q)&&q._mpOrderToken);
     if(tokens.some(t=>typeof t!=='string'))return {ok:false,why:'Kuyruk değişti; siparişi yeniden seç.'};const x=r({kind:'shipCancel',sys:sys.id,orders:tokens,all:!!all});return x.ok?{...x,count:tokens.length}:x;});
   wrap('setRally',(o,e,sys,t)=>mine(e)&&sys?r({kind:'rally',sys:sys.id,target:t===null||t===undefined?null:+t}):NOT_MP);
-  wrap('startTerraform',(o,e,sys,pl)=>mine(e)&&sys&&pl&&sys.planets?r({kind:'terraform',sys:sys.id,planet:pl.i}):NOT_MP);
+  /* ÇIKARIM-TERRAFORM.0: koloni ve Gaia terraformu aynı 'terraform' komutuna iner (host gezegen durumuna göre dağıtır); misafir yerel
+     ödeme / iş yazmaz, düğme "host onayı bekleniyor" der, onay / ret host yanıtından (başlangıç bildirimi host'un motorundan gelir) */
+  const terraSend=gaia=>(o,e,sys,pl)=>{if(!mine(e)||!sys||!pl||!sys.planets)return NOT_MP;const cid=send({kind:'terraform',sys:sys.id,planet:pl.i});
+    if(!cid)return {ok:false,why:'Host bağlı değil; emir gönderilmedi.'};
+    waits[cid]=res=>{if(res.status==='ok'){try{say((gaia?'Gaia terraform':'Terraform')+' emri onaylandı — '+pl.name,'win');}catch{}}else if(res.code!=='rules:same')toast(res.code==='command-unconfirmed'?why(res):'Host reddetti: '+why(res),true);};
+    return {ok:false,pending:true,why:''};};
+  wrap('startTerraform',terraSend(true));wrap('startGaiaTerraform',terraSend(true));wrap('startColonyTerraform',terraSend(false));
   wrap('buildHabitat',(o,e,sys,pl)=>mine(e)&&sys&&pl?!!send({kind:'habitat',sys:sys.id,planet:pl.i}):false);
   wrap('recruitLeader',(o,e,tip)=>mine(e)?r({kind:'leader',action:'hire',tip:String(tip)}):NOT_MP);
   wrap('assignLeader',(o,e,id,tip,t)=>{if(!mine(e))return NOT_MP;const x=r({kind:'leader',action:'assign',leader:+id,tip:String(tip),target:String(tip==='amiral'?+t:t)});

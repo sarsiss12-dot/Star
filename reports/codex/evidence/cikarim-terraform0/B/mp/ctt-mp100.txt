@@ -1,0 +1,16 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":880,"buildMs":924,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":990,"buildMs":1032,"diff":[],"leak":[]}
+PASS CTT0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"CTT-0-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":696,"buildMs":748,"diff":[],"leak":[]}
+SYNC {"label":"CTT-0-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":831,"buildMs":911,"diff":[],"leak":[]}
+PASS CTT-0 · host fikstürü: B başkenti yaşanabilir sınıf + İklim / Gaia Mühendisliği; B'nin taradığı (C'nin taramadığı) ölü dünya
+PASS CTT-1 · B koloni kartında gerçek dokunuş: misafir yerel ödeme / iş yazmaz, "host onayı bekleniyor"; host tek iş + tek ödeme; misafir kartı %0 / 14 ay
+PASS CTT-2 · aynı cid tekrarı ikinci iş / ödeme açmaz; farklı cid "zaten sürüyor" reddi, durum aynı
+PASS CTT-3 · ilerleme yalnız host ayında: duraklatılmışken gerçek zaman ilerletmez; 2 ay sonra misafir %14 / 12 ay
+PASS CTT-4 · tamamlanma: kademe 1, bildirim yalnız B listesinde ve bir kez; C ve host görmez
+PASS CTT-5 · Gaia: B ölü dünya kartında gerçek dokunuş; tek ödeme, ayrı çubuk %0 / 5 yıl; aynada uyuyan riski yok
+PASS CTT-6 · C yetkisiz: B kolonisinde koloni terraformu ve teknolojisiz Gaia reddedilir; durum aynı; C aynasında B işi yok
+SYNC {"label":"CTT-7-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":120,"buildMs":176,"diff":[],"leak":[]}
+SYNC {"label":"CTT-7-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":264,"buildMs":311,"diff":[],"leak":[]}
+PASS CTT-7 · kayıt → yeni oda: Gaia projesi aynı, bildirim tekrarlanmaz, ilerleme bir ay = bir adım
+GEÇEN: 9 KALAN: 0

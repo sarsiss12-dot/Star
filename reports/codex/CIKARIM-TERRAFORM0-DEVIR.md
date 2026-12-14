@@ -10,8 +10,8 @@
 | Alt kapı | Durum | Commit | Test |
 |---|---|---|---|
 | A 1–4 (sınıf kilidi, iki yöntem, çift yönlü kilit, kuyruk / yarış) | Node TAMAM | `7d5202c5` | `node tests/cikarim_terraform0_a_test.js` 9/0 (K0 0/9) |
-| A 5–8 (yaşam döngüsü, söküm, AI, MP) | TAMAM (A6 yörünge → koloni KISMEN: engel) | bu devrin commit'i | `node tests/cikarim_terraform0_a58_test.js` 7/0 (K0 2/5; A5-2 / A5-3 koruma vakası K0'da da geçer), `MP8_SCEN=CT` 100/9 7/0, `MP8_CT500=1` 500/16 7/0, K0 100/9 3/4 |
-| B 9–15 (terraform) | başlanmadı | — | — |
+| A 5–8 (yaşam döngüsü, söküm, AI, MP) | TAMAM (A6 yörünge → koloni KISMEN: engel) | `db9db6e2` | `node tests/cikarim_terraform0_a58_test.js` 7/0 (K0 2/5; A5-2 / A5-3 koruma vakası K0'da da geçer), `MP8_SCEN=CT` 100/9 7/0, `MP8_CT500=1` 500/16 7/0, K0 100/9 3/4 |
+| B 9–15 (terraform) | TAMAM (B14 normal terraform AI: KISMEN — AI planı yok, eklenmedi) | bu devrin commit'i | `node tests/cikarim_terraform0_b_test.js` 10/0 (K0 1/9; B14 koruma vakası K0'da da geçer), `browser-cikarim-terraform0-sp.cjs` 16/0 (K0 4/12), `MP8_SCEN=CTT` 100/9 9/0, `MP8_CTT500=1` 500/16 9/0 (K0 100/9 2/7) |
 | C 16–19 | başlanmadı | — | — |
 
 ## A 1–4 ne değişti
@@ -30,6 +30,18 @@
 - Eşitlik (`research/cikarim-terraform0/esitlik.cjs`, 60 ay, N/R/R2): 11/ulu/9 K≠N ay 49 (neden `ayrisma.cjs`: AI 6 doğal kolonileştirilebilir sınıf Nulllit yatağını yörünge adayı görür), 404/ulu/9 K=N, N≠R ay 44 ama K0 yeniden yüklemesiyle aynı (`old_404ulu.json` R=KR → önceden var olan yeniden yükleme farkı), 404/s500/16 K≠N ay 11 (AI nano_madeni / biyomadde yörünge tesisleri kolonileştirilebilir sınıf yataklarda), 11/s500/16 K≠N ay 5 (AI 4 `nan` yörünge adayı → m_robot). Tüm adaylarda N=R=R2.
 - `ozel_materyal_ekonomisi0_c_test` C1: kolonisiz yaşanabilir yatakta AI artık yörünge yoluyla m_robot araştırır (yeni karar); taranmamış durum ayrı vaka.
 
+## B 9–15 ne değişti
+
+- Kök neden (B9): `economy.js`'te iki `canTerraform` / `startTerraform` tanımı vardı; sonraki Gaia (3 argüman) tanımı normal koloni terraformunu (2 argüman) gölgeliyordu. Koloni kartındaki 🌍 TERRAFORM düğmesi (`UI.act('terra')`) `startTerraform(G.p, pl)` ile Gaia işlevine gidiyor, `{ok:false}` nesnesini doğru sanıp "Terraform başladı" diyor, hiçbir iş açmıyordu. MP `terraform` komutu da yalnız Gaia'yı çağırdığından misafirde normal terraform imkânsızdı ("Bu gezegen zaten yaşanabilir").
+- `economy.js`: `colonyTerraformInfo` / `canColonyTerraform` / `startColonyTerraform` (alan `terraJob`, gün; kendi geçerli kolonisi, yaşanabilir sınıf, ölü dünya değil, teknoloji adıyla, eksik miktarlı gerekçe) ve `canGaiaTerraform` / `startGaiaTerraform` (alan `terraform`, ay; gövde aynen, uyuyan kraliçe zarı aynı sırayla). Eski `canTerraform` / `startTerraform` 3 argümanlı Gaia takma adı (AI `aiTerraformTick`, ekonomi defteri sarmalayıcısı, eski MP istemcisi aynı). `terraformMissing` ("Yetersiz kaynak: 320 Mineral, 160 Enerji eksik"). `terraformNote(e,…)` yalnız devlet 0'a `say`; tamamlanma / başlangıç / uyuyan kraliçe / çöküş bildirimleri sahibine (eskiden normal tamamlanma `!e.ai` ile host günlüğüne).
+- `ui.js`: koloni kartı `colonyTerraformInfo` (hedef yaşanabilirlik %A → %B, %0–100 sınırlı çubuk, kalan ay, kademe; gerekçe `.colTerra[data-terra=job|tech|max|why]`), Gaia kartı ayrı (`.gaiaTerra`, kalan "x yıl y ay", `.gaiaWhy`, 🌱 GAIA TERRAFORM). `terra` eylemi `startColonyTerraform`; başarı bildirimi motordan (tek), `pending` sonucu "host onayı bekleniyor".
+- `economic-ledger.js`: `startColonyTerraform` "Koloni terraformu peşin ödemesi" (Gaia düğmesi defterli `startTerraform` takma adını kullanmaya devam eder; iç içe gözlem çift kaydı önlenir).
+- MP (yalnız MP kaynakları, yeni komut / anahtar yok): mp-core `terraform` aynı anahtarlarla ölü dünyada Gaia, değilse koloni terraformu (`terraformCanFor`), kökler `[e.res,pl]`; `terraformNote` uzak insan sahibinde onun not listesine. guest-stars `startColonyTerraform` / `startGaiaTerraform` / `startTerraform` → `terraform` komutu, yerel ödeme / iş yok, `{ok:false,pending:true}`, onay / ret host yanıtından; VIEW listesine `terra`. Ayna: `shattered` / `devoured` (taranmış / kendi), `terra` ve Gaia `terraform {by,left,total}` (görünür / kendi), `terraJob` yalnız sahibine; `sleeper` / `wakeAt` / `woke` / `sleeperFleet` / `sabotajAy` hiç gitmez.
+- `tests/mp64_ops_test.js`: ölü olmayan, kolonisiz gezegende `terraform` komutunun gerekçesi artık tam metin "Yalnız kendi kolonin terraform edilebilir" (eski "zaten yaşanabilir|Gaia"); eski sürüm yalnız bu vakada 4/1.
+- Eşitlik (`esitlik.cjs`, kontrol `db9db6e2`): 11/ulu/9 60 ay ve 404/s500/16 36 ay K=N=R=R2 (B değişikliği doğal Save8 / RNG'yi değiştirmez).
+- B14: AI yalnız Gaia (`aiTerraformTick` → `startTerraform` takma adı; kontrollü vaka aday = K0). Normal terraform için AI planı / bütçesi YOK → KISMEN (yeni AI kararı eklenmedi).
+- Bilinen sınır: normal terraform işi sürerken koloni el değiştirirse iş yeni sahiple sürer (eski davranış; ödeme iade edilmez).
+
 ## Bilinen sınırlar (şimdilik)
 
 - Yörünge tesisinin gönüllü sökümü oyunda yok (yalnız koloni binası yıkımı var) → yörünge → koloni yöntem değişimi A6'da engel / öneri olarak raporlanacak.
@@ -37,4 +49,4 @@
 ## Sonraki oturum
 
 1. `git fetch origin claude/stars-cikarim-terraform0 && git checkout claude/stars-cikarim-terraform0`.
-2. B 9–15 terraform: normal (`terraJob`, `TERRA_STEPS`) ve Gaia (`terraform`, `m_gaia`) adları çakışıyor (economy.js iki `startTerraform`); `canColonyTerraform` / `canGaiaTerraform` ayrımı, mevcut `terraform` MP komutunun gezegen durumuna göre dağıtımı.
+2. C 16–19: `territoryOwnerSet` fetih devri (barış, bağımsızlık, geri alma, inşadaki işler, panoptikon, tersane, kapı, önbellek), `b.sensor` kullanımı, röle ağı ve AI kapı / röle darboğazı (yalnız inceleme).

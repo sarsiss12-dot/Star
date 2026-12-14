@@ -65,7 +65,7 @@ test('lider: B işe alır (Etki), kendi filosuna amiral atar, görevden alır; C
 test('terraform / habitat: motorun koşulları (teknoloji, gezegen, sahiplik); geçerli durumda motor işlevi; başkasının sistemi motor gerekçesiyle',()=>{
   const h=world();const hs=home(h,B);
   const pi=J(h,`G.sys[${hs}].planets.findIndex(p=>!p.col)`);assert(pi>=0);
-  let r=refused(h,B,{kind:'terraform',sys:hs,planet:pi},'rules:colony');assert.match(r.detail[0],/zaten yaşanabilir|Gaia/);
+  /* ÇIKARIM-TERRAFORM.0: aynı komut ölü olmayan gezegende koloni terraformunun kanonik gerekçesini verir */let r=refused(h,B,{kind:'terraform',sys:hs,planet:pi},'rules:colony');assert.equal(r.detail[0],'Yalnız kendi kolonin terraform edilebilir');
   h.run(`G.emps[${B}].techs.m_gaia=true;G.sys[${hs}].planets[${pi}].shattered=true;`);const r0=h.run('RND_STATE');
   r=cmd(h,B,{kind:'terraform',sys:hs,planet:pi});assert.equal(r.status,'ok',JSON.stringify(r));assert(J(h,`!!G.sys[${hs}].planets[${pi}].terraform`),'terraform started by the engine');void r0;
   const hc=home(h,C),pc=J(h,`G.sys[${hc}].planets.findIndex(p=>!p.col)`);if(pc>=0){h.run(`G.sys[${hc}].planets[${pc}].shattered=true`);refused(h,B,{kind:'terraform',sys:hc,planet:pc},'rules:colony');}
