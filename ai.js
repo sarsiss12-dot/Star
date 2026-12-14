@@ -3421,7 +3421,9 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
   if((e.trade?.links||[]).some(l=>!l.bl&&l.path?.includes(sys.id)))oncelik.push('tic_ist');
   oncelik.push('maden_ist','bilim_ist');
   if(G.fleets.some(f=>f.e===e.id&&(f.path||[]).includes(sys.id)))oncelik.push('role');
-  oncelik.push('karakol','sensor');
+  /* ÇIKARIM-TERRAFORM.0 C17: Sensör Dizisi ek görüş vermez (b.sensor sayacını görüş kodu okumaz); tek gerçek işlevi sahipsiz sistemde
+     ileri ikmal. Kendi sisteminde görüş ve ikmal zaten var → işlevsiz yapıya yatırım yok (yalnız uygunluk; yeni menzil uydurulmadı). */
+  oncelik.push('karakol');if(sys.owner<0)oncelik.push('sensor');
 
   for (const k of oncelik)
     if (allowed(k) && !STRUCTS[k].mega && karsilar(k)) return k;

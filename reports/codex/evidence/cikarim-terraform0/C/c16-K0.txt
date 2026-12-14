@@ -1,0 +1,25 @@
+✗ C16-1 · barış devri: gelir / Dyson / röle yeni sahibe; eski kurucu ikmal noktası saymaz; röle hızı hemen — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+7 !== 0
+
+✗ C16-2 · gerçek fetih (savaş): aynı devir; savunma / tersane yapı değeri ve yörünge savunması değişmez — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+7 !== 0
+
+  ↳ C16-3 {"min":7,"ara":16,"ene":-3,"role":1,"dyson":1,"sensor":1}
+✓ C16-3 · geri alma: yapılar ilk sahibe döner, çift sayım yok
+✗ C16-4 · süren inşaat: sistem yabancılaşınca normal yapı yazılmaz; bedel geri gelmez; kurucu bilgilendirilir — AssertionError [ERR_ASSERTION]: yabancı sistemde eski kurucu adına yapı yazıldı
++ actual - expected
+
++ {
++   role: 0
++ }
+- {}
+
+✗ C16-5 · eski kayıt: yabancı sistemde eski kurucu değeri korunur (göç yok, kayıt baytı aynı) ama gelir / ikmal akmaz — AssertionError [ERR_ASSERTION]: eski kayıtta yabancı sistemdeki yapı geliri eski kurucuya akıyor
+
+7 !== 0
+
+  ↳ C16-6 {"min":7,"ara":16,"ene":-3,"role":1,"dyson":1,"sensor":1}
+✓ C16-6 · sahipsiz sistem (değişmeyen kural): kurucunun yapısı geliri ve ikmali sürer
+GEÇEN: 2 KALAN: 4

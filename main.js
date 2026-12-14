@@ -3747,7 +3747,7 @@ function isSupplyNode(e, sys){
   }
   /* Kendi uzay yapısı ileri üs sayılır */
   if (sys.built) for (const k in sys.built)
-    if (sys.built[k] === e.id && !(k === 'kapi' && G.cfg?.gates === false)) return true;
+    if (sys.built[k] === e.id && sys.owner < 0 && !(k === 'kapi' && G.cfg?.gates === false)) return true;   /* C16: yabancı sistemde eski kurucu yapısı ikmal vermez */
   return false;
 }
 
@@ -5411,16 +5411,22 @@ function territoryOwnerSet(place, owner){
   }
   if (place.owner !== owner){place.shareRev = (place.shareRev || 0) + 1;if(place.col&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive)){delete place.col.crisisPolicy;delete place.col.internalWarning;}if(typeof DIPLO_MAP_CACHE!=='undefined')DIPLO_MAP_CACHE=null;}
   if(place.owner!==owner&&owner>=0&&place.col&&typeof place.col==='object'&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive))initializeColonyAutomation(place.col);
+  let structFrom=null;
   if(place.planets&&place.owner!==owner&&place.built){
     for(const key of Object.keys(place.built)){
-      const S=STRUCTS[key];
-      if(!S?.deposit&&!S?.material)continue;
-      if(owner>=0)place.built[key]=owner;
+      /* ÇIKARIM-TERRAFORM.0 C16: özel materyal devri modeli bütün sahiplenilebilir uzay yapılarına (gelir, Dyson, röle, sensör,
+         ticaret istasyonu, kapı, Panoptikon) uygulanır; savunma / tersane değeri yörünge savunmasında çarpan olarak okunduğundan
+         (orbitDefenseAlive) değişmez — etkisi zaten sistem sahibine bağlı. */
+      if(!structOwnerFollows(key))continue;
+      if(owner>=0&&place.built[key]!==undefined&&place.built[key]!==owner){structFrom=structFrom||new Set();structFrom.add(place.built[key]);place.built[key]=owner;}
     }
     G._structAt=-1;
   }
   place.owner = owner;
+  /* C16: röle hızı (e.structs) ay sonunu beklemeden iki tarafta tek geçişle yenilenir; eski stok / ödeme taşınmaz. */
+  if(structFrom&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive))for(const id of [...structFrom,owner]){const e=G.emps[id];if(e&&e.structs!==undefined)e.structs=structBonus(e);}
 }
+function structOwnerFollows(key){const S=STRUCTS[key];return !!S&&(S.deposit||S.material||!(S.sp==='def'||S.sp==='yard'||key==='platform'||key==='kale_u'));}
 function captureSystem(sys, byId, cause = 'conquest', onlyPlanet = null){
   /* FAZ 34: Hiçlik Sürüsü sistem sahiplenmez — yalnız yutar. */
   if (G.emps[byId] && G.emps[byId].crisisSide) return;
@@ -5791,7 +5797,8 @@ function structTick(dt){
       const e = G.emps[w.e];
       if (!e || e.dead) continue;
       const S = STRUCTS[w.key];
-      if((S.deposit||S.material)&&(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered))){
+      /* C16: yabancılaşan sisteme normal yapı da kurucu adına yazılmaz (özel materyal modeli). */
+      if(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)){
         /* ÖZEL-MATERYAL-EKONOMİSİ.0 (8): yabancı toprağa / parçalanmış yatağa yapı yazılmaz; ödenen bedel iade edilmez, sahibi bilgilendirilir. */
         if (w.e === 0) say(S.n + ' tamamlanamadı — ' + sys.name + (sys.owner>=0&&sys.owner!==e.id?' artık yabancı toprak':' yatağı kalmadı') + '; ödenen bedel geri gelmez', 'war');
         continue;
@@ -5821,6 +5828,8 @@ function rebuildStructIndex(){
       if (owner === undefined) continue;
       const S = STRUCTS[k];
       if (!S) continue;
+      /* C16: yabancı sistemde kalan eski kurucu değeri (eski kayıt; kayıt göçü yok) gelir / bonus üretmez. */
+      if (sys.owner >= 0 && sys.owner !== owner) continue;
       const b = idx[owner] || (idx[owner] = {min:0, ene:0, ara:0, role:0, sensor:0, gate:[], dyson:0});
       if(S.deposit&&G.cfg.strategic&&G.emps[owner]?.techs[S.tech]&&(sys.owner<0||sys.owner===owner)&&!sys.cr&&sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&!strategicColonyMineActive(p,S.deposit))){
         if(!STRUCT_MATERIAL_SITES.has(b))STRUCT_MATERIAL_SITES.set(b,[]);

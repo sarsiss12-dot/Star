@@ -1,0 +1,406 @@
+{
+ "src": "11:ulu:9",
+ "months": 72,
+ "startMonth": 0,
+ "firstDiff": 63,
+ "K": {
+  "flips": 20,
+  "stale0": 0,
+  "staleEnd": {
+   "n": 0,
+   "min": 0,
+   "ara": 0,
+   "ene": 0,
+   "role": 0,
+   "rows": []
+  },
+  "staleMonths": 0,
+  "leakMin": 0,
+  "leakAra": 0,
+  "leakEne": 0,
+  "leakRoleMonths": 0
+ },
+ "C": {
+  "flips": 22,
+  "stale0": 0,
+  "staleEnd": {
+   "n": 0,
+   "min": 0,
+   "ara": 0,
+   "ene": 0,
+   "role": 0,
+   "rows": []
+  },
+  "staleMonths": 0
+ },
+ "end": {
+  "K": [
+   {
+    "id": 0,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 1832,
+     "ene": 792,
+     "ara": 0,
+     "ala": 959
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 1,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 393,
+     "ene": 1142,
+     "ara": 0,
+     "ala": 30
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 2,
+    "dead": false,
+    "col": 2,
+    "sys": 2,
+    "res": {
+     "min": 80,
+     "ene": 5504,
+     "ara": 10,
+     "ala": 1051
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 3,
+    "dead": false,
+    "col": 2,
+    "sys": 2,
+    "res": {
+     "min": 104,
+     "ene": 1407,
+     "ara": 0,
+     "ala": 70
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 4,
+    "dead": false,
+    "col": 2,
+    "sys": 3,
+    "res": {
+     "min": 1224,
+     "ene": 2599,
+     "ara": 0,
+     "ala": 34
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 1
+   },
+   {
+    "id": 5,
+    "dead": false,
+    "col": 2,
+    "sys": 3,
+    "res": {
+     "min": 2058,
+     "ene": 2651,
+     "ara": 12,
+     "ala": 174
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 5
+   },
+   {
+    "id": 6,
+    "dead": false,
+    "col": 3,
+    "sys": 3,
+    "res": {
+     "min": 2012,
+     "ene": 7730,
+     "ara": 10,
+     "ala": 44
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 1
+   },
+   {
+    "id": 7,
+    "dead": false,
+    "col": 2,
+    "sys": 4,
+    "res": {
+     "min": 146,
+     "ene": 2408,
+     "ara": 0,
+     "ala": 63
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 3
+   },
+   {
+    "id": 8,
+    "dead": false,
+    "col": 3,
+    "sys": 3,
+    "res": {
+     "min": 1836,
+     "ene": 1863,
+     "ara": 10,
+     "ala": 51
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 3
+   },
+   {
+    "id": 9,
+    "dead": false,
+    "col": 3,
+    "sys": 8,
+    "res": {
+     "min": 584,
+     "ene": 1536,
+     "ara": 12,
+     "ala": 78
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 1,
+    "sensOwn": 1,
+    "structs": 10
+   }
+  ],
+  "C": [
+   {
+    "id": 0,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 1832,
+     "ene": 792,
+     "ara": 0,
+     "ala": 959
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 1,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 181,
+     "ene": 1145,
+     "ara": 0,
+     "ala": 36
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 2,
+    "dead": false,
+    "col": 2,
+    "sys": 2,
+    "res": {
+     "min": 175,
+     "ene": 5740,
+     "ara": 10,
+     "ala": 729
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 3,
+    "dead": false,
+    "col": 2,
+    "sys": 2,
+    "res": {
+     "min": 104,
+     "ene": 1407,
+     "ara": 0,
+     "ala": 70
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 0
+   },
+   {
+    "id": 4,
+    "dead": false,
+    "col": 2,
+    "sys": 3,
+    "res": {
+     "min": 1224,
+     "ene": 2603,
+     "ara": 0,
+     "ala": 36
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 1
+   },
+   {
+    "id": 5,
+    "dead": false,
+    "col": 2,
+    "sys": 3,
+    "res": {
+     "min": 2057,
+     "ene": 2648,
+     "ara": 12,
+     "ala": 174
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 5
+   },
+   {
+    "id": 6,
+    "dead": false,
+    "col": 3,
+    "sys": 3,
+    "res": {
+     "min": 2012,
+     "ene": 7731,
+     "ara": 10,
+     "ala": 44
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 1
+   },
+   {
+    "id": 7,
+    "dead": false,
+    "col": 2,
+    "sys": 4,
+    "res": {
+     "min": 146,
+     "ene": 2652,
+     "ara": 0,
+     "ala": 38
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 3
+   },
+   {
+    "id": 8,
+    "dead": false,
+    "col": 3,
+    "sys": 3,
+    "res": {
+     "min": 1906,
+     "ene": 1865,
+     "ara": 10,
+     "ala": 51
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 3
+   },
+   {
+    "id": 9,
+    "dead": false,
+    "col": 3,
+    "sys": 10,
+    "res": {
+     "min": 610,
+     "ene": 1553,
+     "ara": 12,
+     "ala": 76
+    },
+    "wars": 0,
+    "role": 0,
+    "sens": 0,
+    "sensOwn": 0,
+    "structs": 11
+   }
+  ]
+ },
+ "last": {
+  "K": "a8280ea098c6c684ac73:-725657408",
+  "C": "5fa9cbcf3498b8b8bd5b:-1316280781"
+ },
+ "sum": {
+  "K": {
+   "sens": 1,
+   "sensOwn": 1,
+   "structs": 23,
+   "col": 21,
+   "dead": 0,
+   "min": 10269,
+   "ala": 2554
+  },
+  "C": {
+   "sens": 0,
+   "sensOwn": 0,
+   "structs": 24,
+   "col": 21,
+   "dead": 0,
+   "min": 10247,
+   "ala": 2213
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "src": "candC-ulu-11.sav.gz",
+ "months": 3,
+ "endMonth": 202,
+ "cost": {
+  "min": 300,
+  "ala": 80
+ },
+ "withRelay": {
+  "n": 2,
+  "legs": 118,
+  "travel": 474.4,
+  "gain": 157.9,
+  "one": 64.2,
+  "two": 28.1
+ },
+ "withoutRelay": {
+  "n": 8,
+  "legs": 202,
+  "travel": 987.1,
+  "gain": 240.7,
+  "one": 0,
+  "two": 0
+ },
+ "per": {
+  "0": {
+   "ai": false,
+   "relays": 0,
+   "legs": 0,
+   "travelDays": 0,
+   "gainAll": 0,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "1": {
+   "ai": true,
+   "relays": 0,
+   "legs": 0,
+   "travelDays": 0,
+   "gainAll": 0,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "2": {
+   "ai": true,
+   "relays": 0,
+   "legs": 54,
+   "travelDays": 203.3,
+   "gainAll": 44.4,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "3": {
+   "ai": true,
+   "relays": 0,
+   "legs": 2,
+   "travelDays": 5.9,
+   "gainAll": 1.4,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "4": {
+   "ai": true,
+   "relays": 1,
+   "legs": 21,
+   "travelDays": 80.7,
+   "gainAll": 29.9,
+   "legsOneEnd": 15,
+   "gainOneEnd": 22.1,
+   "legsTwoEnd": 4,
+   "gainTwoEnd": 5.1
+  },
+  "5": {
+   "ai": true,
+   "relays": 0,
+   "legs": 69,
+   "travelDays": 392.7,
+   "gainAll": 90.8,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "6": {
+   "ai": true,
+   "relays": 0,
+   "legs": 66,
+   "travelDays": 332.6,
+   "gainAll": 89.9,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "8": {
+   "ai": true,
+   "relays": 1,
+   "legs": 97,
+   "travelDays": 393.7,
+   "gainAll": 128,
+   "legsOneEnd": 30,
+   "gainOneEnd": 42.1,
+   "legsTwoEnd": 15,
+   "gainTwoEnd": 23
+  },
+  "9": {
+   "ai": true,
+   "relays": 0,
+   "legs": 5,
+   "travelDays": 28.5,
+   "gainAll": 7.7,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "11": {
+   "ai": true,
+   "relays": 0,
+   "legs": 6,
+   "travelDays": 24.1,
+   "gainAll": 6.5,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  }
+ }
+}
