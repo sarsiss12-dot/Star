@@ -1,0 +1,20 @@
+{
+ "src": "404:s500:16",
+ "months": 48,
+ "startMonth": 0,
+ "firstDiff": null,
+ "K": {
+  "terraStarts": 0,
+  "terra": 0,
+  "sens": 0,
+  "t1": 0,
+  "aiVisible": 775
+ },
+ "C": {
+  "terraStarts": 0,
+  "terra": 0,
+  "sens": 0,
+  "t1": 0,
+  "aiVisible": 775
+ }
+}

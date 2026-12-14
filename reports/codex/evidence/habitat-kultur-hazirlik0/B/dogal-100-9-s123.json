@@ -1,0 +1,20 @@
+{
+ "src": "123:ulu:9",
+ "months": 120,
+ "startMonth": 0,
+ "firstDiff": 81,
+ "K": {
+  "terraStarts": 0,
+  "terra": 0,
+  "sens": 0,
+  "t1": 0,
+  "aiVisible": 262
+ },
+ "C": {
+  "terraStarts": 0,
+  "terra": 0,
+  "sens": 1,
+  "t1": 0,
+  "aiVisible": 251
+ }
+}

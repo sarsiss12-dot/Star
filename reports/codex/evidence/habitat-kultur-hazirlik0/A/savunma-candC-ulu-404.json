@@ -1,0 +1,357 @@
+{
+ "src": "candC-ulu-404.sav.gz",
+ "months": 12,
+ "startMonth": 173,
+ "firstDiff": null,
+ "start": {
+  "structs": 2,
+  "stale": 0,
+  "excess": 880,
+  "hi": 2
+ },
+ "K": {
+  "flips": 2,
+  "excessMonths": 12,
+  "excessMax": 880,
+  "staleEnd": 0,
+  "end": {
+   "col": 43,
+   "sys": 68,
+   "dead": 1,
+   "ships": 347,
+   "wars": 3.5,
+   "min": 38530,
+   "ala": 9011,
+   "ene": 213422
+  }
+ },
+ "C": {
+  "flips": 2,
+  "excessMonths": 12,
+  "staleEnd": 0,
+  "end": {
+   "col": 43,
+   "sys": 68,
+   "dead": 1,
+   "ships": 347,
+   "wars": 3.5,
+   "min": 38530,
+   "ala": 9011,
+   "ene": 213422
+  }
+ },
+ "perEmp": {
+  "K": [
+   {
+    "id": 0,
+    "dead": false,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 4604,
+     "ene": 868,
+     "ara": 0,
+     "ala": 1734
+    },
+    "wars": 1,
+    "ships": 4
+   },
+   {
+    "id": 1,
+    "dead": true,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 12037,
+     "ene": 10627,
+     "ara": 29,
+     "ala": 1430
+    },
+    "wars": 3,
+    "ships": 0
+   },
+   {
+    "id": 2,
+    "dead": false,
+    "col": 2,
+    "sys": 1,
+    "res": {
+     "min": 0,
+     "ene": 528,
+     "ara": 33,
+     "ala": 62
+    },
+    "wars": 0,
+    "ships": 0
+   },
+   {
+    "id": 3,
+    "dead": false,
+    "col": 13,
+    "sys": 13,
+    "res": {
+     "min": 8854,
+     "ene": 17187,
+     "ara": 0,
+     "ala": 2101
+    },
+    "wars": 1,
+    "ships": 102
+   },
+   {
+    "id": 4,
+    "dead": false,
+    "col": 3,
+    "sys": 4,
+    "res": {
+     "min": 10435,
+     "ene": 21673,
+     "ara": 33,
+     "ala": 249
+    },
+    "wars": 0,
+    "ships": 30
+   },
+   {
+    "id": 5,
+    "dead": false,
+    "col": 6,
+    "sys": 5,
+    "res": {
+     "min": 145,
+     "ene": 72100,
+     "ara": 33,
+     "ala": 1373
+    },
+    "wars": 0,
+    "ships": 56
+   },
+   {
+    "id": 6,
+    "dead": false,
+    "col": 2,
+    "sys": 6,
+    "res": {
+     "min": 67,
+     "ene": 24694,
+     "ara": 0,
+     "ala": 1343
+    },
+    "wars": 0,
+    "ships": 50
+   },
+   {
+    "id": 7,
+    "dead": false,
+    "col": 6,
+    "sys": 6,
+    "res": {
+     "min": 98,
+     "ene": 7193,
+     "ara": 0,
+     "ala": 317
+    },
+    "wars": 1,
+    "ships": 12
+   },
+   {
+    "id": 8,
+    "dead": false,
+    "col": 7,
+    "sys": 23,
+    "res": {
+     "min": 271,
+     "ene": 19563,
+     "ara": 0,
+     "ala": 87
+    },
+    "wars": 1,
+    "ships": 71
+   },
+   {
+    "id": 9,
+    "dead": false,
+    "col": 3,
+    "sys": 9,
+    "res": {
+     "min": 1674,
+     "ene": 35418,
+     "ara": 33,
+     "ala": 27
+    },
+    "wars": 0,
+    "ships": 22
+   },
+   {
+    "id": 11,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 345,
+     "ene": 3571,
+     "ara": 0,
+     "ala": 288
+    },
+    "wars": 0,
+    "ships": 0
+   }
+  ],
+  "C": [
+   {
+    "id": 0,
+    "dead": false,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 4604,
+     "ene": 868,
+     "ara": 0,
+     "ala": 1734
+    },
+    "wars": 1,
+    "ships": 4
+   },
+   {
+    "id": 1,
+    "dead": true,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 12037,
+     "ene": 10627,
+     "ara": 29,
+     "ala": 1430
+    },
+    "wars": 3,
+    "ships": 0
+   },
+   {
+    "id": 2,
+    "dead": false,
+    "col": 2,
+    "sys": 1,
+    "res": {
+     "min": 0,
+     "ene": 528,
+     "ara": 33,
+     "ala": 62
+    },
+    "wars": 0,
+    "ships": 0
+   },
+   {
+    "id": 3,
+    "dead": false,
+    "col": 13,
+    "sys": 13,
+    "res": {
+     "min": 8854,
+     "ene": 17187,
+     "ara": 0,
+     "ala": 2101
+    },
+    "wars": 1,
+    "ships": 102
+   },
+   {
+    "id": 4,
+    "dead": false,
+    "col": 3,
+    "sys": 4,
+    "res": {
+     "min": 10435,
+     "ene": 21673,
+     "ara": 33,
+     "ala": 249
+    },
+    "wars": 0,
+    "ships": 30
+   },
+   {
+    "id": 5,
+    "dead": false,
+    "col": 6,
+    "sys": 5,
+    "res": {
+     "min": 145,
+     "ene": 72100,
+     "ara": 33,
+     "ala": 1373
+    },
+    "wars": 0,
+    "ships": 56
+   },
+   {
+    "id": 6,
+    "dead": false,
+    "col": 2,
+    "sys": 6,
+    "res": {
+     "min": 67,
+     "ene": 24694,
+     "ara": 0,
+     "ala": 1343
+    },
+    "wars": 0,
+    "ships": 50
+   },
+   {
+    "id": 7,
+    "dead": false,
+    "col": 6,
+    "sys": 6,
+    "res": {
+     "min": 98,
+     "ene": 7193,
+     "ara": 0,
+     "ala": 317
+    },
+    "wars": 1,
+    "ships": 12
+   },
+   {
+    "id": 8,
+    "dead": false,
+    "col": 7,
+    "sys": 23,
+    "res": {
+     "min": 271,
+     "ene": 19563,
+     "ara": 0,
+     "ala": 87
+    },
+    "wars": 1,
+    "ships": 71
+   },
+   {
+    "id": 9,
+    "dead": false,
+    "col": 3,
+    "sys": 9,
+    "res": {
+     "min": 1674,
+     "ene": 35418,
+     "ara": 33,
+     "ala": 27
+    },
+    "wars": 0,
+    "ships": 22
+   },
+   {
+    "id": 11,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 345,
+     "ene": 3571,
+     "ara": 0,
+     "ala": 288
+    },
+    "wars": 0,
+    "ships": 0
+   }
+  ]
+ }
+}
