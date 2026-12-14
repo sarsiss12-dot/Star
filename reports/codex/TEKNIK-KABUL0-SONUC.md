@@ -48,8 +48,8 @@ Bu 15 madde 48 maddelik ana plana otomatik kapanış SAYILMAZ (§10).
 | 1 | Save8 yeniden yükleme eşdeğerliği | PASS (kontrollü + doğal kayıt) · açık sınıf ayrı | Üç kök düzeltildi (A1 tehdit → mods, gündem sırası, A3 kriz doğuşu). 404/ulu/9 60 ay ve olgun ulu-404 12 ay N=R=R2 (K0'da ay 44 / ay 12 fark). Doğal nihai kayıtlar (500/123 ay 240, 500/404 ay 300, 100/9 × 3 ay 180) N=R=R2; 100/123'te kalan tek fark güç önbellek damgası (geçici, bitiş eşit). Eski 42: 37 eşit, 5 fark K0'da da var (sınıflandı). G.vis anlık görüntü sınıfı açık (iii gerektirir). |
 | 2 | RNG denetimi / deterministik replay | PASS (kontrollü + doğal) | `teknik_kabul0_a2` 3/0; tüm N/R/R2 farklarında RNG eşit; gözlemci açık/kapalı Save8 + RNG eşit; A3 nihai ↔ önceki aday 6 doğal kampanyada 240/240 (+60/60) ay RNG eşit. |
 | 3 | MP desync ve otoriter görünüm | PASS (tarayıcı, yerel relay) · saha NOT RUN | host + 2, 100/9 ve 500/16: HK / UA / CT / CTT / FH / FQ / DA / DB hepsi 0 kalan (§5). WAN / LAN / fiziksel NOT RUN. |
-| 4 | Yoğun savaş ve ticaret performansı | ‹PERF-DURUM› | §7. |
-| 5 | 100 / 500 uzun doğal oyunlar | PASS (doğal, 240 ay; 500/404 ve 500/123 300 ay) | 6 nihai + 6 K0 kampanyası; gözlemci açık/kapalı eşit; N/R/R2 nihai kayıtlarda. 100/11 K0 kolunda pasif oyuncu ay 235'te düştü (aday 240'ı tamamladı). |
+| 4 | Yoğun savaş ve ticaret performansı | KISMEN (Node ABBA + yerel Chromium) · cihaz NOT RUN | Sürekli durumda K0'a göre tekrarlanabilir >%5 p95 yok (ardışık aylar, nihai kural kayıtları, host + 2 yayın 480 / kol, kare, bellek). Eski kural kaydının ilk ayı tek seferlik +%9–13 p95 (sensör +3 birikmiş anlaşmaları açar, iii). #114 +%15 yayın açığı yeniden üretildi (+%23) ve C36 rota hesabına atfedildi (§7). |
+| 5 | 100 / 500 uzun doğal oyunlar | PASS (doğal, 240 ay; 500/404 ve 500/123 300 ay) | 6 nihai + 6 K0 kampanyası; gözlemci açık/kapalı eşit (pilot + nihai 04c298d0 404/ulu/9 12 ay her ay Save8 + RNG, `C/gozlemci-son/`); N/R/R2 nihai kayıtlarda. 100/11 K0 kolunda pasif oyuncu ay 235'te düştü (aday 240'ı tamamladı). |
 | 6 | Özel materyal uzun denge | PASS (ölçüm; denge değiştirilmedi) | Yedi materyal yatak / tesis / stok / sahip / stratejik sözleşme tablosu; kanıtlanmış darboğaz yok. |
 | 7 | Normal ticarette büyük hacim | KISMEN (doğal) | İkili AI–AI tavanı 16 (tasarım). Doğal açılan borsada en büyük 59, ≥20: 20 / 33, ≥50: 4 / 5 (ay 240 / 300), 100+ yok. Yanlış filtre bulunmadı; 100+ zorlanmadı. |
 | 8 | AI terraform araştırma / kullanım | KISMEN (doğal) | t_terra1 500'de 13–15 / 16 AI, 100'de 4–6; başlatma 9–30; tamamlanan kademe var; m_gaia 0 (500/123 ay 300'de 2). Ana eleme "araştırma yok"; dar öncelik hatası bulunmadı. |
@@ -93,7 +93,7 @@ aynı yarım günde çağrılır, N'de önbellekten döner. Geçici damga; durum
 zamanlaması değişir (iii); bu pakette uygulanmadı.
 
 **RNG (madde 2).** `teknik_kabul0_a2` 3/0 (aday ve K0): gözlemci RNG çekmez, `serialize` / MP ayna üretimi RNG'yi ilerletmez,
-yükleme RNG durumunu birebir kurar. Kampanya gözlemcisi açık / kapalı (pilot 404/ulu/9 24 ay, `gecis-f100-123-obs0`) Save8 + RNG eşit.
+yükleme RNG durumunu birebir kurar. Kampanya gözlemcisi açık / kapalı (pilot 404/ulu/9 24 ay, `gecis-f100-123-obs0`; nihai aday 404/ulu/9 12 ay, `C/gozlemci-son/`) Save8 + RNG her ay eşit.
 
 ## 5. MP (madde 3, 15) — yerel üretim relay + TLS vekili, host + 2 bağımsız Chromium
 
@@ -156,7 +156,102 @@ vahşi / tarafsız savunma. Doğal kimlik bağımsızlığı kanıtlı, fetih et
 
 ## 7. B4 — performans
 
-‹PERF›
+Kanıt `B/perf/` (ham JSON / günlük / betikler; ilk koşular `B/perf/ilk/`). K0 = `3bd83503`, nihai = `04c298d0` sabit worktree; aynı Node
+süreci (v22), aynı kayıt, ABBA / BAAB, ayrıca A/A (K0 ↔ K0). Yüzde = (aday − K0) / K0.
+
+**7.1 Ay süresi — tek ilk ay (`research/ticaret-teslim-degeri0/perf-abba.cjs`).**
+
+| Kayıt | N | p50 | p95 | ort. | A/A p95 | Not |
+|---|---|---|---|---|---|---|
+| olgun #118 kaydı candC ulu/11 (100/9), 1. koşu | 16 | +25,3 | +13,5 | +19,6 | −7,8 | eski kural kaydı |
+| aynı, tekrar | 16 | +18,2 | +9,1 | +17,5 | −4,5 | `aiOpportunityTick` 10,2 → 131 ms |
+| nihai kural kaydı h100-11 ay 180 | 16 | +2,1 | +2,4 | +2,6 | — | opp +0,8 ms |
+| olgun #118 kaydı candC s500/404 (500/16) | 8 | +6,2 | +6,5 | +5,3 | +4,9 | opp +1,2 ms |
+| nihai kural kaydı h500-404 ay 240 | 8 | +2,0 | −0,2 | +0,4 | — | |
+
+Save8 / RNG: A/A kollarında kayıt SHA'sı eşit; K0 ↔ nihai farklı (iii: sensör +3, A1, C9 kural farkı).
+
+**Atıf (tek ilk ay).** Ara kökler (`9735c059` A1, `e646c601` B12/B11, `a906c52d` C9, `b40a47d6` C9b, nihai) üzerinde `aiOpportunityTick`
+ölçümü: A1'de 10 ms, B12'den (`daa6bdf9`) itibaren 125–135 ms. CPU profili: ilk ay `aiStrategicTrade → aiNegotiate → executeDeal`
+(dealTxBegin / txCaptureGraph, EconomyLedger.observe, freightPlan / rota). Altı ardışık ay: yalnız 1. ay farklı (143 ↔ 18 ms),
+2–6. aylar benzer ve anlaşma sayısı benzer. Yorum: #118 kuralıyla kaydedilmiş dünyada +3 görüş açılınca birikmiş stratejik
+anlaşmalar ilk ayda bir kez imzalanır. Kasıtlı kural değişiminin (iii) tek seferlik sonucu; nihai kural kayıtlarında yok.
+
+**7.2 Ardışık aylar (`research/teknik-kabul0/perf-pencere.cjs`, yeni araç).** Aynı kayıttan W ardışık ay, ABBA.
+
+| Kayıt | W × N | pencere p50 / p95 / ort. | ay p95 | ilk ay hariç p50 / p95 / ort. | A/A pencere p95 / ay p95 / kalan p95 |
+|---|---|---|---|---|---|
+| candC ulu/11 | 6 × 8 | +3,1 / +3,7 / +4,7 | +7,6 | −0,2 / +7,7 / +2,4 | +7,1 / +12,9 / +15,1 |
+| candC s500/404 | 4 × 6 | −0,6 / +2,1 / +0,4 | +2,2 | ort. −0,5 | — |
+
+100/9 penceresinde ay ve kalan-ay p95 farkları A/A bandının (aynı kod +%12,9 / +%15,1) içinde.
+
+**7.3 MP host yayını (host + 2 uzak insan, 16 blok × 30 = 480 yayın / kol, her yayında +1 gün, 4 borsa ilanı + teklif;
+`evidence/fed-harita-ticaret-ux0/SON/perf/publish-abba.cjs`).**
+
+| Karşılaştırma | Boyut | K0 p50 / p95 ms | Aday p50 / p95 ms | p95 oranı | içerde A/A |
+|---|---|---|---|---|---|
+| K0 → nihai, 1 | 100/9 | 4,071 / 5,588 | 4,243 / 6,091 | 1,090 | 0,946 |
+| K0 → nihai, 2 | 100/9 | 4,055 / 5,402 | 4,164 / 5,650 | 1,046 | 0,979 |
+| K0 → nihai, 3 | 100/9 | 4,195 / 5,726 | 4,371 / 6,069 | 1,060 | 0,974 |
+| yer değişik: nihai → K0, 1 | 100/9 | 5,453 (nihai) | 5,454 (K0) | 1,000 | 1,020 |
+| yer değişik: nihai → K0, 2 | 100/9 | 4,855 (nihai) | 5,130 (K0) | 1,057 | 0,986 |
+| K0 → K0 (A/A) | 100/9 | 4,026 / 5,231 | 4,075 / 5,291 | 1,011 | 0,960 |
+| K0 → nihai | 500/16 | 9,609 / 12,777 | 9,735 / 13,165 | 1,030 | 0,942 |
+| K0 → K0 (A/A) | 500/16 | 9,420 / 12,104 | 9,414 / 12,247 | 1,012 | 0,976 |
+
+İş eşitliği (`research/teknik-kabul0/publish-esit.cjs`): aynı kurulumda K0 ve nihai her yayında bayt bayt aynı çerçeveleri gönderir
+(100/9 61 yayın 47.334 karakter, 500/16 31 yayın 72.238 karakter, ilk fark yok) → ayna boyutu değişmedi; yayın yolunda çalışan kod
+farkı yok (sensör dizisi yokken `actorVision` eski BFS'i yürütür). 100/9'daki +%4,6…+%9 yuva etkisidir: kökler yer değiştirince K0
+yavaş çıkar (+%0 / +%5,7). Yuva sapması s ve gerçek fark d için ortalama (d + s) = +%6,5, (−d + s) = +%2,9 → d ≈ +%1,8, s ≈ +%4,7.
+Sonuç: yayında tekrarlanabilir >%5 p95 gerileme yok.
+
+**#114 +%15 yayın açığı — kendi tabanında yeniden üretim ve atıf (500/16, aynı araç).**
+
+| Karşılaştırma | p95 ms | oran | A/A |
+|---|---|---|---|
+| #113 `f5bf7200` → #114 `593aae53` | 10,454 → 12,898 | **1,234** | 0,984 |
+| #113 → #114, C36 rota kapalı (`deney-114x-rota-kapali.diff`, tek satır) | 10,492 → 11,100 | 1,058 | 0,919 |
+| #114 rota kapalı → #114 | 10,400 → 12,259 | **1,179** | 0,986 |
+| #113 → K0 #118 | 9,763 → 12,212 | 1,251 | 0,913 |
+| #113 → nihai | 10,380 → 12,408 | 1,195 | 0,922 |
+
+#114 farkı yeniden üretildi (+%23, raporlanan +%15'ten büyük) ve tamamen C36 `boardRoutes` hesabına ait: rota kapalı #114 #113'ten
+A/A bandı içinde ayrılır (çıktı da #113 ile bayt eşit), rotayı açmak tek başına +%17,9. Maliyet #118'e kadar taşınır; bu paket ona bir
+şey eklemedi (#113 → nihai 1,195). Deney kökü yalnız ölçüm içindir, ürüne uygulanmadı.
+
+**7.4 Gerçek Chromium kare süresi (`research/perf1/scripts/browser-frames.cjs`, yazılım çizimi, 1280×720; GPU / fiziksel Android
+DEĞİL).** 
+
+Aynı nihai kural kaydı (h500-404 ay 240, h100-11 ay 180) K0 ve nihai kökte, ABBA (2 + 2 koşu / kayıt, 8 sn × 5 kol; değerler iki
+koşunun ortalaması; çizim en kötü = en büyük). Ham JSON `B/perf/kare/`, tablo aracı `kare/tablo.cjs`.
+
+| Kayıt | Kol | FPS K0 / nihai | rAF p95 ms | >50 ms kare | çizim p95 ms | çizim en kötü ms | ilerleyen gün | hata |
+|---|---|---|---|---|---|---|---|---|
+| h500-404-240 | hız 0 · uzak | 59.9 / 59.95 | 16.7 / 16.75 | 0 / 0 | 1.6 / 1.6 | 7 / 6.1 | 0 / 0 | 0 |
+| h500-404-240 | hız 0 · paylaşım · uzak | 59.9 / 59.85 | 16.8 / 16.7 | 0 / 0 | 3.25 / 3.65 | 6.4 / 9.3 | 0 / 0 | 0 |
+| h500-404-240 | hız 0 · paylaşım · yakın | 59.9 / 59.9 | 16.75 / 16.75 | 0 / 0 | 2.65 / 2.7 | 6.1 / 6.8 | 0 / 0 | 0 |
+| h500-404-240 | hız 4 · uzak | 25.7 / 26.2 | 33.3 / 25.05 | 1 / 1 | 2.4 / 2.7 | 6.7 / 7.3 | 37 / 37.5 | 0 |
+| h500-404-240 | hız 4 · paylaşım · uzak | 24.25 / 23.35 | 33.35 / 33.35 | 1.5 / 1 | 4.6 / 5.55 | 24 / 24.7 | 35.6 / 35.1 | 0 |
+| h100-11-180 | hız 0 · uzak | 59.9 / 59.9 | 16.8 / 16.75 | 0 / 0 | 1.55 / 1.4 | 5.9 / 5.2 | 0 / 0 | 0 |
+| h100-11-180 | hız 0 · paylaşım · uzak | 59.9 / 59.9 | 16.7 / 16.8 | 0 / 0 | 2.7 / 2.65 | 10.3 / 10.8 | 0 / 0 | 0 |
+| h100-11-180 | hız 0 · paylaşım · yakın | 59.9 / 59.95 | 16.75 / 16.7 | 0 / 0 | 1.5 / 1.6 | 3.4 / 4 | 0 / 0 | 0 |
+| h100-11-180 | hız 4 · uzak | 58.05 / 58.1 | 16.7 / 16.7 | 1 / 1 | 1.7 / 1.7 | 10.3 / 8.3 | 14.5 / 14.7 | 0 |
+| h100-11-180 | hız 4 · paylaşım · uzak | 57.95 / 58.2 | 16.7 / 16.75 | 1 / 1 | 3.2 / 3 | 11.1 / 13.1 | 14.5 / 14.4 | 0 |
+
+rAF p95 ve >50 ms kare sayısı K0 ile aynı (60 Hz kolları 16,7 ms; 500 sistem hız 4 her iki kökte yazılım çiziminde ~25 FPS). Çizim p95 500
+sistem paylaşımlı kollarda 3,25 → 3,65 / 4,6 → 5,55 ms: aynı kayıtta nihai kökte görünür sistem 389 → 413 (sensör +3, iii) —
+çizilen nesne artışı; kare bütçesinin (16,7 ms) çok altında, kare süresine yansımıyor. 100 sistemde çizim farkı yok.
+
+
+**7.5 Bellek (`research/teknik-kabul0/bellek.cjs`, ayrı süreç, `--expose-gc`).** h500-404 ay 240 kaydı 12 ay doğal ilerleme, her ay
+gc sonrası V8 yığını (MB): K0 25,4 → 30,3 → … → 32,6 → 42,6; nihai 25,4 → 29,0 → … → 32,6 → 42,5 (12. ay sıçraması iki kökte de).
+RNG durumu 12 ay sonunda iki kökte eşit. Birikim farkı yok (`B/perf/bellek/`). Misafir tarayıcı / host sekmesi uzun oturum belleği
+ayrıca ölçülmedi.
+
+**Karar (madde 4): KISMEN.** Sürekli durumda (ardışık aylar, nihai kural kayıtları, host yayını, kare) K0'a göre tekrarlanabilir
+>%5 p95 gerileme yok; #116'nın kapattığı #115 CPU gerilemesi geri gelmedi (nihai kayıtta `aiOpportunityTick` +0,8 ms). KISMEN nedenleri:
+eski kural kaydının ilk ayı tek seferlik +%9–13 p95 (iii), gerçek host donanımı / fiziksel Android / GPU çizimi ölçülmedi.
 
 ## 8. B — harita / sensör / Android (madde 11, 12, 13)
 
@@ -184,8 +279,49 @@ Paket bazında fark yalnız: `faz96h10_army_safety` 8/3 → 9/2 (iyileşme) ve 6
 
 ## 10. 48 maddelik ana plan — madde bazında yeniden sayım
 
-‹PLAN›
+Kaynak: plan `EVENT-HUD-KONUM0.md` @ `643aa82d` (paket → eski madde eşlemesi), #113–#118 sonuç raporları. Resmî #118 sayımı:
+**35 PASS / 5 koşullu (19, 20, 36, 39, 40) / 8 açık (21–23, 41–45)**. Planlama incelemesinin önerisi 38 / 5 / 5 (21–23 hazırlık kabulü).
+Bu paketin 15 maddesi plana kapanış SAYILMADI; aşağıdaki her değişiklik ayrı kanıtla. Gerçek kültür bağlantısı (Paket 9), fiziksel
+Android, WAN / LAN ve canlı Render hiçbir maddede PASS sayılmadı.
+
+| Eski madde | #118 durumu | Yeni durum | Gerekçe (kanıt) |
+|---|---|---|---|
+| 21 Habitat genel erişimden çıkarma | açık | **PASS (hazırlık)** | #118 D7: `habitatAccess` bugün kapalı, genel inşa / AI / MP yolu tek kapıdan reddeder; Node + MP kabulü (`HABITAT-KULTUR-HAZIRLIK0-SONUC.md` §6). Bu pakette yeniden: tam Node'da `habitat_kultur_hazirlik0_*` 0 kalan, HK SP 32/0, HK MP 10/0 (100 ve 500). |
+| 22 İnşaat kültürü kapısı hazırlığı | açık | **PASS (hazırlık)** · kültür bağlantısı NOT RUN | #118 D8: kültür adaptörü kapısı (yeni yetki uydurulmadı). Gerçek İnşaat kültürü yok → bağlantı Paket 9, NOT RUN. |
+| 23 Eski habitat + Aether koruma | açık | **PASS (hazırlık)** | #118 D9: eski Save8 habitatları ve araştırması korunur, Aether çıkarım alternatifi; eski habitat fikstürü N/R/R2. |
+| 19 AI kapı / röle doğal kullanımı | koşullu | **PASS (doğal)** | Bu paket C9 / C9b kanıtlı plan hataları (K0'da AI hiç kapı çifti başlatmıyordu). Nihai doğal: kapı 100/123'te 2, 500/404'te 5, 500/123'te 6 (ay 300); gerçek kapı geçişi 79 / 206 / 900 (24 ay); röle 1–13. Sınır: 100/11, 100/404, 500/11 kampanyalarında kapı yok (koşul oluşmadı); eşik / bedel değişmedi. |
+| 20 Gerçek etki / örtüşme / sahiplik | koşullu | koşullu | #117 C16 fetihte yapı sahipliği, #118 savunma kimlik çarpanı kontrollü kanıtlı. Bu paket madde 10: yapı savunmalı sistemin doğal fethi gözlenmedi (nihai kampanyalarda yapı savunmalı doğal tur yok). |
+| 36 MP rota / ETA | koşullu | koşullu | İşlev PASS. Yayın maliyeti atfedildi (§7.3): #114'ün 500/16 +%15 p95 farkı yeniden üretildi (+%23,4) ve tamamen C36 `boardRoutes` hesabına ait (rota kapalı #114: +%5,8 ≈ A/A; rota açma +%17,9). Bu paket ek yayın maliyeti getirmedi (çıktı bayt eşit), ama #114 maliyeti duruyor (en kötü senaryo her yayında +1 gün). |
+| 39 Ticaret bildirimi | koşullu | koşullu | #114 sınırı (açılmış yerel kartın kayıtta izi yok) değişmedi; bu paket madde 14 doğal tekrar ölçümü (≤30 gün aynı not 1–6, `say` 0) yeni hata göstermedi. |
+| 40 Doğal ticaret hacmi | koşullu | koşullu | Bu paket madde 7: doğal borsada en büyük 59, ≥50: 4 / 5, 100+ doğal sözleşme yok; ikili AI–AI tavanı 16 tasarım. |
+| 41 Yoğun ticaret / savaş CPU | açık | **koşullu** | §7: sürekli durumda K0'a göre tekrarlanabilir >%5 p95 yok (pencere, nihai kural kayıtları, yayın, Chromium kare). Koşul: eski kural kaydının ilk ayı tek seferlik +%9–13 p95 (iii); gerçek cihaz / host donanımı ölçülmedi. |
+| 42 100 / 500 doğal kampanya | açık | **PASS (doğal)** | Nihai aday 6 doğal kampanya 240 ay (500/404, 500/123 300 ay) + 6 K0 kolu; gözlemci açık / kapalı eşit; N/R/R2 nihai kayıtlarda (§4, §6). |
+| 43 Save8 / RNG | açık | **koşullu** | Üç kök düzeltildi (A1 ×2, A3); kontrollü + doğal N=R=R2, RNG her yerde eşit. Koşul: G.vis anlık görüntü sınıfı ve geçici güç önbellek damgası açık (§4). |
+| 44 host + 2 misafir | açık | **koşullu** | Yerel üretim relay + TLS vekili, ayrı Chromium, 100/9 ve 500/16: HK / UA / CT / CTT / FH / FQ / R / N / DA / DB hepsi 0 kalan (§5). Gerçek WAN / LAN NOT RUN. |
+| 45 Yatay Android / gerçek saha | açık | açık | Chromium emülasyonu 800×360 / 844×390 / 915×412 PASS (§8); fiziksel Android ve canlı Render NOT RUN → kapanış yok. |
+
+**Yeni sayım: 40 PASS / 7 koşullu / 1 açık** (toplam 48).
+- PASS'e geçen 5: 21, 22, 23 (hazırlık; kültür Paket 9 NOT RUN), 19 (doğal kapı / röle), 42 (doğal 100 / 500).
+- Koşullu 7: 20, 36, 39, 40 (eski) + 41, 43, 44 (açıktan koşulluya).
+- Açık 1: 45 (fiziksel / saha).
+- Planlama incelemesinin 38 / 5 / 5 önerisi 21–23 için doğrulandı; ek değişiklikler (19, 42 PASS; 41, 43, 44 koşullu) bu paketin kanıtıyla.
 
 ## 11. Açıklar
 
-‹ACIK›
+- **G.vis anlık görüntü sınıfı (madde 1 / 43).** Yükleme `updateVision(false)` ile şimdiki durumdan kurar; ay ortası kayıtta N ↔ R
+  görünürlük farkı (Commerce.identifiedPort, haber görünürlüğü) üretebilir. Onarım oyuncu bilgisinin zamanlamasını değiştirir (iii);
+  kullanıcı kararı olmadan uygulanmadı.
+- **Geçici güç önbellek damgası.** 100/123 ay 180 → R'de devlet 6 `_powAt/_pressAt/_powC/_press` yarım gün 250'de farklı, RNG ve bitiş
+  eşit. Kaydedilmeyen keşif önbelleği yeniden kurulduğu için; durum ayrışması değil.
+- **Eski kural kaydında ilk ay (madde 4 / 41).** #118 kurallarıyla alınmış olgun kayıt nihai adayda yüklenince ilk ay +%9–13 p95:
+  sensör +3 görüşü birikmiş stratejik anlaşmaları tek ayda açar (`aiOpportunityTick` 10 → 130 ms). Sonraki aylar K0 ile aynı bantta.
+  Kasıtlı kural değişiminin sonucu (iii); saf optimizasyonla davranış değiştirmeden giderilemez, kurala dokunulmadı.
+- **#114 C36 yayın maliyeti (madde 36).** 500/16 en kötü senaryoda (her yayında +1 oyun günü) p95 +%15–23, tamamı borsa rota / ETA
+  hesabı. Bu paket ek maliyet getirmedi; gerçek oyun hızındaki payı ölçülmedi.
+- **Doğal kullanım eksikleri.** Doğal ≥100 normal ticaret sözleşmesi yok (madde 7 / 40); m_gaia doğal kullanım yalnız 500/123 ay 300'de
+  2 (madde 8); yapı savunmalı sistemin doğal fethi gözlenmedi (madde 10 / 20); 3 / 6 kampanyada doğal kapı yok (koşul oluşmadı).
+- **`browser-mobile-hud0`** K0'da da aynı FAIL ("çakışan olay kartı geçici bildirimlerin üzerinde"); bu paketten bağımsız, açık.
+- **Tam Node'daki 56 kalan** K0 ile aynı paketlerde aynı sayıda (tarihsel koruma / ortam); silinmedi, gevşetilmedi.
+- **NOT RUN:** fiziksel Android, gerçek WAN / LAN, canlı Render, gerçek kullanıcı saha kaydı, kültür bağlantısı (Paket 9), GPU çizimi,
+  tarayıcı sekmesi uzun oturum belleği (motor yığını 12 ay ölçüldü, §7.5).
+- Paket 8 (sohbet) başlatılmadı.
