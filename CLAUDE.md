@@ -2,7 +2,14 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — P60-BORSA-DOĞAL-KABUL.0 (p58 kimliği, yayın yok; 4 Aralık 2026)
+## Son teslim — TEKNİK-KABUL.0 · Paket 7 (p58m2 kimliği, yayın yok; 14 Aralık 2026)
+
+- Ayrıntı: `reports/codex/TEKNIK-KABUL0-SONUC.md` (15 madde, §10 48 maddelik plan yeniden sayımı 40 PASS / 7 koşullu / 1 açık), devir `TEKNIK-KABUL0-DEVIR.md`, kanıt `reports/codex/evidence/teknik-kabul0/`. Dal `claude/stars-teknik-kabul0`, taslak PR `claude/stars-habitat-kultur-hazirlik0` dalına (K0 #118 `3bd83503`). 96h10p58m2 / Save8 v8 / paket 4 / protokol 1 aynı, ZIP yok, manifest yalnız SHA.
+- Yeniden yükleme eşdeğerliği: tehdit puanı değişince `threatModsSync` (recalcMods), `fedRestoreAgenda` anahtar sırası, kriz doğuşunda `ensureCrisisEmpire` savaş çiftine `endTreatiesForWar` + türetilmiş ekonomi (`researchState`/`recalcMods`/`empireIncome`/`refreshLuxury`), `crisisTick` ortak tehdit +14 sonrası `threatModsSync`. Ay ortası durum geçişi eklerken `research/teknik-kabul0/yukleme-kimlik.cjs` ile yükle → kaydet kimliğini koş. Açık: G.vis anlık görüntü sınıfı.
+- `SENSOR_ARRAY_BONUS=3` (main.js; dört görüş yolu + mp-core `actorVision` + `aiSensorGain` okur): teknolojisiz toplam 4 hiperhat. Harita `relayLegList/drawRelayLegs` (KATMANLAR "Röle hatları", `stars:relayLinks`, misafir VIEW `relayLinksToggle`). `aiGatePlan` sahipliği `p.owner`'dan (K0'da AI hiç kapı çifti başlatmıyordu), tamamlayan kapı Dyson'a yenilmez.
+- Test: `node tests/teknik_kabul0_{a1,a2,a3,b11,b12,c9}_test.js`, `node tests/browser-teknik-kabul0-sp.cjs`; araçlar `research/teknik-kabul0/` (nrr, kampanya `OBS=0`, perf-pencere, publish-esit). `publish-abba.cjs` ikinci kurulan bağlamı ~%4–5 yavaş ölçebilir: kökleri yer değiştirerek de koş. Eski kural kaydının ilk ayı birikmiş kararları bir kez açar; kalıcı durumu pencereyle ölç.
+
+## Önceki teslim — P60-BORSA-DOĞAL-KABUL.0 (p58 kimliği, yayın yok; 4 Aralık 2026)
 
 - Ayrıntı: `reports/codex/P60-BORSA-DOGAL-KABUL0-SONUC.md` (§11 kapılar), devir `P60-BORSA-DOGAL-KABUL0-DEVIR.md`, kanıt `reports/codex/evidence/p60-borsa-dogal-kabul0/`. Dal `claude/stars-p60-borsa-dogal-kabul0`, taslak PR görev dalına (`claude/stars-p60-borsa-dogal-kabul0-gorev` @ `7ad51e05`). Kapılar 0 / A / B / C TAMAM, D KISMEN, E KISMEN → 96h10p58 / MP.8.9b57 aynı, ZIP yok, manifest yalnız SHA (commerce / diplomacy / ui).
 - Konsey: `agendaDesire(e,'borsaKur')` = `borsaKurNeed(e)` (karşılanmayan açık, enerji, fazla, tanınan limanlı ortak; insan 0; eşik 0,45 aynı). Boşa giden oturum düzeltmeleri: Savunma Paktı yalnız krizde gündemde, hedefli yasa yalnız hedef değişirse (`councilTargetChanges`, `aiWithPreservedPowerCache`), reddedilmiş parya aynı adaya 36 ay yok (`paryaRejectedRecently`, yalnız `lastVote`). Doğal 10 galaksinin 1'inde borsa açıldı.

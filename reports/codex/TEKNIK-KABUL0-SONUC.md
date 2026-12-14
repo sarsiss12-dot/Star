@@ -47,7 +47,7 @@ Bu 15 madde 48 maddelik ana plana otomatik kapanış SAYILMAZ (§10).
 |---|---|---|---|
 | 1 | Save8 yeniden yükleme eşdeğerliği | PASS (kontrollü + doğal kayıt) · açık sınıf ayrı | Üç kök düzeltildi (A1 tehdit → mods, gündem sırası, A3 kriz doğuşu). 404/ulu/9 60 ay ve olgun ulu-404 12 ay N=R=R2 (K0'da ay 44 / ay 12 fark). Doğal nihai kayıtlar (500/123 ay 240, 500/404 ay 300, 100/9 × 3 ay 180) N=R=R2; 100/123'te kalan tek fark güç önbellek damgası (geçici, bitiş eşit). Eski 42: 37 eşit, 5 fark K0'da da var (sınıflandı). G.vis anlık görüntü sınıfı açık (iii gerektirir). |
 | 2 | RNG denetimi / deterministik replay | PASS (kontrollü + doğal) | `teknik_kabul0_a2` 3/0; tüm N/R/R2 farklarında RNG eşit; gözlemci açık/kapalı Save8 + RNG eşit; A3 nihai ↔ önceki aday 6 doğal kampanyada 240/240 (+60/60) ay RNG eşit. |
-| 3 | MP desync ve otoriter görünüm | PASS (tarayıcı, yerel relay) · saha NOT RUN | host + 2, 100/9 ve 500/16: HK / UA / CT / CTT / FH / FQ / DA / DB hepsi 0 kalan (§5). WAN / LAN / fiziksel NOT RUN. |
+| 3 | MP desync ve otoriter görünüm | PASS (tarayıcı, yerel relay) · saha NOT RUN | host + 2, 100/9 ve 500/16: HK / UA / CT / CTT / FH / FQ / DA / DB hepsi 0 kalan, nihai adayda yeniden koşuldu (§5). WAN / LAN / fiziksel NOT RUN. |
 | 4 | Yoğun savaş ve ticaret performansı | KISMEN (Node ABBA + yerel Chromium) · cihaz NOT RUN | Sürekli durumda K0'a göre tekrarlanabilir >%5 p95 yok (ardışık aylar, nihai kural kayıtları, host + 2 yayın 480 / kol, kare, bellek). Eski kural kaydının ilk ayı tek seferlik +%9–13 p95 (sensör +3 birikmiş anlaşmaları açar, iii). #114 +%15 yayın açığı yeniden üretildi (+%23) ve C36 rota hesabına atfedildi (§7). |
 | 5 | 100 / 500 uzun doğal oyunlar | PASS (doğal, 240 ay; 500/404 ve 500/123 300 ay) | 6 nihai + 6 K0 kampanyası; gözlemci açık/kapalı eşit (pilot + nihai 04c298d0 404/ulu/9 12 ay her ay Save8 + RNG, `C/gozlemci-son/`); N/R/R2 nihai kayıtlarda. 100/11 K0 kolunda pasif oyuncu ay 235'te düştü (aday 240'ı tamamladı). |
 | 6 | Özel materyal uzun denge | PASS (ölçüm; denge değiştirilmedi) | Yedi materyal yatak / tesis / stok / sahip / stratejik sözleşme tablosu; kanıtlanmış darboğaz yok. |
@@ -59,7 +59,7 @@ Bu 15 madde 48 maddelik ana plana otomatik kapanış SAYILMAZ (§10).
 | 12 | Sensör Dizisi +3 (toplam 4) | PASS (kontrollü + tarayıcı + doğal) | `teknik_kabul0_b12` 5/0 (K0 0/5); dört görüş yolu + mp-core + aiSensorGain tek sabit; doğal sensör 20–46 (K0 8–23). |
 | 13 | Android yatay / dokunmatik | PASS (Chromium emülasyonu) · fiziksel NOT RUN | 800×360 / 844×390 / 915×412 / 1280×720; `browser-mobile-hud0` K0'da da aynı FAIL. |
 | 14 | Tekrarlanan otomasyon / ticaret uyarıları | KISMEN (doğal ölçüm) | Doğal 12 kampanyada ≤30 gün içinde aynı imzalı kart tekrarı 0–7, `say` tekrarı nihai adayda 0 (K0 100/11'de 8). Ürün değişikliği yok; ayrı yük / yeni oda senaryosu MP R / DB içinde. |
-| 15 | Bağlantı kesilmesi / yeni oda | PASS (tarayıcı, yerel relay) · saha NOT RUN | R 5/0, N 9/0, DA 9/0, DB 9/0 (100/9 host + 2). |
+| 15 | Bağlantı kesilmesi / yeni oda | PASS (tarayıcı, yerel relay) · saha NOT RUN | R 5/0, N 9/0, DA 9/0, DB 9/0 (100/9 host + 2; aday ve nihai adayda). |
 
 ## 4. A — deterministik kayıt (madde 1, 2)
 
@@ -99,7 +99,9 @@ yükleme RNG durumunu birebir kurar. Kampanya gözlemcisi açık / kapalı (pilo
 
 Aday `e646c601` (B12/B11 sonrası; `A/mp/matris.txt`): HK 100 10/0, HK 500 10/0, UA 100 14/0, UA 500 14/0, CT 7/0, CTT 100 9/0,
 CTT 500 9/0, FH 16/0, FQ 5/0, R 5/0, N 9/0, DA 9/0, DB 9/0. K0'da HK 9/1 (HK-B11 röle hattı yok = beklenen negatif).
-‹MP-SON›
+**Nihai aday `04c298d0` yeniden koşu** (aynı çatı, seri; `son-tarayici/son.txt`): HK 100 10/0, HK 500 10/0, UA 100 14/0, UA 500 14/0,
+CT 7/0, CTT 100 9/0, CTT 500 9/0, FH 16/0, FQ 5/0, R 5/0, N 9/0, DA 9/0, DB 9/0 — 13 senaryo, 0 kalan. Hepsi yerel üretim relay +
+TLS vekili + oyuncu başına kesilebilir hat; tarayıcı kabulüdür, saha değildir.
 
 Misafirin kendi yetkili aynası host'un o misafire son aynasıyla rev + kanonik SHA-256 ile karşılaştırıldı; host tam Save8 ile aynı hash
 beklenmedi (sis / gizli bilgi). Gerçek WAN / LAN, fiziksel telefon, canlı Render: NOT RUN.
@@ -267,7 +269,8 @@ turkuaz kesik çizgi; sistem / gün / `_structAt` damgalı önbellek (kare baş�
 **B13.** Chromium 800×360 / 844×390 / 915×412 / 1280×720: TK SP 4/0, HK SP 32/0, cikarim-terraform0-sp 16/0, fed-harita-ticaret-ux0 48/0,
 ozel-materyal 12/0, bgreturn-galaxy0 14/0, event-hud-konum0 / filo-hizli-secim0 / galaktik-borsa-v2 / 96h10 çıkış 0.
 `browser-mobile-hud0` FAIL ("çakışan olay kartı geçici bildirimlerin üzerinde") K0'da da aynı → bu paketten bağımsız.
-‹B13-SON›
+Nihai aday `04c298d0` yeniden koşu: `browser-teknik-kabul0-sp.cjs` 4/0, `browser-habitat-kultur-hazirlik0-sp.cjs` 32/0
+(`son-tarayici/`).
 Fiziksel Android NOT RUN. Gerçek kullanıcı kontrol listesi devirde.
 
 ## 9. Tam Node (nihai 04c298d0 ↔ K0)
@@ -325,3 +328,17 @@ Android, WAN / LAN ve canlı Render hiçbir maddede PASS sayılmadı.
 - **NOT RUN:** fiziksel Android, gerçek WAN / LAN, canlı Render, gerçek kullanıcı saha kaydı, kültür bağlantısı (Paket 9), GPU çizimi,
   tarayıcı sekmesi uzun oturum belleği (motor yığını 12 ay ölçüldü, §7.5).
 - Paket 8 (sohbet) başlatılmadı.
+
+
+## 12. Güncellenmiş görev listesi
+
+| Sıra | İş | Durum / not |
+|---|---|---|
+| — | Paket 7 TEKNİK-KABUL.0 (bu teslim) | 10 PASS (3, 13, 15 tarayıcı / emülasyon), 5 KISMEN (4, 7, 8, 10, 14); kullanıcı kabulü bekliyor |
+| 1 | Fiziksel Android yatay + host + 2 gerçek WAN / LAN (plan 44, 45; madde 3, 13, 15 saha) | NOT RUN — elle kontrol listesi devirde |
+| 2 | G.vis anlık görüntü sınıfı (plan 43) | Kullanıcı kararı: oyuncu bilgisinin zamanlaması değişir (iii) |
+| 3 | #114 C36 borsa rota yayın maliyeti (plan 36) | Atfedildi; isterse saf optimizasyon (ör. rota önbelleği ömrü) ayrı kapı |
+| 4 | Doğal ≥100 normal ticaret (plan 40), Gaia doğal kullanımı (madde 8), yapı savunmalı doğal fetih (plan 20, madde 10) | Doğal gözlem eksik; kural değişikliği ayrı karar |
+| 5 | Plan 39 açılmış yerel kart izi | #114 sınırı aynen |
+| 6 | Paket 8 — basit MP sohbet | **Başlatılmadı** (yeni kullanıcı talimatı gerekir) |
+| 7 | Paket 9 — Kültür ve Medeniyet V3, İnşaat kültürü → `habitatAccess` | Başlatılmadı; plan 22 kültür bağlantısı NOT RUN |
