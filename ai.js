@@ -4571,6 +4571,9 @@ function aiTerraformTick(){
       }
     }
 
+    /* ── 1b. NORMAL (KOLONİ) TERRAFORMU ── HABITAT-KÜLTÜR-HAZIRLIK.0 B3 */
+    aiColonyTerraformTick(e);
+
     /* ── 2. YENİ PROJE ── */
     /* ═══ FAZ 41: TERRAFORM EŞİKLERİ GEVŞETİLDİ ═══
        ÖLÇÜM: 100 yıllık doğal koşuda 0 terraform yapıldı. Eşik
@@ -4614,6 +4617,47 @@ function aiTerraformTick(){
   }
 }
 
+
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 B3 — AI normal (koloni) terraformu. Gaia (ölü dünya) yolu ayrı ve aynen.
+   Gerçek kural motorda: colonyTerraformInfo / startColonyTerraform (t_terra1 → 1 kademe, t_terra2 → 3; +12 yaşanabilirlik; TERRA_STEPS
+   bedel / süre). AI yalnız kendi kolonileri arasında (devlet koloni listesi; galaksi taraması yok), ayda en çok bir iş, aynı anda tek
+   iş, RNG yok. Erteleme: savaş, kriz / kıtlık, eksi enerji geliri, rezerv (bedelden sonra ≥ 600 mineral / 400 enerji), sürmekte iş.
+   Fayda: kapasite (col.cap = round(sz·hab/100·1,5)+3) en az +1 artmalı ve nüfus kapasitenin ≥ %80'inde olmalı (düşük nüfusta bekler);
+   yaşanabilirlik ≥ %88 iken marjinal fayda küçük → yok. Seçim: kapasite kazancı, sonra büyüklük, sonra düşük yaşanabilirlik. */
+const AI_TERRA_RESERVE={min:600,ene:400};
+function aiColonyTerraformPick(e){
+  if(!e||e.dead||e.wild||e.crisisSide||!e.ai)return {why:'ai-dışı'};
+  if(typeof colonyTerraformInfo!=='function'||terraLevelMax(e)<=0)return {why:'araştırma yok'};
+  if(Object.keys(e.war||{}).some(k=>e.war[k]))return {why:'savaş'};
+  if(e.crisis||e.shortage)return {why:'kriz'};
+  if((e.inc?.ene||0)<0)return {why:'eksi enerji'};
+  let best=null;
+  for(const c of e.colonies){
+    const sys=G.sys[c.s],pl=sys?.planets[c.p];
+    if(!pl?.col||pl.owner!==e.id)continue;
+    if(pl.terraJob)return {why:'iş sürüyor'};
+  }
+  for(const c of e.colonies){
+    const sys=G.sys[c.s],pl=sys?.planets[c.p];
+    if(!pl?.col||pl.owner!==e.id||pl.hab||pl.shattered)continue;
+    const info=colonyTerraformInfo(e,sys,pl);
+    if(!info.ok||!info.step)continue;
+    if((e.res.min||0)-info.step.min<AI_TERRA_RESERVE.min||(e.res.ene||0)-info.step.ene<AI_TERRA_RESERVE.ene)continue;
+    const hab=habOf(e,pl);if(hab>=88)continue;
+    const capNow=Math.max(4,Math.round(pl.sz*hab/100*1.5)+3),capNext=Math.max(4,Math.round(pl.sz*Math.min(100,hab+TERRA_BONUS)/100*1.5)+3);
+    const gain=capNext-capNow;if(gain<1)continue;
+    if((pl.col.pop||0)<capNow*.8)continue;
+    const score=gain*1000+(pl.sz||0)*10+(100-hab)/100;
+    if(!best||score>best.score)best={sys,pl,score,gain,hab,lvl:info.lvl};
+  }
+  return best?{sys:best.sys,pl:best.pl,gain:best.gain,hab:best.hab,lvl:best.lvl,why:'kapasite +'+best.gain}:{why:'uygun koloni yok'};
+}
+function aiColonyTerraformTick(e){
+  const pick=aiColonyTerraformPick(e);
+  if(!pick.pl)return pick;
+  const r=startColonyTerraform(e,pick.sys,pick.pl);
+  return r&&r.ok?{ok:true,sys:pick.sys.id,planet:pick.pl.i,why:pick.why}:{why:r?.why||'başlatılamadı'};
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    FAZ 45 — AI HİMAYE TEKLİFİ
