@@ -1,0 +1,238 @@
+{
+ "results": [
+  {
+   "name": "HK0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11605
+  },
+  {
+   "name": "HK-0 · host fikstürü: B başkenti yakınında B'nin iki, C'nin bir Nulllit platformu, habitat yeri; B röle çifti ve Sensör Dizisi",
+   "status": "PASS",
+   "ms": 1630
+  },
+  {
+   "name": "HK-B4 · sensör: misafir B aynasında ikinci halka görünür; C aynasında B'nin sensör kazancı yok",
+   "status": "PASS",
+   "ms": 630
+  },
+  {
+   "name": "HK-B11 · röle hattı: misafir B haritasında kendi iki uçlu hattı çizilir (Save8/RNG aynı); C haritasında yok",
+   "status": "PASS",
+   "ms": 1075
+  }
+ ],
+ "metrics": {
+  "scen": "HK",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 517,
+    "buildMs": 603,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 716,
+    "buildMs": 854,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "HK-0-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 701,
+    "buildMs": 794,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "HK-0-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 939,
+    "buildMs": 1026,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 6.5,
+      "p95": 6.5,
+      "max": 6.5
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 18,
+     "dom": 809,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 53.5,
+       "p95": 53.5,
+       "max": 53.5
+      },
+      "refresh": {
+       "n": 1,
+       "med": 8.3,
+       "p95": 8.3,
+       "max": 8.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 776,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 70.3,
+       "p95": 70.3,
+       "max": 70.3
+      },
+      "refresh": {
+       "n": 1,
+       "med": 9,
+       "p95": 9,
+       "max": 9
+      },
+      "longtask": {
+       "n": 4,
+       "med": 56,
+       "p95": 58,
+       "max": 58
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 786,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 14043,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "hk": {
+   "fx": {
+    "X1": 27,
+    "X2": 36,
+    "X3": 8,
+    "X4": 34,
+    "hp": 0,
+    "siteOk": true,
+    "home": 41,
+    "N": 87,
+    "gained": [
+     78,
+     94,
+     26,
+     83,
+     10,
+     98,
+     23,
+     5
+    ],
+    "fleet": 45,
+    "v2": true
+   },
+   "ring": {
+    "R": 7,
+    "ms": 3,
+    "k0Max": 5,
+    "max": 7,
+    "beyond": 0
+   }
+  },
+  "errors": []
+ }
+}

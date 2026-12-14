@@ -24,8 +24,11 @@ function scenario(o){
     let ally=null;if(o.ally){const Al=G.emps[o.ally[0]];Al.dead=false;Al.ally=Al.ally||{};A.ally=A.ally||{};Al.ally[A.id]=A.ally[Al.id]=true;Al.war[D.id]=D.war[Al.id]=true;
       ally=newFleet(Al,S.id,o.ally[1].map(c=>({c})),'Müttefik');}
     pl.col.shield=o.shield||0;pl.col.garrison=o.garrison||0;if(o.bombard)pl.col.siege=5;
-    const snap=f=>f&&G.fleets.includes(f)?{n:f.ships.length,cls:f.ships.map(s=>s.c).join(','),h:+f.ships.reduce((a,s)=>a+s.h,0).toFixed(4),p:Math.round(fleetPower(f)),g:Math.round(groundPower(f)),w:+f.ships.filter(s=>SHIPS[s.c].rol!=='ordu').reduce((a,s)=>a+s.h,0).toFixed(4)}:null;
-    const ids=[...made,...(ally?[ally]:[])];const before=ids.map(snap);
+    /* TEKNİK-KABUL.0 A1: tehdit sıçraması (bombardCatastrophe +12) artık devlet mods'unu anında yeniler (N=R düzeltmesi).
+       Bu vaka FİLONUN korunmasını sınar; güç, fetih öncesi devlet çarpanıyla ölçülür (gemi/can/kara gücü aynen katı). */
+    const M0={};const pw=f=>{const e=empOf(f),m=e.mods;e.mods=M0[e.id]||m;try{return fleetPower(f);}finally{e.mods=m;}};
+    const snap=f=>f&&G.fleets.includes(f)?{n:f.ships.length,cls:f.ships.map(s=>s.c).join(','),h:+f.ships.reduce((a,s)=>a+s.h,0).toFixed(4),p:Math.round(pw(f)),g:Math.round(groundPower(f)),w:+f.ships.filter(s=>SHIPS[s.c].rol!=='ordu').reduce((a,s)=>a+s.h,0).toFixed(4)}:null;
+    const ids=[...made,...(ally?[ally]:[])];for(const f of ids){const e=empOf(f);if(!M0[e.id])M0[e.id]=JSON.parse(JSON.stringify(e.mods));}const before=ids.map(snap);
     invasionTick();
     const at=ids.map(snap),owner=pl.owner,garr=pl.col.garrison,base=garrisonOf(pl.col,G.emps[pl.owner],pl);
     const rule=(G.fleetJournal||[]).filter(r=>ids.some(f=>f.id===r.fleet)&&r.reason==='rule').map(r=>r.detail||'');

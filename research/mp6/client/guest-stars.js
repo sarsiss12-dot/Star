@@ -98,7 +98,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   'commerce','commerceConvoys','commerceNew','commerceRareShow','commercePropose','commerceConvoy','commerceLocate','commercePort','convoyToggle','strategicMapToggle',   /* TİCARET-AĞI.0 (Codex) */
   'portPickStep','portPickDone','portPickCancel','portPickToggle','portPickForm','portPickFormAuto','portPickDeal','portPickDealAuto','portPickGift','portPickGiftAuto',   /* LİMAN-HARİTA-SEÇİM.0: harita liman seçimi yerel görünüm + taslak; karar host'ta */
   'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewBatch','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
-  'news','shipmentsNews','noteStashAll','bigEmblemsToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
+  'news','shipmentsNews','noteStashAll','bigEmblemsToggle','relayLinksToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
  'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord',
   'inboxEmpire','inboxReturn','inboxFederation','deal','dealAdd','dealRm','dealPledgeDays','dealDiscard','dealBack','peace','vsOpen','vsCancel','vsCounter','fedBallot',
   'fedVoteYes','fedVoteNo','fedVoteNow','fedFoundType','fedFoundSelect','fedFoundEdit','fedFoundEditStop','fedFoundUpdate','fedFoundStart','fedFoundReply','fedFoundCancel','fedFoundFinish',

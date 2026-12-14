@@ -264,6 +264,8 @@ const UI = {
              title="Filo hareketleri ve ralli hatları — ana moddan bağımsız aç/kapat">🚀<span>Radar</span></button>
            <button class="tool fleetNamesBtn${FLEET_NAMES_ON?' on':''}" id="fleetNamesBtn" data-a="fleetNamesToggle"
              aria-pressed="${FLEET_NAMES_ON}" title="Görünen filoların hangi devlete ait olduğunu göster — bağımsız aç/kapat">🏷<span>Filo sahipleri</span></button>
+           <button class="tool relayLinksBtn${RELAY_LINKS_ON?' on':''}" id="relayLinksBtn" data-a="relayLinksToggle"
+             aria-pressed="${RELAY_LINKS_ON}" title="Aktif hiper röle hatları · turkuaz kesik çizgi: iki ucunda kullanabildiğin röle olan doğrudan hiperhat (+%40 hız). Tek uç, inşaat ve görünmeyen yabancı tesis çizilmez">⟿<span>Röle hatları</span></button>
            <button class="tool bigEmblemsBtn${BIG_EMBLEMS_ON?' on':''}" id="bigEmblemsBtn" data-a="bigEmblemsToggle"
              aria-pressed="${BIG_EMBLEMS_ON}" title="Devletin görünür toprağının ortasına saydam büyük arma (filigran) — kapalıyken küçük armalar">🛡<span>Büyük armalar</span></button>
            <button class="tool${View.strategicLabels===false?'':' on'}" id="strategicMapBtn" data-a="strategicMapToggle"
@@ -663,6 +665,13 @@ const UI = {
         say(RADAR_ON
           ? '🚀 Radar açık — filo hareketleri ve ralli hatları görünür'
           : '🚀 Radar kapalı');
+        break;
+      }
+      case 'relayLinksToggle': {   // TEKNİK-KABUL.0 B11
+        RELAY_LINKS_ON=!RELAY_LINKS_ON;RELAY_LINKS_REV++;
+        const b=$('relayLinksBtn');
+        if(b){b.className='tool relayLinksBtn'+(RELAY_LINKS_ON?' on':'');b.setAttribute('aria-pressed',String(RELAY_LINKS_ON));}
+        try { storeSet('stars:relayLinks',RELAY_LINKS_ON?'on':'off'); } catch(e){}
         break;
       }
       case 'bigEmblemsToggle': {   // BETA-RIVAL-BLOCS.0

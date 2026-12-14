@@ -59,11 +59,11 @@ test('C6-4 · kapı çifti: plan varken Dyson önce değil; enerji acil → Dyso
  const h=mk();
  const o=J(h,`(()=>{E.megaWill=true;for(const k of Object.keys(TECHS).slice(0,14))E.techs[k]=1;
    const col=G.sys[0].planets[0].col;const tpl=JSON.parse(JSON.stringify(col));
-   const p5=G.sys[5].planets[0];p5.col=Object.assign(JSON.parse(JSON.stringify(tpl)),{e:E.id});E.colonies.push({s:5,p:0});
+   const p5=G.sys[5].planets[0];const own5=p5.owner;p5.col=JSON.parse(JSON.stringify(tpl));p5.owner=E.id;E.colonies.push({s:5,p:0});   /* TEKNİK-KABUL.0 C9: gerçek koloni biçimi (sahip p.owner; col.e alanı oyunda yok) */
    const home=pick(0);const plan=aiEconomyPlan(E);const keep=plan.rows.ene.urgency;
    const real=aiEconomyPlan;aiEconomyPlan=e=>{const p=real(e);p.rows.ene.urgency=3;return p;};const urgent=pick(0);aiEconomyPlan=real;
-   p5.col=null;E.colonies=E.colonies.filter(c=>c.s!==5);const noFar=pick(0);
-   p5.col=Object.assign(JSON.parse(JSON.stringify(tpl)),{e:E.id});E.colonies.push({s:5,p:0});G.cfg.gates=false;const off=pick(0);G.cfg.gates=true;
+   p5.col=null;p5.owner=own5;E.colonies=E.colonies.filter(c=>c.s!==5);const noFar=pick(0);
+   p5.col=JSON.parse(JSON.stringify(tpl));p5.owner=E.id;E.colonies.push({s:5,p:0});G.cfg.gates=false;const off=pick(0);G.cfg.gates=true;
    return {home,urgent,noFar,off,keep};})()`);
  assert.equal(o.home,'kapi','başkentte iki uç planı');assert.equal(o.urgent,'dyson','enerji acil');
  assert.notEqual(o.noFar,'kapi','uzak ikinci uç yok');assert.notEqual(o.off,'kapi','kapılar kapalı');

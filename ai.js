@@ -3431,7 +3431,7 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
   /* C6: röle yalnız gerçek trafikli hatta, iki uç planıyla (aiRelayPlan): karşı ucu röleli bacağı tamamlar ya da karşı uç da bu devletçe
      kurulabilir ve iki röle bütçesi var. Her geçilen sisteme röle yok. */
   if(allowed('role')&&karsilar('role')&&aiRelayPlan(e,sys))oncelik.push('role');
-  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: dizi artık kurulduğu sistemden +1 hiperyol yerel görüş verir. AI yalnız gerçek ek görüş (şu an
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: dizi artık kurulduğu sistemden +3 hiperyol (TEKNİK-KABUL.0 B12; ilk sürüm +1) yerel görüş verir. AI yalnız gerçek ek görüş (şu an
      görmediği, kendine ait olmayan sistem) varsa diker; zaten görülen kapsamada israf yok. Sahipsizde ileri ikmal de sürer. */
   oncelik.push('karakol');if(allowed('sensor')&&karsilar('sensor')&&aiSensorGain(e,sys)>0)oncelik.push('sensor');
 
@@ -3498,19 +3498,19 @@ function aiGatePlan(e,sys,plan){
  const own=[];for(const s of G.sys)if(s.id!==sys.id&&s.owner===e.id&&(s.built?.kapi===e.id||pend.has(s.id)))own.push(s);
  if(own.length%2===1){const hops=aiHopsFrom(sys.id);const lone=own.filter(s=>(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS).sort((a,b)=>hops.get(b.id)-hops.get(a.id)||a.id-b.id)[0];
   return lone?{completes:true,partner:lone.id,hops:hops.get(lone.id)}:null;}
- const hub=sys.id===e.home||hasYard(sys)||sys.planets.some(p=>p.col&&p.col.e===e.id);if(!hub)return null;
+ const hub=sys.id===e.home||hasYard(sys)||sys.planets.some(p=>p.col&&p.owner===e.id);if(!hub)return null;   /* TEKNİK-KABUL.0 C9: koloninin sahibi p.owner (col.e alanı yok → yeni çift hiç başlamıyordu) */
  const c=structCost(e,'kapi');if(!Object.keys(c).every(r=>(e.res[r]||0)>=c[r]*2.04))return null;
  const hops=aiHopsFrom(sys.id);
- const far=G.sys.filter(s=>s.id!==sys.id&&s.owner===e.id&&(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS&&s.planets.some(p=>p.col&&p.col.e===e.id)&&structAllowed(e,s,'kapi'))
+ const far=G.sys.filter(s=>s.id!==sys.id&&s.owner===e.id&&(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS&&s.planets.some(p=>p.col&&p.owner===e.id)&&structAllowed(e,s,'kapi'))
   .sort((a,b)=>hops.get(b.id)-hops.get(a.id)||a.id-b.id)[0];
  return far?{completes:false,partner:far.id,hops:hops.get(far.id)}:null;
 }
 
-/* B4: bu sistemde Sensör Dizisi kurulursa AI'ın ŞU AN görmediği, kendisine ait olmayan kaç sistemi görür (kanonik menzil + 1, bulutsu
+/* B4: bu sistemde Sensör Dizisi kurulursa AI'ın ŞU AN görmediği, kendisine ait olmayan kaç sistemi görür (kanonik menzil + SENSOR_ARRAY_BONUS, bulutsu
    kuralı aynı). Salt okunur; AI yalnız kendi bilgisini (aiView görünürlüğü) kullanır. */
 function aiSensorGain(e,sys){
   if(!sys||sys.built?.sensor!==undefined||sys.owner>=0&&sys.owner!==e.id)return 0;
-  const visible=aiView(e).ctx.visible,range=2+(e.mods.sensor|0);let n=0;
+  const visible=aiView(e).ctx.visible,range=1+SENSOR_ARRAY_BONUS+(e.mods.sensor|0);let n=0;   /* TEKNİK-KABUL.0 B12: kanonik menzil + 3 */
   for(const id of sensorRangeVision([[sys.id,range]]))if(!visible.has(id)&&G.sys[id].owner!==e.id)n++;
   return n;
 }
@@ -3548,7 +3548,10 @@ function aiConstructionCandidate0(e,f,budget){
   if(key==='tersane_h'&&!inventory.yards.length)benefit+=25;
   if(key==='karakol')benefit+=5; // claim has a real access benefit, no fabricated income
   if(key==='role'){const rp=aiRelayPlan(e,sy);if(rp)benefit+=rp.traffic*(rp.completes?3:1.5);}
-  if(key==='kapi'){const gp=aiGatePlan(e,sy,plan);if(gp)benefit+=gp.hops*(gp.completes?4:2);}
+  if(key==='kapi'){const gp=aiGatePlan(e,sy,plan);if(gp)benefit+=gp.hops*(gp.completes?4:2);
+   /* TEKNİK-KABUL.0 C9b: aiPickStruct tek kalmış kendi kapısının çiftini Dyson'dan önce seçer; sıralama aynı kuralı izler: tamamlayan
+      uç Dyson'un kendi fayda terimini de alır. Eskiden her Dyson adayı (45) tamamlayan kapıyı (sıçrama×4) geçiyor, ilk kapı yalnız kalıyordu. */
+   if(gp&&gp.completes)benefit+=45*(1+plan.rows.ene.urgency/8);}
   const distance=dist(G.sys[f.sys],sy),score=benefit*20+(record.owner===e.id?40:0)-distance*.2-(cost.min||0)*.03-(cost.ala||0)*.08;
   candidates.push({sy,key,score,cost});
  }

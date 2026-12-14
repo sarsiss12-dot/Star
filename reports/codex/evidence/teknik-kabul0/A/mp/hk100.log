@@ -1,0 +1,19 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":846,"buildMs":880,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":952,"buildMs":985,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":4.1,"p95":4.1,"max":4.1},"longtask":{"n":0},"heapMB":19,"dom":809,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":31.7,"p95":31.7,"max":31.7},"refresh":{"n":1,"med":6.8,"p95":6.8,"max":6.8},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":59.2,"p95":59.2,"max":59.2},"refresh":{"n":1,"med":3.4,"p95":3.4,"max":3.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":16,"dom":786,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS HK0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"HK-0-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":696,"buildMs":748,"diff":[],"leak":[]}
+SYNC {"label":"HK-0-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":838,"buildMs":888,"diff":[],"leak":[]}
+PASS HK-0 · host fikstürü: B başkenti yakınında B'nin iki, C'nin bir Nulllit platformu, habitat yeri; B röle çifti ve Sensör Dizisi
+PASS HK-A1 · B gerçek SÖK düğmesi + onay penceresi: host'ta tesis kalkar, iade yok, tek sonuç; misafir kartında düğme kalkar
+PASS HK-A2 · structDismantle güvenliği: başkasının tesisi, bayat hedef, beyaz liste dışı yapı reddedilir; Save8 değişmez
+PASS HK-A3 · hat kesintisi: B'nin hattı kesikken komut gönderilemez; hat gelince tek söküm, aynı cid ile yeniden gönderim ikinci etki üretmez
+PASS HK-D7 · habitat komutu (eski / kötü niyetli istemci) gerekçeyle reddedilir, bedel yok; misafir kartında kilit satırı
+PASS HK-B4 · sensör: misafir B aynasında ikinci halka görünür; C aynasında B'nin sensör kazancı yok
+PASS HK-C5 · röle: misafirin move emri iki ucu röleli kendi hattında ×1,4 bacak hızıyla ilerler ve varır
+PASS HK-B11 · röle hattı: misafir B haritasında kendi iki uçlu hattı çizilir (Save8/RNG aynı); C haritasında yok
+SYNC {"label":"HK-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":145,"buildMs":209,"diff":[],"leak":[]}
+SYNC {"label":"HK-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":286,"buildMs":337,"diff":[],"leak":[]}
+PASS HK-K · kayıt → yeni oda: sökülen tesisler yok, C tesisi / röle / sensör yerinde, habitat hâlâ kapalı
+GEÇEN: 10 KALAN: 0
+EXIT 0

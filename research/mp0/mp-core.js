@@ -85,7 +85,7 @@ function actorVision(e){
   for(const s of G.sys){if(s.owner===e.id)q.push({id:s.id,d:0});if(typeof sensorStructSeed==='function'&&sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id&&f.sys>=0)q.push({id:f.sys,d:0});
   /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: Sensör Dizisi varsa motorun kanonik çok kaynaklı görüşü (updateVision ile aynı); yoksa eski BFS aynen */
-  if(arrays.length)return sensorRangeVision(q.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+1])));
+  if(arrays.length)return sensorRangeVision(q.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+(typeof SENSOR_ARRAY_BONUS==='number'?SENSOR_ARRAY_BONUS:1)])));   /* TEKNİK-KABUL.0 B12: motorun tek sabiti */
   const seen=new Set();
   while(q.length){const {id,d}=q.shift();if(seen.has(id)&&d>0)continue;seen.add(id);
     if(d<sensor&&!G.sys[id].nebulaS)for(const l of G.sys[id].lanes)if(!seen.has(l))q.push({id:l,d:d+1});}

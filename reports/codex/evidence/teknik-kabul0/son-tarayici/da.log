@@ -1,0 +1,94 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":190,"buildMs":232,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":298,"buildMs":349,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":8.4,"p95":8.4,"max":8.4},"longtask":{"n":0},"heapMB":19,"dom":809,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":40.2,"p95":40.2,"max":40.2},"refresh":{"n":1,"med":1.8,"p95":1.8,"max":1.8},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":46.3,"p95":46.3,"max":46.3},"refresh":{"n":1,"med":3,"p95":3,"max":3},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":786,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS DA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+TRACE {"label":"DA0","day":1.32,"worldRev":8,"g":{"B":[1,1,3,3,3,1.32],"C":[1,1,2,2,2,1.32]}}
+PASS DA0 başlangıç imzası: oda kodu, B / C devlet ve oyuncu kimlikleri, iki koltuk; ölçüm kancaları (salt okunur)
+TRACE {"label":"A1-kesik","day":1.32,"worldRev":8,"g":{"B":[-1,0,3,3,3,1.32],"C":[1,1,2,2,2,1.32]}}
+SYNC {"label":"A1","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":763,"buildMs":813,"diff":[],"leak":[]}
+SYNC {"label":"A1","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":862,"buildMs":901,"diff":[],"leak":[]}
+TRACE {"label":"A1-dönüş","day":1.32,"worldRev":9,"g":{"B":[1,1,5,5,5,1.32],"C":[1,1,2,2,2,1.32]}}
+ORDER {"label":"A1 ilk tersane emri (dönüş sonrası)","kind":"ship","ship":"Koloni Gemisi","ack":{"status":"ok","code":null,"cid":"j1_1_kgfe7yaf2t"},"tAckMs":709,"tHostQueueMs":558,"tGuestYardMs":902,"q0":0,"q1":1,"paid":{"ala":60,"min":265},"cost":{"ala":60,"min":265},"hostCmds":1}
+SYNC {"label":"A1-emir","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":151,"buildMs":210,"diff":[],"leak":[]}
+SYNC {"label":"A1-emir","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":260,"buildMs":303,"diff":[],"leak":[]}
+PASS A1 B hattı 4 s kesilir → aynı kod / devlet / oyuncu, ikinci koltuk yok, kesikte host'a komut gitmez, ayna eşit; ilk gerçek tersane emri tam bir kez
+TRACE {"label":"A2-kesik","day":11.32,"worldRev":25,"g":{"B":[-1,0,6,6,7,1.32],"C":[1,1,4,4,4,1.32]}}
+SYNC {"label":"A2","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":100,"buildMs":122,"diff":[],"leak":[]}
+SYNC {"label":"A2","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":172,"buildMs":224,"diff":[],"leak":[]}
+TRACE {"label":"A2-dönüş","day":11.32,"worldRev":26,"g":{"B":[1,1,9,9,9,11.32],"C":[1,1,5,5,5,11.32]}}
+ORDER {"label":"A2 yanıt kaybı + aynı cid","kind":"shipResend","cid":"j1_3_93skupk0hi","lost":true,"again":{"ok":true,"cid":"j1_3_93skupk0hi"},"rep":[{"status":"ok","dup":true,"code":null}],"q0":2,"q1":3,"paid":{"ala":60,"min":265},"dropped":["j1_3_93skupk0hi"],"hostCmds":2,"answers":[{"status":"ok","dup":true}]}
+SYNC {"label":"A2-tekrar","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":66,"buildMs":82,"diff":[],"leak":[]}
+SYNC {"label":"A2-tekrar","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":127,"buildMs":151,"diff":[],"leak":[]}
+PASS A2 komut + sessiz ölüm + 30 s kopukluk (host 10 gün) → aynı devlet, en yeni ayna; bekleyen cid aynı cid ile tekrar: tek uygulama, açık yanıt; yanıt kaybı + aynı cid
+SYNC {"label":"A7-önce","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":413,"buildMs":443,"diff":[],"leak":[]}
+SYNC {"label":"A7-önce","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":518,"buildMs":556,"diff":[],"leak":[]}
+TRACE {"label":"A7-kesik","day":41.32,"worldRev":65,"g":{"B":[-1,0,11,11,11,11.32],"C":[1,1,8,8,8,31.32]}}
+SYNC {"label":"A7-sonra","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":675,"buildMs":707,"diff":[],"leak":[]}
+SYNC {"label":"A7-sonra","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":745,"buildMs":764,"diff":[],"leak":[]}
+SYNC {"label":"A7-karar","who":"B","e":1,"rev":[14,14],"mirrorEq":true,"revMs":506,"buildMs":542,"diff":[],"leak":[]}
+SYNC {"label":"A7-karar","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":589,"buildMs":605,"diff":[],"leak":[]}
+PASS A7 oyuncuya özel olay / teklif / host üretimi kopma öncesi ve sonrası: kendi kartı kendinde, ötekinde yok; karar ve kabul tam bir kez
+SYNC {"label":"A3-sekme","who":"B","e":1,"rev":[16,16],"mirrorEq":true,"revMs":477,"buildMs":517,"diff":[],"leak":[]}
+SYNC {"label":"A3-sekme","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":577,"buildMs":625,"diff":[],"leak":[]}
+TRACE {"label":"A3-sekme","day":41.32,"worldRev":72,"g":{"B":[1,1,16,16,16,41.32],"C":[1,1,11,11,11,41.32]}}
+TRACE {"label":"A3-dondurulmuş","day":46.32,"worldRev":78,"g":{"C":[1,1,13,13,13,46.32]}}
+SYNC {"label":"A3-ön plan","who":"B","e":1,"rev":[17,17],"mirrorEq":true,"revMs":88,"buildMs":140,"diff":[],"leak":[]}
+SYNC {"label":"A3-ön plan","who":"C","e":2,"rev":[13,13],"mirrorEq":true,"revMs":182,"buildMs":199,"diff":[],"leak":[]}
+TRACE {"label":"A3-ön plan","day":46.32,"worldRev":79,"g":{"B":[1,1,17,17,17,46.32],"C":[1,1,13,13,13,46.32]}}
+ORDER {"label":"A3 ön plan sonrası tersane dokunuşu","kind":"ship","ship":"Koloni Gemisi","ack":{"status":"ok","code":null,"cid":"j1_8_iwsl4vnmar"},"tAckMs":302,"tHostQueueMs":305,"tGuestYardMs":571,"q0":2,"q1":3,"paid":{"ala":60,"min":265},"cost":{"ala":60,"min":265},"hostCmds":1}
+SYNC {"label":"A3-emir","who":"B","e":1,"rev":[18,18],"mirrorEq":true,"revMs":122,"buildMs":165,"diff":[],"leak":[]}
+SYNC {"label":"A3-emir","who":"C","e":2,"rev":[14,14],"mirrorEq":true,"revMs":211,"buildMs":264,"diff":[],"leak":[]}
+PASS A3 B sekmesi kapanır → aynı profilde yeni sekme aynı kodla aynı devlet; arka plan / ön plan (CDP frozen → active, host 5 gün): harita, gün, filolar, kontroller
+TRACE {"label":"A4-host-yok","day":49.42,"worldRev":87,"g":{"B":[1,0,20,20,21,48.45],"C":[1,0,16,16,17,48.45]}}
+SYNC {"label":"A4","who":"B","e":1,"rev":[24,24],"mirrorEq":true,"revMs":622,"buildMs":649,"diff":[],"leak":[]}
+SYNC {"label":"A4","who":"C","e":2,"rev":[20,20],"mirrorEq":true,"revMs":665,"buildMs":682,"diff":[],"leak":[]}
+TRACE {"label":"A4-dönüş","day":49.72,"worldRev":90,"g":{"B":[1,1,24,23,24,49.55],"C":[1,1,20,19,20,49.62]}}
+ORDER {"label":"A4 host dönüşü sonrası ilk filo emri","kind":"move","plan":{"fleet":4,"from":41,"to":21,"hops":2},"r":{"status":"ok","code":null,"ms":21,"cid":"j1_9_p0vvmemfk2"},"probe":true,"hostCmds":1,"fleet":{"sys":41,"path":[87,21],"mv":null}}
+SYNC {"label":"A4-emir","who":"B","e":1,"rev":[25,25],"mirrorEq":true,"revMs":196,"buildMs":224,"diff":[],"leak":[]}
+SYNC {"label":"A4-emir","who":"C","e":2,"rev":[20,20],"mirrorEq":true,"revMs":273,"buildMs":306,"diff":[],"leak":[]}
+PASS A4 host hattı 6 s kesilir (2×): misafirler host yok görür, komut yerelde reddedilir, sahte sonuç yok, host zamanı durur; aynı odaya dönüş, B / C eşit, ilk filo emri tam bir kez
+ORDER {"label":"A6 filo emri @0s","kind":"move","plan":{"fleet":5,"from":36,"to":67,"hops":2},"r":{"status":"ok","code":null,"ms":33,"cid":"j1_10_67dyvocokm"},"probe":true,"hostCmds":1,"fleet":{"sys":36,"path":[8,67],"mv":null}}
+TRACE {"label":"A6 @0s","day":50.39,"worldRev":98,"g":{"B":[1,1,26,25,26,49.72],"C":[1,1,20,20,20,49.72]}}
+TRACE {"label":"A6 @5s","day":60.47,"worldRev":108,"g":{"B":[1,1,33,33,33,60.24],"C":[1,1,28,28,28,60.34]}}
+TRACE {"label":"A6 @10s","day":67.76,"worldRev":115,"g":{"B":[1,1,39,39,39,67.08],"C":[1,1,34,34,34,67.09]}}
+TRACE {"label":"A6 @15s","day":71.79,"worldRev":119,"g":{"B":[1,1,43,43,43,71.08],"C":[1,1,38,38,38,71.08]}}
+TRACE {"label":"A6 @21s","day":75.84,"worldRev":123,"g":{"B":[1,1,47,47,47,75.09],"C":[1,1,42,42,42,75.09]}}
+TRACE {"label":"A6 @26s","day":79.91,"worldRev":127,"g":{"B":[1,1,51,51,51,79.08],"C":[1,1,46,46,46,79.08]}}
+TRACE {"label":"A6 @31s","day":83.93,"worldRev":131,"g":{"B":[1,1,55,55,55,83.09],"C":[1,1,50,50,50,83.09]}}
+TRACE {"label":"A6 @36s","day":87.96,"worldRev":135,"g":{"B":[1,1,59,59,59,87.08],"C":[1,1,54,54,54,87.08]}}
+TRACE {"label":"A6 @41s","day":92,"worldRev":139,"g":{"B":[1,1,63,63,63,91.09],"C":[1,1,58,58,58,91.09]}}
+TRACE {"label":"A6 @46s","day":96.01,"worldRev":143,"g":{"B":[1,1,67,67,67,95.08],"C":[1,1,62,62,62,95.08]}}
+TRACE {"label":"A6 @51s","day":100.06,"worldRev":147,"g":{"B":[1,1,71,71,71,99.08],"C":[1,1,66,66,66,99.08]}}
+TRACE {"label":"A6 @56s","day":104.1,"worldRev":152,"g":{"B":[1,1,76,76,76,104.09],"C":[1,1,71,71,71,104.09]}}
+ORDER {"label":"A6 filo emri @61s","kind":"move","plan":{"fleet":4,"from":21,"to":67,"hops":2},"r":{"status":"ok","code":null,"ms":18,"cid":"j1_11_d4yu2b3ic7"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[8,67],"mv":8}}
+TRACE {"label":"A6 @61s","day":108.41,"worldRev":158,"g":{"B":[1,1,80,80,80,108.09],"C":[1,1,75,75,75,108.09]}}
+TRACE {"label":"A6 @66s","day":112.46,"worldRev":162,"g":{"B":[1,1,85,85,85,112.09],"C":[1,1,80,80,80,112.09]}}
+TRACE {"label":"A6 @71s","day":116.5,"worldRev":166,"g":{"B":[1,1,89,89,89,116.08],"C":[1,1,84,84,84,116.08]}}
+TRACE {"label":"A6 @76s","day":120.56,"worldRev":170,"g":{"B":[1,1,93,93,93,120.07],"C":[1,1,88,88,88,120.07]}}
+TRACE {"label":"A6 @82s","day":129.64,"worldRev":179,"g":{"B":[1,1,99,98,99,129.54],"C":[1,1,97,97,97,129.07]}}
+TRACE {"label":"A6 @93s","day":133.7,"worldRev":183,"g":{"B":[1,1,103,103,103,133.07],"C":[1,1,101,101,101,133.07]}}
+TRACE {"label":"A6 @98s","day":137.74,"worldRev":187,"g":{"B":[1,1,107,107,107,137.07],"C":[1,1,105,105,105,137.07]}}
+TRACE {"label":"A6 @103s","day":141.79,"worldRev":191,"g":{"B":[1,1,111,111,111,141.08],"C":[1,1,109,109,109,141.08]}}
+TRACE {"label":"A6 @108s","day":145.82,"worldRev":195,"g":{"B":[1,1,115,115,115,145.07],"C":[1,1,113,113,113,145.07]}}
+TRACE {"label":"A6 @113s","day":149.86,"worldRev":199,"g":{"B":[1,1,119,119,119,149.07],"C":[1,1,117,117,117,149.07]}}
+TRACE {"label":"A6 @118s","day":153.86,"worldRev":203,"g":{"B":[1,1,123,123,123,153.05],"C":[1,1,121,121,121,153.05]}}
+ORDER {"label":"A6 filo emri @123s","kind":"move","plan":{"fleet":4,"from":67,"to":36,"hops":2},"r":{"status":"ok","code":null,"ms":16,"cid":"j1_12_xavqljc7n2"},"probe":true,"hostCmds":1,"fleet":{"sys":-1,"path":[8,36],"mv":8}}
+TRACE {"label":"A6 @123s","day":158.04,"worldRev":209,"g":{"B":[1,1,128,128,128,157.9],"C":[1,1,126,126,126,157.9]}}
+TRACE {"label":"A6 @128s","day":165.3,"worldRev":217,"g":{"B":[1,1,136,136,136,165.04],"C":[1,1,134,134,134,165.04]}}
+TRACE {"label":"A6 @137s","day":169.36,"worldRev":221,"g":{"B":[1,1,140,140,140,169.04],"C":[1,1,138,138,138,169.04]}}
+TRACE {"label":"A6 @143s","day":173.42,"worldRev":225,"g":{"B":[1,1,144,144,144,173.05],"C":[1,1,142,142,142,173.05]}}
+TRACE {"label":"A6 @148s","day":177.48,"worldRev":229,"g":{"B":[1,1,148,148,148,177.05],"C":[1,1,146,146,146,177.05]}}
+TRACE {"label":"A6 @153s","day":181.52,"worldRev":233,"g":{"B":[1,1,152,152,152,181.05],"C":[1,1,150,150,150,181.05]}}
+TRACE {"label":"A6 @158s","day":185.56,"worldRev":237,"g":{"B":[1,1,156,156,156,185.05],"C":[1,1,154,154,154,185.05]}}
+TRACE {"label":"A6 @163s","day":189.61,"worldRev":241,"g":{"B":[1,1,160,160,160,189.05],"C":[1,1,158,158,158,189.05]}}
+TRACE {"label":"A6 @168s","day":193.65,"worldRev":245,"g":{"B":[1,1,164,164,164,193.05],"C":[1,1,162,162,162,193.05]}}
+TRACE {"label":"A6 @173s","day":197.72,"worldRev":249,"g":{"B":[1,1,168,168,168,197.05],"C":[1,1,166,166,166,197.05]}}
+TRACE {"label":"A6 @178s","day":201.74,"worldRev":253,"g":{"B":[1,1,172,172,172,201.04],"C":[1,1,170,170,170,201.04]}}
+SYNC {"label":"A6-son","who":"B","e":1,"rev":[177,177],"mirrorEq":true,"revMs":735,"buildMs":752,"diff":[],"leak":[]}
+SYNC {"label":"A6-son","who":"C","e":2,"rev":[175,175],"mirrorEq":true,"revMs":800,"buildMs":827,"diff":[],"leak":[]}
+A6 {"minutes":3,"samples":34,"stalls":[],"longStalls":[],"moves":["ok","ok","ok"],"maxDayLag":{"B":0.98,"C":0.98},"hostDays":[50.39,201.74]}
+PASS A6 saha belirtisi denemesi (harita durur / filo gitmez / kart gelmez): host gerçek döngüde, 5 s iz, dakikada bir filo emri, ortada B kopması, host karar penceresi
+SYNC {"label":"A5","who":"B","e":1,"rev":[177,177],"mirrorEq":true,"revMs":88,"buildMs":108,"diff":[],"leak":[]}
+SYNC {"label":"A5","who":"C","e":2,"rev":[175,175],"mirrorEq":true,"revMs":157,"buildMs":204,"diff":[],"leak":[]}
+PASS A5 aynı profil ikinci sekme → tek koltuk, çift ödeme yok; kimliksiz üçüncü profil X ve sahte jetonlu X B'nin devletini alamaz
+GEÇEN: 9 KALAN: 0

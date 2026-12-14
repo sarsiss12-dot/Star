@@ -1,0 +1,11 @@
+browser-cikarim-terraform0-sp EXIT 0 GEÇEN: 16 KALAN: 0
+browser-event-hud-konum0 EXIT 0 
+browser-fed-harita-ticaret-ux0 EXIT 0 GEÇEN: 48 KALAN: 0
+browser-filo-hizli-secim0 EXIT 0 
+browser-ozel-materyal-ekonomisi0 EXIT 0 GEÇEN: 12 KALAN: 0
+browser-galaktik-borsa-v2 EXIT 0 
+browser-mobile-hud0 EXIT 1 
+browser-bgreturn-galaxy0 EXIT 0 GEÇEN: 14 KALAN: 0
+browser-96h10 EXIT 0 
+B13DONE
+browser-mobile-hud0: K0 (3bd83503) ve aday aynı FAIL 'çakışan olay kartı geçici bildirimlerin üzerinde' (aynı ortam, 2 aday + 1 K0 koşusu) — K0'da var olan, bu paketle ilgisiz.

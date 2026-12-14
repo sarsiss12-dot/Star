@@ -1,0 +1,276 @@
+{
+ "results": [
+  {
+   "name": "CTT0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 12506
+  },
+  {
+   "name": "CTT-0 · host fikstürü: B başkenti yaşanabilir sınıf + İklim / Gaia Mühendisliği; B'nin taradığı (C'nin taramadığı) ölü dünya",
+   "status": "PASS",
+   "ms": 1625
+  },
+  {
+   "name": "CTT-1 · B koloni kartında gerçek dokunuş: misafir yerel ödeme / iş yazmaz, \"host onayı bekleniyor\"; host tek iş + tek ödeme; misafir kartı %0 / 14 ay",
+   "status": "PASS",
+   "ms": 2872
+  },
+  {
+   "name": "CTT-2 · aynı cid tekrarı ikinci iş / ödeme açmaz; farklı cid \"zaten sürüyor\" reddi, durum aynı",
+   "status": "PASS",
+   "ms": 390
+  },
+  {
+   "name": "CTT-3 · ilerleme yalnız host ayında: duraklatılmışken gerçek zaman ilerletmez; 2 ay sonra misafir %14 / 12 ay",
+   "status": "PASS",
+   "ms": 3821
+  },
+  {
+   "name": "CTT-4 · tamamlanma: kademe 1, bildirim yalnız B listesinde ve bir kez; C ve host görmez",
+   "status": "PASS",
+   "ms": 8900
+  },
+  {
+   "name": "CTT-5 · Gaia: B ölü dünya kartında gerçek dokunuş; tek ödeme, ayrı çubuk %0 / 5 yıl; aynada uyuyan riski yok",
+   "status": "PASS",
+   "ms": 2618
+  },
+  {
+   "name": "CTT-6 · C yetkisiz: B kolonisinde koloni terraformu ve teknolojisiz Gaia reddedilir; durum aynı; C aynasında B işi yok",
+   "status": "PASS",
+   "ms": 1315
+  },
+  {
+   "name": "CTT-7 · kayıt → yeni oda: Gaia projesi aynı, bildirim tekrarlanmaz, ilerleme bir ay = bir adım",
+   "status": "PASS",
+   "ms": 13073
+  }
+ ],
+ "metrics": {
+  "scen": "CTT",
+  "conf": {
+   "size": "s500",
+   "ai": 16,
+   "seed": 404,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 408,
+    "buildMs": 502,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 617,
+    "buildMs": 697,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "CTT-0-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 656,
+    "buildMs": 738,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "CTT-0-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 886,
+    "buildMs": 953,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "CTT-7-yeni-oda",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 222,
+    "buildMs": 284,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "CTT-7-yeni-oda",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 413,
+    "buildMs": 499,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 18.3,
+      "p95": 18.3,
+      "max": 18.3
+     },
+     "longtask": {
+      "n": 7,
+      "med": 58,
+      "p95": 88,
+      "max": 88
+     },
+     "heapMB": 26,
+     "dom": 811,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 51.9,
+       "p95": 77.2,
+       "max": 77.2
+      },
+      "refresh": {
+       "n": 2,
+       "med": 1.9,
+       "p95": 1.9,
+       "max": 1.9
+      },
+      "longtask": {
+       "n": 7,
+       "med": 54,
+       "p95": 87,
+       "max": 87
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 25,
+      "dom": 770,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 29,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 3,
+       "med": 66.2,
+       "p95": 99,
+       "max": 99
+      },
+      "refresh": {
+       "n": 1,
+       "med": 6.1,
+       "p95": 6.1,
+       "max": 6.1
+      },
+      "longtask": {
+       "n": 3,
+       "med": 55,
+       "p95": 64,
+       "max": 64
+      },
+      "builds": 3,
+      "deltas": 2,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 19,
+      "dom": 777,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 26,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 11543,
+  "actualWorld": {
+   "seed": 404,
+   "size": "s500",
+   "systems": 500,
+   "states": 19
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "ctt": {
+   "fx": {
+    "home": 75,
+    "pi": 0,
+    "D": 267,
+    "di": 0,
+    "hab": 38
+   },
+   "cid": null
+  },
+  "errors": []
+ }
+}

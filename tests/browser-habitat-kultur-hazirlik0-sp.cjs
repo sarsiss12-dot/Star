@@ -2,7 +2,7 @@
 /* HABITAT-KÜLTÜR-HAZIRLIK.0 — gerçek Chromium kabulü (tek oyunculu), 800×360 / 844×390 / 915×412 dokunma + 1280×720 fare.
    A1 söküm: kendi yörünge çıkarıcısında 🛰 SÖK düğmesine GERÇEK dokunuş → onay penceresi (iade yok) → SÖK → tesis kalkar, bedel iade
       edilmez, tek bildirim; çatışmalı sistemde düğme pasif + gerekçe, dokunuş pencere açmaz, tesis kalır.
-   B4 sensör: kendi sistemindeki Sensör Dizisi yalnız o kaynaktan +1 hiperhat görüş verir (G.vis büyür, ikinci halka görünür).
+   B4 sensör: kendi sistemindeki Sensör Dizisi yalnız o kaynaktan +3 hiperhat görüş verir (TEKNİK-KABUL.0 B12; G.vis büyür, dördüncü halka görünür, beşinci görünmez).
    C5 röle / kapı: iki ucu röleli doğrudan hatta gerçek filo yolculuğu daha kısa, tek röle kısaltmaz, kapı bacağı röle bonusu almaz;
       UZAY YAPILARI kartında yeni açıklama.
    D7–D9 habitat: t_habitat olsa da yeni habitat düğmesi yok, kilit satırı "Yeni habitat: İnşaat kültürü ile açılacak"; bayat eylem de
@@ -92,13 +92,17 @@ async function run(browser){
     assert.equal(a.kept,0);assert.equal(a.modal,false);
     await page.screenshot({path:path.join(out,'soku-ret-'+tag+'.png')});
    });
-   await test('B4 '+tag+' sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem)',async()=>{
+   await test('B4 '+tag+' sensör: kendi sistemindeki Sensör Dizisi +3 hiperhat görüş; ikinci ve dördüncü halka görünür, beşinci görünmez (bulutsu dışı sistem)',async()=>{
     /* seed 11 başkenti bulutsuda (yalnız kendini görür — değişmeyen kural); dizi bulutsu dışı komşu kendi sisteme kurulur */
     const v=await page.evaluate(h0=>{const h=G.sys[h0].lanes.find(l=>!G.sys[l].nebulaS);territoryOwnerSet(G.sys[h],0);const s=G.sys[h];s.built=s.built||{};delete s.built.sensor;G._structAt=-1;updateVision();const before=new Set(G.vis);
      s.built.sensor=0;G._structAt=-1;updateVision();const after=new Set(G.vis);const gained=[...after].filter(x=>!before.has(x));
      const ring2=G.sys[h].lanes.flatMap(l=>G.sys[l].lanes).filter(x=>x!==h&&!G.sys[h].lanes.includes(x));
-     return {b:before.size,a:after.size,gained:gained.length,inRing2:gained.filter(x=>ring2.includes(x)).length,lost:[...before].filter(x=>!after.has(x)).length};},fx.home);
+     /* TEKNİK-KABUL.0 B12: yerel +3 → kaynaktan R=4+mods.sensor sıçrama; R. halkada kazanım, R+1 ve ötesinde yok. */
+     const dist=new Map([[h,0]]),q=[h];while(q.length){const x=q.shift();for(const l of G.sys[x].lanes)if(!dist.has(l)){dist.set(l,dist.get(x)+1);q.push(l);}}
+     const R=1+(typeof SENSOR_ARRAY_BONUS==='number'?SENSOR_ARRAY_BONUS:1)+(G.p.mods.sensor|0);
+     return {b:before.size,a:after.size,gained:gained.length,inRing2:gained.filter(x=>ring2.includes(x)).length,R,atR:gained.filter(x=>dist.get(x)===R).length,beyond:gained.filter(x=>dist.get(x)>R).length,lost:[...before].filter(x=>!after.has(x)).length};},fx.home);
     assert.ok(v.a>v.b,'görüş büyümedi');assert.ok(v.inRing2>0,'ikinci halka');assert.equal(v.lost,0);
+    assert.ok(v.R>=4,'menzil 4+ (K0: 2)');assert.ok(v.atR>0,'R. (dördüncü+) halka görünür');assert.equal(v.beyond,0,'R+1 ötesi görünmez');
     await page.evaluate(h=>{showSys(h);},fx.home);await page.screenshot({path:path.join(out,'sensor-'+tag+'.png')});
     return v;
    });

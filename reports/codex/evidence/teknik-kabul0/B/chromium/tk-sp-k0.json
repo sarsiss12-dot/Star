@@ -1,0 +1,27 @@
+{
+ "root": "/tmp/claude-0/s/200774718855/scratchpad/k118",
+ "passed": 0,
+ "failed": 4,
+ "rows": [
+  {
+   "name": "B11 800x360 röle hattı: tek uçta çizilmez, iki uçlu doğrudan hatta turkuaz kesik çizgi; KATMANLAR düğmesi kapatır/açar; Save8/RNG değişmez",
+   "ok": false,
+   "why": "View.relayLegList yok (K0)\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n"
+  },
+  {
+   "name": "B11 844x390 röle hattı: tek uçta çizilmez, iki uçlu doğrudan hatta turkuaz kesik çizgi; KATMANLAR düğmesi kapatır/açar; Save8/RNG değişmez",
+   "ok": false,
+   "why": "View.relayLegList yok (K0)\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n"
+  },
+  {
+   "name": "B11 915x412 röle hattı: tek uçta çizilmez, iki uçlu doğrudan hatta turkuaz kesik çizgi; KATMANLAR düğmesi kapatır/açar; Save8/RNG değişmez",
+   "ok": false,
+   "why": "View.relayLegList yok (K0)\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n"
+  },
+  {
+   "name": "B11 1280x720 röle hattı: tek uçta çizilmez, iki uçlu doğrudan hatta turkuaz kesik çizgi; KATMANLAR düğmesi kapatır/açar; Save8/RNG değişmez",
+   "ok": false,
+   "why": "View.relayLegList yok (K0)\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n"
+  }
+ ]
+}

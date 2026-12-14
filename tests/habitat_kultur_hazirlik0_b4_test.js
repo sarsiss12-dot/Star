@@ -1,5 +1,6 @@
 'use strict';
-/* HABITAT-KÜLTÜR-HAZIRLIK.0 B4 — Sensör Dizisi yerel görüşü (kurulduğu sistemden normal menzil + 1 hiperyol).
+/* (TEKNİK-KABUL.0 B12: yerel bonus +3; B4-1 / B4-3 beklentisi yeni sabite göre, anlam aynı.)
+   HABITAT-KÜLTÜR-HAZIRLIK.0 B4 — Sensör Dizisi yerel görüşü (kurulduğu sistemden normal menzil + 1 hiperyol).
    Zincir: 0–9 E'nin; 10–14 sahipsiz 5–10–11–12–13–14 (fixture). mods.sensor=0 → normal menzil 1.
    B4-1 kendi sistemindeki dizi: 5'ten 2 sıçrama (10, 11); başka kaynakların menzili değişmez; dört görüş yolu aynı küme
    B4-2 sahipsiz sistemdeki kendi dizisi kendi sistemini ve 2 sıçramayı görür; yabancı sistemde eski kurucu kaydı görüş vermez
@@ -21,10 +22,10 @@ const mk=()=>{const h=fresh(0,root);h.run(`
   function chain(set){return [...set].filter(id=>ch.has(id)).sort((a,b)=>a-b);}
   function all(e=E){G._structAt=-1;const n=chain(nativeSensorVision(e)),x=chain(explorationContext(e).visible),hv=chain(humanVisionContext(e).visible);let ui=null;if(e===G.p){updateVision(false);ui=chain(G.vis);}return {n,x,hv,ui};}`);return h;};
 
-test('B4-1 · kendi sistemindeki dizi: normal menzil + 1 (10, 11); dört görüş yolu aynı; dizisiz eski küme',()=>{
+test('B4-1 · kendi sistemindeki dizi: normal menzil + 3 (TEKNİK-KABUL.0 B12; 10–13, 14 yok); dört görüş yolu aynı; dizisiz eski küme',()=>{
  const h=mk();
  const o=J(h,`(()=>{const a=all();G.sys[5].built.sensor=E.id;const b=all();return {a,b};})()`);
- assert.deepEqual(o.a.n,[10]);assert.deepEqual(o.b.n,[10,11]);
+ assert.deepEqual(o.a.n,[10]);assert.deepEqual(o.b.n,[10,11,12,13]);
  for(const k of ['x','hv','ui'])assert.deepEqual(o.b[k],o.b.n,k);
  return o.b;
 });
@@ -41,7 +42,7 @@ test('B4-3 · iki dizi: kapsama birleşir, menziller toplanmaz; geç gelen daha 
  const o=J(h,`(()=>{for(let i=15;i<18;i++){G.sys[i].owner=-1;G.sys[i].built={};delete G.sys[i].nebulaS;}link(14,15);link(15,16);link(16,17);
   G.sys[5].built.sensor=E.id;G.sys[11].built.sensor=E.id;const v=[...nativeSensorVision(E)].filter(id=>id>=10&&id<18).sort((a,b)=>a-b);
   const r=[...sensorRangeVision([[11,1],[13,3]])].filter(id=>id>=10).sort((a,b)=>a-b);return {v,r};})()`);
- assert.deepEqual(o.v,[10,11,12,13]);
+ assert.deepEqual(o.v,[10,11,12,13,14,15],'5 → 13 ve 11 → 15 (her biri 4 sıçrama); birleşik, toplanmaz');
  assert.deepEqual(o.r,[10,11,12,13,14,15,16],'çok kaynaklı en iyi kalan menzil');
  return o;
 });

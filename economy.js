@@ -1794,6 +1794,7 @@ function bombardCatastrophe(sys, pl, byId){
       if (typeof remember === 'function') remember(x, byId, 'sistemAldi');
     }
     kazanan.threat = (kazanan.threat || 0) + 12;
+    if (typeof threatModsSync === 'function') threatModsSync(kazanan);   /* TEKNİK-KABUL.0 A1 */
   }
 }
 

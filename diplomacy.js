@@ -2664,6 +2664,8 @@ function fedAdvanceAgenda(f){
 }
 function fedRestoreAgenda(f){
  if(f.agenda===undefined)return;const raw=f.agenda,ids=new Set(),keys=new Set();
+ /* TEKNİK-KABUL.0 A1: doğrulanan kayıt kayıttaki anahtar sırasını korur (yükle → kaydet baytı aynı; 404/ulu ay 43–46 farkı) */
+ const keepOrder=(src,o)=>{const out={};for(const k of Object.keys(src&&typeof src==='object'?src:{}))if(Object.hasOwn(o,k))out[k]=o[k];for(const k of Object.keys(o))if(!Object.hasOwn(out,k))out[k]=o[k];return out;};
  const row=r=>{if(!r||!Number.isSafeInteger(r.id)||r.id<1||r.id>2147483646||ids.has(r.id)||!Number.isInteger(r.by)||!G.emps[r.by]||!['law','war','motion','application'].includes(r.kind)||!Number.isFinite(r.created)||!Number.isFinite(r.expires)||r.expires<=r.created||r.expires>r.created+360)return null;
   const o=r.options;if(!o||typeof o!=='object'||Array.isArray(o))return null;
   const opts={};for(const k of ['target','sponsor','applicant'])if(o[k]!==undefined){if(!Number.isInteger(o[k])||!G.emps[o[k]])return null;opts[k]=o[k];}
@@ -2671,10 +2673,10 @@ function fedRestoreAgenda(f){
   if(o.targetFed!==undefined){if(!Number.isSafeInteger(o.targetFed)||o.targetFed<0)return null;opts.targetFed=o.targetFed;}if(o.targets!==undefined){if(!Array.isArray(o.targets)||o.targets.length>WAR_FETIH_LIMIT||o.targets.some(n=>!Number.isSafeInteger(n)||!G.sys[n]))return null;opts.targets=o.targets.slice();}   // BETA-WAR-GOALS.0
   if(r.kind==='law'&&!Object.hasOwn(FED_LAWS,r.law)&&!Object.hasOwn(FED_INNER_LAWS,r.law)||r.kind==='motion'&&!Object.hasOwn(FED_MOTIONS,opts.kind)||r.kind==='application'&&(!Number.isInteger(opts.applicant)||!Number.isInteger(opts.target)||!Number.isInteger(opts.sponsor)||opts.applicant!==r.by||opts.target!==opts.applicant)||r.kind==='war'&&!Number.isInteger(opts.target))return null;
   if(r.defenseFront!==undefined&&(!Number.isSafeInteger(r.defenseFront)||r.defenseFront<1||r.kind!=='motion'||opts.kind!=='joinWar'))return null;
-  ids.add(r.id);return {...(r.defenseFront?{defenseFront:r.defenseFront}:{}),id:r.id,by:r.by,kind:r.kind,law:r.kind==='law'?r.law:r.kind==='war'?'warPermit':'motion',options:opts,key:fedAgendaKey(r.kind,r.law,opts),created:r.created,expires:r.expires,status:r.status,...(typeof r.why==='string'?{why:r.why.slice(0,240)}:{}),...(Number.isFinite(r.updated)?{updated:r.updated}:{}),...(typeof r.vote==='string'?{vote:r.vote.slice(0,40)}:{}),...(Number.isInteger(r.position)&&r.position>0&&r.position<=12?{position:r.position}:{})};};
+  ids.add(r.id);return keepOrder(r,{...(r.defenseFront?{defenseFront:r.defenseFront}:{}),id:r.id,by:r.by,kind:r.kind,law:r.kind==='law'?r.law:r.kind==='war'?'warPermit':'motion',options:opts,key:fedAgendaKey(r.kind,r.law,opts),created:r.created,expires:r.expires,status:r.status,...(typeof r.why==='string'?{why:r.why.slice(0,240)}:{}),...(Number.isFinite(r.updated)?{updated:r.updated}:{}),...(typeof r.vote==='string'?{vote:r.vote.slice(0,40)}:{}),...(Number.isInteger(r.position)&&r.position>0&&r.position<=12?{position:r.position}:{}),options:keepOrder(o,opts)});};
  const items=[],history=[];for(const r of (Array.isArray(raw?.items)?raw.items:[]).slice(0,12)){const n=row(r);if(n&&!keys.has(n.key)){keys.add(n.key);n.status='waiting';items.push(n);}}
  for(const r of (Array.isArray(raw?.history)?raw.history:[]).slice(-32)){const n=row(r);if(n&&['active','resolved','invalid','expired','withdrawn'].includes(n.status))history.push(n);}
- f.agenda={...(Number.isInteger(raw.emergencyStreak)&&raw.emergencyStreak>=0&&raw.emergencyStreak<=2?{emergencyStreak:raw.emergencyStreak}:{}),v:1,next:Math.max(Number.isSafeInteger(raw?.next)&&raw.next>0&&raw.next<2147483647?raw.next:1,Math.max(0,...ids)+1),items,history};
+ f.agenda=keepOrder(raw,{...(Number.isInteger(raw.emergencyStreak)&&raw.emergencyStreak>=0&&raw.emergencyStreak<=2?{emergencyStreak:raw.emergencyStreak}:{}),v:1,next:Math.max(Number.isSafeInteger(raw?.next)&&raw.next>0&&raw.next<2147483647?raw.next:1,Math.max(0,...ids)+1),items,history});
 }
 
 function fedNormalize(f){
@@ -7172,6 +7174,7 @@ function judgeCasusBelli(a, b){
 
   /* NEDENSİZ SAVAŞ — galaksi bunu affetmez */
   a.threat = (a.threat || 0) + 34;
+  threatModsSync(a);
   a.warCause = a.warCause || {};
   a.warCause[b.id] = 'Gerekçesiz Saldırı';
 
@@ -7193,6 +7196,10 @@ function threatMods(e){
   const bite = clamp(t / 260, 0, .30);
   return {etkFlat: -bite * 6, dipMul: -bite, eneMul: -bite * .35};
 }
+/* TEKNİK-KABUL.0 A1: tehdit puanı recalcMods girdisidir (threatMods). Puanı değiştirip mods'u yenilemeyen yol, ay başındaki economyTick'e
+   kadar bayat mods / cap bırakıyordu; kayıt o arada alınırsa yükleme (loadKeepModsMatch toleransı aşılınca) taze değeri kurar → kesintisiz
+   oyun ile yeniden yüklenen oyun ayrışır (olgun 404/ulu ay 12: kriz sonu tehdit çözülmesi). Kriz dondurma yolu zaten recalcMods çağırıyordu. */
+function threatModsSync(e){ if (e && !e.dead && typeof recalcMods === 'function') recalcMods(e); }
 function threatLabel(t){
   return t >= 80 ? 'GALAKTİK TEHDİT' : t >= 45 ? 'tehlikeli'
        : t >= 20 ? 'şaibeli' : null;
@@ -7205,8 +7212,11 @@ function threatTick(){
     /* Barışçıl davranış lekeyi yavaşça siler; savaştayken silinmez */
     let savasta = false;
     for (const w in e.war) if (e.war[w]) savasta = true;
+    const once = e.threat;
     if (!savasta) e.threat = Math.max(0, e.threat - THREAT_DECAY);
     if (e.threat <= 0) delete e.threat;
+    /* A1: yalnız eşik (20) aşağı geçişi — threatMods {} olur, sıçrama yükleme toleransını aşar; küçük erime eskisi gibi ay başında */
+    if (once >= 20 && !((e.threat || 0) >= 20)) threatModsSync(e);
   }
 }
 
@@ -7225,6 +7235,7 @@ function crisisDiplomacyTick(){
       if (e.dead || e.wild || e.threatFrozen === undefined) continue;
       e.threat = (e.threat || 0) + e.threatFrozen * .5;
       delete e.threatFrozen;
+      threatModsSync(e);   /* A1: dondurma yolu gibi */
       if (e.id === 0) say('Kriz bitti — galaksi eski hesapları hatırlamaya başladı');
     }
     return;
@@ -7415,7 +7426,7 @@ function playerRevolt(){
     warAuthClear();
   }
   /* Bağımsızlık savaşı meşrudur: Galaktik Tehdit cezası YOK */
-  if (e.threat) e.threat = Math.max(0, e.threat - 34);
+  if (e.threat){ e.threat = Math.max(0, e.threat - 34); threatModsSync(e); }
   say('BAĞIMSIZLIK SAVAŞI İLAN EDİLDİ — ' + lord.name, 'war');
   return {ok:true};
 }
@@ -8532,7 +8543,7 @@ function deepInvestigate(e){
       }
       /* Tehdit puanı tavanlı: üst üste ifşalar sonsuz birikmesin
          (testte 60 soruşturmada 975'e çıkmıştı). */
-      gercek.threat = Math.min(120, (gercek.threat || 0) + 25);
+      gercek.threat = Math.min(120, (gercek.threat || 0) + 25); threatModsSync(gercek);
       warFalseFlagRevealed(e, sucsuz, gercek);   // BETA-WAR-GOALS.0
     }
     return {ok:true, cozuldu:true, kuklaci: gercek ? gercek.id : null,
@@ -8562,7 +8573,7 @@ function deepInvestigate(e){
     if (d.k === 'kiskirt' && fail && !fail.dead){
       e.rel[fail.id] = clamp((e.rel[fail.id] || 0) - 25, -100, 100);
       e._lastCB = {n:'İç İşlerine Müdahale', w:1.28};
-      fail.threat = Math.min(120, (fail.threat || 0) + 20);
+      fail.threat = Math.min(120, (fail.threat || 0) + 20); threatModsSync(fail);
       for (const x of G.emps){
         if (x.dead || x.wild || x.crisisSide) continue;
         if (x.id === fail.id || x.id === e.id) continue;
@@ -9055,7 +9066,7 @@ function rebelVictoryCheck(){
 
   const eskiAd = zalim.name;
   delete zalim.guardian;                      // unvan anında düşer
-  zalim.threat = Math.max(0, (zalim.threat || 0) - 60);
+  zalim.threat = Math.max(0, (zalim.threat || 0) - 60); threatModsSync(zalim);
 
   /* Savaşlar biter */
   for (const id of ra.members){
@@ -9327,7 +9338,7 @@ function inciteRebellion(e, target){
     target.rel[e.id] = clamp(target.rel[e.id] - 45, -100, 100);
     target._lastCB = {n:'İç İşlerine Müdahale', w:1.30};
     /* Konsey bunu ağır bulur */
-    e.threat = (e.threat || 0) + 15;
+    e.threat = (e.threat || 0) + 15; threatModsSync(e);
     for (const x of G.emps){
       if (x.dead || x.wild || x.crisisSide || x.id === e.id || x.id === target.id) continue;
       x.rel[e.id] = clamp((x.rel[e.id] || 0) - 15, -100, 100);
@@ -10100,7 +10111,7 @@ function claimPermanent(e){
   }
 
   /* RET: diktatör adayı damgası */
-  e.threat = (e.threat || 0) + 30;
+  e.threat = (e.threat || 0) + 30; threatModsSync(e);
   e._billPenalty = (G.memAge || 0) + 60;
   for (const x of G.emps){
     if (x.dead || x.wild || x.crisisSide || x.id === e.id) continue;
@@ -10221,7 +10232,7 @@ function doSabotage(e, o, tur, sysId){
     if (typeof remember === 'function') remember(o, e.id, 'sabotaj');
     o.rel[e.id] = clamp((o.rel[e.id] || 0) - 45, -100, 100);
     o._lastCB = {n:'Altyapı Sabotajı', w:1.25};
-    e.threat = (e.threat || 0) + 18;
+    e.threat = (e.threat || 0) + 18; threatModsSync(e);
     for (const x of G.emps){
       if (x.dead || x.wild || x.crisisSide || x.id === e.id || x.id === o.id) continue;
       x.rel[e.id] = clamp((x.rel[e.id] || 0) - 10, -100, 100);
