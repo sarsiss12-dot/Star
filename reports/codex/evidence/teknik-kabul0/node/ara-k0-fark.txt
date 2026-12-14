@@ -1,0 +1,48 @@
+34c34
+< faz83_2_brand_test.js: 71/0
+---
+> faz83_2_brand_test.js: 70/1
+40,45c40,45
+< faz85a_political_save_integrity_test.js: 177/0
+< faz85b_load_idempotency_test.js: 136/0
+< faz85c_crisis_save_continuity_test.js: 144/0
+< faz85d_campaign_save_continuity_test.js: 187/0
+< faz85e_event_inbox_continuity_test.js: 125/26
+< faz85f_spatial_simulation_continuity_test.js: 168/0
+---
+> faz85a_political_save_integrity_test.js: 176/1
+> faz85b_load_idempotency_test.js: 135/1
+> faz85c_crisis_save_continuity_test.js: 143/1
+> faz85d_campaign_save_continuity_test.js: 186/1
+> faz85e_event_inbox_continuity_test.js: 124/27
+> faz85f_spatial_simulation_continuity_test.js: 167/1
+50,57c50,57
+< faz86c_3_ai_negotiation_test.js: 90/0
+< faz86c_4_reciprocal_offers_test.js: 98/0
+< faz86c_4h_map_input_test.js: 83/0
+< faz86c_4h_r1_exact_regression_test.js: 112/0
+< faz86c_4h_r2_surface_camera_layers_test.js: 85/0
+< faz86c_4h_r3_surface_lifecycle_test.js: 97/0
+< faz86c_4h_r4_diagnosis_test.js: 93/0
+< faz86c_4h_r4_targeted_diag_test.js: 95/0
+---
+> faz86c_3_ai_negotiation_test.js: 89/1
+> faz86c_4_reciprocal_offers_test.js: 97/1
+> faz86c_4h_map_input_test.js: 82/1
+> faz86c_4h_r1_exact_regression_test.js: 111/1
+> faz86c_4h_r2_surface_camera_layers_test.js: 84/1
+> faz86c_4h_r3_surface_lifecycle_test.js: 96/1
+> faz86c_4h_r4_diagnosis_test.js: 92/1
+> faz86c_4h_r4_targeted_diag_test.js: 94/1
+164c164
+< faz96h10_army_safety_test.js: 8/3
+---
+> faz96h10_army_safety_test.js: 9/2
+275c275
+< saha_entegre0_conquest_test.js: 11/0
+---
+> saha_entegre0_conquest_test.js: 10/1
+292a293,295
+> teknik_kabul0_a1_test.js: 5/0
+> teknik_kabul0_b11_test.js: 5/0
+> teknik_kabul0_b12_test.js: 5/0

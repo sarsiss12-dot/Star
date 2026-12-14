@@ -1,0 +1,4 @@
+const fs=require('fs');const f=process.argv[2];const outs=[];
+for(const root of process.argv.slice(3)){const {runtime}=require(root+'/tests/helpers/runtime');const h=runtime({root});h.sb.S=fs.readFileSync(f,'utf8');h.run('deserialize(S)');outs.push(JSON.parse(h.run('serialize()')));}
+function d(a,b,p){if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a=='object'&&typeof b=='object'){const ka=Object.keys(a),kb=Object.keys(b);if(ka.join()!==kb.join()&&!Array.isArray(a)){const sa=[...ka].sort().join(),sb=[...kb].sort().join();if(sa===sb){console.log('SIRA',p,ka.slice(0,12).join(','),'|',kb.slice(0,12).join(','));}}for(const k of new Set([...ka,...kb]))d(a[k],b[k],p+'.'+k);return;}console.log('DEĞER',p,JSON.stringify(a)?.slice(0,120),'|',JSON.stringify(b)?.slice(0,120));}
+d(outs[0],outs[1],'');

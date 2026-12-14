@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path');const [root,f,key]=process.argv.slice(2);const {runtime}=require(path.resolve(root,'tests/helpers/runtime'));
+const s=fs.readFileSync(f,'utf8');const h=runtime({root:path.resolve(root)});h.sb.S=s;h.run('deserialize(S)');const s2=h.run('serialize()');
+const a=JSON.parse(s)[key],b=JSON.parse(s2)[key];const o=[];const d=(x,y,p)=>{if(o.length>30)return;if(typeof x!=='object'||x===null||y===null||typeof y!=='object'){if(JSON.stringify(x)!==JSON.stringify(y))o.push(p+': '+JSON.stringify(x)?.slice(0,300)+' -> '+JSON.stringify(y)?.slice(0,300));return;}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))d(x[k],y[k],p+'.'+k);};d(a,b,key);console.log(o.join('\n'));
