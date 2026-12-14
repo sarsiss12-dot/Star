@@ -8,7 +8,8 @@
    C9-3 eşikler korunur: uzak uç <5 sıçrama / zengin değil / kapılar kapalı → plan yok
    C9-4 merkez koşulu: kolonisiz, tersanesiz, başkent olmayan sistem merkez olamaz; kolonili sistem olabilir (K0: null)
    C9-5 plan seçimi RNG / Save8 değiştirmez
-   STARS_ROOT=<K0> negatif kontrol (C9-2, C9-3 son adımı ve C9-4 düşer). */
+   C9-6 (C9b) aday sıralaması: tek kalmış kapının çifti Dyson adaylarının altında kalmaz (doğal 500/123: AI 5 çifti yerine Dyson)
+   STARS_ROOT=<K0> negatif kontrol (C9-2, C9-3 son adımı, C9-4 ve C9-6 düşer). */
 const assert=require('node:assert/strict'),path=require('node:path');
 const {fresh}=require('./helpers/dispatch-fixture');
 const H=require('./helpers/95e-fixture').harness(),end=H.end;
@@ -67,6 +68,22 @@ test('C9-5 · plan seçimi RNG / Save8 değiştirmez',()=>{
  const h=mk();
  const o=J(h,`(()=>{colonize(7);rich();const r0=RND_STATE,s0=serialize();const p=plan(0);plan(7);plan(3);
    return {rng:RND_STATE===r0,save:serialize()===s0,p:!!p};})()`);
+ assert.equal(o.rng,true);assert.equal(o.save,true);
+ return o;
+});
+
+test('C9-6 · tek kalmış kapı + Dyson uygun sistemler, enerji acil değil: inşaat adayı çifti tamamlar (Dyson değil); arama RNG / Save8 değiştirmez',()=>{
+ const h=mk();
+ const o=J(h,`(()=>{E.megaWill=true;for(const k of Object.keys(TECHS))E.techs[k]=1;recalcMods(E);
+   for(let i=0;i<10;i++)Object.assign(G.sys[i].built,{bilim_ist:E.id,maden_ist:E.id,tic_ist:E.id,sensor:E.id,derin_goz:E.id,tersane_h:E.id});
+   colonize(7);G.sys[0].built.kapi=E.id;E.inc.ene=500;E.res.ene=1e6;G._structAt=-1;E.structs=structBonus(E);const plan=aiEconomyPlan(E);
+   const picks=[0,3,6].map(i=>aiPickStruct(E,G.sys[i],plan));const f=newFleet(E,0,[{c:'ins'}]);
+   const r0=RND_STATE,s0=serialize();const c=aiConstructionCandidate(E,f);
+   return {urg:plan.rows.ene.urgency,picks,cand:c&&{sy:c.sy.id,key:c.key,hops:aiHopsFrom(0).get(c.sy.id)},rng:RND_STATE===r0,save:serialize()===s0};})()`);
+ assert.equal(o.urg,0,'enerji acil değil');
+ assert.deepEqual(o.picks,['dyson','dyson','kapi'],'aiPickStruct: yakın sistemde Dyson, ≥5 sıçramada çift tamamlama');
+ assert.ok(o.cand,'aday var');assert.equal(o.cand.key,'kapi','sıralama çifti tamamlar (K0 / C9b öncesi: Dyson)');
+ assert.ok(o.cand.hops>=5,'uzak uç ≥5 sıçrama');
  assert.equal(o.rng,true);assert.equal(o.save,true);
  return o;
 });

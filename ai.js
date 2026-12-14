@@ -3548,7 +3548,10 @@ function aiConstructionCandidate0(e,f,budget){
   if(key==='tersane_h'&&!inventory.yards.length)benefit+=25;
   if(key==='karakol')benefit+=5; // claim has a real access benefit, no fabricated income
   if(key==='role'){const rp=aiRelayPlan(e,sy);if(rp)benefit+=rp.traffic*(rp.completes?3:1.5);}
-  if(key==='kapi'){const gp=aiGatePlan(e,sy,plan);if(gp)benefit+=gp.hops*(gp.completes?4:2);}
+  if(key==='kapi'){const gp=aiGatePlan(e,sy,plan);if(gp)benefit+=gp.hops*(gp.completes?4:2);
+   /* TEKNİK-KABUL.0 C9b: aiPickStruct tek kalmış kendi kapısının çiftini Dyson'dan önce seçer; sıralama aynı kuralı izler: tamamlayan
+      uç Dyson'un kendi fayda terimini de alır. Eskiden her Dyson adayı (45) tamamlayan kapıyı (sıçrama×4) geçiyor, ilk kapı yalnız kalıyordu. */
+   if(gp&&gp.completes)benefit+=45*(1+plan.rows.ene.urgency/8);}
   const distance=dist(G.sys[f.sys],sy),score=benefit*20+(record.owner===e.id?40:0)-distance*.2-(cost.min||0)*.03-(cost.ala||0)*.08;
   candidates.push({sy,key,score,cost});
  }
