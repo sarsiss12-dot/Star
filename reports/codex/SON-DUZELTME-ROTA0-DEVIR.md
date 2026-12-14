@@ -1,9 +1,11 @@
-# SON-DÜZELTME-ROTA0 · Parça 2 — ara devir (kök kanıtı)
+# SON-DÜZELTME-ROTA0 · Parça 2 — devir
 
-- K0 = PR #120 `15bb3668c977f07a8f2e5bddf66f681dbe9503a5`; dal `claude/stars-son-duzeltme-rota0`.
-- Profil: `node research/son-duzeltme-rota0/profil.cjs <kök> <ulu|s500> 30` (publish-abba ile aynı fikstür: host + B + C, Konsey borsası,
-  4 açık ilan; her yayından önce gün +1). Ham `reports/codex/evidence/son-duzeltme-rota0/k0-profil.jsonl`.
-- Kök: 500/16'da 30 yayında 18 `boardRouteInfo` ~25 ms; bunun ~22 ms'i rota araması değil, `Commerce.identifiedPort` → `aiView(x)`
-  önbellek kaçırması (12 kaçırma, uzak insanlar 1 ve 3, rota yenilenen her yayında ikisi) içinde `explorationContext(x)`. `viewFor`
-  aynı yayında aynı izleyicilerin bağlamını zaten kuruyor. Rota araması (route) çağrı başına ~0,1 ms; ikinci rota araması yok (18 = 18).
-- Sonraki adım: yayın ömürlü keşif bağlamı paylaşımı (viewFor + boardRoutes), mevcut 5 günlük BOARD_ROUTE önbelleğine dokunmadan.
+- K0 #120 `15bb3668`; dal `claude/stars-son-duzeltme-rota0`; kök kanıtı `e99fe118`, optimizasyon + rapor sonraki commit. Sonuç `SON-DUZELTME-ROTA0-SONUC.md`.
+- Kural: mp-core `EC_MEMO` yalnız bir `publish()` döngüsü / tek `publishTo` ömrü; tüketiciler `viewFor` ve `boardRoutes`. Döngü içinde dünyayı
+  değiştiren kod eklenirse (pure dışı yazma) bu kapsamı kaldır ya da önce `EC_MEMO=null`. Bağlam nesnesini değiştiren yeni tüketici ekleme.
+  `BOARD_ROUTE` (5 gün) önbelleğine dokunulmadı.
+- Komutlar: `node tests/son_duzeltme_rota0_test.js` (`STARS_ROTA0_SIZE=s500`; K0 mp-core git'ten ya da `STARS_K0_MPCORE=<dosya>`),
+  `node research/son-duzeltme-rota0/profil.cjs <kök> <ulu|s500> 30`, `node research/teknik-kabul0/publish-esit.cjs <A> <B> <ulu|s500> 61`,
+  `node reports/codex/evidence/fed-harita-ticaret-ux0/SON/perf/publish-abba.cjs <A> <B> <ulu|s500> 8 30` (kökleri yer değiştirerek de).
+- Açık / NOT RUN: yeni oda / yeniden yükleme ayrı senaryosu, tam Node, mp-core koruma pin zinciri (p49'dan beri mp-core değişiklikleri pinlenmemiş;
+  bu parçada incelenmedi), tarayıcı / MP matrisi, cihaz. Parça 3+ başlatılmadı; taban bu commit.
