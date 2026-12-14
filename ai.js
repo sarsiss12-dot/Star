@@ -97,7 +97,7 @@ function aiKnownRoute(e,f,from,to,observer=e,warTarget=null,nodeAllowed=null){
     for(const id of edges){
       if(!known.has(id)||done.has(id)||view.ctx.pirates.has(id)&&id!==to||nodeAllowed&&!nodeAllowed(id,u))continue;
       if(!pathAllowed(e,f,[id],u)&&!(warTarget!==null&&view.systems[id]?.owner===warTarget))continue;
-      const jump=gates.includes(u)&&gates.includes(id),speed=Math.max(.001,fleetSpeed({...f,e:observer!==e&&intelOf(observer,e.id)<3?observer.id:f.e,sys:u,mv:null}));
+      const jump=gates.includes(u)&&gates.includes(id),speed=Math.max(.001,fleetSpeed({...f,e:observer!==e&&intelOf(observer,e.id)<3?observer.id:f.e,sys:u,mv:null},{from:u,to:id,gate:jump}));
       const value=best+(jump?.1:dist(G.sys[u],G.sys[id]))/speed;
       if(value<cost[id]){cost[id]=value;prev[id]=u;}
     }

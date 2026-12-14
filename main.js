@@ -3684,11 +3684,48 @@ function fastDeployMul(f){
   return hazir ? 3 : 1;
 }
 
-function fleetSpeed(f){
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 C5: Hiper Röle yalnız bacakta. Bir uç ancak orada kurulu (iş değil) röle varsa,
+   çatışma / abluka yoksa (sys.cr), kayıt sistem sahibiyle uyumluysa ve rölenin sahibi gezgin devletin kendisi ya da
+   ona mevcut askerî geçiş kuralıyla açık bir dostsa (ittifak, verilmiş geçiş, federasyon serbest dolaşım, Açık Sınırlar,
+   vasallık) kullanılabilir. Düşman / vahşi / ölü sahip, ticari transit hakkı ya da tek röle bonus vermez. */
+function relayEndUsable(e, sys){
+  if (!e || !sys || !sys.built) return false;
+  const b = sys.built.role;
+  if (b === undefined || sys.cr > 0) return false;
+  if (sys.owner >= 0 && sys.owner !== b) return false;
+  if (b === e.id) return true;
+  const o = G.emps[b];
+  if (!o || o.dead || o.wild || o.crisisSide || e.wild || e.crisisSide) return false;
+  if ((e.war && e.war[b]) || hostile(e.id, b)) return false;
+  if (e.ally && e.ally[b]) return true;
+  if (o.passage && o.passage[e.id]) return true;
+  if (typeof fedHasLaw === 'function' && fedHasLaw(e, 'serbest') && findFed(e) && findFed(e) === findFed(o)) return true;
+  if (hasCivic(o, 'openborder')) return true;
+  if (typeof isVassal === 'function' && ((isVassal(o) && o.overlord === e.id) || (isVassal(e) && e.overlord === o.id))) return true;
+  return false;
+}
+/* Doğrudan mevcut hiperhat (kapı kenarı değil) ve iki uçta da kullanılabilir röle: +0,40 eklemeli hız; yığılmaz. */
+function relayLegBonus(e, from, to, gate){
+  if (gate || !e) return 0;
+  const a = G.sys[from], b = G.sys[to];
+  if (!a || !b || !a.built || !b.built || a.built.role === undefined || b.built.role === undefined) return 0;
+  if (!a.lanes.includes(to)) return 0;
+  return relayEndUsable(e, a) && relayEndUsable(e, b) ? .40 : 0;
+}
+/* findPath ağırlığı: röleli bacak süresi / rölesiz bacak süresi (lider çarpanı yolcu bağımsız sayılmaz). Rölesiz 1. */
+function relayLegFactor(e, from, to, gate){
+  const r = relayLegBonus(e, from, to, gate);
+  if (!r) return 1;
+  const m = 1 + (e.mods.spdMul || 0);
+  return m > 0 ? m / (m + r) : 1;
+}
+/* leg = {from,to,gate} verilirse o bacağın hızı; verilmezse yoldaki filonun güncel bacağı (f.mv), durağan filoda röle yok. */
+function fleetSpeed(f, leg){
   const e = empOf(f);
   let sp = 99;
   for (const s of f.ships) sp = Math.min(sp, SHIPS[s.c].spd);
-  const relay = (e.structs && e.structs.role > 0) ? .40 : 0;
+  const L = leg || (f && f.mv) || null;
+  const relay = L ? relayLegBonus(e, L.from, L.to, L.gate) : 0;
   /* FAZ 31: Colossus sıçrama motoru — ateşleme emri aldığında ×3 */
   const jump = (f && f.jumpDrive) ? 3 : 1;
   /* FAZ 73: NEBULA — bulutsu içinde motorlar zorlanır, hız yarıya
@@ -3990,6 +4027,7 @@ function findPath(from, to, traveler, enter){
   const gw = traveler ? gateNetwork(traveler) : null;
   const gateList = gw ? gw.list : null;
   const gateOk = gw ? gw.ok : (()=>false);
+  const relays = traveler ? G.sys.some(s => s.built && s.built.role !== undefined) : false;
   const dd = new Array(G.sys.length).fill(Infinity);
   const prev = new Array(G.sys.length).fill(-1);
   const vis = new Array(G.sys.length).fill(false);
@@ -4006,7 +4044,8 @@ function findPath(from, to, traveler, enter){
          mümkünse kaçınır, ama tek yol oysa yine de geçer (tıkanma
          olmaz). Hedefin kendisiyse ceza uygulanmaz. */
       const rad = (G.sys[v].radiation && v !== to) ? 4 : 1;
-      const nd = dd[u] + dist(G.sys[u], G.sys[v]) * rad;
+      /* C5: röleli bacak gerçek süresi oranında ucuz (yolcusuz / rölesiz hat 1). */
+      const nd = dd[u] + dist(G.sys[u], G.sys[v]) * rad * (traveler && relays ? relayLegFactor(traveler, u, v, false) : 1);
       if (nd < dd[v]){ dd[v] = nd; prev[v] = u; }
     }
     /* ═══ FAZ 47: YILDIZ KAPISI SANAL HİPER YOLLARI ═══
@@ -4860,7 +4899,9 @@ function explorationGraph(e,f,ctx){
       const jump=gate&&ctx.gates.includes(v);
       const supply=ctx.supply.get(v)||1;
       const distance=jump?.1:Math.max(.1,dist(s,G.sys[v]));
-      const value=best+distance/speed*(1+(1-supply)*2);
+      /* C5: röleli bacakta aynı yoklamanın bacak hızı (bilinen uçlar; rölesiz bacakta eski hız). */
+      const legSpeed=!jump&&ctx.known.has(u)&&ctx.known.has(v)&&relayLegBonus(empOf(f),u,v,false)?Math.max(.001,fleetSpeed(probe,{from:u,to:v,gate:false})):speed;
+      const value=best+distance/legSpeed*(1+(1-supply)*2);
       if(value<cost[v]){cost[v]=value;prev[v]=u;}
     }
   }
@@ -5681,7 +5722,7 @@ const STRUCTS = {
               d:'Yörüngeden bilimsel gözlem: ayda +6 bilim (devlet çarpanları uygulanmaz).'},
   role     :{n:'Hiper Röle',            ico:'📡', c:{min:300, ala:80}, ay:10,
               on:['sys'], sp:'role',
-              d:'Devletin bütün filolarına +%40 hız (diğer hız bonuslarına eklenir; başka bonus yoksa yolculuk süresi 1/1,4 → yaklaşık %29 kısalır). Röle nerede olursa olsun etkili; birden çok röle üst üste binmez.'},
+              d:'Röle ağı: iki ucunda da kullanılabilir röle bulunan doğrudan hiperhatta filolara +%40 hız (diğer hız bonuslarına eklenir; başka bonus yoksa o bacağın süresi 1/1,4 → yaklaşık %29 kısalır). Tek röle, kapı kenarı ya da düşman / izinsiz uç bonus vermez; aynı bacakta röleler toplanmaz. Ticaret konvoyları etkilenmez.'},
   karakol  :{n:'Sınır Karakolu',        ico:'🚩', c:{min:180, ala:30}, ay:6,
               on:['sys'], sp:'claim',
               d:'Sahipsiz sistemi sahiplenir ve sınır erişimini genişletir.'},
@@ -6145,9 +6186,10 @@ function reinforcementRoutes(e,ships,target){
     for(const u of sources){
       if(u===v || done[u] || bad(u) || bad(v))continue;
       if(!pathAllowed(e,probe,[v],u))continue;
-      const len=(gates[u]&&gates[v]) ? .1 :Math.max(.1,dist(G.sys[u],G.sys[v]));
+      const gateLeg=!!(gates[u]&&gates[v]),len=gateLeg ? .1 :Math.max(.1,dist(G.sys[u],G.sys[v]));
       // During a leg fleetSpeed uses the arrival nebula once sys becomes -1.
-      const cost=len/Math.min(speeds[u],speeds[v]);
+      // C5: röleli bacakta aynı iki uç hızı bacak bağlamıyla (rölesiz bacakta eski değer).
+      const cost=!gateLeg&&relayLegBonus(e,u,v,false)?len/Math.max(.001,Math.min(fleetSpeed({...probe,sys:u},{from:u,to:v,gate:false}),fleetSpeed({...probe,sys:v},{from:u,to:v,gate:false}))):len/Math.min(speeds[u],speeds[v]);
       if(eta[v]+cost<eta[u]){eta[u]=eta[v]+cost;next[u]=v;}
     }
   }
