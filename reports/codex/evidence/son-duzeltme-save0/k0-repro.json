@@ -1,0 +1,42 @@
+{
+ "root": "sv0",
+ "pick": {
+  "f": 1,
+  "from": 6,
+  "y": 39,
+  "x": 24,
+  "day": 1980
+ },
+ "ai": 1,
+ "arrivalHalfSteps": 11,
+ "saveDay": 1985.5,
+ "midMonth": true,
+ "N": {
+  "xVis": false,
+  "pVisX": false,
+  "visN": 8,
+  "port": false
+ },
+ "R": {
+  "xVis": true,
+  "pVisX": true,
+  "visN": 9,
+  "port": true
+ },
+ "newsN": {
+  "known": false,
+  "hidden": true,
+  "knowledge": ""
+ },
+ "newsR": {
+  "known": true,
+  "hidden": false,
+  "knowledge": "Görüş / sensör gözlemi"
+ },
+ "save8AfterNewsEqual": false,
+ "firstDivergenceAfter": {
+  "half": 1,
+  "day": 1986,
+  "rngEq": true
+ }
+}
