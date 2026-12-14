@@ -11,8 +11,10 @@
 |---|---|---|---|
 | A 1–4 (sınıf kilidi, iki yöntem, çift yönlü kilit, kuyruk / yarış) | Node TAMAM | `7d5202c5` | `node tests/cikarim_terraform0_a_test.js` 9/0 (K0 0/9) |
 | A 5–8 (yaşam döngüsü, söküm, AI, MP) | TAMAM (A6 yörünge → koloni KISMEN: engel) | `db9db6e2` | `node tests/cikarim_terraform0_a58_test.js` 7/0 (K0 2/5; A5-2 / A5-3 koruma vakası K0'da da geçer), `MP8_SCEN=CT` 100/9 7/0, `MP8_CT500=1` 500/16 7/0, K0 100/9 3/4 |
-| B 9–15 (terraform) | TAMAM (B14 normal terraform AI: KISMEN — AI planı yok, eklenmedi) | bu devrin commit'i | `node tests/cikarim_terraform0_b_test.js` 10/0 (K0 1/9; B14 koruma vakası K0'da da geçer), `browser-cikarim-terraform0-sp.cjs` 16/0 (K0 4/12), `MP8_SCEN=CTT` 100/9 9/0, `MP8_CTT500=1` 500/16 9/0 (K0 100/9 2/7) |
-| C 16–19 | başlanmadı | — | — |
+| B 9–15 (terraform) | TAMAM (B14 normal terraform AI: KISMEN — AI planı yok, eklenmedi) | `bf258e55` | `node tests/cikarim_terraform0_b_test.js` 10/0 (K0 1/9; B14 koruma vakası K0'da da geçer), `browser-cikarim-terraform0-sp.cjs` 16/0 (K0 4/12), `MP8_SCEN=CTT` 100/9 9/0, `MP8_CTT500=1` 500/16 9/0 (K0 100/9 2/7) |
+| C 16 (fetih sahipliği) | TAMAM (dar düzeltme) | `6f2dca3d` | `node tests/cikarim_terraform0_c_test.js` 6/0 (K0 2/4) |
+| C 17 (sensör) | UYGULAMA: AI dar uygunluk; ÖNERİ: görüş işlevi kullanıcı kararı | `6f2dca3d` | `node tests/cikarim_terraform0_sensor_test.js` 3/0 (K0 2/1) |
+| C 18–19 (röle / AI kapı) | İNCELEME (ürün değişikliği yok) | `6f2dca3d` (araçlar) | `role-koridor.cjs`, `ai-mega-dar.cjs` |
 
 ## A 1–4 ne değişti
 
@@ -42,6 +44,14 @@
 - B14: AI yalnız Gaia (`aiTerraformTick` → `startTerraform` takma adı; kontrollü vaka aday = K0). Normal terraform için AI planı / bütçesi YOK → KISMEN (yeni AI kararı eklenmedi).
 - Bilinen sınır: normal terraform işi sürerken koloni el değiştirirse iş yeni sahiple sürer (eski davranış; ödeme iade edilmez).
 
+## C 16–19 ne değişti / ne ölçüldü
+
+- C16 (`main.js`): `territoryOwnerSet` sistem sahibi değişince (sahip ≥0) özel materyal devri modelini bütün sahiplenilebilir yapılara uygular (`structOwnerFollows`: deposit / material + savunma / tersane DIŞI her yapı: maden / bilim istasyonu, gözlemevi, Dyson, röle, sensör, ticaret istasyonu, karakol, kapı, Panoptikon). İstisna: `platform` / `tersane_h` / `kale_u` / `sp:def|yard` değeri yörünge savunmasında ÇARPAN olarak okunuyor (`orbitDefenseAlive`: `(S.def||40)*(built||1)` — önceden var olan kusur, kurucu kimliği büyüdükçe savunma büyür); devretmek savunmayı keyfî kimlik oranıyla değiştirirdi → devredilmez (etkileri zaten sistem sahibine bağlı), çarpan kusuru ayrı denge kararı. Devirde `e.structs` (röle hızı) eski / yeni sahipte tek geçişle yenilenir (yükleme / kurulum dışında). `rebuildStructIndex` yabancı sistemdeki eski kurucu değerine gelir / bonus vermez; `isSupplyNode` kurucu yapısını yalnız sahipsiz sistemde ileri üs sayar (eski kayıtlar göçsüz, bayt aynı). `structTick` yabancılaşan sisteme normal yapı da yazmaz (bedel iade yok, devlet 0'a bildirim). Sahipsizleşen sistemde kurucu kuralı aynı. `economy.js yardCount` (asıl tanım; main.js'teki çarpanlı tanım gölgede) etkilenmez.
+- C16 doğal: olgun kayıtlarda kontrol (bf258e55) 12 ayda eski kuruculara ulu/11 84 min + 216 bilim, ulu/404 224 min + 216 bilim, s500/404 288 bilim sızdırıyor (`evidence/.../C/fetih-*.json`); adayda sızıntı 0, ulu/404'te yeni fetih kontrolde yeni sızıntı (8→9) üretirken adayda devredildi. Taze 72 ay ulu/11 ilk ayrışma ay 63, ulu/404 ay 71; koloni / ölü devlet aynı, stok farkı küçük (`dogal-*.json`). Taze ulu/11 48 ay K=N, N=R=R2.
+- C17: `b.sensor` sayacını hiçbir görüş kodu okumuyor (`updateVision` / `nativeSensorVision` / aiView `1+mods.sensor`); sahipsiz sistemdeki sensör kendi sistemini bile göstermez. Olgun 5 kayıtta 210 sensörün 202'si kurucunun kendi sisteminde (görüş ve ikmal zaten var → işlevi sıfır; `sensor-envanter.json`). Uygulama: `ai.js aiPickStruct` sensörü yalnız sahipsiz sistemde (ileri ikmal) seçer. Görüş işlevi (+1 yerel sıçrama) uydurulmadı → kullanıcı kararı (rapor §C17).
+- C18 (inceleme): `fleetSpeed` röle = devletin herhangi bir rölesi → galaksi geneli +0,40; konvoy sabit hız (`Commerce.speed` 18) → ticarete etkisi yok. Olgun 3 ayda röleli devletlerin kazandığı filo günü ulu/11 157,9 (tek uç koridor 64,2 / iki uç 28,1), s500/404 162 (21,3 / 9,6), ulu/404 106,2 (22,2 / 13,8) (`role-*.json`). Ürün değişmedi.
+- C19 (inceleme): kapı 0 kökü — `aiPickStruct` mega sırası Dyson önce, her AI'nın kendi sisteminde Dyson uygun → kapı hiç seçilmez; tek kapı işlevsiz, iki uç planı yok. megaWill AI'ların ~%20–50'si, zenginlik kapısı %10–35. Röle yalnız filo yolu sistemden geçer ve maden / bilim uygun değilse; mevcut röle denetimi yok → 2 kayıtta 2'şer AI'da >1 röle (ikincisi faydasız). (`ai-mega-dar.json`, kontrol kökü.) Denge değişikliği yapılmadı.
+
 ## Bilinen sınırlar (şimdilik)
 
 - Yörünge tesisinin gönüllü sökümü oyunda yok (yalnız koloni binası yıkımı var) → yörünge → koloni yöntem değişimi A6'da engel / öneri olarak raporlanacak.
@@ -49,4 +59,4 @@
 ## Sonraki oturum
 
 1. `git fetch origin claude/stars-cikarim-terraform0 && git checkout claude/stars-cikarim-terraform0`.
-2. C 16–19: `territoryOwnerSet` fetih devri (barış, bağımsızlık, geri alma, inşadaki işler, panoptikon, tersane, kapı, önbellek), `b.sensor` kullanımı, röle ağı ve AI kapı / röle darboğazı (yalnız inceleme).
+2. Son kabul: tam Node koşusu (K0 FAIL kümesiyle), perf ABBA / A/A (#116'ya karşı 100 / 500), eski 42 kayıt + regresyon listesi, Chromium 4 görünüm, SONUÇ raporu (19 madde ayrı), CODEX-SON-RAPOR, taslak PR (#116 dalına).
