@@ -1,8 +1,10 @@
-# SON-DÜZELTME-SAVE0 · Parça 1 — ara devir (kök kanıtı)
+# SON-DÜZELTME-SAVE0 · Parça 1 — devir
 
-- K0 = PR #119 `c10b7b6f2717317532cd8201c9627186c0ced9df`; dal `claude/stars-son-duzeltme-save0`.
-- Kök repro: `node research/son-duzeltme-save0/repro.cjs <kök>` (kontrollü fikstür `tests/fixtures/96h9/seed11-month66-siege.save`, doğal kampanya değil).
-- K0 sonucu `reports/codex/evidence/son-duzeltme-save0/k0-repro.json`: filo 1, 6 → 39 ay ortasında varır (gün 1985,5). N'de `G.vis` ay başı
-  anlık görüntüsü (X=24 görünmez, 8 sistem), R'de yükleme anındaki durum (X görünür, 9 sistem). Aynı tikte aynı `GalacticNews.emit`:
-  N gizli kayıt, R bilinen kayıt ("Görüş / sensör gözlemi") → Save8 `news` ayrışır; `Commerce.identifiedPort(G.p, X, AI1)` N false / R true. RNG eşit.
-- Sonraki adım: canlı görüşü her simülasyon adımının başında girdi imzası değiştiyse `updateVision(false)` ile tazele (aylık mark=true aynen).
+- K0 #119 `c10b7b6f`; dal `claude/stars-son-duzeltme-save0`; kök kanıtı `18eb496c`, düzeltme + rapor sonraki commit. Sonuç: `SON-DUZELTME-SAVE0-SONUC.md`.
+- Kural: canlı görüş her simülasyon adımı sınırında yükleme ile aynı (`visionSync`: `dailyTick` başı, `autoExploreTick()` sonu, `monthTick` sonu;
+  girdi anahtarı değişmediyse BFS yok). Ay ortası durum değiştiren yeni kod görüş girdisini (sahiplik, filo `sys`, `built.sensor`, `mods.sensor`,
+  paylaşım) değiştiriyorsa ek bir şey gerekmez; görüşü başka bir girdiye bağlarsan `visionInputKey`'e ekle.
+- Komutlar: `node tests/son_duzeltme_save0_test.js` (K0: `STARS_ROOT=<K0 kök>` → 0/5), `node research/son-duzeltme-save0/repro.cjs <kök>`,
+  `node research/son-duzeltme-save0/maliyet.cjs <K0> <aday> <kayıt.sav.gz>`, `node research/teknik-kabul0/nrr.cjs <kök> <çıkış> 60 30 <kayıt…>`.
+- Açık / NOT RUN: tam Node, kampanya, Chromium / MP, kare ölçümü, fiziksel cihaz. mp-core `updateVision` sarmalayıcısı `mark`'ı yok sayar (inceleme sonraki MP Save8 parçası).
+- Sonraki parçalar (2, 3, 4, 5, 6A–C) bu oturumda başlatılmadı; taban bu düzeltme commit'i.

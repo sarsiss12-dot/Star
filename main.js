@@ -4466,6 +4466,9 @@ function shipmentStatus(f){
    yalnız aylık görüş adımında ve gerçek keşifte büyür, kayıt açmak yeni
    bilgi vermemeli. Varsayılan (aylık tik, kurulum) aynen. */
 function updateVision(mark = true){
+  try { return updateVision0(mark); } finally { visionKeyStore(); }
+}
+function updateVision0(mark){
   if (hasCivic(G.p,'panopt')){
     G.vis = new Set(G.sys.map(s=>s.id));
     if (mark) for (const s of G.sys) if (!s.seen.includes(0)) s.seen.push(0);
@@ -4510,6 +4513,34 @@ function updateVision(mark = true){
   if (!mark) return;
   for (const id of seen) rememberNativeChart(G.sys[id],0);
   observePlayerHabitats();
+}
+/* SON-DÜZELTME-SAVE0 P1: canlı görüş (G.vis / G._sensorVision) yükleme ile aynı kurala bağlı. Yükleme görüşü şimdiki dünyadan kurar;
+   kesintisiz oyunda ise yalnız aylık adımda kuruluyordu (ay ortası filo varışı / sahiplik / paylaşım değişince haber ve liman tanıma N ↔ R
+   ayrışıyordu). Her simülasyon adımının başında görüş girdileri (oyuncu + etkin paylaşımcıların sahip olduğu sistemler, dizi tohumları,
+   filo konumları, sensör menzili, Panoptikon, paylaşım durumu) değiştiyse yalnız görünüm tazelenir: updateVision(false) — kayıtlı keşif
+   alanlarına (seen / nativeChart / mapHabitats) yazmaz, RNG yok. Değişmediyse BFS yok. VISION_BASE motorun kendi işlevidir: MP host
+   sarmalayıcısı (uzak insan keşif belleği) adım başı tazelemede çalışmaz. Yeni kalıcı alan yok; anahtar Save8'e girmez. */
+const VISION_BASE = updateVision;
+let VISION_KEY = null;
+function visionInputKey(){
+  const p=G.p,k=[hasCivic(p,'panopt')?1:0,p.mods.sensor|0],rel=new Set([0]);
+  const ids=[...new Set([...Object.keys(p.visionFrom||{}),...Object.keys(p.shareVis||{})])].map(Number).sort((a,b)=>a-b);
+  for(const id of ids){const g=G.emps[id];if(!sensorShareActive(p,g))continue;rel.add(g.id);k.push(-2,g.id,g.mods.sensor|0);}
+  k.push(-3);
+  for(const s of G.sys){
+    if(rel.has(s.owner))k.push(s.id,s.owner);
+    if(s.built&&rel.has(s.built.sensor)&&sensorStructSeed(G.emps[s.built.sensor],s))k.push(-4,s.id,s.built.sensor);
+  }
+  k.push(-5);
+  for(const f of G.fleets)if(f.sys>=0&&(f.e===0||rel.has(f.e)&&f.ships.length))k.push(f.e,f.sys);
+  return k;
+}
+function visionKeyStore(){VISION_KEY=G.p?{world:G.sys,p:G.p,k:visionInputKey()}:null;}
+function visionSync(){
+  if(!G.p||!G.sys)return false;
+  const k=visionInputKey(),o=VISION_KEY;
+  if(o&&o.world===G.sys&&o.p===G.p&&o.k.length===k.length&&o.k.every((v,i)=>v===k[i]))return false;
+  VISION_BASE(false);return true;
 }
 /* 95E.3: treaty directions stay separate; cached native sensors never relay
    another provider's live view or spy-network intelligence. */
@@ -4940,7 +4971,13 @@ function explorationWaitKey(e,ctx){
   const owned=G.sys.filter(s=>s.owner===e.id).map(s=>s.id+':'+Object.keys(s.built||{}).join(',')).join('|');
   return [...ctx.known].join(',')+'/'+[...ctx.blocked].join(',')+'/'+G.sys.filter(s=>s.surv.includes(e.id)).map(s=>s.id).join(',')+'/'+owned+'/'+Object.keys(e.techs||{}).length+'/'+Object.keys(e.ally||{}).filter(k=>e.ally[k]).join(',');
 }
+/* SON-DÜZELTME-SAVE0 P1: adım sonu (oyuncu komutları ve kayıt adımlar arasında) görüş yükleme ile aynı; AI turunun içindeki çağrı (onlyEmpire) dokunmaz. */
 function autoExploreTick(onlyEmpire){
+  const r=autoExploreTick0(onlyEmpire);
+  if(onlyEmpire===undefined)visionSync();
+  return r;
+}
+function autoExploreTick0(onlyEmpire){
   const contexts=new Map(),reservations=new Map();
   const fleets=G.fleets.filter(explorationEnabled).sort((a,b)=>a.id-b.id);
   for(const f of fleets){
@@ -5097,6 +5134,7 @@ function dispatchBuiltFleet(e,f,delivery){
 }
 
 function dailyTick(dt){
+  visionSync();   /* SON-DÜZELTME-SAVE0 P1 */
   warLedgerSync();
   settlementTick();
   jointTick();
@@ -10400,6 +10438,9 @@ function frame(t){
 }
 
 function monthTick(){
+  try { return monthTick0(); } finally { visionSync(); }   /* SON-DÜZELTME-SAVE0 P1: aylık adım sonu */
+}
+function monthTick0(){
   G.month++;
   if (G.month > 12){ G.month = 1; G.year++; }
   economyTick(false);

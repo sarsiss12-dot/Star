@@ -2,7 +2,11 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — TEKNİK-KABUL.0 · Paket 7 (p58m2 kimliği, yayın yok; 14 Aralık 2026)
+## Son teslim — SON-DÜZELTME-SAVE0 · Parça 1 (p58m2 kimliği, yayın yok; 14 Aralık 2026)
+
+- Ayrıntı `reports/codex/SON-DUZELTME-SAVE0-SONUC.md`, devir `-DEVIR.md`. Dal `claude/stars-son-duzeltme-save0`, taslak PR #119 dalına. Canlı görüş `visionSync` (main.js: `dailyTick` başı, `autoExploreTick()` sonu, `monthTick` sonu; `visionInputKey` değişmediyse BFS yok; `VISION_BASE` = sarmalanmamış `updateVision`, MP sarmalayıcısı çalışmaz). Görüşü yeni bir girdiye bağlarsan anahtara ekle. Test `node tests/son_duzeltme_save0_test.js` (5).
+
+## Önceki teslim — TEKNİK-KABUL.0 · Paket 7 (p58m2 kimliği, yayın yok; 14 Aralık 2026)
 
 - Ayrıntı: `reports/codex/TEKNIK-KABUL0-SONUC.md` (15 madde, §10 48 maddelik plan yeniden sayımı 40 PASS / 7 koşullu / 1 açık), devir `TEKNIK-KABUL0-DEVIR.md`, kanıt `reports/codex/evidence/teknik-kabul0/`. Dal `claude/stars-teknik-kabul0`, taslak PR `claude/stars-habitat-kultur-hazirlik0` dalına (K0 #118 `3bd83503`). 96h10p58m2 / Save8 v8 / paket 4 / protokol 1 aynı, ZIP yok, manifest yalnız SHA.
 - Yeniden yükleme eşdeğerliği: tehdit puanı değişince `threatModsSync` (recalcMods), `fedRestoreAgenda` anahtar sırası, kriz doğuşunda `ensureCrisisEmpire` savaş çiftine `endTreatiesForWar` + türetilmiş ekonomi (`researchState`/`recalcMods`/`empireIncome`/`refreshLuxury`), `crisisTick` ortak tehdit +14 sonrası `threatModsSync`. Ay ortası durum geçişi eklerken `research/teknik-kabul0/yukleme-kimlik.cjs` ile yükle → kaydet kimliğini koş. Açık: G.vis anlık görüntü sınıfı.
