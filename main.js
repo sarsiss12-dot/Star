@@ -6557,7 +6557,15 @@ function ensureCrisisEmpire(){
     c.war[o.id] = true; o.war[c.id] = true;
     c.contact[o.id] = true; o.contact[c.id] = true;
     c.rel[o.id] = -100; o.rel[c.id] = -100;
+    /* TEKNİK-KABUL.0 A3: yükleme (normalizeDiplomaticBindings) her canlı savaş çiftinde endTreatiesForWar çalıştırır; doğuşta da aynı kapanış
+       yazılmazsa kesintisiz oyun ile kayıttan yüklenen oyun ally/pact alanlarında ayrışır (100/123 ay 184 kriz doğuşu). RNG çekmez. */
+    if (!o.dead && typeof endTreatiesForWar === 'function') endTreatiesForWar(c, o);
   }
+  /* TEKNİK-KABUL.0 A3: ay ortasında doğan kriz devletinin türetilmiş ekonomisi (savaşlı mods, gelir, lüks, araştırma kaydı) yüklemenin
+     economyTick(true) / restoreResearch adımıyla aynı biçimde kurulur; aksi hâlde yükleme ilk ay başına kadar farklı değer üretir. */
+  if (typeof researchState === 'function') researchState(c);
+  recalcMods(c);
+  if (typeof empireIncome === 'function'){ c.inc = empireIncome(c); if (typeof refreshLuxury === 'function') refreshLuxury(c); }
   for(const o of G.emps)if(o.id!==c.id&&!o.dead&&!o.wild)recordNews({category:'war',scope:'player',empires:[o.id,c.id],key:'crisis-war:'+c.id+':'+o.id,title:'Galaktik kriz savaşı',text:c.name+' sana saldırdı · Galaktik kriz',important:true});
   if(typeof UI!=='undefined'&&UI.warDeclared)deferUI(UI.warDeclared.bind(UI),{id:c.id,name:c.name+' · Galaktik kriz saldırısı'});
   return c;
@@ -6659,6 +6667,9 @@ function crisisTick(){
     for (const e of G.emps){
       if (e.dead || e.wild || !e.factions) continue;
       e.factions.forEach(f => facShift(e, f.k, +14, 'ortak tehdit'));
+      /* TEKNİK-KABUL.0 A3: fraksiyon ruh hâli recalcMods girdisidir; ay başı economyTick'ten SONRA gelen bu toplu +14 mods'u bir ay bayat
+         bırakıyordu, kayıt o arada alınırsa yükleme taze değeri kurar (A1 tehdit sınıfıyla aynı). RNG çekmez. */
+      if (typeof threatModsSync === 'function') threatModsSync(e);
     }
     // federasyonlar acil savunma oylaması başlatır
     if (G.feds) for (const f of G.feds){ f.nextVote = G.day + 30; }
