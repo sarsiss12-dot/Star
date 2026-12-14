@@ -13,9 +13,12 @@ if(fs.existsSync(src)){const b=fs.readFileSync(src);h.sb.S=src.endsWith('.gz')?z
 else{const [seed,size,ai]=src.split(':');h.run(`resetSetupNaming&&resetSetupNaming();setupGame({...CFG,seed:${+seed},size:'${size}',aiCount:${+ai},strategic:true});`);}
 h.run('G.autoSave=false;G.speed=0;');
 h.run(`var __T={notes:{},noteDup30:0,noteSeen:{},say:0,sayDup30:0,saySeen:{},battles:0,battlesDef:0,defSys:{},terra:{},relay:{},gate:{},sensorStart:0,
- cargoMax:0,cargoBins:{ge20:0,ge50:0,ge100:0,ge150:0},convoysSeen:{},stratDeliv:0,stratLoaded:0};
+ cargoMax:0,cargoBins:{ge20:0,ge50:0,ge100:0,ge150:0},convoysSeen:{},ctrSeen:{},ctrN:0,ctrMax:0,ctrBins:{ge20:0,ge50:0,ge100:0,ge150:0},ctrStrat:0,ctrAiAi:0,ctrBorsa:0,stratDeliv:0,stratLoaded:0};
 function __adv(){const m=Math.floor(G.day/30);let g=0;while(Math.floor(G.day/30)===m&&g++<400){G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();__conv();}monthTick();__conv();}
-function __conv(){const st=G.commerce;if(!st)return;for(const v of st.convoys){if(__T.convoysSeen[v.id])continue;if(!(v.loaded>0))continue;__T.convoysSeen[v.id]=1;
+function __ctr(){const st=G.commerce;if(!st)return;for(const c of st.contracts){if(__T.ctrSeen[c.id])continue;__T.ctrSeen[c.id]=1;
+  for(const l of c.legs){if(isStrategicResource(l.r)){__T.ctrStrat++;continue;}const v=+l.v||0;__T.ctrN++;if(v>__T.ctrMax)__T.ctrMax=v;if(v>=20)__T.ctrBins.ge20++;if(v>=50)__T.ctrBins.ge50++;if(v>=100)__T.ctrBins.ge100++;if(v>=150)__T.ctrBins.ge150++;
+   const ai=!!(G.emps[l.e]&&G.emps[l.e].ai)&&!!(G.emps[l.to]&&G.emps[l.to].ai);if(ai)__T.ctrAiAi++;if(c.borsa)__T.ctrBorsa++;}}}
+function __conv(){__ctr();const st=G.commerce;if(!st)return;for(const v of st.convoys){if(__T.convoysSeen[v.id])continue;if(!(v.loaded>0))continue;__T.convoysSeen[v.id]=1;
   if(isStrategicResource(v.r)){__T.stratLoaded+=v.loaded;continue;}const n=v.loaded;if(n>__T.cargoMax)__T.cargoMax=n;if(n>=20)__T.cargoBins.ge20++;if(n>=50)__T.cargoBins.ge50++;if(n>=100)__T.cargoBins.ge100++;if(n>=150)__T.cargoBins.ge150++;}}
 function __wrap(){
  const n0=UI.notify;UI.notify=function(it){const k=(it&&it.kind)||'?';__T.notes[k]=(__T.notes[k]||0)+1;const sig=k+'|'+(it&&it.title||'');const last=__T.noteSeen[sig];if(last!==undefined&&G.day-last<30)__T.noteDup30++;__T.noteSeen[sig]=G.day;return n0.apply(this,arguments);};
@@ -47,10 +50,10 @@ const R={root,src,obs:OBS,start:J('__snap()'),trace:[],cps:[],t0:Date.now()};
 let last=Date.now();
 for(let m=1;m<=M;m++){
  if(h.run('!!G.over')){R.endedEarly={month:m-1,why:'G.over',over:J('(typeof G.over==="object"?G.over:{v:G.over})'),player:J('({dead:!!G.p.dead,colonies:G.p.colonies?G.p.colonies.length:0})')};
-  const snap=J('__snap()');snap.sec=Math.round((Date.now()-last)/1000);snap.T=J('(({noteSeen,saySeen,convoysSeen,...r})=>r)(__T)');snap.early=true;R.cps.push(snap);break;}
+  const snap=J('__snap()');snap.sec=Math.round((Date.now()-last)/1000);snap.T=J('(({noteSeen,saySeen,convoysSeen,ctrSeen,...r})=>r)(__T)');snap.early=true;R.cps.push(snap);break;}
  h.run('__adv()');
  R.trace.push(sha(h.run('serialize()'))+':'+h.run('RND_STATE'));
- if(m%60===0||m===M){const snap=J('__snap()');snap.sec=Math.round((Date.now()-last)/1000);last=Date.now();snap.T=J('(({noteSeen,saySeen,convoysSeen,...r})=>r)(__T)');R.cps.push(snap);
+ if(m%60===0||m===M){const snap=J('__snap()');snap.sec=Math.round((Date.now()-last)/1000);last=Date.now();snap.T=J('(({noteSeen,saySeen,convoysSeen,ctrSeen,...r})=>r)(__T)');R.cps.push(snap);
   if(ckDir){fs.mkdirSync(ckDir,{recursive:true});fs.writeFileSync(path.join(ckDir,'ay'+snap.month+'.sav.gz'),zlib.gzipSync(h.run('serialize()')));}
   fs.writeFileSync(out,JSON.stringify(R));}
 }

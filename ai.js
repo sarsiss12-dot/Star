@@ -3498,10 +3498,10 @@ function aiGatePlan(e,sys,plan){
  const own=[];for(const s of G.sys)if(s.id!==sys.id&&s.owner===e.id&&(s.built?.kapi===e.id||pend.has(s.id)))own.push(s);
  if(own.length%2===1){const hops=aiHopsFrom(sys.id);const lone=own.filter(s=>(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS).sort((a,b)=>hops.get(b.id)-hops.get(a.id)||a.id-b.id)[0];
   return lone?{completes:true,partner:lone.id,hops:hops.get(lone.id)}:null;}
- const hub=sys.id===e.home||hasYard(sys)||sys.planets.some(p=>p.col&&p.col.e===e.id);if(!hub)return null;
+ const hub=sys.id===e.home||hasYard(sys)||sys.planets.some(p=>p.col&&p.owner===e.id);if(!hub)return null;   /* TEKNİK-KABUL.0 C9: koloninin sahibi p.owner (col.e alanı yok → yeni çift hiç başlamıyordu) */
  const c=structCost(e,'kapi');if(!Object.keys(c).every(r=>(e.res[r]||0)>=c[r]*2.04))return null;
  const hops=aiHopsFrom(sys.id);
- const far=G.sys.filter(s=>s.id!==sys.id&&s.owner===e.id&&(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS&&s.planets.some(p=>p.col&&p.col.e===e.id)&&structAllowed(e,s,'kapi'))
+ const far=G.sys.filter(s=>s.id!==sys.id&&s.owner===e.id&&(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS&&s.planets.some(p=>p.col&&p.owner===e.id)&&structAllowed(e,s,'kapi'))
   .sort((a,b)=>hops.get(b.id)-hops.get(a.id)||a.id-b.id)[0];
  return far?{completes:false,partner:far.id,hops:hops.get(far.id)}:null;
 }
