@@ -1,0 +1,11 @@
+--- <scratch>/k114/research/mp0/mp-core.js	2026-12-14 17:33:33.601537630 +0000
++++ research/mp0/mp-core.js	2026-12-14 17:35:48.890592035 +0000
+@@ -540,7 +540,7 @@
+     return board;}
+   function mktView(e,ctx){if(typeof marketOpen!=='function')return {open:0};const open=marketOpen();
+     /* P59: ilan defteri izleyicinin bakışıyla (Commerce.boardView: ilanlar temaslı devletlere, teklifler yalnız ilan sahibine / teklif verene) */
+-    const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?boardRoutes(e,Commerce.boardView(e)):null;
++    const board=e&&typeof Commerce!=='undefined'&&Commerce.boardView&&G.market&&G.market.board?Commerce.boardView(e):null;/*DENEY: C36 rota kapalı*/
+     /* TİCARET-SAHA-MP-TAMAMLAMA.0: tek seferlik ilan sınırı yalnız izleyicinin kendisi için, host'un kanonik hesabıyla (boardSpecIssue ile aynı).
+        Misafir aynası görünmeyen yabancı limanı (istihbaratla tanınan) taşımadığından yerel tahmin yanlış "Uygun rota yok" diyordu. Yalnız sayı;
+        liman / rota / sahip listesi gitmez. Borsa kapalıyken hesaplanmaz. */
