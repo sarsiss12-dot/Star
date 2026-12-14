@@ -5726,6 +5726,41 @@ function strategicStructureIssue(e,sys,key){
   if(sys.work?.some(w=>w.key===key))return 'Tesis inşa ediliyor';
   return null;
 }
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: gönüllü yörünge çıkarıcısı sökümü. Kapsam yalnız yedi yörünge çıkarma tesisi (STRUCTS.deposit);
+   kapı / mega / karakol / savunma / tersane sökümü yok. Sahibi (sys.built[key]===e.id) kendi ya da sahipsiz sistemde, çatışma /
+   abluka yokken söker; aynı sistemde aynı türden birden çok yatak varsa tesisin yatağı belirsiz → kapalı (fail-closed).
+   İade YOK (gerçek satın alma bedeli kayıtta yok; tahminle kaynak yaratılmaz). Koloni binası yıkımı (%35 hurda) ayrı ve aynen.
+   Tek kanonik işlem: kayıt silinir, yapı indeksi / bonus / ticaret önbelleği geçersiz, recalcMods; geçmiş stok ve imzalı
+   sözleşmeler geriye dönük değişmez. Sökümden sonra aynı yatağın koloni tesisi yolu kilitsizdir (strategicDepositHolder). */
+function orbitalDismantleIssue(e,sys,key){
+  const S=STRUCTS[key];
+  if(!e||!sys||!S?.deposit)return 'Yalnız yörünge çıkarma tesisi sökülebilir';
+  if(!sys.built||sys.built[key]===undefined)return 'Bu sistemde kurulu '+S.n+' yok';
+  if(sys.built[key]!==e.id)return 'Tesis başka devletin';
+  if(sys.owner>=0&&sys.owner!==e.id)return 'Yalnız kendi veya sahipsiz sisteminde sökülebilir';
+  if(sys.cr>0)return 'Çatışma / abluka sürüyor';
+  if(strategicDepositSites(sys,S.deposit).length>1)return 'Bu sistemde aynı türden birden çok yatak var: tesisin yatağı belirsiz';
+  return null;
+}
+function orbitalDismantleInfo(e,sys,key){
+  const S=STRUCTS[key],m=STRATEGIC[S?.deposit];if(!m)return null;
+  const pl=strategicDepositPlanet(sys,S.deposit),B=m.mine&&BUILDINGS[m.mine];
+  const active=!!(G.cfg?.strategic&&e?.techs?.[S.tech]&&pl&&!strategicColonyMineActive(pl,S.deposit)&&!(sys.cr>0));
+  let other=null;
+  if(B)other=pl?.col?(pl.owner===e.id?B.n+' bu dünyadaki kolonide kurulabilir (kanonik koloni şartları)':B.n+' yolu: gezegen başka devletin kolonisi'):
+    (B.habOnly&&!strategicDepositColonizable(pl)?B.n+' yolu için yüzey kolonisi gerekir; bu dünya kolonileştirilemez':B.n+' yolu için önce bu dünyada koloni gerekir');
+  return {n:S.n,ore:m.n,ico:m.ico,rate:m.rate,energy:m.energy||0,food:m.food||0,active,other,refund:{}};
+}
+function dismantleOrbitalStruct(e,sys,key){
+  const why=orbitalDismantleIssue(e,sys,key);
+  if(why)return {ok:false,why};
+  delete sys.built[key];
+  G._structAt=-1;
+  if(typeof Commerce!=='undefined'&&Commerce)Commerce._tickMemo=null;
+  recalcMods(e);
+  if(e.id===0)say(STRUCTS[key].n+' söküldü — '+sys.name+'; üretim durdu, bedel iade edilmez','sci');
+  return {ok:true};
+}
 /* ═══ FAZ 77C: KALE DOKTRİNİ TAM BAĞLANTI ═══
    Savunma yapılarının maliyeti −%40. Hangi yapıların "kale"
    sayıldığı tek yerde tanımlı ki ileride yeni savunma yapısı

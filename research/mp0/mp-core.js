@@ -1199,6 +1199,14 @@ function createHost(opts){
       locate(e,c){const sys=G.sys[c.sys];if(!sys.seen.includes(e.id))return {err:'no-target'};const f=c.fleet===null?null:G.fleets.find(x=>x.id===c.fleet);
         return c.fleet!==null&&(!f||f.e!==e.id)?{err:'not-owner'}:{sys,f};},
       why:()=>null,roots:()=>[],apply:(e,{sys,f},c)=>startStruct(e,sys,c.key,f)?true:{ok:false,why:'İnşaat başlatılamadı — kaynak veya konum uygun değil'}},
+    /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: dar yörünge çıkarıcısı sökümü. Yalnız STRUCTS.deposit anahtarları; sahiplik / sistem / abluka /
+       yatak belirsizliği motorun orbitalDismantleIssue kapısında, uygulama dismantleOrbitalStruct (iade yok). Gezegen binası
+       'demolish' komutundan ayrı (o yalnız BUILDINGS); eski istemci bu komutu göndermez, eski host bilinmeyen tür olarak reddeder. */
+    structDismantle:{say:'actor',keys:['kind','sys','key'],check:c=>int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&/^[a-z_]{2,24}$/.test(c.key)&&has(STRUCTS,c.key)&&!!STRUCTS[c.key].deposit,
+      locate:(e,c)=>({sys:G.sys[c.sys]}),
+      why(e,{sys},c){if(!sys.built||sys.built[c.key]===undefined)return 'none';const w=orbitalDismantleIssue(e,sys,c.key);return w?{code:'access',detail:[String(w).slice(0,160)]}:null;},
+      roots:(e,{sys})=>[sys.built],
+      apply:(e,{sys},c)=>{const r=dismantleOrbitalStruct(e,sys,c.key);return r.ok?true:r;}},
     colAuto:{say:'actor',keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,63),
       locate(e,c){const pl=G.sys[c.sys].planets[c.planet];return pl&&pl.col&&pl.owner===e.id?{pl}:{err:'not-owner'};},why:()=>null,roots:()=>[],
       apply(e,{pl}){pl.col.auto=!pl.col.auto;delete pl.col._dirWarn;   // tek oyunculu 'dirTog' düğmesinin işlemi (motorda ayrı işlevi yok)

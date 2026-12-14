@@ -134,7 +134,9 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   /* MP.7.3 — Galaktik Konsey (pencere / tasarı seçimi yerel; son çağrılar motor işlevi sarmalayıcısıyla host komutuna) */
   'cncPane','billPick','bill','billTarget','cncFound','cncJoin','cncLeave','veto','permanent','throneBuild','reform','bribe','blackmail',
   /* MP.7.3 — siyasi entrikalar ve yıkıcı savaş (fısıltı seçimi, Panoptikon hedef kipi, onay pencereleri yerel) */
-  'bmGo','fundSep','panoptRetarget','revolt','revoltConfirm','whisperMenu','whisperPick','whisperBlame','whisperGo','devour','devourConfirm','colFire']);
+  'bmGo','fundSep','panoptRetarget','revolt','revoltConfirm','whisperMenu','whisperPick','whisperBlame','whisperGo','devour','devourConfirm','colFire',
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1 — söküm onay penceresi yerel; SÖK → dismantleOrbitalStruct sarmalayıcısı → structDismantle */
+  'orbDismantle']);
 /* MP.6.1 — UI.act kapısında doğrudan MP komutuna çevrilen düğmeler (tek oyunculu kodları dünyayı yerelde değiştirir) */
 const sel=()=>View.sel&&View.sel.e===0&&G.fleets.includes(View.sel)?View.sel:null;
 const ACT={
@@ -248,6 +250,8 @@ function gate(){
   wrap('saveGame',()=>{toast('Misafir görünümü cihaz kaydına yazılmaz (tek oyunculu kaydın korunur). Oyunu host kaydeder.',true);return Promise.resolve(false);});
   /* MP.6.1 — koloni / tersane */
   wrap('queueShip',(o,e,sys,cls,oto)=>{if(oto||!mine(e)||!sys)return false;return acked({kind:'ship',sys:sys.id,key:String(cls)},()=>((SHIPS[cls]&&SHIPS[cls].n)||'Gemi')+' tezgâha kondu');});
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: yörünge çıkarıcısı sökümü → dar host komutu structDismantle (host kararı; iyimser sonuç yok) */
+  wrap('dismantleOrbitalStruct',(o,e,sys,key)=>{if(!mine(e)||!sys)return {ok:false,why:'—'};acked({kind:'structDismantle',sys:sys.id,key:String(key)},()=>((STRUCTS[key]&&STRUCTS[key].n)||'Tesis')+' söküldü');return {ok:true,pending:true};});
   wrap('queueDemolish',(o,e,sys,pl,k)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'demolish',sys:sys.id,planet:pl.i,key:String(k)})!==null;});
   wrap('cancelBuild',(o,e,sys,pl,idx)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'cancel',sys:sys.id,planet:pl.i,index:idx|0})!==null;});
   wrap('setFocus',(o,e,sys,pl,k)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'focus',sys:sys.id,planet:pl.i,key:String(k)})!==null;});
