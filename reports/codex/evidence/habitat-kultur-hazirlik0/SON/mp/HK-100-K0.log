@@ -1,0 +1,62 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":824,"buildMs":881,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":940,"buildMs":999,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":8.7,"p95":9.3,"max":9.3},"longtask":{"n":0},"heapMB":21,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":39.7,"p95":39.7,"max":39.7},"refresh":{"n":1,"med":6.7,"p95":6.7,"max":6.7},"longtask":{"n":1,"med":55,"p95":55,"max":55},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":67.7,"p95":67.7,"max":67.7},"refresh":{"n":1,"med":10.2,"p95":10.2,"max":10.2},"longtask":{"n":1,"med":52,"p95":52,"max":52},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS HK0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"HK-0-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":655,"buildMs":673,"diff":[],"leak":[]}
+SYNC {"label":"HK-0-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":724,"buildMs":767,"diff":[],"leak":[]}
+PASS HK-0 · host fikstürü: B başkenti yakınında B'nin iki, C'nin bir Nulllit platformu, habitat yeri; B röle çifti ve Sensör Dizisi
+FAIL HK-A1 · B gerçek SÖK düğmesi + onay penceresi: host'ta tesis kalkar, iade yok, tek sonuç; misafir kartında düğme kalkar
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:117:40)
+    at /tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:55:87
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:112:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:53:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:635:18
+FAIL HK-A2 · structDismantle güvenliği: başkasının tesisi, bayat hedef, beyaz liste dışı yapı reddedilir; Save8 değişmez
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /başka devletin/. Input:
+
+'"unknown-kind"'
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:81:10
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:112:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:71:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:635:18
+FAIL HK-A3 · hat kesintisi: B'nin hattı kesikken komut gönderilemez; hat gelince tek söküm, aynı cid ile yeniden gönderim ikinci etki üretmez
+AssertionError [ERR_ASSERTION]: {"status":"rejected","code":"unknown-kind","detail":null,"cid":"j1_6_01vkrrf0sv"}
+
+'rejected' !== 'ok'
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:95:77
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:112:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:85:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:635:18
+FAIL HK-D7 · habitat komutu (eski / kötü niyetli istemci) gerekçeyle reddedilir, bedel yok; misafir kartında kilit satırı
+AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 'ok'
+    at /tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:106:10
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:112:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:102:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:635:18
+FAIL HK-B4 · sensör: misafir B aynasında ikinci halka görünür; C aynasında B'nin sensör kazancı yok
+AssertionError [ERR_ASSERTION]: sensör host görüşünü büyütmedi
+    at /tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:114:30
+    at test (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:112:168)
+    at module.exports (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:113:8)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:635:18
+FAIL HK-C5 · röle: misafirin move emri iki ucu röleli kendi hattında ×1,4 bacak hızıyla ilerler ve varır
+AssertionError [ERR_ASSERTION]: bacak hızı 1
+    at /tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:127:10
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:112:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:121:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:635:18
+SYNC {"label":"HK-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":177,"buildMs":233,"diff":[],"leak":[]}
+SYNC {"label":"HK-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":280,"buildMs":328,"diff":[],"leak":[]}
+FAIL HK-K · kayıt → yeni oda: sökülen tesisler yok, C tesisi / röle / sensör yerinde, habitat hâlâ kapalı
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== undefined
+
+    at /tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:137:10
+    at async test (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:112:162)
+    at async module.exports (/tmp/claude-0/s/200774718855/scratchpad/k117/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:131:2)
+    at async /tmp/claude-0/s/200774718855/scratchpad/k117/tests/browser-mp8-hk.cjs:635:18
+GEÇEN: 2 KALAN: 7

@@ -29,12 +29,17 @@ function load(save,base=root){
     function dest10(id){const f=G.fleets.find(x=>x.id===id);return f&&(f.path.length?f.path.at(-1):(f.mv?f.mv.to:f.sys));}`);
   return h;
 }
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 C5: Hiper Röle artık yalnız iki uçlu doğrudan bacakta hız verir; bu iki 96H.9 hata yeniden üretimi kaydedildikleri
+   dönemin (K0 / 96H.9) KÜRESEL röle fiziğinde (devletin herhangi bir rölesi → her bacakta +0,40, rota ağırlığı yok) koşulur. Seed 11 / ay 228
+   kaydında actor3'ün iki rölesi var; yeni kuralla orduları farklı zamanda varır ve eski AI hatası kendiliğinden oluşmaz. Yalnız eski-AI
+   yeniden üretimlerinde; 96H.10 güvenlik vakaları ve karşılaştırmalar güncel fizikle koşar. K0 kökünde (relayLegBonus yok) etkisizdir. */
+function k0Relay(h){h.run(`if(typeof relayLegBonus==='function'){relayLegBonus=function(e){return e&&e.structs&&e.structs.role>0?.40:0;};relayLegFactor=function(){return 1;};}`);return h;}
 function withLegacy(fn){const dir=legacyRoot();try{return fn(dir);}finally{fs.rmSync(dir,{recursive:true,force:true});}}
 const json=(h,x)=>JSON.parse(h.run('JSON.stringify('+x+')'));
 const ARMIES=[603,606,721];
 
 test('96H.9 month 228: actor3 orders four armies into colony sys20 held by visible pirates; three die on arrival (bug reproduced)',()=>withLegacy(dir=>{
-  const h=load(OCCUPIED,dir);h.run('step10(120)');
+  const h=k0Relay(load(OCCUPIED,dir));h.run('step10(120)');
   const o=json(h,'orders10.filter(x=>x.day===6870&&x.to===20)'),l=json(h,'losses10');
   assert.equal(o.length,4,JSON.stringify(o));
   assert.deepEqual(json(h,'alive10('+JSON.stringify(ARMIES)+')'),[]);
@@ -48,7 +53,7 @@ test('96H.10 month 228: no army is ordered into the occupied orbit; the armies w
   assert(h.run(`[${ARMIES}].every(id=>aiArmySafe(G.emps[3],dest10(id)))`));
 });
 test('96H.9 month 173: actor1 army 397 keeps its order into visible enemy strength and is lost on day 5240.5 (bug reproduced)',()=>withLegacy(dir=>{
-  const h=load(TRANSIT,dir);h.run('step10(120)');
+  const h=k0Relay(load(TRANSIT,dir));h.run('step10(120)');
   assert(json(h,'losses10').some(x=>x.fleet===397&&x.day===5240.5),h.run('JSON.stringify(losses10)'));
   assert(!json(h,'orders10').some(x=>x.fleet===397));
 }));

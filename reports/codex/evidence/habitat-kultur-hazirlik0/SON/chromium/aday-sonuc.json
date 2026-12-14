@@ -1,0 +1,223 @@
+{
+ "root": "/home/user/Star",
+ "passed": 32,
+ "failed": 0,
+ "rows": [
+  {
+   "name": "A1 800x360 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim",
+   "ok": true,
+   "r": {
+    "refund": "Yok (0)"
+   }
+  },
+  {
+   "name": "A1 800x360 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır",
+   "ok": true
+  },
+  {
+   "name": "B4 800x360 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem)",
+   "ok": true,
+   "r": {
+    "b": 4,
+    "a": 7,
+    "gained": 3,
+    "inRing2": 3,
+    "lost": 0
+   }
+  },
+  {
+   "name": "C5 800x360 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması",
+   "ok": true,
+   "r": {
+    "none": 5.5,
+    "one": 5.5,
+    "two": 4
+   }
+  },
+  {
+   "name": "D7 800x360 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok",
+   "ok": true,
+   "r": {
+    "lock": "🛰 Yeni habitat: İnşaat kültürü ile açılacak"
+   }
+  },
+  {
+   "name": "B 800x360 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat",
+   "ok": true
+  },
+  {
+   "name": "D9 800x360 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı",
+   "ok": true,
+   "r": {
+    "mine": 2,
+    "aet": 3.75
+   }
+  },
+  {
+   "name": "Z 800x360 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A1 844x390 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim",
+   "ok": true,
+   "r": {
+    "refund": "Yok (0)"
+   }
+  },
+  {
+   "name": "A1 844x390 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır",
+   "ok": true
+  },
+  {
+   "name": "B4 844x390 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem)",
+   "ok": true,
+   "r": {
+    "b": 4,
+    "a": 7,
+    "gained": 3,
+    "inRing2": 3,
+    "lost": 0
+   }
+  },
+  {
+   "name": "C5 844x390 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması",
+   "ok": true,
+   "r": {
+    "none": 5.5,
+    "one": 5.5,
+    "two": 4
+   }
+  },
+  {
+   "name": "D7 844x390 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok",
+   "ok": true,
+   "r": {
+    "lock": "🛰 Yeni habitat: İnşaat kültürü ile açılacak"
+   }
+  },
+  {
+   "name": "B 844x390 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat",
+   "ok": true
+  },
+  {
+   "name": "D9 844x390 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı",
+   "ok": true,
+   "r": {
+    "mine": 2,
+    "aet": 3.75
+   }
+  },
+  {
+   "name": "Z 844x390 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A1 915x412 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim",
+   "ok": true,
+   "r": {
+    "refund": "Yok (0)"
+   }
+  },
+  {
+   "name": "A1 915x412 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır",
+   "ok": true
+  },
+  {
+   "name": "B4 915x412 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem)",
+   "ok": true,
+   "r": {
+    "b": 4,
+    "a": 7,
+    "gained": 3,
+    "inRing2": 3,
+    "lost": 0
+   }
+  },
+  {
+   "name": "C5 915x412 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması",
+   "ok": true,
+   "r": {
+    "none": 5.5,
+    "one": 5.5,
+    "two": 4
+   }
+  },
+  {
+   "name": "D7 915x412 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok",
+   "ok": true,
+   "r": {
+    "lock": "🛰 Yeni habitat: İnşaat kültürü ile açılacak"
+   }
+  },
+  {
+   "name": "B 915x412 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat",
+   "ok": true
+  },
+  {
+   "name": "D9 915x412 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı",
+   "ok": true,
+   "r": {
+    "mine": 2,
+    "aet": 3.75
+   }
+  },
+  {
+   "name": "Z 915x412 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "A1 1280x720 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim",
+   "ok": true,
+   "r": {
+    "refund": "Yok (0)"
+   }
+  },
+  {
+   "name": "A1 1280x720 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır",
+   "ok": true
+  },
+  {
+   "name": "B4 1280x720 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem)",
+   "ok": true,
+   "r": {
+    "b": 4,
+    "a": 7,
+    "gained": 3,
+    "inRing2": 3,
+    "lost": 0
+   }
+  },
+  {
+   "name": "C5 1280x720 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması",
+   "ok": true,
+   "r": {
+    "none": 5.5,
+    "one": 5.5,
+    "two": 4
+   }
+  },
+  {
+   "name": "D7 1280x720 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok",
+   "ok": true,
+   "r": {
+    "lock": "🛰 Yeni habitat: İnşaat kültürü ile açılacak"
+   }
+  },
+  {
+   "name": "B 1280x720 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat",
+   "ok": true
+  },
+  {
+   "name": "D9 1280x720 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı",
+   "ok": true,
+   "r": {
+    "mine": 2,
+    "aet": 3.75
+   }
+  },
+  {
+   "name": "Z 1280x720 sayfa hatası yok",
+   "ok": true
+  }
+ ]
+}

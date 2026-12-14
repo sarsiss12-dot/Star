@@ -1,0 +1,14 @@
+HABITAT-KÜLTÜR-HAZIRLIK.0 tam Node koşusu (worktree 1dd807ff, STARS_TEST_WORKERS=4)
+Aday: SUITES 314 GEÇEN 7296 KALAN 57 (NOT RUN: STARS_CONTROL_ROOT isteyen eşdeğerlik paketleri)
+Önceki #117 tabanı: SUITES 307 GEÇEN 7256 KALAN 58 (hepsi bilinen K0)
+
+FAIL listesi K0 (cd082eb0, worktree k117) ile tek tek ve seri karşılaştırıldı (fail-aday.txt):
+- K0 ile aynı sayı: beta_fed_found0_events 10/1, beta_galaxy0 8/1, faz85e 125/26, faz86e 44/1, faz93e 33/1, faz95c1 25/7,
+  faz95d 20/3 (Node v22 ortam), faz95e 19/1, faz96c2 23/1, faz96e 28/1, faz96f3_demolition 8/1, faz96h31 14/1, faz96h71 8/2,
+  faz96h8 10/2, faz96h9 9/2, mp89_ui_integrity 0/1, perf1_equivalence 3/1, perf2_equivalence 4/1
+- Ortam: beta_fed_fleet0_compat ve beta_fed_found0_compat — `git show 43a36127… / 618df017…` bu klonda nesne yok; K0'da da aynı hata.
+- Tek fark: faz96h10_army_safety aday 8/3, K0 9/2. Kök: C5 (b256a0ad'den beri; kA2/kB ✓, kC5/kC6/kD ✗). Seed 11 ay 228 kaydında
+  actor3'ün iki Hiper Rölesi var; K0'daki küresel +0,40 kalkınca eski 96H.9 AI'nın hata yeniden üretimi kendiliğinden oluşmuyor.
+  Düzeltme (test): yalnız iki eski-AI yeniden üretim vakası kaydedildikleri dönemin küresel röle fiziğinde koşulur (k0Relay); 96H.10
+  güvenlik vakaları güncel fizikle. Sonuç 9/2 = K0.
+Yeni (K0 dışı) FAIL: 0 (faz96h10 adaptörüyle).
