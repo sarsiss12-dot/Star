@@ -5306,8 +5306,12 @@ function orbitDefenseAlive(sys, defenderId){
       if (sys.built[k] === undefined) continue;
       const S = STRUCTS[k];
       if (!S) continue;
+      /* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: sys.built[k] tesis SAHİBİNİN devlet kimliğidir, adet değil (sistemde anahtar başına tek
+         tesis). Eski (S.def||40)*(sys.built[k]||1) aynı yapıya sahibi 0/1 → taban, 5 → 5×, 15 → 15× güç veriyordu. Taban katkı
+         bir kez; materyal platformu (Nötroniyum Kalkan) structDefense ile aynı şartla (özel materyal açık + sahibin araştırması). */
+      if (S.material && !(G.cfg.strategic && G.emps[sys.built[k]]?.techs[S.tech])) continue;
       if (S.sp === 'def' || S.sp === 'yard' || k === 'platform' || k === 'kale_u')
-        g += (S.def || 40) * (sys.built[k] || 1);
+        g += (S.def || 40);
     }
   }
   /* Yörünge kalkanı da uzayda sayılır */
@@ -5426,7 +5430,9 @@ function territoryOwnerSet(place, owner){
   /* C16: röle hızı (e.structs) ay sonunu beklemeden iki tarafta tek geçişle yenilenir; eski stok / ödeme taşınmaz. */
   if(structFrom&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive))for(const id of [...structFrom,owner]){const e=G.emps[id];if(e&&e.structs!==undefined)e.structs=structBonus(e);}
 }
-function structOwnerFollows(key){const S=STRUCTS[key];return !!S&&(S.deposit||S.material||!(S.sp==='def'||S.sp==='yard'||key==='platform'||key==='kale_u'));}
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: savunma / tersane istisnası kimlik çarpanı kusuru yüzündendi (#117 C16); çarpan kalktığından her
+   uzay yapısı sistemin yeni sahibine kanonik devirle geçer (eski kurucuya gelir / ikmal / savunma kalmaz). */
+function structOwnerFollows(key){return !!STRUCTS[key];}
 function captureSystem(sys, byId, cause = 'conquest', onlyPlanet = null){
   /* FAZ 34: Hiçlik Sürüsü sistem sahiplenmez — yalnız yutar. */
   if (G.emps[byId] && G.emps[byId].crisisSide) return;
@@ -5920,7 +5926,7 @@ function yardCount(sys){
   let n = 0;
   for (const k in sys.built){
     if (sys.built[k] === undefined) continue;
-    if (STRUCTS[k] && STRUCTS[k].sp === 'yard') n += (sys.built[k] || 1);
+    if (STRUCTS[k] && STRUCTS[k].sp === 'yard') n += 1;   /* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: değer sahip kimliği, adet değil (bu tanımı economy.js yardCount gölgeler) */
   }
   return n;
 }

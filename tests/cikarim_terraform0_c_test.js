@@ -3,7 +3,8 @@
    #116 YAPI-DENETİMİ bulgu 5: territoryOwnerSet yalnız deposit / material yapıları devrediyordu; normal maden / bilim / gözlemevi,
    Dyson geliri, röle hızı ve "kendi uzay yapısı ileri üs" ikmali sistemi kaybeden kurucuya akıyordu.
    C16-1 barış devri (savaşsız captureSystem): gelir / Dyson / röle yeni sahibe; eski kurucu ikmal noktası saymaz; röle hızı aynı anda
-   C16-2 gerçek fetih (savaş): aynı devir; savunma / tersane yapılarının değeri (orbitDefenseAlive çarpanı) değişmez
+   C16-2 gerçek fetih (savaş): aynı devir; HABITAT-KÜLTÜR-HAZIRLIK.0 A2'den beri savunma / tersane de yeni sahibe geçer (kimlik çarpanı
+         kalktı); yörünge savunma değeri değişmez
    C16-3 geri alma: yapılar ilk sahibe döner, çift sayım yok
    C16-4 süren inşaat: sistem yabancılaşınca normal yapı da yazılmaz (özel materyal modeli), bedel geri gelmez, kurucu bilgilendirilir
    C16-5 eski kayıt: yabancı sistemde eski kurucu değeri (göç yok) → kayıt baytı aynı, gelir / ikmal eski kurucuya akmaz
@@ -37,11 +38,11 @@ test('C16-1 · barış devri: gelir / Dyson / röle yeni sahibe; eski kurucu ikm
  return {E:o.b.E,O:o.b.O,built:o.b.built};
 });
 
-test('C16-2 · gerçek fetih (savaş): aynı devir; savunma / tersane yapı değeri ve yörünge savunması değişmez',()=>{
+test('C16-2 · gerçek fetih (savaş): aynı devir; savunma / tersane yeni sahibe (A2), yörünge savunması değişmez',()=>{
  const h=mk();
  const o=J(h,`(()=>{E.war[O.id]=1;O.war[E.id]=1;const defE0=orbitDefenseAlive(X,E.id);captureSystem(X,O.id,'conquest');const b=snap();return {defE0,b};})()`);
  assert.equal(o.b.E.min,0);assert.equal(o.b.E.role,0);assert.equal(o.b.O.role,1);assert.ok(o.b.O.min>0);
- assert.equal(o.b.built.platform,0);assert.equal(o.b.built.tersane_h,0);
+ assert.equal(o.b.built.platform,1);assert.equal(o.b.built.tersane_h,1);
  assert.equal(o.b.defO,o.defE0,'yörünge savunması değişti');
  return {defE0:o.defE0,defO:o.b.defO,built:o.b.built};
 });
