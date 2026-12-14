@@ -5,6 +5,7 @@
       tekrar cid, hat kesintisi sonrası aynı cid ile tek etki.
    D7 habitat: eski / kötü niyetli istemcinin habitat komutu gerekçeyle reddedilir, bedel yok; misafir kartında kilit satırı.
    B4 sensör: B'nin Sensör Dizisi host görüş bağlamında ve misafir aynasında ikinci halkayı açar; C'ye sızmaz.
+   TEKNİK-KABUL.0: B4 en uzak kazanım ≥3 sıçrama (yerel +3); HK-B11 misafir haritasında röle hattı yalnız B'de.
    C5 röle: iki ucu röleli kendi hattında misafirin move emri gerçek bacak hızı ×1,4 ile ilerler, varış olur.
    Kayıt → yeni oda: sökülen tesis yok, C'nin tesisi / röle / sensör yerinde, habitat hâlâ kapalı.
    Fikstürler SENTETİKTİR (doğal oyun sayılmaz). */
@@ -116,7 +117,11 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
   const cIds=await Hp().evaluate(([c,g])=>{const v=humanVisionContext(G.emps[c]).visible;return g.filter(id=>!v.has(id));},[ids[1],gained]);
   const cv=await C.evaluate(g=>{updateVision(false);return g.filter(id=>G.vis.has(id)).length;},cIds);
   assert.equal(bv,gained.length,'B aynasında görünmeyen sensör kazancı');assert.equal(cv,0,'C\'ye sızıntı');
-  return {gained:gained.length,bv,cNotOwn:cIds.length};
+  /* TEKNİK-KABUL.0 B12: kazanılan en uzak sistem sensörden 3+ sıçrama (K0: en çok 2), R=1+3+mods.sensor ötesi yok */
+  const ring=await Hp().evaluate(([b,N,g])=>{const dist=new Map([[N,0]]),q=[N];while(q.length){const x=q.shift();for(const l of G.sys[x].lanes)if(!dist.has(l)){dist.set(l,dist.get(x)+1);q.push(l);}}
+   const R=1+(typeof SENSOR_ARRAY_BONUS==='number'?SENSOR_ARRAY_BONUS:1)+(G.emps[b].mods.sensor|0);return {R,max:Math.max(...g.map(id=>dist.get(id))),beyond:g.filter(id=>dist.get(id)>R).length};},[ids[0],M.fx.N,gained]);
+  assert.ok(ring.max>=3,'dördüncü halka yönünde kazanım yok (K0 en çok 2): '+JSON.stringify(ring));assert.equal(ring.beyond,0);
+  return {gained:gained.length,bv,cNotOwn:cIds.length,ring};
  });
  await test('HK-C5 · röle: misafirin move emri iki ucu röleli kendi hattında ×1,4 bacak hızıyla ilerler ve varır',async()=>{
   const {home,N,fleet}=M.fx;
@@ -127,6 +132,17 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
   assert.ok(Math.abs(o.ratio-1.4)<1e-9,'bacak hızı '+o.ratio);assert.equal(o.at,N);
   await settle('HK-C5');assert.equal(await B.evaluate(f=>G.fleets.find(x=>x.id===f)?.sys,fleet),N);
   return o;
+ });
+ await test('HK-B11 · röle hattı: misafir B haritasında kendi iki uçlu hattı çizilir (Save8/RNG aynı); C haritasında yok',async()=>{
+  const {home,N}=M.fx;const key=[Math.min(home,N),Math.max(home,N)].join('-');
+  const look=p=>p.evaluate(()=>{G._structAt=-1;const legs=typeof View.relayLegList==='function'?View.relayLegList().map(x=>[...x].sort((a,b)=>a-b).join('-')):null;
+   return {legs,on:typeof RELAY_LINKS_ON==='undefined'?null:RELAY_LINKS_ON};});
+  const h0=await Hp().evaluate(()=>serialize().length+':'+RND_STATE);
+  const b=await look(B),c=await look(C);await sleep(400);
+  const bd=await B.evaluate(()=>View._relayDrawn|0);await shot(B,'hk-b11-role');
+  const h1=await Hp().evaluate(()=>serialize().length+':'+RND_STATE);
+  assert.ok(b.legs,'View.relayLegList yok (K0)');assert.ok(b.legs.includes(key),'B hattı görmüyor '+JSON.stringify(b));assert.ok(!c.legs.includes(key),'C\'ye sızıntı');
+  assert.equal(h1,h0,'host Save8/RNG');return {b:b.legs,c:c.legs,bd};
  });
  await test('HK-K · kayıt → yeni oda: sökülen tesisler yok, C tesisi / röle / sensör yerinde, habitat hâlâ kapalı',async()=>{
   const {X1,X2,X3,X4,hp,home,N}=M.fx,[b,c]=ids;
