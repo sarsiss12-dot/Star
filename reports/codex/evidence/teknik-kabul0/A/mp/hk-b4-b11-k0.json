@@ -1,0 +1,233 @@
+{
+ "results": [
+  {
+   "name": "HK0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 11331
+  },
+  {
+   "name": "HK-0 · host fikstürü: B başkenti yakınında B'nin iki, C'nin bir Nulllit platformu, habitat yeri; B röle çifti ve Sensör Dizisi",
+   "status": "PASS",
+   "ms": 1656
+  },
+  {
+   "name": "HK-B4 · sensör: misafir B aynasında ikinci halka görünür; C aynasında B'nin sensör kazancı yok",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: K0 menzilinin (1+1+teknoloji) ötesinde kazanım yok: {\"R\":7,\"ms\":3,\"k0Max\":5,\"max\":5,\"beyond\":0}\n    at /home/user/Star/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:123:22\n    at async test (/home/user/Star/tests/browser-mp8.cjs:112:162)\n    at async module.exports (/home/user/Star/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:114:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:635:18"
+  },
+  {
+   "name": "HK-B11 · röle hattı: misafir B haritasında kendi iki uçlu hattı çizilir (Save8/RNG aynı); C haritasında yok",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: View.relayLegList yok (K0)\n    at /home/user/Star/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:144:10\n    at async test (/home/user/Star/tests/browser-mp8.cjs:112:162)\n    at async module.exports (/home/user/Star/tests/helpers/habitat-kultur-hazirlik0-mp.cjs:136:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:635:18"
+  }
+ ],
+ "metrics": {
+  "scen": "HK",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 574,
+    "buildMs": 671,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 781,
+    "buildMs": 883,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "HK-0-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 848,
+    "buildMs": 909,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "HK-0-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 1038,
+    "buildMs": 1176,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 7.3,
+      "p95": 7.3,
+      "max": 7.3
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 21,
+     "dom": 807,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 81.6,
+       "p95": 81.6,
+       "max": 81.6
+      },
+      "refresh": {
+       "n": 1,
+       "med": 16.9,
+       "p95": 16.9,
+       "max": 16.9
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 20,
+      "dom": 774,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 50,
+       "p95": 50,
+       "max": 50
+      },
+      "refresh": {
+       "n": 1,
+       "med": 3.4,
+       "p95": 3.4,
+       "max": 3.4
+      },
+      "longtask": {
+       "n": 3,
+       "med": 55,
+       "p95": 59,
+       "max": 59
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 19,
+      "dom": 784,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 13588,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "hk": {
+   "fx": {
+    "X1": 27,
+    "X2": 36,
+    "X3": 8,
+    "X4": 34,
+    "hp": 0,
+    "siteOk": true,
+    "home": 41,
+    "N": 87,
+    "gained": [
+     78,
+     94,
+     26
+    ],
+    "fleet": 45,
+    "v2": true
+   },
+   "ring": {
+    "R": 7,
+    "ms": 3,
+    "k0Max": 5,
+    "max": 5,
+    "beyond": 0
+   }
+  },
+  "errors": []
+ }
+}

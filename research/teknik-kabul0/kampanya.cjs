@@ -46,7 +46,8 @@ const J=x=>JSON.parse(h.run('JSON.stringify('+x+')'));
 const R={root,src,obs:OBS,start:J('__snap()'),trace:[],cps:[],t0:Date.now()};
 let last=Date.now();
 for(let m=1;m<=M;m++){
- if(h.run('!!G.over')){R.endedEarly={month:m-1,why:'G.over'};break;}
+ if(h.run('!!G.over')){R.endedEarly={month:m-1,why:'G.over',over:J('(typeof G.over==="object"?G.over:{v:G.over})'),player:J('({dead:!!G.p.dead,colonies:G.p.colonies?G.p.colonies.length:0})')};
+  const snap=J('__snap()');snap.sec=Math.round((Date.now()-last)/1000);snap.T=J('(({noteSeen,saySeen,convoysSeen,...r})=>r)(__T)');snap.early=true;R.cps.push(snap);break;}
  h.run('__adv()');
  R.trace.push(sha(h.run('serialize()'))+':'+h.run('RND_STATE'));
  if(m%60===0||m===M){const snap=J('__snap()');snap.sec=Math.round((Date.now()-last)/1000);last=Date.now();snap.T=J('(({noteSeen,saySeen,convoysSeen,...r})=>r)(__T)');R.cps.push(snap);

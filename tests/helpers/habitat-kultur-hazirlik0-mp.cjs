@@ -5,7 +5,7 @@
       tekrar cid, hat kesintisi sonrası aynı cid ile tek etki.
    D7 habitat: eski / kötü niyetli istemcinin habitat komutu gerekçeyle reddedilir, bedel yok; misafir kartında kilit satırı.
    B4 sensör: B'nin Sensör Dizisi host görüş bağlamında ve misafir aynasında ikinci halkayı açar; C'ye sızmaz.
-   TEKNİK-KABUL.0: B4 en uzak kazanım ≥3 sıçrama (yerel +3); HK-B11 misafir haritasında röle hattı yalnız B'de.
+   TEKNİK-KABUL.0: B4 en uzak kazanım K0 menzilinin (2+teknoloji) ötesinde, 4+teknoloji içinde; HK-B11 misafir haritasında röle hattı yalnız B'de.
    C5 röle: iki ucu röleli kendi hattında misafirin move emri gerçek bacak hızı ×1,4 ile ilerler, varış olur.
    Kayıt → yeni oda: sökülen tesis yok, C'nin tesisi / röle / sensör yerinde, habitat hâlâ kapalı.
    Fikstürler SENTETİKTİR (doğal oyun sayılmaz). */
@@ -119,8 +119,8 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
   assert.equal(bv,gained.length,'B aynasında görünmeyen sensör kazancı');assert.equal(cv,0,'C\'ye sızıntı');
   /* TEKNİK-KABUL.0 B12: kazanılan en uzak sistem sensörden 3+ sıçrama (K0: en çok 2), R=1+3+mods.sensor ötesi yok */
   const ring=await Hp().evaluate(([b,N,g])=>{const dist=new Map([[N,0]]),q=[N];while(q.length){const x=q.shift();for(const l of G.sys[x].lanes)if(!dist.has(l)){dist.set(l,dist.get(x)+1);q.push(l);}}
-   const R=1+(typeof SENSOR_ARRAY_BONUS==='number'?SENSOR_ARRAY_BONUS:1)+(G.emps[b].mods.sensor|0);return {R,max:Math.max(...g.map(id=>dist.get(id))),beyond:g.filter(id=>dist.get(id)>R).length};},[ids[0],M.fx.N,gained]);
-  assert.ok(ring.max>=3,'dördüncü halka yönünde kazanım yok (K0 en çok 2): '+JSON.stringify(ring));assert.equal(ring.beyond,0);
+   const ms=G.emps[b].mods.sensor|0,R=4+ms;return {R,ms,k0Max:2+ms,max:Math.max(...g.map(id=>dist.get(id))),beyond:g.filter(id=>dist.get(id)>R).length};},[ids[0],M.fx.N,gained]);
+  M.ring=ring;assert.ok(ring.max>ring.k0Max,'K0 menzilinin (1+1+teknoloji) ötesinde kazanım yok: '+JSON.stringify(ring));assert.equal(ring.beyond,0,'1+3+teknoloji ötesi');
   return {gained:gained.length,bv,cNotOwn:cIds.length,ring};
  });
  await test('HK-C5 · röle: misafirin move emri iki ucu röleli kendi hattında ×1,4 bacak hızıyla ilerler ve varır',async()=>{

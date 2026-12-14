@@ -1,0 +1,15 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":530,"buildMs":606,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":813,"buildMs":923,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":5.4,"p95":5.4,"max":5.4},"longtask":{"n":1,"med":67,"p95":67,"max":67},"heapMB":18,"dom":809,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":73.1,"p95":73.1,"max":73.1},"refresh":{"n":1,"med":10.2,"p95":10.2,"max":10.2},"longtask":{"n":2,"med":72,"p95":72,"max":72},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":20,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":45.3,"p95":45.3,"max":45.3},"refresh":{"n":1,"med":2.7,"p95":2.7,"max":2.7},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":18,"dom":786,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit
+PASS FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz
+SYNC {"label":"fq-move","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":448,"buildMs":552,"diff":[],"leak":[]}
+SYNC {"label":"fq-move","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":641,"buildMs":772,"diff":[],"leak":[]}
+PASS FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir
+SYNC {"label":"fq-rejoin","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":781,"buildMs":838,"diff":[],"leak":[]}
+SYNC {"label":"fq-rejoin","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":931,"buildMs":1011,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":222,"buildMs":303,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":401,"buildMs":477,"diff":[],"leak":[]}
+PASS FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir
+GEÇEN: 5 KALAN: 0

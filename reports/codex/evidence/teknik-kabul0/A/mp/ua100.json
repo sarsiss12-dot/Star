@@ -1,0 +1,368 @@
+{
+ "results": [
+  {
+   "name": "UA0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 9671
+  },
+  {
+   "name": "UA-A2 · host fikstürü: özel materyaller açık V2 dünyası, B taramış X (Aether, gaz devi) ve Y (Nanomateryal, kolonileştirilemez), B inşaat gemileri",
+   "status": "PASS",
+   "ms": 1193
+  },
+  {
+   "name": "UA-A2 · B aet: araştırma yokken gerçek pencerede kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır",
+   "status": "PASS",
+   "ms": 4343
+  },
+  {
+   "name": "UA-A2 · B nan: araştırma yokken gerçek pencerede kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır",
+   "status": "PASS",
+   "ms": 3627
+  },
+  {
+   "name": "UA-A2 · B gerçek dokunuşla X Aether toplayıcı emri: host kuyruğa alır, kaynak varışta; aynı emir tekrarı ve C reddedilir, sızıntı yok",
+   "status": "PASS",
+   "ms": 3277
+  },
+  {
+   "name": "UA-A2 · host yolu + inşaatı yürütür: bedel tek kez, yapı B adına; ilk aylık üretim tek kez ve B aynasında",
+   "status": "PASS",
+   "ms": 2015
+  },
+  {
+   "name": "UA-A2 · stok yetersiz / abluka / yabancı toprak gerekçeleri; iptal ödemesiz; iki eşzamanlı emirden yalnız biri",
+   "status": "PASS",
+   "ms": 1759
+  },
+  {
+   "name": "UA-A2 · aynı oda kopma: süren Y görevi B'de görünür; kayıt → yeni oda: süren iş tek kez tamamlanır, bedel tekrarlanmaz",
+   "status": "PASS",
+   "ms": 10190
+  },
+  {
+   "name": "UA-A3 · fikstür: B ↔ C limanlı ticaret ortağı, ortak hat; B'nin Aether (A2 üretimi + sentetik ek) ve Nanomateryal stoğu",
+   "status": "PASS",
+   "ms": 1349
+  },
+  {
+   "name": "UA-A3 · B gerçek HEDİYE penceresinden 3 Aether: host fiziksel kargo sözleşmesi, 3 birim ayrılır; hızlı borsa kapalı",
+   "status": "PASS",
+   "ms": 2939
+  },
+  {
+   "name": "UA-A3 · ayrılmış stok: ikinci 4 Aether penceresi gerekçe gösterir / host reddeder; C yetkisiz; aynı cid tekrarı ikinci sözleşme açmaz; 13 birim geçersiz",
+   "status": "PASS",
+   "ms": 2701
+  },
+  {
+   "name": "UA-A3 · fiziksel yükleme / yol / varış; C hattı yolda kopar; tek teslim, iki yanda stok; C 3 Aether ile Aether Reaktörü kurar",
+   "status": "PASS",
+   "ms": 2870
+  },
+  {
+   "name": "UA-A3 · kayıt → yeni oda yolda Nanomateryal kargosu: tek teslim",
+   "status": "PASS",
+   "ms": 10076
+  },
+  {
+   "name": "UA-D14 · B silahlı filosu C'nin iki kapısı arasından izinsiz atlayamaz; ittifakla atlar; C'nin görünmeyen kapısı B aynasında yok",
+   "status": "PASS",
+   "ms": 2899
+  }
+ ],
+ "metrics": {
+  "scen": "UA",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 590,
+    "buildMs": 635,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 698,
+    "buildMs": 741,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A2-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 666,
+    "buildMs": 682,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A2-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 785,
+    "buildMs": 847,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A2-yeni-oda",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 137,
+    "buildMs": 212,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A2-yeni-oda",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 272,
+    "buildMs": 330,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A3-fikstur",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 790,
+    "buildMs": 844,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A3-fikstur",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 915,
+    "buildMs": 964,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A3-yeni-oda",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 193,
+    "buildMs": 262,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "UA-A3-yeni-oda",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 347,
+    "buildMs": 397,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 5.1,
+      "p95": 7.8,
+      "max": 7.8
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 18,
+     "dom": 809,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 41.8,
+       "p95": 41.8,
+       "max": 41.8
+      },
+      "refresh": {
+       "n": 1,
+       "med": 6.8,
+       "p95": 6.8,
+       "max": 6.8
+      },
+      "longtask": {
+       "n": 1,
+       "med": 50,
+       "p95": 50,
+       "max": 50
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 20,
+      "dom": 776,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 27,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 63.3,
+       "p95": 63.3,
+       "max": 63.3
+      },
+      "refresh": {
+       "n": 1,
+       "med": 6.5,
+       "p95": 6.5,
+       "max": 6.5
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 786,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 4141,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "ua": {
+   "fx": {
+    "X": 27,
+    "Y": 36,
+    "home": 41,
+    "f1": 45,
+    "f2": 46,
+    "f3": 47,
+    "v2": true
+   },
+   "aet": 1.25,
+   "a3": {
+    "fx": {
+     "a": 41,
+     "o": 29,
+     "aet": 6,
+     "removedHostile": 6
+    },
+    "k": 1,
+    "mid": {
+     "status": "expired",
+     "convoys": [
+      "moving"
+     ]
+    }
+   }
+  },
+  "errors": []
+ }
+}

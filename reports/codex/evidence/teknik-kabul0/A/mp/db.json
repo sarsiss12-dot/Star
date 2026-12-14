@@ -1,0 +1,1478 @@
+{
+ "results": [
+  {
+   "name": "DB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 12074
+  },
+  {
+   "name": "DB0 hazırlık: doğal keşif + misafirin kendi tersane / filo / teklif emirleri; sentetik olay kararı, Konsey borsaKur + liman ve süresiz ilan (işaretli)",
+   "status": "PASS",
+   "ms": 6171
+  },
+  {
+   "name": "B1 Save8: OYUNU KAYDET → SHA-256, gün, RNG, koltuk eşlemesi, bekleyen karar / teklif, ilan / sözleşme / konvoy / konsey / savaş / federasyon özeti; kayıt dünyayı değiştirmez",
+   "status": "PASS",
+   "ms": 981
+  },
+  {
+   "name": "B2 H, B, C ve relay süreci kapanır → yeni relay → KAYITLI OYUNA DEVAM ET → yeni oda, FARKLI kod; host misafirsiz 30 gün ilerler",
+   "status": "PASS",
+   "ms": 4454
+  },
+  {
+   "name": "B3 eski kod yeni odayı açmaz; kimliksiz X devlet alamaz; B ana menü ODAYA KATIL + yeni kod, C davet bağlantısı → aynı devlet / ad / koltuk / sensör haritası",
+   "status": "PASS",
+   "ms": 13399
+  },
+  {
+   "name": "B4 30 gün sonra kişisel olaylar sahibinde (ya da kanıtlı süre dolması), C'de B'nin olayı yok; ayna rev'i ve gün tutarlı",
+   "status": "PASS",
+   "ms": 1016
+  },
+  {
+   "name": "B5 yeni odada B'nin ilk filo rotası + ilk tersane emri (gerçek dokunuş) tam bir kez; yanıt kaybı + aynı cid; bekleyen teklifin yeniden onayı tek işlem",
+   "status": "PASS",
+   "ms": 7747
+  },
+  {
+   "name": "B6 yeni odada B 5 s kopar → aynı koltuk (A'dan ayrı satır)",
+   "status": "PASS",
+   "ms": 8268
+  },
+  {
+   "name": "B7 aynı girdi → aynı gün / RNG (Save8 SHA eşitliği ölçülür, P62 _reach çözüldü iddiası yok); süresiz ilan kayıt gidiş-dönüşünde birebir; C ilanı görür",
+   "status": "PASS",
+   "ms": 90
+  }
+ ],
+ "metrics": {
+  "scen": "DB",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 810,
+    "buildMs": 885,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 947,
+    "buildMs": 987,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "DB0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     8,
+     8
+    ],
+    "mirrorEq": true,
+    "revMs": 817,
+    "buildMs": 878,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "DB0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 973,
+    "buildMs": 1069,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B3",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 323,
+    "buildMs": 383,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B3",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 499,
+    "buildMs": 576,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B4",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 165,
+    "buildMs": 249,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B4",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 379,
+    "buildMs": 465,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B5",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 460,
+    "buildMs": 544,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B5",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 666,
+    "buildMs": 729,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B6",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 670,
+    "buildMs": 731,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "B6",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 846,
+    "buildMs": 926,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 9.8,
+      "p95": 10.5,
+      "max": 10.5
+     },
+     "longtask": {
+      "n": 4,
+      "med": 71,
+      "p95": 78,
+      "max": 78
+     },
+     "heapMB": 21,
+     "dom": 809,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 35.7,
+       "p95": 35.7,
+       "max": 35.7
+      },
+      "refresh": {
+       "n": 2,
+       "med": 2.5,
+       "p95": 2.5,
+       "max": 2.5
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 776,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 49,
+       "p95": 49,
+       "max": 49
+      },
+      "refresh": {
+       "n": 2,
+       "med": 7.2,
+       "p95": 7.2,
+       "max": 7.2
+      },
+      "longtask": {
+       "n": 2,
+       "med": 56,
+       "p95": 56,
+       "max": 56
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 17,
+      "dom": 786,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 9728,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "dk": {
+   "trace": [
+    {
+     "label": "DB0",
+     "t": 1797253265601,
+     "host": {
+      "day": 21.35,
+      "worldRev": 39,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [],
+       "acks": 0
+      },
+      "rng": "1326277159",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-693be2ed2909",
+        "conn": true,
+        "mirrorRev": 8,
+        "timer": false,
+        "offers": 1,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 1,
+        "res": {
+         "min": 19735,
+         "ala": 19940,
+         "ene": 20000,
+         "etk": 70
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-2bea98814c53",
+        "conn": true,
+        "mirrorRev": 6,
+        "timer": false,
+        "offers": 1,
+        "decisions": 1,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 400,
+         "ala": 220,
+         "ene": 300,
+         "etk": 70
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "5A5Y3",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-693be2ed2909",
+       "recvRev": 8,
+       "appliedRev": 8,
+       "gen": 1,
+       "mirrorAgeMs": 1569,
+       "day": 21.35,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 196,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_3_wtnkhn1wkx",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 7,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "5A5Y3",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-2bea98814c53",
+       "recvRev": 6,
+       "appliedRev": 6,
+       "gen": 1,
+       "mirrorAgeMs": 1609,
+       "day": 21.35,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 184,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_1_2uo6kl11x6",
+        "status": "ok",
+        "code": null
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 5,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "B3",
+     "t": 1797253284388,
+     "host": {
+      "day": 51.35,
+      "worldRev": 73,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [
+        {
+         "uid": 1,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 2,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 0
+      },
+      "rng": "310794307",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-693be2ed2909",
+        "conn": true,
+        "mirrorRev": 1,
+        "timer": false,
+        "offers": 1,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 1,
+        "res": {
+         "min": 19738,
+         "ala": 19944,
+         "ene": 19989,
+         "etk": 77
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-2bea98814c53",
+        "conn": true,
+        "mirrorRev": 1,
+        "timer": false,
+        "offers": 1,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 77
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "8JH23",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-693be2ed2909",
+       "recvRev": 1,
+       "appliedRev": 1,
+       "gen": 1,
+       "mirrorAgeMs": 5161,
+       "day": 51.35,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 64,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 0,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "8JH23",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-2bea98814c53",
+       "recvRev": 1,
+       "appliedRev": 1,
+       "gen": 1,
+       "mirrorAgeMs": 2523,
+       "day": 51.35,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 55,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 0,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    },
+    {
+     "label": "B6",
+     "t": 1797253301412,
+     "host": {
+      "day": 51.35,
+      "worldRev": 84,
+      "speed": 0,
+      "connected": true,
+      "pause": {
+       "want": 0,
+       "effective": 0,
+       "reason": null,
+       "caps": {},
+       "dec": [
+        {
+         "uid": 1,
+         "cap": 1,
+         "state": "pending"
+        },
+        {
+         "uid": 2,
+         "cap": 1,
+         "state": "pending"
+        }
+       ],
+       "acks": 0
+      },
+      "rng": "310794307",
+      "who": {
+       "B": {
+        "e": 1,
+        "pid": "p-693be2ed2909",
+        "conn": true,
+        "mirrorRev": 7,
+        "timer": false,
+        "offers": 0,
+        "decisions": 3,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 3,
+        "res": {
+         "min": 19208,
+         "ala": 19824,
+         "ene": 19989,
+         "etk": 84
+        }
+       },
+       "C": {
+        "e": 2,
+        "pid": "p-2bea98814c53",
+        "conn": true,
+        "mirrorRev": 4,
+        "timer": false,
+        "offers": 0,
+        "decisions": 2,
+        "fleets": 3,
+        "ships": 5,
+        "yard": 0,
+        "res": {
+         "min": 404,
+         "ala": 224,
+         "ene": 305,
+         "etk": 70
+        }
+       }
+      }
+     },
+     "guest": {
+      "B": {
+       "code": "8JH23",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 1,
+       "pid": "p-693be2ed2909",
+       "recvRev": 7,
+       "appliedRev": 7,
+       "gen": 3,
+       "mirrorAgeMs": 1458,
+       "day": 51.35,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 653,
+       "lastCid": null,
+       "lastResult": {
+        "cid": "j1_8_qksc73lh2r",
+        "status": "rejected",
+        "code": "rules:closed"
+       },
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 3,
+        "deltas": 4,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      },
+      "C": {
+       "code": "8JH23",
+       "screen": "game",
+       "ws": 1,
+       "hostOnline": true,
+       "err": "",
+       "e": 2,
+       "pid": "p-2bea98814c53",
+       "recvRev": 4,
+       "appliedRev": 4,
+       "gen": 1,
+       "mirrorAgeMs": 9947,
+       "day": 51.35,
+       "speed": 0,
+       "vis": "visible",
+       "frames": 598,
+       "lastCid": null,
+       "lastResult": null,
+       "pend": 0,
+       "decWait": 0,
+       "stats": {
+        "mirrors": 1,
+        "deltas": 3,
+        "resyncs": 0,
+        "crash": 0,
+        "reconnects": 0
+       }
+      }
+     }
+    }
+   ],
+   "rows": [
+    {
+     "label": "DB0 B tersane emri (gerçek dokunuş)",
+     "kind": "ship",
+     "ship": "Koloni Gemisi",
+     "ack": {
+      "status": "ok",
+      "code": null,
+      "cid": "j1_1_tzi5tunj9j"
+     },
+     "tAckMs": 949,
+     "tHostQueueMs": 977,
+     "tGuestYardMs": 1426,
+     "q0": 0,
+     "q1": 1,
+     "paid": {
+      "ala": 60,
+      "min": 265
+     },
+     "cost": {
+      "ala": 60,
+      "min": 265
+     },
+     "hostCmds": 1
+    },
+    {
+     "label": "DB0 B filo rotası",
+     "kind": "move",
+     "plan": {
+      "fleet": 4,
+      "from": 41,
+      "to": 21,
+      "hops": 2
+     },
+     "r": {
+      "status": "ok",
+      "code": null,
+      "ms": 87,
+      "cid": "j1_2_b6yznxhk51"
+     },
+     "probe": true,
+     "hostCmds": 1,
+     "fleet": {
+      "sys": 41,
+      "path": [
+       87,
+       21
+      ],
+      "mv": null
+     }
+    },
+    {
+     "label": "B5 yeni odada ilk filo rotası",
+     "kind": "move",
+     "plan": {
+      "fleet": 4,
+      "from": 21,
+      "to": 67,
+      "hops": 2
+     },
+     "r": {
+      "status": "ok",
+      "code": null,
+      "ms": 63,
+      "cid": "j1_4_iaox3xdetp"
+     },
+     "probe": true,
+     "hostCmds": 1,
+     "fleet": {
+      "sys": 21,
+      "path": [
+       8,
+       67
+      ],
+      "mv": null
+     }
+    },
+    {
+     "label": "B5 yeni odada ilk tersane emri",
+     "kind": "ship",
+     "ship": "Koloni Gemisi",
+     "ack": {
+      "status": "ok",
+      "code": null,
+      "cid": "j1_5_1et1kwxp0v"
+     },
+     "tAckMs": 1058,
+     "tHostQueueMs": 1076,
+     "tGuestYardMs": 1409,
+     "q0": 1,
+     "q1": 2,
+     "paid": {
+      "ala": 60,
+      "min": 265
+     },
+     "cost": {
+      "ala": 60,
+      "min": 265
+     },
+     "hostCmds": 1
+    },
+    {
+     "label": "B5 yanıt kaybı + aynı cid",
+     "kind": "shipResend",
+     "cid": "j1_6_7kglpg0qbr",
+     "lost": true,
+     "again": {
+      "ok": true,
+      "cid": "j1_6_7kglpg0qbr"
+     },
+     "rep": [
+      {
+       "status": "ok",
+       "dup": true,
+       "code": null
+      }
+     ],
+     "q0": 2,
+     "q1": 3,
+     "paid": {
+      "ala": 60,
+      "min": 265
+     },
+     "dropped": [
+      "j1_6_7kglpg0qbr"
+     ],
+     "hostCmds": 2,
+     "answers": [
+      {
+       "status": "ok",
+       "dup": true
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "start": {
+    "code": "5A5Y3",
+    "E": {
+     "B": 1,
+     "C": 2
+    },
+    "conf": {
+     "size": "ulu",
+     "ai": 9,
+     "seed": 11,
+     "months": 0,
+     "guests": 2,
+     "every": 6
+    }
+   },
+   "prep": [
+    {
+     "what": "20 gün oyun (keşif, AI turu)",
+     "kind": "doğal"
+    },
+    {
+     "what": "B kaynak ≥20000 min/ala/ene (tersane emri için)",
+     "kind": "sentetik"
+    },
+    {
+     "what": "B tersane kuyruğu (gerçek dokunuş)",
+     "kind": "doğal",
+     "detail": "Koloni Gemisi"
+    },
+    {
+     "what": "B filo rotası (misafir MP komutu)",
+     "kind": "doğal",
+     "detail": {
+      "fleet": 4,
+      "from": 41,
+      "to": 21,
+      "hops": 2
+     }
+    },
+    {
+     "what": "B ve C'ye birer karar olayı + B'ye anomali (UI.event / UI.anomaly)",
+     "kind": "sentetik",
+     "detail": {
+      "b": "Göçmen Filosu",
+      "c": "Alaşım Grevi",
+      "an": "Kristal Mezarlık",
+      "rb": {
+       "ok": true,
+       "id": 1
+      },
+      "rc": {
+       "ok": true,
+       "id": 1
+      },
+      "ra": {
+       "ok": true,
+       "id": 2
+      }
+     }
+    },
+    {
+     "what": "C Etki ≥60, Konsey borsaKur, B başkent limanı",
+     "kind": "sentetik"
+    },
+    {
+     "what": "C → B bekleyen Etki teklifi (misafir MP komutu)",
+     "kind": "doğal",
+     "detail": 1
+    },
+    {
+     "what": "B süresiz aylık ilan (misafir board komutu, days 0)",
+     "kind": "doğal",
+     "detail": {
+      "status": "ok",
+      "code": null,
+      "id": 1
+     }
+    }
+   ],
+   "b1": {
+    "pre": {
+     "save8sha": "708b22be658fd39de77457469926aedf2b732709aa1c0b2aef9a074549d62d10",
+     "save8bytes": 109360,
+     "day": 21.353412,
+     "dayInt": 21,
+     "rng": "1326277159",
+     "speed": 0,
+     "pause": {
+      "want": 0,
+      "effective": 0,
+      "reason": null,
+      "caps": {},
+      "dec": [],
+      "acks": 0
+     },
+     "seats": [
+      {
+       "pid": "p-693be2ed2909",
+       "e": 1,
+       "name": "Bora",
+       "conn": true
+      },
+      {
+       "pid": "p-2bea98814c53",
+       "e": 2,
+       "name": "Cem",
+       "conn": true
+      }
+     ],
+     "names": {
+      "1": "Saf Akıl Ağı",
+      "2": "Yeşil Birlik"
+     },
+     "pending": {
+      "1": [
+       {
+        "id": 1,
+        "key": "event:e2:",
+        "kind": "event",
+        "born": 21.353412,
+        "exp": null
+       },
+       {
+        "id": 2,
+        "key": "anomaly:a2:41",
+        "kind": "anomaly",
+        "born": 21.353412,
+        "exp": null
+       }
+      ],
+      "2": [
+       {
+        "id": 1,
+        "key": "event:e3:",
+        "kind": "event",
+        "born": 21.353412,
+        "exp": null
+       }
+      ]
+     },
+     "sensor": {
+      "1": {
+       "visible": 13,
+       "known": 13,
+       "seen": 13
+      },
+      "2": {
+       "visible": 6,
+       "known": 4,
+       "seen": 4
+      }
+     },
+     "offers": [
+      {
+       "id": 1,
+       "from": 2,
+       "to": 1,
+       "expires": 561.353412
+      }
+     ],
+     "board": [
+      {
+       "id": 1,
+       "by": 1,
+       "st": "open",
+       "until": 9000000000000000,
+       "forever": true,
+       "r": "min",
+       "v": 20,
+       "mode": "monthly"
+      }
+     ],
+     "contracts": 0,
+     "convoys": 0,
+     "council": {
+      "members": 12,
+      "laws": [
+       "borsaKur"
+      ],
+      "vote": false
+     },
+     "wars": "0:|1:|2:",
+     "feds": "",
+     "vassal": "",
+     "yard": {
+      "1": 1,
+      "2": 0
+     },
+     "fleets": {
+      "1": [
+       "4@41>21",
+       "5@-1>21",
+       "6@41>-"
+      ],
+      "2": [
+       "7@29>-",
+       "8@90>-",
+       "9@29>-"
+      ]
+     }
+    },
+    "saveMs": 510,
+    "saveId": "s-56acdafeb9aaeb96",
+    "pkgBytes": 133044,
+    "guest": {
+     "B": {
+      "e": 1,
+      "name": "Saf Akıl Ağı",
+      "day": 21,
+      "seen": 13,
+      "code": "5A5Y3",
+      "saveId": "s-56acdafeb9aaeb96"
+     },
+     "C": {
+      "e": 2,
+      "name": "Yeşil Birlik",
+      "day": 21,
+      "seen": 6,
+      "code": "5A5Y3",
+      "saveId": "s-56acdafeb9aaeb96"
+     }
+    }
+   },
+   "b2": {
+    "oldCode": "5A5Y3",
+    "newCode": "8JH23",
+    "relay": [
+     9728,
+     10174
+    ],
+    "loaded": {
+     "save8sha": "708b22be658fd39de77457469926aedf2b732709aa1c0b2aef9a074549d62d10",
+     "save8bytes": 109360,
+     "day": 21.353412,
+     "dayInt": 21,
+     "rng": "1326277159",
+     "speed": 0,
+     "pause": {
+      "want": 0,
+      "effective": 0,
+      "reason": null,
+      "caps": {},
+      "dec": [],
+      "acks": 0
+     },
+     "seats": [
+      {
+       "pid": "p-693be2ed2909",
+       "e": 1,
+       "name": "Bora",
+       "conn": false
+      },
+      {
+       "pid": "p-2bea98814c53",
+       "e": 2,
+       "name": "Cem",
+       "conn": false
+      }
+     ],
+     "names": {
+      "1": "Saf Akıl Ağı",
+      "2": "Yeşil Birlik"
+     },
+     "pending": {
+      "1": [
+       {
+        "id": 1,
+        "key": "event:e2:",
+        "kind": "event",
+        "born": 21.353412,
+        "exp": null
+       },
+       {
+        "id": 2,
+        "key": "anomaly:a2:41",
+        "kind": "anomaly",
+        "born": 21.353412,
+        "exp": null
+       }
+      ],
+      "2": [
+       {
+        "id": 1,
+        "key": "event:e3:",
+        "kind": "event",
+        "born": 21.353412,
+        "exp": null
+       }
+      ]
+     },
+     "sensor": {
+      "1": {
+       "visible": 13,
+       "known": 13,
+       "seen": 13
+      },
+      "2": {
+       "visible": 6,
+       "known": 4,
+       "seen": 4
+      }
+     },
+     "offers": [
+      {
+       "id": 1,
+       "from": 2,
+       "to": 1,
+       "expires": 561.353412
+      }
+     ],
+     "board": [
+      {
+       "id": 1,
+       "by": 1,
+       "st": "open",
+       "until": 9000000000000000,
+       "forever": true,
+       "r": "min",
+       "v": 20,
+       "mode": "monthly"
+      }
+     ],
+     "contracts": 0,
+     "convoys": 0,
+     "council": {
+      "members": 12,
+      "laws": [
+       "borsaKur"
+      ],
+      "vote": false
+     },
+     "wars": "0:|1:|2:",
+     "feds": "",
+     "vassal": "",
+     "yard": {
+      "1": 1,
+      "2": 0
+     },
+     "fleets": {
+      "1": [
+       "4@41>21",
+       "5@-1>21",
+       "6@41>-"
+      ],
+      "2": [
+       "7@29>-",
+       "8@90>-",
+       "9@29>-"
+      ]
+     }
+    },
+    "started": {
+     "day": 21.353412,
+     "rng": "1326277159",
+     "sha": "708b22be658fd39de77457469926aedf2b732709aa1c0b2aef9a074549d62d10"
+    },
+    "after30": {
+     "day": 51.353412,
+     "offers": [
+      {
+       "id": 1,
+       "from": 2,
+       "to": 1,
+       "expires": 561.353412
+      }
+     ],
+     "pending": {
+      "1": [
+       {
+        "id": 1,
+        "key": "event:e2:",
+        "kind": "event",
+        "born": 21.353412,
+        "exp": null
+       },
+       {
+        "id": 2,
+        "key": "anomaly:a2:41",
+        "kind": "anomaly",
+        "born": 21.353412,
+        "exp": null
+       },
+       {
+        "id": 3,
+        "key": "anomaly:a4:21",
+        "kind": "anomaly",
+        "born": 44.353412,
+        "exp": null
+       }
+      ],
+      "2": [
+       {
+        "id": 1,
+        "key": "event:e3:",
+        "kind": "event",
+        "born": 21.353412,
+        "exp": null
+       },
+       {
+        "id": 2,
+        "key": "anomaly:a2:90",
+        "kind": "anomaly",
+        "born": 32.853412,
+        "exp": null
+       }
+      ]
+     }
+    }
+   },
+   "b3": {
+    "oldCode": {
+     "e": null,
+     "err": "Oda kodu geçersiz ya da oda yok.",
+     "code": "invalid-code",
+     "stage": "oda"
+    },
+    "noIdentity": {
+     "e": null,
+     "err": "Oyun kayıttan devam ediyor ve bu cihazda bu kayda ait oyuncu kimliği yok. Host'tan kimliğini kurtarmasını iste.",
+     "code": "no-save-id"
+    },
+    "joinMs": {
+     "B": 4133,
+     "C": 2830
+    },
+    "seats": [
+     {
+      "pid": "p-693be2ed2909",
+      "e": 1,
+      "name": "Bora",
+      "conn": true
+     },
+     {
+      "pid": "p-2bea98814c53",
+      "e": 2,
+      "name": "Cem",
+      "conn": true
+     }
+    ],
+    "guest": {
+     "B": {
+      "e": 1,
+      "name": "Saf Akıl Ağı",
+      "day": 51,
+      "seen": 16,
+      "code": "8JH23",
+      "saveId": "s-56acdafeb9aaeb96"
+     },
+     "C": {
+      "e": 2,
+      "name": "Yeşil Birlik",
+      "day": 51,
+      "seen": 7,
+      "code": "8JH23",
+      "saveId": "s-56acdafeb9aaeb96"
+     }
+    },
+    "sensor": {
+     "pre": {
+      "1": {
+       "visible": 13,
+       "known": 13,
+       "seen": 13
+      },
+      "2": {
+       "visible": 6,
+       "known": 4,
+       "seen": 4
+      }
+     },
+     "now": {
+      "1": {
+       "visible": 16,
+       "known": 13,
+       "seen": 13
+      },
+      "2": {
+       "visible": 7,
+       "known": 6,
+       "seen": 6
+      }
+     }
+    }
+   },
+   "b4": {
+    "keep": [
+     {
+      "id": 1,
+      "key": "event:e2:",
+      "still": true,
+      "exp": null
+     },
+     {
+      "id": 2,
+      "key": "anomaly:a2:41",
+      "still": true,
+      "exp": null
+     }
+    ],
+    "cardsB": [
+     "Yeşil Birlik · Diplomatik teklif",
+     "Göçmen Filosu",
+     "Kristal Mezarlık",
+     "Savaş Enkazı"
+    ],
+    "cardsC": [
+     "Alaşım Grevi",
+     "Kristal Mezarlık"
+    ],
+    "rev": {
+     "guest": {
+      "rev": 1,
+      "applied": 1,
+      "day": 51
+     },
+     "host": {
+      "rev": 1,
+      "day": 51
+     }
+    }
+   },
+   "b5": {
+    "accept": {
+     "ok": true,
+     "pending": true
+    },
+    "etk": [
+     [
+      77.33584,
+      77.7925
+     ],
+     [
+      84.33584,
+      70.7925
+     ]
+    ],
+    "second": {
+     "status": "rejected",
+     "code": "rules:closed",
+     "ms": 75,
+     "cid": "j1_8_qksc73lh2r"
+    }
+   },
+   "b6": {
+    "backMs": 6662,
+    "g": {
+     "e": 1,
+     "pid": "p-693be2ed2909",
+     "code": "8JH23"
+    },
+    "seats": [
+     {
+      "pid": "p-693be2ed2909",
+      "e": 1,
+      "rev": 7,
+      "conn": true
+     },
+     {
+      "pid": "p-2bea98814c53",
+      "e": 2,
+      "rev": 4,
+      "conn": true
+     }
+    ]
+   },
+   "b7": {
+    "dayEq": true,
+    "rngEq": true,
+    "shaEq": true,
+    "bytes": [
+     109360,
+     109360
+    ],
+    "board": {
+     "pre": {
+      "id": 1,
+      "by": 1,
+      "st": "open",
+      "until": 9000000000000000,
+      "forever": true,
+      "r": "min",
+      "v": 20,
+      "mode": "monthly"
+     },
+     "loaded": {
+      "id": 1,
+      "by": 1,
+      "st": "open",
+      "until": 9000000000000000,
+      "forever": true,
+      "r": "min",
+      "v": 20,
+      "mode": "monthly"
+     }
+    },
+    "guestBoard": {
+     "C": {
+      "rows": [
+       1
+      ],
+      "has": true
+     },
+     "B": {
+      "until": 9000000000000000,
+      "forever": true,
+      "by": 0,
+      "me": 0,
+      "mine": true
+     }
+    }
+   }
+  },
+  "relayPid2": 10174,
+  "errors": []
+ }
+}
