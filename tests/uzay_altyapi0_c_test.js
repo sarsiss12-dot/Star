@@ -3,7 +3,9 @@
    Kapı: findPath / hasUsableGate / gateSupplyNodes / isSupplyNode / supplyDistance / fleetSupply / reinforcementRoutes, izin
    (kendi / müttefik / geçiş izni / savaş / sahipsiz sistem), galaksi ayarı kapalı, inşa ve el değiştirmede önbelleksiz anında güncelleme.
    Röle: hız ×1,4 → yolculuk süresi 1/1,4 (≈ %28,6 kısa), birden çok röle üst üste binmez, açıklama gerçeği söyler.
-   AI: ayar kapalıyken kapı seçmez. STARS_ROOT=<K0> negatif kontrol (yalnız açıklama vakaları K0'da düşer). */
+   AI: ayar kapalıyken kapı seçmez. STARS_ROOT=<K0> negatif kontrol (yalnız açıklama vakaları K0'da düşer).
+   ÇIKARIM-TERRAFORM.0 C16: el değiştiren sistemde kapı / röle kaydı yeni sahibe devredilir (C9-1, C10 beklentisi bilinçli güncellendi;
+   #116 kökünde bu iki vaka eski "kurucuda kalır" bulgusu nedeniyle düşer). */
 const assert=require('node:assert/strict'),path=require('node:path');
 const {fresh}=require('./helpers/dispatch-fixture');
 const H=require('./helpers/95e-fixture').harness(),end=H.end;
@@ -24,7 +26,7 @@ test('C9-1 · iki kendi kapısı arası 0,1 maliyetli atlama; ayar kapalı / sav
   G.sys[9].owner=-1;n.unowned=hasUsableGate(E,G.sys[9]);n.unownedPath=findPath(0,9,E).length;G.sys[9].owner=E.id;
   return n;})()`);
  assert.deepEqual(n.own,[9]);assert.equal(n.plain.length,9);assert.equal(n.off.length,9);assert.equal(n.offUsable,false);
- assert.equal(n.transferred,0,'kapı kaydı kurucuda kalır (yalnız özel materyal yapıları devredilir)');assert.equal(n.newOwnerUses,true,'kullanım sistem sahibine göre');assert.equal(n.stranger,9,'izinsiz yabancı kapı kapalı');
+ assert.equal(n.transferred,1,'ÇIKARIM-TERRAFORM.0 C16: kapı kaydı yeni sistem sahibine devredilir (eskiden kurucuda kalıyordu)');assert.equal(n.newOwnerUses,true,'kullanım sistem sahibine göre');assert.equal(n.stranger,9,'izinsiz yabancı kapı kapalı');
  assert.equal(n.war,false);assert.equal(n.ally,true);assert.equal(n.passage,true);
  assert.equal(n.unowned,false,'sahipsiz sistemdeki kapı çalışmaz (açıklamada yazılı olmalı)');assert.equal(n.unownedPath,9);
  return n;
@@ -57,7 +59,7 @@ test('C9-3 · takviye rotası kapıdan geçer; inşa tamamlanınca aynı gün ye
  return {gateEta:+n.gate.toFixed(2),walkEta:+n.noGate.toFixed(2)};
 });
 
-test('C10 · Hiper Röle: devletin her filosuna ×1,4 hız (süre ×1/1,4 ≈ −%28,6), ikinci röle eklemez, sistem el değiştirse de kurana bağlı (bulgu); açıklama doğru',()=>{
+test('C10 · Hiper Röle: devletin her filosuna ×1,4 hız (süre ×1/1,4 ≈ −%28,6), ikinci röle eklemez, sistem el değiştirince yeni sahibe geçer (C16); açıklama doğru',()=>{
  const h=mk();
  const n=J(h,`(()=>{E.mods.spdMul=0;const f=newFleet(E,3,[{c:'kor'}],'R'),g=newFleet(E,7,[{c:'kor'}],'R2');
   const base=fleetSpeed(f);G.sys[5].built.role=E.id;G._structAt=-1;E.structs=structBonus(E);
@@ -65,7 +67,7 @@ test('C10 · Hiper Röle: devletin her filosuna ×1,4 hız (süre ×1/1,4 ≈ �
   G.sys[6].built.role=E.id;G._structAt=-1;E.structs=structBonus(E);const two=fleetSpeed(f);E.mods.spdMul=.15;const add=fleetSpeed(f)/(fleetSpeed(f)/(1.55)*1.15);E.mods.spdMul=0;
   territoryOwnerSet(G.sys[5],O.id);territoryOwnerSet(G.sys[6],O.id);G._structAt=-1;E.structs=structBonus(E);const lost=fleetSpeed(f);
   return {ratio:one/base,time:base/one,two:two/one,lost:lost/base,add,d:STRUCTS.role.d};})()`);
- assert.ok(Math.abs(n.ratio-1.4)<1e-9,'hız ×1,4 '+n.ratio);assert.ok(Math.abs(n.time-1/1.4)<1e-9);assert.equal(n.two,1);assert.ok(Math.abs(n.lost-1.4)<1e-9,'BULGU: röle kurana bağlı, sistem el değiştirince de kurana hız verir');
+ assert.ok(Math.abs(n.ratio-1.4)<1e-9,'hız ×1,4 '+n.ratio);assert.ok(Math.abs(n.time-1/1.4)<1e-9);assert.equal(n.two,1);assert.ok(Math.abs(n.lost-1)<1e-9,'ÇIKARIM-TERRAFORM.0 C16: sistem el değiştirince röle yeni sahibe geçer, eski kurucuya hız vermez');
  assert.match(n.d,/bütün filo/);assert.match(n.d,/eklenir/);assert.match(n.d,/%29/);assert.match(n.d,/üst üste binmez/);assert.doesNotMatch(n.d,/Röle ağındaki/);
  return {ratio:n.ratio,time:+n.time.toFixed(4),d:n.d};
 });

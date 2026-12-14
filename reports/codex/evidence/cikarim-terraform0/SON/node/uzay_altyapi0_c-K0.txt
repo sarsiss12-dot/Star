@@ -1,0 +1,12 @@
+✗ C9-1 · iki kendi kapısı arası 0,1 maliyetli atlama; ayar kapalı / savaş / sahipsiz sistem kapalı; müttefik ve geçiş izni açık — AssertionError [ERR_ASSERTION]: ÇIKARIM-TERRAFORM.0 C16: kapı kaydı yeni sistem sahibine devredilir (eskiden kurucuda kalıyordu)
+
+0 !== 1
+
+  ↳ C9-2 {"nodes":[0,9],"far":0,"near":0,"mid":3,"node9":true,"noGate":{"far":0,"near":1,"mid":3},"vassal":{"node":false,"gate":true,"d":0},"vassalOff":8}
+✓ C9-2 · ikmal: kapılı kendi sistemi zaten ikmal noktası (kapı ek menzil vermez); ek ikmal yalnız vasal–derebeyi kapısında; ayar kapalı / yıkım
+  ↳ C9-3 {"gateEta":0,"walkEta":11.5}
+✓ C9-3 · takviye rotası kapıdan geçer; inşa tamamlanınca aynı gün yeni yol (önbellek yok), kapı kaldırılınca eski yol
+✗ C10 · Hiper Röle: devletin her filosuna ×1,4 hız (süre ×1/1,4 ≈ −%28,6), ikinci röle eklemez, sistem el değiştirince yeni sahibe geçer (C16); açıklama doğru — AssertionError [ERR_ASSERTION]: ÇIKARIM-TERRAFORM.0 C16: sistem el değiştirince röle yeni sahibe geçer, eski kurucuya hız vermez
+  ↳ C11 {"off":{"allowed":false,"ai":"dyson"},"on":true,"d":"MEGA YAPI · İzinli iki kapı arasında 0,1 rota mesafeli çok hızlı geçiş (filo, takviye ve ikmal yolu). Kapının durduğu kendi / müttefik sistem zaten ikmal noktasıdır; kapı ek ikmal yalnız vasal ile derebeyi arasında sağlar. Kapı yalnız sahiplenilmiş sistemde çalışır (sahipsiz sistemde önce Sınır Karakolu). Galaksi ayarı kapalıysa inşa ve kullanım yok."}
+✓ C11 · ayar kapalıyken kapı kurulamaz / AI seçmez; açıklama sahipsiz sistem kuralını söyler
+GEÇEN: 3 KALAN: 2

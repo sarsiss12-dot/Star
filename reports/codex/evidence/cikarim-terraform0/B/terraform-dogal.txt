@@ -1,0 +1,5 @@
+{"file":"candC-ulu-11.sav.gz","month":199,"shattered":6,"gaiaJobs":[],"aiGaiaTech":0,"aiTerra1":2,"terraLevels":0,"terraJobs":0}
+{"file":"candC-ulu-404.sav.gz","month":173,"shattered":2,"gaiaJobs":[],"aiGaiaTech":0,"aiTerra1":2,"terraLevels":0,"terraJobs":0}
+{"file":"candC-s500-11.sav.gz","month":240,"shattered":1,"gaiaJobs":[],"aiGaiaTech":0,"aiTerra1":11,"terraLevels":0,"terraJobs":0}
+{"file":"candC-s500-404.sav.gz","month":240,"shattered":3,"gaiaJobs":[],"aiGaiaTech":0,"aiTerra1":12,"terraLevels":0,"terraJobs":0}
+{"file":"candC-s500-123.sav.gz","month":240,"shattered":2,"gaiaJobs":[],"aiGaiaTech":0,"aiTerra1":13,"terraLevels":0,"terraJobs":0}
