@@ -1,0 +1,19 @@
+  ↳ B9-1 "Bu gezegen zaten yaşanabilir"
+✓ B9-1 · ayrı adlar ve ortak {ok,why}; eski 3 argümanlı ad Gaia
+  ↳ B9-2 {"btn":"0:0","job":{"left":420,"tot":420},"paid":{"min":420,"ene":260},"second":{"min":0,"ene":0},"start":1,"busy":"Terraform zaten sürüyor — 14 ay kaldı","rng":true,"after":true}
+✓ B9-2 · koloni kartı TERRAFORM düğmesi (UI.act terra) gerçek iş açar; tek ödeme, tek bildirim; çift dokunuş ikinci iş / ödeme yok
+  ↳ B11 {"hab0":38,"a":[1,0,14,50],"b":[1,0,14,50],"c":[1,14,12,50],"d":[1,14,12,50],"clampHi":[1,100,0,50],"clampLo":[1,0,14,50]}
+✓ B11 · ilerleme %0 → gerçek aylık adım; kalan süre ve hedef; %0–100; kayıt → yükleme aynı
+  ↳ B12 {"hab0":38,"done":1,"st":{"terra":1,"job":null,"hab":12},"after":1,"card":true}
+✓ B12 · tamamlanma tam bir kez; kademe +1, yaşanabilirlik +12; kayıt → yükleme ve sonraki aylar tekrar etmez
+  ↳ B13 {"res":"Yetersiz kaynak: 320 Mineral, 160 Enerji eksik","gaia":"Yetersiz kaynak: 2200 Alaşım, 3590 Mineral eksik"}
+✓ B13 · kanonik ret gerekçeleri; başarısızlıkta kaynak / iş değişmez
+  ↳ B10/B11 {"p1":"22","t1":"3 yıl 11 ay"}
+✓ B10/B11 Gaia · kart düğmesi tek ödeme, uyuyan zarı eski sırayla, %0 → aylık ilerleme, kalan süre ay / yıl, tamamlanma bir kez
+  ↳ B15-1 {"a":"ok","b":"ok","c":"rules:colony"}
+✓ B15-1 MP · B kendi kolonisinde mevcut terraform komutu: koloni terraformu, tek ödeme; aynı cid ikinci iş açmaz; bildirim B listesinde, host günlüğünde değil
+  ↳ B15-2 {"v":1,"host":0}
+✓ B15-2 MP · tamamlanma bildirimi yalnız B listesinde ve bir kez; ayna: B kademe / iş görür, C B işini görmez
+  ↳ B15-3 {"c":"rules:colony","b":"ok"}
+✓ B15-3 MP · ölü dünyada aynı komut Gaia; C yetkisiz (teknoloji yok) ret, durum aynı; ayna ölü dünya + Gaia ilerlemesi, uyuyan riski yok
+GEÇEN: 9 KALAN: 0

@@ -1,0 +1,30 @@
+{
+ "src": "11:s500:16",
+ "months": 60,
+ "K_vs_N": 4,
+ "N_vs_R": null,
+ "N_vs_R2": null,
+ "trigK": null,
+ "trigN": {
+  "month": 21,
+  "rows": [
+   "task:116:nano_madeni:4:queued"
+  ]
+ },
+ "lastTrigN": [
+  "work:35:nano_madeni:1",
+  "task:35:nano_madeni:1:building",
+  "built:36:nano_madeni:15",
+  "built:116:nano_madeni:4",
+  "work:179:nano_madeni:8",
+  "task:179:nano_madeni:8:building",
+  "built:314:biyomadde_istasyonu:4",
+  "built:432:biyomadde_istasyonu:1",
+  "built:460:nano_madeni:12",
+  "task:461:biyomadde_istasyonu:12:travel"
+ ],
+ "last": {
+  "K": "a294d2d4ee5e65f9bf55:-292048271",
+  "N": "b49658d6f4fe8fc6ccdd:2122564615"
+ }
+}

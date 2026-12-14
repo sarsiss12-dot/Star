@@ -1,0 +1,15 @@
+  ↳ A5-1 {"v":[1,1,1],"can":true,"afterColony":1,"built":0,"mine":"Bu yatakta Nulllit Çıkarma Platformu zaten kurulu — tek yatak, tek çıkarma tesisi","lowAfterColony":1}
+✓ A5-1 · yaşanabilirlik %20 → %80 → %20 ve koloni kurulması: kolonileştirilebilir dünyadaki yörünge platformu her ay aynı üretir; koloni tesisi kilitli
+  ↳ A5-2 {"terra":1,"dh":12,"qcr":0.75,"built":0,"strategic":"qcr","mine":0}
+✓ A5-2 · normal terraform kademesi (aylık gerçek yol) tamamlanınca yörünge tesisi ve yatak aynen; otomatik dönüşüm yok
+  ↳ A5-3 {"owner1":1,"e1":5,"o1":1,"owner2":0,"e2":6,"o2":1,"strategic":"nul","deposits":1}
+✓ A5-3 · fetih ve geri alma: yatak tesisi yeni sistem sahibine geçer (tek devir), eski sahip üretmez, yatak ve stok korunur
+  ↳ A5-4 {"shattered":0,"t":"gay","strategic":"nul","dep":0,"revived":1,"built":0,"mine":"Bu yatakta Nulllit Çıkarma Platformu zaten kurulu — tek yatak, tek çıkarma tesisi"}
+✓ A5-4 · Gaia canlanması: parçalanmış yatak dünyası canlanınca yatak aynen (silinmez / yaratılmaz), mevcut yörünge tesisi üretime döner
+  ↳ A6 {"before":"Bu yatakta Nanomateryal İşleme Tesisi zaten kurulu — tek yatak, tek çıkarma tesisi","dem":true,"during":"Bu yatakta Nanomateryal İşleme Tesisi zaten kurulu — tek yatak, tek çıkarma tesisi","refund":53,"ref":53,"after":null,"start":true,"nan":1,"back":"Bu yatakta Nanomateryal Yörünge Madeni zaten kurulu — tek yatak, tek çıkarma tesisi","backQ":false}
+✓ A6 · yöntem değişimi: koloni tesisi yıkımı (tek hurda iadesi) kilidi kaldırır, yörünge kurulur ve tek üretim; yörünge tesisi durdukça koloni tesisi reddedilir
+  ↳ A7-1 {"orbitSite":null,"pickOwn":"tersane_h","queued":1,"can":false,"orbitSite2":26,"pick":"nano_madeni"}
+✓ A7-1 · AI: kendi kolonisinde kurulabilir koloni tesisi yeğlenir (yörünge adayı yok), kolonisiz %20 kolonileştirilebilir yatakta yörünge seçilir
+  ↳ A7-2 {"enq":true,"inUse":true,"pick":"tersane_h","queued":0,"bonusFree":8,"bonusOrbit":0}
+✓ A7-2 · AI: yörünge görevi / tesisi olan yatakta ikinci tesis yok, koloni tesisi kuyruklanmaz; yörünge tesisli yatak koloni sırasında öne alınmaz
+GEÇEN: 7 KALAN: 0

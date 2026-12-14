@@ -1,0 +1,134 @@
+✗ B9-1 · ayrı adlar ve ortak {ok,why}; eski 3 argümanlı ad Gaia — evalmachine.<anonymous>:2
+  col:canColonyTerraform(E,S0,P0),gaia:canGaiaTerraform(E,d.s,d.p),old:canTerraform(E,d.s,d.p),oldOnColony:canTerraform(E,S0,P0)};})())
+      ^
+
+ReferenceError: canColonyTerraform is not defined
+    at evalmachine.<anonymous>:2:7
+    at evalmachine.<anonymous>:2:133
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_b_test.js:18:29)
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:30:10
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+✗ B9-2 · koloni kartı TERRAFORM düğmesi (UI.act terra) gerçek iş açar; tek ödeme, tek bildirim; çift dokunuş ikinci iş / ödeme yok — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ null
+- {
+-   left: 420,
+-   tot: 420
+- }
+
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:45:9
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_b_test.js:38:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ B11 · ilerleme %0 → gerçek aylık adım; kalan süre ve hedef; %0–100; kayıt → yükleme aynı — evalmachine.<anonymous>:1
+JSON.stringify((()=>{const hab0=habOf(E,P0);startColonyTerraform(E,S0,P0);const pct=()=>{const m=/TERRAFORM SÜRÜYOR — kademe (\d) · %(\d+) · (\d+) ay kaldı · hedef yaşanabilirlik %(\d+)/.exec(card());return m&&m.slice(1).map(Number);};
+                                            ^
+
+ReferenceError: startColonyTerraform is not defined
+    at evalmachine.<anonymous>:1:45
+    at evalmachine.<anonymous>:3:126
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_b_test.js:18:29)
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:52:10
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+✗ B12 · tamamlanma tam bir kez; kademe +1, yaşanabilirlik +12; kayıt → yükleme ve sonraki aylar tekrar etmez — evalmachine.<anonymous>:1
+JSON.stringify((()=>{const hab0=habOf(E,P0);startColonyTerraform(E,S0,P0);for(let i=0;i<14;i++)month();const done=logCount(/terraform edildi/);
+                                            ^
+
+ReferenceError: startColonyTerraform is not defined
+    at evalmachine.<anonymous>:1:45
+    at evalmachine.<anonymous>:3:155
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_b_test.js:18:29)
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:63:10
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+✗ B13 · kanonik ret gerekçeleri; başarısızlıkta kaynak / iş değişmez — evalmachine.<anonymous>:2
+  const out={};E.res.min=100;E.res.ene=100;out.res=w(()=>startColonyTerraform(E,S0,P0));Object.assign(E.res,{min:5000,ene:5000});
+                                                         ^
+
+ReferenceError: startColonyTerraform is not defined
+    at evalmachine.<anonymous>:2:58
+    at w (evalmachine.<anonymous>:1:109)
+    at evalmachine.<anonymous>:2:52
+    at evalmachine.<anonymous>:9:86
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_b_test.js:18:29)
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:72:10
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+✗ B10/B11 Gaia · kart düğmesi tek ödeme, uyuyan zarı eski sırayla, %0 → aylık ilerleme, kalan süre ay / yıl, tamamlanma bir kez — evalmachine.<anonymous>:6
+  View.selSys=d.s;const p0=/gBar" style="width:(\d+)%/.exec(String(UI.p_sistem()))[1];const t0=/Gaia terraformu sürüyor · ([^<]+) kaldı/.exec(String(UI.p_sistem()))[1];
+                                                                                                                                                                    ^
+
+TypeError: Cannot read properties of null (reading '1')
+    at evalmachine.<anonymous>:6:165
+    at evalmachine.<anonymous>:10:115
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/user/Star/tests/helpers/runtime.js:116:29)
+    at J (/home/user/Star/tests/cikarim_terraform0_b_test.js:18:29)
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:93:10
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+✗ B15-1 MP · B kendi kolonisinde mevcut terraform komutu: koloni terraformu, tek ödeme; aynı cid ikinci iş açmaz; bildirim B listesinde, host günlüğünde değil — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'rejected' !== 'ok'
+
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:132:9
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_b_test.js:125:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+✗ B15-2 MP · tamamlanma bildirimi yalnız B listesinde ve bir kez; ayna: B kademe / iş görür, C B işini görmez — SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at J (/home/user/Star/tests/cikarim_terraform0_b_test.js:18:21)
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:143:104
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_b_test.js:138:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+✗ B15-3 MP · ölü dünyada aynı komut Gaia; C yetkisiz (teknoloji yok) ret, durum aynı; ayna ölü dünya + Gaia ilerlemesi, uyuyan riski yok — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Gaia Mühendisliği araştırması gerekir/. Input:
+
+'{"to":"C","v":1,"type":"result","seq":1,"cid":"ctC000001","status":"rejected","code":"rules:colony","rev":1,"detail":["Gaia Mühendisliği teknolojisi gerekir"]}'
+
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:157:40
+    at /home/user/Star/tests/cikarim_terraform0_b_test.js:16:41
+    at Object.test (/home/user/Star/tests/helpers/95e-fixture.js:13:60)
+    at test (/home/user/Star/tests/cikarim_terraform0_b_test.js:16:21)
+    at Object.<anonymous> (/home/user/Star/tests/cikarim_terraform0_b_test.js:149:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+GEÇEN: 0 KALAN: 9

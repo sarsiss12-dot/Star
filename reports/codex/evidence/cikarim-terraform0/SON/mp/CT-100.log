@@ -1,0 +1,15 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":763,"buildMs":803,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":889,"buildMs":950,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":6.4,"p95":6.4,"max":6.4},"longtask":{"n":0},"heapMB":20,"dom":804,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":53.7,"p95":53.7,"max":53.7},"refresh":{"n":1,"med":4.3,"p95":4.3,"max":4.3},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":20,"dom":773,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":61.4,"p95":61.4,"max":61.4},"refresh":{"n":1,"med":12.1,"p95":12.1,"max":12.1},"longtask":{"n":2,"med":58,"p95":58,"max":58},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":781,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS CT0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"CT-A0-fikstur","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":784,"buildMs":865,"diff":[],"leak":[]}
+SYNC {"label":"CT-A0-fikstur","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":981,"buildMs":1043,"diff":[],"leak":[]}
+PASS CT-A0 · host fikstürü: V2 dünya, B başkentine yakın üç sahipsiz sistem; X düşük, Z yüksek yaşanabilirlik (kolonileştirilebilir sınıf) Nulllit, Y B kolonisi
+PASS CT-A8 · X düşük yaşanabilirlik: B gerçek pencereden Nulllit platformu emri (sınıf reddi yok), host kuyruğa alır, varışta tek ödeme, yapı ve aylık üretim
+PASS CT-A8 · Z yüksek yaşanabilirlik, kolonisiz: kart iki seçenek (koloni gerekli / yörünge açık), host emri kabul; aynı cid tekrarı ikinci görev açmaz
+PASS CT-A8 · Y B kolonisi: kartta iki seçenek açık; B gerçek dokunuşla Nulllit Ocağı kuyruklar → yörünge görünür gerekçeyle kapanır, host önizleme / emir reddeder
+PASS CT-A8 · C yetkisiz: B gemisiyle emir ve taranmamış X önizlemesi reddedilir; C aynasında X yatağı / B kuyruğu yok
+SYNC {"label":"CT-A8-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":238,"buildMs":287,"diff":[],"leak":[]}
+SYNC {"label":"CT-A8-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":366,"buildMs":426,"diff":[],"leak":[]}
+PASS CT-A8 · kayıt → yeni oda: X yapı, Z görevi, Y kuyruk kilidi aynı; ay üretimi tek kez
+GEÇEN: 7 KALAN: 0

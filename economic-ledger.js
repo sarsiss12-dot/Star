@@ -142,6 +142,7 @@ const EconomyLedger={
   wrap(globalThis,"starName","Doğrulanmış işlem: starName","other",false);
   wrap(globalThis,"startStruct","Uzay yapısı inşaat ödemesi","building",false);
   wrap(globalThis,"startTerraform","Doğrulanmış işlem: startTerraform","other",false);
+  wrap(globalThis,"startColonyTerraform","Koloni terraformu peşin ödemesi","building",false);   /* ÇIKARIM-TERRAFORM.0 */
   wrap(globalThis,"stealTech","Doğrulanmış işlem: stealTech","other",false);
   wrap(globalThis,"stepFleets","Nedeni ayrıştırılmamış simülasyon farkı: stepFleets","unexplained",false);
   wrap(globalThis,"structTick","Nedeni ayrıştırılmamış simülasyon farkı: structTick","unexplained",false);

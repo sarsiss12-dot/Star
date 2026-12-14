@@ -1,0 +1,9 @@
+  ↳ S1 {"sensorCounter":2,"visible":11,"mods":0}
+✓ S1 · kusur: b.sensor sayılır ama görüş aynı (kendi ve sahipsiz sistem); menzil uydurulmadı
+✗ S2 · AI kendi sisteminde işlevsiz sensör seçmez (görüş / ikmal zaten var); sahipsizde kural aynı — AssertionError [ERR_ASSERTION]: AI kendi sisteminde işlevsiz Sensör Dizisi seçiyor
+
+'sensor' !== null
+
+  ↳ S3 {"vis13":false,"same":true,"keys":["ay","c","d","ico","n","on","sp"]}
+✓ S3 · yetkisiz bilgi yok: sensörlü sahipsiz sistem görünmez; ayna alanı ve Save8 değişmez
+GEÇEN: 2 KALAN: 1

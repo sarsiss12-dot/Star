@@ -1,0 +1,225 @@
+{
+ "src": "candC-s500-404.sav.gz",
+ "months": 3,
+ "endMonth": 243,
+ "cost": {
+  "min": 300,
+  "ala": 80
+ },
+ "withRelay": {
+  "n": 2,
+  "legs": 131,
+  "travel": 494.7,
+  "gain": 162,
+  "one": 21.3,
+  "two": 9.6
+ },
+ "withoutRelay": {
+  "n": 16,
+  "legs": 238,
+  "travel": 1217.3,
+  "gain": 318.8,
+  "one": 0,
+  "two": 0
+ },
+ "per": {
+  "0": {
+   "ai": false,
+   "relays": 0,
+   "legs": 0,
+   "travelDays": 0,
+   "gainAll": 0,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "1": {
+   "ai": true,
+   "relays": 0,
+   "legs": 72,
+   "travelDays": 397.7,
+   "gainAll": 113.6,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "2": {
+   "ai": true,
+   "relays": 0,
+   "legs": 27,
+   "travelDays": 168,
+   "gainAll": 45.4,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "3": {
+   "ai": true,
+   "relays": 0,
+   "legs": 5,
+   "travelDays": 20.6,
+   "gainAll": 4.8,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "4": {
+   "ai": true,
+   "relays": 0,
+   "legs": 9,
+   "travelDays": 67.8,
+   "gainAll": 19.4,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "5": {
+   "ai": true,
+   "relays": 0,
+   "legs": 21,
+   "travelDays": 108.9,
+   "gainAll": 25.2,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "6": {
+   "ai": true,
+   "relays": 0,
+   "legs": 7,
+   "travelDays": 19.4,
+   "gainAll": 4.2,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "7": {
+   "ai": true,
+   "relays": 0,
+   "legs": 2,
+   "travelDays": 5.8,
+   "gainAll": 1.4,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "8": {
+   "ai": true,
+   "relays": 0,
+   "legs": 16,
+   "travelDays": 87.2,
+   "gainAll": 22.4,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "9": {
+   "ai": true,
+   "relays": 0,
+   "legs": 3,
+   "travelDays": 12.1,
+   "gainAll": 3.3,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "10": {
+   "ai": true,
+   "relays": 2,
+   "legs": 88,
+   "travelDays": 304.8,
+   "gainAll": 91.7,
+   "legsOneEnd": 4,
+   "gainOneEnd": 3.3,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "11": {
+   "ai": true,
+   "relays": 0,
+   "legs": 29,
+   "travelDays": 97.9,
+   "gainAll": 22.6,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "12": {
+   "ai": true,
+   "relays": 0,
+   "legs": 6,
+   "travelDays": 21.7,
+   "gainAll": 5.6,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "13": {
+   "ai": true,
+   "relays": 0,
+   "legs": 20,
+   "travelDays": 104.4,
+   "gainAll": 24.1,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "14": {
+   "ai": true,
+   "relays": 0,
+   "legs": 0,
+   "travelDays": 0,
+   "gainAll": 0,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "15": {
+   "ai": true,
+   "relays": 0,
+   "legs": 21,
+   "travelDays": 105.8,
+   "gainAll": 26.8,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  },
+  "16": {
+   "ai": true,
+   "relays": 2,
+   "legs": 43,
+   "travelDays": 189.9,
+   "gainAll": 70.3,
+   "legsOneEnd": 13,
+   "gainOneEnd": 18,
+   "legsTwoEnd": 7,
+   "gainTwoEnd": 9.6
+  },
+  "18": {
+   "ai": true,
+   "relays": 0,
+   "legs": 0,
+   "travelDays": 0,
+   "gainAll": 0,
+   "legsOneEnd": 0,
+   "gainOneEnd": 0,
+   "legsTwoEnd": 0,
+   "gainTwoEnd": 0
+  }
+ }
+}

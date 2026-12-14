@@ -1,0 +1,13 @@
+  ↳ C16-1 {"E":{"min":0,"ara":0,"ene":0,"role":0,"dyson":0,"sensor":0},"O":{"min":7,"ara":16,"ene":-3,"role":1,"dyson":1,"sensor":1},"built":{"maden_ist":1,"bilim_ist":1,"derin_goz":1,"role":1,"sensor":1,"tic_ist":1,"platform":0,"tersane_h":0,"dyson":1}}
+✓ C16-1 · barış devri: gelir / Dyson / röle yeni sahibe; eski kurucu ikmal noktası saymaz; röle hızı hemen
+  ↳ C16-2 {"defE0":260,"defO":260,"built":{"maden_ist":1,"bilim_ist":1,"derin_goz":1,"role":1,"sensor":1,"tic_ist":1,"platform":0,"tersane_h":0,"dyson":1}}
+✓ C16-2 · gerçek fetih (savaş): aynı devir; savunma / tersane yapı değeri ve yörünge savunması değişmez
+  ↳ C16-3 {"min":7,"ara":16,"ene":-3,"role":1,"dyson":1,"sensor":1}
+✓ C16-3 · geri alma: yapılar ilk sahibe döner, çift sayım yok
+  ↳ C16-4 "Hiper Röle tamamlanamadı — Wyntyr artık yabancı toprak; ödenen bedel geri gelmez"
+✓ C16-4 · süren inşaat: sistem yabancılaşınca normal yapı yazılmaz; bedel geri gelmez; kurucu bilgilendirilir
+  ↳ C16-5 {"min":0,"ara":0,"ene":0,"role":0,"dyson":0,"sensor":0}
+✓ C16-5 · eski kayıt: yabancı sistemde eski kurucu değeri korunur (göç yok, kayıt baytı aynı) ama gelir / ikmal akmaz
+  ↳ C16-6 {"min":7,"ara":16,"ene":-3,"role":1,"dyson":1,"sensor":1}
+✓ C16-6 · sahipsiz sistem (değişmeyen kural): kurucunun yapısı geliri ve ikmali sürer
+GEÇEN: 6 KALAN: 0

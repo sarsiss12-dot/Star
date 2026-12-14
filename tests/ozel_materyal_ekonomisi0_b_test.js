@@ -77,7 +77,8 @@ test('B2 · madde 6: tek aktif üretim — iki gemi, iki devlet, aynı ay çift 
  assert.equal(n.a,true);assert.equal(n.b,false);assert.equal(n.other,false);assert.match(n.otherWhy,/inşa ediliyor/);assert.equal(n.work,1);
  assert.match(n.otherBuilt,/zaten kurulu/);assert.equal(n.otherAfter,false);
  assert.equal(n.sameMonth,.4);assert(Math.abs(n.oneMonth-(.4+1.25))<1e-9,'tek aylık çıkarma: '+n.oneMonth);
- assert.match(n.blocked,/zaten üretiyor/);assert.equal(n.dem,true);assert.match(n.during,/zaten üretiyor/);
+ /* ÇIKARIM-TERRAFORM.0: kilit metni 'zaten kurulu — tek yatak, tek çıkarma tesisi' (pasif kurulu tesis de kilit tutar) */
+ assert.match(n.blocked,/Aether Ayırıcısı zaten kurulu — tek yatak/);assert.equal(n.dem,true);assert.match(n.during,/Aether Ayırıcısı zaten kurulu — tek yatak/);
  assert.equal(n.after,null);assert.equal(n.rebuild,true);assert.match(n.sepAgain,/Yörünge Toplayıcısı/);
  assert.equal(n.frac,r9(.25+1.25+1.25));
 });

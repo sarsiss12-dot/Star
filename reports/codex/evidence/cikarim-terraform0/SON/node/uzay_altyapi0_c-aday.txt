@@ -1,0 +1,11 @@
+  ↳ C9-1 {"own":[9],"plain":[1,2,3,4,5,6,7,8,9],"off":[1,2,3,4,5,6,7,8,9],"offUsable":false,"transferred":1,"newOwnerUses":true,"stranger":9,"war":false,"ally":true,"passage":true,"unowned":false,"unownedPath":9}
+✓ C9-1 · iki kendi kapısı arası 0,1 maliyetli atlama; ayar kapalı / savaş / sahipsiz sistem kapalı; müttefik ve geçiş izni açık
+  ↳ C9-2 {"nodes":[0,9],"far":0,"near":0,"mid":3,"node9":true,"noGate":{"far":0,"near":1,"mid":3},"vassal":{"node":false,"gate":true,"d":0},"vassalOff":8}
+✓ C9-2 · ikmal: kapılı kendi sistemi zaten ikmal noktası (kapı ek menzil vermez); ek ikmal yalnız vasal–derebeyi kapısında; ayar kapalı / yıkım
+  ↳ C9-3 {"gateEta":0,"walkEta":11.5}
+✓ C9-3 · takviye rotası kapıdan geçer; inşa tamamlanınca aynı gün yeni yol (önbellek yok), kapı kaldırılınca eski yol
+  ↳ C10 {"ratio":1.4,"time":0.7143,"d":"Devletin bütün filolarına +%40 hız (diğer hız bonuslarına eklenir; başka bonus yoksa yolculuk süresi 1/1,4 → yaklaşık %29 kısalır). Röle nerede olursa olsun etkili; birden çok röle üst üste binmez."}
+✓ C10 · Hiper Röle: devletin her filosuna ×1,4 hız (süre ×1/1,4 ≈ −%28,6), ikinci röle eklemez, sistem el değiştirince yeni sahibe geçer (C16); açıklama doğru
+  ↳ C11 {"off":{"allowed":false,"ai":"dyson"},"on":true,"d":"MEGA YAPI · İzinli iki kapı arasında 0,1 rota mesafeli çok hızlı geçiş (filo, takviye ve ikmal yolu). Kapının durduğu kendi / müttefik sistem zaten ikmal noktasıdır; kapı ek ikmal yalnız vasal ile derebeyi arasında sağlar. Kapı yalnız sahiplenilmiş sistemde çalışır (sahipsiz sistemde önce Sınır Karakolu). Galaksi ayarı kapalıysa inşa ve kullanım yok."}
+✓ C11 · ayar kapalıyken kapı kurulamaz / AI seçmez; açıklama sahipsiz sistem kuralını söyler
+GEÇEN: 5 KALAN: 0

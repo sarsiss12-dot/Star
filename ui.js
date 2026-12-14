@@ -479,11 +479,14 @@ const UI = {
       }
       case 'advShow': this.advisorOpen(); break;
       case 'terraform': {
+        /* ÇIKARIM-TERRAFORM.0: Gaia; başarı bildirimi motordan (yetkili emirden sonra), misafirde host onayı beklenir */
         const [sid, pi] = String(x).split(':');
         const sy = G.sys[+sid], pl2 = sy && sy.planets[+pi];
+        /* startTerraform = Gaia takma adı (ekonomi defteri bu adı sarar; AI yolu aynı) */
         const r = (typeof startTerraform === 'function')
           ? startTerraform(G.p, sy, pl2) : {ok:false, why:'—'};
-        if (!r.ok) say(r.why, 'war');
+        if (r && r.pending) say('Gaia terraform emri gönderildi — host onayı bekleniyor', 'sci');
+        else if (!r || !r.ok) say((r && r.why) || 'Terraform başlatılamadı', 'war');
         this.keepScroll = true; this.refresh();
         break;
       }
@@ -1821,10 +1824,12 @@ const UI = {
       case 'colonize': this.doColonizeOrder(x); break;
       case 'survey': this.doSurveyOrder(); break;
       case 'terra': {
-        const [sid, pi] = x.split(':').map(Number);
-        const pl = G.sys[sid].planets[pi];
-        if (startTerraform(G.p, pl)) say('Terraform başladı — ' + pl.name, 'sci');
-        else say('Terraform başlatılamadı');
+        /* ÇIKARIM-TERRAFORM.0: koloni terraformu (eskiden Gaia startTerraform'a gidip sessizce başarısız oluyordu) */
+        const [sid, pi] = String(x).split(':').map(Number);
+        const sy = G.sys[sid], pl = sy && sy.planets[pi];
+        const r = startColonyTerraform(G.p, sy, pl);
+        if (r && r.pending) say('Terraform emri gönderildi — host onayı bekleniyor', 'sci');
+        else if (!r || !r.ok) say((r && r.why) || 'Terraform başlatılamadı', 'war');
         this.keepScroll = true; this.refresh(); break;
       }
       case 'habitat': {
@@ -2631,18 +2636,20 @@ const UI = {
       h += `<div class="bd">${def.n}${def.k==='hab'?` · yaşanabilirlik <b style="color:${hab>=60?'#65e08a':hab>=35?'#ff9b3d':'#ff5f6d'}">%${hab}</b>`:''}${pl.sz?` · boyut ${pl.sz}`:''}</div>`;
       if(strategicDepositKnown(e,s,pl)){
         const ore=STRATEGIC[pl.strategic];
-        /* ÖZEL-MATERYAL-EKONOMİSİ.0: yol gezegen sınıfından (strategicDepositPath); eski geçerli tesis ayrıca görünür */
-        const path=strategicDepositPath(pl),orbitWay=path?.kind==='orbit';
-        const plant=orbitWay?STRUCTS[ore.orbit]:BUILDINGS[ore.mine];
+        /* ÇIKARIM-TERRAFORM.0 A2: bir gerçek yatak, iki alternatif yöntem (koloni tesisi / yörünge tesisi), tek çıkarma tesisi.
+           Sınıf zorunlu yol göstermez; iki seçenek kanonik kapıların gerekçesiyle (strategicExtractionOptions). Tesis durumu yalnız
+           kendi ya da şu an görünür yatakta; bilinmeyende kilit gerekçesi gösterilmez (sızıntı yok). */
         const mineBuilt=pl.col?.b?.[ore.mine]>0,orbitOwner=ore.orbit?s.built?.[ore.orbit]:undefined;
         const own=orbitOwner===e.id||pl.owner===e.id;
         const current=own||pVis(s);
         const built=current&&(mineBuilt||orbitOwner!==undefined);
-        const legacy=current&&(orbitWay?mineBuilt:orbitOwner!==undefined);
-        const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':built?(legacy?'Eski tesis kurulu':'Tesis kurulu'):orbitWay?'İnşaat gemisi gerekli':pl.col?'Tesis kurulabilir':'Koloni gerekli';
-        const way=orbitWay?'Kolonileştirilemez dünya · inşaat gemisi, '+STRUCTS[ore.orbit].ay+' ay · '+ore.energy+' enerji'+(ore.food?' + '+ore.food+' yiyecek':'')+'/ay'+(pl.strategic==='aet'?' · habitat gerekmez':''):'Kolonileştirilebilir dünya · koloni, işgücü ve enerji bakımı';
-        const tech=orbitWay?STRUCTS[ore.orbit].tech:BUILDINGS[ore.mine].tech;
-        h+=`<div class="mini materialDeposit" data-way="${orbitWay?'orbit':'colony'}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${state}<br>${esc(plant.n)} · ${ore.rate}/ay taban · ${way} · ${esc(TECHS[tech].n)}${e.techs[tech]?'':' 🔒'}</div>`;
+        const both=current&&mineBuilt&&orbitOwner!==undefined;
+        const way=built?(mineBuilt?'colony':'orbit'):'choice';
+        const state=pl.shattered?'Yatak hasarlı':!current?'Tesis durumu bilinmiyor':both?'Eski çift tesis: yalnız koloni tesisi üretir':built?(mineBuilt?BUILDINGS[ore.mine].n:STRUCTS[ore.orbit].n)+' kurulu':'Tesis yok · iki yöntemden biri seçilebilir';
+        const opts=current&&!pl.shattered?strategicExtractionOptions(e,s,pl):[ore.mine&&{method:'colony',key:ore.mine,n:BUILDINGS[ore.mine].n,tech:BUILDINGS[ore.mine].tech,techOk:!!e.techs[BUILDINGS[ore.mine].tech],rate:ore.rate,staff:1,energy:BUILDINGS[ore.mine].up||0,food:ore.food||0,cost:buildingCost(e,ore.mine),days:buildDays(e,ore.mine),why:'Tesis durumu bilinmiyor'},ore.orbit&&{method:'orbit',key:ore.orbit,n:STRUCTS[ore.orbit].n,tech:STRUCTS[ore.orbit].tech,techOk:!!e.techs[STRUCTS[ore.orbit].tech],rate:ore.rate,staff:1,energy:ore.energy,food:ore.food||0,cost:structCost(e,ore.orbit),days:Math.round(STRUCTS[ore.orbit].ay*30/(1+(e.mods?.buildMul||0))),ship:true,why:'Tesis durumu bilinmiyor'}].filter(Boolean);
+        const costTxt=c=>Object.entries(c).map(([r,v])=>Math.ceil(v)+' '+RES[r].k).join(' · ');
+        const optHtml=opts.map(o=>`<span class="materialOption" data-method="${o.method}" data-ok="${o.ok?1:0}" style="display:block;color:${o.ok?ore.c:'#8b98ad'}">${o.method==='orbit'?'🛰 Yörünge':'⛏ Koloni'} · ${esc(o.n)} · ${o.rate}/ay${o.method==='colony'&&o.staff<1?' (işgücü %'+Math.round(o.staff*100)+')':''} · bakım ${o.energy} enerji${o.food?' + '+o.food+' yiyecek':''}/ay · ${esc(costTxt(o.cost))} · ${Math.max(1,Math.round(o.days/30))} ay${o.ship?' · inşaat gemisi'+(pl.strategic==='aet'?' · habitat gerekmez':''):' · koloni yuvası + işgücü'} · ${esc(TECHS[o.tech].n)}${o.techOk?' ✓':' 🔒'}<br><b style="color:${o.ok?'#65e08a':'#ff9b3d'}">${o.ok?'Kurulabilir':'✕ '+esc(o.why||'')}</b></span>`).join('');
+        h+=`<div class="mini materialDeposit" data-way="${way}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${esc(state)}${optHtml}</div>`;
       }
       if(typeof ColonyUI!=='undefined')h+=ColonyUI.planet(e,s,pl);
       if(pl.col){
@@ -2659,27 +2666,28 @@ const UI = {
           ${bio ? '☣ Biyolojik enkaz — Sürü tarafından yutuldu'
                 : '☄ Parçalanmış dünya — Colossus enkazı'}</div>`;
         if (pl.terraform){
-          const tf = pl.terraform;
-          const yuzde = Math.round((1 - tf.left / tf.total) * 100);
-          h += `<div class="gDef"><div class="gRow">
+          /* ÇIKARIM-TERRAFORM.0: Gaia ilerlemesi ay cinsinden kalan süreyle; %0–100 sınırlı */
+          const tf = pl.terraform, tot = Math.max(1, tf.total || 1), left = clamp(tf.left, 0, tot);
+          const yuzde = clamp(Math.round((1 - left / tot) * 100), 0, 100);
+          const kalan = left >= 12 ? Math.floor(left / 12) + ' yıl' + (left % 12 ? ' ' + (left % 12) + ' ay' : '') : left + ' ay';
+          h += `<div class="gDef gaiaTerra" data-terra="gaia"><div class="gRow">
             <span class="gIco" style="color:#65e08a">🌱</span>
             <div class="gBarW"><div class="gBar" style="width:${yuzde}%;
               background:#65e08a"></div></div>
             <b style="color:#65e08a">%${yuzde}</b></div>
-            <div class="mini" style="grid-column:1/-1">Terraform sürüyor ·
-              ${Math.ceil(tf.left / 12)} yıl kaldı</div></div>`;
-        } else if (typeof canTerraform === 'function'){
-          const chk = canTerraform(e, s, pl);
+            <div class="mini" style="grid-column:1/-1">Gaia terraformu sürüyor · ${kalan} kaldı · hedef Gaia dünyası %100 yaşanabilirlik</div></div>`;
+        } else if (typeof canGaiaTerraform === 'function'){
+          const chk = canGaiaTerraform(e, s, pl);
           const C = (typeof TERRAFORM_COST !== 'undefined') ? TERRAFORM_COST : {};
           const bedel = Object.keys(C).map(r =>
             `<span style="color:${(e.res[r]||0) >= C[r] ? RES[r].c : '#ff5f6d'}">${
               RES[r].ico}${C[r]}</span>`).join(' ');
           h += `<div class="act2"><button class="abtn ${chk.ok?'pri':'dis'}"
-            data-a="terraform" data-x="${s.id}:${pl.i}">🌱 TERRAFORM
+            data-a="terraform" data-x="${s.id}:${pl.i}">🌱 GAIA TERRAFORM
             <br><span style="font-size:9px">${bedel} · ${
               typeof TERRAFORM_MONTHS !== 'undefined' ? Math.round(TERRAFORM_MONTHS/12) : 5
-            } yıl</span></button></div>`;
-          if (!chk.ok) h += `<div class="mini" style="color:#7d90ad">${esc(chk.why)}</div>`;
+            } yıl · hedef %100 yaşanabilir Gaia</span></button></div>`;
+          if (!chk.ok) h += `<div class="mini gaiaWhy" style="color:#7d90ad">${esc(chk.why)}</div>`;
         }
       }
       if (pl.lux){
@@ -2905,22 +2913,25 @@ const UI = {
           }
         }
         if (mine && PLANETS[pl.t].k === 'hab'){
-          const lvl = pl.terra || 0, max = terraLevelMax(e);
+          /* ÇIKARIM-TERRAFORM.0: koloni terraformu kendi adıyla (canColonyTerraform); gerekçe / eksik kaynak motorun metni */
+          const ti = colonyTerraformInfo(e, s, pl), lvl = ti.lvl, habNow = habOf(e, pl);
           if (pl.terraJob){
-            h += `<div class="mini" style="color:#6ff2c8">🌍 TERRAFORM SÜRÜYOR — ${Math.ceil(pl.terraJob.left/30)} ay</div>
-                  <div class="bar"><i style="width:${(1-pl.terraJob.left/pl.terraJob.tot)*100}%"></i></div>`;
-          } else if (max === 0){
-            h += `<div class="mini">Terraform için İklim Mühendisliği araştır.</div>`;
-          } else if (lvl >= Math.min(max, TERRA_STEPS.length)){
-            h += `<div class="mini" style="color:#65e08a">🌍 Terraform kademesi ${lvl} — bu teknolojiyle sınırda</div>`;
+            const tot = Math.max(1, pl.terraJob.tot || 1), left = clamp(pl.terraJob.left, 0, tot);
+            const yuzde = clamp(Math.round((1 - left / tot) * 100), 0, 100);
+            h += `<div class="mini colTerra" data-terra="job" style="color:#6ff2c8">🌍 TERRAFORM SÜRÜYOR — kademe ${lvl+1} · %${yuzde} · ${Math.ceil(left/30)} ay kaldı · hedef yaşanabilirlik %${habNow + TERRA_BONUS}</div>
+                  <div class="bar"><i style="width:${yuzde}%"></i></div>`;
+          } else if (ti.max === 0){
+            h += `<div class="mini colTerra" data-terra="tech">Terraform için ${esc(TECHS.t_terra1.n)} araştır.</div>`;
+          } else if (lvl >= Math.min(ti.max, TERRA_STEPS.length)){
+            h += `<div class="mini colTerra" data-terra="max" style="color:#65e08a">🌍 Terraform kademesi ${lvl} — ${esc(ti.why)}</div>`;
           } else {
-            const st = TERRA_STEPS[lvl];
-            const afford = e.res.min >= st.min && e.res.ene >= st.ene;
-            h += `<div class="act2"><button class="abtn ${afford?'pri':'dis'}" data-a="terra" data-x="${s.id}:${pl.i}">
+            const st = ti.step;
+            h += `<div class="act2"><button class="abtn ${ti.ok?'pri':'dis'}" data-a="terra" data-x="${s.id}:${pl.i}">
               🌍 TERRAFORM (kademe ${lvl+1})<br><span style="font-size:9px">
               <span style="color:${e.res.min>=st.min?RES.min.c:'#ff5f6d'}">${RES.min.ico}${st.min}</span>
               <span style="color:${e.res.ene>=st.ene?RES.ene.c:'#ff5f6d'}">${RES.ene.ico}${st.ene}</span>
-              · ${st.ay} ay · +${TERRA_BONUS} yaşanabilirlik</span></button></div>`;
+              · ${st.ay} ay · yaşanabilirlik %${habNow} → %${habNow + TERRA_BONUS}</span></button></div>`;
+            if (!ti.ok) h += `<div class="mini colTerra" data-terra="why" style="color:#7d90ad">${esc(ti.why)}</div>`;
           }
         }
       } else if (canColonize(e, s, pl)){

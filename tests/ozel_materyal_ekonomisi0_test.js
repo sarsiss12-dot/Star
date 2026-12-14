@@ -71,7 +71,9 @@ test('A3 · Kuantum: kolonileştirilebilir alpin yatakta yörünge reddi + kolon
   b.s.owner=E.id;b.p.hab=true;colony(b.s,b.p);n.buzMine=strategicBuildingIssue(E,b.p,'kuantum_ocagi');n.buzQueue=queueBuilding(E,b.s,b.p,'kuantum_ocagi');
   n.buzOrbit=strategicStructureIssue(E,b.s,'kuantum_madeni');`);
  const n=J(h,'n');
- assert.match(n.orbitHab,/Kolonileştirilebilir dünya/);assert.equal(n.queued,true);assert.match(n.orbitWhileQueued,/Kolonileştirilebilir dünya/);
+ /* ÇIKARIM-TERRAFORM.0: sınıf kilidi kullanıcı kararıyla kalktı — kolonileştirilebilir dünyada yörünge açık (null), koloni
+    ocağı kuyruktayken yatak kilidiyle red. */
+ assert.equal(n.orbitHab,null);assert.equal(n.queued,true);assert.match(n.orbitWhileQueued,/Kuantum Kristali Ocağı inşa ediliyor — tek yatak, tek çıkarma tesisi/);
  assert.equal(n.mine,1);assert.equal(n.yield,Math.round(.75*n.staff*1e9)/1e9);assert(n.yield>0);
  assert.match(n.buzMine,/Kolonileştirilemeyen/);assert.equal(n.buzQueue,false);assert.equal(n.buzOrbit,null);
  console.log('A3 '+JSON.stringify(n));
@@ -89,7 +91,7 @@ test('A4 · tek yatak — tek aktif üretim: habitat+ayırıcı ile toplayıcı 
   y.s.owner=E.id;n.habitat2=buildHabitat(E,y.s,y.p);n.sepBlocked=strategicBuildingIssue(E,y.p,'aether_ayirici');n.sepQueue=queueBuilding(E,y.s,y.p,'aether_ayirici');
   E.res.aet=0;G._structAt=-1;month();n.only=E.res.aet;`);
  const n=J(h,'n');
- assert.equal(n.habitat,true);assert.equal(n.sep,true);assert.match(n.orbitQueued,/inşa ediliyor/);assert.match(n.orbitBuilt,/zaten üretiyor/);
+ assert.equal(n.habitat,true);assert.equal(n.sep,true);assert.match(n.orbitQueued,/inşa ediliyor/);assert.match(n.orbitBuilt,/Aether Ayırıcısı zaten kurulu — tek yatak, tek çıkarma tesisi/);
  assert.deepEqual(n.legacy.sites,[]);assert.equal(n.legacy.aet,Math.round(1.25*n.legacy.staff*1e9)/1e9);
  assert.equal(n.orbit,true);assert.equal(n.habitat2,true);assert.match(n.sepBlocked,/Yörünge Toplayıcısı/);assert.equal(n.sepQueue,false);assert.equal(n.only,n.legacy.aet+1.25);
  console.log('A4 '+JSON.stringify(n));

@@ -342,6 +342,7 @@ function createHost(opts){
   function playerOf(conn){const id=S.conns.get(conn);return id?S.players.get(id):null;}
   function humanEmpire(e){return !!e&&S.slots.has(e.id);}
   function remoteHuman(e){return isHumanActor(e)&&e.id!==hostEmpireId;}
+  function terraformCanFor(e,sys,pl){return pl.shattered||typeof canColonyTerraform!=='function'?canTerraform(e,sys,pl):canColonyTerraform(e,sys,pl);}
   /* ---------- MP.1 lobi durumu (opts.lobby verilmezse MP.0 davranışı) ---------- */
   const L=opts.lobby?{phase:'created',capacity:2,settings:null,galaxyRev:0,banned:new Set(),seatNext:1,rev:0,starts:0,guard:false,
     /* MP.7: 'design' — her oyuncu kendi devletini tek oyunculu kurulum ekranında tasarlar, galaksi OYUN BAŞLARKEN bu taslaklarla
@@ -1092,7 +1093,9 @@ function createHost(opts){
       apply(e,{f}){f.repairOff=!f.repairOff;say(f.repairOff?'Onarım durduruldu — kaynak harcanmayacak':'Onarım başlatıldı');return true;}},
     terraform:{say:'actor',keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,31),
       locate(e,c){const sys=G.sys[c.sys],pl=sys.planets[c.planet];return pl?{sys,pl}:{err:'no-planet'};},
-      why(e,{sys,pl}){const q=canTerraform(e,sys,pl);return q.ok?null:{code:'colony',detail:[String(q.why||'').slice(0,160)]};},roots:()=>[],apply:(e,{sys,pl})=>startTerraform(e,sys,pl)},
+      /* ÇIKARIM-TERRAFORM.0: aynı komut, aynı anahtarlar; ölü dünya → Gaia, kendi kolonisi → koloni terraformu (geriye uyumlu dağıtım) */
+      why(e,{sys,pl}){const q=terraformCanFor(e,sys,pl);return q.ok?null:{code:'colony',detail:[String(q.why||'').slice(0,160)]};},roots:(e,{pl})=>[e.res,pl],
+      apply:(e,{sys,pl})=>pl.shattered||typeof startColonyTerraform!=='function'?startTerraform(e,sys,pl):startColonyTerraform(e,sys,pl)},
     habitat:{say:'actor',keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,31),
       locate(e,c){const sys=G.sys[c.sys],pl=sys.planets[c.planet];return pl?{sys,pl}:{err:'no-planet'};},
       why(e,{sys,pl}){if(!canHabitat(e,sys,pl))return {code:'colony',detail:['Habitat bu gezegene kurulamaz']};const c=BUILDINGS.habitat.c;
@@ -1916,6 +1919,8 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
       return out;};w.__mp=true;root.battleReportFinish=w;}
     for(const nm of ['tributeShortNote','tributeEndNote'])if(typeof root[nm]==='function'&&!root[nm].__mp){const f0=root[nm],w=function(giver,b){const m=f0.apply(this,arguments);
       const taker=nm==='tributeEndNote'?G.emps[b&&b.to]:b;for(const x of [giver,taker])if(x&&RH(x))NOTE(x.id,m,nm==='tributeEndNote'?'sci':'war');return m;};w.__mp=true;root[nm]=w;}
+    /* ÇIKARIM-TERRAFORM.0: terraform başlangıç / bitiş / uyuyan kraliçe bildirimi sahibi uzak insansa onun listesine (host günlüğüne değil) */
+    if(typeof root.terraformNote==='function'&&!root.terraformNote.__mp){const f0=root.terraformNote,w=function(e,m,c){if(e&&RH(e)){NOTE(e.id,m,c);return;}return f0.apply(this,arguments);};w.__mp=true;root.terraformNote=w;}
     const neg=aiNegotiate,resp=aiRespond;
     /* MP.2: uzak insanın araştırma bildirimleri (researchTick içindeki say) host günlüğüne değil o oyuncunun
        kendi bildirim listesine gider. Yalnız uzak insan için; tek oyunculu ve AI yolu aynen çalışır. */

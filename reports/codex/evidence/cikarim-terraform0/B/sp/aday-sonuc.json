@@ -1,0 +1,107 @@
+{
+ "root": "/home/user/Star",
+ "passed": 16,
+ "failed": 0,
+ "rows": [
+  {
+   "name": "B 800x360 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": true,
+   "r": {
+    "t": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %0 · 14 ay kaldı · hedef yaşanabilirlik %50"
+   }
+  },
+  {
+   "name": "B 800x360 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": true,
+   "r": {
+    "t2": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %14 · 12 ay kaldı · hedef "
+   }
+  },
+  {
+   "name": "B 800x360 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": true,
+   "r": {
+    "text": "🌱 %0 Gaia terraformu sürüyor · 5 yıl kaldı · hedef Gaia dünyası %100 "
+   }
+  },
+  {
+   "name": "B 800x360 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "B 844x390 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": true,
+   "r": {
+    "t": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %0 · 14 ay kaldı · hedef yaşanabilirlik %50"
+   }
+  },
+  {
+   "name": "B 844x390 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": true,
+   "r": {
+    "t2": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %14 · 12 ay kaldı · hedef "
+   }
+  },
+  {
+   "name": "B 844x390 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": true,
+   "r": {
+    "text": "🌱 %0 Gaia terraformu sürüyor · 5 yıl kaldı · hedef Gaia dünyası %100 "
+   }
+  },
+  {
+   "name": "B 844x390 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "B 915x412 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": true,
+   "r": {
+    "t": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %0 · 14 ay kaldı · hedef yaşanabilirlik %50"
+   }
+  },
+  {
+   "name": "B 915x412 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": true,
+   "r": {
+    "t2": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %14 · 12 ay kaldı · hedef "
+   }
+  },
+  {
+   "name": "B 915x412 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": true,
+   "r": {
+    "text": "🌱 %0 Gaia terraformu sürüyor · 5 yıl kaldı · hedef Gaia dünyası %100 "
+   }
+  },
+  {
+   "name": "B 915x412 sayfa hatası yok",
+   "ok": true
+  },
+  {
+   "name": "B 1280x720 koloni terraformu: gerçek dokunuş tek iş + tek ödeme + tek bildirim; ikinci dokunuş \"zaten sürüyor\"; %0 / 14 ay / hedef",
+   "ok": true,
+   "r": {
+    "t": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %0 · 14 ay kaldı · hedef yaşanabilirlik %50"
+   }
+  },
+  {
+   "name": "B 1280x720 ilerleme: duraklatılmışken gerçek zaman ilerletmez; 2 gerçek ay %14 / 12 ay; kayıt → yükleme aynı; 14. ayda tek tamamlanma",
+   "ok": true,
+   "r": {
+    "t2": "🌍 TERRAFORM SÜRÜYOR — kademe 1 · %14 · 12 ay kaldı · hedef "
+   }
+  },
+  {
+   "name": "B 1280x720 Gaia: ölü dünya kartı ayrı düğme, yetersizlikte eksik miktar; yeterlide gerçek dokunuş tek ödeme, ayrı çubuk %0 / 5 yıl",
+   "ok": true,
+   "r": {
+    "text": "🌱 %0 Gaia terraformu sürüyor · 5 yıl kaldı · hedef Gaia dünyası %100 "
+   }
+  },
+  {
+   "name": "B 1280x720 sayfa hatası yok",
+   "ok": true
+  }
+ ]
+}

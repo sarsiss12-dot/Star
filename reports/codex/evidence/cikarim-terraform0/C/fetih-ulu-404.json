@@ -1,0 +1,373 @@
+{
+ "src": "candC-ulu-404.sav.gz",
+ "months": 12,
+ "startMonth": 173,
+ "firstDiff": 1,
+ "K": {
+  "flips": 3,
+  "stale0": 8,
+  "staleEnd": {
+   "n": 9,
+   "min": 21,
+   "ara": 18,
+   "ene": 0,
+   "role": 0,
+   "rows": [
+    "2:bilim_ist:1>3",
+    "2:karakol:7>3",
+    "19:maden_ist:4>7",
+    "43:karakol:1>7",
+    "43:bilim_ist:1>7",
+    "43:sensor:1>7",
+    "53:maden_ist:9>8",
+    "68:maden_ist:1>4",
+    "68:bilim_ist:1>4"
+   ]
+  },
+  "staleMonths": 12,
+  "leakMin": 224,
+  "leakAra": 216,
+  "leakEne": 0,
+  "leakRoleMonths": 0
+ },
+ "C": {
+  "flips": 2,
+  "stale0": 8,
+  "staleEnd": {
+   "n": 8,
+   "min": 14,
+   "ara": 18,
+   "ene": 0,
+   "role": 0,
+   "rows": [
+    "2:bilim_ist:1>3",
+    "2:karakol:7>3",
+    "19:maden_ist:4>7",
+    "43:karakol:1>7",
+    "43:bilim_ist:1>7",
+    "43:sensor:1>7",
+    "68:maden_ist:1>4",
+    "68:bilim_ist:1>4"
+   ]
+  },
+  "staleMonths": 12
+ },
+ "end": {
+  "K": [
+   {
+    "id": 0,
+    "dead": false,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 4604,
+     "ene": 868,
+     "ara": 0,
+     "ala": 1734
+    },
+    "wars": 1,
+    "role": 0
+   },
+   {
+    "id": 1,
+    "dead": true,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 12037,
+     "ene": 10627,
+     "ara": 29,
+     "ala": 1430
+    },
+    "wars": 3,
+    "role": 0
+   },
+   {
+    "id": 2,
+    "dead": false,
+    "col": 2,
+    "sys": 1,
+    "res": {
+     "min": 0,
+     "ene": 528,
+     "ara": 33,
+     "ala": 62
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 3,
+    "dead": false,
+    "col": 13,
+    "sys": 13,
+    "res": {
+     "min": 8914,
+     "ene": 17193,
+     "ara": 0,
+     "ala": 2111
+    },
+    "wars": 1,
+    "role": 2
+   },
+   {
+    "id": 4,
+    "dead": false,
+    "col": 3,
+    "sys": 4,
+    "res": {
+     "min": 10519,
+     "ene": 21673,
+     "ara": 33,
+     "ala": 249
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 5,
+    "dead": false,
+    "col": 6,
+    "sys": 5,
+    "res": {
+     "min": 145,
+     "ene": 72100,
+     "ara": 33,
+     "ala": 1373
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 6,
+    "dead": false,
+    "col": 2,
+    "sys": 6,
+    "res": {
+     "min": 67,
+     "ene": 24694,
+     "ara": 0,
+     "ala": 1343
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 7,
+    "dead": false,
+    "col": 6,
+    "sys": 6,
+    "res": {
+     "min": 98,
+     "ene": 7193,
+     "ara": 0,
+     "ala": 317
+    },
+    "wars": 1,
+    "role": 0
+   },
+   {
+    "id": 8,
+    "dead": false,
+    "col": 7,
+    "sys": 24,
+    "res": {
+     "min": 89,
+     "ene": 19545,
+     "ara": 0,
+     "ala": 57
+    },
+    "wars": 1,
+    "role": 0
+   },
+   {
+    "id": 9,
+    "dead": false,
+    "col": 3,
+    "sys": 9,
+    "res": {
+     "min": 1730,
+     "ene": 35418,
+     "ara": 33,
+     "ala": 27
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 11,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 345,
+     "ene": 3571,
+     "ara": 0,
+     "ala": 288
+    },
+    "wars": 0,
+    "role": 0
+   }
+  ],
+  "C": [
+   {
+    "id": 0,
+    "dead": false,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 4604,
+     "ene": 868,
+     "ara": 0,
+     "ala": 1734
+    },
+    "wars": 1,
+    "role": 0
+   },
+   {
+    "id": 1,
+    "dead": true,
+    "col": 0,
+    "sys": 0,
+    "res": {
+     "min": 12037,
+     "ene": 10627,
+     "ara": 29,
+     "ala": 1430
+    },
+    "wars": 3,
+    "role": 0
+   },
+   {
+    "id": 2,
+    "dead": false,
+    "col": 2,
+    "sys": 1,
+    "res": {
+     "min": 0,
+     "ene": 528,
+     "ara": 33,
+     "ala": 62
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 3,
+    "dead": false,
+    "col": 13,
+    "sys": 13,
+    "res": {
+     "min": 8914,
+     "ene": 17187,
+     "ara": 0,
+     "ala": 2111
+    },
+    "wars": 1,
+    "role": 2
+   },
+   {
+    "id": 4,
+    "dead": false,
+    "col": 3,
+    "sys": 4,
+    "res": {
+     "min": 10435,
+     "ene": 21673,
+     "ara": 33,
+     "ala": 249
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 5,
+    "dead": false,
+    "col": 6,
+    "sys": 5,
+    "res": {
+     "min": 145,
+     "ene": 72100,
+     "ara": 33,
+     "ala": 1373
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 6,
+    "dead": false,
+    "col": 2,
+    "sys": 6,
+    "res": {
+     "min": 67,
+     "ene": 24694,
+     "ara": 0,
+     "ala": 1343
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 7,
+    "dead": false,
+    "col": 6,
+    "sys": 6,
+    "res": {
+     "min": 98,
+     "ene": 7193,
+     "ara": 0,
+     "ala": 317
+    },
+    "wars": 1,
+    "role": 0
+   },
+   {
+    "id": 8,
+    "dead": false,
+    "col": 7,
+    "sys": 23,
+    "res": {
+     "min": 271,
+     "ene": 19563,
+     "ara": 0,
+     "ala": 87
+    },
+    "wars": 1,
+    "role": 0
+   },
+   {
+    "id": 9,
+    "dead": false,
+    "col": 3,
+    "sys": 9,
+    "res": {
+     "min": 1674,
+     "ene": 35418,
+     "ara": 33,
+     "ala": 27
+    },
+    "wars": 0,
+    "role": 0
+   },
+   {
+    "id": 11,
+    "dead": false,
+    "col": 1,
+    "sys": 1,
+    "res": {
+     "min": 345,
+     "ene": 3571,
+     "ara": 0,
+     "ala": 288
+    },
+    "wars": 0,
+    "role": 0
+   }
+  ]
+ },
+ "last": {
+  "K": "249234b7289d5749b59f:-982425018",
+  "C": "bb5aa6be7f4323a0a160:1544917662"
+ }
+}

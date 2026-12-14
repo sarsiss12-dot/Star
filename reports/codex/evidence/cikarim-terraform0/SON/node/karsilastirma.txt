@@ -1,0 +1,3 @@
+Aday tam koşu: SUITES 307 GEÇEN 7256 KALAN 58 (uzay_altyapi0_c 3/2 dahil; beklenti güncellemesinden sonra 5/0)
+K0 dışı yeni FAIL: uzay_altyapi0_c (C16 bilinçli kural değişimi → C9-1/C10 beklentisi güncellendi; #116 kökünde 3/2)
+Düzelen: save8_genel_onarim0 (K0 listesinde, adayda 12/0)

@@ -1,0 +1,24 @@
+{
+ "month": 49,
+ "callsK": 792,
+ "callsN": 788,
+ "firstDiff": 143,
+ "K": [
+  "aiStrategicOrbitSite(E6,\"exp\")=null",
+  "aiStrategicV2Research(E6,\"fiz\")=null",
+  "aiStrategicResearch(E6,\"fiz\")=null",
+  "aiStrategicOrbitSite(E6,\"nul\")=null",
+  "aiStrategicOrbitSite(E6,\"aet\")=null",
+  "aiStrategicOrbitSite(E6,\"neu\")=null",
+  "aiStrategicOrbitSite(E6,\"neu\")=null"
+ ],
+ "N": [
+  "aiStrategicOrbitSite(E6,\"exp\")=null",
+  "aiStrategicV2Research(E6,\"fiz\")=null",
+  "aiStrategicResearch(E6,\"fiz\")=null",
+  "aiStrategicOrbitSite(E6,\"nul\")={\"s\":96,\"p\":2}",
+  "aiStrategicResearch(E6,\"muh\")=\"m_nullit\"",
+  "aiStrategicV2Research(E7,\"fiz\")=null",
+  "aiStrategicResearch(E7,\"fiz\")=null"
+ ]
+}

@@ -1,0 +1,1599 @@
+[
+ {
+  "file": "candC-ulu-11.sav.gz",
+  "month": 199,
+  "gates": true,
+  "rngSame": true,
+  "ai": 9,
+  "tech11": 7,
+  "megaWill": 2,
+  "rich": 3,
+  "megaBuilding": 2,
+  "megaBuilt": {
+   "dyson": 1
+  },
+  "relays": 2,
+  "aiWithRelay": 2,
+  "multiRelay": 0,
+  "allowKapi": 9,
+  "allowDyson": 9,
+  "picks": {
+   "-": 36,
+   "maden_ist": 1,
+   "role": 9,
+   "sensor": 5,
+   "platform": 2,
+   "bilim_ist": 4,
+   "tic_ist": 8
+  },
+  "detail": [
+   {
+    "id": 1,
+    "tech": 8,
+    "min": 6889,
+    "ala": 26,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 2,
+    "allowKapi": 2,
+    "allowDyson": 2,
+    "allowRole": 2,
+    "critical": false,
+    "picks": {
+     "-": 2
+    }
+   },
+   {
+    "id": 2,
+    "tech": 17,
+    "min": 287,
+    "ala": 82,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 3,
+    "allowKapi": 3,
+    "allowDyson": 3,
+    "allowRole": 3,
+    "critical": false,
+    "picks": {
+     "-": 3
+    }
+   },
+   {
+    "id": 3,
+    "tech": 21,
+    "min": 268,
+    "ala": 458,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 11,
+    "allowKapi": 11,
+    "allowDyson": 11,
+    "allowRole": 11,
+    "critical": false,
+    "picks": {
+     "-": 10,
+     "maden_ist": 1
+    }
+   },
+   {
+    "id": 4,
+    "tech": 12,
+    "megaWill": true,
+    "min": 5456,
+    "ala": 189,
+    "rich": false,
+    "megaBuilding": 1,
+    "megaBuilt": {},
+    "relays": 1,
+    "own": 5,
+    "allowKapi": 5,
+    "allowDyson": 4,
+    "allowRole": 4,
+    "critical": false,
+    "picks": {
+     "-": 2,
+     "role": 2,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 5,
+    "tech": 22,
+    "megaWill": false,
+    "min": 12461,
+    "ala": 750,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 6,
+    "allowKapi": 6,
+    "allowDyson": 6,
+    "allowRole": 6,
+    "critical": false,
+    "picks": {
+     "role": 4,
+     "platform": 1,
+     "-": 1
+    }
+   },
+   {
+    "id": 6,
+    "tech": 20,
+    "megaWill": false,
+    "min": 5744,
+    "ala": 119,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 12,
+    "allowKapi": 12,
+    "allowDyson": 12,
+    "allowRole": 12,
+    "critical": false,
+    "picks": {
+     "bilim_ist": 2,
+     "tic_ist": 2,
+     "sensor": 1,
+     "-": 7
+    }
+   },
+   {
+    "id": 8,
+    "tech": 19,
+    "megaWill": false,
+    "min": 31148,
+    "ala": 3367,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 1,
+    "own": 14,
+    "allowKapi": 14,
+    "allowDyson": 14,
+    "allowRole": 13,
+    "critical": false,
+    "picks": {
+     "role": 3,
+     "bilim_ist": 2,
+     "tic_ist": 5,
+     "-": 3,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 9,
+    "tech": 19,
+    "megaWill": true,
+    "min": 8573,
+    "ala": 943,
+    "rich": true,
+    "megaBuilding": 2,
+    "megaBuilt": {
+     "dyson": 1
+    },
+    "relays": 0,
+    "own": 11,
+    "allowKapi": 11,
+    "allowDyson": 8,
+    "allowRole": 11,
+    "critical": false,
+    "picks": {
+     "-": 7,
+     "sensor": 2,
+     "tic_ist": 1,
+     "platform": 1
+    }
+   },
+   {
+    "id": 11,
+    "tech": 4,
+    "min": 192,
+    "ala": 449,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 1,
+    "allowKapi": 1,
+    "allowDyson": 1,
+    "allowRole": 1,
+    "critical": false,
+    "picks": {
+     "-": 1
+    }
+   }
+  ]
+ },
+ {
+  "file": "candC-ulu-404.sav.gz",
+  "month": 173,
+  "gates": true,
+  "rngSame": true,
+  "ai": 9,
+  "tech11": 5,
+  "megaWill": 2,
+  "rich": 1,
+  "megaBuilding": 1,
+  "megaBuilt": {},
+  "relays": 2,
+  "aiWithRelay": 1,
+  "multiRelay": 1,
+  "allowKapi": 9,
+  "allowDyson": 9,
+  "picks": {
+   "-": 45,
+   "role": 2,
+   "platform": 4,
+   "tic_ist": 11,
+   "bilim_ist": 2,
+   "sensor": 2
+  },
+  "detail": [
+   {
+    "id": 2,
+    "tech": 7,
+    "min": 12,
+    "ala": 62,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 1,
+    "allowKapi": 1,
+    "allowDyson": 1,
+    "allowRole": 1,
+    "critical": true,
+    "picks": {
+     "-": 1
+    }
+   },
+   {
+    "id": 3,
+    "tech": 16,
+    "megaWill": false,
+    "min": 9170,
+    "ala": 1582,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 2,
+    "own": 13,
+    "allowKapi": 13,
+    "allowDyson": 12,
+    "allowRole": 11,
+    "critical": false,
+    "picks": {
+     "-": 4,
+     "role": 2,
+     "platform": 4,
+     "tic_ist": 1,
+     "bilim_ist": 1,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 4,
+    "tech": 12,
+    "megaWill": true,
+    "min": 9402,
+    "ala": 131,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 4,
+    "allowKapi": 4,
+    "allowDyson": 3,
+    "allowRole": 4,
+    "critical": false,
+    "picks": {
+     "tic_ist": 3,
+     "-": 1
+    }
+   },
+   {
+    "id": 5,
+    "tech": 26,
+    "min": 1,
+    "ala": 439,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 5,
+    "allowKapi": 5,
+    "allowDyson": 5,
+    "allowRole": 5,
+    "critical": false,
+    "picks": {
+     "-": 5
+    }
+   },
+   {
+    "id": 6,
+    "tech": 13,
+    "min": 16,
+    "ala": 1464,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 6,
+    "allowKapi": 6,
+    "allowDyson": 6,
+    "allowRole": 6,
+    "critical": false,
+    "picks": {
+     "-": 6
+    }
+   },
+   {
+    "id": 7,
+    "tech": 10,
+    "min": 2,
+    "ala": 504,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 6,
+    "allowKapi": 6,
+    "allowDyson": 6,
+    "allowRole": 6,
+    "critical": false,
+    "picks": {
+     "-": 6
+    }
+   },
+   {
+    "id": 8,
+    "tech": 9,
+    "min": 17,
+    "ala": 122,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 21,
+    "allowKapi": 21,
+    "allowDyson": 21,
+    "allowRole": 21,
+    "critical": false,
+    "picks": {
+     "-": 21
+    }
+   },
+   {
+    "id": 9,
+    "tech": 24,
+    "megaWill": true,
+    "min": 1320,
+    "ala": 82,
+    "rich": false,
+    "megaBuilding": 1,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 9,
+    "allowKapi": 9,
+    "allowDyson": 8,
+    "allowRole": 9,
+    "critical": false,
+    "picks": {
+     "tic_ist": 7,
+     "sensor": 1,
+     "bilim_ist": 1
+    }
+   },
+   {
+    "id": 11,
+    "tech": 0,
+    "min": 254,
+    "ala": 249,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 1,
+    "allowKapi": 1,
+    "allowDyson": 1,
+    "allowRole": 1,
+    "critical": false,
+    "picks": {
+     "-": 1
+    }
+   }
+  ]
+ },
+ {
+  "file": "candC-s500-11.sav.gz",
+  "month": 240,
+  "gates": true,
+  "rngSame": true,
+  "ai": 15,
+  "tech11": 15,
+  "megaWill": 5,
+  "rich": 5,
+  "megaBuilding": 4,
+  "megaBuilt": {
+   "dyson": 7
+  },
+  "relays": 2,
+  "aiWithRelay": 2,
+  "multiRelay": 0,
+  "allowKapi": 15,
+  "allowDyson": 15,
+  "picks": {
+   "bilim_ist": 26,
+   "nano_madeni": 6,
+   "-": 118,
+   "biyomadde_istasyonu": 1,
+   "tic_ist": 131,
+   "role": 8,
+   "sensor": 8,
+   "platform": 18,
+   "notron_kale": 7,
+   "nul_platformu": 1
+  },
+  "detail": [
+   {
+    "id": 1,
+    "tech": 31,
+    "min": 304,
+    "ala": 70,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 31,
+    "allowKapi": 31,
+    "allowDyson": 31,
+    "allowRole": 31,
+    "critical": false,
+    "picks": {
+     "bilim_ist": 22,
+     "nano_madeni": 2,
+     "-": 6,
+     "biyomadde_istasyonu": 1
+    }
+   },
+   {
+    "id": 2,
+    "tech": 23,
+    "min": 153,
+    "ala": 34,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 10,
+    "allowKapi": 10,
+    "allowDyson": 10,
+    "allowRole": 10,
+    "critical": false,
+    "picks": {
+     "-": 10
+    }
+   },
+   {
+    "id": 3,
+    "tech": 26,
+    "megaWill": false,
+    "min": 14974,
+    "ala": 121,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 1,
+    "own": 37,
+    "allowKapi": 37,
+    "allowDyson": 37,
+    "allowRole": 36,
+    "critical": false,
+    "picks": {
+     "tic_ist": 29,
+     "-": 3,
+     "nano_madeni": 1,
+     "role": 3,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 4,
+    "tech": 23,
+    "megaWill": false,
+    "min": 26208,
+    "ala": 28,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 13,
+    "allowKapi": 13,
+    "allowDyson": 12,
+    "allowRole": 13,
+    "critical": false,
+    "picks": {
+     "-": 13
+    }
+   },
+   {
+    "id": 5,
+    "tech": 37,
+    "megaWill": true,
+    "min": 97869,
+    "ala": 2805,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 3
+    },
+    "relays": 0,
+    "own": 21,
+    "allowKapi": 21,
+    "allowDyson": 16,
+    "allowRole": 21,
+    "critical": false,
+    "picks": {
+     "-": 4,
+     "tic_ist": 13,
+     "role": 3,
+     "bilim_ist": 1
+    }
+   },
+   {
+    "id": 6,
+    "tech": 32,
+    "megaWill": false,
+    "min": 61620,
+    "ala": 11619,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 35,
+    "allowKapi": 35,
+    "allowDyson": 35,
+    "allowRole": 35,
+    "critical": false,
+    "picks": {
+     "platform": 8,
+     "-": 7,
+     "tic_ist": 20
+    }
+   },
+   {
+    "id": 7,
+    "tech": 25,
+    "min": 103,
+    "ala": 1023,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 10,
+    "allowKapi": 10,
+    "allowDyson": 8,
+    "allowRole": 10,
+    "critical": false,
+    "picks": {
+     "-": 10
+    }
+   },
+   {
+    "id": 8,
+    "tech": 32,
+    "megaWill": true,
+    "min": 46755,
+    "ala": 12612,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 2
+    },
+    "relays": 0,
+    "own": 27,
+    "allowKapi": 27,
+    "allowDyson": 24,
+    "allowRole": 27,
+    "critical": false,
+    "picks": {
+     "nano_madeni": 3,
+     "tic_ist": 23,
+     "-": 1
+    }
+   },
+   {
+    "id": 9,
+    "tech": 15,
+    "min": 246,
+    "ala": 44,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 20,
+    "allowKapi": 20,
+    "allowDyson": 20,
+    "allowRole": 20,
+    "critical": false,
+    "picks": {
+     "-": 20
+    }
+   },
+   {
+    "id": 10,
+    "tech": 37,
+    "megaWill": false,
+    "min": 28230,
+    "ala": 7599,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 25,
+    "allowKapi": 25,
+    "allowDyson": 23,
+    "allowRole": 25,
+    "critical": false,
+    "picks": {
+     "tic_ist": 16,
+     "role": 2,
+     "-": 6,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 11,
+    "tech": 19,
+    "megaWill": true,
+    "min": 16864,
+    "ala": 1974,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 1
+    },
+    "relays": 0,
+    "own": 11,
+    "allowKapi": 11,
+    "allowDyson": 8,
+    "allowRole": 11,
+    "critical": false,
+    "picks": {
+     "notron_kale": 7,
+     "platform": 1,
+     "tic_ist": 2,
+     "-": 1
+    }
+   },
+   {
+    "id": 12,
+    "tech": 35,
+    "megaWill": true,
+    "min": 69254,
+    "ala": 470,
+    "rich": false,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 1
+    },
+    "relays": 0,
+    "own": 28,
+    "allowKapi": 28,
+    "allowDyson": 25,
+    "allowRole": 28,
+    "critical": false,
+    "picks": {
+     "-": 3,
+     "tic_ist": 15,
+     "platform": 9,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 13,
+    "tech": 32,
+    "megaWill": true,
+    "min": 25269,
+    "ala": 122,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 1,
+    "own": 24,
+    "allowKapi": 24,
+    "allowDyson": 23,
+    "allowRole": 23,
+    "critical": false,
+    "picks": {
+     "tic_ist": 11,
+     "-": 7,
+     "sensor": 5,
+     "bilim_ist": 1
+    }
+   },
+   {
+    "id": 14,
+    "tech": 30,
+    "megaWill": false,
+    "min": 8253,
+    "ala": 80,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 17,
+    "allowKapi": 17,
+    "allowDyson": 15,
+    "allowRole": 17,
+    "critical": false,
+    "picks": {
+     "-": 12,
+     "nul_platformu": 1,
+     "bilim_ist": 2,
+     "tic_ist": 2
+    }
+   },
+   {
+    "id": 15,
+    "tech": 27,
+    "min": 117,
+    "ala": 106,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 15,
+    "allowKapi": 15,
+    "allowDyson": 15,
+    "allowRole": 15,
+    "critical": false,
+    "picks": {
+     "-": 15
+    }
+   }
+  ]
+ },
+ {
+  "file": "candC-s500-404.sav.gz",
+  "month": 240,
+  "gates": true,
+  "rngSame": true,
+  "ai": 17,
+  "tech11": 16,
+  "megaWill": 9,
+  "rich": 5,
+  "megaBuilding": 5,
+  "megaBuilt": {
+   "dyson": 12
+  },
+  "relays": 4,
+  "aiWithRelay": 2,
+  "multiRelay": 2,
+  "allowKapi": 17,
+  "allowDyson": 17,
+  "picks": {
+   "bilim_ist": 23,
+   "-": 114,
+   "nano_madeni": 6,
+   "tic_ist": 130,
+   "sensor": 21,
+   "maden_ist": 2,
+   "notron_kale": 53,
+   "platform": 3,
+   "kuantum_madeni": 3,
+   "tersane_h": 1
+  },
+  "detail": [
+   {
+    "id": 1,
+    "tech": 25,
+    "megaWill": true,
+    "min": 5495,
+    "ala": 77,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 23,
+    "allowKapi": 23,
+    "allowDyson": 23,
+    "allowRole": 23,
+    "critical": false,
+    "picks": {
+     "bilim_ist": 15,
+     "-": 6,
+     "nano_madeni": 2
+    }
+   },
+   {
+    "id": 2,
+    "tech": 30,
+    "min": 45,
+    "ala": 342,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 18,
+    "allowKapi": 18,
+    "allowDyson": 18,
+    "allowRole": 18,
+    "critical": false,
+    "picks": {
+     "-": 18
+    }
+   },
+   {
+    "id": 3,
+    "tech": 29,
+    "min": 361,
+    "ala": 639,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 27,
+    "allowKapi": 27,
+    "allowDyson": 25,
+    "allowRole": 27,
+    "critical": false,
+    "picks": {
+     "tic_ist": 16,
+     "-": 2,
+     "bilim_ist": 1,
+     "sensor": 6,
+     "maden_ist": 1,
+     "nano_madeni": 1
+    }
+   },
+   {
+    "id": 4,
+    "tech": 19,
+    "megaWill": false,
+    "min": 9541,
+    "ala": 241,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 25,
+    "allowKapi": 25,
+    "allowDyson": 25,
+    "allowRole": 25,
+    "critical": false,
+    "picks": {
+     "notron_kale": 24,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 5,
+    "tech": 31,
+    "megaWill": true,
+    "min": 22891,
+    "ala": 123,
+    "rich": false,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 2
+    },
+    "relays": 0,
+    "own": 31,
+    "allowKapi": 31,
+    "allowDyson": 28,
+    "allowRole": 31,
+    "critical": false,
+    "picks": {
+     "tic_ist": 26,
+     "platform": 3,
+     "kuantum_madeni": 2
+    }
+   },
+   {
+    "id": 6,
+    "tech": 21,
+    "min": 80,
+    "ala": 17,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 9,
+    "allowKapi": 9,
+    "allowDyson": 9,
+    "allowRole": 9,
+    "critical": false,
+    "picks": {
+     "-": 9
+    }
+   },
+   {
+    "id": 7,
+    "tech": 28,
+    "megaWill": true,
+    "min": 49474,
+    "ala": 7574,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 3
+    },
+    "relays": 0,
+    "own": 20,
+    "allowKapi": 20,
+    "allowDyson": 17,
+    "allowRole": 20,
+    "critical": false,
+    "picks": {
+     "notron_kale": 15,
+     "sensor": 2,
+     "-": 2,
+     "tic_ist": 1
+    }
+   },
+   {
+    "id": 8,
+    "tech": 22,
+    "megaWill": true,
+    "min": 1919,
+    "ala": 98,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 15,
+    "allowKapi": 15,
+    "allowDyson": 15,
+    "allowRole": 15,
+    "critical": false,
+    "picks": {
+     "sensor": 3,
+     "tic_ist": 10,
+     "-": 2
+    }
+   },
+   {
+    "id": 9,
+    "tech": 30,
+    "megaWill": true,
+    "min": 2311,
+    "ala": 3233,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 1
+    },
+    "relays": 0,
+    "own": 21,
+    "allowKapi": 21,
+    "allowDyson": 17,
+    "allowRole": 21,
+    "critical": false,
+    "picks": {
+     "notron_kale": 14,
+     "tic_ist": 3,
+     "sensor": 1,
+     "bilim_ist": 2,
+     "nano_madeni": 1
+    }
+   },
+   {
+    "id": 10,
+    "tech": 38,
+    "megaWill": true,
+    "min": 1711,
+    "ala": 202,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 2,
+    "own": 21,
+    "allowKapi": 21,
+    "allowDyson": 21,
+    "allowRole": 19,
+    "critical": false,
+    "picks": {
+     "-": 8,
+     "tic_ist": 10,
+     "bilim_ist": 2,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 11,
+    "tech": 33,
+    "min": 131,
+    "ala": 2179,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 19,
+    "allowKapi": 19,
+    "allowDyson": 19,
+    "allowRole": 19,
+    "critical": false,
+    "picks": {
+     "-": 19
+    }
+   },
+   {
+    "id": 12,
+    "tech": 27,
+    "megaWill": false,
+    "min": 50639,
+    "ala": 128,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 15,
+    "allowKapi": 15,
+    "allowDyson": 15,
+    "allowRole": 15,
+    "critical": false,
+    "picks": {
+     "tic_ist": 10,
+     "sensor": 1,
+     "bilim_ist": 2,
+     "-": 2
+    }
+   },
+   {
+    "id": 13,
+    "tech": 40,
+    "megaWill": true,
+    "min": 77965,
+    "ala": 13443,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 4
+    },
+    "relays": 0,
+    "own": 32,
+    "allowKapi": 32,
+    "allowDyson": 27,
+    "allowRole": 32,
+    "critical": false,
+    "picks": {
+     "nano_madeni": 1,
+     "tic_ist": 27,
+     "-": 3,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 14,
+    "tech": 35,
+    "min": 494,
+    "ala": 31,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 35,
+    "allowKapi": 35,
+    "allowDyson": 34,
+    "allowRole": 35,
+    "critical": false,
+    "picks": {
+     "-": 35
+    }
+   },
+   {
+    "id": 15,
+    "tech": 23,
+    "megaWill": true,
+    "min": 10745,
+    "ala": 8343,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 2
+    },
+    "relays": 0,
+    "own": 21,
+    "allowKapi": 21,
+    "allowDyson": 16,
+    "allowRole": 21,
+    "critical": false,
+    "picks": {
+     "sensor": 4,
+     "tic_ist": 11,
+     "maden_ist": 1,
+     "-": 3,
+     "nano_madeni": 1,
+     "kuantum_madeni": 1
+    }
+   },
+   {
+    "id": 16,
+    "tech": 29,
+    "megaWill": true,
+    "min": 4355,
+    "ala": 296,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 2,
+    "own": 23,
+    "allowKapi": 23,
+    "allowDyson": 23,
+    "allowRole": 21,
+    "critical": false,
+    "picks": {
+     "tic_ist": 16,
+     "-": 5,
+     "sensor": 1,
+     "bilim_ist": 1
+    }
+   },
+   {
+    "id": 18,
+    "tech": 9,
+    "min": 2267,
+    "ala": 2804,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 1,
+    "allowKapi": 1,
+    "allowDyson": 1,
+    "allowRole": 1,
+    "critical": false,
+    "picks": {
+     "tersane_h": 1
+    }
+   }
+  ]
+ },
+ {
+  "file": "candC-s500-123.sav.gz",
+  "month": 240,
+  "gates": true,
+  "rngSame": true,
+  "ai": 19,
+  "tech11": 16,
+  "megaWill": 6,
+  "rich": 6,
+  "megaBuilding": 5,
+  "megaBuilt": {
+   "dyson": 8
+  },
+  "relays": 2,
+  "aiWithRelay": 2,
+  "multiRelay": 0,
+  "allowKapi": 19,
+  "allowDyson": 19,
+  "picks": {
+   "sensor": 50,
+   "-": 154,
+   "tic_ist": 129,
+   "notron_platformu": 1,
+   "platform": 9,
+   "nano_madeni": 6,
+   "bilim_ist": 9,
+   "role": 3,
+   "nul_platformu": 1,
+   "biyomadde_istasyonu": 1,
+   "maden_ist": 1
+  },
+  "detail": [
+   {
+    "id": 1,
+    "tech": 28,
+    "min": 265,
+    "ala": 1904,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 18,
+    "allowKapi": 18,
+    "allowDyson": 17,
+    "allowRole": 18,
+    "critical": false,
+    "picks": {
+     "sensor": 17,
+     "-": 1
+    }
+   },
+   {
+    "id": 2,
+    "tech": 34,
+    "min": 49,
+    "ala": 433,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 32,
+    "allowKapi": 32,
+    "allowDyson": 30,
+    "allowRole": 32,
+    "critical": false,
+    "picks": {
+     "-": 32
+    }
+   },
+   {
+    "id": 3,
+    "tech": 43,
+    "megaWill": false,
+    "min": 218509,
+    "ala": 20366,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 1,
+    "own": 45,
+    "allowKapi": 45,
+    "allowDyson": 45,
+    "allowRole": 44,
+    "critical": false,
+    "picks": {
+     "-": 11,
+     "tic_ist": 31,
+     "sensor": 2,
+     "notron_platformu": 1
+    }
+   },
+   {
+    "id": 4,
+    "tech": 34,
+    "megaWill": false,
+    "min": 23920,
+    "ala": 82,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 1,
+    "own": 17,
+    "allowKapi": 17,
+    "allowDyson": 17,
+    "allowRole": 16,
+    "critical": false,
+    "picks": {
+     "-": 7,
+     "tic_ist": 9,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 5,
+    "tech": 33,
+    "megaWill": false,
+    "min": 15949,
+    "ala": 6448,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 33,
+    "allowKapi": 33,
+    "allowDyson": 32,
+    "allowRole": 33,
+    "critical": false,
+    "picks": {
+     "tic_ist": 18,
+     "-": 5,
+     "platform": 1,
+     "sensor": 7,
+     "nano_madeni": 2
+    }
+   },
+   {
+    "id": 6,
+    "tech": 34,
+    "megaWill": false,
+    "min": 11642,
+    "ala": 79,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 31,
+    "allowKapi": 31,
+    "allowDyson": 29,
+    "allowRole": 31,
+    "critical": false,
+    "picks": {
+     "tic_ist": 23,
+     "-": 5,
+     "bilim_ist": 2,
+     "nano_madeni": 1
+    }
+   },
+   {
+    "id": 7,
+    "tech": 38,
+    "megaWill": true,
+    "min": 20213,
+    "ala": 18739,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 2
+    },
+    "relays": 0,
+    "own": 13,
+    "allowKapi": 13,
+    "allowDyson": 9,
+    "allowRole": 13,
+    "critical": false,
+    "picks": {
+     "-": 6,
+     "tic_ist": 4,
+     "role": 2,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 8,
+    "tech": 36,
+    "megaWill": true,
+    "min": 30803,
+    "ala": 123,
+    "rich": false,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 1
+    },
+    "relays": 0,
+    "own": 26,
+    "allowKapi": 26,
+    "allowDyson": 23,
+    "allowRole": 26,
+    "critical": false,
+    "picks": {
+     "sensor": 3,
+     "platform": 3,
+     "tic_ist": 13,
+     "bilim_ist": 1,
+     "-": 5,
+     "nul_platformu": 1
+    }
+   },
+   {
+    "id": 9,
+    "tech": 37,
+    "min": 62,
+    "ala": 2245,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 6,
+    "allowKapi": 6,
+    "allowDyson": 6,
+    "allowRole": 6,
+    "critical": false,
+    "picks": {
+     "-": 6
+    }
+   },
+   {
+    "id": 10,
+    "tech": 36,
+    "min": 99,
+    "ala": 75,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 28,
+    "allowKapi": 28,
+    "allowDyson": 26,
+    "allowRole": 28,
+    "critical": false,
+    "picks": {
+     "-": 28
+    }
+   },
+   {
+    "id": 11,
+    "tech": 27,
+    "megaWill": true,
+    "min": 15053,
+    "ala": 5516,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 2
+    },
+    "relays": 0,
+    "own": 12,
+    "allowKapi": 12,
+    "allowDyson": 7,
+    "allowRole": 12,
+    "critical": false,
+    "picks": {
+     "-": 7,
+     "platform": 4,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 12,
+    "tech": 20,
+    "megaWill": true,
+    "min": 4838,
+    "ala": 125,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 18,
+    "allowKapi": 18,
+    "allowDyson": 15,
+    "allowRole": 18,
+    "critical": false,
+    "picks": {
+     "sensor": 9,
+     "bilim_ist": 1,
+     "-": 3,
+     "tic_ist": 5
+    }
+   },
+   {
+    "id": 13,
+    "tech": 19,
+    "megaWill": false,
+    "min": 1901,
+    "ala": 83,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 18,
+    "allowKapi": 18,
+    "allowDyson": 17,
+    "allowRole": 18,
+    "critical": false,
+    "picks": {
+     "sensor": 5,
+     "tic_ist": 8,
+     "-": 4,
+     "bilim_ist": 1
+    }
+   },
+   {
+    "id": 14,
+    "tech": 39,
+    "megaWill": true,
+    "min": 64429,
+    "ala": 11370,
+    "rich": true,
+    "megaBuilding": 1,
+    "megaBuilt": {
+     "dyson": 3
+    },
+    "relays": 0,
+    "own": 22,
+    "allowKapi": 22,
+    "allowDyson": 17,
+    "allowRole": 22,
+    "critical": false,
+    "picks": {
+     "tic_ist": 16,
+     "role": 1,
+     "-": 2,
+     "nano_madeni": 1,
+     "sensor": 1,
+     "biyomadde_istasyonu": 1
+    }
+   },
+   {
+    "id": 15,
+    "tech": 10,
+    "min": 218,
+    "ala": 469,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 26,
+    "allowKapi": 26,
+    "allowDyson": 26,
+    "allowRole": 26,
+    "critical": false,
+    "picks": {
+     "-": 24,
+     "nano_madeni": 2
+    }
+   },
+   {
+    "id": 16,
+    "tech": 28,
+    "megaWill": true,
+    "min": 1572,
+    "ala": 158,
+    "rich": false,
+    "megaBuilding": 1,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 11,
+    "allowKapi": 11,
+    "allowDyson": 9,
+    "allowRole": 11,
+    "critical": false,
+    "picks": {
+     "platform": 1,
+     "-": 6,
+     "bilim_ist": 2,
+     "maden_ist": 1,
+     "sensor": 1
+    }
+   },
+   {
+    "id": 18,
+    "tech": 15,
+    "min": 1683,
+    "ala": 136,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 6,
+    "allowKapi": 6,
+    "allowDyson": 5,
+    "allowRole": 6,
+    "critical": false,
+    "picks": {
+     "-": 2,
+     "sensor": 1,
+     "tic_ist": 2,
+     "bilim_ist": 1
+    }
+   },
+   {
+    "id": 19,
+    "tech": 3,
+    "min": 3312,
+    "ala": 964,
+    "rich": true,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 1,
+    "allowKapi": 1,
+    "allowDyson": 1,
+    "allowRole": 1,
+    "critical": false,
+    "picks": {
+     "bilim_ist": 1
+    }
+   },
+   {
+    "id": 21,
+    "tech": 0,
+    "min": 1113,
+    "ala": 98,
+    "rich": false,
+    "megaBuilding": 0,
+    "megaBuilt": {},
+    "relays": 0,
+    "own": 1,
+    "allowKapi": 1,
+    "allowDyson": 1,
+    "allowRole": 1,
+    "critical": true,
+    "picks": {
+     "sensor": 1
+    }
+   }
+  ]
+ }
+]
