@@ -4482,7 +4482,7 @@ function updateVision(mark = true){
   for (const f of G.fleets) if (f.e === 0 && f.sys >= 0) front.push({id:f.sys, d:0});
   /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: Sensör Dizisi varsa kanonik çok kaynaklı görüş; yoksa aşağıdaki eski BFS aynen. */
   if (arrays.length){
-    G.vis = sensorRangeVision(front.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+1])));
+    G.vis = sensorRangeVision(front.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+SENSOR_ARRAY_BONUS])));
     refreshSharedVision(mark);
     if (!mark) return;
     for (const id of G.vis) rememberNativeChart(G.sys[id],0);
@@ -4520,10 +4520,13 @@ function sensorShareActive(taker,giver){
 }
 /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4 — Sensör Dizisi yerel görüşü. Gerçek kurulu dizinin bulunduğu sistem (kendi ya da sahipsiz; yabancı
    sistemde eski kurucu kaydı sayılmaz) kurucusu için ayrı bir doğal görüş kaynağıdır: yalnız bu kaynaktan normal 1+mods.sensor
-   menziline +1 hiperyol. Diğer koloni / filoların menzili değişmez; farklı dizilerin kapsamaları birleşir, menzilleri toplanmaz.
+   menziline +SENSOR_ARRAY_BONUS (B12: 3; ilk sürüm 1) hiperyol. Diğer koloni / filoların menzili değişmez; farklı dizilerin kapsamaları birleşir, menzilleri toplanmaz.
    Bulutsu içinde (nebulaS) kaynak yalnız kendi sistemini görür; Panoptikon / paylaşım yönü / tarama (surv) kuralı aynen.
    Kanonik çok kaynaklı yayılım: her düğümde en iyi KALAN menzil tutulur (tek "görüldü" kümesiyle erken durma yok). Dizi yoksa
    dört görüş yolu (updateVision, nativeSensorVision, explorationContext, mp-core actorVision) eski BFS'i aynen yürütür. */
+/* TEKNİK-KABUL.0 B12 (kullanıcı isteği): yerel bonus +1 → +3; teknolojisiz toplam 4 hiperhat (1 + 3 + mods.sensor). Tek sabit: dört görüş
+   yolu, mp-core actorVision ve aiSensorGain bunu okur. Kesişen kapsama birleşir, bonus zincirlenmez / toplanmaz. */
+const SENSOR_ARRAY_BONUS = 3;
 function sensorStructSeed(e,s){return !!(e&&s.built&&s.built.sensor===e.id&&(s.owner===e.id||s.owner<0));}
 function sensorRangeVision(seeds){
   const best=new Map(),q=seeds.slice();
@@ -4539,7 +4542,7 @@ function nativeSensorVision(e){
   const visible=new Set(),depth=new Map(),q=[],range=1+(e.mods.sensor|0),arrays=[];
   for(const s of G.sys){if(s.owner===e.id)q.push([s.id,0]);if(sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id && f.sys>=0 && f.ships.length)q.push([f.sys,0]);
-  if(arrays.length)return sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+1])));
+  if(arrays.length)return sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+SENSOR_ARRAY_BONUS])));
   for(let i=0;i<q.length;i++){
     const [id,d]=q[i],s=G.sys[id];
     if(!s || depth.has(id)&&depth.get(id)<=d)continue;
@@ -4826,7 +4829,7 @@ function explorationContext(e){
   for(const f of G.fleets)if(f.e===e.id&&f.sys>=0&&f.ships.length)q.push([f.sys,0]);
   if(hasCivic(e,'panopt'))for(const s of G.sys)q.push([s.id,0]);
   const depth=new Map(),range=1+(e.mods.sensor|0);
-  if(arrays.length)for(const id of sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+1]))))visible.add(id);   /* B4 */
+  if(arrays.length)for(const id of sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+SENSOR_ARRAY_BONUS]))))visible.add(id);   /* B4 / B12 */
   else for(let i=0;i<q.length;i++){
     const [id,d]=q[i],s=G.sys[id];
     if(!s || depth.has(id)&&depth.get(id)<=d)continue;
@@ -5734,7 +5737,7 @@ const STRUCTS = {
               d:'Ticaret Limanı olmayan kendi / sahipsiz sistemde konvoy uç ve aktarma noktası; aktarmalı rotada her uçta +8 hat kapasitesi. Yağmaya karşı koruma sağlamaz.'},
   sensor   :{n:'Sensör Dizisi',         ico:'👁', c:{min:240, ala:70}, ay:8,
               on:['sys'], sp:'sensor',
-              d:'Kurulduğu sistemden (kendi ya da sahipsiz) kurucusuna normal sensör menzilinin bir hiperyol fazlası görüş verir; yalnız bu kaynak — diğer koloni / filoların menzili artmaz, diziler üst üste binmez (kapsama birleşir). Bulutsu içinde yalnız kendi sistemini görür. Sahipsiz sistemde ileri ikmal noktasıdır. Casusluk ya da devlet geneli menzil etkisi YOK.'},
+              d:'Kurulduğu sistemden (kendi ya da sahipsiz) kurucusuna normal sensör menzilinin üç hiperyol fazlası görüş verir (teknolojisiz 4 sıçrama); yalnız bu kaynak — diğer koloni / filoların menzili artmaz, diziler üst üste binmez (kapsama birleşir). Bulutsu içinde yalnız kendi sistemini görür. Sahipsiz sistemde ileri ikmal noktasıdır. Casusluk ya da devlet geneli menzil etkisi YOK.'},
   tersane_h:{n:'Tersane Halkası',       ico:'⚓', c:{min:420, ala:160}, ay:12,
               on:['sys'], sp:'yard',
               d:'Koloni olmadan bu sistemde gemi inşa yuvası açar.'},
@@ -7585,6 +7588,7 @@ let WAR_PAUSE_ON = true, WAR_PAUSE_REV = 0;
 let LOGI_ON = false;
 // 91D.1: filo aidiyeti, zemin ve diğer katmanlardan bağımsızdır.
 let FLEET_NAMES_ON = false, FLEET_NAMES_REV = 0;
+let RELAY_LINKS_ON = true, RELAY_LINKS_REV = 0;   // TEKNİK-KABUL.0 B11: aktif hiper röle hatları (cihazda; Save8 / ayna dışı; varsayılan açık)
 let BIG_EMBLEMS_ON = false, BIG_EMBLEMS_REV = 0;   // BETA-RIVAL-BLOCS.0: isteğe bağlı büyük bölge armaları (cihazda; Save8/ayna dışı)
 /* FAZ 47: küçük olayları otomatik çöz (ekonomi + minör anomali) */
 let AUTO_EVENT = false;
@@ -7665,6 +7669,16 @@ async function loadFleetNamesPref(){
     const b=document.getElementById('fleetNamesBtn');
     if(b){b.className='tool fleetNamesBtn'+(FLEET_NAMES_ON?' on':'');
       b.setAttribute('aria-pressed',String(FLEET_NAMES_ON));}
+  } catch(e){}
+}
+async function loadRelayLinksPref(){   // TEKNİK-KABUL.0 B11
+  const rev=RELAY_LINKS_REV;
+  try {
+    const v=await storeGet('stars:relayLinks');
+    if(rev!==RELAY_LINKS_REV)return;
+    RELAY_LINKS_ON=(v!=='off');
+    const b=document.getElementById('relayLinksBtn');
+    if(b){b.className='tool relayLinksBtn'+(RELAY_LINKS_ON?' on':'');b.setAttribute('aria-pressed',String(RELAY_LINKS_ON));}
   } catch(e){}
 }
 async function loadBigEmblemsPref(){
@@ -10505,6 +10519,7 @@ window.addEventListener('load', ()=>{
   loadWarViewPrefs();
   loadFleetNamesPref();         // 91D.1: görünür filoların devlet adları
   loadBigEmblemsPref();         // BETA-RIVAL-BLOCS.0
+  loadRelayLinksPref();         // TEKNİK-KABUL.0 B11
   loadTemplates().then(()=>{    // FAZ 61: kurulum şablonları
     try { if (SETUP_STEP && $('menu') && !$('menu').classList.contains('hidden'))
       safeRenderSetup(); } catch(e){}

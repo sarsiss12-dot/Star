@@ -1,0 +1,14 @@
+{
+  "beforeSha256": "5881fda88d805cb0df1ddae0fd56836544d5d35165ca6999f0b2a537317b38e9",
+  "afterSha256": "0ea635215fe1d6e8a4698aaff58aeead1634fe72c0730dde1312bf5e909220e9",
+  "hunks": [
+    {
+      "before": "  },\n  drawBigTerritoryEmblems(g,regions,opacity){",
+      "after": "  },\n  /* TEKNİK-KABUL.0 B11 — oyuncunun gerçekten kullanabildiği röleli doğrudan hiperhatlar (relayLegBonus > 0, kapı kenarı değil).\n     Röleli sistem listesi yapı indeksi damgası / oyun günü değişince yeniden kurulur (her karede G.sys taraması yok); her karede yalnız\n     bu kısa listede bacak denetlenir. Uç bilinmeli: kendi rölesi ya da şu an görünen (pVis) yabancı röle — sisli yabancı tesis ve\n     gizli izin bilgisi çizilmez. İnşaattaki iş (work) built.role değildir, çizilmez; yıkım / fetih / izin iptali / abluka relayEndUsable'dan. */\n  relayLegList(){\n    const p = G.p;\n    if (!p || typeof relayLegBonus !== 'function') return [];\n    const day = Math.floor(G.day), c = this._relayIdx;\n    /* yapı değişince damga -1 olur; yeniden kuruluncaya (rebuildStructIndex) kadar her karede taranır — art arda iki değişiklik kaçmaz */\n    if (!c || c.sys !== G.sys || c.day !== day || c.st !== G._structAt || !(G._structAt >= 0)){\n      const ids = [];\n      for (const s of G.sys) if (s.built && s.built.role !== undefined) ids.push(s.id);\n      this._relayIdx = {sys:G.sys, day, st:G._structAt, ids, set:new Set(ids)};\n    }\n    const {ids, set} = this._relayIdx, out = [];\n    const known = s => pSeen(s) && (s.built.role === p.id || pVis(s));\n    for (const id of ids){\n      const s = G.sys[id];\n      if (!known(s)) continue;\n      for (const l of s.lanes){\n        if (l < id || !set.has(l)) continue;\n        const o = G.sys[l];\n        if (known(o) && relayLegBonus(p, id, l, false) > 0) out.push([id, l]);\n      }\n    }\n    return out;\n  },\n  drawRelayLegs(g, z){\n    this._relayDrawn = 0;\n    if (z < .05) return;\n    const legs = this.relayLegList();\n    if (!legs.length) return;\n    g.save();\n    g.setLineDash([6, 4]);\n    g.lineWidth = Math.max(1.1, 1.8 * Math.min(1, z * 3));\n    g.strokeStyle = 'rgba(64,224,208,.85)';\n    for (const [a, b] of legs){\n      const s = G.sys[a], o = G.sys[b];\n      if (!this.laneInView(s, o)) continue;\n      const p1 = this.w2s(s.x, s.y), p2 = this.w2s(o.x, o.y);\n      g.beginPath(); g.moveTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.stroke();\n      this._relayDrawn++;\n    }\n    g.restore();\n  },\n  drawBigTerritoryEmblems(g,regions,opacity){"
+    },
+    {
+      "before": "      }\n    }\n\n    // ticaret hatları (yalnız oyuncunun)",
+      "after": "      }\n    }\n\n    /* TEKNİK-KABUL.0 B11: aktif hiper röle hatları — yalnız gösterim (hız / rota / Save8 / RNG değişmez) */\n    if (typeof RELAY_LINKS_ON === 'undefined' || RELAY_LINKS_ON) this.drawRelayLegs(g, z);\n    else this._relayDrawn = 0;\n\n    // ticaret hatları (yalnız oyuncunun)"
+    }
+  ]
+}

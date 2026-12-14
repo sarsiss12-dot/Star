@@ -10,6 +10,12 @@ const {createHash}=require('crypto');
 // Historical referans-sha.json remains intact. Arbitrary changes still fail.
 // SAVE8-GENEL-ONARIM.0: draw → _drawBody sarmalayıcısı + mapHideCache; tam metin hunk geri alımı (save8-genel-onarim0-reviewed).
 function isMapInfrastructurePreserved(source){
+  // TEKNİK-KABUL.0 B11: aktif hiper röle hattı katmanı (drawRelayLegs); tam metin hunk geri alımı → #118 (3bd83503) map.js baytları.
+  {const tk=require('./teknik-kabul0-map-reviewed.json'),h=s=>createHash('sha256').update(s).digest('hex');
+   if(h(source)===tk.afterSha256){
+    for(const {before,after} of tk.hunks){if(source.split(after).length!==2)return false;source=source.replace(after,()=>before);}
+    if(h(source)!==tk.beforeSha256)return false;
+   }}
   // FED-HARITA-TICARET-UX.0 (34): orta ölçek materyal simgeleri; tam metin hunk geri alımı → PR #113 (f5bf7200) map.js baytları.
   // Yalnız aday SHA'sı tam eşleşince uygulanır; sonucun K0 SHA'sına dönmesi zorunlu (gevşek normalizasyon yok).
   {const fht=require('./fed-harita-ticaret-ux0-map-reviewed.json'),h=s=>createHash('sha256').update(s).digest('hex');

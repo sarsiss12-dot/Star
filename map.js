@@ -1828,6 +1828,51 @@ const View = {
     this._bigEmblem={key,world:G.sys,list,ms:(typeof performance!=='undefined'?performance.now():0)-t0};
     return list;
   },
+  /* TEKNİK-KABUL.0 B11 — oyuncunun gerçekten kullanabildiği röleli doğrudan hiperhatlar (relayLegBonus > 0, kapı kenarı değil).
+     Röleli sistem listesi yapı indeksi damgası / oyun günü değişince yeniden kurulur (her karede G.sys taraması yok); her karede yalnız
+     bu kısa listede bacak denetlenir. Uç bilinmeli: kendi rölesi ya da şu an görünen (pVis) yabancı röle — sisli yabancı tesis ve
+     gizli izin bilgisi çizilmez. İnşaattaki iş (work) built.role değildir, çizilmez; yıkım / fetih / izin iptali / abluka relayEndUsable'dan. */
+  relayLegList(){
+    const p = G.p;
+    if (!p || typeof relayLegBonus !== 'function') return [];
+    const day = Math.floor(G.day), c = this._relayIdx;
+    /* yapı değişince damga -1 olur; yeniden kuruluncaya (rebuildStructIndex) kadar her karede taranır — art arda iki değişiklik kaçmaz */
+    if (!c || c.sys !== G.sys || c.day !== day || c.st !== G._structAt || !(G._structAt >= 0)){
+      const ids = [];
+      for (const s of G.sys) if (s.built && s.built.role !== undefined) ids.push(s.id);
+      this._relayIdx = {sys:G.sys, day, st:G._structAt, ids, set:new Set(ids)};
+    }
+    const {ids, set} = this._relayIdx, out = [];
+    const known = s => pSeen(s) && (s.built.role === p.id || pVis(s));
+    for (const id of ids){
+      const s = G.sys[id];
+      if (!known(s)) continue;
+      for (const l of s.lanes){
+        if (l < id || !set.has(l)) continue;
+        const o = G.sys[l];
+        if (known(o) && relayLegBonus(p, id, l, false) > 0) out.push([id, l]);
+      }
+    }
+    return out;
+  },
+  drawRelayLegs(g, z){
+    this._relayDrawn = 0;
+    if (z < .05) return;
+    const legs = this.relayLegList();
+    if (!legs.length) return;
+    g.save();
+    g.setLineDash([6, 4]);
+    g.lineWidth = Math.max(1.1, 1.8 * Math.min(1, z * 3));
+    g.strokeStyle = 'rgba(64,224,208,.85)';
+    for (const [a, b] of legs){
+      const s = G.sys[a], o = G.sys[b];
+      if (!this.laneInView(s, o)) continue;
+      const p1 = this.w2s(s.x, s.y), p2 = this.w2s(o.x, o.y);
+      g.beginPath(); g.moveTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.stroke();
+      this._relayDrawn++;
+    }
+    g.restore();
+  },
   drawBigTerritoryEmblems(g,regions,opacity){
     const list=this.bigEmblemLayout(regions),z=this.cam.z;
     g.save();g.globalAlpha=opacity/100;this._emblemPlaced=[];
@@ -1974,6 +2019,10 @@ const View = {
         g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke();
       }
     }
+
+    /* TEKNİK-KABUL.0 B11: aktif hiper röle hatları — yalnız gösterim (hız / rota / Save8 / RNG değişmez) */
+    if (typeof RELAY_LINKS_ON === 'undefined' || RELAY_LINKS_ON) this.drawRelayLegs(g, z);
+    else this._relayDrawn = 0;
 
     // ticaret hatları (yalnız oyuncunun)
     if (G.p && G.p.trade && G.p.trade.links && z > .13){

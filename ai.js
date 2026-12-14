@@ -3431,7 +3431,7 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
   /* C6: röle yalnız gerçek trafikli hatta, iki uç planıyla (aiRelayPlan): karşı ucu röleli bacağı tamamlar ya da karşı uç da bu devletçe
      kurulabilir ve iki röle bütçesi var. Her geçilen sisteme röle yok. */
   if(allowed('role')&&karsilar('role')&&aiRelayPlan(e,sys))oncelik.push('role');
-  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: dizi artık kurulduğu sistemden +1 hiperyol yerel görüş verir. AI yalnız gerçek ek görüş (şu an
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: dizi artık kurulduğu sistemden +3 hiperyol (TEKNİK-KABUL.0 B12; ilk sürüm +1) yerel görüş verir. AI yalnız gerçek ek görüş (şu an
      görmediği, kendine ait olmayan sistem) varsa diker; zaten görülen kapsamada israf yok. Sahipsizde ileri ikmal de sürer. */
   oncelik.push('karakol');if(allowed('sensor')&&karsilar('sensor')&&aiSensorGain(e,sys)>0)oncelik.push('sensor');
 
@@ -3506,11 +3506,11 @@ function aiGatePlan(e,sys,plan){
  return far?{completes:false,partner:far.id,hops:hops.get(far.id)}:null;
 }
 
-/* B4: bu sistemde Sensör Dizisi kurulursa AI'ın ŞU AN görmediği, kendisine ait olmayan kaç sistemi görür (kanonik menzil + 1, bulutsu
+/* B4: bu sistemde Sensör Dizisi kurulursa AI'ın ŞU AN görmediği, kendisine ait olmayan kaç sistemi görür (kanonik menzil + SENSOR_ARRAY_BONUS, bulutsu
    kuralı aynı). Salt okunur; AI yalnız kendi bilgisini (aiView görünürlüğü) kullanır. */
 function aiSensorGain(e,sys){
   if(!sys||sys.built?.sensor!==undefined||sys.owner>=0&&sys.owner!==e.id)return 0;
-  const visible=aiView(e).ctx.visible,range=2+(e.mods.sensor|0);let n=0;
+  const visible=aiView(e).ctx.visible,range=1+SENSOR_ARRAY_BONUS+(e.mods.sensor|0);let n=0;   /* TEKNİK-KABUL.0 B12: kanonik menzil + 3 */
   for(const id of sensorRangeVision([[sys.id,range]]))if(!visible.has(id)&&G.sys[id].owner!==e.id)n++;
   return n;
 }
