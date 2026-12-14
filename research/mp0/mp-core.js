@@ -356,7 +356,7 @@ function createHost(opts){
   /* MP.2: temas kurulmamış devletin kimliği misafire gitmez (-2 = "bilinmeyen devlet"). */
   function maskOwner(e,id){return id<0||id===e.id||(e.contact&&e.contact[id])?id:-2;}
   function viewFor(e){
-    const ctx=explorationContext(e),known=ctx.known,visible=ctx.visible;
+    const ctx=ecOf(e),known=ctx.known,visible=ctx.visible;
     const sys={},lanes=[];
     for(const s of G.sys){
       const v={i:s.id,x:Math.round(s.x),y:Math.round(s.y)};                // kamu coğrafyası: tek oyunculu haritadaki soluk nokta
@@ -434,7 +434,8 @@ function createHost(opts){
     stats.lastPublishError={stage,msg:String(err&&err.message||err).replace(/[\u0000-\u001f]/g,' ').slice(0,120),day:Math.floor(G.day),at:now(),...(p?{seat:p.seat|0}:{})};
     if(typeof opts.onPublishError==='function')try{opts.onPublishError(stats.lastPublishError);}catch{}}
   const guarded=(stage,fn,p)=>{try{fn();return true;}catch(err){pubErr(stage,err,p);return false;}};
-  function publishTo(p,rev){
+  function publishTo(p,rev){return ecScope(()=>publishTo0(p,rev));}
+  function publishTo0(p,rev){
     if(!p.conn||p.empireId===null)return;
     const okView=guarded('view',()=>{
       const e=G.emps[p.empireId],t0=now(),view=pure(()=>viewFor(e));let n;
@@ -534,7 +535,19 @@ function createHost(opts){
     const x={rev:L0.rev|0,day:d,r:pay.r,v:pay.v,...(why?{why}:{eta:i.eta|0,hops:i.hops|0})};
     BOARD_ROUTE.delete(k);BOARD_ROUTE.set(k,{day:d,x});while(BOARD_ROUTE.size>BOARD_ROUTE_MAX)BOARD_ROUTE.delete(BOARD_ROUTE.keys().next().value);
     return x;}
-  function boardRoutes(e,board){const C=Commerce,budget={n:8},live=['pending','countered','agreed'];
+  /* SON-DÜZELTME-ROTA0 P2: yayın ömürlü keşif bağlamı. Borsa rota / ETA maliyetinin %90'ı rota araması değil, Commerce.identifiedPort'un
+     uzak izleyici için aiView(x) önbellek kaçırmasında yeniden kurulan explorationContext(x)'ti; viewFor aynı yayında aynı izleyicinin
+     bağlamını zaten kuruyordu. Bir publish() oyuncu döngüsü (ya da tek publishTo) süresince explorationContext(x) bir kez hesaplanır ve
+     yalnız iki tüketiciye verilir: viewFor ve boardRoutes içindeki çağrılar (aiView kaçırması dahil). Döngüde dünya değişmez (görünüm ve
+     ayna pure() içinde, süpürmeler döngüden önce); bağlam nesnesini tüketiciler değiştirmez. Kapsam bitince atılır: Save8 / paket dışı,
+     yayınlar arası taşınmaz, RNG yok. aiView yine yalnız K0'da çağrıldığı yerde çağrılır ve önbelleğe aynı içeriği yazar. */
+  let EC_MEMO=null;
+  function ecOf(x,ec){let c=EC_MEMO?EC_MEMO.get(x):null;if(!c){c=(ec||explorationContext)(x);if(EC_MEMO)EC_MEMO.set(x,c);}return c;}
+  function ecScope(fn){if(EC_MEMO)return fn();EC_MEMO=new Map();try{return fn();}finally{EC_MEMO=null;}}
+  function boardRoutes(e,board){if(!EC_MEMO)return boardRoutes0(e,board);const ec=explorationContext;
+    explorationContext=function(x){return arguments.length===1&&x&&typeof x==='object'?ecOf(x,ec):ec.apply(this,arguments);};
+    try{return boardRoutes0(e,board);}finally{explorationContext=ec;}}
+  function boardRoutes0(e,board){const C=Commerce,budget={n:8},live=['pending','countered','agreed'];
     for(const L of board){if(L.st!=='open')continue;
       if(L.by!==e.id){const mine=L.bids.find(B=>B.by===e.id&&live.includes(B.st)),pay=mine?{r:mine.r,v:mine.v}:(L.price||C.boardProbePay(L));
         const x=boardRouteFor(e,L,e.id,{r:pay.r,v:pay.v},budget);if(x)L.route=x;}
@@ -653,7 +666,7 @@ function createHost(opts){
       if(cncSeen.get(eid)===tok)continue;cncSeen.set(eid,tok);const R=RESOLUTIONS[c.vote.key];note(eid,'KONSEY OYLAMASI — '+(R?R.n:c.vote.key)+' · oyunu Konsey ekranından ver','sci');}
   }
   function publish(){guarded('dip',dipSweep);guarded('pol',()=>pure(polSweep));guarded('war',()=>pure(warSweep));guarded('settle',()=>pure(settleSweep));guarded('spy',()=>pure(spySweep));guarded('council',()=>pure(councilSweep));
-    const rev=++S.worldRevision;for(const p of S.players.values())publishTo(p,rev);return rev;}
+    const rev=++S.worldRevision;ecScope(()=>{for(const p of S.players.values())publishTo(p,rev);});return rev;}
   /* MP-P0: nabız. Misafir "bağlantı açık ama dünya gelmiyor" durumunu kendi başına ayırt edemiyordu (hız iletileri ayrı yoldan gelir).
      Host birkaç saniyede bir her bağlı koltuğa yalnız sayaç gönderir: dünya revizyonu, o oyuncuya gönderilen son ayna revizyonu, tam gün,
      ortak hız ve yayın hatası var mı. Oyun verisi / başka oyuncu bilgisi içermez. Misafir bununla eksik aynayı (mrev > elindeki) ve
