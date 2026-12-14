@@ -1100,7 +1100,7 @@ function createHost(opts){
       apply:(e,{sys,pl})=>pl.shattered||typeof startColonyTerraform!=='function'?startTerraform(e,sys,pl):startColonyTerraform(e,sys,pl)},
     habitat:{say:'actor',keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,31),
       locate(e,c){const sys=G.sys[c.sys],pl=sys.planets[c.planet];return pl?{sys,pl}:{err:'no-planet'};},
-      why(e,{sys,pl}){if(!canHabitat(e,sys,pl))return {code:'colony',detail:['Habitat bu gezegene kurulamaz']};const c=BUILDINGS.habitat.c;
+      why(e,{sys,pl}){if(!canHabitat(e,sys,pl))return {code:'colony',detail:[typeof habitatSiteOk==='function'&&habitatSiteOk(e,sys,pl)&&!canBuildNewHabitat(e)?'Yeni habitat: '+habitatAccess(e).why:'Habitat bu gezegene kurulamaz']};const c=BUILDINGS.habitat.c;
         for(const r in c)if((e.res[r]||0)<c[r])return {code:'colony',detail:['Habitat kurulamadı — kaynak yetersiz']};return null;},roots:()=>[],apply:(e,{sys,pl})=>buildHabitat(e,sys,pl)},
     leader:{say:'actor',keys:['kind','action','tip','leader','target'],check:c=>['hire','assign','unassign'].includes(c.action)&&(c.tip===undefined||['amiral','vali'].includes(c.tip))&&
         (c.leader===undefined||int(c.leader,0,2147483647))&&(c.target===undefined||typeof c.target==='string'&&/^\d{1,10}(:\d{1,3})?$/.test(c.target)),

@@ -1721,7 +1721,8 @@ function aiStrategicSites(e,key){
  return e.colonies.map(c=>({s:G.sys[c.s],p:G.sys[c.s]?.planets[c.p]})).filter(x=>x.p?.owner===e.id&&x.p.col&&x.p.strategic===key);
 }
 function aiStrategicHabitat(e){
- if(!e.techs.t_habitat||e.res.min<750||e.res.ala<240)return null;
+ /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: yeni habitat yalnız tek erişim kapısından (bugün kapalı); Aether'in habitatsız yolları aşağıda sürer. */
+ if(!e.techs.t_habitat||!canBuildNewHabitat(e)||e.res.min<750||e.res.ala<240)return null;
  for(const id of new Set(e.colonies.map(c=>c.s))){
   const s=G.sys[id];
   if(s.owner!==e.id||s.cr>0||!s.surv.includes(e.id))continue;

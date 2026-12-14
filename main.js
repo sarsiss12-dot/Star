@@ -164,7 +164,7 @@ function strategicExtractionOptions(e,sys,pl){
   if(m.mine&&BUILDINGS[m.mine]){
     const B=BUILDINGS[m.mine],own=pl.col&&pl.owner===e.id,staff=own?colonyStaffing(pl.col):1;
     let why=null;
-    if(!pl.col)why=B.habOnly&&!strategicDepositColonizable(pl)?'Kolonileştirilemeyen dünya: '+B.n+' yüzey kolonisi ister':key==='aet'&&!strategicDepositColonizable(pl)?'Önce habitat kolonisi gerekli':'Önce bu gezegende koloni gerekli';
+    if(!pl.col)why=B.habOnly&&!strategicDepositColonizable(pl)?'Kolonileştirilemeyen dünya: '+B.n+' yüzey kolonisi ister':key==='aet'&&!strategicDepositColonizable(pl)?'Önce habitat kolonisi gerekli (yeni habitat İnşaat kültürü ile açılacak; Aether Yörünge Toplayıcısı habitatsız çalışır)':'Önce bu gezegende koloni gerekli';
     else if(!own)why='Gezegen başka devletin kolonisi';
     else why=strategicBuildingIssue(e,pl,m.mine);
     if(!why&&!e.techs[B.tech])why='Gereken araştırma: '+TECHS[B.tech].n;
@@ -421,7 +421,7 @@ const TECHS = {
   t_diplo    :{b:'top',t:2,n:'Diplomatik Teamüller', c:1340,  e:{dipMul:.30},        d:'+%30 diplomatik ikna', r:['t_yonetim']},
   t_doktrin  :{b:'top',t:2,n:'Askerî Doktrin',       c:1430, sway:{t_koloni:1.20,m_muhrip:0.85},  e:{capFlat:24},        d:'+24 filo kapasitesi'},
   t_habitat  :{b:'top',t:2,n:'Yörünge Habitatları',  c:1340, e:{}, unlockHab:1,
-               d:'Yaşanamaz dünyalara habitat kurulabilir (küçük, sınırlı koloni)', r:['t_koloni']},
+               d:'Yörünge habitatı bilgisi; İklim Mühendisliği (terraform) önkoşulu. Yeni habitat kurma İnşaat kültürü ile açılacak; kurulu habitatlar çalışmayı sürdürür.', r:['t_koloni']},
   t_terra1   :{b:'top',t:3,n:'İklim Mühendisliği',   c:2610, e:{}, terra:1,
                d:'Gezegenleri terraform etmeye başla (+12 yaşanabilirlik / kademe)', r:['t_habitat']},
   t_terra2   :{b:'top',t:4,n:'Gezegen Şekillendirme',c:5950, e:{}, terra:2,
@@ -466,7 +466,7 @@ const TECHS = {
 const BASE_TECH_IDS = Object.freeze(Object.keys(TECHS));
 Object.assign(TECHS, {
  m_nullit:{b:'muh',t:2,n:'Sıfır Noktası Malzeme Bilimi',c:960,r:['m_robot'],e:{},strategic:true,d:'Nulllit yatağında çıkarma tesisi kurmayı açar.'},
- m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar: inşaat gemisiyle Aether Yörünge Toplayıcısı ya da yörünge habitatında Aether Ayırıcısı.'},
+ m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar: inşaat gemisiyle Aether Yörünge Toplayıcısı (habitat gerekmez) ya da mevcut yörünge habitatında Aether Ayırıcısı.'},
  f_hiperkalkan:{b:'fiz',t:4,n:'Hiperkalkan Mühendisliği',c:4100,r:['m_zirhli','f_kalkan1'],e:{},strategic:true,d:'4 Nulllit ile 335 taban kalkanlı Hiperkalkan Zırhlısı üretilebilir.'},
  f_aether:{b:'fiz',t:3,n:'Gelişmiş Reaktör Katalizörleri',c:2400,r:['f_sensor'],e:{},strategic:true,d:'3 Aether Gazı tüketen Aether Reaktörü binasını açar.'},
  x_assault:{b:'muh',t:3,n:'Taarruz Eskortu',c:2600,r:['m_muhrip','t_doktrin'],e:{},unlock:'esk',d:'Taarruz Eskortu sınıfını açar.',requirements:[{kind:'ethic',key:'mil',sign:1}],origin:{kind:'ethic'}},

@@ -1835,7 +1835,8 @@ const UI = {
       case 'habitat': {
         const [sid, pi] = x.split(':').map(Number);
         const sys = G.sys[sid], pl = sys.planets[pi];
-        if (!buildHabitat(G.p, sys, pl)) say('Habitat kurulamadı — kaynak yetersiz');
+        /* D7: eski / bayat düğme de tek erişim kapısından reddedilir (gerekçe habitatAccess) */
+        if (!buildHabitat(G.p, sys, pl)) say(!canBuildNewHabitat(G.p) ? 'Yeni habitat: ' + habitatAccess(G.p).why : 'Habitat kurulamadı — kaynak yetersiz');
         this.keepScroll = true; this.refresh(); break;
       }
       case 'reform': {
@@ -2953,9 +2954,11 @@ const UI = {
           🛰 HABİTAT KUR<br><span style="font-size:9px">` +
           Object.entries(c2).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ') +
           ` · küçük yerleşim</span></button></div>`;
+      } else if (habitatSiteOk(e, s, pl)){
+        /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: yeni habitat genel erişimi kapalı; tek kapı habitatAccess (gerekçe oradan). */
+        h += `<div class="mini habLock" data-hab="locked" style="color:#7d90ad">🛰 Yeni habitat: ${esc(habitatAccess(e).why)}</div>`;
       } else if (def.k === 'hab' && pl.owner < 0){
         h += `<div class="mini" style="color:#ff5f6d">Yaşanabilirlik çok düşük (%${hab})</div>`;
-        if (!e.techs.t_habitat) h += `<div class="mini">Yörünge Habitatları teknolojisi bu tür dünyaları açar.</div>`;
       }
       h += `</div>`;
     }
