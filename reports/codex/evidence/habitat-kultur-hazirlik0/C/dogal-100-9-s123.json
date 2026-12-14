@@ -1,0 +1,56 @@
+{
+ "src": "123:ulu:9",
+ "months": 180,
+ "startMonth": 0,
+ "firstDiff": 79,
+ "start": {
+  "role": 0,
+  "kapi": 0,
+  "dyson": 0,
+  "legs": 0,
+  "lone": 0,
+  "loneGate": 0
+ },
+ "K": {
+  "end": {
+   "role": 2,
+   "kapi": 0,
+   "dyson": 4,
+   "legs": 0,
+   "lone": 2,
+   "loneGate": 0
+  },
+  "use": {
+   "relayLeg": 0,
+   "gateLeg": 0,
+   "legs": 0,
+   "pairs": 0,
+   "starts": {
+    "role": 3,
+    "kapi": 0,
+    "dyson": 9
+   }
+  }
+ },
+ "C": {
+  "end": {
+   "role": 1,
+   "kapi": 0,
+   "dyson": 0,
+   "legs": 0,
+   "lone": 1,
+   "loneGate": 0
+  },
+  "use": {
+   "relayLeg": 0,
+   "gateLeg": 0,
+   "legs": 0,
+   "pairs": 0,
+   "starts": {
+    "role": 1,
+    "kapi": 0,
+    "dyson": 2
+   }
+  }
+ }
+}

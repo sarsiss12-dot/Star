@@ -421,7 +421,7 @@ const TECHS = {
   t_diplo    :{b:'top',t:2,n:'Diplomatik Teamüller', c:1340,  e:{dipMul:.30},        d:'+%30 diplomatik ikna', r:['t_yonetim']},
   t_doktrin  :{b:'top',t:2,n:'Askerî Doktrin',       c:1430, sway:{t_koloni:1.20,m_muhrip:0.85},  e:{capFlat:24},        d:'+24 filo kapasitesi'},
   t_habitat  :{b:'top',t:2,n:'Yörünge Habitatları',  c:1340, e:{}, unlockHab:1,
-               d:'Yörünge habitatı bilgisi; İklim Mühendisliği (terraform) önkoşulu. Yeni habitat kurma İnşaat kültürü ile açılacak; kurulu habitatlar çalışmayı sürdürür.', r:['t_koloni']},
+               d:'İklim Mühendisliği önkoşulu. Yeni habitat İnşaat kültürü ile açılacak; kurulu habitatlar sürer.', r:['t_koloni']},
   t_terra1   :{b:'top',t:3,n:'İklim Mühendisliği',   c:2610, e:{}, terra:1,
                d:'Gezegenleri terraform etmeye başla (+12 yaşanabilirlik / kademe)', r:['t_habitat']},
   t_terra2   :{b:'top',t:4,n:'Gezegen Şekillendirme',c:5950, e:{}, terra:2,

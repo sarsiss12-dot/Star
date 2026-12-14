@@ -1,0 +1,56 @@
+{
+ "src": "candC-ulu-11.sav",
+ "months": 48,
+ "startMonth": 199,
+ "firstDiff": 1,
+ "start": {
+  "role": 2,
+  "kapi": 0,
+  "dyson": 1,
+  "legs": 0,
+  "lone": 2,
+  "loneGate": 0
+ },
+ "K": {
+  "end": {
+   "role": 6,
+   "kapi": 0,
+   "dyson": 5,
+   "legs": 2,
+   "lone": 3,
+   "loneGate": 0
+  },
+  "use": {
+   "relayLeg": 133.5,
+   "gateLeg": 0,
+   "legs": 2,
+   "pairs": 0,
+   "starts": {
+    "role": 7,
+    "kapi": 0,
+    "dyson": 2
+   }
+  }
+ },
+ "C": {
+  "end": {
+   "role": 5,
+   "kapi": 0,
+   "dyson": 5,
+   "legs": 1,
+   "lone": 3,
+   "loneGate": 0
+  },
+  "use": {
+   "relayLeg": 139.5,
+   "gateLeg": 0,
+   "legs": 1,
+   "pairs": 0,
+   "starts": {
+    "role": 4,
+    "kapi": 0,
+    "dyson": 2
+   }
+  }
+ }
+}

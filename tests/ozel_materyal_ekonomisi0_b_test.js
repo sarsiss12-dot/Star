@@ -4,13 +4,14 @@
    STARS_ROOT=<K0 kökü> ile K0 negatif kontrolü koşar (ayırma ve yeni yollar K0'da yok → beklenen FAIL). */
 const assert=require('node:assert/strict'),path=require('node:path');
 const {fresh}=require('./helpers/dispatch-fixture');
+const {LEGACY_HABITAT}=require('./helpers/hk0-legacy-habitat');   /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: eski kayıttaki habitat fikstürü */
 const {runtime}=require('./helpers/runtime');
 const {strategicCorridor}=require('./helpers/stratejik-kaynak-pilot.cjs');
 const {test,end}=require('./helpers/95e-fixture').harness();
 const root=process.env.STARS_ROOT?path.resolve(process.env.STARS_ROOT):path.resolve(__dirname,'..');
 const J=(h,x)=>JSON.parse(h.run('JSON.stringify('+x+')'));
 const r9=x=>Math.round(x*1e9)/1e9;
-const mk=()=>{const h=fresh(0,root);h.run(`G.cfg.strategic=true;STRATEGIC_V2_WORLDS.set(G.sys,true);
+const mk=()=>{const h=fresh(0,root);h.run(`${LEGACY_HABITAT};G.cfg.strategic=true;STRATEGIC_V2_WORLDS.set(G.sys,true);
   function site(id,key,t){const s=G.sys[id],p=s.planets[0];s.owner=-1;s.surv=[E.id,O.id];s.seen=[E.id,O.id];s.cr=0;s.built={};s.work=[];
    for(const q of s.planets)delete q.strategic;p.strategic=key;p.t=t;p.owner=-1;p.col=null;delete p.hab;delete p.shattered;return {s,p};}
   function colony(s,p,e=E){territoryOwnerSet(p,e.id);p.col=JSON.parse(JSON.stringify(template));p.col.b={};p.col.pop=30;p.col.q=[];p.col.e=e.id;
@@ -69,7 +70,7 @@ test('B2 · madde 6: tek aktif üretim — iki gemi, iki devlet, aynı ay çift 
   /* aynı ay tekrar (yükleme / misafir yeniden kurulum = economyTick(true)) üretmez; ay geçişi bir kez üretir */
   E.res.aet=.4;economyTick(true);economyTick(true);n.sameMonth=E.res.aet;monthTick();n.oneMonth=E.res.aet;
   /* habitat + ayırıcı: yıkım sürerken toplayıcı yasak, yıkım bitince yatak boşalır ve toplayıcı kurulabilir */
-  var y=site(7,'aet','bzd');buildHabitat(E,y.s,y.p);y.p.col.b.aether_ayirici=1;n.blocked=strategicStructureIssue(E,y.s,'aether_toplayici');
+  var y=site(7,'aet','bzd');legacyHabitat(E,y.s,y.p);y.p.col.b.aether_ayirici=1;n.blocked=strategicStructureIssue(E,y.s,'aether_toplayici');
   n.dem=queueDemolish(E,y.s,y.p,'aether_ayirici');n.during=strategicStructureIssue(E,y.s,'aether_toplayici');colonyBuildTick(400);
   n.after=strategicStructureIssue(E,y.s,'aether_toplayici');n.rebuild=startStruct(E,y.s,'aether_toplayici',ship(7));structTick(400);
   n.sepAgain=strategicBuildingIssue(E,y.p,'aether_ayirici');E.res.aet=.25;month();n.frac=E.res.aet;`);

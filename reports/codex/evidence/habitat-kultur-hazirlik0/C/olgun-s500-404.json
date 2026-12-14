@@ -1,0 +1,56 @@
+{
+ "src": "candC-s500-404.sav",
+ "months": 24,
+ "startMonth": 240,
+ "firstDiff": 1,
+ "start": {
+  "role": 4,
+  "kapi": 0,
+  "dyson": 12,
+  "legs": 0,
+  "lone": 4,
+  "loneGate": 0
+ },
+ "K": {
+  "end": {
+   "role": 5,
+   "kapi": 0,
+   "dyson": 16,
+   "legs": 0,
+   "lone": 5,
+   "loneGate": 0
+  },
+  "use": {
+   "relayLeg": 0,
+   "gateLeg": 0,
+   "legs": 0,
+   "pairs": 0,
+   "starts": {
+    "role": 1,
+    "kapi": 0,
+    "dyson": 5
+   }
+  }
+ },
+ "C": {
+  "end": {
+   "role": 5,
+   "kapi": 0,
+   "dyson": 16,
+   "legs": 0,
+   "lone": 5,
+   "loneGate": 0
+  },
+  "use": {
+   "relayLeg": 0,
+   "gateLeg": 0,
+   "legs": 0,
+   "pairs": 0,
+   "starts": {
+    "role": 2,
+    "kapi": 0,
+    "dyson": 5
+   }
+  }
+ }
+}
