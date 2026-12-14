@@ -1,0 +1,1 @@
+{"src":"candC-s500-404.sav","months":12,"startMonth":240,"firstDiff":1,"K":{"terraStarts":0,"terra":0,"sens":55,"t1":14,"aiVisible":1506},"C":{"terraStarts":3,"terra":0,"sens":56,"t1":14,"aiVisible":1551}}

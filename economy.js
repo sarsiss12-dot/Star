@@ -812,7 +812,7 @@ function techBenefits(id){
   const unlocks=[];
   for(const [key,ship] of Object.entries(SHIPS))if(ship.tech===id||t.unlock===key)unlocks.push('Gemi: '+ship.n);
   for(const catalog of [BUILDINGS,STRUCTS])for(const item of Object.values(catalog))if(item.tech===id)unlocks.push('Yapı: '+item.n);
-  if(t.unlockHab)unlocks.push('Habitat kolonisi kurma');
+  if(t.unlockHab)unlocks.push('Habitat bilgisi (yeni habitat: '+HABITAT_LOCK_TEXT+')');
   if(t.terra===1)unlocks.push('Terraform: 1. kademe (+12 yaşanabilirlik puanı)');
   if(t.terra===2)unlocks.push('Terraform: 3. kademeye kadar');
   if(id==='m_gaia')unlocks.push('Parçalanmış dünyaları terraform etme');
@@ -1380,9 +1380,20 @@ function startColonyTerraform(e, sys, pl){
   terraformNote(e, '🌍 Terraform başladı — ' + pl.name + ' · kademe ' + (r.lvl + 1) + ' · ' + step.ay + ' ay · +' + TERRA_BONUS + ' yaşanabilirlik', 'sci');
   return {ok:true};
 }
-/* habitat: yaşanamaz gezegene küçük yerleşim */
-function canHabitat(e, sys, pl){
-  if (!e.techs || !e.techs.t_habitat) return false;
+/* ═══ HABITAT-KÜLTÜR-HAZIRLIK.0 D7–D8: YENİ HABİTAT ERİŞİMİNİN TEK KAPISI ═══
+   Yeni habitat kurma yetkisi gelecekte İnşaat kültürünün (Kültür ve Medeniyet V3) gerçek açılımına bağlanacak. Bu ağaçta kültür
+   düğümü / kimliği / şeması yok (V3 tasarım belgesi #117 ağacında bulunamadı); sahte kültür puanı, bedava yetki ya da otomatik hak
+   uydurulmaz → bugün her devlet (oyuncu, AI, MP uzak insan) için kapalı. t_habitat araştırması tek başına yetki VERMEZ; düğüm ve
+   kimliği korunur (t_terra1 önkoşulu). Kurulu habitatlar (pl.hab), nüfus / üretim / Aether ayırıcısı ve habitatsız materyal yolları
+   bu kapıdan geçmez. Kültür bağlanırken yalnız habitatAccess değişir; çağıranlar canBuildNewHabitat / habitatAccess okur. */
+const HABITAT_LOCK_TEXT = 'İnşaat kültürü ile açılacak';
+function habitatAccess(e){
+  return {ok:false, why:HABITAT_LOCK_TEXT, source:null};
+}
+function canBuildNewHabitat(e){ return !!e && habitatAccess(e).ok === true; }
+/* Gezegen / sistem kuralları (erişimden bağımsız): kilitli durumda arayüzün gerekçe göstermesi için. */
+function habitatSiteOk(e, sys, pl){
+  if (!e || !sys || !pl) return false;
   if (pl.owner >= 0 || pl.col) return false;
   if (PLANETS[pl.t].k === 'hab') return false;        // yaşanabilir dünyaya gerek yok
   if (PLANETS[pl.t].k === 'ast') return false;
@@ -1393,6 +1404,12 @@ function canHabitat(e, sys, pl){
     if (!hasCivic(G.emps[claim], 'openborder')) return false;
   }
   return true;
+}
+/* habitat: yaşanamaz gezegene küçük yerleşim — teknoloji + gezegen kuralı + tek erişim kapısı (D7) */
+function canHabitat(e, sys, pl){
+  if (!e || !e.techs || !e.techs.t_habitat) return false;
+  if (!canBuildNewHabitat(e)) return false;
+  return habitatSiteOk(e, sys, pl);
 }
 function buildHabitat(e, sys, pl){
   if (!canHabitat(e, sys, pl)) return false;

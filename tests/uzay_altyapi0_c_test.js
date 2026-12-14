@@ -59,17 +59,22 @@ test('C9-3 · takviye rotası kapıdan geçer; inşa tamamlanınca aynı gün ye
  return {gateEta:+n.gate.toFixed(2),walkEta:+n.noGate.toFixed(2)};
 });
 
-test('C10 · Hiper Röle: devletin her filosuna ×1,4 hız (süre ×1/1,4 ≈ −%28,6), ikinci röle eklemez, sistem el değiştirince yeni sahibe geçer (C16); açıklama doğru',()=>{
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 C5: Hiper Röle artık devlet genelinde ×1,4 VERMEZ; yalnız iki ucunda kullanılabilir röle bulunan doğrudan hiperhat
+   bacağında +0,40 (eklemeli). Bu vaka #117'nin küresel kuralını yeni bacak kuralıyla değiştirir; ayrıntılı A/B habitat_kultur_hazirlik0_c5_test.js. */
+test('C10 · Hiper Röle (C5 bacak kuralı): tek röle küresel hız vermez; iki uçlu doğrudan bacakta ×1,4, kapı bacağında yok, eklemeli; sistem el değiştirince eski kurucuya hız yok; açıklama doğru',()=>{
  const h=mk();
- const n=J(h,`(()=>{E.mods.spdMul=0;const f=newFleet(E,3,[{c:'kor'}],'R'),g=newFleet(E,7,[{c:'kor'}],'R2');
-  const base=fleetSpeed(f);G.sys[5].built.role=E.id;G._structAt=-1;E.structs=structBonus(E);
-  const one=fleetSpeed(f),other=fleetSpeed(g)/fleetSpeed({...g,e:O.id});
-  G.sys[6].built.role=E.id;G._structAt=-1;E.structs=structBonus(E);const two=fleetSpeed(f);E.mods.spdMul=.15;const add=fleetSpeed(f)/(fleetSpeed(f)/(1.55)*1.15);E.mods.spdMul=0;
-  territoryOwnerSet(G.sys[5],O.id);territoryOwnerSet(G.sys[6],O.id);G._structAt=-1;E.structs=structBonus(E);const lost=fleetSpeed(f);
-  return {ratio:one/base,time:base/one,two:two/one,lost:lost/base,add,d:STRUCTS.role.d};})()`);
- assert.ok(Math.abs(n.ratio-1.4)<1e-9,'hız ×1,4 '+n.ratio);assert.ok(Math.abs(n.time-1/1.4)<1e-9);assert.equal(n.two,1);assert.ok(Math.abs(n.lost-1)<1e-9,'ÇIKARIM-TERRAFORM.0 C16: sistem el değiştirince röle yeni sahibe geçer, eski kurucuya hız vermez');
- assert.match(n.d,/bütün filo/);assert.match(n.d,/eklenir/);assert.match(n.d,/%29/);assert.match(n.d,/üst üste binmez/);assert.doesNotMatch(n.d,/Röle ağındaki/);
- return {ratio:n.ratio,time:+n.time.toFixed(4),d:n.d};
+ const n=J(h,`(()=>{E.mods.spdMul=0;const f=newFleet(E,3,[{c:'kor'}],'R');const leg={from:4,to:5},gl={from:4,to:5,gate:true};
+  const base=fleetSpeed(f),baseLeg=fleetSpeed(f,leg);G.sys[5].built.role=E.id;G._structAt=-1;E.structs=structBonus(E);
+  const one=fleetSpeed(f),oneLeg=fleetSpeed(f,leg);
+  G.sys[4].built.role=E.id;G._structAt=-1;E.structs=structBonus(E);const two=fleetSpeed(f),twoLeg=fleetSpeed(f,leg),gate=fleetSpeed(f,gl);
+  E.mods.spdMul=.15;const add=fleetSpeed(f,leg)/(fleetSpeed(f)/(1.15)*1.55);E.mods.spdMul=0;
+  territoryOwnerSet(G.sys[4],O.id);territoryOwnerSet(G.sys[5],O.id);G._structAt=-1;E.structs=structBonus(E);const lost=fleetSpeed(f,leg);
+  return {one:one/base,oneLeg:oneLeg/baseLeg,two:two/base,ratio:twoLeg/baseLeg,gate:gate/baseLeg,lost:lost/baseLeg,add,d:STRUCTS.role.d};})()`);
+ assert.equal(n.one,1,'tek röle küresel hız vermez');assert.equal(n.oneLeg,1,'tek uçlu bacak bonus vermez');assert.equal(n.two,1,'bacaksız (duran) filo bonus almaz');
+ assert.ok(Math.abs(n.ratio-1.4)<1e-9,'iki uçlu bacak ×1,4 '+n.ratio);assert.equal(n.gate,1,'kapı bacağı bonus vermez');assert.ok(Math.abs(n.add-1)<1e-9,'eklemeli');
+ assert.ok(Math.abs(n.lost-1)<1e-9,'ÇIKARIM-TERRAFORM.0 C16: sistem el değiştirince röle eski kurucuya hız vermez');
+ assert.match(n.d,/iki ucunda/);assert.match(n.d,/eklenir/);assert.match(n.d,/%29/);assert.match(n.d,/toplanmaz/);assert.doesNotMatch(n.d,/bütün filo/);
+ return {ratio:n.ratio,d:n.d.slice(0,60)};
 });
 
 test('C11 · ayar kapalıyken kapı kurulamaz / AI seçmez; açıklama sahipsiz sistem kuralını söyler',()=>{

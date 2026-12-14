@@ -1,0 +1,33 @@
+FAIL A1 800x360 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim · SÖK düğmesi yok |  | 0 !== 1 | 
+FAIL A1 800x360 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır · Expected values to be strictly equal: |  | 0 !== 1 | 
+FAIL B4 800x360 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem) · görüş büyümedi
+FAIL C5 800x360 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması · page.evaluate: ReferenceError: relayLegBonus is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:4:17) |     at UtilityScript.evaluate (<anonymous>:313:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL D7 800x360 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok · page.evaluate: ReferenceError: habitatSiteOk is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:2:123) |     at Array.find (<anonymous>) |     at eval (eval at evaluate (:311:30), <anonymous>:2:100)
+PASS B 800x360 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat
+PASS D9 800x360 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı · {"mine":2,"aet":3.75}
+PASS Z 800x360 sayfa hatası yok
+FAIL A1 844x390 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim · SÖK düğmesi yok |  | 0 !== 1 | 
+FAIL A1 844x390 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır · Expected values to be strictly equal: |  | 0 !== 1 | 
+FAIL B4 844x390 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem) · görüş büyümedi
+FAIL C5 844x390 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması · page.evaluate: ReferenceError: relayLegBonus is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:4:17) |     at UtilityScript.evaluate (<anonymous>:313:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL D7 844x390 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok · page.evaluate: ReferenceError: habitatSiteOk is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:2:123) |     at Array.find (<anonymous>) |     at eval (eval at evaluate (:311:30), <anonymous>:2:100)
+PASS B 844x390 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat
+PASS D9 844x390 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı · {"mine":2,"aet":3.75}
+PASS Z 844x390 sayfa hatası yok
+FAIL A1 915x412 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim · SÖK düğmesi yok |  | 0 !== 1 | 
+FAIL A1 915x412 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır · Expected values to be strictly equal: |  | 0 !== 1 | 
+FAIL B4 915x412 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem) · görüş büyümedi
+FAIL C5 915x412 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması · page.evaluate: ReferenceError: relayLegBonus is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:4:17) |     at UtilityScript.evaluate (<anonymous>:313:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL D7 915x412 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok · page.evaluate: ReferenceError: habitatSiteOk is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:2:123) |     at Array.find (<anonymous>) |     at eval (eval at evaluate (:311:30), <anonymous>:2:100)
+PASS B 915x412 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat
+PASS D9 915x412 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı · {"mine":2,"aet":3.75}
+PASS Z 915x412 sayfa hatası yok
+FAIL A1 1280x720 söküm: gerçek dokunuş → onay penceresi (iade yok) → SÖK; tesis kalkar, bedel iade edilmez, tek bildirim · SÖK düğmesi yok |  | 0 !== 1 | 
+FAIL A1 1280x720 söküm reddi: çatışmalı sistemde düğme pasif + gerekçe; dokunuş pencere açmaz, tesis kalır · Expected values to be strictly equal: |  | 0 !== 1 | 
+FAIL B4 1280x720 sensör: kendi sistemindeki Sensör Dizisi +1 hiperhat görüş; ikinci halka görünür (bulutsu dışı sistem) · görüş büyümedi
+FAIL C5 1280x720 röle / kapı: iki uçlu doğrudan hatta gerçek yolculuk kısalır; tek röle kısaltmaz; kapı bacağı röle bonusu almaz; kart açıklaması · page.evaluate: ReferenceError: relayLegBonus is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:4:17) |     at UtilityScript.evaluate (<anonymous>:313:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL D7 1280x720 habitat kilidi: teknoloji olsa da HABİTAT KUR yok, kilit satırı; bayat eylem gerekçeyle reddedilir, bedel yok · page.evaluate: ReferenceError: habitatSiteOk is not defined |     at eval (eval at evaluate (:311:30), <anonymous>:2:123) |     at Array.find (<anonymous>) |     at eval (eval at evaluate (:311:30), <anonymous>:2:100)
+PASS B 1280x720 terraform sayacı: koloni kartında gerçek dokunuş → %0 · 14 ay; iki ay sonra %14 · 12 ay; t_terra1 önkoşulu t_habitat
+PASS D9 1280x720 eski kayıt: K0 habitatları yüklenir, panelde görünür, 3 ay yaşar ve Aether üretir; kayıt / yükleme aynı · {"mine":2,"aet":3.75}
+PASS Z 1280x720 sayfa hatası yok
+GEÇEN: 12 KALAN: 20

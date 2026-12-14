@@ -164,7 +164,7 @@ function strategicExtractionOptions(e,sys,pl){
   if(m.mine&&BUILDINGS[m.mine]){
     const B=BUILDINGS[m.mine],own=pl.col&&pl.owner===e.id,staff=own?colonyStaffing(pl.col):1;
     let why=null;
-    if(!pl.col)why=B.habOnly&&!strategicDepositColonizable(pl)?'Kolonileştirilemeyen dünya: '+B.n+' yüzey kolonisi ister':key==='aet'&&!strategicDepositColonizable(pl)?'Önce habitat kolonisi gerekli':'Önce bu gezegende koloni gerekli';
+    if(!pl.col)why=B.habOnly&&!strategicDepositColonizable(pl)?'Kolonileştirilemeyen dünya: '+B.n+' yüzey kolonisi ister':key==='aet'&&!strategicDepositColonizable(pl)?'Önce habitat kolonisi gerekli (yeni habitat İnşaat kültürü ile açılacak; Aether Yörünge Toplayıcısı habitatsız çalışır)':'Önce bu gezegende koloni gerekli';
     else if(!own)why='Gezegen başka devletin kolonisi';
     else why=strategicBuildingIssue(e,pl,m.mine);
     if(!why&&!e.techs[B.tech])why='Gereken araştırma: '+TECHS[B.tech].n;
@@ -421,7 +421,7 @@ const TECHS = {
   t_diplo    :{b:'top',t:2,n:'Diplomatik Teamüller', c:1340,  e:{dipMul:.30},        d:'+%30 diplomatik ikna', r:['t_yonetim']},
   t_doktrin  :{b:'top',t:2,n:'Askerî Doktrin',       c:1430, sway:{t_koloni:1.20,m_muhrip:0.85},  e:{capFlat:24},        d:'+24 filo kapasitesi'},
   t_habitat  :{b:'top',t:2,n:'Yörünge Habitatları',  c:1340, e:{}, unlockHab:1,
-               d:'Yaşanamaz dünyalara habitat kurulabilir (küçük, sınırlı koloni)', r:['t_koloni']},
+               d:'İklim Mühendisliği önkoşulu. Yeni habitat İnşaat kültürü ile açılacak; kurulu habitatlar sürer.', r:['t_koloni']},
   t_terra1   :{b:'top',t:3,n:'İklim Mühendisliği',   c:2610, e:{}, terra:1,
                d:'Gezegenleri terraform etmeye başla (+12 yaşanabilirlik / kademe)', r:['t_habitat']},
   t_terra2   :{b:'top',t:4,n:'Gezegen Şekillendirme',c:5950, e:{}, terra:2,
@@ -466,7 +466,7 @@ const TECHS = {
 const BASE_TECH_IDS = Object.freeze(Object.keys(TECHS));
 Object.assign(TECHS, {
  m_nullit:{b:'muh',t:2,n:'Sıfır Noktası Malzeme Bilimi',c:960,r:['m_robot'],e:{},strategic:true,d:'Nulllit yatağında çıkarma tesisi kurmayı açar.'},
- m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar: inşaat gemisiyle Aether Yörünge Toplayıcısı ya da yörünge habitatında Aether Ayırıcısı.'},
+ m_aether:{b:'muh',t:2,n:'Egzotik Akışkan Mühendisliği',c:1050,r:['m_robot'],e:{},strategic:true,d:'Aether yatağında çıkarma tesisi kurmayı açar: inşaat gemisiyle Aether Yörünge Toplayıcısı (habitat gerekmez) ya da mevcut yörünge habitatında Aether Ayırıcısı.'},
  f_hiperkalkan:{b:'fiz',t:4,n:'Hiperkalkan Mühendisliği',c:4100,r:['m_zirhli','f_kalkan1'],e:{},strategic:true,d:'4 Nulllit ile 335 taban kalkanlı Hiperkalkan Zırhlısı üretilebilir.'},
  f_aether:{b:'fiz',t:3,n:'Gelişmiş Reaktör Katalizörleri',c:2400,r:['f_sensor'],e:{},strategic:true,d:'3 Aether Gazı tüketen Aether Reaktörü binasını açar.'},
  x_assault:{b:'muh',t:3,n:'Taarruz Eskortu',c:2600,r:['m_muhrip','t_doktrin'],e:{},unlock:'esk',d:'Taarruz Eskortu sınıfını açar.',requirements:[{kind:'ethic',key:'mil',sign:1}],origin:{kind:'ethic'}},
@@ -3684,11 +3684,48 @@ function fastDeployMul(f){
   return hazir ? 3 : 1;
 }
 
-function fleetSpeed(f){
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 C5: Hiper Röle yalnız bacakta. Bir uç ancak orada kurulu (iş değil) röle varsa,
+   çatışma / abluka yoksa (sys.cr), kayıt sistem sahibiyle uyumluysa ve rölenin sahibi gezgin devletin kendisi ya da
+   ona mevcut askerî geçiş kuralıyla açık bir dostsa (ittifak, verilmiş geçiş, federasyon serbest dolaşım, Açık Sınırlar,
+   vasallık) kullanılabilir. Düşman / vahşi / ölü sahip, ticari transit hakkı ya da tek röle bonus vermez. */
+function relayEndUsable(e, sys){
+  if (!e || !sys || !sys.built) return false;
+  const b = sys.built.role;
+  if (b === undefined || sys.cr > 0) return false;
+  if (sys.owner >= 0 && sys.owner !== b) return false;
+  if (b === e.id) return true;
+  const o = G.emps[b];
+  if (!o || o.dead || o.wild || o.crisisSide || e.wild || e.crisisSide) return false;
+  if ((e.war && e.war[b]) || hostile(e.id, b)) return false;
+  if (e.ally && e.ally[b]) return true;
+  if (o.passage && o.passage[e.id]) return true;
+  if (typeof fedHasLaw === 'function' && fedHasLaw(e, 'serbest') && findFed(e) && findFed(e) === findFed(o)) return true;
+  if (hasCivic(o, 'openborder')) return true;
+  if (typeof isVassal === 'function' && ((isVassal(o) && o.overlord === e.id) || (isVassal(e) && e.overlord === o.id))) return true;
+  return false;
+}
+/* Doğrudan mevcut hiperhat (kapı kenarı değil) ve iki uçta da kullanılabilir röle: +0,40 eklemeli hız; yığılmaz. */
+function relayLegBonus(e, from, to, gate){
+  if (gate || !e) return 0;
+  const a = G.sys[from], b = G.sys[to];
+  if (!a || !b || !a.built || !b.built || a.built.role === undefined || b.built.role === undefined) return 0;
+  if (!a.lanes.includes(to)) return 0;
+  return relayEndUsable(e, a) && relayEndUsable(e, b) ? .40 : 0;
+}
+/* findPath ağırlığı: röleli bacak süresi / rölesiz bacak süresi (lider çarpanı yolcu bağımsız sayılmaz). Rölesiz 1. */
+function relayLegFactor(e, from, to, gate){
+  const r = relayLegBonus(e, from, to, gate);
+  if (!r) return 1;
+  const m = 1 + (e.mods.spdMul || 0);
+  return m > 0 ? m / (m + r) : 1;
+}
+/* leg = {from,to,gate} verilirse o bacağın hızı; verilmezse yoldaki filonun güncel bacağı (f.mv), durağan filoda röle yok. */
+function fleetSpeed(f, leg){
   const e = empOf(f);
   let sp = 99;
   for (const s of f.ships) sp = Math.min(sp, SHIPS[s.c].spd);
-  const relay = (e.structs && e.structs.role > 0) ? .40 : 0;
+  const L = leg || (f && f.mv) || null;
+  const relay = L ? relayLegBonus(e, L.from, L.to, L.gate) : 0;
   /* FAZ 31: Colossus sıçrama motoru — ateşleme emri aldığında ×3 */
   const jump = (f && f.jumpDrive) ? 3 : 1;
   /* FAZ 73: NEBULA — bulutsu içinde motorlar zorlanır, hız yarıya
@@ -3990,6 +4027,7 @@ function findPath(from, to, traveler, enter){
   const gw = traveler ? gateNetwork(traveler) : null;
   const gateList = gw ? gw.list : null;
   const gateOk = gw ? gw.ok : (()=>false);
+  const relays = traveler ? G.sys.some(s => s.built && s.built.role !== undefined) : false;
   const dd = new Array(G.sys.length).fill(Infinity);
   const prev = new Array(G.sys.length).fill(-1);
   const vis = new Array(G.sys.length).fill(false);
@@ -4006,7 +4044,8 @@ function findPath(from, to, traveler, enter){
          mümkünse kaçınır, ama tek yol oysa yine de geçer (tıkanma
          olmaz). Hedefin kendisiyse ceza uygulanmaz. */
       const rad = (G.sys[v].radiation && v !== to) ? 4 : 1;
-      const nd = dd[u] + dist(G.sys[u], G.sys[v]) * rad;
+      /* C5: röleli bacak gerçek süresi oranında ucuz (yolcusuz / rölesiz hat 1). */
+      const nd = dd[u] + dist(G.sys[u], G.sys[v]) * rad * (traveler && relays ? relayLegFactor(traveler, u, v, false) : 1);
       if (nd < dd[v]){ dd[v] = nd; prev[v] = u; }
     }
     /* ═══ FAZ 47: YILDIZ KAPISI SANAL HİPER YOLLARI ═══
@@ -4435,11 +4474,21 @@ function updateVision(mark = true){
     return;
   }
   const sensor = 1 + (G.p.mods.sensor|0);
-  const front = [];
+  const front = [], arrays = [];
   for (const s of G.sys){
     if (s.owner === 0) front.push({id:s.id, d:0});
+    if (sensorStructSeed(G.p, s)) arrays.push(s.id);
   }
   for (const f of G.fleets) if (f.e === 0 && f.sys >= 0) front.push({id:f.sys, d:0});
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: Sensör Dizisi varsa kanonik çok kaynaklı görüş; yoksa aşağıdaki eski BFS aynen. */
+  if (arrays.length){
+    G.vis = sensorRangeVision(front.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+1])));
+    refreshSharedVision(mark);
+    if (!mark) return;
+    for (const id of G.vis) rememberNativeChart(G.sys[id],0);
+    observePlayerHabitats();
+    return;
+  }
   const seen = new Set();
   const q = front.slice();
   while (q.length){
@@ -4469,10 +4518,28 @@ function sensorShareActive(taker,giver){
     !taker.war?.[giver.id] && !giver.war?.[taker.id] &&
     (taker.visionFrom?.[giver.id] || taker.shareVis?.[giver.id] || (typeof vassalSensorActive==='function'&&vassalSensorActive(taker,giver))));
 }
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 B4 — Sensör Dizisi yerel görüşü. Gerçek kurulu dizinin bulunduğu sistem (kendi ya da sahipsiz; yabancı
+   sistemde eski kurucu kaydı sayılmaz) kurucusu için ayrı bir doğal görüş kaynağıdır: yalnız bu kaynaktan normal 1+mods.sensor
+   menziline +1 hiperyol. Diğer koloni / filoların menzili değişmez; farklı dizilerin kapsamaları birleşir, menzilleri toplanmaz.
+   Bulutsu içinde (nebulaS) kaynak yalnız kendi sistemini görür; Panoptikon / paylaşım yönü / tarama (surv) kuralı aynen.
+   Kanonik çok kaynaklı yayılım: her düğümde en iyi KALAN menzil tutulur (tek "görüldü" kümesiyle erken durma yok). Dizi yoksa
+   dört görüş yolu (updateVision, nativeSensorVision, explorationContext, mp-core actorVision) eski BFS'i aynen yürütür. */
+function sensorStructSeed(e,s){return !!(e&&s.built&&s.built.sensor===e.id&&(s.owner===e.id||s.owner<0));}
+function sensorRangeVision(seeds){
+  const best=new Map(),q=seeds.slice();
+  for(let i=0;i<q.length;i++){
+    const [id,r]=q[i],s=G.sys[id];
+    if(!s||best.has(id)&&best.get(id)>=r)continue;
+    best.set(id,r);
+    if(r>0&&!s.nebulaS)for(const n of s.lanes)if(!(best.get(n)>=r-1))q.push([n,r-1]);
+  }
+  return new Set(best.keys());
+}
 function nativeSensorVision(e){
-  const visible=new Set(),depth=new Map(),q=[],range=1+(e.mods.sensor|0);
-  for(const s of G.sys)if(s.owner===e.id)q.push([s.id,0]);
+  const visible=new Set(),depth=new Map(),q=[],range=1+(e.mods.sensor|0),arrays=[];
+  for(const s of G.sys){if(s.owner===e.id)q.push([s.id,0]);if(sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id && f.sys>=0 && f.ships.length)q.push([f.sys,0]);
+  if(arrays.length)return sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+1])));
   for(let i=0;i<q.length;i++){
     const [id,d]=q[i],s=G.sys[id];
     if(!s || depth.has(id)&&depth.get(id)<=d)continue;
@@ -4754,12 +4821,13 @@ function explorationContext(e){
   const claims=borderClaimRows();
   const known=new Set(),visible=new Set(),blocked=reinforcementThreats(e,claims),pirates=new Set();
   // Aynı sensör menzili; görülmeyen düşman filoları veya yuvalar okunmaz.
-  const q=[];
-  for(const s of G.sys)if(s.owner===e.id)q.push([s.id,0]);
+  const q=[],arrays=[];
+  for(const s of G.sys){if(s.owner===e.id)q.push([s.id,0]);if(sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id&&f.sys>=0&&f.ships.length)q.push([f.sys,0]);
   if(hasCivic(e,'panopt'))for(const s of G.sys)q.push([s.id,0]);
   const depth=new Map(),range=1+(e.mods.sensor|0);
-  for(let i=0;i<q.length;i++){
+  if(arrays.length)for(const id of sensorRangeVision(q.map(([id])=>[id,range]).concat(arrays.map(id=>[id,range+1]))))visible.add(id);   /* B4 */
+  else for(let i=0;i<q.length;i++){
     const [id,d]=q[i],s=G.sys[id];
     if(!s || depth.has(id)&&depth.get(id)<=d)continue;
     depth.set(id,d);visible.add(id);
@@ -4831,7 +4899,9 @@ function explorationGraph(e,f,ctx){
       const jump=gate&&ctx.gates.includes(v);
       const supply=ctx.supply.get(v)||1;
       const distance=jump?.1:Math.max(.1,dist(s,G.sys[v]));
-      const value=best+distance/speed*(1+(1-supply)*2);
+      /* C5: röleli bacakta aynı yoklamanın bacak hızı (bilinen uçlar; rölesiz bacakta eski hız). */
+      const legSpeed=!jump&&ctx.known.has(u)&&ctx.known.has(v)&&relayLegBonus(empOf(f),u,v,false)?Math.max(.001,fleetSpeed(probe,{from:u,to:v,gate:false})):speed;
+      const value=best+distance/legSpeed*(1+(1-supply)*2);
       if(value<cost[v]){cost[v]=value;prev[v]=u;}
     }
   }
@@ -5306,8 +5376,12 @@ function orbitDefenseAlive(sys, defenderId){
       if (sys.built[k] === undefined) continue;
       const S = STRUCTS[k];
       if (!S) continue;
+      /* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: sys.built[k] tesis SAHİBİNİN devlet kimliğidir, adet değil (sistemde anahtar başına tek
+         tesis). Eski (S.def||40)*(sys.built[k]||1) aynı yapıya sahibi 0/1 → taban, 5 → 5×, 15 → 15× güç veriyordu. Taban katkı
+         bir kez; materyal platformu (Nötroniyum Kalkan) structDefense ile aynı şartla (özel materyal açık + sahibin araştırması). */
+      if (S.material && !(G.cfg.strategic && G.emps[sys.built[k]]?.techs[S.tech])) continue;
       if (S.sp === 'def' || S.sp === 'yard' || k === 'platform' || k === 'kale_u')
-        g += (S.def || 40) * (sys.built[k] || 1);
+        g += (S.def || 40);
     }
   }
   /* Yörünge kalkanı da uzayda sayılır */
@@ -5426,7 +5500,9 @@ function territoryOwnerSet(place, owner){
   /* C16: röle hızı (e.structs) ay sonunu beklemeden iki tarafta tek geçişle yenilenir; eski stok / ödeme taşınmaz. */
   if(structFrom&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive))for(const id of [...structFrom,owner]){const e=G.emps[id];if(e&&e.structs!==undefined)e.structs=structBonus(e);}
 }
-function structOwnerFollows(key){const S=STRUCTS[key];return !!S&&(S.deposit||S.material||!(S.sp==='def'||S.sp==='yard'||key==='platform'||key==='kale_u'));}
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: savunma / tersane istisnası kimlik çarpanı kusuru yüzündendi (#117 C16); çarpan kalktığından her
+   uzay yapısı sistemin yeni sahibine kanonik devirle geçer (eski kurucuya gelir / ikmal / savunma kalmaz). */
+function structOwnerFollows(key){return !!STRUCTS[key];}
 function captureSystem(sys, byId, cause = 'conquest', onlyPlanet = null){
   /* FAZ 34: Hiçlik Sürüsü sistem sahiplenmez — yalnız yutar. */
   if (G.emps[byId] && G.emps[byId].crisisSide) return;
@@ -5646,7 +5722,7 @@ const STRUCTS = {
               d:'Yörüngeden bilimsel gözlem: ayda +6 bilim (devlet çarpanları uygulanmaz).'},
   role     :{n:'Hiper Röle',            ico:'📡', c:{min:300, ala:80}, ay:10,
               on:['sys'], sp:'role',
-              d:'Devletin bütün filolarına +%40 hız (diğer hız bonuslarına eklenir; başka bonus yoksa yolculuk süresi 1/1,4 → yaklaşık %29 kısalır). Röle nerede olursa olsun etkili; birden çok röle üst üste binmez.'},
+              d:'Röle ağı: iki ucunda da kullanılabilir röle bulunan doğrudan hiperhatta filolara +%40 hız (diğer hız bonuslarına eklenir; başka bonus yoksa o bacağın süresi 1/1,4 → yaklaşık %29 kısalır). Tek röle, kapı kenarı ya da düşman / izinsiz uç bonus vermez; aynı bacakta röleler toplanmaz. Ticaret konvoyları etkilenmez.'},
   karakol  :{n:'Sınır Karakolu',        ico:'🚩', c:{min:180, ala:30}, ay:6,
               on:['sys'], sp:'claim',
               d:'Sahipsiz sistemi sahiplenir ve sınır erişimini genişletir.'},
@@ -5658,7 +5734,7 @@ const STRUCTS = {
               d:'Ticaret Limanı olmayan kendi / sahipsiz sistemde konvoy uç ve aktarma noktası; aktarmalı rotada her uçta +8 hat kapasitesi. Yağmaya karşı koruma sağlamaz.'},
   sensor   :{n:'Sensör Dizisi',         ico:'👁', c:{min:240, ala:70}, ay:8,
               on:['sys'], sp:'sensor',
-              d:'Kurulduğu sistem kurucusu için ileri ikmal noktasıdır (her uzay yapısı gibi). Ek görüş menzili ya da casusluk etkisi YOK; sensör menzili araştırma / doktrinle artar.'},
+              d:'Kurulduğu sistemden (kendi ya da sahipsiz) kurucusuna normal sensör menzilinin bir hiperyol fazlası görüş verir; yalnız bu kaynak — diğer koloni / filoların menzili artmaz, diziler üst üste binmez (kapsama birleşir). Bulutsu içinde yalnız kendi sistemini görür. Sahipsiz sistemde ileri ikmal noktasıdır. Casusluk ya da devlet geneli menzil etkisi YOK.'},
   tersane_h:{n:'Tersane Halkası',       ico:'⚓', c:{min:420, ala:160}, ay:12,
               on:['sys'], sp:'yard',
               d:'Koloni olmadan bu sistemde gemi inşa yuvası açar.'},
@@ -5725,6 +5801,41 @@ function strategicStructureIssue(e,sys,key){
   if(sys.built?.[key]!==undefined)return 'Tesis zaten kurulu';
   if(sys.work?.some(w=>w.key===key))return 'Tesis inşa ediliyor';
   return null;
+}
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: gönüllü yörünge çıkarıcısı sökümü. Kapsam yalnız yedi yörünge çıkarma tesisi (STRUCTS.deposit);
+   kapı / mega / karakol / savunma / tersane sökümü yok. Sahibi (sys.built[key]===e.id) kendi ya da sahipsiz sistemde, çatışma /
+   abluka yokken söker; aynı sistemde aynı türden birden çok yatak varsa tesisin yatağı belirsiz → kapalı (fail-closed).
+   İade YOK (gerçek satın alma bedeli kayıtta yok; tahminle kaynak yaratılmaz). Koloni binası yıkımı (%35 hurda) ayrı ve aynen.
+   Tek kanonik işlem: kayıt silinir, yapı indeksi / bonus / ticaret önbelleği geçersiz, recalcMods; geçmiş stok ve imzalı
+   sözleşmeler geriye dönük değişmez. Sökümden sonra aynı yatağın koloni tesisi yolu kilitsizdir (strategicDepositHolder). */
+function orbitalDismantleIssue(e,sys,key){
+  const S=STRUCTS[key];
+  if(!e||!sys||!S?.deposit)return 'Yalnız yörünge çıkarma tesisi sökülebilir';
+  if(!sys.built||sys.built[key]===undefined)return 'Bu sistemde kurulu '+S.n+' yok';
+  if(sys.built[key]!==e.id)return 'Tesis başka devletin';
+  if(sys.owner>=0&&sys.owner!==e.id)return 'Yalnız kendi veya sahipsiz sisteminde sökülebilir';
+  if(sys.cr>0)return 'Çatışma / abluka sürüyor';
+  if(strategicDepositSites(sys,S.deposit).length>1)return 'Bu sistemde aynı türden birden çok yatak var: tesisin yatağı belirsiz';
+  return null;
+}
+function orbitalDismantleInfo(e,sys,key){
+  const S=STRUCTS[key],m=STRATEGIC[S?.deposit];if(!m)return null;
+  const pl=strategicDepositPlanet(sys,S.deposit),B=m.mine&&BUILDINGS[m.mine];
+  const active=!!(G.cfg?.strategic&&e?.techs?.[S.tech]&&pl&&!strategicColonyMineActive(pl,S.deposit)&&!(sys.cr>0));
+  let other=null;
+  if(B)other=pl?.col?(pl.owner===e.id?B.n+' bu dünyadaki kolonide kurulabilir (kanonik koloni şartları)':B.n+' yolu: gezegen başka devletin kolonisi'):
+    (B.habOnly&&!strategicDepositColonizable(pl)?B.n+' yolu için yüzey kolonisi gerekir; bu dünya kolonileştirilemez':B.n+' yolu için önce bu dünyada koloni gerekir');
+  return {n:S.n,ore:m.n,ico:m.ico,rate:m.rate,energy:m.energy||0,food:m.food||0,active,other,refund:{}};
+}
+function dismantleOrbitalStruct(e,sys,key){
+  const why=orbitalDismantleIssue(e,sys,key);
+  if(why)return {ok:false,why};
+  delete sys.built[key];
+  G._structAt=-1;
+  if(typeof Commerce!=='undefined'&&Commerce)Commerce._tickMemo=null;
+  recalcMods(e);
+  if(e.id===0)say(STRUCTS[key].n+' söküldü — '+sys.name+'; üretim durdu, bedel iade edilmez','sci');
+  return {ok:true};
 }
 /* ═══ FAZ 77C: KALE DOKTRİNİ TAM BAĞLANTI ═══
    Savunma yapılarının maliyeti −%40. Hangi yapıların "kale"
@@ -5885,7 +5996,7 @@ function yardCount(sys){
   let n = 0;
   for (const k in sys.built){
     if (sys.built[k] === undefined) continue;
-    if (STRUCTS[k] && STRUCTS[k].sp === 'yard') n += (sys.built[k] || 1);
+    if (STRUCTS[k] && STRUCTS[k].sp === 'yard') n += 1;   /* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: değer sahip kimliği, adet değil (bu tanımı economy.js yardCount gölgeler) */
   }
   return n;
 }
@@ -6075,9 +6186,10 @@ function reinforcementRoutes(e,ships,target){
     for(const u of sources){
       if(u===v || done[u] || bad(u) || bad(v))continue;
       if(!pathAllowed(e,probe,[v],u))continue;
-      const len=(gates[u]&&gates[v]) ? .1 :Math.max(.1,dist(G.sys[u],G.sys[v]));
+      const gateLeg=!!(gates[u]&&gates[v]),len=gateLeg ? .1 :Math.max(.1,dist(G.sys[u],G.sys[v]));
       // During a leg fleetSpeed uses the arrival nebula once sys becomes -1.
-      const cost=len/Math.min(speeds[u],speeds[v]);
+      // C5: röleli bacakta aynı iki uç hızı bacak bağlamıyla (rölesiz bacakta eski değer).
+      const cost=!gateLeg&&relayLegBonus(e,u,v,false)?len/Math.max(.001,Math.min(fleetSpeed({...probe,sys:u},{from:u,to:v,gate:false}),fleetSpeed({...probe,sys:v},{from:u,to:v,gate:false}))):len/Math.min(speeds[u],speeds[v]);
       if(eta[v]+cost<eta[u]){eta[u]=eta[v]+cost;next[u]=v;}
     }
   }

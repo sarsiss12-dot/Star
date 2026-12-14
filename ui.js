@@ -1835,7 +1835,8 @@ const UI = {
       case 'habitat': {
         const [sid, pi] = x.split(':').map(Number);
         const sys = G.sys[sid], pl = sys.planets[pi];
-        if (!buildHabitat(G.p, sys, pl)) say('Habitat kurulamadı — kaynak yetersiz');
+        /* D7: eski / bayat düğme de tek erişim kapısından reddedilir (gerekçe habitatAccess) */
+        if (!buildHabitat(G.p, sys, pl)) say(!canBuildNewHabitat(G.p) ? 'Yeni habitat: ' + habitatAccess(G.p).why : 'Habitat kurulamadı — kaynak yetersiz');
         this.keepScroll = true; this.refresh(); break;
       }
       case 'reform': {
@@ -1849,6 +1850,7 @@ const UI = {
       case 'build': this.build(x); break;
       case 'cancelBuild': this.cancelBuild(x); break;
       case 'demolish': this.demolish(x); break;
+      case 'orbDismantle': this.orbDismantle(x); break;   /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1 */
       case 'ship': this.buildShip(x); break;
       case 'fedShip': this.buildFedShip(x); break;   // BETA-FED-FLEET.0
       case 'scienceTab': case 'scienceNode': case 'scienceFocus': case 'scienceFilter':
@@ -2649,7 +2651,13 @@ const UI = {
         const opts=current&&!pl.shattered?strategicExtractionOptions(e,s,pl):[ore.mine&&{method:'colony',key:ore.mine,n:BUILDINGS[ore.mine].n,tech:BUILDINGS[ore.mine].tech,techOk:!!e.techs[BUILDINGS[ore.mine].tech],rate:ore.rate,staff:1,energy:BUILDINGS[ore.mine].up||0,food:ore.food||0,cost:buildingCost(e,ore.mine),days:buildDays(e,ore.mine),why:'Tesis durumu bilinmiyor'},ore.orbit&&{method:'orbit',key:ore.orbit,n:STRUCTS[ore.orbit].n,tech:STRUCTS[ore.orbit].tech,techOk:!!e.techs[STRUCTS[ore.orbit].tech],rate:ore.rate,staff:1,energy:ore.energy,food:ore.food||0,cost:structCost(e,ore.orbit),days:Math.round(STRUCTS[ore.orbit].ay*30/(1+(e.mods?.buildMul||0))),ship:true,why:'Tesis durumu bilinmiyor'}].filter(Boolean);
         const costTxt=c=>Object.entries(c).map(([r,v])=>Math.ceil(v)+' '+RES[r].k).join(' · ');
         const optHtml=opts.map(o=>`<span class="materialOption" data-method="${o.method}" data-ok="${o.ok?1:0}" style="display:block;color:${o.ok?ore.c:'#8b98ad'}">${o.method==='orbit'?'🛰 Yörünge':'⛏ Koloni'} · ${esc(o.n)} · ${o.rate}/ay${o.method==='colony'&&o.staff<1?' (işgücü %'+Math.round(o.staff*100)+')':''} · bakım ${o.energy} enerji${o.food?' + '+o.food+' yiyecek':''}/ay · ${esc(costTxt(o.cost))} · ${Math.max(1,Math.round(o.days/30))} ay${o.ship?' · inşaat gemisi'+(pl.strategic==='aet'?' · habitat gerekmez':''):' · koloni yuvası + işgücü'} · ${esc(TECHS[o.tech].n)}${o.techOk?' ✓':' 🔒'}<br><b style="color:${o.ok?'#65e08a':'#ff9b3d'}">${o.ok?'Kurulabilir':'✕ '+esc(o.why||'')}</b></span>`).join('');
-        h+=`<div class="mini materialDeposit" data-way="${way}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${esc(state)}${optHtml}</div>`;
+        /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: kendi kurulu yörünge çıkarıcısında SÖK (onay penceresi; iade yok, kural motorda). */
+        let sokHtml='';
+        if(ore.orbit&&orbitOwner===e.id&&current&&typeof orbitalDismantleIssue==='function'){
+          const w=orbitalDismantleIssue(e,s,ore.orbit);
+          sokHtml=`<button class="abtn ${w?'dis':''} orbDismantleBtn" data-a="orbDismantle" data-x="${s.id}:${ore.orbit}" style="display:block;margin-top:4px">🛰 SÖK · ${esc(STRUCTS[ore.orbit].n)}</button>${w?`<span class="orbDismantleWhy" style="display:block;color:#ff9b3d">✕ ${esc(w)}</span>`:''}`;
+        }
+        h+=`<div class="mini materialDeposit" data-way="${way}" style="color:${ore.c}">${esc(pl.name)} · ${ore.ico} ${ore.n} · ${esc(state)}${optHtml}${sokHtml}</div>`;
       }
       if(typeof ColonyUI!=='undefined')h+=ColonyUI.planet(e,s,pl);
       if(pl.col){
@@ -2946,9 +2954,11 @@ const UI = {
           🛰 HABİTAT KUR<br><span style="font-size:9px">` +
           Object.entries(c2).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ') +
           ` · küçük yerleşim</span></button></div>`;
+      } else if (habitatSiteOk(e, s, pl)){
+        /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: yeni habitat genel erişimi kapalı; tek kapı habitatAccess (gerekçe oradan). */
+        h += `<div class="mini habLock" data-hab="locked" style="color:#7d90ad">🛰 Yeni habitat: ${esc(habitatAccess(e).why)}</div>`;
       } else if (def.k === 'hab' && pl.owner < 0){
         h += `<div class="mini" style="color:#ff5f6d">Yaşanabilirlik çok düşük (%${hab})</div>`;
-        if (!e.techs.t_habitat) h += `<div class="mini">Yörünge Habitatları teknolojisi bu tür dünyaları açar.</div>`;
       }
       h += `</div>`;
     }
@@ -7730,6 +7740,29 @@ const UI = {
       this._demolitionToken=null;this.closeModal();
       if(queueDemolish(player,sys,pl,k))say(B.n+' yıkım emri verildi — ~'+Math.ceil(demolishDays(player,k)/30)+' ay');
       else say('Bu bina yıkılamıyor','war');
+      this.keepScroll=true;this.refresh();
+    });
+  },
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: yörünge çıkarıcısı sökümü onayı. Karar motorun dismantleOrbitalStruct'ı (misafirde host komutu
+     structDismantle); pencere dünya / devlet / sistem kimliği değişirse eski onay etkisizdir. */
+  orbDismantle(x){
+    const [sid,key]=String(x).split(':'),sys=G.sys[+sid],player=G.p,world=G.sys,S=STRUCTS[key];
+    const why=sys&&S?orbitalDismantleIssue(player,sys,key):'Tesis bulunamadı';
+    if(why){say(why,'war');return;}
+    const info=orbitalDismantleInfo(player,sys,key),token={};
+    this.openModal(`<div class="mhd">YÖRÜNGE TESİSİNİ SÖK</div><div class="mbd"><div class="lead">${esc(S.n)} · ${esc(sys.name)}</div>
+      <div class="row"><span>Yatak</span><b>${info.ico} ${esc(info.ore)}</b></div>
+      <div class="row"><span>Üretim</span><b>${info.active?info.rate+' '+esc(info.ore)+'/ay duracak':'Şu an üretmiyor'}</b></div>
+      <div class="row"><span>Bakım</span><b>${info.energy} enerji${info.food?' + '+info.food+' yiyecek':''}/ay kalkar</b></div>
+      <div class="row"><span>İade</span><b class="orbDismantleRefund">Yok (0)</b></div>
+      <div class="mini">Söküm hemen olur ve geri alınamaz. ${info.other?esc(info.other)+'. ':''}Aynı yatağa yeniden yörünge tesisi kurmak tam bedel ister. Stoktaki materyal ve imzalı sözleşmeler değişmez.</div></div>
+      <div class="mft"><button class="ch" data-a="closem">VAZGEÇ</button><button class="ch" data-a="orbDismantleConfirm">SÖK</button></div>`);
+    this._orbDismantleToken=token;
+    this._hook('orbDismantleConfirm',()=>{
+      if(this._orbDismantleToken!==token||G.sys!==world||G.p!==player||G.sys[+sid]!==sys)return;
+      this._orbDismantleToken=null;this.closeModal();
+      const r=dismantleOrbitalStruct(player,sys,key);
+      if(r&&r.ok===false)say(r.why||'Söküm yapılamadı','war');
       this.keepScroll=true;this.refresh();
     });
   },

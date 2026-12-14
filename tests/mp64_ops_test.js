@@ -71,6 +71,9 @@ test('terraform / habitat: motorun koşulları (teknoloji, gezegen, sahiplik); g
   const hc=home(h,C),pc=J(h,`G.sys[${hc}].planets.findIndex(p=>!p.col)`);if(pc>=0){h.run(`G.sys[${hc}].planets[${pc}].shattered=true`);refused(h,B,{kind:'terraform',sys:hc,planet:pc},'rules:colony');}
   const ph=J(h,`G.sys[${hs}].planets.findIndex(p=>!p.col&&p.owner<0&&PLANETS[p.t].k!=='hab'&&PLANETS[p.t].k!=='ast'&&!p.terraform)`);
   refused(h,B,{kind:'habitat',sys:hs,planet:Math.max(0,ph)},'rules:colony');
-  if(ph>=0){h.run(`G.emps[${B}].techs.t_habitat=true`);r=cmd(h,B,{kind:'habitat',sys:hs,planet:ph});assert.equal(r.status,'ok',JSON.stringify(r));assert.equal(J(h,`G.sys[${hs}].planets[${ph}].owner`),B);}
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: teknoloji olsa da yeni habitat genel erişimi kapalı (İnşaat kültürü ile açılacak); host motorun
+     gerekçesini verir, gezegen sahipsiz kalır, bedel alınmaz. */
+  if(ph>=0){h.run(`G.emps[${B}].techs.t_habitat=true`);const res0=J(h,`G.emps[${B}].res`);r=refused(h,B,{kind:'habitat',sys:hs,planet:ph},'rules:colony');
+    assert.equal(r.detail[0],'Yeni habitat: İnşaat kültürü ile açılacak');assert.equal(J(h,`G.sys[${hs}].planets[${ph}].owner`),-1);assert.deepEqual(J(h,`G.emps[${B}].res`),res0);}
 });
 end();

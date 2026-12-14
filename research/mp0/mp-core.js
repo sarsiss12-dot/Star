@@ -81,9 +81,11 @@ function isHumanActor(e){return !!e&&e.ai===false&&!e.wild&&!e.crisisSide;}
    aynı küme (tests/mp1_lobby_core_test.js). Yalnız okur. */
 function actorVision(e){
   if(hasCivic(e,'panopt'))return new Set(G.sys.map(s=>s.id));
-  const sensor=1+(e.mods.sensor|0),q=[];
-  for(const s of G.sys)if(s.owner===e.id)q.push({id:s.id,d:0});
+  const sensor=1+(e.mods.sensor|0),q=[],arrays=[];
+  for(const s of G.sys){if(s.owner===e.id)q.push({id:s.id,d:0});if(typeof sensorStructSeed==='function'&&sensorStructSeed(e,s))arrays.push(s.id);}
   for(const f of G.fleets)if(f.e===e.id&&f.sys>=0)q.push({id:f.sys,d:0});
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: Sensör Dizisi varsa motorun kanonik çok kaynaklı görüşü (updateVision ile aynı); yoksa eski BFS aynen */
+  if(arrays.length)return sensorRangeVision(q.map(x=>[x.id,sensor]).concat(arrays.map(id=>[id,sensor+1])));
   const seen=new Set();
   while(q.length){const {id,d}=q.shift();if(seen.has(id)&&d>0)continue;seen.add(id);
     if(d<sensor&&!G.sys[id].nebulaS)for(const l of G.sys[id].lanes)if(!seen.has(l))q.push({id:l,d:d+1});}
@@ -1098,7 +1100,7 @@ function createHost(opts){
       apply:(e,{sys,pl})=>pl.shattered||typeof startColonyTerraform!=='function'?startTerraform(e,sys,pl):startColonyTerraform(e,sys,pl)},
     habitat:{say:'actor',keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,31),
       locate(e,c){const sys=G.sys[c.sys],pl=sys.planets[c.planet];return pl?{sys,pl}:{err:'no-planet'};},
-      why(e,{sys,pl}){if(!canHabitat(e,sys,pl))return {code:'colony',detail:['Habitat bu gezegene kurulamaz']};const c=BUILDINGS.habitat.c;
+      why(e,{sys,pl}){if(!canHabitat(e,sys,pl))return {code:'colony',detail:[typeof habitatSiteOk==='function'&&habitatSiteOk(e,sys,pl)&&!canBuildNewHabitat(e)?'Yeni habitat: '+habitatAccess(e).why:'Habitat bu gezegene kurulamaz']};const c=BUILDINGS.habitat.c;
         for(const r in c)if((e.res[r]||0)<c[r])return {code:'colony',detail:['Habitat kurulamadı — kaynak yetersiz']};return null;},roots:()=>[],apply:(e,{sys,pl})=>buildHabitat(e,sys,pl)},
     leader:{say:'actor',keys:['kind','action','tip','leader','target'],check:c=>['hire','assign','unassign'].includes(c.action)&&(c.tip===undefined||['amiral','vali'].includes(c.tip))&&
         (c.leader===undefined||int(c.leader,0,2147483647))&&(c.target===undefined||typeof c.target==='string'&&/^\d{1,10}(:\d{1,3})?$/.test(c.target)),
@@ -1199,6 +1201,14 @@ function createHost(opts){
       locate(e,c){const sys=G.sys[c.sys];if(!sys.seen.includes(e.id))return {err:'no-target'};const f=c.fleet===null?null:G.fleets.find(x=>x.id===c.fleet);
         return c.fleet!==null&&(!f||f.e!==e.id)?{err:'not-owner'}:{sys,f};},
       why:()=>null,roots:()=>[],apply:(e,{sys,f},c)=>startStruct(e,sys,c.key,f)?true:{ok:false,why:'İnşaat başlatılamadı — kaynak veya konum uygun değil'}},
+    /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: dar yörünge çıkarıcısı sökümü. Yalnız STRUCTS.deposit anahtarları; sahiplik / sistem / abluka /
+       yatak belirsizliği motorun orbitalDismantleIssue kapısında, uygulama dismantleOrbitalStruct (iade yok). Gezegen binası
+       'demolish' komutundan ayrı (o yalnız BUILDINGS); eski istemci bu komutu göndermez, eski host bilinmeyen tür olarak reddeder. */
+    structDismantle:{say:'actor',keys:['kind','sys','key'],check:c=>int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&/^[a-z_]{2,24}$/.test(c.key)&&has(STRUCTS,c.key)&&!!STRUCTS[c.key].deposit,
+      locate:(e,c)=>({sys:G.sys[c.sys]}),
+      why(e,{sys},c){if(!sys.built||sys.built[c.key]===undefined)return 'none';const w=orbitalDismantleIssue(e,sys,c.key);return w?{code:'access',detail:[String(w).slice(0,160)]}:null;},
+      roots:(e,{sys})=>[sys.built],
+      apply:(e,{sys},c)=>{const r=dismantleOrbitalStruct(e,sys,c.key);return r.ok?true:r;}},
     colAuto:{say:'actor',keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,63),
       locate(e,c){const pl=G.sys[c.sys].planets[c.planet];return pl&&pl.col&&pl.owner===e.id?{pl}:{err:'not-owner'};},why:()=>null,roots:()=>[],
       apply(e,{pl}){pl.col.auto=!pl.col.auto;delete pl.col._dirWarn;   // tek oyunculu 'dirTog' düğmesinin işlemi (motorda ayrı işlevi yok)

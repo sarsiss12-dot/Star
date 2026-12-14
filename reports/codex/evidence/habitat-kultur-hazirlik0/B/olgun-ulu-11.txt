@@ -1,0 +1,1 @@
+{"src":"candC-ulu-11.sav","months":24,"startMonth":199,"firstDiff":1,"K":{"terraStarts":0,"terra":0,"sens":36,"t1":4,"aiVisible":433},"C":{"terraStarts":0,"terra":0,"sens":38,"t1":4,"aiVisible":444}}

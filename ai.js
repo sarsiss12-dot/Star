@@ -97,7 +97,7 @@ function aiKnownRoute(e,f,from,to,observer=e,warTarget=null,nodeAllowed=null){
     for(const id of edges){
       if(!known.has(id)||done.has(id)||view.ctx.pirates.has(id)&&id!==to||nodeAllowed&&!nodeAllowed(id,u))continue;
       if(!pathAllowed(e,f,[id],u)&&!(warTarget!==null&&view.systems[id]?.owner===warTarget))continue;
-      const jump=gates.includes(u)&&gates.includes(id),speed=Math.max(.001,fleetSpeed({...f,e:observer!==e&&intelOf(observer,e.id)<3?observer.id:f.e,sys:u,mv:null}));
+      const jump=gates.includes(u)&&gates.includes(id),speed=Math.max(.001,fleetSpeed({...f,e:observer!==e&&intelOf(observer,e.id)<3?observer.id:f.e,sys:u,mv:null},{from:u,to:id,gate:jump}));
       const value=best+(jump?.1:dist(G.sys[u],G.sys[id]))/speed;
       if(value<cost[id]){cost[id]=value;prev[id]=u;}
     }
@@ -1721,7 +1721,8 @@ function aiStrategicSites(e,key){
  return e.colonies.map(c=>({s:G.sys[c.s],p:G.sys[c.s]?.planets[c.p]})).filter(x=>x.p?.owner===e.id&&x.p.col&&x.p.strategic===key);
 }
 function aiStrategicHabitat(e){
- if(!e.techs.t_habitat||e.res.min<750||e.res.ala<240)return null;
+ /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: yeni habitat yalnız tek erişim kapısından (bugün kapalı); Aether'in habitatsız yolları aşağıda sürer. */
+ if(!e.techs.t_habitat||!canBuildNewHabitat(e)||e.res.min<750||e.res.ala<240)return null;
  for(const id of new Set(e.colonies.map(c=>c.s))){
   const s=G.sys[id];
   if(s.owner!==e.id||s.cr>0||!s.surv.includes(e.id))continue;
@@ -3387,6 +3388,8 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
      Yeterince zengin ve teknolojik AI, galaksiyi değiştirecek bir
      yapıya soyunur. Zaten bir harika inşa ediyorsa ikinciye kalkmaz. */
   const zatenMega = (typeof megaBuilds === 'function') ? megaBuilds(e).length : 0;
+  /* C6: tek kalmış kendi kapısının çiftini tamamlamak zenginlik eşiğine bağlı değil (yalnız kurulabilir ve bedeli karşılanır). */
+  if (!zatenMega && allowed('kapi') && karsilar('kapi')){ const gp = aiGatePlan(e, sys, plan); if (gp && gp.completes) return 'kapi'; }
   if (!zatenMega){
     const tek = Object.keys(e.techs || {}).length;
     const zengin = (e.res.min || 0) > 2100 && (e.res.ala || 0) > 720;
@@ -3402,8 +3405,13 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
       /* Karar aiStructTick'te bir kez verilir (e.megaWill); burada
          zar atmak hedef seçimi ile inşaat anını çelişkiye düşürüyordu. */
       if (e.megaWill){
+        /* HABITAT-KÜLTÜR-HAZIRLIK.0 C6: kapı yalnız iki uç planıyla (aiGatePlan); plan yoksa tek kapı israfı seçilmez. Dyson
+           her zaman önce değil: kapı çifti tamamlanıyorsa ya da enerji acil değilse ve ilk uç için gerçek ikinci uç varsa kapı. */
         const megalar = Object.keys(STRUCTS).filter(k => STRUCTS[k].mega && allowed(k) && karsilar(k));
-        if (megalar.length) return megalar.sort((a,b)=>Number(b==='dyson')-Number(a==='dyson')||a.localeCompare(b))[0];
+        const gp = megalar.includes('kapi') ? aiGatePlan(e, sys, plan) : null;
+        if (gp && (gp.completes || !megalar.includes('dyson') || (plan.rows.ene.urgency||0) <= 1)) return 'kapi';
+        const rest = megalar.filter(k => k !== 'kapi');
+        if (rest.length) return rest.sort((a,b)=>Number(b==='dyson')-Number(a==='dyson')||a.localeCompare(b))[0];
       }
     }
   }
@@ -3420,21 +3428,102 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
   if(!G.sys.some(s=>s.owner===e.id&&hasYard(s)))oncelik.push('tersane_h');
   if((e.trade?.links||[]).some(l=>!l.bl&&l.path?.includes(sys.id)))oncelik.push('tic_ist');
   oncelik.push('maden_ist','bilim_ist');
-  if(G.fleets.some(f=>f.e===e.id&&(f.path||[]).includes(sys.id)))oncelik.push('role');
-  /* ÇIKARIM-TERRAFORM.0 C17: Sensör Dizisi ek görüş vermez (b.sensor sayacını görüş kodu okumaz); tek gerçek işlevi sahipsiz sistemde
-     ileri ikmal. Kendi sisteminde görüş ve ikmal zaten var → işlevsiz yapıya yatırım yok (yalnız uygunluk; yeni menzil uydurulmadı). */
-  oncelik.push('karakol');if(sys.owner<0)oncelik.push('sensor');
+  /* C6: röle yalnız gerçek trafikli hatta, iki uç planıyla (aiRelayPlan): karşı ucu röleli bacağı tamamlar ya da karşı uç da bu devletçe
+     kurulabilir ve iki röle bütçesi var. Her geçilen sisteme röle yok. */
+  if(allowed('role')&&karsilar('role')&&aiRelayPlan(e,sys))oncelik.push('role');
+  /* HABITAT-KÜLTÜR-HAZIRLIK.0 B4: dizi artık kurulduğu sistemden +1 hiperyol yerel görüş verir. AI yalnız gerçek ek görüş (şu an
+     görmediği, kendine ait olmayan sistem) varsa diker; zaten görülen kapsamada israf yok. Sahipsizde ileri ikmal de sürer. */
+  oncelik.push('karakol');if(allowed('sensor')&&karsilar('sensor')&&aiSensorGain(e,sys)>0)oncelik.push('sensor');
 
   for (const k of oncelik)
     if (allowed(k) && !STRUCTS[k].mega && karsilar(k)) return k;
   return null;
 }
 
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 C6 — röle ağı ve kapı çifti planı. Kalıcı alan / RNG yok; plan her çağrıda gerçek durumdan (kurulu yapı,
+   inşadaki iş, inşaat kuyruğu, kendi filolarının gerçek rotaları) türetilir. aiConstructionCandidate tek arama süresince trafik
+   haritasını AI_RELAY_TRAFFIC'te tutar (çıkışta atılır). */
+let AI_RELAY_TRAFFIC=null;
+/* Arama penceresi: {e, traffic, pend:{role,kapi}}; pencere dışında her çağrı yeniden hesaplar. */
+function aiC6Window(e){const w=AI_RELAY_TRAFFIC;if(!w)return null;if(w.e===null){w.e=e.id;w.traffic=null;w.pend={};}return w.e===e.id?w:null;}
+function aiRelayTraffic(e){
+ const w=aiC6Window(e);if(w&&w.traffic)return w.traffic;
+ const m=new Map();
+ for(const f of G.fleets){
+  if(f.e!==e.id||!f.ships.length)continue;
+  const seq=[],push=id=>{if(Number.isInteger(id)&&id>=0&&seq[seq.length-1]!==id)seq.push(id);};
+  if(f.mv){push(f.mv.from);push(f.mv.to);}else push(f.sys);for(const id of f.path||[])push(id);
+  const seen=new Set();
+  for(let i=1;i<seq.length;i++){const a=seq[i-1],b=seq[i];if(i===1&&f.mv&&f.mv.gate||!G.sys[a]||!G.sys[a].lanes.includes(b))continue;
+   const k=a<b?a*65536+b:b*65536+a;if(seen.has(k))continue;seen.add(k);m.set(k,(m.get(k)||0)+1);}
+ }
+ if(w)w.traffic=m;
+ return m;
+}
+/* Bu devletin sys'te inşadaki işi ya da kuyruktaki görevi olan sistemler (anahtar başına). */
+function aiPendingSystems(e,key){
+ const w=aiC6Window(e);if(w&&w.pend[key])return w.pend[key];
+ const set=new Set();
+ for(const s of G.sys)if(s.work&&s.work.some(x=>x.key===key&&x.e===e.id))set.add(s.id);
+ const q=G.construction?.queues;if(q)for(const list of Object.values(q))for(const t of list)if(t.empire===e.id&&t.key===key)set.add(t.system);
+ if(w)w.pend[key]=set;
+ return set;
+}
+function aiRelayEnd(e,sys){return relayEndUsable(e,sys)||aiPendingSystems(e,'role').has(sys.id);}
+/* {completes,partner,traffic}: completes = karşı uç zaten röleli / rölesi gelmekte; ilk uçta karşı uç bu devletçe kurulabilir, hatta
+   en az 2 kendi filosu var ve iki röle bütçesi (1,25×) karşılanıyor. */
+function aiRelayPlan(e,sys){
+ if(!sys||sys.built?.role!==undefined||sys.owner>=0&&sys.owner!==e.id||aiPendingSystems(e,'role').has(sys.id))return null;
+ const traffic=aiRelayTraffic(e);let best=null,two=null;
+ for(const o of sys.lanes){
+  const t=traffic.get(sys.id<o?sys.id*65536+o:o*65536+sys.id)||0;if(!t)continue;const os=G.sys[o];if(!os)continue;
+  let row=null;
+  if(aiRelayEnd(e,os))row={completes:true,partner:o,traffic:t};
+  else if(t>=2&&(os.owner===e.id||os.owner<0)){
+   if(two===null){const c=structCost(e,'role');two=Object.keys(c).every(r=>(e.res[r]||0)>=c[r]*2.5);}
+   if(two&&structAllowed(e,os,'role'))row={completes:false,partner:o,traffic:t};
+  }
+  if(row&&(!best||row.completes>best.completes||row.completes===best.completes&&(row.traffic>best.traffic||row.traffic===best.traffic&&row.partner<best.partner)))best=row;
+ }
+ return best;
+}
+/* Kapı çifti: iki uç da bu devletin kendi sisteminde (sahipsizdeki kapı kullanılmaz), uçlar arası ≥ AI_GATE_MIN_HOPS hiperhat.
+   completes: başka bir kendi kapısı (kurulu ya da gelmekte) tek başına; ilk uç: başkent / tersane / koloni sistemi, en uzak uygun kendi
+   kolonili sistem ikinci uç ve iki kapı bütçesi (1,02×). */
+const AI_GATE_MIN_HOPS=5;
+function aiHopsFrom(from){const d=new Map([[from,0]]),q=[from];for(let i=0;i<q.length;i++){const u=q[i];for(const v of G.sys[u].lanes)if(G.sys[v]&&!d.has(v)){d.set(v,d.get(u)+1);q.push(v);}}return d;}
+function aiGatePlan(e,sys,plan){
+ if(!sys||sys.owner!==e.id||G.cfg?.gates===false||sys.built?.kapi!==undefined)return null;
+ const pend=aiPendingSystems(e,'kapi');if(pend.has(sys.id))return null;
+ const own=[];for(const s of G.sys)if(s.id!==sys.id&&s.owner===e.id&&(s.built?.kapi===e.id||pend.has(s.id)))own.push(s);
+ if(own.length%2===1){const hops=aiHopsFrom(sys.id);const lone=own.filter(s=>(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS).sort((a,b)=>hops.get(b.id)-hops.get(a.id)||a.id-b.id)[0];
+  return lone?{completes:true,partner:lone.id,hops:hops.get(lone.id)}:null;}
+ const hub=sys.id===e.home||hasYard(sys)||sys.planets.some(p=>p.col&&p.col.e===e.id);if(!hub)return null;
+ const c=structCost(e,'kapi');if(!Object.keys(c).every(r=>(e.res[r]||0)>=c[r]*2.04))return null;
+ const hops=aiHopsFrom(sys.id);
+ const far=G.sys.filter(s=>s.id!==sys.id&&s.owner===e.id&&(hops.get(s.id)??0)>=AI_GATE_MIN_HOPS&&s.planets.some(p=>p.col&&p.col.e===e.id)&&structAllowed(e,s,'kapi'))
+  .sort((a,b)=>hops.get(b.id)-hops.get(a.id)||a.id-b.id)[0];
+ return far?{completes:false,partner:far.id,hops:hops.get(far.id)}:null;
+}
+
+/* B4: bu sistemde Sensör Dizisi kurulursa AI'ın ŞU AN görmediği, kendisine ait olmayan kaç sistemi görür (kanonik menzil + 1, bulutsu
+   kuralı aynı). Salt okunur; AI yalnız kendi bilgisini (aiView görünürlüğü) kullanır. */
+function aiSensorGain(e,sys){
+  if(!sys||sys.built?.sensor!==undefined||sys.owner>=0&&sys.owner!==e.id)return 0;
+  const visible=aiView(e).ctx.visible,range=2+(e.mods.sensor|0);let n=0;
+  for(const id of sensorRangeVision([[sys.id,range]]))if(!visible.has(id)&&G.sys[id].owner!==e.id)n++;
+  return n;
+}
 /* İnşaatçı için hedef sistem seç: kendi bölgemizde, güvenli ve
    henüz yapısı olmayan bir yer. */
 /* Candidate search is bounded after inexpensive economic/safety ranking.
    RemoteConstruction still owns legal routes, payments, movement and completion. */
 function aiConstructionCandidate(e,f,budget={routes:6}){
+ /* C6: röle trafik haritası yalnız bu arama süresince (aiRelayTraffic); çıkışta atılır. */
+ const outer=AI_RELAY_TRAFFIC===null;if(outer)AI_RELAY_TRAFFIC={e:null,map:null};
+ try{return aiConstructionCandidate0(e,f,budget);}finally{if(outer)AI_RELAY_TRAFFIC=null;}
+}
+function aiConstructionCandidate0(e,f,budget){
  const plan=aiEconomyPlan(e),view=aiView(e),assigned=new Set(Object.values(G.construction?.queues||{}).flat().map(t=>t.system));
  // Snapshot only inside this synchronous search: no cache survives movement/war/load.
  const danger=new Map();for(const hostileFleet of G.fleets){
@@ -3458,6 +3547,8 @@ function aiConstructionCandidate(e,f,budget={routes:6}){
   if(S.material)benefit+=S.def/30;
   if(key==='tersane_h'&&!inventory.yards.length)benefit+=25;
   if(key==='karakol')benefit+=5; // claim has a real access benefit, no fabricated income
+  if(key==='role'){const rp=aiRelayPlan(e,sy);if(rp)benefit+=rp.traffic*(rp.completes?3:1.5);}
+  if(key==='kapi'){const gp=aiGatePlan(e,sy,plan);if(gp)benefit+=gp.hops*(gp.completes?4:2);}
   const distance=dist(G.sys[f.sys],sy),score=benefit*20+(record.owner===e.id?40:0)-distance*.2-(cost.min||0)*.03-(cost.ala||0)*.08;
   candidates.push({sy,key,score,cost});
  }
@@ -4571,6 +4662,9 @@ function aiTerraformTick(){
       }
     }
 
+    /* ── 1b. NORMAL (KOLONİ) TERRAFORMU ── HABITAT-KÜLTÜR-HAZIRLIK.0 B3 */
+    aiColonyTerraformTick(e);
+
     /* ── 2. YENİ PROJE ── */
     /* ═══ FAZ 41: TERRAFORM EŞİKLERİ GEVŞETİLDİ ═══
        ÖLÇÜM: 100 yıllık doğal koşuda 0 terraform yapıldı. Eşik
@@ -4614,6 +4708,47 @@ function aiTerraformTick(){
   }
 }
 
+
+/* HABITAT-KÜLTÜR-HAZIRLIK.0 B3 — AI normal (koloni) terraformu. Gaia (ölü dünya) yolu ayrı ve aynen.
+   Gerçek kural motorda: colonyTerraformInfo / startColonyTerraform (t_terra1 → 1 kademe, t_terra2 → 3; +12 yaşanabilirlik; TERRA_STEPS
+   bedel / süre). AI yalnız kendi kolonileri arasında (devlet koloni listesi; galaksi taraması yok), ayda en çok bir iş, aynı anda tek
+   iş, RNG yok. Erteleme: savaş, kriz / kıtlık, eksi enerji geliri, rezerv (bedelden sonra ≥ 600 mineral / 400 enerji), sürmekte iş.
+   Fayda: kapasite (col.cap = round(sz·hab/100·1,5)+3) en az +1 artmalı ve nüfus kapasitenin ≥ %80'inde olmalı (düşük nüfusta bekler);
+   yaşanabilirlik ≥ %88 iken marjinal fayda küçük → yok. Seçim: kapasite kazancı, sonra büyüklük, sonra düşük yaşanabilirlik. */
+const AI_TERRA_RESERVE={min:600,ene:400};
+function aiColonyTerraformPick(e){
+  if(!e||e.dead||e.wild||e.crisisSide||!e.ai)return {why:'ai-dışı'};
+  if(typeof colonyTerraformInfo!=='function'||terraLevelMax(e)<=0)return {why:'araştırma yok'};
+  if(Object.keys(e.war||{}).some(k=>e.war[k]))return {why:'savaş'};
+  if(e.crisis||e.shortage)return {why:'kriz'};
+  if((e.inc?.ene||0)<0)return {why:'eksi enerji'};
+  let best=null;
+  for(const c of e.colonies){
+    const sys=G.sys[c.s],pl=sys?.planets[c.p];
+    if(!pl?.col||pl.owner!==e.id)continue;
+    if(pl.terraJob)return {why:'iş sürüyor'};
+  }
+  for(const c of e.colonies){
+    const sys=G.sys[c.s],pl=sys?.planets[c.p];
+    if(!pl?.col||pl.owner!==e.id||pl.hab||pl.shattered)continue;
+    const info=colonyTerraformInfo(e,sys,pl);
+    if(!info.ok||!info.step)continue;
+    if((e.res.min||0)-info.step.min<AI_TERRA_RESERVE.min||(e.res.ene||0)-info.step.ene<AI_TERRA_RESERVE.ene)continue;
+    const hab=habOf(e,pl);if(hab>=88)continue;
+    const capNow=Math.max(4,Math.round(pl.sz*hab/100*1.5)+3),capNext=Math.max(4,Math.round(pl.sz*Math.min(100,hab+TERRA_BONUS)/100*1.5)+3);
+    const gain=capNext-capNow;if(gain<1)continue;
+    if((pl.col.pop||0)<capNow*.8)continue;
+    const score=gain*1000+(pl.sz||0)*10+(100-hab)/100;
+    if(!best||score>best.score)best={sys,pl,score,gain,hab,lvl:info.lvl};
+  }
+  return best?{sys:best.sys,pl:best.pl,gain:best.gain,hab:best.hab,lvl:best.lvl,why:'kapasite +'+best.gain}:{why:'uygun koloni yok'};
+}
+function aiColonyTerraformTick(e){
+  const pick=aiColonyTerraformPick(e);
+  if(!pick.pl)return pick;
+  const r=startColonyTerraform(e,pick.sys,pick.pl);
+  return r&&r.ok?{ok:true,sys:pick.sys.id,planet:pick.pl.i,why:pick.why}:{why:r?.why||'başlatılamadı'};
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    FAZ 45 — AI HİMAYE TEKLİFİ

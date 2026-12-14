@@ -4,11 +4,12 @@
    STARS_ROOT=<K0 kökü> ile K0 negatif kontrolü koşar (yeni yollar K0'da yok → beklenen FAIL). */
 const assert=require('node:assert/strict'),path=require('node:path');
 const {fresh}=require('./helpers/dispatch-fixture');
+const {LEGACY_HABITAT}=require('./helpers/hk0-legacy-habitat');   /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: eski kayıttaki habitat fikstürü */
 const {runtime}=require('./helpers/runtime');
 const {test,end}=require('./helpers/95e-fixture').harness();
 const root=process.env.STARS_ROOT?path.resolve(process.env.STARS_ROOT):path.resolve(__dirname,'..');
 const J=(h,x)=>JSON.parse(h.run('JSON.stringify('+x+')'));
-const mk=()=>{const h=fresh(0,root);h.run(`G.cfg.strategic=true;STRATEGIC_V2_WORLDS.set(G.sys,true);
+const mk=()=>{const h=fresh(0,root);h.run(`${LEGACY_HABITAT};G.cfg.strategic=true;STRATEGIC_V2_WORLDS.set(G.sys,true);
   function site(id,key,t){const s=G.sys[id],p=s.planets[0];s.owner=-1;s.surv=[E.id];s.seen=[E.id];s.cr=0;s.built={};s.work=[];
    for(const q of s.planets)delete q.strategic;p.strategic=key;p.t=t;p.owner=-1;p.col=null;delete p.hab;delete p.shattered;return {s,p};}
   function colony(s,p,e=E){territoryOwnerSet(p,e.id);p.col=JSON.parse(JSON.stringify(template));p.col.b={};p.col.pop=30;p.col.q=[];p.col.e=e.id;
@@ -82,13 +83,13 @@ test('A3 · Kuantum: kolonileştirilebilir alpin yatakta yörünge reddi + kolon
 test('A4 · tek yatak — tek aktif üretim: habitat+ayırıcı ile toplayıcı karşılıklı ret, eski çift kayıtta tek verim',()=>{
  const h=mk();
  h.run(`E.techs.m_aether=E.techs.t_habitat=true;var x=site(6,'aet','gaz'),n={};
-  n.habitat=buildHabitat(E,x.s,x.p);n.sep=queueBuilding(E,x.s,x.p,'aether_ayirici');n.orbitQueued=strategicStructureIssue(E,x.s,'aether_toplayici');
+  n.habitat=legacyHabitat(E,x.s,x.p);n.sep=queueBuilding(E,x.s,x.p,'aether_ayirici');n.orbitQueued=strategicStructureIssue(E,x.s,'aether_toplayici');
   colonyBuildTick(600);n.orbitBuilt=strategicStructureIssue(E,x.s,'aether_toplayici');
   /* eski/çakışmalı kayıt: aynı yatakta ayırıcı + toplayıcı birlikte */
   x.s.built.aether_toplayici=E.id;G._structAt=-1;E.res.aet=0;var ene=E.res.ene;month();n.legacy={aet:E.res.aet,staff:colonyStaffing(x.p.col),ene:ene-E.res.ene,sites:strategicOrbitalSites(E)};
   /* toplayıcı önce: koloni ayırıcısı reddedilir (aynı devlet) */
   var y=site(7,'aet','bzd');var f=ship(7);n.orbit=startStruct(E,y.s,'aether_toplayici',f);structTick(400);
-  y.s.owner=E.id;n.habitat2=buildHabitat(E,y.s,y.p);n.sepBlocked=strategicBuildingIssue(E,y.p,'aether_ayirici');n.sepQueue=queueBuilding(E,y.s,y.p,'aether_ayirici');
+  y.s.owner=E.id;n.habitat2=legacyHabitat(E,y.s,y.p);n.sepBlocked=strategicBuildingIssue(E,y.p,'aether_ayirici');n.sepQueue=queueBuilding(E,y.s,y.p,'aether_ayirici');
   E.res.aet=0;G._structAt=-1;month();n.only=E.res.aet;`);
  const n=J(h,'n');
  assert.equal(n.habitat,true);assert.equal(n.sep,true);assert.match(n.orbitQueued,/inşa ediliyor/);assert.match(n.orbitBuilt,/Aether Ayırıcısı zaten kurulu — tek yatak, tek çıkarma tesisi/);
@@ -100,7 +101,7 @@ test('A4 · tek yatak — tek aktif üretim: habitat+ayırıcı ile toplayıcı 
 test('A5 · eski geçerli tesis korunur: alpin yataktaki eski Kuantum Madeni ve habitatlı Aether üretmeye devam eder',()=>{
  const h=mk();
  h.run(`E.techs.m_robot=E.techs.m_aether=E.techs.t_habitat=true;var a=site(6,'qcr','alp');a.s.built.kuantum_madeni=E.id;
-  var x=site(7,'aet','gaz');buildHabitat(E,x.s,x.p);x.p.col.b.aether_ayirici=1;
+  var x=site(7,'aet','gaz');legacyHabitat(E,x.s,x.p);x.p.col.b.aether_ayirici=1;
   E.res.qcr=E.res.aet=0;month();var n={qcr:E.res.qcr,aet:E.res.aet,staff:colonyStaffing(x.p.col),built:a.s.built.kuantum_madeni,card:strategicDepositPath(a.p)};`);
  const n=J(h,'n');
  assert.equal(n.qcr,.75);assert.equal(n.built,0);assert.equal(n.aet,Math.round(1.25*n.staff*1e9)/1e9);assert.equal(n.card.kind,'colony');
@@ -137,12 +138,12 @@ if(process.env.STARS_ROOT)console.log('NOT RUN A8 · MP yardımcısı STARS_ROOT
 else test('A8 · MP host: misafir önizlemesi bilgi satırı, salt okuma; yatak binası kilit gerekçesi; yabancı aktör reddi',()=>{
  const {world,cmd}=require('./helpers/beta-fed-found0-mp-world.cjs');
  const h=world();
- h.run(`G.cfg.strategic=true;STRATEGIC_V2_WORLDS.set(G.sys,true);var e=G.emps[1];e.techs.m_aether=e.techs.t_habitat=e.techs.m_robot=true;Object.assign(e.res,{min:5000,ala:2000,ene:3000});
+ h.run(`${LEGACY_HABITAT};G.cfg.strategic=true;STRATEGIC_V2_WORLDS.set(G.sys,true);var e=G.emps[1];e.techs.m_aether=e.techs.t_habitat=e.techs.m_robot=true;Object.assign(e.res,{min:5000,ala:2000,ene:3000});
   var s=G.sys.find(s=>s.owner<0&&claimOf(s)<0&&s.id!==e.home);for(const q of s.planets)delete q.strategic;var p=s.planets[0];p.strategic='aet';p.t='gaz';p.owner=-1;p.col=null;
   s.surv=[...new Set([...(s.surv||[]),e.id])];if(!s.seen.includes(e.id))s.seen.push(e.id);s.cr=0;s.built={};s.work=[];
   var f=newFleet(e,s.id,[{c:'ins'}],'Usta'),fid=f.id,sid=s.id;
   var b=G.sys.find(x=>x.owner<0&&claimOf(x)<0&&x.id!==sid&&x.id!==e.home);for(const q of b.planets)delete q.strategic;var bp=b.planets[0];bp.strategic='qcr';bp.t='buz';bp.owner=-1;bp.col=null;b.surv=[e.id];
-  buildHabitat(e,b,bp);var bid=b.id;
+  legacyHabitat(e,b,bp);var bid=b.id;
   for(const x of G.emps){x._powAt=x._pressAt=-1;delete x._powC;delete x._press;}var before=serialize(),rng=RND_STATE;`);
  const q=cmd(h,'B',{kind:'remoteQuote',fleet:h.run('fid'),sys:h.run('sid'),key:'aether_toplayici'});
  assert.equal(q.status,'ok');assert.equal(q.extra.ok,true);assert.match(q.extra.info,/1\.25 Aether Gazı\/ay · Bakım 7 enerji\/ay/);
