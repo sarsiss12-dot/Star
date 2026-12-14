@@ -8,7 +8,7 @@
   "parent_zip_sha256": "b259c00c90987d9e33e45909882cf9868003ee583eaf901100f0215df62d0022",
   "file_count": 19,
   "files": {
-    "ai.js": "7420d49981121d545d3987a6b57d2dee3264f4bc992c9531d817bab36ce588b0",
+    "ai.js": "cdb0b744cabed942487b444046d3e8766cba5e9a849b348fd80d491c9e5a8fb1",
     "archive-ui.js": "8fa1c85a3d039db4937b1e314d308944af07b422b4759a480207bc9e55d6da65",
     "audio.js": "6ddf6e388fa404394fee6220c2bfeeb3d1f9601c51a35ccdfe3181a8781942f7",
     "combat.js": "08971a0bd1b67f6d3dab1a24a0c3dc9d0bcb045c00c29c01735be9fd083be2d6",
