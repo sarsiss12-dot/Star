@@ -1,0 +1,8 @@
+{"src":"h100-11-ay240.sav.gz","obs":true,"months":24,"sec":28,"last":"77012f9832943a4b:1552683132","terms":14}
+{"src":"h100-123-ay240.sav.gz","obs":true,"months":24,"sec":25,"last":"63a3749a83195638:1279419108","terms":36}
+{"src":"h100-404-ay240.sav.gz","obs":true,"months":24,"sec":28,"last":"22b3d24ac78a8827:-306323754","terms":20}
+{"src":"h100-11-ay240.sav.gz","obs":false,"months":24,"sec":27,"last":"77012f9832943a4b:1552683132","terms":null}
+{"src":"h100-404-ay240.sav.gz","obs":false,"months":24,"sec":27,"last":"22b3d24ac78a8827:-306323754","terms":null}
+{"src":"h500-404-ay300.sav.gz","obs":true,"months":12,"sec":219,"last":"8f43ded37a5a3e7c:-1803239107","terms":3}
+{"src":"h500-123-ay300.sav.gz","obs":true,"months":12,"sec":292,"last":"0f7134384f5fefa4:-101454502","terms":8}
+{"src":"h500-123-ay300.sav.gz","obs":false,"months":12,"sec":297,"last":"0f7134384f5fefa4:-101454502","terms":null}

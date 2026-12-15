@@ -1,0 +1,1356 @@
+{
+ "S": {
+  "h100-11": {
+   "months": 24,
+   "sec": 28,
+   "aiN": 11,
+   "termCalls": 26,
+   "termNull": 12,
+   "termErr": 0,
+   "terms": 14,
+   "v": {
+    "n": 14,
+    "p50": 15.7,
+    "p95": 16,
+    "max": 16,
+    "ge16": 6,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "w": {
+    "n": 14,
+    "p50": 15.9,
+    "p95": 15.9,
+    "max": 15.9,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "at16": 6,
+   "bind": {
+    "t16": 28
+   },
+   "needAbove16": 3,
+   "need": {
+    "n": 14,
+    "p50": 7.636363636363637,
+    "p95": 22.514619883040936,
+    "max": 31.456953642384104,
+    "ge16": 3,
+    "ge20": 3,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "cf": {
+    "T32": {
+     "n": 14,
+     "p50": 31.5,
+     "p95": 32,
+     "max": 32,
+     "ge16": 14,
+     "ge20": 13,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 13,
+      "excess": 146
+     }
+    },
+    "T64": {
+     "n": 14,
+     "p50": 48,
+     "p95": 55.8,
+     "max": 57.5,
+     "ge16": 14,
+     "ge20": 14,
+     "ge50": 3,
+     "ge100": 0,
+     "over": {
+      "n": 14,
+      "excess": 374
+     }
+    },
+    "C": {
+     "n": 14,
+     "p50": 32,
+     "p95": 55.8,
+     "max": 57.5,
+     "ge16": 14,
+     "ge20": 14,
+     "ge50": 2,
+     "ge100": 0,
+     "over": {
+      "n": 14,
+      "excess": 244
+     }
+    },
+    "Dleg": {
+     "n": 14,
+     "p50": 16,
+     "p95": 16,
+     "max": 16,
+     "ge16": 9,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 0,
+      "excess": 0
+     }
+    },
+    "D": {
+     "n": 14,
+     "p50": 16,
+     "p95": 29,
+     "max": 40,
+     "ge16": 14,
+     "ge20": 5,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 5,
+      "excess": 3
+     }
+    },
+    "Nolim": {
+     "n": 14,
+     "p50": 48,
+     "p95": 55.8,
+     "max": 57.5,
+     "ge16": 14,
+     "ge20": 14,
+     "ge50": 3,
+     "ge100": 0,
+     "over": {
+      "n": 14,
+      "excess": 374
+     }
+    }
+   },
+   "k0Over": {
+    "n": 0,
+    "excess": 0
+   },
+   "opp": {
+    "months": 24,
+    "elig": 242,
+    "done": 242,
+    "starvedMonths": 0,
+    "starvedAi": 0,
+    "freshPerMonth": {
+     "n": 24,
+     "p50": 0,
+     "p95": 2,
+     "max": 3,
+     "ge16": 0,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0
+    }
+   },
+   "fresh": {
+    "aiai-strat": 9,
+    "aiai": 8
+   },
+   "closed": {
+    "expired": 5,
+    "cancelled": 0
+   },
+   "disp": {
+    "yuklendi": 38,
+    "bekliyor:Önceki karşılıklı sefer tamamlanıyor": 61
+   },
+   "sentD": {
+    "ene": 320,
+    "min": 278,
+    "yiy": 0,
+    "ala": 58,
+    "tuk": 65
+   },
+   "lostD": {
+    "ene": 16,
+    "min": 11,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   },
+   "loadD": {
+    "ene": 320,
+    "min": 312,
+    "yiy": 0,
+    "ala": 59,
+    "tuk": 117
+   },
+   "consMax": 0,
+   "open": {
+    "n": 24,
+    "p50": 4,
+    "p95": 7,
+    "max": 7,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "convoys": {
+    "n": 24,
+    "p50": 6,
+    "p95": 10,
+    "max": 10,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "legsOpenMonthly": {
+    "n": 24,
+    "p50": 40.4,
+    "p95": 77.8,
+    "max": 77.8,
+    "ge16": 17,
+    "ge20": 17,
+    "ge50": 3,
+    "ge100": 0
+   },
+   "eneInc": {
+    "first": 6368,
+    "last": 6495
+   },
+   "eneNegMax": 2,
+   "needy": {
+    "ene": 0.6,
+    "min": 1.2,
+    "yiy": 0.7,
+    "ala": 1.8,
+    "tuk": 1.1
+   },
+   "notes": {
+    "trade-political": 516,
+    "trade-no-supply-demand": 277,
+    "trade-no-port": 177,
+    "trade-route-budget": 111,
+    "trade-no-safe-route": 90,
+    "trade-existing": 62,
+    "trade-strategic-signed": 9,
+    "trade-signed": 8,
+    "trade-agreed": 8,
+    "trade-no-fair-ratio": 2,
+    "trade-cooldown": 2,
+    "trade-route-not-exhausted": 1
+   },
+   "byRes": {
+    "ene": 6,
+    "min": 1,
+    "yiy": 0,
+    "ala": 2,
+    "tuk": 5
+   },
+   "aa": {
+    "months": 24,
+    "equal": true,
+    "firstDiff": -1,
+    "last0": "77012f9832943a4b:1552683132",
+    "last1": "77012f9832943a4b:1552683132"
+   }
+  },
+  "h100-123": {
+   "months": 24,
+   "sec": 25,
+   "aiN": 11,
+   "termCalls": 36,
+   "termNull": 0,
+   "termErr": 0,
+   "terms": 36,
+   "v": {
+    "n": 36,
+    "p50": 16,
+    "p95": 16,
+    "max": 16,
+    "ge16": 35,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "w": {
+    "n": 36,
+    "p50": 11.4,
+    "p95": 15.1,
+    "max": 15.9,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "at16": 35,
+   "bind": {
+    "t16": 71,
+    "exp": 1
+   },
+   "needAbove16": 31,
+   "need": {
+    "n": 36,
+    "p50": 20.53872053872054,
+    "p95": 67.5,
+    "max": 69,
+    "ge16": 31,
+    "ge20": 21,
+    "ge50": 7,
+    "ge100": 0
+   },
+   "cf": {
+    "T32": {
+     "n": 36,
+     "p50": 32,
+     "p95": 32,
+     "max": 32,
+     "ge16": 35,
+     "ge20": 35,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 21,
+      "excess": 212
+     }
+    },
+    "T64": {
+     "n": 36,
+     "p50": 43,
+     "p95": 54,
+     "max": 64,
+     "ge16": 35,
+     "ge20": 35,
+     "ge50": 6,
+     "ge100": 0,
+     "over": {
+      "n": 24,
+      "excess": 452
+     }
+    },
+    "C": {
+     "n": 36,
+     "p50": 41,
+     "p95": 54,
+     "max": 77,
+     "ge16": 35,
+     "ge20": 34,
+     "ge50": 6,
+     "ge100": 0,
+     "over": {
+      "n": 23,
+      "excess": 436
+     }
+    },
+    "Dleg": {
+     "n": 36,
+     "p50": 16,
+     "p95": 27,
+     "max": 43.9,
+     "ge16": 35,
+     "ge20": 6,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 0,
+      "excess": 0
+     }
+    },
+    "D": {
+     "n": 36,
+     "p50": 26,
+     "p95": 46,
+     "max": 51,
+     "ge16": 35,
+     "ge20": 31,
+     "ge50": 1,
+     "ge100": 0,
+     "over": {
+      "n": 20,
+      "excess": 13
+     }
+    },
+    "Nolim": {
+     "n": 36,
+     "p50": 43,
+     "p95": 54,
+     "max": 77,
+     "ge16": 35,
+     "ge20": 35,
+     "ge50": 6,
+     "ge100": 0,
+     "over": {
+      "n": 24,
+      "excess": 468
+     }
+    }
+   },
+   "k0Over": {
+    "n": 0,
+    "excess": 0
+   },
+   "opp": {
+    "months": 24,
+    "elig": 264,
+    "done": 264,
+    "starvedMonths": 0,
+    "starvedAi": 0,
+    "freshPerMonth": {
+     "n": 24,
+     "p50": 0,
+     "p95": 1,
+     "max": 2,
+     "ge16": 0,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0
+    }
+   },
+   "fresh": {
+    "aiai": 7
+   },
+   "closed": {
+    "expired": 2,
+    "cancelled": 0
+   },
+   "disp": {
+    "bekliyor:Önceki karşılıklı sefer tamamlanıyor": 189,
+    "yuklendi": 11
+   },
+   "sentD": {
+    "ene": 48,
+    "min": 0,
+    "yiy": 85,
+    "ala": 62,
+    "tuk": 0
+   },
+   "lostD": {
+    "ene": 0,
+    "min": 0,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   },
+   "loadD": {
+    "ene": 112,
+    "min": 0,
+    "yiy": 122,
+    "ala": 64,
+    "tuk": 15
+   },
+   "consMax": 0,
+   "open": {
+    "n": 24,
+    "p50": 1,
+    "p95": 6,
+    "max": 6,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "convoys": {
+    "n": 24,
+    "p50": 4,
+    "p95": 10,
+    "max": 12,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "legsOpenMonthly": {
+    "n": 24,
+    "p50": 5,
+    "p95": 49.5,
+    "max": 49.5,
+    "ge16": 4,
+    "ge20": 4,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "eneInc": {
+    "first": 10610,
+    "last": 12815
+   },
+   "eneNegMax": 1,
+   "needy": {
+    "ene": 0.4,
+    "min": 1.1,
+    "yiy": 1.8,
+    "ala": 1.9,
+    "tuk": 0.5
+   },
+   "notes": {
+    "trade-route-budget": 540,
+    "trade-no-supply-demand": 435,
+    "trade-no-port": 209,
+    "trade-political": 174,
+    "trade-no-contact": 102,
+    "trade-existing": 36,
+    "trade-route-not-exhausted": 19,
+    "trade-no-safe-route": 7,
+    "trade-signed": 7,
+    "trade-agreed": 7,
+    "trade-cooldown": 6,
+    "trade-quote-rejected": 3,
+    "trade-quote-reason": 3
+   },
+   "byRes": {
+    "ene": 22,
+    "min": 0,
+    "yiy": 1,
+    "ala": 12,
+    "tuk": 1
+   }
+  },
+  "h100-404": {
+   "months": 24,
+   "sec": 28,
+   "aiN": 10,
+   "termCalls": 20,
+   "termNull": 0,
+   "termErr": 0,
+   "terms": 20,
+   "v": {
+    "n": 20,
+    "p50": 16,
+    "p95": 16,
+    "max": 16,
+    "ge16": 17,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "w": {
+    "n": 20,
+    "p50": 10.6,
+    "p95": 15.9,
+    "max": 15.9,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "at16": 17,
+   "bind": {
+    "t16": 40
+   },
+   "needAbove16": 10,
+   "need": {
+    "n": 20,
+    "p50": 16.48216482164822,
+    "p95": 41.20541205412054,
+    "max": 58.69565217391304,
+    "ge16": 10,
+    "ge20": 9,
+    "ge50": 1,
+    "ge100": 0
+   },
+   "cf": {
+    "T32": {
+     "n": 20,
+     "p50": 32,
+     "p95": 32,
+     "max": 32,
+     "ge16": 20,
+     "ge20": 20,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 14,
+      "excess": 175
+     }
+    },
+    "T64": {
+     "n": 20,
+     "p50": 49,
+     "p95": 53,
+     "max": 53,
+     "ge16": 20,
+     "ge20": 20,
+     "ge50": 7,
+     "ge100": 0,
+     "over": {
+      "n": 18,
+      "excess": 461
+     }
+    },
+    "C": {
+     "n": 20,
+     "p50": 32,
+     "p95": 53,
+     "max": 53,
+     "ge16": 20,
+     "ge20": 20,
+     "ge50": 7,
+     "ge100": 0,
+     "over": {
+      "n": 18,
+      "excess": 282
+     }
+    },
+    "Dleg": {
+     "n": 20,
+     "p50": 16,
+     "p95": 16,
+     "max": 28,
+     "ge16": 17,
+     "ge20": 1,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 0,
+      "excess": 0
+     }
+    },
+    "D": {
+     "n": 20,
+     "p50": 21,
+     "p95": 50.9,
+     "max": 53,
+     "ge16": 20,
+     "ge20": 10,
+     "ge50": 2,
+     "ge100": 0,
+     "over": {
+      "n": 10,
+      "excess": 4
+     }
+    },
+    "Nolim": {
+     "n": 20,
+     "p50": 49,
+     "p95": 53,
+     "max": 53,
+     "ge16": 20,
+     "ge20": 20,
+     "ge50": 7,
+     "ge100": 0,
+     "over": {
+      "n": 18,
+      "excess": 461
+     }
+    }
+   },
+   "k0Over": {
+    "n": 0,
+    "excess": 0
+   },
+   "opp": {
+    "months": 24,
+    "elig": 240,
+    "done": 240,
+    "starvedMonths": 0,
+    "starvedAi": 0,
+    "freshPerMonth": {
+     "n": 24,
+     "p50": 0,
+     "p95": 1,
+     "max": 2,
+     "ge16": 0,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0
+    }
+   },
+   "fresh": {
+    "aiai-strat": 6,
+    "aiai": 4
+   },
+   "closed": {
+    "expired": 3,
+    "cancelled": 0
+   },
+   "disp": {
+    "yuklendi": 21
+   },
+   "sentD": {
+    "ene": 160,
+    "min": 0,
+    "yiy": 48,
+    "ala": 124,
+    "tuk": 30
+   },
+   "lostD": {
+    "ene": 0,
+    "min": 0,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   },
+   "loadD": {
+    "ene": 176,
+    "min": 16,
+    "yiy": 48,
+    "ala": 148,
+    "tuk": 30
+   },
+   "consMax": 0,
+   "open": {
+    "n": 24,
+    "p50": 2,
+    "p95": 2,
+    "max": 2,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "convoys": {
+    "n": 24,
+    "p50": 3,
+    "p95": 5,
+    "max": 5,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "legsOpenMonthly": {
+    "n": 24,
+    "p50": 19.1,
+    "p95": 19.1,
+    "max": 19.1,
+    "ge16": 15,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "eneInc": {
+    "first": 8883,
+    "last": 8246
+   },
+   "eneNegMax": 1,
+   "needy": {
+    "ene": 1,
+    "min": 2.5,
+    "yiy": 0.7,
+    "ala": 4.8,
+    "tuk": 1.4
+   },
+   "notes": {
+    "trade-political": 700,
+    "trade-no-contact": 111,
+    "trade-route-budget": 110,
+    "trade-no-supply-demand": 97,
+    "trade-no-port": 89,
+    "trade-no-safe-route": 84,
+    "trade-existing": 29,
+    "trade-route-not-exhausted": 21,
+    "trade-strategic-signed": 6,
+    "trade-signed": 4,
+    "trade-agreed": 4
+   },
+   "byRes": {
+    "ene": 12,
+    "min": 5,
+    "yiy": 1,
+    "ala": 2,
+    "tuk": 0
+   },
+   "aa": {
+    "months": 24,
+    "equal": true,
+    "firstDiff": -1,
+    "last0": "22b3d24ac78a8827:-306323754",
+    "last1": "22b3d24ac78a8827:-306323754"
+   }
+  },
+  "h500-123": {
+   "months": 12,
+   "sec": 292,
+   "aiN": 17,
+   "termCalls": 9,
+   "termNull": 1,
+   "termErr": 0,
+   "terms": 8,
+   "v": {
+    "n": 8,
+    "p50": 13.4,
+    "p95": 16,
+    "max": 16,
+    "ge16": 3,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "w": {
+    "n": 8,
+    "p50": 15.8,
+    "p95": 15.9,
+    "max": 15.9,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "at16": 3,
+   "bind": {
+    "t16": 16
+   },
+   "needAbove16": 5,
+   "need": {
+    "n": 8,
+    "p50": 20,
+    "p95": 44.6,
+    "max": 44.6,
+    "ge16": 5,
+    "ge20": 4,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "cf": {
+    "T32": {
+     "n": 8,
+     "p50": 26.9,
+     "p95": 32,
+     "max": 32,
+     "ge16": 8,
+     "ge20": 8,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 5,
+      "excess": 34
+     }
+    },
+    "T64": {
+     "n": 8,
+     "p50": 53.9,
+     "p95": 64,
+     "max": 64,
+     "ge16": 8,
+     "ge20": 8,
+     "ge50": 4,
+     "ge100": 0,
+     "over": {
+      "n": 7,
+      "excess": 172
+     }
+    },
+    "C": {
+     "n": 8,
+     "p50": 33.4,
+     "p95": 71,
+     "max": 71,
+     "ge16": 7,
+     "ge20": 7,
+     "ge50": 3,
+     "ge100": 0,
+     "over": {
+      "n": 6,
+      "excess": 130
+     }
+    },
+    "Dleg": {
+     "n": 8,
+     "p50": 13.4,
+     "p95": 19.2,
+     "max": 19.2,
+     "ge16": 3,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 0,
+      "excess": 0
+     }
+    },
+    "D": {
+     "n": 8,
+     "p50": 24,
+     "p95": 37,
+     "max": 37,
+     "ge16": 8,
+     "ge20": 5,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 5,
+      "excess": 3
+     }
+    },
+    "Nolim": {
+     "n": 8,
+     "p50": 60,
+     "p95": 76.6,
+     "max": 76.6,
+     "ge16": 8,
+     "ge20": 8,
+     "ge50": 4,
+     "ge100": 0,
+     "over": {
+      "n": 7,
+      "excess": 211
+     }
+    }
+   },
+   "k0Over": {
+    "n": 0,
+    "excess": 0
+   },
+   "opp": {
+    "months": 12,
+    "elig": 204,
+    "done": 204,
+    "starvedMonths": 0,
+    "starvedAi": 0,
+    "freshPerMonth": {
+     "n": 12,
+     "p50": 2,
+     "p95": 4,
+     "max": 5,
+     "ge16": 0,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0
+    }
+   },
+   "fresh": {
+    "aiai-strat": 5,
+    "borsa-strat": 11,
+    "borsa": 2,
+    "aiai": 6
+   },
+   "closed": {
+    "expired": 12,
+    "cancelled": 0
+   },
+   "disp": {
+    "bekliyor:Önceki karşılıklı sefer tamamlanıyor": 580,
+    "yuklendi": 51
+   },
+   "sentD": {
+    "ene": 311,
+    "min": 71,
+    "yiy": 32,
+    "ala": 140,
+    "tuk": 13
+   },
+   "lostD": {
+    "ene": 0,
+    "min": 0,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   },
+   "loadD": {
+    "ene": 295,
+    "min": 95,
+    "yiy": 16,
+    "ala": 134,
+    "tuk": 29
+   },
+   "consMax": 0,
+   "open": {
+    "n": 12,
+    "p50": 7,
+    "p95": 9,
+    "max": 12,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "convoys": {
+    "n": 12,
+    "p50": 13,
+    "p95": 15,
+    "max": 15,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "legsOpenMonthly": {
+    "n": 12,
+    "p50": 84.2,
+    "p95": 96.9,
+    "max": 135.5,
+    "ge16": 12,
+    "ge20": 12,
+    "ge50": 10,
+    "ge100": 1
+   },
+   "eneInc": {
+    "first": 98130,
+    "last": 104902
+   },
+   "eneNegMax": 0,
+   "needy": {
+    "ene": 0,
+    "min": 2.3,
+    "yiy": 1,
+    "ala": 3.8,
+    "tuk": 1.3
+   },
+   "notes": {
+    "trade-political": 756,
+    "trade-no-supply-demand": 456,
+    "trade-route-budget": 212,
+    "trade-no-port": 118,
+    "borsa-post": 67,
+    "trade-no-contact": 60,
+    "trade-existing": 57,
+    "borsa-bid": 18,
+    "trade-no-safe-route": 17,
+    "borsa-accept": 13,
+    "trade-signed": 6,
+    "trade-agreed": 6,
+    "trade-strategic-signed": 5,
+    "borsa-instant": 4
+   },
+   "byRes": {
+    "ene": 2,
+    "min": 0,
+    "yiy": 0,
+    "ala": 4,
+    "tuk": 2
+   },
+   "aa": {
+    "months": 12,
+    "equal": true,
+    "firstDiff": -1,
+    "last0": "0f7134384f5fefa4:-101454502",
+    "last1": "0f7134384f5fefa4:-101454502"
+   }
+  },
+  "h500-404": {
+   "months": 12,
+   "sec": 219,
+   "aiN": 17,
+   "termCalls": 4,
+   "termNull": 1,
+   "termErr": 0,
+   "terms": 3,
+   "v": {
+    "n": 3,
+    "p50": 16,
+    "p95": 16,
+    "max": 16,
+    "ge16": 3,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "w": {
+    "n": 3,
+    "p50": 11.4,
+    "p95": 12.1,
+    "max": 12.1,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "at16": 3,
+   "bind": {
+    "t16": 6
+   },
+   "needAbove16": 0,
+   "need": {
+    "n": 3,
+    "p50": 7.573632538569425,
+    "p95": 13.08562197092084,
+    "max": 13.08562197092084,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "cf": {
+    "T32": {
+     "n": 3,
+     "p50": 32,
+     "p95": 32,
+     "max": 32,
+     "ge16": 3,
+     "ge20": 3,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 3,
+      "excess": 41
+     }
+    },
+    "T64": {
+     "n": 3,
+     "p50": 32,
+     "p95": 64,
+     "max": 64,
+     "ge16": 3,
+     "ge20": 3,
+     "ge50": 1,
+     "ge100": 0,
+     "over": {
+      "n": 3,
+      "excess": 73
+     }
+    },
+    "C": {
+     "n": 3,
+     "p50": 32,
+     "p95": 88,
+     "max": 88,
+     "ge16": 3,
+     "ge20": 3,
+     "ge50": 1,
+     "ge100": 0,
+     "over": {
+      "n": 3,
+      "excess": 97
+     }
+    },
+    "Dleg": {
+     "n": 3,
+     "p50": 16,
+     "p95": 16,
+     "max": 16,
+     "ge16": 3,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 0,
+      "excess": 0
+     }
+    },
+    "D": {
+     "n": 3,
+     "p50": 16,
+     "p95": 17,
+     "max": 17,
+     "ge16": 3,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0,
+     "over": {
+      "n": 1,
+      "excess": 1
+     }
+    },
+    "Nolim": {
+     "n": 3,
+     "p50": 32,
+     "p95": 88,
+     "max": 88,
+     "ge16": 3,
+     "ge20": 3,
+     "ge50": 1,
+     "ge100": 0,
+     "over": {
+      "n": 3,
+      "excess": 97
+     }
+    }
+   },
+   "k0Over": {
+    "n": 0,
+    "excess": 0
+   },
+   "opp": {
+    "months": 12,
+    "elig": 204,
+    "done": 204,
+    "starvedMonths": 0,
+    "starvedAi": 0,
+    "freshPerMonth": {
+     "n": 12,
+     "p50": 0,
+     "p95": 1,
+     "max": 1,
+     "ge16": 0,
+     "ge20": 0,
+     "ge50": 0,
+     "ge100": 0
+    }
+   },
+   "fresh": {
+    "aiai-strat": 4,
+    "aiai": 1
+   },
+   "closed": {
+    "expired": 0,
+    "cancelled": 0
+   },
+   "disp": {
+    "yuklendi": 4
+   },
+   "sentD": {
+    "ene": 0,
+    "min": 0,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   },
+   "lostD": {
+    "ene": 0,
+    "min": 0,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   },
+   "loadD": {
+    "ene": 0,
+    "min": 0,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   },
+   "consMax": 0,
+   "open": {
+    "n": 12,
+    "p50": 0,
+    "p95": 0,
+    "max": 1,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "convoys": {
+    "n": 12,
+    "p50": 1,
+    "p95": 2,
+    "max": 2,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "legsOpenMonthly": {
+    "n": 12,
+    "p50": 0,
+    "p95": 0,
+    "max": 9.4,
+    "ge16": 0,
+    "ge20": 0,
+    "ge50": 0,
+    "ge100": 0
+   },
+   "eneInc": {
+    "first": 109388,
+    "last": 109209
+   },
+   "eneNegMax": 1,
+   "needy": {
+    "ene": 1,
+    "min": 0.3,
+    "yiy": 0,
+    "ala": 1.4,
+    "tuk": 0.3
+   },
+   "notes": {
+    "trade-no-supply-demand": 786,
+    "trade-political": 616,
+    "trade-route-budget": 155,
+    "trade-no-port": 92,
+    "trade-no-contact": 71,
+    "trade-route-not-exhausted": 21,
+    "trade-no-safe-route": 14,
+    "trade-strategic-signed": 4,
+    "trade-no-fair-ratio": 1,
+    "trade-cooldown": 1,
+    "trade-signed": 1,
+    "trade-agreed": 1
+   },
+   "byRes": {
+    "ene": 3,
+    "min": 0,
+    "yiy": 0,
+    "ala": 0,
+    "tuk": 0
+   }
+  }
+ },
+ "scale": {
+  "≤5": {
+   "rows": 120,
+   "ai": 24,
+   "needy": 25,
+   "needP95": 25.6,
+   "needMax": 51.9,
+   "byRes": {
+    "ene": {
+     "needy": 3,
+     "incP50": 338.5
+    },
+    "min": {
+     "needy": 6,
+     "incP50": 55.6
+    },
+    "yiy": {
+     "needy": 1,
+     "incP50": 27.5
+    },
+    "ala": {
+     "needy": 12,
+     "incP50": 31.9
+    },
+    "tuk": {
+     "needy": 3,
+     "incP50": 8.4
+    }
+   }
+  },
+  "6–15": {
+   "rows": 100,
+   "ai": 20,
+   "needy": 9,
+   "needP95": 14.5,
+   "needMax": 14.5,
+   "byRes": {
+    "ene": {
+     "needy": 0,
+     "incP50": 1819.8
+    },
+    "min": {
+     "needy": 1,
+     "incP50": 370
+    },
+    "yiy": {
+     "needy": 3,
+     "incP50": 59.7
+    },
+    "ala": {
+     "needy": 4,
+     "incP50": 170
+    },
+    "tuk": {
+     "needy": 1,
+     "incP50": 38.4
+    }
+   }
+  },
+  ">15": {
+   "rows": 100,
+   "ai": 20,
+   "needy": 3,
+   "needP95": 7.4,
+   "needMax": 7.4,
+   "byRes": {
+    "ene": {
+     "needy": 0,
+     "incP50": 7341.9
+    },
+    "min": {
+     "needy": 1,
+     "incP50": 1495.3
+    },
+    "yiy": {
+     "needy": 0,
+     "incP50": 269
+    },
+    "ala": {
+     "needy": 2,
+     "incP50": 435.1
+    },
+    "tuk": {
+     "needy": 0,
+     "incP50": 170.4
+    }
+   }
+  }
+ }
+}
