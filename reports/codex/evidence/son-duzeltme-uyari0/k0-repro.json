@@ -1,0 +1,78 @@
+{
+ "root": "uy0",
+ "cases": {
+  "open": {
+   "firstOk": true,
+   "cardGone": true,
+   "visibleCardAfterLoad": 1,
+   "liveDays": [
+    0
+   ],
+   "loadedDays": [],
+   "repeatAfterLoad": false,
+   "rejectStillApplied": true
+  },
+  "openThenOther": {
+   "firstOk": true,
+   "cardGone": true,
+   "visibleCardAfterLoad": 0,
+   "liveDays": [
+    0
+   ],
+   "loadedDays": [
+    10
+   ],
+   "repeatAfterLoad": true,
+   "rejectStillApplied": true
+  },
+  "swipe": {
+   "firstOk": true,
+   "cardGone": false,
+   "visibleCardAfterLoad": 1,
+   "liveDays": [
+    0
+   ],
+   "loadedDays": [],
+   "repeatAfterLoad": false,
+   "rejectStillApplied": true
+  },
+  "overflow": {
+   "firstOk": true,
+   "cardGone": true,
+   "visibleCardAfterLoad": 0,
+   "liveDays": [
+    0
+   ],
+   "loadedDays": [
+    10
+   ],
+   "repeatAfterLoad": true,
+   "rejectStillApplied": true
+  },
+  "unopenedControl": {
+   "loadedDays": [],
+   "repeatAfterLoad": false
+  },
+  "remoteD_extraNotes0": {
+   "noteKeptInPkg": [
+    0
+   ],
+   "loadedDays": [],
+   "repeatAfterLoad": false
+  },
+  "remoteD_extraNotes12": {
+   "noteKeptInPkg": [],
+   "loadedDays": [
+    10
+   ],
+   "repeatAfterLoad": true
+  }
+ },
+ "save8": {
+  "note": "MP dünyası tek oyunculu yüklemede uzak insanları dönüştürür; eşdeğerlik R = R2 ile ölçülür",
+  "R": "295adbb404ca056a",
+  "R2": "295adbb404ca056a",
+  "eq": true,
+  "rngEq": true
+ }
+}
