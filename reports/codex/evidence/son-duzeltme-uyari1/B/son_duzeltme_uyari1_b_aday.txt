@@ -1,15 +1,6 @@
-<scratch>/uy1/tests/son_duzeltme_uyari1_b_test.js:46
-test('B5 borsa kartını açmak RNG'yi ve defterdeki kararı (rejected) değiştirmez',()=>{
-     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-SyntaxError: missing ) after argument list
-    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
-    at Module._compile (node:internal/modules/cjs/loader:1755:20)
-    at Object..js (node:internal/modules/cjs/loader:1913:10)
-    at Module.load (node:internal/modules/cjs/loader:1505:32)
-    at Function._load (node:internal/modules/cjs/loader:1309:12)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
-    at node:internal/main/run_main_module:36:49
-
-Node.js v22.23.5
+PASS B1 açılan (okunan) borsa kartı: kayıt → yükleme sonrası görünür kart yok; stash / küçültme de geri getirmez; Borsa panosu odaklanır · {"save8":"ba3ef4a63209f4a2"}
+PASS B2 kaydırılan (gizlenen) borsa kartı: yüklemede gizli kalır (☰ listesinde, canlıyla aynı); N = R = R2
+PASS B3 açık başka karar olayı varken borsa kartı açmak o olayı kaybettirmez (_openNote korunur ve kayda girer)
+PASS B4 açılmamış kart yüklemede görünür kalır; okunan / gizlenen karttan sonra 30. gün gerçek yeni uyarı görünür kart üretir
+PASS B5 borsa kartını açmak RNG ve defterdeki kararı (rejected) değiştirmez
+GEÇEN: 5 KALAN: 0

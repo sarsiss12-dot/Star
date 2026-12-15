@@ -43,7 +43,7 @@ test('B4 açılmamış kart yüklemede görünür kalır; okunan / gizlenen kart
  let g=load(h.run('serialize()'));assert.equal(visible(g,a).length,1,'açılmamış kart');
  day(g,d0+30);rej(g,b);assert.deepEqual(visible(g,b).map(c=>c.born),[d0+30],'gizli karttan sonra yeni uyarı');
  g.run(`UI.openNote(${uidOf(g,a)})`);day(g,d0+31);g=load(g.run('serialize()'));day(g,d0+61);rej(g,a);assert.deepEqual(visible(g,a).map(c=>c.born),[d0+61],'okunan karttan sonra yeni uyarı');});
-test('B5 borsa kartını açmak RNG'yi ve defterdeki kararı (rejected) değiştirmez',()=>{
+test('B5 borsa kartını açmak RNG ve defterdeki kararı (rejected) değiştirmez',()=>{
  const h=fixture(),[a]=ids(h);rej(h,a);const r0=h.run('RND_STATE');h.run(`UI.openNote(${uidOf(h,a)})`);assert.equal(h.run('RND_STATE'),r0,'RNG');
  const st=J(h,`Commerce.boardGet(${a}).bids.map(B=>B.st)`);assert.deepEqual(st,['rejected'],'karar defterde');});
 console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;

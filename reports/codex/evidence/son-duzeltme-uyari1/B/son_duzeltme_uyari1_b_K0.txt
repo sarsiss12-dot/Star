@@ -2,5 +2,5 @@ FAIL B1 açılan (okunan) borsa kartı: kayıt → yükleme sonrası görünür 
 FAIL B2 kaydırılan (gizlenen) borsa kartı: yüklemede gizli kalır (☰ listesinde, canlıyla aynı); N = R = R2 — yüklemede görünür döndü
 FAIL B3 açık başka karar olayı varken borsa kartı açmak o olayı kaybettirmez (_openNote korunur ve kayda girer) — açık olay kayboldu
 PASS B4 açılmamış kart yüklemede görünür kalır; okunan / gizlenen karttan sonra 30. gün gerçek yeni uyarı görünür kart üretir
-PASS B5 borsa dışı kart: kaydırılan bilgi kartı (peace değil, ör. sci borsa dışı) eski davranış; RNG ve uyarı kararı etkilenmez
+PASS B5 borsa kartını açmak RNG ve defterdeki kararı (rejected) değiştirmez
 GEÇEN: 2 KALAN: 3
