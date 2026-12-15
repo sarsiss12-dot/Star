@@ -1,15 +1,28 @@
-# SON-DÜZELTME-HUD4B · Parça 4B — ara devir (K0 kök kanıtı)
+# SON-DÜZELTME-HUD4B · Parça 4B — devir
 
-- K0 = PR #124 `8cb07b9e`; dal `claude/stars-son-duzeltme-hud4b`.
-- `tests/browser-mobile-hud0.cjs` K0'da 640×360'ta FAIL: `{overlap:false, above:true}` beklenen `{overlap:true, above:true}`.
-- Prob `node research/son-duzeltme-hud4b/probe.cjs` (gerçek Chromium; `STARS_ROOT`, `PROBE_OUT`), çıktı `evidence/son-duzeltme-hud4b/k0/`.
-  Ekranlar: 640×360, 800×360, 844×390, 915×412, 1280×720. Vakalar:
-  - normal (1 uzun uyarı + olay kartı);
-  - dolu (6 uzun uyarı; ekranda en çok 4);
-  - zorla (olay çubuğu yerleşim karesinden önce uyarının üstüne taşınır);
-  - kenar (kenar çubuğu kapalı).
-- Sonuç: 20 vakanın 20'sinde olay kartı görsel olarak üstte (`#alerts` pointer-events yalnız ölçümde açılarak elementFromPoint), gerçek dokunma kartı buluyor ve tüketiyor, `#alerts` pointer-events:none, JS hatası 0.
-  - Çakışma yalnız zorla vakasında var.
-  - Stacking: `#eventHud` (z 26, transform) ve `#alerts` (z 25, fixed) aynı `#game` (z 100) bağlamında.
-  - #113 EVENT-HUD-KONUM.0 yerleşimi (ui.js `layout()` / `place()`) olay ve filo çubuğunu görünür uyarı kutusundan ve `mapToast`'tan kaçırıyor.
-- Kök: ÜRÜN HATASI DEĞİL. Eski test #113 öncesi varsayımı (`overlap:true` zorunlu; `#inbox` z-index'i kıyaslanıyor, oysa `#inbox` artık `#eventHud` içinde) taşıyor → TEST-REGRESYONU.
+- Dal `claude/stars-son-duzeltme-hud4b`. K0 = PR #124 `8cb07b9e`.
+  - Commit'ler: `a9af722d` (K0 kanıt), `810731a8` (test değişmezi), `f28e7748` (B tekrar), son (rapor).
+  - Taslak PR `claude/stars-son-duzeltme-uyari1` dalına.
+  - Sonuç `reports/codex/SON-DUZELTME-HUD4B-SONUC.md`.
+- **Çalışma zamanı değişmedi.** 96h10p58m2 / Save8 v8 / paket 4 / protokol 1. Manifest / ZIP yok.
+- **A (TEST-REGRESYONU):**
+  - K0'da olay kartı her ekranda görsel ve dokunma olarak üstte; doğal yerleşim (#113 `layout()` / `place()`) çakışmayı önlüyor.
+  - Eski `browser-mobile-hud0` K0'da 1280×720'de `overlap:true` zorunluluğu yüzünden FAIL veriyordu (ilk üç ekran PASS).
+  - Yeni değişmez: `#alerts` `pointer-events:none`; doğal yerleşimde dokunma kartta; zorla çakışmada (`--hud-x/--hud-y`) görsel + dokunma kartta; gerçek dokunma kartı açar.
+  - 5 ekran (844×390 eklendi).
+  - `#alerts` ya da `#eventHud` stacking'ini değiştiren iş bu testi ve `research/son-duzeltme-hud4b/probe.cjs`'i koşmalı.
+- **B (yalnız inceleme):**
+  - Gizli borsa kartları sınırsız birikir: farklı ilan + metin anahtarı başına 1; aynı anahtar `boardNote` ile yer değiştirir.
+  - ☰ listesinde ve rozette satır başına 1 sayılır; gizlenen karar olayı arkada kalır.
+  - Önerilen düzeltme yalnız UI: `topStatusItems` gizli borsa kartlarını tek "💱 n gizli borsa uyarısı" satırında sayı 0 ile gruplar.
+  - İsteğe bağlı açık "30 günden eski gizli borsa uyarılarını temizle" eylemi.
+  - Sessiz üst sınır / yüklemede budama önerilmez. Kullanıcı onayı bekliyor.
+  - Tekrar: `node research/son-duzeltme-hud4b/b-repro.cjs 24 <çıkış>` (`STARS_ROOT`).
+- **Testler:**
+  - `STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium node tests/browser-mobile-hud0.cjs`;
+  - `browser-event-hud-konum0.cjs`;
+  - `browser-filo-hizli-secim0.cjs`;
+  - `node tests/son_duzeltme_uyari1_{a,b}_test.js`.
+- **NOT RUN:** fiziksel Android, WAN / LAN, Render, MP tarayıcı matrisi, tam Node, uzun kampanya.
+- **Açık:** 5 dinamik AI ticaret, 6A / 6B / 6C MP, #121 5 günlük ETA bayatlığı, mp-core pin zinciri.
+- Parça 5 başlatılmadı.
