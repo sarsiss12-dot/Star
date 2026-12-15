@@ -3,7 +3,7 @@
 - Görev: `SON-DUZELTME-UYARI-GRUP0.md` (görev dalı `claude/stars-son-duzeltme-uyari-grup0-gorev` @ `6c443906`).
 - K0 = PR #125 `8ca76845` (`claude/stars-son-duzeltme-hud4b`). Dal `claude/stars-son-duzeltme-uyari-grup0`. Taslak PR #125 dalına.
 - Kimlik aynı: 96h10p58m2 / Save8 v8 / paket 4 / protokol 1.
-- Çalışma zamanında yalnız `ui.js` değişti (+29 / −3 satır). `RELEASE-MANIFEST.json` yalnız `ui.js` SHA'sı (`tools/fht-manifest-sha.py`); build aynı, ZIP yok. `verify-release.py` DOĞRULANDI (19 dosya).
+- Çalışma zamanında yalnız `ui.js` değişti (+30 / −2 satır). `RELEASE-MANIFEST.json` yalnız `ui.js` SHA'sı (`tools/fht-manifest-sha.py`); build aynı, ZIP yok. `verify-release.py` DOĞRULANDI (19 dosya).
 - Yeni kalıcı alan, ağ komutu ya da MP iletisi yok. `G.inbox`, `told`, kart codec'i (#124) ve #120–#123 aynen.
 
 ## Değişiklik (`ui.js`)
