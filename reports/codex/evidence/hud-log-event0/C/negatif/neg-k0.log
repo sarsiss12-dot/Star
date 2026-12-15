@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: K0 panel değişimi event konumunu kaydırdı
+    at panelMatrix (/workspace/Star-hud-log-event0/tests/browser-hud-log-event0.cjs:247:22)
+    at async main (/workspace/Star-hud-log-event0/tests/browser-hud-log-event0.cjs:519:29) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

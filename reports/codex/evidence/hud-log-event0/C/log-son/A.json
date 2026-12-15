@@ -1,0 +1,1314 @@
+[
+  {
+    "width": 640,
+    "height": 360,
+    "touch": true,
+    "beforeWorld": {
+      "save": "847f042332711d9656efa3aa60d7f6b6a51d592dcf0114b47432b215585d950a",
+      "rng": 1454159553,
+      "cam": "[{\"x\":2608.8520660115205,\"y\":1501.7673212365207,\"z\":0.4},null,null]",
+      "speed": 0
+    },
+    "empty": {
+      "event": {
+        "x": 125,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 78,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 370,
+        "y": 30,
+        "width": 270,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 348,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "one": {
+      "event": {
+        "x": 125,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 78,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 118.0625,
+        "height": 16.875,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 370,
+        "y": 30,
+        "width": 270,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 348,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 1,
+      "logPointer": [
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "six": {
+      "event": {
+        "x": 125,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 78,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 243.1875,
+        "height": 95.25,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 370,
+        "y": 30,
+        "width": 270,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 348,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 4,
+      "logPointer": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "hits": {
+      "map": {
+        "x": 48,
+        "y": 46,
+        "hit": "map"
+      },
+      "fleet": {
+        "x": 40,
+        "y": 81,
+        "hit": "39"
+      },
+      "event": {
+        "x": 160,
+        "y": 38,
+        "hit": "1"
+      }
+    },
+    "removed": {
+      "event": {
+        "x": 125,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 78,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 370,
+        "y": 30,
+        "width": 270,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 348,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "mapInput": true,
+    "fleetInput": true,
+    "eventInput": true
+  },
+  {
+    "width": 800,
+    "height": 360,
+    "touch": true,
+    "beforeWorld": {
+      "save": "847f042332711d9656efa3aa60d7f6b6a51d592dcf0114b47432b215585d950a",
+      "rng": 1454159553,
+      "cam": "[{\"x\":2608.8520660115205,\"y\":1501.7673212365207,\"z\":0.4},null,null]",
+      "speed": 0
+    },
+    "empty": {
+      "event": {
+        "x": 205,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 498,
+        "y": 30,
+        "width": 302,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 476,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "one": {
+      "event": {
+        "x": 205,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 118.0625,
+        "height": 16.875,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 498,
+        "y": 30,
+        "width": 302,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 476,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 1,
+      "logPointer": [
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "six": {
+      "event": {
+        "x": 205,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 304,
+        "height": 95.25,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 498,
+        "y": 30,
+        "width": 302,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 476,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 4,
+      "logPointer": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "hits": {
+      "map": {
+        "x": 180,
+        "y": 46,
+        "hit": "map"
+      },
+      "fleet": {
+        "x": 40,
+        "y": 38,
+        "hit": "39"
+      },
+      "event": {
+        "x": 240,
+        "y": 38,
+        "hit": "1"
+      }
+    },
+    "removed": {
+      "event": {
+        "x": 205,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 498,
+        "y": 30,
+        "width": 302,
+        "height": 330,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 476,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "mapInput": true,
+    "fleetInput": true,
+    "opacityAndFade": {
+      "before": {
+        "event": {
+          "x": 205,
+          "y": 36,
+          "width": 423,
+          "height": 38,
+          "hidden": false,
+          "z": "26"
+        },
+        "fleet": {
+          "x": 38,
+          "y": 36,
+          "width": 127,
+          "height": 40,
+          "hidden": false,
+          "z": "24"
+        },
+        "log": {
+          "x": 44,
+          "y": 36,
+          "width": 304,
+          "height": 95.25,
+          "hidden": false,
+          "z": "23"
+        },
+        "panel": {
+          "x": 498,
+          "y": 30,
+          "width": 302,
+          "height": 330,
+          "hidden": false,
+          "z": "18"
+        },
+        "toggle": {
+          "x": 476,
+          "y": 38,
+          "width": 22,
+          "height": 44,
+          "hidden": false,
+          "z": "27"
+        },
+        "logCount": 4,
+        "logPointer": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "eventAnchor": null,
+        "fleetAnchor": null,
+        "layoutCount": 5
+      },
+      "after": {
+        "event": {
+          "x": 205,
+          "y": 36,
+          "width": 423,
+          "height": 38,
+          "hidden": false,
+          "z": "26"
+        },
+        "fleet": {
+          "x": 38,
+          "y": 36,
+          "width": 127,
+          "height": 40,
+          "hidden": false,
+          "z": "24"
+        },
+        "log": {
+          "x": 44,
+          "y": 36,
+          "width": 304,
+          "height": 95.25,
+          "hidden": false,
+          "z": "23"
+        },
+        "panel": {
+          "x": 498,
+          "y": 30,
+          "width": 302,
+          "height": 330,
+          "hidden": false,
+          "z": "18"
+        },
+        "toggle": {
+          "x": 476,
+          "y": 38,
+          "width": 22,
+          "height": 44,
+          "hidden": false,
+          "z": "27"
+        },
+        "logCount": 4,
+        "logPointer": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "eventAnchor": null,
+        "fleetAnchor": null,
+        "layoutCount": 6
+      },
+      "faded": {
+        "event": {
+          "x": 205,
+          "y": 36,
+          "width": 423,
+          "height": 38,
+          "hidden": false,
+          "z": "26"
+        },
+        "fleet": {
+          "x": 38,
+          "y": 36,
+          "width": 127,
+          "height": 40,
+          "hidden": false,
+          "z": "24"
+        },
+        "log": {
+          "x": 44,
+          "y": 36,
+          "width": 0,
+          "height": 0,
+          "hidden": false,
+          "z": "23"
+        },
+        "panel": {
+          "x": 498,
+          "y": 30,
+          "width": 302,
+          "height": 330,
+          "hidden": false,
+          "z": "18"
+        },
+        "toggle": {
+          "x": 476,
+          "y": 38,
+          "width": 22,
+          "height": 44,
+          "hidden": false,
+          "z": "27"
+        },
+        "logCount": 0,
+        "logPointer": [
+          "none"
+        ],
+        "eventAnchor": null,
+        "fleetAnchor": null,
+        "layoutCount": 6
+      }
+    },
+    "eventInput": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "beforeWorld": {
+      "save": "847f042332711d9656efa3aa60d7f6b6a51d592dcf0114b47432b215585d950a",
+      "rng": 1454159553,
+      "cam": "[{\"x\":2608.8520660115205,\"y\":1501.7673212365207,\"z\":0.4},null,null]",
+      "speed": 0
+    },
+    "empty": {
+      "event": {
+        "x": 227,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 542,
+        "y": 30,
+        "width": 302,
+        "height": 360,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 520,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "one": {
+      "event": {
+        "x": 227,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 118.0625,
+        "height": 16.875,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 542,
+        "y": 30,
+        "width": 302,
+        "height": 360,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 520,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 1,
+      "logPointer": [
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "six": {
+      "event": {
+        "x": 227,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 320.71875,
+        "height": 95.25,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 542,
+        "y": 30,
+        "width": 302,
+        "height": 360,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 520,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 4,
+      "logPointer": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "hits": {
+      "map": {
+        "x": 180,
+        "y": 46,
+        "hit": "map"
+      },
+      "fleet": {
+        "x": 40,
+        "y": 38,
+        "hit": "39"
+      },
+      "event": {
+        "x": 264,
+        "y": 38,
+        "hit": "1"
+      }
+    },
+    "removed": {
+      "event": {
+        "x": 227,
+        "y": 36,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 38,
+        "y": 36,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 36,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 542,
+        "y": 30,
+        "width": 302,
+        "height": 360,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 520,
+        "y": 38,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "mapInput": true,
+    "fleetInput": true,
+    "eventInput": true
+  },
+  {
+    "width": 915,
+    "height": 412,
+    "touch": true,
+    "beforeWorld": {
+      "save": "847f042332711d9656efa3aa60d7f6b6a51d592dcf0114b47432b215585d950a",
+      "rng": 1454159553,
+      "cam": "[{\"x\":2608.8520660115205,\"y\":1501.7673212365207,\"z\":0.4},null,null]",
+      "speed": 0
+    },
+    "empty": {
+      "event": {
+        "x": 265,
+        "y": 40,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 40,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 40,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 613,
+        "y": 34,
+        "width": 302,
+        "height": 378,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 591,
+        "y": 42,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "one": {
+      "event": {
+        "x": 265,
+        "y": 40,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 40,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 40,
+        "width": 118.0625,
+        "height": 16.875,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 613,
+        "y": 34,
+        "width": 302,
+        "height": 378,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 591,
+        "y": 42,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 1,
+      "logPointer": [
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "six": {
+      "event": {
+        "x": 265,
+        "y": 40,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 40,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 40,
+        "width": 347.6875,
+        "height": 95.25,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 613,
+        "y": 34,
+        "width": 302,
+        "height": 378,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 591,
+        "y": 42,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 4,
+      "logPointer": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "hits": {
+      "map": {
+        "x": 184,
+        "y": 50,
+        "hit": "map"
+      },
+      "fleet": {
+        "x": 44,
+        "y": 42,
+        "hit": "39"
+      },
+      "event": {
+        "x": 300,
+        "y": 42,
+        "hit": "1"
+      }
+    },
+    "removed": {
+      "event": {
+        "x": 265,
+        "y": 40,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 40,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 40,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 613,
+        "y": 34,
+        "width": 302,
+        "height": 378,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 591,
+        "y": 42,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 4
+    },
+    "mapInput": true,
+    "fleetInput": true,
+    "eventInput": true
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "touch": false,
+    "beforeWorld": {
+      "save": "847f042332711d9656efa3aa60d7f6b6a51d592dcf0114b47432b215585d950a",
+      "rng": 1454159553,
+      "cam": "[{\"x\":2608.8520660115205,\"y\":1501.7673212365207,\"z\":0.4},null,null]",
+      "speed": 0
+    },
+    "empty": {
+      "event": {
+        "x": 447,
+        "y": 44,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 44,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 44,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 970,
+        "y": 38,
+        "width": 310,
+        "height": 682,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 948,
+        "y": 46,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 3
+    },
+    "one": {
+      "event": {
+        "x": 447,
+        "y": 44,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 44,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 44,
+        "width": 118.0625,
+        "height": 16.875,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 970,
+        "y": 38,
+        "width": 310,
+        "height": 682,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 948,
+        "y": 46,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 1,
+      "logPointer": [
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 3
+    },
+    "six": {
+      "event": {
+        "x": 447,
+        "y": 44,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 44,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 44,
+        "width": 307.1875,
+        "height": 95.25,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 970,
+        "y": 38,
+        "width": 310,
+        "height": 682,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 948,
+        "y": 46,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 4,
+      "logPointer": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 3
+    },
+    "hits": {
+      "map": {
+        "x": 184,
+        "y": 54,
+        "hit": "map"
+      },
+      "fleet": {
+        "x": 44,
+        "y": 46,
+        "hit": "39"
+      },
+      "event": null
+    },
+    "removed": {
+      "event": {
+        "x": 447,
+        "y": 44,
+        "width": 423,
+        "height": 38,
+        "hidden": false,
+        "z": "26"
+      },
+      "fleet": {
+        "x": 43,
+        "y": 44,
+        "width": 127,
+        "height": 40,
+        "hidden": false,
+        "z": "24"
+      },
+      "log": {
+        "x": 44,
+        "y": 44,
+        "width": 0,
+        "height": 0,
+        "hidden": false,
+        "z": "23"
+      },
+      "panel": {
+        "x": 970,
+        "y": 38,
+        "width": 310,
+        "height": 682,
+        "hidden": false,
+        "z": "18"
+      },
+      "toggle": {
+        "x": 948,
+        "y": 46,
+        "width": 22,
+        "height": 44,
+        "hidden": false,
+        "z": "27"
+      },
+      "logCount": 0,
+      "logPointer": [
+        "none"
+      ],
+      "eventAnchor": null,
+      "fleetAnchor": null,
+      "layoutCount": 3
+    },
+    "mapInput": true,
+    "fleetInput": true
+  }
+]

@@ -1,0 +1,13 @@
+PASS C 800×360
+PASS C 844×390
+AssertionError [ERR_ASSERTION]: 207 ≠ 263
+    at near (/workspace/Star-hud-log-event0/tests/browser-event-hud-konum0.cjs:45:32)
+    at stageC (/workspace/Star-hud-log-event0/tests/browser-event-hud-konum0.cjs:305:52)
+    at async run (/workspace/Star-hud-log-event0/tests/browser-event-hud-konum0.cjs:331:101) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

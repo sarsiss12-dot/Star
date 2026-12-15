@@ -1,0 +1,646 @@
+{
+ "results": [
+  {
+   "name": "FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 17685
+  },
+  {
+   "name": "FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit",
+   "status": "PASS",
+   "ms": 15251
+  },
+  {
+   "name": "FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz",
+   "status": "PASS",
+   "ms": 3587
+  },
+  {
+   "name": "FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir",
+   "status": "PASS",
+   "ms": 3994
+  },
+  {
+   "name": "EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez",
+   "status": "PASS",
+   "ms": 15799
+  },
+  {
+   "name": "FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir",
+   "status": "PASS",
+   "ms": 6521
+  },
+  {
+   "name": "EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır",
+   "status": "PASS",
+   "ms": 39600
+  },
+  {
+   "name": "HL kart sağ panel üzerinde tek host kabulü gönderir",
+   "status": "PASS",
+   "ms": 3271
+  }
+ ],
+ "metrics": {
+  "scen": "FQ",
+  "conf": {
+   "size": "s500",
+   "ai": 16,
+   "seed": 404,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 354,
+    "buildMs": 469,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 687,
+    "buildMs": 850,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-move",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     6,
+     6
+    ],
+    "mirrorEq": true,
+    "revMs": 635,
+    "buildMs": 724,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-move",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     5,
+     5
+    ],
+    "mirrorEq": true,
+    "revMs": 839,
+    "buildMs": 957,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "eh-teklif",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 636,
+    "buildMs": 728,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "eh-teklif",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 949,
+    "buildMs": 1226,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "eh-gizli",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 302,
+    "buildMs": 385,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "eh-gizli",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     7,
+     7
+    ],
+    "mirrorEq": true,
+    "revMs": 518,
+    "buildMs": 630,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-rejoin",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 816,
+    "buildMs": 895,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-rejoin",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 1037,
+    "buildMs": 1202,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-destroyed",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     10,
+     10
+    ],
+    "mirrorEq": true,
+    "revMs": 284,
+    "buildMs": 386,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "fq-destroyed",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     9,
+     9
+    ],
+    "mirrorEq": true,
+    "revMs": 605,
+    "buildMs": 781,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "eh-yeni-oda",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 79,
+    "buildMs": 97,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "eh-yeni-oda",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     1,
+     1
+    ],
+    "mirrorEq": true,
+    "revMs": 169,
+    "buildMs": 209,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "hl-teklif",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 619,
+    "buildMs": 677,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "hl-teklif",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 727,
+    "buildMs": 797,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "hl-karar",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     4,
+     4
+    ],
+    "mirrorEq": true,
+    "revMs": 502,
+    "buildMs": 513,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "hl-karar",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     3,
+     3
+    ],
+    "mirrorEq": true,
+    "revMs": 592,
+    "buildMs": 613,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 2,
+      "med": 28,
+      "p95": 28,
+      "max": 28
+     },
+     "longtask": {
+      "n": 20,
+      "med": 64,
+      "p95": 94,
+      "max": 94
+     },
+     "heapMB": 28,
+     "dom": 811,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 3,
+       "med": 149.2,
+       "p95": 177.7,
+       "max": 177.7
+      },
+      "refresh": {
+       "n": 1,
+       "med": 5,
+       "p95": 5,
+       "max": 5
+      },
+      "longtask": {
+       "n": 16,
+       "med": 67,
+       "p95": 96,
+       "max": 96
+      },
+      "builds": 3,
+      "deltas": 3,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 20,
+      "dom": 770,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 34,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 4,
+       "med": 103.9,
+       "p95": 132.4,
+       "max": 132.4
+      },
+      "refresh": {
+       "n": 2,
+       "med": 42.7,
+       "p95": 42.7,
+       "max": 42.7
+      },
+      "longtask": {
+       "n": 19,
+       "med": 71,
+       "p95": 94,
+       "max": 94
+      },
+      "builds": 4,
+      "deltas": 3,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 21,
+      "dom": 771,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 30,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 7099,
+  "actualWorld": {
+   "seed": 404,
+   "size": "s500",
+   "systems": 500,
+   "states": 19
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "fleetQuick": {
+   "emp": {
+    "H": 0,
+    "B": 1,
+    "C": 2
+   },
+   "fixture": {
+    "H": {
+     "id": 92,
+     "other": 93,
+     "target": 131
+    },
+    "B": {
+     "id": 94,
+     "other": 95,
+     "target": 415
+    },
+    "C": {
+     "id": 96,
+     "other": 97,
+     "target": 149
+    }
+   },
+   "local": {
+    "H": {
+     "id": 92,
+     "cam": {
+      "x": 12771.797509873344,
+      "y": 8828.412037247062,
+      "z": 0.4,
+      "pan": null,
+      "aim": null
+     },
+     "clicks": [
+      true,
+      true
+     ],
+     "localSaveSame": true
+    },
+    "B": {
+     "id": 94,
+     "cam": {
+      "x": 5334.763082758374,
+      "y": 11691.249468084385,
+      "z": 0.4,
+      "pan": null,
+      "aim": null
+     },
+     "clicks": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "localSaveSame": true
+    },
+    "C": {
+     "id": 96,
+     "cam": {
+      "x": 1134.6313317863296,
+      "y": 7290.035213324451,
+      "z": 0.4,
+      "pan": null,
+      "aim": null
+     },
+     "clicks": [
+      true,
+      true
+     ],
+     "localSaveSame": true
+    }
+   },
+   "pure": {
+    "before": {
+     "sha": "fdbe2692f50fd706fc2d60f4429e58fea5b5758e08687ba6fca833d3a091acae",
+     "rng": -824994532
+    },
+    "after": {
+     "sha": "fdbe2692f50fd706fc2d60f4429e58fea5b5758e08687ba6fca833d3a091acae",
+     "rng": -824994532
+    },
+    "seq0": [
+     0,
+     0
+    ],
+    "seq1": [
+     0,
+     0
+    ]
+   },
+   "move": {
+    "id": 94,
+    "target": 415,
+    "point": {
+     "x": 400,
+     "y": 180
+    },
+    "seq0": 0,
+    "seq1": 1,
+    "rev": {
+     "B": {
+      "e": 1,
+      "rev": 6,
+      "revMs": 635,
+      "buildMs": 724
+     },
+     "C": {
+      "e": 2,
+      "rev": 5,
+      "revMs": 839,
+      "buildMs": 957
+     }
+    }
+   },
+   "hud": {
+    "prefs": [
+     "{\"position\":[0.43541944074567246,0.2727272727272727],\"opacity\":45}",
+     "{\"position\":[0,0.34545454545454546],\"opacity\":100}",
+     "25"
+    ],
+    "eventBefore": {
+     "x": 207,
+     "y": 36,
+     "width": 423,
+     "height": 90
+    },
+    "fleetBefore": {
+     "x": 43,
+     "y": 36,
+     "width": 127,
+     "height": 40
+    },
+    "placement": {
+     "pane": {
+      "x": 498,
+      "y": 30,
+      "width": 302,
+      "height": 330
+     },
+     "open": {
+      "x": 370,
+      "y": 111,
+      "width": 423,
+      "height": 90
+     },
+     "closed": {
+      "x": 370,
+      "y": 111,
+      "width": 423,
+      "height": 90
+     },
+     "reopened": {
+      "x": 370,
+      "y": 111,
+      "width": 423,
+      "height": 90
+     }
+    },
+    "pure": true,
+    "hostStable": true,
+    "seq": [
+     1,
+     0
+    ],
+    "offerIds": {
+     "B": 1,
+     "C": 2
+    },
+    "sameRoom": true,
+    "newRoom": {
+     "localPrefs": true,
+     "sameOffer": true,
+     "once": true,
+     "replay": "rejected",
+     "before": [
+      500,
+      500
+     ],
+     "after": [
+      493,
+      507
+     ]
+    },
+    "panelDecision": {
+     "layers": {
+      "over": "noteQuick",
+      "under": true
+     },
+     "before": [
+      3,
+      0
+     ],
+     "after": [
+      4,
+      0
+     ],
+     "paid": [
+      484,
+      516
+     ],
+     "lowerClicks": 0,
+     "replay": "rejected"
+    }
+   },
+   "reconnect": {
+    "before": {
+     "e": 1,
+     "rev": 7
+    },
+    "after": {
+     "e": 1,
+     "rev": 9
+    },
+    "samePlayer": true,
+    "destroyed": true
+   }
+  },
+  "errors": []
+ }
+}

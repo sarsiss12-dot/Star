@@ -102,8 +102,9 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     evidence.move={id,target,point,seq0,seq1,rev};
   });
 
-  const prefs=p=>p.evaluate(()=>[localStorage.getItem('stars:eventHud'),localStorage.getItem('stars:fleetHud')]);
   const hudOn=process.env.MP8_FQHUD==='1';
+  const hudLogOn=process.env.MP8_HUD_LOG==='1';
+  const prefs=p=>p.evaluate(()=>[localStorage.getItem('stars:eventHud'),localStorage.getItem('stars:fleetHud'),localStorage.getItem('stars:alertOpacity')]);
   const offerStatus=id=>pg.H.evaluate(id=>MP1Host.host.dip.offers.find(o=>o.id===id)?.status,id);
   const beforeHide=(n,i)=>pg[n].evaluate(i=>G.inbox.some(x=>x.key==='mp71:'+i&&!x.hidden),i);
   let offerIds;
@@ -141,8 +142,24 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     const otherBefore=await Promise.all([prefs(pg.H),prefs(pg.C)]);
     const bounds=id=>b.locator(id).boundingBox();
     const e0=await bounds('#eventHud'),f0=await bounds('#fleetHud');
-    await move(b,'#eventHudGrip',0,75,true);
+    const hand=await bounds('#eventHudGrip');
+    const dx=hudLogOn?b.viewportSize().width-26-(hand.x+hand.width/2):0;
+    await move(b,'#eventHudGrip',dx,75,true);
     await wait(b,y=>$('eventHud').getBoundingClientRect().top>=y+45,e0.y);
+    let panelPlacement;
+    if(hudLogOn){
+      const pane=await bounds('#sidebar'),open=await bounds('#eventHud');
+      assert(open.x+open.width>pane.x+35,'Misafir olayı sağ panelin üzerinde');
+      await b.locator('#sbToggle').press('Enter');
+      await wait(b,()=>$('sidebar').classList.contains('off'));
+      const closed=await bounds('#eventHud');
+      await b.locator('#sbToggle').press('Enter');
+      await wait(b,()=>!$('sidebar').classList.contains('off'));
+      const reopened=await bounds('#eventHud');
+      assert.deepEqual(open,closed);assert.deepEqual(open,reopened);
+      await b.evaluate(()=>{for(let i=0;i<6;i++)UI.alert('B yerel log sınaması '+i);});
+      panelPlacement={pane,open,closed,reopened};
+    }
     await move(b,'#fleetHudGrip',0,95,true);
     await wait(b,y=>$('fleetHud').getBoundingClientRect().top>=y+70,f0.y);
     await wait(b,()=>localStorage.getItem('stars:eventHud')&&localStorage.getItem('stars:fleetHud'));
@@ -152,6 +169,10 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     const slider=await opacity.boundingBox();assert(slider);
     await opacity.tap({position:{x:Math.round(slider.width/3),y:Math.round(slider.height/2)}});
     assert(Number(await opacity.inputValue())<100);
+    if(hudLogOn){
+      await b.locator('#alertOpacity').press('Home');
+      await wait(b,()=>localStorage.getItem('stars:alertOpacity')==='25');
+    }
     await tap(b,'#modal .mhd [data-a="closem"]');
     await wait(b,()=>JSON.parse(localStorage.getItem('stars:eventHud')).opacity<100);
     assert.equal(JSON.parse((await prefs(b))[1]).opacity,100);
@@ -168,7 +189,7 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     assert.deepEqual(await hostWorld(),hostBefore);
     assert.deepEqual(await seq(),seq0);
     assert.equal(await offerStatus(offerIds.B),'pending');
-    evidence.hud={prefs:saved,eventBefore:e0,fleetBefore:f0,pure:true,hostStable:true,seq:seq0,offerIds};
+    evidence.hud={prefs:saved,eventBefore:e0,fleetBefore:f0,placement:panelPlacement,pure:true,hostStable:true,seq:seq0,offerIds};
   });
 
   await test('FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir',async()=>{
@@ -253,5 +274,46 @@ module.exports=async({test,pg,metrics,sleep,shot,wait,tap,settle,syncCheck,advan
     assert.notEqual(replay.status,'ok');assert.notEqual(replay.status,'no-reply');
     assert.deepEqual(await stocks(),after);
     evidence.hud.newRoom={localPrefs:true,sameOffer:true,once:true,replay:replay.status,before,after};
+  });
+  if(hudOn&&hudLogOn)await test('HL kart sağ panel üzerinde tek host kabulü gönderir',async()=>{
+    const b=pg.B,h=pg.H;
+    await b.evaluate(()=>{UI.closeModal();UI.tab('intel');});
+    await b.locator('#sbResize').press('Home');
+    const created=await h.evaluate(id=>{
+      const before=[G.p.res.etk,G.emps[id].res.etk],result=MP1Host.host.local({kind:'offer',to:id,give:[{t:'res',r:'etk',v:9}],want:[]});
+      if(!result.ok)throw new Error(JSON.stringify(result));
+      return {before,id:MP1Host.host.dip.offers.at(-1).id};
+    },emp.B);
+    await syncCheck('hl-teklif');
+    await wait(b,id=>G.inbox.some(n=>n.key==='mp71:'+id&&!n.hidden),created.id);
+    const uid=await b.evaluate(id=>G.inbox.find(n=>n.key==='mp71:'+id).uid,created.id);
+    const accept=b.locator('#inbox [data-a="noteQuick"][data-x="'+uid+':y"]');
+    await accept.waitFor();await accept.scrollIntoViewIfNeeded();
+    const button=await accept.boundingBox();assert(button);
+    const point={x:button.x+button.width/2,y:button.y+button.height/2};
+    const layers=await b.evaluate(({x,y})=>{
+      const side=$('sidebar'),r=side.getBoundingClientRect();
+      const under=document.createElement('button');under.id='hudMpBelow';under.dataset.a='route';under.textContent='Alt panel rota';
+      under.style.cssText='position:absolute;width:44px;height:36px;left:'+(x-r.left-22)+'px;top:'+(y-r.top-18)+'px';
+      side.appendChild(under);
+      window.hudBelowClicks=0;
+      under.addEventListener('click',()=>hudBelowClicks++);
+      return {over:document.elementFromPoint(x,y)?.closest('[data-a]')?.dataset.a,under:document.elementsFromPoint(x,y).includes(under)};
+    },point);
+    assert.deepEqual(layers,{over:'noteQuick',under:true});
+    const before=await seq(),view=await camera(b);
+    await b.touchscreen.tap(point.x,point.y);
+    await wait(h,id=>MP1Host.host.dip.offers.find(o=>o.id===id)?.status==='accepted',created.id);
+    const after=await seq();
+    assert.deepEqual(after,[before[0]+1,before[1]]);
+    const paid=await h.evaluate(id=>[G.p.res.etk,G.emps[id].res.etk],emp.B);
+    assert.deepEqual(paid,created.before.map((n,i)=>n+(i===0?-9:9)));
+    assert.equal(await b.evaluate(()=>hudBelowClicks),0);
+    assert.deepEqual(await camera(b),view);
+    const replay=await cmd('B',{kind:'respond',offer:created.id,action:'accept'});
+    assert.notEqual(replay.status,'ok');assert.notEqual(replay.status,'no-reply');
+    assert.deepEqual(await h.evaluate(id=>[G.p.res.etk,G.emps[id].res.etk],emp.B),paid);
+    evidence.hud.panelDecision={layers,before,after,paid,lowerClicks:0,replay:replay.status};
+    await syncCheck('hl-karar');
   });
 };

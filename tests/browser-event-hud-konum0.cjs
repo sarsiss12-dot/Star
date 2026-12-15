@@ -300,7 +300,13 @@ async function stageC(page,touch){
  await drag(page,'eventHudGrip',fBefore.x-eBefore.x,fBefore.y-eBefore.y,{touch});await settled(page);
  const constrained=await safe();
  assert.equal(await page.evaluate(()=>localStorage.getItem('stars:fleetHud')),fPref);
- near(constrained.fleet.x,fBefore.x);near(constrained.fleet.y,fBefore.y);
+ near(constrained.event.x,fBefore.x);
+ await page.evaluate(()=>{window.hudCNotes=G.inbox;G.inbox=[];UI.drawInbox();});
+ await page.locator('#eventHud').waitFor({state:'hidden'});await settled(page);
+ const freed=await fleet();near(freed.x,fBefore.x);near(freed.y,fBefore.y);
+ await page.evaluate(()=>{G.inbox=window.hudCNotes;UI.drawInbox();});
+ await page.locator('#inbox .nCard').nth(5).waitFor({state:'attached'});await settled(page);
+ assert.deepEqual(await safe(),constrained);
  assert.equal(await cam(),originalCam);assert.deepEqual(await snapshot(),save);
  await page.screenshot({path:path.join(out,'c-'+page.viewportSize().width+'x'+page.viewportSize().height+'.png')});
  await page.evaluate(()=>UI.saveMenu());

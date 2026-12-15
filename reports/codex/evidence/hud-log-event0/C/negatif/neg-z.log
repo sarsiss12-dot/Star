@@ -1,0 +1,14 @@
+PASS B 640×360
+AssertionError [ERR_ASSERTION]: Yanlış katmanda alt panel eylemi işlendi
+
+1 !== 0
+
+    at decisions (/workspace/Star-hud-log-event0/tests/browser-hud-log-event0.cjs:380:34)
+    at async main (/workspace/Star-hud-log-event0/tests/browser-hud-log-event0.cjs:522:27) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

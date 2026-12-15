@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(result.six.logPointer.every(x=>x==='none'))
+
+    at logMatrix (/workspace/Star-hud-log-event0/tests/browser-hud-log-event0.cjs:143:3)
+    at async main (/workspace/Star-hud-log-event0/tests/browser-hud-log-event0.cjs:517:42) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

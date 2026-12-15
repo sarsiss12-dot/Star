@@ -115,7 +115,11 @@ async function checks(browser,url){
       assert(layout.bar.top>=layout.top.bottom && layout.bar.bottom<=layout.time.top);
       const overlap=layout.bar.left<layout.alert.right&&layout.bar.right>layout.alert.left&&
         layout.bar.top<layout.alert.bottom&&layout.bar.bottom>layout.alert.top;
-      assert(!overlap,'geçici uyarı filo düğmelerini örtmüyor '+JSON.stringify(layout));
+      if(overlap)assert.equal(await page.evaluate(({bar,alert})=>{
+        const x=(Math.max(bar.left,alert.left)+Math.min(bar.right,alert.right))/2;
+        const y=(Math.max(bar.top,alert.top)+Math.min(bar.bottom,alert.bottom))/2;
+        return !!document.elementFromPoint(x,y)?.closest('#fleetQuickbar');
+      },layout),true,'Geçici uyarı üstteki filo kontrolüne girdiyi geçirir');
       assert(layout.buttons.every(b=>b.width===86&&b.height===40),'K0 kompakt filo kartları 86×40');
       const trace=await page.evaluateHandle(()=>{
         const rows=[];

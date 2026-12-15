@@ -11387,28 +11387,43 @@ const WarCoal={st:null,req:0,last:0,view:null,
   const event=$('eventHud'),safe=$('hudSafe'),sidebar=$('sidebar'),toast=$('mapToast');
   if(!event||!safe||!sidebar)return;
   const items=[];
-  const controls=['topbar','timepod','tools','sbToggle','alerts','mapToast'].map($).filter(Boolean);
+  const controls=['topbar','timepod','tools','sbToggle','mapToast'].map($).filter(Boolean);
   const clampTo=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
   const write=(el,name,value)=>{if(el.style.getPropertyValue(name)!==value)el.style.setProperty(name,value);};
   const rect=el=>el.getBoundingClientRect();
-  const shown=el=>{const r=rect(el);return r.width>0&&r.height>0?r:null;};
   const intersects=(x,y,w,h,r)=>x<r.right+4&&x+w>r.left-4&&y<r.bottom+4&&y+h>r.top-4;
   const suppressedClicks=new Set();
   let layoutFrame=0,gesture=null;
 
-  function area(){
-    const edge=rect(safe),right=rect(sidebar),toggle=rect($('sbToggle'));
+  function area(viewport=false){
+    const edge=rect(safe);
     const x=Math.max(edge.left+6,rect($('tools')).right+5);
     const y=Math.max(edge.top+6,rect($('topbar')).bottom+6);
-    const r=Math.min(edge.right-6,sidebar.classList.contains('off')?toggle.left-4:right.left-4);
+    const r=viewport?edge.right-6:Math.min(edge.right-6,rect(sidebar.classList.contains('off')?$('sbToggle'):sidebar).left-4);
     const bottom=Math.min(edge.bottom-6,rect($('timepod')).top-5);
     return {x,y,w:Math.max(0,r-x),h:Math.max(0,bottom-y)};
+  }
+
+  function placeEvent(a,toastBox){
+    const w=Math.min(events.width,a.w),target=events.point||events.pref.position;
+    const x=a.x+clampTo(target?a.w*target[0]:(a.w-w)/2,0,a.w-w);
+    // Kart sayısından bağımsız bir başlangıç konumu ve en az bir okunabilir seçim alanı.
+    const scale=Number(getComputedStyle($('inbox')).zoom)||1;
+    const maxY=a.y+Math.max(0,a.h-Math.ceil(112*scale));
+    let y=clampTo(a.y+(target?a.h*target[1]:0),a.y,maxY);
+    if(toastBox&&x<toastBox.right+4&&x+w>toastBox.left-4&&y<toastBox.bottom+4)
+      y=Math.min(maxY,toastBox.bottom+4);
+    write(event,'--hud-x',Math.round(x)+'px');
+    write(event,'--hud-y',Math.round(y)+'px');
+    write(event,'--hud-width',Math.floor(w)+'px');
+    write(event,'--hud-height',Math.max(0,Math.floor(a.y+a.h-y))+'px');
+    return {left:Math.round(x),right:Math.round(x)+Math.floor(w),top:Math.round(y),bottom:Math.round(y)+rect(event).height};
   }
 
   function place(item,a,avoid){
     const {width:w,height:h}=rect(item.el),maxX=a.x+Math.max(0,a.w-w),maxY=a.y+Math.max(0,a.h-h);
     const target=item.point||item.pref.position;
-    const x=clampTo(target?a.x+a.w*target[0]:item.center?(a.x+maxX)/2:a.x,a.x,maxX);
+    const x=clampTo(target?a.x+a.w*target[0]:a.x,a.x,maxX);
     const y=clampTo(target?a.y+a.h*target[1]:a.y,a.y,maxY);
     const xs=[x],ys=[y];
     for(const r of avoid){
@@ -11427,30 +11442,38 @@ const WarCoal={st:null,req:0,last:0,view:null,
     layoutFrame=0;
     if(gesture?.handle===stash)write(event,'--hud-slide',Math.round(gesture.dx)+'px');
     if(gesture?.scrolling)gesture.strip.scrollLeft=gesture.scrollTo;
-    const a=area();
-    if(!a.w||!a.h)return;
-    const alerts=$('alerts'),alertBox=alerts.childElementCount&&shown(alerts);
-    const avoid=alertBox?[alertBox]:[];
+    if(event.hidden&&fleets.el.hidden)return;
+    let toastBox=null;
     const style=getComputedStyle(toast);
     if(toast.classList.contains('show')||style.visibility==='visible'){
       const r=rect(toast);
       const y=style.transform==='none'?0:new DOMMatrixReadOnly(style.transform).m42*(Number(style.zoom)||1);
       // Geçiş sırasında hem bugünkü hem de tamamlanmış toast konumunu ayır.
-      avoid.push({left:r.left,right:r.right,top:Math.min(r.top,r.top-y),bottom:Math.max(r.bottom,r.bottom-y)});
+      toastBox={left:r.left,right:r.right,top:Math.min(r.top,r.top-y),bottom:Math.max(r.bottom,r.bottom-y)};
     }
-    for(const item of [fleets,events]){
-      if(item.el.hidden)continue;
-      write(item.el,'--hud-width',Math.floor(Math.min(item.width,a.w))+'px');
-      write(item.el,'--hud-height',Math.floor(a.h)+'px');
-      place(item,a,avoid);
-      const r=shown(item.el);if(r)avoid.push(r);
+    let eventBox=null;
+    if(!event.hidden){
+      const a=area(true);
+      if(a.w&&a.h)eventBox=placeEvent(a,toastBox);
+    }
+    if(!fleets.el.hidden){
+      const a=area();
+      if(!a.w||!a.h)return;
+      write(fleets.el,'--hud-width',Math.floor(Math.min(fleets.width,a.w))+'px');
+      place(fleets,a,[toastBox,eventBox].filter(Boolean));
     }
   }
   function schedule(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layout);}
   const resize=new ResizeObserver(schedule);
   for(const el of [safe,sidebar,...controls])resize.observe(el);
-  const appearance=new MutationObserver(schedule);
-  for(const el of [sidebar,toast,document.documentElement])appearance.observe(el,{attributes:true,attributeFilter:['class','data-ui-scaled','style']});
+  const root=document.documentElement;
+  let uiScale=root.style.getPropertyValue('--ui-scale');
+  const appearance=new MutationObserver(changes=>{
+    const scale=root.style.getPropertyValue('--ui-scale');
+    if(scale!==uiScale||changes.some(change=>change.target!==root||change.attributeName!=='style'))schedule();
+    uiScale=scale;
+  });
+  for(const el of [sidebar,toast,root])appearance.observe(el,{attributes:true,attributeFilter:['class','data-ui-scaled','style']});
   toast.addEventListener('transitionend',e=>{if(e.propertyName==='visibility')schedule();});
   addEventListener('resize',schedule);
   sidebar.addEventListener('transitionend',schedule);
@@ -11490,7 +11513,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
       const button=strip&&fleetButton(e);
       if(!e.isPrimary||e.button!==0||item.el.hidden||strip&&!button)return;
       if(gesture)finish(false);
-      const left=rect(item.el),a=area();
+      const left=rect(item.el),a=area(item.viewport);
       const g=gesture={item,handle,id:e.pointerId,x:e.clientX,y:e.clientY,left:left.left,top:left.top,a,strip,button,
         ready:!strip&&e.pointerType==='mouse',started:false,timer:0};
       if(strip)g.scrollFrom=strip.scrollLeft;
@@ -11533,7 +11556,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
     handle.addEventListener('keydown',e=>{
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},dir=dirs[e.key];
       if(!dir)return;
-      const r=rect(item.el),a=area(),step=e.shiftKey?64:16;
+      const r=rect(item.el),a=area(item.viewport),step=e.shiftKey?64:16;
       e.preventDefault();e.stopPropagation();
       item.pref.position=normalized(a,r.left+dir[0]*step,r.top+dir[1]*step);
       save(item);schedule();
@@ -11552,8 +11575,8 @@ const WarCoal={st:null,req:0,last:0,view:null,
   addEventListener('blur',()=>finish(false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(false);});
 
-  function register(el,handle,{key,label,width,center=false}){
-    const item={el,key,label,width,center,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
+  function register(el,handle,{key,label,width,viewport=false}){
+    const item={el,key,label,width,viewport,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
     items.push(item);resize.observe(el);bindMovement(item,handle);
     storeGet(key).then(raw=>{
       if(!raw||item.edited)return;
@@ -11564,7 +11587,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
     }).catch(()=>{});
     return item;
   }
-  const events=register(event,$('eventHudGrip'),{key:'stars:eventHud',label:'Event',width:423,center:true});
+  const events=register(event,$('eventHudGrip'),{key:'stars:eventHud',label:'Event',width:423,viewport:true});
   const stash=$('eventHudStash');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function slideNotices(accept){
