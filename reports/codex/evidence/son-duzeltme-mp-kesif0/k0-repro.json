@@ -1,0 +1,105 @@
+{
+ "root": "mk0",
+ "day": 39.5,
+ "midMonth": true,
+ "move": {
+  "f": 4,
+  "from": 27,
+  "to": 40
+ },
+ "halfSteps": 19,
+ "newlyVisibleNotSeen": {
+  "B": 0,
+  "C": 1
+ },
+ "load": {
+  "same": {
+   "ok": true
+  },
+  "fresh": {
+   "ok": true
+  }
+ },
+ "save8": {
+  "N": "3b52fe31bad0b369",
+  "R_samePage": "15fd547b89c09139",
+  "R_afterResumeHost": "15fd547b89c09139",
+  "R2": "15fd547b89c09139",
+  "Rf_freshPage": "3b52fe31bad0b369",
+  "Rf_afterHost": "3b52fe31bad0b369"
+ },
+ "equal": {
+  "R": false,
+  "R2": false,
+  "Rf": true
+ },
+ "rng": {
+  "N": -1265006718,
+  "R": -1265006718,
+  "eq": true
+ },
+ "memory": {
+  "N": [
+   {
+    "id": 1,
+    "seen": 100,
+    "chart": 3,
+    "hab": 1,
+    "own": 100,
+    "ownSha": 781
+   },
+   {
+    "id": 3,
+    "seen": 3,
+    "chart": 2,
+    "hab": 1,
+    "own": 3,
+    "ownSha": 24
+   }
+  ],
+  "R": [
+   {
+    "id": 1,
+    "seen": 100,
+    "chart": 3,
+    "hab": 2,
+    "own": 100,
+    "ownSha": 780
+   },
+   {
+    "id": 3,
+    "seen": 4,
+    "chart": 3,
+    "hab": 2,
+    "own": 4,
+    "ownSha": 32
+   }
+  ],
+  "Rf": [
+   {
+    "id": 1,
+    "seen": 100,
+    "chart": 3,
+    "hab": 1,
+    "own": 100,
+    "ownSha": 781
+   },
+   {
+    "id": 3,
+    "seen": 3,
+    "chart": 2,
+    "hab": 1,
+    "own": 3,
+    "ownSha": 24
+   }
+  ]
+ },
+ "firstDiffR": [
+  ".sys.45.se.1",
+  ".sys.45.nc",
+  ".emps.1.mapHabitats.48",
+  ".emps.1.mapOwners.0",
+  ".emps.3.mapHabitats.89",
+  ".emps.3.mapOwners.45"
+ ]
+}
