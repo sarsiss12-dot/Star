@@ -11387,7 +11387,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   const event=$('eventHud'),safe=$('hudSafe'),sidebar=$('sidebar'),toast=$('mapToast');
   if(!event||!safe||!sidebar)return;
   const items=[];
-  const controls=['topbar','timepod','tools','sbToggle','alerts','mapToast'].map($).filter(Boolean);
+  const controls=['topbar','timepod','tools','sbToggle','mapToast'].map($).filter(Boolean);
   const clampTo=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
   const write=(el,name,value)=>{if(el.style.getPropertyValue(name)!==value)el.style.setProperty(name,value);};
   const rect=el=>el.getBoundingClientRect();
@@ -11429,8 +11429,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
     if(gesture?.scrolling)gesture.strip.scrollLeft=gesture.scrollTo;
     const a=area();
     if(!a.w||!a.h)return;
-    const alerts=$('alerts'),alertBox=alerts.childElementCount&&shown(alerts);
-    const avoid=alertBox?[alertBox]:[];
+    const avoid=[];
     const style=getComputedStyle(toast);
     if(toast.classList.contains('show')||style.visibility==='visible'){
       const r=rect(toast);
@@ -11449,8 +11448,14 @@ const WarCoal={st:null,req:0,last:0,view:null,
   function schedule(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layout);}
   const resize=new ResizeObserver(schedule);
   for(const el of [safe,sidebar,...controls])resize.observe(el);
-  const appearance=new MutationObserver(schedule);
-  for(const el of [sidebar,toast,document.documentElement])appearance.observe(el,{attributes:true,attributeFilter:['class','data-ui-scaled','style']});
+  const root=document.documentElement;
+  let uiScale=root.style.getPropertyValue('--ui-scale');
+  const appearance=new MutationObserver(changes=>{
+    const scale=root.style.getPropertyValue('--ui-scale');
+    if(scale!==uiScale||changes.some(change=>change.target!==root||change.attributeName!=='style'))schedule();
+    uiScale=scale;
+  });
+  for(const el of [sidebar,toast,root])appearance.observe(el,{attributes:true,attributeFilter:['class','data-ui-scaled','style']});
   toast.addEventListener('transitionend',e=>{if(e.propertyName==='visibility')schedule();});
   addEventListener('resize',schedule);
   sidebar.addEventListener('transitionend',schedule);

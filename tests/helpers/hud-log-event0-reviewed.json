@@ -1,0 +1,10 @@
+{
+  "beforeSha256": "973a938b1b561ac4ec7a65e8dba0f8026306a6c95a81e1a25d9b99f918b90866",
+  "afterSha256": "49eb01927d8d3be353f727558e5acfc691a3573f925550a63ebcfa1e62d7bffb",
+  "hunks": [
+    {
+      "before": "\n/* Geçici mesajlar haritanın üstünde, karar kartlarının altında kalır. */\n#alerts{position:fixed;left:44px;top:calc(var(--top) + 6px);z-index:25;pointer-events:none;\n  display:flex;flex-direction:column;gap:2px;max-width:38%;opacity:var(--alert-opacity,1)}",
+      "after": "\n/* Kısa loglar filo ve olay kontrollerinin altında kalan görsel katmandır. */\n#alerts,#alerts *{pointer-events:none}\n#alerts{position:fixed;left:44px;top:calc(var(--top) + 6px);z-index:23;\n  display:flex;flex-direction:column;gap:2px;max-width:38%;opacity:var(--alert-opacity,1)}"
+    }
+  ]
+}
