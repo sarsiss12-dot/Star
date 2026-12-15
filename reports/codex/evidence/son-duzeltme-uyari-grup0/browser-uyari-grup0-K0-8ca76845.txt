@@ -1,0 +1,3 @@
+FAIL 844×390 — rozet gizli borsa kartlarını sayıyor: 25
+FAIL 1280×720 — rozet gizli borsa kartlarını sayıyor: 25
+GEÇEN: 0 KALAN: 2
