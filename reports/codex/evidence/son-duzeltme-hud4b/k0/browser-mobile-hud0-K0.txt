@@ -1,0 +1,20 @@
+PASS 640×360 · çubuk / ilk rota emri / olay önceliği / opaklık
+PASS 800×360 · çubuk / ilk rota emri / olay önceliği / opaklık
+PASS 915×412 · çubuk / ilk rota emri / olay önceliği / opaklık
+AssertionError [ERR_ASSERTION]: çakışan olay kartı geçici bildirimlerin üzerinde
++ actual - expected
+
+  {
+    above: true,
++   overlap: false
+-   overlap: true
+  }
+
+    at run (<scratch>/h4b/tests/browser-mobile-hud0.cjs:124:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
