@@ -1,11 +1,19 @@
-# SON-DÜZELTME-UYARI0 · Parça 4A — ara devir (K0 tekrarı)
+# SON-DÜZELTME-UYARI0 · Parça 4A — devir
 
-- K0 = PR #122 `5631e43c`; dal `claude/stars-son-duzeltme-uyari0`. Repro `node research/son-duzeltme-uyari0/repro.cjs`
-  (kontrollü fikstür = `fed_harita_ticaret_ux0_notice_test`; gerçek `boardBid` / `boardReject`), çıktı `evidence/son-duzeltme-uyari0/k0-repro.json`.
-- Kök: `Commerce.boardNoticeSeed` yeni dünyada 30 günlük pencereyi yalnız (a) yerel insanın `G.inbox` borsa `war` kartlarından ve kayıtta
-  açık `UI._openNote`'tan, (b) MP'de uzak insanın oturum notlarının son 12'sinden kurar. Kartı iz bırakmadan kaldıran yollar: açılan kartın
-  ardından başka kartın açılması (`_openNote` yer değiştirir), 6 görünür kart taşması (`UI.notify` en eskiyi atar); uzak insanda 12'den fazla
-  yeni not. Bu üç yolda kayıt → yükleme sonrası 10. günde aynı kişi + ilan + neden uyarısı yeniden gösterilir; yüklemesiz aynı oturumda gösterilmez.
-- Kontrol (K0 doğru): açılmamış kart, yalnız açılmış (kayıtta `_openNote`), kaydırılmış (`hidden`, listede), uzak insanda ≤12 not.
-- Yan bulgu: açılan (`_openNote`) ve kaydırılan borsa kartı yüklemeden sonra yeniden görünür kart olur (`hidden` borsa için kayda girmez).
-- Defterde (`G.market.board`) ret / geçersiz / karşı teklif reddi gününü taşıyan alan yok (`B.born` doğuş, `B.at` son karşı teklif): tam günlü iz yok.
+- Dal `claude/stars-son-duzeltme-uyari0` (K0 = PR #122 `5631e43c`). Commit 1 `46fbeee5` K0 repro, commit 2 rapor ve kanıt. Taslak PR
+  `claude/stars-son-duzeltme-mp-kesif0` dalına. Sonuç `reports/codex/SON-DUZELTME-UYARI0-SONUC.md`. **Ürün kodu değişmedi.**
+- Durum: BLOCKER. Açılmış uyarının yükleme sonrası tekrarı üç gerçek yolda kanıtlandı:
+  - açılan kartın ardından başka kart açılması;
+  - 6 kart taşması;
+  - uzak insanda 12'den fazla not.
+
+  Mevcut kalıcı kayıtlarda uygun iz yok. Önerilen alan `G.market.board.told` (SONUC §5) kullanıcı onayı bekliyor.
+- Repro: `node research/son-duzeltme-uyari0/repro.cjs` (`STARS_ROOT=<kök>` ile başka kök). Fikstür `fed_harita_ticaret_ux0_notice_test` ile aynı.
+  Uzak insan notu `__mpCur.note(4,…)` ile, yeni oda MP.4 paket deseniyle.
+- Onaydan sonra:
+  - yazım tek yerde (`boardTell` `war` dalı), okuma `boardNoticeSeed`, doğrulama `boardRestore`;
+  - mirror beyaz listesine ekleme;
+  - eski kayıt ve paket için K0 kaynakları yedek kalır;
+  - p59 / p60 equivalence Save8 farkı tip (iii) olarak ayrılır.
+- Yan bulgu: açılan ve kaydırılan borsa kartı yüklemeden sonra görünür döner (`hidden` yalnız event / anomaly / chain için kayda girer); ayrı küçük karar.
+- Parça 4B başlatılmadı.
