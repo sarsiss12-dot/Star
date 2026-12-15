@@ -1916,7 +1916,11 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
       GalacticNews.emit=function(ev){const r=emit0.apply(this,arguments);try{root.__mpCur.newsFan(ev);}catch{}return r;};}
     const cur=()=>root.__mpCur,RH=e=>cur().remoteHuman(e),NOTE=(id,m,c)=>cur().note(id,m,c),ATH=(...a)=>cur().aiToHuman(...a),ST={get blockedAI(){return cur().stats.blockedAI;},set blockedAI(v){cur().stats.blockedAI=v;}};
     const vision0=updateVision;
-    updateVision=function(){const result=vision0.apply(this,arguments);for(const e of G.emps)if(RH(e)){
+    /* SON-DÜZELTME-MP-KESIF0 P3: motorun mark argümanı (varsayılan true; false = kayıt yüklemesinde yalnız görünüm) burada da geçerli.
+       Eskiden sarmalayıcı mark'ı yok sayıyordu: aynı sayfada önceki odanın koruması kuruluyken yüklenen kayıtta (loadWorld → deserialize →
+       updateVision(false)) uzak insanların seen / nativeChart / mapHabitats / mapOwners kaydı yükleme anındaki durumdan büyüyordu (temiz
+       sayfada yükleme eşitti). Gerçek gözlem (aylık adım, kurulum, mark true / argümansız) aynen. */
+    updateVision=function(mark){const result=vision0.apply(this,arguments);if(mark===undefined||mark)for(const e of G.emps)if(RH(e)){
       const ctx=humanVisionContext(e,true),k=humanMapKnowledge(e,ctx);for(const id of ctx.known)if(!G.sys[id].seen.includes(e.id))G.sys[id].seen.push(e.id);
       e.mapHabitats=k.habitats;e.mapOwners=k.owners;
     }return result;};
