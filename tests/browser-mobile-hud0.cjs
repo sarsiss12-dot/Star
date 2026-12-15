@@ -38,7 +38,7 @@ async function run() {
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
   try {
-    for (const [width, height, mobile] of [[640, 360, true], [800, 360, true], [915, 412, true], [1280, 720, false]]) {
+    for (const [width, height, mobile] of [[640, 360, true], [800, 360, true], [844, 390, true], [915, 412, true], [1280, 720, false]]) {
       const context = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile });
       try {
         const page = await context.newPage();
@@ -107,21 +107,48 @@ async function run() {
         assert.deepEqual(order.secondary, order.initialPath);
         assert.equal(order.button, '+DURAK');
 
+        /* SON-DÜZELTME-HUD4B: #113'ten beri olay çubuğu görünür uyarılardan kaçar (ui.js EVENT-HUD-KONUM.0 layout/place); eski
+           "overlap:true zorunlu + #inbox z-index" varsayımı geçersizdi. Değişmez: (1) çakışma yoksa olay kartı vuruş testinde erişilebilir,
+           uyarılar dokunmayı engellemez; (2) çakışma olursa (yerleşim karesinden önce zorla) kart görsel ve dokunma olarak üstte;
+           (3) kart gerçek dokunma / tıklama ile açılır. Uzun ve çoklu uyarı. */
         await page.evaluate(() => {
           $('alerts').replaceChildren();
-          UI.alert('Geçici bildirim '.repeat(12));
+          for (let i = 0; i < 6; i++) UI.alert('Geçici bildirim ' + i + ' ' + 'uzun metin '.repeat(10));
           UI.notify({ kind: 'test', title: 'Olay kartı', sub: 'Öncelikli karar', ico: '✉' });
         });
         await page.locator('#inbox .nCard').first().waitFor();
+        await page.waitForTimeout(200);
         const layer = await page.evaluate(() => {
-          const inbox = $('inbox'), alerts = $('alerts');
-          const a = alerts.getBoundingClientRect(), b = inbox.querySelector('.nCard').getBoundingClientRect();
-          return {
-            overlap: Math.min(a.right, b.right) > Math.max(a.left, b.left) && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top),
-            above: Number(getComputedStyle(inbox).zIndex) > Number(getComputedStyle(alerts).zIndex),
+          const alerts = $('alerts'), list = [...alerts.children], card = $('inbox').querySelector('.nCard');
+          const ov = (a, b) => Math.min(a.right, b.right) > Math.max(a.left, b.left) && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top);
+          const probe = () => {
+            const c = card.getBoundingClientRect(), x = (c.left + c.right) / 2, y = (c.top + c.bottom) / 2;
+            const touch = document.elementFromPoint(x, y)?.closest('#inbox .nCard') === card;
+            alerts.style.pointerEvents = 'auto'; list.forEach(a => { a.style.pointerEvents = 'auto'; });
+            const visual = document.elementFromPoint(x, y)?.closest('#inbox .nCard') === card;
+            alerts.style.pointerEvents = ''; list.forEach(a => { a.style.pointerEvents = ''; });
+            return { overlap: list.some(a => ov(a.getBoundingClientRect(), c)), touch, visual };
           };
+          const natural = probe();
+          const hud = $('eventHud'), a = list[0].getBoundingClientRect(), c = card.getBoundingClientRect(), h = hud.getBoundingClientRect();
+          hud.style.setProperty('--hud-x', Math.round(h.left + a.left - c.left + 10) + 'px');
+          hud.style.setProperty('--hud-y', Math.round(h.top + a.top - c.top + 4) + 'px');
+          const forced = probe();
+          return { natural, forced, alertsPointer: getComputedStyle(alerts).pointerEvents, shown: list.length };
         });
-        assert.deepEqual(layer, { overlap: true, above: true }, 'çakışan olay kartı geçici bildirimlerin üzerinde');
+        assert.equal(layer.alertsPointer, 'none', 'geçici bildirim dokunmayı engellemez');
+        assert.ok(layer.shown >= 2, 'çoklu uyarı');
+        assert.equal(layer.natural.touch, true, 'olay kartı dokunmaya erişilebilir');
+        assert.equal(layer.natural.overlap ? layer.natural.visual : true, true, 'doğal çakışmada olay kartı üstte');
+        assert.deepEqual(layer.forced, { overlap: true, touch: true, visual: true }, 'zorla çakışmada olay kartı görsel ve dokunma olarak üstte');
+        await page.waitForTimeout(200);
+        const box = await page.locator('#inbox .nCard').first().boundingBox();
+        const inboxBefore = await page.evaluate(() => G.inbox.length);
+        if (mobile) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+        else await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        assert.equal(await page.evaluate(() => G.inbox.length), inboxBefore - 1, 'olay kartı gerçek dokunmayla açıldı');
+        await page.evaluate(() => UI.notify({ kind: 'test', title: 'Olay kartı 2', sub: 'Öncelikli karar', ico: '✉' }));
+        await page.locator('#inbox .nCard').first().waitFor();
         await page.evaluate(() => UI.saveMenu());
         const range = page.locator('#alertOpacity');
         const save = await page.evaluate(() => serialize());
@@ -135,7 +162,7 @@ async function run() {
         await page.evaluate(setup);
         await page.waitForFunction(() => getComputedStyle($('alerts')).opacity === '0.25');
         assert.deepEqual(errors, []);
-        console.log('PASS ' + width + '×' + height + ' · çubuk / ilk rota emri / olay önceliği / opaklık');
+        console.log('PASS ' + width + '×' + height + ' · çubuk / ilk rota emri / olay önceliği (doğal + zorla çakışma, gerçek dokunma) / opaklık');
       } finally {
         await context.close();
       }

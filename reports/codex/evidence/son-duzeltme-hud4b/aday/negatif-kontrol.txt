@@ -1,0 +1,2 @@
+mutasyon z (#alerts z-index 27): FAIL "zorla çakışmada olay kartı görsel ve dokunma olarak üstte"
+mutasyon pe (#alerts pointer-events:auto): FAIL "geçici bildirim dokunmayı engellemez"
