@@ -1,0 +1,126 @@
+{
+ "root": "aday-uyari-grup0",
+ "turns": 24,
+ "steps": [
+  {
+   "turn": 6,
+   "day": 30,
+   "borsaTotal": 6,
+   "borsaHidden": 6,
+   "borsaVisible": 0,
+   "inboxTotal": 6,
+   "statusNoteRows": 0,
+   "statusBorsaRows": 0,
+   "statusRows": 3,
+   "statusCount": 0,
+   "save8InboxBytes": 1265,
+   "save8BorsaRecs": 6,
+   "told": 5
+  },
+  {
+   "turn": 12,
+   "day": 66,
+   "borsaTotal": 12,
+   "borsaHidden": 12,
+   "borsaVisible": 0,
+   "inboxTotal": 12,
+   "statusNoteRows": 0,
+   "statusBorsaRows": 0,
+   "statusRows": 3,
+   "statusCount": 0,
+   "save8InboxBytes": 2549,
+   "save8BorsaRecs": 12,
+   "told": 5
+  },
+  {
+   "turn": 18,
+   "day": 102,
+   "borsaTotal": 18,
+   "borsaHidden": 18,
+   "borsaVisible": 0,
+   "inboxTotal": 18,
+   "statusNoteRows": 0,
+   "statusBorsaRows": 0,
+   "statusRows": 3,
+   "statusCount": 0,
+   "save8InboxBytes": 3852,
+   "save8BorsaRecs": 18,
+   "told": 5
+  },
+  {
+   "turn": 24,
+   "day": 138,
+   "borsaTotal": 24,
+   "borsaHidden": 24,
+   "borsaVisible": 0,
+   "inboxTotal": 24,
+   "statusNoteRows": 0,
+   "statusBorsaRows": 0,
+   "statusRows": 3,
+   "statusCount": 0,
+   "save8InboxBytes": 5160,
+   "save8BorsaRecs": 24,
+   "told": 5
+  }
+ ],
+ "beforeLoad": {
+  "borsaTotal": 24,
+  "borsaHidden": 24,
+  "borsaVisible": 0,
+  "inboxTotal": 24,
+  "statusNoteRows": 0,
+  "statusBorsaRows": 0,
+  "statusRows": 3,
+  "statusCount": 0,
+  "save8InboxBytes": 5160,
+  "save8BorsaRecs": 24,
+  "told": 5
+ },
+ "save8Bytes": 65228,
+ "afterLoad": {
+  "borsaTotal": 24,
+  "borsaHidden": 24,
+  "borsaVisible": 0,
+  "inboxTotal": 24,
+  "statusNoteRows": 0,
+  "statusBorsaRows": 0,
+  "statusRows": 3,
+  "statusCount": 0,
+  "save8InboxBytes": 5160,
+  "save8BorsaRecs": 24,
+  "told": 5
+ },
+ "reloadStable": true,
+ "day30": {
+  "listing": 25,
+  "firstVisible": 1,
+  "afterHideNewWarningVisible": 1,
+  "sameKeyHiddenLeft": 0,
+  "borsaTotal": 25,
+  "borsaHidden": 24,
+  "borsaVisible": 1,
+  "inboxTotal": 25,
+  "statusNoteRows": 0,
+  "statusBorsaRows": 0,
+  "statusRows": 3,
+  "statusCount": 0,
+  "save8InboxBytes": 5364,
+  "save8BorsaRecs": 25,
+  "told": 1
+ },
+ "decision": {
+  "statusIndex": 1,
+  "statusRows": 4,
+  "borsaRowsBefore": 0,
+  "hidden": true,
+  "afterReload": {
+   "kept": true,
+   "statusIndex": 1
+  },
+  "note": "gizlenen karar olayı ☰ listesinde gizli borsa satırlarıyla aynı listede, G.inbox sırasıyla (eski borsa satırları önce)"
+ },
+ "openFromList": {
+  "before": 25,
+  "after": 24
+ }
+}

@@ -2155,14 +2155,16 @@ const UI = {
     if(pending)add('✉ '+pending+' bekleyen diplomatik teklif','diplomaticInbox',pending);
     if(typeof ArchiveUI!=='undefined'&&ArchiveUI.newsReturnRecord())add('📰 İncelenen habere geri dön','newsReturn',0);
     if(typeof ArchiveUI!=='undefined'&&ArchiveUI.returnRecord?.world===G.emps)add('✉ İncelenen teklife geri dön','inboxReturn',0);
-    const minimized=this.minimizedEvent(),keys=new Set();
+    const minimized=this.minimizedEvent(),keys=new Set(),borsa=this.borsaHiddenNotes(minimized);
     for(const n of G.inbox||[]){
       if(typeof DiplomaticInbox!=='undefined'&&DiplomaticInbox.supported(n.kind))continue;
       if(!n.pause&&!n.hidden&&!['warstart','wardec','criswarn','crisis','facdem','faccoup','cncvote'].includes(n.kind)&&n.uid!==minimized?.uid)continue;   // MP.7.5: gizlenen olay listede kalır
+      if(borsa.uids.has(n.uid))continue;   // SON-DÜZELTME-UYARI-GRUP.0: gizli borsa bilgi kartı tek grup satırında
       const key=n.key||n.uid;if(keys.has(key))continue;keys.add(key);
       add('▣ '+n.title,n.uid===minimized?.uid?'restoreModal':'openNote',1,String(n.uid));
     }
     if(minimized&&(minimized.raw||typeof DiplomaticInbox!=='undefined'&&DiplomaticInbox.supported(minimized.kind)))add('▣ Küçültülen olay / karar · geri aç','restoreModal',minimized.raw?1:0);
+    if(borsa.list.length)items.push({label:'💱 '+borsa.list.length+' gizli borsa uyarısı',count:0,open:()=>this.borsaHiddenOpen()});   // acil sayılmaz; kararların arkasında
     if(crisisActive())add('🌋 Galaktik kriz · aşama '+G.crisis.stage,'crisInfo');
     if(typeof upheavalActive==='function'&&upheavalActive()){
       const U=upheavalInfo();add(U.ico+' '+U.n+' · '+G.upheaval.left+' tur','upInfo');
@@ -2180,7 +2182,33 @@ const UI = {
   openTopStatus(){
     const {items,minimized}=this.topStatusItems();
     if(minimized){this.restoreModal();return;}
-    this.pickList('Savaşlar, olaylar ve durumlar',items.map(x=>esc(x.label)),i=>{const item=items[i];if(item?.action)this.act(item.action,item.x);});
+    this.pickList('Savaşlar, olaylar ve durumlar',items.map(x=>esc(x.label)),i=>{const item=items[i];if(item?.open)item.open();else if(item?.action)this.act(item.action,item.x);});
+  },
+  /* SON-DÜZELTME-UYARI-GRUP.0 (Parça 4C): kaydırılarak gizlenmiş BİLGİ amaçlı borsa kartları (kind 'borsa'; karar yok, pause / küçültülmüş
+     değil) ☰ listesinde tek satırda, sayı 0. Yalnız G.inbox okunur (misafirde yerel kutu; ayna inbox taşımaz); G.inbox / Save8 / RNG /
+     told / ağ değişmez. Aynı key|uid tekilleştirmesi mevcut listeyle aynı; sıra G.inbox sırası (eskiden yeniye). */
+  borsaHiddenNotes(minimized){
+    const list=[],uids=new Set(),keys=new Set();
+    for(const n of G.inbox||[]){
+      if(!n||n.kind!=='borsa'||n.hidden!==true||n.pause||n.uid===minimized?.uid)continue;
+      uids.add(n.uid);const key=n.key||n.uid;if(keys.has(key))continue;keys.add(key);list.push(n);
+    }
+    return {list,uids};
+  },
+  /* Grup penceresi: mevcut pickList (esc'li etiketler, Vazgeç, .mbox kaydırma). Açmak kartları okunmuş yapmaz; yalnız seçilen kart mevcut
+     openNote yoluyla (act) tüketilir. Seçimde dünya (G.emps), aktör (G.p.id) ve kart (uid, borsa, gizli) yeniden doğrulanır. */
+  borsaHiddenOpen(){
+    const world=G.emps,actor=G.p?.id,{list}=this.borsaHiddenNotes(this.minimizedEvent()),uids=list.map(n=>n.uid);
+    if(!list.length){say('Gizli borsa uyarısı yok','sci');return false;}
+    const labels=list.map(n=>esc('💱 '+n.title)+'<div class="mini">'+esc(this.dayText('gün '+Math.floor(+n.born||0)))+'</div>');
+    labels.push(esc('↩ Durum listesine dön'));
+    this.pickList('Gizli borsa uyarıları · '+list.length,labels,i=>{
+      if(i===uids.length){this.openTopStatus();return;}
+      const uid=uids[i],n=(G.inbox||[]).find(x=>x.uid===uid);
+      if(G.emps!==world||G.p?.id!==actor||!n||n.kind!=='borsa'||n.hidden!==true){say('Bu borsa uyarısı artık yok; liste güncellendi','sci');return;}
+      this.act('openNote',String(uid));
+    });
+    return true;
   },
   bindTopbarInput(){
     if(this._topInputBound)return;this._topInputBound=true;

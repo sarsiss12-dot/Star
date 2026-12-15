@@ -1,0 +1,3 @@
+PASS 844×390 · gerçek dokunma · rozet 1 · grup kararın arkasında · kaydırma 1446/317 · aç / vazgeç / geri / tek kart
+PASS 1280×720 · fare · rozet 1 · grup kararın arkasında · kaydırma 1446/632 · aç / vazgeç / geri / tek kart
+GEÇEN: 2 KALAN: 0
