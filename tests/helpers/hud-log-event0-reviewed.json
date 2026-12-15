@@ -1,10 +1,14 @@
 {
   "beforeSha256": "973a938b1b561ac4ec7a65e8dba0f8026306a6c95a81e1a25d9b99f918b90866",
-  "afterSha256": "49eb01927d8d3be353f727558e5acfc691a3573f925550a63ebcfa1e62d7bffb",
+  "afterSha256": "ec61b0037b6718c72cb43723f0694e6e32d6a5fd84965f4a6e461870c0a067c9",
   "hunks": [
     {
       "before": "\n/* Geçici mesajlar haritanın üstünde, karar kartlarının altında kalır. */\n#alerts{position:fixed;left:44px;top:calc(var(--top) + 6px);z-index:25;pointer-events:none;\n  display:flex;flex-direction:column;gap:2px;max-width:38%;opacity:var(--alert-opacity,1)}",
       "after": "\n/* Kısa loglar filo ve olay kontrollerinin altında kalan görsel katmandır. */\n#alerts,#alerts *{pointer-events:none}\n#alerts{position:fixed;left:44px;top:calc(var(--top) + 6px);z-index:23;\n  display:flex;flex-direction:column;gap:2px;max-width:38%;opacity:var(--alert-opacity,1)}"
+    },
+    {
+      "before": "#eventHud #inbox{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:none;\n  max-height:min(144px,30vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)));opacity:var(--hud-opacity,1);pointer-events:auto}\n#eventHud #inbox:has(.nOptions.expanded){max-height:min(310px,65vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)))}",
+      "after": "#eventHud #inbox{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:none;\n  max-height:min(144px,30vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)));opacity:var(--hud-opacity,1);pointer-events:none}\n#eventHud #inbox>:is(.nCard,.nOptions),#eventHud #inbox>.nQuick>*{pointer-events:auto}\n#sbToggle{z-index:27}\n#eventHud #inbox:has(.nOptions.expanded){max-height:min(310px,65vh,calc(var(--hud-height,100vh) / var(--ui-scale,1)))}"
     }
   ]
 }
