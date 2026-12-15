@@ -1,0 +1,28 @@
+# SON-DÜZELTME-UYARI-GRUP.0 · Parça 4C — devir
+
+- Dal `claude/stars-son-duzeltme-uyari-grup0`. K0 = PR #125 `8ca76845`.
+  - Commit'ler: `9e774be4` (kod + test + kanıt), son (rapor).
+  - Taslak PR `claude/stars-son-duzeltme-hud4b` dalına.
+  - Sonuç `reports/codex/SON-DUZELTME-UYARI-GRUP0-SONUC.md`.
+- Çalışma zamanında yalnız `ui.js`; manifest yalnız SHA (build 96h10p58m2), ZIP yok.
+- **Kural:** gizli bilgi amaçlı borsa kartları (`kind 'borsa'`, `hidden`, pause / küçültülmüş değil) ☰'de tek "💱 N gizli borsa uyarısı" satırı, sayı 0, kararların arkasında.
+  - Satır `topStatusItems` öğesinde `open` işleviyle gelir, `act` vakası değildir. `openTopStatus` önce `open`'a bakar.
+  - Grup penceresi `borsaHiddenOpen` (mevcut `pickList`). Seçimde dünya / aktör / uid doğrulanır; tüketim mevcut `openNote`.
+- **Borsa kartına karar düğmesi eklenirse** `borsaHiddenNotes` filtresini daralt (karar kartı grupta gizlenmemeli; UYARI1 B notuyla aynı varsayım).
+- Yeni gizli bilgi kartı türünü gruplamak istersen aynı deseni kullan: ayrı satır, sayı 0, salt okunur. G.inbox'a yazma.
+- **Testler:**
+  - `node tests/son_duzeltme_uyari_grup0_test.js` (10; K0 0/10);
+  - `STARS_CHROMIUM_PATH=/opt/pw-browsers/chromium node tests/browser-uyari-grup0.cjs` (2; K0 0/2);
+  - `node tests/son_duzeltme_uyari1_{a,b}_test.js`;
+  - `node tests/browser-mobile-hud0.cjs`;
+  - ölçüm `node research/son-duzeltme-hud4b/b-repro.cjs 24 <çıkış>`.
+- **Tarayıcı testi notu:** pencere kapanınca `closeModal` oyunu önceki hıza döndürür (gün ilerler). Kapanış sonrası Save8 kıyaslama; pencere açıkken kıyasla.
+- **NOT RUN:** gerçek relay MP tarayıcı matrisi, tam Node, uzun kampanya, eski 42, fiziksel Android / WAN / Render.
+- **Açık:**
+  - toplu temizleme önerisi (kullanıcı kararı);
+  - 5A / 5B;
+  - #121 ETA bayatlığı;
+  - mp-core pin denetimi;
+  - #124 gelir N/R farkı;
+  - 6A / 6B / 6C.
+- Parça 5 başlatılmadı.
