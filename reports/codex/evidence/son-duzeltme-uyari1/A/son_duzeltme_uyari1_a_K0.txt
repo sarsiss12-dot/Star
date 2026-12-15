@@ -1,0 +1,11 @@
+FAIL A1 K0 üç tekrar yolu kapalı + dört kontrol aynı: kartı kaldıran her UI yolundan sonra kayıt → yükleme, 10. gün aynı uyarı
+PASS A2 sınırlar: aynı oturumda ve 5. gün kayıt → yüklemede 29 / 29,5 kısılır, 30 ve 60 görünür (bastırılan olay süreyi uza
+PASS A3 farklı neden / ilan / sahip kısılmaz; sci / win uyarıları ve kararlar etkilenmez
+FAIL A4 SP N / R / R2: told N = R = R2 (süresi dolmuş satır dahil), tam Save8 R = R2; yükleme / kayıt budamaz, ilk gerçek uyarı budar
+FAIL A5 kapasite / sıra: 256 sınırı en eskiyi atar, canlı = kayıt; aynı anahtar sırayı değiştirmez — en eski atıldı
+FAIL A6 boardRestore doğrulaması: bozuk / tekrar / gelecek / negatif / HTML / uzun / yok devlet atılır, geçerliler sırayla, en çok so
+FAIL A7 eski kayıt (alan yok): yükleme alanı yazmaz, R = R2; ilk gerçek uyarıda inbox kartından kurulur (K0 davranışı korunur) — 
+FAIL A8 MP host + B + D: yeni oda told N = R, Save8 R = R2 (ikinci oda), RNG eşit; ayna / mkt / delta told içermez, B D'nin uyarı metnini
+PASS A9 K0 yapısı yeni kaydı yükler, bilinmeyen told alanını atar (geriye dönüşte pencere kaybı; yükleme başarılı) · {"notRun
+PASS A10 boyut ölçümü: 256 × 160 karakter Türkçe metin (en kötü durum) JSON UTF-8 baytı · {"worstBytes":83201,"typicalRowBytes":5
+GEÇEN: 4 KALAN: 6

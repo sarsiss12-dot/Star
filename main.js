@@ -8445,7 +8445,8 @@ function encodeNote(it){
   else return null;                                   // bilinmeyen kind
   if (data === null || data === undefined) return null;
   out.data = data;
-  if(['event','anomaly','chain'].includes(kind)&&it.hidden===true)out.hidden=true;
+  /* SON-DÜZELTME-UYARI1 B: kaydırılarak gizlenen borsa bilgi kartı yüklemede görünür dönmez (☰ listesinde kalır, canlı davranışla aynı) */
+  if(['event','anomaly','chain','borsa'].includes(kind)&&it.hidden===true)out.hidden=true;
   return out;
 }
 /* Kayıttaki bildirimi runtime biçimine döndürür. Çözülemezse null. */
@@ -8471,7 +8472,7 @@ function decodeNote(rec){
   else return null;
   if (data === null || data === undefined) return null;
   out.data = data;
-  if(['event','anomaly','chain'].includes(kind)&&rec.hidden===true)out.hidden=true;
+  if(['event','anomaly','chain','borsa'].includes(kind)&&rec.hidden===true)out.hidden=true;
   return out;
 }
 

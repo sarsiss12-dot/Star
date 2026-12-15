@@ -8524,6 +8524,9 @@ const UI = {
       const rec=DiplomaticInbox.capture(it);if(rec){ArchiveUI.record(rec.id);return;}
     }
     list.splice(i, 1);
+    /* SON-DÜZELTME-UYARI1 B: borsa kartı yalnız bilgidir (karar Borsa panosunda, defterde); açılınca okunmuş sayılır. Eskiden
+       _openNote olarak tutuluyor, kayıtta (serializeEventsWorld) ve stash / küçültmede yeniden görünür kart oluyordu. */
+    if(it.kind==='borsa'){this.drawInbox();this.boardFocus(+it.data);return;}
     this._openNote = it;               // geri koyabilmek için sakla
     this.drawInbox();
     switch(it.kind){

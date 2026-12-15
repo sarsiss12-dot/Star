@@ -1,0 +1,5 @@
+PASS C36-1 teklifçi B: görünüm satırında host kanonik rota / ETA, doğrudan çağrıyla aynı; yalnız rev / gün / karşılık / eta / hops; host Save8 / RNG değişmez
+PASS C36-2 görüş ve taraf: temassız D ilanı ve rotayı görmez; C (sahip) teklif yokken rota almaz, B teklif verince B'nin karşılığıyla alır; B'nin satırı kendi teklifine geçer
+PASS C36-3 gerekçe süzgeci ve önbellek: temassız ad genel metne döner; 5 gün içinde yeniden hesap yok, 5. günde yeniden; yayın başına en çok 8 hesap
+PASS C36-4 misafir metni (ui.js boardRouteHtml): SP baytları K0 ile aynı; misafir durumları bilinmiyor / tahmini / yeniden hesaplanıyor
+GEÇEN: 4 KALAN: 0
