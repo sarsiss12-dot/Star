@@ -1,0 +1,8 @@
+✓ K1 · aynı sayfada gerçek yükleme (loadWorld → devam odası → resumeStart) ve tekrar yükleme: Save8 N = R = R2, RNG eşit · {"day":39.5,"newlyVisible":[0,1],"save8":"3b52fe31bad0b369"}
+✓ K2 · koruma kuruluyken doğrudan updateVision(false): uzak insan belleği değişmez; updateVision() / (true) gerçek gözlem olarak yazar · {"grew":[0,1]}
+✓ K3 · yeni sayfa (mp1-host sırası) ile aynı sayfa yüklemesi sonrası 70 yarım gün (aylık gözlem dahil) her adım Save8 + RNG eşit · {"half":70,"day":74.5}
+✓ K4 · iki uzak insanın (B, C) yetkili ayna / görünümü yükleme yolundan bağımsız (aynı sayfa = yeni sayfa) ve B ≠ C
+✓ K5 · Sensör Dizisi (+3) ve görüş paylaşımı (3 ← 1) açıkken aynı sayfa yüklemesi N = R; paylaşım iptali yükleme yolunda bellek açmaz · {"sensorShare":true}
+✓ K6 · gerçek aylık gözlem K0 ile aynı: aynı fikstürde K0 mp-core ↔ aday 70 yarım gün (ay sınırı dahil) her adım Save8 + RNG eşit · {"half":70}
+✓ K7 · tek oyunculu / host: MP koruması olmadan kayıt → yükleme kalıcı keşfi değiştirmez (motor davranışı aynen)
+GEÇEN: 7 KALAN: 0

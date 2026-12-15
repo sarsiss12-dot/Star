@@ -1522,15 +1522,26 @@ Object.assign(Commerce,{
   if(done.length>this.boardCfg.history){const drop=new Set(done.slice(0,done.length-this.boardCfg.history).map(L=>L.id));st.list=st.list.filter(L=>!drop.has(L.id));}},
  boardTell(ids,text,cls,id){
   if(typeof boardNote!=='function')return text;
-  if(this._boardNoticeWorld!==G.sys){this._boardNoticeWorld=G.sys;this._boardNoticeSeen=this.boardNoticeSeed();}
   if(cls==='war'){
-   const key=id+':'+this.boardNoticeText(text),list=this._boardNoticeSeen;
-   ids=ids.filter(owner=>{const k=owner+':'+key;if((list.get(k)??-Infinity)>G.day-30)return false;
-    list.set(k,G.day);return true;});
-   while(list.size>256)list.delete(list.keys().next().value);
+   const told=this.boardTold(),t=this.boardNoticeText(text),lid=+id||0;
+   /* SON-DÜZELTME-UYARI1 A: tek kanonik pencere G.market.board.told (canlı karar = kayıt). Yalnız gösterim anında yazılır; kısılan olay
+      süreyi uzatmaz. Süresi dolan satır (gün ≤ bugün−30) yalnız burada, gerçek uyarı anında budanır (kayıt / yükleme dünyayı değiştirmez). */
+   for(let i=told.length-1;i>=0;i--)if(told[i][3]<=G.day-30)told.splice(i,1);
+   ids=ids.filter(owner=>{if(!this.boardNoticeHuman(owner))return true;   /* AI'ya görünür uyarı gitmez: iz yazılmaz */
+    const row=told.find(r=>r[0]===owner&&r[1]===lid&&r[2]===t);if(row)return false;
+    told.push([owner,lid,t,G.day]);return true;});
+   while(told.length>256)told.shift();
   }
   if(ids.length)boardNote(ids,text,cls,id);
   return text;
+ },
+ boardNoticeHuman(owner){const e=G.emps[owner];return !!e&&e.ai===false;},
+ /* Kalıcı pencere: alan yoksa (eski kayıt / paket) ilk gerçek uyarıda K0 kaynaklarından (inbox kartı, MP oturum notları) bir kez kurulur. */
+ boardTold(){
+  const st=this.boardState(true);
+  if(!Array.isArray(st.told)){st.told=[];
+   for(const [k,d] of this.boardNoticeSeed()){const m=/^(\d+):(\d+):([\s\S]*)$/.exec(k);if(m&&this.boardNoticeHuman(+m[1]))st.told.push([+m[1],+m[2],m[3],d]);}}
+  return st.told;
  },
  /* Görünüm (UI / MP aynası): ilanlar yalnız temaslı devletlere; teklifler yalnız ilan sahibine ve teklif verene. */
  /* FED-HARITA-TICARET-UX.0 (39): uyarı penceresinin anahtar metni MP oturum notuyla aynı biçimde (etiketsiz, ≤160) ve yeni dünyada
@@ -1592,7 +1603,16 @@ Object.assign(Commerce,{
     bidIds.add(w.id);out.bids.push(order(B,w));}
    ids.add(out.id);list.push(out);}
   const next=Number.isSafeInteger(raw.next)?raw.next:1,nextBid=Number.isSafeInteger(raw.nextBid)?raw.nextBid:1;
-  return {v:1,next:Math.max(next,1+Math.max(0,...ids)),nextBid:Math.max(nextBid,1+Math.max(0,...bidIds)),list};
+  const outB={v:1,next:Math.max(next,1+Math.max(0,...ids)),nextBid:Math.max(nextBid,1+Math.max(0,...bidIds)),list};
+  /* SON-DÜZELTME-UYARI1 A: uyarı penceresi [sahip, ilan, metin, gün]; yalnız biçim denetimi (zaman budaması yok → N = R = R2).
+     Sahip geçerli devlet (yazım yalnız insana; koltuk AI'ya dönse de satır atılmaz → N = R), ilan ≥0 tam sayı, metin boardNoticeText ile aynı (etiketsiz, ≤160), gün sonlu 0..G.day, tekrar anahtar yok, en çok 256 (son 256). */
+  if(Array.isArray(raw.told)){const seen=new Set(),told=[];
+   for(const r of raw.told.slice(-256)){if(!Array.isArray(r)||r.length!==4)continue;const [o,lid,t,d]=r;
+    if(!Number.isSafeInteger(o)||!G.emps[o]||!Number.isSafeInteger(lid)||lid<0||typeof t!=='string'||t.length>160||this.boardNoticeText(t)!==t||
+     !num(d)||d<0||d>G.day)continue;
+    const k=o+':'+lid+':'+t;if(seen.has(k))continue;seen.add(k);told.push([o,lid,t,d]);}
+   outB.told=told;}
+  return outB;
  },
 });
 /* P59 Aşama D — AI borsa kullanımı. Yalnız kendi bilgisi: aiBalance (kendi stok / gelir / sözleşme), Commerce.aiValue (evalOffer; RNG
