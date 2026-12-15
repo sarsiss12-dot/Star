@@ -244,6 +244,7 @@ async function panelMatrix(page,touch,width,beforeWorld) {
   await togglePanel(page,touch,false);
   results.reopened=await measure(page);
   assert.deepEqual(await world(page),beforeWorld);
+  if(negative==='k0')assert(distance(results.dragged.event,results.closed.event)<=1,'K0 panel değişimi event konumunu kaydırdı');
   if(control)return results;
   assert(overlap(results.dragged.event,results.dragged.panel),'Event sağ panelin üzerinde');
   assert(results.dragged.event.x<results.dragged.panel.x,'Kısmi örtüşme');
@@ -442,6 +443,7 @@ async function preferences(page,touch,width,height) {
 async function performancePair(browser,url) {
   const output=[];
   for(const [size,ai] of [['ulu',9],['s500',16]]){
+    if(process.env.HUD_LOG_PERF_SIZE&&process.env.HUD_LOG_PERF_SIZE!==size)continue;
     const samples=[];
     for(const [phase,order] of [['AA','AAAA'],['ABBA','ABBA'],['BAAB','BAAB']])for(const arm of order){
       const context=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,serviceWorkers:'block'});
@@ -490,6 +492,7 @@ async function performancePair(browser,url) {
     output.push({size,ai,summary,samples});
     console.log('ÖLÇÜM '+size+' '+JSON.stringify(summary));
   }
+  assert(output.length,'Ölçülecek galaksi boyutu');
   await fs.writeFile(path.join(out,'performans.json'),JSON.stringify(output,null,2)+'\n');
 }
 
