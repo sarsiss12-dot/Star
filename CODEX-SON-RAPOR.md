@@ -1,5 +1,6 @@
 # Son Codex raporu
 
+[EVENT-GORUNURLUK.0 · madde 62 (Claude, yayın yok; ürün kodu değişmedi): kök kanıtlanamadı — 844×390 yükleme, konum ve ölçek matrisinde kartlar çiziliyor; en olası aday kayıtlı HUD opaklığı %20 (çizgi #inbox dışında), doğrulama için saha değeri gerekli. Madde 62 açık.](reports/codex/EVENT-GORUNURLUK0-SONUC.md)
 [HUD-LOG-EVENT.0 · 49–53, kısa loglar ve sağ panelden bağımsız event konumu, 100/500 yerel relay 8/8 + 8/8, taslak PR #128.](reports/codex/HUD-LOG-EVENT0-SONUC.md)
 
 [SON-DÜZELTME-TİCARET5A · Parça 5A (Claude, p58m2 kimliği korunur, yayın yok; çalışma zamanı ve manifest değişmedi): doğal normal ticaret hacminin asıl darboğazı sözleşme oluşumu (24 ayda 100 sistemde 14–36, 500 sistemde 12 ayda 3–8 terim; ret çoğunlukla siyaset / talep yok / 96 rota bütçesi / liman). Terim oluşunca sabit 16 bağlıyor ve alıcı ihtiyacı 16'yı olgun dünyada 0/3–31/36 terimde aşıyor; sabit tavan yükseltme ihtiyacı aşıyor, anlaşma düzeyinde ihtiyaç bağlı X=min(96,max(16,ceil(1,25·ihtiyaç))) 5B için KOŞULLU öneri (hacim ×1,02–1,87, ≥100 yok). Korunum 0, gözlemci A/A 3/3. Madde 40 açık. Taslak PR #126 dalına.](reports/codex/SON-DUZELTME-TICARET5A-SONUC.md)
