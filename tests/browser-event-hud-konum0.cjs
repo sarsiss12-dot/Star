@@ -109,14 +109,14 @@ async function stageA(page,touch){
  }
  await page.evaluate(()=>UI.saveMenu());
  const opacity=page.locator('#eventHudOpacity');await opacity.focus();await page.keyboard.press('Home');
- assert.equal(await opacity.inputValue(),'20');await page.locator('#modal [data-a="closem"]').first().click();
+ assert.equal(await opacity.inputValue(),'50');await page.locator('#modal [data-a="closem"]').first().click();
  const actualOpacity=await page.locator('#inbox').evaluate(el=>getComputedStyle(el).opacity);
- assert.equal(actualOpacity,'0.2');
+ assert.equal(actualOpacity,'0.5');
  await page.screenshot({path:path.join(out,`a-${touch?'800x360':'1280x720'}.png`)});
  const remembered=await box(page,'eventHud');
- await page.waitForFunction(()=>JSON.parse(localStorage.getItem('stars:eventHud')||'{}').opacity===20);
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem('stars:eventHud')||'{}').opacity===50);
  await page.reload();await page.evaluate(start,{});await settled(page);
- await page.waitForFunction(()=>getComputedStyle($('inbox')).opacity==='0.2');
+ await page.waitForFunction(()=>getComputedStyle($('inbox')).opacity==='0.5');
  near((await box(page,'eventHud')).y,remembered.y);
  let oldSaveProof;
  if(oldSave){
@@ -143,7 +143,7 @@ async function stageA(page,touch){
  if(touch){await page.setViewportSize({width:800,height:360});await page.locator('#rotate').waitFor({state:'hidden'});}
  await page.evaluate(()=>UI.saveMenu());await page.locator('#eventHudReset').click();
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('stars:eventHud')).position===null);
- assert.equal(await page.locator('#eventHudOpacity').inputValue(),'20');
+ assert.equal(await page.locator('#eventHudOpacity').inputValue(),'50');
  await page.evaluate(()=>localStorage.setItem('stars:eventHud','{"position":[1e9,2],"opacity":-8}'));
  await page.reload();await page.evaluate(start,{});await settled(page);
  assert.equal(await page.locator('#inbox').evaluate(el=>getComputedStyle(el).opacity),'1');

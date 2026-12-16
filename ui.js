@@ -11575,19 +11575,19 @@ const WarCoal={st:null,req:0,last:0,view:null,
   addEventListener('blur',()=>finish(false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(false);});
 
-  function register(el,handle,{key,label,width,viewport=false}){
-    const item={el,key,label,width,viewport,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
+  function register(el,handle,{key,label,width,viewport=false,minOpacity=20}){
+    const item={el,key,label,width,viewport,minOpacity,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
     items.push(item);resize.observe(el);bindMovement(item,handle);
     storeGet(key).then(raw=>{
       if(!raw||item.edited)return;
       const p=JSON.parse(raw);
       item.pref.position=validPosition(p?.position);
-      if(Number.isInteger(p?.opacity)&&p.opacity>=20&&p.opacity<=100)item.pref.opacity=p.opacity;
+      if(Number.isInteger(p?.opacity)&&p.opacity>=20&&p.opacity<=100)item.pref.opacity=Math.max(item.minOpacity,p.opacity);   /* EVENT-GORUNURLUK.0: kayıtlı %20 olay kartlarını görünmez yapıyordu (çizgi tam, kartlar hayalet) */
       apply(item);
     }).catch(()=>{});
     return item;
   }
-  const events=register(event,$('eventHudGrip'),{key:'stars:eventHud',label:'Event',width:423,viewport:true});
+  const events=register(event,$('eventHudGrip'),{key:'stars:eventHud',label:'Event',width:423,viewport:true,minOpacity:50});
   const stash=$('eventHudStash');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function slideNotices(accept){
@@ -11646,7 +11646,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
       const id=item.el.id;
       panel.insertAdjacentHTML('beforeend','<div class="alertOpacity"><label for="'+id+'Opacity">'+item.label+
         ' opaklığı</label><output for="'+id+'Opacity" id="'+id+'OpacityValue"></output><input type="range" id="'+id+
-        'Opacity" min="20" max="100" step="5"></div><button type="button" class="abtn" id="'+id+'Reset">'+
+        'Opacity" min="'+item.minOpacity+'" max="100" step="5"></div><button type="button" class="abtn" id="'+id+'Reset">'+
         item.label+' konumunu sıfırla</button>');
     }
     body.append(panel);

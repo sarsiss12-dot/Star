@@ -418,7 +418,7 @@ async function preferences(page,touch,width,height) {
   const gear=page.locator('#tools [data-a="save"]');
   await use(gear,touch);
   await page.locator('#eventHudOpacity').press('Home');
-  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('stars:eventHud')).opacity===20);
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('stars:eventHud')).opacity===50);
   assert.equal(await page.locator('#fleetHudOpacity').inputValue(),'100');
   await use(page.locator('#modal .mhd [data-a="closem"]').first(),touch);
   await page.evaluate(()=>{UI.setSpeed(0);UI.setUIScale(125);});
