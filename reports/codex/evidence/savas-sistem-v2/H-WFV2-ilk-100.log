@@ -1,0 +1,11 @@
+NOT RUN WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+FATAL page.evaluate: ReferenceError: MP1Join is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:13)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/Star-savas-sistem-v2/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:4:54
+    at module.exports (/workspace/Star-savas-sistem-v2/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:4:45)
+    at /workspace/Star-savas-sistem-v2/tests/browser-mp8.cjs:644:79 {
+  log: []
+}
+GEÇEN: 0 KALAN: 1

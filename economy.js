@@ -566,6 +566,7 @@ function economyTick(init){
 
     if(typeof EconomyLedger!=='undefined')EconomyLedger.sync('Stok sıfır sınırı / karşılanamayan tüketim','clamp');
     // nüfus & istikrar
+    const fatigue=activeWarFatigue(e)??0;
     for (const c of e.colonies){
       const sys = G.sys[c.s], pl = sys.planets[c.p];
       if (!pl.col) continue;
@@ -583,7 +584,7 @@ function economyTick(init){
       const hab = habOf(e, pl);
       col.cap = pl.hab ? 7 : Math.max(4, Math.round(pl.sz * hab/100 * 1.5) + 3);
       const hive = !!physioOf(e).kovan || (RACES[e.race].win === 'kolonizasyon' && RACES[e.race].dip === 0);
-      const target=colonyStabilityTarget(e,sys,pl,true);
+      const target=colonyStabilityTarget(e,sys,pl,true,null,fatigue);
       /* FAZ 63: bombardıman altındaki koloni toparlanamaz —
          yalnız düşüş yönünde hareket eder. */
       if (col.bombed && col.bombed >= (G.memAge || 0)){
@@ -991,14 +992,14 @@ function shipCost(e, cls){
   return out;
 }
 function hasYard(sys){
-  if (typeof hasStructYard === 'function' && hasStructYard(sys)) return true;
-  return sys.planets.some(p => p.col && p.col.b.tersane > 0);
+  return yardCount(sys)>0;
 }
 /* sistemdeki toplam tersane sayısı — aynı anda kaç gemi yapılabilir */
 function yardCount(sys){
-  let n = 0;
-  for (const p of sys.planets) if (p.col) n += (p.col.b.tersane || 0);
-  if (typeof hasStructYard === 'function' && hasStructYard(sys)) n += 2;
+  const owner=shipyardOwner(sys);
+  if(owner<0)return 0;
+  let n=hasStructYard(sys,owner)?2:0;
+  for(const p of sys.planets)if(p.col&&p.owner===owner)n+=p.col.b.tersane||0;
   return n;
 }
 /* ═══════════════════════════════════════════════════════════════════
@@ -1043,7 +1044,7 @@ function queueShip(e, sys, cls, oto){
     const uy = navyAsleep(e);
     if (uy.uyku) return false;
   }
-  if (!hasYard(sys) || sys.owner !== e.id) return false;
+  if (shipyardOwner(sys)!==e.id || !hasYard(sys)) return false;
   const c = shipCost(e, cls);
   if(missingStock(e,c))return false;
   for (const r in c) e.res[r] -= c[r];
@@ -1056,7 +1057,7 @@ function queueShip(e, sys, cls, oto){
 // Bina iptaliyle aynı politika: kaydedilmiş gerçek ödeme tamamen geri verilir.
 // Eski v8 işlerinde ödeme makbuzu yoksa bugünkü maliyetten iade uydurulmaz.
 function shipCancellationQuote(e,sys,orders){
-  if(!e || e.dead || G.emps[e.id]!==e || !sys || G.sys[sys.id]!==sys || sys.owner!==e.id)
+  if(!e || e.dead || G.emps[e.id]!==e || !sys || G.sys[sys.id]!==sys || shipyardOwner(sys)!==e.id)
     return {ok:false,why:'Kendi tersaneni seç'};
   if(!Array.isArray(orders) || !orders.length || new Set(orders).size!==orders.length ||
       orders.some(q=>!q || q.e!==e.id || !sys.queue.includes(q)))
@@ -1088,11 +1089,11 @@ function cancelShipOrders(e,sys,orders,stopLoop=false){
 }
 // Eski kayıttaki kilitli işler korunur; açık işler bunların arkasında takılmaz.
 function activeShipQueue(sys){
-  const active = [], slots = yardCount(sys);
+  const active = [], slots = yardCount(sys), owner=shipyardOwner(sys);
   if (sys.yardLock && sys.yardLock > (G.memAge || 0)) return active;
   for (let i=0; i<sys.queue.length && active.length<slots; i++){
     const q=sys.queue[i], e=G.emps[q.e];
-    if (e && sys.owner===e.id && !fleetDelivery(sys,q)?.hold && shipBuildAccess(e,q.cls).ok) active.push(i);
+    if (e && owner===e.id && !fleetDelivery(sys,q)?.hold && shipBuildAccess(e,q.cls).ok) active.push(i);
   }
   return active;
 }
@@ -1181,15 +1182,23 @@ function strategicBuildingIssue(e,pl,key){
   if(h)return strategicDepositSites(sys,B.deposit).length>1?'Bu sistemde aynı türden birden çok yatak ve bir yörünge tesisi var: yatak belirsiz':strategicDepositHolderText(h,B.deposit);
   return null;
 }
-function buildingOrderCost(e, pl, key){
-  const B = BUILDINGS[key], col = pl.col;
-  if (!B || !col || pl.owner !== e.id || (B.tech&&!e.techs[B.tech])) return null;
-  if(B.deposit&&(!G.cfg.strategic||pl.strategic!==B.deposit))return null;
-  if(B.deposit&&strategicBuildingIssue(e,pl,key))return null;
-  if(B.strategic&&!G.cfg.strategic)return null;
+function buildingSiteIssue(e,pl,key){
+  if(!Object.hasOwn(BUILDINGS,key)||!pl.col||pl.owner!==e.id)return 'Kendi kolonini seç';
+  const B=BUILDINGS[key];
+  if((B.deposit||B.strategic)&&!G.cfg.strategic)return 'Özel materyaller bu galakside kapalı';
+  if(B.deposit&&pl.strategic!==B.deposit)return 'Gezegende uygun materyal yatağı yok';
+  if(B.tech&&!e.techs[B.tech])return 'Gereken araştırma: '+TECHS[B.tech].n;
+  return B.deposit?strategicBuildingIssue(e,pl,key):null;
+}
+function buildingQueueIssue(e,pl,key){
+  const B=BUILDINGS[key],col=pl.col;
   /* Kuyruktakiler de sayılır: aynı binadan max'ı aşacak sipariş verilemez */
-  if ((col.b[key]||0) + colonyQueuedOf(col, key) >= B.max) return null;
-  if (colonyUsed(col) + colonyQueued(col) >= colonySlots(col, e, pl)) return null;
+  if((col.b[key]||0)+colonyQueuedOf(col,key)>=B.max)return 'Bu yapı için adet sınırı dolu';
+  if(colonyUsed(col)+colonyQueued(col)>=colonySlots(col,e,pl))return 'Boş yapı yuvası yok';
+  return null;
+}
+function buildingOrderCost(e,pl,key){
+  if(buildingSiteIssue(e,pl,key)||buildingQueueIssue(e,pl,key))return null;
   const cost=buildingCost(e,key);
   if(missingStock(e,cost))return null;
 
@@ -2177,7 +2186,7 @@ function repairContext(f){
   }
 
   /* Bölge dost mu? */
-  const sahip = sys.owner >= 0 ? sys.owner : -1;
+  const sahip = shipyardOwner(sys);
   const dost = sahip === f.e || (sahip >= 0 && e.ally && e.ally[sahip]);
   if (!dost) return bos;
 
@@ -3087,7 +3096,7 @@ function loopBuildStatus(e, sys){
 function loopBuildTick(){
   for (const sys of G.sys){
     if (!sys.loopBuild) continue;
-    const e = G.emps[sys.owner];
+    const e = G.emps[shipyardOwner(sys)];
     if (!e || e.dead) { delete sys.loopBuild; continue; }
     /* Kuyrukta iş varsa karışma */
     if (sys.queue && sys.queue.length) continue;
@@ -4759,11 +4768,13 @@ function disgraceTick(){
   }
 }
 
-function colonyStabilityTarget(e,sys,pl,mutate=false,report=null){
+function colonyStabilityTarget(e,sys,pl,mutate=false,report=null,fatigue=activeWarFatigue(e)??0){
  const col=pl.col,hab=habOf(e,pl),hive=!!physioOf(e).kovan||(RACES[e.race].win==='kolonizasyon'&&RACES[e.race].dip===0);
  let prior=0;const mark=label=>{if(report){report.push({label,delta:target-prior});prior=target;}};
  let target = 50 + hab*.25 + e.mods.stab + (e.home===sys.id?12:0) - (e.crisis?22:0);
       mark('Temel, yaşanabilirlik, devlet etkileri, başkent ve kaynak krizi');
+      target -= clamp((fatigue-50)*.12,0,6);
+      mark('Etkin cephelerde savaş yorgunluğu (en çok −6)');
       let pen = 0;
       if (e.shortage && !hasPerk(e,'faith')) pen += 26;   // Kutsal Düzen kıtlığa dayanır
       if (hasPerk(e,'ironWill')) pen *= .5;               // Demir İrade cezaları yarıya indirir

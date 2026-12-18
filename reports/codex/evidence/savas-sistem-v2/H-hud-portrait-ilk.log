@@ -1,0 +1,16 @@
+{"viewport":[800,360],"input":"touch","before":{"start":true,"label":"Savaş yorgunluğu %81","x":400,"y":180,"under":"map","opacity":"0.7"},"peace":{"text":"Savaş yorgunluğu %32","hidden":true},"restored":{"fatigue":{"show":true,"opacity":100},"filter":false,"event":null,"fleet":null},"saveAndRng":true}
+{"viewport":[844,390],"input":"touch","before":{"start":true,"label":"Savaş yorgunluğu %81","x":422,"y":195,"under":"map","opacity":"0.7"},"peace":{"text":"Savaş yorgunluğu %32","hidden":true},"restored":{"fatigue":{"show":true,"opacity":100},"filter":false,"event":null,"fleet":null},"saveAndRng":true}
+{"viewport":[901,411],"input":"touch","before":{"start":true,"label":"Savaş yorgunluğu %81","x":450.5,"y":205.5,"under":"map","opacity":"0.7"},"peace":{"text":"Savaş yorgunluğu %32","hidden":true},"restored":{"fatigue":{"show":true,"opacity":100},"filter":false,"event":null,"fleet":null},"saveAndRng":true}
+{"viewport":[915,412],"input":"touch","before":{"start":true,"label":"Savaş yorgunluğu %81","x":457.5,"y":206,"under":"map","opacity":"0.7"},"peace":{"text":"Savaş yorgunluğu %32","hidden":true},"restored":{"fatigue":{"show":true,"opacity":100},"filter":false,"event":null,"fleet":null},"saveAndRng":true}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'rotate' !== 'map'
+
+    at run (/workspace/Star-savas-sistem-v2/tests/browser-savas-sistem-v2.cjs:44:16) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'rotate',
+  expected: 'map',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

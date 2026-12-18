@@ -35,12 +35,13 @@ test('D-1 · tek kapı: her devlet için kapalı; t_habitat tek başına yetki v
  return {acc:o.acc0,built:o.built,aiSite:o.aiSite};
 });
 
-test('D-2 · arayüz: HABİTAT KUR yok, kilit gerekçesi var; bayat düğme eylemi gerekçeyle reddedilir',()=>{
+test('D-2 · arayüz: varsayılan filtre, açılınca kilit gerekçesi; bayat eylem reddedilir',()=>{
  const h=mk();
- const o=J(h,`(()=>{View.selSys=site.s;const html=String(UI.p_sistem());const res0=JSON.stringify(E.res);G.log=[];
+ const o=J(h,`(()=>{View.selSys=site.s;const filtered=String(UI.p_sistem());UI._hideLockedConstruction=false;
+   const html=String(UI.p_sistem());const res0=JSON.stringify(E.res);G.log=[];
    UI.act('habitat',site.s.id+':'+site.p.i);const said=(G.log||[]).map(x=>x.t||x.m||x.text||String(x)).join(' | ');
-   return {btn:/data-a="habitat"/.test(html),lock:/data-hab="locked"[^>]*>[^<]*İnşaat kültürü ile açılacak/.test(html),said,res:JSON.stringify(E.res)===res0,col:!!site.p.col};})()`);
- assert.equal(o.btn,false,'HABİTAT KUR düğmesi');assert.equal(o.lock,true,'kilit gerekçesi');
+   return {btn:/data-a="habitat"/.test(html),hidden:!filtered.includes('data-hab="locked"'),lock:/data-hab="locked"[^>]*>[^<]*İnşaat kültürü ile açılacak/.test(html),said,res:JSON.stringify(E.res)===res0,col:!!site.p.col};})()`);
+ assert.equal(o.btn,false,'HABİTAT KUR düğmesi');assert(o.hidden,'varsayılan filtre');assert.equal(o.lock,true,'kilit gerekçesi');
  assert.equal(o.col,false);assert.ok(o.res);assert.match(o.said,/Yeni habitat: İnşaat kültürü ile açılacak/);
  return {lock:o.lock,said:o.said.slice(0,120)};
 });

@@ -249,14 +249,20 @@ function warLedgerSync(reason='observed',actor=null){
   }
   // Eski kayıt ve declareWar dışındaki mevcut ayaklanma yolları:
   // gerçek başlangıç/katılım zinciri bilinmiyorsa açıkça kısmi kayıt.
-  for(let a=0;a<G.emps.length;a++) for(let b=a+1;b<G.emps.length;b++)
-    if(warLedgerPair(a,b) && !warLedgerFind(a,b)){
+  // Savaş tablosunun sayısal anahtarları artan sırada gelir. Yalnız
+  // kayıt açabilecek çiftleri dolaşırken önceki cephe/duyuru sırasını koru.
+  for(let a=0;a<G.emps.length;a++){
+    for(const key of Object.keys(G.emps[a]?.war||{})){
+      const b=Number(key);
+      if(!Number.isInteger(b)||String(b)!==key||b<=a||b>=G.emps.length)continue;
+      if(!warLedgerPair(a,b)||warLedgerFind(a,b))continue;
       const f=warLedgerOpen(a,b,null,true);
       if(!['legacy','load-observed'].includes(reason)){
         f.entryKind='event';
         warStartNotice(G.emps[a],G.emps[b]);
       }
     }
+  }
 }
 function warLedgerBattle(a,b,hitA,hitB,round=true){
   if(!warLedgerPair(a,b)) return;
@@ -276,7 +282,7 @@ function warLedgerGround(a,b,lost,reduced){
   f.metrics[i].groundLost+=n(lost);f.metrics[1-i].groundDestroyed+=n(lost);
   f.metrics[i].garrisonReduced+=n(reduced);f.metrics[1-i].garrisonLost+=n(reduced);
 }
-function warLedgerCapture(sys,planet,old,by){
+function warLedgerCapture(sys,planet,old,by,strategic=false){
   if(old===by || !warLedgerPair(old,by)) return;
   const f=warLedgerFind(old,by)||warLedgerOpen(old,by,null,true),i=f.sides.indexOf(by);
   const key=planet===null?String(sys.id):sys.id+':'+planet;
@@ -284,7 +290,36 @@ function warLedgerCapture(sys,planet,old,by){
   if(!keys.includes(key)) keys.push(key); // Aynı yeri geri alıp vererek katkı şişirilemez.
   const prior=f.occupation.filter(x=>x.sys===sys.id && x.planet===planet).slice(-1)[0];
   if(prior && prior.to===by) return;
+  // Yalnız savunulan bir mevkinin ilk gerçek denetimi ve sefer başına ayda bir rahatlama.
+  if(planet===null&&strategic&&!prior){
+    const recent=G.warLedger.fronts.some(x=>x.campaign===f.campaign&&x.occupation.some(y=>
+      y.planet===null&&(y.sys===sys.id||y.to===by&&G.day-y.day<30)));
+    if(!recent)addExh(G.emps[by],old,-5);
+  }
   f.occupation.push({sys:sys.id,planet,from:old,to:by,day:G.day});
+}
+function warMomentum(e,o){
+  const f=warLedgerFind(e.id,o.id);
+  if(!f)return 0;
+  const newest=new Map();
+  for(const x of f.occupation)if(x.planet===null&&G.day-x.day<180)newest.set(x.sys,x);
+  let score=0;
+  for(const x of newest.values())score+=(x.to===e.id?1:-1)*(1-(G.day-x.day)/180);
+  return clamp(score/3,-1,1);
+}
+function warVictoryRelief(winner,loser,report){
+  if(report.done||!warLedgerPair(winner,loser))return 0;
+  const value=report.lossValue||[0,0],i=winner===report.a?0:1;
+  const enemyLoss=value[1-i],ownLoss=value[i];
+  if(enemyLoss<8000||enemyLoss<ownLoss*2.5)return 0;
+  const f=warLedgerFind(winner,loser);
+  if(!f)return 0;
+  // Aynı komutan aynı seferin farklı cephelerinden ödülü istifleyemez.
+  if(G.warLedger.fronts.some(x=>x.campaign===f.campaign&&x.relief?.[x.sides.indexOf(winner)]>G.day-90))return 0;
+  f.relief=f.relief||[null,null];f.relief[f.sides.indexOf(winner)]=G.day;
+  const credit=clamp((enemyLoss-ownLoss)/4000,2,8);
+  addExh(G.emps[winner],loser,-credit);
+  return credit;
 }
 // BETA-P0.2: read-only, per-observer DTO. Never select a newer war by its empire pair.
 function warNewsReport(viewer,id){
@@ -343,6 +378,7 @@ function restoreWarLedger(raw){
        typeof f.legacy!=='boolean' || !Array.isArray(f.membership) || !Array.isArray(f.goals) ||
        !Array.isArray(f.metrics) || f.metrics.length!==2 || !Array.isArray(f.occupation)) fail();
     if(!fedRaiderLootValid(f))fail();
+    if(f.relief!==undefined&&(!Array.isArray(f.relief)||f.relief.length!==2||f.relief.some(t=>t!==null&&(!time(t)||t<f.opened||t>G.day))))fail();
     if(f.parent===null){if(f.campaign!==f.id)fail();}
     else if(!ids.has(f.parent) || !raw.fronts.some(x=>x.id===f.parent&&x.campaign===f.campaign)) fail();
     ids.add(f.id);
@@ -1259,7 +1295,7 @@ const DEAL_KINDS = {
   passage:{n:'Sınır Geçiş İzni',ico:'🚪'}
 };
 
-function dealLabel(it){
+function dealLabel(it,observer){
   switch(it.t){
     case 'res':     return RES[it.r].ico + ' ' + it.v + ' ' + RES[it.r].n;
     case 'cargo': return '▣ '+it.v+' '+RES[it.r].n+' · fiziksel kargo'+(it.source!==undefined?' · ⚓ '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?'):'');   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti */
@@ -1272,8 +1308,10 @@ function dealLabel(it){
     case 'nap':     return '🛡 Saldırmazlık paktı';
     case 'pact':    return '🤝 Ticaret anlaşması';
     case 'ally':    return '⚑ İttifak';
-    case 'warJoin': {const p=it.plan&&typeof warCoalitionLabel==='function'?warCoalitionLabel(it):'';if(p)return p+(it.breakAlly?' · hedefle ittifakı bozma şartı':'');   /* WAR-COALITION.0: davet kartı tek bakışta */
-      return '⚔ '+(it.plan?'Hazırlık #'+it.plan:'Cephe #'+it.front)+' · '+(G.emps[it.target]?.name||'Bilinmeyen devlet')+' karşısında destek';}
+    case 'warJoin': {const p=it.plan&&typeof warCoalitionLabel==='function'?warCoalitionLabel(it):'';if(p)return p+(it.breakAlly?' · hedefle ittifakı bozma şartı':'');
+      const viewer=observer?.contact?observer:G.p;
+      const target=G.emps[it.target], name=viewer?.contact?.[it.target]||viewer?.id===it.target?target?.name:'Bilinmeyen devlet';
+      return '⚔ '+(it.plan?'Hazırlık #'+it.plan:'Cephe #'+it.front)+' · '+(name||'Bilinmeyen devlet')+' karşısında destek'+warSupportRosterLabel(viewer,it);}
     case 'warOn':   if(it.until!==undefined)return warPledgeLabel(it);   /* MP-WARON.0 */
                     return '⚔ ' + (G.emps[it.target] ? G.emps[it.target].name : '?') + '\'a savaş ilanı';
     case 'peaceWith': return '🤲 ' + (G.emps[it.target] ? G.emps[it.target].name : '?') + ' ile barış' + (it.front ? ' (Cephe #' + it.front + ')' : '');   /* MP-DIPLO5 NF-6 */
@@ -1839,7 +1877,18 @@ function normalizeDeal(offer){
         if(!portTransitTerm(raw.term)){errors.push('Geçersiz ticari transit süresi');continue;}
         it.term=raw.term;
       }
-      if(it.t==='warJoin'){const key=raw.plan!==undefined?'plan':'front';if(raw.plan!==undefined&&raw.front!==undefined||!Number.isSafeInteger(raw[key])||raw[key]<1||!Number.isSafeInteger(raw.target)){errors.push('Geçersiz savaş katılım kimliği');continue;}it[key]=raw[key];if(Object.hasOwn(raw,'breakAlly')){if(raw.breakAlly!==true){errors.push('Geçersiz ittifak feshi şartı');continue;}it.breakAlly=true;}}
+      if(it.t==='warJoin'){
+        const key=raw.plan!==undefined?'plan':'front';
+        if(raw.plan!==undefined&&raw.front!==undefined||!Number.isSafeInteger(raw[key])||raw[key]<1||!Number.isSafeInteger(raw.target)){
+          errors.push('Geçersiz savaş katılım kimliği');continue;
+        }
+        it[key]=raw[key];
+        if(Object.hasOwn(raw,'breakAlly')){if(raw.breakAlly!==true){errors.push('Geçersiz ittifak feshi şartı');continue;}it.breakAlly=true;}
+        if(raw.roster!==undefined){
+          if(key!=='front'||!warRosterFieldValid(raw.roster)){errors.push('Geçersiz cephe onayı');continue;}
+          it.roster=raw.roster;
+        }
+      }
       if(it.t==='freight')for(const k of ['source','target','every','months'])it[k]=raw[k];
       /* LİMAN-HARİTA-SEÇİM.0: fiziksel kargoda isteğe bağlı açık liman çifti (haritadan seçim). İkisi birlikte, gerçek ve farklı sistem
          kimliği olmalı; tek / bozuk alan sessizce atılmaz, teklifin tamamı reddedilir. Alan yoksa eski otomatik liman seçimi aynen. */
@@ -2213,7 +2262,7 @@ const PLAYER_OFFER_REFUSAL_DAYS = 810;
 function playerOfferTermsKey(offer){
   const o = encodeOffer(offer);
   if (!o || o.to !== 0 || o.from === 0) return null;
-  const terms = list => list.map(it=>JSON.stringify(it)).sort();
+  const terms = list => list.map(({roster,...it})=>JSON.stringify(it)).sort();
   return JSON.stringify([o.from,o.to,terms(o.give),terms(o.want)]);
 }
 function playerOfferWait(offer){
@@ -4683,6 +4732,14 @@ function exhOf(e, foeId){
   if (!e.exh) e.exh = {};
   return e.exh[foeId] || 0;
 }
+// Barışmış cepheleri, özel düşmanları ve ölü tarafları dışarıda bırakır.
+function activeWarFatigue(e){
+  if(!e||e.dead||e.wild||e.crisisSide)return null;
+  let highest=null;
+  for(const id in e.war)if(e.war[id]&&warLedgerPair(e.id,+id))
+    highest=Math.max(highest??0,e.exh?.[id]||0);
+  return highest;
+}
 function addExh(e, foeId, amt, reason){
   e.exh = e.exh || {};
   let m = 1;
@@ -4712,6 +4769,7 @@ function warExhTick(){
   for (const e of G.emps){
     if (e.dead || e.wild) continue;
     e.exh = e.exh || {};
+    const reservePressure=['ene','ala'].reduce((n,k)=>n+Number((e.inc?.[k]||0)<0&&(e.res?.[k]||0)<-2*e.inc[k]),0);
     for (const o of G.emps){
       if (o.dead || o.wild || o.id === e.id) continue;
       if (!e.war[o.id]){
@@ -4733,7 +4791,7 @@ function warExhTick(){
         const sy = G.sys[c.s];
         if (G.fleets.some(f => f.e === o.id && f.sys === sy.id && isArmed(f))) besieged++;
       }
-      amt += besieged * .8;
+      amt += besieged * .8 + reservePressure*.4;
       // hedefine ulaşamamış uzun savaş daha çok yorar
       /* Savaş uzadıkça yorgunluk HIZLANIR: 3 yıldan sonra her yıl
          biraz daha ağır gelir, 8 yıldan sonra halk dayanamaz. */
@@ -4743,7 +4801,7 @@ function warExhTick(){
       if (wsMonths > 96) amt += 2.0;
       addExh(e, o.id, amt);
 
-      if(e.exh[o.id]>=85){const f=warLedgerFind(e.id,o.id);if(f)recordNews({category:'war',empires:[e.id,o.id],key:'war-exhaustion:'+f.id+':'+e.id,title:'Savaşta barış baskısı',text:e.name+' savaş yorgunluğu %'+Math.floor(e.exh[o.id])+'. İnsan komutanın cephesinde otomatik kapanış için diğer tarafın yorgunluğu da en az %85 olmalı.',important:true});}
+      if(e.exh[o.id]>=85){const f=warLedgerFind(e.id,o.id);if(f)recordNews({category:'war',empires:[e.id,o.id],key:'war-exhaustion:'+f.id+':'+e.id,title:'Savaşta barış baskısı',text:e.name+' savaş yorgunluğu %'+Math.floor(e.exh[o.id])+'. Yüksek yorgunluk koloni istikrarını baskılar.',important:true});}
       // fraksiyonlar yorgunluktan etkilenir
       if (e.factions && e.exh[o.id] > 60 && rnd() < .2)
         facShift(e, 'halk', -3, 'savaş yorgunluğu');
@@ -4752,9 +4810,7 @@ function warExhTick(){
     }
   }
   // İki tarafın aylık artışı işlendikten sonra cephenin kapanışına karar ver.
-  for(const [e,o] of exhausted){
-    if(e.ai&&o.ai||(o.exh?.[e.id]||0)>=85)warExhaustionClose(e,o);
-  }
+  for(const [e,o] of exhausted)if(e.ai&&o.ai)warExhaustionClose(e,o);
 }
 /* =====================================================================
    GALAKTİK KONSEY — "Birleşmiş Milletler"
@@ -11009,6 +11065,7 @@ function warSupportGate(joiner,sponsor,it,collective=false){
  if(plan){if(plan.owner!==sponsor.id||plan.target!==it.target||warPreparationState(plan)!=='pending'||sponsor.war[it.target])return no('Savaş hazırlığı artık geçerli değil');}
  else if(it?.draft===true&&!it.plan){if(!G.emps[it.target]||G.emps[it.target].dead||it.target===sponsor.id||sponsor.war[it.target])return no('Hedef geçerli değil');}   /* WAR-COALITION.0: ilan öncesi aday (teklif maddesi değil) */
  else if(it?.plan||!f||f.ended!==null||!warLedgerPair(...f.sides)||!f.sides.includes(sponsor.id)||!f.sides.includes(it.target)||it.target===sponsor.id)return no('Kaynak savaş sona erdi veya tarafı değişti');
+ if(f&&it.roster!==undefined&&it.roster!==activeSupportRoster(f))return no('Savaş şartları değişti; yeni davet gerekli');
  if(plan){const invite=warInviteLast(plan,joiner.id);
   if(invite?.roster&&['pending','countered'].includes(warInviteState(plan,invite))&&invite.roster!==warPrepRoster(plan))
    return no('Savaş tarafları değişti; yeni davet gerekli');
@@ -11035,6 +11092,40 @@ function warSupportGate(joiner,sponsor,it,collective=false){
  const access=warDeclarationAccess(joiner,enemy,{authorized:true,collective:requiresVote||collective});if(!access.ok)return access;
  return {ok:true,requiresVote,why:requiresVote?'Taahhüt koşullu; savaş izni çıkmadan katılım ve ödeme yok':
   'Kabulde yalnız bu cepheye katılım ve anlaşma şartları birlikte uygulanır',campaign:f?.campaign??null};
+}
+function warSupportRosterLabel(viewer,it){
+  if(!viewer||!it.front)return '';
+  const fronts=G.warLedger?.fronts||[], source=fronts.find(f=>f.id===it.front);
+  if(!source||!warFrontKnown(viewer,source))return '';
+  if(source.ended!==null)return ' · Kaynak cephe kapanmış';
+  const side=source.roles[source.sides.indexOf(it.target)];
+  const allies=new Set(),enemies=new Set();
+  for(const f of fronts){
+    if(f.campaign!==source.campaign||f.ended!==null||!warFrontKnown(viewer,f))continue;
+    f.sides.forEach((id,i)=>(f.roles[i]===side?enemies:allies).add(G.emps[id].name));
+  }
+  return ' · Bilinen etkin taraflar: '+[...allies].join(', ')+' / '+[...enemies].join(', ');
+}
+function activeSupportRoster(source){
+  const active=G.warLedger.fronts.filter(f=>f.campaign===source.campaign&&f.ended===null&&warLedgerPair(...f.sides));
+  return warStampHash(JSON.stringify(active.map(f=>[f.id,f.sides,f.roles])));
+}
+// Yalnız yeni davet kaydedilirken çağrılır. Yükleme ve kabul yeni damga üretmez.
+function sealWarSupportOffer(offer){
+  if(!offer.give.concat(offer.want).some(it=>it.t==='warJoin'&&it.front))return offer;
+  const seal=items=>items.map(it=>{
+    if(it.t!=='warJoin'||!it.front||it.roster!==undefined)return it;
+    const f=G.warLedger?.fronts.find(x=>x.id===it.front);
+    return f?{...it,roster:activeSupportRoster(f)}:it;
+  });
+  return {...offer,give:seal(offer.give),want:seal(offer.want)};
+}
+function warSupportOfferStale(offer){
+  return offer.give.concat(offer.want).some(it=>{
+    if(it.t!=='warJoin'||it.roster===undefined)return false;
+    const f=G.warLedger?.fronts.find(x=>x.id===it.front);
+    return !f||it.roster!==activeSupportRoster(f);
+  });
 }
 function warSupportRouteState(e,enemy,other,terms=[],observer=e,diagnose=true,visible=null){
  if(!e||!enemy||!other)return 'unknown';
@@ -11551,7 +11642,7 @@ function warPreviewExtend(p,actor,target,key,opts){
  const legit=warLegitimacy(actor,target,key,custom||opts);p.legit=legit;p.stances=warStances(actor,target,legit,p);
  const fx=warExhaustionForecast(actor,target);p.exh=fx;   // FIELD-WAR-SIEGE.0
  if(fx&&fx.foe!==null&&fx.foe>=40)p.risks.push(target.name+' yorgunluğu ~%'+fx.foe+' ('+fx.basis+'). %100 düzeyi barış baskısı oluşturur.');
- if(fx&&fx.own>=40)p.risks.push('Senin yorgunluğun %'+fx.own+' (önceki savaştan kalan). %100 ve karşı taraf en az %85 ise cephe otomatik kapanabilir.');
+ if(fx&&fx.own>=40)p.risks.push('Senin yorgunluğun %'+fx.own+' (önceki savaştan kalan). Yüksek yorgunluk koloni istikrarını baskılar.');
  if(legit.level!=='yeterli')p.risks.push('Meşruiyet '+legit.level+' ('+Math.round(legit.score*100)+' / gereken '+Math.round(legit.need*100)+'): üçüncü taraflar kınayabilir.');
  p.signature=JSON.stringify(p);return p;
 }
@@ -11818,7 +11909,7 @@ function warSurrenderGrace(sub){const c=sub?.vassalContract;return !!(c&&c.statu
    bayrağını elle siliyor; makePeace'in defter işleri (savunma/vekil/gerekçe temizliği, v2 Fetih iadesi, bağımsızlık savaşı, haber) atlanıyordu.
    Artık iki yol da makePeace'ten geçer (kilitte force), kayıt nedeni 'exhaustion' / 'exhaustion-lock' ve aktör = yorulan taraf; oyuncuya TEK bildirim. */
 function warExhaustionClose(e,o){
- if(!e||!o||!e.war[o.id])return false;
+ if(!e?.ai||!o?.ai||!e.war[o.id])return false;
  const lock=!canPeace(e,o),f=warLedgerFind(e.id,o.id);
  makePeace(e,o,lock?'exhaustion-lock':'exhaustion',e.id,{force:true,quiet:true});
  /* WAR-COALITION.0: kilidi kıran hedef/vekil kayıt temizliği makePeace'ten SONRA — önce silinince warFetihSettle hedefi göremiyor, hedef dışı işgal

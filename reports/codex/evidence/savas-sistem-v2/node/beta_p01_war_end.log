@@ -1,0 +1,32 @@
+FAIL %100 yorgunluk barışının bitiş günü ve otomatik kuralı kaydedilir AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at /workspace/Star-savas-sistem-v2/tests/beta_p01_war_end_test.js:5:171
+    at test (/workspace/Star-savas-sistem-v2/tests/beta_p01_war_end_test.js:3:24)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/beta_p01_war_end_test.js:5:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL barış kilidi kırılan %100 yorgunlukta da kayıt aynı adımda kapanır AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at /workspace/Star-savas-sistem-v2/tests/beta_p01_war_end_test.js:6:191
+    at test (/workspace/Star-savas-sistem-v2/tests/beta_p01_war_end_test.js:3:24)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/beta_p01_war_end_test.js:6:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS kriz AI barışı aktör ve neden içerir; insanlar AI diye yönetilmez
+PASS yalnız iki insanın krizdeki savaşı AI barış döngüsüyle sona ermez
+PASS normal anlaşmalı barış ve Save8 tekrar yükleme neden/kimliği korur
+GEÇEN: 3 KALAN: 2

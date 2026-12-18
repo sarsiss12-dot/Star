@@ -1,0 +1,72 @@
+PASS W1 yeni savaş + olağan barış: tek cephe, kapanış nedeni / tarafı / tarihi defterde
+FAIL W2 geçerli zorunlu barış (Synarth %100 yorgunluk): tek kapanış, "çekildi" tarafı Synarth, tek oyuncu bildirimi; yorgunluk 55
+AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type object (null)
+    at /workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:32:59
+    at test (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:8:42)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:30:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL W3 zorunlu ateşkes (Kan Hukuku barışı yasaklar): makePeace defteri tutar, neden exhaustion-lock, "barış imzalandı" denmez
+AssertionError [ERR_ASSERTION]: cephe kapandı
+    at /workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:39:59
+    at test (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:8:42)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:37:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL W4 aynı hedefe art arda iki elle yeniden ilan: önizleme yorgunluk riskini gösterir; her savaş ayrı cephe, bir kez kapanır, toprak bir kez el değiştirir
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:49:12
+    at test (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:8:42)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:44:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL W5 Fetih v2 zorunlu barış: hedef dışı işgal tam bir kez iade edilir; hedef sistem kazanana kalır; ikinci devir yok
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at /workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:66:10
+    at test (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:8:42)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/field_war_siege0_test.js:60:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS W6 kayıt/yükleme: yeniden ilan edilmiş savaş ve yorgunluk aynı kalır; yüklemeden sonraki kapanış aynı gün ve nedenle
+PASS K1 sürekli savaş, kara ordusuz bombardıman: 6 ay ilerleme (1/6 … 6/6) ve tek sahiplik değişimi
+PASS K2 kara ordusu çıkarması: kalkan düşükken bir iki ayda alınır, tek sahiplik değişimi
+PASS K3 bekletilen (yürümeyen) kara ordusu son direnişi ateşkeste TUTMAZ: bombardıman kural süresinde sonuçlanır
+PASS K4 rotası kapalı (otomatik deneme sınırında) ordu sevkiyatı "yolda" sayılmaz
+PASS K5 kuşatma ortasında barış: sayaç sıfırlanır, garnizon toparlanır, panel somut neden söyler; yeni savaş eski sayaçtan devam etmez
+PASS K6 müttefik kara birlikleri garnizonu destekliyor: durum metni gerçek nedeni söyler
+PASS K7 kalkan yüksekken "Kalkan düşürülüyor"; ateşkeste "Kara ordusu bekleniyor"
+  K9 ay/durum: 1:Ttruce 2:Ttruce 3:!
+PASS K9 gerçekten yürüyen kara ordusu (birkaç durak uzakta) kuşatmayı ateşkeste bekletir, varınca çıkarma yapar; ateşkes kalkar
+PASS K8 MP aynası: savaşta ve yörüngede olan misafir ateşkes/destek alanlarını, barıştan sonra yalnız kamu savaş sonunu görür; yörüngede değilse hiçbiri
+PASS S1 tek liste, tek dokunuş: rota açılan iki (biri otomatik sınırda) yola çıkar, kapalı rota bekler, kayıp hedef bildirilir, yoldaki dokunulmaz; kaynak/gemi değişmez
+PASS S2 çift dokunuş: ikinci çağrı yola çıkanları yeniden başlatmaz (zaten yolda), yolları değişmez
+PASS S3 ortak rota bütçesi: 11 bekleyen → 8 rota hesabı şimdi, 3 sırada; sonraki filo adımında aranır
+PASS S4 kayıt/yükleme: sevkiyat durumları ve yolları korunur; yüklemeden sonra yeniden deneme aynı sonucu verir
+PASS S5 MP: misafir yalnız kendi sevkiyatlarını yeniden dener; başka oyuncununkine dokunmaz; boşsa açık ret
+GEÇEN: 16 KALAN: 4

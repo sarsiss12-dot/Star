@@ -1,0 +1,9 @@
+{"record":0,"foe":1,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Vasallık sözleşmesi savaş için senyör onayı gerektiriyor"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 1
+{"record":0,"foe":3,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Vasallık sözleşmesi savaş için senyör onayı gerektiriyor"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 3
+{"record":1,"foe":1,"before":{"day":19110.04401000706,"exh":[0,0],"gate":[],"rng":-563085304},"after":{"ok":true,"days":120,"rounds":57,"ships":[0,0],"ended":null,"exh":[14.600000000000001,5.376],"rng":1313023603}}
+PASS saha 2263.02 hedef 1
+{"record":1,"foe":3,"before":{"day":19110.04401000706,"exh":[55,55],"gate":[],"rng":-563085304},"after":{"ok":true,"days":120,"rounds":120,"ships":[2,15],"ended":null,"exh":[64.73306570110466,66.64405261685076],"rng":748459927}}
+PASS saha 2263.02 hedef 3
+GEÇEN: 4 KALAN: 0

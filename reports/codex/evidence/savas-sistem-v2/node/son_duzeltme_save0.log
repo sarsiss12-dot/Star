@@ -1,0 +1,6 @@
+✓ V1 · ay ortası filo varışı: N / R / R2 canlı görüş, paylaşım görüşü, liman tanıma ve aynı tikte haber kaydı eşit · {"day":1985.5,"vis":9,"news":{"k":true,"h":false}}
+✓ V2 · kayıttan sonra ay sonu + 1 ay: her yarım gün N / R Save8 ve RNG birebir · {"half":109,"day":2040}
+✓ V3 · ay ortası Sensör Dizisi (dört sıçrama) ve paylaşım iptali canlı görüşe adımda yansır, R ile eşit · {"sensorSys":6,"ai":2,"day":1981.5}
+✓ V4 · tazeleme yalnız görünüm: keşif alanları (seen / nativeChart / surv / mapHabitats), Save8 ve RNG değişmez; MP sarmalayıcısı çağrılmaz · {"half":6,"moved":true,"uv":0}
+✓ V5 · değişmeyen girdide BFS yok (anahtar eşit → visionSync false)
+GEÇEN: 5 KALAN: 0

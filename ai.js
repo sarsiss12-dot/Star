@@ -642,7 +642,7 @@ function aiStrategicBuildingNeeds(e,sys,pl,observer=e,plan){
   if((pl.col.b[key]||0)+colonyQueuedOf(pl.col,key)>=(key==='lab'?3:1)&&['lab','liman','kale','tersane'].includes(key))continue;
   if(key==='santral'&&net('ene')>=12||key==='maden'&&net('min')>=16||key==='fabrika'&&net('tuk')>=4||key==='dokum'&&net('ala')>=(p.stage==='arm'?16:8))continue;
   if(key==='lab'&&['ene','min','tuk','ala'].some(k=>net(k)<({ene:8,min:10,tuk:3,ala:4}[k])))continue;
-  if(key==='tersane'&&G.sys.some(s=>s.owner===e.id&&hasYard(s)))continue;
+  if(key==='tersane'&&G.sys.some(s=>shipyardOwner(s)===e.id&&hasYard(s)))continue;
   if(key==='kale'&&sys.id!==e.home&&!sys.lanes.some(id=>{const x=aiKnownSystem(observer,G.sys[id]);return x&&x.owner>=0&&x.owner!==e.id&&(e.war[x.owner]||(e.rel[x.owner]||0)<-25);}))continue;
   if(aiBuildingSustainable(e,sys,pl,key,eco))return [key];
  }return [];
@@ -1439,11 +1439,14 @@ function aiInvasionTarget(e){
 }
 /* 93D.1: physical hulls, paid pending jobs, upkeep and bounded monthly budget. */
 function aiShipInventory(e){
- const counts={},pending={},yards=G.sys.filter(s=>s.owner===e.id&&hasYard(s));
+ const counts={},pending={},yards=[];
  let queuedUse=0,queuedEnergy=0,queuedAlloy=0,combatUsage=0;
  for(const f of G.fleets)if(f.e===e.id&&!f.federal)for(const sh of f.ships){counts[sh.c]=(counts[sh.c]||0)+1;if(SHIPS[sh.c]?.rol==='sav')combatUsage+=SHIPS[sh.c].sz;}
- for(const s of G.sys)if(s.owner===e.id)for(const q of s.queue)if(q.e===e.id&&SHIPS[q.cls]){
-  pending[q.cls]=(pending[q.cls]||0)+1;if(SHIPS[q.cls].rol==='sav')combatUsage+=SHIPS[q.cls].sz;queuedUse+=SHIPS[q.cls].sz;queuedEnergy+=SHIPS[q.cls].up;queuedAlloy+=SHIPS[q.cls].upA||0;
+ for(const s of G.sys)if(shipyardOwner(s)===e.id){
+  if(hasYard(s))yards.push(s);
+  for(const q of s.queue)if(q.e===e.id&&SHIPS[q.cls]){
+   pending[q.cls]=(pending[q.cls]||0)+1;if(SHIPS[q.cls].rol==='sav')combatUsage+=SHIPS[q.cls].sz;queuedUse+=SHIPS[q.cls].sz;queuedEnergy+=SHIPS[q.cls].up;queuedAlloy+=SHIPS[q.cls].upA||0;
+  }
  }
  return {counts,pending,yards,combatUsage,usage:fleetUsage(e)+queuedUse,queuedEnergy,queuedAlloy};
 }
@@ -2139,7 +2142,7 @@ function aiTurn(e){
     const myExh = (typeof exhOf === 'function') ? exhOf(e, o.id) : 0;
     const losing = myPow/oPow < .55 || myExh > 55 || e.aiStrategy?.objective?.kind==='recovery'&&myExh>25;
     const tired  = sysCount(e) < aiKnownSystems(e,o.id).length * .6;
-    if (peaceAlwaysAccepted(e, o)){ makePeace(e, o); continue; }
+    if (o.ai && peaceAlwaysAccepted(e, o)){ makePeace(e, o); continue; }
     if (!(losing || tired)) continue;
     if (rnd() > .22 + prof.dip*.15) continue;
     if (o.ai){ makePeace(e, o); continue; }
@@ -3358,10 +3361,12 @@ function counterIntelTick(){
 
 /* Bu sistemde hangi yapı mantıklı? Mega yapı yalnız zengin ve
    gelişmiş imparatorlukların hırsıdır. */
-function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
+function aiPickStruct(e,sys,plan=aiEconomyPlan(e),hasOwnYard){
   if (typeof STRUCTS === 'undefined' || typeof structAllowed !== 'function') return null;
   // Permission is pure; test candidates lazily, once per key in this search.
-  const eligibility=new Map(),allowed=k=>{if(!eligibility.has(k))eligibility.set(k,structAllowed(e,sys,k));return eligibility.get(k);};
+  let claim;
+  const claimAt=()=>claim??(claim=claimOf(sys));
+  const eligibility=new Map(),allowed=k=>{if(!eligibility.has(k))eligibility.set(k,structAllowed(e,sys,k,claimAt));return eligibility.get(k);};
   if (!Object.keys(STRUCTS).some(allowed)) return null;
 
   const karsilar = k => {
@@ -3425,7 +3430,7 @@ function aiPickStruct(e, sys, plan=aiEconomyPlan(e)){
   if((prof.war>.7||prof.turtle>.55)&&border)oncelik.push('platform');
   if(e.aiStrategy?.objective?.kind==='security'&&(border||sys.id===e.home)&&!plan.critical)oncelik.unshift('platform');
   if(prof.turtle>.55&&aiObservedThreat(e,sys.id)>0&&!plan.critical)oncelik.unshift('platform','kale_u');
-  if(!G.sys.some(s=>s.owner===e.id&&hasYard(s)))oncelik.push('tersane_h');
+  if(!(hasOwnYard??G.sys.some(s=>shipyardOwner(s)===e.id&&hasYard(s))))oncelik.push('tersane_h');
   if((e.trade?.links||[]).some(l=>!l.bl&&l.path?.includes(sys.id)))oncelik.push('tic_ist');
   oncelik.push('maden_ist','bilim_ist');
   /* C6: röle yalnız gerçek trafikli hatta, iki uç planıyla (aiRelayPlan): karşı ucu röleli bacağı tamamlar ya da karşı uç da bu devletçe
@@ -3535,7 +3540,7 @@ function aiConstructionCandidate0(e,f,budget){
  for(const sy of G.sys){
   const record=aiKnownSystem(e,sy);if(!record||!view.ctx.known.has(sy.id)||record.owner>=0&&record.owner!==e.id||assigned.has(sy.id)||sy.work?.length)continue;
   if(view.ctx.visible.has(sy.id)&&(sy.nest||sy.ruin)||view.ctx.pirates.has(sy.id)||threatAtKnown(sy)>0)continue;
-  const key=aiPickStruct(e,sy,plan);if(!key)continue;
+  const key=aiPickStruct(e,sy,plan,inventory.yards.length>0);if(!key)continue;
   if((G.construction?.history||[]).some(t=>t.empire===e.id&&t.system===sy.id&&t.key===key&&['failed','lost'].includes(t.state)&&G.day-(t.finished||0)<120))continue;
   const cost=structCost(e,key);if(Object.entries(cost).some(([r,v])=>(e.res[r]||0)-(plan.committed[r]||0)<v*1.1+(r==='ala'?navalReserve:0)))continue;
   const S=STRUCTS[key];if((S.g?.ene||0)<0&&plan.rows.ene.net<0)continue;
@@ -4868,6 +4873,7 @@ function aiStatusQuoTick(){
       }
       istek += kazanc * .30;              // elimdekini mühürlemek cazip
       istek -= kayip * .35;               // kaybettiğimi kabullenmek zor
+      istek -= warMomentum(e,o)*.25;
 
       /* Kazanan taraf savaşı sürdürmek ister */
       const gucOran = totalPower(e) / Math.max(1, aiKnownPower(e,o));
@@ -4900,7 +4906,7 @@ function aiStatusQuoTick(){
         }
         continue;
       }
-      if (karsi < .40) continue;
+      if (!o.ai || karsi < .40) continue;
 
       const r = statusQuoPeace(e, o);
       e._sqCd = (G.memAge || 0) + 24;

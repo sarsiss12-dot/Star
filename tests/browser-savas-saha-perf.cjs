@@ -6,7 +6,7 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const {chromium}=require('playwright');
 
-const roots={A:path.resolve(process.env.STARS_ROOT),B:path.resolve(__dirname,'..')};
+const roots={A:path.resolve(process.env.STARS_ROOT),B:path.resolve(process.env.STARS_CANDIDATE_ROOT||path.resolve(__dirname,'..'))};
 const runs=['AAAA','ABBA','BAAB'];
 const paired=process.env.STARS_PERF_PAIRED==='1';
 const detailed=paired||process.env.STARS_PERF_CPU==='1';
@@ -27,19 +27,23 @@ const server=createServer(async(q,r)=>{
 // Aynı üretim başlangıcı, ısınmış sekmeler, sıra dengeli ve her kolda ölçüm dışı yükleme.
 async function pairedRuns(browser,base){
   const hash=s=>createHash('sha256').update(s).digest('hex');
+  const field=process.env.STARS_PERF_SAVE?await fs.readFile(process.env.STARS_PERF_SAVE,'utf8'):null;
+  const front=process.env.STARS_PERF_FOREGROUND==='1';
   function step({daily}){
-    const ms=[];
+    const ms=[],first=G.day;
     for(let i=1;i<=(daily?120:6);i++){
       const start=performance.now();
       if(daily){
-        G.day=i*.25;
+        G.day=first+i*.25;
         dailyTick(.25);structTick(.25);colonyBuildTick(.25);autoExploreTick();
       }else{monthTick();G.day+=30;}
       ms.push(performance.now()-start);
     }
     return {ms,rng:RND_STATE};
   }
-  for(const [size,ai] of [['ulu',9],['s500',16]]){
+  const worlds=field?[['saha',9]]:[['ulu',9],['s500',16]];
+  for(const [size,ai] of worlds){
+    if(process.env.STARS_PERF_SIZE&&size!==process.env.STARS_PERF_SIZE)continue;
     const ctx=await browser.newContext({viewport:{width:844,height:390},serviceWorkers:'block'});
     try {
       const pages={};
@@ -48,21 +52,23 @@ async function pairedRuns(browser,base){
         const page=await ctx.newPage();
         await page.goto(base+'/'+arm+'/');
         await page.waitForFunction(()=>typeof setupGame==='function');
-        const own=await page.evaluate(({size,ai})=>{
-          setupGame({...CFG,seed:404,size,aiCount:ai,pirates:false,randomEvents:false});
+        const own=await page.evaluate(({size,ai,field})=>{
+          if(field){if(!deserialize(field))throw Error('Saha Save8 yüklenemedi');}
+          else setupGame({...CFG,seed:404,size,aiCount:ai,pirates:false,randomEvents:false});
           G.autoSave=false;G.speed=0;LOOP.on=false;
           return serialize();
-        },{size,ai});
-        if(arm==='A')wire=own;
-        if(own!==wire)throw Error('Başlangıç Save8 eşitliği sağlanmadı');
+        },{size,ai,field});
+        if(arm==='A')wire=field||own;
+        if(!field&&own!==wire)throw Error('Başlangıç Save8 eşitliği sağlanmadı');
         await page.evaluate(s=>{window.sahaPerfSave=s;},wire);
         const session=await ctx.newCDPSession(page);
         await session.send('Performance.enable',{timeDomain:'threadTicks'});
-        pages[arm]={page,session};
+        pages[arm]={page,session,loadedHash:hash(own)};
       }
       const startHash=hash(wire);
       async function sample(arm){
-        const {page,session}=pages[arm];
+        const {page,session,loadedHash}=pages[arm];
+        if(front)await page.bringToFront();
         await page.evaluate(()=>{
           if(!deserialize(window.sahaPerfSave))throw Error('Save8 yüklenemedi');
           G.autoSave=false;G.speed=0;LOOP.on=false;
@@ -74,7 +80,7 @@ async function pairedRuns(browser,base){
         const month=await page.evaluate(step,{daily:false});
         const c2=await cpu();
         const endHash=hash(await page.evaluate(()=>serialize()));
-        return {daily,month,dailyCpuMs:c1-c0,monthCpuMs:c2-c1,endHash};
+        return {daily,month,dailyCpuMs:c1-c0,monthCpuMs:c2-c1,endHash,loadedHash};
       }
       for(const arm of 'ABBA')await sample(arm);
       for(const [block,order] of ['AAAA','ABBA','BAAB','ABBA','BAAB','AAAA'].entries()){

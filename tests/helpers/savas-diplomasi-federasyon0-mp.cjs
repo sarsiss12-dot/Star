@@ -149,4 +149,75 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
       }finally{await session.detach();}
     }
   });
+  if(process.env.MP8_WF_V2==='1')await test('WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir',async()=>{
+    const fixture=await pg.H.evaluate(([b,c,target])=>{
+      const h=G.p,B=G.emps[b],C=G.emps[c];
+      const foe=G.emps[target]||G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide),t=foe.id;
+      for(const [e,value] of [[h,24],[B,53],[C,90]]){
+        e.contact[t]=foe.contact[e.id]=true;e.war[t]=foe.war[e.id]=true;(e.exh||={})[t]=value;
+      }
+      warLedgerSync();
+      const s=G.sys.find(s=>s.owner<0&&!s.ruin&&!s.nest&&s.planets.length);
+      s.seen=[...new Set(s.seen.concat(b,c))];s.surv=[...new Set(s.surv.concat(b,c))];
+      s.built={...s.built,tersane_h:b};B.res.ala=Math.max(B.res.ala,1000);
+      return {sid:s.id,owner:b,stock:B.res.ala,cost:shipCost(B,'kor').ala};
+    },[b,c,fx?.target??null]);
+    await syncCheck('wf-v2-fixture');
+    for(const [n,value] of [['H',24],['B',53],['C',90]]){
+      const p=pg[n];await p.evaluate(()=>UI.drawWarFatigue());
+      await p.getByText('Savaş yorgunluğu %'+value,{exact:true}).waitFor({state:'visible'});
+    }
+    const priorSeq=await pg.B.evaluate(()=>MP1Join.seq);
+    await pg.B.evaluate(()=>{UI.closeModal();UI.saveMenu();});
+    await pg.B.locator('#warFatigueToggle').tap();
+    assert(await pg.B.locator('#warFatigueHud').isHidden());
+    assert(await pg.C.locator('#warFatigueHud').isVisible());
+    assert.equal(await pg.B.evaluate(()=>MP1Join.seq),priorSeq);
+    await pg.B.evaluate(sid=>{UI.closeModal();View.selSys=G.sys[sid];UI.act('tab','sistem');},fixture.sid);
+    const button=pg.B.locator(`#panel [data-a="ship"][data-x="${fixture.sid}:kor"]`);
+    await button.tap();
+    await wait(pg.H,({sid,owner})=>G.sys[sid].queue.some(q=>q.e===owner&&q.cls==='kor'),fixture,35000);
+    const unauthorized=await cmd('C',{kind:'ship',sys:fixture.sid,key:'kor'});
+    assert.notEqual(unauthorized.status,'ok');
+    await syncCheck('wf-v2-emir');
+    const remote=await pg.C.evaluate(id=>G.sys[id].queue.length,fixture.sid);
+    const host=await pg.H.evaluate(({sid,owner})=>({stock:G.emps[owner].res.ala,count:G.sys[sid].queue.length,region:G.sys[sid].owner}),fixture);
+    assert.equal(remote,0);assert.equal(host.count,1);assert.equal(host.region,-1);assert.equal(host.stock,fixture.stock-fixture.cost);
+    rows.v2={fatigue:[24,53,90],preferenceLocal:true,host,foreignQueue:remote,unauthorized:unauthorized.status};
+  });
+  if(process.env.MP8_WF_V2==='1')await test('WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir',async()=>{
+    const f=await pg.H.evaluate(([b,c])=>{
+      const owner=G.p,enemy=G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide&&!owner.war[e.id]);
+      owner.res.ala=1000;owner.res.etk=1000;
+      for(const id of [0,b,c]){const p=G.emps[id];p.contact[enemy.id]=enemy.contact[id]=true;
+        if(p!==owner)p.contact[0]=owner.contact[id]=true;p.rel[enemy.id]=-70;}
+      owner.war[enemy.id]=enemy.war[owner.id]=true;
+      const front=warLedgerOpen(owner.id,enemy.id),offer={kind:'offer',to:b,give:[{t:'res',r:'ala',v:50}],want:[{t:'warJoin',front:front.id,target:enemy.id}]};
+      const out=MP1Host.host.local(offer);
+      if(!out.ok)throw Error(JSON.stringify(out));
+      const rng=RND_STATE,saved=MP1Host.host.snapshot(),validated=saved.ok?StarsMP.validatePackage(JSON.stringify(saved.pkg)):saved;
+      const pending=validated.pkg?.diplomacy.offers.find(r=>r.id===out.extra.offer);
+      const packaged=validated.ok&&validated.pkg.mpVersion===4&&!!pending?.want[0].roster&&RND_STATE===rng;
+      return {id:out.extra.offer,b,c,target:enemy.id,offer,packaged,cash:[owner.res.ala,G.emps[b].res.ala]};
+    },[b,c]);
+    assert(f.packaged,'MP4 bekleyen damgayı ve RNG’yi korur');
+    await syncCheck('wf-v2-davet');
+    await pg.H.evaluate(({c,target})=>{
+      G.emps[c].war[target]=G.emps[target].war[c]=true;
+      warLedgerOpen(c,target,{sponsor:0,enemy:target,kind:'promise'});
+    },f);
+    assert.notEqual((await cmd('B',{kind:'respond',offer:f.id,action:'accept'})).status,'ok');
+    const snapshot=()=>pg.H.evaluate(({b,target})=>({stocks:[G.p.res.ala,G.emps[b].res.ala],joined:!!G.emps[b].war[target]}),f);
+    assert.deepEqual(await snapshot(),{stocks:f.cash,joined:false});
+    const next=await pg.H.evaluate(offer=>MP1Host.host.local(offer),f.offer);
+    assert(next.ok,JSON.stringify(next));
+    const accept={kind:'respond',offer:next.extra.offer,action:'accept'};
+    assert.notEqual((await cmd('C',accept)).status,'ok');
+    assert.equal((await cmd('B',accept)).status,'ok');
+    assert.notEqual((await cmd('B',accept)).status,'ok');
+    const state=await snapshot();
+    assert.deepEqual(state,{stocks:[f.cash[0]-50,f.cash[1]+50],joined:true});
+    await syncCheck('wf-v2-davet-kabul');
+    rows.v2Roster={staleRejected:true,once:true,unauthorizedRejected:true,confirmed:state.joined,mp4:f.packaged};
+  });
 };

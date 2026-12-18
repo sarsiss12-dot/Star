@@ -50,7 +50,7 @@ const DiplomaticInbox = {
       /* END MP.7.5 INBOX */
       /* P59-BORSA-İLAN.0 R1: eski kayıttan gelen bekleyen anlaşmada siyasi bağlam dışı anlık normal mal / ticari haraç kalıcı olarak
          uygulanamaz → kayıt gerekçesiyle geçersiz, kart kalkar (stok aktarımı ya da sessiz yeniden yazım yok). Ucuz madde denetimi; quote yok. */
-      {const dd=this.deal(r),why=dd&&typeof dealInstantGoodsIssue==='function'?dealInstantGoodsIssue((dd.give||[]).concat(dd.want||[])):null;
+      {const dd=this.deal(r),why=dd&&warSupportOfferStale(dd)?'Savaş şartları değişti; yeni davet gerekli':dd&&typeof dealInstantGoodsIssue==='function'?dealInstantGoodsIssue((dd.give||[]).concat(dd.want||[])):null;
        if(why){r.status='invalid';r.why=why;r.finished=G.day;G.inbox=(G.inbox||[]).filter(n=>n.uid!==r.note?.uid);continue;}}
       if(this.deal(r))continue; // quote only on inspection/commit, not every daily tick
       const gate=this.gate(r);if(gate.terminal){r.status=gate.status||'invalid';r.why=gate.why;r.finished=G.day;}

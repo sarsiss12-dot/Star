@@ -12,7 +12,7 @@ function fresh(actor=0,root=path.resolve(__dirname,'../..')){
  s.x=20000+s.id*1000;s.y=20000;s.seen=G.emps.map(e=>e.id);s.surv=s.seen.slice();s.anom=false;
  for(const p of s.planets)p.col=null;delete s.yardLock;delete s.loopBuild;}
  for(let i=0;i<10;i++){G.sys[i].owner=E.id;G.sys[i].x=i*100;G.sys[i].y=0;}
- var Y=G.sys[0];Y.planets[0].col=template;template.e=E.id;template.b.tersane=1;
+ var Y=G.sys[0];Y.planets[0].owner=E.id;Y.planets[0].col=template;template.e=E.id;template.b.tersane=1;
  E.colonies=[{s:0,p:0}];E.home=0;E.cap=300;
  function link(a,b){G.sys[a].lanes.push(b);G.sys[b].lanes.push(a);}
  for(let i=0;i<5;i++)link(i,i+1);
