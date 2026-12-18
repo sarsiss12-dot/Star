@@ -1,0 +1,26 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {runtime}=require('./helpers/runtime');
+const root=process.env.STARS_ROOT||path.resolve(__dirname,'..');
+const make=()=>runtime({root});
+const h=make();
+h.run(`setupGame({...CFG,seed:11,size:'orta',aiCount:6});G.autoSave=false;
+  const S=G.sys.find(x=>x.owner<0),e=G.emps[2];
+  var valid=newFleet(e,S.id,[{c:'bil'}]),deadId=valid.id;
+  valid.auto=true;holdExploration(valid,'route');
+  var alive=newFleet(G.p,S.id,[{c:'bil'}]),aliveId=alive.id;
+  alive.auto=true;holdExploration(alive,'route');
+  e.dead=true;
+  var rng=RND_STATE,save=serialize();
+  if(!valid.explore||!alive.explore||rng!==RND_STATE)throw Error('Kayıt canlı durumu değiştirdi');
+`);
+const raw=h.run('save'), f=JSON.parse(raw).fl;
+assert.equal(f.find(x=>x.id===h.run('deadId')).explore,undefined);
+assert.equal(f.find(x=>x.id===h.run('aliveId')).explore.status,'route');
+const r=make();r.sb.raw=raw;
+assert(r.run('deserialize(raw)'));
+assert.equal(r.run('serialize()'),raw);
+assert.equal(r.run('RND_STATE'),h.run('rng'));
+console.log('PASS elenen devletin keşif görevi Save8’de kanonik, yaşayan görev ve RNG korunuyor');

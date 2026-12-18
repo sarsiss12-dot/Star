@@ -8943,7 +8943,9 @@ function serialize(){
       b:s.built, w:s.work, ry:s.rally, lb:s.loopBuild,
       pu:s.pulsar, nb:s.nebulaS, wd:s.wander, wf:s.wanderFrom,
       yl:s.yardLock, sh:s.supplyHack, rd:s.radiation})),
-    emps: G.emps, fl: G.fleets, nf: G.nextFleet
+    // Elenen devletin keşif görevi yüklemede zaten kapanır. Aynı kuralı kayıt
+    // görünümünde uygula, simülasyon nesnelerine ve yaşayan görevlere dokunma.
+    emps: G.emps, fl: G.fleets.map(f=>f.explore&&G.emps[f.e]?.dead?{...f,explore:undefined}:f), nf: G.nextFleet
   });
 }
 /* ═══════════════════════════════════════════════════════════════════

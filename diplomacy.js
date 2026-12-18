@@ -249,14 +249,20 @@ function warLedgerSync(reason='observed',actor=null){
   }
   // Eski kayıt ve declareWar dışındaki mevcut ayaklanma yolları:
   // gerçek başlangıç/katılım zinciri bilinmiyorsa açıkça kısmi kayıt.
-  for(let a=0;a<G.emps.length;a++) for(let b=a+1;b<G.emps.length;b++)
-    if(warLedgerPair(a,b) && !warLedgerFind(a,b)){
+  // Savaş tablosunun sayısal anahtarları artan sırada gelir. Yalnız
+  // kayıt açabilecek çiftleri dolaşırken önceki cephe/duyuru sırasını koru.
+  for(let a=0;a<G.emps.length;a++){
+    for(const key of Object.keys(G.emps[a]?.war||{})){
+      const b=Number(key);
+      if(!Number.isInteger(b)||String(b)!==key||b<=a||b>=G.emps.length)continue;
+      if(!warLedgerPair(a,b)||warLedgerFind(a,b))continue;
       const f=warLedgerOpen(a,b,null,true);
       if(!['legacy','load-observed'].includes(reason)){
         f.entryKind='event';
         warStartNotice(G.emps[a],G.emps[b]);
       }
     }
+  }
 }
 function warLedgerBattle(a,b,hitA,hitB,round=true){
   if(!warLedgerPair(a,b)) return;
