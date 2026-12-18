@@ -269,6 +269,7 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
     }
     battleReportLoss(report, loser, sonKayip);
     warLedgerBattle(winner,loser,{killed:0,damage:0},{killed:sonKayip,damage:0},false);
+    if(armA||armB)warVictoryRelief(winner,loser,report);
     G.fleets = G.fleets.filter(f => f.ships.length);
     [...fa, ...fb].forEach(f => f.combat = 0);
     sys.cr = 0;
@@ -332,6 +333,10 @@ function battleReportRound(r, band, sa, sb, fa, fb, hitA, hitB){
   r.band=band||1;
   r.loss[0]+=hitA.killed;
   r.loss[1]+=hitB.killed;
+  if(hitA.armedLossValue>0||hitB.armedLossValue>0){
+    const value=r.lossValue||(r.lossValue=[0,0]);
+    value[0]+=hitA.armedLossValue||0;value[1]+=hitB.armedLossValue||0;
+  }
   r.last={
     // Pay ve payda aynı ana aittir: hasar uygulanmadan önceki tur katılımı.
     ships:[sa.n,sb.n],

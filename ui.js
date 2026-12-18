@@ -871,7 +871,7 @@ const UI = {
       }
       case 'rallySysSet': {
         const source=G.sys[+x];
-        if(!source||source.owner!==G.p.id){say('Kendi tersane sistemini seç','war');break;}
+        if(shipyardOwner(source)!==G.p.id){say('Kendi tersane sistemini seç','war');break;}
         View.rallyFor=undefined;View.route=false;View.routed=false;
         View.aimFleet=undefined;View.panoptFor=undefined;
         View.rallyForSys = +x;
@@ -894,7 +894,7 @@ const UI = {
       case 'loopSet': {
         const [sid, cls] = x.split(':');
         const sy = G.sys[+sid];
-        if (sy && sy.owner === G.p.id && shipBuildAccess(G.p, cls).ok){
+        if (shipyardOwner(sy)===G.p.id && hasYard(sy) && shipBuildAccess(G.p, cls).ok){
           sy.loopBuild = cls;
           delete sy._loopWarn;
           say('🔁 ' + sy.name + ' sürekli ' + SHIPS[cls].n + ' üretecek', 'win');
@@ -904,7 +904,7 @@ const UI = {
       }
       case 'loopOff': {
         const sy = G.sys[+x];
-        if (sy){ delete sy.loopBuild; delete sy._loopWarn;
+        if (shipyardOwner(sy)===G.p.id){ delete sy.loopBuild; delete sy._loopWarn;
           say('⏹ ' + sy.name + ' üretim döngüsü durduruldu'); }
         this.keepScroll = true; this.refresh();
         break;
@@ -2220,6 +2220,7 @@ const UI = {
     bar.addEventListener('click',ev=>{if((this._topDragUntil||0)>Date.now()){ev.preventDefault();ev.stopImmediatePropagation();}},true);
   },
   topbar(){
+    this.drawWarFatigue();
     if(this._topPointer)return; // Preserve native scrolling and the pressed target until release.
     const e=G.p,r=e.res,inc=e.inc,{count,minimized,wars,battles}=this.topStatusItems();
     const previous=$('resourceStrip'),left=previous?previous.scrollLeft:0;
@@ -2232,6 +2233,35 @@ const UI = {
       <button id="topStatusBtn" class="topStatusBtn ${wars||battles?'hot':''} ${minimized?'hasMinimized':''}" data-a="topStatus" aria-label="${count} önemli durum${minimized?'; küçültülen olayı geri aç':'; listeyi aç'}" title="Savaş, olay ve kriz listesi">${riskCount?'⚠ '+riskCount+' KRİZ':(wars||battles?'⚔':'☰')+' +'+count}</button>`;
     const bar=$('topbar');if(bar._topHTML!==html||!bar.querySelector('#topStatusBtn')){bar.innerHTML=html;bar._topHTML=html;}
     $('resourceStrip').scrollLeft=left;
+  },
+
+  warFatiguePreference(){
+    if(!this._warFatiguePreference){
+      let stored;
+      try{stored=JSON.parse(localStorage.getItem('stars:warFatigueHud'));}catch{}
+      const opacity=Number.isFinite(stored?.opacity)?clamp(stored.opacity,20,100):70;
+      this._warFatiguePreference={show:stored?.show!==false,opacity};
+    }
+    return this._warFatiguePreference;
+  },
+
+  hideLockedConstruction(){
+    if(this._hideLockedConstruction!==undefined)return this._hideLockedConstruction;
+    try{this._hideLockedConstruction=localStorage.getItem('stars:hideLockedConstruction')!=='off';}
+    catch{this._hideLockedConstruction=true;}
+    return this._hideLockedConstruction;
+  },
+
+  drawWarFatigue(){
+    const hud=$('warFatigueHud');
+    if(!hud)return;
+    const p=this.warFatiguePreference(), value=p.show?activeWarFatigue(G.p):null;
+    if(hud.hidden!==(value===null))hud.hidden=value===null;
+    if(value===null)return;
+    const label='Savaş yorgunluğu %'+Math.round(value);
+    if(hud.textContent!==label)hud.textContent=label;
+    const opacity=String(p.opacity/100);
+    if(hud.style.opacity!==opacity)hud.style.opacity=opacity;
   },
 
   /* Stable live surfaces: reconcile changed nodes, never replace a scroller
@@ -2498,6 +2528,10 @@ const UI = {
     h += `<div class="row"><span>Yıldız</span><b style="color:${s.star.c}">${s.star.n}</b></div>`;
     h += `<div class="row"><span>Sistem hâkimiyeti</span><b style="color:${ownerInfo?ownerInfo.col:'#7d90ad'}">${ownerInfo?esc(ownerInfo.name):pSeen(s)?'Sahipsiz':'Bilinmiyor'}</b></div>`;
     if(s.owner<0&&pSeen(s)){
+      if(pVis(s)){
+        const why=structPlacementIssue(e,s,'karakol');
+        h+=`<div class="mini">Sınır rengi etki alanını gösterir. ${esc(why||'Sınır Karakolu için buraya bir inşaat gemisi gönder.')}</div>`;
+      }
       const neighbors=[...new Set(s.lanes.map(id=>{const n=G.sys[id];return pVis(n)?n.owner:G.p.mapOwners?.[id]??-1;}))].filter(id=>id>=0&&id!==e.id&&e.contact[id]&&G.emps[id]&&!G.emps[id].dead);
       if(neighbors.length)h+='<div class="mini">Bilinen sınır komşuları</div>'+neighbors.map(id=>`<button class="abtn" data-a="borderDiplo" data-x="${id}">DİPLOMASİ · ${esc(this.diploName(id))}</button>`).join('');
     }
@@ -2911,19 +2945,19 @@ const UI = {
           h += `<div class="act2 buildingGrid">`;
           for (const k in BUILDINGS){
             const B = BUILDINGS[k], n = c.b[k]||0;
-            if(B.deposit&&pl.strategic!==B.deposit||B.strategic&&!G.cfg.strategic)continue;
-            const queued=colonyQueuedOf(c,k),depositLock=B.deposit&&typeof strategicBuildingIssue==='function'?strategicBuildingIssue(e,pl,k):null;
-            const full = (B.tech&&!e.techs[B.tech]) || n+queued >= B.max || colonyUsed(c)+colonyQueued(c) >= colonySlots(c, e, pl) || !!depositLock;
-            const cost=buildingCost(e,k),afford=Object.keys(cost).every(r=>e.res[r]>=cost[r]);
+            const siteIssue=buildingSiteIssue(e,pl,k);
+            if(siteIssue&&this.hideLockedConstruction()&&!n)continue;
+            const queued=colonyQueuedOf(c,k),cost=buildingCost(e,k),stock=missingStock(e,cost);
+            const issue=siteIssue||buildingQueueIssue(e,pl,k)||(stock?RES[stock].n+' yetersiz':'');
             /* FAZ 62: 'i' butonu kaldırıldı — bilgi için binaya
                UZUN BAS (data-hold). Mobilde parmak yeri kazandırır
                ve yanlışlıkla bilgi açılması biter. */
             const label={maden:'Maden',santral:'Santral',ciftlik:'Çiftlik',lab:'Laboratuvar',dokum:'Dökümhane',tersane:'Tersane',kale:'Savunma',arsiv:'Arşiv',klinik:'Klinik',kuyu:'Termal Kuyu',asansor:'Uzay Asansörü',habitat:'Habitat',fabrika:'Tüketim',liman:'Ticaret Limanı',iktisat_b:'İktisat',sinod_e:'Sinod Evi',oto_lab:'Otomasyon',birlik_k:'Birlik',sentetik_h:'Üretim Hücresi',sinaps_m:'Sinaps',derin_s:'Derin Sondaj',biyom_b:'Biyom'}[k]||B.n;
             h += `<div class="bWrap ${n>0?'has-dem':''}" data-building="${k}">
-              <button class="abtn ${full||!afford?'dis':''}" data-a="build" data-hold="${k}" data-x="${s.id}:${pl.i}:${k}" title="${esc(B.n+' — '+B.d+(depositLock?' · 🔒 '+depositLock:''))}" aria-label="${esc(B.n)} inşa et · ${n}/${B.max}">` +
+              <button class="abtn ${issue?'dis':''}" aria-disabled="${!!issue}" data-a="build" data-hold="${k}" data-x="${s.id}:${pl.i}:${k}" title="${esc(B.n+' — '+B.d+(issue?' · '+issue:''))}" aria-label="${esc(B.n)} inşa et · ${n}/${B.max}">` +
                  `<span class="buildingName">${B.tech&&!e.techs[B.tech]?'🔒 ':''}${esc(label)}</span><span class="buildingMeta"><span class="buildingCount">${n}/${B.max}${queued?' +'+queued:''}</span><span class="buildingCost">` +
                  Object.entries(cost).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ') +
-                 `</span></span></button>` +
+                 `</span></span>${issue?`<span class="mini">${esc(issue)}</span>`:''}</button>` +
                  /* FAZ 14: mevcut binayı yıkma tuşu */
                  (n > 0 ? `<button class="demX" data-a="demolish" data-x="${s.id}:${pl.i}:${k}"
                     aria-label="${esc(B.n)} yık" title="${esc(B.n)} yık — onay gerekir"><span class="demIcon" aria-hidden="true">⌫</span></button>` : '') +
@@ -2991,16 +3025,17 @@ const UI = {
           🛰 HABİTAT KUR<br><span style="font-size:9px">` +
           Object.entries(c2).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ') +
           ` · küçük yerleşim</span></button></div>`;
-      } else if (habitatSiteOk(e, s, pl)){
+      } else if (habitatSiteOk(e, s, pl)&&!this.hideLockedConstruction()){
         /* HABITAT-KÜLTÜR-HAZIRLIK.0 D7: yeni habitat genel erişimi kapalı; tek kapı habitatAccess (gerekçe oradan). */
-        h += `<div class="mini habLock" data-hab="locked" style="color:#7d90ad">🛰 Yeni habitat: ${esc(habitatAccess(e).why)}</div>`;
+        h += `<div class="mini habLock" data-hab="locked">🛰 Yeni habitat: ${esc(habitatAccess(e).why)}. Yaşanamaz ve boş dünyada bağımsız yerleşim. `+
+          `${Object.entries(BUILDINGS.habitat.c).map(([r,v])=>v+' '+RES[r].n).join(' · ')}. Yörünge çıkarma tesisleri kendi yatak kurallarını kullanır.</div>`;
       } else if (def.k === 'hab' && pl.owner < 0){
         h += `<div class="mini" style="color:#ff5f6d">Yaşanabilirlik çok düşük (%${hab})</div>`;
       }
       h += `</div>`;
     }
 
-    if (s.owner === 0 && hasYard(s)){
+    if (shipyardOwner(s)===G.p.id && hasYard(s)){
       h += `<div class="ph">TERSANE</div>`;
       /* ═══ FAZ 77D: TAHT GEMİSİ YENİDEN İNŞASI ═══
          Yalnız doktrin sahibiyse VE gemi yok edilmişse görünür. */
@@ -3030,8 +3065,8 @@ const UI = {
          bu tersaneden çıkan tüm ASKERİ gemiler oraya gitsin.
          (Sivil gemiler Faz 62'deki kural gereği yerinde kalır.)
          ═══════════════════════════════════════════════════════ */
-      if (s.owner === 0){
-        const ral = s.rally && s.rally[0];
+      {
+        const ral = s.rally?.[G.p.id];
         const hedefSy = ral ? (ral.sys !== undefined ? G.sys[ral.sys] : null) : null;
         const hedefFl = ral && ral.fleet !== undefined
           ? G.fleets.find(q => q.id === ral.fleet && q.e===G.p.id && q.ships.length) : null;
@@ -3063,9 +3098,10 @@ const UI = {
 
 
       let shipQueueHtml='';
-      if (s.queue.length){
+      const mine=s.queue.filter(q=>q.e===e.id);
+      if (mine.length){
         /* ═══ FAZ 60: SÜREKLİ ÜRETİM DÖNGÜSÜ ═══ */
-        if (typeof loopBuildStatus === 'function' && s.owner === 0){
+        if (typeof loopBuildStatus === 'function'){
           const lb = s.loopBuild;
           const st = lb ? loopBuildStatus(e, s) : null;
           shipQueueHtml += `<div class="ph">🔁 SÜREKLİ ÜRETİM</div>`;
@@ -3098,16 +3134,15 @@ const UI = {
         }
 
         const slots = yardCount(s);
-        const totDays = Math.ceil(s.queue.reduce((a,q)=>a+q.left,0));
         shipQueueHtml += `<div class="row"><span>Tersane yuvası</span><b style="color:#6ff2c8">${slots} paralel</b></div>`;
-        shipQueueHtml += `<div class="row"><span>Kuyrukta</span><b>${s.queue.length} gemi</b></div>`;
+        shipQueueHtml += `<div class="row"><span>Kuyrukta</span><b>${mine.length} gemi</b></div>`;
         shipQueueHtml += `<button class="abtn" data-a="shipCancelAll" data-x="${s.id}">✕ BU TERSANEDEKİ TÜM SİPARİŞLERİ İPTAL ET</button>`;
         shipQueueHtml += `<div class="qbox">`;
         this._shipCancelRefs=new Map();
-        const active = activeShipQueue(s);
-        s.queue.forEach((q,i)=>{
+        const active = new Set(activeShipQueue(s).map(i=>s.queue[i]));
+        mine.forEach(q=>{
           const access = shipBuildAccess(G.emps[q.e], q.cls);
-          const act = active.includes(i);
+          const act = active.has(q);
           const cancelToken=shipOrderToken(q);
           this._shipCancelRefs.set(cancelToken,{sys:s,order:q});
           shipQueueHtml += `<div class="box" style="${act?'border-color:#ff9b3d':''}">
@@ -3164,19 +3199,19 @@ const UI = {
       h+=this.autoBuildHtml(e,s);
       const builders = G.fleets.filter(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===s.id);
       if(G.cfg.gates===false)h+='<div class="mini">Yıldız kapıları bu galakside kapalı: yeni inşa, geçiş ve kapı ikmali yok. Eski kapılar korunur; önceden ödenmiş işler ek bedel/iade olmadan tamamlanır ve pasif kalır.</div>';
-      const avail = Object.keys(STRUCTS).filter(k=>structAllowed(e, s, k));
+      const avail=Object.keys(STRUCTS).map(k=>[k,structPlacementIssue(e,s,k)]).filter(([,why])=>!why||!this.hideLockedConstruction());
       if (builders.length && avail.length){
         h += `<div class="mini" style="color:#6ff2c8">🔧 İnşaat gemisi burada — yapı seçebilirsin</div>`;
         h += `<div class="act2">`;
-        for (const k of avail){
+        for (const [k,why] of avail){
           const S = STRUCTS[k], c = structCost(e, k);
-          const afford = Object.keys(c).every(r=>e.res[r]>=c[r]);
+          const stock=missingStock(e,c),issue=why||(stock?RES[stock].n+' yetersiz':'');
           h += `<div class="bWrap" style="flex:1;min-width:80px">
             <button class="bInfo" data-a="sInfo" data-x="${k}">i</button>
-            <button class="abtn ${afford?(S.mega?'pri':''):'dis'}" data-a="build2" data-x="${s.id}:${k}" style="width:100%">
+            <button class="abtn ${issue?'dis':S.mega?'pri':''}" data-a="build2" data-x="${s.id}:${k}" ${issue?'disabled':''} style="width:100%">
             ${S.ico} ${S.n.split(' ')[0]}<br><span style="font-size:9px">` +
             Object.entries(c).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ') +
-            ` · ${S.ay}ay</span></button></div>`;
+            ` · ${S.ay} ay${issue?' · '+esc(issue):''}</span></button></div>`;
         }
         h += `</div>`;
       } else if (!builders.length){
@@ -9517,6 +9552,11 @@ const UI = {
          <button class="riX" data-a="closem">✕</button></div>
        <div class="mbd" style="padding:4px 16px"><button class="abtn" data-a="cameraReset">Kamerayı sıfırla</button></div>
        <div class="mbd" style="padding:4px 16px"><button class="abtn" data-a="warPauseToggle" aria-pressed="${WAR_PAUSE_ON}">Savaşa katılınca duraklat: ${WAR_PAUSE_ON?'AÇIK':'KAPALI'}</button></div>
+       <div class="mbd"><label><input id="hideLockedConstruction" type="checkbox"> Uygun olmayan inşaat seçeneklerini gizle</label></div>
+       <div class="mbd"><label><input id="warFatigueToggle" type="checkbox"> Savaş yorgunluğu göstergesi</label>
+         <div class="mini">Etkin cephelerindeki en yüksek değer. Varsayılan açık ve %70 opak.</div>
+         <div class="alertOpacity"><label for="warFatigueOpacity">Savaş yorgunluğu opaklığı</label><output id="warFatigueOpacityValue" for="warFatigueOpacity"></output>
+           <input id="warFatigueOpacity" type="range" min="20" max="100" step="5"></div></div>
        <div class="mbd alertOpacity"><label for="alertOpacity">Geçici bildirim opaklığı</label><output for="alertOpacity" id="alertOpacityValue"></output>
          <input id="alertOpacity" type="range" min="25" max="100" step="5"></div>
        <div class="mbd alertOpacity"><label for="territoryEmblemOpacity">Bölge armalarının opaklığı</label><output for="territoryEmblemOpacity" id="territoryEmblemOpacityValue"></output>
@@ -9553,6 +9593,24 @@ const UI = {
     this.bindAlertOpacity?.();
     this.bindTerritoryEmblemOpacity?.();
     this.hudSettings?.();
+    const filter=$('hideLockedConstruction');
+    filter.checked=this.hideLockedConstruction();
+    filter.addEventListener('change',()=>{
+      this._hideLockedConstruction=filter.checked;
+      try{localStorage.setItem('stars:hideLockedConstruction',filter.checked?'on':'off');}catch{}
+      this.refresh();
+    });
+    const fatigue=this.warFatiguePreference(), toggle=$('warFatigueToggle'), opacity=$('warFatigueOpacity');
+    const fatigueChanged=()=>{
+      $('warFatigueOpacityValue').textContent='%'+fatigue.opacity;
+      try{localStorage.setItem('stars:warFatigueHud',JSON.stringify(fatigue));}catch{}
+      this.drawWarFatigue();
+    };
+    toggle.checked=fatigue.show;
+    opacity.value=String(fatigue.opacity);
+    $('warFatigueOpacityValue').textContent='%'+fatigue.opacity;
+    toggle.addEventListener('change',()=>{fatigue.show=toggle.checked;fatigueChanged();});
+    opacity.addEventListener('input',()=>{fatigue.opacity=Number(opacity.value);fatigueChanged();});
 
     /* MP.8.9: local presentation controls; hooks remain visible to the guest gate. */
     if(this.uiScaleControls){
@@ -11108,7 +11166,7 @@ UI.warPreviewGoalHtml=function(p){
   if(L){h+=`<div class="ph">GEREKÇELER VE MEŞRUİYET</div><div class="row"><span>Meşruiyet</span><b>${Math.round(L.score*100)} / gereken ${Math.round(L.need*100)} · ${esc(L.level.toUpperCase())}</b></div>`;
     h+=L.list.length?L.list.map(j=>`<div class="mini">• ${esc(j.n)} · güç ${Math.round(j.strength*100)} · ${j.age?esc(j.age+' ay önce'):'güncel'} · ${esc(j.evidence)}</div>`).join(''):'<div class="mini">Kayıtlı gerekçe yok. Talep ne kadar büyükse o kadar güçlü gerekçe gerekir.</div>';
     h+=`<div class="mini">Bilinen güç oranı ≈ ${L.ratio}${L.band?' (±%'+Math.round(L.band*100)+')':''}.</div>${L.uncertain?`<div class="mini">⚠ ${esc(L.uncertain)}</div>`:''}`;}
-  if(p.exh){const x=p.exh;h+=`<div class="ph">SAVAŞ YORGUNLUĞU</div><div class="mini">Senin: %${x.own} · ${esc(p.target.name)}: ${x.foe===null?'bilinmiyor (SIZILMIŞ istihbarat gerekir)':'%'+x.foe+' ('+esc(x.basis)+')'}. Taraflardan biri %100'e ulaşınca savaş zorunlu barışla kendiliğinden durur; önceki savaşın yorgunluğu barışta ayda 2,5 azalarak taşınır.</div>`;}   // FIELD-WAR-SIEGE.0
+  if(p.exh){const x=p.exh;h+=`<div class="ph">SAVAŞ YORGUNLUĞU</div><div class="mini">Senin: %${x.own} · ${esc(p.target.name)}: ${x.foe===null?'bilinmiyor (SIZILMIŞ istihbarat gerekir)':'%'+x.foe+' ('+esc(x.basis)+')'}. Yüksek yorgunluk koloni istikrarını baskılar. Önceki savaşın yorgunluğu barışta ayda 2,5 azalır.</div>`;}   // FIELD-WAR-SIEGE.0
   if(p.stances){h+='<div class="ph">TAHMİNİ TUTUMLAR</div>';h+=p.stances.length?p.stances.map(r=>`<div class="mini">${esc(r.name)} · <b>${esc(WAR_STANCE_TEXT[r.stance])}</b> · ${esc(r.why)}</div>`).join(''):'<div class="mini">Temaslı başka devlet yok.</div>';
     h+='<div class="mini">Tutum siyasi tepkidir; askerî katılım bütçe, rota ve cephelere göre ayrıca belirlenir. Gizli taahhütler ve temas kurulmamış devletler gösterilmez.</div>';}
   return h;
@@ -11279,7 +11337,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   if(q&&q.invalid&&q.invalid.length)h+=q.invalid.map(x=>`<div class="mini warnTxt coalInvalid" data-member="${x.member}">${esc(name(x.member))}: ${esc(x.why)} — son onaya girmez.</div>`).join('');
   h+=`<div class="row"><span>Hedefin bilinen destekçileri</span><b>${defense.length?defense.map(r=>esc(r.name)).join(', '):'Bilinen yok'}</b></div>`;
   for(const [lab,rows] of [['kesin',p.certain],['koşullu',p.conditional]]){const d=rows.filter(r=>r.side==='defense');if(d.length)h+=`<div class="mini coalFoe">Hedef tarafı, ${lab}: ${d.map(r=>esc(r.name)+' — '+esc(r.why||'')).join(' · ')}</div>`;}
-  if(p.exh){const x=p.exh;h+=`<div class="row"><span>SAVAŞ YORGUNLUĞU</span><b>Senin %${x.own} · ${esc(o.name)}: ${x.foe===null?'bilinmiyor':'%'+x.foe}</b></div><div class="mini">${x.foe===null?'Rakibin yorgunluğu SIZILMIŞ istihbarat olmadan bilinmez.':esc(x.basis)+'.'} Bir taraf %100, diğeri en az %85 yorgunluğa ulaşırsa cephe otomatik kapanabilir. Yorgunluk barışta ayda 2,5 azalır.</div>`;}
+  if(p.exh){const x=p.exh;h+=`<div class="row"><span>SAVAŞ YORGUNLUĞU</span><b>Senin %${x.own} · ${esc(o.name)}: ${x.foe===null?'bilinmiyor':'%'+x.foe}</b></div><div class="mini">${x.foe===null?'Rakibin yorgunluğu SIZILMIŞ istihbarat olmadan bilinmez.':esc(x.basis)+'.'} İnsan komutan barış kararını kendisi verir. Yorgunluk barışta ayda 2,5 azalır.</div>`;}
   h+=`<div class="row"><span>Toplam bedel</span><b id="coalCost">${esc(costTxt)}</b></div>`;
   if(p.legit){const L=p.legit;h+=`<div class="row"><span>Meşruiyet</span><b>${Math.round(L.score*100)} / gereken ${Math.round(L.need*100)} · ${esc(L.level)}</b></div><div class="mini">Gerekçe: ${L.list.length?L.list.map(j=>esc(j.n)).join(' · '):'kayıtlı gerekçe yok'}</div>`;}
   h+=p.risks.map(x=>`<div class="mini">⚠ ${esc(x)}</div>`).join('')+p.blockers.map(x=>`<div class="mini warnTxt">Engel: ${esc(x)}</div>`).join('');

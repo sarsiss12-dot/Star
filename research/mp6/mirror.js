@@ -32,8 +32,10 @@ function build(meId,o={}){
   /* ---- sistemler ---- */
   const sys=G.sys.map(s=>{
     const k=known.has(s.id),v=visible.has(s.id),surv=s.surv.includes(meId),mine=s.owner===meId;
+    const ownRing=!mine&&s.owner<0&&s.built?.tersane_h===meId;
+    const orders=mine||ownRing?s.queue?.filter(q=>q.e===meId):[];
     const x={i:s.id,x:s.x,y:s.y,n:k?s.name:'',st:k?Math.max(0,STARS.indexOf(s.star)):0,p:[],
-      l:s.lanes.filter(n=>k||known.has(n)),o:v||mine?piN(s.owner):k?piN(knowledge.owners[s.id]??-1):-1,sv:surv?[0]:[],se:k?[0]:[],q:mine?(s.queue||[]).map(x=>x&&Number.isInteger(x.e)?{...J(x),e:piN(x.e),...(x.e===meId?{_mpOrderToken:shipOrderToken(x)}:{})}:J(x)):[],
+      l:s.lanes.filter(n=>k||known.has(n)),o:v||mine||ownRing?piN(s.owner):k?piN(knowledge.owners[s.id]??-1):-1,sv:surv?[0]:[],se:k?[0]:[],q:(orders||[]).map(x=>x&&Number.isInteger(x.e)?{...J(x),e:piN(x.e),...(x.e===meId?{_mpOrderToken:shipOrderToken(x)}:{})}:J(x)),
       an:surv?!!s.anom:false,ak:surv?s.anomK:'sinyal',d:v||mine?(s.def||0):0,pu:k?!!s.pulsar:false,nb:k?!!s.nebulaS:false};   // gizli alanlar motorun varsayılan biçiminde
     if(surv||mine)x.p=s.planets.map(p=>{
       const q={i:p.i,t:p.t,dep:p.dep,sz:p.sz,seed:p.seed,name:p.name,owner:-1};if(p.lux)q.lux=p.lux;   /* MP-TECHLUX.0: lüks mal kaynağı gezegen türüyle aynı kural (taranmış / kendi); misafir luxOwn'unu bundan hesaplar */
@@ -58,6 +60,10 @@ function build(meId,o={}){
         if(ore&&!s.planets.some(p=>p.strategic===ore&&strategicDepositKnown(me,s,p)))delete x.b[key];
       }
     }                                       // görünen yabancı uzay yapıları haritada görünür
+    if(ownRing){
+      x.b={...x.b,tersane_h:meId};
+      x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);
+    }
     if(x.b)for(const k of Object.keys(x.b))x.b[k]=piN(x.b[k]); // same ID space as system owner and construction work
     return x;});
   /* ---- devletler ---- */

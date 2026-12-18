@@ -213,7 +213,7 @@ const WarCenterUI={
   const foe=x.foe===null?'BİLİNMİYOR (SIZILMIŞ istihbarat gerekir)':'%'+x.foe+(x.basis&&x.basis!=='istihbarat'?' · '+x.basis:'');
   return `<div class="warExh" data-own="${own}"><div class="mini">Savaş yorgunluğun <b>%${own}</b>${x.ownMonths!==null?' · bu hızla ≈ '+x.ownMonths+' ay':''} · rakip: ${esc(foe)}</div>`+
    `<div class="exhBar"><i style="width:${own}%;background:${col}"></i></div>`+
-   (own>=85?`<div class="mini warnTxt">⚠ Yorgunluk %85'i geçti. Bir taraf %100, diğeri en az %85 olursa cephe otomatik kapanabilir.</div>`:'')+
+   (own>=85?`<div class="mini warnTxt">⚠ Yorgunluk %85'i geçti. Yorgunluk koloni istikrarını baskılar. İnsan komutan barış kararını kendisi verir.</div>`:'')+
    `<button class="abtn" data-a="warCenterPeace" data-x="${r.sides.find(id=>id!==0)}">BARIŞ GÖRÜŞMESİ</button></div>`;},
  label(id){return id===0?G.p.name:UI.diploKnown(id)?G.emps[id]?.name||'Bilinmeyen devlet':'Bilinmeyen devlet';},
  list(){const rows=this.index.filter(r=>this.tab==='past'?r.ended!==null:r.ended===null&&(this.tab==='mine'?r.mine:!r.mine));

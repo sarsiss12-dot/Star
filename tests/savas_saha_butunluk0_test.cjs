@@ -8,6 +8,8 @@ const { runtime } = require('./helpers/runtime');
 const root = process.env.STARS_ROOT || path.resolve(__dirname, '..');
 const mode = process.env.STARS_SAHA_MODE || 'candidate';
 const base = mode === 'baseline';
+const v2 = mode === 'v2';
+const neutronDefense = v2 ? 360 : 300;
 const tests = process.argv.slice(2);
 let pass = 0, fail = 0;
 function test(name, check) {
@@ -34,7 +36,7 @@ function world() {
   return h;
 }
 if (!tests.length || tests.includes('politika')) {
-  test('tek taraf %100 ve oyuncu cephesi, karşılıklı baskıda tek kapanış',()=>{
+  test('tek taraf %100 ve karşılıklı baskıda cephe kuralı, açık barışta tek kapanış',()=>{
     const h=world();
     h.run('declareWar(A,B);A.exh={1:0};B.exh={0:99.9};G.day=30;warExhTick();');
     const unilateral=json(h,'state(A,B)');
@@ -42,10 +44,35 @@ if (!tests.length || tests.includes('politika')) {
     if(!base)assert.equal(unilateral.exh[1],100);
     h.run('if(A.war[1]){A.exh[1]=85;G.day=60;warExhTick();G.day=90;warExhTick();}');
     const mutual=json(h,'state(A,B)');
-    assert.equal(mutual.war,false);
+    assert.equal(mutual.war,v2);
     assert.equal(mutual.fronts.length,1);
-    assert.equal(mutual.fronts[0][2],'exhaustion|actor:1');
+    assert.equal(mutual.fronts[0][2],v2?null:'exhaustion|actor:1');
+    if(v2){
+      h.run('A.exh[1]=100;G.day=120;warExhTick();');
+      assert(h.run('A.war[1]&&B.war[0]'));
+      assert(h.run('makePeace(A,B,"agreement",A.id)'));
+      assert.equal(h.run('G.warLedger.fronts[0].endReason'),'agreement|actor:0');
+    }
     console.log(JSON.stringify({unilateral,mutual}));
+  });
+  if(v2)test('uzak insan aktörü, iki cephe, ilk fetih ve aynı sistemi geri alma',()=>{
+    const h=world();
+    h.run(`C.ai=false;var f=open(C,B);open(C,D);C.exh={1:90,3:72};B.exh={2:100};G.day=60;warExhTick();
+      var S=G.sys[B.home],U=G.sys.find(s=>s.owner<0&&s.planets.length),P=U.planets[0];
+      territoryOwnerSet(U,B.id);territoryOwnerSet(P,B.id);
+      P.col=JSON.parse(JSON.stringify(S.planets.find(p=>p.col&&p.owner===B.id).col));B.colonies.push({s:U.id,p:P.i});
+      var before=C.exh[1];captureSystem(S,C.id,'conquest');
+      var gained=C.exh[1],momentum=warMomentum(C,B);
+      warLedgerCapture(S,null,B.id,C.id,true);var replay=C.exh[1];
+      var peak=activeWarFatigue(C);C.war[B.id]=B.war[C.id]=false;
+      var remaining=activeWarFatigue(C);C.war[D.id]=D.war[C.id]=false;`);
+    const row=json(h,'({before,gained,momentum,replay,peak,remaining,hidden:activeWarFatigue(C)})');
+    console.log(JSON.stringify(row));
+    assert(row.gained<row.before&&row.momentum>0);
+    assert.equal(row.replay,row.gained);
+    assert.equal(row.peak,row.gained);
+    assert(row.remaining>72&&row.remaining<row.peak);
+    assert.equal(row.hidden,null);
   });
   test('AI–AI yorgunluğu ve bilinçli oyuncu barışı sonuç kaydına bir kez işlenir',()=>{
     const h=world();
@@ -235,7 +262,7 @@ if (tests.includes('filo')) {
     assert.equal(h.run('F.composition.counts.kor'),1300);
     assert.equal(h.run('F.ships.length'),2);
   });
-  test('Nötroniyum platformu +300, sahiplik devri, teknoloji ve yıkım',()=>{
+  test('Nötroniyum platformu, sahiplik devri, teknoloji ve yıkım',()=>{
     const h=world();
     h.run(`G.cfg.strategic=true;A.techs.m_zirh2=true;B.techs.m_zirh2=true;
       var S=G.sys.find(s=>s.owner<0&&!s.ruin&&!s.nest);territoryOwnerSet(S,A.id);
@@ -245,10 +272,10 @@ if (tests.includes('filo')) {
       delete B.techs.m_zirh2;var noTech=orbitDefenseAlive(S,B.id);
       B.techs.m_zirh2=true;var rng=RND_STATE,sid=S.id;if(!deserialize(serialize()))throw Error('Save8');
       S=G.sys[sid];var saved=structDefense(S);delete S.built.notron_kale;var removed=structDefense(S);`);
-    assert.deepEqual(json(h,'own'),[300,300,0]);
-    assert.deepEqual(json(h,'transfer'),[300,0,300,1]);
+    assert.deepEqual(json(h,'own'),[neutronDefense,neutronDefense,0]);
+    assert.deepEqual(json(h,'transfer'),[neutronDefense,0,neutronDefense,1]);
     assert.equal(h.run('noTech'),0);
-    assert.deepEqual(json(h,'[saved,removed,RND_STATE===rng]'),[300,0,true]);
+    assert.deepEqual(json(h,'[saved,removed,RND_STATE===rng]'),[neutronDefense,0,true]);
   });
   test('Nötroniyum üssü ve normal platformun muharebede verdiği hasar',()=>{
     const values=[];
@@ -264,7 +291,7 @@ if (tests.includes('filo')) {
       values.push({key,...json(h,'result')});
     }
     console.log(JSON.stringify(values));
-    assert.deepEqual(values.map(v=>v.def),[220,300]);
+    assert.deepEqual(values.map(v=>v.def),[220,neutronDefense]);
     assert(values[1].hit>values[0].hit);
     assert(values.every(v=>Math.abs(v.hullLoss-v.hit)<1e-8));
   });
@@ -315,13 +342,15 @@ if (tests.includes('devam')) {
     }
     return null;
   };
-  for(const [i,p] of saves.entries())test('aynı kayıttan 30 gün, kesintisiz / bir yükleme / iki yükleme '+(i===0?'2240.08':'2263.02'),()=>{
+  const days=Number(process.env.STARS_REPLAY_DAYS||30);
+  assert(Number.isInteger(days)&&days>=30&&days<=360);
+  for(const [i,p] of saves.entries())test('aynı kayıttan '+days+' gün, kesintisiz / bir yükleme / iki yükleme '+(i===0?'2240.08':'2263.02'),()=>{
     const results=[];
     for(const reloads of [0,1,2]){
-      const h=world();h.sb.raw=fs.readFileSync(p,'utf8');h.sb.reloads=reloads;
+      const h=world();h.sb.raw=fs.readFileSync(p,'utf8');h.sb.reloads=reloads;h.sb.days=days;
       assert(h.run('deserialize(raw)'));
-      h.run(`for(let i=0;i<60;i++){
-        if(reloads>0&&i===20||reloads>1&&i===40)if(!deserialize(serialize()))throw Error('Save8');
+      h.run(`for(let i=0;i<days*2;i++){
+        if(reloads>0&&i===Math.floor(days*2/3)||reloads>1&&i===Math.floor(days*4/3))if(!deserialize(serialize()))throw Error('Save8');
         dayStep(.5);
       }`);
       results.push({save:h.run('serialize()'),rng:h.run('RND_STATE')});

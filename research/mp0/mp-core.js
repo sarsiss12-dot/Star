@@ -781,7 +781,7 @@ function createHost(opts){
        orderMove) ya da aynı satırları, YALNIZ komutu verenin kendi devleti için yürütür. Kimlik bağlantıdan gelir. */
     ship:{say:'actor',keys:['kind','sys','key'],
       check:c=>int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&/^[a-z_]{2,16}$/.test(c.key)&&has(SHIPS,c.key),
-      locate(e,c){const sys=G.sys[c.sys];return sys.owner===e.id?{sys}:{err:'not-owner'};},
+      locate(e,c){const sys=G.sys[c.sys];return shipyardOwner(sys)===e.id?{sys}:{err:'not-owner'};},
       why(e,{sys},c){const a=shipBuildAccess(e,c.key);if(!a.ok)return {code:'access',detail:[String(a.why||'').slice(0,160)]};
         if(!hasYard(sys))return 'no-yard';if(sys.yardLock&&sys.yardLock>(G.memAge||0))return 'yard-locked';
         const r=missingStock(e,shipCost(e,c.key));return r?(isStrategicResource(r)?{code:'access',detail:[RES[r].n+' yetersiz']}: 'resources'):null;},
@@ -1098,10 +1098,10 @@ function createHost(opts){
         const orders=c.orders.map(token=>mineQ.find(q=>shipOrderToken(q)===token));return orders.every(Boolean)?{sys,orders}:{err:'stale'};},why:()=>null,roots:()=>[],
       apply:(e,{sys,orders},c)=>cancelShipOrders(e,sys,orders,c.all)},
     rally:{say:'actor',keys:['kind','sys','target'],check:c=>int(c.sys,0,G.sys.length-1)&&(c.target===null||int(c.target,0,G.sys.length-1)),
-      locate(e,c){const sys=G.sys[c.sys];return sys.owner===e.id?{sys}:{err:'not-owner'};},why:()=>null,roots:()=>[],apply:(e,{sys},c)=>setRally(e,sys,c.target)},
+      locate(e,c){const sys=G.sys[c.sys];return shipyardOwner(sys)===e.id?{sys}:{err:'not-owner'};},why:()=>null,roots:()=>[],apply:(e,{sys},c)=>setRally(e,sys,c.target)},
     loop:{say:'actor',keys:['kind','sys','cls'],check:c=>int(c.sys,0,G.sys.length-1)&&(c.cls===null||typeof c.cls==='string'&&has(SHIPS,c.cls)),
-      locate(e,c){const sys=G.sys[c.sys];return sys.owner===e.id?{sys}:{err:'not-owner'};},
-      why(e,at,c){if(c.cls===null)return null;const a=shipBuildAccess(e,c.cls);return a.ok?null:{code:'access',detail:[String(a.why||'').slice(0,160)]};},
+      locate(e,c){const sys=G.sys[c.sys];return shipyardOwner(sys)===e.id?{sys}:{err:'not-owner'};},
+      why(e,{sys},c){if(c.cls===null)return null;if(!hasYard(sys))return 'no-yard';const a=shipBuildAccess(e,c.cls);return a.ok?null:{code:'access',detail:[String(a.why||'').slice(0,160)]};},
       roots:(e,{sys})=>[sys],apply(e,{sys},c){if(c.cls===null){delete sys.loopBuild;delete sys._loopWarn;say('⏹ '+sys.name+' üretim döngüsü durduruldu');}
         else{sys.loopBuild=c.cls;delete sys._loopWarn;say('🔁 '+sys.name+' sürekli '+SHIPS[c.cls].n+' üretecek','win');}return true;}},
     repair:{say:'actor',keys:['kind','fleet'],check:c=>int(c.fleet,0,2147483647),locate:ownFleet,why:()=>null,roots:(e,{f})=>[f],

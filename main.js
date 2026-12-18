@@ -5143,8 +5143,6 @@ function dailyTick(dt){
   // tersane kuyrukları
   for (const sys of G.sys){
     if (!sys.queue.length) continue;
-    const slots = yardCount(sys);
-    if (slots <= 0) continue;                 // tersane yıkıldıysa üretim durur
     // her tersane ayrı bir gemi üzerinde çalışır
     const active = activeShipQueue(sys);
     for (const qi of active) sys.queue[qi].left -= dt;
@@ -5156,7 +5154,7 @@ function dailyTick(dt){
       sys.queue.splice(doneIdx[d], 1);
       if (q.fed !== undefined){ if (typeof fedShipComplete === 'function') fedShipComplete(sys, q); continue; }   // BETA-FED-FLEET.0: federal sipariş
       const e = G.emps[q.e];
-      if (e && !e.dead && sys.owner === e.id){
+      if (e && !e.dead && shipyardOwner(sys)===e.id){
         const grp = c => SHIPS[c].rol === 'sav' ? 'sav' : SHIPS[c].rol;
         let host = (SHIPS[q.cls].rol==='bilim'||q.cls==='ins'&&e.ai)?null:G.fleets.find(f => f.e===e.id && f.sys===sys.id && !f.combat && f.ships.length &&
           !hasShipment(f) && !f.composition && !f.path.length && grp(f.ships[0].c) === grp(q.cls) && f.ships.length < 24);
@@ -5338,9 +5336,9 @@ function sideTakeMul(fleets){
 function applyDamage(victim, fleets, amount, attacker){
   const targets = [];
   for (const f of fleets) for (let i=0;i<f.ships.length;i++) targets.push({f, i});
-  if (!targets.length) return {killed:0,damage:0,lossValue:0};
+  if (!targets.length) return {killed:0,damage:0,lossValue:0,armedLossValue:0};
   const before=new Map(fleets.filter(f=>f.ships.length&&f.ships.reduce((n,s)=>n+maxHull(s.c,victim)*s.h,0)<=amount).map(f=>[f,{...f,ships:f.ships.map(s=>({...s}))}]));
-  let killed = 0, lossValue = 0;
+  let killed=0,lossValue=0,armedLossValue=0;
   // öncelik: silahlı gemiler
   targets.sort((a,b)=> (SHIPS[b.f.ships[b.i].c].dmg||0) - (SHIPS[a.f.ships[a.i].c].dmg||0));
   let left = amount, guard = 0;
@@ -5351,7 +5349,12 @@ function applyDamage(victim, fleets, amount, attacker){
     const mh = maxHull(s.c, victim);
     const take = Math.min(left, mh*s.h);
     s.h -= take/mh; left -= take;
-    if (s.h <= .001){ s.dead = true; killed++; lossValue+=SHIPS[s.c].hull+SHIPS[s.c].sh; targets.splice(targets.indexOf(t),1); }
+    if(s.h<=.001){
+      s.dead=true;killed++;
+      const ship=SHIPS[s.c],value=ship.hull+ship.sh;
+      lossValue+=value;if(ship.dmg>0)armedLossValue+=value;
+      targets.splice(targets.indexOf(t),1);
+    }
   }
   /* ═══ FAZ 77B: ENKAZ MÜHENDİSLİĞİ ═══
      Yok edilen düşman gemilerinin alaşım maliyetinin %15'i
@@ -5379,7 +5382,7 @@ function applyDamage(victim, fleets, amount, attacker){
       }
     }
   }
-  return {killed,damage:Math.max(0,amount-left),lossValue};
+  return {killed,damage:Math.max(0,amount-left),lossValue,armedLossValue};
 }
 
 /* Oyuncuya ait savaş görünümü. AI-AI raporunu ayrıntılandırmaz. */
@@ -5528,6 +5531,7 @@ function territoryOwnerSet(place, owner){
   if(place.owner!==owner&&owner>=0&&place.col&&typeof place.col==='object'&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive))initializeColonyAutomation(place.col);
   let structFrom=null;
   if(place.planets&&place.owner!==owner&&place.built){
+    if(owner!==shipyardOwner(place)){delete place.loopBuild;delete place._loopWarn;}
     for(const key of Object.keys(place.built)){
       /* ÇIKARIM-TERRAFORM.0 C16: özel materyal devri modeli bütün sahiplenilebilir uzay yapılarına (gelir, Dyson, röle, sensör,
          ticaret istasyonu, kapı, Panoptikon) uygulanır; savunma / tersane değeri yörünge savunmasında çarpan olarak okunduğundan
@@ -5613,7 +5617,7 @@ function captureSystem(sys, byId, cause = 'conquest', onlyPlanet = null){
   if (byId === 0) say((onlyPlanet?'GEZEGEN ELE GEÇİRİLDİ — ':'Sistem ele geçirildi — ') + place, 'win');
   else if (old === 0) say((onlyPlanet?'GEZEGEN KAYBEDİLDİ — ':'Sistem kaybedildi — ') + place, 'war');
   if (cause === 'conquest'){
-    if(oldSystem!==byId)warLedgerCapture(sys,null,oldSystem,byId);
+    if(oldSystem!==byId)warLedgerCapture(sys,null,oldSystem,byId,oldPlanets.some(p=>p.owner===oldSystem));
     for (const pl of oldPlanets) warLedgerCapture(sys,pl.i,pl.owner,byId);
   }
   if (old >= 0 && G.emps[old].colonies.length === 0 &&
@@ -5792,7 +5796,7 @@ const STRUCTS = {
   aether_toplayici:{n:'Aether Yörünge Toplayıcısı',ico:'◌',c:{min:230,ala:50},ay:8,on:['sys'],tech:'m_aether',deposit:'aet',d:'Gaz/buz devi ya da ölü dünyadaki taranmış Aether yatağının yörüngesinden, habitat olmadan ayda 1,25 Aether. Ayda 7 enerji.'},
   notron_platformu:{n:'Nötroniyum Çıkarma Platformu',ico:'▣',c:{min:270,ala:65},ay:10,on:['sys'],tech:'m_dokum',deposit:'neu',d:'Ayda 0,5 Nötroniyum, 8 enerji. Ağır cevher çıkarma işi daha uzun sürer.'},
   plazma_toplayici:{n:'Egzotik Plazma Toplayıcısı',ico:'ϟ',c:{min:210,ala:45},ay:8,on:['sys'],tech:'f_reaktor',deposit:'exp',d:'Gaz veya sıcak gezegenin yörüngesinden ayda 1,25 plazma. Ayda 7 enerji.'},
-  notron_kale:{n:'Nötroniyum Kalkan Platformu',ico:'▣',c:{min:300,ala:135,neu:4},ay:10,on:['sys'],tech:'m_zirh2',sp:'def',def:300,material:'neu',d:'4 Nötroniyumla kurulan alternatif platform. +300 sistem savunması.'},
+  notron_kale:{n:'Nötroniyum Kalkan Platformu',ico:'▣',c:{min:300,ala:135,neu:4},ay:10,on:['sys'],tech:'m_zirh2',sp:'def',def:360,material:'neu',d:'4 Nötroniyumla kurulan alternatif platform. +360 sistem savunması.'},
   dyson    :{n:'Dyson Küresi',          ico:'☀', c:{min:1800, ala:700}, ay:30,
               on:['star'], sp:'dyson', mega:1,
               d:'MEGA YAPI · Yıldızı kuşatır, devasa enerji üretir (+45 enerji).'}
@@ -5805,22 +5809,26 @@ Object.assign(STRUCTS,{
   biyomadde_istasyonu:{n:'Biyomadde Toplama İstasyonu',ico:'✿',c:{min:150,ala:30},ay:6,on:['sys'],tech:'t_tarim',deposit:'bio',d:'Kolonileştirilemeyen dünyadaki taranmış Biyomadde yatağının yörüngesinden ayda 1,5 Biyomadde. Ayda 4 enerji ve 2 yiyecek.'}
 });
 
-function structAllowed(e, sys, key){
-  const S = STRUCTS[key];
-  if (key === 'kapi' && G.cfg?.gates === false) return false;
-  if (!S || (S.tech&&!e.techs[S.tech])) return false;
-  if ((S.deposit||S.material)&&strategicStructureIssue(e,sys,key)) return false;
-  if (sys.work && sys.work.some(w=>w.key===key)) return false;
-  if (sys.built && sys.built[key] !== undefined) return false;
+function structPlacementIssue(e,sys,key){
+  if(!e||!sys||!Object.hasOwn(STRUCTS,key))return 'Geçerli yapı veya sistem yok';
+  const S=STRUCTS[key];
+  if(key==='kapi'&&G.cfg?.gates===false)return 'Bu galakside yıldız kapısı inşası kapalı';
+  if(S.tech&&!e.techs[S.tech])return 'Gereken araştırma: '+TECHS[S.tech].n;
+  const material=(S.deposit||S.material)&&strategicStructureIssue(e,sys,key);
+  if(material)return material;
+  if(sys.work?.some(w=>w.key===key))return 'Bu yapı zaten inşa ediliyor';
+  if(sys.built?.[key]!==undefined)return 'Bu yapı zaten kurulu';
   // sahiplik: karakol dışındaki yapılar kendi ya da sahipsiz sistemde
-  if (sys.owner >= 0 && sys.owner !== e.id) return false;
-  if (key === 'karakol' && sys.owner >= 0) return false;
-  const claim = claimOf(sys);
-  if (claim >= 0 && claim !== e.id && !e.war[claim]) return false;
-  if (S.on.includes('sys') || S.on.includes('any')) return true;
-  if (S.on.includes('star')) return !sys.star.ozel;
-  // gezegen türü gerektirenler
-  return sys.planets.some(p => S.on.includes(PLANETS[p.t].k));
+  if(sys.owner>=0&&sys.owner!==e.id)return 'Sistem başka bir devletin yönetiminde';
+  if(key==='karakol'&&sys.owner>=0)return 'Sınır Karakolu yalnız sahipsiz sistemde kurulabilir';
+  const claim=claimOf(sys);
+  if(claim>=0&&claim!==e.id&&!e.war[claim])return 'Başka bir devletin geçerli hak iddiası var';
+  if(S.on.includes('sys')||S.on.includes('any'))return null;
+  if(S.on.includes('star'))return sys.star.ozel?'Bu yıldız türü yapıya uygun değil':null;
+  return sys.planets.some(p=>S.on.includes(PLANETS[p.t].k))?null:'Bu sistemde uygun gezegen türü yok';
+}
+function structAllowed(e,sys,key){
+  return !structPlacementIssue(e,sys,key);
 }
 function strategicStructureIssue(e,sys,key){
   const S=STRUCTS[key];
@@ -6039,21 +6047,19 @@ function structDefense(sys){
    Kendi sistemlerinde her zaman, yabancı sistemlerde yalnız 2.
    seviye istihbaratla görünür. Askerî planlama için kritik bilgi.
    ═══════════════════════════════════════════════════════════════════ */
-function yardCount(sys){
-  if (!sys || !sys.built) return 0;
-  let n = 0;
-  for (const k in sys.built){
-    if (sys.built[k] === undefined) continue;
-    if (STRUCTS[k] && STRUCTS[k].sp === 'yard') n += 1;   /* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: değer sahip kimliği, adet değil (bu tanımı economy.js yardCount gölgeler) */
-  }
-  return n;
+function shipyardOwner(sys){
+  if(!sys)return -1;
+  // Sahipsiz sistemde halkanın sahibi üretim yapabilir. Sistem sahiplenilmiş sayılmaz.
+  const owner=sys.owner>=0?sys.owner:sys.built?.tersane_h;
+  return Number.isInteger(owner)&&owner>=0&&G.emps[owner]&&!G.emps[owner].dead?owner:-1;
 }
 
 /* Oyuncu bu sistemin tersanelerini görebiliyor mu? */
 function yardVisible(sys){
-  if (!sys || sys.owner < 0) return false;
-  if (sys.owner === 0) return true;
-  const lvl = (typeof intelOf === 'function') ? intelOf(G.p, sys.owner) : 0;
+  const owner=shipyardOwner(sys);
+  if(owner<0)return false;
+  if(owner===G.p.id)return true;
+  const lvl = (typeof intelOf === 'function') ? intelOf(G.p,owner) : 0;
   return lvl >= 2;
 }
 
@@ -6277,7 +6283,7 @@ function yardCompletionSlots(e,sys){
 function reinforceFleet(e,f,options={}){
   const status=fleetReinforcementStatus(e,f);
   if(!status.ok)return {ok:false,why:status.why};
-  const owned=G.sys.filter(s=>s.owner===e.id&&yardCount(s)>0);
+  const owned=G.sys.filter(s=>shipyardOwner(s)===e.id&&hasYard(s));
   if(!owned.length)return {ok:false,why:'Kullanılabilir kendi tersanen yok'};
   const yards=owned.filter(s=>!(s.yardLock&&s.yardLock>(G.memAge||0)));
   if(!yards.length)return {ok:false,why:'Tersanelerin sabotaj nedeniyle kapalı'};
@@ -6345,8 +6351,8 @@ function fleetAutoReinforceTick(){
 
 /* Genel toplanma tercihi özel siparişlere geriye dönük uygulanmaz. */
 function setRally(e,sys,hedefSysId){
-  if (!e || e.dead || G.emps[e.id]!==e || !sys || G.sys[sys.id]!==sys || sys.owner!==e.id)
-    return {ok:false,why:'Kendi sistemini seç'};
+  if (!e || e.dead || G.emps[e.id]!==e || !sys || G.sys[sys.id]!==sys || shipyardOwner(sys)!==e.id)
+    return {ok:false,why:'Kendi tersane sistemini seç'};
   if (hedefSysId!==null && hedefSysId!==undefined &&
       (!Number.isInteger(hedefSysId) || !G.sys[hedefSysId])) return {ok:false,why:'Geçerli hedef seç'};
   sys.rally=sys.rally || {};
@@ -6355,10 +6361,8 @@ function setRally(e,sys,hedefSysId){
   return {ok:true,hedef:hedefSysId};
 }
 
-function hasStructYard(sys){
-  if (!sys.built) return false;
-  return Object.keys(sys.built).some(k =>
-    sys.built[k] !== undefined && STRUCTS[k] && STRUCTS[k].sp === 'yard');
+function hasStructYard(sys,owner=shipyardOwner(sys)){
+  return owner>=0&&sys.built?.tersane_h===owner;
 }
 
 /* ---------- GEZEGEN KARAKTERİ ----------
@@ -8702,6 +8706,7 @@ function validBattleReport(v){
   const winner=validEmpId(v.winner);
   if (winner!==null && (winner===a || winner===b)) out.winner=winner;
   const ended=_num(v.ended); if (ended!==null) out.ended=ended;
+  const lossValue=nums(v.lossValue,2,0,1e12);if(lossValue)out.lossValue=lossValue;
   if (v.last && typeof v.last==='object'){
     const ships=nums(v.last.ships,2,0,100000), ready=nums(v.last.ready,2,0,100000);
     const dealt=nums(v.last.dealt,2,0,1e12), supply=nums(v.last.supply,2,0,1);

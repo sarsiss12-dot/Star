@@ -18,10 +18,8 @@ const RemoteConstruction = {
     const e=f&&G.emps[f.e],s=G.sys[sid],info=STRUCTS[key]?.deposit&&typeof strategicStructInfo==='function'?strategicStructInfo(e,key):null,no=why=>({ok:false,why,...(info?{info}:{})});
     if(!f||!G.fleets.includes(f)||!e||e.dead||!f.ships.some(sh=>sh.c==='ins'))return no('Geçerli inşaat gemisi yok');
     if(!this.known(e,s))return no('Hedef keşfedilmedi');
-    if(key==='kapi'&&G.cfg?.gates===false)return no('Bu galakside yıldız kapısı inşası kapalı.');
-    const mineralIssue=strategicStructureIssue(e,s,key);
-    if(mineralIssue)return no(mineralIssue);
-    if(!Object.hasOwn(STRUCTS,key)||!structAllowed(e,s,key))return no('Yapı, sahiplik, araştırma veya hak iddiası koşulu uygun değil');
+    const placement=structPlacementIssue(e,s,key);
+    if(placement)return no(placement);
     if(Object.values(this.state().queues).flat().some(t=>t.system===sid&&t.key===key&&t.state!=='building'))return no('Bu yapı için zaten bir görev var');
     const cost=structCost(e,key),afford=Object.keys(cost).every(k=>(e.res[k]||0)>=cost[k]);
     if(!afford)return no('Kaynaklar yetersiz');
@@ -62,8 +60,9 @@ const RemoteConstruction = {
   eta(e,f,sid,from){const ctx=explorationContext(e);ctx.frontier=new Set(ctx.known);const c=explorationGraph(e,{...f,sys:from,mv:null},ctx).cost[sid];return Number.isFinite(c)?c:null;},
   autoPick(e,sid,key,{queue=false}={}){
     const no=(why,x={})=>({ok:false,why,...x}),s=G.sys[sid];
-    if(!e||e.dead||!s)return no('Geçerli hedef yok');
-    if(!Object.hasOwn(STRUCTS,key)||!structAllowed(e,s,key))return no('Yapı, sahiplik, araştırma veya hak iddiası koşulu uygun değil');
+    if(!e||e.dead||!this.known(e,s))return no('Hedef keşfedilmedi');
+    const placement=structPlacementIssue(e,s,key);
+    if(placement)return no(placement);
     if(Object.values(this.state().queues).flat().some(t=>t.system===sid&&t.key===key&&t.state!=='building')||s.work?.some(w=>w.key===key))return no('Bu yapı için zaten bir görev veya süren inşaat var');
     const ships=G.fleets.filter(f=>f.e===e.id&&f.ships.some(sh=>sh.c==='ins'));
     if(!ships.length)return no('İnşaat gemisi gerekli',{noShips:true});

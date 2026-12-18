@@ -149,4 +149,38 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
       }finally{await session.detach();}
     }
   });
+  if(process.env.MP8_WF_V2==='1')await test('WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir',async()=>{
+    const fixture=await pg.H.evaluate(([b,c,t])=>{
+      const h=G.p,B=G.emps[b],C=G.emps[c],foe=G.emps[t];
+      for(const [e,value] of [[h,24],[B,53],[C,90]]){
+        e.war[t]=foe.war[e.id]=true;e.exh[t]=value;
+      }
+      const s=G.sys.find(s=>s.owner<0&&!s.ruin&&!s.nest&&s.planets.length);
+      s.seen=[...new Set(s.seen.concat(b,c))];s.surv=[...new Set(s.surv.concat(b,c))];
+      s.built={...s.built,tersane_h:b};B.res.ala=Math.max(B.res.ala,1000);
+      return {sid:s.id,owner:b,stock:B.res.ala,cost:shipCost(B,'kor').ala};
+    },[b,c,fx.target]);
+    await syncCheck('wf-v2-fixture');
+    for(const [n,value] of [['H',24],['B',53],['C',90]]){
+      const p=pg[n];await p.evaluate(()=>UI.drawWarFatigue());
+      await p.getByText('Savaş yorgunluğu %'+value,{exact:true}).waitFor({state:'visible'});
+    }
+    const priorSeq=await pg.B.evaluate(()=>MP1Join.seq);
+    await pg.B.evaluate(()=>{UI.closeModal();UI.saveMenu();});
+    await pg.B.locator('#warFatigueToggle').tap();
+    assert(await pg.B.locator('#warFatigueHud').isHidden());
+    assert(await pg.C.locator('#warFatigueHud').isVisible());
+    assert.equal(await pg.B.evaluate(()=>MP1Join.seq),priorSeq);
+    await pg.B.evaluate(sid=>{UI.closeModal();View.selSys=G.sys[sid];UI.tab('sistem');},fixture.sid);
+    const button=pg.B.locator(`#panel [data-a="ship"][data-x="${fixture.sid}:kor"]`);
+    await button.tap();
+    await wait(pg.H,({sid,owner})=>G.sys[sid].queue.some(q=>q.e===owner&&q.cls==='kor'),fixture,35000);
+    const unauthorized=await cmd('C',{kind:'ship',sys:fixture.sid,key:'kor'});
+    assert.notEqual(unauthorized.status,'ok');
+    await syncCheck('wf-v2-emir');
+    const remote=await pg.C.evaluate(id=>G.sys[id].queue.length,fixture.sid);
+    const host=await pg.H.evaluate(({sid,owner})=>({stock:G.emps[owner].res.ala,count:G.sys[sid].queue.length,region:G.sys[sid].owner}),fixture);
+    assert.equal(remote,0);assert.equal(host.count,1);assert.equal(host.region,-1);assert.equal(host.stock,fixture.stock-fixture.cost);
+    rows.v2={fatigue:[24,53,90],preferenceLocal:true,host,foreignQueue:remote,unauthorized:unauthorized.status};
+  });
 };

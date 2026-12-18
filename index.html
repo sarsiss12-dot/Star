@@ -1524,6 +1524,10 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 #eventHud .nTxt{gap:1px}
 #eventHud .nQuick{padding:2px 4px;gap:3px;margin:0}
 #eventHud .nOptions{margin:0}
+#warFatigueHud{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  max-width:calc(100% - 28px);padding:4px 8px;border-radius:5px;background:#101724;color:#ffe1aa;
+  font:600 11px var(--mono);white-space:nowrap}
+#warFatigueHud,#warFatigueHud *{pointer-events:none}
 @media(prefers-reduced-motion:reduce){#eventHud.hudStashing{transition:none}}
 #fleetHud{z-index:24;display:flex;gap:3px;align-items:start;width:max-content;max-width:var(--hud-width,421px);pointer-events:none}
 #fleetHud #fleetQuickbar{position:relative;left:auto;top:auto;max-width:none;min-width:0;touch-action:none;user-select:none;
@@ -1587,6 +1591,7 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
   <!-- ===== OYUN ===== -->
   <div id="game" class="hidden">
     <canvas id="map"></canvas>
+    <div id="warFatigueHud" hidden></div>
     <div id="topbar"></div>
     <div id="tools"></div>
     <div id="fleetHud" class="hudFloating" role="group" aria-label="Filo hızlı seçimi" hidden>
