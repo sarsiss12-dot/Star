@@ -1,0 +1,22 @@
+{"seed":11,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,18],"powers":[80733,92429],"rng":368494593},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,18],"powers":[80733,92429],"rng":368494593},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}}}
+{"seed":99,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}}
+{"seed":404,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80407,93591],"rng":-1463070827},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80407,93591],"rng":-1463070827},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}}}
+PASS 90k / 114k aynı oyun süresinde sık ve seyrek sürüş
+{"ok":true,"arrival":8.4,"foeEnd":null,"hop":351}
+FAIL komşu hiper hattan takviye, gerçek hareket emri ve cepheye varış AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(row.ok&&Number.isFinite(row.arrival)&&Number.isFinite(row.foeEnd))
+
+    at /workspace/Star-savas-saha-butunluk0/tests/savas_saha_butunluk0_test.cjs:171:5
+    at test (/workspace/Star-savas-saha-butunluk0/tests/savas_saha_butunluk0_test.cjs:15:5)
+    at Object.<anonymous> (/workspace/Star-savas-saha-butunluk0/tests/savas_saha_butunluk0_test.cjs:152:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}
+PASS muharebe ortasında Save8 ve RNG devamı
+GEÇEN: 2 KALAN: 1

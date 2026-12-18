@@ -26,7 +26,7 @@ test('W1 yeni savaş + olağan barış: tek cephe, kapanış nedeni / tarafı / 
   const f=J(h,'fronts()');assert.equal(f.length,1);assert.ok(f[0].e!==null);assert.match(f[0].r,/^agreement\|actor:0/);
   assert.equal(h.run('!!A.war[S.id]||!!S.war[A.id]'),false);
 });
-function exhaustTo100(h){h.run(`S.exh=S.exh||{};S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}return m;}
+function exhaustTo100(h){h.run(`S.exh=S.exh||{};A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}return m;}
 test('W2 geçerli zorunlu barış (Synarth %100 yorgunluk): tek kapanış, "çekildi" tarafı Synarth, tek oyuncu bildirimi; yorgunluk 55',()=>{
   const h=world();h.run(`declareWar(A,S);month(1);__log.length=0;`);exhaustTo100(h);
   const f=J(h,'fronts()');assert.equal(f.length,1);assert.match(f[0].r,new RegExp('^exhaustion\\|actor:'+1));
@@ -50,7 +50,7 @@ test('W4 aynı hedefe art arda iki elle yeniden ilan: önizleme yorgunluk riskin
     assert.ok(pv.risks.length>=1,'risk satırı: '+JSON.stringify(pv));
     h.run(`declareWar(A,S);setWarGoal(A,S,'fetih',{targets:warFetihDefault(A,S)});`);const d0=h.run('Math.floor(G.day)');
     assert.equal(J(h,'fronts().filter(f=>f.e===null).length'),1,'tek açık cephe');
-    h.run(`S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}
+    h.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}
     const f=J(h,'fronts()');assert.equal(f.length,1+r);const last=f[f.length-1];assert.ok(last.o>=d0&&last.e!==null&&last.e>=last.o);
     assert.match(last.r,/^exhaustion\|actor:1/);
   }
@@ -62,16 +62,16 @@ test('W5 Fetih v2 zorunlu barış: hedef dışı işgal tam bir kez iade edilir;
     var X=G.sys.find(s=>s.owner===S.id&&s.id!==S.home&&s.id!==ts[0]),Y=G.sys[ts[0]];captureSystem(X,A.id);captureSystem(Y,A.id);
     var moves=[];const _c=captureSystem;captureSystem=function(s,to,m){moves.push([s.id,to,m||'']);return _c.apply(this,arguments);};S.exh=S.exh||{};`);
   assert.equal(J(h,'[X.owner,Y.owner]').join(),'0,0');assert.ok(J(h,'warLedgerFind(0,1).occupation.length')>=2);
-  h.run(`S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}
+  h.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}
   assert.equal(h.run('!!A.war[S.id]'),false);assert.equal(h.run('X.owner'),1,'hedef dışı sistem iade');assert.equal(h.run('Y.owner'),0,'hedef sistem kalır');
   assert.equal(J(h,'moves.filter(x=>x[0]===X.id)').length,1,'tek iade: '+h.run('JSON.stringify(moves)'));
   h.run('month(2)');assert.equal(J(h,'moves.filter(x=>x[0]===X.id||x[0]===Y.id)').length,1,'kapanıştan sonra ikinci devir yok');
 });
 test('W6 kayıt/yükleme: yeniden ilan edilmiş savaş ve yorgunluk aynı kalır; yüklemeden sonraki kapanış aynı gün ve nedenle',()=>{
   const h=world();h.run(`declareWar(A,S);month(1);`);exhaustTo100(h);h.run(`declareWar(A,S);month(2);var SAVE=serialize();`);
-  h.run(`S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}const a=J(h,'fronts()');
+  h.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}const a=J(h,'fronts()');
   const g=world();g.sb.SAVE=h.run('SAVE');assert.equal(g.run('deserialize(SAVE)'),true);g.run('A=G.p;S=G.emps[1];');assert.equal(g.run('!!A.war[S.id]'),true);
-  g.run(`S.exh[A.id]=99.5;`);m=0;while(m<4&&g.run('!!A.war[S.id]')){g.run('month(1)');m++;}assert.deepEqual(J(g,'fronts()'),a);
+  g.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);m=0;while(m<4&&g.run('!!A.war[S.id]')){g.run('month(1)');m++;}assert.deepEqual(J(g,'fronts()'),a);
 });
 
 /* ═══ 2 — kuşatma ═══ */

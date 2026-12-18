@@ -1201,8 +1201,7 @@ function createHost(opts){
       locate(e,c){const o=G.emps[c.target];return o&&o!==e&&(e.contact[o.id]||envoyRecord(e,o.id))?{o}:{err:'no-target'};},
       why(e,{o},c){if(c.task===null)return envoyRecord(e,o.id)?null:{code:'envoy',detail:['Bu devlette elçin yok']};const g=envoyGate(e,o.id);return g.ok?null:{code:'envoy',detail:[String(g.why).slice(0,160)]};},
       roots:()=>[],apply:(e,{o},c)=>c.task===null?recallEnvoy(e,o.id):setEnvoyTask(e,o.id,c.task)},
-    composition:{say:'actor',keys:['kind','fleet','counts','auto'],check:c=>int(c.fleet,0,2147483647)&&plain(c.counts)&&onlyKeys(c.counts,fleetTemplateClasses())&&
-        Object.values(c.counts).every(v=>int(v,0,FLEET_TEMPLATE_LIMIT))&&typeof c.auto==='boolean',
+    composition:{say:'actor',keys:['kind','fleet','counts','auto'],check:c=>int(c.fleet,0,2147483647)&&plain(c.counts)&&validFleetTemplate(c.counts)&&typeof c.auto==='boolean',
       locate:ownFleet,why:()=>null,roots:()=>[],apply:(e,{f},c)=>setFleetTemplate(e,f,{...c.counts},c.auto)},
     remoteQuote:{ro:true,keys:['kind','fleet','sys','key'],check:c=>int(c.fleet,0,2147483647)&&int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&has(STRUCTS,c.key),locate:ownFleet,why:()=>null,roots:()=>[],apply(e,{f},c){const q=pure(()=>RemoteConstruction.gate(f,c.sys,c.key,{from:RemoteConstruction.tasks(f).at(-1)?.system}));return {ok:true,extra:{ok:q.ok,why:q.why,cost:q.ok?q.cost:null,hops:q.ok?q.path.length:null,info:typeof q.info==='string'?q.info.slice(0,240):null}};}},
     remoteBuild:{keys:['kind','fleet','sys','key'],check:c=>int(c.fleet,0,2147483647)&&int(c.sys,0,G.sys.length-1)&&typeof c.key==='string'&&has(STRUCTS,c.key),locate:ownFleet,why:()=>null,roots:()=>[],apply(e,{f},c){const r=RemoteConstruction.enqueue(f,c.sys,c.key);return r.ok?{ok:true,extra:{id:r.task.id}}:r;}},

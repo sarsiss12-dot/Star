@@ -1,0 +1,9 @@
+{"seed":11,"dense":{"initial":[90121,114380],"middle":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}},"sparse":{"initial":[90121,114380],"middle":{"rounds":4,"lost":[22,65],"powers":[64072,36087],"rng":-797599553},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}}}
+{"seed":99,"dense":{"initial":[90121,114380],"middle":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}},"sparse":{"initial":[90121,114380],"middle":{"rounds":4,"lost":[24,62],"powers":[61524,39535],"rng":-1429435135},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}}
+{"seed":404,"dense":{"initial":[90121,114380],"middle":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}},"sparse":{"initial":[90121,114380],"middle":{"rounds":4,"lost":[23,63],"powers":[62869,38410],"rng":-1429434830},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}}}
+PASS 90k / 114k aynı oyun süresinde sık ve seyrek sürüş
+{"ok":true,"arrival":1.95,"foeEnd":0.6,"bothAtArrival":false,"rounds":13,"hop":160}
+PASS komşu hiper hattan takviye, gerçek hareket emri ve cepheye varış
+{"initial":[90121,114380],"middle":{"rounds":4,"lost":[24,62],"powers":[61524,39535],"rng":-1429435135},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}
+PASS muharebe ortasında Save8 ve RNG devamı
+GEÇEN: 3 KALAN: 0

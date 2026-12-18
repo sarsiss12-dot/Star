@@ -99,12 +99,12 @@ const UI = {
     if(!f.composition)for(const sh of f.ships)if(fleetTemplateClasses().includes(sh.c))counts[sh.c]=(counts[sh.c]||0)+1;
     const speed=G.speed;
     this.openModal(`<div class="mhd">FİLO BİLEŞİMİ · ${esc(f.name||'Filo')}</div><div class="mbd">
-      <div class="mini">Her sınıfın hedef sayısını yaz. Toplam en fazla ${FLEET_TEMPLATE_LIMIT} gemi.
+      <div class="mini">Her sınıfın hedef sayısını yaz.
       Kaydetmek sipariş vermez. Tek takviye emri en fazla 30 gemi sipariş eder. Mevcut gemiler ve ödenmiş siparişler korunur; fazlalık varken yeni üretim yapılmaz.</div>
       <div class="mini">Kilitli sınıfı gelecekteki hedef olarak yazabilirsin; araştırması açılmadan yeni üretime alınmaz. Sınıflar otomatik ikame edilmez. Başlangıç / eski kayıttaki mevcut gemiler korunur.</div>
       ${fleetTemplateClasses().map(c=>{const access=shipBuildAccess(G.p,c);return `<div class="box">
         <label for="fc-${c}" class="row"><span>${esc(SHIPS[c].n)}</span>
-        <input id="fc-${c}" type="number" inputmode="numeric" min="0" max="${FLEET_TEMPLATE_LIMIT}" step="1"
+        <input id="fc-${c}" type="number" inputmode="numeric" min="0" step="1"
           value="${counts[c]||0}" style="width:80px;min-height:44px;font-size:16px" aria-label="${esc(SHIPS[c].n)} hedef sayısı"></label>
         ${access.ok?'<div class="mini">Yeni üretime açık</div>':'<div class="mini">🔒 Yeni üretim kapalı · '+esc(access.why)+'</div>'}</div>`;}).join('')}
       <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="fc-auto" type="checkbox"

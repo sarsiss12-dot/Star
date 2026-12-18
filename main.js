@@ -314,7 +314,7 @@ const SHIPS = {
   muh:{n:'Muhrip',      ab:'MHR', rng:1, hull:155, sh:48,  dmg:35,  spd:2.7, cost:{ala:72},           up:15.9, upA:1.68, rol:'sav', sz:2, tech:'m_muhrip'},
   kru:{n:'Kruvazör',    ab:'KRV2',rng:2, hull:340, sh:115, dmg:76,  spd:2.2, cost:{ala:155},          up:35.8, upA:3.64, rol:'sav', sz:3, tech:'m_kruvazor'},
   zir:{n:'Zırhlı',      ab:'ZRH', rng:3, hull:740, sh:270, dmg:168, spd:1.7, cost:{ala:330},          up:78.3, upA:7.84, rol:'sav', sz:4, tech:'m_zirhli'},
-  hzir:{n:'Hiperkalkan Zırhlısı',ab:'HZR',rng:3,hull:740,sh:335,dmg:168,spd:1.7,cost:{ala:330,nul:4},up:83.5,upA:7.84,rol:'sav',sz:4,tech:'f_hiperkalkan',strategic:true},
+  hzir:{n:'Hiperkalkan Zırhlısı',ab:'HZR',rng:3,hull:740,sh:500,dmg:168,spd:1.7,cost:{ala:330,nul:4},up:96.7,upA:7.84,rol:'sav',sz:4,tech:'f_hiperkalkan',strategic:true},
   bil:{n:'Bilim Gemisi',ab:'BLM', rng:0, hull:45,  sh:0,   dmg:0,   spd:3.7, cost:{ala:24},           up:2.6, rol:'bilim',sz:1},
   kol:{n:'Koloni Gemisi',ab:'KLN',rng:0, hull:60,  sh:0,   dmg:0,   spd:2.2, cost:{ala:60,min:265},   up:0,  rol:'koloni',sz:2},
   ins:{n:'İnşaat Gemisi',ab:'İNŞ',rng:0, hull:55,  sh:0,   dmg:0,   spd:2.4, cost:{ala:45,min:90},    up:1.4, rol:'insaat',sz:1},
@@ -4373,7 +4373,7 @@ function mergeFleetInto(e,main,others,allowLost=false){
   if(all.some(f=>fleetFedKey(f)!==fleetFedKey(main)))return {ok:false,why:'Federal ve kişisel filolar birleştirilemez'};
   const plans=all.filter(f=>f.composition),counts={};
   for(const f of plans)for(const [c,n] of Object.entries(f.composition.counts||{}))counts[c]=(counts[c]||0)+n;
-  if(Object.values(counts).reduce((a,b)=>a+b,0)>300)return {ok:false,why:'Birleşik bileşim 300 gemi sınırını aşıyor; önce bileşimi düzenle'};
+  if(plans.length&&!validFleetTemplate(counts))return {ok:false,why:'Birleşik bileşim güvenli sayı aralığını aşıyor; önce bileşimi düzenle'};
   for(const f of others){
     fleetRemovalRecord(f,'merge',main.id);redirectFleetReferences(e.id,f.id,main.id);
     main.ships.push(...f.ships);if(f.ord&&!main.ord)main.ord=f.ord;
@@ -5179,7 +5179,8 @@ function dailyTick(dt){
       }
     }
   }
-  combatTick(dt);
+  // Çatışma turu render karesine değil, Save8'deki dünya gününe bağlıdır.
+  if(dt>0&&Math.floor(G.day+1e-9)>Math.floor(G.day-dt+1e-9))combatTick(dt);
   fleetAutoReinforceTick();
 }
 
@@ -5291,7 +5292,7 @@ function combatTick(dt){
 /* band: o turdaki muharebe mesafesi (3 uzak → 1 yakın).
    Sadece menzili banda yeten gemiler ateş eder; gövde/kalkan hep sayılır. */
 function sideStats(e, fleets, enemy, band){
-  let dmg=0, hull=0, sh=0, n=0, ready=0, supTotal=0, supShips=0;
+  let dmg=0, hull=0, sh=0, strength=0, n=0, ready=0, supTotal=0, supShips=0;
   for (const f of fleets){
     const st = STANCE[f.stance] || STANCE.agresif;
     /* ═══ FAZ 54: TEDARİK HATTI MUHAREBEYE BAĞLANDI ═══
@@ -5315,11 +5316,12 @@ function sideStats(e, fleets, enemy, band){
       }
       hull += d.hull*(1+e.mods.hullMul)*s.h;
       sh += d.sh*(1+e.mods.shMul+(enemy?enemy.mods.eShMul:0)) * supSh;
+      strength += d.hull+d.sh;
       n++;
     }
   }
   dmg*=combatIdentityMul(e);
-  return {dmg:Math.max(0,dmg), hull, sh:Math.max(0,sh), n, ready,
+  return {dmg:Math.max(0,dmg), hull, sh:Math.max(0,sh), strength, n, ready,
           supply:supShips ? supTotal/supShips : 1};
 }
 /* filonun aldığı hasar duruşuna göre ölçeklenir */
@@ -5336,9 +5338,9 @@ function sideTakeMul(fleets){
 function applyDamage(victim, fleets, amount, attacker){
   const targets = [];
   for (const f of fleets) for (let i=0;i<f.ships.length;i++) targets.push({f, i});
-  if (!targets.length) return {killed:0,damage:0};
+  if (!targets.length) return {killed:0,damage:0,lossValue:0};
   const before=new Map(fleets.filter(f=>f.ships.length&&f.ships.reduce((n,s)=>n+maxHull(s.c,victim)*s.h,0)<=amount).map(f=>[f,{...f,ships:f.ships.map(s=>({...s}))}]));
-  let killed = 0;
+  let killed = 0, lossValue = 0;
   // öncelik: silahlı gemiler
   targets.sort((a,b)=> (SHIPS[b.f.ships[b.i].c].dmg||0) - (SHIPS[a.f.ships[a.i].c].dmg||0));
   let left = amount, guard = 0;
@@ -5349,7 +5351,7 @@ function applyDamage(victim, fleets, amount, attacker){
     const mh = maxHull(s.c, victim);
     const take = Math.min(left, mh*s.h);
     s.h -= take/mh; left -= take;
-    if (s.h <= .001){ s.dead = true; killed++; targets.splice(targets.indexOf(t),1); }
+    if (s.h <= .001){ s.dead = true; killed++; lossValue+=SHIPS[s.c].hull+SHIPS[s.c].sh; targets.splice(targets.indexOf(t),1); }
   }
   /* ═══ FAZ 77B: ENKAZ MÜHENDİSLİĞİ ═══
      Yok edilen düşman gemilerinin alaşım maliyetinin %15'i
@@ -5377,7 +5379,7 @@ function applyDamage(victim, fleets, amount, attacker){
       }
     }
   }
-  return {killed,damage:Math.max(0,amount-left)};
+  return {killed,damage:Math.max(0,amount-left),lossValue};
 }
 
 /* Oyuncuya ait savaş görünümü. AI-AI raporunu ayrıntılandırmaz. */
@@ -5418,7 +5420,7 @@ function orbitDefenseAlive(sys, defenderId){
       /* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: sys.built[k] tesis SAHİBİNİN devlet kimliğidir, adet değil (sistemde anahtar başına tek
          tesis). Eski (S.def||40)*(sys.built[k]||1) aynı yapıya sahibi 0/1 → taban, 5 → 5×, 15 → 15× güç veriyordu. Taban katkı
          bir kez; materyal platformu (Nötroniyum Kalkan) structDefense ile aynı şartla (özel materyal açık + sahibin araştırması). */
-      if (S.material && !(G.cfg.strategic && G.emps[sys.built[k]]?.techs[S.tech])) continue;
+      if (S.material && !(G.cfg.strategic && sys.built[k]===defenderId && G.emps[defenderId]?.techs[S.tech])) continue;
       if (S.sp === 'def' || S.sp === 'yard' || k === 'platform' || k === 'kale_u')
         g += (S.def || 40);
     }
@@ -6021,7 +6023,7 @@ function structDefense(sys){
   if (sys.built) for (const k in sys.built){
     if (sys.built[k] === undefined) continue;
     const S = STRUCTS[k];
-    if (S && S.def && (!S.material||G.cfg.strategic&&G.emps[sys.built[k]]?.techs[S.tech])) d += S.def;
+    if (S && S.def && (!S.material||G.cfg.strategic&&sys.built[k]===sys.owner&&G.emps[sys.owner]?.techs[S.tech])) d += S.def;
   }
   return d;
 }
@@ -6107,20 +6109,19 @@ function fleetReinforcementStatus(e,f){
 }
 /* 93C: sınıf kadrosu v8 filonun isteğe bağlı composition alanıdır.
    Eski filolar, oyuncu kaydedene kadar eski baskın-sınıf hesabını korur. */
-const FLEET_TEMPLATE_LIMIT = 300;
 function fleetTemplateClasses(){
   return Object.keys(SHIPS).filter(c=>!SHIPS[c].crisisOnly && (SHIPS[c].rol==='sav'||SHIPS[c].rol==='ordu'));
 }
 function validFleetTemplate(raw){
   return !!raw && typeof raw==='object' && !Array.isArray(raw) &&
-    Object.keys(raw).every(c=>fleetTemplateClasses().includes(c) && Number.isInteger(raw[c]) && raw[c]>=0) &&
-    Object.values(raw).reduce((a,b)=>a+b,0)<=FLEET_TEMPLATE_LIMIT;
+    Object.keys(raw).every(c=>fleetTemplateClasses().includes(c) && Number.isSafeInteger(raw[c]) && raw[c]>=0) &&
+    Number.isSafeInteger(Object.values(raw).reduce((a,b)=>a+b,0));
 }
 function setFleetTemplate(e,f,counts,auto){
   if(fleetDeliveryTarget(e,f)===null || hasShipment(f) || f.federal || f.guardLocked)
     return {ok:false,why:'Bağımsız kendi filonu seç'};
   if(!validFleetTemplate(counts) || typeof auto!=='boolean')
-    return {ok:false,why:'Sayılar tam sayı olmalı; toplam en fazla '+FLEET_TEMPLATE_LIMIT};
+    return {ok:false,why:'Sınıf adetleri ve toplam güvenli, negatif olmayan tam sayılar olmalı'};
   f.composition={counts:{...counts},auto,next:G.day};
   return {ok:true};
 }
