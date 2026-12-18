@@ -32,8 +32,8 @@ Kullanıcıdan `stars:eventHud` değeri (veya HUD ayarlarındaki opaklık yüzde
 
 | Durum | Sonuç |
 |---|---|
-| Varsayılan HUD (kayıtlı ayar yok) | 5 kart görünür, `#inbox` opaklık 1, kart (260,36) 349×38 — `gercek-kayit-varsayilan.png`. Döngü açık 10 sn: kartlar kalıyor. |
-| Kayıtlı opaklık %20 (`stars:eventHud`) | `#inbox` opaklık 0,2: **sol çizgi tam görünür, 5 kart hayalet** — `gercek-kayit-opaklik20.png`. Bulgunun birebir yeniden üretimi. |
+| Varsayılan HUD (kayıtlı ayar yok) | 5 kart görünür, `#inbox` opaklık 1, kart (260,36) 349×38. Döngü açık 10 sn: kartlar kalıyor. |
+| Kayıtlı opaklık %20 (`stars:eventHud`) | `#inbox` opaklık 0,2: **sol çizgi tam görünür, 5 kart hayalet**. Bulgunun birebir yeniden üretimi. |
 
 **Kök neden (mekanizma kanıtlandı):** `#eventHud #inbox{opacity:var(--hud-opacity)}`; opaklık düşükken kartlar (ve karar bekleyen savaş kartları) okunamaz, sol çizgi `#inbox` dışında olduğundan etkilenmez. Cihazdaki gerçek `stars:eventHud` değerine erişemiyorum: kullanıcının cihazında %20 olduğu DOĞRULANMADI; kayıt dosyası tek başına bu değeri içermez (cihaz ayarı). Kayıtta başka hiçbir engel yok.
 
@@ -43,3 +43,5 @@ Kullanıcıdan `stars:eventHud` değeri (veya HUD ayarlarındaki opaklık yüzde
 
 NOT RUN: `ui.js`'e sabitlenmiş koruma paketleri (yeni hash gerekebilir), tam Node, MP, fiziksel Android. Save8/RNG: yalnız CSS/UI; oyun durumu değişmedi (test oyunu ilerletmedi).
 Madde 62: opaklık nedeni için düzeltme yapıldı, kullanıcı cihazında doğrulama bekleniyor (cihaz değeri `localStorage['stars:eventHud']`).
+
+Oyuncu kayıtlarından alınan ekran görüntüleri saha bütünlüğü uygulama dalının teslimatından çıkarıldı. Anonim doğrulama çıktıları yeni kanıt klasöründedir.
