@@ -88,7 +88,7 @@ test('C7 Kan Hukuku zorunlu ateşkesinde sahiplik (beklenen kural: Fetih barış
     var moves=[];const _c=captureSystem;captureSystem=function(s,to,m){moves.push([s.id,to,m||'']);return _c.apply(this,arguments);};
     globalThis.__log=[];const _say=say;say=function(m){__log.push(String(m));return _say.apply(this,arguments);};
     function month(n=1){for(let i=0;i<n*60;i++){const m=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();if(Math.floor(G.day/30)>m)monthTick();}}
-    T.exh=T.exh||{};T.exh[A.id]=99.5;`);
+    T.exh=T.exh||{};A.exh=A.exh||{};A.exh[T.id]=92;T.exh[A.id]=99.5;`);
   assert.equal(J(h,'[T1.owner,T2.owner,N.owner].join()'),'0,0,0');
   let m=0;while(m<4&&h.run('!!A.war[T.id]')){h.run('month(1)');m++;}
   const r=J(h,`{war:!!A.war[T.id],T1:T1.owner,T2:T2.owner,N:N.owner,O:O.id,T:T.id,reason:G.warLedger.fronts.find(f=>f.id===F).endReason,moves,prom:(G.warLedger.promises||[]).map(p=>[p.sys,p.state]),notes:__log.filter(l=>/YORGUNLU|barış imzalandı|kendiliğinden durdu/.test(l)&&!/[-+][0-9]+ — /.test(l))}`);

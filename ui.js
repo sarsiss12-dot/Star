@@ -99,12 +99,12 @@ const UI = {
     if(!f.composition)for(const sh of f.ships)if(fleetTemplateClasses().includes(sh.c))counts[sh.c]=(counts[sh.c]||0)+1;
     const speed=G.speed;
     this.openModal(`<div class="mhd">FİLO BİLEŞİMİ · ${esc(f.name||'Filo')}</div><div class="mbd">
-      <div class="mini">Her sınıfın hedef sayısını yaz. Toplam en fazla ${FLEET_TEMPLATE_LIMIT} gemi.
+      <div class="mini">Her sınıfın hedef sayısını yaz.
       Kaydetmek sipariş vermez. Tek takviye emri en fazla 30 gemi sipariş eder. Mevcut gemiler ve ödenmiş siparişler korunur; fazlalık varken yeni üretim yapılmaz.</div>
       <div class="mini">Kilitli sınıfı gelecekteki hedef olarak yazabilirsin; araştırması açılmadan yeni üretime alınmaz. Sınıflar otomatik ikame edilmez. Başlangıç / eski kayıttaki mevcut gemiler korunur.</div>
       ${fleetTemplateClasses().map(c=>{const access=shipBuildAccess(G.p,c);return `<div class="box">
         <label for="fc-${c}" class="row"><span>${esc(SHIPS[c].n)}</span>
-        <input id="fc-${c}" type="number" inputmode="numeric" min="0" max="${FLEET_TEMPLATE_LIMIT}" step="1"
+        <input id="fc-${c}" type="number" inputmode="numeric" min="0" step="1"
           value="${counts[c]||0}" style="width:80px;min-height:44px;font-size:16px" aria-label="${esc(SHIPS[c].n)} hedef sayısı"></label>
         ${access.ok?'<div class="mini">Yeni üretime açık</div>':'<div class="mini">🔒 Yeni üretim kapalı · '+esc(access.why)+'</div>'}</div>`;}).join('')}
       <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="fc-auto" type="checkbox"
@@ -3866,7 +3866,7 @@ const UI = {
       if(it.t==='tech'||it.t==='lux')h+=this.dealAssetTermsRow(giver,taker,it,e);   /* MP-TECHLUX.0 */
       if(it.t==='spynet'||it.t==='intel')h+=this.dealIntelTermsRow(giver,taker,it,e,list===d.give);   /* MP-DIPLO5 NF-3 */
       if(it.t==='peaceWith')h+=this.peaceWithTermsRow(giver,taker,it,e);   /* MP-DIPLO5 NF-6 */
-      if(it.t==='warJoin')h+=`<div class="mini dealJoinRow">⚔ <b>Savaşa Destek</b>: ${esc(nm(giver.id))}, ${it.plan?'Hazırlık #'+it.plan:'Cephe #'+it.front} savaşında ${esc(G.emps[it.target]?.name||'?')} devletine karşı <b>kabul anında</b> katılır · savaş ya da hazırlık kapanırsa kabul işlenmez · Genel Savaş Sözü'nden ayrı madde</div>`;
+      if(it.t==='warJoin')h+=`<div class="mini dealJoinRow">⚔ <b>Savaşa Destek</b>: ${esc(nm(giver.id))}, ${it.plan?'Hazırlık #'+it.plan:'Cephe #'+it.front} savaşında ${esc(G.emps[it.target]?.name||'?')} devletine karşı <b>${it.plan?'ilanın son onayında katılır':'kabul anında katılır'}</b>${it.breakAlly?' · hedefle ikili ittifak savaş ilanıyla sona erer':''} · savaş ya da hazırlık kapanırsa kabul işlenmez · Genel Savaş Sözü'nden ayrı madde</div>`;
       if(it.t==='landPromise')h+=`<div class="mini">⚑ <b>Toprak Vaadi</b>: ${esc(G.sys[it.sys]?.name||'?')} · Cephe #${it.front} · kabulde devir YOK; ${esc(nm(giver.id))} sistemi bu cephede ele geçirince ya da teslimde ${esc(nm(taker.id))} devletine geçer</div>`;}
     return h+'</div>';
   },
@@ -11279,7 +11279,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   if(q&&q.invalid&&q.invalid.length)h+=q.invalid.map(x=>`<div class="mini warnTxt coalInvalid" data-member="${x.member}">${esc(name(x.member))}: ${esc(x.why)} — son onaya girmez.</div>`).join('');
   h+=`<div class="row"><span>Hedefin bilinen destekçileri</span><b>${defense.length?defense.map(r=>esc(r.name)).join(', '):'Bilinen yok'}</b></div>`;
   for(const [lab,rows] of [['kesin',p.certain],['koşullu',p.conditional]]){const d=rows.filter(r=>r.side==='defense');if(d.length)h+=`<div class="mini coalFoe">Hedef tarafı, ${lab}: ${d.map(r=>esc(r.name)+' — '+esc(r.why||'')).join(' · ')}</div>`;}
-  if(p.exh){const x=p.exh;h+=`<div class="row"><span>SAVAŞ YORGUNLUĞU</span><b>Senin %${x.own} · ${esc(o.name)}: ${x.foe===null?'bilinmiyor':'%'+x.foe}</b></div><div class="mini">${x.foe===null?'Rakibin yorgunluğu SIZILMIŞ istihbarat olmadan bilinmez.':esc(x.basis)+'.'} Taraflardan biri %100'e ulaşınca savaş zorunlu barışla durur; önceki savaşın yorgunluğu barışta ayda 2,5 azalarak taşınır.</div>`;}
+  if(p.exh){const x=p.exh;h+=`<div class="row"><span>SAVAŞ YORGUNLUĞU</span><b>Senin %${x.own} · ${esc(o.name)}: ${x.foe===null?'bilinmiyor':'%'+x.foe}</b></div><div class="mini">${x.foe===null?'Rakibin yorgunluğu SIZILMIŞ istihbarat olmadan bilinmez.':esc(x.basis)+'.'} Bir taraf %100, diğeri en az %85 yorgunluğa ulaşırsa cephe otomatik kapanabilir. Yorgunluk barışta ayda 2,5 azalır.</div>`;}
   h+=`<div class="row"><span>Toplam bedel</span><b id="coalCost">${esc(costTxt)}</b></div>`;
   if(p.legit){const L=p.legit;h+=`<div class="row"><span>Meşruiyet</span><b>${Math.round(L.score*100)} / gereken ${Math.round(L.need*100)} · ${esc(L.level)}</b></div><div class="mini">Gerekçe: ${L.list.length?L.list.map(j=>esc(j.n)).join(' · '):'kayıtlı gerekçe yok'}</div>`;}
   h+=p.risks.map(x=>`<div class="mini">⚠ ${esc(x)}</div>`).join('')+p.blockers.map(x=>`<div class="mini warnTxt">Engel: ${esc(x)}</div>`).join('');
@@ -11324,7 +11324,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   this.st=null;this.view=null;UI.closeModal();UI.openDiplo();
  },
  send(){const st=this.st,v=this.view;if(!st||!v||st.busy||!st.picks.length)return;
-  const list=st.picks.slice(0,8).map(id=>({member:id,give:(st.terms[id]?.give||[]).map(i=>({...i}))}));
+  const list=st.picks.slice(0,8).map(id=>({member:id,give:(st.terms[id]?.give||[]).map(i=>({...i})),...(this.view.candidates.find(r=>r.id===id)?.breakAlly?{breakAlly:true}:{})}));
   st.busy=true;st.msg='Davetler gönderiliyor…';this.render();
   this.cmd({kind:'warInvite',target:st.id,...this.cmdOpts(st),list},r=>{st.busy=false;
    if(!r.ok){st.msg='Davet gönderilemedi: '+(r.why||'');this.load();return;}
@@ -11575,19 +11575,19 @@ const WarCoal={st:null,req:0,last:0,view:null,
   addEventListener('blur',()=>finish(false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(false);});
 
-  function register(el,handle,{key,label,width,viewport=false}){
-    const item={el,key,label,width,viewport,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
+  function register(el,handle,{key,label,width,viewport=false,minOpacity=20}){
+    const item={el,key,label,width,viewport,minOpacity,pref:{position:null,opacity:100},writes:Promise.resolve(),point:null};
     items.push(item);resize.observe(el);bindMovement(item,handle);
     storeGet(key).then(raw=>{
       if(!raw||item.edited)return;
       const p=JSON.parse(raw);
       item.pref.position=validPosition(p?.position);
-      if(Number.isInteger(p?.opacity)&&p.opacity>=20&&p.opacity<=100)item.pref.opacity=p.opacity;
+      if(Number.isInteger(p?.opacity)&&p.opacity>=20&&p.opacity<=100)item.pref.opacity=Math.max(item.minOpacity,p.opacity);   /* EVENT-GORUNURLUK.0: kayıtlı %20 olay kartlarını görünmez yapıyordu (çizgi tam, kartlar hayalet) */
       apply(item);
     }).catch(()=>{});
     return item;
   }
-  const events=register(event,$('eventHudGrip'),{key:'stars:eventHud',label:'Event',width:423,viewport:true});
+  const events=register(event,$('eventHudGrip'),{key:'stars:eventHud',label:'Event',width:423,viewport:true,minOpacity:50});
   const stash=$('eventHudStash');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function slideNotices(accept){
@@ -11646,7 +11646,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
       const id=item.el.id;
       panel.insertAdjacentHTML('beforeend','<div class="alertOpacity"><label for="'+id+'Opacity">'+item.label+
         ' opaklığı</label><output for="'+id+'Opacity" id="'+id+'OpacityValue"></output><input type="range" id="'+id+
-        'Opacity" min="20" max="100" step="5"></div><button type="button" class="abtn" id="'+id+'Reset">'+
+        'Opacity" min="'+item.minOpacity+'" max="100" step="5"></div><button type="button" class="abtn" id="'+id+'Reset">'+
         item.label+' konumunu sıfırla</button>');
     }
     body.append(panel);

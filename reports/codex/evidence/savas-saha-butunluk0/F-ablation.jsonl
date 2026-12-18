@@ -1,0 +1,4 @@
+{"mode":"K0","losses":[26,95],"rounds":7,"before":[65.35,100],"after":[55,55],"end":"exhaustion|actor:1","rng":315460493}
+{"mode":"yorgunluk","losses":[26,95],"rounds":7,"before":[15.746810861545722,100],"after":[17.046810861545723,100],"end":null,"rng":-1516105320}
+{"mode":"muharebe","losses":[8,18],"rounds":1,"before":[17.3,100],"after":[18.6,55],"end":"exhaustion|actor:1","rng":368494593}
+{"mode":"bütünleşik","losses":[8,18],"rounds":1,"before":[2.488421052631579,84.23831578947367],"after":[3.7884210526315787,85.01831578947368],"end":null,"rng":368494593}

@@ -1,0 +1,28 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":1403,"buildMs":1680,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1905,"buildMs":2067,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":22.9,"p95":53,"max":53},"longtask":{"n":35,"med":83,"p95":121,"max":135},"heapMB":17,"dom":808,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":66.3,"p95":252.4,"max":252.4},"refresh":{"n":3,"med":5.8,"p95":36.6,"max":36.6},"longtask":{"n":31,"med":68,"p95":123,"max":159},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":20,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":39,"joinErrors":0},"C":{"build":{"n":4,"med":28.4,"p95":221.9,"max":221.9},"refresh":{"n":3,"med":6.1,"p95":6.4,"max":6.4},"longtask":{"n":31,"med":80,"p95":128,"max":157},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":786,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0}}}
+PASS FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit
+PASS FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz
+SYNC {"label":"fq-move","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":662,"buildMs":780,"diff":[],"leak":[]}
+SYNC {"label":"fq-move","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":1017,"buildMs":1211,"diff":[],"leak":[]}
+PASS FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir
+SYNC {"label":"eh-teklif","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":788,"buildMs":973,"diff":[],"leak":[]}
+SYNC {"label":"eh-teklif","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":1177,"buildMs":1304,"diff":[],"leak":[]}
+SYNC {"label":"eh-gizli","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":480,"buildMs":586,"diff":[],"leak":[]}
+SYNC {"label":"eh-gizli","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":707,"buildMs":879,"diff":[],"leak":[]}
+PASS EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez
+SYNC {"label":"fq-rejoin","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":1049,"buildMs":1159,"diff":[],"leak":[]}
+SYNC {"label":"fq-rejoin","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":1389,"buildMs":1590,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":412,"buildMs":526,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":734,"buildMs":843,"diff":[],"leak":[]}
+PASS FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir
+SYNC {"label":"eh-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":270,"buildMs":329,"diff":[],"leak":[]}
+SYNC {"label":"eh-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":419,"buildMs":580,"diff":[],"leak":[]}
+PASS EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır
+SYNC {"label":"hl-teklif","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":877,"buildMs":904,"diff":[],"leak":[]}
+SYNC {"label":"hl-teklif","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":1005,"buildMs":1072,"diff":[],"leak":[]}
+SYNC {"label":"hl-karar","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":439,"buildMs":518,"diff":[],"leak":[]}
+SYNC {"label":"hl-karar","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":632,"buildMs":720,"diff":[],"leak":[]}
+PASS HL kart sağ panel üzerinde tek host kabulü gönderir
+GEÇEN: 8 KALAN: 0

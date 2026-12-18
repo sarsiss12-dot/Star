@@ -1,0 +1,23 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":399,"buildMs":610,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":759,"buildMs":947,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":18.9,"p95":30.9,"max":30.9},"longtask":{"n":26,"med":73,"p95":106,"max":111},"heapMB":21,"dom":802,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":81.2,"p95":136.4,"max":136.4},"refresh":{"n":2,"med":44.8,"p95":44.8,"max":44.8},"longtask":{"n":24,"med":80,"p95":99,"max":108},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":20,"dom":776,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":38,"joinErrors":0},"C":{"build":{"n":3,"med":98.9,"p95":353.2,"max":353.2},"refresh":{"n":2,"med":47.7,"p95":47.7,"max":47.7},"longtask":{"n":25,"med":89,"p95":98,"max":98},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":18,"dom":780,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0}}}
+PASS WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi
+SYNC {"label":"wf-ilan","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":980,"buildMs":1121,"diff":[],"leak":[]}
+SYNC {"label":"wf-ilan","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":1491,"buildMs":1687,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":598,"buildMs":709,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":1008,"buildMs":1196,"diff":[],"leak":[]}
+PASS WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye
+SYNC {"label":"wf-ux","who":"B","e":1,"rev":[12,12],"mirrorEq":true,"revMs":616,"buildMs":729,"diff":[],"leak":[]}
+SYNC {"label":"wf-ux","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":930,"buildMs":1038,"diff":[],"leak":[]}
+PASS WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire
+FAIL WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /seçilen bölüm/i. Input:
+
+'Üyeler bölümü: temsil ağırlıkları, üye ihracı ve başkan seçimi önerileri.'
+
+    at /workspace/Star-savas-saha-butunluk0/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:142:16
+    at async test (/workspace/Star-savas-saha-butunluk0/tests/browser-mp8.cjs:112:162)
+    at async module.exports (/workspace/Star-savas-saha-butunluk0/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:124:3)
+    at async /workspace/Star-savas-saha-butunluk0/tests/browser-mp8.cjs:644:18
+GEÇEN: 4 KALAN: 1

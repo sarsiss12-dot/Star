@@ -1,0 +1,18 @@
+PASS gerçek kayıt · kayıtlı opaklık null: kartlar çiziliyor
+PASS gerçek kayıt · kayıtlı opaklık null: kart okunabilir (opaklık ≥ 0,5) ve tıklanabilir
+PASS gerçek kayıt · kayıtlı opaklık null: gerçek dokunma yalnız ilgili olay ayrıntısını açar
+PASS gerçek kayıt · kayıtlı opaklık 20: kartlar çiziliyor
+FAIL gerçek kayıt · kayıtlı opaklık 20: kart okunabilir (opaklık ≥ 0,5) ve tıklanabilir opaklık 0.2
+PASS gerçek kayıt · kayıtlı opaklık 20: gerçek dokunma yalnız ilgili olay ayrıntısını açar
+PASS gerçek kayıt · kayıtlı opaklık 35: kartlar çiziliyor
+FAIL gerçek kayıt · kayıtlı opaklık 35: kart okunabilir (opaklık ≥ 0,5) ve tıklanabilir opaklık 0.35
+PASS gerçek kayıt · kayıtlı opaklık 35: gerçek dokunma yalnız ilgili olay ayrıntısını açar
+PASS gerçek kayıt · kayıtlı opaklık 50: kartlar çiziliyor
+PASS gerçek kayıt · kayıtlı opaklık 50: kart okunabilir (opaklık ≥ 0,5) ve tıklanabilir
+PASS gerçek kayıt · kayıtlı opaklık 50: kullanıcı tercihi korunur
+PASS gerçek kayıt · kayıtlı opaklık 50: gerçek dokunma yalnız ilgili olay ayrıntısını açar
+PASS gerçek kayıt · kayıtlı opaklık 100: kartlar çiziliyor
+PASS gerçek kayıt · kayıtlı opaklık 100: kart okunabilir (opaklık ≥ 0,5) ve tıklanabilir
+PASS gerçek kayıt · kayıtlı opaklık 100: kullanıcı tercihi korunur
+PASS gerçek kayıt · kayıtlı opaklık 100: gerçek dokunma yalnız ilgili olay ayrıntısını açar
+GEÇEN: 15 KALAN: 2

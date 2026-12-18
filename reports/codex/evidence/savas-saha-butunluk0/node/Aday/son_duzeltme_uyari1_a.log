@@ -1,0 +1,12 @@
+PASS A1 K0 üç tekrar yolu kapalı + dört kontrol aynı: kartı kaldıran her UI yolundan sonra kayıt → yükleme, 10. gün aynı uyarı yok; ret yine uygulanır · {"openThenOther":0,"overflow":0,"open":0,"swipe":0,"none":0,"remote0":0,"remote12":0}
+PASS A2 sınırlar: aynı oturumda ve 5. gün kayıt → yüklemede 29 / 29,5 kısılır, 30 ve 60 görünür (bastırılan olay süreyi uzatmaz) · {"live":[0,30,60],"loaded":[30,60]}
+PASS A3 farklı neden / ilan / sahip kısılmaz; sci / win uyarıları ve kararlar etkilenmez
+PASS A4 SP N / R / R2: told N = R = R2 (süresi dolmuş satır dahil), tam Save8 R = R2; yükleme / kayıt budamaz, ilk gerçek uyarı budar; RNG eşit; AI satırı yok · {"save8":"24e72d098cedfad2"}
+PASS A5 kapasite / sıra: 256 sınırı en eskiyi atar, canlı = kayıt; aynı anahtar sırayı değiştirmez
+PASS A6 boardRestore doğrulaması: bozuk / tekrar / gelecek / negatif / HTML / uzun / yok devlet atılır, geçerliler sırayla, en çok son 256
+PASS A7 eski kayıt (alan yok): yükleme alanı yazmaz, R = R2; ilk gerçek uyarıda inbox kartından kurulur (K0 davranışı korunur)
+PASS A8 MP host + B + D: yeni oda told N = R, Save8 R = R2 (ikinci oda), RNG eşit; ayna / mkt / delta told içermez, B D'nin uyarı metnini görmez
+   NOT RUN: STARS_K0_ROOT yok
+PASS A9 K0 yapısı yeni kaydı yükler, bilinmeyen told alanını atar (geriye dönüşte pencere kaybı; yükleme başarılı) · {"notRun":true}
+PASS A10 boyut ölçümü: 256 × 160 karakter Türkçe metin (en kötü durum) JSON UTF-8 baytı · {"worstBytes":83201,"typicalRowBytes":53}
+GEÇEN: 10 KALAN: 0

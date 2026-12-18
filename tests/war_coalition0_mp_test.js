@@ -49,4 +49,54 @@ test('K3 hedef değişikliği ve iptal: bekleyen insan daveti kapanır (eski şa
   const s2=cmd(h,'B',{kind:'warInvite',target:2,goal:'fetih',targets:ts2,list:[{member:3}]});assert.equal(s2.extra.results[0].result,'pending','güncel şartlarla yeni davet');
   assert.equal(cmd(h,'B',{kind:'warPrepareWithdraw',id:plan,member:null}).status,'ok');assert.equal(pend(h,3).length,0,'iptalde bekleyen davet kapandı');
 });
+test('K4 ikili ittifak şartı, alıcı yetkisi, değişen ittifak ve tek tahsilat',()=>{
+  const h=world(),ts=prep(h);
+  h.run(`G.emps[1].intel={2:3,3:3};G.emps[3].ally[2]=G.emps[2].ally[3]=true;`);
+  const open=cmd(h,'B',{kind:'warInvite',target:2,goal:'fetih',targets:ts,list:[{member:3,breakAlly:true,give:[{t:'res',r:'ala',v:100}]}]});
+  assert.equal(open.status,'ok',JSON.stringify(open));
+  assert.equal(open.extra.results[0].result,'pending',JSON.stringify(open.extra));
+  const off=pend(h,3)[0],id=open.extra.plan;
+  assert.notEqual(cmd(h,'D',{kind:'respond',offer:off,action:'accept'}).status,'ok');
+  const balance=h.run('G.emps[1].res.ala');
+  assert.equal(cmd(h,'C',{kind:'respond',offer:off,action:'accept'}).status,'ok');
+  assert.equal(h.run('G.emps[1].res.ala'),balance);
+  assert.equal(h.run('G.emps[3].ally[2]'),true);
+  const launch=()=>cmd(h,'B',{kind:'warLaunch',id,stamp:q.stamp,mode:'partial'});
+  const q=cmd(h,'B',{kind:'warCoalition',target:2}).extra.quote;
+  assert.deepEqual(q.members,[3]);
+  h.run('G.emps[3].ally[2]=false;');
+  assert.notEqual(launch().status,'ok');
+  assert.equal(h.run('!!G.emps[1].war[2]'),false);
+  h.run('G.emps[3].ally[2]=true;');
+  assert.equal(launch().status,'ok');
+  assert.equal(h.run('G.emps[3].ally[2]'),false);
+  assert.equal(h.run('G.emps[3].war[2]'),true);
+  assert.equal(h.run('G.emps[1].res.ala'),balance-100);
+  assert.notEqual(launch().status,'ok');
+});
+
+test('K5 1000 gemilik şablon, yabancı aktör ve güvenli tam sayı kapısı',()=>{
+  const h=world();
+  const id=h.run("newFleet(G.emps[1],G.emps[1].home,[{c:'kor'}]).id");
+  const order={kind:'composition',fleet:id,counts:{kor:1000},auto:false};
+  assert.notEqual(cmd(h,'C',order).status,'ok');
+  assert.notEqual(cmd(h,'B',{...order,counts:{kor:Number.MAX_SAFE_INTEGER,muh:1}}).status,'ok');
+  assert.equal(cmd(h,'B',order).status,'ok');
+  assert.equal(h.run(`G.fleets.find(f=>f.id===${id}).composition.counts.kor`),1000);
+});
+test('K6 aynı gün tarafı değişen bekleyen davet reddedilir ve yeni hazırlıkla yenilenir',()=>{
+  const h=world(),ts=prep(h);
+  h.run('G.emps[1].intel={2:3,4:3};G.emps[2].intel={4:3};');
+  const send=()=>cmd(h,'B',{kind:'warInvite',target:2,goal:'fetih',targets:ts,list:[{member:3}]});
+  const a=send(),old=pend(h,3)[0];
+  assert.equal(a.status,'ok');
+  h.run('G.emps[2].ally[4]=G.emps[4].ally[2]=true;');
+  assert.notEqual(cmd(h,'C',{kind:'respond',offer:old,action:'accept'}).status,'ok');
+  assert.equal(h.run('G.warLedger.preparations[0].commitments.length'),0);
+  assert.equal(cmd(h,'B',{kind:'warPrepareWithdraw',id:a.extra.plan,member:null}).status,'ok');
+  const fresh=send(),off=pend(h,3)[0];
+  assert.equal(fresh.status,'ok');
+  assert.notEqual(off,old);
+  assert.equal(cmd(h,'C',{kind:'respond',offer:off,action:'accept'}).status,'ok');
+});
 console.log(`GEÇEN: ${pass} KALAN: ${fail}`);if(fail)process.exitCode=1;

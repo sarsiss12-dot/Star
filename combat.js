@@ -123,17 +123,14 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
   battleReportRound(report, band, sa, sb, fa, fb, hitA, hitB);
   warLedgerBattle(A,B,hitA,hitB);
 
-  /* FAZ 15: KAYIP ORANTILI SAVAŞ YORGUNLUĞU
-     Yorgunluk artık yalnız zamana ve kuşatmaya değil, DÖKÜLEN KANA
-     da bağlı. Kaybettiğin her gemi halkını biraz daha yoruyor;
-     büyük gemiler daha çok. Bu, kanlı ama kısa savaşları da
-     bitirebilir hâle getiriyor. */
+  // Gövde ve kalkan sınıf değerini muharebeye sokulan kuvvetle kıyasla.
+  // Küçük bir devriye tek başına cepheyi yorgunluk sınırına itmesin.
   if (typeof addExh === 'function'){
-    if (ka > 0) addExh(ea, eb.id, ka * 1.6, 'gemi kaybı');
-    if (kb > 0) addExh(eb, ea.id, kb * 1.6, 'gemi kaybı');
-    /* Kazanan taraf da bir miktar yorulur — savaş kimseye bedava değil */
-    if (kb > 0) addExh(ea, eb.id, kb * .25, 'sefer yükü');
-    if (ka > 0) addExh(eb, ea.id, ka * .25, 'sefer yükü');
+    const lossA=hitA.lossValue/Math.max(8000,sa.strength),lossB=hitB.lossValue/Math.max(8000,sb.strength);
+    if (ka > 0) addExh(ea, eb.id, lossA * 18, 'gemi kaybı');
+    if (kb > 0) addExh(eb, ea.id, lossB * 18, 'gemi kaybı');
+    if (kb > 0) addExh(ea, eb.id, lossB * 3, 'sefer yükü');
+    if (ka > 0) addExh(eb, ea.id, lossA * 3, 'sefer yükü');
   }
 
   // --- görsel: atış izleri ve patlamalar ---

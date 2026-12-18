@@ -31,7 +31,7 @@ async function run(){
       for(const l of G.sys[S.home].lanes.filter(l=>G.sys[l].owner<0).slice(0,3))territoryOwnerSet(G.sys[l],S.id);
       window.__month=n=>{for(let k=0;k<n*60;k++){const m=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();if(Math.floor(G.day/30)>m)monthTick();}};return S.id;});
     await test('F1 Synarth %100 yorgunluk: günlükte tek açık neden; yeniden ilanda ÖNİZLEME SAVAŞ YORGUNLUĞU bloğu',async()=>{
-      await page.evaluate(x=>{warAuthorize(G.p,G.emps[x],{n:'t'});declareWar(G.p,G.emps[x]);warAuthClear();__month(1);G.log.length=0;G.emps[x].exh[0]=99.5;__month(2);UI.refresh();},X);
+      await page.evaluate(x=>{warAuthorize(G.p,G.emps[x],{n:'t'});declareWar(G.p,G.emps[x]);warAuthClear();__month(1);G.log.length=0;G.p.exh[x]=92;G.emps[x].exh[0]=99.5;__month(2);UI.refresh();},X);
       const log=await page.evaluate(()=>G.log.map(l=>l.m).filter(m=>/YORGUNLU|kendiliğinden durdu|savaştan çekildi/i.test(m)));
       assert.equal(log.length,1,JSON.stringify(log));assert.match(log[0],/SAVAŞ YORGUNLUĞU %100 .*zorunlu ateşkes.*Savaş #\d+/);
       const fr=await page.evaluate(x=>G.warLedger.fronts.filter(f=>f.sides.includes(x)).map(f=>f.endReason),X);assert.match(fr[0],/^exhaustion-lock\|actor:1/);

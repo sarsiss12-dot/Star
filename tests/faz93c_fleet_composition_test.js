@@ -29,7 +29,7 @@ test('status query does not mutate save or RNG',()=>{
  const h=setup();h.run('tpl({kor:3,muh:1});var before=serialize(),rng=RND_STATE;fleetCompositionStatus(E,A);fleetReinforcementStatus(E,A)');eq(h.run('serialize()===before&&RND_STATE===rng'));
 });
 test('invalid, fractional, enormous, unknown and civilian targets are rejected',()=>{
- const h=setup();for(const v of ['{kor:-1}','{kor:1.5}','{kor:NaN}','{kor:Infinity}','{kor:301}','{bogus:1}','{bil:2}','[]'])eq(h.run(`tpl(${v}).ok`),false);eq(h.run('A.composition===undefined'));
+ const h=setup();for(const v of ['{kor:-1}','{kor:1.5}','{kor:NaN}','{kor:Infinity}','{kor:Number.MAX_SAFE_INTEGER+1}','{kor:Number.MAX_SAFE_INTEGER,muh:1}','{bogus:1}','{bil:2}','[]'])eq(h.run(`tpl(${v}).ok`),false);eq(h.run('A.composition===undefined'));
 });
 test('zero targets disable purchases, without deleting current ships',()=>{
  const h=setup();h.run('tpl({kor:0});var s=fleetCompositionStatus(E,A)');eq(h.run('s.missing'),0);eq(h.run('s.excess'),1);eq(h.run('reinforceFleet(E,A).ok'),false);eq(h.run('A.ships.length'),1);
@@ -103,7 +103,7 @@ test('legacy save does not invent a template or turn auto on',()=>{
  const h=setup();h.run('var id=A.id;deserialize(serialize());A=G.fleets.find(f=>f.id===id)');eq(h.run('A.composition===undefined'));eq(h.run('fleetReinforcementStatus(G.p,A).target'),2);
 });
 test('corrupt template is dropped and deadline bounded without RNG consumption',()=>{
- const h=setup();h.run('A.composition={counts:{kor:9999},auto:true};var id=A.id,rng=RND_STATE;deserialize(serialize());A=G.fleets.find(f=>f.id===id)');eq(h.run('A.composition===undefined'));eq(h.run('RND_STATE===rng'));
+ const h=setup();h.run('A.composition={counts:{kor:Number.MAX_SAFE_INTEGER+1},auto:true};var id=A.id,rng=RND_STATE;deserialize(serialize());A=G.fleets.find(f=>f.id===id)');eq(h.run('A.composition===undefined'));eq(h.run('RND_STATE===rng'));
 });
 test('auto disabled never buys, on buys once then counts pipeline',()=>{
  const h=setup();h.run('tpl({kor:3});fleetAutoReinforceTick()');eq(h.run('Y.queue.length'),0);h.run('tpl({kor:3},true);G.day++;fleetAutoReinforceTick();var stock=JSON.stringify(E.res);G.day+=5;fleetAutoReinforceTick()');eq(h.run('Y.queue.length'),2);eq(h.run('JSON.stringify(E.res)===stock'));
