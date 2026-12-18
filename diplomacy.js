@@ -301,13 +301,17 @@ function warNewsReport(viewer,id){
     return {id,role:f.roles?.[i]??i,exhaustion:active&&(own||intelOf(viewer,id)>=3)?number(e?.exh?.[foe]):null,power,
       shipsLost:m?number(own?m.shipsLost:m.shipsDestroyed):null};});
   const permitted=x=>warFrontKnown(viewer,x);
-  const campaign=fronts.filter(x=>x.campaign===f.campaign&&permitted(x)),participants=[];
-  for(const x of campaign)for(let i=0;i<x.sides.length;i++){const id=x.sides[i];if(known(id)&&!participants.some(p=>p.id===id))participants.push({id,role:x.roles?.[i]??i});}
+  const linked=fronts.filter(x=>x.campaign===f.campaign);
+  const root=linked.find(x=>x.id===f.campaign),member=linked.some(x=>x.sides.includes(viewer.id));
+  const campaign=linked.filter(x=>permitted(x)||member&&root&&x.sides.every(known)&&(x===root||x.parent!==null&&linked.some(parent=>parent.id===x.parent)));
+  const roster=rows=>[...new Map(rows.flatMap(x=>x.sides.map((id,i)=>[id,{id,role:x.roles?.[i]??i}]))).values()];
+  const participants=roster(campaign),current=campaign.filter(x=>x.ended===null);
+  const openingParticipants=root&&!root.legacy?roster(campaign.filter(x=>!x.legacy&&x.opened===root.opened)):[];
   const actorMatch=/\|actor:(\d+)$/.exec(f.endReason||''),actor=actorMatch&&known(+actorMatch[1])?+actorMatch[1]:null;
   return {id:f.id,asOf:G.day,sides:f.sides.slice(),opened:f.legacy?null:f.opened,ended:f.ended,legacy:!!f.legacy,reason:String(f.endReason||'').split('|')[0],actor,
     entryKind:f.entryKind||'event',campaign:f.campaign,sponsor:Number.isInteger(f.sponsor)&&known(f.sponsor)?f.sponsor:null,
-    parties,participants,goals:(f.goals||[]).filter(g=>g.by===viewer.id).map(g=>({by:g.by,type:String(g.type),day:g.day,targets:(g.targets||[]).filter(seen)})),
-    fronts:active?campaign.filter(x=>x.ended===null&&warFrontKnown(viewer,x)).map(x=>({id:x.id,sides:x.sides.slice(),opened:x.legacy?null:x.opened})):[],
+    parties,participants,openingParticipants,activeParticipants:roster(current),goals:(f.goals||[]).filter(g=>g.by===viewer.id).map(g=>({by:g.by,type:String(g.type),day:g.day,targets:(g.targets||[]).filter(seen)})),
+    fronts:current.map(x=>({id:x.id,sides:x.sides.slice(),opened:x.legacy?null:x.opened})),
     progress:(f.occupation||[]).filter(x=>mine>=0&&seen(x.sys)&&known(x.from)&&known(x.to)).map(x=>({sys:x.sys,planet:x.planet,from:x.from,to:x.to,day:x.day}))};
 }
 
@@ -4673,9 +4677,7 @@ function warLeverage(e, foeId){
   return Math.round(p * 260);
 }
 
-/* ---------- SAVAŞ YORGUNLUĞU ----------
-   Uzun savaş halkı ve orduyu yorar. %100'e ulaşan taraf barışa
-   mecbur kalır. Militarist devletler yarı hızda yorulur.        */
+/* ---------- SAVAŞ YORGUNLUĞU ---------- */
 function exhOf(e, foeId){
   if (!e.exh) e.exh = {};
   return e.exh[foeId] || 0;
@@ -4698,6 +4700,7 @@ function addExh(e, foeId, amt, reason){
 }
 function warExhTick(){
   // savaş hedefi ödülleri ve boyun eğdirme
+  const exhausted=[];
   for (const e of G.emps){
     if (e.dead || e.wild || !e.wg) continue;
     for (const k in e.wg) if (e.war[k]){
@@ -4739,17 +4742,17 @@ function warExhTick(){
       if (wsMonths > 96) amt += 2.0;
       addExh(e, o.id, amt);
 
-      if(e.exh[o.id]>=85&&e.exh[o.id]<100){const f=warLedgerFind(e.id,o.id);if(f)recordNews({category:'war',empires:[e.id,o.id],key:'war-exhaustion:'+f.id+':'+e.id,title:'Zorunlu barış yaklaşıyor',text:e.name+' savaş yorgunluğu %'+Math.floor(e.exh[o.id])+': %100 düzeyinde zorunlu barış uygulanır.',important:true});}
+      if(e.exh[o.id]>=85){const f=warLedgerFind(e.id,o.id);if(f)recordNews({category:'war',empires:[e.id,o.id],key:'war-exhaustion:'+f.id+':'+e.id,title:'Savaşta barış baskısı',text:e.name+' savaş yorgunluğu %'+Math.floor(e.exh[o.id])+'. İnsan komutanın cephesinde otomatik kapanış için diğer tarafın yorgunluğu da en az %85 olmalı.',important:true});}
       // fraksiyonlar yorgunluktan etkilenir
       if (e.factions && e.exh[o.id] > 60 && rnd() < .2)
         facShift(e, 'halk', -3, 'savaş yorgunluğu');
 
-      /* %100: ZORLA BARIŞ.
-         canPeace() soğuma/kilit döndürebiliyordu ve o durumda savaş
-         sonsuza dek sürüyordu. Yorgunluk doruğa vurduğunda ordu
-         zaten savaşamaz: kilit ne olursa olsun barış dayatılır. */
-      if (e.exh[o.id] >= 100) warExhaustionClose(e, o);   // FIELD-WAR-SIEGE.0: iki kapanış yolu tek işlevde, tek bildirim
+      if (e.exh[o.id] >= 100) exhausted.push([e,o]);
     }
+  }
+  // İki tarafın aylık artışı işlendikten sonra cephenin kapanışına karar ver.
+  for(const [e,o] of exhausted){
+    if(e.ai&&o.ai||(o.exh?.[e.id]||0)>=85)warExhaustionClose(e,o);
   }
 }
 /* =====================================================================
@@ -11531,8 +11534,8 @@ function warPreviewExtend(p,actor,target,key,opts){
   note:'Hedef dolarsa ya da savaş içinde teslim kabul edilirse bu hükümlerle vasallık kurulur.'};}
  const legit=warLegitimacy(actor,target,key,custom||opts);p.legit=legit;p.stances=warStances(actor,target,legit,p);
  const fx=warExhaustionForecast(actor,target);p.exh=fx;   // FIELD-WAR-SIEGE.0
- if(fx&&fx.foe!==null&&fx.foe>=40)p.risks.push(target.name+' yorgunluğu ~%'+fx.foe+' ('+fx.basis+'): %100\'de savaş zorunlu barışla durur; kayıpsız en geç '+fx.foeMonths+' ay, gemi/sistem kaybıyla çok daha erken.');
- if(fx&&fx.own>=40)p.risks.push('Senin yorgunluğun %'+fx.own+' (önceki savaştan kalan): %100\'de zorunlu barış; kayıpsız en geç '+fx.ownMonths+' ay.');
+ if(fx&&fx.foe!==null&&fx.foe>=40)p.risks.push(target.name+' yorgunluğu ~%'+fx.foe+' ('+fx.basis+'). %100 düzeyi barış baskısı oluşturur.');
+ if(fx&&fx.own>=40)p.risks.push('Senin yorgunluğun %'+fx.own+' (önceki savaştan kalan). %100 ve karşı taraf en az %85 ise cephe otomatik kapanabilir.');
  if(legit.level!=='yeterli')p.risks.push('Meşruiyet '+legit.level+' ('+Math.round(legit.score*100)+' / gereken '+Math.round(legit.need*100)+'): üçüncü taraflar kınayabilir.');
  p.signature=JSON.stringify(p);return p;
 }

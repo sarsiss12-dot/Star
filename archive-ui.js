@@ -79,7 +79,10 @@ const ArchiveUI = {
     if(status){
       h+='<p>Bilgi güncellemesi: '+day(status.asOf)+'</p>';
       const name=id=>id===G.p.id?esc(G.p.name):GalacticNews.known(id)?esc(G.emps[id]?.name||'Bilinmeyen devlet'):'Bilinmeyen devlet';
-      h+='<p>Bilinen savaş ortakları: '+(status.participants||[]).map(x=>name(x.id)+' ('+(x.role===0?'saldıran':'savunan')+')').join(' · ')+'</p>';
+      const names=rows=>rows.map(x=>name(x.id)+' ('+(x.role===0?'saldıran':'savunan')+')').join(' · ');
+      h+='<p>Açılışta bilinen taraflar: '+(names(status.openingParticipants||[])||'BİLİNMİYOR')+'</p>';
+      h+='<p>Bilinen tarihsel katılımcılar: '+(names(status.participants||[])||'BİLİNMİYOR')+'</p>';
+      h+='<p>Aktif cephelerde bilinen taraflar: '+(names(status.activeParticipants||[])||'Yok')+'</p>';
       if(!active)h+='<p>Bitişi başlatan: '+(Number.isInteger(status.actor)?name(status.actor):String(status.reason||'').length?'Otomatik kural / aktör kaydedilmemiş':'BİLİNMİYOR')+'</p>';
       for(const x of status.parties||[]){h+='<section class="box"><b>'+name(x.id)+'</b><p>Savaş yorgunluğu: '+(Number.isFinite(x.exhaustion)?'%'+Math.round(x.exhaustion):'BİLİNMİYOR · tarihsel değer kaydedilmedi veya istihbarat yetersiz')+'</p>';
         h+='<p>Askerî güç: '+(x.power?Math.round(x.power.value)+(x.power.exact?' · kendi filo gücün':' · son gözleme dayalı, toplam güç kesin değil')+' · '+day(x.power.day):'BİLİNMİYOR')+'</p><p>Kayıtlı gemi kaybı: '+(Number.isFinite(x.shipsLost)?x.shipsLost+(x.id!==G.p.id?' · yalnız senin imha ettiklerin':''):'BİLİNMİYOR')+'</p><p>Filo kaybı: BİLİNMİYOR · ayrı sayaç yok</p></section>';}
@@ -210,7 +213,7 @@ const WarCenterUI={
   const foe=x.foe===null?'BİLİNMİYOR (SIZILMIŞ istihbarat gerekir)':'%'+x.foe+(x.basis&&x.basis!=='istihbarat'?' · '+x.basis:'');
   return `<div class="warExh" data-own="${own}"><div class="mini">Savaş yorgunluğun <b>%${own}</b>${x.ownMonths!==null?' · bu hızla ≈ '+x.ownMonths+' ay':''} · rakip: ${esc(foe)}</div>`+
    `<div class="exhBar"><i style="width:${own}%;background:${col}"></i></div>`+
-   (own>=85?`<div class="mini warnTxt">⚠ Yorgunluk %85'i geçti: %100'e ulaşan taraf için savaş zorunlu barışla kendiliğinden kapanır (doktrin barışı yasaklıyorsa ateşkes kilidiyle).</div>`:'')+
+   (own>=85?`<div class="mini warnTxt">⚠ Yorgunluk %85'i geçti. Bir taraf %100, diğeri en az %85 olursa cephe otomatik kapanabilir.</div>`:'')+
    `<button class="abtn" data-a="warCenterPeace" data-x="${r.sides.find(id=>id!==0)}">BARIŞ GÖRÜŞMESİ</button></div>`;},
  label(id){return id===0?G.p.name:UI.diploKnown(id)?G.emps[id]?.name||'Bilinmeyen devlet':'Bilinmeyen devlet';},
  list(){const rows=this.index.filter(r=>this.tab==='past'?r.ended!==null:r.ended===null&&(this.tab==='mine'?r.mine:!r.mine));

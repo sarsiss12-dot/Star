@@ -1,0 +1,13 @@
+{"unilateral":{"war":true,"exh":[1.3,100],"fronts":[[1,null,null]]},"mutual":{"war":false,"exh":[52.5,52.5],"fronts":[[1,60,"exhaustion|actor:1"]]}}
+PASS tek taraf %100 ve oyuncu cephesi, karşılıklı baskıda tek kapanış
+PASS AI–AI yorgunluğu ve bilinçli oyuncu barışı sonuç kaydına bir kez işlenir
+PASS açılış, sonradan katılan, ayrı barış, bağımsız cephe ve temas gizliliği
+{"record":0,"foe":1,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Savaş ilanı yetkisi veya hedef koşulları uygun değil"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 1
+{"record":0,"foe":3,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Savaş ilanı yetkisi veya hedef koşulları uygun değil"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 3
+{"record":1,"foe":1,"before":{"day":19110.04401000706,"exh":[0,0],"gate":[],"rng":-563085304},"after":{"ok":true,"days":60,"rounds":1,"ships":[0,6],"ended":null,"exh":[5.4,15.078000000000003],"rng":1862434679}}
+PASS saha 2263.02 hedef 1
+{"record":1,"foe":3,"before":{"day":19110.04401000706,"exh":[55,55],"gate":[],"rng":-563085304},"after":{"ok":true,"days":60,"rounds":120,"ships":[1,7],"ended":null,"exh":[62.25000000000001,67.62],"rng":-2109495835}}
+PASS saha 2263.02 hedef 3
+GEÇEN: 7 KALAN: 0
