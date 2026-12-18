@@ -6,7 +6,7 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const {chromium}=require('playwright');
 
-const roots={A:path.resolve(process.env.STARS_ROOT),B:path.resolve(__dirname,'..')};
+const roots={A:path.resolve(process.env.STARS_ROOT),B:path.resolve(process.env.STARS_CANDIDATE_ROOT||path.resolve(__dirname,'..'))};
 const runs=['AAAA','ABBA','BAAB'];
 const paired=process.env.STARS_PERF_PAIRED==='1';
 const detailed=paired||process.env.STARS_PERF_CPU==='1';

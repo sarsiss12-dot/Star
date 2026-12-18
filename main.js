@@ -5928,11 +5928,18 @@ function startStruct(e, sys, key, fleet){
   return true;
 }
 function structTick(dt){
+  // Hazırda olmayan inşaatçıları bir kez gruplandır. Bildirimlerin
+  // sistem ve filo sırası ile bir adım sonraki serbest kalma kuralı aynı.
+  const builders=new Map();
+  for(const f of G.fleets){
+    if(f.building===undefined)continue;
+    if(!builders.has(f.building))builders.set(f.building,[]);
+    builders.get(f.building).push(f);
+  }
   for (const sys of G.sys){
     /* FAZ 62: bu sistemde iş bittiyse inşaatçıları serbest bırak */
-    if ((!sys.work || !sys.work.length)){
-      for (const f of G.fleets){
-        if (f.building !== sys.id) continue;
+    if (!sys.work || !sys.work.length){
+      for (const f of builders.get(sys.id)||[]){
         delete f.building;
         for (const sh of f.ships) if (sh.busy === sys.id) delete sh.busy;
         const e2 = G.emps[f.e];
