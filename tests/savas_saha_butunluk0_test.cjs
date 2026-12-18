@@ -97,6 +97,27 @@ if (tests.includes('diplomasi')) {
     assert.equal(h.run('nap.ok||sovereign.ok'),false);
     assert.match(h.run('nap.why'),/saldırmazlık/);
   });
+  test('ayrılıkçıya doğrudan ilan, senyör izni ve Fetihle geri alma',()=>{
+    const h=world();
+    h.run(`var sys=G.sys.find(s=>s.owner===-1&&s.planets.length),p=sys.planets[0];
+      territoryOwnerSet(sys,A.id);territoryOwnerSet(p,A.id);
+      p.col=JSON.parse(JSON.stringify(G.sys[A.home].planets.find(p=>p.col&&p.owner===A.id).col));
+      A.colonies.push({s:sys.id,p:p.i});
+      var rebel=secede(A,sys,p),cb=casusBelliOf(A,rebel);
+      var open0=warDeclarationAccess(A,rebel);
+      A.overlord=D.id;vassalInstall(D,A,'haracguzar',vassalDefaultTerms('haracguzar'));
+      var consent=warDeclarationAccess(A,rebel);
+      D.war[rebel.id]=rebel.war[D.id]=true;
+      var coordinated=warDeclarationAccess(A,rebel);
+      delete A.overlord;delete A.vassalContract;
+      var war=declareWar(A,rebel),front=warLedgerFind(A.id,rebel.id);
+      captureSystem(sys,A.id,'conquest');
+      var peace=makePeace(A,rebel,'agreement',0);`);
+    assert.equal(h.run('open0.ok&&coordinated.ok&&war&&!!front&&peace'),true);
+    assert.match(h.run('consent.why'),/senyör onayı/);
+    assert.match(h.run('cb.n'),/Birleşme/);
+    assert.equal(h.run('p.owner'),0);
+  });
   test('bilinen askerî sınır, ters yönde izin, açılan izin ve görünmeyen engel',()=>{
     const h=world();
     h.run(`for(const s of G.sys){s.lanes=[];s.owner=-1;delete s.built;}
@@ -241,6 +262,35 @@ if (tests.includes('saha')) {
     })()`);
     console.log(JSON.stringify({record:i,foe,before,after}));
     if(i===1)assert(after.ok,'2263.02 ilanı');
+  });
+}
+if (tests.includes('devam')) {
+  const saves=process.env.STARS_REAL_SAVES?.split(path.delimiter)||[];
+  assert.equal(saves.length,2,'İki özel saha kaydının yerel yolunu verin');
+  const pathOfDiff=(a,b,trail='$')=>{
+    if(Object.is(a,b))return null;
+    if(!a||!b||typeof a!=='object'||typeof b!=='object')return trail;
+    for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
+      const difference=pathOfDiff(a[k],b[k],trail+'.'+k);
+      if(difference)return difference;
+    }
+    return null;
+  };
+  for(const [i,p] of saves.entries())test('aynı kayıttan 30 gün, kesintisiz / bir yükleme / iki yükleme '+(i===0?'2240.08':'2263.02'),()=>{
+    const results=[];
+    for(const reloads of [0,1,2]){
+      const h=world();h.sb.raw=fs.readFileSync(p,'utf8');h.sb.reloads=reloads;
+      assert(h.run('deserialize(raw)'));
+      h.run(`for(let i=0;i<60;i++){
+        if(reloads>0&&i===20||reloads>1&&i===40)if(!deserialize(serialize()))throw Error('Save8');
+        dayStep(.5);
+      }`);
+      results.push({save:h.run('serialize()'),rng:h.run('RND_STATE')});
+    }
+    const replay=results.slice(1).map(r=>({same:r.save===results[0].save,rng:r.rng===results[0].rng,
+      first:pathOfDiff(JSON.parse(results[0].save),JSON.parse(r.save))}));
+    console.log(JSON.stringify({record:i,replay,rng:results.map(r=>r.rng)}));
+    assert(replay.every(r=>r.same&&r.rng));
   });
 }
 console.log('GEÇEN:',pass,'KALAN:',fail);

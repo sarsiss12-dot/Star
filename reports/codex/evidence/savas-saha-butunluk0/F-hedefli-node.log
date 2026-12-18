@@ -1,0 +1,13 @@
+{"unilateral":{"war":true,"exh":[1.3,100],"fronts":[[1,null,null]]},"mutual":{"war":false,"exh":[52.5,52.5],"fronts":[[1,60,"exhaustion|actor:1"]]}}
+PASS tek taraf %100 ve oyuncu cephesi, karşılıklı baskıda tek kapanış
+PASS AI–AI yorgunluğu ve bilinçli oyuncu barışı sonuç kaydına bir kez işlenir
+PASS açılış, sonradan katılan, ayrı barış, bağımsız cephe ve temas gizliliği
+PASS yasal ittifak sonlandırma taahhüdü Save8 sonrası yalnız son ilanda bir kez uygulanır
+PASS koruma ve saldırmazlık fesih teklifiyle aşılamaz
+PASS ayrılıkçıya doğrudan ilan, senyör izni ve Fetihle geri alma
+PASS bilinen askerî sınır, ters yönde izin, açılan izin ve görünmeyen engel
+PASS 301, 500 ve 1000 şablon, Save8, birleşim ve güvenli adet doğrulaması
+PASS Nötroniyum platformu +300, sahiplik devri, teknoloji ve yıkım
+[{"cls":"zir","pulsar":false,"sh":13500,"loss":9,"damage":7372.741699444174},{"cls":"hzir","pulsar":false,"sh":25000,"loss":6,"damage":6039.689606302323},{"cls":"zir","pulsar":true,"sh":13500,"loss":13,"damage":9834.372058828247},{"cls":"hzir","pulsar":true,"sh":25000,"loss":13,"damage":9834.372058828247}]
+PASS Hiperkalkan eşit alaşım ve filo sayısında normal ve pulsar muharebesi
+GEÇEN: 10 KALAN: 0
