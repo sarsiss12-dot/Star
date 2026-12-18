@@ -1,0 +1,97 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":1202,"buildMs":1329,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":1620,"buildMs":1891,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":57.3,"p95":57.3,"max":57.3},"longtask":{"n":33,"med":80,"p95":149,"max":199},"heapMB":22,"dom":714,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":161.3,"p95":253.8,"max":253.8},"refresh":{"n":2,"med":12.7,"p95":12.7,"max":12.7},"longtask":{"n":34,"med":71,"p95":120,"max":164},"builds":3,"deltas":3,"resyncs":0,"minGap":645,"heapMB":27,"dom":663,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":33,"joinErrors":0},"C":{"build":{"n":3,"med":68.5,"p95":99.2,"max":99.2},"refresh":{"n":1,"med":5,"p95":5,"max":5},"longtask":{"n":38,"med":73,"p95":106,"max":116},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":21,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":29,"joinErrors":0}}}
+PASS WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+PASS WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi
+SYNC {"label":"wf-ilan","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":578,"buildMs":685,"diff":[],"leak":[]}
+SYNC {"label":"wf-ilan","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":782,"buildMs":872,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":790,"buildMs":900,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":1045,"buildMs":1241,"diff":[],"leak":[]}
+PASS WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye
+SYNC {"label":"wf-ux","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":474,"buildMs":569,"diff":[],"leak":[]}
+SYNC {"label":"wf-ux","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":801,"buildMs":1004,"diff":[],"leak":[]}
+PASS WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire
+PASS WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir
+SYNC {"label":"wf-v2-fixture","who":"B","e":1,"rev":[12,12],"mirrorEq":true,"revMs":673,"buildMs":821,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-fixture","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":985,"buildMs":1117,"diff":[],"leak":[]}
+FAIL WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir
+locator.tap: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#panel [data-a="ship"][data-x="0:kor"]')[22m
+[2m    - locator resolved to <button class="abtn " data-a="ship" data-x="0:kor" title="Korvet" data-hold="ship:kor">…</button>[22m
+[2m  - attempting tap action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td></td> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <button class="abtn" data-x="elect:2" data-a="fedMotion" data-fed-help="Başkan Seçimi · Açılış bedeli 50 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer." aria-description="Başkan Seçimi · Açılış bedeli 50 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer.">Başkan öner · 50 ◈</button> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td></td> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div data-fed-tab="members" class="dpBody dcBody fedTabBody">…</div> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m  8 × retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button class="abtn" data-x="elect:2" data-a="fedMotion" data-fed-help="Başkan Seçimi · Açılış bedeli 50 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer." aria-description="Başkan Seçimi · Açılış bedeli 50 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer.">Başkan öner · 50 ◈</button> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <td></td> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div data-fed-tab="members" class="dpBody dcBody fedTabBody">…</div> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div data-fed-tab="members" class="dpBody dcBody fedTabBody">…</div> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <button class="abtn" data-x="elect:2" data-a="fedMotion" data-fed-help="Başkan Seçimi · Açılış bedeli 50 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer." aria-description="Başkan Seçimi · Açılış bedeli 50 Etki. Uygun üyelerin mutlak çoğunluğu ve ağırlıklı evet üstünlüğü gerekir. Onaylanırsa başkanlık ve mevcut federal gemilerin yönetimi seçilen üyeye geçer.">Başkan öner · 50 ◈</button> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td></td> from <div class="show" id="diploPane">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 500ms[22m
+
+    at /workspace/Star-savas-sistem-v2/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:176:18
+    at async test (/workspace/Star-savas-sistem-v2/tests/browser-mp8.cjs:112:162)
+    at async module.exports (/workspace/Star-savas-sistem-v2/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:152:34)
+    at async /workspace/Star-savas-sistem-v2/tests/browser-mp8.cjs:644:18
+GEÇEN: 5 KALAN: 1

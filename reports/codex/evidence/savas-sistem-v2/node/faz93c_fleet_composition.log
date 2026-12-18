@@ -1,0 +1,463 @@
+✗ mixed 15/10/5 targets buy exact classes, no second charge — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 29
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:11:2
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:9:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ wrong-class surplus cannot mask a missing class — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 3
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:14:203
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:13:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ casualty is replaced in its class after genuine delivery — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 1
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:17:147
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:16:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ queue, moving and blocked counts stay separate per class — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:20:144
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:19:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ lower target preserves paid jobs and shows surplus — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 3
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:23:170
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:22:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✓ template save is pure with respect to money, orders and RNG
+✓ status query does not mutate save or RNG
+✓ invalid, fractional, enormous, unknown and civilian targets are rejected
+✓ zero targets disable purchases, without deleting current ships
+✓ foreign, stale, federal and delivery fleets cannot receive templates
+✗ locked classes remain planned but cannot consume money — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 1
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:42:96
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:41:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ captured yard orders do not hide replacement deficit — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 2
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:45:161
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:44:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ unlocked pending legacy rally jobs also count by class — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:48:128
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ far empty yard beats nearer overloaded yard — evalmachine.<anonymous>:1
+r.orders[0].sys
+        ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at evalmachine.<anonymous>:1:9
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:51:126
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:50:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ travel time beats straight line distance — evalmachine.<anonymous>:1
+r.orders[0].sys
+        ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at evalmachine.<anonymous>:1:9
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:54:112
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:53:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ parallel slots and partially complete orders are accounted — evalmachine.<anonymous>:1
+Y.planets[0].col.b.tersane=2;queueShip(E,Y,"kor");queueShip(E,Y,"kor");Y.queue[0].left=2;Y.queue[1].left=10;tpl({kor:3});var r=reinforceFleet(E,A)
+                                                                                      ^
+
+TypeError: Cannot set properties of undefined (setting 'left')
+    at evalmachine.<anonymous>:1:87
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:57:20
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:56:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ batch reservations distribute to earliest available yards — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:60:74
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:59:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ locked legacy queue jobs do not occupy active slots — evalmachine.<anonymous>:1
+r.orders[0].wait
+        ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at evalmachine.<anonymous>:1:9
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:63:116
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:62:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ build speed and hull size match production duration — evalmachine.<anonymous>:1
+r.orders[0].build
+        ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at evalmachine.<anonymous>:1:9
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:66:141
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:65:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✓ sabotaged yards excluded without charge
+✗ closed route detour is actually dispatched — evalmachine.<anonymous>:1
+N.path[0]
+  ^
+
+TypeError: Cannot read properties of undefined (reading 'path')
+    at evalmachine.<anonymous>:1:3
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:72:147
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:71:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ enemy territory is avoided even though ordinary war fleets may enter — evalmachine.<anonymous>:1
+N.path[0]
+  ^
+
+TypeError: Cannot read properties of undefined (reading 'path')
+    at evalmachine.<anonymous>:1:3
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:75:181
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:74:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✓ visible hostile fleet causes safe detour; hidden one does not leak
+✗ threat entering next leg stops safely and keeps delivery count — evalmachine.<anonymous>:1
+N.sys
+  ^
+
+TypeError: Cannot read properties of undefined (reading 'sys')
+    at evalmachine.<anonymous>:1:3
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:82:195
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:81:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ gate shortcut reduces delivery ETA and is followed — evalmachine.<anonymous>:1
+r.orders[0].travel<.01
+        ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at evalmachine.<anonymous>:1:9
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:85:160
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:84:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✓ nebula route timing respects slower movement
+✗ planner shares one graph per class across yards and every order — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 3
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:91:181
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:90:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ target movement, blocked retry and death retain 93B behavior — evalmachine.<anonymous>:1
+N.path.at(-1)
+  ^
+
+TypeError: Cannot read properties of undefined (reading 'path')
+    at evalmachine.<anonymous>:1:3
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:94:132
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:93:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ cancel and retarget free only the proper class deficit — evalmachine.<anonymous>:1
+N.shipment.safe
+  ^
+
+TypeError: Cannot read properties of undefined (reading 'shipment')
+    at evalmachine.<anonymous>:1:3
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:97:254
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:96:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✗ save v8 preserves composition, auto, deadline and safe delivery — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:100:300
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:99:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✓ legacy save does not invent a template or turn auto on
+✓ corrupt template is dropped and deadline bounded without RNG consumption
+✗ auto disabled never buys, on buys once then counts pipeline — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:109:221
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:108:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ automatic purchase budget and per-day throttle are bounded — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 4
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:112:118
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:111:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ automatic next deadline survives load; no free retry burst — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 4
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:115:137
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:114:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ auto respects low resources and capacity while explicit order stays possible — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 2
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:118:114
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:117:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✓ auto off preserves already-paid orders
+✗ large manual requests are bounded then continue without duplicates — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 30
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:124:113
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:123:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ AI uses mixed template deficit rather than arbitrary chosen class — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:127:90
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:126:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ AI chooses empty distant yard and preserves its strategic reserve — evalmachine.<anonymous>:1
+G.sys[5].queue[0].cls
+                  ^
+
+TypeError: Cannot read properties of undefined (reading 'cls')
+    at evalmachine.<anonymous>:1:19
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:130:137
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:129:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+✓ AI does not merge away a template or pending target
+✓ ordinary local production does not silently overfill template fleet
+✓ real UI opens, saves values, preserves pause and rejects stale token
+✓ UI cancel leaves template and paused game unchanged
+✓ UI old world or removed fleet cannot save new template
+✗ panel shows class shortage, surplus, toggle and delivery estimate — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:149:215
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:148:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+✗ monthly AI can use free yard when sampled yard is full and Colossus tech unlocked — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at eq (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:4:47)
+    at /workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:157:2
+    at test (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:5:25)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/faz93c_fleet_composition_test.js:151:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+GEÇEN: 16 KALAN: 31

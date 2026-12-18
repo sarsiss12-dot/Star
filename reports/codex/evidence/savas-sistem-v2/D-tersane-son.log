@@ -1,0 +1,4 @@
+{"untouched":true,"slots":2,"foreign":false,"direct":true,"paid":-64,"cost":32,"active":2,"blocked":true,"target":true,"noDouble":true,"queue":0,"ships":2,"save":true,"rng":true,"transfer":[1,1,2,false,false]}
+PASS sahipsiz halkada gerçek inşaat, iki sipariş, ödeme, takviye, sabotaj, Save8 ve devir
+{"before":[-1,0],"begun":true,"after":0,"built":0,"once":true,"foreign":"Bu yapı zaten kurulu"}
+PASS etki alanındaki sahipsiz sistemde bedelli karakol tamamlanınca mülkiyet değişir

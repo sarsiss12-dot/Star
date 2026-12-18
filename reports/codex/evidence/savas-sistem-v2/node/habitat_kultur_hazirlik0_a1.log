@@ -1,0 +1,13 @@
+  ↳ A1-1 ["nul","aet","qcr","neu","nan","exp","bio"]
+✓ A1-1 · yedi yörünge tesisi: söküm → üretim durur, iade yok, yörünge kilidi kalkar, aynı yatağın koloni tesisi kurulur
+  ↳ A1-2 {"orbitLocked":"Bu yatakta Nulllit Ocağı zaten kurulu — tek yatak, tek çıkarma tesisi","dem":true,"orbitFree":null,"passiveProd":0,"passiveDismantle":true,"mineFree":null}
+✓ A1-2 · koloni → yörünge (mevcut bina yıkımı) ve yörünge → koloni (söküm) iki yönlü geçiş; pasif (araştırmasız) tesis de sökülür
+  ↳ A1-3 {"other":"Tesis başka devletin","second":"Bu sistemde kurulu Aether Yörünge Toplayıcısı yok"}
+✓ A1-3 · güvenlik: başkasının tesisi, yabancı sistemde kalan eski kayıt, çatışma, çok yatak, yatak dışı yapı, kurulu olmayan; ikinci söküm sonuçsuz
+  ↳ A1-4 {"d":true,"q":true,"re":false,"re2":true,"paid":183,"cost":183}
+✓ A1-4 · yarış: söküm sonrası koloni tesisi kuyruğa girer, eşzamanlı yörünge yeniden kurulum reddedilir; tam bedelle yeniden kurulum (iade yok)
+  ↳ A1-5 {"built":null,"neu":7,"free":null,"again":true}
+✓ A1-5 · Save8: söküm sonrası kayıt / yükleme tesisi diriltmez, stok ve koloni yolu aynı; yapı indeksi yeniden kurulur
+  ↳ A1-6 {"c1":"rules:access","dm":"bad-params","rl":"bad-params","a":"ok","b":"ok","c":"rules:none"}
+✓ A1-6 MP · B kendi tesisini söker (tek sonuç, aynı cid tekrar, yeni cid "none"); C yetkisiz; demolish komutu yörünge anahtarını kabul etmez; yatak dışı anahtar reddi
+GEÇEN: 6 KALAN: 0

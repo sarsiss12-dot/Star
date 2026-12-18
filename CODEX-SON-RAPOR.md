@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[SAVAŞ-SİSTEM-V2 · #129 tabanı, iki gerçek kayıt, Save8 A10, yorgunluk, tersane ve açık cephe daveti. Sonuç KISMEN. 100 sistem CPU kapısı açık. Taslak PR #130.](reports/codex/SAVAS-SISTEM-V2-SONUC.md)
+
 [SAVAŞ-SAHA-BÜTÜNLÜK0 · Sabit #128 ve C0, iki gerçek kayıt, muharebe, yorgunluk, koalisyon ve HUD kabulü. Sonuç KISMEN, taslak PR #129.](reports/codex/SAVAS-SAHA-BUTUNLUK0-SONUC.md)
 
 [EVENT-GORUNURLUK.0 · madde 62 (Claude, yayın yok; ürün kodu değişmedi): kök kanıtlanamadı — 844×390 yükleme, konum ve ölçek matrisinde kartlar çiziliyor; en olası aday kayıtlı HUD opaklığı %20 (çizgi #inbox dışında), doğrulama için saha değeri gerekli. Madde 62 açık.](reports/codex/EVENT-GORUNURLUK0-SONUC.md)

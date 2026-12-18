@@ -1,0 +1,9 @@
+page.evaluate: ReferenceError: costTxt is not defined
+    at Object.p_sistem (http://127.0.0.1:44565/ui.js:3031:11)
+    at eval (eval at evaluate (:311:30), <anonymous>:2:55)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at palette (/workspace/Star-savas-sistem-v2/tests/browser-savas-sistem-v2.cjs:60:32)
+    at run (/workspace/Star-savas-sistem-v2/tests/browser-savas-sistem-v2.cjs:65:23) {
+  log: []
+}

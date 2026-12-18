@@ -1,0 +1,13 @@
+  ↳ D-1 {"acc":{"ok":false,"why":"İnşaat kültürü ile açılacak","source":null},"built":false,"aiSite":null}
+✓ D-1 · tek kapı: her devlet için kapalı; t_habitat tek başına yetki vermez; kaynak / Save8 / RNG değişmez
+  ↳ D-2 {"lock":true,"said":"Yeni habitat: İnşaat kültürü ile açılacak"}
+✓ D-2 · arayüz: varsayılan filtre, açılınca kilit gerekçesi; bayat eylem reddedilir
+  ↳ D-3 {"before":[2,2],"after":[2,2],"aet0":18.75,"aet1":31.25,"k0":"NOT RUN"}
+✓ D-3 · eski kayıttaki habitatlar (K0 gerçek buildHabitat) yüklenir, 12 ay koloni ve Aether üretimi sürer; kayıt / yükleme aynı
+  ↳ D-4 {"b":"top","t":2,"c":1340,"r":["t_koloni"],"unlockHab":1,"d":"İklim Mühendisliği önkoşulu. Yeni habitat İnşaat kültürü ile açılacak; kurulu habitatlar sürer.","r1":["t_habitat"],"terra":1,"info":{"ok":true,"why":null}}
+✓ D-4 · teknoloji ağacı: t_habitat düğümü korunur, t_terra1 önkoşulu, terraform yolu açık
+  ↳ D-5 {"status":"rejected","code":"rules:colony","detail":["Yeni habitat: İnşaat kültürü ile açılacak"]}
+✓ D-5 · MP: habitat komutu gerekçeyle reddedilir, bedel alınmaz, koloni yok
+  ↳ D-6 {"allowed":true,"a0":0,"a1":3.75,"hab":false}
+✓ D-6 · habitatsız Aether: Yörünge Toplayıcısı habitat olmadan kurulur ve üretir
+GEÇEN: 6 KALAN: 0

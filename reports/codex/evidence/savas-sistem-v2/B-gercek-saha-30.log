@@ -1,0 +1,13 @@
+{"record":0,"foe":1,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Vasallık sözleşmesi savaş için senyör onayı gerektiriyor"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 1
+{"record":0,"foe":3,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Vasallık sözleşmesi savaş için senyör onayı gerektiriyor"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 3
+{"record":1,"foe":1,"before":{"day":19110.04401000706,"exh":[0,0],"gate":[],"rng":-563085304},"after":{"ok":true,"days":60,"rounds":0,"ships":[0,0],"ended":null,"exh":[4.7,1.6380000000000001],"rng":-657331701}}
+PASS saha 2263.02 hedef 1
+{"record":1,"foe":3,"before":{"day":19110.04401000706,"exh":[55,55],"gate":[],"rng":-563085304},"after":{"ok":true,"days":60,"rounds":60,"ships":[1,7],"ended":null,"exh":[60.99058359621451,62.77259726603575],"rng":-1710696053}}
+PASS saha 2263.02 hedef 3
+{"record":0,"replay":[{"same":true,"rng":true,"first":null},{"same":true,"rng":true,"first":null}],"rng":[1491801506,1491801506,1491801506]}
+PASS aynı kayıttan 30 gün, kesintisiz / bir yükleme / iki yükleme 2240.08
+{"record":1,"replay":[{"same":true,"rng":true,"first":null},{"same":true,"rng":true,"first":null}],"rng":[-770061495,-770061495,-770061495]}
+PASS aynı kayıttan 30 gün, kesintisiz / bir yükleme / iki yükleme 2263.02
+GEÇEN: 6 KALAN: 0

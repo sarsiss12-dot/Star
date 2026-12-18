@@ -42,6 +42,10 @@ if (!tests.length || tests.includes('politika')) {
     const unilateral=json(h,'state(A,B)');
     assert.equal(unilateral.war,!base);
     if(!base)assert.equal(unilateral.exh[1],100);
+    if(v2){
+      h.run('A.exh[1]=30;G.day=45;warExhTick();');
+      assert(h.run('A.war[1]&&B.war[0]'));
+    }
     h.run('if(A.war[1]){A.exh[1]=85;G.day=60;warExhTick();G.day=90;warExhTick();}');
     const mutual=json(h,'state(A,B)');
     assert.equal(mutual.war,v2);
@@ -347,19 +351,22 @@ if (tests.includes('filo')) {
 if (tests.includes('saha')) {
   const saves=process.env.STARS_REAL_SAVES?.split(path.delimiter)||[];
   assert.equal(saves.length,2,'İki özel saha kaydının yerel yolunu verin');
+  const days=Number(process.env.STARS_SAHA_DAYS||60);
+  assert(Number.isInteger(days)&&days>=60&&days<=360);
   for(const [i,p] of saves.entries()) for(const foe of [1,3]) test('saha '+(i===0?'2240.08':'2263.02')+' hedef '+foe,()=>{
     const h=world();
-    h.sb.raw=fs.readFileSync(p,'utf8'); h.sb.foe=foe;
+    h.sb.raw=fs.readFileSync(p,'utf8');h.sb.foe=foe;h.sb.days=days;
     assert(h.run('deserialize(raw)'));
     const before=json(h,`({day:G.day,exh:[G.p.exh?.[foe]||0,G.emps[foe].exh?.[0]||0],
       gate:warDeclarationPreview(G.p,G.emps[foe],"fetih").blockers, rng:RND_STATE})`);
     const after=json(h,`(()=>{const start=G.day,O=G.emps[foe],ok=warDeclarationPreview(G.p,O,"fetih").ok&&declareWar(G.p,O);
       if(!ok)return {ok};const f=warLedgerFind(0,foe);
-      for(let step=0;step<120&&G.p.war[foe];step++)dayStep(.5);
+      for(let step=0;step<days*2&&G.p.war[foe];step++)dayStep(.5);
       return {ok,days:G.day-start,rounds:f.metrics[0].rounds,ships:f.metrics.map(m=>m.shipsLost),ended:f.endReason,exh:[G.p.exh?.[foe]||0,O.exh?.[0]||0],rng:RND_STATE};
     })()`);
     console.log(JSON.stringify({record:i,foe,before,after}));
     if(i===1)assert(after.ok,'2263.02 ilanı');
+    else assert(!after.ok,'2240.08 senyör onayı engeli');
   });
 }
 if (tests.includes('devam')) {

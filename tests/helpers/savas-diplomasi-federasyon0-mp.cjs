@@ -195,8 +195,12 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
       const front=warLedgerOpen(owner.id,enemy.id),offer={kind:'offer',to:b,give:[{t:'res',r:'ala',v:50}],want:[{t:'warJoin',front:front.id,target:enemy.id}]};
       const out=MP1Host.host.local(offer);
       if(!out.ok)throw Error(JSON.stringify(out));
-      return {id:out.extra.offer,b,c,target:enemy.id,offer,cash:[owner.res.ala,G.emps[b].res.ala]};
+      const rng=RND_STATE,saved=MP1Host.host.snapshot(),validated=saved.ok?StarsMP.validatePackage(JSON.stringify(saved.pkg)):saved;
+      const pending=validated.pkg?.diplomacy.offers.find(r=>r.id===out.extra.offer);
+      const packaged=validated.ok&&validated.pkg.mpVersion===4&&!!pending?.want[0].roster&&RND_STATE===rng;
+      return {id:out.extra.offer,b,c,target:enemy.id,offer,packaged,cash:[owner.res.ala,G.emps[b].res.ala]};
     },[b,c]);
+    assert(f.packaged,'MP4 bekleyen damgayı ve RNG’yi korur');
     await syncCheck('wf-v2-davet');
     await pg.H.evaluate(({c,target})=>{
       G.emps[c].war[target]=G.emps[target].war[c]=true;
@@ -214,6 +218,6 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
     const state=await snapshot();
     assert.deepEqual(state,{stocks:[f.cash[0]-50,f.cash[1]+50],joined:true});
     await syncCheck('wf-v2-davet-kabul');
-    rows.v2Roster={staleRejected:true,once:true,unauthorizedRejected:true,confirmed:state.joined};
+    rows.v2Roster={staleRejected:true,once:true,unauthorizedRejected:true,confirmed:state.joined,mp4:f.packaged};
   });
 };

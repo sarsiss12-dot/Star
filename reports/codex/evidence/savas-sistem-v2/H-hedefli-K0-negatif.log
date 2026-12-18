@@ -1,0 +1,248 @@
+FAIL tek taraf %100 ve karşılıklı baskıda cephe kuralı, açık barışta tek kapanış AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:43:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:39:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL uzak insan aktörü, iki cephe, ilk fetih ve aynı sistemi geri alma evalmachine.<anonymous>:6
+      var gained=C.exh[1],momentum=warMomentum(C,B);
+                                   ^
+
+ReferenceError: warMomentum is not defined
+    at evalmachine.<anonymous>:6:36
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:64:7
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:62:9)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+PASS AI–AI yorgunluğu ve bilinçli oyuncu barışı sonuç kaydına bir kez işlenir
+FAIL açılış, sonradan katılan, ayrı barış, bağımsız cephe ve temas gizliliği TypeError: Cannot read properties of undefined (reading 'map')
+    at ids (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:95:28)
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:96:24
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:87:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+FAIL açık cephe daveti Save8’de aynı kadroyu korur ve aynı gün değişen taraflarla ödeme yapmaz evalmachine.<anonymous>:8
+      var revised=sealWarSupportOffer(raw),yes=executeDeal(revised),result=[A.res.ala-cash[0],B.res.ala-cash[1],!!A.war[D.id]];
+                  ^
+
+ReferenceError: sealWarSupportOffer is not defined
+    at evalmachine.<anonymous>:8:19
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:107:7
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:105:9)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+FAIL yasal ittifak sonlandırma taahhüdü Save8 sonrası yalnız son ilanda bir kez uygulanır AssertionError [ERR_ASSERTION]: {"ok":true,"results":[{"member":2,"result":"blocked","why":"Tharaeth Lejyonu → Belirli Savaşa Destek: Mevcut ittifak veya saldırmazlık katılımı engelliyor"}]}
++ actual - expected
+
++ 'blocked'
+- 'pending'
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:129:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:121:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS koruma ve saldırmazlık fesih teklifiyle aşılamaz
+{"loyal":["red","Tharaeth Lejyonu → Belirli Savaşa Destek: Mevcut ittifak veya saldırmazlık katılımı engelliyor"],"low":["red","Tharaeth Lejyonu → Belirli Savaşa Destek: Mevcut ittifak veya saldırmazlık katılımı engelliyor"],"high":["red","Tharaeth Lejyonu → Belirli Savaşa Destek: Mevcut ittifak veya saldırmazlık katılımı engelliyor"],"before":[5000,5000,true]}
+FAIL AI güçlü sadakat, yetersiz teklif ve uygulanabilir kaynak karşılığı AssertionError [ERR_ASSERTION]: The input did not match the regular expression /bağlı/. Input:
+
+'Tharaeth Lejyonu → Belirli Savaşa Destek: Mevcut ittifak veya saldırmazlık katılımı engelliyor'
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:162:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:147:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL ayrılıkçıya doğrudan ilan, senyör izni ve Fetihle geri alma AssertionError [ERR_ASSERTION]: The input did not match the regular expression /senyör onayı/. Input:
+
+'Savaş ilanı yetkisi veya hedef koşulları uygun değil'
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:184:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:167:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL bilinen askerî sınır, ters yönde izin, açılan izin ve görünmeyen engel evalmachine.<anonymous>:7
+      A.passage={[B.id]:true};B.passage={};var block=shipmentRouteBlocker(A,f,Z.id,false);
+                                                     ^
+
+ReferenceError: shipmentRouteBlocker is not defined
+    at evalmachine.<anonymous>:7:54
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:190:7
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:188:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+{"seed":11,"dense":{"initial":[90121,114380],"middle":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}},"sparse":{"initial":[90121,114380],"middle":{"rounds":4,"lost":[22,65],"powers":[64072,36087],"rng":-797599553},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}}}
+FAIL 90k / 114k aynı oyun süresinde sık ve seyrek sürüş AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    lost: [
++     27,
++     95
+-     22,
+-     65
+    ],
+    powers: [
++     58250,
++     0
+-     64072,
+-     36087
+    ],
++   rng: 1515190636,
++   rounds: 7
+-   rng: -797599553,
+-   rounds: 4
+  }
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:235:16
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:229:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"ok":true,"arrival":1.95,"foeEnd":0.6,"bothAtArrival":false,"rounds":13,"hop":160}
+FAIL komşu hiper hattan takviye, gerçek hareket emri ve cepheye varış AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:261:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:240:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"initial":[90121,114380],"middle":{"rounds":4,"lost":[24,62],"powers":[61524,39535],"rng":-1429435135},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}
+PASS muharebe ortasında Save8 ve RNG devamı
+FAIL büyük gerçek zafer yorgunluğu azaltır, aynı seferde tekrar azalmaz evalmachine.<anonymous>:7
+      var again=warVictoryRelief(A.id,B.id,{a:A.id,lossValue:[0,20000]});
+                ^
+
+ReferenceError: warVictoryRelief is not defined
+    at evalmachine.<anonymous>:7:17
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/workspace/Star-savas-sistem-v2/tests/helpers/runtime.js:116:29)
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:269:7
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:267:9)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+FAIL 301, 500 ve 1000 şablon, Save8, birleşim ve güvenli adet doğrulaması AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   false,
++   false,
++   false
+-   true,
+-   true,
+-   true
+  ]
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:295:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:285:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL Nötroniyum platformu, sahiplik devri, teknoloji ve yıkım AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   300,
++   300,
+-   360,
+-   360,
+    0
+  ]
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:311:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:301:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+[{"key":"platform","def":220,"orb":220,"hit":14.312848957270303,"hullLoss":14.312848957270035},{"key":"notron_kale","def":300,"orb":300,"hit":19.517521305368593,"hullLoss":19.517521305368064}]
+FAIL Nötroniyum üssü ve normal platformun muharebede verdiği hasar AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    220,
++   300
+-   360
+  ]
+
+    at /workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:330:12
+    at test (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:17:5)
+    at Object.<anonymous> (/workspace/Star-savas-sistem-v2/tests/savas_saha_butunluk0_test.cjs:316:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+[{"cls":"zir","pulsar":false,"sh":13500,"loss":9,"damage":7372.741699444174},{"cls":"hzir","pulsar":false,"sh":16750,"loss":9,"damage":6985.53561550337},{"cls":"zir","pulsar":true,"sh":13500,"loss":13,"damage":9834.372058828247},{"cls":"hzir","pulsar":true,"sh":16750,"loss":13,"damage":9834.372058828247}]
+PASS Hiperkalkan eşit alaşım ve filo sayısında normal ve pulsar muharebesi
+GEÇEN: 4 KALAN: 14

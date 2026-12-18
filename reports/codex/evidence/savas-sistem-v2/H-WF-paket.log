@@ -1,0 +1,15 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":925,"buildMs":1043,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":1403,"buildMs":1464,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":6.8,"p95":7.4,"max":7.4},"longtask":{"n":23,"med":58,"p95":80,"max":194},"heapMB":22,"dom":712,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":36.3,"p95":90.5,"max":90.5},"refresh":{"n":2,"med":5.9,"p95":5.9,"max":5.9},"longtask":{"n":14,"med":62,"p95":187,"max":187},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":19,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":32,"joinErrors":0},"C":{"build":{"n":3,"med":27.7,"p95":43.7,"max":43.7},"refresh":{"n":2,"med":39.7,"p95":39.7,"max":39.7},"longtask":{"n":17,"med":61,"p95":192,"max":192},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":19,"dom":676,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+NOT RUN WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi
+NOT RUN WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye
+NOT RUN WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire
+NOT RUN WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir
+NOT RUN WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir
+SYNC {"label":"wf-v2-davet","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":804,"buildMs":875,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1059,"buildMs":1118,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet-kabul","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":689,"buildMs":786,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet-kabul","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":910,"buildMs":1091,"diff":[],"leak":[]}
+PASS WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir
+GEÇEN: 2 KALAN: 0

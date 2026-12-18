@@ -41,7 +41,9 @@ async function pairedRuns(browser,base){
     }
     return {ms,rng:RND_STATE};
   }
-  for(const [size,ai] of field?[['saha',9]]:[['ulu',9],['s500',16]]){
+  const worlds=field?[['saha',9]]:[['ulu',9],['s500',16]];
+  for(const [size,ai] of worlds){
+    if(process.env.STARS_PERF_SIZE&&size!==process.env.STARS_PERF_SIZE)continue;
     const ctx=await browser.newContext({viewport:{width:844,height:390},serviceWorkers:'block'});
     try {
       const pages={};
