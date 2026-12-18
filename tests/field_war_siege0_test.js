@@ -27,22 +27,26 @@ test('W1 yeni savaş + olağan barış: tek cephe, kapanış nedeni / tarafı / 
   assert.equal(h.run('!!A.war[S.id]||!!S.war[A.id]'),false);
 });
 function exhaustTo100(h){h.run(`S.exh=S.exh||{};A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}return m;}
-test('W2 geçerli zorunlu barış (Synarth %100 yorgunluk): tek kapanış, "çekildi" tarafı Synarth, tek oyuncu bildirimi; yorgunluk 55',()=>{
-  const h=world();h.run(`declareWar(A,S);month(1);__log.length=0;`);exhaustTo100(h);
+test('W2 AI–AI zorunlu barışı: %100 yorgunlukta tek kapanış, Synarth aktörü, tek bildirim, yorgunluk 55',()=>{
+  const h=world();h.run(`declareWar(A,S);month(1);__log.length=0;A.ai=true;`);exhaustTo100(h);
   const f=J(h,'fronts()');assert.equal(f.length,1);assert.match(f[0].r,new RegExp('^exhaustion\\|actor:'+1));
   assert.equal(h.run('!!A.war[S.id]'),false);assert.equal(h.run('Math.round(S.exh[A.id])'),55);
   const lines=J(h,'__log.filter(l=>/YORGUNLU|barış imzalandı|kendiliğinden durdu|savaştan çekildi/i.test(l.m)&&!/[-+][0-9]+ — /.test(l.m))');
   assert.equal(lines.length,1,'tek bildirim: '+JSON.stringify(lines));assert.match(lines[0].m,/SAVAŞ YORGUNLUĞU %100/);assert.match(lines[0].m,/Savaş #\d+/);
 });
-test('W3 zorunlu ateşkes (Kan Hukuku barışı yasaklar): makePeace defteri tutar, neden exhaustion-lock, "barış imzalandı" denmez',()=>{
-  const h=world();h.run(`S.civics=['kan_hukuku'];declareWar(A,S);setWarGoal(A,S,'fetih',{targets:warFetihDefault(A,S)});month(1);__log.length=0;`);exhaustTo100(h);
+test('W3 AI–AI zorunlu ateşkesi: Kan Hukuku defteri tutar, neden exhaustion-lock, "barış imzalandı" denmez',()=>{
+  const h=world();h.run(`S.civics=['kan_hukuku'];declareWar(A,S);setWarGoal(A,S,'fetih',{targets:warFetihDefault(A,S)});month(1);__log.length=0;A.ai=true;`);exhaustTo100(h);
   const f=J(h,'fronts()');assert.equal(f.length,1);assert.ok(f[0].e!==null,'cephe kapandı');assert.match(f[0].r,/^exhaustion-lock\|actor:1/);
   assert.equal(h.run('!!(A.wg&&A.wg[S.id])'),false,'savaş hedefi temizlendi');
   const lines=J(h,'__log.filter(l=>/YORGUNLU|barış imzalandı|kendiliğinden durdu|savaştan çekildi/i.test(l.m)&&!/[-+][0-9]+ — /.test(l.m))');
   assert.equal(lines.length,1,JSON.stringify(lines));assert.match(lines[0].m,/zorunlu ateşkes/);assert.doesNotMatch(lines[0].m,/barış imzalandı/);
 });
 test('W4 aynı hedefe art arda iki elle yeniden ilan: önizleme yorgunluk riskini gösterir; her savaş ayrı cephe, bir kez kapanır, toprak bir kez el değiştirir',()=>{
-  const h=world();h.run(`declareWar(A,S);month(1);`);exhaustTo100(h);
+  const h=world();h.run(`declareWar(A,S);month(1);A.intel={[S.id]:3};
+    function humanPeace(){A.exh[S.id]=100;(S.exh||={})[A.id]=100;warExhTick();
+      if(!A.war[S.id]||!S.war[A.id])throw Error('Yorgunluk insan cephesini kapattı');
+      if(!makePeace(A,S,'agreement',A.id))throw Error('Açık barış kararı işlenmedi');}
+    humanPeace();`);
   const owners0=J(h,'G.sys.map(s=>s.owner)');   /* yalnız A ↔ S arasındaki el değiştirme sayılır (öteki AI'lar genişleyebilir) */
   for(let r=1;r<=2;r++){
     const pv=J(h,`(()=>{const p=warDeclarationPreview(A,S,'fetih',{targets:warFetihDefault(A,S)});return {ok:p.ok,exh:p.exh,risks:p.risks.filter(x=>/yorgunlu/i.test(x))};})()`);
@@ -50,9 +54,9 @@ test('W4 aynı hedefe art arda iki elle yeniden ilan: önizleme yorgunluk riskin
     assert.ok(pv.risks.length>=1,'risk satırı: '+JSON.stringify(pv));
     h.run(`declareWar(A,S);setWarGoal(A,S,'fetih',{targets:warFetihDefault(A,S)});`);const d0=h.run('Math.floor(G.day)');
     assert.equal(J(h,'fronts().filter(f=>f.e===null).length'),1,'tek açık cephe');
-    h.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}
+    h.run('G.day+=30;humanPeace();');
     const f=J(h,'fronts()');assert.equal(f.length,1+r);const last=f[f.length-1];assert.ok(last.o>=d0&&last.e!==null&&last.e>=last.o);
-    assert.match(last.r,/^exhaustion\|actor:1/);
+    assert.match(last.r,/^agreement\|actor:0/);
   }
   const closes=J(h,'G.warLedger.fronts.filter(f=>f.sides.includes(0)&&f.sides.includes(S.id)).map(f=>f.ended)');assert.equal(new Set(closes).size,closes.length,'aynı cephe iki kez kapanmaz');
   const now=J(h,'G.sys.map(s=>s.owner)');assert.equal(now.filter((o,i)=>(owners0[i]===1&&o===0)||(owners0[i]===0&&o===1)).length,0,'işgalsiz savaşlarda A ↔ S toprak değişmez');
@@ -62,15 +66,15 @@ test('W5 Fetih v2 zorunlu barış: hedef dışı işgal tam bir kez iade edilir;
     var X=G.sys.find(s=>s.owner===S.id&&s.id!==S.home&&s.id!==ts[0]),Y=G.sys[ts[0]];captureSystem(X,A.id);captureSystem(Y,A.id);
     var moves=[];const _c=captureSystem;captureSystem=function(s,to,m){moves.push([s.id,to,m||'']);return _c.apply(this,arguments);};S.exh=S.exh||{};`);
   assert.equal(J(h,'[X.owner,Y.owner]').join(),'0,0');assert.ok(J(h,'warLedgerFind(0,1).occupation.length')>=2);
-  h.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}
+  h.run(`A.ai=true;A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}
   assert.equal(h.run('!!A.war[S.id]'),false);assert.equal(h.run('X.owner'),1,'hedef dışı sistem iade');assert.equal(h.run('Y.owner'),0,'hedef sistem kalır');
   assert.equal(J(h,'moves.filter(x=>x[0]===X.id)').length,1,'tek iade: '+h.run('JSON.stringify(moves)'));
   h.run('month(2)');assert.equal(J(h,'moves.filter(x=>x[0]===X.id||x[0]===Y.id)').length,1,'kapanıştan sonra ikinci devir yok');
 });
 test('W6 kayıt/yükleme: yeniden ilan edilmiş savaş ve yorgunluk aynı kalır; yüklemeden sonraki kapanış aynı gün ve nedenle',()=>{
-  const h=world();h.run(`declareWar(A,S);month(1);`);exhaustTo100(h);h.run(`declareWar(A,S);month(2);var SAVE=serialize();`);
+  const h=world();h.run(`declareWar(A,S);month(1);A.ai=true;`);exhaustTo100(h);h.run(`A.ai=false;declareWar(A,S);month(2);var SAVE=serialize();A.ai=true;`);
   h.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);let m=0;while(m<4&&h.run('!!A.war[S.id]')){h.run('month(1)');m++;}const a=J(h,'fronts()');
-  const g=world();g.sb.SAVE=h.run('SAVE');assert.equal(g.run('deserialize(SAVE)'),true);g.run('A=G.p;S=G.emps[1];');assert.equal(g.run('!!A.war[S.id]'),true);
+  const g=world();g.sb.SAVE=h.run('SAVE');assert.equal(g.run('deserialize(SAVE)'),true);g.run('A=G.p;S=G.emps[1];A.ai=true;');assert.equal(g.run('!!A.war[S.id]'),true);
   g.run(`A.exh[S.id]=92;S.exh[A.id]=99.5;`);m=0;while(m<4&&g.run('!!A.war[S.id]')){g.run('month(1)');m++;}assert.deepEqual(J(g,'fronts()'),a);
 });
 

@@ -6978,8 +6978,8 @@ const UI = {
     if (damgali.expires === undefined)
       damgali.expires = damgali.born +
         ((typeof DEAL_OFFER_LIFE !== 'undefined') ? DEAL_OFFER_LIFE : 540);
-    const kendi = (typeof encodeOffer === 'function')
-                  ? encodeOffer(damgali) : null;
+    const encoded = (typeof encodeOffer === 'function') ? encodeOffer(damgali) : null;
+    const kendi=encoded?sealWarSupportOffer(encoded):null;
     if (!kendi || kendi.to!==0 || !dealQuote(kendi).ok) return false;
     const termsKey = playerOfferTermsKey(kendi);
     const same = n => n.kind==='aideal' && playerOfferTermsKey(n.data)===termsKey;

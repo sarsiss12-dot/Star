@@ -4,7 +4,7 @@ const {fresh}=require('./helpers/dispatch-fixture');
 let pass=0,fail=0;const eq=(a,b=true)=>assert.equal(a,b);
 function test(n,fn){try{fn();pass++;console.log('✓ '+n);}catch(e){fail++;console.log('✗ '+n+' — '+e.stack);}}
 function setup(actor=0){const h=fresh(actor);h.run(`E.techs.m_muhrip=true;E.techs.m_kruvazor=true;E.techs.m_zirhli=true;
-function yard(id,slots=1){var s=G.sys[id];s.planets[0].col=JSON.parse(JSON.stringify(template));s.planets[0].col.b.tersane=slots;return s;}
+function yard(id,slots=1){var s=G.sys[id];s.planets[0].owner=E.id;s.planets[0].col=JSON.parse(JSON.stringify(template));s.planets[0].col.b.tersane=slots;return s;}
 function tpl(counts,auto=false){return setFleetTemplate(E,A,counts,auto);}`);return h;}
 test('mixed 15/10/5 targets buy exact classes, no second charge',()=>{
  const h=setup();h.run('tpl({kor:15,muh:10,kru:5});var r=reinforceFleet(E,A),stock=JSON.stringify(E.res),r2=reinforceFleet(E,A),s=fleetCompositionStatus(E,A)');

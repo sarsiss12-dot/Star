@@ -566,6 +566,7 @@ function economyTick(init){
 
     if(typeof EconomyLedger!=='undefined')EconomyLedger.sync('Stok sıfır sınırı / karşılanamayan tüketim','clamp');
     // nüfus & istikrar
+    const fatigue=activeWarFatigue(e)??0;
     for (const c of e.colonies){
       const sys = G.sys[c.s], pl = sys.planets[c.p];
       if (!pl.col) continue;
@@ -583,7 +584,7 @@ function economyTick(init){
       const hab = habOf(e, pl);
       col.cap = pl.hab ? 7 : Math.max(4, Math.round(pl.sz * hab/100 * 1.5) + 3);
       const hive = !!physioOf(e).kovan || (RACES[e.race].win === 'kolonizasyon' && RACES[e.race].dip === 0);
-      const target=colonyStabilityTarget(e,sys,pl,true);
+      const target=colonyStabilityTarget(e,sys,pl,true,null,fatigue);
       /* FAZ 63: bombardıman altındaki koloni toparlanamaz —
          yalnız düşüş yönünde hareket eder. */
       if (col.bombed && col.bombed >= (G.memAge || 0)){
@@ -4767,12 +4768,12 @@ function disgraceTick(){
   }
 }
 
-function colonyStabilityTarget(e,sys,pl,mutate=false,report=null){
+function colonyStabilityTarget(e,sys,pl,mutate=false,report=null,fatigue=activeWarFatigue(e)??0){
  const col=pl.col,hab=habOf(e,pl),hive=!!physioOf(e).kovan||(RACES[e.race].win==='kolonizasyon'&&RACES[e.race].dip===0);
  let prior=0;const mark=label=>{if(report){report.push({label,delta:target-prior});prior=target;}};
  let target = 50 + hab*.25 + e.mods.stab + (e.home===sys.id?12:0) - (e.crisis?22:0);
       mark('Temel, yaşanabilirlik, devlet etkileri, başkent ve kaynak krizi');
-      target -= clamp(((activeWarFatigue(e)??0)-50)*.12,0,6);
+      target -= clamp((fatigue-50)*.12,0,6);
       mark('Etkin cephelerde savaş yorgunluğu (en çok −6)');
       let pen = 0;
       if (e.shortage && !hasPerk(e,'faith')) pen += 26;   // Kutsal Düzen kıtlığa dayanır

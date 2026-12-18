@@ -5809,7 +5809,7 @@ Object.assign(STRUCTS,{
   biyomadde_istasyonu:{n:'Biyomadde Toplama İstasyonu',ico:'✿',c:{min:150,ala:30},ay:6,on:['sys'],tech:'t_tarim',deposit:'bio',d:'Kolonileştirilemeyen dünyadaki taranmış Biyomadde yatağının yörüngesinden ayda 1,5 Biyomadde. Ayda 4 enerji ve 2 yiyecek.'}
 });
 
-function structPlacementIssue(e,sys,key){
+function structPlacementIssue(e,sys,key,claimAt){
   if(!e||!sys||!Object.hasOwn(STRUCTS,key))return 'Geçerli yapı veya sistem yok';
   const S=STRUCTS[key];
   if(key==='kapi'&&G.cfg?.gates===false)return 'Bu galakside yıldız kapısı inşası kapalı';
@@ -5821,14 +5821,14 @@ function structPlacementIssue(e,sys,key){
   // sahiplik: karakol dışındaki yapılar kendi ya da sahipsiz sistemde
   if(sys.owner>=0&&sys.owner!==e.id)return 'Sistem başka bir devletin yönetiminde';
   if(key==='karakol'&&sys.owner>=0)return 'Sınır Karakolu yalnız sahipsiz sistemde kurulabilir';
-  const claim=claimOf(sys);
+  const claim=claimAt?claimAt():claimOf(sys);
   if(claim>=0&&claim!==e.id&&!e.war[claim])return 'Başka bir devletin geçerli hak iddiası var';
   if(S.on.includes('sys')||S.on.includes('any'))return null;
   if(S.on.includes('star'))return sys.star.ozel?'Bu yıldız türü yapıya uygun değil':null;
   return sys.planets.some(p=>S.on.includes(PLANETS[p.t].k))?null:'Bu sistemde uygun gezegen türü yok';
 }
-function structAllowed(e,sys,key){
-  return !structPlacementIssue(e,sys,key);
+function structAllowed(e,sys,key,claimAt){
+  return !structPlacementIssue(e,sys,key,claimAt);
 }
 function strategicStructureIssue(e,sys,key){
   const S=STRUCTS[key];
@@ -5938,16 +5938,19 @@ function startStruct(e, sys, key, fleet){
 function structTick(dt){
   // Hazırda olmayan inşaatçıları bir kez gruplandır. Bildirimlerin
   // sistem ve filo sırası ile bir adım sonraki serbest kalma kuralı aynı.
-  const builders=new Map();
+  let builders;
   for(const f of G.fleets){
     if(f.building===undefined)continue;
+    builders ||= new Map();
     if(!builders.has(f.building))builders.set(f.building,[]);
     builders.get(f.building).push(f);
   }
   for (const sys of G.sys){
     /* FAZ 62: bu sistemde iş bittiyse inşaatçıları serbest bırak */
     if (!sys.work || !sys.work.length){
-      for (const f of builders.get(sys.id)||[]){
+      const released=builders?.get(sys.id);
+      if(!released)continue;
+      for (const f of released){
         delete f.building;
         for (const sh of f.ships) if (sh.busy === sys.id) delete sh.busy;
         const e2 = G.emps[f.e];
@@ -6077,7 +6080,7 @@ function pendingFleetShips(e,f){
 }
 function fleetPendingCounts(e,f){
   let queued=0,inTransit=0;
-  for (const s of G.sys) for (const q of (s.queue || [])){
+  for (const s of G.sys) if(s.queue?.length&&shipyardOwner(s)===e.id) for (const q of s.queue){
     const d=Object.prototype.hasOwnProperty.call(q,'delivery') ? q.delivery : s.rally && s.rally[e.id];
     if (q.e===e.id && d && d.fleet===f.id && SHIPS[q.cls] &&
         (SHIPS[q.cls].dmg>0 || SHIPS[q.cls].rol==='ordu')) queued++;
@@ -6093,7 +6096,7 @@ function fleetDeliveryTarget(e,f){
 }
 function canShipToFleet(e,sys,cls,f){
   const target=fleetDeliveryTarget(e,f);
-  if (target===null || hasShipment(f) || !sys || sys.owner!==e.id || !SHIPS[cls]) return false;
+  if (target===null || hasShipment(f) || shipyardOwner(sys)!==e.id || !SHIPS[cls]) return false;
   // Ana filonun ricat ayrıcalığı yeni gemiye taşınmaz.
   return findPathAllowed(e,{ships:[{c:cls}],e:e.id},sys.id,target)!==null;
 }
@@ -6156,10 +6159,10 @@ function fleetCompositionStatus(e,f){
   const rows=fleetTemplateClasses().map(cls=>({cls,target:counts[cls]||0,current:0,queued:0,inTransit:0,waiting:0}));
   const by=Object.fromEntries(rows.map(r=>[r.cls,r]));
   for(const sh of f.ships)if(by[sh.c])by[sh.c].current++;
-  for(const sys of G.sys)for(const q of sys.queue||[]){
+  for(const sys of G.sys)if(sys.queue?.length&&shipyardOwner(sys)===e.id)for(const q of sys.queue){
     const d=Object.prototype.hasOwnProperty.call(q,'delivery')?q.delivery:sys.rally&&sys.rally[e.id];
     // Captured yard jobs can no longer produce for this owner.
-    if(sys.owner===e.id && q.e===e.id && d && d.fleet===f.id && by[q.cls])by[q.cls].queued++;
+    if(q.e===e.id && d && d.fleet===f.id && by[q.cls])by[q.cls].queued++;
   }
   for(const x of G.fleets){
     if(x===f || x.e!==e.id || x.joinFleet!==f.id)continue;
@@ -6274,7 +6277,7 @@ function shipmentRouteBlocker(e,f,target,safe){
 function yardCompletionSlots(e,sys){
   const slots=Array(yardCount(sys)).fill(0);
   for(const q of sys.queue||[]){
-    if(q.e!==e.id || !shipBuildAccess(e,q.cls).ok)continue;
+    if(q.e!==e.id || fleetDelivery(sys,q)?.hold || !shipBuildAccess(e,q.cls).ok)continue;
     const at=slots.indexOf(Math.min(...slots));
     if(at>=0)slots[at]+=Math.max(0,Number.isFinite(q.left)?q.left:0);
   }
@@ -8417,6 +8420,7 @@ function encodeOffer(o){
         if(Number.isSafeInteger(it.front))e.front=it.front;
         if(Number.isSafeInteger(it.plan))e.plan=it.plan;
         if(Object.hasOwn(it,'breakAlly')){if(it.breakAlly!==true)return null;e.breakAlly=true;}
+        if(it.roster!==undefined){if(!e.front||e.plan||!warRosterFieldValid(it.roster))return null;e.roster=it.roster;}
       }
       if(t==='freight')for(const k of ['source','every','months'])if(_num(it[k])!==null)e[k]=it[k];
       if(t==='cargo'&&_num(it.source)!==null)e.source=it.source;   /* LİMAN-HARİTA-SEÇİM.0: açık kargo limanı kayıtta / karşı teklifte korunur */

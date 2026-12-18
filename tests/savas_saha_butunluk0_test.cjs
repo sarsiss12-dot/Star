@@ -98,6 +98,22 @@ if (!tests.length || tests.includes('politika')) {
   });
 }
 if (tests.includes('diplomasi')) {
+  if(v2)test('açık cephe daveti Save8’de aynı kadroyu korur ve aynı gün değişen taraflarla ödeme yapmaz',()=>{
+    const h=world();
+    h.run(`B.res.ala=5000;B.res.etk=5000;var f=open(B,D);
+      var raw={from:B.id,to:A.id,give:[{t:'res',r:'ala',v:50}],want:[{t:'warJoin',front:f.id,target:D.id}],born:G.day,expires:G.day+60};
+      var pending=UI.aiOffer(raw);var w=serialize();if(!deserialize(w))throw Error('Save8');
+      A=G.p;B=G.emps[1];C=G.emps[2];D=G.emps[3];
+      var offer=G.inbox.find(it=>it.kind==='aideal')?.data,first=offer&&dealQuote(offer);
+      open(C,D,B);var now=dealQuote(offer),rng=RND_STATE,cash=[A.res.ala,B.res.ala];
+      var rejected=!executeDeal(offer)&&!A.war[D.id]&&RND_STATE===rng&&A.res.ala===cash[0]&&B.res.ala===cash[1];
+      var revised=sealWarSupportOffer(raw),yes=executeDeal(revised),result=[A.res.ala-cash[0],B.res.ala-cash[1],!!A.war[D.id]];`);
+    const row=json(h,'({pending,allowed:first?.ok,seal:offer?.want[0].roster,rejected,why:now.reasons,yes,result})');
+    console.log(JSON.stringify(row));
+    assert(row.pending&&row.allowed&&row.seal&&row.rejected);
+    assert(row.why.some(s=>s.includes('yeni davet')));
+    assert(row.yes);assert.deepEqual(row.result,[50,-50,true]);
+  });
   test('yasal ittifak sonlandırma taahhüdü Save8 sonrası yalnız son ilanda bir kez uygulanır',()=>{
     const h=world();
     h.run(`A.intel={[B.id]:3,[C.id]:3};C.ai=false;
@@ -243,6 +259,22 @@ if (tests.includes('muharebe')) {
   });
   test('muharebe ortasında Save8 ve RNG devamı',()=>{
     console.log(JSON.stringify(duel(.25,99,true)));
+  });
+  if(v2)test('büyük gerçek zafer yorgunluğu azaltır, aynı seferde tekrar azalmaz',()=>{
+    const h=world();
+    h.run(`G.day=5;var S=G.sys.find(s=>s.owner<0&&!s.nest&&!s.ruin&&!s.pulsar);S.built={};
+      rndSeed(11);var f=open(A,B);A.exh={[B.id]:60};B.exh={[A.id]:0};
+      newFleet(A,S.id,Array.from({length:95},()=>({c:'zir'})));
+      newFleet(B,S.id,Array.from({length:22},()=>({c:'zir'})));
+      for(let i=0;i<8&&!S.battleReport?.done;i++){G.day++;dailyTick(1);}
+      var row={value:A.exh[B.id],day:G.day,loss:S.battleReport.lossValue,relieved:f.relief,winner:S.battleReport.winner};
+      var again=warVictoryRelief(A.id,B.id,{a:A.id,lossValue:[0,20000]});
+      var rng=RND_STATE,save=serialize();if(!deserialize(save))throw Error('Save8');
+      var equal=save===serialize()&&rng===RND_STATE;
+    `);
+    const row=json(h,'({...row,again,equal})');console.log(JSON.stringify(row));
+    assert(row.value<60&&row.winner===0&&row.loss[1]>=8000&&row.relieved.includes(row.day));
+    assert.equal(row.again,0);assert(row.equal);
   });
 }
 if (tests.includes('filo')) {

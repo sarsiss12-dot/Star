@@ -146,7 +146,9 @@ function pkgItem(it){if(!plain(it)||!ITEM_T.includes(it.t)||Object.keys(it).leng
   for(const [k,v] of Object.entries(it))if(!['number','string','boolean'].includes(typeof v)||typeof v==='number'&&!Number.isFinite(v)||typeof v==='string'&&v.length>40)return 'items';
   if(!warItemOk(it))return 'items';
   if(it.t==='portTransit'&&!transitItemOk(it))return 'items';
-  if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan','breakAlly'])||has(it,'breakAlly')&&(it.breakAlly!==true||!has(it,'plan'))||!int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
+  if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan','breakAlly','roster'])||has(it,'breakAlly')&&(it.breakAlly!==true||!has(it,'plan'))||
+    has(it,'roster')&&(!has(it,'front')||typeof it.roster!=='string'||!/^c[0-9a-z]+-[0-9a-z]+-[0-9a-z]+$/.test(it.roster)||it.roster.length>32)||
+    !int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
   if(it.t==='cargo'&&!cargoPortsOk(it))return 'items';
   if(it.t==='cargo'&&strategicCargoId(it.r))return onlyKeys(it,CARGO_KEYS)&&int(it.v,1,12)?null:'amount';
   if((it.t==='res'||it.t==='cargo')&&(!RES_K.includes(it.r)||!Number.isFinite(it.v)||it.v<=0||it.v>1e7))return 'amount';return null;}
@@ -1328,7 +1330,7 @@ function createHost(opts){
     v.state=state;v.at=G.day;v.why=why;if(counter){v.counter=encodeOffer(dipOffer(r));v.offer=r.id;v.human=true;}else delete v.counter;}
   function coalCloseOffers(plan,why){for(const r of D.offers)if(r.status==='pending'){const p=coalPlanOf(r);if(p&&p.id===plan){r.status='invalid';r.why=why;r.finished=G.day;dipNotify(r.to,'Davet kapandı — '+why);}}}
   function dipCheck(c){const g=dipItems(c.give),w=dipItems(c.want);return !!g&&!!w&&g.length+w.length>0&&g.length+w.length<=8;}
-  const dipNew=(A,B,give,want)=>({from:A.id,to:B.id,give,want,born:G.day,expires:G.day+dipLife()});
+  const dipNew=(A,B,give,want)=>sealWarSupportOffer({from:A.id,to:B.id,give,want,born:G.day,expires:G.day+dipLife()});
   const dipOffer=r=>({from:r.from,to:r.to,give:r.give.map(x=>({...x})),want:r.want.map(x=>({...x})),born:r.born,expires:r.expires});
   const dipParty=o=>!!o&&!o.dead&&!o.wild&&!o.crisisSide;
   function dipFind(e,id){const r=D.offers.find(x=>x.id===id);return r&&(r.from===e.id||r.to===e.id)?r:null;}
@@ -1423,6 +1425,7 @@ function createHost(opts){
     return true;
   }
   function dipRecord(A,B,o,prev,by,status,why){
+    if(status==='pending')o=sealWarSupportOffer(o);
     const rec={id:D.next++,from:A.id,to:B.id,give:o.give.map(x=>({...x})),want:o.want.map(x=>({...x})),born:o.born,expires:o.expires,
       round:prev?prev.round+1:1,prev:prev?prev.id:null,status,why:why||'',by,cost:dealQuote(o).cost};
     if(status!=='pending')rec.finished=G.day;D.offers.push(rec);dipTrim();return rec;
@@ -1458,7 +1461,7 @@ function createHost(opts){
     const none={tur:0,karar:null,uygulandi:false,why:'',karsi:null};
     stats.blockedAI++;                                                    // AI'nın insan adına kararı yine engellendi; karar insana yönlendirildi
     if(!dipParty(a)||!dipParty(b)||!a.ai)return none;
-    const o={from:a.id,to:b.id,give:(give||[]).map(x=>({...x})),want:(want||[]).map(x=>({...x})),born:G.day,expires:G.day+dipLife()};
+    const o=dipNew(a,b,(give||[]).map(x=>({...x})),(want||[]).map(x=>({...x})));
     const q=dealQuote(o);if(!q.ok)return {...none,karar:'gecersiz',why:(q.reasons&&q.reasons[0])||''};
     const terms=x=>canon([x.give.map(canon).sort(),x.want.map(canon).sort()]),sig=terms(o),pend=D.offers.filter(r=>r.status==='pending'&&r.from===a.id&&r.to===b.id);
     if(pend.some(r=>terms(dipOffer(r))===sig)||pend.length>=3)return {...none,karar:'bekle',why:'İnsan oyuncuda bekleyen teklif var'};
@@ -1493,12 +1496,14 @@ else if([[a,b,r.give],[b,a,r.want]].some(([giver,taker,items])=>items.some(it=>i
         for(const [giver,taker,items] of [[a,b,r.give],[b,a,r.want]])for(const it of items)if(it.t==='warOn'&&it.until!==undefined&&giver.ai===false){const g=warPledgeGate(giver,taker,it);if(!g.ok){dipNotify(giver.id,'Teklif geçersizleşti — Savaş sözü: '+g.why,'war');dipNotify(taker.id,'Teklif geçersizleşti — '+r.why+': '+g.why,'war');}}}
 else if([[a,b,r.give],[b,a,r.want]].some(([giver,taker,items])=>items.some(it=>it.t==='peaceWith'&&it.front!==undefined&&peaceWithFront(giver,G.emps[it.target])!==it.front))){r.status='invalid';r.finished=G.day;r.why='Barıştırma: savaş başka yolla bitti';   /* MP-DIPLO5 NF-6 */
         dipNotify(r.from,'Teklif geçersizleşti — '+r.why,'war');dipNotify(r.to,'Teklif geçersizleşti — '+r.why,'war');}
+else if(warSupportOfferStale(r)){r.status='invalid';r.finished=G.day;r.why='Savaş şartları değişti; yeni davet gerekli';
+        dipNotify(r.from,r.why,'war');dipNotify(r.to,r.why,'war');}
 else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it))){r.status='invalid';r.finished=G.day;r.why='Bu anlaşma artık yürürlükte';   // ör. barış başka teklifle imzalandı
         dipNotify(r.from,'Teklif geçersizleşti — anlaşma zaten yürürlükte');dipNotify(r.to,'Teklif geçersizleşti — anlaşma zaten yürürlükte');}}
   }
   /* Oyuncuya özel diplomasi görünümü: yalnız tarafı olduğu teklifler ve temas kurduğu devletler. */
   function dipView(e){
-    const nm=id=>G.emps[id]?String(G.emps[id].name):'?',lb=it=>({...it,l:String(dealLabel(it)).replace(/<[^>]*>/g,'').slice(0,it.t==='warJoin'&&it.plan?260:90)});   /* WAR-COALITION.0: davet kartının hedef/başlangıç/son gün bilgisi kesilmez */
+    const nm=id=>G.emps[id]?String(G.emps[id].name):'?',lb=({roster,...it})=>({...it,l:String(dealLabel(it,e)).replace(/<[^>]*>/g,'').slice(0,it.t==='warJoin'?260:90)});
     const offers=D.offers.filter(r=>r.from===e.id||r.to===e.id).slice(-40).map(r=>({id:r.id,from:r.from,to:r.to,fn:nm(r.from),tn:nm(r.to),give:r.give.map(lb),want:r.want.map(lb),
       born:Math.floor(r.born),expires:Math.floor(r.expires),round:r.round,prev:r.prev,status:r.status,why:r.why,by:r.by,cost:r.cost,
       ...(r.link?{link:1,mn:(()=>{const O=D.offers.find(x=>x.id===r.link);return O?nm(O.med&&O.med.giver===O.from?O.to:O.from):'';})()}:{}),...(r.med?{med:{t:r.med.t,tn:nm(r.med.t),front:r.med.front}}:{})}));   /* MP-DIPLO5 NF-6 */

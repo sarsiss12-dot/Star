@@ -1295,7 +1295,7 @@ const DEAL_KINDS = {
   passage:{n:'Sınır Geçiş İzni',ico:'🚪'}
 };
 
-function dealLabel(it){
+function dealLabel(it,observer){
   switch(it.t){
     case 'res':     return RES[it.r].ico + ' ' + it.v + ' ' + RES[it.r].n;
     case 'cargo': return '▣ '+it.v+' '+RES[it.r].n+' · fiziksel kargo'+(it.source!==undefined?' · ⚓ '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?'):'');   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti */
@@ -1309,8 +1309,9 @@ function dealLabel(it){
     case 'pact':    return '🤝 Ticaret anlaşması';
     case 'ally':    return '⚑ İttifak';
     case 'warJoin': {const p=it.plan&&typeof warCoalitionLabel==='function'?warCoalitionLabel(it):'';if(p)return p+(it.breakAlly?' · hedefle ittifakı bozma şartı':'');
-      const target=G.emps[it.target], name=G.p?.contact?.[it.target]||G.p?.id===it.target?target?.name:'Bilinmeyen devlet';
-      return '⚔ '+(it.plan?'Hazırlık #'+it.plan:'Cephe #'+it.front)+' · '+(name||'Bilinmeyen devlet')+' karşısında destek'+warSupportRosterLabel(G.p,it);}
+      const viewer=observer?.contact?observer:G.p;
+      const target=G.emps[it.target], name=viewer?.contact?.[it.target]||viewer?.id===it.target?target?.name:'Bilinmeyen devlet';
+      return '⚔ '+(it.plan?'Hazırlık #'+it.plan:'Cephe #'+it.front)+' · '+(name||'Bilinmeyen devlet')+' karşısında destek'+warSupportRosterLabel(viewer,it);}
     case 'warOn':   if(it.until!==undefined)return warPledgeLabel(it);   /* MP-WARON.0 */
                     return '⚔ ' + (G.emps[it.target] ? G.emps[it.target].name : '?') + '\'a savaş ilanı';
     case 'peaceWith': return '🤲 ' + (G.emps[it.target] ? G.emps[it.target].name : '?') + ' ile barış' + (it.front ? ' (Cephe #' + it.front + ')' : '');   /* MP-DIPLO5 NF-6 */
@@ -1876,7 +1877,18 @@ function normalizeDeal(offer){
         if(!portTransitTerm(raw.term)){errors.push('Geçersiz ticari transit süresi');continue;}
         it.term=raw.term;
       }
-      if(it.t==='warJoin'){const key=raw.plan!==undefined?'plan':'front';if(raw.plan!==undefined&&raw.front!==undefined||!Number.isSafeInteger(raw[key])||raw[key]<1||!Number.isSafeInteger(raw.target)){errors.push('Geçersiz savaş katılım kimliği');continue;}it[key]=raw[key];if(Object.hasOwn(raw,'breakAlly')){if(raw.breakAlly!==true){errors.push('Geçersiz ittifak feshi şartı');continue;}it.breakAlly=true;}}
+      if(it.t==='warJoin'){
+        const key=raw.plan!==undefined?'plan':'front';
+        if(raw.plan!==undefined&&raw.front!==undefined||!Number.isSafeInteger(raw[key])||raw[key]<1||!Number.isSafeInteger(raw.target)){
+          errors.push('Geçersiz savaş katılım kimliği');continue;
+        }
+        it[key]=raw[key];
+        if(Object.hasOwn(raw,'breakAlly')){if(raw.breakAlly!==true){errors.push('Geçersiz ittifak feshi şartı');continue;}it.breakAlly=true;}
+        if(raw.roster!==undefined){
+          if(key!=='front'||!warRosterFieldValid(raw.roster)){errors.push('Geçersiz cephe onayı');continue;}
+          it.roster=raw.roster;
+        }
+      }
       if(it.t==='freight')for(const k of ['source','target','every','months'])it[k]=raw[k];
       /* LİMAN-HARİTA-SEÇİM.0: fiziksel kargoda isteğe bağlı açık liman çifti (haritadan seçim). İkisi birlikte, gerçek ve farklı sistem
          kimliği olmalı; tek / bozuk alan sessizce atılmaz, teklifin tamamı reddedilir. Alan yoksa eski otomatik liman seçimi aynen. */
@@ -2250,7 +2262,7 @@ const PLAYER_OFFER_REFUSAL_DAYS = 810;
 function playerOfferTermsKey(offer){
   const o = encodeOffer(offer);
   if (!o || o.to !== 0 || o.from === 0) return null;
-  const terms = list => list.map(it=>JSON.stringify(it)).sort();
+  const terms = list => list.map(({roster,...it})=>JSON.stringify(it)).sort();
   return JSON.stringify([o.from,o.to,terms(o.give),terms(o.want)]);
 }
 function playerOfferWait(offer){
@@ -11053,6 +11065,7 @@ function warSupportGate(joiner,sponsor,it,collective=false){
  if(plan){if(plan.owner!==sponsor.id||plan.target!==it.target||warPreparationState(plan)!=='pending'||sponsor.war[it.target])return no('Savaş hazırlığı artık geçerli değil');}
  else if(it?.draft===true&&!it.plan){if(!G.emps[it.target]||G.emps[it.target].dead||it.target===sponsor.id||sponsor.war[it.target])return no('Hedef geçerli değil');}   /* WAR-COALITION.0: ilan öncesi aday (teklif maddesi değil) */
  else if(it?.plan||!f||f.ended!==null||!warLedgerPair(...f.sides)||!f.sides.includes(sponsor.id)||!f.sides.includes(it.target)||it.target===sponsor.id)return no('Kaynak savaş sona erdi veya tarafı değişti');
+ if(f&&it.roster!==undefined&&it.roster!==activeSupportRoster(f))return no('Savaş şartları değişti; yeni davet gerekli');
  if(plan){const invite=warInviteLast(plan,joiner.id);
   if(invite?.roster&&['pending','countered'].includes(warInviteState(plan,invite))&&invite.roster!==warPrepRoster(plan))
    return no('Savaş tarafları değişti; yeni davet gerekli');
@@ -11092,6 +11105,27 @@ function warSupportRosterLabel(viewer,it){
     f.sides.forEach((id,i)=>(f.roles[i]===side?enemies:allies).add(G.emps[id].name));
   }
   return ' · Bilinen etkin taraflar: '+[...allies].join(', ')+' / '+[...enemies].join(', ');
+}
+function activeSupportRoster(source){
+  const active=G.warLedger.fronts.filter(f=>f.campaign===source.campaign&&f.ended===null&&warLedgerPair(...f.sides));
+  return warStampHash(JSON.stringify(active.map(f=>[f.id,f.sides,f.roles])));
+}
+// Yalnız yeni davet kaydedilirken çağrılır. Yükleme ve kabul yeni damga üretmez.
+function sealWarSupportOffer(offer){
+  if(!offer.give.concat(offer.want).some(it=>it.t==='warJoin'&&it.front))return offer;
+  const seal=items=>items.map(it=>{
+    if(it.t!=='warJoin'||!it.front||it.roster!==undefined)return it;
+    const f=G.warLedger?.fronts.find(x=>x.id===it.front);
+    return f?{...it,roster:activeSupportRoster(f)}:it;
+  });
+  return {...offer,give:seal(offer.give),want:seal(offer.want)};
+}
+function warSupportOfferStale(offer){
+  return offer.give.concat(offer.want).some(it=>{
+    if(it.t!=='warJoin'||it.roster===undefined)return false;
+    const f=G.warLedger?.fronts.find(x=>x.id===it.front);
+    return !f||it.roster!==activeSupportRoster(f);
+  });
 }
 function warSupportRouteState(e,enemy,other,terms=[],observer=e,diagnose=true,visible=null){
  if(!e||!enemy||!other)return 'unknown';
