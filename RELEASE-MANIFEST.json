@@ -15,18 +15,18 @@
     "commerce-ui.js": "00417a636b8a178ab0be033698b9f51aca4aed88bdf5354eb76e140dbc68a2e5",
     "commerce.js": "1d44ff45de7b5bfe680e9a55a6cf46c6e98d2fff5d7d56d865958d5af66fb650",
     "construction.js": "3288dbed7efb6f54307b30e1b6baad9a66d46ad9e5d13bb8cf6674c9203179f6",
-    "diplomacy.js": "cc85bec97016cda54d853aaba8cd96e2ae41e2a8f70dbde399c96cd45d142390",
+    "diplomacy.js": "65cb863cc4b20343945e8beacb34f9e7060b95ae2b514ce4bbcbd12e7c7a154e",
     "economic-ledger.js": "9e4957717963ad448286dfa4e9ab31acce29c842c90f00be5ef51e2d1d088769",
     "economy-ui.js": "68025b1bb388188435a51cca2319e92e7eb9ec6517b4e3c8437f335e2916763f",
     "economy.js": "1b55d3a74758e536a20a6d693b0a00be51eed178492320fce0c25b462ac22bf0",
     "inbox.js": "df35ca956122de4be876c52b5f35188c9b71cb8119c01f40b8ab71d9eebb1c2d",
     "index.html": "ec61b0037b6718c72cb43723f0694e6e32d6a5fd84965f4a6e461870c0a067c9",
-    "main.js": "ebe178311adeb34a966bc5434c62a21d7468ddc4074ceb21b4312b423f364416",
+    "main.js": "77733070b55fa1a9c36d2ee5aef4ddcebf1ccb3b29002ab2cc61f30daafd628d",
     "manifest.json": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310",
     "map.js": "0ea635215fe1d6e8a4698aaff58aeead1634fe72c0730dde1312bf5e909220e9",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "ffe95c7a33f5e132adaf420e9866f0809258af1ca2336c3b162e33bc5e0fb33d",
-    "ui.js": "3c63be91a7d3970243406b42c2a13d44792b2f157e0142eec0200420949cd63f"
+    "ui.js": "910727f9ec1a89ae233cd623927d2a74be2c043503e54f2ae1bd71522b6d260f"
   },
   "description": "p58 yayın adayı: PR #87 stratejik kaynak pilotu (Nulllit / Aether yatağı, çıkarma, fiziksel stratejik kargo, Hiperkalkan Zırhlısı, Aether Reaktörü) + PR #88 STRATEJİK-TALEP.1 AI talebi (önkoşul araştırması, satıcı ilanı, yakın liman çifti, mineral ufku) + p57 geri dönüş kaydı için ekonomi defteri uyumu."
 }

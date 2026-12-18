@@ -146,7 +146,7 @@ function pkgItem(it){if(!plain(it)||!ITEM_T.includes(it.t)||Object.keys(it).leng
   for(const [k,v] of Object.entries(it))if(!['number','string','boolean'].includes(typeof v)||typeof v==='number'&&!Number.isFinite(v)||typeof v==='string'&&v.length>40)return 'items';
   if(!warItemOk(it))return 'items';
   if(it.t==='portTransit'&&!transitItemOk(it))return 'items';
-  if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan'])||!int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
+  if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan','breakAlly'])||has(it,'breakAlly')&&(it.breakAlly!==true||!has(it,'plan'))||!int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
   if(it.t==='cargo'&&!cargoPortsOk(it))return 'items';
   if(it.t==='cargo'&&strategicCargoId(it.r))return onlyKeys(it,CARGO_KEYS)&&int(it.v,1,12)?null:'amount';
   if((it.t==='res'||it.t==='cargo')&&(!RES_K.includes(it.r)||!Number.isFinite(it.v)||it.v<=0||it.v>1e7))return 'amount';return null;}
@@ -920,7 +920,7 @@ function createHost(opts){
        deposundan (dipSend) gider ve gerçek gelen kutusu kartı olur; kabulü executeDeal → warPrepareAccept. Görünüm yalnız hazırlığın sahibine. */
     warCoalition:{ro:true,keys:['kind','target','goal','targets','vtype','war'],check:c=>int(c.target,0,63)&&(c.goal===undefined||WAR_GOAL_MAIN.includes(c.goal))&&coalOptsOk(c),locate:()=>({}),
       why:(e,at,c)=>{const t=G.emps[c.target];return !t||t===e||!e.contact[t.id]?'no-target':null;},roots:()=>[],apply(e,at,c){return pure(()=>warCoalitionCommand(e,{...c,kind:'warCoalition'}));}},
-    warInvite:{keys:['kind','target','goal','targets','vtype','war','list'],check:c=>int(c.target,0,63)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c)&&Array.isArray(c.list)&&c.list.length>=1&&c.list.length<=8&&c.list.every(x=>plain(x)&&onlyKeys(x,['member','give','want'])&&int(x.member,0,63)&&(x.give===undefined||coalTermsOk(x.give))&&(x.want===undefined||coalTermsOk(x.want))),locate:()=>({}),
+    warInvite:{keys:['kind','target','goal','targets','vtype','war','list'],check:c=>int(c.target,0,63)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c)&&Array.isArray(c.list)&&c.list.length>=1&&c.list.length<=8&&c.list.every(x=>plain(x)&&onlyKeys(x,['member','give','want','breakAlly'])&&(x.breakAlly===undefined||x.breakAlly===true)&&int(x.member,0,63)&&(x.give===undefined||coalTermsOk(x.give))&&(x.want===undefined||coalTermsOk(x.want))),locate:()=>({}),
       why:(e,at,c)=>{const t=G.emps[c.target];return !t||t===e||!e.contact[t.id]?'no-target':null;},roots:()=>[],
       apply(e,at,c){return warCoalitionCommand(e,c,{human:(m,o)=>{if(D.offers.filter(r=>r.status==='pending'&&r.from===e.id).length>=DIP_PENDING_OUT)return {ok:false,why:'Bekleyen teklif sınırı'};const r=dipSend(e,m,dipItems(o.give),dipItems(o.want),null);return r&&r.ok?{ok:true,offer:r.extra&&r.extra.offer}:{ok:false,why:'Teklif gönderilemedi'};}});}},
     warInviteReply:{keys:['kind','id','member','action'],check:c=>int(c.id,1,2147483647)&&int(c.member,0,63)&&['accept','reject'].includes(c.action),locate:()=>({}),why:()=>null,roots:()=>[],apply:(e,at,c)=>warCoalitionCommand(e,c)},
@@ -1306,7 +1306,7 @@ function createHost(opts){
     for(const it of list){if(!plain(it))return null;
       if(it.t==='res'&&onlyKeys(it,['t','r','v'])&&DIP_RES.includes(it.r)&&int(it.v,1,10000000))out.push({t:'res',r:it.r,v:it.v});
       else if(it.t==='cargo'&&onlyKeys(it,CARGO_KEYS)&&cargoPortsOk(it)&&Commerce.cargoResource(it.r)&&int(it.v,1,strategicCargoId(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v,...(has(it,'source')?{source:it.source,target:it.target}:{})});   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti host'ta dealQuote / executeDeal ile denetlenir */
-      else if(it.t==='warJoin'&&onlyKeys(it,['t','target','front','plan'])&&int(it.target,0,63)&&((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front'))))out.push({t:'warJoin',target:it.target,...(it.plan?{plan:it.plan}:{front:it.front})});
+      else if(it.t==='warJoin'&&onlyKeys(it,['t','target','front','plan','breakAlly'])&&(!has(it,'breakAlly')||it.breakAlly===true&&has(it,'plan'))&&int(it.target,0,63)&&((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front'))))out.push({t:'warJoin',target:it.target,...(it.plan?{plan:it.plan}:{front:it.front}),...(it.breakAlly?{breakAlly:true}:{})});
       else if(it.t==='freight'&&onlyKeys(it,['t','r','v','source','target','every','months'])&&Commerce.cargoResource(it.r)&&int(it.v,1,isStrategicResource(it.r)?12:1000)&&int(it.source,0,100000)&&int(it.target,0,100000)&&int(it.every,30,180)&&int(it.months,3,120))out.push({...it});
       else if(it.t==='portTransit'&&transitItemOk(it))out.push({...it});
       else if(DIP_TREATY.includes(it.t)&&onlyKeys(it,['t']))out.push({t:it.t});   // MP.6.2: barış + antlaşmalar (motorun dealQuote / executeDeal'i)

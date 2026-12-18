@@ -4221,9 +4221,7 @@ function followRallyFleet(f,budget){
   if(budget)budget.left--;
   const path=shipmentRoute(empOf(f),f,f.sys,target);
   if(path===null){
-    const raw=findPath(f.sys,target,empOf(f));
-    holdShipment(f,'blocked',!raw?'Bilinen hiper-yol bağlantısı yok':!pathAllowed(empOf(f),f,raw,f.sys)?
-      'Askerî geçiş izni yok veya rota kapalı':d.safe?'Bilinen düşman tehdidi — güvenli rota yok':'Rota kapalı');return;
+    holdShipment(f,'blocked',shipmentRouteBlocker(empOf(f),f,target,d.safe));return;
   }
   f.path=path;d.state='moving';d.attempts=0;d.next=0;delete d.reason;
 }
@@ -6245,6 +6243,19 @@ function reinforcementRoute(e,f,from,target){
 }
 function shipmentRoute(e,f,from,target){
   return f.shipment&&f.shipment.safe ? reinforcementRoute(e,f,from,target):findPathAllowed(e,f,from,target);
+}
+function shipmentRouteBlocker(e,f,target,safe){
+  const known=id=>G.sys[id]?.seen?.includes(e.id)||G.sys[id]?.owner===e.id;
+  const raw=findPath(f.sys,target,e,id=>known(id));
+  if(!raw)return 'Keşfedilmiş hiper-yollar hedefe bağlanmıyor';
+  const legal=findPath(f.sys,target,e,(id,from)=>known(id)&&pathAllowed(e,f,[id],from));
+  if(legal)return safe?'Bilinen düşman tehdidi — güvenli rota yok':'Rota kapalı';
+  let from=f.sys;
+  for(const id of raw){
+    if(!pathAllowed(e,f,[id],from))return 'Askerî geçiş izni yok — '+G.sys[id].name+' (son açık sistem: '+G.sys[from].name+')';
+    from=id;
+  }
+  return 'Bilinen güzergâh erişilemiyor';
 }
 function yardCompletionSlots(e,sys){
   const slots=Array(yardCount(sys)).fill(0);
@@ -8390,7 +8401,11 @@ function encodeOffer(o){
          target. `v` (miktar) ve `target` beyaz listede olmazsa teklif
          tutarı ve savaş/barış hedefi kayıtta KAYBOLURDU. */
       const e = {t};
-      if(t==='warJoin'){if(Number.isSafeInteger(it.front))e.front=it.front;if(Number.isSafeInteger(it.plan))e.plan=it.plan;}
+      if(t==='warJoin'){
+        if(Number.isSafeInteger(it.front))e.front=it.front;
+        if(Number.isSafeInteger(it.plan))e.plan=it.plan;
+        if(Object.hasOwn(it,'breakAlly')){if(it.breakAlly!==true)return null;e.breakAlly=true;}
+      }
       if(t==='freight')for(const k of ['source','every','months'])if(_num(it[k])!==null)e[k]=it[k];
       if(t==='cargo'&&_num(it.source)!==null)e.source=it.source;   /* LİMAN-HARİTA-SEÇİM.0: açık kargo limanı kayıtta / karşı teklifte korunur */
       if(t==='vassal'){if(_str(it.type)!==null)e.type=it.type;if(_str(it.war)!==null)e.war=it.war;}   // BETA-WAR-GOALS.0

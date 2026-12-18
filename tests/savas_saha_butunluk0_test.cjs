@@ -70,6 +70,53 @@ if (!tests.length || tests.includes('politika')) {
     }
   });
 }
+if (tests.includes('diplomasi')) {
+  test('yasal ittifak sonlandırma taahhüdü Save8 sonrası yalnız son ilanda bir kez uygulanır',()=>{
+    const h=world();
+    h.run(`A.intel={[B.id]:3,[C.id]:3};C.ai=false;
+      C.ally[B.id]=B.ally[C.id]=true;
+      A.res.ala=10000;A.res.etk=10000;
+      var p=warPrepareCreate(A,B.id,'boyun',{vtype:'akademik',war:'none'});
+      var answer=warCoalitionInvite(A,p.id,[{member:C.id,breakAlly:true,give:[{t:'res',r:'ala',v:100}]}],{human(m,o){globalThis.inv=o;return {ok:true}}});`);
+    assert.equal(h.run('p.ok'),true,h.run('JSON.stringify(p)'));
+    assert.equal(h.run('answer.results[0].result'),'pending',h.run('JSON.stringify(answer)'));
+    h.run('var res=A.res.ala,cr=C.res.ala,yes=executeDeal(inv);');
+    assert.equal(h.run('yes&&C.ally[1]&&A.res.ala===res&&!C.war[1]'),true);
+    h.run(`var v8=serialize();if(!deserialize(v8))throw Error('Save8');A=G.p;B=G.emps[1];C=G.emps[2];
+      var q=warCoalitionQuote(A,p.id),retry=warPrepareLaunch(A,p.id,q.stamp,'partial');`);
+    assert.equal(h.run('retry.ok'),true,h.run('JSON.stringify([q,retry])'));
+    assert.deepEqual(json(h,'[!!C.ally[B.id],!!C.war[B.id],A.res.ala-res,C.res.ala-cr]'),[false,true,-100,100]);
+    assert.equal(h.run("warPrepareLaunch(A,p.id,q.stamp,'partial').ok"),false);
+  });
+  test('koruma ve saldırmazlık fesih teklifiyle aşılamaz',()=>{
+    const h=world();
+    h.run(`A.intel={[B.id]:3,[C.id]:3};C.ally[B.id]=B.ally[C.id]=true;
+      var probe={draft:true,target:B.id,breakAlly:true};C.nap={[B.id]:G.day+30};
+      var nap=warSupportGate(C,A,probe);delete C.nap[B.id];C.overlord=B.id;
+      var sovereign=warSupportGate(C,A,probe);`);
+    assert.equal(h.run('nap.ok||sovereign.ok'),false);
+    assert.match(h.run('nap.why'),/saldırmazlık/);
+  });
+  test('bilinen askerî sınır, ters yönde izin, açılan izin ve görünmeyen engel',()=>{
+    const h=world();
+    h.run(`for(const s of G.sys){s.lanes=[];s.owner=-1;delete s.built;}
+      var X=G.sys[0],Y=G.sys[1],Z=G.sys[2],U=G.sys[3];
+      X.lanes=[1];Y.lanes=[0,2];Z.lanes=[1];U.lanes=[];
+      X.owner=Z.owner=A.id;Y.owner=B.id;
+      for(const s of [X,Y,Z])s.seen=[A.id];
+      var f=newFleet(A,X.id,[{c:'kor'}]);
+      A.passage={[B.id]:true};B.passage={};var block=shipmentRouteBlocker(A,f,Z.id,false);
+      var before=findPathAllowed(A,f,X.id,Z.id);
+      B.passage[A.id]=true;var legal=findPathAllowed(A,f,X.id,Z.id);delete B.passage[A.id];
+      X.lanes.push(U.id);U.lanes=[X.id,Z.id];Z.lanes.push(U.id);U.seen=[A.id];
+      var alternate=findPathAllowed(A,f,X.id,Z.id);X.lanes=[1];Y.seen=[];
+      var hidden=shipmentRouteBlocker(A,f,Z.id,false);`);
+    assert.equal(h.run('before===null&&block.includes(Y.name)'),true);
+    assert.deepEqual(json(h,'legal'),[1,2]);
+    assert.deepEqual(json(h,'alternate'),[3,2]);
+    assert.equal(h.run('!hidden.includes(Y.name)'),true);
+  });
+}
 if (tests.includes('saha')) {
   const saves=process.env.STARS_REAL_SAVES?.split(path.delimiter)||[];
   assert.equal(saves.length,2,'İki özel saha kaydının yerel yolunu verin');
