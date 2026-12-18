@@ -430,7 +430,7 @@ async function preferences(page,touch,width,height) {
   await use(gear,touch);
   await use(page.locator('#eventHudReset'),touch);
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('stars:eventHud')).position===null);
-  assert.equal(await page.locator('#eventHudOpacity').inputValue(),'20');
+  assert.equal(await page.locator('#eventHudOpacity').inputValue(),'50');
   await page.evaluate(()=>localStorage.setItem('stars:eventHud','{"position":[99,-1],"opacity":2}'));
   await page.reload();await page.evaluate(setup,{});await settle(page);
   const repaired=await measure(page);

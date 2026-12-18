@@ -139,7 +139,7 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
       try{
         await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2}]});
         const tooltip=p.getByRole('tooltip');await tooltip.waitFor({state:'visible'});
-        assert.match(await tooltip.innerText(),/seçilen bölüm/i);
+        assert.equal(await tooltip.innerText(),'Üyeler bölümü: temsil ağırlıkları, üye ihracı ve başkan seçimi önerileri.');
         const rect=await tooltip.boundingBox(),v=p.viewportSize();
         assert(rect.x>=0&&rect.y>=0&&rect.x+rect.width<=v.width+1&&rect.y+rect.height<=v.height+1);
         await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});

@@ -1,0 +1,7 @@
+PASS 301, 500 ve 1000 şablon, Save8, birleşim ve güvenli adet doğrulaması
+PASS Nötroniyum platformu +300, sahiplik devri, teknoloji ve yıkım
+[{"key":"platform","def":220,"orb":220,"hit":14.312848957270303,"hullLoss":14.312848957270035},{"key":"notron_kale","def":300,"orb":300,"hit":19.517521305368593,"hullLoss":19.517521305368064}]
+PASS Nötroniyum üssü ve normal platformun muharebede verdiği hasar
+[{"cls":"zir","pulsar":false,"sh":13500,"loss":9,"damage":7372.741699444174},{"cls":"hzir","pulsar":false,"sh":16750,"loss":9,"damage":6985.53561550337},{"cls":"zir","pulsar":true,"sh":13500,"loss":13,"damage":9834.372058828247},{"cls":"hzir","pulsar":true,"sh":16750,"loss":13,"damage":9834.372058828247}]
+PASS Hiperkalkan eşit alaşım ve filo sayısında normal ve pulsar muharebesi
+GEÇEN: 4 KALAN: 0

@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[SAVAŞ-SAHA-BÜTÜNLÜK0 · Sabit #128 ve C0, iki gerçek kayıt, muharebe, yorgunluk, koalisyon ve HUD kabulü. Sonuç KISMEN, taslak PR #129.](reports/codex/SAVAS-SAHA-BUTUNLUK0-SONUC.md)
+
 [EVENT-GORUNURLUK.0 · madde 62 (Claude, yayın yok; ürün kodu değişmedi): kök kanıtlanamadı — 844×390 yükleme, konum ve ölçek matrisinde kartlar çiziliyor; en olası aday kayıtlı HUD opaklığı %20 (çizgi #inbox dışında), doğrulama için saha değeri gerekli. Madde 62 açık.](reports/codex/EVENT-GORUNURLUK0-SONUC.md)
 [HUD-LOG-EVENT.0 · 49–53, kısa loglar ve sağ panelden bağımsız event konumu, 100/500 yerel relay 8/8 + 8/8, taslak PR #128.](reports/codex/HUD-LOG-EVENT0-SONUC.md)
 

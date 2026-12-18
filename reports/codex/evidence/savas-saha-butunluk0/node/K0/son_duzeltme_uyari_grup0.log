@@ -1,0 +1,11 @@
+PASS G1 0 / 1 / 24 farklı gizli kart: grup satırı yok / "1" / "24", sayı 0; tek tek borsa satırı yok; rozet gizli kartları saymaz · {"rows24":3}
+PASS G2 aynı key iki gizli kart tek sayılır (mevcut key|uid tekilleştirmesi); görünür yeni borsa uyarısı ☰ dışı ve kart olarak aynen
+PASS G3 gizli karar olayı ve küçültülmüş kart ayrı satır (sayı 1 / restoreModal); grup kararların arkasında
+PASS G4 grubu açmak kartları okunmuş yapmaz; Save8 ve RNG değişmez; Vazgeç hiçbir şeyi değiştirmez
+PASS G5 gruptan tek kart açmak yalnız o kartı mevcut openNote yoluyla tüketir (Borsa panosu o ilana odaklanır)
+PASS G6 30. gün gerçek yeni uyarı görünür kart; aynı anahtarlı gizli kart yer değiştirir, grup küçülür
+PASS G7 kayıt → yükleme: grup aynı; N = R = R2; grup açma kaydı değiştirmez
+PASS G8 eski geri çağrı: kart kayboldu / dünya değişti (kayıt yükleme) / aktör değişti → yanlış kart açılmaz
+PASS G9 HTML kaçışı: kart başlığı etiket olarak çalışmaz
+PASS G10 iki misafir: host'un gizli borsa kartları aynaya ve misafir grubuna girmez; misafir yalnız kendi yerel kartını görür · {"1":"💱 1 gizli borsa uyarısı","4":"💱 1 gizli borsa uyarısı"}
+GEÇEN: 10 KALAN: 0

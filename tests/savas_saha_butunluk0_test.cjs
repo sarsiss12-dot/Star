@@ -97,6 +97,26 @@ if (tests.includes('diplomasi')) {
     assert.equal(h.run('nap.ok||sovereign.ok'),false);
     assert.match(h.run('nap.why'),/saldırmazlık/);
   });
+  test('AI güçlü sadakat, yetersiz teklif ve uygulanabilir kaynak karşılığı',()=>{
+    const h=world();
+    h.run(`for(const e of [A,B,C])for(const k of ['min','ene','ala','etk','yiy','tuk'])e.res[k]=5000;
+      A.intel={1:3,2:3};C.intel={0:3,1:3};C.rel[A.id]=80;A.rel[C.id]=80;
+      C.ally[B.id]=B.ally[C.id]=true;C.ethics.ahl=3;
+      for(const s of G.sys)s.seen=G.emps.map(e=>e.id);
+      var site=G.sys[B.home].lanes.map(id=>G.sys[id]).find(s=>s.owner<0);
+      newFleet(C,site.id,Array.from({length:12},()=>({c:'kru'})));
+      var p=warPrepareCreate(A,B.id,'boyun',{vtype:'akademik',war:'none'});
+      var it={t:'warJoin',plan:p.id,target:B.id,breakAlly:true},pay=v=>({from:A.id,to:C.id,give:v?[{t:'res',r:'ala',v}]:[],want:[it],born:G.day,expires:G.day+60});
+      C.rel[B.id]=90;var loyal=aiRespond(C,pay(2500));
+      C.rel[B.id]=20;C.ethics.ahl=-3;var low=aiRespond(C,pay(0)),high=aiRespond(C,pay(2500));`);
+    const row=json(h,'({loyal:[loyal.v,loyal.why],low:[low.v,low.why],high:[high.v,high.why],before:[A.res.ala,C.res.ala,!!C.ally[B.id]]})');
+    console.log(JSON.stringify(row));
+    assert.equal(row.loyal[0],'red');
+    assert.match(row.loyal[1],/bağlı/);
+    assert.equal(row.low[0],'karsi');
+    assert.equal(row.high[0],'kabul');
+    assert.deepEqual(row.before,[5000,5000,true]);
+  });
   test('ayrılıkçıya doğrudan ilan, senyör izni ve Fetihle geri alma',()=>{
     const h=world();
     h.run(`var sys=G.sys.find(s=>s.owner===-1&&s.planets.length),p=sys.planets[0];
@@ -208,6 +228,7 @@ if (tests.includes('filo')) {
       setFleetTemplate(A,H,{kor:300},false);var joined=mergeFleetInto(A,F,[H]);
       var rng=RND_STATE;if(!deserialize(serialize()))throw Error('Save8');
       F=G.fleets.find(f=>f.id===fid);`);
+    if(base){assert.deepEqual(json(h,'valid'),[false,false,false]);return;}
     assert.deepEqual(json(h,'valid'),[true,true,true]);
     assert.deepEqual(json(h,'wrong'),[false,false,false,false,false]);
     assert.equal(h.run('overflow||!joined.ok||RND_STATE!==rng'),false);
@@ -228,6 +249,24 @@ if (tests.includes('filo')) {
     assert.deepEqual(json(h,'transfer'),[300,0,300,1]);
     assert.equal(h.run('noTech'),0);
     assert.deepEqual(json(h,'[saved,removed,RND_STATE===rng]'),[300,0,true]);
+  });
+  test('Nötroniyum üssü ve normal platformun muharebede verdiği hasar',()=>{
+    const values=[];
+    for(const key of ['platform','notron_kale']){
+      const h=world();h.sb.key=key;
+      h.run(`G.cfg.strategic=true;B.techs.m_zirh2=true;
+        var S=G.sys.find(s=>s.owner<0&&!s.ruin&&!s.nest&&!s.pulsar);
+        territoryOwnerSet(S,B.id);S.built={[key]:B.id};G.day=5;open(A,B);rndSeed(11);
+        var f=newFleet(A,S.id,Array.from({length:6},()=>({c:'zir'})));
+        var hull=f.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0),f0=warLedgerFind(0,1);G.day++;dailyTick(1);
+        var result={def:structDefense(S),orb:orbitDefenseAlive(S,B.id),hit:f0.metrics[0].damageTaken,
+          hullLoss:hull-f.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0)};`);
+      values.push({key,...json(h,'result')});
+    }
+    console.log(JSON.stringify(values));
+    assert.deepEqual(values.map(v=>v.def),[220,300]);
+    assert(values[1].hit>values[0].hit);
+    assert(values.every(v=>Math.abs(v.hullLoss-v.hit)<1e-8));
   });
   test('Hiperkalkan eşit alaşım ve filo sayısında normal ve pulsar muharebesi',()=>{
     const rows=[];
