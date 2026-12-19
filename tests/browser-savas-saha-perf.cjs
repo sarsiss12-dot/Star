@@ -83,6 +83,34 @@ async function pairedRuns(browser,base){
         return {daily,month,dailyCpuMs:c1-c0,monthCpuMs:c2-c1,endHash,loadedHash};
       }
       for(const arm of 'ABBA')await sample(arm);
+      if(process.env.STARS_PERF_PROFILE==='1'){
+        for(const arm of 'ABBA'){
+          const {page,session}=pages[arm];await page.bringToFront();
+          await page.evaluate(()=>{if(!deserialize(window.sahaPerfSave))throw Error('Save8');G.autoSave=false;G.speed=0;LOOP.on=false;});
+          await session.send('Profiler.enable');
+          for(const daily of [true,false]){
+            await session.send('Profiler.start');
+            const wall=await page.evaluate(step,{daily});
+            const {profile}=await session.send('Profiler.stop');
+            const nodes=new Map(profile.nodes.map(n=>[n.id,n])),self={},total={},stacks=new Map();
+            for(const n of profile.nodes)for(const child of n.children||[])stacks.set(child,n.id);
+            for(const [i,id] of (profile.samples||[]).entries()){
+              const dt=(profile.timeDeltas?.[i]||0)/1000;
+              const name=n=>n?.callFrame.functionName||'(anonim)';
+              const own=name(nodes.get(id));self[own]=(self[own]||0)+dt;
+              const seen=new Set();
+              for(let at=id;at!==undefined;at=stacks.get(at)){
+                const fn=name(nodes.get(at));if(seen.has(fn))continue;
+                total[fn]=(total[fn]||0)+dt;seen.add(fn);
+              }
+            }
+            const top=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,30);
+            console.log(JSON.stringify({size,arm,phase:daily?'day':'month',startHash,worldDays:daily?30:180,wall,self:top(self),total:top(total)}));
+          }
+          await session.send('Profiler.disable');
+        }
+        continue;
+      }
       for(const [block,order] of ['AAAA','ABBA','BAAB','ABBA','BAAB','AAAA'].entries()){
         for(const [slot,arm] of [...order].entries()){
           const row=await sample(arm);

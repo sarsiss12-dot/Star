@@ -64,7 +64,6 @@ function refreshReach(){
 const borderClaimCache = new WeakMap();
 function borderClaimRows(){
   const systems = G.sys;
-  if (systems.length < 500) return null;
   const cached = borderClaimCache.get(systems);
   // Aynı gün fetih, rollback ve yüklemede takvim tek başına yeterli değildir.
   if (cached && cached.geometry.length === systems.length){
@@ -80,8 +79,7 @@ function borderClaimRows(){
   const geometry = systems.map(s => ({system:s, x:s.x, y:s.y, reach:s._reach, owner:s.owner}));
   const sources = geometry.filter(s => !(s.owner < 0) && s.reach);
   const rows = [];
-  for (const target of geometry){
-    if (target.owner >= 0) continue;
+  const rowFor = target => {
     const row = [];
     for (const source of sources){
       const dx = source.x - target.x, dy = source.y - target.y;
@@ -94,15 +92,16 @@ function borderClaimRows(){
       }
       row.push(source.owner, d / reach);
     }
-    rows[target.system.id] = row;
-  }
-  borderClaimCache.set(systems, {geometry, rows});
-  return rows;
+    return row;
+  };
+  const claims = {rows, rowFor};
+  borderClaimCache.set(systems, {geometry, rows:claims});
+  return claims;
 }
 /* sahipsiz bir sistem kimin sınırları içinde kalıyor? */
 function claimOf(sys, rows){
   if (sys.owner >= 0) return sys.owner;
-  const candidates = rows && rows[sys.id];
+  const candidates = rows && (rows.rows[sys.id] ??= rows.rowFor(sys));
   if (!candidates) return influenceAt(sys.x, sys.y);
   let best = -1, bestScore = Infinity;
   // Çiftler: kaynak sahibi ve normalize mesafe. -Infinity çekirdek isabetidir.
