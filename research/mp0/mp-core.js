@@ -99,7 +99,7 @@ function fnv(text){let a=0x811c9dc5,b=0x01000193^0x5bd1e995;for(let i=0;i<text.l
    Bütünlük: SHA-256 (save8 ve gövdenin kanonik JSON'u) bozulma/yanlış dosyayı yakalar. Kimlik: kayıtta jeton YOK; her
    misafir için tuzlu SHA-256 özeti tutulur, yeniden katılırken misafirin cihazındaki jeton bu özetle doğrulanır.
    Host zaten oyunun otoritesidir; kayıt dosyasının kendisi bir imza değildir (belgede açıkça). */
-const PKG_FORMAT='stars-mp-save',PKG_VERSION=4,MAX_PKG=32e6,MAX_SAVE8=30e6;
+const PKG_FORMAT='stars-mp-save',PKG_VERSION=5,MAX_PKG=32e6,MAX_SAVE8=30e6;
 const K256=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
   0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
   0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
@@ -135,7 +135,7 @@ const ITEM_T=['res','cargo','peace','nap','pact','ally','intel','spynet','passag
 const WAR_VTYPE=['haracguzar','bekci','akademik'],WAR_VWAR=['none','defense','all'];
 const warItemOk=it=>it.t==='fedPeace'?onlyKeys(it,['t']):it.t==='vassal'?onlyKeys(it,['t','type','war'])&&WAR_VTYPE.includes(it.type)&&WAR_VWAR.includes(it.war):it.t==='landPromise'?onlyKeys(it,['t','sys','front'])&&int(it.sys,0,4095)&&int(it.front,1,2147483647):true;
 const warGoalOpts=c=>Array.isArray(c.targets)?{targets:c.targets.slice()}:typeof c.vtype==='string'?{vtype:c.vtype,war:c.war}:null;
-const warGoalArgs=c=>(c.targets===undefined||Array.isArray(c.targets)&&c.targets.length>=1&&c.targets.length<=256&&c.targets.every(n=>int(n,0,4095)))&&(c.vtype===undefined||WAR_VTYPE.includes(c.vtype))&&(c.war===undefined||c.vtype!==undefined&&WAR_VWAR.includes(c.war))&&!(c.targets!==undefined&&c.vtype!==undefined);
+const warGoalArgs=c=>(c.targets===undefined||warFetihTargetsValid(c.targets)&&c.targets.every(n=>int(n,0,4095)))&&(c.vtype===undefined||WAR_VTYPE.includes(c.vtype))&&(c.war===undefined||c.vtype!==undefined&&WAR_VWAR.includes(c.war))&&!(c.targets!==undefined&&c.vtype!==undefined);
 const transitItemOk=it=>onlyKeys(it,['t','term'])&&(!has(it,'term')||it.term==='five'||it.term==='permanent');
 const RES_K=['min','ene','yiy','ala','tuk','ara','etk'];
 const strategicCargoId=r=>typeof isStrategicResource==='function'?isStrategicResource(r):['nul','aet'].includes(r);
@@ -165,9 +165,10 @@ function validatePackage(input,o={}){
   const KEYS=['format','mpVersion','build','createdAt','saveId','session','diplomacy','display','save8','integrity'];
   if(!onlyKeys(pkg,KEYS)||KEYS.some(k=>!has(pkg,k)))return fail('fields');
   if(pkg.format!==PKG_FORMAT)return fail('format');
-  if(pkg.mpVersion!==PKG_VERSION)return fail('version');
+  // MP4 incl. the V2 roster extension is readable; only MP5 is exported.
+  if(pkg.mpVersion!==4&&pkg.mpVersion!==PKG_VERSION)return fail('version');
   const build=has(o,'build')?o.build:(typeof BUILD_ID==='string'?BUILD_ID:null);
-  const materialBuild=build==='96h10p58m2'&&typeof pkg.build==='string'&&/^96h10p(?:[6-9]|[1-4][0-9]|5[0-8]|25u1|27s1)$/.test(pkg.build);
+  const materialBuild=['96h10p58m2','96h10p58m2-kf1'].includes(build)&&typeof pkg.build==='string'&&/^96h10p(?:[6-9]|[1-4][0-9]|5[0-8]|25u1|27s1|58m2)$/.test(pkg.build);
   const sameSaveFormat=materialBuild||['96h10p41','96h10p42','96h10p43','96h10p44','96h10p45','96h10p46','96h10p47','96h10p48','96h10p49','96h10p50','96h10p51','96h10p52','96h10p53','96h10p54','96h10p55','96h10p56','96h10p57','96h10p58'].includes(build)&&typeof pkg.build==='string'&&(
     /^96h10p(?:[6-9]|[1-3][0-9]|40)$/.test(pkg.build)||['96h10p25u1','96h10p27s1'].includes(pkg.build)||
     build==='96h10p43'&&['96h10p41','96h10p42'].includes(pkg.build)||
@@ -842,15 +843,23 @@ function createHost(opts){
     warQuote:{keys:['kind','target','goal','targets','vtype','war'],ro:true,check:c=>int(c.target,0,63)&&typeof c.goal==='string'&&has(WAR_GOALS,c.goal)&&warGoalArgs(c),locate:(e,c)=>{const o=warTarget(e,c);return o?{o}:{err:'no-target'};},
       why:(e,at,c)=>warTarget(e,c)?null:'no-target',roots:()=>[],
       apply:(e,at,c)=>({ok:true,extra:warDeclarationPreview(e,G.emps[c.target],c.goal,warGoalOpts(c))})},
-    war:{keys:['kind','target','goal','targets','vtype','war'],check:c=>int(c.target,0,63)&&typeof c.goal==='string'&&has(WAR_GOALS,c.goal)&&warGoalArgs(c),/* BETA-WAR-GOALS.0: +hedef seçenekleri (eski anahtarlar protokolde kabul; gerçek arayüz yalnız iki hedef sunar) */locate:(e,c)=>{const o=warTarget(e,c);return o?{o}:{err:'no-target'};},
-      why(e,at,c){const o=warTarget(e,c);if(!o)return 'no-target';const p=warDeclarationPreview(e,o,c.goal,warGoalOpts(c));return p.ok?null:{code:'war',detail:p.blockers.slice(0,4).map(String)};},
+    war:{keys:['kind','target','goal','targets','vtype','war','stamp'],check:c=>int(c.target,0,63)&&typeof c.goal==='string'&&has(WAR_GOALS,c.goal)&&warGoalArgs(c)&&warRosterFieldValid(c.stamp),/* BETA-WAR-GOALS.0: +hedef seçenekleri (eski anahtarlar protokolde kabul; gerçek arayüz yalnız iki hedef sunar) */locate:(e,c)=>{const o=warTarget(e,c);return o?{o}:{err:'no-target'};},
+      why(e,at,c){const o=warTarget(e,c);if(!o)return 'no-target';const p=warDeclarationPreview(e,o,c.goal,warGoalOpts(c));if(!p.ok)return {code:'war',detail:p.blockers.slice(0,4).map(String)};
+        return (c.stamp!==undefined||c.targets?.length>WAR_FETIH_MAX)&&p.stamp!==c.stamp?{code:'war',detail:['Koşullar değişti. Güncel savaş önizlemesini yeniden onayla.']}:null;},
       roots:()=>[],
       apply(e,at,c){const o=G.emps[c.target];if(!warDeclarationAccess(e,o).ok)return false;
         const council=typeof councilBlocksWar==='function'&&councilBlocksWar(e,o),cb0=council?councilBlocksWar:null;
         const own=(m,cl)=>{if(remoteHuman(e))note(e.id,m,cl);};   // ilan edene özel iletiler; motorun kamu iletileri (gerekçesiz savaş…) host günlüğüne motorun yazdığı gibi
-        if(council){own('KONSEY YASAĞI: '+o.name+' korunuyor. Yine de saldırırsan konsey sana döner.','war');councilPunish(e);councilBlocksWar=()=>false;}
-        let ok;try{ok=declareWar(e,o);}finally{if(council)councilBlocksWar=cb0;}
-        if(!ok)return false;if(setWarGoal(e,o,c.goal,warGoalOpts(c)))own('Savaş hedefi: '+WAR_GOALS[c.goal].n,'war');return {ok:true,extra:{front:warLedgerFind(e.id,o.id)?.id||0}};}},
+        const open=()=>{
+          if(council){councilPunish(e);councilBlocksWar=()=>false;}
+          try{return declareWar(e,o);}finally{if(council)councilBlocksWar=cb0;}
+        };
+        const opts=warGoalOpts(c),custom=c.goal==='fetih'&&opts?.targets;
+        const ok=custom?warDeclareFetih(e,o,opts,warDeclarationPreview(e,o,c.goal,opts),open):open();
+        if(!ok)return false;
+        if(council)own('KONSEY YASAĞI: '+o.name+' korunuyor. Konsey cezası uygulandı.','war');
+        if(custom||setWarGoal(e,o,c.goal,opts))own('Savaş hedefi: '+WAR_GOALS[c.goal].n,'war');
+        return {ok:true,extra:{front:warLedgerFind(e.id,o.id)?.id||0}};}},
     /* ittifakı sonlandır (canEndAlliance / endAlliance), ticaret anlaşmasını feshet (tek oyunculu unpactYes satırları),
        ambargo (setEmbargo), hediye (tek oyunculu giftDo satırları) */
     endAlliance:{say:'actor',keys:['kind','target'],check:c=>int(c.target,0,63),locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},
@@ -973,7 +982,7 @@ function createHost(opts){
         const A=G.emps[r.from];if(!dipParty(A)||!dipParty(e))return 'invalid';
         if(r.link&&c.action==='accept'){const O=D.offers.find(x=>x.id===r.link);if(!O||O.status!=='mediating')return 'closed';const m=O.med;   /* MP-DIPLO5 NF-6: ikinci aşama — diğer savaşanın onayı */
           const g=peaceWithFinalGate(O);if(!g.ok)return {code:'quote',detail:[PW_PUBLIC]};return null;}   /* MP-SYNC-FED.0 S1: aynı kapı; D'ye genel neden */
-        if(c.action==='accept'){const q=dq(dipOffer(r));if(!q.ok)return {code:'quote',detail:dipReasons(q,A)};
+        if(c.action==='accept'){if(warSupportOfferStale(r))return {code:'quote',detail:[WAR_SUPPORT_REAPPROVAL]};const q=dq(dipOffer(r));if(!q.ok)return {code:'quote',detail:dipReasons(q,A)};
           const pv=r.prev&&D.offers.find(x=>x.id===r.prev),ag=dipAssetGate({want:r.want},A,e,new Set(pv&&pv.from===e.id?pv.give.map(i=>dealItemKey(i)):[]));if(ag)return ag;}return null;},   /* MP-TECHLUX.0: istihbarat şartı kabulde de */
       roots:()=>[],
       apply(e,{r},c){const A=G.emps[r.from];
@@ -1322,7 +1331,7 @@ function createHost(opts){
     return out;
   }
   /* WAR-COALITION.0 yardımcıları: hedef seçenekleri, şart maddeleri, MP teklifi ↔ hazırlık daveti */
-  function coalOptsOk(c){return (c.targets===undefined||Array.isArray(c.targets)&&c.targets.length<=256&&c.targets.every(id=>int(id,0,100000)))&&(c.vtype===undefined||typeof c.vtype==='string'&&has(VASSAL_TYPES,c.vtype))&&(c.war===undefined||['none','defense','all'].includes(c.war));}
+  function coalOptsOk(c){return (c.targets===undefined||warFetihTargetsValid(c.targets)&&c.targets.every(id=>int(id,0,4095)))&&(c.vtype===undefined||typeof c.vtype==='string'&&has(VASSAL_TYPES,c.vtype))&&(c.war===undefined||['none','defense','all'].includes(c.war));}
   function coalOptsOf(c){return c.goal==='fetih'&&Array.isArray(c.targets)?{targets:c.targets.slice()}:c.goal==='boyun'&&c.vtype?{vtype:c.vtype,war:c.war}:null;}
   function coalTermsOk(l){return Array.isArray(l)&&l.length<=6&&l.every(i=>plain(i)&&(i.t==='passage'&&onlyKeys(i,['t'])||i.t==='res'&&onlyKeys(i,['t','r','v'])&&DIP_RES.includes(i.r)&&int(i.v,1,10000000)));}
   function coalPlanOf(r){const o=dipOffer(r),j=(o.give||[]).concat(o.want||[]).find(i=>i.t==='warJoin'&&i.plan);return j?warPreparation(j.plan):null;}
@@ -1496,7 +1505,7 @@ else if([[a,b,r.give],[b,a,r.want]].some(([giver,taker,items])=>items.some(it=>i
         for(const [giver,taker,items] of [[a,b,r.give],[b,a,r.want]])for(const it of items)if(it.t==='warOn'&&it.until!==undefined&&giver.ai===false){const g=warPledgeGate(giver,taker,it);if(!g.ok){dipNotify(giver.id,'Teklif geçersizleşti — Savaş sözü: '+g.why,'war');dipNotify(taker.id,'Teklif geçersizleşti — '+r.why+': '+g.why,'war');}}}
 else if([[a,b,r.give],[b,a,r.want]].some(([giver,taker,items])=>items.some(it=>it.t==='peaceWith'&&it.front!==undefined&&peaceWithFront(giver,G.emps[it.target])!==it.front))){r.status='invalid';r.finished=G.day;r.why='Barıştırma: savaş başka yolla bitti';   /* MP-DIPLO5 NF-6 */
         dipNotify(r.from,'Teklif geçersizleşti — '+r.why,'war');dipNotify(r.to,'Teklif geçersizleşti — '+r.why,'war');}
-else if(warSupportOfferStale(r)){r.status='invalid';r.finished=G.day;r.why='Savaş şartları değişti; yeni davet gerekli';
+else if(warSupportOfferStale(r)){r.status='invalid';r.finished=G.day;r.why=WAR_SUPPORT_REAPPROVAL;
         dipNotify(r.from,r.why,'war');dipNotify(r.to,r.why,'war');}
 else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it))){r.status='invalid';r.finished=G.day;r.why='Bu anlaşma artık yürürlükte';   // ör. barış başka teklifle imzalandı
         dipNotify(r.from,'Teklif geçersizleşti — anlaşma zaten yürürlükte');dipNotify(r.to,'Teklif geçersizleşti — anlaşma zaten yürürlükte');}}

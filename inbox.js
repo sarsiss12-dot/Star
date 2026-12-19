@@ -50,7 +50,7 @@ const DiplomaticInbox = {
       /* END MP.7.5 INBOX */
       /* P59-BORSA-İLAN.0 R1: eski kayıttan gelen bekleyen anlaşmada siyasi bağlam dışı anlık normal mal / ticari haraç kalıcı olarak
          uygulanamaz → kayıt gerekçesiyle geçersiz, kart kalkar (stok aktarımı ya da sessiz yeniden yazım yok). Ucuz madde denetimi; quote yok. */
-      {const dd=this.deal(r),why=dd&&warSupportOfferStale(dd)?'Savaş şartları değişti; yeni davet gerekli':dd&&typeof dealInstantGoodsIssue==='function'?dealInstantGoodsIssue((dd.give||[]).concat(dd.want||[])):null;
+      {const dd=this.deal(r),why=dd&&warSupportOfferStale(dd)?WAR_SUPPORT_REAPPROVAL:dd&&typeof dealInstantGoodsIssue==='function'?dealInstantGoodsIssue((dd.give||[]).concat(dd.want||[])):null;
        if(why){r.status='invalid';r.why=why;r.finished=G.day;G.inbox=(G.inbox||[]).filter(n=>n.uid!==r.note?.uid);continue;}}
       if(this.deal(r))continue; // quote only on inspection/commit, not every daily tick
       const gate=this.gate(r);if(gate.terminal){r.status=gate.status||'invalid';r.why=gate.why;r.finished=G.day;}
@@ -71,7 +71,7 @@ const DiplomaticInbox = {
     if(r.kind==='fedagenda')return no('Bilgilendirme — Federasyon gündem kuyruğunu incele',true,'accepted');
     if(r.kind==='fedfoundResult')return no('Kuruluş sonucu — karar Federasyon bölümünde',true,'accepted');
     if(r.kind==='fedfound'){const p=fedFoundGet(r.note?.data);return p&&fedFoundRecordRevision(r)===(p.revision||0)&&p.members.includes(G.p.id)&&p.by!==G.p.id&&p.status==='pending'&&p.expires>G.day&&p.replies[G.p.id]?.status==='pending'?{ok:true}:no('Davet sonuçlandı veya geçersiz',true,p?.replies[G.p.id]?.status==='accepted'?'accepted':'invalid');}
-    const offer=this.deal(r);if(offer){const q=dealQuote(offer);return {ok:q.ok,why:q.reasons?.join(' · ')||'',quote:q};}
+    const offer=this.deal(r);if(offer){if(warSupportOfferStale(offer))return no(WAR_SUPPORT_REAPPROVAL,true);const q=dealQuote(offer);return {ok:q.ok,why:q.reasons?.join(' · ')||'',quote:q};}
     if(r.kind==='submit'){
       if(isVassal(o))return no('Gönderen artık bağımsız değil',true);
       const q=aiProtection(o,G.p);return q.ok&&o.res.etk>=VASSAL_SEEK_COST?{ok:true}:no(q.why||'Gönderenin Etkisi yetersiz');

@@ -1,9 +1,9 @@
 {
   "phase": "OZEL-MATERYALLER-V2",
-  "build": "96h10p58m2",
+  "build": "96h10p58m2-kf1",
   "scope": "github-runtime-only",
   "save_version": 8,
-  "pwa_cache": "stars-v96h10p58m2",
+  "pwa_cache": "stars-v96h10p58m2-kf1",
   "parent_commit": "31b3f56f60236cbb06458c2b33088f1b7fc6de9c",
   "parent_zip_sha256": "b259c00c90987d9e33e45909882cf9868003ee583eaf901100f0215df62d0022",
   "file_count": 19,
@@ -15,18 +15,18 @@
     "commerce-ui.js": "00417a636b8a178ab0be033698b9f51aca4aed88bdf5354eb76e140dbc68a2e5",
     "commerce.js": "1d44ff45de7b5bfe680e9a55a6cf46c6e98d2fff5d7d56d865958d5af66fb650",
     "construction.js": "1e95496172a39e99c1bb12f4b7fb88c84ec7bfdc14bf2116fbba79e67d5c18f4",
-    "diplomacy.js": "1e043221476e686f386a61c1048b18dd7c23595bebd036be3c8155ed507af893",
+    "diplomacy.js": "e56ca8182a5f1da92d76ac74db18c152fb873c059f5fcae894ca229b377ef135",
     "economic-ledger.js": "9e4957717963ad448286dfa4e9ab31acce29c842c90f00be5ef51e2d1d088769",
     "economy-ui.js": "68025b1bb388188435a51cca2319e92e7eb9ec6517b4e3c8437f335e2916763f",
-    "economy.js": "5d4eacac554190065af795a460f13ffadddfdd5721ad72a4a90b5406fc4b4423",
-    "inbox.js": "853a4a144dd2ecf91ecb06297a826c31f76c8da5036c4501e5a0c22ae532d17a",
+    "economy.js": "a382965a943865eb4e935bbbf9ef01af6e7cf1ebf3d039552c4a678b528732b9",
+    "inbox.js": "c51bf0f011899fa7ccf4701e970532e42b36d85547a909bc5fe69e28227fce9b",
     "index.html": "20ea2b4edd0eea8ca998c39bdd87005d1b04a7126da191e39f13604599c9aaec",
-    "main.js": "d08867903579b89dff00acc0467671b077ee8d5a47245cd68a96554c7d28f525",
+    "main.js": "ac180f5f6e5a3fc9ccc2ce6ea80ce164e4fd22399bbfb48219ebc87c81015de7",
     "manifest.json": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310",
     "map.js": "0ea635215fe1d6e8a4698aaff58aeead1634fe72c0730dde1312bf5e909220e9",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
-    "sw.js": "ffe95c7a33f5e132adaf420e9866f0809258af1ca2336c3b162e33bc5e0fb33d",
-    "ui.js": "aac577e90be2fe0da83048a072ea41fdc913bbb91cdf33112eb822931f3c512d"
+    "sw.js": "c4b8a24d1be45c2837450f7fc6a9e07f3104fda5fc8ae5b1fd3de755762155b7",
+    "ui.js": "81478a8e55f6b1df468ccbfa341bce42a2fefb7ca65cfb13a31f0420a3aa366a"
   },
   "description": "p58 yayın adayı: PR #87 stratejik kaynak pilotu (Nulllit / Aether yatağı, çıkarma, fiziksel stratejik kargo, Hiperkalkan Zırhlısı, Aether Reaktörü) + PR #88 STRATEJİK-TALEP.1 AI talebi (önkoşul araştırması, satıcı ilanı, yakın liman çifti, mineral ufku) + p57 geri dönüş kaydı için ekonomi defteri uyumu."
 }

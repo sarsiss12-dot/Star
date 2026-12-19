@@ -14,8 +14,7 @@
    A9  düşmanca Save8 (sahte _reach / sahip / stok / ticaret bağı): çökme yok, sahte sınır yok, stok sonlu, yükleme RNG çekmez
    A10 ay ortası lüks hakkını veren elenir: hak ve günlük ay sonuna kadar kayıttaki gibi (yükleme erken silmez)
    A11 eski MP host kaydı: federasyon reformu haberi UI.instInfoRows'u çökertmez (K0 TypeError)
-   A7  Kapı B negatif kontrol (BLOKE kanıtı): ay ortası motorun setFocus'u (Garnizon) — kaydedilmeyen _reach yüzünden R'de claimOf /
-       canEnter N'den farklı. Bu fark bu fazda KAPANMADI (Save8'de alan yok; yeni alan kullanıcı kararı); test farkın VARLIĞINI sabitler. */
+   A7  Ay ortası garnizon değişiminde sahiplik ve giriş N/R/R2 aynı kalır. */
 const assert=require('assert/strict'),crypto=require('crypto'),path=require('path'),{runtime}=require('./helpers/runtime');
 const ROOT=process.env.STARS_ROOT?path.resolve(process.env.STARS_ROOT):path.resolve(__dirname,'..');let pass=0,fail=0;
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
@@ -25,7 +24,7 @@ function load(raw){const h=runtime({root:ROOT});h.sb.S=raw;assert.equal(h.run('d
 const steps=(h,days)=>{for(let i=0;i<days*2;i++)h.run(STEP);};
 const reach=h=>h.run('G.sys.map(s=>s._reach).join(",")');
 const st=h=>[sha(h.run('serialize()')),h.run('RND_STATE'),reach(h)];
-function test(name,fn){try{fn();pass++;console.log('PASS '+name);}catch(e){fail++;console.log('FAIL '+name+'\n'+String(e&&e.stack||e).slice(0,1400));}}
+function test(name,fn){if(process.env.STARS_SAVE8_CASE&&!name.startsWith(process.env.STARS_SAVE8_CASE+' '))return;try{fn();pass++;console.log('PASS '+name);}catch(e){fail++;console.log('FAIL '+name+'\n'+String(e&&e.stack||e).slice(0,1400));}}
 
 test('A1 N / R / R2 kilit adım: orta / 6 AI, 3 tohum, ay 8 + 15,5 gün kayıt, 75 gün her yarım gün Save8 + RNG, ay sonundan sonra _reach',()=>{
   for(const seed of [11,23,42]){const N=fresh(seed,'orta',6);steps(N,8*30+15.5);const raw=N.run('serialize()');
@@ -145,7 +144,7 @@ test('A11 eski MP host kaydı (p36, federasyon reformu haberi): UI.instInfoRows 
   const rows=JSON.parse(R.run('JSON.stringify(UI.instInfoRows().filter(x=>/:reformComplete:/.test(x.key)))'));
   assert.ok(rows.length>=1,'reform haberi kartı');assert.match(rows[0].sub,/ · /,'federasyon · tür');
 });
-test('A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / canEnter N\'den farklı (_reach kaydedilmiyor; BLOKE)',()=>{
+test('A7 ay ortası Garnizon odağı → claimOf / canEnter, bayt ve RNG N/R/R2 eşdeğer',()=>{
   let found=null;
   for(const seed of [11,123,42]){const N=fresh(seed,'ulu',9);steps(N,120*30+10.5);
     const pick=JSON.parse(N.run(String.raw`JSON.stringify((()=>{const stale=G.sys.map(s=>s._reach);
@@ -156,10 +155,17 @@ test('A7 Kapı B negatif kontrol: ay ortası Garnizon odağı → R claimOf / ca
           const b0=claimOf(u);sys._reach=r1;const b1=claimOf(u);sys._reach=stale[sys.id];if(b0!==b1){f=[e.id,sys.id,c.p,u.id];break;}}if(f)break;}}
       for(const [x,ds] of keep)['_powAt','_powC','_pressAt','_press'].forEach((k,i)=>{if(ds[i])Object.defineProperty(x,k,ds[i]);else delete x[k];});return f;})())`));
     if(!pick)continue;assert.equal(N.run(`setFocus(G.emps[${pick[0]}],G.sys[${pick[1]}],G.sys[${pick[1]}].planets[${pick[2]}],'garnizon')`),true);
-    const raw=N.run('serialize()'),R=load(raw);assert.equal(R.run('serialize()'),raw,'Save8 aynı (fark yalnız kaydedilmeyen _reach)');
+    const raw=N.run('serialize()'),R=load(raw),R2=load(R.run('serialize()'));
     const look=h=>h.run(`JSON.stringify([claimOf(G.sys[${pick[3]}]),G.emps.filter(e=>!e.dead&&!e.wild&&!e.crisisSide).map(e=>canEnter(e,G.sys[${pick[3]}])?1:0).join('')])`);
-    found={seed,pick,N:look(N),R:look(R)};break;}
-  assert(found,'kontrollü aday bulundu');assert.notEqual(found.R,found.N,'kaydedilmeyen _reach: R sahiplik / giriş N\'den farklı (BLOKE kanıtı)');
+    found={seed,pick,N:look(N),R:look(R),R2:look(R2)};
+    for(const arm of [R,R2]){
+      assert.equal(arm.run('serialize()'),raw,'Save8 baytları');
+      assert.equal(arm.run('RND_STATE'),N.run('RND_STATE'),'RNG');
+    }
+    break;}
+  assert(found,'kontrollü aday bulundu');
   console.log('  '+JSON.stringify(found));
+  assert.equal(found.R,found.N,'ilk yüklemede giriş ve sınır');
+  assert.equal(found.R2,found.N,'ikinci yüklemede giriş ve sınır');
 });
 console.log(`GEÇEN: ${pass} KALAN: ${fail}`);if(fail)process.exitCode=1;

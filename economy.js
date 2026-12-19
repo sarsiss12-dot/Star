@@ -17,7 +17,10 @@ function setFocus(e, sys, pl, key){
   if (!col || pl.owner !== e.id || !FOCUS[key]) return false;
   if ((col.fcd||0) > 0 || col.f === key) return false;
   if (hasCivic(e,'oneparty') && col.fSet) return false;   // Tek Parti: odak kalıcı
+  const changesReach = !!focusOf(col).e.defFlat !== !!FOCUS[key].e.defFlat;
   col.f = key;
+  // Odak bir oyuncu emridir. Garnizon sınırı, kayıt yüklemesi beklenmeden uygulanır.
+  if (changesReach) sys._reach = borderReach(sys);
   /* FAZ 63: ODAK ARTIK OTO-İNŞAYI AÇMAZ.
      Odak yalnız üretim çarpanı verir; otomatik inşa ayrı bir
      karardır (col.auto) ve gezegen panelindeki kendi anahtarıyla

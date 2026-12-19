@@ -94,6 +94,9 @@ function borderClaimRows(){
     }
     return row;
   };
+  if (systems.length >= 500) for (const target of geometry){
+    if (target.owner < 0) rows[target.system.id] = rowFor(target);
+  }
   const claims = {rows, rowFor};
   borderClaimCache.set(systems, {geometry, rows:claims});
   return claims;
@@ -2723,7 +2726,7 @@ function fedRestoreAgenda(f){
   const o=r.options;if(!o||typeof o!=='object'||Array.isArray(o))return null;
   const opts={};for(const k of ['target','sponsor','applicant'])if(o[k]!==undefined){if(!Number.isInteger(o[k])||!G.emps[o[k]])return null;opts[k]=o[k];}
   for(const k of ['kind','type','field','value','goal','vtype','war'])if(o[k]!==undefined){if(typeof o[k]!=='string'||o[k].length>32)return null;opts[k]=o[k];}if(o.repeal!==undefined)opts.repeal=!!o.repeal;
-  if(o.targetFed!==undefined){if(!Number.isSafeInteger(o.targetFed)||o.targetFed<0)return null;opts.targetFed=o.targetFed;}if(o.targets!==undefined){if(!Array.isArray(o.targets)||o.targets.length>WAR_FETIH_LIMIT||o.targets.some(n=>!Number.isSafeInteger(n)||!G.sys[n]))return null;opts.targets=o.targets.slice();}   // BETA-WAR-GOALS.0
+  if(o.targetFed!==undefined){if(!Number.isSafeInteger(o.targetFed)||o.targetFed<0)return null;opts.targetFed=o.targetFed;}if(o.targets!==undefined){if(!warFetihTargetsValid(o.targets)||o.targets.some(n=>!G.sys[n]))return null;opts.targets=o.targets.slice();}   // BETA-WAR-GOALS.0
   if(r.kind==='law'&&!Object.hasOwn(FED_LAWS,r.law)&&!Object.hasOwn(FED_INNER_LAWS,r.law)||r.kind==='motion'&&!Object.hasOwn(FED_MOTIONS,opts.kind)||r.kind==='application'&&(!Number.isInteger(opts.applicant)||!Number.isInteger(opts.target)||!Number.isInteger(opts.sponsor)||opts.applicant!==r.by||opts.target!==opts.applicant)||r.kind==='war'&&!Number.isInteger(opts.target))return null;
   if(r.defenseFront!==undefined&&(!Number.isSafeInteger(r.defenseFront)||r.defenseFront<1||r.kind!=='motion'||opts.kind!=='joinWar'))return null;
   ids.add(r.id);return keepOrder(r,{...(r.defenseFront?{defenseFront:r.defenseFront}:{}),id:r.id,by:r.by,kind:r.kind,law:r.kind==='law'?r.law:r.kind==='war'?'warPermit':'motion',options:opts,key:fedAgendaKey(r.kind,r.law,opts),created:r.created,expires:r.expires,status:r.status,...(typeof r.why==='string'?{why:r.why.slice(0,240)}:{}),...(Number.isFinite(r.updated)?{updated:r.updated}:{}),...(typeof r.vote==='string'?{vote:r.vote.slice(0,40)}:{}),...(Number.isInteger(r.position)&&r.position>0&&r.position<=12?{position:r.position}:{}),options:keepOrder(o,opts)});};
@@ -4697,10 +4700,14 @@ function setWarGoal(e, foe, key, opts=null){
   if (opts && !custom) return false;
   const claim = custom && custom.targets ? warFetihClaimCost(e, foe, custom.targets) : 0;   // SAHA-ENTEGRE.0: talep bedeli (AI: 0)
   const base = hasPerk(e,'freeWar') ? 0 : G2.etk;
-  if ((e.res.etk || 0) < base + claim) return false;
-  if (base + claim) e.res.etk -= base + claim;
+  return applyWarGoal(e,foe,key,custom,base+claim);
+}
+function applyWarGoal(e,foe,key,custom,cost){
+  if ((e.res.etk || 0) < cost) return false;
+  if (cost) e.res.etk -= cost;
   e.wg = e.wg || {};
-  const extra = G2.setup ? G2.setup(e, foe) : {};
+  const setup=WAR_GOALS[key].setup;
+  const extra=setup?WAR_GOALS[key].setup(e,foe):{};
   e.wg[foe.id] = Object.assign({t:key, start:G.day}, extra, custom || {});
   warLedgerGoal(warLedgerFind(e.id,foe.id), e.id);
   return true;
@@ -10857,7 +10864,29 @@ function warDeclarationPreview(actor,target,key,opts=null){
   }
  }
  for(const base of [{e:actor,enemy:target,side:'attack'},{e:target,enemy:actor,side:'defense'}])for(const id of Object.keys(base.e.ally||{})){const e=G.emps[+id];if(e&&base.e.ally[id]&&e.ally[base.e.id]&&knownAllianceBond(actor,base.e,e))add(e,base.enemy,base.side,'İttifak: ayrı gönüllü yardım veya savaş taahhüdü gerekli',false);}
- p.certain.sort((a,b)=>a.id-b.id);p.conditional.sort((a,b)=>a.id-b.id);warPure(()=>warPreviewExtend(p,actor,target,key,opts));p.ok=!p.blockers.length;p.signature=JSON.stringify(p);return p;   // BETA-WAR-GOALS.0
+ p.certain.sort((a,b)=>a.id-b.id);p.conditional.sort((a,b)=>a.id-b.id);warPure(()=>warPreviewExtend(p,actor,target,key,opts));p.ok=!p.blockers.length;p.signature=JSON.stringify(p);p.stamp=warStampHash(p.signature);return p;   // BETA-WAR-GOALS.0
+}
+
+
+// İlan, seçilmiş hedef ve Etki tahsilatı tek işlem. Savaşın başlamasıyla
+// kesilen sensör paylaşımı, önceden yetkili olarak onaylanmış bedeli değiştirmez.
+function warDeclareFetih(actor,target,opts,preview,open){
+ if(!preview.ok||!preview.goal?.targets||_dealTxActive||_warLaunchBuffer||G._sideBuf)return false;
+ const goal=warGoalOptions(actor,target,'fetih',opts);
+ if(!goal||goal.targets.some((id,i)=>preview.goal.targets[i]?.id!==id)||preview.goal.targets.length!==goal.targets.length)return false;
+ const tx=dealTxBegin();
+ let buffer;
+ try{
+  G._sideBuf=[];
+  G._dealAuth=true;
+  if(!open())throw Error('Savaş açılamadı');
+  if(!warLedgerFind(actor.id,target.id)||goal.targets.some(id=>G.sys[id]?.owner!==target.id)||
+     !applyWarGoal(actor,target,'fetih',goal,preview.cost))throw Error('Fetih şartları değişti');
+  buffer=G._sideBuf;commitSideBuffer(buffer);delete G._sideBuf;
+ }catch{dealTxRollback(tx);return false;}
+ finally{dealTxRestoreAuth(tx);}
+ flushSideBuffer(buffer);
+ return true;
 }
 
 /* 96G.1: clauses belong to the existing subject relationship. Talks refer to
@@ -11119,9 +11148,11 @@ function sealWarSupportOffer(offer){
   });
   return {...offer,give:seal(offer.give),want:seal(offer.want)};
 }
+const WAR_SUPPORT_REAPPROVAL='Savaş tarafı onayı eksik veya güncelliğini yitirmiş. Yeni davet gerekli.';
 function warSupportOfferStale(offer){
   return offer.give.concat(offer.want).some(it=>{
-    if(it.t!=='warJoin'||it.roster===undefined)return false;
+    if(it.t!=='warJoin'||!it.front)return false;
+    if(it.roster===undefined)return true;
     const f=G.warLedger?.fronts.find(x=>x.id===it.front);
     return !f||it.roster!==activeSupportRoster(f);
   });
@@ -11444,13 +11475,27 @@ const WAR_GOAL_MAIN=['fetih','boyun'],WAR_FETIH_MAX=5;
    hedef artan Etki bedeli (10 + 5×sıra + 6×koloni) öder; başkent +60 (isyancının eski egemeni için — foe.sundered===e.id — bedelsiz:
    "İsyanı Bastır"). AI eski kuralla en çok 3 başkent dışı hedef seçtiğinden bedeli 0 kalır (Save8 / RNG aynı). WAR_FETIH_LIMIT ağ /
    kayıt güvenlik tavanıdır, oyun sınırı değil. */
-const WAR_FETIH_LIMIT=256;
+// Şu an açık en büyük galaksi 500 sistem. Emir ve kayıt aynı tavanı kullanır.
+const WAR_FETIH_LIMIT=500;
+function warFetihTargetsValid(targets){
+ return Array.isArray(targets)&&targets.length>0&&targets.length<=WAR_FETIH_LIMIT&&
+  targets.every(id=>Number.isSafeInteger(id)&&id>=0)&&new Set(targets).size===targets.length;
+}
+function warFetihColonyCount(e,s,foe,visible){
+ // Sayı ve Etki fiyatı aynı yetkili gezegen görünümüne dayanır.
+ if(!e.ai&&(!s.surv.includes(e.id)||!(visible?visible.has(s.id):pVis(s))))return 0;
+ return s.planets.filter(p=>p.col&&p.owner===foe.id).length;
+}
+function warFetihRemoteVision(e){
+ return !e.ai&&e!==G.p?warPure(()=>humanVisionContext(e).visible):null;
+}
 function warFetihReclaim(e,foe){return !!(e&&foe&&foe.sundered===e.id);}
 function warFetihClaimCost(e,foe,targets){
  if(!e||!foe||!Array.isArray(targets))return 0;
  if(warFetihReclaim(e,foe))return 0;   /* SAHA-GÜVENCE.1: İsyanı Bastır — koptuğu devlete karşı bütün hedefler bedelsiz (arayüz metniyle aynı; eskiden 6. hedeften sonrası ücretliydi) */
+ const visible=targets.length>WAR_FETIH_MAX?warFetihRemoteVision(e):null;
  let c=0;targets.forEach((id,i)=>{const s=G.sys[id];if(!s)return;
-  if(i>=WAR_FETIH_MAX)c+=10+5*(i-WAR_FETIH_MAX)+6*s.planets.filter(p=>p.col&&p.owner===foe.id).length;
+  if(i>=WAR_FETIH_MAX)c+=10+5*(i-WAR_FETIH_MAX)+6*warFetihColonyCount(e,s,foe,visible);
   if(id===foe.home&&!warFetihReclaim(e,foe))c+=60;});
  return Math.round(c);
 }
@@ -11481,8 +11526,9 @@ function warFetihCandidates(e,foe,opt){
  /* SAHA-ENTEGRE.0: 12 aday kesimi kalktı (sıra aynı: AI'nın ilk 3 seçimi değişmez). opt.capital: insan seçimi başkenti de içerir
     (tek sistemli / isyancı devlet hedeflenebilir); AI varsayılanı başkentsiz eski liste. */
  const cap=!!(opt&&opt.capital);
- const mine=G.sys.filter(s=>s.owner===e.id),near=s=>Math.min(9e9,...mine.map(x=>dist(x,s))),known=warHumanKnownOwners(e);
- return G.sys.filter(s=>(cap||s.id!==foe.home)&&warGoalSees(e,s,foe,known)).map(s=>({id:s.id,name:s.name,col:s.planets.filter(p=>p.col&&p.owner===foe.id).length,d:near(s),capital:s.id===foe.home}))
+ const mine=G.sys.filter(s=>s.owner===e.id),known=warHumanKnownOwners(e),visible=warFetihRemoteVision(e);
+ const near=s=>{let best=9e9;for(const x of mine)best=Math.min(best,dist(x,s));return best;};
+ return G.sys.filter(s=>(cap||s.id!==foe.home)&&warGoalSees(e,s,foe,known)).map(s=>({id:s.id,name:s.name,col:warFetihColonyCount(e,s,foe,visible),d:near(s),capital:s.id===foe.home}))
   .sort((a,b)=>a.d-b.d||a.id-b.id);
 }
 /* SAHA-ENTEGRE.0: insan seçimi için en çok hedef = bilinen bütün sistemler (başkent dahil). */
@@ -11499,9 +11545,9 @@ function warVassalGoalTerms(type,war){
 function warGoalOptions(e,foe,key,opts){
  if(!opts||typeof opts!=='object'||Array.isArray(opts)||!WAR_GOAL_MAIN.includes(key))return null;
  if(key==='fetih'){
-  const t=opts.targets;if(!Array.isArray(t)||!t.length||t.length>WAR_FETIH_LIMIT||new Set(t).size!==t.length)return null;
-  const ok=new Set(warFetihCandidates(e,foe,{capital:true}).map(x=>x.id));   /* SAHA-ENTEGRE.0: başkent dahil bilinen her sistem */
-  if(t.some(id=>!Number.isSafeInteger(id)||!ok.has(id)))return null;
+  const t=opts.targets;if(!warFetihTargetsValid(t))return null;
+  const known=warHumanKnownOwners(e);
+  if(t.some(id=>!warGoalSees(e,G.sys[id],foe,known)))return null;
   return {v:2,targets:t.slice()};
  }
  const terms=warVassalGoalTerms(opts.vtype,opts.war);
@@ -11955,8 +12001,8 @@ function warCommitStale(p,c,roster=null){
 }
 function warRosterFieldValid(v){return v===undefined||typeof v==='string'&&/^c[0-9a-z]+-[0-9a-z]+-[0-9a-z]+$/.test(v)&&v.length<=32;}
 function warCoalitionFieldsValid(p){
- if(p.opts!==undefined&&(!p.opts||typeof p.opts!=='object'||(p.goal==='fetih'?!(Array.isArray(p.opts.targets)&&p.opts.targets.length>=1&&p.opts.targets.length<=WAR_FETIH_LIMIT&&p.opts.targets.every(id=>Number.isSafeInteger(id)&&G.sys[id])):p.goal==='boyun'?!warVassalGoalTerms(p.opts.vtype,p.opts.war):true)))return false;
- if(p.commitments.some(c=>!warRosterFieldValid(c.roster)||c.sig!==undefined&&(typeof c.sig!=='string'||c.sig.length>2000)))return false;
+ if(p.opts!==undefined&&(!p.opts||typeof p.opts!=='object'||(p.goal==='fetih'?!(warFetihTargetsValid(p.opts.targets)&&p.opts.targets.every(id=>G.sys[id])):p.goal==='boyun'?!warVassalGoalTerms(p.opts.vtype,p.opts.war):true)))return false;
+ if(p.commitments.some(c=>!warRosterFieldValid(c.roster)||c.sig!==undefined&&(typeof c.sig!=='string'||c.sig.length>2600)))return false;
  if(p.invites===undefined)return true;
  return Array.isArray(p.invites)&&p.invites.length<=16&&p.invites.every(v=>v&&G.emps[v.member]&&v.member!==p.owner&&['pending','accepted','countered','rejected','expired','closed'].includes(v.state)&&Number.isFinite(v.at)&&Number.isFinite(v.expires)&&warRosterFieldValid(v.roster)&&(v.why===undefined||typeof v.why==='string'&&v.why.length<=300)&&(v.counter===undefined||!!encodeOffer(v.counter))&&(v.terms===undefined||!!encodeOffer(v.terms))&&(v.offer===undefined||v.offer===null||Number.isSafeInteger(v.offer)));
 }
@@ -12096,7 +12142,7 @@ function warCoalitionView(e,targetId,goal,opts){
  }));
 }
 /* Ortak komut uygulayıcı: tek oyunculu arayüz, host (MP1Host.local) ve mp-core aynı işlevi çağırır. Biçim {ok,extra|why}. */
-function warCoalOpts(c){return c.goal==='fetih'?(Array.isArray(c.targets)?{targets:c.targets.slice(0,WAR_FETIH_LIMIT)}:null):c.goal==='boyun'?{vtype:c.vtype,war:c.war}:null;}
+function warCoalOpts(c){return c.goal==='fetih'?(Array.isArray(c.targets)?{targets:c.targets.slice()}:null):c.goal==='boyun'?{vtype:c.vtype,war:c.war}:null;}
 function warCoalitionPending(e,target){return (G.warLedger?.preparations||[]).find(x=>x.owner===e.id&&x.target===target&&warPreparationState(x)==='pending')||null;}
 function warCoalitionCommand(e,c,hooks={}){
  const fail=r=>({ok:false,why:r&&r.why||'İşlem reddedildi'}),wrap=r=>r&&r.ok?{ok:true,extra:r}:fail(r);

@@ -197,10 +197,10 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
       if(!out.ok)throw Error(JSON.stringify(out));
       const rng=RND_STATE,saved=MP1Host.host.snapshot(),validated=saved.ok?StarsMP.validatePackage(JSON.stringify(saved.pkg)):saved;
       const pending=validated.pkg?.diplomacy.offers.find(r=>r.id===out.extra.offer);
-      const packaged=validated.ok&&validated.pkg.mpVersion===4&&!!pending?.want[0].roster&&RND_STATE===rng;
+      const packaged=validated.ok&&validated.pkg.mpVersion===StarsMP.PKG_VERSION&&!!pending?.want[0].roster&&RND_STATE===rng;
       return {id:out.extra.offer,b,c,target:enemy.id,offer,packaged,cash:[owner.res.ala,G.emps[b].res.ala]};
     },[b,c]);
-    assert(f.packaged,'MP4 bekleyen damgayı ve RNG’yi korur');
+    assert(f.packaged,'Oturum paketi bekleyen damgayı ve RNG’yi korur');
     await syncCheck('wf-v2-davet');
     await pg.H.evaluate(({c,target})=>{
       G.emps[c].war[target]=G.emps[target].war[c]=true;
@@ -218,6 +218,55 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
     const state=await snapshot();
     assert.deepEqual(state,{stocks:[f.cash[0]-50,f.cash[1]+50],joined:true});
     await syncCheck('wf-v2-davet-kabul');
-    rows.v2Roster={staleRejected:true,once:true,unauthorizedRejected:true,confirmed:state.joined,mp4:f.packaged};
+    rows.v2Roster={staleRejected:true,once:true,unauthorizedRejected:true,confirmed:state.joined,package:f.packaged};
   });
+  if(process.env.MP8_WF_KABUL==='1')await test('WF-KF misafirin toplu seçimi, güncel damga, tek ödeme ve paket',async()=>{
+    const fixture=await pg.H.evaluate(b=>{
+      const B=G.emps[b],enemy=G.emps.find(e=>e.ai&&!e.dead&&!e.wild&&!e.crisisSide&&!B.war[e.id]);
+      B.contact[enemy.id]=enemy.contact[b]=true;
+      B.res.etk=2e6;B.overlord=null;B.ally[enemy.id]=enemy.ally[b]=false;
+      for(const f of G.feds||[])if(f.members.includes(b))f.members=f.members.filter(id=>id!==b);
+      G.council=null;
+      const free=G.sys.filter(s=>s.owner<0).slice(0,Math.min(G.sys.length-30,270));
+      const hidden=free.pop();
+      B.mapOwners||={};
+      for(const s of free.concat(G.sys[enemy.home])){
+        territoryOwnerSet(s,enemy.id);
+        if(!s.seen.includes(b))s.seen.push(b);
+        B.mapOwners[s.id]=enemy.id;
+      }
+      territoryOwnerSet(hidden,enemy.id);hidden.seen=hidden.seen.filter(id=>id!==b);delete B.mapOwners[hidden.id];
+      return {target:enemy.id,stock:B.res.etk,hidden:hidden.id};
+    },b);
+    await syncCheck('wf-kf-harita');
+    const page=pg.B;
+    await page.evaluate(id=>{UI.closeModal();UI.warGoalPick(id,'fetih');},fixture.target);
+    await page.locator('#modal [data-a="wgAll"]').tap();
+    const targets=await page.evaluate(()=>UI._wgSel.targets.slice());
+    assert(targets.length>0);if(process.env.MP8_WF500==='1')assert(targets.length>256);
+    assert(!targets.includes(fixture.hidden));
+    await page.locator('#modal [data-a="wgGo"]').tap();
+    await wait(page,()=>WarCoal.view?.preview?.ok===true);
+    const quote=await page.evaluate(()=>({cost:WarCoal.view.preview.cost,stamp:WarCoal.view.preview.stamp,n:WarCoal.view.preview.goal.targets.length}));
+    assert.equal(quote.n,targets.length);
+    const request={kind:'war',goal:'fetih',target:fixture.target,targets,stamp:quote.stamp};
+    for(const forged of [{...request,targets:[...targets,fixture.hidden]},{...request,targets:[targets[0],targets[0]]}]){
+      assert.notEqual((await cmd('B',forged)).status,'ok');
+    }
+    const cleared=await pg.H.evaluate(({b,fixture})=>[!!G.emps[b].war[fixture.target],G.emps[b].res.etk],{b,fixture});
+    assert.deepEqual(cleared,[false,fixture.stock]);
+    await page.locator('#warFinalConfirm').tap();
+    await wait(pg.H,({b,t})=>G.emps[b].war[t]&&G.emps[b].wg[t]?.targets?.length,{b,t:fixture.target},35000);
+    await syncCheck('wf-kf-ilan');
+    const end=await pg.H.evaluate(({b,t})=>{
+      const r=MP1Host.host.snapshot(),v=r.ok?StarsMP.validatePackage(JSON.stringify(r.pkg)):r;
+      const packed=v.ok&&JSON.parse(v.pkg.save8).emps[b].wg[t]?.targets;
+      return {stock:G.emps[b].res.etk,targets:G.emps[b].wg[t].targets,packed};
+    },{b,t:fixture.target});
+    assert.deepEqual(end.targets,targets);assert.deepEqual(end.packed,targets);
+    assert.equal(fixture.stock-end.stock,quote.cost);
+    assert.notEqual((await cmd('B',request)).status,'ok');
+    rows.bulk={count:targets.length,cost:quote.cost,forgedRejected:true,once:true,package:true};
+  });
+
 };
