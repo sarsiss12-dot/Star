@@ -435,6 +435,140 @@
     }
   },
   {
+    "run": "mp-Q-100-tekrar",
+    "world": {
+      "seed": 11,
+      "size": "ulu",
+      "systems": 100
+    },
+    "results": [
+      {
+        "name": "Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 12999
+      },
+      {
+        "name": "Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; \"Davetleri Gönder (2)\" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif",
+        "status": "PASS",
+        "ms": 19907
+      },
+      {
+        "name": "Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için \"Kabul Et\"; C, Y'nin teklifini ve B'nin hazırlığını görmez",
+        "status": "PASS",
+        "ms": 5787
+      },
+      {
+        "name": "Q3 B \"2 Destekçiyle Savaş İlan Et\" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş",
+        "status": "PASS",
+        "ms": 33220
+      },
+      {
+        "name": "Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı",
+        "status": "PASS",
+        "ms": 8402
+      },
+      {
+        "name": "Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder",
+        "status": "PASS",
+        "ms": 3218
+      },
+      {
+        "name": "Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder",
+        "status": "PASS",
+        "ms": 3540
+      },
+      {
+        "name": "Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada",
+        "status": "PASS",
+        "ms": 8120
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": {
+      "B": 1,
+      "C": 2,
+      "X": 4,
+      "Y": 5,
+      "originalGate": {
+        "ok": true,
+        "why": "Kabulde yalnız bu cepheye katılım ve anlaşma şartları birlikte uygulanır"
+      }
+    },
+    "sync": {
+      "count": 2,
+      "equal": 2,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-Q-500-nihai",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 13287
+      },
+      {
+        "name": "Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; \"Davetleri Gönder (2)\" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif",
+        "status": "PASS",
+        "ms": 21487
+      },
+      {
+        "name": "Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için \"Kabul Et\"; C, Y'nin teklifini ve B'nin hazırlığını görmez",
+        "status": "PASS",
+        "ms": 5431
+      },
+      {
+        "name": "Q3 B \"2 Destekçiyle Savaş İlan Et\" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş",
+        "status": "PASS",
+        "ms": 3794
+      },
+      {
+        "name": "Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı",
+        "status": "PASS",
+        "ms": 11089
+      },
+      {
+        "name": "Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder",
+        "status": "PASS",
+        "ms": 3085
+      },
+      {
+        "name": "Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder",
+        "status": "PASS",
+        "ms": 3656
+      },
+      {
+        "name": "Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada",
+        "status": "PASS",
+        "ms": 8970
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": {
+      "B": 1,
+      "C": 2,
+      "X": 3,
+      "Y": 5,
+      "originalGate": {
+        "ok": false,
+        "why": "Doktrin bu devletle her türlü anlaşmayı yasaklıyor"
+      }
+    },
+    "sync": {
+      "count": 2,
+      "equal": 2,
+      "leaks": 0
+    }
+  },
+  {
     "run": "mp-Q-500-son",
     "world": {
       "seed": 404,
@@ -486,6 +620,72 @@
       "C": 2,
       "X": 3,
       "Y": 4
+    },
+    "sync": {
+      "count": 2,
+      "equal": 2,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-Q-500-tekrar",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 13401
+      },
+      {
+        "name": "Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; \"Davetleri Gönder (2)\" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif",
+        "status": "PASS",
+        "ms": 23996
+      },
+      {
+        "name": "Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için \"Kabul Et\"; C, Y'nin teklifini ve B'nin hazırlığını görmez",
+        "status": "PASS",
+        "ms": 7066
+      },
+      {
+        "name": "Q3 B \"2 Destekçiyle Savaş İlan Et\" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş",
+        "status": "PASS",
+        "ms": 4240
+      },
+      {
+        "name": "Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı",
+        "status": "PASS",
+        "ms": 13277
+      },
+      {
+        "name": "Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder",
+        "status": "PASS",
+        "ms": 4692
+      },
+      {
+        "name": "Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada",
+        "status": "PASS",
+        "ms": 9201
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": {
+      "B": 1,
+      "C": 2,
+      "X": 3,
+      "Y": 5,
+      "originalGate": {
+        "ok": false,
+        "why": "Doktrin bu devletle her türlü anlaşmayı yasaklıyor"
+      }
     },
     "sync": {
       "count": 2,

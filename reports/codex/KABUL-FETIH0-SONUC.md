@@ -12,7 +12,7 @@
 | #130 V2 ve dal başlangıcı | `5c72679b7192f991544ebefdd902feaa2c23b11d` |
 | İlk CPU yaması | `bed0aeb0` |
 | Oyun mekaniği adayı | `2abedd9a216dd19cb532fdd9be8db052280ce745` |
-| Son ürün ve kabul araçları | `e44a4aea6a890d2357d8d0a9d103719211f26bb1` |
+| Son ürün çalışma zamanı | `e44a4aea6a890d2357d8d0a9d103719211f26bb1` |
 
 | Yerel oyuncu kaydı | Bayt | SHA-256 |
 | --- | ---: | --- |
@@ -39,8 +39,13 @@ Her eşlenmiş tekrar 4 ısınma, 8 A/A örneği ve ABBA/BAAB dizisinde her kold
 | 100/9 / tekrar 2 | 25.92 → 20.69 (-20.20%) | 66.02 → 25.05 | 113.60 → 116.13 (+2.23%) | 138.14 → 383.67 | eşit / eşit |
 | 2240.08 | 144.75 → 144.87 (+0.08%) | 211.84 → 199.80 | 1670.44 → 1601.51 (-4.13%) | 2002.82 → 2083.52 | farklı ürün durumu / eşit |
 | 2263.02 | 117.20 → 125.10 (+6.74%) | 184.15 → 221.02 | 1079.92 → 1101.47 (+2.00%) | 1291.33 → 1470.20 | farklı ürün durumu / eşit |
+| 100/9 / son kimlik | 26.44 → 17.26 (-34.71%) | 30.26 → 21.59 | 81.59 → 78.52 (-3.76%) | 92.89 → 90.37 | eşit / eşit |
+| 500/16 / son kimlik | 49.00 → 44.16 (-9.90%) | 52.54 → 49.59 | 199.58 → 192.69 (-3.45%) | 211.24 → 239.41 | eşit / eşit |
+| 500/16 / ayrı K0 sekmeleri A/A | 49.42 → 51.87 (+4.97%) | 62.40 → 61.78 | 201.59 → 214.15 (+6.23%) | 216.87 → 285.57 | eşit / eşit |
 
-**500 sistem CPU kabulü açık.** İlk tekrar medyanda düşüş, ikinci tekrar adımda +%14,53 ve ayda +%16,46 verdi. 100 sistem medyanları iki tekrarda eşiğin içinde, ancak ikinci aylık p95 kuyruğu büyüdü. Gürültülü veya zıt sonuçtan kararlı hızlanma çıkarılmadı. [Tekrar 1](evidence/kabul-fetih0/A-son-K0-1.jsonl) · [Tekrar 2](evidence/kabul-fetih0/A-son-K0-2.jsonl) · [2240.08 CPU](evidence/kabul-fetih0/A-son-K0-saha-2240.jsonl) · [2263.02 CPU](evidence/kabul-fetih0/A-son-K0-saha-2263.jsonl)
+**500 sistem CPU kabulü açık.** Son adayın iki boyutta da medyanı %5 eşiği içinde. 500 sistemin ikinci tekrarında adım +%14,52, ay +%16,46 ve son adayın aylık p95 değeri +%13,34. Ayrı K0 sekmeleri A/A kontrolündeki aylık +%6,23, ölçümün gürültüye duyarlı olduğunu gösteriyor. Geçmiş eşik aşımını bütünüyle açıklamıyor. İlk iki koşunun motoru aynıydı ve kimlik daha sonra sürüm sözleşmesine göre düzeltildi. Son kimlik ve A/A koşuları, aynı ortam yeniden açıldıktan sonra aynı araç sürümü, kota ve çekirdekle tamamlandı. [Tekrar 1](evidence/kabul-fetih0/A-son-K0-1.jsonl) · [Tekrar 2](evidence/kabul-fetih0/A-son-K0-2.jsonl) · [2240.08 CPU](evidence/kabul-fetih0/A-son-K0-saha-2240.jsonl) · [2263.02 CPU](evidence/kabul-fetih0/A-son-K0-saha-2263.jsonl) · [Son aday CPU](evidence/kabul-fetih0/A-kf1-K0.jsonl) · [500 K0/K0](evidence/kabul-fetih0/A-K0-AA500.jsonl)
+
+1.000’e 1.000 gemi stresinde üç tohumun toplam 30 günlük duvar saati p95 değeri 100/9 için 17,11 → 7,37 ms, 500/16 için 28,96 → 17,02 ms. Adayda medyanlar sırasıyla 0,85 → 4,08 ve 3,76 → 4,46 ms. Muharebe turu ve kayıplar bazı tohumlarda değiştiği için bu yük testi saf CPU eşdeğerliği sağlamaz. [K0 stresi](evidence/kabul-fetih0/A-stres-K0.jsonl) · [Aday stresi](evidence/kabul-fetih0/A-stres-aday.jsonl)
 
 Çizim ayrı 24 tarayıcı koşusunda ölçüldü. Eşlenmiş kolların kare p95 değeri 100/9 için 116,50 → 92,20 ms, 500/16 için 44,20 → 45,50 ms. Bu örnekler başlangıç karelerini içeriyor. 500/16 medyanı 4,70 → 5,40 ms. Simülasyon CPU kabulüne çizim süresi eklenmedi. [Çizim kanıtı](evidence/kabul-fetih0/A-son-K0-cizim.jsonl)
 
@@ -96,11 +101,13 @@ Son adayda FQ-100 ve FQ-500 8/8 + 8/8. Misafir aynası, kendi hızlı liste terc
 
 120 günlük gerçek savaş tekrarında 2240.08 iki hedef için senyör onayı engeli korundu. 2263.02 iki hedef için ilan açıldı ve 120. günde iki cephe de sürüyordu. Toplam 4/4. Önceki yaklaşık bir dakikalık olay zinciri yeniden üretilemedi. [Gerçek savaş tekrarı](evidence/kabul-fetih0/E-savas-saha-120.log)
 
+Q’nun 45 sistem başlangıç koşusu 8/8. 100 sistemde ilk 3/8 koşusunda keşif listesi doldurulmuştu, hedef sahipliği belleği hazırlanmamıştı. Fikstür kayıtlı sahiplik gözlemini kurunca 8/8 geçti. 500 sistemde ilk 4/8 koşusunda ilk AI adayı doktrin nedeniyle davet alamıyordu. Geçerli AI adayı seçilen tekrar 7/8 geçti. Q6’da misafirin eski sahiplik bilgisine dayanarak seçtiği sistemin güncel vaadini host doğru gerekçeyle reddetti. Son pozitif tekrar, host’un güncel ve misafirin bilinen listesinde ortak bir sistem seçti. Toprak vaadi tek kez doğru cepheye kaydoldu ve 500 sistem koşusu 8/8 tamamlandı. [45 Q](evidence/kabul-fetih0/MP-Q.log) · [İlk 100 Q](evidence/kabul-fetih0/MP-Q-100.log) · [100 Q 8/8](evidence/kabul-fetih0/MP-Q-100-tekrar.log) · [İlk 500 Q](evidence/kabul-fetih0/MP-Q-500.log) · [500 Q 7/8](evidence/kabul-fetih0/MP-Q-500-tekrar.log) · [Q6 ret kanıtı](evidence/kabul-fetih0/MP-Q-500-Q6-ret.json) · [Son 500 Q 8/8](evidence/kabul-fetih0/MP-Q-500-nihai.log)
+
 ## 9. Madde durumu
 
 | Madde | Durum | Kapsam |
 | --- | --- | --- |
-| 41 | KISMEN | Tekrarlı CPU ve kuyruk sonuçları aşağıda |
+| 41 | KISMEN | 500 sistem CPU kapısı açık. Medyan ve p95 sonuçları bölüm 2’de |
 | 43 | KISMEN | Hedefli A7 ve iki gerçek kayıt geçti. Tüm ay ortası sınır mutasyonları için genel eşdeğerlik açık |
 | 44 | KISMEN | Paket sürüm yönleri ve eski damgasız davet ret yolu doğrulandı |
 | 75 | PASS | 500 sistem solo ve misafir dokunması, 271 hedef, 40 satır, tek ödeme, Save8 ve MP5 |
@@ -134,9 +141,17 @@ STARS_SAHA_MODE=v2 node tests/savas_saha_butunluk0_test.cjs politika diplomasi m
 node tests/savas-sistem-v2-saha.cjs <2240.08> <2263.02>
 STARS_REAL_FETIH_SAVE=<2263.02> node tests/browser-kabul-fetih0.cjs
 STARS_REAL_SAVE=<2240.08> STARS_TOUCH=1 node tests/browser-event-gorunurluk0.cjs
+MP8_SCEN=WF MP8_WF_V2=1 MP8_WF_KABUL=1 MP8_WF_RESUME=1 MP8_WF500=1 node tests/browser-mp8.cjs
+MP8_SCEN=FQ MP8_FQHUD=1 MP8_HUD_LOG=1 MP8_FQ500=1 node tests/browser-mp8.cjs
+MP8_SCEN=Q MP8_QSIZE=100 node tests/browser-mp8.cjs
+MP8_SCEN=Q MP8_QSIZE=500 node tests/browser-mp8.cjs
+MP8_SCEN=H node tests/browser-mp8.cjs
 STARS_ROOT=<K0> STARS_CANDIDATE_ROOT=<aday> STARS_PERF_PAIRED=1 STARS_PERF_CPU=1 STARS_PERF_FOREGROUND=1 taskset -c 1 node tests/browser-savas-saha-perf.cjs
+STARS_ROOT=<K0> taskset -c 1 node tests/savas-saha-stres.cjs
 python3 tools/verify-release.py
 git diff --check
 ```
 
-Fiziksel Android, gerçek LAN/WAN ve canlı Render **NOT RUN**. Tam depo Node taraması **NOT RUN**. 19/19 çalışma zamanı manifest girdisi doğrulandı. İlk üç teknik commit başlığı İngilizce yazıldı. Sonuç belgesi ve teslim commit açıklaması Türkçedir.
+Fiziksel Android, gerçek LAN/WAN ve canlı Render **NOT RUN**. Tam depo Node taraması ve eski istemciyle karma canlı oturum **NOT RUN**. Kayıt okuyucularının sürüm retleri ve son adayın yerel relay kabulü ölçüldü. 19/19 çalışma zamanı manifest girdisi doğrulandı. İlk üç teknik commit başlığı İngilizce yazıldı. Sonuç belgesi ve teslim commit açıklaması Türkçedir.
+
+Sonraki kabul kontrolünün önceliği 500 sistemde aylık CPU kuyruğunu ve sınırın tüm ay ortası mutasyonlarını aynı başlangıç kayıtlarıyla doğrulamak.

@@ -15,15 +15,30 @@ module.exports=async function({test,pg,metrics,out,sleep,shot,assert,wait,tap}){
     for(;;){const r=await mrev(e);if(r>=0&&await p.evaluate(r=>MP6Stars.S.rev>=r&&MP6Stars.S.appliedRev===MP6Stars.S.rev,r))break;if(Date.now()-t0>ms)throw Error('ayna eşitlenmedi');await sleep(150);}};
   const clean=p=>p.evaluate(()=>{for(let i=0;i<6&&!document.getElementById('modal').classList.contains('hidden');i++)UI.closeModal();try{UI.act('closeDiplo');}catch{}});
   const fx=await H.evaluate(([b,c])=>{try{UI.closeModal();}catch{}MP1Host.host.local({kind:'speed',value:0});G.feds=[];
-    const X=G.emps.find(e=>e.ai&&!e.wild&&!e.dead&&![0,b,c].includes(e.id)),Y=G.emps.find(e=>e.ai&&!e.wild&&!e.dead&&![0,b,c,X.id].includes(e.id));
+    const pool=G.emps.filter(e=>e.ai&&!e.wild&&!e.dead&&!e.crisisSide&&![0,b,c].includes(e.id));
+    const planner=G.emps[b],X=pool.find(e=>!diploBlocked(planner,e));
+    if(!X)throw Error('Q fikstürü için müzakereye açık hedef gerekli');
     for(const e of G.emps){if(e.wild)continue;e.civics=[];e.overlord=null;e.res.etk=5000;for(const o of G.emps)if(o!==e&&!o.wild){e.contact[o.id]=true;e.ally[o.id]=false;e.war[o.id]=false;e.rel[o.id]=40;}}
+    const eligible=e=>warSupportGate(e,planner,{draft:true,target:X.id});
+    const original=warSupportGate(pool[1],planner,{draft:true,target:pool[0]?.id});
+    const Y=pool.find(e=>e!==X&&eligible(e).ok);
+    if(!Y)throw Error('Q fikstüründe ücretli savaşa katılımı yasal bir AI gerekli');
     for(const s of G.sys)for(const e of G.emps)if(!e.wild&&!s.seen.includes(e.id))s.seen.push(e.id);
-    for(const e of [G.emps[b],X]){const nb=G.sys[e.home].lanes.filter(l=>G.sys[l].owner<0).slice(0,4);for(const l of nb)territoryOwnerSet(G.sys[l],e.id);}
+    for(const e of [G.emps[b],X]){
+      const nb=G.sys[e.home].lanes.filter(l=>G.sys[l].owner<0).slice(0,4);
+      for(const l of nb)territoryOwnerSet(G.sys[l],e.id);
+    }
+    // Büyük haritada B'nin canlı sensörü X'e erişmeyebilir. Fikstür,
+    // keşfedilmiş sistemin sahibinin de önceden gözlemlendiğini kurar.
+    planner.mapOwners||={};
+    for(const sys of G.sys)if(sys.owner===X.id)planner.mapOwners[sys.id]=X.id;
+    if(!warFetihDefault(planner,X).length)throw Error('Q fikstüründe bilinen başkent dışı hedef gerekli');
+
     for(const id of [c,Y.id]){G.emps[b].ally[id]=G.emps[id].ally[b]=true;G.emps[b].rel[id]=G.emps[id].rel[b]=90;}(Y.intel=Y.intel||{})[b]=3;
     for(const r of ['min','ene','ala','yiy','tuk'])G.emps[b].res[r]=4000;remember(X,b,'savasIlan');
     for(const r of ['min','ene','ala','yiy','tuk'])Y.res[r]=Math.max(Y.res[r]||0,4000);   /* SAVAŞ-DESTEK-AI.0: Y geçerli katılımcı olmalı; tohum 22'de Y enerji krizinde (net −447/ay, 0,67 ay stok) ve p55'te kriz içindeki AI ücretli katılımı reddeder (p54 kusuru S4) */
     const gate=G.sys[X.home].lanes[0];for(let i=0;i<3;i++)newFleet(Y,gate,[{c:'kor'},{c:'kor'},{c:'muh'}]);for(let i=0;i<4;i++)newFleet(G.emps[b],G.emps[b].home,[{c:'kor'},{c:'kor'},{c:'muh'}]);   /* Y'nin hedefe erişimi ve B'nin gücü (AI katılım değerlendirmesi) */
-    MP1Host.host.publish();return {X:X.id,Y:Y.id};},[eB,eC]);
+    MP1Host.host.publish();return {X:X.id,Y:Y.id,originalGate:{ok:original.ok,why:original.why}};},[eB,eC]);
   M.fixture={B:eB,C:eC,...fx};await synced(B);await synced(C);
   const nameOf=id=>H.evaluate(id=>G.emps[id].name,id);
   const XN=await nameOf(fx.X),YN=await nameOf(fx.Y),CN=await nameOf(eC),BN=await nameOf(eB);
@@ -124,7 +139,7 @@ module.exports=async function({test,pg,metrics,out,sleep,shot,assert,wait,tap}){
     assert.equal(r.from,eB);assert.equal(r.to,fx.X);assert.ok(r.give.concat(r.want).includes('peace'),JSON.stringify(r));await B.evaluate(()=>{try{UI.act('closeDiplo');}catch{}});});
 
   await test('Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder',async()=>{
-    const Z=await H.evaluate(([b,x,y,c])=>{const X=G.emps[x],tie=e=>!!(e.ally[x]||X.ally[e.id]||(e.nap&&e.nap[x]>G.day)||(X.nap&&X.nap[e.id]>G.day)),pool=G.emps.filter(e=>e.ai&&!e.wild&&!e.dead&&![0,b,x,y,c].includes(e.id)&&!e.war[x]);const Z=pool.find(e=>!tie(e))||pool[0];   /* MP-WARON.0: hedefle iki yönlü ittifak / saldırmazlık katılımı motor kuralıyla engeller (aralıklı Q6 kökü) */
+    const Z=await H.evaluate(([b,x,y,c])=>{const X=G.emps[x],tie=e=>!!(e.ally[x]||X.ally[e.id]||(e.nap&&e.nap[x]>G.day)||(X.nap&&X.nap[e.id]>G.day)),pool=G.emps.filter(e=>e.ai&&!e.wild&&!e.dead&&![0,b,x,y,c].includes(e.id)&&!e.war[x]&&!diploBlocked(G.emps[b],e));const Z=pool.find(e=>!tie(e))||pool[0];   /* MP-WARON.0: hedefle iki yönlü ittifak / saldırmazlık katılımı motor kuralıyla engeller (aralıklı Q6 kökü) */
       if(tie(Z)){Z.ally[x]=X.ally[Z.id]=false;if(Z.nap)delete Z.nap[x];if(X.nap)delete X.nap[Z.id];MP1Host.host.publish();}   /* FİKSTÜR: uygun aday yoksa bağ açıkça kaldırılır */
       return Z.id;},[eB,fx.X,fx.Y,eC]);
     const F=await H.evaluate(([b,x])=>warLedgerFind(b,x).id,[eB,fx.X]);const zB=await lid(B,await nameOf(Z));M.Q6={Z,F};M.Q6.hostX=await H.evaluate(([x,b])=>G.sys.filter(s=>s.owner===x||[12,14].includes(s.id)).map(s=>[s.id,s.owner,s.seen.includes(b),s.id===G.emps[x].home]),[fx.X,eB]);
@@ -135,7 +150,13 @@ module.exports=async function({test,pg,metrics,out,sleep,shot,assert,wait,tap}){
     await clean(B);await synced(B);
     /* WarCenterUI.compose ile aynı taslak: B'nin cephesine katılım isteği (Savaş Merkezi → ASKERÎ DESTEK İSTE yolu) */
     await B.evaluate(([z,f,x])=>{UI.openDeal(z);UI.deal.give=[];UI.deal.want=[{t:'warJoin',front:f,target:x}];UI.drawDeal();},[zB,F,xB]);
-    await B.waitForSelector('[data-a="dealPromise"]',{timeout:15000}).catch(async e=>{M.Q6.diag=await B.evaluate(()=>({deal:UI.deal,txt:(document.getElementById('diploPane')?.innerText||'').slice(0,1200),cand:(()=>{try{const f=UI.deal.want[0];return warFetihCandidates(G.p,G.emps[f.target]).map(x=>x.id);}catch(err){return String(err);}})(),own:(()=>{try{const t=UI.deal.want[0].target;return G.sys.filter(s=>s.owner===t||[12,14].includes(s.id)).map(s=>[s.id,s.owner,s.seen,G.emps[t].home]);}catch(err){return String(err);}})()}));M.Q6.hostOwn=await H.evaluate(([x,b])=>G.sys.filter(s=>s.owner===x).map(s=>[s.id,s.seen.includes(b)]),[fx.X,eB]);throw e;});const pick=await B.evaluate(()=>document.querySelector('[data-a="dealPromise"]').dataset.x);
+    await B.waitForSelector('[data-a="dealPromise"]',{timeout:15000}).catch(async e=>{M.Q6.diag=await B.evaluate(()=>({deal:UI.deal,txt:(document.getElementById('diploPane')?.innerText||'').slice(0,1200),cand:(()=>{try{const f=UI.deal.want[0];return warFetihCandidates(G.p,G.emps[f.target]).map(x=>x.id);}catch(err){return String(err);}})(),own:(()=>{try{const t=UI.deal.want[0].target;return G.sys.filter(s=>s.owner===t||[12,14].includes(s.id)).map(s=>[s.id,s.owner,s.seen,G.emps[t].home]);}catch(err){return String(err);}})()}));M.Q6.hostOwn=await H.evaluate(([x,b])=>G.sys.filter(s=>s.owner===x).map(s=>[s.id,s.seen.includes(b)]),[fx.X,eB]);throw e;});
+    // Q4 ilerlerken ilk görünen kayıt eskimiş olabilir. Olumlu Q6 yolu
+    // güncel host ile bilinen misafir adaylarının ortak bir hedefini kullanır.
+    const current=await H.evaluate(([b,x])=>warFetihCandidates(G.emps[b],G.emps[x]).map(s=>s.id),[eB,fx.X]);
+    const pick=await B.evaluate(ids=>Array.from(document.querySelectorAll('[data-a="dealPromise"]'))
+      .map(el=>el.dataset.x).find(key=>ids.includes(+key.split(':')[0]))??null,current);
+    assert(pick,'Q6 için host ve misafirde ortak, güncel başkent dışı hedef gerekli');
     await tap(B,`[data-a="dealPromise"][data-x="${pick}"]`);await B.waitForFunction(()=>UI.deal.give.some(i=>i.t==='landPromise'),undefined,{timeout:5000});
     M.Q6.ui=await B.evaluate(()=>[...document.querySelectorAll('#diploPane .ph')].map(x=>x.innerText).filter(t=>/TOPRAK VAADİ/.test(t)));await shot(B,'q6-toprak-vaadi');
     const n0=await H.evaluate(()=>MP1Host.host.dip.offers.length);await tap(B,'[data-a="dealSend"]');await wait(H,n=>MP1Host.host.dip.offers.length>n,n0,20000).catch(async e=>{M.Q6.sendDiag=await B.evaluate(()=>({msg:UI.dealMsg,deal:UI.deal,res:MP1Join.results.slice(-3),alerts:[...document.querySelectorAll('#alerts .alert')].map(d=>d.textContent)}));await shot(B,'q6-send-diag');throw e;});
