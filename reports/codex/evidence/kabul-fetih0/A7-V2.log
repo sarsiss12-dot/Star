@@ -1,0 +1,19 @@
+  {"seed":11,"pick":[1,27,1,41],"N":"[-1,\"1111111111\"]","R":"[1,\"0100000000\"]","R2":"[1,\"0100000000\"]"}
+FAIL A7 ay ortası Garnizon odağı → claimOf / canEnter, bayt ve RNG N/R/R2 eşdeğer
+AssertionError [ERR_ASSERTION]: ilk yüklemede giriş ve sınır
++ actual - expected
+
++ '[1,"0100000000"]'
+- '[-1,"1111111111"]'
+
+    at /workspace/Star-kabul-fetih0/tests/save8_genel_onarim0_test.js:168:10
+    at test (/workspace/Star-kabul-fetih0/tests/save8_genel_onarim0_test.js:27:119)
+    at Object.<anonymous> (/workspace/Star-kabul-fetih0/tests/save8_genel_onarim0_test.js:147:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+GEÇEN: 0 KALAN: 1

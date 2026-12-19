@@ -1,0 +1,11 @@
+✓ C1.1 teklif hazırlanınca savaş / ödeme yok; C kabul eder → B doğru cepheye girer, 300 alaşım C'den bir kez düşer B'ye bir kez eklenir
+✓ C1.2 aynı komut kimliği (cid) iki kez gönderilir → tek uygulama (host sonuç önbelleği)
+✓ C1.3 ret: savaş yok, ödeme yok; geri çekilen teklif kabul edilemez
+✓ C1.4 karşı teklif: C 150 alaşım önerir, B kabul eder → B savaşta, 150 bir kez
+✓ C1.5 kabulden önce savaş biter (barış) → teklif uygulanamaz, savaş / ödeme yok
+✓ C1.6 kabul sonrası MP paketi (stars-mp-save) → yeni süreçte doğrulama + yükleme: savaş sürer, kaynaklar aynı, teklif deposunda kayıt kapalı (ikinci uygulama yok)
+✓ C1.7 toprak vaadi: B, katılım karşılığı aynı cephede X'in sistemini ister (landPromise) → kabulde vaat defterde, devir YOK (barışa kadar)
+✓ C2 toprak vaadi + v2 Fetih barışı: B hedefi T1'i ve A'ya vaat ettiği S'yi işgal eder, hedef dışı R'yi de → barışta T1 B'de, S A'ya devredilir, R X'e iade
+✓ C4 İsyanı Bastır: koptuğu devlete karşı 8 hedef (başkent dahil) bedelsiz; aynı 8 hedef normal düşmana ücretli; önizleme ve ilan aynı bedeli kullanır
+✓ C5 sistemin açtığı (önerensiz) temel yasa oyu: oyuncu seçmense gelen kutusunda kayıt ve kart; oy verilince kayıt kapanır
+GEÇEN: 10 KALAN: 0

@@ -140,7 +140,7 @@ test('A12 bozuk ticaret uçları / yol kimliği → eski hesap, harita çizilir,
   }
 });
 test('A11 eski MP host kaydı (p36, federasyon reformu haberi): UI.instInfoRows çökmez (K0: const atama TypeError) ve tür adını gösterir',()=>{
-  const fs=require('fs');const R=load(fs.readFileSync(path.join(__dirname,'../reports/claude/evidence/mp-waron0/regresyon/P/P/stars-host-oyun-ici.sav'),'utf8'));
+  const fs=require('fs');const R=load(fs.readFileSync(process.env.STARS_P36_HOST_SAVE||path.join(__dirname,'../reports/claude/evidence/mp-waron0/regresyon/P/P/stars-host-oyun-ici.sav'),'utf8'));
   const rows=JSON.parse(R.run('JSON.stringify(UI.instInfoRows().filter(x=>/:reformComplete:/.test(x.key)))'));
   assert.ok(rows.length>=1,'reform haberi kartı');assert.match(rows[0].sub,/ · /,'federasyon · tür');
 });
