@@ -227,8 +227,13 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
       B.res.etk=2e6;B.overlord=null;B.ally[enemy.id]=enemy.ally[b]=false;
       for(const f of G.feds||[])if(f.members.includes(b))f.members=f.members.filter(id=>id!==b);
       G.council=null;
-      const free=G.sys.filter(s=>s.owner<0).slice(0,Math.min(G.sys.length-30,270));
-      const hidden=free.pop();
+      const visible=humanVisionContext(B).visible;
+      const unowned=G.sys.filter(s=>s.owner<0);
+      const cap=Math.min(G.sys.length-30,270);
+      const originalVisible=visible.has(unowned.slice(0,cap).at(-1)?.id);
+      const hidden=unowned.findLast(s=>!visible.has(s.id));
+      if(!hidden)throw Error('Görünür sensör alanının dışında sahipsiz sistem gerekli');
+      const free=unowned.filter(s=>s!==hidden).slice(0,cap);
       B.mapOwners||={};
       for(const s of free.concat(G.sys[enemy.home])){
         territoryOwnerSet(s,enemy.id);
@@ -236,10 +241,12 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
         B.mapOwners[s.id]=enemy.id;
       }
       territoryOwnerSet(hidden,enemy.id);hidden.seen=hidden.seen.filter(id=>id!==b);delete B.mapOwners[hidden.id];
-      return {target:enemy.id,stock:B.res.etk,hidden:hidden.id};
+      if(humanVisionContext(B).visible.has(hidden.id))throw Error('Fikstür sistemi misafirin canlı sensörüne girdi');
+      return {target:enemy.id,stock:B.res.etk,hidden:hidden.id,originalVisible};
     },b);
     await syncCheck('wf-kf-harita');
     const page=pg.B;
+    assert.equal(await page.evaluate(id=>G.sys[id].owner,fixture.hidden),-1,'Gizli sistemin gerçek sahibi aynada yok');
     await page.evaluate(id=>{UI.closeModal();UI.warGoalPick(id,'fetih');},fixture.target);
     await page.locator('#modal [data-a="wgAll"]').tap();
     const targets=await page.evaluate(()=>UI._wgSel.targets.slice());
@@ -253,6 +260,11 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
     for(const forged of [{...request,targets:[...targets,fixture.hidden]},{...request,targets:[targets[0],targets[0]]}]){
       assert.notEqual((await cmd('B',forged)).status,'ok');
     }
+    const past=await pg.H.evaluate(({b,t})=>{
+      const foe=G.emps[t],past=foe.sundered;foe.sundered=b;return past??null;
+    },{b,t:fixture.target});
+    assert.notEqual((await cmd('B',request)).status,'ok','Aynı gün değişen Etki şartı yeniden onay ister');
+    await pg.H.evaluate(({t,past})=>{if(past===null)delete G.emps[t].sundered;else G.emps[t].sundered=past;},{t:fixture.target,past});
     const cleared=await pg.H.evaluate(({b,fixture})=>[!!G.emps[b].war[fixture.target],G.emps[b].res.etk],{b,fixture});
     assert.deepEqual(cleared,[false,fixture.stock]);
     await page.locator('#warFinalConfirm').tap();
@@ -266,7 +278,7 @@ module.exports=async({test,pg,metrics,wait,tap,shot,settle,syncCheck,cmd,sleep,o
     assert.deepEqual(end.targets,targets);assert.deepEqual(end.packed,targets);
     assert.equal(fixture.stock-end.stock,quote.cost);
     assert.notEqual((await cmd('B',request)).status,'ok');
-    rows.bulk={count:targets.length,cost:quote.cost,forgedRejected:true,once:true,package:true};
+    rows.bulk={count:targets.length,cost:quote.cost,forgedRejected:true,staleRejected:true,once:true,package:true,originalVisible:fixture.originalVisible};
   });
 
 };

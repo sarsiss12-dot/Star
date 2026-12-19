@@ -36,11 +36,20 @@ for(const name of ['K0','A0','V2']){
   assert(root,'STARS_'+name+' sabit checkout gerekli');
   const r=runtime({root});
   r.run(fs.readFileSync(path.join(root,'research/mp0/mp-core.js'),'utf8'));
+  const written=r.run(`(()=>{
+    setupGame({...CFG,size:'kucuk',aiCount:3,seed:22});
+    const host=StarsMP.createHost({roomId:'eski-oda',random:k=>'a'.repeat(k*2),send(){},kick(){}});
+    const saved=host.snapshot();
+    if(!saved.ok)throw Error(JSON.stringify(saved));
+    return JSON.stringify(saved.pkg);
+  })()`);
+  assert.equal(JSON.parse(written).mpVersion,4);
+  assert(validate(h,written).ok,name+' eski gerçek yazıcı → aday okuyucu');
   const row=[validate(r,v4plain),validate(r,v4),validate(r,v5)];
   assert(row[0].ok,name+' damgasız MP4');
   assert.equal(row[1].ok,name==='V2',name+' V2 MP4 damga');
   assert.equal(row[2].why,'version',name+' MP5 açık ret');
-  console.log(JSON.stringify({reader:name,payloads:['MP4','V2 MP4 roster','MP5'],row}));
+  console.log(JSON.stringify({reader:name,payloads:['MP4','V2 MP4 roster','MP5'],row,oldWriterAccepted:true}));
 }
 h.sb.input=v4legacy;
 const guarded=J(h,`(()=>{
@@ -53,3 +62,19 @@ assert.notEqual(denied.status,'ok');assert.match(denied.detail.join(' '),/Yeni d
 assert.equal(h.run('G.p.res.ala'),guarded.src);assert.equal(h.run('G.emps[1].res.ala'),guarded.dst);
 assert.equal(h.run('!!G.emps[1].war[2]'),false);
 console.log(JSON.stringify({candidateReads:'MP4, eski dosyada damgasız, V2 damgalı ve MP5',legacyOffer:'yeniden onay gerekli',noPayment:true,noNewFront:true}));
+
+const resumed=runtime();
+resumed.run(fs.readFileSync('research/mp0/mp-core.js','utf8'));
+resumed.sb.stamped=v5;
+const roundTrip=J(resumed,`(()=>{
+  const valid=StarsMP.validatePackage(stamped);
+  const loading=StarsMP.loadWorld(valid.pkg);
+  if(!loading.ok)throw Error(JSON.stringify(loading));
+  const host=StarsMP.createHost({roomId:'yeni-oda',random:k=>'b'.repeat(k*2),send(){},kick(){},
+    lobby:{generate(){throw Error('Var olan dünya yeniden üretilmemeli');}},resume:valid.pkg});
+  const before=valid.pkg.diplomacy.offers.at(-1),after=host.dip.offers.at(-1);
+  return {same:JSON.stringify(before)===JSON.stringify(after),status:after.status,
+    roster:!!after.want[0].roster,rng:RND_STATE===JSON.parse(valid.pkg.save8).rs};
+})()`);
+assert.deepEqual(roundTrip,{same:true,status:'pending',roster:true,rng:true});
+console.log(JSON.stringify({resumed:roundTrip}));

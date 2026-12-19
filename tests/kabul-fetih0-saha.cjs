@@ -26,6 +26,19 @@ assert.deepEqual(state.start,[1,1]);assert.deepEqual(state.halfway,{own:0,alive:
 assert.deepEqual(state.final,[0,0]);assert(state.dead&&state.closed&&state.colonies.length>0);
 assert(state.colonies.every(id=>id===0));console.log(JSON.stringify({controlledConquest:state}));
 
+const limits=J(h,`(()=>{
+  setupGame({...CFG,seed:404,size:'s500',aiCount:16,pirates:false});
+  const a=G.p,b=G.emps[1];
+  for(const s of G.sys){territoryOwnerSet(s,b.id);s.seen=[0];}
+  const ids=G.sys.map(s=>s.id),valid=targets=>!!warGoalOptions(a,b,'fetih',{targets});
+  const counts=[0,1,5,6,256,257,500].map(n=>[n,valid(ids.slice(0,n))]);
+  return {counts,tooMany:valid(ids.concat(500)),duplicate:valid([0,0]),
+    overflow:valid([Number.MAX_SAFE_INTEGER+1]),foreign:(territoryOwnerSet(G.sys[0],a.id),valid([0]))};
+})()`);
+assert.deepEqual(limits.counts,[[0,false],[1,true],[5,true],[6,true],[256,true],[257,true],[500,true]]);
+for(const key of ['tooMany','duplicate','overflow','foreign'])assert.equal(limits[key],false);
+console.log(JSON.stringify({boundedTargets:limits}));
+
 if(process.argv[2]){
   const R=runtime();R.sb.saveText=fs.readFileSync(process.argv[2],'utf8');assert(R.run('deserialize(saveText)'));
   const proof=J(R,`(()=>{

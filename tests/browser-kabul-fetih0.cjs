@@ -39,8 +39,12 @@ async function run(){
         assert(fixture.expected.length>256);
         assert(!fixture.expected.includes(fixture.hidden));
         const snapshot=()=>page.evaluate(()=>[serialize(),RND_STATE]);
-        const before=await snapshot();
         const press=action=>{const el=page.locator('#modal [data-a="'+action+'"]');return touch?el.tap():el.click();};
+        await page.evaluate(()=>{G.p.res.etk=0;});
+        await press('wgAll');
+        await page.waitForFunction(()=>document.querySelector('.wgGo')?.disabled&&document.querySelector('.wgGoWhy')?.textContent.includes('yetersiz Etki'));
+        await page.evaluate(stock=>{G.p.res.etk=stock;},fixture.stock);
+        const before=await snapshot();
         await press('wgClear');
         await page.waitForFunction(()=>document.querySelector('.wgGo')?.disabled);
         const initialRows=await page.locator('.wgT').count();assert.equal(initialRows,40);

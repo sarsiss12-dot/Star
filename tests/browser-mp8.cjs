@@ -103,6 +103,8 @@ if(SCEN==='CT'&&process.env.MP8_CT500==='1')Object.assign(CONF,{size:'s500',ai:1
 if(SCEN==='CTT'&&process.env.MP8_CTT500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='HK'&&process.env.MP8_HK500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='WF'&&process.env.MP8_WF500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
+if(SCEN==='Q'&&process.env.MP8_QSIZE==='100')Object.assign(CONF,{size:'ulu',ai:9,seed:11});
+if(SCEN==='Q'&&process.env.MP8_QSIZE==='500')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='BR'&&process.env.MP8_BR500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(process.env.SCALE0_MP){const c=JSON.parse(process.env.SCALE0_MP);Object.assign(CONF,c);}
 if(process.env.MP8_SEED)CONF.seed=+process.env.MP8_SEED;   /* TİCARET-SAHA-MP-TAMAMLAMA.0: tohum seçimi (TE / TE500 tekrarları) */
