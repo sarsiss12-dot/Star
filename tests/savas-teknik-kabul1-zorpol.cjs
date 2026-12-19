@@ -22,14 +22,17 @@ for (const arm of arms.length ? arms : ['.05','.25','r','r2','unarmed-orbit']){
     function live(){return G.fleets.filter(f=>f.sys===Z);}
     function fleet(f){return {id:f.id,sys:f.sys,ships:f.ships.length,ready:f.ships.filter(s=>SHIPS[s.c].dmg>0).length,
       h:f.ships.reduce((sum,s)=>sum+maxHull(s.c,G.emps[f.e])*s.h,0),c:f.combat,p:f.path?.length||0,
-      moving:!!f.mv,order:f.ord?.kind??f.ord?.k??null,supply:f.supply??null};}
+      classes:f.ships.reduce((counts,s)=>(counts[s.c]=(counts[s.c]||0)+1,counts),{}),
+      moving:!!f.mv,order:f.ord?.t??f.ord?.kind??f.ord?.k??null,supply:f.supply??null,repair:f.repairing||0};}
     function snapshot(){
       const s=G.sys[Z],r=s.battleReport,F=live();
+      const front=warLedgerFind(0,3), metrics=front?.metrics?.[front.sides.indexOf(0)];
       return {day:G.day,owner:s.owner,def:sysDefense(s),orbit:orbitDefenseAlive(s,s.owner),
         platform:s.built?.platform??null,colonies:s.planets.filter(p=>p.col).length,range:s.cr,
         all:F.length,locked:F.filter(f=>f.combat>0).length,watch:G.fleets.filter(f=>watch.has(f.id)).map(fleet),
         report:r?[r.a,r.b,r.rounds,r.done,r.winner,r.last?.ready,r.last?.dealt]:null,
-        mine:battleReportForPlayer(s)?.active??null,rng:RND_STATE};
+        mine:battleReportForPlayer(s)?.active??null,rng:RND_STATE,
+        ledger:metrics?{rounds:metrics.rounds,hull:metrics.damageTaken,lost:metrics.shipsLost}:null};
     }
     var originalRound=battleRound;
     battleRound=function(s,a,fa,b,fb,def,band,x){
@@ -49,6 +52,10 @@ for (const arm of arms.length ? arms : ['.05','.25','r','r2','unarmed-orbit']){
     }
   `);
   if (arm==='unarmed-orbit') h.run('delete G.sys[Z].built.platform; G.sys[Z].def=sysDefense(G.sys[Z]);');
+  // İlk tur 0,25 adımının içinde sonuçlanır. Aktif saha görüntüsü,
+  // ilk adımdan önce ayrıca bir ve iki kez gerçek Save8'den açılır.
+  const reloadsAtStart=arm==='active-r2'?2:arm==='active-r'?1:0;
+  for(let i=0;i<reloadsAtStart;i++)assert(h.run('deserialize(serialize())'));
   const snapshots = [];
   const start = performance.now();
   for (let i=0; i<=Math.round(days/dt); i++) {
@@ -65,6 +72,6 @@ for (const arm of arms.length ? arms : ['.05','.25','r','r2','unarmed-orbit']){
   }
   const rng = h.run('RND_STATE');
   const endHash = hash(h.run('serialize()'));
-  console.log(JSON.stringify({arm:arm.trim(),dt,days,ms:Math.round(performance.now()-start),
+  console.log(JSON.stringify({arm:arm.trim(),dt,days,reloadsAtStart,ms:Math.round(performance.now()-start),
     snapshots,rounds:JSON.parse(h.run('JSON.stringify(trace)')),rng,endHash}));
 }

@@ -1,0 +1,15 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":289,"buildMs":353,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":690,"buildMs":856,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":64.9,"p95":64.9,"max":64.9},"longtask":{"n":30,"med":66,"p95":98,"max":107},"heapMB":21,"dom":721,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":386.1,"p95":386.1,"max":386.1},"refresh":{"n":1,"med":2.5,"p95":2.5,"max":2.5},"longtask":{"n":18,"med":63,"p95":81,"max":81},"builds":2,"deltas":1,"resyncs":0,"minGap":1544,"heapMB":22,"dom":670,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0},"C":{"build":{"n":2,"med":302.4,"p95":302.4,"max":302.4},"refresh":{"n":1,"med":4.4,"p95":4.4,"max":4.4},"longtask":{"n":23,"med":86,"p95":105,"max":107},"builds":2,"deltas":1,"resyncs":0,"minGap":1210,"heapMB":20,"dom":675,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0}}}
+PASS H0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+SYNC {"label":"paylaşım-ve-sipariş","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":306,"buildMs":386,"diff":[],"leak":[]}
+SYNC {"label":"paylaşım-ve-sipariş","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":680,"buildMs":809,"diff":[],"leak":[]}
+SYNC {"label":"yarım-gün-takviye","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":299,"buildMs":410,"diff":[],"leak":[]}
+SYNC {"label":"yarım-gün-takviye","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":573,"buildMs":705,"diff":[],"leak":[]}
+PASS H1 aynı gün: keşif, müttefik sensörü, rota ve takviye iki misafire yetkili aynadan yansır
+SYNC {"label":"yeniden-bağlandı","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":811,"buildMs":910,"diff":[],"leak":[]}
+SYNC {"label":"yeniden-bağlandı","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1099,"buildMs":1291,"diff":[],"leak":[]}
+SYNC {"label":"tersane-sonrası","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":490,"buildMs":585,"diff":[],"leak":[]}
+SYNC {"label":"tersane-sonrası","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":770,"buildMs":871,"diff":[],"leak":[]}
+PASS H2 yeniden bağlanma ve tersane: bir satır ve bir kesinti
+GEÇEN: 3 KALAN: 0

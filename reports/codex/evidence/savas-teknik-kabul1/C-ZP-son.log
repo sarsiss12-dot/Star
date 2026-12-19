@@ -1,0 +1,10 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":875,"buildMs":999,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1192,"buildMs":1368,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":38.2,"p95":41.8,"max":41.8},"longtask":{"n":27,"med":70,"p95":91,"max":95},"heapMB":20,"dom":711,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":150.7,"p95":245.9,"max":245.9},"refresh":{"n":2,"med":14.8,"p95":14.8,"max":14.8},"longtask":{"n":22,"med":72,"p95":93,"max":93},"builds":3,"deltas":3,"resyncs":0,"minGap":603,"heapMB":19,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0},"C":{"build":{"n":4,"med":53.5,"p95":133.9,"max":133.9},"refresh":{"n":1,"med":1.6,"p95":1.6,"max":1.6},"longtask":{"n":28,"med":76,"p95":103,"max":108},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":676,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0}}}
+PASS ZP0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+{"host":{"active":true,"hit":22.611061244072914,"mine":0},"guest":{"active":true,"hit":14.057781537943184,"mine":0},"observer":null}
+PASS ZP1 koalisyon kuşatması gerçek gün adımında host ve taraf misafire ayrı rapor
+PASS ZP2 taraf paneli dokunmayla gerçek hasarı gösterir, tarafsız ayna ve Save8/RNG korunur
+PASS ZP3 eski gerçek çalışma zamanı dosyasıyla karışık önbellek açık ret verir
+SAYFA HATALARI ["X: $ is not defined","X: PILOT_STRATEGIC_IDS is not defined","X: GLOBAL_PANES is not defined"]
+GEÇEN: 4 KALAN: 0

@@ -32,6 +32,18 @@ const cases={
     var S=G.sys.find(s=>s.owner<0&&structAllowed(A,s,'karakol'));
     if(S){const f=newFleet(A,S.id,[{c:'ins'}]);ok=startStruct(A,S,'karakol',f);if(ok)structTick(S.work[0].left);}
     ok=ok&&S.owner===A.id;`,
+  colonyBuilding:`var S=G.sys[A.home],P=S.planets.find(p=>p.col&&p.owner===A.id);
+    A.res.min=1e4;A.res.ala=1e4;
+    if(buildingQueueIssue(A,P,'kale'))P.col.b={santral:1};
+    var old=P.col.b.kale||0;
+    ok=queueBuilding(A,S,P,'kale');if(ok)colonyBuildTick(P.col.q[0].left);
+    ok=ok&&P.col.b.kale===old+1;`,
+  demolition:`var S=G.sys[A.home],P=S.planets.find(p=>p.col&&p.owner===A.id);
+    P.col.b.kale=2;refreshReach();
+    ok=queueDemolish(A,S,P,'kale');if(ok)colonyBuildTick(P.col.q[0].left);
+    ok=ok&&P.col.b.kale===1;`,
+  passage:`B.res.etk=1000;var r=executeDeal({from:B.id,to:A.id,give:[{t:'passage'}],want:[],born:G.day,expires:G.day+180});
+    ok=r===true&&!!B.passage?.[A.id];`,
   embargo:`ok=setEmbargo(A,B,true,'test');ok=!!A.embargo?.[B.id]||!!ok;`,
   war:`ok=declareWar(A,B);`,
   month:`take(20);`

@@ -65,7 +65,19 @@ for(const key of ['platform','notron_kale']){
   assert(h.run('deserialize(saved)&&RND_STATE===seed'));
   h.run('step(4);if(!deserialize(serialize()))throw Error("R2");step(4);');
   assert(h.run('serialize()===uninterrupted&&RND_STATE===after'));
-  rows[key]={pre,mid,saveRng:true};
+  const invalid=JSON.parse(h.run('saved'));
+  const rec=invalid.simulation.systems.find(s=>s.od);
+  rec.od[key]=pre.power;
+  h.sb.invalid=JSON.stringify(invalid);
+  assert(h.run('deserialize(invalid)&&snap().damage===0&&snap().built===1&&RND_STATE===seed'));
+  rows[key]={pre,mid,saveRng:true,invalidDamageIgnored:true};
+  if(process.env.STARS_KF1){
+    const old=runtime({root:process.env.STARS_KF1});
+    old.sb.incoming=h.run('saved');
+    assert(old.run('deserialize(incoming)'));
+    assert(old.run('JSON.parse(serialize()).simulation.systems.every(s=>s.od===undefined)'));
+    rows[key].legacyReaderDropsPartialDamage=true;
+  }
 }
 const h=fixture({coalition:true});
 h.run('step(12)');
@@ -73,9 +85,11 @@ const c=json(h,`(()=>{
   const actor=StarsMirror.build(2,{cosmeticSeed:1}),observer=StarsMirror.build(3,{cosmeticSeed:2});
   const own=actor.simulation?.systems.find(r=>r.i===S.id)?.br;
   const ownRecord=own&&[own.a,own.b,own.last?.orbitHit];
+  const next=JSON.parse(JSON.stringify(actor));delete next.simulation;
+  const delta=StarsMirror.diff(actor,next);StarsMirror.apply(actor,delta);
   return {host:battleReportForPlayer(S),canonical:S.battleReport.a,
     participants:S._battleExchanges.reports.map(r=>r.a),neutral:{c:neutral.combat,moving:!!neutral.mv},
-    ownRecord,hidden:!observer.simulation?.systems.some(r=>r.i===S.id)};
+    ownRecord,hidden:!observer.simulation?.systems.some(r=>r.i===S.id),staleCleared:!actor.simulation};
 })()`);
 assert(c.host.active&&c.host.mine.id===0);
 assert.equal(c.canonical,2);
@@ -83,6 +97,7 @@ assert.deepEqual(c.participants,[0,2]);
 assert.deepEqual(c.neutral,{c:0,moving:true});
 assert.equal(c.ownRecord[0],0);
 assert(c.hidden);
+assert(c.staleCleared);
 const colony=fixture({colony:true});
 const surface=json(colony,`(()=>{
   F.ships=Array.from({length:100},()=>({c:'zir',h:1}));
@@ -102,4 +117,30 @@ const infrastructure=json(yard,`(()=>{
     ships:G.fleets.filter(f=>f.sys===S.id&&f.e===B.id).length};
 })()`);
 assert.deepEqual(infrastructure,{ok:true,paid:32,owner:0,ring:0,platform:null,ships:0});
-console.log(JSON.stringify({controlled:rows,coalition:c,surface,infrastructure}));
+const routes={};
+for(const closed of [false,true]){
+  const arm=fixture();
+  arm.sb.closed=closed;
+  const state=json(arm,`(()=>{
+    const next=S.lanes.map(id=>G.sys[id]).find(s=>s.owner<0&&!s.nest&&!s.ruin);
+    territoryOwnerSet(next,A.id);
+    D.civics=[];
+    delete A.ally[D.id];
+    if(D.passage)delete D.passage[A.id];
+    step(12);
+    const held=F.combat>0;
+    const ordered=orderMove(F,next.id,false);
+    if(closed)territoryOwnerSet(next,D.id);
+    const legal=canEnter(A,next);
+    // Hem açık hem kapalı kol aynı hazır kuvvetle son turu tamamlar.
+    F.ships=Array.from({length:100},()=>({c:'zir',h:1}));
+    step(8);
+    const blocked=G.log.some(n=>n.m.includes('Rota artık geçerli değil'));
+    return {held,ordered,legal,owner:S.owner,combat:F.combat,moving:!!F.mv,
+      stillThere:F.sys===S.id,blocked};
+  })()`);
+  assert.deepEqual(state,{held:true,ordered:true,legal:!closed,owner:0,combat:0,
+    moving:!closed,stillThere:closed,blocked:closed});
+  routes[closed?'closedAfterTransfer':'open']=state;
+}
+console.log(JSON.stringify({controlled:rows,coalition:c,surface,infrastructure,routes}));

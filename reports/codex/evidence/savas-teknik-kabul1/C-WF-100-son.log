@@ -1,0 +1,32 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":755,"buildMs":857,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":973,"buildMs":1086,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":10.8,"p95":10.8,"max":10.8},"longtask":{"n":16,"med":66,"p95":116,"max":116},"heapMB":19,"dom":712,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":72.3,"p95":125.7,"max":125.7},"refresh":{"n":3,"med":4.3,"p95":36.3,"max":36.3},"longtask":{"n":16,"med":65,"p95":92,"max":92},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":21,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":33,"joinErrors":0},"C":{"build":{"n":4,"med":69.3,"p95":139.1,"max":139.1},"refresh":{"n":2,"med":12.9,"p95":12.9,"max":12.9},"longtask":{"n":16,"med":65,"p95":89,"max":89},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":676,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":29,"joinErrors":0}}}
+PASS WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"wf-kayit-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":264,"buildMs":290,"diff":[],"leak":[]}
+SYNC {"label":"wf-kayit-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":373,"buildMs":436,"diff":[],"leak":[]}
+PASS WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi
+SYNC {"label":"wf-ilan","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":618,"buildMs":699,"diff":[],"leak":[]}
+SYNC {"label":"wf-ilan","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":884,"buildMs":968,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":801,"buildMs":876,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":974,"buildMs":1059,"diff":[],"leak":[]}
+PASS WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye
+SYNC {"label":"wf-ux","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":479,"buildMs":546,"diff":[],"leak":[]}
+SYNC {"label":"wf-ux","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":564,"buildMs":574,"diff":[],"leak":[]}
+PASS WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire
+PASS WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir
+SYNC {"label":"wf-v2-fixture","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":213,"buildMs":293,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-fixture","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":394,"buildMs":445,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-emir","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":411,"buildMs":523,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-emir","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":611,"buildMs":659,"diff":[],"leak":[]}
+PASS WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir
+SYNC {"label":"wf-v2-davet","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":784,"buildMs":847,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":931,"buildMs":1042,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet-kabul","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":512,"buildMs":548,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet-kabul","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":704,"buildMs":749,"diff":[],"leak":[]}
+PASS WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir
+SYNC {"label":"wf-kf-harita","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":456,"buildMs":558,"diff":[],"leak":[]}
+SYNC {"label":"wf-kf-harita","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":667,"buildMs":750,"diff":[],"leak":[]}
+SYNC {"label":"wf-kf-ilan","who":"B","e":1,"rev":[12,12],"mirrorEq":true,"revMs":713,"buildMs":780,"diff":[],"leak":[]}
+SYNC {"label":"wf-kf-ilan","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":877,"buildMs":974,"diff":[],"leak":[]}
+PASS WF-KF misafirin toplu seçimi, güncel damga, tek ödeme ve paket
+GEÇEN: 8 KALAN: 0

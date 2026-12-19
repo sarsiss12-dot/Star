@@ -1,0 +1,13 @@
+{"seed":11,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,18],"powers":[80733,92429],"rng":368494593},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,18],"powers":[80733,92429],"rng":368494593},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}}}
+{"seed":99,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}}
+{"seed":404,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80407,93591],"rng":-1463070827},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80407,93591],"rng":-1463070827},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}}}
+PASS 90k / 114k aynı oyun süresinde sık ve seyrek sürüş
+{"ok":true,"arrival":1.95,"foeEnd":null,"bothAtArrival":true,"rounds":12,"hop":160}
+PASS komşu hiper hattan takviye, gerçek hareket emri ve cepheye varış
+{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}
+PASS muharebe ortasında Save8 ve RNG devamı
+{"ordered":true,"arrival":{"day":4.25,"attackers":true,"defenders":true},"engaged":true,"campaign":true,"hops":351}
+PASS 351 birim uzaktaki müttefik kendi filosunu ortak cepheye taşır
+{"value":57.886973684210524,"day":6,"loss":[1010,22220],"relieved":[6,null],"winner":0,"again":0,"equal":true}
+PASS büyük gerçek zafer yorgunluğu azaltır, aynı seferde tekrar azalmaz
+GEÇEN: 5 KALAN: 0

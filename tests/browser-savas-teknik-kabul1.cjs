@@ -51,6 +51,12 @@ async function run(){
     await page.evaluate(()=>UI.setSpeed(1));
     await page.waitForFunction(t=>G.day>=t+1,origin,{timeout:15000});
     await page.evaluate(()=>UI.setSpeed(0));
+    const advanceMs=Math.round(performance.now()-t0);
+    // Sistem paneli, simülasyon adımından ayrı olan normal arayüz döngüsünde yenilenir.
+    if(!isControl){
+      await page.getByText('Son tur yörünge yapısı hasarı',{exact:true}).waitFor({state:'visible',timeout:8000});
+      await page.locator('.battleWait').waitFor({state:'hidden',timeout:8000});
+    }
     const observed=await page.evaluate(()=>{
       const s=G.sys[84],r=battleReportForPlayer(s);
       return {day:G.day,owner:s.owner,mode:G.speed,active:r?.active??null,displayedDamage:r?.orbitHit||0,
@@ -58,7 +64,7 @@ async function run(){
         visibleDamage:document.body.innerText.includes('Son tur yörünge yapısı hasarı'),
         moving:[1,1271].map(id=>Boolean(G.fleets.find(f=>f.id===id)?.mv))};
     });
-    console.log(JSON.stringify({control:isControl,viewport:[800,360],input:'touch',initialWaiting:initial>0,uiReadOnly:true,ms:Math.round(performance.now()-t0),observed,errors:errs.length}));
+    console.log(JSON.stringify({control:isControl,viewport:[800,360],input:'touch',initialWaiting:initial>0,uiReadOnly:true,advanceMs,domMs:Math.round(performance.now()-t0),observed,errors:errs.length}));
     assert.equal(errs.length,0);
     if(isControl){
       assert.equal(observed.owner,3);
