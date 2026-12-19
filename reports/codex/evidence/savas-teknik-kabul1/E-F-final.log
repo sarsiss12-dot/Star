@@ -1,0 +1,39 @@
+{"unilateral":{"war":true,"exh":[1.3,100],"fronts":[[1,null,null]]},"mutual":{"war":true,"exh":[87.6,100],"fronts":[[1,null,null]]}}
+PASS tek taraf %100 ve karşılıklı baskıda cephe kuralı, açık barışta tek kapanış
+{"before":90.65,"gained":88.9,"momentum":0.3333333333333333,"replay":88.9,"peak":88.9,"remaining":72.65,"hidden":null}
+PASS uzak insan aktörü, iki cephe, ilk fetih ve aynı sistemi geri alma
+PASS AI–AI yorgunluğu ve bilinçli oyuncu barışı sonuç kaydına bir kez işlenir
+PASS açılış, sonradan katılan, ayrı barış, bağımsız cephe ve temas gizliliği
+{"pending":true,"allowed":true,"seal":"ch-jfq347-18sax8g","rejected":true,"why":["Yeni Hanedan → Belirli Savaşa Destek: Savaş şartları değişti; yeni davet gerekli"],"yes":true,"result":[50,-50,true]}
+PASS açık cephe daveti Save8’de aynı kadroyu korur ve aynı gün değişen taraflarla ödeme yapmaz
+PASS yasal ittifak sonlandırma taahhüdü Save8 sonrası yalnız son ilanda bir kez uygulanır
+PASS koruma ve saldırmazlık fesih teklifiyle aşılamaz
+{"loyal":["red","Tharaeth Lejyonu → Belirli Savaşa Destek: Mevcut müttefikimize bağlı kalıyoruz"],"low":["karsi","Şunları da eklersen kabul ederiz: ▰ 940 Alaşım"],"high":["kabul",null],"before":[5000,5000,true]}
+PASS AI güçlü sadakat, yetersiz teklif ve uygulanabilir kaynak karşılığı
+PASS ayrılıkçıya doğrudan ilan, senyör izni ve Fetihle geri alma
+PASS bilinen askerî sınır, ters yönde izin, açılan izin ve görünmeyen engel
+{"seed":11,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,18],"powers":[80733,92429],"rng":368494593},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,18],"powers":[80733,92429],"rng":368494593},"final":{"rounds":7,"lost":[27,95],"powers":[58250,0],"rng":1515190636}}}
+{"seed":99,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}}
+{"seed":404,"dense":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80407,93591],"rng":-1463070827},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}},"sparse":{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80407,93591],"rng":-1463070827},"final":{"rounds":7,"lost":[28,95],"powers":[56792,0],"rng":251519689}}}
+PASS 90k / 114k aynı oyun süresinde sık ve seyrek sürüş
+{"ok":true,"arrival":1.95,"foeEnd":null,"bothAtArrival":true,"rounds":12,"hop":160}
+PASS komşu hiper hattan takviye, gerçek hareket emri ve cepheye varış
+{"initial":[90121,114380],"middle":{"rounds":1,"lost":[8,17],"powers":[80489,93784],"rng":-1463071132},"final":{"rounds":7,"lost":[30,95],"powers":[54780,0],"rng":819413857}}
+PASS muharebe ortasında Save8 ve RNG devamı
+{"value":57.886973684210524,"day":6,"loss":[1010,22220],"relieved":[6,null],"winner":0,"again":0,"equal":true}
+PASS büyük gerçek zafer yorgunluğu azaltır, aynı seferde tekrar azalmaz
+PASS 301, 500 ve 1000 şablon, Save8, birleşim ve güvenli adet doğrulaması
+PASS Nötroniyum platformu, sahiplik devri, teknoloji ve yıkım
+[{"key":"platform","def":220,"orb":220,"remaining":0,"orbitHit":110,"hit":14.312848957270303,"hullLoss":14.312848957270035},{"key":"notron_kale","def":360,"orb":360,"remaining":0,"orbitHit":180,"hit":23.421025566442314,"hullLoss":23.42102556644204}]
+PASS Nötroniyum üssü ve normal platformun muharebede verdiği hasar
+[{"cls":"zir","pulsar":false,"sh":13500,"loss":9,"damage":7372.741699444174},{"cls":"hzir","pulsar":false,"sh":25000,"loss":6,"damage":6039.689606302323},{"cls":"zir","pulsar":true,"sh":13500,"loss":13,"damage":9834.372058828247},{"cls":"hzir","pulsar":true,"sh":25000,"loss":13,"damage":9834.372058828247}]
+PASS Hiperkalkan eşit alaşım ve filo sayısında normal ve pulsar muharebesi
+{"record":0,"foe":1,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Vasallık sözleşmesi savaş için senyör onayı gerektiriyor"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 1
+{"record":0,"foe":3,"before":{"day":11021.02762000363,"exh":[0,0],"gate":["Vasallık sözleşmesi savaş için senyör onayı gerektiriyor"],"rng":-828564983},"after":{"ok":false}}
+PASS saha 2240.08 hedef 3
+{"record":1,"foe":1,"before":{"day":19110.04401000706,"exh":[0,0],"gate":[],"rng":-563085304},"after":{"ok":true,"days":120,"rounds":3,"ships":[0,0],"ended":null,"exh":[16.200000000000003,0.8190000000000001],"rng":384210848}}
+PASS saha 2263.02 hedef 1
+{"record":1,"foe":3,"before":{"day":19110.04401000706,"exh":[55,55],"gate":[],"rng":-563085304},"after":{"ok":true,"days":120,"rounds":1,"ships":[0,0],"ended":null,"exh":[65.9,63.34],"rng":824222927}}
+PASS saha 2263.02 hedef 3
+GEÇEN: 22 KALAN: 0

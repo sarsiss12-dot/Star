@@ -1,0 +1,6 @@
+v24.22.1
+Chromium 155.0.8059.79 built on Debian GNU/Linux 13 (trixie)
+200000 100000
+model name	: AMD EPYC 9V74 80-Core Processor
+pid 119894's current affinity list: 0-2
+Linux 6.18.64

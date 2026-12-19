@@ -1,7 +1,9 @@
 'use strict';
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
 
-module.exports=async({pg,test,settle,advance,wait,tap})=>{
+module.exports=async({pg,test,settle,advance,wait,tap,open,origin,getCode})=>{
   let sid;
   const snapshot=p=>p.evaluate(()=>({save:serialize(),rng:RND_STATE}));
   const tapBattle=async p=>{
@@ -51,6 +53,25 @@ module.exports=async({pg,test,settle,advance,wait,tap})=>{
     }
     await pg.C.evaluate(id=>{View.selSys=G.sys[id];UI.tab('sistem');UI.refresh();},sid);
     assert.equal(await pg.C.getByText('Son tur yörünge yapısı hasarı',{exact:true}).count(),0);
+    assert.deepEqual(await snapshot(pg.H),before);
+  });
+
+  if(process.env.STARS_KF1)await test('ZP3 eski gerçek çalışma zamanı dosyasıyla karışık önbellek açık ret verir',async()=>{
+    const before=await snapshot(pg.H);
+    await open('X');
+    const p=pg.X,old=fs.readFileSync(path.join(process.env.STARS_KF1,'main.js'));
+    const url=origin.X+'/mp/play?code='+getCode();
+    let sent=false;
+    await p.route(/\/main\.js(?:\?|$)/,route=>{
+      sent=true;
+      return route.fulfill({body:old,contentType:'application/javascript'});
+    });
+    await p.goto(url);
+    const notice=p.locator('#mpReleaseNotice');
+    await notice.waitFor({state:'visible',timeout:15000});
+    assert(sent);
+    assert.match(await notice.innerText(),/Oyun sürümü eski veya eksik/);
+    assert.equal(await p.evaluate(()=>StarsMPRelease.stamp),null);
     assert.deepEqual(await snapshot(pg.H),before);
   });
 };

@@ -1,0 +1,11 @@
+  ↳ B12-1 [10,11,12,13,14,15,16]
+✓ B12-1 · teknolojisiz: dizi kaynağından 4 sıçrama görünür, 5. görünmez; dört görüş yolu aynı
+  ↳ B12-2 {"base0":[10],"base1":[10,11],"arr":[10,11,12,13,14,15,16,17]}
+✓ B12-2 · teknoloji ayrıca eklenir (mods.sensor=1 → 5 sıçrama); dizisiz koloni / filo menzili değişmez
+  ↳ B12-3 [10,11,12,13,14,15,16,17]
+✓ B12-3 · kesişen diziler birleşir, menzil zincirlenmez / toplanmaz
+  ↳ B12-4 {"gain":6,"exp":6,"c16":true,"c17":false}
+✓ B12-4 · AI kazanç hesabı aynı menzili kullanır (dördüncü halka sayılır, beşinci sayılmaz)
+  ↳ B12-5 {"c":{"min":240,"ala":70},"ay":8,"k":3}
+✓ B12-5 · bedel / süre / açıklama: 240 min + 70 ala, 8 ay; metin üç hiperyol fazlası; sabit 3
+GEÇEN: 5 KALAN: 0

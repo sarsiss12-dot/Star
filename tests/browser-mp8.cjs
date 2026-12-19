@@ -618,7 +618,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='S')await require('./helpers/galaxy0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin});
   if(SCEN==='W')await require('./helpers/war-goals0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin});
   if(SCEN==='K')await require('./helpers/field-war-siege0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin});
-  if(SCEN==='ZP')await require('./helpers/savas-teknik-kabul1-mp.cjs')({pg,test,settle,advance,wait,tap});
+  if(SCEN==='ZP')await require('./helpers/savas-teknik-kabul1-mp.cjs')({pg,test,settle,advance,wait,tap,open,origin,getCode:()=>code});
   if(SCEN==='Q')await require('./helpers/war-coalition0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin});
   if(SCEN==='Z')await require('./helpers/mp-field-fix0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},
     CANON,HOSTLIB,GUESTLIB,TIMERS,settle,cmd,advance,guestGo,closeAll});

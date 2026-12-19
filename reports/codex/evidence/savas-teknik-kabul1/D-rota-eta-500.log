@@ -1,0 +1,17 @@
+✓ R0 · fikstür: ilanlar ve ilk yayın iki kökte aynı; satırlarda rota alanı var · {"post":[true,true,true,true,true,"Uygun rota yok: temaslı devletlerin tanıdığın Ticaret Limanına hat yok"],"routed":13}
+✓ R1 · aynı gün yeniden yayın (önbellek isabeti) · {"len":175,"out":"208eaa01e98d3e06"}
+✓ R2 · +1 gün · {"len":175,"out":"ff71eecd1b3370c8"}
+✓ R3 · +5 gün (5 günlük önbellek bitti, yeniden hesap) · {"len":5295,"out":"e59dc059c82910e1"}
+✓ R4 · teklif karşılığı değişti (yeni anahtar) · {"len":5311,"out":"b8d06b69d55376ff"}
+✓ R5 · ilan rev değişti · {"len":5311,"out":"ac1aa6bfb2b047fd"}
+✓ R6 · liman yıkıldı (ilan sahibi 1) + 5 gün · {"len":5305,"out":"ecf0fcc025423a6e"}
+✓ R7 · liman geri, kapasite (nüfus) düştü + 5 gün · {"len":5548,"out":"c0811a538b906d2a"}
+✓ R8 · ambargo 1 → 3 + 5 gün · {"len":4962,"out":"ea1a9dc68d6c0351"}
+✓ R9 · ambargo kalktı, savaş 1 ↔ 2 + 5 gün · {"len":12378,"out":"7c698aabe51ce901"}
+✓ R10 · barış, 3 ile 2 teması kesildi (bilinmeyen devlet adı maskesi) + 5 gün · {"len":18271,"out":"1cca0781ef68a8a9"}
+✓ R11 · abluka (cr) host limanında + 5 gün · {"len":12063,"out":"cf90c28fd8c0bef8"}
+✓ R12 · sahiplik devri + filo hareketi + 5 gün · {"len":5910,"out":"ff9afdc4c8a4f7a0"}
+✓ R13 · +30 gün · {"len":5330,"out":"8593028cc6fd9f7c"}
+✓ R14 · 20 yayın her gün +1: çerçeve / Save8 / RNG / aiView önbelleği her yayında eşit · {"n":20}
+✓ R15 · tek publishTo (resync) eşit; yayından sonra genel explorationContext sarılı kalmaz, kapsam kapalı
+GEÇEN: 16 KALAN: 0
