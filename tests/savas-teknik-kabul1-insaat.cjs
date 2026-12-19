@@ -40,7 +40,7 @@ h.run(`setupGame({...CFG,seed:11,size:'ulu',aiCount:9,pirates:false,randomEvents
   var affordable=UI.p_sistem();
   var stock=affordable.includes('Mineral yetersiz')||affordable.includes('Maden yetersiz');
   P.col.b.santral=colonySlots(P.col,A,P);var full=buildingQueueIssue(A,P,'lab');
-  var demolition=UI.p_sistem().includes('data-a="demolish"');P.col.b=current; 
+  var demolition=UI.p_sistem().includes('data-a="demolish"');P.col.b=current;
   var rights={locked,label,hiddenGate,underTech:!!underTech,paid,delta,done,stock,full,demolition,
     wrongActor:!queueBuilding(B,H,P,'santral'),priceHabitat:BUILDINGS.habitat.c};
 `);
