@@ -91,4 +91,15 @@ const surface=json(colony,`(()=>{
   return {owner:S.owner,colony:pl.owner,orbital:S.built.platform??null,shield:pl.col.shield||0};
 })()`);
 assert.deepEqual([surface.owner,surface.colony,surface.orbital],[1,1,null]);
-console.log(JSON.stringify({controlled:rows,coalition:c,surface}));
+const yard=fixture();
+const infrastructure=json(yard,`(()=>{
+  S.built.tersane_h=B.id;
+  B.res.ala=1000;
+  const stock=B.res.ala,ok=queueShip(B,S,'kor',false);
+  F.ships=Array.from({length:100},()=>({c:'zir',h:1}));
+  step(4);
+  return {ok,paid:stock-B.res.ala,owner:S.owner,ring:S.built.tersane_h,platform:S.built.platform??null,
+    ships:G.fleets.filter(f=>f.sys===S.id&&f.e===B.id).length};
+})()`);
+assert.deepEqual(infrastructure,{ok:true,paid:32,owner:0,ring:0,platform:null,ships:0});
+console.log(JSON.stringify({controlled:rows,coalition:c,surface,infrastructure}));

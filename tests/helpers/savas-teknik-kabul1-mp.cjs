@@ -1,17 +1,12 @@
 'use strict';
 const assert=require('node:assert/strict');
 
-module.exports=async({pg,test,settle,advance,wait})=>{
+module.exports=async({pg,test,settle,advance,wait,tap})=>{
   let sid;
   const snapshot=p=>p.evaluate(()=>({save:serialize(),rng:RND_STATE}));
-  const tapSystem=async p=>{
-    const point=await p.evaluate(id=>{
-      const s=G.sys[id];View.cam.x=s.x;View.cam.y=s.y;
-      const box=$('map').getBoundingClientRect(),q=View.w2s(s.x,s.y);
-      return {x:box.left+q.x,y:box.top+q.y};
-    },sid);
-    await p.touchscreen.tap(point.x,point.y);
-    await p.touchscreen.tap(point.x,point.y);
+  const tapBattle=async p=>{
+    await tap(p,'#topStatusBtn');
+    await p.locator('#modal').getByText(/1 çatışma/).first().tap();
     await wait(p,id=>View.selSys?.id===id,sid,8000);
   };
 
@@ -48,12 +43,13 @@ module.exports=async({pg,test,settle,advance,wait})=>{
 
   await test('ZP2 taraf paneli dokunmayla gerçek hasarı gösterir, tarafsız ayna ve Save8/RNG korunur',async()=>{
     const before=await snapshot(pg.H);
-    for(const key of ['H','B','C'])await tapSystem(pg[key]);
     for(const key of ['H','B']){
+      await tapBattle(pg[key]);
       const damage=pg[key].getByText('Son tur yörünge yapısı hasarı',{exact:true});
       await damage.scrollIntoViewIfNeeded();
       assert(await damage.isVisible());
     }
+    await pg.C.evaluate(id=>{View.selSys=G.sys[id];UI.tab('sistem');UI.refresh();},sid);
     assert.equal(await pg.C.getByText('Son tur yörünge yapısı hasarı',{exact:true}).count(),0);
     assert.deepEqual(await snapshot(pg.H),before);
   });

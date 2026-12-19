@@ -5230,7 +5230,7 @@ function combatTick(dt){
     for (const a of emps) for (const b of emps) if (hostile(a,b)){ A=a; B=b; break outer; }
     // sistem savunması
     const def = sysDefense(sys);
-    if (A === null && sys.owner >= 0 && (def>0 || orbitDefenseAlive(sys,sys.owner)>0)){
+    if (A === null && sys.owner >= 0 && def>0){
       for (const a of emps) if (hostile(a, sys.owner)){ A = a; B = sys.owner; break; }
     }
     // kayıp uygarlık kalıntısı: silahlı filo girince uyanır ve savaşır
@@ -5439,6 +5439,7 @@ function orbitalStructDamage(sys, defender, amount){
   let damage=0, left=0;
   if(sys.owner!==defender||!sys.built||!(amount>0))return {damage,left};
   for(const key of Object.keys(sys.built).sort()){
+    if(!STRUCTS[key]?.def)continue;
     // Aynı gövde katkısı bu yapının aldığı hasarın sınırını da belirler.
     const hull=orbitalStructPower(sys,key)*.5;
     if(!hull)continue;
@@ -8775,7 +8776,7 @@ function validOrbitDamage(s, raw){
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
   const entries=[];
   for(const key of Object.keys(raw).sort()){
-    if(!Object.hasOwn(STRUCTS,key))continue;
+    if(!Object.hasOwn(STRUCTS,key)||!STRUCTS[key].def)continue;
     const damage=raw[key], hull=orbitalStructPower(s,key)*.5;
     if(Number.isFinite(damage)&&damage>0&&damage<hull)entries.push([key,damage]);
   }

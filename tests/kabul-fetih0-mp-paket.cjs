@@ -51,6 +51,21 @@ for(const name of ['K0','A0','V2']){
   assert.equal(row[2].why,'version',name+' MP5 açık ret');
   console.log(JSON.stringify({reader:name,payloads:['MP4','V2 MP4 roster','MP5'],row,oldWriterAccepted:true}));
 }
+if(process.env.STARS_KF1){
+  const root=process.env.STARS_KF1;
+  const control=runtime({root});
+  control.run(fs.readFileSync(path.join(root,'research/mp0/mp-core.js'),'utf8'));
+  const original=control.run(`(()=>{
+    setupGame({...CFG,size:'kucuk',aiCount:3,seed:22});
+    return JSON.stringify(StarsMP.createHost({roomId:'kf1',random:k=>'c'.repeat(k*2),send(){},kick(){}}).snapshot().pkg);
+  })()`);
+  assert.equal(JSON.parse(original).build,'96h10p58m2kf1');
+  assert.equal(JSON.parse(original).mpVersion,5);
+  const oldToNew=validate(h,original),newToOld=validate(control,v5);
+  assert(oldToNew.ok);
+  assert.deepEqual(newToOld,{ok:false,why:'build'});
+  console.log(JSON.stringify({mp5:{oldToNew,newToOld}}));
+}
 h.sb.input=v4legacy;
 const guarded=J(h,`(()=>{
   const v=StarsMP.validatePackage(input),row=v.pkg.diplomacy.offers.at(-1);
