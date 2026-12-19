@@ -1,0 +1,42 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":660,"buildMs":807,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":968,"buildMs":1084,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":97.1,"p95":97.1,"max":97.1},"longtask":{"n":33,"med":82,"p95":171,"max":175},"heapMB":28,"dom":714,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":219.1,"p95":408.7,"max":408.7},"refresh":{"n":2,"med":59.1,"p95":59.1,"max":59.1},"longtask":{"n":26,"med":86,"p95":181,"max":265},"builds":3,"deltas":4,"resyncs":0,"minGap":876,"heapMB":22,"dom":663,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":38,"joinErrors":0},"C":{"build":{"n":4,"med":104.2,"p95":319.4,"max":319.4},"refresh":{"n":2,"med":80.3,"p95":80.3,"max":80.3},"longtask":{"n":31,"med":77,"p95":118,"max":177},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":23,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0}}}
+PASS Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+FAIL Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; "Davetleri Gönder (2)" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="coalTerms"][data-x="4"]').first()[22m
+
+    at tap (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:121:244)
+    at async /workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:53:5
+    at async test (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:114:162)
+    at async module.exports (/workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:43:3)
+    at async /workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:620:17
+FAIL Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için "Kabul Et"; C, Y'nin teklifini ve B'nin hazırlığını görmez
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:85)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:69:23
+    at test (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:114:168)
+    at module.exports (/workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:68:9)
+    at async /workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:620:17
+FAIL Q3 B "2 Destekçiyle Savaş İlan Et" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'state')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:256)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:94:21
+    at async test (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:114:162)
+    at async module.exports (/workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:90:3)
+    at async /workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:620:17
+PASS Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı
+FAIL Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder
+page.waitForFunction: Timeout 15000ms exceeded.
+    at /workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:129:13
+    at async test (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:114:162)
+    at async module.exports (/workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:126:3)
+    at async /workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:620:17
+PASS Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder
+PASS Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada
+GEÇEN: 4 KALAN: 4

@@ -198,4 +198,3 @@ I. V6 GÖÇÜ VE YÜKLEME BÜTÜNLÜĞÜ
     · serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı
     · yüklemede açık bildirim inbox'a TEK KOPYA döndü
 ══════════════════════════════════════════
-

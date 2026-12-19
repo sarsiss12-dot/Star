@@ -1,0 +1,846 @@
+[
+  {
+    "run": "mp-FQ-100",
+    "world": {
+      "seed": 11,
+      "size": "ulu",
+      "systems": 100
+    },
+    "results": [
+      {
+        "name": "FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 19690
+      },
+      {
+        "name": "FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit",
+        "status": "PASS",
+        "ms": 16857
+      },
+      {
+        "name": "FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz",
+        "status": "PASS",
+        "ms": 3227
+      },
+      {
+        "name": "FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir",
+        "status": "PASS",
+        "ms": 4298
+      },
+      {
+        "name": "EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez",
+        "status": "PASS",
+        "ms": 15886
+      },
+      {
+        "name": "FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir",
+        "status": "PASS",
+        "ms": 6828
+      },
+      {
+        "name": "EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır",
+        "status": "PASS",
+        "ms": 42568
+      },
+      {
+        "name": "HL kart sağ panel üzerinde tek host kabulü gönderir",
+        "status": "PASS",
+        "ms": 3588
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": null,
+    "sync": {
+      "count": 18,
+      "equal": 18,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-FQ-100-son",
+    "world": {
+      "seed": 11,
+      "size": "ulu",
+      "systems": 100
+    },
+    "results": [
+      {
+        "name": "FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 12659
+      },
+      {
+        "name": "FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit",
+        "status": "PASS",
+        "ms": 11679
+      },
+      {
+        "name": "FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz",
+        "status": "PASS",
+        "ms": 2407
+      },
+      {
+        "name": "FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir",
+        "status": "PASS",
+        "ms": 3619
+      },
+      {
+        "name": "EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez",
+        "status": "PASS",
+        "ms": 11565
+      },
+      {
+        "name": "FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir",
+        "status": "PASS",
+        "ms": 5617
+      },
+      {
+        "name": "EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır",
+        "status": "PASS",
+        "ms": 38388
+      },
+      {
+        "name": "HL kart sağ panel üzerinde tek host kabulü gönderir",
+        "status": "PASS",
+        "ms": 2300
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": null,
+    "sync": {
+      "count": 18,
+      "equal": 18,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-FQ-500",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 22618
+      },
+      {
+        "name": "FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit",
+        "status": "PASS",
+        "ms": 21079
+      },
+      {
+        "name": "FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz",
+        "status": "PASS",
+        "ms": 3850
+      },
+      {
+        "name": "FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir",
+        "status": "PASS",
+        "ms": 4164
+      },
+      {
+        "name": "EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez",
+        "status": "PASS",
+        "ms": 18937
+      },
+      {
+        "name": "FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir",
+        "status": "PASS",
+        "ms": 7550
+      },
+      {
+        "name": "EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır",
+        "status": "PASS",
+        "ms": 46059
+      },
+      {
+        "name": "HL kart sağ panel üzerinde tek host kabulü gönderir",
+        "status": "PASS",
+        "ms": 5661
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": null,
+    "sync": {
+      "count": 18,
+      "equal": 18,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-FQ-500-son",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 13120
+      },
+      {
+        "name": "FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit",
+        "status": "PASS",
+        "ms": 10982
+      },
+      {
+        "name": "FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz",
+        "status": "PASS",
+        "ms": 3036
+      },
+      {
+        "name": "FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir",
+        "status": "PASS",
+        "ms": 2869
+      },
+      {
+        "name": "EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez",
+        "status": "PASS",
+        "ms": 12200
+      },
+      {
+        "name": "FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir",
+        "status": "PASS",
+        "ms": 5206
+      },
+      {
+        "name": "EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır",
+        "status": "PASS",
+        "ms": 38427
+      },
+      {
+        "name": "HL kart sağ panel üzerinde tek host kabulü gönderir",
+        "status": "PASS",
+        "ms": 3184
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": null,
+    "sync": {
+      "count": 18,
+      "equal": 18,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-H",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "H0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 19676
+      },
+      {
+        "name": "H1 aynı gün: keşif, müttefik sensörü, rota ve takviye iki misafire yetkili aynadan yansır",
+        "status": "PASS",
+        "ms": 6159
+      },
+      {
+        "name": "H2 yeniden bağlanma ve tersane: bir satır ve bir kesinti",
+        "status": "PASS",
+        "ms": 8004
+      }
+    ],
+    "version": {
+      "build": "96h10p58m2-kf1",
+      "mp": "MP.8.9b57m2-kf1",
+      "labels": [
+        "STARS MP.8.9b57m2-kf1 · oyun 96h10p58m2-kf1",
+        "STARS MP.8.9b57m2-kf1 · oyun 96h10p58m2-kf1",
+        "STARS MP.8.9b57m2-kf1 · oyun 96h10p58m2-kf1"
+      ]
+    },
+    "warFed": {},
+    "coalitionFixture": null,
+    "sync": {
+      "count": 10,
+      "equal": 10,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-H-son",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "H0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 17863
+      },
+      {
+        "name": "H1 aynı gün: keşif, müttefik sensörü, rota ve takviye iki misafire yetkili aynadan yansır",
+        "status": "PASS",
+        "ms": 5667
+      },
+      {
+        "name": "H2 yeniden bağlanma ve tersane: bir satır ve bir kesinti",
+        "status": "PASS",
+        "ms": 9544
+      }
+    ],
+    "version": {
+      "build": "96h10p58m2kf1",
+      "mp": "MP.8.9b57m2kf1",
+      "labels": [
+        "STARS MP.8.9b57m2kf1 · oyun 96h10p58m2kf1",
+        "STARS MP.8.9b57m2kf1 · oyun 96h10p58m2kf1",
+        "STARS MP.8.9b57m2kf1 · oyun 96h10p58m2kf1"
+      ]
+    },
+    "warFed": {},
+    "coalitionFixture": null,
+    "sync": {
+      "count": 10,
+      "equal": 10,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-Q",
+    "world": {
+      "seed": 22,
+      "size": "orta",
+      "systems": 45
+    },
+    "results": [
+      {
+        "name": "Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 18210
+      },
+      {
+        "name": "Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; \"Davetleri Gönder (2)\" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif",
+        "status": "PASS",
+        "ms": 24912
+      },
+      {
+        "name": "Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için \"Kabul Et\"; C, Y'nin teklifini ve B'nin hazırlığını görmez",
+        "status": "PASS",
+        "ms": 6352
+      },
+      {
+        "name": "Q3 B \"2 Destekçiyle Savaş İlan Et\" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş",
+        "status": "PASS",
+        "ms": 35342
+      },
+      {
+        "name": "Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı",
+        "status": "PASS",
+        "ms": 11458
+      },
+      {
+        "name": "Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder",
+        "status": "PASS",
+        "ms": 4148
+      },
+      {
+        "name": "Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder",
+        "status": "PASS",
+        "ms": 4865
+      },
+      {
+        "name": "Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada",
+        "status": "PASS",
+        "ms": 12137
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": {
+      "B": 1,
+      "C": 2,
+      "X": 3,
+      "Y": 4
+    },
+    "sync": {
+      "count": 2,
+      "equal": 2,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-Q-100-son",
+    "world": {
+      "seed": 11,
+      "size": "ulu",
+      "systems": 100
+    },
+    "results": [
+      {
+        "name": "Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 18403
+      },
+      {
+        "name": "Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; \"Davetleri Gönder (2)\" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için \"Kabul Et\"; C, Y'nin teklifini ve B'nin hazırlığını görmez",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q3 B \"2 Destekçiyle Savaş İlan Et\" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı",
+        "status": "PASS",
+        "ms": 11690
+      },
+      {
+        "name": "Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada",
+        "status": "PASS",
+        "ms": 9908
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": {
+      "B": 1,
+      "C": 2,
+      "X": 3,
+      "Y": 4
+    },
+    "sync": {
+      "count": 2,
+      "equal": 2,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-Q-500-son",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 24041
+      },
+      {
+        "name": "Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; \"Davetleri Gönder (2)\" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için \"Kabul Et\"; C, Y'nin teklifini ve B'nin hazırlığını görmez",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q3 B \"2 Destekçiyle Savaş İlan Et\" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı",
+        "status": "PASS",
+        "ms": 16142
+      },
+      {
+        "name": "Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder",
+        "status": "FAIL"
+      },
+      {
+        "name": "Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder",
+        "status": "PASS",
+        "ms": 3855
+      },
+      {
+        "name": "Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada",
+        "status": "PASS",
+        "ms": 10644
+      }
+    ],
+    "version": {},
+    "warFed": {},
+    "coalitionFixture": {
+      "B": 1,
+      "C": 2,
+      "X": 3,
+      "Y": 4
+    },
+    "sync": {
+      "count": 2,
+      "equal": 2,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-WF-100",
+    "world": {
+      "seed": 11,
+      "size": "ulu",
+      "systems": 100
+    },
+    "results": [
+      {
+        "name": "WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 19027
+      },
+      {
+        "name": "WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi",
+        "status": "PASS",
+        "ms": 60193
+      },
+      {
+        "name": "WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye",
+        "status": "PASS",
+        "ms": 12752
+      },
+      {
+        "name": "WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire",
+        "status": "PASS",
+        "ms": 3601
+      },
+      {
+        "name": "WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir",
+        "status": "PASS",
+        "ms": 12284
+      },
+      {
+        "name": "WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir",
+        "status": "PASS",
+        "ms": 4480
+      },
+      {
+        "name": "WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir",
+        "status": "PASS",
+        "ms": 4113
+      },
+      {
+        "name": "WF-KF misafirin toplu seçimi, güncel damga, tek ödeme ve paket",
+        "status": "FAIL"
+      }
+    ],
+    "version": {},
+    "warFed": {
+      "v2": {
+        "fatigue": [
+          24,
+          53,
+          90
+        ],
+        "preferenceLocal": true,
+        "host": {
+          "stock": 968,
+          "count": 1,
+          "region": -1
+        },
+        "foreignQueue": 0,
+        "unauthorized": "rejected"
+      },
+      "v2Roster": {
+        "staleRejected": true,
+        "once": true,
+        "unauthorizedRejected": true,
+        "confirmed": true,
+        "package": true
+      }
+    },
+    "coalitionFixture": null,
+    "sync": {
+      "count": 20,
+      "equal": 20,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-WF-100-son",
+    "world": {
+      "seed": 11,
+      "size": "ulu",
+      "systems": 100
+    },
+    "results": [
+      {
+        "name": "WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 16720
+      },
+      {
+        "name": "WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi",
+        "status": "PASS",
+        "ms": 51906
+      },
+      {
+        "name": "WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye",
+        "status": "PASS",
+        "ms": 11110
+      },
+      {
+        "name": "WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire",
+        "status": "PASS",
+        "ms": 1815
+      },
+      {
+        "name": "WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir",
+        "status": "PASS",
+        "ms": 12345
+      },
+      {
+        "name": "WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir",
+        "status": "PASS",
+        "ms": 3731
+      },
+      {
+        "name": "WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir",
+        "status": "PASS",
+        "ms": 4164
+      },
+      {
+        "name": "WF-KF misafirin toplu seçimi, güncel damga, tek ödeme ve paket",
+        "status": "PASS",
+        "ms": 5997
+      }
+    ],
+    "version": {},
+    "warFed": {
+      "v2": {
+        "fatigue": [
+          24,
+          53,
+          90
+        ],
+        "preferenceLocal": true,
+        "host": {
+          "stock": 968,
+          "count": 1,
+          "region": -1
+        },
+        "foreignQueue": 0,
+        "unauthorized": "rejected"
+      },
+      "v2Roster": {
+        "staleRejected": true,
+        "once": true,
+        "unauthorizedRejected": true,
+        "confirmed": true,
+        "package": true
+      },
+      "bulk": {
+        "count": 71,
+        "cost": 11470,
+        "forgedRejected": true,
+        "staleRejected": true,
+        "once": true,
+        "package": true,
+        "originalVisible": true
+      }
+    },
+    "coalitionFixture": null,
+    "sync": {
+      "count": 22,
+      "equal": 22,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-WF-500",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 22057
+      },
+      {
+        "name": "WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi",
+        "status": "PASS",
+        "ms": 55995
+      },
+      {
+        "name": "WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye",
+        "status": "PASS",
+        "ms": 11582
+      },
+      {
+        "name": "WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire",
+        "status": "PASS",
+        "ms": 2131
+      },
+      {
+        "name": "WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir",
+        "status": "PASS",
+        "ms": 12952
+      },
+      {
+        "name": "WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir",
+        "status": "PASS",
+        "ms": 5215
+      },
+      {
+        "name": "WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir",
+        "status": "PASS",
+        "ms": 4499
+      },
+      {
+        "name": "WF-KF misafirin toplu seçimi, güncel damga, tek ödeme ve paket",
+        "status": "PASS",
+        "ms": 8194
+      }
+    ],
+    "version": {},
+    "warFed": {
+      "v2": {
+        "fatigue": [
+          24,
+          53,
+          90
+        ],
+        "preferenceLocal": true,
+        "host": {
+          "stock": 968,
+          "count": 1,
+          "region": -1
+        },
+        "foreignQueue": 0,
+        "unauthorized": "rejected"
+      },
+      "v2Roster": {
+        "staleRejected": true,
+        "once": true,
+        "unauthorizedRejected": true,
+        "confirmed": true,
+        "package": true
+      },
+      "bulk": {
+        "count": 271,
+        "cost": 178970,
+        "forgedRejected": true,
+        "staleRejected": true,
+        "once": true,
+        "package": true,
+        "originalVisible": false
+      }
+    },
+    "coalitionFixture": null,
+    "sync": {
+      "count": 22,
+      "equal": 22,
+      "leaks": 0
+    }
+  },
+  {
+    "run": "mp-WF-500-son",
+    "world": {
+      "seed": 404,
+      "size": "s500",
+      "systems": 500
+    },
+    "results": [
+      {
+        "name": "WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde",
+        "status": "PASS",
+        "ms": 13660
+      },
+      {
+        "name": "WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi",
+        "status": "PASS",
+        "ms": 47960
+      },
+      {
+        "name": "WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye",
+        "status": "PASS",
+        "ms": 10337
+      },
+      {
+        "name": "WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire",
+        "status": "PASS",
+        "ms": 1811
+      },
+      {
+        "name": "WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir",
+        "status": "PASS",
+        "ms": 11850
+      },
+      {
+        "name": "WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir",
+        "status": "PASS",
+        "ms": 2894
+      },
+      {
+        "name": "WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir",
+        "status": "PASS",
+        "ms": 2848
+      },
+      {
+        "name": "WF-KF misafirin toplu seçimi, güncel damga, tek ödeme ve paket",
+        "status": "PASS",
+        "ms": 4765
+      }
+    ],
+    "version": {},
+    "warFed": {
+      "v2": {
+        "fatigue": [
+          24,
+          53,
+          90
+        ],
+        "preferenceLocal": true,
+        "host": {
+          "stock": 968,
+          "count": 1,
+          "region": -1
+        },
+        "foreignQueue": 0,
+        "unauthorized": "rejected"
+      },
+      "v2Roster": {
+        "staleRejected": true,
+        "once": true,
+        "unauthorizedRejected": true,
+        "confirmed": true,
+        "package": true
+      },
+      "bulk": {
+        "count": 271,
+        "cost": 178970,
+        "forgedRejected": true,
+        "staleRejected": true,
+        "once": true,
+        "package": true,
+        "originalVisible": false
+      }
+    },
+    "coalitionFixture": null,
+    "sync": {
+      "count": 22,
+      "equal": 22,
+      "leaks": 0
+    }
+  }
+]
