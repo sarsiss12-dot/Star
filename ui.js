@@ -1653,7 +1653,7 @@ const UI = {
       case 'setwg': {
         const [id,key]=String(x).split(':');this.warGoalPick(+id,key);break;   // BETA-WAR-GOALS.0: önce hedef/tür seçimi
       }
-      case 'wgTarget': case 'wgVtype': case 'wgVwar': case 'wgGo': case 'wgMore': case 'wgMap': this.warGoalAct(a,x); break;
+      case 'wgTarget': case 'wgVtype': case 'wgVwar': case 'wgGo': case 'wgMore': case 'wgPrev': case 'wgAll': case 'wgClear': case 'wgMap': this.warGoalAct(a,x); break;
       case 'claimDone': case 'claimCancel': this.claimPickEnd(a==='claimDone'); break;   /* SAHA-ENTEGRE.0 */   // BETA-WAR-GOALS.0
       case 'dealVassal': case 'dealPromise': case 'dealFedPeace': this.warDealAct(a,x); break;   // BETA-WAR-GOALS.0
       case 'fedWarOpen': case 'fwTarget': case 'fwGoal': case 'fwPropose': this.fedWarAct(a,x); break;   // BETA-WAR-GOALS.0
@@ -10907,27 +10907,32 @@ UI.autoBuildHtml=function(e,s){
   return act0.apply(this,arguments);};})();
 /* ═══ BETA-WAR-GOALS.0 — Savaş İlan Et: iki normal hedef, hedef/tür seçimi, gerekçe ve tutum önizlemesi; müzakere masasında savaş şartları ═══
    Görünüm durumu (_wgSel) yalnız bu pencerenin taslağıdır; Save8/ağ alanı değil. Son karar motorun warDeclarationPreview / setWarGoal / dealQuote yolundan. */
-const WAR_GOAL_TEXT={fetih:'Seçtiğin sistemleri talep et (başkent hariç, en çok 5). Barışta hedefler sende kalır, hedef dışı işgaller iade edilir; hedef devlet yok edilmez.',
+const WAR_GOAL_TEXT={fetih:'Başkent dahil bildiğin sistemleri talep et. Barışta ele geçirdiğin hedefler sende kalır, hedef dışı işgaller iade edilir.',
  boyun:'Hedefi vasalın yap. Tür, vergi ve yükümlülükler ilandan önce görünür. Savaşta koşullu teslim teklif edebilirsin; karşı taraf da boyun eğme önerebilir.'};
 UI.warGoalPick=function(id,key){
   const e=G.p,o=G.emps[id];if(!o||!WAR_GOAL_MAIN.includes(key))return;
   const prev=this._wgSel&&this._wgSel.id===id&&this._wgSel.key===key?this._wgSel:null;
   const s=this._wgSel=prev||(key==='fetih'?{id,key,targets:warFetihDefault(e,o)}:{id,key,vtype:'haracguzar',war:WAR_VASSAL_WAR.haracguzar});
   let h=`<div class="mhd"><span>${WAR_GOALS[key].ico} ${esc(key==='boyun'?'VASALLAŞTIRMA':'FETİH')} · ${esc(o.name)}</span></div><div class="mbd" id="wgPickRoot">`;
-  let why='';
+  let why='',insufficient=false;
   if(key==='fetih'){
     /* MP-FIELD-FIX.0: adaylar oyuncunun bildiği sahiplikten (warFetihCandidates; misafirde aynadaki bilgi, host'ta aynı kural). Açık seçim korunur;
        pencere açıkken geçerliliği değişen hedef düşer ve nedeni yazılır, yeni keşfedilen sistem listeye girer. */
     /* SAHA-ENTEGRE.0: 5 hedef / 12 aday sınırı yok; başkent dahil bilinen her sistem; ilk 5 bedelsiz, sonrası Etki bedeli. 500 sistemde
        liste arama + sayfa (40) ile; HARİTADAN HEDEF SEÇ aynı seçimi (this._wgSel) haritada değiştirir. */
-    const c=warFetihCandidates(e,o,{capital:true}),ids=new Set(c.map(x=>x.id)),max=warFetihLimit(e,o);
+    const c=warFetihCandidates(e,o,{capital:true}),ids=new Set(c.map(x=>x.id)),max=c.length;
     const gone=s.targets.filter(t=>!ids.has(t));if(gone.length){s.targets=s.targets.filter(t=>ids.has(t));s.note=gone.map(t=>G.sys[t]?.name||'?').join(', ')+' artık hedef olamaz (sahipliği değişti ya da bilgin güncellendi).';}
     const reclaim=warFetihReclaim(e,o),claim=warFetihClaimCost(e,o,s.targets),base=hasPerk(e,'freeWar')?0:WAR_GOALS.fetih.etk;
-    h+=`<div class="lead">Talep edilecek sistemleri seç (${s.targets.length}/${max} bilinen). İlk ${WAR_FETIH_MAX} hedef bedelsiz; sonrası artan Etki bedeli öder. Başkent hedeflenebilir (+60 Etki); son sistemi düşen devlet ortadan kalkar.</div>`;
+    const selected=new Set(s.targets),rows=c.filter(entry=>selected.has(entry.id));
+    const colonies=rows.reduce((count,entry)=>count+entry.col,0);
+    insufficient=s.targets.length>0&&(e.res.etk||0)<base+claim;
+    h+=`<div class="lead"><b>${s.targets.length}/${max} bilinen sistem</b> · ${colonies} bilinen koloni${rows.some(entry=>entry.capital)?' · ★ Başkent seçili':''}. Bilinmeyen topraklar kapsama girmez.</div>
+      <div class="mini">İlk ${WAR_FETIH_MAX} hedefte sıra bedeli yok. Sonraki hedefler sıra ve bilinen kolonilere göre ücretli. Başkent ek bedeli 60 Etki.</div>`;
     if(reclaim)h+=`<div class="mini wgReclaim">✊ İSYANI BASTIR — ${esc(o.name)} senden koptu: başkenti dahil eski toprakların bedelsiz talep edilir.</div>`;
     h+=`<div class="mini wgCost" data-claim="${claim}">Savaş hedefi ${base} + talep bedeli ${claim} = <b>${base+claim} Etki</b> · elinde ${Math.floor(e.res.etk||0)}</div>`;
     if(s.note)h+=`<div class="mini warnTxt wgNote">⚠ ${esc(s.note)}</div>`;
-    if(c.length){h+=`<div class="act2"><button class="abtn pri" data-a="wgMap" data-x="${id}">🗺 HARİTADAN HEDEF SEÇ</button></div><input id="wgSearch" class="wgSearch" maxlength="40" placeholder="Sistem ara (${c.length})" aria-label="Hedef sistem ara" value="${esc(s.q||'')}"><div id="wgList">${this.wgListHtml(c,s)}</div>`;}
+    if(insufficient)why='Önizleme kapalı: yetersiz Etki. Hedefleri azalt veya Etki biriktir.';
+    if(c.length){h+=`<div class="act2"><button class="abtn" data-a="wgAll">Hepsini seç</button><button class="abtn" data-a="wgClear" ${s.targets.length?'':'disabled'}>Seçimi temizle</button><button class="abtn pri" data-a="wgMap" data-x="${id}">🗺 HARİTADAN HEDEF SEÇ</button></div><input id="wgSearch" class="wgSearch" maxlength="40" placeholder="Sistem ara (${c.length})" aria-label="Hedef sistem ara" value="${esc(s.q||'')}"><div id="wgList">${this.wgListHtml(c,s)}</div>`;}
     else{why='Bilinen sistemi yok: önce keşif ya da istihbarat.';
       h+=`<div class="mini wgWhy">${esc(why)}</div><button class="ch" data-a="setwg" data-x="${id}:boyun"><div class="cht">👑 Vasallaştırmaya dön</div><div class="chd">Toprak talep etmeden hedefi vasalın yapmayı öner.</div></button>`;}
     if(!why&&!s.targets.length)why='Önizleme için en az bir hedef sistem seç.';
@@ -10938,7 +10943,7 @@ UI.warGoalPick=function(id,key){
     for(const [w,l] of [['none','Katılmaz'],['defense','Yalnız savunma'],['all','Saldırı da']]){const ok=!!warVassalGoalTerms(s.vtype,w);h+=`<button class="abtn ${s.war===w?'pri':(ok?'':'dis')}" data-a="wgVwar" data-x="${w}" ${ok?'':'disabled'}>${l}</button>`;}
     h+='</div><div class="mini">Yeni vasal saldırı savaşlarına yalnız bu madde açıkça kabul edilirse katılır.</div>';
   }
-  const off=key==='fetih'&&!s.targets.length,short=why&&/^Önizleme/.test(why)?why:'Önizleme kapalı: uygun hedef yok — yukarıdaki nedene bak ya da Vasallaştırmaya dön.';
+  const off=key==='fetih'&&(!s.targets.length||insufficient),short=why&&/^Önizleme/.test(why)?why:'Önizleme kapalı: uygun hedef yok — yukarıdaki nedene bak ya da Vasallaştırmaya dön.';
   h+=`</div><div class="mft">${off?`<div class="mini wgGoWhy">${esc(short)}</div>`:''}<button class="ch wgGo" data-a="wgGo" ${off?'disabled aria-disabled="true"':''}>ÖNİZLEME · GEREKÇE VE KATILIMCILAR</button><button class="ch" data-a="war" data-x="${id}">Geri</button><button class="ch" data-a="closem">Vazgeç</button></div>`;
   /* liveWorld: misafirde açık pencere dünya güncellemesini bekletmez; açıkken aynı pencere yerinde yenilenir (kaydırma ve seçim korunur) */
   const m=$('modal'),box=m.querySelector('.mbox.wgPick');
@@ -10947,17 +10952,20 @@ UI.warGoalPick=function(id,key){
 };
 /* SAHA-ENTEGRE.0 — fetih hedef listesi: seçilenler önce, sonra arama süzgecinden geçen yakınlık sırası; 40'lık sayfa (500 sistemde yüzlerce düğme yok). */
 UI.wgListHtml=function(c,s){
-  const q=String(s.q||'').toLocaleLowerCase('tr'),sel=new Set(s.targets),lim=s.page||40;
-  const rows=c.filter(x=>sel.has(x.id)).concat(c.filter(x=>!sel.has(x.id)&&(!q||x.name.toLocaleLowerCase('tr').includes(q))));
-  const shown=rows.slice(0,Math.max(lim,sel.size));
+  const q=String(s.q||'').toLocaleLowerCase('tr'),sel=new Set(s.targets),size=40;
+  const rows=c.filter(x=>!q||x.name.toLocaleLowerCase('tr').includes(q));
+  const pages=Math.max(1,Math.ceil(rows.length/size));
+  s.page=clamp(s.page||0,0,pages-1);
+  const shown=rows.slice(s.page*size,(s.page+1)*size);
   let h=shown.map(x=>`<button class="ch wgT ${sel.has(x.id)?'pri':''}" data-a="wgTarget" data-x="${x.id}"><div class="cht">${sel.has(x.id)?'☑':'☐'} ${esc(x.name)}${x.capital?' <b class="wgCap">★ Başkent</b>':''}<span style="float:right;color:#7d90ad">${x.col} koloni · ${Math.round(x.d)} ly</span></div></button>`).join('');
-  if(rows.length>shown.length)h+=`<button class="abtn wgMore" data-a="wgMore">Daha fazla göster (${rows.length-shown.length})</button>`;
+  if(pages>1)h+=`<div class="act2"><button class="abtn" data-a="wgPrev" ${s.page>0?'':'disabled'}>Önceki</button>
+    <span class="mini">Sayfa ${s.page+1}/${pages}</span><button class="abtn wgMore" data-a="wgMore" ${s.page+1<pages?'':'disabled'}>Sonraki</button></div>`;
   if(!rows.length)h+='<div class="mini">Aramayla eşleşen bilinen sistem yok.</div>';
   return h;
 };
 UI.wgBindSearch=function(){
   const inp=$('wgSearch'),s=this._wgSel;if(!inp||!s||inp._wgBound)return;inp._wgBound=true;
-  let t=0;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{s.q=inp.value||'';s.page=40;const o=G.emps[s.id],l=$('wgList');
+  let t=0;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{s.q=inp.value||'';s.page=0;const o=G.emps[s.id],l=$('wgList');
     if(o&&l)l.innerHTML=this.wgListHtml(warFetihCandidates(G.p,o,{capital:true}),s);},180);});
 };
 /* SAHA-ENTEGRE.0 — HARİTADAN HEDEF SEÇ: pencere kapanır, haritada adaylar halkalı, dokunuş seçimi açar / kapatır (View.claimPick, Panoptikon
@@ -11151,17 +11159,30 @@ UI.dealSupportPick=function(x){
 UI.warGoalPickRefresh=function(){const m=$('modal'),s=this._wgSel;if(!s||m.classList.contains('hidden')||!m.querySelector('.mbox.wgPick')||this._wgOpen!==s.id+':'+s.key)return;this.warGoalPick(s.id,s.key);};
 UI.warGoalAct=function(a,x){
   const s=this._wgSel;if(!s)return;const o=G.emps[s.id];
-  if(a==='wgTarget'){const id=+x,i=s.targets.indexOf(id);if(i>=0)s.targets.splice(i,1);else if(s.targets.length<warFetihLimit(G.p,o))s.targets.push(id);else say('Bilinen bütün sistemler zaten seçili','war');}
-  if(a==='wgMore'){s.page=(s.page||40)+40;}
+  if(a==='wgTarget'){
+    const id=+x,i=s.targets.indexOf(id);
+    if(i>=0)s.targets.splice(i,1);
+    else if(warFetihCandidates(G.p,o,{capital:true}).some(entry=>entry.id===id))s.targets.push(id);
+  }
+  if(a==='wgAll')s.targets=warFetihCandidates(G.p,o,{capital:true}).map(entry=>entry.id);
+  if(a==='wgClear')s.targets=[];
+  if(a==='wgMore')s.page=(s.page||0)+1;
+  if(a==='wgPrev')s.page=Math.max(0,(s.page||0)-1);
   if(a==='wgMap'){this.claimPickStart(s.id);return;}
   if(a==='wgVtype'&&VASSAL_TYPES[x]){s.vtype=x;s.war=WAR_VASSAL_WAR[x];}
   if(a==='wgVwar'&&warVassalGoalTerms(s.vtype,x))s.war=x;
   if(a==='wgGo'){this.warDeclarationPreview(s.id,s.key,s.key==='fetih'?{targets:s.targets.slice()}:{vtype:s.vtype,war:s.war});return;}
   this.warGoalPick(s.id,s.key);
 };
+UI.warTargetNamesHtml=function(targets){
+  const names=items=>items.map(t=>esc(t.name)+(t.capital?' ★':'')).join(' · ');
+  const n=12;
+  return `<div class="mini">${names(targets.slice(0,n))}</div>`+(targets.length>n?
+    `<details class="dcDetails"><summary>Diğer ${targets.length-n} sistem</summary><div class="mini">${names(targets.slice(n))}</div></details>`:'');
+};
 UI.warPreviewGoalHtml=function(p){
   let h='';const g=p.goal,L=p.legit;
-  if(g?.targets)h+=`<div class="ph">HEDEF: FETİH · ${g.targets.length} sistem</div><div class="mini">${g.targets.map(t=>esc(t.name)+(t.capital?' ★':'')).join(' · ')}</div><div class="mini">${esc(g.note)}</div>${g.claim?`<div class="mini wgClaimCost">Talep bedeli: <b>${g.claim} Etki</b> (ilk ${g.free} hedef bedelsiz)</div>`:''}`;   /* SAHA-ENTEGRE.0 */
+  if(g?.targets)h+=`<div class="ph">HEDEF: FETİH · ${g.targets.length} sistem</div>${this.warTargetNamesHtml(g.targets)}<div class="mini">${esc(g.note)}</div>${g.claim?`<div class="mini wgClaimCost">Talep bedeli: <b>${g.claim} Etki</b> (ilk ${g.free} hedef bedelsiz)</div>`:''}`;   /* SAHA-ENTEGRE.0 */
   if(g?.vtype)h+=`<div class="ph">HEDEF: VASALLAŞTIRMA · ${esc(g.name)}</div><div class="mini">Vergi: ${esc(g.terms.tax)} · Bilim payı: ${esc(g.terms.science)}</div><div class="mini">${esc(g.terms.defense)} · ${esc(g.terms.war)} · ${esc(g.terms.autonomy)}</div><div class="mini">${esc(g.note)}</div>`;
   if(L){h+=`<div class="ph">GEREKÇELER VE MEŞRUİYET</div><div class="row"><span>Meşruiyet</span><b>${Math.round(L.score*100)} / gereken ${Math.round(L.need*100)} · ${esc(L.level.toUpperCase())}</b></div>`;
     h+=L.list.length?L.list.map(j=>`<div class="mini">• ${esc(j.n)} · güç ${Math.round(j.strength*100)} · ${j.age?esc(j.age+' ay önce'):'güncel'} · ${esc(j.evidence)}</div>`).join(''):'<div class="mini">Kayıtlı gerekçe yok. Talep ne kadar büyükse o kadar güçlü gerekçe gerekir.</div>';
@@ -11314,7 +11335,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   if(st.msg)h+=`<div class="mini warnTxt coalMsg" role="status">${esc(st.msg)}</div>`;
   /* 1 — hedef */
   h+=`<section class="box coalGoal"><div class="row"><b>1 · HEDEF</b><button class="abtn" data-a="setwg" data-x="${st.id}:${st.key}">Hedefi değiştir</button></div>`;
-  if(p.goal?.targets)h+=`<div class="ph">HEDEF: FETİH · ${p.goal.targets.length} sistem</div><div class="mini">${p.goal.targets.map(t=>esc(t.name)+(t.capital?' ★':'')).join(' · ')}</div><div class="mini">${esc(p.goal.note)}</div>${p.goal.claim?`<div class="mini wgClaimCost">Talep bedeli: <b>${p.goal.claim} Etki</b> (ilk ${p.goal.free} hedef bedelsiz) · toplam ${p.cost} Etki</div>`:''}`;   /* SAHA-ENTEGRE.0 */
+  if(p.goal?.targets)h+=`<div class="ph">HEDEF: FETİH · ${p.goal.targets.length} sistem</div>${UI.warTargetNamesHtml(p.goal.targets)}<div class="mini">${esc(p.goal.note)}</div>${p.goal.claim?`<div class="mini wgClaimCost">Talep bedeli: <b>${p.goal.claim} Etki</b> (ilk ${p.goal.free} hedef bedelsiz) · toplam ${p.cost} Etki</div>`:''}`;   /* SAHA-ENTEGRE.0 */
   else if(p.goal?.vtype)h+=`<div class="ph">HEDEF: VASALLAŞTIRMA · ${esc(p.goal.name)}</div><div class="mini">Vergi: ${esc(p.goal.terms.tax)} · ${esc(p.goal.terms.war)} · ${esc(p.goal.terms.autonomy)}</div><div class="mini">${esc(p.goal.note)}</div>`;
   else h+=`<div class="mini">${esc(WAR_GOALS[v.goal]?.n||v.goal)}</div>`;
   if(prep&&prep.commitments.some(c=>c.stale))h+='<div class="mini warnTxt">Hedef şartları değişti: önceki kabuller güncel koşullarla yeniden onaylanmalı.</div>';
@@ -11373,12 +11394,13 @@ const WarCoal={st:null,req:0,last:0,view:null,
  },
  /* Davetsiz ilan: önceki tek oyunculu son onay zinciriyle aynı doğrulama (warDeclarationPreview imzası → warDeclarationAccess → declareWar → setWarGoal). */
  direct(){const st=this.st,v=this.view;if(!st||!v)return;const id=st.id,key=st.key,opts=this.optsOf(st),sig=v.preview.signature;
-  if(this.guest()){st.busy=true;this.render();this.cmd({kind:'war',target:id,goal:key,...opts},r=>{st.busy=false;if(!r.ok){st.msg='Host reddetti: '+(r.why||'');this.load();return;}say('Savaş ilanı host\'ta uygulandı — '+(G.emps[id]?.name||''),'war');this.st=null;this.view=null;UI.closeModal();UI.openDiplo();});return;}
+  if(this.guest()){st.busy=true;this.render();this.cmd({kind:'war',target:id,goal:key,...opts,stamp:v.preview.stamp},r=>{st.busy=false;if(!r.ok){st.msg='Host reddetti: '+(r.why||'');this.load();return;}say('Savaş ilanı host\'ta uygulandı — '+(G.emps[id]?.name||''),'war');this.st=null;this.view=null;UI.closeModal();UI.openDiplo();});return;}
   const current=warDeclarationPreview(G.p,G.emps[id],key,opts);
   if(!this.guest()&&(current.signature!==sig||!current.ok)){st.msg='Koşullar değişti; güncel önizlemeyi yeniden onayla.';this.load();return;}
   const actor=G.p,target=G.emps[id];
-  if(!warDeclarationAccess(actor,target).ok||!declareWar(actor,target)){say('Savaş ilanı uygulanamadı; koşullar değişti.','war');this.load();return;}
-  if(setWarGoal(actor,target,key,opts))say('Savaş hedefi: '+WAR_GOALS[key].n,'war');
+  const custom=key==='fetih'&&opts?.targets,open=()=>declareWar(actor,target);
+  if(!warDeclarationAccess(actor,target).ok||!(custom?warDeclareFetih(actor,target,opts,current,open):open())){say('Savaş ilanı uygulanamadı; koşullar değişti.','war');this.load();return;}
+  if(custom||setWarGoal(actor,target,key,opts))say('Savaş hedefi: '+WAR_GOALS[key].n,'war');
   this.st=null;this.view=null;UI.closeModal();UI.openDiplo();
  },
  send(){const st=this.st,v=this.view;if(!st||!v||st.busy||!st.picks.length)return;

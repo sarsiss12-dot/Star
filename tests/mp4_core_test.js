@@ -78,7 +78,7 @@ test('kayıt: paket Save8 + oturum + teklif deposu; jeton YOK (yalnız tuzlu SHA
   const {h}=sc();const s0=st(h);const r=J(h,'MP.snapshot({name:"Test galaksisi"})');assert.equal(r.ok,true);assert.deepEqual(st(h),s0,'snapshot is read-only');
   const pkg=r.pkg,text=JSON.stringify(pkg);
   assert.deepEqual(Object.keys(pkg).sort(),['build','createdAt','diplomacy','display','format','integrity','mpVersion','save8','saveId','session'].sort());
-  assert.equal(pkg.format,'stars-mp-save');assert.equal(pkg.mpVersion,4);assert.equal(pkg.build,J(h,'BUILD_ID'));assert.equal(pkg.save8,s0.save,'save8 = engine serialize()');
+  assert.equal(pkg.format,'stars-mp-save');assert.equal(pkg.mpVersion,5);assert.equal(pkg.build,J(h,'BUILD_ID'));assert.equal(pkg.save8,s0.save,'save8 = engine serialize()');
   for(const [c] of [['cB'],['cC']]){const tok=lastAssign(h,c).token;assert(!text.includes(tok),'token not in the file');}
   const gs=pkg.session.players.filter(p=>p.playerId!=='host');assert.deepEqual(gs.map(p=>p.empireId).sort(),[B,C]);
   for(const p of gs){assert.match(p.auth.salt,/^[a-f0-9]{32}$/);assert.match(p.auth.hash,/^[a-f0-9]{64}$/);}

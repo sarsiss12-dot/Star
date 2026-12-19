@@ -1,0 +1,50 @@
+{
+  "world": "500/16 seed 404",
+  "fixture": {
+    "B": 1,
+    "C": 2,
+    "X": 3,
+    "Y": 5,
+    "originalGate": {
+      "ok": false,
+      "why": "Doktrin bu devletle her türlü anlaşmayı yasaklıyor"
+    }
+  },
+  "presentTargetSystems": [
+    [
+      12,
+      -1,
+      true,
+      false
+    ],
+    [
+      14,
+      -1,
+      true,
+      false
+    ],
+    [
+      110,
+      3,
+      true,
+      false
+    ],
+    [
+      146,
+      3,
+      true,
+      true
+    ],
+    [
+      170,
+      3,
+      true,
+      false
+    ]
+  ],
+  "offeredSystem": 185,
+  "rejectCode": "rules:quote",
+  "reason": [
+    "Saf Akıl Ağı → Toprak Vaadi: Vaat edilen sistem düşmanın başkent dışı sistemi olmalı"
+  ]
+}

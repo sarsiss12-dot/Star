@@ -1,0 +1,18 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":938,"buildMs":1012,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":1140,"buildMs":1329,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":17.9,"p95":17.9,"max":17.9},"longtask":{"n":17,"med":63,"p95":87,"max":87},"heapMB":22,"dom":715,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":106.1,"p95":113.1,"max":113.1},"refresh":{"n":2,"med":6.7,"p95":6.7,"max":6.7},"longtask":{"n":14,"med":58,"p95":78,"max":78},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":27,"dom":663,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0},"C":{"build":{"n":3,"med":93.5,"p95":166.4,"max":166.4},"refresh":{"n":2,"med":7,"p95":7,"max":7},"longtask":{"n":21,"med":64,"p95":98,"max":100},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":22,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS Q0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+PASS Q1 misafir B gerçek ilişki sayfasından SAVAŞ → Fetih → tek akış; C (insan) + Y (AI) seçilir; "Davetleri Gönder (2)" çift dokunuş → host'ta tek hazırlık, C'ye tek teklif; Y karşı teklif
+PASS Q2 misafir C gerçek gelen kutusu kartı (desteklenen taraf, hedef, amaç, başlangıç, son gün) → karşı teklif; B akışta C ve Y için "Kabul Et"; C, Y'nin teklifini ve B'nin hazırlığını görmez
+PASS Q3 B "2 Destekçiyle Savaş İlan Et" çift dokunuş → tek cephe; C ve Y savaşta; Fetih seçimi ve bedeller bir kez; C'nin aynasında savaş
+PASS Q4 açık pencere misafirin dünyasını bekletmez: B savaş ilanı/koalisyon akışı AÇIKKEN host 45 gün ilerler ve B gemi emri verir → tarih, harita ve emir sonucu pencere kapanmadan yansır; seçim, şart taslağı ve kaydırma korunur; İç İstikrar penceresi de aynı
+PASS Q5 misafir B gerçek masada AYRI BARIŞ kutusunu görür (host'un yetkili defteri; öteki cepheler listelenir) ve teklifi sunar; host teklifi kaydeder
+FAIL Q6 misafir B gerçek masada TOPRAK VAADİ: cepheye katılım isteğine sistem vaadi ekler (dokunuş) ve sunar; host teklifi doğru cephe kimliğiyle kaydeder
+page.waitForFunction: Timeout 20000ms exceeded.
+    at wait (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:119:40)
+    at /workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:156:108
+    at async test (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:114:162)
+    at async module.exports (/workspace/Star-kabul-fetih0/tests/helpers/war-coalition0-mp.cjs:141:3)
+    at async /workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:620:17
+PASS Q7 misafir B (federasyon başkanı) gerçek federasyon ekranında FEDERASYONA KARŞI SAVAŞ ÖNER → hedef üye → Vasallaştırma → OYLAMAYA SUN; host'ta fedWar önergesi oylamada
+GEÇEN: 7 KALAN: 1

@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[KABUL-FETİH0 · Toplu fetih, Save8 A7 ve MP5/MP4 uyumu. Taslak PR #131. 500 sistem CPU kabulü açık.](reports/codex/KABUL-FETIH0-SONUC.md)
+
 [SAVAŞ-SİSTEM-V2 · #129 tabanı, iki gerçek kayıt, Save8 A10, yorgunluk, tersane ve açık cephe daveti. Sonuç KISMEN. 100 sistem CPU kapısı açık. Taslak PR #130.](reports/codex/SAVAS-SISTEM-V2-SONUC.md)
 
 [SAVAŞ-SAHA-BÜTÜNLÜK0 · Sabit #128 ve C0, iki gerçek kayıt, muharebe, yorgunluk, koalisyon ve HUD kabulü. Sonuç KISMEN, taslak PR #129.](reports/codex/SAVAS-SAHA-BUTUNLUK0-SONUC.md)

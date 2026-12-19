@@ -1,0 +1,56 @@
+✗ A2-1 · aynı Savunma Platformu sahibi 0 / 1 / 5 / 11 → aynı yörünge gücü (220) — Error: ENOENT: no such file or directory, open '/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/fixtures/stars-2210-06.sav.json'
+    at Object.readFileSync (node:fs:483:20)
+    at Object.loadSave (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/runtime.js:128:33)
+    at fresh (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/dispatch-fixture.js:4:28)
+    at mk (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:13:23)
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:17:10
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:41
+    at Object.test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/95e-fixture.js:13:60)
+    at test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:21)
+    at Object.<anonymous> (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:16:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+✗ A2-2 · tersane halkası 40 bir kez; Nötroniyum Kalkan 300 yalnız materyal + araştırma şartında (structDefense ile aynı); platform + kalkan çift sayılmaz — Error: ENOENT: no such file or directory, open '/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/fixtures/stars-2210-06.sav.json'
+    at Object.readFileSync (node:fs:483:20)
+    at Object.loadSave (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/runtime.js:128:33)
+    at fresh (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/dispatch-fixture.js:4:28)
+    at mk (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:13:23)
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:24:10
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:41
+    at Object.test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/95e-fixture.js:13:60)
+    at test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:21)
+    at Object.<anonymous> (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:23:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+✗ A2-3 · gerçek muharebe turu: aynı platform, aynı saldırgan; savunan kimliği 1 ve 5 iken saldırgana verilen hasar aynı — Error: ENOENT: no such file or directory, open '/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/fixtures/stars-2210-06.sav.json'
+    at Object.readFileSync (node:fs:483:20)
+    at Object.loadSave (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/runtime.js:128:33)
+    at fresh (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/dispatch-fixture.js:4:28)
+    at mk (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:13:23)
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:34:10
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:41
+    at Object.test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/95e-fixture.js:13:60)
+    at test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:21)
+    at Object.<anonymous> (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:33:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+✗ A2-4 · fetih: platform ve tersane yeni sahibe geçer; yörünge gücü aynı; eski kurucu ikmal / savunma almaz; geri almada çift sayım yok — Error: ENOENT: no such file or directory, open '/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/fixtures/stars-2210-06.sav.json'
+    at Object.readFileSync (node:fs:483:20)
+    at Object.loadSave (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/runtime.js:128:33)
+    at fresh (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/dispatch-fixture.js:4:28)
+    at mk (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:13:23)
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:46:10
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:41
+    at Object.test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/95e-fixture.js:13:60)
+    at test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:21)
+    at Object.<anonymous> (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:45:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+✗ A2-5 · eski tutarsız kayıt (yabancı sistemde eski kurucu kimliği): kanonik okuma sistemin sahibine göre, kayıt yeniden yazılmaz — Error: ENOENT: no such file or directory, open '/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/fixtures/stars-2210-06.sav.json'
+    at Object.readFileSync (node:fs:483:20)
+    at Object.loadSave (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/runtime.js:128:33)
+    at fresh (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/dispatch-fixture.js:4:28)
+    at mk (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:13:23)
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:56:10
+    at /tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:41
+    at Object.test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/helpers/95e-fixture.js:13:60)
+    at test (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:10:21)
+    at Object.<anonymous> (/tmp/stars-kabul-fetih0.Zn5dIi/v2-tarihsel/tests/habitat_kultur_hazirlik0_a2_test.js:55:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+GEÇEN: 0 KALAN: 5

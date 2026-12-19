@@ -393,7 +393,7 @@ function mp71Tick(){
 /* ---------- MP.4: kayıt / yükleme / devam lobisi ----------
    Paket mp-core'da üretilir ve doğrulanır (StarsMP); MP4Save yalnız saklar ve dosya işler. Yükleme: önce doğrula, sonra
    motorun deserialize'ı (kendi işlemiyle geri alır), sonra yeni oda + devam lobisi. Oyun host DEVAM ET'e basana kadar ilerlemez. */
-const PKG_WHY={json:'Dosya okunamadı (geçersiz JSON).',fields:'Kayıt eksik ya da bozuk.',format:'Bu bir STARS çok oyunculu kaydı değil.',version:'Desteklenmeyen kayıt sürümü.',
+const PKG_WHY={json:'Dosya okunamadı (geçersiz JSON).',fields:'Kayıt eksik ya da bozuk.',format:'Bu bir STARS çok oyunculu kaydı değil.',version:'Bu oturum paketi sürümü desteklenmiyor. MP4 ve MP5 paketleri açılabilir.',
   build:'Kayıt başka bir oyun sürümüne ait.','too-big':'Dosya çok büyük.',integrity:'Kayıt bütünlük bilgisi eksik.','integrity-save8':'Kayıt bozulmuş ya da değiştirilmiş (oyun özeti tutmuyor).',
   'integrity-body':'Kayıt bozulmuş ya da değiştirilmiş (oturum özeti tutmuyor).','save8-json':'Oyun kaydı okunamadı.','save-version':'Desteklenmeyen Save sürümü (v8 gerekir).',
   session:'Oyuncu bilgisi bozuk.','dup-player':'Aynı oyuncu iki kez kayıtlı.','dup-empire':'Bir devlete iki oyuncu atanmış.','bad-empire':'Geçersiz devlet kimliği.',host:'Host kaydı geçersiz.',

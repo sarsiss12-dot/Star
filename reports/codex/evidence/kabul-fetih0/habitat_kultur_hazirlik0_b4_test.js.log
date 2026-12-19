@@ -1,0 +1,13 @@
+  ↳ B4-1 {"n":[10,11,12,13],"x":[10,11,12,13],"hv":[10,11,12,13],"ui":[10,11,12,13]}
+✓ B4-1 · kendi sistemindeki dizi: normal menzil + 3 (TEKNİK-KABUL.0 B12; 10–13, 14 yok); dört görüş yolu aynı; dizisiz eski küme
+  ↳ B4-2 {"a":[10,11,12,13,14],"b":[10]}
+✓ B4-2 · sahipsiz sistemdeki kendi dizisi: 12 ve 2 sıçrama (10–14); yabancı sistemde eski kurucu kaydı görüş vermez
+  ↳ B4-3 {"v":[10,11,12,13,14,15],"r":[10,11,12,13,14,15,16]}
+✓ B4-3 · iki dizi: kapsama birleşir, menziller toplanmaz; geç gelen daha uzun menzil erken durdurulmaz
+  ↳ B4-4 {"neb":[10,12],"before":[10,11,12,13,14],"after":[10],"built":3}
+✓ B4-4 · bulutsu dizisi yalnız kendi sistemi; fetih ve söküm sonrası görüş kalkar
+  ↳ B4-5 {"pNative":[10,11,12,13,14],"eSees":[10,11,12,13,14],"qSees":[10],"surv":false}
+✓ B4-5 · paylaşım: sağlayıcının kendi dizisi alıcıya doğal görüşüyle; üçüncü tarafa zincirleme yok; tarama (surv) atlanmaz
+  ↳ B4-6 {"border":"sensor","gain":3,"inner":null,"gainIn":0,"rng":true,"save":true}
+✓ B4-6 · AI: sınırda gerçek ek görüş → sensör; her şeyi gören iç sistemde yok; RNG / Save8 baytı görüşle değişmez
+GEÇEN: 6 KALAN: 0

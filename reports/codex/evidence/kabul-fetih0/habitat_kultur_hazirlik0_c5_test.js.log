@@ -1,0 +1,13 @@
+  ↳ C5-1 {"b":83.2,"b01":83.2,"b12":83.2,"s01":83.2,"s12":83.2,"moving":83.2,"idle":83.2}
+✓ C5-1 · rölesiz ve tek röle: hız değişmez (K0: tek röle küresel +0,40)
+  ↳ C5-2 {"b":83.2,"ab":116.47999999999999,"ba":116.47999999999999,"bc":83.2,"mv":116.47999999999999,"ab25":137.28,"b25":104,"d0":12.25,"d1":8.75,"d13":21,"d23":12.25}
+✓ C5-2 · iki uç röle: yalnız o bacak +0,40; A—B—C, C rölesiz → yalnız AB; yığılmaz; gerçek süre ≈ 1/1,4
+  ↳ C5-3 {"b":83.2,"gap":[83.2,83.2],"gate":83.2,"curGate":83.2,"work":83.2,"cr":83.2,"stale":83.2,"ok":116.47999999999999}
+✓ C5-3 · kopuk hat, kapı kenarı, inşadaki, çatışmalı, yabancı sistemde eski kayıt: bonus yok
+  ↳ C5-4 {"b":83.2,"none":83.2,"trade":83.2,"pass":116.47999999999999,"war":83.2,"ally":116.47999999999999,"wild":83.2,"dead":83.2,"both":116.47999999999999}
+✓ C5-4 · izin: yabancı uç izinsiz / savaş / vahşi sahipte yok; ittifak / verilmiş geçiş var; ticari transit hak vermez
+  ↳ C5-5 {"fp":[8,9,5],"fa":[8,9,5],"ex":[8,9,5],"ak":[8,9,5]}
+✓ C5-5 · rota: findPath / findPathAllowed / explorationRoute / aiKnownRoute röleli uzun yolu aynı bacak süresiyle seçer
+  ↳ C5-6 {"t0":0.408,"t1":0.428,"s0":116.48,"s1":83.2,"N":{"d":15.25,"day":155.67336000000412,"sys":3,"x":3000}}
+✓ C5-6 · yolda yıkım ilerlemeyi korur; Save8 ortasında aynı varış; ticaret konvoyu hızı sabit
+GEÇEN: 6 KALAN: 0

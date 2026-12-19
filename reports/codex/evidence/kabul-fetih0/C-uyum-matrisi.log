@@ -1,0 +1,4 @@
+{"reader":"K0","payloads":["MP4","V2 MP4 roster","MP5"],"row":[{"ok":true},{"ok":false,"why":"items"},{"ok":false,"why":"version"}]}
+{"reader":"A0","payloads":["MP4","V2 MP4 roster","MP5"],"row":[{"ok":true},{"ok":false,"why":"items"},{"ok":false,"why":"version"}]}
+{"reader":"V2","payloads":["MP4","V2 MP4 roster","MP5"],"row":[{"ok":true},{"ok":true},{"ok":false,"why":"version"}]}
+{"candidateReads":"MP4, eski dosyada damgasız, V2 damgalı ve MP5","legacyOffer":"yeniden onay gerekli","noPayment":true,"noNewFront":true}

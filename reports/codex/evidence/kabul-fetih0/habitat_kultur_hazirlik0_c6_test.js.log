@@ -1,0 +1,11 @@
+  ↳ C6-1 {"idle":[null,null,null],"one":[null,null,null]}
+✓ C6-1 · tek filonun rotası / trafiksiz hat: röle seçilmez (spam yok)
+  ↳ C6-2 {"first":"role","poor":null,"completes":"role","queued":"role","single":"role","far":null}
+✓ C6-2 · iki filonun ortak hattı: ilk uç iki röle bütçesiyle; karşı uç röleli / kuyrukta → tamamlar
+  ↳ C6-3 {"before":12.25,"k1":"role","s1":true,"k2":"role","s2":true,"after":8.75,"next":12.25,"built":[0,0]}
+✓ C6-3 · gerçek iki inşaat ve gerçek geçiş: röleli bacak süresi ≈ 1/1,4
+  ↳ C6-4 {"home":"kapi","urgent":"dyson","noFar":"dyson","off":"dyson","keep":0}
+✓ C6-4 · kapı çifti: plan varken Dyson önce değil; enerji acil → Dyson; uzak uç yok / kapılar kapalı → kapı yok
+  ↳ C6-5 {"far":"kapi","near":null,"third":null,"rng":true,"save":true}
+✓ C6-5 · tek kalan kapının çifti zenginlik eşiği olmadan; yakın uç değil; seçim RNG / Save8 değiştirmez
+GEÇEN: 5 KALAN: 0

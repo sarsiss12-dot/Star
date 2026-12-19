@@ -1,0 +1,23 @@
+  ↳ A2-1 [220,220,220,220]
+✓ A2-1 · aynı Savunma Platformu sahibi 0 / 1 / 5 / 11 → aynı yörünge gücü (220)
+✗ A2-2 · tersane halkası 40 bir kez; Nötroniyum Kalkan 300 yalnız materyal + araştırma şartında (structDefense ile aynı); platform + kalkan çift sayılmaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+360 !== 300
+
+    at /workspace/Star-kabul-fetih0/tests/habitat_kultur_hazirlik0_a2_test.js:28:99
+    at /workspace/Star-kabul-fetih0/tests/habitat_kultur_hazirlik0_a2_test.js:10:41
+    at Object.test (/workspace/Star-kabul-fetih0/tests/helpers/95e-fixture.js:13:60)
+    at test (/workspace/Star-kabul-fetih0/tests/habitat_kultur_hazirlik0_a2_test.js:10:21)
+    at Object.<anonymous> (/workspace/Star-kabul-fetih0/tests/habitat_kultur_hazirlik0_a2_test.js:23:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+  ↳ A2-3 [{"d":1,"orbit":220,"lost":0.252},{"d":5,"orbit":220,"lost":0.252}]
+✓ A2-3 · gerçek muharebe turu: aynı platform, aynı saldırgan; savunan kimliği 1 ve 5 iken saldırgana verilen hasar aynı
+  ↳ A2-4 {"def0":260,"built":{"platform":5,"tersane_h":5},"defNew":260,"defOld":0,"supOld":false,"back":{"platform":0,"tersane_h":0},"defBack":260}
+✓ A2-4 · fetih: platform ve tersane yeni sahibe geçer; yörünge gücü aynı; eski kurucu ikmal / savunma almaz; geri almada çift sayım yok
+  ↳ A2-5 {"def5":220,"def11":0,"kept":true}
+✓ A2-5 · eski tutarsız kayıt (yabancı sistemde eski kurucu kimliği): kanonik okuma sistemin sahibine göre, kayıt yeniden yazılmaz
+GEÇEN: 4 KALAN: 1
