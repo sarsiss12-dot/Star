@@ -5230,8 +5230,8 @@ function combatTick(dt){
     for (const a of emps) for (const b of emps) if (hostile(a,b)){ A=a; B=b; break outer; }
     // sistem savunması
     const def = sysDefense(sys);
-    if (A === null && sys.owner >= 0){
-      for (const a of emps) if (hostile(a, sys.owner) && def > 0){ A = a; B = sys.owner; break; }
+    if (A === null && sys.owner >= 0 && (def>0 || orbitDefenseAlive(sys,sys.owner)>0)){
+      for (const a of emps) if (hostile(a, sys.owner)){ A = a; B = sys.owner; break; }
     }
     // kayıp uygarlık kalıntısı: silahlı filo girince uyanır ve savaşır
     if (A === null && sys.ruin && sys.ruin.hp > 0 && G.wildId !== undefined){
@@ -5254,6 +5254,7 @@ function combatTick(dt){
       }
     }
     if (A === null) {
+      delete sys._battleExchanges;
       list.forEach(f=>f.combat=0); sys.cr = 0;
       if (sys.battleReport && !sys.battleReport.done){
         sys.battleReport.done=true; sys.battleReport.winner=null;
@@ -5265,6 +5266,8 @@ function combatTick(dt){
     const exchanges=jointBattlePairs(A,B,list);
     const band=sys.cr||3;
     if(exchanges){
+      const participating = new Set();
+      sys._battleExchanges = {day:G.day,reports:[]};
       sys.cr=band;
       for(const x of exchanges){
         x.fa=list.filter(f=>f.e===x.a&&f.ships.length);x.fb=list.filter(f=>f.e===x.b&&f.ships.length);
@@ -5272,12 +5275,15 @@ function combatTick(dt){
       for(const x of exchanges){
         const fa=x.fa.filter(f=>f.ships.length),fb=x.fb.filter(f=>f.ships.length);
         if(!fa.length&&!orbitDefenseAlive(sys,x.a)||!fb.length&&!orbitDefenseAlive(sys,x.b))continue;
-        fa.concat(fb).forEach(f=>{f.combat=2;f.mv=null;});
+        fa.concat(fb).forEach(f=>{participating.add(f);f.combat=2;f.mv=null;});
         battleRound(sys,x.a,fa,x.b,fb,sysDefense(sys),band,x);
       }
+      for(const f of list)if(!participating.has(f))f.combat=0;
     }else{
+      delete sys._battleExchanges;
       if(!sys.cr)sys.cr=3;
       const fa = list.filter(f=>f.e===A), fb = list.filter(f=>f.e===B);
+      for(const f of list)if(f.e!==A&&f.e!==B)f.combat=0;
       fa.concat(fb).forEach(f=>{ f.combat = 2; f.mv = null; });
       battleRound(sys, A, fa, B, fb, def, band);
     }
@@ -5386,8 +5392,21 @@ function applyDamage(victim, fleets, amount, attacker){
 }
 
 /* Oyuncuya ait savaş görünümü. AI-AI raporunu ayrıntılandırmaz. */
-function battleReportViewKey(sys){
+function battleReportSource(sys, actor){
+  const own = r => r && (r.a===actor || r.b===actor);
+  const current = r => G.fleets.some(f=>f.sys===sys.id&&f.combat>0&&(f.e===r.a||f.e===r.b));
+  const exchanges = sys?._battleExchanges;
+  if(exchanges && Math.floor(exchanges.day)===Math.floor(G.day)){
+    const active = exchanges.reports.find(r=>own(r)&&!r.done&&current(r));
+    if(active)return active;
+    const latest = exchanges.reports.find(r=>own(r)&&r.done);
+    if(latest)return latest;
+  }
   const r=sys?.battleReport;
+  return own(r)&&(r.done||current(r)) ? r : null;
+}
+function battleReportViewKey(sys){
+  const r=battleReportSource(sys,0);
   return r&&r.done&&(r.a===0||r.b===0)&&Number.isFinite(r.at)?JSON.stringify([r.a,r.b,r.at,r.ended??null]):null;
 }
 function cleanBattleDismissals(raw){
@@ -5395,9 +5414,8 @@ function cleanBattleDismissals(raw){
   for(const s of G.sys){const key=battleReportViewKey(s);if(key&&raw[s.id]===key)out[s.id]=key;}
   return out;
 }
-function battleReportForPlayer(sys){
-  const r=sys && sys.battleReport;
-  if (!r || (r.a!==0 && r.b!==0)) return null;
+function battleReportForPlayer(sys, r=battleReportSource(sys,0)){
+  if (!r) return null;
   const me=r.a===0 ? 0 : 1, foe=1-me, ids=[r.a,r.b], last=r.last;
   const side=i=>({id:ids[i],loss:r.loss[i]||0,retreat:r.retreat[i]||0,
     ships:last ? last.ships[i] : null,
@@ -5405,7 +5423,40 @@ function battleReportForPlayer(sys){
     dealt:last ? last.dealt[i] : null,
     supply:last ? last.supply[i] : null});
   return {active:!r.done,winner:r.winner,rounds:r.rounds,band:r.band,
+          orbitHit:last?.orbitHit?.[me]||0,orbitTaken:last?.orbitHit?.[foe]||0,
+          orbitLeft:last?.orbitLeft?.[foe]??null,
           mine:side(me),enemy:side(foe),started:r.at,ended:r.ended};
+}
+
+function orbitalStructPower(sys, key){
+  const s=STRUCTS[key];
+  if(!s || !Number.isInteger(sys.built?.[key]))return 0;
+  if(s.material&&!(G.cfg.strategic&&sys.built[key]===sys.owner&&G.emps[sys.owner]?.techs[s.tech]))return 0;
+  return s.sp==='def'||s.sp==='yard'||key==='kale_u' ? (s.def||40) : 0;
+}
+
+function orbitalStructDamage(sys, defender, amount){
+  let damage=0, left=0;
+  if(sys.owner!==defender||!sys.built||!(amount>0))return {damage,left};
+  for(const key of Object.keys(sys.built).sort()){
+    // Aynı gövde katkısı bu yapının aldığı hasarın sınırını da belirler.
+    const hull=orbitalStructPower(sys,key)*.5;
+    if(!hull)continue;
+    const saved=sys.orbitDamage?.[key]||0;
+    const hit=Math.min(amount,hull-saved);
+    const remains=hull-(saved+hit);
+    damage+=hit;amount-=hit;left+=remains;
+    if(remains>0){
+      if(hit>0)(sys.orbitDamage||(sys.orbitDamage={}))[key]=saved+hit;
+      continue;
+    }
+    delete sys.built[key];
+    if(sys.orbitDamage)delete sys.orbitDamage[key];
+    G._structAt=-1;
+  }
+  if(sys.orbitDamage&&!Object.keys(sys.orbitDamage).length)delete sys.orbitDamage;
+  if(damage>0)sys.def=sysDefense(sys);
+  return {damage,left};
 }
 
 /* Yörüngede hâlâ ayakta olan SAVUNMA YAPISI gücü.
@@ -5417,15 +5468,10 @@ function orbitDefenseAlive(sys, defenderId){
   if (sys.owner !== defenderId) return g;
   if (sys.built){
     for (const k in sys.built){
-      if (sys.built[k] === undefined) continue;
-      const S = STRUCTS[k];
-      if (!S) continue;
       /* HABITAT-KÜLTÜR-HAZIRLIK.0 A2: sys.built[k] tesis SAHİBİNİN devlet kimliğidir, adet değil (sistemde anahtar başına tek
          tesis). Eski (S.def||40)*(sys.built[k]||1) aynı yapıya sahibi 0/1 → taban, 5 → 5×, 15 → 15× güç veriyordu. Taban katkı
          bir kez; materyal platformu (Nötroniyum Kalkan) structDefense ile aynı şartla (özel materyal açık + sahibin araştırması). */
-      if (S.material && !(G.cfg.strategic && sys.built[k]===defenderId && G.emps[defenderId]?.techs[S.tech])) continue;
-      if (S.sp === 'def' || S.sp === 'yard' || k === 'platform' || k === 'kale_u')
-        g += (S.def || 40);
+      g += orbitalStructPower(sys,k);
     }
   }
   /* Yörünge kalkanı da uzayda sayılır */
@@ -5531,6 +5577,7 @@ function territoryOwnerSet(place, owner){
   if(place.owner!==owner&&owner>=0&&place.col&&typeof place.col==='object'&&!G._newsSetup&&!(typeof _loadTxActive!=='undefined'&&_loadTxActive))initializeColonyAutomation(place.col);
   let structFrom=null;
   if(place.planets&&place.owner!==owner&&place.built){
+    delete place.orbitDamage;
     if(owner!==shipyardOwner(place)){delete place.loopBuild;delete place._loopWarn;}
     for(const key of Object.keys(place.built)){
       /* ÇIKARIM-TERRAFORM.0 C16: özel materyal devri modeli bütün sahiplenilebilir uzay yapılarına (gelir, Dyson, röle, sensör,
@@ -8715,10 +8762,24 @@ function validBattleReport(v){
     const ships=nums(v.last.ships,2,0,100000), ready=nums(v.last.ready,2,0,100000);
     const dealt=nums(v.last.dealt,2,0,1e12), supply=nums(v.last.supply,2,0,1);
     // Eski raporda tur öncesi pay / tur sonrası payda karışmışsa ayrıntıyı düşür.
-    if (ships && ready && dealt && supply && ready.every((n,i)=>n<=ships[i]))
+    if (ships && ready && dealt && supply && ready.every((n,i)=>n<=ships[i])){
       out.last={ships,ready,dealt,supply};
+      const orbitHit=nums(v.last.orbitHit,2,0,1e12),orbitLeft=nums(v.last.orbitLeft,2,0,1e12);
+      if(orbitHit&&orbitLeft)Object.assign(out.last,{orbitHit,orbitLeft});
+    }
   }
   return out;
+}
+
+function validOrbitDamage(s, raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const entries=[];
+  for(const key of Object.keys(raw).sort()){
+    if(!Object.hasOwn(STRUCTS,key))continue;
+    const damage=raw[key], hull=orbitalStructPower(s,key)*.5;
+    if(Number.isFinite(damage)&&damage>0&&damage<hull)entries.push([key,damage]);
+  }
+  return entries.length ? Object.fromEntries(entries) : null;
 }
 
 /* --- KAYIT TARAFI --- */
@@ -8734,6 +8795,7 @@ function serializeSimulationWorld(){
     const cr = validRange(s.cr);            if (cr !== null && cr !== 0) rec.cr = cr;
     const sb = validEmpId(s.supplyHackBy);  if (sb !== null) rec.sb = sb;
     const br = validBattleReport(s.battleReport); if (br) rec.br = br;
+    const od = validOrbitDamage(s,s.orbitDamage); if(od)rec.od=od;
     if (Object.keys(rec).length){ rec.i = s.id; sistemler.push(rec); }
   }
   /* Baskınlar: KANONİK rota anahtarı → bitiş günü.
@@ -8768,6 +8830,7 @@ function resetSimulationRuntimeState(){
     if (!s) continue;
     delete s.nest; delete s.nestPow; delete s.ruin;
     delete s.orbitHeld; delete s.cr; delete s.supplyHackBy; delete s.battleReport;
+    delete s.orbitDamage; delete s._battleExchanges;
   }
 }
 
@@ -8860,6 +8923,8 @@ function restoreSimulationWorld(data, sv){
       if (br) s.battleReport = br;
       else if (rec.br !== undefined)
         bilgi.repair.push('sys#' + id + ' geçersiz battleReport -> temizlendi');
+      const od=validOrbitDamage(s,rec.od);
+      if(od)s.orbitDamage=od;
     }
   }
 
@@ -9679,7 +9744,7 @@ function forceRedraw(sebep){
    Son 40 olay/hata. Üretim ekranını kaplamaz; Ayarlar → 🩺
    Tanılama'dan görülür. runRecovery'den ÖNCE tanımlı olmalı. */
 /* FAZ 86C.4H-R4: çalışan sürüm kimliği — tanı raporunun başında. */
-const BUILD_ID = '96h10p58m2kf1';
+const BUILD_ID = '96h10p58m2tk1';
 const DIAG_MAX = 40;
 const DIAG = [];
 function logDiag(tur, mesaj){

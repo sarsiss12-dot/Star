@@ -1,0 +1,94 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {runtime}=require('./helpers/runtime');
+
+const root=process.env.STARS_ROOT||path.resolve(__dirname,'..');
+const mirror=fs.readFileSync(path.join(root,'research/mp6/mirror.js'),'utf8');
+const json=(h,expr)=>JSON.parse(h.run('JSON.stringify('+expr+')'));
+
+function fixture({key='platform',colony=false,coalition=false}={}){
+  const h=runtime({root});
+  h.run(mirror);
+  h.sb.spec={key,colony,coalition};
+  h.run(`setupGame({...CFG,size:'ulu',aiCount:5,seed:11,pirates:false,randomEvents:false,strategic:true});
+    var A=G.p,B=G.emps[1],C=G.emps[2],D=G.emps[3];
+    var S=spec.colony?G.sys[B.home]:G.sys.find(s=>s.owner<0&&!s.pulsar&&!s.nest&&!s.ruin
+      &&s.lanes.some(id=>G.sys[id].owner<0&&!G.sys[id].nest&&!G.sys[id].ruin));
+    var sid=S.id;
+    G.fleets=[];G.day=5;G.council=null;
+    for(const e of [A,B,C,D])for(const o of [A,B,C,D])if(e!==o)e.contact[o.id]=true;
+    B.techs.m_zirh2=true;territoryOwnerSet(S,B.id);S.built={[spec.key]:B.id};
+    for(const e of [A,B,C,D])recalcMods(e);
+    A.war[B.id]=B.war[A.id]=true;var front=warLedgerOpen(A.id,B.id);
+    var F=newFleet(A,S.id,[{c:'kor'},{c:'kor'}]), fid=F.id;
+    if(spec.coalition){
+      C.ally[A.id]=A.ally[C.id]=true;
+      C.war[B.id]=B.war[C.id]=true;
+      warLedgerOpen(C.id,B.id,{sponsor:A.id,enemy:B.id,kind:'promise'});
+      var ally=newFleet(C,S.id,[{c:'kor'}]);
+      var neutral=newFleet(D,S.id,[{c:'kor'}]);
+      var next=S.lanes.find(id=>G.sys[id].owner<0);
+      if(!orderMove(neutral,next,false))throw Error('Tarafsız rotası');
+      neutral.combat=2;neutral.mv=null;
+    }
+    S.seen=[0,1,2,3];S.surv=[0,1,2,3];updateVision();
+    function step(n){
+      for(let i=0;i<n;i++){
+        const month=Math.floor(G.day/30);G.day+=.25;dailyTick(.25);structTick(.25);
+        colonyBuildTick(.25);autoExploreTick();if(Math.floor(G.day/30)>month)monthTick();
+      }
+    }
+    function snap(){
+      const s=G.sys[sid];
+      return {owner:s.owner,power:orbitDefenseAlive(s,s.owner),built:s.built[spec.key]??null,
+        damage:s.orbitDamage?.[spec.key]??0,report:battleReportForPlayer(s),
+        flagship:G.fleets.find(f=>f.id===fid)?.combat??null};
+    }
+  `);
+  return h;
+}
+
+const rows={};
+for(const key of ['platform','notron_kale']){
+  const h=fixture({key});
+  const pre=json(h,'snap()');
+  h.run('step(12)');
+  const mid=json(h,'snap()');
+  assert.equal(pre.power,key==='platform'?220:360);
+  assert(mid.damage>0&&mid.built===1&&mid.owner===1&&mid.flagship===2,JSON.stringify({pre,mid}));
+  assert.equal(mid.report.orbitHit,mid.damage);
+  assert.equal(mid.report.orbitLeft,pre.power*.5-mid.damage);
+  h.run('var saved=serialize(),seed=RND_STATE;step(8);var uninterrupted=serialize(), after=RND_STATE;');
+  assert(h.run('deserialize(saved)&&RND_STATE===seed'));
+  h.run('step(4);if(!deserialize(serialize()))throw Error("R2");step(4);');
+  assert(h.run('serialize()===uninterrupted&&RND_STATE===after'));
+  rows[key]={pre,mid,saveRng:true};
+}
+const h=fixture({coalition:true});
+h.run('step(12)');
+const c=json(h,`(()=>{
+  const actor=StarsMirror.build(2,{cosmeticSeed:1}),observer=StarsMirror.build(3,{cosmeticSeed:2});
+  const own=actor.simulation?.systems.find(r=>r.i===S.id)?.br;
+  const ownRecord=own&&[own.a,own.b,own.last?.orbitHit];
+  return {host:battleReportForPlayer(S),canonical:S.battleReport.a,
+    participants:S._battleExchanges.reports.map(r=>r.a),neutral:{c:neutral.combat,moving:!!neutral.mv},
+    ownRecord,hidden:!observer.simulation?.systems.some(r=>r.i===S.id)};
+})()`);
+assert(c.host.active&&c.host.mine.id===0);
+assert.equal(c.canonical,2);
+assert.deepEqual(c.participants,[0,2]);
+assert.deepEqual(c.neutral,{c:0,moving:true});
+assert.equal(c.ownRecord[0],0);
+assert(c.hidden);
+const colony=fixture({colony:true});
+const surface=json(colony,`(()=>{
+  F.ships=Array.from({length:100},()=>({c:'zir',h:1}));
+  const pl=S.planets.find(p=>p.col);
+  step(4);
+  return {owner:S.owner,colony:pl.owner,orbital:S.built.platform??null,shield:pl.col.shield||0};
+})()`);
+assert.deepEqual([surface.owner,surface.colony,surface.orbital],[1,1,null]);
+console.log(JSON.stringify({controlled:rows,coalition:c,surface}));

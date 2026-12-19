@@ -207,7 +207,20 @@ function build(meId,o={}){
   if(tx.length){commerce.transit=tx.map(t=>{const x={id:t.id,by:piN(t.by),a:piN(t.a),b:piN(t.b),source:t.source,target:t.target,born:t.born,until:t.until,st:t.st,why:t.why,
     legs:t.legs.map(l=>({o:piN(l.o),c:piN(l.c),pay:l.pay,...(l.s!==undefined&&known.has(l.s)?{s:l.s}:{}),...(l.skip?{skip:1}:{})})),votes:Object.fromEntries(Object.entries(t.votes).map(([k,v])=>[String(piN(+k)),v]))};
     if(t.done!==undefined)x.done=t.done;if(t.term)x.term=t.term;if(t.renew)x.renew={end:t.renew.end};if(t.terms)x.trade=1;return x;});commerce.nextTransit=Math.max(...tx.map(t=>t.id))+1;}
-  return {v:8,commerce,fleetJournal:(cleanFleetJournal(G.fleetJournal)||[]).filter(r=>r.owner===meId).slice(-32).map(r=>({...r,owner:0,wars:r.wars.map(piN)})),construction,mpVisible:[...visible],cfg,day:G.day,year:G.year,month:G.month,seed:o.cosmeticSeed|0,rs:1,log:J(o.log||[]),news,...(economyHistory?{economyHistory}:{}),W:G.W,H:G.H,
+  const battles=[];
+  for(const s of G.sys){
+    if(!known.has(s.id)||!s.battleReport&&!s._battleExchanges&&s.orbitHeld!==meId)continue;
+    const r=validBattleReport(battleReportSource(s,meId));
+    const other=r&&(r.a===meId?r.b:r.a);
+    const rec={i:s.id};
+    if(r&&contacted(other)){
+      rec.br={...r,a:piN(r.a),b:piN(r.b),winner:r.winner===null?null:piN(r.winner)};
+      if(!r.done&&s.cr>0)rec.cr=s.cr;
+    }
+    if(s.orbitHeld===meId&&visible.has(s.id))rec.oh=0;
+    if(rec.br||rec.oh===0)battles.push(rec);
+  }
+  return {v:8,commerce,fleetJournal:(cleanFleetJournal(G.fleetJournal)||[]).filter(r=>r.owner===meId).slice(-32).map(r=>({...r,owner:0,wars:r.wars.map(piN)})),construction,mpVisible:[...visible],cfg,day:G.day,year:G.year,month:G.month,seed:o.cosmeticSeed|0,rs:1,log:J(o.log||[]),news,...(economyHistory?{economyHistory}:{}),...(battles.length?{simulation:{systems:battles}}:{}),W:G.W,H:G.H,
     world:{...(G.fedFounding?.proposals.some(p=>p.members.includes(meId))?{fedFounding:{v:1,next:Math.max(...G.fedFounding.proposals.filter(p=>p.members.includes(meId)).map(p=>p.id))+1,proposals:G.fedFounding.proposals.filter(p=>p.members.includes(meId)).map(p=>({...fedFoundProjectEdits(p,meId,piN),id:p.id,type:p.type,ballot:p.ballot,opened:p.opened,expires:p.expires,status:p.status,...(Number.isFinite(p.finished)?{finished:p.finished}:{}),...(Number.isInteger(p.fid)?{fid:p.fid}:{}),...(p.why?{why:p.by===meId?String(p.why).slice(0,600):'Kurucu veya ortakların kuruluş koşulları değişti'}:{}),by:piN(p.by),members:p.members.map(piN),replies:Object.fromEntries(Object.entries(p.replies).map(([id,r])=>[piN(+id),{...r,terms:r.terms===fedFoundTerms(p)?fedFoundTerms({...p,members:p.members.map(piN)}):'',why:+id===meId||p.by===meId?r.why:'Karar kaydedildi'}]))}))}}:{}),memAge:G.memAge,cncAge:G.cncAge,council,feds,fedUid:G.fedUid,friction:{},rebelAlliance:null,megaWatch:[],sandbox:false},
     sys,emps,fl,nf:G.nextFleet};
 }
@@ -234,6 +247,7 @@ function diff(a,b){
     else if(k==='economyHistory'&&a[k]&&b[k]){const d=ehDiff(a[k],b[k]);if(d)ops.eh=d;}
     else if(S(a[k])!==S(b[k]))(ops.set=ops.set||{})[k]=b[k];
   }
+  if(a.simulation&&!b.simulation)(ops.set=ops.set||{}).simulation=null;
   return ops;
 }
 function apply(m,ops){

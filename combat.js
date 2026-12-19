@@ -12,6 +12,7 @@
 
 function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
   const report = battleReportBegin(sys, A, B);
+  if(exchange)sys._battleExchanges?.reports.push(report);
   const beforeRetreatA = fa.length, beforeRetreatB = fb.length;
   /* ═══════════════════════════════════════════════════════════
      FAZ 79 — RİCAT ARTIK HASARDAN ÖNCE
@@ -117,10 +118,20 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
   let paktA = 1, paktB = 1;
   if (eb.crisisSide && ea.mods && ea.mods.crisisDmg) paktA += ea.mods.crisisDmg;
   if (ea.crisisSide && eb.mods && eb.mods.crisisDmg) paktB += eb.mods.crisisDmg;
-  const hitB = applyDamage(eb, fb, toB * ambA * paktA * evB, ea);
-  const hitA = applyDamage(ea, fa, toA * ambB * paktB * evA, eb);
+  const incomingB = toB * ambA * paktA * evB, incomingA = toA * ambB * paktB * evA;
+  const hitB = applyDamage(eb, fb, incomingB, ea);
+  const hitA = applyDamage(ea, fa, incomingA, eb);
+  // Filolar kalan ateşi karşılar. Yörüngeye ulaşan aynı atış ikinci kez gemi hasarı sayılmaz.
+  const siegeB = orbitB>0&&!fb.some(f=>f.ships.length)
+    ? orbitalStructDamage(sys,B,incomingB-hitB.damage) : null;
+  const siegeA = orbitA>0&&!fa.some(f=>f.ships.length)
+    ? orbitalStructDamage(sys,A,incomingA-hitA.damage) : null;
   const kb = hitB.killed, ka = hitA.killed;
   battleReportRound(report, band, sa, sb, fa, fb, hitA, hitB);
+  if(siegeA?.damage||siegeB?.damage){
+    report.last.orbitHit=[siegeB?.damage||0,siegeA?.damage||0];
+    report.last.orbitLeft=[siegeA?.left||0,siegeB?.left||0];
+  }
   warLedgerBattle(A,B,hitA,hitB);
 
   // Gövde ve kalkan sınıf değerini muharebeye sokulan kuvvetle kıyasla.
@@ -252,8 +263,10 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
   }
 
   const liveA = fa.filter(f=>f.ships.length), liveB = fb.filter(f=>f.ships.length);
-  const armA = liveA.some(isArmed) || wildDefenseAlive(sys, A) > 0 || (sys.owner === A && sysDefense(sys, false) > 0);
-  const armB = liveB.some(isArmed) || wildDefenseAlive(sys, B) > 0 || (sys.owner === B && sysDefense(sys, false) > 0);
+  const armA = liveA.some(isArmed) || orbitDefenseAlive(sys,A)>0 ||
+    (sys.owner===A && hasDefendedColony(sys,B) && sysDefense(sys,false)>0);
+  const armB = liveB.some(isArmed) || orbitDefenseAlive(sys,B)>0 ||
+    (sys.owner===B && hasDefendedColony(sys,A) && sysDefense(sys,false)>0);
 
   if (!armA || !armB){
     // bitiş
@@ -298,7 +311,7 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
     if (A === 0 || B === 0){
       const we = (winner === 0);
       battleReportFinish(report, winner);
-      const pv = battleReportForPlayer(sys);
+      const pv = battleReportForPlayer(sys,report);
       say((we?'ZAFER':'YENİLGİ') + ' — ' + sys.name + ' muharebesi · ' +
           'kayıp ' + pv.mine.loss + ' / düşman ' + pv.enemy.loss,
           we?'win':'war');

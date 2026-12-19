@@ -8,7 +8,8 @@ const { runtime } = require('./helpers/runtime');
 const root = process.env.STARS_ROOT || path.resolve(__dirname, '..');
 const mode = process.env.STARS_SAHA_MODE || 'candidate';
 const base = mode === 'baseline';
-const v2 = mode === 'v2';
+const technical = mode === 'technical';
+const v2 = mode === 'v2' || technical;
 const neutronDefense = v2 ? 360 : 300;
 const tests = process.argv.slice(2);
 let pass = 0, fail = 0;
@@ -321,14 +322,17 @@ if (tests.includes('filo')) {
         var S=G.sys.find(s=>s.owner<0&&!s.ruin&&!s.nest&&!s.pulsar);
         territoryOwnerSet(S,B.id);S.built={[key]:B.id};G.day=5;open(A,B);rndSeed(11);
         var f=newFleet(A,S.id,Array.from({length:6},()=>({c:'zir'})));
+        var def=structDefense(S),orb=orbitDefenseAlive(S,B.id);
         var hull=f.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0),f0=warLedgerFind(0,1);G.day++;dailyTick(1);
-        var result={def:structDefense(S),orb:orbitDefenseAlive(S,B.id),hit:f0.metrics[0].damageTaken,
+        var result={def,orb,remaining:structDefense(S),orbitHit:S.battleReport.last.orbitHit?.[0]||0,hit:f0.metrics[0].damageTaken,
           hullLoss:hull-f.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0)};`);
       values.push({key,...json(h,'result')});
     }
     console.log(JSON.stringify(values));
     assert.deepEqual(values.map(v=>v.def),[220,neutronDefense]);
+    assert.deepEqual(values.map(v=>v.orb),[220,neutronDefense]);
     assert(values[1].hit>values[0].hit);
+    if(technical)assert.deepEqual(values.map(v=>[v.remaining,v.orbitHit]),[[0,110],[0,neutronDefense*.5]]);
     assert(values.every(v=>Math.abs(v.hullLoss-v.hit)<1e-8));
   });
   test('Hiperkalkan eşit alaşım ve filo sayısında normal ve pulsar muharebesi',()=>{

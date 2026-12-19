@@ -2579,6 +2579,9 @@ const UI = {
     if(playerHabitatMark(s))h+=`<div class="mini">Harita: ◇ uygun boş dünya · ■ yerleşilmiş uygun dünya. Son taranmış gözlem; güncel görünmeyen durum değişebilir.</div>`;
     if (typeof battleReportForPlayer==='function'){
       const br=battleReportForPlayer(s);
+      const locked=G.fleets.filter(f=>f.e===e.id&&f.sys===s.id&&f.combat>0);
+      if(locked.length&&!br?.active)
+        h+=`<div class="mini battleWait">⚔ ${locked.length} filonun hareketi muharebe denetimini bekliyor.</div>`;
       if (br && (br.active || G.dismissedBattleReports?.[s.id]!==battleReportViewKey(s))){
         const foe=G.emps[br.enemy.id];
         const foeName=foe && this.diploKnown(foe.id) ? esc(foe.name) : 'Tanımlanamayan düşman';
@@ -2600,6 +2603,13 @@ const UI = {
             <div class="mini">${RANGE_NAMES[br.band]||''} · ${br.rounds}. tur ·
               bizim ikmal %${Math.round(br.mine.supply*100)}</div>`;
         }
+        if(br.orbitLeft!==null&&(br.orbitHit>0||br.orbitTaken>0)){
+          h+=`<div class="row"><span>Son tur yörünge yapısı hasarı</span>
+            <b>Verdik ${fmt(br.orbitHit)} · Aldık ${fmt(br.orbitTaken)}</b></div>`;
+          if(br.orbitHit>0)h+=`<div class="mini">Hedef yörünge yapılarının kalan gövdesi ${fmt(br.orbitLeft)}</div>`;
+        }
+        if(br.active&&locked.some(f=>f.path?.length))
+          h+=`<div class="mini battleWait">Sıradaki rota bacağı muharebenin bitmesini bekliyor.</div>`;
         h += `</div>`;
       }
     }
