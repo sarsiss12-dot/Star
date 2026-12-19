@@ -263,9 +263,8 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
   }
 
   const liveA = fa.filter(f=>f.ships.length), liveB = fb.filter(f=>f.ships.length);
-  const armed = (id, foe, fleets) => fleets.some(isArmed) || wildDefenseAlive(sys,id)>0 ||
-    (sys.owner===id && (structDefense(sys)>0 || hasDefendedColony(sys,foe)&&sysDefense(sys,false)>0));
-  const armA = armed(A,B,liveA), armB = armed(B,A,liveB);
+  const armA = liveA.some(isArmed) || wildDefenseAlive(sys, A) > 0 || (sys.owner === A && sysDefense(sys, false) > 0);
+  const armB = liveB.some(isArmed) || wildDefenseAlive(sys, B) > 0 || (sys.owner === B && sysDefense(sys, false) > 0);
 
   if (!armA || !armB){
     // bitiş
