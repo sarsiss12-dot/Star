@@ -1,0 +1,11 @@
+  ↳ A1-1 {"threat":26.5,"stale":false,"diff":[]}
+✓ A1-1 · kriz sonu tehdit çözülmesi mods'u yeniler; yükle → kaydet eşit
+  ↳ A1-2 {"threat":34,"stale":false,"diff":[]}
+✓ A1-2 · gerekçesiz savaş (+34 tehdit) mods'u hemen yeniler; yükle → kaydet eşit
+  ↳ A1-3 {"below":{"threat":19.75,"stale":false,"diff":[]},"above":{"threat":59.45,"stale":true,"diff":[]}}
+✓ A1-3 · erime 20 eşiğinin altına inince mods yenilenir; eşik üstü küçük erime eskisi gibi ay başını bekler
+  ↳ A1-4 {"keys":"id,by,kind,law,options,key,created,expires,status,defenseFront,vote,why,updated","opt":"kind,target,sponsor"}
+✓ A1-4 · federasyon gündemi kaydı yüklemede anahtar sırasını korur
+  ↳ A1-5 {"v":1,"next":5,"items":[],"history":[]}
+✓ A1-5 · doğrulama korunur: geçersiz gündem satırı yine düşer, eksik streak eklenmez
+GEÇEN: 5 KALAN: 0

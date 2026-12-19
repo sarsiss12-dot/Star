@@ -8,7 +8,8 @@ const { runtime } = require('./helpers/runtime');
 const root = process.env.STARS_ROOT || path.resolve(__dirname, '..');
 const mode = process.env.STARS_SAHA_MODE || 'candidate';
 const base = mode === 'baseline';
-const v2 = mode === 'v2';
+const technical = mode === 'technical';
+const v2 = mode === 'v2' || technical;
 const neutronDefense = v2 ? 360 : 300;
 const tests = process.argv.slice(2);
 let pass = 0, fail = 0;
@@ -264,6 +265,31 @@ if (tests.includes('muharebe')) {
   test('muharebe ortasında Save8 ve RNG devamı',()=>{
     console.log(JSON.stringify(duel(.25,99,true)));
   });
+  if(technical)test('351 birim uzaktaki müttefik kendi filosunu ortak cepheye taşır',()=>{
+    const h=world();
+    h.run(`G.day=5;var S=G.sys.find(s=>s.owner<0&&!s.nest&&!s.ruin&&!s.pulsar&&
+        s.lanes.some(id=>G.sys[id].owner<0&&!G.sys[id].nest&&!G.sys[id].ruin));
+      var U=S.lanes.map(id=>G.sys[id]).find(s=>s.owner<0&&!s.nest&&!s.ruin);
+      U.x=S.x+351;U.y=S.y;U.nebulaS=false;S.nebulaS=false;
+      A.ally[C.id]=C.ally[A.id]=true;
+      var parent=open(A,B),join=open(C,B,A);
+      rndSeed(23);
+      var attackers=newFleet(A,S.id,Array.from({length:75},()=>({c:'zir'})));
+      var defenders=newFleet(B,S.id,Array.from({length:95},()=>({c:'zir'})));
+      var aid=newFleet(C,U.id,Array.from({length:30},()=>({c:'kor'})));
+      var ordered=orderMove(aid,S.id,false),arrival=null,engaged=false;
+      for(let i=0;i<160;i++){
+        dayStep(.05);
+        if(arrival===null&&aid.sys===S.id)arrival={day:+(G.day-5).toFixed(2),
+          attackers:G.fleets.includes(attackers),defenders:G.fleets.includes(defenders)};
+        if(arrival&&join.metrics.some(m=>m.rounds>0)){engaged=true;break;}
+      }`);
+    const result=json(h,'({ordered,arrival,engaged,campaign:parent.campaign===join.campaign,hops:dist(U,S)})');
+    console.log(JSON.stringify(result));
+    assert(result.ordered&&result.arrival?.attackers&&result.arrival.defenders);
+    assert(result.engaged&&result.campaign);
+    assert.equal(result.hops,351);
+  });
   if(v2)test('büyük gerçek zafer yorgunluğu azaltır, aynı seferde tekrar azalmaz',()=>{
     const h=world();
     h.run(`G.day=5;var S=G.sys.find(s=>s.owner<0&&!s.nest&&!s.ruin&&!s.pulsar);S.built={};
@@ -321,14 +347,17 @@ if (tests.includes('filo')) {
         var S=G.sys.find(s=>s.owner<0&&!s.ruin&&!s.nest&&!s.pulsar);
         territoryOwnerSet(S,B.id);S.built={[key]:B.id};G.day=5;open(A,B);rndSeed(11);
         var f=newFleet(A,S.id,Array.from({length:6},()=>({c:'zir'})));
+        var def=structDefense(S),orb=orbitDefenseAlive(S,B.id);
         var hull=f.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0),f0=warLedgerFind(0,1);G.day++;dailyTick(1);
-        var result={def:structDefense(S),orb:orbitDefenseAlive(S,B.id),hit:f0.metrics[0].damageTaken,
+        var result={def,orb,remaining:structDefense(S),orbitHit:S.battleReport.last.orbitHit?.[0]||0,hit:f0.metrics[0].damageTaken,
           hullLoss:hull-f.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0)};`);
       values.push({key,...json(h,'result')});
     }
     console.log(JSON.stringify(values));
     assert.deepEqual(values.map(v=>v.def),[220,neutronDefense]);
+    assert.deepEqual(values.map(v=>v.orb),[220,neutronDefense]);
     assert(values[1].hit>values[0].hit);
+    if(technical)assert.deepEqual(values.map(v=>[v.remaining,v.orbitHit]),[[0,110],[0,neutronDefense*.5]]);
     assert(values.every(v=>Math.abs(v.hullLoss-v.hit)<1e-8));
   });
   test('Hiperkalkan eşit alaşım ve filo sayısında normal ve pulsar muharebesi',()=>{

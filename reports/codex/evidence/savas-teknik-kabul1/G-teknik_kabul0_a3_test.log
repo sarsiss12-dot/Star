@@ -1,0 +1,9 @@
+  ↳ A3-1 {"crisis":13,"allyClosed":true,"pactClosed":true,"research":true,"trade":true,"luxury":true,"incEtk":6.66,"diff":[]}
+✓ A3-1 · kriz doğuşu: canlı her devletle ally / pact kapanışı yazılır, kriz devleti türetilmiş ekonomisiyle doğar; yükle → kaydet eşit
+  ↳ A3-2 {"ids":9,"stale":[]}
+✓ A3-2 · "ortak tehdit" fraksiyon +14 sonrası her devletin mods'u güncel (A1 tehdit sınıfı)
+  ↳ A3-3 {"same":true}
+✓ A3-3 · eklenen kurulum adımları RNG çekmez
+  ↳ A3-4 {"same":true,"ally":true}
+✓ A3-4 · var olan kriz devleti yeniden kurulmaz (ensureCrisisEmpire mevcut kimliği döndürür)
+GEÇEN: 4 KALAN: 0

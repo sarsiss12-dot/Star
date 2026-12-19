@@ -1,0 +1,286 @@
+{
+  "src": "k500-123-ay240",
+  "obs": true,
+  "start": {
+    "month": 240,
+    "alive": 19,
+    "aiAlive": 18,
+    "dead": 0,
+    "player": true,
+    "over": false,
+    "colonies": 246,
+    "fleets": 243,
+    "ships": 1601,
+    "wars": 2,
+    "res": {
+      "min": 537979,
+      "ene": 3243326,
+      "ala": 117688,
+      "yiy": 268857
+    },
+    "inc": {
+      "min": 12542.3,
+      "ene": 52593.5,
+      "ala": 3348.4
+    },
+    "negEne": 1,
+    "crisis": 1,
+    "built": {
+      "role": 4,
+      "kapi": 0,
+      "sensor": 11,
+      "dyson": 11,
+      "platform": 10
+    },
+    "terra": {
+      "lvl": 21,
+      "jobs": 3,
+      "gaia": 0
+    },
+    "contracts": {
+      "open": 0,
+      "strat": 0,
+      "borsa": 0
+    },
+    "convoys": 0,
+    "mats": {
+      "nul": {
+        "dep": 11,
+        "orb": 0,
+        "col": 3,
+        "stock": 98,
+        "owners": 3
+      },
+      "aet": {
+        "dep": 11,
+        "orb": 4,
+        "col": 0,
+        "stock": 262.5,
+        "owners": 6
+      },
+      "qcr": {
+        "dep": 11,
+        "orb": 4,
+        "col": 0,
+        "stock": 177.8,
+        "owners": 6
+      },
+      "neu": {
+        "dep": 9,
+        "orb": 2,
+        "col": 0,
+        "stock": 22,
+        "owners": 3
+      },
+      "nan": {
+        "dep": 11,
+        "orb": 6,
+        "col": 0,
+        "stock": 869,
+        "owners": 8
+      },
+      "exp": {
+        "dep": 11,
+        "orb": 5,
+        "col": 0,
+        "stock": 631.3,
+        "owners": 9
+      },
+      "bio": {
+        "dep": 11,
+        "orb": 5,
+        "col": 0,
+        "stock": 1125,
+        "owners": 7
+      }
+    },
+    "techs": {
+      "t_koloni": 14,
+      "t_habitat": 15,
+      "t_terra1": 10,
+      "t_terra2": 6,
+      "m_gaia": 0,
+      "m_robot": 17,
+      "m_aether": 14,
+      "m_dokum": 16,
+      "f_reaktor": 17,
+      "m_zirh2": 12
+    }
+  },
+  "trace": [
+    "ed0a91d376688d75:1130429101",
+    "3ef1d90f7d8539ba:1694078071",
+    "4dce0176f02b052d:426161228",
+    "de17db65c32c2d54:-1665414876",
+    "76833554f11d59e9:1865588853",
+    "09985acf9e04adf0:-177198654",
+    "9867e7bb8859688d:-877221024",
+    "fc0ee65fd55e15fd:1894064641",
+    "b1be0bede6261982:1810725341",
+    "ccd193e40e1924e0:-1112086324",
+    "4edf85aae719b061:260069307",
+    "d89cafe06be139c0:-1966965491"
+  ],
+  "cps": [
+    {
+      "month": 252,
+      "alive": 19,
+      "aiAlive": 18,
+      "dead": 0,
+      "player": true,
+      "over": false,
+      "colonies": 268,
+      "fleets": 249,
+      "ships": 1672,
+      "wars": 0,
+      "res": {
+        "min": 630090,
+        "ene": 3912508,
+        "ala": 142931,
+        "yiy": 301163
+      },
+      "inc": {
+        "min": 13990.5,
+        "ene": 64553.7,
+        "ala": 3427.8
+      },
+      "negEne": 1,
+      "crisis": 0,
+      "built": {
+        "role": 6,
+        "kapi": 0,
+        "sensor": 11,
+        "dyson": 12,
+        "platform": 11
+      },
+      "terra": {
+        "lvl": 24,
+        "jobs": 3,
+        "gaia": 0
+      },
+      "contracts": {
+        "open": 0,
+        "strat": 0,
+        "borsa": 0
+      },
+      "convoys": 0,
+      "mats": {
+        "nul": {
+          "dep": 11,
+          "orb": 0,
+          "col": 3,
+          "stock": 114,
+          "owners": 3
+        },
+        "aet": {
+          "dep": 11,
+          "orb": 4,
+          "col": 0,
+          "stock": 310.5,
+          "owners": 6
+        },
+        "qcr": {
+          "dep": 11,
+          "orb": 4,
+          "col": 0,
+          "stock": 183.8,
+          "owners": 6
+        },
+        "neu": {
+          "dep": 9,
+          "orb": 3,
+          "col": 0,
+          "stock": 27,
+          "owners": 4
+        },
+        "nan": {
+          "dep": 11,
+          "orb": 6,
+          "col": 0,
+          "stock": 941,
+          "owners": 8
+        },
+        "exp": {
+          "dep": 11,
+          "orb": 5,
+          "col": 0,
+          "stock": 664.3,
+          "owners": 9
+        },
+        "bio": {
+          "dep": 11,
+          "orb": 5,
+          "col": 0,
+          "stock": 1209,
+          "owners": 7
+        }
+      },
+      "techs": {
+        "t_koloni": 14,
+        "t_habitat": 15,
+        "t_terra1": 13,
+        "t_terra2": 6,
+        "m_gaia": 0,
+        "m_robot": 17,
+        "m_aether": 14,
+        "m_dokum": 16,
+        "f_reaktor": 17,
+        "m_zirh2": 12
+      },
+      "sec": 484,
+      "T": {
+        "notes": {
+          "aideal": 8,
+          "pact": 4,
+          "event": 2
+        },
+        "noteDup30": 0,
+        "say": 12,
+        "sayDup30": 0,
+        "battles": 107,
+        "battlesDef": 98,
+        "defSys": {
+          "397": 98
+        },
+        "terra": {
+          "uygun koloni yok": 24,
+          "savaş": 95,
+          "iş sürüyor": 33,
+          "araştırma yok": 61,
+          "BAŞLADI": 3
+        },
+        "relay": {
+          "yok": 1163,
+          "evet": 13
+        },
+        "gate": {
+          "yok": 723,
+          "evet": 289
+        },
+        "sensorStart": 0,
+        "cargoMax": 16,
+        "cargoBins": {
+          "ge20": 0,
+          "ge50": 0,
+          "ge100": 0,
+          "ge150": 0
+        },
+        "ctrN": 76,
+        "ctrMax": 16,
+        "ctrBins": {
+          "ge20": 0,
+          "ge50": 0,
+          "ge100": 0,
+          "ge150": 0
+        },
+        "ctrStrat": 13,
+        "ctrAiAi": 76,
+        "ctrBorsa": 0,
+        "stratDeliv": 0,
+        "stratLoaded": 37
+      }
+    }
+  ],
+  "t0": 1797699093021,
+  "sec": 484
+}

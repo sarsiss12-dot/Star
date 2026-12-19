@@ -1,0 +1,15 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":444,"buildMs":716,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1110,"buildMs":1318,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":49.1,"p95":49.1,"max":49.1},"longtask":{"n":36,"med":81,"p95":112,"max":114},"heapMB":18,"dom":711,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":52.3,"p95":285.9,"max":285.9},"refresh":{"n":2,"med":27.2,"p95":27.2,"max":27.2},"longtask":{"n":37,"med":76,"p95":113,"max":117},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":19,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":35,"joinErrors":0},"C":{"build":{"n":4,"med":67.8,"p95":179.7,"max":179.7},"refresh":{"n":2,"med":21.6,"p95":21.6,"max":21.6},"longtask":{"n":32,"med":98,"p95":125,"max":132},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":20,"dom":676,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0}}}
+PASS ZP0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+{"host":{"active":true,"hit":22.611061244072914,"mine":0},"guest":{"active":true,"hit":14.057781537943184,"mine":0},"observer":null}
+PASS ZP1 koalisyon kuşatması gerçek gün adımında host ve taraf misafire ayrı rapor
+FAIL ZP2 taraf paneli dokunmayla gerçek hasarı gösterir, tarafsız ayna ve Save8/RNG korunur
+page.waitForFunction: Timeout 8000ms exceeded.
+    at wait (/workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:120:40)
+    at tapSystem (/workspace/Star-savas-teknik-kabul1/tests/helpers/savas-teknik-kabul1-mp.cjs:15:11)
+    at async /workspace/Star-savas-teknik-kabul1/tests/helpers/savas-teknik-kabul1-mp.cjs:51:36
+    at async test (/workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:115:162)
+    at async module.exports (/workspace/Star-savas-teknik-kabul1/tests/helpers/savas-teknik-kabul1-mp.cjs:49:3)
+    at async /workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:621:18
+GEÇEN: 2 KALAN: 1

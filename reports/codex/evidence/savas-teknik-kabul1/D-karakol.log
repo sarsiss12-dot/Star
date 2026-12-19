@@ -1,0 +1,3 @@
+{"controlledConquest":{"start":[1,1],"halfway":{"own":0,"alive":true,"war":true},"final":[0,0],"dead":true,"colonies":[0],"closed":true}}
+{"boundedTargets":{"counts":[[0,false],[1,true],[5,true],[6,true],[256,true],[257,true],[500,true]],"tooMany":false,"duplicate":false,"overflow":false,"foreign":false}}
+{"realRecord":"2263.02","result":"BUILT","prior":-1,"owner":0,"built":0,"spent":{"min":160,"ala":27},"cost":{"min":160,"ala":27}}

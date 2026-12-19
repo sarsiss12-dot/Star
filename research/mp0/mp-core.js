@@ -168,8 +168,9 @@ function validatePackage(input,o={}){
   // MP4 incl. the V2 roster extension is readable; only MP5 is exported.
   if(pkg.mpVersion!==4&&pkg.mpVersion!==PKG_VERSION)return fail('version');
   const build=has(o,'build')?o.build:(typeof BUILD_ID==='string'?BUILD_ID:null);
-  const materialBuild=['96h10p58m2','96h10p58m2kf1'].includes(build)&&typeof pkg.build==='string'&&/^96h10p(?:[6-9]|[1-4][0-9]|5[0-8]|25u1|27s1|58m2)$/.test(pkg.build);
-  const sameSaveFormat=materialBuild||['96h10p41','96h10p42','96h10p43','96h10p44','96h10p45','96h10p46','96h10p47','96h10p48','96h10p49','96h10p50','96h10p51','96h10p52','96h10p53','96h10p54','96h10p55','96h10p56','96h10p57','96h10p58'].includes(build)&&typeof pkg.build==='string'&&(
+  const materialBuild=['96h10p58m2','96h10p58m2kf1','96h10p58m2tk1'].includes(build)&&typeof pkg.build==='string'&&/^96h10p(?:[6-9]|[1-4][0-9]|5[0-8]|25u1|27s1|58m2)$/.test(pkg.build);
+  const technicalSave=build==='96h10p58m2tk1'&&pkg.build==='96h10p58m2kf1';
+  const sameSaveFormat=technicalSave||materialBuild||['96h10p41','96h10p42','96h10p43','96h10p44','96h10p45','96h10p46','96h10p47','96h10p48','96h10p49','96h10p50','96h10p51','96h10p52','96h10p53','96h10p54','96h10p55','96h10p56','96h10p57','96h10p58'].includes(build)&&typeof pkg.build==='string'&&(
     /^96h10p(?:[6-9]|[1-3][0-9]|40)$/.test(pkg.build)||['96h10p25u1','96h10p27s1'].includes(pkg.build)||
     build==='96h10p43'&&['96h10p41','96h10p42'].includes(pkg.build)||
     build==='96h10p44'&&['96h10p41','96h10p42','96h10p43'].includes(pkg.build)||

@@ -1,0 +1,48 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":560,"buildMs":685,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":892,"buildMs":1017,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":5.8,"p95":5.8,"max":5.8},"longtask":{"n":14,"med":56,"p95":77,"max":77},"heapMB":19,"dom":712,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":31.3,"p95":152,"max":152},"refresh":{"n":2,"med":6.7,"p95":6.7,"max":6.7},"longtask":{"n":19,"med":63,"p95":113,"max":113},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":18,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":31,"joinErrors":0},"C":{"build":{"n":3,"med":61,"p95":135.8,"max":135.8},"refresh":{"n":2,"med":4.9,"p95":4.9,"max":4.9},"longtask":{"n":17,"med":67,"p95":150,"max":150},"builds":3,"deltas":2,"resyncs":0,"minGap":600,"heapMB":17,"dom":676,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0}}}
+PASS FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit
+PASS FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz
+SYNC {"label":"fq-move","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":917,"buildMs":1158,"diff":[],"leak":[]}
+SYNC {"label":"fq-move","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1298,"buildMs":1357,"diff":[],"leak":[]}
+PASS FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir
+SYNC {"label":"eh-teklif","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":713,"buildMs":810,"diff":[],"leak":[]}
+SYNC {"label":"eh-teklif","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":916,"buildMs":1010,"diff":[],"leak":[]}
+FAIL EH1 HUD taşıma, saydamlık ve misafire özel gizleme ağ emri üretmez
+page.waitForFunction: Timeout 30000ms exceeded.
+    at wait (/workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:120:40)
+    at /workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:148:11
+    at async test (/workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:115:162)
+    at async module.exports (/workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:122:12)
+    at async /workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:647:18
+SYNC {"label":"fq-rejoin","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":865,"buildMs":1021,"diff":[],"leak":[]}
+SYNC {"label":"fq-rejoin","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":1266,"buildMs":1391,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":350,"buildMs":404,"diff":[],"leak":[]}
+SYNC {"label":"fq-destroyed","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":643,"buildMs":762,"diff":[],"leak":[]}
+FAIL FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir
+TypeError: Cannot read properties of undefined (reading 'prefs')
+    at /workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:221:52
+    at async test (/workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:115:162)
+    at async module.exports (/workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:195:3)
+    at async /workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:647:18
+SYNC {"label":"eh-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":201,"buildMs":232,"diff":[],"leak":[]}
+SYNC {"label":"eh-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":340,"buildMs":401,"diff":[],"leak":[]}
+FAIL EH2 Save8 yeni oda ve yenileme; tercih kalır, gizli teklif bir kez uygulanır
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at /workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:261:12
+    at async test (/workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:115:162)
+    at async module.exports (/workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:228:12)
+    at async /workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:647:18
+SYNC {"label":"hl-teklif","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":735,"buildMs":792,"diff":[],"leak":[]}
+SYNC {"label":"hl-teklif","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":834,"buildMs":897,"diff":[],"leak":[]}
+FAIL HL kart sağ panel üzerinde tek host kabulü gönderir
+TypeError: Cannot set properties of undefined (setting 'panelDecision')
+    at /workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:316:31
+    at async test (/workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:115:162)
+    at async module.exports (/workspace/Star-savas-teknik-kabul1/tests/helpers/filo-hizli-secim0-mp.cjs:278:22)
+    at async /workspace/Star-savas-teknik-kabul1/tests/browser-mp8.cjs:647:18
+GEÇEN: 4 KALAN: 4

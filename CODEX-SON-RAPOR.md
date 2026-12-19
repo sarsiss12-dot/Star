@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[SAVAŞ-TEKNİK-KABUL1 · Zorpol yörünge muharebesi ve filo rotası kabulü, Save8 ve CPU açıkları. Sonuç KISMEN.](reports/codex/SAVAS-TEKNIK-KABUL1-SONUC.md)
+
 [KABUL-FETİH0 · Toplu fetih, Save8 A7 ve MP5/MP4 uyumu. Taslak PR #131. 500 sistem CPU kabulü açık.](reports/codex/KABUL-FETIH0-SONUC.md)
 
 [SAVAŞ-SİSTEM-V2 · #129 tabanı, iki gerçek kayıt, Save8 A10, yorgunluk, tersane ve açık cephe daveti. Sonuç KISMEN. 100 sistem CPU kapısı açık. Taslak PR #130.](reports/codex/SAVAS-SISTEM-V2-SONUC.md)

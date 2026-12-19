@@ -1,17 +1,16 @@
 {
-  "phase": "KABUL-FETIH0",
-  "build": "96h10p58m2kf1",
+  "phase": "SAVAS-TEKNIK-KABUL1",
+  "build": "96h10p58m2tk1",
   "scope": "github-runtime-only",
   "save_version": 8,
-  "pwa_cache": "stars-v96h10p58m2kf1",
-  "parent_commit": "31b3f56f60236cbb06458c2b33088f1b7fc6de9c",
-  "parent_zip_sha256": "b259c00c90987d9e33e45909882cf9868003ee583eaf901100f0215df62d0022",
+  "pwa_cache": "stars-v96h10p58m2tk1",
+  "parent_commit": "6cc20005ba331136e88b7c97cf4b627a345ccf29",
   "file_count": 19,
   "files": {
     "ai.js": "5d6a89d6b18c935e2b30083d895bcc5610f29ab6806439a7268bf3230b104f46",
     "archive-ui.js": "1407f0a9063a0b58347446512103a7ecec73d596ec8c19dec0c9f62b8ca4da5b",
     "audio.js": "6ddf6e388fa404394fee6220c2bfeeb3d1f9601c51a35ccdfe3181a8781942f7",
-    "combat.js": "8c6a912f0ff4e7a11b480273db75c77e3d29fc4e98ee9fcdce61a0e16f0215eb",
+    "combat.js": "262e3b2f5ab08fce60d23c6605a119c44d4726dfc8bb2f3459fc23f4ee3b7f84",
     "commerce-ui.js": "00417a636b8a178ab0be033698b9f51aca4aed88bdf5354eb76e140dbc68a2e5",
     "commerce.js": "1d44ff45de7b5bfe680e9a55a6cf46c6e98d2fff5d7d56d865958d5af66fb650",
     "construction.js": "1e95496172a39e99c1bb12f4b7fb88c84ec7bfdc14bf2116fbba79e67d5c18f4",
@@ -21,12 +20,12 @@
     "economy.js": "a382965a943865eb4e935bbbf9ef01af6e7cf1ebf3d039552c4a678b528732b9",
     "inbox.js": "c51bf0f011899fa7ccf4701e970532e42b36d85547a909bc5fe69e28227fce9b",
     "index.html": "20ea2b4edd0eea8ca998c39bdd87005d1b04a7126da191e39f13604599c9aaec",
-    "main.js": "8d2336c772af7f1ed719677dc49272f9b865857cf76f9002c0cb8b6bf4d47407",
+    "main.js": "e67ab55bd36e4abeec6c7215997918f95ed8292ac2abc22a0ad020c686d1ce3e",
     "manifest.json": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310",
     "map.js": "0ea635215fe1d6e8a4698aaff58aeead1634fe72c0730dde1312bf5e909220e9",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
-    "sw.js": "2ae4eb81117e15822dff3630a084b8acf367195b51e44a3380d4e0e2693f3145",
-    "ui.js": "81478a8e55f6b1df468ccbfa341bce42a2fefb7ca65cfb13a31f0420a3aa366a"
+    "sw.js": "67e0539e197e9d3d9fd9ca0da88f2d1e8682e9cc5608117f910b74c38327f28d",
+    "ui.js": "9be21db4add1c03acc1702a6e1691c9313444431f7af3d54175077a100a18b64"
   },
-  "description": "KABUL-FETİH0 taslak adayı. Garnizon odağı sınır eşdeğerliği, MP5 yazımı ve MP4 okuma uyumu, toplu fetih hedefleri."
+  "description": "Savaş teknik kabul taslağı. Yörünge hasarı, muharebe paneli ve filo rota kilidi."
 }

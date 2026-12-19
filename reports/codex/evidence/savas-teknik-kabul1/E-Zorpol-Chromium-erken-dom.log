@@ -1,0 +1,13 @@
+{"control":false,"viewport":[800,360],"input":"touch","initialWaiting":true,"uiReadOnly":true,"ms":1298,"observed":{"day":7002.821430000994,"owner":0,"mode":0,"active":false,"displayedDamage":110,"waiting":true,"visibleDamage":false,"moving":[true,true]},"errors":0}
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(observed.displayedDamage>0&&observed.visibleDamage)
+
+    at run (/workspace/Star-savas-teknik-kabul1/tests/browser-savas-teknik-kabul1.cjs:71:7) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
