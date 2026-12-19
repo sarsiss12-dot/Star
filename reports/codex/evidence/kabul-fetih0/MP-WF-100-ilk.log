@@ -1,0 +1,38 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":1084,"buildMs":1137,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1279,"buildMs":1388,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":13.1,"p95":13.1,"max":13.1},"longtask":{"n":25,"med":73,"p95":94,"max":100},"heapMB":20,"dom":712,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":64.1,"p95":240.9,"max":240.9},"refresh":{"n":2,"med":2.2,"p95":2.2,"max":2.2},"longtask":{"n":20,"med":60,"p95":102,"max":102},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":19,"dom":668,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0},"C":{"build":{"n":4,"med":34.6,"p95":179.1,"max":179.1},"refresh":{"n":3,"med":3.3,"p95":7.8,"max":7.8},"longtask":{"n":23,"med":62,"p95":75,"max":77},"builds":4,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":688,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":30,"joinErrors":0}}}
+PASS WF0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+SYNC {"label":"wf-kayit-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":239,"buildMs":281,"diff":[],"leak":[]}
+SYNC {"label":"wf-kayit-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":489,"buildMs":585,"diff":[],"leak":[]}
+PASS WF1 dış federasyon daveti gerçek düğmeden ve iki ayrı insan oyu; yeniden oynatma reddi
+SYNC {"label":"wf-ilan","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":672,"buildMs":791,"diff":[],"leak":[]}
+SYNC {"label":"wf-ilan","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":887,"buildMs":955,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":887,"buildMs":1030,"diff":[],"leak":[]}
+SYNC {"label":"wf-katilim","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1323,"buildMs":1429,"diff":[],"leak":[]}
+PASS WF2 kaynak savaş başlar, başkan mevcut panelden uygular; kaynak kampanyasında iki üye
+SYNC {"label":"wf-ux","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":858,"buildMs":1073,"diff":[],"leak":[]}
+SYNC {"label":"wf-ux","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1383,"buildMs":1495,"diff":[],"leak":[]}
+PASS WF3 otomasyon uyarısı yalnız kendi oyuncusuna ve materyal görünümü tarayan misafire
+PASS WF4 host ve iki misafir aynı kontrolü uzun basarak açıklar, kısa dokunuş sekmeyi değiştirir
+SYNC {"label":"wf-v2-fixture","who":"B","e":1,"rev":[6,6],"mirrorEq":true,"revMs":370,"buildMs":423,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-fixture","who":"C","e":2,"rev":[6,6],"mirrorEq":true,"revMs":522,"buildMs":610,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-emir","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":601,"buildMs":691,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-emir","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":783,"buildMs":878,"diff":[],"leak":[]}
+PASS WF-V2 iki misafirin ayrı yorgunluğu ve sahipsiz halkada yalnız sahibi üretir
+SYNC {"label":"wf-v2-davet","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":367,"buildMs":448,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet","who":"C","e":2,"rev":[8,8],"mirrorEq":true,"revMs":510,"buildMs":606,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet-kabul","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":622,"buildMs":713,"diff":[],"leak":[]}
+SYNC {"label":"wf-v2-davet-kabul","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":834,"buildMs":919,"diff":[],"leak":[]}
+PASS WF-V2-D açık cephe kadrosu değişince eski ödeme ve katılım engellenir
+SYNC {"label":"wf-kf-harita","who":"B","e":1,"rev":[11,11],"mirrorEq":true,"revMs":318,"buildMs":405,"diff":[],"leak":[]}
+SYNC {"label":"wf-kf-harita","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":636,"buildMs":755,"diff":[],"leak":[]}
+FAIL WF-KF misafirin toplu seçimi, güncel damga, tek ödeme ve paket
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(!targets.includes(fixture.hidden))
+
+    at /workspace/Star-kabul-fetih0/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:247:5
+    at async test (/workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:114:162)
+    at async module.exports (/workspace/Star-kabul-fetih0/tests/helpers/savas-diplomasi-federasyon0-mp.cjs:223:37)
+    at async /workspace/Star-kabul-fetih0/tests/browser-mp8.cjs:646:18
+GEÇEN: 7 KALAN: 1

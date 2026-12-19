@@ -1,0 +1,11 @@
+  ↳ B3-1 {"t":{"ok":true,"sys":40,"planet":0,"why":"kapasite +1"},"job":{"left":420,"tot":420},"paid":{"min":420,"ene":260},"again":"iş sürüyor","paid2":{"min":420},"rngSame":true,"months":14,"terra":1,"dh":12}
+✓ B3-1 · uygun AI gerçek normal terraform işini başlatır: tek bedel, 14 ay, kademe +1 / +12 yaşanabilirlik, RNG yok
+  ↳ B3-2 {"tech":"araştırma yok","war":"savaş","crisis":"kriz","ene":"eksi enerji","reserve":"uygun koloni yok","max":"uygun koloni yok","high":"uygun koloni yok","lowPop":"uygun koloni yok","job":"iş sürüyor","ok":"kapasite +1"}
+✓ B3-2 · erteleme / ret nedenleri: araştırma, savaş, kriz, eksi enerji, rezerv, iş sürüyor, üst kademe, yüksek yaşanabilirlik, düşük nüfus
+  ↳ B3-3 {"t":{"ok":true,"sys":41,"planet":0,"why":"kapasite +1"},"jobs":[0,1],"human":"ai-dışı"}
+✓ B3-3 · seçim: kapasite kazancı büyük koloni; ayda tek iş; insan devlet (0) AI kararına girmez
+  ↳ B3-4 {"gaia":true,"normal":true}
+✓ B3-4 · Gaia AI yolu aynen: ölü dünyada m_gaia + eşik → Gaia işi; aynı turda normal iş de (ayrı mekanizma)
+  ↳ B3-5 {"job":{"left":390,"tot":420},"again":true}
+✓ B3-5 · Save8: AI normal işi kayıt / yükleme sonrası aynı ilerler
+GEÇEN: 5 KALAN: 0

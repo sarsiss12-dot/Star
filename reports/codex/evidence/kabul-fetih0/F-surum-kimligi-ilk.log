@@ -1,0 +1,27 @@
+node:assert:885
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^[0-9]+[a-z][0-9a-z]*$/. Input:
+
+'96h10p58m2-kf1'
+
+    at Object.<anonymous> (/workspace/Star-kabul-fetih0/tests/helpers/release-contract.js:10:8)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/Star-kabul-fetih0/tests/faz85e_event_inbox_continuity_test.js:9:16)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '96h10p58m2-kf1',
+  expected: /^[0-9]+[a-z][0-9a-z]*$/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
