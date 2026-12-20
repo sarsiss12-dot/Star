@@ -1,16 +1,16 @@
-# STARS — 77 maddelik güncel yol planı
-20.12.2026 · #132 sonrasında kullanıcı tarafından kararlaştırılan yeni savunma tasarımı
+# STARS — 80 maddelik güncel yol planı
+20.12.2026 · #132 sonrasında kullanıcı tarafından onaylanan savunma, istihbarat, filo emri ve borsa kapsamı
 
 ## Güncel çalışma panosu
 | Durum | Sayı | Maddeler |
 |---|---:|---|
 | Teknik PASS | 54 | 1–19,21–35,37–39,42,46–54,62,67,70–72,74–75 |
 | Koşullu | 17 | 20,36,40,41,43,44,55–61,65,66,68,73 |
-| Açık | 6 | 45,63,64,69,76,77 |
+| Açık | 9 | 45,63,64,69,76–80 |
 
-Toplam **77**, kapanış bekleyen **23** (17 koşullu + 6 açık). #132 taslak ve HEAD `a165367c2ce98a19d70c482e6df6c2ce3114cb4e` GitHub'da değişmemiş; kullanıcı bildirimiyle #131 canlı, ayrı yeni saha doğrulaması yok. 61'in önceki teknik kanıtı tarihsel olarak korunur; yeni tasarım henüz uygulanmadığı için 61 koşullu kalır. 76 ve 77 yeni açık kalemlerdir. Oyun kodu, yeni Codex promptu ve uygulama görevi oluşturulmadı.
+Toplam **80**, kapanış bekleyen **26** (17 koşullu + 9 açık). #132 taslak ve HEAD `a165367c2ce98a19d70c482e6df6c2ce3114cb4e` GitHub'da değişmemiş; kullanıcı bildirimiyle #131 canlı, ayrı yeni saha doğrulaması yok. 61'in önceki teknik kanıtı tarihsel olarak korunur; yeni tasarım henüz uygulanmadığı için 61 koşullu kalır. 76–80 yeni açık kalemlerdir. Bu durum kaydı yeni mekaniklerin uygulandığı anlamına gelmez; kod/uygulama görevi başlatılmadı.
 
-## Kapanmamış işlerin tam listesi (23)
+## Kapanmamış işlerin tam listesi (26)
 | No | İş | Güncel durum/sonraki kabul |
 |---|---|---|
 | 43 | Save8, fetih/yıkım ve sınır hakları | Koşullu; #131 ve #132 anlık eşdeğerlik FAIL. P0, yeni savunma mekaniğine başlamadan önce. |
@@ -31,24 +31,27 @@ Toplam **77**, kapanış bekleyen **23** (17 koşullu + 6 açık). #132 taslak v
 | 55 | İnşaat filtreleri ve kilit durumları | Koşullu; 152 çift ve UI örnekleri; bazı eski testler, tüm misafir kombinasyonları, cihaz açık. |
 | 56 | Habitat şartları | Koşullu; kültür kilidi/fiyat/gerçek işlem var; tüm MP/cihaz varyantları açık. |
 | 40 | Doğal ticaret hacmi ve ekonomi dengesi | Koşullu; ticaret 5B ayrı; borsa/kültür paketiyle karıştırmadan, gerçek ihtiyaç/rota/liman/diplomasi darboğazlarını kanıtla. |
-| 63 | AI borsa ilanlarına teklif | Açık; doğal teklif/karşı teklif/kabul ve teslim sıklığı. |
+| 63 | AI borsa ilanları, teklifler ve aylık ticaret | Açık; daha sık ilan/teklif değerlendirmesi, ihtiyaca göre ekonomik açıdan anlamlı aylık transferleri önceleme, gerçek teklif/karşı teklif/kabul/teslim; tek seferlik küçük ticareti zorunlu kaldırma yok. |
 | 64 | Hızlı borsa stok/gelir görünümü | Açık; stok ve gerçek net gelir göstergesi (eski görev numarası korunur). |
 | 69 | Özel materyal üretimi ve net artışı | Açık; üretim, tüketim ve net akış. |
 | 76 | Yörünge Enerji Kalkanı (YENİ) | Açık; kullanıcı tarafından istenen mekanik, aşağıdaki tasarım. |
 | 77 | Yığılabilir savunma yapıları için kompakt sağ panel (YENİ) | Açık; kullanıcı isteği; 61 ile entegre fakat UI kabulü ayrı. |
+| 78 | Askerî istihbarat/harita savunma katmanı | Açık; bilinen savunma, kalkan, platform adedi, son görülen bilgiyi güncel bilgiden ayırma. |
+| 79 | Filo savunma bölgesi ve otomatik müdahale emri | Açık; belirlenen sistemler, tehdit, yasal rota, manuel emir önceliği. |
+| 80 | Hasarlı savunma tesislerinin onarımı ve yeniden inşası | Açık; gerçek kaynak/süre, isteğe bağlı yeniden kuyruk, mülkiyet ve tek ödeme. |
 
 ## Yeni ve revize edilen ürün tasarımı
 - **76 — Yörünge Enerji Kalkanı:** İnşaat gemisi yapısı; önerilen tek kalkan/sistem; aktif olduğunda sistem sahibi devletin kendi sistemindeki gemileri ve Nötroniyum platformları gelen gerçek hasardan %30 korunur. Diğer devletlerin gemileri/platformları (müttefik/federasyon dahil) yararlanmaz. Hasar azaltımı saldırı gücü bonusu değildir. Savunan takviyelerin de yararlanması önerilir; geliş sırasıyla istismar edilen kurallar yerine mevcut sistem sahipliği ve gerçek muharebe tarafı esas alınsın. Önerilen 1 enerji/1 emilen hasar; enerji yetersizse kalan enerji kadar kısmi emilim; negatif enerji/çift tahsilat yok. Açık/kapalı ayarı sağdaki inşa edilmiş yapılar panelinde, host yetkili; haritada aktif mavi koruma çemberi, kapalı gri kesikli ve enerji yetersiz turuncu sembol önerisi; görünürlük/fog, zoom, Android okunabilirliği. Kalkanın kendisi yıkılabilir, kendisini korumaz; sahip değişiminde otomatik kapanması önerilir. Save8 ve MP uyumlu, eski kayıt alanı yokken geçerli varsayılan. Ortak saldırıda her darbe başına yalnız tek azaltma ve ev sahibi bedeli; aşırı bonus/yıkımı atlama yok. AI stratejik sistemde inşa, enerjiye göre aç/kapa; doğal kullanım ve maliyet kanıtı.
 - **61 — Nötroniyum revizyonu:** Önceden düşünülen kendi başına gemilere % savunma buffı iptal. Mevcut Nötroniyum platformunun (360) doğrudan ateş ve dayanıklılığı önemli ölçüde artırılsın; 1.200 güç ve karşılaştırılabilir kaynak maliyetinde 2–3 kat muharebe etkinliği önceki sohbet önerileri, kesin değer değil. Nötroniyum kıtlığı/enerji/bakım/üretim süresi, gemi hareketliliği ve platformun sabitliği ile gerçek denk maliyetli savaşlarda denge ölçülsün. Yapay adet üst sınırı olmadan aynı sisteme inşa; her platform gerçek ayrı bedel ve bağımsız hasar/ölüm, kalkan aktifse sistem sahibinin Nötroniyum platformları da %30 koruma ve enerji maliyeti kapsamına girer. Çoklu yapı adetleri, yıkım ve sahiplik devri #43, #73 ile birlikte test edilmeli. Teknolojiden türetilen savunma ve Zorpol düzeltmesi korunmalı. Yapıların kendi bonusunu ekleyerek sınırsız çarpan oluşturması yok. AI savunma yatırımı akıllı, taşınamaz güç nedeniyle aşırı savunma harcaması önlenir.
 - **77 — Kompakt sağ panel:** Aynı tür platform tek grup/satır, adet, toplam güç, toplam/kısmi dayanıklılık/hasar; ayrıntı isteğe bağlı açılabilir ve büyük listede sınırlı DOM, ayrı platformları doğru hedefleme/yıkım. Kalkan durumu ve aç/kapa ayrı tek satır. 1/10/100+ platformda panel taşma, dokunma, kaydırma ve hızlı seçim çakışması; sayı/toplam canlı, yıkım/transfer/yükleme sonrası doğru. Gruplama ürün durumunu birleştirip bireysel hasarı kaybetmemeli. Adet üst sınırı değil; kabul testinde çok yüksek adet/sayı güvenliği test edilir.
 
-## Öncelik ve yeni görev adayları (onay bekliyor; sayım dışı)
-İlk bağlantılı paket çekirdeği: 43 → 61/76/77; 20,57/58/59/60/73,44,41 ve 55 ilgili regresyonlar/AI kullanımı. Borsa ve kültür ayrı; fiziksel Android veya WAN/LAN simülasyonla kapatılmaz. #132 sabit runtime aday, canlı #131'den ayrı; yeni prompt henüz yazılmadı.
-- Aday A: Savunma katmanı/askerî istihbarat — bilinen sistemlerin platform adedi, kalkan durumu, son görülen savunma, görünür/eskimiş istihbarat farkı; savaş hazırlığı ve rota planlama. Mevcut muharebe paneli/haritadan farklı olarak harekât öncesi görünür bilgi; keşfedilmemiş güç sızıntısı yok.
-- Aday B: Filo savunma bölgesi ve görev emri — oyuncu belirlediği sistemleri veya sınır bölgesini savunmaya atar; uygun tehdide müdahale, rota engelini doğru gösterir, mevcut manuel emir ve takviye öncelikleriyle çakışmaz. Sistemler arasında hareket eden gemi savunması ayrı, sabit platform ayrı.
-- Aday C: Savaş sonrası onarım/yeniden inşa planı — ayakta kalan hasarlı platformlar gerçek kaynakla onarılır; yıkılan tesisler gerçek bedel/süre ile isteğe bağlı yeniden kuyruklanır, düşman mülkiyetine otomatik inşa yok, AI/MP ve Save8 korunur. Mevcut onarım özelliği varsa yeni ürün yazmadan kapsamını değerlendir.
-
-A/B/C sadece fikir, kullanıcı kararı olmadan yeni numara veya uygulama yok. Kültür/medeniyet genişlemesi ayrı tasarım, burada mevcut 69 özel materyal ile aynı sayı altında bitirilmiş varsayılmaz.
+## Onaylanan ek işler ve paket önceliği
+Kullanıcı 63,64,69,78,79,80'i de sıradaki tek kapsamlı pakete açıkça ekledi. 43 → 61/76/77 → 78/79/80 → 63/64/69, ilişkili 20/36/40/41/44/55/57/58/59/60/73 regresyonları ve AI kullanımı. 40'ın ticaret hacmi yönü yalnız borsa için doğrudan doğrulanan darboğazla sınırlı; genel ekonomi/kültür tasarımına girilmez. 65/66,56,68 yeni mekanik olarak kapsam dışı, önceki davranışları koruma. Fiziksel Android/WAN/LAN ve canlı kabul açık. #132 sabit çalışma tabanı, #131 canlı referans.
+- 78: Savunma katmanı/askerî istihbarat — bilinen sistemlerde platform adedi, kalkan durumu, savunma gücü, son görülme ve güncel/eskimiş farkı; keşfedilmemiş veri sızıntısı yok.
+- 79: Filo savunma bölgesi — belirlenen yasal sistemlere/bölgeye görev, gerçek tehditte yönelme, kapalı rota açıklaması, manuel emir ve takviye önceliği; otomatik savaş ilanı yok.
+- 80: Savaş sonrası onarım ve isteğe bağlı yeniden inşa — ayakta hasarlı platformlar kanonik ücret/süreyle onarılır; yıkılmış tesisin yeniden inşası izin, kaynak, teknoloji ve inşaatçı şartlarını tekrar denetler; otomatik ücretsiz inşa yok.
+- 63/64/69: 49 yiyecek tek seferlik gibi düşük etkili ilanlar yerine sürdürülebilir aylık ihtiyaç/fazla karşılığı, daha sık değerlendirme ve uygun yeni ilan; gerçek rota/ETA, kapasite, rezerv, ücret ve teslim sözleşmesi korunur. Küçük tek seferlik stratejik/kriz kargoları geçerliliğini korur. Hızlı borsada stok, üretim, tüketim, gelen/giden sözleşme ve net; özel materyal üretim/tüketiminin ledger ile gerçek uzlaşması. Önceden tanımlı aday kadans/limit ölçülür, yapay hacim veya zorla borsa açma yok.
+Kültür/medeniyet genişlemesi ayrı tasarım. 
 
 ---
 
@@ -62,7 +65,7 @@ Bu belge durum kaydıdır; yeni uygulama görevi, prompt, yayın onayı veya iş
 - Canlı: kullanıcı bildirimine göre ücretsiz Render'da #131 `6cc20005ba331136e88b7c97cf4b627a345ccf29`, erişim/sağlık kontrolü dışında oynanış kabulü yok. #132 canlı değil. #128 `3233f275998ca511d0eff033b14af6f84d938d9f` tarihsel CPU referansı, canlı taban değil.
 - Sabit rapor ve seçilmiş ham tekrar/Chromium/Save8/paket/sınır günlükleri okundu; bu planlama adımında testler yeniden çalıştırılmadı.
 
-## O tarihteki sayım (önceki #131 sonrası 75 madde; tarihsel, üstteki 77 maddelik güncel pano esas)
+## O tarihteki sayım (önceki #131 sonrası 75 madde; tarihsel, üstteki 80 maddelik güncel pano esas)
 | Durum | Sayı | Maddeler |
 |---|---:|---|
 | Teknik PASS | 54 | 1–19,21–35,37–39,42,46–54,62,67,70–72,74–75 |
