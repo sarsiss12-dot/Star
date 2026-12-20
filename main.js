@@ -9022,7 +9022,7 @@ function serialize(){
     sys: G.sys.map(s=>({i:s.id, x:s.x, y:s.y, n:s.name, st:STARS.indexOf(s.star),
       p:s.planets, l:s.lanes, o:s.owner, sv:s.surv, se:s.seen, nc:s.nativeChart?.length?s.nativeChart:undefined, q:s.queue,
       an:s.anom, ak:s.anomK, d:s.def, sr:s.shareRev,
-      b:s.built, w:s.work, ry:s.rally, lb:s.loopBuild,
+      b:s.built, w:s.work, ry:s.rally, lb:s.loopBuild, br:s._reach,
       pu:s.pulsar, nb:s.nebulaS, wd:s.wander, wf:s.wanderFrom,
       yl:s.yardLock, sh:s.supplyHack, rd:s.radiation})),
     // Elenen devletin keşif görevi yüklemede zaten kapanır. Aynı kuralı kayıt
@@ -9032,18 +9032,13 @@ function serialize(){
 }
 /* ═══════════════════════════════════════════════════════════════════
    FAZ 83 — YÜKLEME SONRASI TÜRETİLMİŞ DURUM
-   `_reach` (sınır yarıçapı) türetilmiş veridir ve KASTEN
-   serialize edilmez — kayıt dosyasını şişirir ve bayatlar.
-   Ama deserialize sonrası yeniden hesaplanmıyordu: sistemlerin
-   _reach'i undefined kalıyor, buildBorders hiçbir alan
-   boyayamıyor ve sınırlar ilk ay geçene kadar görünmüyordu.
-
-   Türetilmiş her şey artık TEK YERDE, doğru sırayla kuruluyor.
-   Sıra önemli: modlar önce (reach onlara bakar), yapı indeksi
-   sonra, reach ondan sonra, görüş en son.
+   Modlar, yapı indeksi, sınır ve görüş bu sırayla kurulur.
+   Sınırın uygulanmış değerini giriş, ikmal ve karakol izinleri okur.
+   Eski kayıt, geçersiz alan veya misafir aynasında güncel girdilerden
+   türetilir. Yeni tam kayıtta ay içine ait uygulanmış değer korunur.
    ═══════════════════════════════════════════════════════════════════ */
 let LOAD_VIEW_ONLY=false;   // SAVE8-GENEL-ONARIM.0: kayıt yüklemesi sırasında görüş yalnız görünüm (applySaveData kurar)
-function rebuildDerivedStateAfterLoad(deferRender){
+function rebuildDerivedStateAfterLoad(deferRender,savedSystems){
   const viewOnly=LOAD_VIEW_ONLY;
   normalizeIdentities(true);
   if(typeof restoreAIStrategicPlans==='function')restoreAIStrategicPlans();
@@ -9059,6 +9054,13 @@ function rebuildDerivedStateAfterLoad(deferRender){
   if (typeof rebuildStructIndex === 'function') rebuildStructIndex();
   /* 3. Sınır yarıçapları — _reach burada doğuyor */
   if (typeof refreshReach === 'function') refreshReach();
+  if (savedSystems){
+    const maxReach = Math.hypot(G.W,G.H);
+    for (const s of G.sys){
+      const saved = savedSystems[s.id].br;
+      if (Number.isFinite(saved) && saved >= 0 && saved <= maxReach) s._reach = saved;
+    }
+  }
   /* 4. Görüş */
   if (typeof updateVision === 'function') updateVision(!viewOnly);   // SAVE8-GENEL-ONARIM.0: kayıt yüklemesinde yalnız görünüm
   /* 5. Görsel önbellekler — eski dokular atılsın */
@@ -9117,7 +9119,18 @@ function loadKeepValid(e,n,day){
 function loadKeepModsMatch(e){
   const own=Object.keys(e),ds=own.map(k=>[k,Object.getOwnPropertyDescriptor(e,k)]);let ok=false;
   try{const m=e.mods,cap=e.cap;recalcMods(e);const x=e.mods,tol=v=>.3+.05*Math.abs(v);
-    ok=Object.keys(m).length===Object.keys(x).length&&Object.keys(x).every(k=>Object.hasOwn(m,k)&&Math.abs(m[k]-x[k])<=tol(x[k]))&&Math.abs(cap-e.cap)<=tol(e.cap);}
+    // Askerî Kurulun ay içindeki moral olayları bir sonraki mod hesabına kadar uygulanmamış olabilir.
+    const military=e.factions?.find(f=>f.k==='asker');
+    let capAllowance=0;
+    if(military&&Number.isFinite(military.pow)&&Array.isArray(military.log)){
+      const monthStart=G.day-G.day%30;
+      const moodSwing=military.log.reduce((sum,row)=>
+        row?.d>=monthStart&&row.d<=G.day&&Number.isFinite(row.v)?sum+Math.abs(row.v)+.5:sum,0);
+      capAllowance=Math.min(1,moodSwing/40)*FACTIONS.asker.good.capFlat*facPowerMul(e)*clamp(military.pow,0,100)/100;
+    }
+    ok=Object.keys(m).length===Object.keys(x).length&&
+      Object.keys(x).every(k=>Object.hasOwn(m,k)&&Math.abs(m[k]-x[k])<=tol(x[k])+(k==='capFlat'?capAllowance:0))&&
+      Math.abs(cap-e.cap)<=tol(e.cap)+capAllowance*Math.abs(1+m.capMul);}
   catch(err){ok=false;}
   for(const k of Object.keys(e))if(!own.includes(k))delete e[k];for(const [k,dd] of ds)Object.defineProperty(e,k,dd);
   return ok;
@@ -9403,10 +9416,11 @@ function applySaveData(d){
     recalcMods(x);
   });
   loadCheckpoint('after:mods');
+  const savedReach=keep&&d.sys.some(s=>s.br!==undefined)?d.sys:null;
   LOAD_VIEW_ONLY = !!keep;
-  try { rebuildDerivedStateAfterLoad(true); } finally { LOAD_VIEW_ONLY = false; }
+  try { rebuildDerivedStateAfterLoad(true,savedReach); } finally { LOAD_VIEW_ONLY = false; }
   loadCheckpoint('after:derived');
-  economyTick(true);
+  economyTick(true,!!savedReach);
   loadKeepRestore(keep);   // SAVE8-GENEL-ONARIM.0: kayıttaki uygulanmış ekonomi
 }
 function finishSaveLoad(selection){
