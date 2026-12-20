@@ -3375,7 +3375,8 @@ function aiPickStruct(e,sys,plan=aiEconomyPlan(e),hasOwnYard){
     return Object.keys(c).every(r => (e.res[r] || 0) >= c[r] * (isStrategicResource(r)?1:pay));
   };
   if(sys.surv.includes(e.id)&&strategicWorldV2()&&aiStrategicEconomyReady(e)&&!plan.critical){
-    if(sys.owner===e.id&&(e.res.neu||0)>=strategicBatch('neu')&&allowed('notron_kale')&&karsilar('notron_kale'))return 'notron_kale';
+    if(sys.owner===e.id&&!neutronDefenseOwned(sys)&&!sys.work?.some(w=>w.key==='notron_kale')&&
+       (e.res.neu||0)>=strategicBatch('neu')&&allowed('notron_kale')&&karsilar('notron_kale'))return 'notron_kale';
     for(const p of sys.planets){
       const key=p.strategic,m=STRATEGIC[key];
       /* ÇIKARIM-TERRAFORM.0 A7: sınıf kilidi yok (structAllowed kanonik); kendi kolonisinde koloni tesisi kurulabiliyorsa yeğlenir */

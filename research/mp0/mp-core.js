@@ -1225,6 +1225,9 @@ function createHost(opts){
       locate(e,c){const sys=G.sys[c.sys];if(!sys.seen.includes(e.id))return {err:'no-target'};const f=c.fleet===null?null:G.fleets.find(x=>x.id===c.fleet);
         return c.fleet!==null&&(!f||f.e!==e.id)?{err:'not-owner'}:{sys,f};},
       why:()=>null,roots:()=>[],apply:(e,{sys,f},c)=>startStruct(e,sys,c.key,f)?true:{ok:false,why:'İnşaat başlatılamadı — kaynak veya konum uygun değil'}},
+    orbitalShield:{keys:['kind','sys','on'],check:c=>int(c.sys,0,G.sys.length-1)&&typeof c.on==='boolean',
+      locate:(e,c)=>G.sys[c.sys].owner===e.id?{sys:G.sys[c.sys]}:{err:'not-owner'},
+      why:()=>null,roots:()=>[],apply:(e,{sys},c)=>setOrbitalShield(e,sys,c.on)},
     /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: dar yörünge çıkarıcısı sökümü. Yalnız STRUCTS.deposit anahtarları; sahiplik / sistem / abluka /
        yatak belirsizliği motorun orbitalDismantleIssue kapısında, uygulama dismantleOrbitalStruct (iade yok). Gezegen binası
        'demolish' komutundan ayrı (o yalnız BUILDINGS); eski istemci bu komutu göndermez, eski host bilinmeyen tür olarak reddeder. */

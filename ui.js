@@ -1941,10 +1941,18 @@ const UI = {
       case 'build2': {
         const [sid, k] = x.split(':');
         const sys = G.sys[+sid];
-        const f = G.fleets.find(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===+sid);
+        const f = G.fleets.find(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===+sid &&
+          (k!=='notron_kale' || !f.mv&&!f.combat&&f.building===undefined&&f.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)));
         if (startStruct(G.p, sys, k, f)) say(STRUCTS[k].n + ' inşaatı başladı — ' + sys.name, 'win');
         else say('İnşaat başlatılamadı — kaynak veya konum uygun değil');
         this.keepScroll = true; this.refresh(); break;
+      }
+      case 'orbitalShield': {
+        const [sid,on]=String(x).split(':');
+        if(setOrbitalShield(G.p,G.sys[Number(sid)],on==='1')){
+          this.keepScroll=true;this.refresh();
+        }
+        break;
       }
       case 'sInfo': {
         const S = STRUCTS[x];
@@ -2603,6 +2611,7 @@ const UI = {
             <div class="mini">${RANGE_NAMES[br.band]||''} · ${br.rounds}. tur ·
               bizim ikmal %${Math.round(br.mine.supply*100)}</div>`;
         }
+        if(br.absorbed>0)h+=`<div class="row"><span>Yörünge kalkanı</span><b>${fmt(br.absorbed)} hasar emildi · ${fmt(br.absorbed)} enerji</b></div>`;
         if(br.orbitLeft!==null&&(br.orbitHit>0||br.orbitTaken>0)){
           h+=`<div class="row"><span>Son tur yörünge yapısı hasarı</span>
             <b>Verdik ${fmt(br.orbitHit)} · Aldık ${fmt(br.orbitTaken)}</b></div>`;
@@ -3188,9 +3197,23 @@ const UI = {
     // --- UZAY YAPILARI ---
     if (surv){
       h += `<div class="ph">UZAY YAPILARI</div>`;
+      if(s.owner===e.id&&s.neutron?.units.length){
+        const units=s.neutron.units,damage=units.reduce((sum,u)=>sum+u.damage,0);
+        const max=units.length*STRUCTS.notron_kale.def*.5;
+        h+=`<div class="box" data-orbital-defense="neutron"><div class="bt">▣ Nötroniyum Savunma Platformu ×${units.length}</div>
+          <div class="bd">${fmt(neutronDefensePower(s))} savunma · Gövde ${fmt(max-damage)} / ${fmt(max)}</div></div>`;
+      }
+      if(s.owner===e.id&&s.built?.yorunge_kalkani===e.id){
+        const active=s.orbitalShieldOn===true;
+        const state=active?(e.res.ene>0?'Açık':'Açık · Enerji yetersiz'):'Kapalı';
+        h+=`<div class="box" data-orbital-defense="shield"><div class="bt">◉ Yörünge Enerji Kalkanı · ${state}</div>
+          <div class="bd">%30’a kadar hasar emilimi · 1 hasar / 1 enerji</div>
+          <button class="abtn" data-a="orbitalShield" data-x="${s.id}:${active?0:1}">${active?'Kapat':'Aç'}</button></div>`;
+      }
       if (s.built && Object.keys(s.built).length){
         for (const k in s.built){
           if (s.built[k] === undefined || !STRUCTS[k]) continue;
+          if(k==='yorunge_kalkani'&&s.owner===e.id)continue;
           const S = STRUCTS[k], ow = G.emps[s.built[k]];
           h += `<div class="box"><div class="bt"><span>${S.ico} ${S.n}</span>
             <span class="flag" style="background:${ow?ow.col:'#555'}"></span></div>
@@ -3198,7 +3221,10 @@ const UI = {
         }
       }
       if (s.work && s.work.length){
-        s.work.forEach(w=>{
+        const neutronJobs=s.work.filter(w=>w.key==='notron_kale');
+        if(neutronJobs.length)h+=`<div class="box"><div class="bt">▣ Nötroniyum inşası ×${neutronJobs.length}</div>
+          <div class="bd">İlk tamamlanma ${Math.ceil(neutronJobs.reduce((best,w)=>Math.min(best,w.left),Infinity)/30)} ay</div></div>`;
+        s.work.filter(w=>w.key!=='notron_kale').forEach(w=>{
           const S = STRUCTS[w.key];
           h += `<div class="box" style="border-color:#ff9b3d"><div class="bt"><span>${S.ico} ${S.n}</span>
             <span class="mono" style="color:#ff9b3d">${Math.ceil(w.left/30)} ay</span></div>

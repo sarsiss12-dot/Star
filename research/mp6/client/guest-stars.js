@@ -130,7 +130,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
      tekil gemi nişangâhı, eski toplanma düğmesi (yalnız bilgi), savaş bildirimi duraklatma tercihi, savaş raporunu gizleme */
   'envoy','compositionEdit','jointPrepare','jointChooseTarget','aimSet','aimCancel','rallySet','warPauseToggle','dismissBattleReport','gobattle',
   /* MP.7.2 — motor işlevi MP komutuna çevrilen gerçek düğmeler */
-  'envoyTask','envoyRecall','compositionSave','compositionAuto','build2','jointRequest','jointCancel','fedWarRequest','ultimatum','patronage',
+  'envoyTask','envoyRecall','compositionSave','compositionAuto','build2','orbitalShield','jointRequest','jointCancel','fedWarRequest','ultimatum','patronage',
   /* MP.7.3 — Galaktik Konsey (pencere / tasarı seçimi yerel; son çağrılar motor işlevi sarmalayıcısıyla host komutuna) */
   'cncPane','billPick','bill','billTarget','cncFound','cncJoin','cncLeave','veto','permanent','throneBuild','reform','bribe','blackmail',
   /* MP.7.3 — siyasi entrikalar ve yıkıcı savaş (fısıltı seçimi, Panoptikon hedef kipi, onay pencereleri yerel) */
@@ -252,6 +252,7 @@ function gate(){
   wrap('queueShip',(o,e,sys,cls,oto)=>{if(oto||!mine(e)||!sys)return false;return acked({kind:'ship',sys:sys.id,key:String(cls)},()=>((SHIPS[cls]&&SHIPS[cls].n)||'Gemi')+' tezgâha kondu');});
   /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: yörünge çıkarıcısı sökümü → dar host komutu structDismantle (host kararı; iyimser sonuç yok) */
   wrap('dismantleOrbitalStruct',(o,e,sys,key)=>{if(!mine(e)||!sys)return {ok:false,why:'—'};acked({kind:'structDismantle',sys:sys.id,key:String(key)},()=>((STRUCTS[key]&&STRUCTS[key].n)||'Tesis')+' söküldü');return {ok:true,pending:true};});
+  wrap('setOrbitalShield',(o,e,sys,on)=>mine(e)&&!!sys&&!!hostSays({kind:'orbitalShield',sys:sys.id,on},()=>on?'Yörünge kalkanı açıldı.':'Yörünge kalkanı kapatıldı.'));
   wrap('queueDemolish',(o,e,sys,pl,k)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'demolish',sys:sys.id,planet:pl.i,key:String(k)})!==null;});
   wrap('cancelBuild',(o,e,sys,pl,idx)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'cancel',sys:sys.id,planet:pl.i,index:idx|0})!==null;});
   wrap('setFocus',(o,e,sys,pl,k)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'focus',sys:sys.id,planet:pl.i,key:String(k)})!==null;});
