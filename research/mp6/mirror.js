@@ -54,6 +54,7 @@ function build(meId,o={}){
     if(mine){x.b=J(s.built);x.w=J(s.work);if(Array.isArray(x.w))for(const w of x.w)if(w&&Number.isInteger(w.e))w.e=piN(w.e);
       if(s.neutron)x.nd=J(s.neutron);
       if(s.orbitalShieldOn)x.es=true;
+      if(s.defensePlan)x.dp=J(s.defensePlan);
       x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);}
     else if(v&&s.built){
       x.b=J(s.built);
@@ -67,6 +68,10 @@ function build(meId,o={}){
       x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);
     }
     if(x.b)for(const k of Object.keys(x.b))x.b[k]=piN(x.b[k]); // same ID space as system owner and construction work
+    if(v&&!mine){
+      const defense=orbitalDefenseObservation(s,me,true);
+      if(defense)x.di=defense;
+    }
     return x;});
   /* ---- devletler ---- */
   const shell=e=>{

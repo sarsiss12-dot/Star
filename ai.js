@@ -1967,6 +1967,18 @@ function aiTurn(e){
 
   /* --- 0. koloni odakları --- */
   const atWarNow = Object.keys(e.war).some(k => e.war[k]);
+  if(e.ai){
+    const funded=!e.crisis&&!e.shortage&&e.res.ene>=180&&e.inc.ene>5;
+    for(const s of my){
+      if(s.built?.yorunge_kalkani!==e.id&&!s.neutron?.units.length)continue;
+      if(s.built?.yorunge_kalkani===e.id){
+        const on=funded&&atWarNow&&aiDefenseThreat(e,s)>0;
+        if(on!==!!s.orbitalShieldOn)setOrbitalShield(e,s,on);
+      }
+      if(funded&&!atWarNow&&!s.defensePlan&&s.id===e.home&&
+        (s.orbitDamage||s.neutron?.units.some(unit=>unit.damage>0)))setDefensePlan(e,s,'repair');
+    }
+  }
   for (const c of e.colonies){
     const sys = G.sys[c.s], pl = sys.planets[c.p];
     if (!pl.col || (pl.col.fcd||0) > 0) continue;
@@ -3374,6 +3386,9 @@ function aiPickStruct(e,sys,plan=aiEconomyPlan(e),hasOwnYard){
     const pay = STRUCTS[k].mega ? 1.02 : 1.25;   // harikada tam bütçe yeter
     return Object.keys(c).every(r => (e.res[r] || 0) >= c[r] * (isStrategicResource(r)?1:pay));
   };
+  if(sys.owner===e.id&&sys.id===e.home&&!plan.critical&&(e.inc.ene||0)>8&&(e.res.ene||0)>=300&&
+    allowed('yorunge_kalkani')&&karsilar('yorunge_kalkani')&&Object.values(e.war).some(Boolean)&&
+    aiDefenseThreat(e,sys)>150)return 'yorunge_kalkani';
   if(sys.surv.includes(e.id)&&strategicWorldV2()&&aiStrategicEconomyReady(e)&&!plan.critical){
     if(sys.owner===e.id&&!neutronDefenseOwned(sys)&&!sys.work?.some(w=>w.key==='notron_kale')&&
        (e.res.neu||0)>=strategicBatch('neu')&&allowed('notron_kale')&&karsilar('notron_kale'))return 'notron_kale';

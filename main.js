@@ -2983,6 +2983,9 @@ function humanDraftsError(cfg){
  return cfg.humans.length<aiCountFor(cfg)?'':'En az bir AI devleti kalmalı: AI + misafir oyuncu sayısı 48\'i aşamaz.';
 }
 function setupGame(cfg){
+  G._defenseMirror=false;
+  View.defenseHistory=new Map();
+  View.defensePick=null;
   const invalid=setupConfigError(cfg)||humanDraftsError(cfg);if(invalid)throw new RangeError(invalid);
   G._newsSetup=true;G._95eFaults={};G.fleetJournal=undefined;FLEET_RECOVERY_DIRTY.clear();
   if(typeof GalacticNews!=='undefined')G.news=GalacticNews.empty();
@@ -4106,6 +4109,74 @@ function pathAllowed(e, f, path, from){
   return true;
 }
 const routeNoticeCache=new WeakMap();
+const DEFENSE_TARGET_LIMIT=32;
+function pauseFleetDefense(f){
+  if(f.defenseOrder?.active){
+    f.defenseOrder.active=false;
+    delete f.defenseOrder.target;
+    delete f.defenseOrder.eta;
+    f.defenseOrder.state='paused';
+  }
+}
+function setFleetDefense(e,f,targets,action){
+  if(!e||!f||f.e!==e.id||!G.fleets.includes(f)||!isArmed(f))return false;
+  const previous=f.defenseOrder;
+  if(action==='cancel'||action==='pause'){
+    if(!previous)return false;
+    if(previous.target!==undefined&&f.path.at(-1)===previous.target)
+      f.path=f.mv?[f.mv.to]:[];
+    if(action==='cancel')delete f.defenseOrder;else pauseFleetDefense(f);
+    return true;
+  }
+  if(action!=='start'||!Array.isArray(targets)||!targets.length||targets.length>DEFENSE_TARGET_LIMIT||
+    targets.some(id=>!Number.isInteger(id)||G.sys[id]?.owner!==e.id||!G.sys[id].seen.includes(e.id)))return false;
+  f.defenseOrder={targets:[...new Set(targets)].sort((a,b)=>a-b),active:true,next:G.day,state:'waiting'};
+  return true;
+}
+function fleetDefenseTick(){
+  let dangers;
+  const reserved=new Set();
+  for(const f of G.fleets){
+    const d=f.defenseOrder;
+    if(!d?.active||d.target===undefined||!G.sys[d.target]||G.sys[d.target].owner!==f.e)continue;
+    if(f.mv||f.path.length||f.combat)reserved.add(f.e+':'+d.target);
+  }
+  for(const f of G.fleets){
+    const d=f.defenseOrder;
+    if(!d?.active)continue;
+    if(d.target!==undefined&&G.sys[d.target]?.owner!==f.e){
+      if(f.path.at(-1)===d.target)f.path=f.mv?[f.mv.to]:[];
+      delete d.target;delete d.eta;d.state='ownership';
+    }
+    if(G.day<d.next)continue;
+    if(f.mv||f.path.length||f.combat||f.retreating||f.ord||f.building!==undefined||
+       f.jointPlan!==undefined||f.explore||hasShipment(f)||!isArmed(f))continue;
+    const e=empOf(f);
+    if(!e||e.dead)continue;
+    d.next=G.day+3;
+    delete d.target;delete d.eta;
+    if(!dangers){
+      dangers=new Map();
+      for(const other of G.fleets){
+        const s=G.sys[other.sys],owner=s?.owner;
+        if(!(owner>=0)||other.e===owner||other.mv||!other.ships.length||
+          !G.emps[owner]?.war?.[other.e]||!isArmed(other))continue;
+        dangers.set(s.id,owner);
+      }
+    }
+    const threats=d.targets.filter(id=>dangers.get(id)===e.id&&!reserved.has(e.id+':'+id));
+    if(!threats.length){d.state=d.targets.some(id=>G.sys[id].owner===e.id)?'waiting':'ownership';continue;}
+    if(threats.includes(f.sys)){d.state='holding';d.target=f.sys;reserved.add(e.id+':'+f.sys);continue;}
+    if(fleetHealth(f)<.55||fleetSupply(e,f)<=SUPPLY_FLOOR+.015){d.state='supply';continue;}
+    const ctx=explorationContext(e);
+    ctx.frontier=new Set(ctx.known);
+    for(const id of threats)if(ctx.known.has(id))ctx.blocked.delete(id);
+    const graph=explorationGraph(e,f,ctx);
+    const target=threats.filter(id=>Number.isFinite(graph.cost[id])).sort((a,b)=>graph.cost[a]-graph.cost[b]||a-b)[0];
+    if(target===undefined||!orderMove(f,target,false,true,explorationPath(graph,target))){d.state='blocked';continue;}
+    d.state='travel';d.target=target;d.eta=Math.ceil(graph.cost[target]);reserved.add(e.id+':'+target);
+  }
+}
 function orderMove(f, target, append, automatic=false, knownPath=null){
   if (!f || !Array.isArray(f.path) || !f.ships || !f.ships.length || !empOf(f)) return false;
   const start = f.path.length ? f.path[f.path.length-1] : (f.mv ? f.mv.to : f.sys);
@@ -4150,6 +4221,7 @@ function orderMove(f, target, append, automatic=false, knownPath=null){
   if(automatic&&explorationEnabled(f))delete f.explore;
   else cancelExploration(f); // yalnız açık oyuncu emri otomasyonu devralır
   if(!automatic&&typeof RemoteConstruction!=='undefined')RemoteConstruction.manual(f);
+  if(!automatic)pauseFleetDefense(f);
   f.path = base.concat(p);
   routeNoticeCache.delete(f);
   return true;
@@ -5178,7 +5250,10 @@ function dailyTick(dt){
     }
   }
   // Çatışma turu render karesine değil, Save8'deki dünya gününe bağlıdır.
-  if(dt>0&&Math.floor(G.day+1e-9)>Math.floor(G.day-dt+1e-9))combatTick(dt);
+  if(dt>0&&Math.floor(G.day+1e-9)>Math.floor(G.day-dt+1e-9)){
+    combatTick(dt);
+    if(G.fleets.some(f=>f.defenseOrder?.active))fleetDefenseTick();
+  }
   fleetAutoReinforceTick();
 }
 
@@ -5465,6 +5540,18 @@ function neutronDefensePower(sys){
 function neutronDefenseOwned(sys){
   return !!sys.neutron?.units.length||sys.built?.notron_kale!==undefined;
 }
+function orbitalDefenseObservation(s,e,visible){
+  const own=s.owner===e.id;
+  if(!own&&(!visible||s.owner<0||!e.contact?.[s.owner]))return null;
+  const intel=own?3:intelOf(e,s.owner);
+  if(!own&&intel<2&&!s.surv.includes(e.id))return null;
+  const neutron=s.neutron?.units.length||Number(s.built?.notron_kale!==undefined);
+  const normal=Number(s.built?.platform!==undefined);
+  const shield=s.built?.yorunge_kalkani!==undefined?(intel>=3?s.orbitalShieldOn?'on':'off':'unknown'):'none';
+  const power=neutronDefensePower(s)+orbitalStructPower(s,'notron_kale')+
+    orbitalStructPower(s,'platform')+orbitalStructPower(s,'kale_u')+orbitalStructPower(s,'yorunge_kalkani');
+  return {neutron,normal,shield,power,day:G.day};
+}
 function orbitalStructDamage(sys, defender, amount){
   let damage=0, left=0, absorbed=0;
   if(sys.owner!==defender||!(amount>0))return {damage,left};
@@ -5634,6 +5721,7 @@ function territoryOwnerSet(place, owner){
   let structFrom=null;
   if(place.planets&&place.owner!==owner){
     delete place.orbitalShieldOn;
+    delete place.defensePlan;
     if(place.neutron&&owner<0)place.neutron.units.length=0;
   }
   if(place.planets&&place.owner!==owner&&place.built){
@@ -6054,6 +6142,70 @@ function startStruct(e, sys, key, fleet){
   }
   return true;
 }
+function defenseRepairTarget(sys,key,id){
+  if(key==='notron_kale'){
+    const unit=sys.neutron?.units.find(u=>u.id===id);
+    return unit?{damage:unit.damage,fix:amount=>{unit.damage=Math.max(0,unit.damage-amount);}}:null;
+  }
+  if(id!==0||!['platform','yorunge_kalkani'].includes(key)||sys.built?.[key]!==sys.owner)return null;
+  return {damage:sys.orbitDamage?.[key]||0,fix:amount=>{
+    if(!sys.orbitDamage)return;
+    const remaining=(sys.orbitDamage[key]||0)-amount;
+    if(remaining>0)sys.orbitDamage[key]=remaining;else delete sys.orbitDamage[key];
+    if(!Object.keys(sys.orbitDamage).length)delete sys.orbitDamage;
+  }};
+}
+function defenseRepairQuote(e,sys,key,id){
+  if(!e||e.dead||!sys||sys.owner!==e.id)return {ok:false,why:'Savunma senin sisteminde değil'};
+  const target=defenseRepairTarget(sys,key,id);
+  if(!target?.damage)return {ok:false,why:'Onarılacak hasar yok'};
+  if(sys.cr>0)return {ok:false,why:'Muharebe sürüyor'};
+  if(sys.work?.some(w=>w.key===key&&w.repair===id))return {ok:false,why:'Onarım zaten sürüyor'};
+  const fraction=target.damage/(STRUCTS[key].def*.5), base=structCost(e,key);
+  const cost={min:Math.max(1,Math.ceil(base.min*.5*fraction)),ala:Math.max(1,Math.ceil(base.ala*.5*fraction))};
+  return {ok:true,cost,damage:target.damage,days:Math.max(5,Math.ceil(STRUCTS[key].ay*15*fraction))};
+}
+function availableDefenseBuilder(e,sys){
+  return G.fleets.find(f=>f.e===e.id&&f.sys===sys.id&&!f.mv&&!f.combat&&!f.ord&&!f.path.length&&
+    f.building===undefined&&f.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined));
+}
+function startDefenseRepair(e,sys,key,id){
+  const q=defenseRepairQuote(e,sys,key,id);
+  if(!q.ok)return q;
+  const f=availableDefenseBuilder(e,sys);
+  if(!f)return {ok:false,why:'Sistemde hazır bir inşaat gemisi gerekiyor'};
+  if(missingStock(e,q.cost))return {ok:false,why:'Onarım bütçesi yetersiz'};
+  const charge=()=>{for(const r in q.cost)e.res[r]-=q.cost[r];};
+  if(typeof EconomyLedger!=='undefined')EconomyLedger.observe('Yörünge savunması onarımı','defense',charge,{system:sys.id});
+  else charge();
+  (sys.work||=[]).push({key,e:e.id,left:q.days,tot:q.days,builder:f.id,repair:id,damage:q.damage});
+  f.ships.find(sh=>sh.c==='ins'&&sh.busy===undefined).busy=sys.id;
+  f.building=sys.id;
+  return {ok:true};
+}
+function setDefensePlan(e,sys,mode){
+  if(!e||e.dead||!sys||sys.owner!==e.id||!['off','repair','rebuild'].includes(mode))return false;
+  if(mode==='off'){delete sys.defensePlan;return true;}
+  sys.defensePlan={mode,next:G.day,neutron:sys.neutron?.units.length||0,
+    platform:sys.built?.platform===e.id,shield:sys.built?.yorunge_kalkani===e.id};
+  return true;
+}
+function reviewDefensePlan(sys){
+  const p=sys.defensePlan,e=G.emps[sys.owner];
+  if(!e||e.dead||sys.cr>0||p.next>G.day)return;
+  p.next=G.day+5;
+  if(e.crisis||e.res.ene<30||!availableDefenseBuilder(e,sys))return;
+  for(const key of ['yorunge_kalkani','platform','notron_kale']){
+    const id=key==='notron_kale'?sys.neutron?.units.find(u=>u.damage>0)?.id:0;
+    if(id!==undefined&&startDefenseRepair(e,sys,key,id).ok)return;
+  }
+  if(p.mode!=='rebuild')return;
+  const pending=key=>sys.work?.some(w=>w.key===key&&w.repair===undefined);
+  const kind=p.shield&&sys.built?.yorunge_kalkani===undefined&&!pending('yorunge_kalkani')?'yorunge_kalkani':
+    p.platform&&sys.built?.platform===undefined&&!pending('platform')?'platform':
+    (sys.neutron?.units.length||0)<p.neutron&&!pending('notron_kale')?'notron_kale':null;
+  if(kind)startStruct(e,sys,kind,availableDefenseBuilder(e,sys));
+}
 function structTick(dt){
   // Hazırda olmayan inşaatçıları bir kez gruplandır. Bildirimlerin
   // sistem ve filo sırası ile bir adım sonraki serbest kalma kuralı aynı.
@@ -6064,7 +6216,9 @@ function structTick(dt){
     if(!builders.has(f.building))builders.set(f.building,[]);
     builders.get(f.building).push(f);
   }
+  const review=dt>0&&Math.floor(G.day+1e-9)>Math.floor(G.day-dt+1e-9);
   for (const sys of G.sys){
+    if(review&&sys.defensePlan)reviewDefensePlan(sys);
     /* FAZ 62: bu sistemde iş bittiyse inşaatçıları serbest bırak */
     if (!sys.work || !sys.work.length){
       const released=builders?.get(sys.id);
@@ -6080,11 +6234,12 @@ function structTick(dt){
     if (!sys.work || !sys.work.length) continue;
     for (let i = sys.work.length - 1; i >= 0; i--){
       const w = sys.work[i];
+      if(w.repair!==undefined&&sys.cr>0&&sys.owner===w.e)continue;
       w.left -= dt;
       if (w.left > 0) continue;
       sys.work.splice(i, 1);
-      if(Number.isSafeInteger(w.builder)&&w.key==='notron_kale'){
-        const builder=builders?.get(sys.id)?.find(f=>f.id===w.builder&&f.e===w.e);
+      const builder=Number.isSafeInteger(w.builder)?builders?.get(sys.id)?.find(f=>f.id===w.builder&&f.e===w.e):null;
+      if(w.key==='notron_kale'||w.repair!==undefined){
         if(builder){
           delete builder.building;
           for(const ship of builder.ships)if(ship.busy===sys.id)delete ship.busy;
@@ -6093,6 +6248,10 @@ function structTick(dt){
       const e = G.emps[w.e];
       if (!e || e.dead) continue;
       const S = STRUCTS[w.key];
+      if(w.repair!==undefined){
+        if(sys.owner===e.id&&builder)defenseRepairTarget(sys,w.key,w.repair)?.fix(w.damage);
+        continue;
+      }
       /* C16: yabancılaşan sisteme normal yapı da kurucu adına yazılmaz (özel materyal modeli). */
       if(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)){
         /* ÖZEL-MATERYAL-EKONOMİSİ.0 (8): yabancı toprağa / parçalanmış yatağa yapı yazılmaz; ödenen bedel iade edilmez, sahibi bilgilendirilir. */
@@ -9137,7 +9296,7 @@ function serialize(){
       p:s.planets, l:s.lanes, o:s.owner, sv:s.surv, se:s.seen, nc:s.nativeChart?.length?s.nativeChart:undefined, q:s.queue,
       an:s.anom, ak:s.anomK, d:s.def, sr:s.shareRev,
       b:s.built, w:s.work, ry:s.rally, lb:s.loopBuild, br:s._reach,
-      nd:s.neutron, es:s.orbitalShieldOn||undefined,
+      nd:s.neutron, es:s.orbitalShieldOn||undefined, dp:s.defensePlan,
       pu:s.pulsar, nb:s.nebulaS, wd:s.wander, wf:s.wanderFrom,
       yl:s.yardLock, sh:s.supplyHack, rd:s.radiation})),
     // Elenen devletin keşif görevi yüklemede zaten kapanır. Aynı kuralı kayıt
@@ -9431,6 +9590,7 @@ function deserialize(txt){
 }
 function applySaveData(d){
   G.cfg = d.cfg; G.day = d.day; G.year = d.year; G.month = d.month;
+  G._defenseMirror=Array.isArray(d.mpVisible);
   G.seed = d.seed; G.log = d.log || [];G._newsSetup=false;G._95eFaults={};
   if (typeof d.rs === 'number') rndSeed(d.rs);
   G.sys = d.sys.map(s=>({
@@ -9463,6 +9623,16 @@ function applySaveData(d){
   restoreShipments();
   restoreFleetReferences();
   restoreFleetTemplates();
+  for(const f of G.fleets){
+    const d=f.defenseOrder;
+    if(d===undefined)continue;
+    if(!d||typeof d.active!=='boolean'||!Number.isFinite(d.next)||d.next<0||
+      !Array.isArray(d.targets)||!d.targets.length||d.targets.length>DEFENSE_TARGET_LIMIT||
+      d.targets.some((id,i)=>!Number.isInteger(id)||!G.sys[id]||i>0&&id<=d.targets[i-1])||
+      !['waiting','ownership','holding','supply','blocked','travel','paused'].includes(d.state)||
+      d.target!==undefined&&!d.targets.includes(d.target)||
+      d.eta!==undefined&&(!Number.isFinite(d.eta)||d.eta<0))throw Error('Bozuk savunma görevi');
+  }
   restoreExploration();
   restoreResearch();
   loadCheckpoint('after:roots');
@@ -9506,6 +9676,20 @@ function applySaveData(d){
     restoreNeutronField(s,row.nd);
     restoreLegacyNeutron(s);
     if(row.es===true&&s.owner>=0&&s.built?.yorunge_kalkani===s.owner)s.orbitalShieldOn=true;
+    if(Array.isArray(d.mpVisible)&&row.di)s.defenseIntel=row.di;
+    if(row.dp!==undefined){
+      const p=row.dp;
+      if(!p||s.owner<0||!['repair','rebuild'].includes(p.mode)||!Number.isFinite(p.next)||p.next<0||
+        !Number.isInteger(p.neutron)||p.neutron<0||p.neutron>NEUTRON_RECORD_LIMIT||
+        typeof p.platform!=='boolean'||typeof p.shield!=='boolean')throw Error('Bozuk savunma bakım planı');
+      s.defensePlan={mode:p.mode,next:p.next,neutron:p.neutron,platform:p.platform,shield:p.shield};
+    }
+    for(const w of s.work||[])if(w.repair!==undefined&&(
+      !['platform','yorunge_kalkani','notron_kale'].includes(w.key)||!Number.isInteger(w.repair)||
+      (w.key==='notron_kale'?w.repair<1:w.repair!==0)||!Number.isSafeInteger(w.builder)||!G.emps[w.e]||
+      !Number.isFinite(w.damage)||w.damage<=0||w.damage>=STRUCTS[w.key].def*.5||
+      !Number.isFinite(w.left)||w.left<=0||!Number.isFinite(w.tot)||w.tot<w.left))
+      throw Error('Bozuk savunma onarım işi');
     if(legacy&&s.neutron)s.def=sysDefense(s);
   }
   loadCheckpoint('after:simulation');
@@ -9556,6 +9740,7 @@ function finishSaveLoad(selection){
   present('identity-prefs', ()=>{restoreIdentityViewPrefs(G._identityViewPrefs);delete G._identityViewPrefs;});
   present('events', ()=>{ UI._openNote = null; UI.pendingOffer = null; });
   present('selection', ()=>{
+    if(!G._defenseMirror){View.defenseHistory=new Map();View.defensePick=null;}
     View.selSys = G.sys.find(s=>s.id === _selSysId) || null;
     View.sel = G.fleets.find(f=>f.id === _selFleetId) || null;
     View.route = false; View.routed = false;
@@ -9881,7 +10066,7 @@ function forceRedraw(sebep){
    Son 40 olay/hata. Üretim ekranını kaplamaz; Ayarlar → 🩺
    Tanılama'dan görülür. runRecovery'den ÖNCE tanımlı olmalı. */
 /* FAZ 86C.4H-R4: çalışan sürüm kimliği — tanı raporunun başında. */
-const BUILD_ID = '96h10p58m2tk1';
+const BUILD_ID = '96h10p58m2sb1';
 const DIAG_MAX = 40;
 const DIAG = [];
 function logDiag(tur, mesaj){
@@ -10809,6 +10994,7 @@ window.addEventListener('load', ()=>{
   loadFleetNamesPref();         // 91D.1: görünür filoların devlet adları
   loadBigEmblemsPref();         // BETA-RIVAL-BLOCS.0
   loadRelayLinksPref();         // TEKNİK-KABUL.0 B11
+  try{View.defenseLayer=localStorage.getItem('stars:defenseLayer')==='on';}catch{}
   loadTemplates().then(()=>{    // FAZ 61: kurulum şablonları
     try { if (SETUP_STEP && $('menu') && !$('menu').classList.contains('hidden'))
       safeRenderSetup(); } catch(e){}

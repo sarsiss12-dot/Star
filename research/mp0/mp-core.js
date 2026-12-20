@@ -168,8 +168,9 @@ function validatePackage(input,o={}){
   // MP4 incl. the V2 roster extension is readable; only MP5 is exported.
   if(pkg.mpVersion!==4&&pkg.mpVersion!==PKG_VERSION)return fail('version');
   const build=has(o,'build')?o.build:(typeof BUILD_ID==='string'?BUILD_ID:null);
-  const materialBuild=['96h10p58m2','96h10p58m2kf1','96h10p58m2tk1'].includes(build)&&typeof pkg.build==='string'&&/^96h10p(?:[6-9]|[1-4][0-9]|5[0-8]|25u1|27s1|58m2)$/.test(pkg.build);
-  const technicalSave=build==='96h10p58m2tk1'&&pkg.build==='96h10p58m2kf1';
+  const materialBuild=['96h10p58m2','96h10p58m2kf1','96h10p58m2tk1','96h10p58m2sb1'].includes(build)&&typeof pkg.build==='string'&&/^96h10p(?:[6-9]|[1-4][0-9]|5[0-8]|25u1|27s1|58m2)$/.test(pkg.build);
+  const technicalSave=build==='96h10p58m2tk1'&&pkg.build==='96h10p58m2kf1'||
+    build==='96h10p58m2sb1'&&['96h10p58m2kf1','96h10p58m2tk1'].includes(pkg.build);
   const sameSaveFormat=technicalSave||materialBuild||['96h10p41','96h10p42','96h10p43','96h10p44','96h10p45','96h10p46','96h10p47','96h10p48','96h10p49','96h10p50','96h10p51','96h10p52','96h10p53','96h10p54','96h10p55','96h10p56','96h10p57','96h10p58'].includes(build)&&typeof pkg.build==='string'&&(
     /^96h10p(?:[6-9]|[1-3][0-9]|40)$/.test(pkg.build)||['96h10p25u1','96h10p27s1'].includes(pkg.build)||
     build==='96h10p43'&&['96h10p41','96h10p42'].includes(pkg.build)||
@@ -798,7 +799,11 @@ function createHost(opts){
       apply:(e,{sys,pl},c)=>queueDemolish(e,sys,pl,c.key)},
     stop:{say:'actor',keys:['kind','fleet'],check:c=>int(c.fleet,0,2147483647),locate:ownFleet,why:()=>null,
       roots:(e,{f})=>[f,...(G.construction?[G.construction]:[])],
-      apply(e,{f}){cancelExploration(f);if(hasShipment(f)){if(!shipmentAction(e,f,'cancel').ok)return false;}else f.path=[];f.ord=null;return true;}},
+      apply(e,{f}){cancelExploration(f);if(hasShipment(f)){if(!shipmentAction(e,f,'cancel').ok)return false;}else f.path=[];f.ord=null;pauseFleetDefense(f);return true;}},
+    fleetDefense:{keys:['kind','fleet','targets','action'],
+      check:c=>int(c.fleet,0,2147483647)&&['start','pause','cancel'].includes(c.action)&&Array.isArray(c.targets)&&
+        c.targets.length<=DEFENSE_TARGET_LIMIT&&c.targets.every(id=>int(id,0,G.sys.length-1)),locate:ownFleet,
+      why:()=>null,roots:(e,{f})=>[f],apply:(e,{f},c)=>setFleetDefense(e,f,c.targets,c.action)},
     stance:{say:'actor',keys:['kind','fleet'],check:c=>int(c.fleet,0,2147483647),locate:ownFleet,why:()=>null,roots:(e,{f})=>[f],
       apply(e,{f}){f.stance=f.stance==='agresif'?'savunma':'agresif';return true;}},
     merge:{say:'actor',keys:['kind','fleet'],check:c=>int(c.fleet,0,2147483647),locate:ownFleet,
@@ -1228,6 +1233,13 @@ function createHost(opts){
     orbitalShield:{keys:['kind','sys','on'],check:c=>int(c.sys,0,G.sys.length-1)&&typeof c.on==='boolean',
       locate:(e,c)=>G.sys[c.sys].owner===e.id?{sys:G.sys[c.sys]}:{err:'not-owner'},
       why:()=>null,roots:()=>[],apply:(e,{sys},c)=>setOrbitalShield(e,sys,c.on)},
+    defenseRepair:{keys:['kind','sys','key','id'],check:c=>int(c.sys,0,G.sys.length-1)&&
+      ['platform','yorunge_kalkani','notron_kale'].includes(c.key)&&Number.isSafeInteger(c.id)&&c.id>=0,
+      locate:(e,c)=>G.sys[c.sys].owner===e.id?{sys:G.sys[c.sys]}:{err:'not-owner'},
+      why:()=>null,roots:()=>[],apply:(e,{sys},c)=>startDefenseRepair(e,sys,c.key,c.id)},
+    defensePlan:{keys:['kind','sys','mode'],check:c=>int(c.sys,0,G.sys.length-1)&&['off','repair','rebuild'].includes(c.mode),
+      locate:(e,c)=>G.sys[c.sys].owner===e.id?{sys:G.sys[c.sys]}:{err:'not-owner'},
+      why:()=>null,roots:()=>[],apply:(e,{sys},c)=>setDefensePlan(e,sys,c.mode)},
     /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: dar yörünge çıkarıcısı sökümü. Yalnız STRUCTS.deposit anahtarları; sahiplik / sistem / abluka /
        yatak belirsizliği motorun orbitalDismantleIssue kapısında, uygulama dismantleOrbitalStruct (iade yok). Gezegen binası
        'demolish' komutundan ayrı (o yalnız BUILDINGS); eski istemci bu komutu göndermez, eski host bilinmeyen tür olarak reddeder. */

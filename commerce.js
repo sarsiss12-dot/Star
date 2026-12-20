@@ -539,6 +539,7 @@ const Commerce={
   // Dispatch and route retries run once per simulation day, not once per paint.
   const newDay=Math.floor(G.day)!==st.dispatchDay;
   if(newDay){st.dispatchDay=Math.floor(G.day);for(const c of st.contracts){if(!this.closed(c)&&(G.emps[c.a]?.dead||G.emps[c.b]?.dead)){c.status='expired';c.reason='Taraf devlet yok oldu; yeni yükleme yok';}if(G.day>=c.until&&!this.closed(c)){c.status='expired';c.reason='Süre doldu; yeni yükleme yok';}if(!this.closed(c)&&G.day>=c.next){this.dispatch(c);if(c.status==='blocked')c.next=G.day+10;}}this.raidTick();if(G.market?.board)this.boardTick();}
+  if(newDay&&st.dispatchDay%10===0&&st.dispatchDay%30!==0)this.boardAiSchedule();
   let armedAtArrival=null;
   for(const v of st.convoys){
    if(this.terminal(v))continue;const a=G.emps[v.e],b=G.emps[v.to];
@@ -1147,6 +1148,7 @@ const Commerce={
   return quotes;
  },
  aiOpportunityTick(){
+  this.boardAiSchedule();
   const st=this.state(),month=Math.floor(G.day/30),budget={routes:96};let created=0;
   const normal=e=>e&&!e.dead&&!e.wild&&!e.crisisSide;
   const balances=new Map(G.emps.filter(e=>normal(e)&&e.ai&&e.id!==0).map(e=>[e.id,this.aiBalance(e)]));
@@ -1158,10 +1160,6 @@ const Commerce={
     }
    }
    this.aiPermitRenew(a);   // TİCARET-SON-EKSİKLER.0
-   /* P60: borsanın KENDİ sınırlı rota bütçesi (AI başına ayda K.routes). p59'da ortak 96'lık bütçe kullanılıyordu; 500/16 doğal kolda
-      borsa turu çağrıların %94'ünde (511/543) bütçe sıfırken başlıyordu (önceki AI'ların ikili ticaret araması tüketmişti) → doğal
-      açılan borsada ilan çıkmıyordu. Ayrı bütçe ikili ticaretin 96'sına dokunmaz; borsa kapalıyken hiç çalışmaz. */
-   if(G.market?.board||this.boardOpen())this.boardAiTick(a,{routes:this.boardAiCfg.routes});   // P59-BORSA-İLAN.0 (borsa kapalıyken iş yok)
    if(G.cfg.strategic)this.aiStrategicAnnounce(a);   // STRATEJİK-TALEP.1
    if(created>=4)break;
    if(G.cfg.strategic&&(this.aiStrategicTrade(a,budget)||this.aiStrategicPlayerOffer(a,budget))){created++;continue;}
@@ -1228,6 +1226,7 @@ const Commerce={
   if(!raw){G.commerce=this.empty();return;}
   if(raw.v!==1||!raw.stats||typeof raw.stats!=='object'||Array.isArray(raw.stats)||!raw.aiAt||typeof raw.aiAt!=='object'||!Array.isArray(raw.contracts)||!Array.isArray(raw.convoys)||raw.contracts.length>256||raw.convoys.length>this.maxConvoys+this.historyLimit)throw Error('Geçersiz ticaret kaydı');
   const st=JSON.parse(JSON.stringify(raw)),ids=new Set(),cids=new Set(),num=n=>Number.isFinite(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER;
+  if(st.boardAiAt!==undefined&&(!Number.isSafeInteger(st.boardAiAt)||st.boardAiAt<0||st.boardAiAt>Math.floor(G.day/10)))throw Error('Bozuk borsa AI saati');
   const validMode=x=>x.extended===undefined&&x.fuel===undefined||x.extended===true&&isStrategicResource(x.r)&&Number.isInteger(x.fuel)&&x.fuel>=14&&x.fuel<=12+2*G.sys.length;
   if(st.convoys.some(v=>!v||!validMode(v)||isStrategicResource(v.r)&&(!Number.isInteger(v.loaded)||v.loaded<1||v.loaded>12))||
      st.contracts.some(c=>!Array.isArray(c?.legs)||c.legs.some(l=>!l||!validMode(l)||isStrategicResource(l.r)&&(!Number.isInteger(l.v)||l.v<1||l.v>12))))
@@ -1723,6 +1722,18 @@ Object.assign(Commerce,{
   if(isStrategicResource(r))return !!e.techs?.[STRATEGIC[r].apply]&&aiStrategicNeed(e,r)>0;
   const row=A[r];return !!row&&(row.need>0||row.stock<row.reserve*1.5);
  },
+ boardAiSchedule(){
+  if(!this.boardOpen())return;
+  const st=this.state(),slot=Math.floor(G.day/10);
+  if(st.boardAiAt===slot)return;
+  const peers=G.emps.filter(e=>e.id!==0&&e.ai&&this.boardActor(e)&&tradeHubs(e).length);
+  if(!peers.length)return;
+  st.boardAiAt=slot;
+  // Borsanın aylık rota payını üç tura dağıt. İkili ticaretin imza kotası bu sırayı kesmez.
+  const total=this.boardAiCfg.routes,routes=Math.floor(total/3)+Number(slot%3<total%3);
+  const first=slot%peers.length;
+  for(let i=0;i<peers.length;i++)this.boardAiTick(peers[(first+i)%peers.length],{routes});
+ },
  boardAiTick(a,budget){
   if(!this.boardOpen()||!this.boardActor(a)||!a.ai||a.id===0||!tradeHubs(a).length)return 0;
   const C=this.boardCfg,K=this.boardAiCfg,A=this.aiBalance(a);let acts=0;
@@ -1761,7 +1772,13 @@ Object.assign(Commerce,{
   if(mine.length<C.perAi&&(a.res.etk||0)>=this.boardFee()+80){
    const exp=this.resources.filter(r=>A[r].export>=2&&A[r].stock-A[r].reserve>=60&&!mine.some(L=>L.r===r)).sort((x,y)=>A[y].export-A[x].export||x.localeCompare(y))[0];
    /* P60: açık = gelen sözleşme kargosuyla karşılanmayan ihtiyaç (aiBalance.need gelen kargoyu saymıyordu) */
-   const unmet=r=>Math.max(0,A[r].need-A[r].incoming);
+   const incoming={};
+   for(const c of this.state().contracts){
+    if(c.once||this.closed(c)||c.status==='blocked'||c.next>G.day+30||c.lastDelivery===null)continue;
+    for(const leg of c.legs)if(leg.to===a.id&&c.delivered[leg.r]>0)
+     incoming[leg.r]=(incoming[leg.r]||0)+leg.v*30/leg.every;
+   }
+   const unmet=r=>Math.max(0,A[r].need-(incoming[r]||0));
    const need=this.resources.filter(r=>unmet(r)>=1&&!mine.some(L=>L.r===r)).sort((x,y)=>unmet(y)-unmet(x)||x.localeCompare(y))[0];
    const cool=r=>a.aiTalk?.['borsa:'+r]?.until>G.day;
    /* Aday sırası (P60): (1) AYLIK SABİT FİYAT — gerçek açık için aylık alım, karşılığı aylık ihracat payından (ör. 20 Enerji/ay al ·
@@ -1773,8 +1790,8 @@ Object.assign(Commerce,{
    if(G.cfg.strategic&&!mine.some(L=>L.mode==='monthly')){
     // Strategic extraction is credited separately from the recurring e.inc balance.
     const produced=EconomyLedger.state()?.empires[a.id]?.events.findLast(ev=>
-      ev.day===G.day&&ev.kind==='production'&&ev.label==='Stratejik hammadde çıkarma')?.changes;
-    const rare=produced&&STRATEGIC_IDS.find(r=>!cool(r)&&!mine.some(L=>L.r===r)&&(produced[r]||0)>=1&&
+      ev.day>G.day-30&&ev.kind==='production'&&ev.label==='Stratejik hammadde çıkarma')?.changes;
+    const rare=produced&&STRATEGIC_IDS.find(r=>!cool(r)&&!mine.some(L=>L.r===r)&&(produced[r]||0)>0&&
       (a.res[r]||0)>=2*strategicBatch(r)&&this.supplyForecast(a,r,1,30,3).ok);
     if(rare)specs.push({side:'sell',r:rare,v:1,mode:'monthly',every:30,months:3,price:null,days:120,tag:'monthly-material'});
    }
@@ -1783,11 +1800,13 @@ Object.assign(Commerce,{
     const cap=Math.floor(A[exp].export);if(pv>cap){v=Math.floor(v*cap/pv);pv=Math.ceil(v*ref(need)/ref(exp));}
     if(v>=5&&pv>=1&&pv<=cap)specs.push({side:'buy',r:need,v,mode:'monthly',every:30,months:12,price:{r:exp,v:pv},days:120,tag:'monthly-fixed'});
    }
+   if(exp&&need&&exp!==need&&!cool(exp)&&!mine.some(L=>L.mode==='monthly')&&A[exp].net>0&&A[exp].export>=4)
+    specs.push({side:'sell',r:exp,v:Math.max(1,Math.min(1000,Math.floor(Math.min(A[exp].net*.8,A[exp].export*.8)))),mode:'monthly',every:30,months:12,price:null,days:120,tag:'monthly-free'});
    if(need&&!cool(need))specs.push({side:'buy',r:need,v:Math.floor(Math.min(300,Math.max(40,unmet(need)*8))),mode:'once',price:null,days:120,tag:'once-buy'});
    if(exp){const v=Math.floor(Math.min(400,(A[exp].stock-A[exp].reserve)*.5));
     specs.push({side:'sell',r:exp,v,mode:'once',price:need&&need!==exp?{r:need,v:Math.max(1,Math.floor(v*ref(exp)/ref(need)*.9))}:null,days:120,tag:need&&need!==exp?'once-fixed':'once-sell'});}
-   if(exp&&need&&exp!==need&&!cool(exp)&&!mine.some(L=>L.mode==='monthly')&&A[exp].export>=4)specs.push({side:'sell',r:exp,v:Math.max(1,Math.min(1000,Math.floor(A[exp].export*.8))),mode:'monthly',every:30,months:12,price:null,days:120,tag:'monthly-free'});
    let tried=0;
+   const infeasible=new Set();
    for(const spec of specs){
     if(tried>=K.tries||cool(spec.r)||spec.v<(spec.mode==='monthly'?1:20))continue;tried++;
     const fit=this.boardAiFeasible(a,spec,budget);
@@ -1796,10 +1815,11 @@ Object.assign(Commerce,{
     if(fit&&spec.price){const price=this.boardAiFixedPrice(a,A,{...spec,v:spec.mode==='once'?fit.v:spec.v},fit.c);
      if(price)spec.price=price;else spec.price=null;}   /* değersiz sabit fiyat → serbest '?' ilan (karşı teklif turu kendi değerlemesiyle) */
     if(fit&&(spec.mode==='monthly'||(spec.v=fit.v)>=20)){const tag=spec.tag;delete spec.tag;const r=this.boardPost(a,spec);
-     if(r.ok){acts++;(a.aiTalk||={})['borsa:'+spec.r]={until:G.day+spec.days+90,reason:'Borsa ilanı'};AIDiagnostics.note('borsa-post',a,null,tag+' '+this.boardLine(this.boardGet(r.id))+' · '+fit.n+' ortak · ETA ≥'+fit.eta);break;}}
-    else if(!budget||budget.routes>0)(a.aiTalk||={})['borsa:'+spec.r]={until:G.day+90,reason:'Borsa ilanı uygulanamaz'};
+     if(r.ok){acts++;infeasible.delete(spec.r);(a.aiTalk||={})['borsa:'+spec.r]={until:G.day+spec.days+90,reason:'Borsa ilanı'};AIDiagnostics.note('borsa-post',a,null,tag+' '+this.boardLine(this.boardGet(r.id))+' · '+fit.n+' ortak · ETA ≥'+fit.eta);break;}}
+    else if(!budget||budget.routes>0)infeasible.add(spec.r);
     if(budget&&budget.routes<1)break;
    }
+   for(const r of infeasible)if(!cool(r))(a.aiTalk||={})['borsa:'+r]={until:G.day+30,reason:'Borsa ilanı uygulanamaz'};
   }
   /* 4) Başkalarının ilanlarına teklif (görebildiği, temaslı, açık ilanlar; kimliğe göre sıra). */
   let bids=list().reduce((n,L)=>n+L.bids.filter(B=>B.by===a.id&&this.bidLive(B)).length,0),tries=0;

@@ -36,6 +36,31 @@ const EconomyLedger={
   }s.lastClosed=G.day;
  },
  view(e){const r=this.state()?.empires[e.id],stock=this.stock(e);if(!r)return {stock,months:[],events:[],unexplained:this.zero(),last:null};return {stock,months:r.months,events:r.events,unexplained:Object.fromEntries(this.keys.map(k=>[k,stock[k]-r.balance[k]])),last:r.months.at(-1)||null};},
+ resourceSummary(e,key){
+  const row=this.state()?.empires[e.id],detail=e._incomeDetail?.sum[key],last=row?.months.at(-1);
+  const cutoff=G.day-30,events=row?.events||[];
+  const covered=!!row&&this.state().started<=cutoff&&(events.length<this.eventLimit||events[0].day<=cutoff);
+  let produced=0,consumed=0,loaded=0,delivered=0,plannedIn=0,plannedOut=0;
+  for(const ev of events){
+   if(ev.day<=cutoff)continue;
+   const n=ev.changes[key]||0;
+   if(n<0){if(ev.kind==='cargoLoad')loaded-=n;else consumed-=n;}
+   if(ev.kind==='cargoDelivery'&&n>0)delivered+=n;
+   if(ev.kind==='production'&&ev.label==='Stratejik hammadde çıkarma'&&n>0)produced+=n;
+  }
+  for(const c of G.commerce?.contracts||[]){
+   if(c.once||Commerce.closed(c))continue;
+   for(const leg of c.legs)if(leg.r===key){
+    if(leg.e===e.id)plannedOut+=leg.v*30/leg.every;
+    if(leg.to===e.id)plannedIn+=leg.v*30/leg.every;
+   }
+  }
+  const rare=isStrategicResource(key);
+  return {stock:e.res[key]??0,production:rare?(covered?produced:null):detail?.production??null,
+   consumption:rare?(covered?consumed:null):detail?.consumption??null,
+   closedNet:last?.delta[key]??null,closedEnd:last?.end??null,loaded:covered?loaded:null,
+   delivered:covered?delivered:null,plannedIn,plannedOut,reserved:Commerce.committed(e,key)};
+ },
  /* P58: stratejik dünya p57'ye düşürülüp orada kaydedilirse defter vektörlerinde nul/aet anahtarı HİÇ yoktur (p57 yalnız temel
     anahtarları yazar). Yalnız iki anahtar da yoksa 0 eklenir; var olan değer, bozuk değer ya da stok değişmez (defter yalnız gözlemcidir). */
  legacyStrategic(raw){

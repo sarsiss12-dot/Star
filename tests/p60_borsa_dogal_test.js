@@ -221,7 +221,7 @@ test('C1 · AI aylık SABİT fiyatlı alış ilanı; AI teklif, son onay; iki ar
 
 test('C2 · AI sabit fiyatlı tek seferlik satış ilanı (karşılık açık olan mal); kabulde tek teslim',()=>{
   const h=world();
-  const r=J(h,`(()=>{const a=G.emps[1];a.res.ene=3000;a.inc.ene=60;needy(a);a.aiTalk={'borsa:ala':{until:G.day+999}};
+  const r=J(h,`(()=>{const a=G.emps[1];a.res.ene=3000;a.inc.ene=0;needy(a);a.aiTalk={'borsa:ala':{until:G.day+999}};
     Commerce.boardAiTick(a,{routes:96});const L=(G.market?.board?.list||[]).find(L=>L.by===a.id&&L.mode==='once');
     return L?{side:L.side,r:L.r,v:L.v,price:L.price}:null;})()`);
   console.log('C2 '+JSON.stringify(r));
@@ -243,9 +243,17 @@ test('F7 · AI ilan miktarı rotası olan hattın kapasitesine iner (500/16 kök
 test('F8 · borsa AI turu kendi rota bütçesiyle çalışır (500/16 kök neden: ortak 96 bütçe %94 sıfır): her AI ayda K.routes, ikili ticaret bütçesinden ayrı',()=>{
   const h=world();
   const r=J(h,`(()=>{const seen=[];const f=Commerce.boardAiTick;Commerce.boardAiTick=function(a,b){seen.push([a.id,b.routes]);return f.apply(this,arguments);};
-    const st=Commerce.state();st.aiAt={};Commerce.aiOpportunityTick();Commerce.boardAiTick=f;return {seen,K:Commerce.boardAiCfg.routes};})()`);
+    const st=Commerce.state(),scheduled=typeof Commerce.boardAiSchedule==='function';st.aiAt={};if(scheduled)G.day=0;Commerce.aiOpportunityTick();
+    if(scheduled){for(const d of [0,10,10,20,20]){G.day=d;Commerce.boardAiSchedule();}}
+    Commerce.boardAiTick=f;return {seen,K:Commerce.boardAiCfg.routes,scheduled};})()`);
   console.log('F8 '+JSON.stringify(r));
-  assert.ok(r.seen.length>=2,'birden çok AI borsa turuna girdi');assert.ok(r.seen.every(x=>x[1]===r.K),'her AI tam K.routes ile başlar (önceki AI bütçeyi tüketemez)');});
+  const grouped=new Map();
+  for(const [id,n] of r.seen){const row=grouped.get(id)||[];row.push(n);grouped.set(id,row);}
+  assert.ok(grouped.size>=2,'birden çok AI borsa turuna girdi');
+  for(const row of grouped.values()){
+    assert.equal(row.reduce((sum,n)=>sum+n,0),r.K,'her AI ayda aynı rota payını alır');
+    assert.deepEqual(row,r.scheduled?[6,5,5]:[r.K]);
+  }});
 
 test('E1 · ihtiyacı olmayan AI alış ilanı açmaz ve borsaKur istemez',()=>{
   const h=world();
