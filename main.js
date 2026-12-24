@@ -5993,7 +5993,7 @@ const STRUCTS = {
   aether_toplayici:{n:'Aether Yörünge Toplayıcısı',ico:'◌',c:{min:230,ala:50},ay:8,on:['sys'],tech:'m_aether',deposit:'aet',d:'Gaz/buz devi ya da ölü dünyadaki taranmış Aether yatağının yörüngesinden, habitat olmadan ayda 1,25 Aether. Ayda 7 enerji.'},
   notron_platformu:{n:'Nötroniyum Çıkarma Platformu',ico:'▣',c:{min:270,ala:65},ay:10,on:['sys'],tech:'m_dokum',deposit:'neu',d:'Ayda 0,5 Nötroniyum, 8 enerji. Ağır cevher çıkarma işi daha uzun sürer.'},
   plazma_toplayici:{n:'Egzotik Plazma Toplayıcısı',ico:'ϟ',c:{min:210,ala:45},ay:8,on:['sys'],tech:'f_reaktor',deposit:'exp',d:'Gaz veya sıcak gezegenin yörüngesinden ayda 1,25 plazma. Ayda 7 enerji.'},
-  notron_kale:{n:'Nötroniyum Savunma Platformu',ico:'▣',c:{min:300,ala:135,neu:4},ay:10,on:['sys'],tech:'m_zirh2',sp:'def',def:1200,material:'neu',d:'Ayrı gövdeli yörünge platformu. 1.200 savunma gücü, 600 gövde.'},
+  notron_kale:{n:'Nötroniyum Savunma Platformu',ico:'▣',c:{min:300,ala:135,neu:4},ay:10,on:['sys'],tech:'m_zirh2',sp:'def',def:3600,material:'neu',d:'Ayrı gövdeli yörünge platformu. 3.600 savunma gücü, 1.800 gövde. Eşdeğer maliyetli filodan güçlüdür, yerinden oynamaz.'},
   dyson    :{n:'Dyson Küresi',          ico:'☀', c:{min:1800, ala:700}, ay:30,
               on:['star'], sp:'dyson', mega:1,
               d:'MEGA YAPI · Yıldızı kuşatır, devasa enerji üretir (+45 enerji).'}

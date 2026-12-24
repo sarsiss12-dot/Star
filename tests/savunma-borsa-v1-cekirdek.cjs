@@ -32,7 +32,7 @@ const queue=measure(`(()=>{
   return {a,b,duplicate,n,initial,spent:before-E.res.neu,cost:cost.neu,counts,power:neutronDefensePower(S),
     unique:new Set(S.neutron.units.map(u=>u.id)).size,busy:builder.building??null,busy2:builder2.building??null};
 })()`);
-assert.deepEqual(queue,{a:true,b:true,duplicate:false,n:2,initial:0,spent:130*queue.cost,cost:queue.cost,counts:[2,10,100,130],power:156000,unique:130,busy:null,busy2:null});
+assert.deepEqual(queue,{a:true,b:true,duplicate:false,n:2,initial:0,spent:130*queue.cost,cost:queue.cost,counts:[2,10,100,130],power:468000,unique:130,busy:null,busy2:null});
 console.log('PASS kuyruk, ayrı iki gemi, 0/2/10/100/130 platform ve birer ödeme',JSON.stringify(queue));
 
 const shield=measure(`(()=>{
@@ -57,7 +57,7 @@ assert.equal(shield.ally,0);
 console.log('PASS kalkan kapalı/tam/kısmi/enerjisiz, kendi gemisi ve yabancı gemi',JSON.stringify(shield));
 
 const overkill=measure(`(()=>{
-  E.res.ene=500;S.neutron.units[0].damage=590;
+  E.res.ene=500;S.neutron.units[0].damage=1790;
   const fleet=newFleet(E,S.id,[{c:'kor',h:.01}]), hull=maxHull('kor',E)*fleet.ships[0].h;
   const out=applyDamage(E,[fleet],1000,F,S);
   const hit=orbitalStructDamage(S,E.id,40), damageNext=S.neutron.units[0].damage;
@@ -87,7 +87,7 @@ const capture=measure(`(()=>{
 })()`);
 assert.equal(capture.oldStock,capture.spent);assert.equal(capture.before,capture.after);
 assert.equal(capture.denied,false);assert.equal(capture.off,100);assert.equal(capture.retained,100);
-assert.equal(capture.power,capture.count*1200);
+assert.equal(capture.power,capture.count*3600);
 console.log('PASS sahip değişiminde kalkan kapanır ve hasar korunur',JSON.stringify(capture));
 
 const old=JSON.parse(saved);
@@ -99,7 +99,7 @@ row.od={notron_kale:90};
 h.sb.old=JSON.stringify(old);
 assert.equal(h.run('deserialize(old)'),true);
 const migration=measure(`(()=>{const s=G.sys[${site}];return [s.neutron.units,s.neutron.next,Object.hasOwn(s.built,'notron_kale'),neutronDefensePower(s)];})()`);
-assert.deepEqual(migration,[[{id:1,damage:300}],2,false,1200]);
+assert.deepEqual(migration,[[{id:1,damage:900}],2,false,3600]);
 console.log('PASS eski %50 hasarlı platform tek kanonik örneğe göçer',JSON.stringify(migration));
 
 h.run(readFileSync(require.resolve('../research/mp6/mirror.js'),'utf8'));

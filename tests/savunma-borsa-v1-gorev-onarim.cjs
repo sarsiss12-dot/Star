@@ -51,7 +51,7 @@ console.log('PASS bedelli tek onarım, muharebede bekleme ve sonradan alınan ha
 const rebuild=json(`(()=>{
   if(!setDefensePlan(A,S,'rebuild'))throw Error('Bakım planı');
   const id=S.neutron.units[0].id;
-  orbitalStructDamage(S,A.id,900);
+  orbitalStructDamage(S,A.id,2100);
   const old=A.res.neu,cost=structCost(A,'notron_kale').neu;
   G.day=1;structTick(.25);
   const work=S.work.find(w=>w.key==='notron_kale');

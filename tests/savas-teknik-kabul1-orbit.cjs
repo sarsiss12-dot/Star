@@ -67,7 +67,7 @@ for(const key of ['platform','notron_kale']){
   h.run('step(12)');
   const mid=json(h,'snap()');
   const stacked=key==='notron_kale'&&h.run("typeof restoreLegacyNeutron==='function'");
-  assert.equal(pre.power,key==='platform'?220:stacked?1200:360);
+  assert.equal(pre.power,key==='platform'?220:stacked?3600:360);
   assert(mid.damage>0&&mid.built===1&&mid.owner===1&&mid.flagship===2,JSON.stringify({pre,mid}));
   assert(mid.report.orbitHit>0&&mid.report.orbitHit<=mid.damage);
   assert(Math.abs(mid.report.orbitLeft-(pre.power*.5-mid.damage))<1e-7);

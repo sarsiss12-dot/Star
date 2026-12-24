@@ -1,0 +1,7 @@
+PASS kuyruk, ayrı iki gemi, 0/2/10/100/130 platform ve birer ödeme {"a":true,"b":true,"duplicate":false,"n":2,"initial":0,"spent":520,"cost":4,"counts":[2,10,100,130],"power":468000,"unique":130,"busy":null,"busy2":null}
+PASS kalkan kapalı/tam/kısmi/enerjisiz, kendi gemisi ve yabancı gemi {"original":300,"start":0,"off":100,"foreign":false,"applied":true,"on":70,"budget":270,"partly":80,"empty":100,"pct":0.8196721311475411,"hull":85.39999999999999,"ship":70,"shipAbsorption":30,"ally":0,"ids":[1,2]}
+PASS fazla ateş, tek enerji ve ayrı hasar alan ikinci platform {"ship":85.4,"shipAbsorption":36.6,"hull":85.39999999999999,"structure":28,"structureAbsorption":12,"damageNext":18,"remaining":451.4,"first":2}
+PASS hasarlı Save8 R/R2, mükerrer yapı kimliğinde atomik ret
+PASS sahip değişiminde kalkan kapanır ve hasar korunur {"count":129,"spent":451.4,"oldStock":451.4,"before":300,"after":300,"denied":false,"off":100,"retained":100,"power":464400}
+PASS eski %50 hasarlı platform tek kanonik örneğe göçer [[{"id":1,"damage":900}],2,false,3600]
+PASS ayna sahibin hasarlı platformunu verir ve yabancı ayrıntısını saklar {"own":1,"foreign":false,"foreignShield":false}

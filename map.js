@@ -2561,9 +2561,16 @@ const View = {
         if(info&&(info.neutron||info.normal||info.shield!=='none')){
           const broke=info.shield==='on'&&s.owner===0&&G.p.res.ene<=0;
           g.save();g.strokeStyle=broke?'#ffad53':info.shield==='on'?'#73aaff':'#9aa4b6';
-          g.globalAlpha=info.stale?.45:1;g.lineWidth=1.1;
-          if(info.stale||info.shield!=='on')g.setLineDash([2,3]);
-          g.beginPath();g.arc(p.x,p.y,sr+5,0,Math.PI*2);g.stroke();
+          const live=info.shield==='on',rr=sr+(live?9:5);
+          g.globalAlpha=info.stale?.45:1;g.lineWidth=live?2.2:1.1;
+          if(info.stale||!live)g.setLineDash([2,3]);
+          g.beginPath();g.arc(p.x,p.y,rr,0,Math.PI*2);
+          if(live){g.fillStyle=broke?'rgba(255,173,83,.14)':'rgba(84,150,255,.20)';g.fill();}
+          g.stroke();
+          if(live){   /* renk dışında işaret: çalışan kalkan ◈, enerjisiz ! */
+            g.setLineDash([]);g.font='bold 10px ui-monospace,monospace';g.textAlign='center';g.textBaseline='middle';
+            g.fillStyle=g.strokeStyle;g.fillText(broke?'!':'◈',p.x-rr*.72-4,p.y-rr*.72-4);
+          }
           g.restore();
         }
       }
