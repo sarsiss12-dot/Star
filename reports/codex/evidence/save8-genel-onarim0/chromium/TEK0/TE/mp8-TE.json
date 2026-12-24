@@ -1,0 +1,405 @@
+{
+ "results": [
+  {
+   "name": "TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10217
+  },
+  {
+   "name": "TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu",
+   "status": "PASS",
+   "ms": 1942
+  },
+  {
+   "name": "TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?",
+   "status": "PASS",
+   "ms": 1076
+  },
+  {
+   "name": "TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz",
+   "status": "PASS",
+   "ms": 717
+  },
+  {
+   "name": "TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan",
+   "status": "PASS",
+   "ms": 5022
+  },
+  {
+   "name": "TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy",
+   "status": "FAIL",
+   "error": "AssertionError [ERR_ASSERTION]: eskimiş güç önbelleğinde arayüz yenilemesi Save8 yazmaz (K0: _powAt / _pressAt damgası): [\".emps.0._powAt: 33.35328 → 42.35328\",\".emps.0._pressAt: 33.35328 → 42.35328\",\".emps.1._powAt: 33.35328 → 42.35328\",\".emps.1._pressAt: 33.35328 → 42.35328\",\".emps.2._powAt: 33.35328 → 42.35328\",\".emps.2._pressAt: 33.35328 → 42.35328\",\".emps.3._powAt: 33.35328 → 42.35328\",\".emps.3._pressAt: 33.35328 → 42.35328\",\".emps.4._powAt: 33.35328 → 42.35328\",\".emps.4._pressAt: 33.35328 → 42.35328\",\".emps.5.\n\ntrue !== false\n\n    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:117:11\n    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)\n    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:90:2)\n    at async /home/user/Star/tests/browser-mp8.cjs:595:18"
+  }
+ ],
+ "metrics": {
+  "scen": "TE",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 821,
+    "buildMs": 897,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 955,
+    "buildMs": 971,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 3.6,
+      "p95": 4.7,
+      "max": 4.7
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 17,
+     "dom": 756,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 40.6,
+       "p95": 40.6,
+       "max": 40.6
+      },
+      "refresh": {
+       "n": 1,
+       "med": 6.4,
+       "p95": 6.4,
+       "max": 6.4
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 19,
+      "dom": 725,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 62.3,
+       "p95": 62.3,
+       "max": 62.3
+      },
+      "refresh": {
+       "n": 1,
+       "med": 6.7,
+       "p95": 6.7,
+       "max": 6.7
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 9565,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "te": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "F": {
+    "z": 4,
+    "zName": "Tharrar Lejyonu",
+    "bName": "Saf Akıl Ağı",
+    "cName": "Yeşil Birlik",
+    "home": 41,
+    "st": 87,
+    "t1": 21,
+    "rare": "nul",
+    "strategic": true,
+    "depth": [
+     1,
+     2
+    ]
+   },
+   "te1": {
+    "b": {
+     "level": "pact",
+     "min": "4321",
+     "keys": [
+      4
+     ],
+     "z": 4,
+     "rare": [
+      " Tharrar Lejyonu: yatak yok · depoda var · üretim yok · satışa uygun var",
+      " Tharrar Lejyonu: yatak yok · depoda yok · üretim yok · satışa uygun yok"
+     ]
+    },
+    "real": {
+     "min": 4321,
+     "ene": 3000
+    },
+    "c": {
+     "mp": null,
+     "cells": [
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+     ],
+     "bres": 0,
+     "zres": 0
+    }
+   },
+   "te2": {
+    "ms": 331,
+    "open": true,
+    "held": 1,
+    "builtRev": 3,
+    "rev": 4,
+    "who": "none",
+    "live": 1,
+    "raw": "null"
+   },
+   "te3": {
+    "offer": {
+     "id": 1,
+     "from": 1,
+     "to": 2,
+     "give": [
+      {
+       "t": "freight",
+       "r": "min",
+       "v": 9,
+       "source": 87,
+       "target": 21,
+       "every": 30,
+       "months": 3
+      }
+     ],
+     "want": [
+      {
+       "t": "freight",
+       "r": "ene",
+       "v": 2,
+       "source": 21,
+       "target": 87,
+       "every": 30,
+       "months": 3
+      }
+     ]
+    },
+    "contract": {
+     "id": 1,
+     "a": 1,
+     "b": 2,
+     "gift": false,
+     "once": false,
+     "legs": [
+      [
+       1,
+       87,
+       21,
+       "min",
+       9
+      ],
+      [
+       2,
+       21,
+       87,
+       "ene",
+       2
+      ]
+     ]
+    },
+    "conv": [
+     {
+      "c": 1,
+      "e": 1,
+      "s": 87,
+      "t": 21,
+      "st": "delivered"
+     },
+     {
+      "c": 1,
+      "e": 2,
+      "s": 21,
+      "t": 87,
+      "st": "delivered"
+     },
+     {
+      "c": 1,
+      "e": 1,
+      "s": 87,
+      "t": 21,
+      "st": "moving"
+     },
+     {
+      "c": 1,
+      "e": 2,
+      "s": 21,
+      "t": 87,
+      "st": "moving"
+     }
+    ]
+   },
+   "te4diag": {
+    "snaps": [
+     {
+      "l": "k0",
+      "sha": "7a07d5fa3a946f101b1b196855857b6b1661f7c33d953988a38943bf0226fbfe",
+      "len": 113045,
+      "day": 42.35328,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 16,
+      "pub": 2,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879377946
+     },
+     {
+      "l": "k1",
+      "sha": "d1538f4ab06678a1cee508ac1017fd1b3451eb18ab2a8e9babe3965772be1e07",
+      "len": 113045,
+      "day": 42.35328,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 16,
+      "pub": 2,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879378000
+     }
+    ],
+    "diffs": {},
+    "cmds": [],
+    "root": {
+     "ui": true,
+     "diff": [
+      ".emps.0._powAt: 33.35328 → 42.35328",
+      ".emps.0._pressAt: 33.35328 → 42.35328",
+      ".emps.1._powAt: 33.35328 → 42.35328",
+      ".emps.1._pressAt: 33.35328 → 42.35328",
+      ".emps.2._powAt: 33.35328 → 42.35328",
+      ".emps.2._pressAt: 33.35328 → 42.35328",
+      ".emps.3._powAt: 33.35328 → 42.35328",
+      ".emps.3._pressAt: 33.35328 → 42.35328",
+      ".emps.4._powAt: 33.35328 → 42.35328",
+      ".emps.4._pressAt: 33.35328 → 42.35328",
+      ".emps.5._powAt: 33.35328 → 42.35328",
+      ".emps.5._pressAt: 33.35328 → 42.35328",
+      ".emps.7._powAt: 33.35328 → 42.35328",
+      ".emps.7._pressAt: 33.35328 → 42.35328",
+      ".emps.8._powAt: 33.35328 → 42.35328",
+      ".emps.8._pressAt: 33.35328 → 42.35328",
+      ".emps.9._powAt: 33.35328 → 42.35328",
+      ".emps.9._pressAt: 33.35328 → 42.35328",
+      ".emps.10._powAt: 33.35328 → 42.35328",
+      ".emps.10._pressAt: 33.35328 → 42.35328",
+      ".emps.11._powAt: 33.35328 → 42.35328",
+      ".emps.11._pressAt: 33.35328 → 42.35328"
+     ],
+     "day": [
+      42.35328,
+      42.35328
+     ],
+     "rng": [
+      1958112829,
+      1958112829
+     ]
+    }
+   }
+  },
+  "errors": []
+ }
+}

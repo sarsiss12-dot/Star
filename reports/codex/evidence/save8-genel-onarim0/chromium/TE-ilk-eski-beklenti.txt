@@ -1,0 +1,24 @@
+=== TE 2026-12-10T04:47:51Z env MP8_SCEN=TE STARS_OUTPUT=/home/user/Star/reports/codex/evidence/save8-genel-onarim0/chromium/TE node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":831,"buildMs":880,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":960,"buildMs":1037,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":3.1,"p95":6,"max":6},"longtask":{"n":0},"heapMB":17,"dom":756,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":38.5,"p95":38.5,"max":38.5},"refresh":{"n":1,"med":3.8,"p95":3.8,"max":3.8},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":725,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":44.3,"p95":44.3,"max":44.3},"refresh":{"n":1,"med":1.9,"p95":1.9,"max":1.9},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":733,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+TE0 {"z":4,"zName":"Tharrar Lejyonu","bName":"Saf Akıl Ağı","cName":"Yeşil Birlik","home":41,"st":87,"t1":21,"rare":"nul","strategic":true,"depth":[1,2]}
+PASS TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu
+TE1 {"b":{"level":"pact","min":"4321","keys":[4],"z":4,"rare":[" Tharrar Lejyonu: yatak yok · depoda var · üretim yok · satışa uygun var"," Tharrar Lejyonu: yatak yok · depoda yok · üretim yok · satışa uygun yok"]},"real":{"min":4321,"ene":3000},"c":{"mp":null,"cells":["?","?","?","?","?","?","?","?","?","?"],"bres":0,"zres":0}}
+PASS TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?
+TE2 {"ms":232,"open":true,"held":1,"builtRev":3,"rev":4,"who":"none","live":1,"raw":"null"}
+PASS TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz
+PASS TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan
+TE4 KÖK {"ui":false,"n":0,"keys":[],"stacks":{"borderPressure diplomacy.js:36 < influenceAt diplomacy.js:53 < claimOf diplomacy.js:106 < reinforcementThreats main.js:5837 < explorationContext main.js:4617 < aiView ai.js:29 < jointView ai.js:1198 < Object.jointPanel ui.js:26 < Object.p_sistem ui.js:2347 < Object._refreshBody ui.js:2303 <  ui.js:2280 < aiWithPreservedPowerCache ai.js:111":11}}
+FAIL TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy
+AssertionError [ERR_ASSERTION]: eskimiş güç önbelleğinde arayüz yenilemesi Save8 damgasını yazar (kök deneyi)
+
+false !== true
+
+    at /home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:114:11
+    at async test (/home/user/Star/tests/browser-mp8.cjs:96:162)
+    at async module.exports (/home/user/Star/tests/helpers/ticaret-acil-eksikler0-mp.cjs:90:2)
+    at async /home/user/Star/tests/browser-mp8.cjs:595:18
+GEÇEN: 5 KALAN: 1
+EXIT 1

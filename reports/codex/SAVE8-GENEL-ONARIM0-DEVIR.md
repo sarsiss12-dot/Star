@@ -5,7 +5,7 @@
 
 ## Ne tamam
 
-- **Yükleme uygulanmış ekonomiyi korur** (main.js `LOAD_KEEP_*`, `loadKeepCapture` / `loadKeepValid` / `loadKeepModsMatch` / `loadKeepRestore`): `inc / mods / cap / luxury / luxOwn / luxImport / trade / fleetUp / fleetAlloyUp / adminCost / foodNeed / cgNeed / structs` ve AI önbellek damgaları (`_prof / _powC / _powAt / _press / _pressAt / _supAt / _gateAt / _trAt / _trCache / _trSig`), mizaç damgası, `luxGrant / luxGrantLog`; elenmiş devletin donmuş önbellekleri (`LOAD_KEEP_DEAD`). Doğrulanmayan devlet ve misafir aynası K0 yeniden hesap yolunda. Yeni Save8 alanı yok.
+- **Yükleme uygulanmış ekonomiyi korur** (main.js `LOAD_KEEP_*`, `loadKeepCapture` / `loadKeepValid` / `loadKeepModsMatch` / `loadKeepRestore`): `inc / mods / cap / luxury / luxOwn / luxImport / trade / fleetUp / fleetAlloyUp / adminCost / foodNeed / cgNeed / structs` ve AI önbellek damgaları (`_prof / _powC / _powAt / _press / _pressAt / _supAt / _gateAt / _trAt / _trCache / _trSig`), mizaç damgası, `luxGrant / luxGrantLog`; elenmiş devletin donmuş önbellekleri, modları ve kapasitesi (`LOAD_KEEP_DEAD`, doğrulamalı). Doğrulanmayan devlet ve misafir aynası K0 yeniden hesap yolunda. Yeni Save8 alanı yok.
 - `updateVision(false)` / `refreshSharedVision(false)` yüklemede `seen` / `nativeChart` / gözlem geçmişine yazmaz (`LOAD_VIEW_ONLY`).
 - Restore alan / anahtar sırası korunur: `DiplomaticInbox.restore`, `GalacticNews.restore`, fedFounding yanıtları (`fedFoundCleanReply`).
 - `normalizeIdentities(true)`: geçerli kayıtta arma `primary` korunur (ayrılıkçı / ardıl rengi sonradan değişir).
@@ -21,6 +21,7 @@
 
 - **AFL-1:** `ai.js aiFedLawForecast` "önce"yi `_trCache`'ten, "sonra"yı taze ticaretle hesaplar; ay içinde ticaret önbelleği bayatsa tahmin enerjiye uydurma fark yazar (N'de de). AI kuralı → ayrı faz. `faz96gd1` testi taze önbellek ön koşulunu açıkça kurar.
 - `mp88_host_hash_test` UI.refresh beklentisi daraltıldı (artık 0 alan; K0 8 alan).
+- `tests/helpers/ticaret-acil-eksikler0-mp.cjs` TE4 kök deneyi ters çevrildi: arayüz yolu eskimiş gücü yine hesaplar ama Save8 yazmaz (K0 relay'li TEK0 FAIL — negatif kontrol).
 
 ## Yeniden üretim
 
@@ -33,8 +34,17 @@ node research/save8-genel-onarim0/kesit-uret.cjs …                            
 node research/save8-genel-onarim0/yukle-kaydet.cjs <kök> <çıkış.json> <kayıt...>              # yükle → kaydet alan farkı
 node research/save8-genel-onarim0/eski-kayit.cjs <aday> <K0> <çıkış.json> <dosya...>          # E4
 node research/save8-genel-onarim0/reach-tani.cjs / reach-kontrollu.cjs                       # Kapı B
-N=8 node research/save8-genel-onarim0/yukleme-abba.cjs <K0> <aday> <kayıt...>                # E8
+N=8 node research/save8-genel-onarim0/yukleme-abba.cjs <K0> <aday> <kayıt...>                # E8 yükleme
+N=16 AY=60 node research/save8-genel-onarim0/yayin-abba-taze.cjs <K0> <aday> ulu:9:11 s500:16:404   # E8 yayın (aynı dünya)
+N=12 node research/save8-genel-onarim0/cizim-abba.cjs <K0> <aday> <kayıt...>                  # E8 kare (Node, sahte canvas)
+bash research/ticaret-saha-mp-tamamlama0/regresyon.sh <kanıt dizini> DA DB N R J I TD TD500 TE TE500 TR BR BR500 LH LH500 AM AM500 BS BI BZ TI CB BP U V PWA SPBPY SPUV2 SPUT2   # E6 (sırayla)
 node tools/save8-onarim0-reviewed-gen.cjs bbd24e3c tests/helpers/save8-genel-onarim0-reviewed.json main.js map.js ui.js news.js inbox.js diplomacy.js
 ```
 
 Koruma: `tests/helpers/save8-genel-onarim0-reviewed.{json,cjs}` (`stripSave8Onarim0`), `map-preservation.js` başında. Runtime dosyası değişirse hunk listesini yeniden üret.
+
+## Durum
+
+- Kapılar: A TAMAM · B BLOKE · C TAMAM / KISMEN (eski v8) · D TAMAM · E TAMAM · F TAMAM / KISMEN · G TAMAM · H TAMAM · I TAMAM / KISMEN (kare) · J NOT RUN → **Save8 bütün olarak KISMEN**.
+- Commit'ler `claude/stars-save8-genel-onarim0` dalında; taslak PR görev dalı `claude/stars-save8-genel-onarim0-gorev`'e. Main, Render, ZIP, etiket, sürüm, MP protokolü dokunulmadı; ücretli işlem yok.
+- Uzun / Chromium koşuları 30 dk'lık arka plan sınırına takılmasın diye `setsid nohup` ile; Chromium testleri sırayla.

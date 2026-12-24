@@ -111,8 +111,10 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,wait,tap,settle}=X;
    await H.evaluate(()=>{MP1Host.host.local({kind:'speed',value:0});G.day+=1;Commerce.tick(1);});
    const k0=await take('k0');await H.evaluate(()=>{UI.cur='sistem';UI.refresh();});const k1=await take('k1');D.root={ui:k1.sha!==k0.sha,diff:k1.sha!==k0.sha?await diff('k0','k1'):[],day:[k0.day,k1.day],rng:[k0.rng,k1.rng]};
    console.log('TE4 KÖK '+JSON.stringify({ui:D.root.ui,n:D.root.diff.length,keys:[...new Set(D.root.diff.map(x=>x.replace(/^\.emps\.\d+\./,'').split(':')[0]))],stacks:await H.evaluate(()=>window.__te4stk)}));
-   assert.equal(D.root.ui,true,'eskimiş güç önbelleğinde arayüz yenilemesi Save8 damgasını yazar (kök deneyi)');assert.ok(D.root.day[0]===D.root.day[1]&&D.root.rng[0]===D.root.rng[1],'gün / RNG aynı');
-   assert.ok(D.root.diff.length>0&&D.root.diff.every(x=>okKeys.test(x)),'arayüz yenilemesi yalnız güç önbelleği damgası yazar: '+JSON.stringify(D.root.diff).slice(0,400));
+   /* SAVE8-GENEL-ONARIM.0: kök düzeltildi (UI.refresh aiWithPreservedPowerCache içinde). Kök deneyi artık TERSİNİ iddia eder: arayüz yolu
+      eskimiş gücü YİNE yeniden hesaplar (yığın kaydı boş değil — deney boşa çalışmıyor) ama Save8'e HİÇBİR alan yazmaz. K0'da bu iddia FAIL (negatif kontrol). */
+   assert.ok(Object.keys(await H.evaluate(()=>window.__te4stk)).length>0,'kök deneyi arayüz yolundan totalPower yeniden hesabını tetikledi');
+   assert.equal(D.root.ui,false,'eskimiş güç önbelleğinde arayüz yenilemesi Save8 yazmaz (K0: _powAt / _pressAt damgası): '+JSON.stringify(D.root.diff).slice(0,400));assert.ok(D.root.day[0]===D.root.day[1]&&D.root.rng[0]===D.root.rng[1],'gün / RNG aynı');
    await settle('te4k');
    let a0=await take('a0'),prev=a0,stable=0;D.warm=[];
    for(let i=1;i<=5&&stable<1;i++){await sleep(2600);const cur=await take('w'+i);if(cur.sha===prev.sha)stable++;else{const df=await diff(prev.l,cur.l);D.diffs[prev.l+'>'+cur.l]=df;D.warm.push(df);}prev=cur;}

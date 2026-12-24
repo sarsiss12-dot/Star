@@ -1,0 +1,9 @@
+# aynı aday kodu (223fa5d5), A = View.draw sarmalayıcısı açık, B = View._drawPure=true (sarmalayıcı atlanır); N=16, K=200 kare, ABBA, Node vm sahte canvas
+ulu-9-s11-m120 none  A p50 0.4461 B 0.4666  d +4.60 %
+ulu-9-s11-m120 sel   A p50 0.4986 B 0.4850  d -2.73 %
+ulu-9-s11-m120 sys   A p50 0.4844 B 0.4598  d -5.08 %
+s500-16-s404-m120 none A p50 0.8089 B 0.7710 d -4.69 %
+s500-16-s404-m120 sel  A p50 0.8665 B 0.8010 d -7.56 %
+s500-16-s404-m120 sys  A p50 0.8353 B 0.8601 d +2.97 %
+# sarmalayıcının kendisi (boş geri çağrı, 20 000 çağrı): 11 devlet 7,6 µs, 21 devlet 14,3 µs; yalnız değişince geri yükleyen varyant 4,7 / 8,3 µs (uygulanmadı: kazanç < karenin %1'i)
+# kare başına totalPower / borderPressure çağrısı: K0 0 / aday 0 (none / sel / sys) — çizim yolunda yeniden hesap yok
