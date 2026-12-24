@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[SAVUNMA-BORSA-V1 · Yörünge enerji kalkanı, 3.600 güçlü Nötronyum platformu, filo savunma görevi, onarım, aylık ağırlıklı AI borsası ve Save8 sınır onarımı. Taslak PR #133, yayın yok. Sonuç KISMEN: teknik ana işler geçti, saha kabulü açık.](reports/codex/SAVUNMA-BORSA-V1-SONUC.md)
+
 [SAVAŞ-TEKNİK-KABUL1 · Zorpol yörünge muharebesi ve filo rotası kabulü, Save8 ve CPU açıkları. Sonuç KISMEN.](reports/codex/SAVAS-TEKNIK-KABUL1-SONUC.md)
 
 [KABUL-FETİH0 · Toplu fetih, Save8 A7 ve MP5/MP4 uyumu. Taslak PR #131. 500 sistem CPU kabulü açık.](reports/codex/KABUL-FETIH0-SONUC.md)

@@ -2,7 +2,13 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — SON-DÜZELTME-SAVE0 · Parça 1 (p58m2 kimliği, yayın yok; 14 Aralık 2026)
+## Son teslim — SAVUNMA-BORSA-V1 (sb1 adayı, yayın yok; 24 Aralık 2026)
+
+- Ayrıntı `reports/codex/SAVUNMA-BORSA-V1-SONUC.md`, dal `codex/stars-savunma-borsa-v1`, taslak PR #133 (taban #132 `a165367c`). 96h10p58m2sb1 / Save8 v8. Kalkan `orbitalShield*` (main.js), Nötronyum `sys.neutron.units` + `STRUCTS.notron_kale.def=3600`, filo görevi `defenseOrder`, onarım `defenseRepair` / `defensePlan`.
+- Borsa AI (`commerce.js`): `boardAiCfg.routes=48` (3 tur × 16), `boardReachOf / boardReachPairs` yalnız tur ömürlü `_boardReach` (Save8'e girmez; rotanın GEREKLİ koşulu — rota kuralı değişirse filtreyi de gözden geçir), aylık öncelik, 30 gün bekleme.
+- Test: `node tests/savunma-borsa-v1-{cekirdek,gorev-onarim,ai,borsa}.cjs`, `-muhasebe.cjs <kayıt> <ay>`, `browser-savunma-borsa-v1-sp.cjs`, `MP8_SCEN=SB` (`MP8_SB500=1`). Sırada saha / özel materyal kabulü, sonra Kültür ve Medeniyet V3; multiplayer sohbet askıda.
+
+## Önceki teslim — SON-DÜZELTME-SAVE0 · Parça 1 (p58m2 kimliği, yayın yok; 14 Aralık 2026)
 
 - Ayrıntı `reports/codex/SON-DUZELTME-SAVE0-SONUC.md`, devir `-DEVIR.md`. Dal `claude/stars-son-duzeltme-save0`, taslak PR #119 dalına. Canlı görüş `visionSync` (main.js: `dailyTick` başı, `autoExploreTick()` sonu, `monthTick` sonu; `visionInputKey` değişmediyse BFS yok; `VISION_BASE` = sarmalanmamış `updateVision`, MP sarmalayıcısı çalışmaz). Görüşü yeni bir girdiye bağlarsan anahtara ekle. Test `node tests/son_duzeltme_save0_test.js` (5).
 
