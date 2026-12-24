@@ -134,7 +134,9 @@ const DiplomaticInbox = {
       const x={id:r.id,key:r.key.slice(0,400),kind:r.kind,status:r.status,from:r.from,name:String(r.name||'Tarihsel devlet').slice(0,120),title:String(r.title||'').slice(0,180),sub:String(r.sub||'').slice(0,600),born:r.born,expires:r.expires,year:r.year,month:r.month};
       if(r.note){const n=decodeNote(r.note);if(!n&&r.status==='pending')continue;x.note=n?encodeNote(n):null;}
       if(Number.isInteger(r.fid))x.fid=r.fid;if(typeof r.token==='string')x.token=r.token.slice(0,120);if(Number.isFinite(r.finished))x.finished=r.finished;if(typeof r.why==='string')x.why=r.why.slice(0,600);
-      ids.add(x.id);keys.add(x.key);st.records.push(x);
+      /* SAVE8-GENEL-ONARIM.0: aynı doğrulanmış alanlar, kayıttaki alan sırasıyla (yükle → kaydet bayt eşitliği). */
+      const y={};for(const k of Object.keys(r))if(Object.hasOwn(x,k))y[k]=x[k];for(const k of Object.keys(x))if(!Object.hasOwn(y,k))y[k]=x[k];
+      ids.add(y.id);keys.add(y.key);st.records.push(y);
     }
     st.next=Math.max(1,Number.isSafeInteger(raw?.next)?raw.next:1,...st.records.map(r=>r.id+1));G.diplomaticInbox=st;
     // Legacy saves only have the surviving six notifications; lost history is not invented.

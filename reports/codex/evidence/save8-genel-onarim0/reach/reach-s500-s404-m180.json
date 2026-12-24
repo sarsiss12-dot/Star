@@ -1,0 +1,5013 @@
+{
+ "sum": {
+  "src": "s50016-s404-m180.json",
+  "days": 360,
+  "step": 5,
+  "samples": 72,
+  "staleSamples": 61,
+  "maxStale": 11,
+  "flipSamples": 6,
+  "enterSamples": 6,
+  "supplySamples": 6
+ },
+ "rows": [
+  {
+   "day": 5405,
+   "n": 2,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 126,
+     "owner": 15,
+     "stale": 0,
+     "fresh": 260.538,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 357,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5410,
+   "n": 2,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 126,
+     "owner": 15,
+     "stale": 0,
+     "fresh": 260.538,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 357,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5415,
+   "n": 2,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 126,
+     "owner": 15,
+     "stale": 0,
+     "fresh": 260.538,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 357,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5420,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 307.033,
+     "fresh": 329.033,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 126,
+     "owner": 15,
+     "stale": 0,
+     "fresh": 260.538,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 357,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5425,
+   "n": 6,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 307.033,
+     "fresh": 329.033,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 126,
+     "owner": 15,
+     "stale": 0,
+     "fresh": 260.538,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 234,
+     "owner": 15,
+     "stale": 273.925,
+     "fresh": 296.4,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 357,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 479,
+     "owner": 7,
+     "stale": 295.234,
+     "fresh": 317.787,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5430,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 306.668,
+     "fresh": 356.168,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5435,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 306.668,
+     "fresh": 356.168,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5440,
+   "n": 2,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 306.668,
+     "fresh": 356.168,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 359,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5445,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 0,
+     "fresh": 255.033,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 306.668,
+     "fresh": 356.168,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 359,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5450,
+   "n": 7,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 0,
+     "fresh": 255.033,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 202,
+     "owner": 4,
+     "stale": 307,
+     "fresh": 329,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 275,
+     "owner": 2,
+     "stale": 0,
+     "fresh": 238.602,
+     "cols": []
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 306.668,
+     "fresh": 356.168,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 359,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 704.735,
+     "fresh": 728.935,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5455,
+   "n": 11,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 0,
+     "fresh": 255.033,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 190,
+     "owner": 3,
+     "stale": 0,
+     "fresh": 257.84,
+     "cols": []
+    },
+    {
+     "sys": 202,
+     "owner": 4,
+     "stale": 307,
+     "fresh": 329,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 275,
+     "owner": 2,
+     "stale": 0,
+     "fresh": 238.602,
+     "cols": []
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 306.668,
+     "fresh": 356.168,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 359,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 515.242,
+     "fresh": 539.442,
+     "cols": [
+      {
+       "pop": 17,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 17,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 704.735,
+     "fresh": 728.935,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 447,
+     "owner": 13,
+     "stale": 231,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 495,
+     "owner": 14,
+     "stale": 0,
+     "fresh": 259.508,
+     "cols": []
+    }
+   ]
+  },
+  {
+   "day": 5460,
+   "n": 0
+  },
+  {
+   "day": 5465,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 261,
+     "owner": 13,
+     "stale": 345.641,
+     "fresh": 369.841,
+     "cols": [
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5470,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 261,
+     "owner": 13,
+     "stale": 345.641,
+     "fresh": 369.841,
+     "cols": [
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5475,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 54,
+     "owner": 10,
+     "stale": 585.708,
+     "fresh": 610.633,
+     "cols": [
+      {
+       "pop": 20,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 23,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 163,
+     "owner": 5,
+     "stale": 465.366,
+     "fresh": 489.566,
+     "cols": [
+      {
+       "pop": 24,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 261,
+     "owner": 13,
+     "stale": 345.641,
+     "fresh": 369.841,
+     "cols": [
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5480,
+   "n": 5,
+   "claimFlips": 2,
+   "flips": [
+    [
+     432,
+     -1,
+     16
+    ],
+    [
+     460,
+     -1,
+     5
+    ]
+   ],
+   "enterN": 7,
+   "supplyN": 2,
+   "why": [
+    {
+     "sys": 54,
+     "owner": 10,
+     "stale": 585.708,
+     "fresh": 610.633,
+     "cols": [
+      {
+       "pop": 20,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 23,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 163,
+     "owner": 5,
+     "stale": 465.366,
+     "fresh": 539.103,
+     "cols": [
+      {
+       "pop": 24,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 261,
+     "owner": 13,
+     "stale": 345.641,
+     "fresh": 369.841,
+     "cols": [
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5485,
+   "n": 5,
+   "claimFlips": 2,
+   "flips": [
+    [
+     432,
+     -1,
+     16
+    ],
+    [
+     460,
+     -1,
+     5
+    ]
+   ],
+   "enterN": 7,
+   "supplyN": 2,
+   "why": [
+    {
+     "sys": 54,
+     "owner": 10,
+     "stale": 585.708,
+     "fresh": 610.633,
+     "cols": [
+      {
+       "pop": 20,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 23,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 163,
+     "owner": 5,
+     "stale": 465.366,
+     "fresh": 539.103,
+     "cols": [
+      {
+       "pop": 24,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 261,
+     "owner": 13,
+     "stale": 345.641,
+     "fresh": 369.841,
+     "cols": [
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5490,
+   "n": 0
+  },
+  {
+   "day": 5495,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 735.039,
+     "fresh": 759.239,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5500,
+   "n": 2,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 402,
+     "owner": 10,
+     "stale": 237.983,
+     "fresh": 289.017,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 735.039,
+     "fresh": 759.239,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5505,
+   "n": 6,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 49,
+     "owner": 16,
+     "stale": 404.065,
+     "fresh": 428.265,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 65,
+     "owner": 9,
+     "stale": 378.626,
+     "fresh": 403.663,
+     "cols": [
+      {
+       "pop": 15,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 191,
+     "owner": 5,
+     "stale": 350.555,
+     "fresh": 374.755,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 430.032,
+     "fresh": 500.564,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 402,
+     "owner": 10,
+     "stale": 237.983,
+     "fresh": 289.017,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 735.039,
+     "fresh": 759.239,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5510,
+   "n": 7,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 49,
+     "owner": 16,
+     "stale": 404.065,
+     "fresh": 428.265,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 342.138,
+     "fresh": 364.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 65,
+     "owner": 9,
+     "stale": 378.626,
+     "fresh": 403.663,
+     "cols": [
+      {
+       "pop": 15,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 191,
+     "owner": 5,
+     "stale": 350.555,
+     "fresh": 374.755,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 430.032,
+     "fresh": 500.564,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 402,
+     "owner": 10,
+     "stale": 237.983,
+     "fresh": 289.017,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 735.039,
+     "fresh": 759.239,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5515,
+   "n": 8,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 49,
+     "owner": 16,
+     "stale": 404.065,
+     "fresh": 428.265,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 342.138,
+     "fresh": 364.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 65,
+     "owner": 9,
+     "stale": 378.626,
+     "fresh": 403.663,
+     "cols": [
+      {
+       "pop": 15,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 191,
+     "owner": 5,
+     "stale": 350.555,
+     "fresh": 374.755,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 430.032,
+     "fresh": 500.564,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 317,
+     "owner": 3,
+     "stale": 0,
+     "fresh": 257.88,
+     "cols": []
+    },
+    {
+     "sys": 402,
+     "owner": 10,
+     "stale": 237.983,
+     "fresh": 289.017,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 735.039,
+     "fresh": 759.239,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5520,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 500.543,
+     "fresh": 546.681,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5525,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 1,
+     "owner": 6,
+     "stale": 970.714,
+     "fresh": 1057.61,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 3,
+       "liman": 1,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 283,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 500.543,
+     "fresh": 546.681,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 289.002,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5530,
+   "n": 6,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 1,
+     "owner": 6,
+     "stale": 970.714,
+     "fresh": 1057.61,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 3,
+       "liman": 1,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 86,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 237.971,
+     "cols": []
+    },
+    {
+     "sys": 283,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 500.543,
+     "fresh": 546.681,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 289.002,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 403,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 304.067,
+     "cols": []
+    }
+   ]
+  },
+  {
+   "day": 5535,
+   "n": 7,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 1,
+     "owner": 6,
+     "stale": 970.714,
+     "fresh": 1057.61,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 3,
+       "liman": 1,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 86,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 237.971,
+     "cols": []
+    },
+    {
+     "sys": 283,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 500.543,
+     "fresh": 546.681,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 289.002,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 552.929,
+     "fresh": 577.129,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 403,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 304.067,
+     "cols": []
+    }
+   ]
+  },
+  {
+   "day": 5540,
+   "n": 9,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 1,
+     "owner": 6,
+     "stale": 970.714,
+     "fresh": 1057.61,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 3,
+       "liman": 1,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 86,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 237.971,
+     "cols": []
+    },
+    {
+     "sys": 218,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 369.273,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 283,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 500.543,
+     "fresh": 546.681,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 289.002,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 552.929,
+     "fresh": 577.129,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 403,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 304.067,
+     "cols": []
+    },
+    {
+     "sys": 407,
+     "owner": 4,
+     "stale": 262,
+     "fresh": 284,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5545,
+   "n": 9,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 1,
+     "owner": 6,
+     "stale": 970.714,
+     "fresh": 1057.61,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 3,
+       "liman": 1,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 86,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 237.971,
+     "cols": []
+    },
+    {
+     "sys": 218,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 369.273,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 283,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 500.543,
+     "fresh": 546.681,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 289.002,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 552.929,
+     "fresh": 577.129,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 403,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 304.067,
+     "cols": []
+    },
+    {
+     "sys": 407,
+     "owner": 4,
+     "stale": 262,
+     "fresh": 284,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5550,
+   "n": 0
+  },
+  {
+   "day": 5555,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 354.273,
+     "fresh": 378.473,
+     "cols": [
+      {
+       "pop": 12,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 321,
+     "owner": 3,
+     "stale": 257.86,
+     "fresh": 336.061,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 764.852,
+     "fresh": 789.052,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5560,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 354.273,
+     "fresh": 378.473,
+     "cols": [
+      {
+       "pop": 12,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 304,
+     "owner": 14,
+     "stale": 0,
+     "fresh": 259.521,
+     "cols": []
+    },
+    {
+     "sys": 321,
+     "owner": 3,
+     "stale": 257.86,
+     "fresh": 336.061,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 764.852,
+     "fresh": 789.052,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5565,
+   "n": 5,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 354.273,
+     "fresh": 378.473,
+     "cols": [
+      {
+       "pop": 12,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 304,
+     "owner": 14,
+     "stale": 0,
+     "fresh": 259.521,
+     "cols": []
+    },
+    {
+     "sys": 321,
+     "owner": 3,
+     "stale": 257.86,
+     "fresh": 336.061,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 577.129,
+     "fresh": 601.329,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 764.852,
+     "fresh": 789.052,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5570,
+   "n": 7,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 354.273,
+     "fresh": 378.473,
+     "cols": [
+      {
+       "pop": 12,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 134,
+     "owner": 8,
+     "stale": 294.952,
+     "fresh": 319.152,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 147,
+     "owner": 8,
+     "stale": 422.621,
+     "fresh": 446.821,
+     "cols": [
+      {
+       "pop": 17,
+       "kale": 0,
+       "liman": 2,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 304,
+     "owner": 14,
+     "stale": 0,
+     "fresh": 259.521,
+     "cols": []
+    },
+    {
+     "sys": 321,
+     "owner": 3,
+     "stale": 257.86,
+     "fresh": 336.061,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 577.129,
+     "fresh": 601.329,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 764.852,
+     "fresh": 789.052,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5575,
+   "n": 8,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 354.273,
+     "fresh": 378.473,
+     "cols": [
+      {
+       "pop": 12,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 65,
+     "owner": 9,
+     "stale": 411.019,
+     "fresh": 436.054,
+     "cols": [
+      {
+       "pop": 17,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 134,
+     "owner": 8,
+     "stale": 294.952,
+     "fresh": 319.152,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 147,
+     "owner": 8,
+     "stale": 422.621,
+     "fresh": 446.821,
+     "cols": [
+      {
+       "pop": 17,
+       "kale": 0,
+       "liman": 2,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 304,
+     "owner": 14,
+     "stale": 0,
+     "fresh": 259.521,
+     "cols": []
+    },
+    {
+     "sys": 321,
+     "owner": 3,
+     "stale": 257.86,
+     "fresh": 336.061,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 577.129,
+     "fresh": 601.329,
+     "cols": [
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 19,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 412,
+     "owner": 8,
+     "stale": 764.852,
+     "fresh": 789.052,
+     "cols": [
+      {
+       "pop": 29.88,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5580,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 472,
+     "owner": 1,
+     "stale": 734.001,
+     "fresh": 799.492,
+     "cols": [
+      {
+       "pop": 18.880000000000003,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5585,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 366.3,
+     "fresh": 390.5,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 472,
+     "owner": 1,
+     "stale": 734.001,
+     "fresh": 799.492,
+     "cols": [
+      {
+       "pop": 18.880000000000003,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5590,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 366.3,
+     "fresh": 390.5,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 472,
+     "owner": 1,
+     "stale": 734.001,
+     "fresh": 799.492,
+     "cols": [
+      {
+       "pop": 18.880000000000003,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5595,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 366.3,
+     "fresh": 390.5,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 472,
+     "owner": 1,
+     "stale": 734.001,
+     "fresh": 799.492,
+     "cols": [
+      {
+       "pop": 18.880000000000003,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5600,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 366.3,
+     "fresh": 390.5,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 472,
+     "owner": 1,
+     "stale": 734.001,
+     "fresh": 799.492,
+     "cols": [
+      {
+       "pop": 18.880000000000003,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5605,
+   "n": 6,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 158,
+     "owner": 3,
+     "stale": 0,
+     "fresh": 257.85,
+     "cols": []
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 350.055,
+     "fresh": 374.255,
+     "cols": [
+      {
+       "pop": 11,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 356,
+     "owner": 13,
+     "stale": 366.3,
+     "fresh": 390.5,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 359,
+     "owner": 8,
+     "stale": 288.2,
+     "fresh": 312.4,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 472,
+     "owner": 1,
+     "stale": 734.001,
+     "fresh": 799.492,
+     "cols": [
+      {
+       "pop": 18.880000000000003,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5610,
+   "n": 0
+  },
+  {
+   "day": 5615,
+   "n": 4,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 635.733,
+     "fresh": 660.735,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 2,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 375.825,
+     "fresh": 397.825,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 413,
+     "owner": 9,
+     "stale": 0,
+     "fresh": 239.085,
+     "cols": []
+    },
+    {
+     "sys": 447,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5620,
+   "n": 6,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 635.733,
+     "fresh": 660.735,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 2,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 375.825,
+     "fresh": 397.825,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 176,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 370.899,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 413,
+     "owner": 9,
+     "stale": 0,
+     "fresh": 239.085,
+     "cols": []
+    },
+    {
+     "sys": 447,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 476,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 288.959,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5625,
+   "n": 8,
+   "claimFlips": 2,
+   "flips": [
+    [
+     7,
+     -1,
+     5
+    ],
+    [
+     171,
+     -1,
+     5
+    ]
+   ],
+   "enterN": 2,
+   "supplyN": 2,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 635.733,
+     "fresh": 660.735,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 2,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 375.825,
+     "fresh": 397.825,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 163,
+     "owner": 5,
+     "stale": 604.207,
+     "fresh": 628.407,
+     "cols": [
+      {
+       "pop": 24,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 176,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 370.899,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 406,
+     "owner": 8,
+     "stale": 566.43,
+     "fresh": 590.63,
+     "cols": [
+      {
+       "pop": 22,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7.88,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 413,
+     "owner": 9,
+     "stale": 0,
+     "fresh": 239.085,
+     "cols": []
+    },
+    {
+     "sys": 447,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 476,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 288.959,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5630,
+   "n": 8,
+   "claimFlips": 2,
+   "flips": [
+    [
+     7,
+     -1,
+     5
+    ],
+    [
+     171,
+     -1,
+     5
+    ]
+   ],
+   "enterN": 2,
+   "supplyN": 2,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 635.733,
+     "fresh": 660.735,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 2,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 375.825,
+     "fresh": 397.825,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 163,
+     "owner": 5,
+     "stale": 604.207,
+     "fresh": 628.407,
+     "cols": [
+      {
+       "pop": 24,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 176,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 370.899,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 406,
+     "owner": 8,
+     "stale": 566.43,
+     "fresh": 590.63,
+     "cols": [
+      {
+       "pop": 22,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7.88,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 413,
+     "owner": 9,
+     "stale": 0,
+     "fresh": 239.085,
+     "cols": []
+    },
+    {
+     "sys": 447,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 476,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 288.959,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5635,
+   "n": 10,
+   "claimFlips": 2,
+   "flips": [
+    [
+     7,
+     -1,
+     5
+    ],
+    [
+     171,
+     -1,
+     5
+    ]
+   ],
+   "enterN": 2,
+   "supplyN": 2,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 635.733,
+     "fresh": 660.735,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 2,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 64,
+     "owner": 4,
+     "stale": 375.825,
+     "fresh": 397.825,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 163,
+     "owner": 5,
+     "stale": 604.207,
+     "fresh": 628.407,
+     "cols": [
+      {
+       "pop": 24,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 176,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 370.899,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 225,
+     "owner": 11,
+     "stale": 349.304,
+     "fresh": 374.313,
+     "cols": [
+      {
+       "pop": 14,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 406,
+     "owner": 8,
+     "stale": 566.43,
+     "fresh": 590.63,
+     "cols": [
+      {
+       "pop": 22,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 7.88,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 413,
+     "owner": 9,
+     "stale": 0,
+     "fresh": 239.085,
+     "cols": []
+    },
+    {
+     "sys": 430,
+     "owner": 7,
+     "stale": 0,
+     "fresh": 215.284,
+     "cols": []
+    },
+    {
+     "sys": 447,
+     "owner": 13,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 476,
+     "owner": 10,
+     "stale": 0,
+     "fresh": 288.959,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5640,
+   "n": 0
+  },
+  {
+   "day": 5645,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 614.123,
+     "fresh": 638.323,
+     "cols": [
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 407,
+     "owner": 4,
+     "stale": 290.138,
+     "fresh": 312.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 427,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5650,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 614.123,
+     "fresh": 638.323,
+     "cols": [
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 407,
+     "owner": 4,
+     "stale": 290.138,
+     "fresh": 312.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 427,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5655,
+   "n": 5,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 61,
+     "owner": 3,
+     "stale": 257.83,
+     "fresh": 336.023,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 614.123,
+     "fresh": 638.323,
+     "cols": [
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 402,
+     "owner": 10,
+     "stale": 303.792,
+     "fresh": 328.717,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 30
+      }
+     ]
+    },
+    {
+     "sys": 407,
+     "owner": 4,
+     "stale": 290.138,
+     "fresh": 312.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 427,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5660,
+   "n": 6,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 386.411,
+     "fresh": 410.611,
+     "cols": [
+      {
+       "pop": 14,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 61,
+     "owner": 3,
+     "stale": 257.83,
+     "fresh": 336.023,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 614.123,
+     "fresh": 638.323,
+     "cols": [
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 402,
+     "owner": 10,
+     "stale": 303.792,
+     "fresh": 328.717,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 30
+      }
+     ]
+    },
+    {
+     "sys": 407,
+     "owner": 4,
+     "stale": 290.138,
+     "fresh": 312.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 427,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5665,
+   "n": 9,
+   "claimFlips": 1,
+   "flips": [
+    [
+     12,
+     -1,
+     15
+    ]
+   ],
+   "enterN": 2,
+   "supplyN": 1,
+   "why": [
+    {
+     "sys": 15,
+     "owner": 7,
+     "stale": 0,
+     "fresh": 215.275,
+     "cols": []
+    },
+    {
+     "sys": 34,
+     "owner": 16,
+     "stale": 386.411,
+     "fresh": 410.611,
+     "cols": [
+      {
+       "pop": 14,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 61,
+     "owner": 3,
+     "stale": 257.83,
+     "fresh": 336.023,
+     "cols": [
+      {
+       "pop": 6,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 126,
+     "owner": 15,
+     "stale": 284.857,
+     "fresh": 307.336,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 556.033,
+     "fresh": 578.585,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 374,
+     "owner": 16,
+     "stale": 614.123,
+     "fresh": 638.323,
+     "cols": [
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      },
+      {
+       "pop": 21,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 402,
+     "owner": 10,
+     "stale": 303.792,
+     "fresh": 328.717,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 30
+      }
+     ]
+    },
+    {
+     "sys": 407,
+     "owner": 4,
+     "stale": 290.138,
+     "fresh": 312.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 427,
+     "owner": 16,
+     "stale": 0,
+     "fresh": 306.668,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5670,
+   "n": 0
+  },
+  {
+   "day": 5675,
+   "n": 0
+  },
+  {
+   "day": 5680,
+   "n": 0
+  },
+  {
+   "day": 5685,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 296.824,
+     "fresh": 321.748,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "tarim",
+       "fcd": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5690,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 382.519,
+     "fresh": 406.719,
+     "cols": [
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 382.519,
+     "fresh": 406.719,
+     "cols": [
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 296.824,
+     "fresh": 321.748,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "tarim",
+       "fcd": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5695,
+   "n": 5,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 78,
+     "owner": 15,
+     "stale": 0,
+     "fresh": 260.574,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 81,
+     "owner": 16,
+     "stale": 382.519,
+     "fresh": 406.719,
+     "cols": [
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 322,
+     "owner": 16,
+     "stale": 382.519,
+     "fresh": 406.719,
+     "cols": [
+      {
+       "pop": 13,
+       "kale": 0,
+       "liman": 3,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 328,
+     "owner": 10,
+     "stale": 296.824,
+     "fresh": 321.748,
+     "cols": [
+      {
+       "pop": 4,
+       "kale": 0,
+       "liman": 1,
+       "f": "tarim",
+       "fcd": 30
+      }
+     ]
+    },
+    {
+     "sys": 368,
+     "owner": 3,
+     "stale": 0,
+     "fresh": 257.821,
+     "cols": []
+    }
+   ]
+  },
+  {
+   "day": 5700,
+   "n": 0
+  },
+  {
+   "day": 5705,
+   "n": 0
+  },
+  {
+   "day": 5710,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 660.63,
+     "fresh": 685.628,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 3,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 97,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 305.429,
+     "cols": []
+    },
+    {
+     "sys": 125,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5715,
+   "n": 3,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 660.63,
+     "fresh": 685.628,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 3,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 97,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 305.429,
+     "cols": []
+    },
+    {
+     "sys": 125,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5720,
+   "n": 5,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 660.63,
+     "fresh": 685.628,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 3,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 97,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 305.429,
+     "cols": []
+    },
+    {
+     "sys": 125,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 128,
+     "owner": 6,
+     "stale": 0,
+     "fresh": 331.69,
+     "cols": []
+    },
+    {
+     "sys": 283,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5725,
+   "n": 7,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 23,
+     "owner": 2,
+     "stale": 660.63,
+     "fresh": 685.628,
+     "cols": [
+      {
+       "pop": 30,
+       "kale": 1,
+       "liman": 3,
+       "f": "yonetim",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 97,
+     "owner": 1,
+     "stale": 0,
+     "fresh": 305.429,
+     "cols": []
+    },
+    {
+     "sys": 125,
+     "owner": 8,
+     "stale": 231,
+     "fresh": 280.537,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 128,
+     "owner": 6,
+     "stale": 0,
+     "fresh": 331.69,
+     "cols": []
+    },
+    {
+     "sys": 134,
+     "owner": 8,
+     "stale": 330.868,
+     "fresh": 355.068,
+     "cols": [
+      {
+       "pop": 7,
+       "kale": 0,
+       "liman": 2,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 283,
+     "owner": 16,
+     "stale": 316.8,
+     "fresh": 341,
+     "cols": [
+      {
+       "pop": 9,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 365,
+     "owner": 14,
+     "stale": 0,
+     "fresh": 259.458,
+     "cols": []
+    }
+   ]
+  },
+  {
+   "day": 5730,
+   "n": 0
+  },
+  {
+   "day": 5735,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 268.138,
+     "fresh": 290.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5740,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 268.138,
+     "fresh": 290.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5745,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 268.138,
+     "fresh": 290.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5750,
+   "n": 2,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 268.138,
+     "fresh": 290.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 582.84,
+     "fresh": 605.39,
+     "cols": [
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5755,
+   "n": 2,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 39,
+     "owner": 4,
+     "stale": 268.138,
+     "fresh": 290.138,
+     "cols": [
+      {
+       "pop": 5,
+       "kale": 0,
+       "liman": 1,
+       "f": "sanayi",
+       "fcd": 0
+      }
+     ]
+    },
+    {
+     "sys": 299,
+     "owner": 7,
+     "stale": 582.84,
+     "fresh": 605.39,
+     "cols": [
+      {
+       "pop": 10,
+       "kale": 0,
+       "liman": 2,
+       "f": "garnizon",
+       "fcd": 0
+      },
+      {
+       "pop": 30,
+       "kale": 0,
+       "liman": 1,
+       "f": "garnizon",
+       "fcd": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5760,
+   "n": 1,
+   "claimFlips": 0,
+   "flips": [],
+   "enterN": 0,
+   "supplyN": 0,
+   "why": [
+    {
+     "sys": 153,
+     "owner": 8,
+     "stale": 280.537,
+     "fresh": 330.037,
+     "cols": [
+      {
+       "pop": 3,
+       "kale": 0,
+       "liman": 0,
+       "f": "garnizon",
+       "fcd": 30
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

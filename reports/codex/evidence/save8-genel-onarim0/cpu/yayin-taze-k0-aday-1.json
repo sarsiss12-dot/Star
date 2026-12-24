@@ -1,0 +1,113 @@
+{
+ "roots": [
+  "/tmp/claude-0/s/356252736442/scratchpad/k0s8",
+  "/tmp/claude-0/s/356252736442/scratchpad/adaywt"
+ ],
+ "N": 16,
+ "GUN": 5,
+ "BORSA": true,
+ "saves": {
+  "ulu:9:11:60ay": {
+   "meta": {
+    "size": "ulu",
+    "ai": 9,
+    "seed": 11
+   },
+   "seats": [
+    1,
+    2
+   ],
+   "borsaOpen": [
+    true,
+    true
+   ],
+   "A": {
+    "n": 80,
+    "mean": 5.002,
+    "p50": 4.794,
+    "p95": 6.078,
+    "max": 7.369
+   },
+   "B": {
+    "n": 80,
+    "mean": 4.843,
+    "p50": 4.662,
+    "p95": 5.78,
+    "max": 6.332
+   },
+   "perPublishA": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "rvMs": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "perPublishB": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "rvMs": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "save8RngEqualBlocks": "16/16",
+   "d": {
+    "p50": -2.75,
+    "p95": -4.9,
+    "mean": -3.18
+   }
+  },
+  "s500:16:404:60ay": {
+   "meta": {
+    "size": "s500",
+    "ai": 16,
+    "seed": 404
+   },
+   "seats": [
+    1,
+    2
+   ],
+   "borsaOpen": [
+    true,
+    true
+   ],
+   "A": {
+    "n": 80,
+    "mean": 10.52,
+    "p50": 10.355,
+    "p95": 11.977,
+    "max": 13.123
+   },
+   "B": {
+    "n": 80,
+    "mean": 10.769,
+    "p50": 10.583,
+    "p95": 12.788,
+    "max": 15.697
+   },
+   "perPublishA": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "rvMs": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "perPublishB": {
+    "findPath": 0,
+    "route": 0,
+    "routeVolume": 0,
+    "rvMs": 0,
+    "cap": 0,
+    "capMs": 0
+   },
+   "save8RngEqualBlocks": "16/16",
+   "d": {
+    "p50": 2.2,
+    "p95": 6.77,
+    "mean": 2.37
+   }
+  }
+ }
+}

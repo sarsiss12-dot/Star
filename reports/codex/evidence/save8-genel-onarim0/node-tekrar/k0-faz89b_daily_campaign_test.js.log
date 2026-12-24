@@ -1,0 +1,18 @@
+✓ enerji ve yiyecek açığı aynı ayda iki stoğu da sıfırlar
+✓ art arda çift kıtlık yiyecek borcu biriktirmez
+✓ yalnız yiyecek açığı kendi krizini korur
+✓ yükleme/saf ekonomi stokları onarma bahanesiyle değiştirmez
+✓ kayıplı gerçek tur raporunda payda tur başındaki gemilerdir
+✓ rapor paneli turun başlangıcını açıkça belirtir
+✓ eski tutarsız rapor yüklenirken yalnız son tur ayrıntısı düşer
+✓ yeni rapor v8 kaydet yüklede aynı kalır
+CAMPAIGN {"seed":11,"months":120,"steps":7200,"surveys":365,"arrivals":2615,"battles":2047,"negotiations":88,"ops":10,"first":{},"stopped":null,"initialContacts":0,"contacts":34,"elapsedDays":3600,"calendarMonths":120,"fleets":56,"alive":9,"situations":0,"rng":110997014,"ms":85125}
+✓ gerçek günlük kampanya seed 11
+CAMPAIGN {"seed":99,"months":120,"steps":7200,"surveys":235,"arrivals":3411,"battles":420,"negotiations":49,"ops":10,"first":{},"stopped":null,"initialContacts":0,"contacts":23,"elapsedDays":3600,"calendarMonths":120,"fleets":49,"alive":8,"situations":0,"rng":-1353575514,"ms":58811}
+✓ gerçek günlük kampanya seed 99
+CAMPAIGN {"seed":404,"months":120,"steps":7200,"surveys":224,"arrivals":1833,"battles":246,"negotiations":65,"ops":21,"first":{},"stopped":null,"initialContacts":0,"contacts":20,"elapsedDays":3600,"calendarMonths":120,"fleets":35,"alive":8,"situations":0,"rng":1972281455,"ms":52588}
+✓ gerçek günlük kampanya seed 404
+GEÇEN: 11 KALAN: 0
+real 203.34
+user 89.67
+sys 1.76

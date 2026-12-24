@@ -1,0 +1,12 @@
+=== BS 2026-12-10T18:26:11Z env MP8_SCEN=BS STARS_OUTPUT=/tmp/stars-save8-onarim/mp/aday/BS node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":918,"buildMs":1180,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1306,"buildMs":1493,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":16.8,"p95":61.1,"max":61.1},"longtask":{"n":30,"med":77,"p95":107,"max":119},"heapMB":19,"dom":741,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":81.4,"p95":156.8,"max":156.8},"refresh":{"n":2,"med":10.4,"p95":10.4,"max":10.4},"longtask":{"n":29,"med":78,"p95":150,"max":185},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":734,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":39,"joinErrors":0},"C":{"build":{"n":4,"med":59.5,"p95":155.7,"max":155.7},"refresh":{"n":3,"med":5.5,"p95":12.4,"max":12.4},"longtask":{"n":27,"med":82,"p95":140,"max":146},"builds":4,"deltas":4,"resyncs":0,"minGap":600,"heapMB":18,"dom":743,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0}}}
+PASS BS0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS BS0 fikstür: Konsey + borsaKur, host / B / C limanları, 4 temaslı AI ilanı + 1 temassız (PR #96 yardımcısı)
+PASS BS1 B: sade ana ekran → tek İLANLAR → 4 ilan → İLAN OLUŞTUR; 30 form dokunuşu yerinde (panel değiştirme 0, host komutu 0); host ve C bağımsız gezinir
+PASS BS2 host ilan defteri değişir → B aynası güncellenir; B formu yerinde (düğüm / taslak / kaydırma aynı); LİSTE 5 ilan
+PASS BS3 B hattı kopar: senkron bekleme (form yok); host temas düşürür; hat geri → aynı taslakla form, gizlilik; temas geri → yeniden görünür
+PASS BS4 B İLAN VER (insan son onayı) → host'ta tek ilan (ücret eşleşmede), Etki / stok aynı; C görür, C taslağı aynı
+GEÇEN: 6 KALAN: 0
+EXIT 0

@@ -1,0 +1,6 @@
+TE500 s11 #1 rc=0 GEÇEN: 6 KALAN: 0 66s fark=0
+TE500 s11 #2 rc=0 GEÇEN: 6 KALAN: 0 65s fark=0
+TE500 s42 #1 rc=0 GEÇEN: 6 KALAN: 0 64s fark=0
+TE500 s42 #2 rc=0 GEÇEN: 6 KALAN: 0 64s fark=0
+TE500 s123 #1 rc=0 GEÇEN: 6 KALAN: 0 62s fark=0
+TE500 s123 #2 rc=0 GEÇEN: 6 KALAN: 0 62s fark=0

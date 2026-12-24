@@ -1,0 +1,49 @@
+beta_fed_found0_events_test.js: FAIL anomali a5 açıklaması ve gerçek ödül 15; zincir gelecekteki ödülü şimdiki gibi göstermez
+faz85e_event_inbox_continuity_test.js: ✗ DAHA SONRA bildirimi TAM BİR KOPYA olarak geri koydu — kopya=undefined toplam=undefined
+faz85e_event_inbox_continuity_test.js: ✗ Kabul / Reddet / Daha sonra düğmeleri var
+faz85e_event_inbox_continuity_test.js: ✗ RET sahiplik veya kaynak değiştirmedi
+faz85e_event_inbox_continuity_test.js: ✗ RET sonrası savaş sürüyor
+faz85e_event_inbox_continuity_test.js: ✗ RET statusQuoPeace çağırmadı — undefined
+faz85e_event_inbox_continuity_test.js: ✗ RET yeni ceza uydurmadı (ilişki değişmedi)
+faz85e_event_inbox_continuity_test.js: ✗ açılınca bildirim kutudan çıktı
+faz85e_event_inbox_continuity_test.js: ✗ bildirim açılınca kutudan çıktı ve _openNote'a alındı
+faz85e_event_inbox_continuity_test.js: ✗ eskimiş sqOffer "geçersiz" ekranı gösterdi
+faz85e_event_inbox_continuity_test.js: ✗ eskimiş teklif statusQuoPeace ÇAĞIRMADI — undefined
+faz85e_event_inbox_continuity_test.js: ✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı — undefined
+faz85e_event_inbox_continuity_test.js: ✗ kind "aideal": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+faz85e_event_inbox_continuity_test.js: ✗ kind "cncvote": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+faz85e_event_inbox_continuity_test.js: ✗ kind "fedvote": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+faz85e_event_inbox_continuity_test.js: ✗ kind "pact": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+faz85e_event_inbox_continuity_test.js: ✗ kind "peace": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+faz85e_event_inbox_continuity_test.js: ✗ kind "sqOffer": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+faz85e_event_inbox_continuity_test.js: ✗ kind "submit": codec var ve tüketici rotası çalışıyor — codec=true tüketici=YOK
+faz85e_event_inbox_continuity_test.js: ✗ mevcut AI cooldown davranışı korundu
+faz85e_event_inbox_continuity_test.js: ✗ modal statüko sonucunu ve donma uyarısını gösteriyor
+faz85e_event_inbox_continuity_test.js: ✗ modal teklifi yapan devleti gösteriyor
+faz85e_event_inbox_continuity_test.js: ✗ savaş gerçekten bitti
+faz85e_event_inbox_continuity_test.js: ✗ serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı
+faz85e_event_inbox_continuity_test.js: ✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)
+faz85e_event_inbox_continuity_test.js: ✗ yüklemede açık bildirim inbox'a TEK KOPYA döndü — 0
+faz85e_event_inbox_continuity_test.js: ✗ çift dokunuş İKİNCİ barış üretmedi — ilk undefined → ikinci undefined
+faz86e_diplomacy_center_test.js: ✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil) — AssertionError [ERR_ASSERTION]: --ui-scale
+faz95c1_diplomacy_test.js: ✗ askeri candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+faz95c1_diplomacy_test.js: ✗ askeri founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz95c1_diplomacy_test.js: ✗ bilimsel candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+faz95c1_diplomacy_test.js: ✗ bilimsel founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz95c1_diplomacy_test.js: ✗ exact influence succeeds; failure then refreshed balance has no cached founder lock — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz95c1_diplomacy_test.js: ✗ ticaret candidate exclusion and all founder blockers are visible — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+faz95c1_diplomacy_test.js: ✗ ticaret founding: live validator permits real paid founding and no automatic offense — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz95d_identity_test.js: ✗ 11 historical seeded geography preserved; identity normalization is observational — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+faz95d_identity_test.js: ✗ 404 historical seeded geography preserved; identity normalization is observational — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+faz95d_identity_test.js: ✗ 99 historical seeded geography preserved; identity normalization is observational — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+faz95e_news_test.js: ✗ real war ledger edge and peace engine generate one readable event each — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz96c2_rebuild_test.js: ✗ ledger and construction remain unchanged; cargo receipt memory is audited in 96F — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+faz96e_federation_test.js: ✗ admission rejects allies and preserves world — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz96f3_demolition_test.js: ✗ actual day2370 AI queues safe demolition, actual completion keeps mineral production — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz96h10_army_safety_test.js: ✗ invasion, combat and diplomacy rules keep their 96H.9 bytes — AssertionError [ERR_ASSERTION]: one reviewed PERF.1 block: economy.js
+faz96h10_army_safety_test.js: ✗ only the reviewed 96H.10 army-safety blocks differ from 96H.9 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz96h31_compact_construction_test.js: ✗ H3 simulation bytes are preserved except the separately tested H5 market guard AssertionError [ERR_ASSERTION]: ai.js
+faz96h8_campaign_cost_test.js: ✗ natural 24 months from seed11 month 40: actor3 keeps its navy instead of the 12-ship wartime disband — AssertionError [ERR_ASSERTION]: {"dis":[],"ships":28}
+faz96h8_campaign_cost_test.js: ✗ only the reviewed 96H.8 campaign blocks differ from 96H.7.1 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+faz96h9_invasion_test.js: ✗ invasion, combat and diplomacy rules keep their 96H.8 bytes — AssertionError [ERR_ASSERTION]: one reviewed PERF.1 block: economy.js
+faz96h9_invasion_test.js: ✗ only the reviewed 96H.9 invasion blocks differ from 96H.8 ai.js — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:

@@ -1,0 +1,1 @@
+aday 49 vaka = K0 49 vaka (bbd24e3c); yeni FAIL 0

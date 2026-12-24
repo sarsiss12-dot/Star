@@ -42,7 +42,7 @@ const GalacticNews = {
   restore(raw){
     const st=this.empty(),read=(list,visible,limit)=>{const out=[],ids=new Set(),keys=new Set();for(const r of (Array.isArray(list)?list:[]).slice(-limit)){
       if(!r||!Number.isSafeInteger(r.id)||r.id<1||ids.has(r.id)||typeof r.key!=='string'||keys.has(r.key)||!Object.hasOwn(this.categories,r.category)||![r.day,r.year,r.month].every(Number.isFinite)||typeof r.title!=='string'||typeof r.text!=='string'||!Array.isArray(r.empires)||visible&&!r.knowledge)continue;
-      ids.add(r.id);keys.add(r.key);const x={id:r.id,key:r.key.slice(0,240),day:r.day,year:r.year,month:r.month,category:r.category,title:r.title.slice(0,180),text:r.text.slice(0,800),knowledge:visible?String(r.knowledge).slice(0,100):'',read:!!r.read,pinned:!!r.pinned,important:!!r.important,
+      ids.add(r.id);keys.add(r.key);const x={id:r.id,key:r.key.slice(0,240),day:r.day,year:r.year,month:r.month,category:r.category,title:r.title.slice(0,180),text:r.text.slice(0,800),important:!!r.important,read:!!r.read,pinned:!!r.pinned,knowledge:visible?String(r.knowledge).slice(0,100):'',
         empires:r.empires.filter(x=>x&&Number.isSafeInteger(x.id)&&typeof x.name==='string').slice(0,16).map(x=>({id:x.id,name:x.name.slice(0,120)}))};
       for(const k of ['system','planet','federation'])if(r[k]&&Number.isSafeInteger(r[k].id)&&typeof r[k].name==='string')x[k]={id:r[k].id,name:r[k].name.slice(0,120)};
       out.push(x);

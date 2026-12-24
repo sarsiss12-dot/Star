@@ -1,0 +1,2466 @@
+{
+ "root": "/tmp/claude-0/s/356252736442/scratchpad/k0s8",
+ "src": {
+  "file": "s500-42-180.save.gz",
+  "sha": "acd39f23acc2b23d"
+ },
+ "pre": 30,
+ "post": 720,
+ "saveDay": 5430,
+ "saveSha": "64368c31d9b64ad9",
+ "saveRng": 1696771615,
+ "load": {
+  "R": {
+   "sha": "bcd49c79cefe82d6",
+   "rng": 1696771615
+  },
+  "R2": {
+   "sha": "18b28370ae9e8bfb",
+   "rng": 1696771615
+  }
+ },
+ "steps": [
+  {
+   "day": 5430.5,
+   "m": false,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5431,
+   "m": false,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5431.5,
+   "m": false,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5432,
+   "m": false,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5460,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5490,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5520,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5550,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5580,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5610,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5640,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5670,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5700,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5730,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5760,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5790,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5820,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5850,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5880,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5910,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5940,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 5970,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 6000,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 6030,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 6060,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 6090,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 6120,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 6150,
+   "m": true,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   }
+  }
+ ],
+ "first": {
+  "R": {
+   "save": 5430.5,
+   "saveDiff": {
+    "n": 9569,
+    "groups": {
+     "$.emps.#.inc.ara": 16,
+     "$.emps.#.inc.min": 16,
+     "$.emps.#.inc.ene": 16,
+     "$.emps.#.inc.yiy": 11,
+     "$.emps.#.inc.ala": 9,
+     "$.emps.#.inc.etk": 14,
+     "$.emps.#.inc.tuk": 16,
+     "$.emps.#._prof": 16,
+     "$.emps.#._trAt": 14,
+     "$.emps.#.cgNeed": 8,
+     "$.emps.#.foodNeed": 8,
+     "$.emps.#._trCache.links.#.vol": 734,
+     "$.emps.#._trCache.vol": 10,
+     "$.emps.#.trade.links.#.vol": 734,
+     "$.emps.#.trade.vol": 10,
+     "$.emps.#.mods.eneMul": 3,
+     "$.emps.#._trCache.links.#.a": 330,
+     "$.emps.#._trCache.links.#.b": 540,
+     "$.emps.#._trCache.links.#.key": 546,
+     "$.emps.#._trCache.links.#.path.#": 2291,
+     "$.emps.#._trCache.links.#": 250,
+     "$.emps.#._trCache.foreign": 2,
+     "$.emps.#._trCache.ham": 3,
+     "$.emps.#._trCache.mul": 3,
+     "$.emps.#._trSig": 2,
+     "$.emps.#.trade.links.#.a": 330,
+     "$.emps.#.trade.links.#.b": 540,
+     "$.emps.#.trade.links.#.key": 546,
+     "$.emps.#.trade.links.#.path.#": 2291,
+     "$.emps.#.trade.links.#": 250,
+     "$.emps.#.trade.foreign": 2,
+     "$.emps.#.trade.ham": 3,
+     "$.emps.#.trade.mul": 3,
+     "$.emps.#.luxImport.cevher": 1,
+     "$.emps.#._powAt": 1
+    },
+    "ex": [
+     [
+      "$.emps.0.inc.ara",
+      12.208859164227983,
+      12.208744470067451
+     ],
+     [
+      "$.emps.1.inc.min",
+      647.2938059857371,
+      650.2599475455125
+     ],
+     [
+      "$.emps.1.inc.ene",
+      354.76623354279127,
+      360.16703528529115
+     ],
+     [
+      "$.emps.1.inc.yiy",
+      42.61048516501927,
+      42.46534020876936
+     ],
+     [
+      "$.emps.1.inc.ala",
+      139.5470676500001,
+      140.03519952500005
+     ],
+     [
+      "$.emps.1.inc.ara",
+      238.36302857999996,
+      238.812912705
+     ],
+     [
+      "$.emps.1.inc.etk",
+      23.280573410256412,
+      23.313347641025643
+     ],
+     [
+      "$.emps.1.inc.tuk",
+      52.905056022,
+      51.105056021999985
+     ],
+     [
+      "$.emps.1._prof",
+      {
+       "war": 0.854,
+       "exp": 1.04,
+       "sci": 0.179,
+       "eco": 0.524,
+       "dip": 0,
+       "turtle": 0.627,
+       "spy": 0.20500000000000002
+      },
+      null
+     ],
+     [
+      "$.emps.1._trAt",
+      -1,
+      5430
+     ],
+     [
+      "$.emps.1.cgNeed",
+      178.05599999999998,
+      179.856
+     ],
+     [
+      "$.emps.1.foodNeed",
+      341.27400000000006,
+      344.724
+     ]
+    ]
+   }
+  },
+  "R2": {
+   "save": 5430.5,
+   "saveDiff": {
+    "n": 9572,
+    "groups": {
+     "$.emps.#.inc.ara": 16,
+     "$.emps.#.inc.min": 16,
+     "$.emps.#.inc.ene": 16,
+     "$.emps.#.inc.yiy": 11,
+     "$.emps.#.inc.ala": 9,
+     "$.emps.#.inc.etk": 14,
+     "$.emps.#.inc.tuk": 16,
+     "$.emps.#._prof": 16,
+     "$.emps.#._trAt": 14,
+     "$.emps.#.cgNeed": 8,
+     "$.emps.#.foodNeed": 8,
+     "$.emps.#._trCache.links.#.vol": 734,
+     "$.emps.#._trCache.vol": 10,
+     "$.emps.#.trade.links.#.vol": 734,
+     "$.emps.#.trade.vol": 10,
+     "$.emps.#.mods.eneMul": 4,
+     "$.emps.#._trCache.links.#.a": 330,
+     "$.emps.#._trCache.links.#.b": 540,
+     "$.emps.#._trCache.links.#.key": 546,
+     "$.emps.#._trCache.links.#.path.#": 2291,
+     "$.emps.#._trCache.links.#": 250,
+     "$.emps.#._trCache.foreign": 2,
+     "$.emps.#._trCache.ham": 3,
+     "$.emps.#._trCache.mul": 3,
+     "$.emps.#._trSig": 2,
+     "$.emps.#.trade.links.#.a": 330,
+     "$.emps.#.trade.links.#.b": 540,
+     "$.emps.#.trade.links.#.key": 546,
+     "$.emps.#.trade.links.#.path.#": 2291,
+     "$.emps.#.trade.links.#": 250,
+     "$.emps.#.trade.foreign": 2,
+     "$.emps.#.trade.ham": 3,
+     "$.emps.#.trade.mul": 3,
+     "$.emps.#.luxImport.cevher": 1,
+     "$.emps.#._powAt": 1,
+     "$.emps.#.mods.minMul": 1,
+     "$.emps.#.mods.araMul": 1
+    },
+    "ex": [
+     [
+      "$.emps.0.inc.ara",
+      12.208859164227983,
+      12.208744470067451
+     ],
+     [
+      "$.emps.1.inc.min",
+      647.2938059857371,
+      650.2599475455125
+     ],
+     [
+      "$.emps.1.inc.ene",
+      354.76623354279127,
+      360.16703528529115
+     ],
+     [
+      "$.emps.1.inc.yiy",
+      42.61048516501927,
+      42.46534020876936
+     ],
+     [
+      "$.emps.1.inc.ala",
+      139.5470676500001,
+      140.03519952500005
+     ],
+     [
+      "$.emps.1.inc.ara",
+      238.36302857999996,
+      238.812912705
+     ],
+     [
+      "$.emps.1.inc.etk",
+      23.280573410256412,
+      23.313347641025643
+     ],
+     [
+      "$.emps.1.inc.tuk",
+      52.905056022,
+      51.105056021999985
+     ],
+     [
+      "$.emps.1._prof",
+      {
+       "war": 0.854,
+       "exp": 1.04,
+       "sci": 0.179,
+       "eco": 0.524,
+       "dip": 0,
+       "turtle": 0.627,
+       "spy": 0.20500000000000002
+      },
+      null
+     ],
+     [
+      "$.emps.1._trAt",
+      -1,
+      5430
+     ],
+     [
+      "$.emps.1.cgNeed",
+      178.05599999999998,
+      179.856
+     ],
+     [
+      "$.emps.1.foodNeed",
+      341.27400000000006,
+      344.724
+     ]
+    ]
+   }
+  }
+ },
+ "months": [
+  {
+   "day": 5460,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -338439592,
+   "Rn": 97,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.representation.by.#.economic": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 5,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.balance.ara": 2,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.opening.ara": 2,
+    "$.economyHistory.empires.#.months.#.closing.min": 1,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 2,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 1,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 4,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.inc.ene": 4,
+    "$.emps.#.vassalPaid": 1,
+    "$.emps.#.vassalTransfer.paid.ene": 1,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.ara": 2,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.inc.min": 1,
+    "$.emps.#.inc.ara": 1,
+    "$.emps.#.inc.tuk": 1,
+    "$.emps.#.rp.fiz": 1,
+    "$.emps.#.rp.top": 1,
+    "$.emps.#.rp.muh": 1,
+    "$.emps.#._prof.eco": 1
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     1430.7534370902097,
+     1430.7579662211342
+    ],
+    [
+     "$.world.feds.0.representation.by.4.economic",
+     31.318640772836954,
+     31.321050922483806
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     968.1959715879012,
+     968.2005007188258
+    ]
+   ]
+  },
+  {
+   "day": 5490,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -94496607,
+   "Rn": 104,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 10,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 5,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 2,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 2,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 1,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     1478.9458919337374,
+     1478.950421064662
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     981.813582659498,
+     981.8181117904226
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     3951.995434512211,
+     3951.99047904681
+    ]
+   ]
+  },
+  {
+   "day": 5520,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1682119435,
+   "Rn": 118,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 15,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 10,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 3,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 3,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 2,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 2,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     1527.1937509945221,
+     1527.1982801254467
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     995.3787355394602,
+     995.3832646703847
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4014.682190723073,
+     4014.677235257672
+    ]
+   ]
+  },
+  {
+   "day": 5550,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1667881541,
+   "Rn": 132,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 20,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 15,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 4,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 4,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 3,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 3,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     1577.848420616622,
+     1577.8529497475465
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1008.9432376537919,
+     1008.9477667847165
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4077.9623303057733,
+     4077.9573748403723
+    ]
+   ]
+  },
+  {
+   "day": 5580,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -269666213,
+   "Rn": 146,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 25,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 20,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 5,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 5,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 4,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 4,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     1728.5442145366771,
+     1728.5487436676017
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1022.2726870125908,
+     1022.2772161435154
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4142.525598995908,
+     4142.520643530506
+    ]
+   ]
+  },
+  {
+   "day": 5610,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1233029671,
+   "Rn": 160,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 30,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 25,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 6,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 6,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 5,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 5,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     1874.927211027335,
+     1874.9317401582596
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1035.501256505989,
+     1035.5057856369135
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4203.600731396322,
+     4203.59577593092
+    ]
+   ]
+  },
+  {
+   "day": 5640,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 1131879912,
+   "Rn": 174,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 35,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 30,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 7,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 7,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 6,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 6,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     2024.3156706509085,
+     2024.320199781833
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1048.4181410437811,
+     1048.4226701747057
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4267.63387529591,
+     4267.6289198305085
+    ]
+   ]
+  },
+  {
+   "day": 5670,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 1039134900,
+   "Rn": 188,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 40,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 35,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 8,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 8,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 7,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 7,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     2180.432955332185,
+     2180.4374844631093
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1061.2341413986621,
+     1061.2386705295867
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4334.753292617984,
+     4334.748337152582
+    ]
+   ]
+  },
+  {
+   "day": 5700,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 2091584546,
+   "Rn": 202,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 45,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 40,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 9,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 9,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 8,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 8,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     2334.7152213525287,
+     2334.719750483453
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1074.049504607556,
+     1074.0540337384805
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4402.477862333369,
+     4402.472906867967
+    ]
+   ]
+  },
+  {
+   "day": 5730,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 1760056758,
+   "Rn": 216,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 50,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 45,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 10,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 10,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 9,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 9,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     2488.1043162497863,
+     2488.1088453807106
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1086.7087149725473,
+     1086.7132441034719
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4501.598254279003,
+     4501.593298813602
+    ]
+   ]
+  },
+  {
+   "day": 5760,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 2092171225,
+   "Rn": 230,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 55,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 50,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 11,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 11,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 10,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 10,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     2641.1237147596835,
+     2641.128243890608
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1099.267052458625,
+     1099.2715815895494
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4601.419230971735,
+     4601.414275506333
+    ]
+   ]
+  },
+  {
+   "day": 5790,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 1403642631,
+   "Rn": 244,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.months.#.delta.ene": 5,
+    "$.economyHistory.empires.#.months.#.in.ene": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 3,
+    "$.economyHistory.empires.#.months.#.net.ene": 4,
+    "$.economyHistory.empires.#.months.#.opening.ene": 55,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.ara": 2,
+    "$.economyHistory.empires.#.months.#.delta.min": 1,
+    "$.economyHistory.empires.#.months.#.delta.tuk": 1,
+    "$.economyHistory.empires.#.months.#.delta.ara": 4,
+    "$.economyHistory.empires.#.months.#.in.min": 1,
+    "$.economyHistory.empires.#.months.#.in.tuk": 1,
+    "$.economyHistory.empires.#.months.#.in.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 3,
+    "$.economyHistory.empires.#.months.#.net.min": 1,
+    "$.economyHistory.empires.#.months.#.net.tuk": 1,
+    "$.economyHistory.empires.#.months.#.net.ara": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 11,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 11,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     2804.618010419043,
+     2804.6225395499673
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1111.824768877862,
+     1111.8292980087863
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4705.877633793843,
+     4705.872678328442
+    ]
+   ]
+  },
+  {
+   "day": 5820,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 96601555,
+   "Rn": 221,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.opening.ara": 2,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.months.#.delta.ara": 2,
+    "$.economyHistory.empires.#.months.#.out.ara": 2,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     2968.6720485463056,
+     2968.67657767723
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1124.2816232158732,
+     1124.2861523467975
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4811.651340868015,
+     4811.646385402613
+    ]
+   ]
+  },
+  {
+   "day": 5850,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 187189128,
+   "Rn": 215,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     3132.8760182640367,
+     3132.880547394961
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1136.6860256354273,
+     1136.6905547663516
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     4918.248935860219,
+     4918.243980394817
+    ]
+   ]
+  },
+  {
+   "day": 5880,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -292533863,
+   "Rn": 215,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     3298.007175939131,
+     3298.011705070055
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1149.0898202538763,
+     1149.0943493848006
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5029.3434167727055,
+     5029.338461307304
+    ]
+   ]
+  },
+  {
+   "day": 5910,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 2113588017,
+   "Rn": 215,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     3465.6268140841353,
+     3465.6313432150596
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1161.392767200296,
+     1161.3972963312203
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5142.011599086873,
+     5142.006643621471
+    ]
+   ]
+  },
+  {
+   "day": 5940,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 1909942623,
+   "Rn": 215,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 8,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     3634.791015295099,
+     3634.7955444260233
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1173.5948713600199,
+     1173.5994004909442
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5256.118107454185,
+     5256.113151988783
+    ]
+   ]
+  },
+  {
+   "day": 5970,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -764680554,
+   "Rn": 221,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 10,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.months.#.delta.ene": 2,
+    "$.economyHistory.empires.#.months.#.in.ene": 1,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.economyHistory.empires.#.months.#.out.ene": 1,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     3805.5089776530453,
+     3805.5135067839697
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1185.488778188559,
+     1185.4933073194834
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5372.051201892849,
+     5372.046246427448
+    ]
+   ]
+  },
+  {
+   "day": 6000,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 498076080,
+   "Rn": 221,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 10,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.months.#.delta.ene": 2,
+    "$.economyHistory.empires.#.months.#.in.ene": 1,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 6,
+    "$.economyHistory.empires.#.months.#.out.ene": 1,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.rp.muh": 2
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     3983.271713462718,
+     3983.276242593642
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1197.361458471903,
+     1197.3659876028273
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5493.882145793133,
+     5493.877190327731
+    ]
+   ]
+  },
+  {
+   "day": 6030,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 1839926511,
+   "Rn": 220,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.events.#.changes.ene": 10,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.months.#.delta.ene": 2,
+    "$.economyHistory.empires.#.months.#.in.ene": 1,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 5,
+    "$.economyHistory.empires.#.months.#.out.ene": 1,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.research.bank.m_warp": 1,
+    "$.emps.#.rp.muh": 1
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     4161.73212174405,
+     4161.736650874975
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1209.2335548763772,
+     1209.2380840073015
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5617.57558897297,
+     5617.570633507568
+    ]
+   ]
+  },
+  {
+   "day": 6060,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1373200645,
+   "Rn": 221,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.months.#.delta.ene": 3,
+    "$.economyHistory.empires.#.months.#.in.ene": 2,
+    "$.economyHistory.empires.#.events.#.changes.ene": 10,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 1,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.research.bank.m_warp": 1,
+    "$.emps.#.rp.muh": 1
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     4343.134703729695,
+     4343.139232860619
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1221.1881153301847,
+     1221.192644461109
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5741.217620698106,
+     5741.212665232704
+    ]
+   ]
+  },
+  {
+   "day": 6090,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 183202277,
+   "Rn": 221,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.months.#.delta.ene": 3,
+    "$.economyHistory.empires.#.months.#.in.ene": 2,
+    "$.economyHistory.empires.#.events.#.changes.ene": 10,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 1,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.research.bank.m_warp": 1,
+    "$.emps.#.rp.muh": 1
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     4518.590193838467,
+     4518.594722969391
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1232.986582199947,
+     1232.9911113308713
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5866.0607256915555,
+     5866.055770226154
+    ]
+   ]
+  },
+  {
+   "day": 6120,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -501667493,
+   "Rn": 221,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.months.#.delta.ene": 3,
+    "$.economyHistory.empires.#.months.#.in.ene": 2,
+    "$.economyHistory.empires.#.events.#.changes.ene": 10,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 1,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.research.bank.m_warp": 1,
+    "$.emps.#.rp.muh": 1
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     4695.7074783579255,
+     4695.71200748885
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1244.78447963051,
+     1244.7890087614344
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     5989.277192629094,
+     5989.272237163693
+    ]
+   ]
+  },
+  {
+   "day": 6150,
+   "R": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": false,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 1085040629,
+   "Rn": 221,
+   "Rg": {
+    "$.world.feds.#.fund.ene": 2,
+    "$.world.feds.#.contrib.#.ene": 2,
+    "$.economyHistory.empires.#.balance.ene": 5,
+    "$.economyHistory.empires.#.opening.ene": 5,
+    "$.economyHistory.empires.#.months.#.opening.ene": 60,
+    "$.economyHistory.empires.#.months.#.closing.ene": 60,
+    "$.economyHistory.empires.#.months.#.delta.ene": 3,
+    "$.economyHistory.empires.#.months.#.in.ene": 2,
+    "$.economyHistory.empires.#.events.#.changes.ene": 10,
+    "$.economyHistory.empires.#.balance.min": 1,
+    "$.economyHistory.empires.#.balance.tuk": 1,
+    "$.economyHistory.empires.#.opening.min": 1,
+    "$.economyHistory.empires.#.opening.tuk": 1,
+    "$.economyHistory.empires.#.months.#.opening.min": 12,
+    "$.economyHistory.empires.#.months.#.opening.tuk": 12,
+    "$.economyHistory.empires.#.months.#.closing.min": 12,
+    "$.economyHistory.empires.#.months.#.closing.tuk": 12,
+    "$.economyHistory.empires.#.events.#.changes.min": 1,
+    "$.economyHistory.empires.#.events.#.changes.tuk": 1,
+    "$.economyHistory.empires.#.events.#.changes.ara": 4,
+    "$.economyHistory.empires.#.months.#.out.ene": 1,
+    "$.emps.#.res.ene": 5,
+    "$.emps.#.res.min": 1,
+    "$.emps.#.res.tuk": 1,
+    "$.emps.#.rp.fiz": 2,
+    "$.emps.#.rp.top": 2,
+    "$.emps.#.research.bank.m_warp": 1,
+    "$.emps.#.rp.muh": 1
+   },
+   "Rex": [
+    [
+     "$.world.feds.0.fund.ene",
+     4870.05478947807,
+     4870.0593186089945
+    ],
+    [
+     "$.world.feds.0.contrib.4.ene",
+     1256.581811619152,
+     1256.5863407500763
+    ],
+    [
+     "$.world.feds.1.fund.ene",
+     6107.030770120624,
+     6107.025814655222
+    ]
+   ]
+  }
+ ],
+ "atLoad": {
+  "save": false,
+  "rng": true,
+  "reach": true,
+  "saveDiff": {
+   "n": 9576,
+   "groups": {
+    "$.emps.#.inc.ara": 16,
+    "$.emps.#.inc.min": 16,
+    "$.emps.#.inc.ene": 16,
+    "$.emps.#.inc.yiy": 11,
+    "$.emps.#.inc.ala": 9,
+    "$.emps.#.inc.etk": 14,
+    "$.emps.#.inc.tuk": 16,
+    "$.emps.#._prof": 16,
+    "$.emps.#._trAt": 14,
+    "$.emps.#.cgNeed": 8,
+    "$.emps.#.foodNeed": 8,
+    "$.emps.#._powAt": 3,
+    "$.emps.#._pressAt": 2,
+    "$.emps.#._trCache.links.#.vol": 734,
+    "$.emps.#._trCache.vol": 10,
+    "$.emps.#.trade.links.#.vol": 734,
+    "$.emps.#.trade.vol": 10,
+    "$.emps.#.mods.eneMul": 3,
+    "$.emps.#._trCache.links.#.a": 330,
+    "$.emps.#._trCache.links.#.b": 540,
+    "$.emps.#._trCache.links.#.key": 546,
+    "$.emps.#._trCache.links.#.path.#": 2291,
+    "$.emps.#._trCache.links.#": 250,
+    "$.emps.#._trCache.foreign": 2,
+    "$.emps.#._trCache.ham": 3,
+    "$.emps.#._trCache.mul": 3,
+    "$.emps.#._trSig": 2,
+    "$.emps.#.trade.links.#.a": 330,
+    "$.emps.#.trade.links.#.b": 540,
+    "$.emps.#.trade.links.#.key": 546,
+    "$.emps.#.trade.links.#.path.#": 2291,
+    "$.emps.#.trade.links.#": 250,
+    "$.emps.#.trade.foreign": 2,
+    "$.emps.#.trade.ham": 3,
+    "$.emps.#.trade.mul": 3,
+    "$.emps.#.luxImport.cevher": 1,
+    "$.emps.#._powC": 3
+   },
+   "ex": [
+    [
+     "$.emps.0.inc.ara",
+     12.208859164227983,
+     12.208744470067451
+    ],
+    [
+     "$.emps.1.inc.min",
+     647.2938059857371,
+     650.2599475455125
+    ],
+    [
+     "$.emps.1.inc.ene",
+     354.76623354279127,
+     360.16703528529115
+    ],
+    [
+     "$.emps.1.inc.yiy",
+     42.61048516501927,
+     42.46534020876936
+    ],
+    [
+     "$.emps.1.inc.ala",
+     139.5470676500001,
+     140.03519952500005
+    ],
+    [
+     "$.emps.1.inc.ara",
+     238.36302857999996,
+     238.812912705
+    ],
+    [
+     "$.emps.1.inc.etk",
+     23.280573410256412,
+     23.313347641025643
+    ],
+    [
+     "$.emps.1.inc.tuk",
+     52.905056022,
+     51.105056021999985
+    ],
+    [
+     "$.emps.1._prof",
+     {
+      "war": 0.854,
+      "exp": 1.04,
+      "sci": 0.179,
+      "eco": 0.524,
+      "dip": 0,
+      "turtle": 0.627,
+      "spy": 0.20500000000000002
+     },
+     null
+    ],
+    [
+     "$.emps.1._trAt",
+     -1,
+     5430
+    ],
+    [
+     "$.emps.1.cgNeed",
+     178.05599999999998,
+     179.856
+    ],
+    [
+     "$.emps.1.foodNeed",
+     341.27400000000006,
+     344.724
+    ]
+   ]
+  },
+  "reachDiff": [],
+  "reachDiffN": 0,
+  "r2Save": false,
+  "r2Rng": true,
+  "r2Reach": true,
+  "r2Diff": {
+   "n": 10,
+   "groups": {
+    "$.emps.#.inc.ene": 4,
+    "$.emps.#.inc.min": 1,
+    "$.emps.#.inc.ara": 1,
+    "$.emps.#.inc.tuk": 1,
+    "$.emps.#.mods.minMul": 1,
+    "$.emps.#.mods.eneMul": 1,
+    "$.emps.#.mods.araMul": 1
+   },
+   "ex": [
+    [
+     "$.emps.4.inc.ene",
+     460.472802726124,
+     460.6237733626621
+    ],
+    [
+     "$.emps.6.inc.min",
+     23.42793657532701,
+     23.413979141362518
+    ],
+    [
+     "$.emps.6.inc.ene",
+     333.5833977969844,
+     333.4183010472782
+    ],
+    [
+     "$.emps.6.inc.ara",
+     319.2725862873845,
+     319.2429143048043
+    ],
+    [
+     "$.emps.6.inc.tuk",
+     20.01387722749131,
+     20.007066436847527
+    ],
+    [
+     "$.emps.6.mods.minMul",
+     -0.07995515174416454,
+     -0.08013976712877993
+    ],
+    [
+     "$.emps.6.mods.eneMul",
+     0.5509745728866187,
+     0.5506668805789263
+    ],
+    [
+     "$.emps.6.mods.araMul",
+     0.6252674487964174,
+     0.6251136026425712
+    ],
+    [
+     "$.emps.10.inc.ene",
+     2734.2615900283045,
+     2734.2621648705845
+    ],
+    [
+     "$.emps.11.inc.ene",
+     -31.496936085866253,
+     -31.496908875431032
+    ]
+   ]
+  }
+ },
+ "ms": 478184,
+ "final": {
+  "day": 6150,
+  "N": "ec0ab4686fc32dca",
+  "R": "290534f813045418",
+  "R2": "290534f813045418",
+  "rng": [
+   1085040629,
+   1085040629,
+   1085040629
+  ]
+ }
+}

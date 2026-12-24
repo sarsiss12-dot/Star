@@ -1,0 +1,109 @@
+{
+ "src": "ulu-9-s11-m180.save.gz",
+ "pre": 10.5,
+ "post": 60,
+ "pick": {
+  "emp": 9,
+  "sys": 55,
+  "planet": 2,
+  "target": 6,
+  "stale": 407,
+  "fresh": 362,
+  "dist": 395.6507824934719,
+  "before": 9,
+  "after": -1
+ },
+ "to": "sanayi",
+ "setFocus": true,
+ "atLoad": {
+  "N": {
+   "reach": 407,
+   "claim": 9,
+   "enter": {
+    "0": false,
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": true,
+    "5": true,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": true
+   },
+   "supply": {
+    "0": false,
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": true,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": true
+   }
+  },
+  "R": {
+   "reach": 362,
+   "claim": -1,
+   "enter": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true
+   },
+   "supply": {
+    "0": false,
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": true,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+   }
+  },
+  "saveSame": true,
+  "enterDiff": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "supplyDiff": [
+   9
+  ]
+ },
+ "first": {
+  "save": null,
+  "rng": null
+ },
+ "months": [
+  {
+   "day": 5430,
+   "save": true,
+   "rng": true,
+   "claimN": -1,
+   "claimR": -1
+  },
+  {
+   "day": 5460,
+   "save": true,
+   "rng": true,
+   "claimN": 9,
+   "claimR": 9
+  }
+ ]
+}

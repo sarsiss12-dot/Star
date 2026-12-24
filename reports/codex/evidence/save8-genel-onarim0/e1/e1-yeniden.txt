@@ -1,0 +1,10 @@
+PASS (1) tek oyunculu seed 11 orta/6: 36 ay her ay Save8 + RNG birebir
+PASS (1) tek oyunculu seed 23 orta/6: 36 ay her ay Save8 + RNG birebir
+PASS (1) tek oyunculu seed 42 orta/6: 36 ay her ay Save8 + RNG birebir
+PASS (1) tek oyunculu seed 404 ulu/9: 36 ay her ay Save8 + RNG birebir
+PASS (2) MP host (orta/5 + 2 uzak insan, 3 günde bir MP.publish): 36 ay her ay Save8 + RNG birebir
+PASS (3) seed 11: kontrol ay ortası kaydı (gün 315.5) adayda sürdürüldü, 60 gün her yarım gün kontrolün kesintisiz oyunuyla Save8 + RNG birebir; kontrolün kendi yüklemesi gün 316'de ayrıştı (negatif kontrol)
+PASS (3) seed 23: kontrol ay ortası kaydı (gün 315.5) adayda sürdürüldü, 60 gün her yarım gün kontrolün kesintisiz oyunuyla Save8 + RNG birebir; kontrolün kendi yüklemesi gün 316'de ayrıştı (negatif kontrol)
+PASS (3) seed 42: kontrol ay ortası kaydı (gün 315.5) adayda sürdürüldü, 60 gün her yarım gün kontrolün kesintisiz oyunuyla Save8 + RNG birebir; kontrolün kendi yüklemesi gün 316'de ayrıştı (negatif kontrol)
+PASS (4) kontrol Save8 (ulu/9, 60 ay sonu) adayda açılır, yeniden kayıt bayt bayt aynı (ikinci yük de); kontrolün kendi yükle → kaydet'i farklı (negatif kontrol)
+GEÇEN: 9 KALAN: 0

@@ -1,0 +1,9 @@
+=== CB 2026-12-10T18:35:29Z env MP8_SCEN=CB STARS_OUTPUT=/tmp/stars-save8-onarim/mp/aday/CB node tests/browser-mp8.cjs
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":876,"buildMs":1088,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":1220,"buildMs":1368,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":7.5,"p95":20.4,"max":20.4},"longtask":{"n":22,"med":70,"p95":101,"max":136},"heapMB":19,"dom":741,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":76.4,"p95":222.3,"max":222.3},"refresh":{"n":1,"med":5.8,"p95":5.8,"max":5.8},"longtask":{"n":24,"med":88,"p95":161,"max":170},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":17,"dom":734,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":37,"joinErrors":0},"C":{"build":{"n":3,"med":59.9,"p95":222.3,"max":222.3},"refresh":{"n":1,"med":0.9,"p95":0.9,"max":0.9},"longtask":{"n":27,"med":70,"p95":96,"max":101},"builds":3,"deltas":3,"resyncs":0,"minGap":600,"heapMB":18,"dom":743,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":32,"joinErrors":0}}}
+PASS CB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS CB1 geçersiz kampanya yerine üç ay hazırlık alan borsa oyu üç insanı bekler
+PASS CB2 gerçek dokunmalar farklı oy verir; son host kararı tek borsa yasasını uygular
+GEÇEN: 3 KALAN: 0
+EXIT 0

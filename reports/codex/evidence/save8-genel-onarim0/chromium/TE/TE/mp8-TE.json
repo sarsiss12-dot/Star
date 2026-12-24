@@ -1,0 +1,718 @@
+{
+ "results": [
+  {
+   "name": "TE0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde",
+   "status": "PASS",
+   "ms": 10216
+  },
+  {
+   "name": "TE0 fikstür (sentetik, host motoru): B–Z pakt, B istasyonu, C limanı, özel materyal stoğu",
+   "status": "PASS",
+   "ms": 2076
+  },
+  {
+   "name": "TE1 B formu Z'ye: pakt hakkıyla host gerçek değerleri; C aynasında ekonomi yok, B formu ?",
+   "status": "PASS",
+   "ms": 1141
+  },
+  {
+   "name": "TE2 host pakt feshi B formu AÇIKKEN: B ortak hücreleri ≤5 sn ?, mpEcon temiz",
+   "status": "PASS",
+   "ms": 741
+  },
+  {
+   "name": "TE3 B–C paktı → B gerçek formu: istasyon çıkışı, TEKLİF ET → host bekleyen teklif; C kabul → konvoy istasyondan",
+   "status": "PASS",
+   "ms": 5469
+  },
+  {
+   "name": "TE4 ham komutlar: başkasının / yıkılmış istasyonu, metin kimlik → red, Save8 aynı; geçerli istasyon hediyesi → konvoy",
+   "status": "PASS",
+   "ms": 8180
+  }
+ ],
+ "metrics": {
+  "scen": "TE",
+  "conf": {
+   "size": "ulu",
+   "ai": 9,
+   "seed": 11,
+   "months": 0,
+   "guests": 2,
+   "every": 6
+  },
+  "sync": [
+   {
+    "label": "m0",
+    "who": "B",
+    "e": 1,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 879,
+    "buildMs": 930,
+    "diff": [],
+    "leak": []
+   },
+   {
+    "label": "m0",
+    "who": "C",
+    "e": 2,
+    "rev": [
+     2,
+     2
+    ],
+    "mirrorEq": true,
+    "revMs": 988,
+    "buildMs": 1036,
+    "diff": [],
+    "leak": []
+   }
+  ],
+  "cmds": [],
+  "perf": [
+   {
+    "label": "m0",
+    "month": 0,
+    "host": {
+     "monthTick": {
+      "n": 0
+     },
+     "publish": {
+      "n": 3,
+      "med": 9.1,
+      "p95": 9.8,
+      "max": 9.8
+     },
+     "longtask": {
+      "n": 0
+     },
+     "heapMB": 19,
+     "dom": 756,
+     "intervals": 2,
+     "timeouts": 2,
+     "offers": 0,
+     "notes": 0,
+     "inbox": 0,
+     "log": 1,
+     "news": 0
+    },
+    "guests": {
+     "B": {
+      "build": {
+       "n": 2,
+       "med": 35.1,
+       "p95": 35.1,
+       "max": 35.1
+      },
+      "refresh": {
+       "n": 1,
+       "med": 8.3,
+       "p95": 8.3,
+       "max": 8.3
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 18,
+      "dom": 725,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 28,
+      "joinErrors": 0
+     },
+     "C": {
+      "build": {
+       "n": 2,
+       "med": 52.9,
+       "p95": 52.9,
+       "max": 52.9
+      },
+      "refresh": {
+       "n": 1,
+       "med": 2.4,
+       "p95": 2.4,
+       "max": 2.4
+      },
+      "longtask": {
+       "n": 0
+      },
+      "builds": 2,
+      "deltas": 1,
+      "resyncs": 0,
+      "minGap": 600,
+      "heapMB": 16,
+      "dom": 733,
+      "intervals": 3,
+      "timeouts": 1,
+      "notes": 0,
+      "results": 0,
+      "packets": 24,
+      "joinErrors": 0
+     }
+    }
+   }
+  ],
+  "notes": [],
+  "net": {},
+  "resume": {},
+  "relayPid1": 8627,
+  "actualWorld": {
+   "seed": 11,
+   "size": "ulu",
+   "systems": 100,
+   "states": 12
+  },
+  "seats": [
+   {
+    "e": 1,
+    "conn": true
+   },
+   {
+    "e": 2,
+    "conn": true
+   }
+  ],
+  "te": {
+   "E": {
+    "B": 1,
+    "C": 2
+   },
+   "F": {
+    "z": 4,
+    "zName": "Tharrar Lejyonu",
+    "bName": "Saf Akıl Ağı",
+    "cName": "Yeşil Birlik",
+    "home": 41,
+    "st": 87,
+    "t1": 21,
+    "rare": "nul",
+    "strategic": true,
+    "depth": [
+     1,
+     2
+    ]
+   },
+   "te1": {
+    "b": {
+     "level": "pact",
+     "min": "4321",
+     "keys": [
+      4
+     ],
+     "z": 4,
+     "rare": [
+      " Tharrar Lejyonu: yatak yok · depoda var · üretim yok · satışa uygun var",
+      " Tharrar Lejyonu: yatak yok · depoda yok · üretim yok · satışa uygun yok"
+     ]
+    },
+    "real": {
+     "min": 4321,
+     "ene": 3000
+    },
+    "c": {
+     "mp": null,
+     "cells": [
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+     ],
+     "bres": 0,
+     "zres": 0
+    }
+   },
+   "te2": {
+    "ms": 407,
+    "open": true,
+    "held": 2,
+    "builtRev": 3,
+    "rev": 4,
+    "who": "none",
+    "live": 1,
+    "raw": "null"
+   },
+   "te3": {
+    "offer": {
+     "id": 1,
+     "from": 1,
+     "to": 2,
+     "give": [
+      {
+       "t": "freight",
+       "r": "min",
+       "v": 9,
+       "source": 87,
+       "target": 21,
+       "every": 30,
+       "months": 3
+      }
+     ],
+     "want": [
+      {
+       "t": "freight",
+       "r": "ene",
+       "v": 2,
+       "source": 21,
+       "target": 87,
+       "every": 30,
+       "months": 3
+      }
+     ]
+    },
+    "contract": {
+     "id": 1,
+     "a": 1,
+     "b": 2,
+     "gift": false,
+     "once": false,
+     "legs": [
+      [
+       1,
+       87,
+       21,
+       "min",
+       9
+      ],
+      [
+       2,
+       21,
+       87,
+       "ene",
+       2
+      ]
+     ]
+    },
+    "conv": [
+     {
+      "c": 1,
+      "e": 1,
+      "s": 87,
+      "t": 21,
+      "st": "delivered"
+     },
+     {
+      "c": 1,
+      "e": 2,
+      "s": 21,
+      "t": 87,
+      "st": "delivered"
+     },
+     {
+      "c": 1,
+      "e": 1,
+      "s": 87,
+      "t": 21,
+      "st": "moving"
+     },
+     {
+      "c": 1,
+      "e": 2,
+      "s": 21,
+      "t": 87,
+      "st": "moving"
+     }
+    ]
+   },
+   "te4diag": {
+    "snaps": [
+     {
+      "l": "k0",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 16,
+      "pub": 2,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879318265
+     },
+     {
+      "l": "k1",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 17,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879318323
+     },
+     {
+      "l": "a0",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879318865
+     },
+     {
+      "l": "w1",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879321503
+     },
+     {
+      "l": "c0b",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879321578
+     },
+     {
+      "l": "c0a",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879321754
+     },
+     {
+      "l": "c0d",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879321979
+     },
+     {
+      "l": "c1b",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879321996
+     },
+     {
+      "l": "c1a",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879322192
+     },
+     {
+      "l": "c1d",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879322394
+     },
+     {
+      "l": "c2b",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879322431
+     },
+     {
+      "l": "c2a",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879322686
+     },
+     {
+      "l": "c2d",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879322886
+     },
+     {
+      "l": "z",
+      "sha": "73647ec061fc12195792ae3a11039d289e936be8862201eb5b509face395d3e5",
+      "len": 113459,
+      "day": 42.372944000000004,
+      "speed": 0,
+      "rng": 1958112829,
+      "wrev": 18,
+      "pub": 3,
+      "loopErr": 0,
+      "lastErr": null,
+      "month": 1,
+      "modal": false,
+      "t": 1796879323505
+     }
+    ],
+    "diffs": {},
+    "cmds": [
+     {
+      "i": 0,
+      "c": {
+       "kind": "gift",
+       "target": 1,
+       "r": "ene",
+       "v": 20,
+       "source": 87,
+       "port": 41
+      },
+      "cid": "j1_2_dwyx5fh0vn",
+      "rep": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      },
+      "dupOk": true,
+      "same": true,
+      "dupSame": true
+     },
+     {
+      "i": 1,
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": "87",
+       "port": 21
+      },
+      "cid": "j1_6_1j37k9hwb0",
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      },
+      "dupOk": true,
+      "same": true,
+      "dupSame": true
+     },
+     {
+      "i": 2,
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": 87,
+       "port": 87
+      },
+      "cid": "j1_7_4nv6g9fdcd",
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      },
+      "dupOk": true,
+      "same": true,
+      "dupSame": true
+     }
+    ],
+    "root": {
+     "ui": false,
+     "diff": [],
+     "day": [
+      42.372944000000004,
+      42.372944000000004
+     ],
+     "rng": [
+      1958112829,
+      1958112829
+     ]
+    },
+    "warm": [],
+    "powerStacks": {
+     "borderPressure diplomacy.js:36 < influenceAt diplomacy.js:53 < claimOf diplomacy.js:106 < reinforcementThreats main.js:5837 < explorationContext main.js:4617 < humanVisionContext main.js:4648 < reinforcementThreats main.js:5829 < explorationContext main.js:4617 < viewFor research/mp0/mp-core.js:352 <  research/mp0/mp-core.js:433 < pure research/mp0/mp-core.js:420 <  research/mp0/mp-core.js:433": 44,
+     "borderPressure diplomacy.js:36 < influenceAt diplomacy.js:53 < claimOf diplomacy.js:106 < reinforcementThreats main.js:5837 < explorationContext main.js:4617 < aiView ai.js:29 < jointView ai.js:1198 < Object.jointPanel ui.js:26 < Object.p_sistem ui.js:2347 < Object._refreshBody ui.js:2303 <  ui.js:2280 < aiWithPreservedPowerCache ai.js:111": 11,
+     "borderPressure diplomacy.js:36 < influenceAt diplomacy.js:53 < claimOf diplomacy.js:106 < reinforcementThreats main.js:5837 < explorationContext main.js:4617 < humanVisionContext main.js:4648 < reinforcementThreats main.js:5829 < explorationContext main.js:4617 < humanVisionContext main.js:4648 < Object.build research/mp6/mirror.js:29 <  research/mp0/mp-core.js:446 < pure research/mp0/mp-core.js:420": 22,
+     "borderPressure diplomacy.js:36 < influenceAt diplomacy.js:53 < claimOf diplomacy.js:106 < reinforcementThreats main.js:5837 < explorationContext main.js:4617 < humanVisionContext main.js:4648 <  economy-ui.js:99 < Object.read economy-ui.js:90 < Object.known economy-ui.js:99 < Object.planet economy-ui.js:149 < ColonyUI.planet economy-ui.js:168 < Object.p_sistem ui.js:2530": 88,
+     "borderPressure diplomacy.js:36 < influenceAt diplomacy.js:53 < claimOf diplomacy.js:106 < reinforcementThreats main.js:5837 < explorationContext main.js:4617 < humanVisionContext main.js:4648 <  economy-ui.js:99 < Object.read economy-ui.js:90 < Object.known economy-ui.js:99 <  economy-ui.js:101 < Object.read economy-ui.js:90 < Object.colonize economy-ui.js:100": 88
+    }
+   },
+   "te4": {
+    "rows": [
+     {
+      "c": {
+       "kind": "gift",
+       "target": 1,
+       "r": "ene",
+       "v": 20,
+       "source": 87,
+       "port": 41
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      }
+     },
+     {
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": "87",
+       "port": 21
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      }
+     },
+     {
+      "c": {
+       "kind": "gift",
+       "target": 2,
+       "r": "ene",
+       "v": 20,
+       "source": 87,
+       "port": 87
+      },
+      "rep": {
+       "status": "rejected",
+       "code": "bad-params",
+       "detail": null
+      }
+     },
+     {
+      "gone": {
+       "status": "rejected",
+       "code": "rules:rules",
+       "detail": [
+        "Seçilen çıkış limanı gönderenin bilinen ticaret limanı değil"
+       ]
+      }
+     }
+    ],
+    "gift": {
+     "id": 2,
+     "a": 1,
+     "b": 2,
+     "gift": true,
+     "once": true,
+     "legs": [
+      [
+       1,
+       87,
+       21,
+       "ene",
+       20
+      ]
+     ]
+    },
+    "conv": [
+     {
+      "c": 2,
+      "e": 1,
+      "s": 87,
+      "t": 21,
+      "st": "preparing"
+     }
+    ]
+   }
+  },
+  "errors": []
+ }
+}

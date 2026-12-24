@@ -1,0 +1,783 @@
+{
+ "reports/claude/evidence/mp-waron0/regresyon/P-run1/P/stars-host-oyun-ici.sav": {
+  "same": false,
+  "count": 24,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 8,
+   "$.diplomaticInbox.records.#.why": 8,
+   "$.diplomaticInbox.records.#.finished": 8
+  }
+ },
+ "reports/claude/evidence/mp-waron0/regresyon/P-run1/P/stars-misafir-oyun-ici.sav": {
+  "same": false,
+  "count": 43,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.mp": 40,
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "reports/claude/evidence/mp-waron0/regresyon/P/P/stars-host-oyun-ici.sav": {
+  "same": false,
+  "count": 34,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 11,
+   "$.diplomaticInbox.records.#.why": 11,
+   "$.diplomaticInbox.records.#.finished": 11,
+   "$.sys.#.p.#.col.shock": 1
+  }
+ },
+ "reports/claude/evidence/mp-waron0/regresyon/P/P/stars-misafir-oyun-ici.sav": {
+  "same": false,
+  "count": 40,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.mp": 40
+  }
+ },
+ "reports/claude/evidence/war-coalition0/regresyon/P-normal/P/stars-host-oyun-ici.sav": {
+  "same": false,
+  "count": 15,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 5,
+   "$.diplomaticInbox.records.#.why": 5,
+   "$.diplomaticInbox.records.#.finished": 5
+  }
+ },
+ "reports/claude/evidence/war-coalition0/regresyon/P-normal/P/stars-misafir-oyun-ici.sav": {
+  "same": false,
+  "count": 52,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.mp": 40,
+   "$.diplomaticInbox.records.#.status": 4,
+   "$.diplomaticInbox.records.#.why": 4,
+   "$.diplomaticInbox.records.#.finished": 4
+  }
+ },
+ "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m129.save.gz": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m161.save.gz": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/beta-scale0/campaign-isolated/200-16-m30.save": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/beta-scale0/campaign-isolated/300-24-m30.save": {
+  "same": false,
+  "count": 19,
+  "day": true,
+  "groups": {
+   "$.events.inbox.#.uid": 1,
+   "$.events.inbox.#.kind": 1,
+   "$.events.inbox.#.ico": 1,
+   "$.events.inbox.#.pause": 1,
+   "$.events.inbox.#.title": 1,
+   "$.events.inbox.#.sub": 1,
+   "$.events.inbox.#.key": 1,
+   "$.events.inbox.#.born": 1,
+   "$.events.inbox.#.data.from": 1,
+   "$.events.inbox.#.data.to": 1,
+   "$.events.inbox.#.data.give": 1,
+   "$.events.inbox.#.data.want": 1,
+   "$.events.inbox.#.data.born": 1,
+   "$.events.inbox.#.data.expires": 1,
+   "$.events.inbox.#.data.evId": 1,
+   "$.events.inbox.#": 1,
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "reports/codex/evidence/beta-scale0/campaign-isolated/500-32-m30.save": {
+  "same": false,
+  "count": 7,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2,
+   "$.sys.#.q.#.delivery.hold": 1
+  }
+ },
+ "reports/codex/evidence/beta-scale0/campaign/200-16-m30.save": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/beta-scale0/chromium-campaign/200-16-m30.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/beta-scale0/chromium-controlled/200-16-m120.save": {
+  "same": false,
+  "count": 3,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "reports/codex/evidence/beta-scale0/chromium-controlled/200-16-m30.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/beta-scale0/chromium-controlled/300-24-m120.save": {
+  "same": false,
+  "count": 21,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 7,
+   "$.diplomaticInbox.records.#.why": 7,
+   "$.diplomaticInbox.records.#.finished": 7
+  }
+ },
+ "reports/codex/evidence/beta-scale0/chromium-controlled/300-24-m30.save": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/beta-scale0/chromium-controlled/500-32-m30.save": {
+  "same": false,
+  "count": 13,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 4,
+   "$.diplomaticInbox.records.#.why": 4,
+   "$.diplomaticInbox.records.#.finished": 4,
+   "$.sys.#.q.#.delivery.hold": 1
+  }
+ },
+ "reports/codex/evidence/beta-scale0/chromium-safe-candidate/500-16-m120.save": {
+  "same": false,
+  "count": 1,
+  "day": true,
+  "groups": {
+   "$.emps.#._persAt": 1
+  }
+ },
+ "reports/codex/evidence/beta-scale0/compare-fields/200-candidate.save": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/beta-scale0/compare-fields/200-control.save": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/beta-scale0/final-campaign/500-16-m120.save": {
+  "same": false,
+  "count": 1,
+  "day": true,
+  "groups": {
+   "$.emps.#._persAt": 1
+  }
+ },
+ "reports/codex/evidence/beta-scale0/perf2-initial-fields/candidate.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/beta-scale0/perf2-initial-fields/control.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/beta-war-fix0/seed99-diagnosis/100-99-failure.save": {
+  "same": false,
+  "count": 7,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2,
+   "$.emps.#._persAt": 1
+  }
+ },
+ "reports/codex/evidence/mp86/capture-guest-m120.save": {
+  "same": false,
+  "count": 119,
+  "day": true,
+  "groups": {
+   "$.events.inbox.#.uid": 6,
+   "$.events.inbox.#.title": 6,
+   "$.events.inbox.#.sub": 6,
+   "$.events.inbox.#.key": 6,
+   "$.events.inbox.#.born": 6,
+   "$.events.inbox.#.data.from": 6,
+   "$.events.inbox.#.data.want.#.v": 5,
+   "$.events.inbox.#.data.born": 6,
+   "$.events.inbox.#.data.expires": 6,
+   "$.events.inbox.#.data.give.#.t": 2,
+   "$.events.inbox.#.data.want.#": 1,
+   "$.events.inbox.#": 2,
+   "$.diplomaticInbox.records.#.mp": 40,
+   "$.diplomaticInbox.records.#.status": 7,
+   "$.diplomaticInbox.records.#.why": 7,
+   "$.diplomaticInbox.records.#.finished": 7
+  }
+ },
+ "reports/codex/evidence/mp86/capture-host-m120.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/mp86/profile-guest-m120.save": {
+  "same": false,
+  "count": 119,
+  "day": true,
+  "groups": {
+   "$.events.inbox.#.uid": 6,
+   "$.events.inbox.#.title": 6,
+   "$.events.inbox.#.sub": 6,
+   "$.events.inbox.#.key": 6,
+   "$.events.inbox.#.born": 6,
+   "$.events.inbox.#.data.from": 6,
+   "$.events.inbox.#.data.want.#.v": 5,
+   "$.events.inbox.#.data.born": 6,
+   "$.events.inbox.#.data.expires": 6,
+   "$.events.inbox.#.data.give.#.t": 2,
+   "$.events.inbox.#.data.want.#": 1,
+   "$.events.inbox.#": 2,
+   "$.diplomaticInbox.records.#.mp": 40,
+   "$.diplomaticInbox.records.#.status": 7,
+   "$.diplomaticInbox.records.#.why": 7,
+   "$.diplomaticInbox.records.#.finished": 7
+  }
+ },
+ "reports/codex/evidence/mp86/profile-host-m120.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/mp88/hash-native-fresh-ui-after.save.gz": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/mp88/hash-native-fresh-ui-before.save.gz": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/mp88/raw-comparison-first-a.save.gz": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/mp88/raw-comparison-first-b.save.gz": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/mp89/host-hash/ui-after.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/mp89/host-hash/ui-before.save": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/p56-kabul0/perf/girdi/s500-11-m180.save.gz": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/p56-kabul0/perf/girdi/s500-11-siyasi.save.gz": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "reports/codex/evidence/p56-kabul0/perf/girdi/ulu-11-m120.save.gz": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/p61-konsey-borsa-oncelik0/perf/girdi/s500-123-m180-64.save.gz": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "reports/codex/evidence/p62-konsey-dar-kabul0/perf/500-120-yapay-acik.save.gz": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "reports/codex/evidence/p62-konsey-dar-kabul0/perf/500-180-savas-kuyruk6.save.gz": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "reports/codex/evidence/perf-sinir0/100-9-11-m120.save.gz": {
+  "same": false,
+  "count": 16,
+  "day": true,
+  "groups": {
+   "$.events.inbox.#": 1,
+   "$.diplomaticInbox.records.#.status": 5,
+   "$.diplomaticInbox.records.#.why": 5,
+   "$.diplomaticInbox.records.#.finished": 5
+  }
+ },
+ "reports/codex/evidence/stratejik-kaynak-pilot0/perf/etkin-s500-23-m120.save.gz": {
+  "same": false,
+  "count": 9,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 3,
+   "$.diplomaticInbox.records.#.why": 3,
+   "$.diplomaticInbox.records.#.finished": 3
+  }
+ },
+ "reports/codex/evidence/stratejik-talep1/perf/aktif-p3-s500-404-m240.save.gz": {
+  "same": false,
+  "count": 7,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2,
+   "$.emps.#._persAt": 1
+  }
+ },
+ "reports/codex/evidence/ticaret-ai-sonkabul0/kampanya/ulu-404-150.save.gz": {
+  "same": false,
+  "count": 15,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 5,
+   "$.diplomaticInbox.records.#.why": 5,
+   "$.diplomaticInbox.records.#.finished": 5
+  }
+ },
+ "reports/codex/evidence/ticaret-koridor1/vaka/s500-11-90-pr85.save.gz": {
+  "same": false,
+  "count": 3,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "reports/codex/evidence/ticaret-temas0/kampanya/kontrollu/liman-karar-2940.save.gz": {
+  "same": false,
+  "count": 3,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "reports/codex/evidence/ticaret-temas0/kampanya/kontrollu/s500-11-120-aday.save.gz": {
+  "same": false,
+  "count": 6,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 2,
+   "$.diplomaticInbox.records.#.why": 2,
+   "$.diplomaticInbox.records.#.finished": 2
+  }
+ },
+ "reports/codex/evidence/ticari-transit-ilan-gorunurluk0/perf/100-ay120-64.save.gz": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/audit96gd1/campaigns/96G-120-23-before-ortakDon-1080.save": {
+  "same": false,
+  "count": 19,
+  "day": true,
+  "groups": {
+   "$.events.inbox.#.uid": 1,
+   "$.events.inbox.#.kind": 1,
+   "$.events.inbox.#.ico": 1,
+   "$.events.inbox.#.pause": 1,
+   "$.events.inbox.#.title": 1,
+   "$.events.inbox.#.sub": 1,
+   "$.events.inbox.#.key": 1,
+   "$.events.inbox.#.born": 1,
+   "$.events.inbox.#.data.from": 1,
+   "$.events.inbox.#.data.to": 1,
+   "$.events.inbox.#.data.give": 1,
+   "$.events.inbox.#.data.want": 1,
+   "$.events.inbox.#.data.born": 1,
+   "$.events.inbox.#.data.expires": 1,
+   "$.events.inbox.#.data.evId": 1,
+   "$.events.inbox.#": 1,
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "tests/audit96gd2/campaigns/96GD1-240-23-military-3-2100.save": {
+  "same": false,
+  "count": 3,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "tests/fixtures/96f3/96F1-11-ship-2550-1.save": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/fixtures/96f3/96F1-11-turn-2370-1.save": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/fixtures/96f4/42-day-2340.save": {
+  "same": false,
+  "count": 14,
+  "day": true,
+  "groups": {
+   "$.world.feds.#.treasury": 1,
+   "$.world.feds.#.fund.ala": 1,
+   "$.diplomaticInbox.records.#.status": 4,
+   "$.diplomaticInbox.records.#.why": 4,
+   "$.diplomaticInbox.records.#.finished": 4
+  }
+ },
+ "tests/fixtures/96f4/96F1-2026-trade-2460.save": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/fixtures/96f4/96F1-2026-trade-3300.save": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/fixtures/96f4/96F1-404-trade-2760.save": {
+  "same": false,
+  "count": 2,
+  "day": true,
+  "groups": {
+   "$.world.feds.#.treasury": 1,
+   "$.world.feds.#.fund.ala": 1
+  }
+ },
+ "tests/fixtures/96f4/96F1-404-trade-3330.save": {
+  "same": false,
+  "count": 2,
+  "day": true,
+  "groups": {
+   "$.world.feds.#.treasury": 1,
+   "$.world.feds.#.fund.ala": 1
+  }
+ },
+ "tests/fixtures/96h10/seed11-month173-in-transit.save": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/fixtures/96h10/seed11-month228-occupied-colony.save": {
+  "same": false,
+  "count": 4,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1,
+   "$.sys.#.q.#.delivery.hold": 1
+  }
+ },
+ "tests/fixtures/96h8/seed11-month60.save": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/fixtures/96h9/seed11-month66-siege.save": {
+  "same": false,
+  "count": 0,
+  "day": true,
+  "groups": {}
+ },
+ "tests/fixtures/96h9/seed11-month79-escort.save": {
+  "same": false,
+  "count": 57,
+  "day": true,
+  "groups": {
+   "$.emps.#.inc.min": 2,
+   "$.emps.#.inc.ene": 2,
+   "$.emps.#.inc.yiy": 1,
+   "$.emps.#.inc.ala": 2,
+   "$.emps.#.inc.ara": 2,
+   "$.emps.#.inc.etk": 2,
+   "$.emps.#.inc.tuk": 1,
+   "$.emps.#.mods.eneMul": 1,
+   "$.emps.#.mods.dmgMul": 2,
+   "$.emps.#.mods.hullMul": 2,
+   "$.emps.#.mods.capFlat": 2,
+   "$.emps.#.mods.upMul": 1,
+   "$.emps.#.cap": 2,
+   "$.emps.#._prof": 2,
+   "$.emps.#.fleetUp": 1,
+   "$.emps.#._trCache.links.#.a": 1,
+   "$.emps.#._trCache.links.#.key": 1,
+   "$.emps.#._trCache.links.#.vol": 1,
+   "$.emps.#._trCache.links.#.path.#": 5,
+   "$.emps.#._trCache.links.#": 2,
+   "$.emps.#._trCache.n": 1,
+   "$.emps.#._trCache.foreign": 1,
+   "$.emps.#._trCache.vol": 1,
+   "$.emps.#._trCache.ham": 1,
+   "$.emps.#._trCache.mul": 1,
+   "$.emps.#.trade.links.#.a": 1,
+   "$.emps.#.trade.links.#.key": 1,
+   "$.emps.#.trade.links.#.vol": 1,
+   "$.emps.#.trade.links.#.path.#": 5,
+   "$.emps.#.trade.links.#": 2,
+   "$.emps.#.trade.n": 1,
+   "$.emps.#.trade.foreign": 1,
+   "$.emps.#.trade.vol": 1,
+   "$.emps.#.trade.ham": 1,
+   "$.emps.#.trade.mul": 1,
+   "$.emps.#._powC": 1,
+   "$.emps.#._press": 1
+  }
+ },
+ "tests/fixtures/perf2/orta6-s404-m60.save": {
+  "same": false,
+  "count": 3,
+  "day": true,
+  "groups": {
+   "$.diplomaticInbox.records.#.status": 1,
+   "$.diplomaticInbox.records.#.why": 1,
+   "$.diplomaticInbox.records.#.finished": 1
+  }
+ },
+ "tests/fixtures/stars-2210-06.sav.json": {
+  "same": false,
+  "count": 219,
+  "day": true,
+  "groups": {
+   "$.events.minimized": 1,
+   "$.emps.#.inc.min": 12,
+   "$.emps.#.inc.ene": 12,
+   "$.emps.#.inc.yiy": 9,
+   "$.emps.#.inc.ala": 12,
+   "$.emps.#.inc.ara": 12,
+   "$.emps.#.inc.etk": 12,
+   "$.emps.#.inc.tuk": 12,
+   "$.emps.#.mods.militaryBuildMul": 13,
+   "$.emps.#._trAt": 13,
+   "$.emps.#._powAt": 12,
+   "$.emps.#._pressAt": 9,
+   "$.emps.#.cgNeed": 9,
+   "$.emps.#.foodNeed": 9,
+   "$.emps.#._gateAt": 10,
+   "$.emps.#.research": 13,
+   "$.emps.#.emblem": 13,
+   "$.emps.#.ethics.ahl": 12,
+   "$.emps.#._prof": 11,
+   "$.emps.#.fleetUp": 2,
+   "$.W": 1,
+   "$.H": 1,
+   "$.warLedger": 1,
+   "$.settlements": 1,
+   "$.jointOps": 1,
+   "$.viewPrefs": 1,
+   "$.news": 1,
+   "$.diplomaticInbox": 1,
+   "$.construction": 1,
+   "$.commerce": 1,
+   "$.economyHistory": 1
+  }
+ },
+ "tests/fixtures/stars-96b-cargo.sav.json": {
+  "same": false,
+  "count": 12,
+  "day": true,
+  "groups": {
+   "$.W": 1,
+   "$.viewPrefs.dismissedBattles": 1,
+   "$.simulation.wildId": 1,
+   "$.simulation.nests.#": 6,
+   "$.simulation.ruins.#": 2,
+   "$.events.minimized": 1
+  }
+ },
+ "tests/fixtures/stars-96c-cargo.sav.json": {
+  "same": false,
+  "count": 233,
+  "day": true,
+  "groups": {
+   "$.W": 1,
+   "$.viewPrefs.dismissedBattles": 1,
+   "$.simulation.wildId": 1,
+   "$.simulation.nests.#": 6,
+   "$.simulation.ruins.#": 2,
+   "$.events.minimized": 1,
+   "$.emps.#.inc.min": 13,
+   "$.emps.#.inc.ene": 13,
+   "$.emps.#.inc.yiy": 13,
+   "$.emps.#.inc.ala": 13,
+   "$.emps.#.inc.ara": 13,
+   "$.emps.#.inc.etk": 13,
+   "$.emps.#.inc.tuk": 13,
+   "$.emps.#._trAt": 13,
+   "$.emps.#._powAt": 9,
+   "$.emps.#._pressAt": 9,
+   "$.emps.#.fleetAlloyUp": 12,
+   "$.emps.#._trCache.links.#": 2,
+   "$.emps.#._trCache.n": 2,
+   "$.emps.#._trCache.foreign": 2,
+   "$.emps.#._trCache.vol": 2,
+   "$.emps.#._trCache.ham": 2,
+   "$.emps.#._trCache.mul": 2,
+   "$.emps.#._trSig": 12,
+   "$.emps.#.trade.links.#": 2,
+   "$.emps.#.trade.n": 2,
+   "$.emps.#.trade.foreign": 2,
+   "$.emps.#.trade.vol": 2,
+   "$.emps.#.trade.ham": 2,
+   "$.emps.#.trade.mul": 2,
+   "$.emps.#.cgNeed": 12,
+   "$.emps.#.fleetUp": 13,
+   "$.emps.#.adminCost": 12,
+   "$.emps.#.foodNeed": 12,
+   "$.emps.#._trCache.cap": 1,
+   "$.emps.#.trade.cap": 1
+  }
+ }
+}

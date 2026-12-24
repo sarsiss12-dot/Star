@@ -1,0 +1,50 @@
+[
+  {
+    "file": "tests/audit96gd1/campaigns/96G-120-404-before-filo-1440.save",
+    "day": 1440,
+    "sys": 45,
+    "sha256": "3c0889fc1f9eea8b0740ce5564fd6bb24ce20375ad09cca0b56b6038d2b7fb48"
+  },
+  {
+    "file": "tests/audit96gd1/campaigns/96G-120-404-before-ortakDoktrin-1230.save",
+    "day": 1230,
+    "sys": 45,
+    "sha256": "b546c8efd5a4b28819160f41155ee5fba5a89b7fdb0a940484b328c3334999c9"
+  },
+  {
+    "file": "tests/audit96gd1/campaigns/96G-120-404-before-sivilFon-1140.save",
+    "day": 1140,
+    "sys": 45,
+    "sha256": "323717d03391e2d35c15678ede7d61eed21cb3a3a762eb9ca809b810baf62d0e"
+  },
+  {
+    "file": "tests/audit96gd2/campaigns/96GD1-240-23-military-3-2100.save",
+    "day": 2100,
+    "sys": 45,
+    "sha256": "6809f5bfcc2104fc32e8d9620be16d04ab8764224d4fe23d0542a968201019f6"
+  },
+  {
+    "file": "tests/fixtures/96f3/96F1-11-ship-2550-1.save",
+    "day": 2550,
+    "sys": 45,
+    "sha256": "10bb1bbc5473c67eba106766a30a58fb7cded015055bcd98a4a145a747c010df"
+  },
+  {
+    "file": "tests/fixtures/96f3/96F1-11-turn-2370-1.save",
+    "day": 2370,
+    "sys": 45,
+    "sha256": "96c6112f27f2b1dfc4bfc54ded046e4534bcdc265e59dd7599c03771e2e8e602"
+  },
+  {
+    "file": "tests/fixtures/96f3/96F1-11-turn-330-1.save",
+    "day": 330,
+    "sys": 45,
+    "sha256": "3c21d3cf2c63c0617d64c42ea38ccacb84c08e60883f13dde9acf7c41ca68f1e"
+  },
+  {
+    "file": "tests/fixtures/96f3/96F1-11-turn-450-1.save",
+    "day": 450,
+    "sys": 45,
+    "sha256": "326242270219fbd4997e67723941a079d1bc9b1c549d762fefbe33ded59d6973"
+  }
+]
