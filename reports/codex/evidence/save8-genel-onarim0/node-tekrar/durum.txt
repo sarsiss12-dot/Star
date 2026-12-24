@@ -1,0 +1,24 @@
+aday save8_genel_onarim0_test.js 0-HEDEFLI-AYNI-KAYNAK
+aday mp1_actor_vision_test.js 0 2026-12-10T18:33:55Z
+aday mp73_council_equiv_test.js 0 2026-12-10T18:36:24Z
+aday faz86f_ai_balance_test.js 0 2026-12-10T18:33:55Z
+aday faz86c_3_ai_negotiation_test.js 1 2026-12-10T18:39:19Z
+aday faz89b_daily_campaign_test.js 0 2026-12-10T18:39:27Z
+aday faz86c_4_reciprocal_offers_test.js 0 2026-12-10T18:42:10Z
+aday faz86c_strict_deal_ai_test.js 0 2026-12-10T18:44:31Z
+aday faz95d_identity_test.js 0 2026-12-10T18:46:15Z
+aday faz91b_campaign_observer_test.js 0 2026-12-10T18:44:19Z
+aday faz93d1_navy_campaign_test.js 0 2026-12-10T18:47:19Z
+aday faz96g2_setup_test.js 0 2026-12-10T18:49:38Z
+k0 faz95d_identity_test.js 0 2026-12-10T18:51:43Z
+k0 faz86c_3_ai_negotiation_test.js 0 2026-12-10T18:51:58Z
+k0 faz86c_4_reciprocal_offers_test.js 0 2026-12-10T18:53:37Z
+k0 faz86c_strict_deal_ai_test.js 0 2026-12-10T18:56:00Z
+k0 faz86f_ai_balance_test.js 0 2026-12-10T18:57:49Z
+k0 faz89b_daily_campaign_test.js 0 2026-12-10T19:01:18Z
+k0 faz91b_campaign_observer_test.js 0 2026-12-10T19:04:42Z
+k0 faz93d1_navy_campaign_test.js 0 2026-12-10T19:07:30Z
+k0 faz96g2_setup_test.js 0 2026-12-10T19:09:50Z
+k0 mp1_actor_vision_test.js 0 2026-12-10T19:11:37Z
+k0 mp73_council_equiv_test.js 0 2026-12-10T19:12:35Z
+k0 save8_genel_onarim0_test.js NOT-APPLICABLE

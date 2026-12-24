@@ -1,0 +1,274 @@
+[
+  {
+    "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-11-m4.save.gz",
+    "sha256": "2d85df9253e12f94c12295d656a05ce38d235e94c6d6920fc0aa3eac7239477e",
+    "sys": 100,
+    "emps": 11,
+    "day": 120,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m129.save.gz",
+    "sha256": "6a54f63a62f26d1cde0da8da43bbdec5e22ac173ddfec77d0d95e73c233174e6",
+    "sys": 100,
+    "emps": 12,
+    "day": 3870,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m149.save.gz",
+    "sha256": "3aee5ccd6e839d3d377074623ce0a8d86d4d224ea28f0540914970d3edb8fd16",
+    "sys": 100,
+    "emps": 12,
+    "day": 4470,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m153.save.gz",
+    "sha256": "2c3ccb544870cf1e13c3b81e715000b9141c13ce8fe3dfb38e6a1c7ba5f2e8f3",
+    "sys": 100,
+    "emps": 12,
+    "day": 4590,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ai-ikame1/diagnosis/p45-100-9-99-m161.save.gz",
+    "sha256": "2aab4931ef31cf36bc18baa2243440dbf5a88b959cc55af43e314115dafbaa16",
+    "sys": 100,
+    "emps": 12,
+    "day": 4830,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/beta-scale0/perf2-initial-fields/candidate.save",
+    "sha256": "3c2e28d784013efcdb7a3e60b3ebae4fd6ee0d2e08665c9ad01dde713c63d125",
+    "sys": 45,
+    "emps": 8,
+    "day": 1890,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/beta-scale0/perf2-initial-fields/control.save",
+    "sha256": "d209d0e4728dd6a2b2df97b28240f7ae4d685d90d8c9fc2ddde20afcec133fd9",
+    "sys": 45,
+    "emps": 8,
+    "day": 1890,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/beta-war-fix0/seed99-diagnosis/100-99-failure.save",
+    "sha256": "1d9f965f9180fe37387d96d0ed3905cf17c5010e46c86562a4c2d2322961add5",
+    "sys": 100,
+    "emps": 13,
+    "day": 3900,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp86/capture-guest-m120.save",
+    "sha256": "ffb42a16abda275b73b459c07918d376aa199925494f09e7a95c9b9d9a3b5202",
+    "sys": 45,
+    "emps": 8,
+    "day": 3614.7329999999893,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp86/capture-host-m120.save",
+    "sha256": "91f8fc1445db49a60e92dd7c35bdf5118c13155793fde7a009ff588b91a0de63",
+    "sys": 45,
+    "emps": 8,
+    "day": 3614.7329999999893,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp86/profile-guest-m120.save",
+    "sha256": "c6a1f18a1806663fe891ab29e18c8293b3a39d243befb9e931c35041443ea0c3",
+    "sys": 45,
+    "emps": 8,
+    "day": 3601.361599999986,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp86/profile-host-m120.save",
+    "sha256": "00a2164c20d460f4e15a911531c821dbb48b961ad89e196fc7817ef492f01d7e",
+    "sys": 45,
+    "emps": 8,
+    "day": 3601.361599999986,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp88/hash-native-fresh-ui-after.save.gz",
+    "sha256": "9f5381a5f43347aeaaf21506bc217f568eec79cca984a0adbd1cd119d5b532db",
+    "sys": 45,
+    "emps": 8,
+    "day": 3616.7329999999893,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp88/hash-native-fresh-ui-before.save.gz",
+    "sha256": "7da43a2a5096b7c9995463a103cdb1e7640f8295a5a2045f48af1baf021b3010",
+    "sys": 45,
+    "emps": 8,
+    "day": 3616.7329999999893,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp88/raw-comparison-first-a.save.gz",
+    "sha256": "d79df1d5b20ee553f114ad6594fbd9602f7af7d1bc5177ab71e3738ff2f60982",
+    "sys": 45,
+    "emps": 8,
+    "day": 3617.2329999999893,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/mp88/raw-comparison-first-b.save.gz",
+    "sha256": "d00cf6ffbfd16fd2f45f813bc95483f36897ae1157c97f1e2486ad5bb890342b",
+    "sys": 45,
+    "emps": 8,
+    "day": 3617.2329999999893,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/p56-kabul0/perf/girdi/ulu-11-m120.save.gz",
+    "sha256": "cf3ea900cb1b4326bd9cf41e6584d47aa869377d76dc160535d1efa93dc3b5e4",
+    "sys": 100,
+    "emps": 11,
+    "day": 3600,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/p62-konsey-dar-kabul0/kayit/p58-ulu-123-m6.save.gz",
+    "sha256": "942fcaed02057ca4cffd7a82e3c538f627d900c0faa961cff75888e31f12a5a3",
+    "sys": 100,
+    "emps": 11,
+    "day": 180,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/p62-konsey-dar-kabul0/kayit/p59-ulu-123-m6.save.gz",
+    "sha256": "a2fb55907d8b6ac26a45d730ef562b674ce9c9395878331b2326cc8092710ec5",
+    "sys": 100,
+    "emps": 11,
+    "day": 180,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/perf-sinir0/100-9-11-m120.save.gz",
+    "sha256": "6a243769bc0a535e690fc6901a09e046a079d5ee5094cf2eabcf3d51bdbb4a00",
+    "sys": 100,
+    "emps": 11,
+    "day": 3600,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/perf-sinir0/100-9-11-m3.save.gz",
+    "sha256": "bb448ca3b5cddf015302db6c8455d8efb2e8015970cbef6c80bae3febdf6b887",
+    "sys": 100,
+    "emps": 11,
+    "day": 90,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ticaret-ai-sonkabul0/kampanya/ulu-404-150.save.gz",
+    "sha256": "4f71e5caa572c17cdccd2a2410cf2375beddeeb30f3f78a2cff440f5ce133e0f",
+    "sys": 100,
+    "emps": 13,
+    "day": 4500,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ticari-transit-ilan-gorunurluk0/perf/100-ay120-64.save.gz",
+    "sha256": "f4958d3dd08e2af66def82fcc3e49f787e8129cc58507b4624da194dcce468df",
+    "sys": 100,
+    "emps": 11,
+    "day": 3600,
+    "mirror": false
+  },
+  {
+    "file": "tests/audit96gd1/campaigns/96G-120-23-before-ortakDon-1080.save",
+    "sha256": "a30687e3ff1064b4f7c416eaa8fc512548a86cc8a65099c0fe5605fa6f7aa659",
+    "sys": 45,
+    "emps": 7,
+    "day": 1080,
+    "mirror": false
+  },
+  {
+    "file": "reports/claude/evidence/mp-waron0/regresyon/P-run1/P/stars-host-oyun-ici.sav",
+    "sha256": "1d79ec8db8826c82934196e802a9c69873468368e4fc8a38c8519a8b97a77f36",
+    "sys": 500,
+    "emps": 21,
+    "day": 7134.121560000167,
+    "mirror": false
+  },
+  {
+    "file": "reports/claude/evidence/mp-waron0/regresyon/P-run1/P/stars-misafir-oyun-ici.sav",
+    "sha256": "14955128947b51b501369f62e3dd2fca030a61cd126b77dfba152a072b6f68f8",
+    "sys": 500,
+    "emps": 21,
+    "day": 7134.121560000167,
+    "mirror": false
+  },
+  {
+    "file": "reports/claude/evidence/mp-waron0/regresyon/P/P/stars-host-oyun-ici.sav",
+    "sha256": "2e697193197f74bd8b5b29bf8be4087a6ca9742878c169275c60b9045db76d07",
+    "sys": 500,
+    "emps": 22,
+    "day": 6981.979320000331,
+    "mirror": false
+  },
+  {
+    "file": "reports/claude/evidence/mp-waron0/regresyon/P/P/stars-misafir-oyun-ici.sav",
+    "sha256": "6ea41fcffda7916b6c67c9f58855aed56a22926ab802e78a9c4fbec400cd9624",
+    "sys": 500,
+    "emps": 22,
+    "day": 6981.979320000331,
+    "mirror": false
+  },
+  {
+    "file": "reports/claude/evidence/war-coalition0/regresyon/P-normal/P/stars-host-oyun-ici.sav",
+    "sha256": "9fee3415b3d1b6b6c1f66b908ed68b2b2eacca7f751e24d64ddc47085d11141b",
+    "sys": 500,
+    "emps": 21,
+    "day": 6385.780160000473,
+    "mirror": false
+  },
+  {
+    "file": "reports/claude/evidence/war-coalition0/regresyon/P-normal/P/stars-misafir-oyun-ici.sav",
+    "sha256": "86cdce4f72b679c53df63303dc2ca787ddba20b49d880b624867846c71ea51f1",
+    "sys": 500,
+    "emps": 21,
+    "day": 6385.780160000473,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ai-ikame1/chromium/500-16-11-m120.save.gz",
+    "sha256": "30b15d102f8faccf2307a8fbcaceca5117b6b380504e5802877ddbfb54965164",
+    "sys": 500,
+    "emps": 18,
+    "day": 3600,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/ai-ikame1/chromium/500-16-11-m180.save.gz",
+    "sha256": "bad8c32428e8a77007e7f226b69db81d369179f39b3d9f35c9e7ee69ba5a874e",
+    "sys": 500,
+    "emps": 19,
+    "day": 5400,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/beta-scale0/campaign-isolated/200-16-m0.save",
+    "sha256": "55cc9568f713d666845b2522f1dce9303fc1fde1dbe5e7bc3dcd04a89b1cadaf",
+    "sys": 200,
+    "emps": 18,
+    "day": 0,
+    "mirror": false
+  },
+  {
+    "file": "reports/codex/evidence/beta-scale0/campaign-isolated/200-16-m30.save",
+    "sha256": "805c6ed43fffbac8db06070cb1678d684d465ed18d5bc1c3d5a7c9a8bb42e32f",
+    "sys": 200,
+    "emps": 18,
+    "day": 900,
+    "mirror": false
+  }
+]

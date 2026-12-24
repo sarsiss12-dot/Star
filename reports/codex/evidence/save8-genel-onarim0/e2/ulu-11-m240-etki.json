@@ -1,0 +1,2404 @@
+{
+  "firstNonfinite": {
+    "day": 6690,
+    "name": "Bağımsız Kolonyal Lig (Eshdeth I)",
+    "contact": [
+      false,
+      false
+    ]
+  },
+  "results": [
+    {
+      "day": 7215.5,
+      "N": {
+        "day": 7215.5,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": false,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "a048a3a688f3d45fcc2bc1067870b5c8a15f84a3bd735eb7bb7a0ca05845dc0d"
+      },
+      "R": {
+        "day": 7215.5,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "null",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "null",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "a048a3a688f3d45fcc2bc1067870b5c8a15f84a3bd735eb7bb7a0ca05845dc0d"
+      },
+      "R2": {
+        "day": 7215.5,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "null",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "null",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "a048a3a688f3d45fcc2bc1067870b5c8a15f84a3bd735eb7bb7a0ca05845dc0d"
+      },
+      "sameVision": {
+        "day": 7215.5,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "null",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "null",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": false,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "a048a3a688f3d45fcc2bc1067870b5c8a15f84a3bd735eb7bb7a0ca05845dc0d"
+      },
+      "sameRelation": {
+        "day": 7215.5,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "a048a3a688f3d45fcc2bc1067870b5c8a15f84a3bd735eb7bb7a0ca05845dc0d"
+      }
+    },
+    {
+      "day": 7216,
+      "N": {
+        "day": 7216,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": false,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "68139ff8cf104d8d4971dde72182402c89e631e8f75ff337d49a0b0df056602c"
+      },
+      "R": {
+        "day": 7216,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "null",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "null",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "68139ff8cf104d8d4971dde72182402c89e631e8f75ff337d49a0b0df056602c"
+      },
+      "R2": {
+        "day": 7216,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "null",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "null",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "68139ff8cf104d8d4971dde72182402c89e631e8f75ff337d49a0b0df056602c"
+      },
+      "sameVision": {
+        "day": 7216,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "null",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "null",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": false,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "68139ff8cf104d8d4971dde72182402c89e631e8f75ff337d49a0b0df056602c"
+      },
+      "sameRelation": {
+        "day": 7216,
+        "rng": -1707075182,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": false,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": false,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": false,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 6954.281953000008,
+          "ene": 1380.5407353084595,
+          "yiy": 6623.684426500022,
+          "ala": 2460.510975092379,
+          "ara": 0,
+          "tuk": 4147.964753400013,
+          "etk": 2492.4300000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "68139ff8cf104d8d4971dde72182402c89e631e8f75ff337d49a0b0df056602c"
+      }
+    },
+    {
+      "day": 7230,
+      "N": {
+        "day": 7230,
+        "rng": 989362189,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ],
+          [
+            1498,
+            3,
+            -1,
+            13
+          ]
+        ],
+        "stock": {
+          "min": 6982.342825000008,
+          "ene": 1387.5038658828594,
+          "yiy": 6652.980230500022,
+          "ala": 2473.592985920259,
+          "ara": 0,
+          "tuk": 4165.496649000013,
+          "etk": 2502.7250000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "de3ff05c76acdd7429827a826d9a97cdf07e84ed35807deb7f2d230dfdefb65d"
+      },
+      "R": {
+        "day": 7230,
+        "rng": 989362189,
+        "relations": [
+          {
+            "id": 10,
+            "type": "0.3",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "0.3",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ],
+          [
+            1498,
+            3,
+            -1,
+            13
+          ]
+        ],
+        "stock": {
+          "min": 6982.342825000008,
+          "ene": 1387.5038658828594,
+          "yiy": 6652.980230500022,
+          "ala": 2473.592985920259,
+          "ara": 0,
+          "tuk": 4165.496649000013,
+          "etk": 2502.7250000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "fd850eb6f16146f375c78d8b003187217b7a184399e5f3abb7033a0303f91a24"
+      },
+      "R2": {
+        "day": 7230,
+        "rng": 989362189,
+        "relations": [
+          {
+            "id": 10,
+            "type": "0.3",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "0.3",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ],
+          [
+            1498,
+            3,
+            -1,
+            13
+          ]
+        ],
+        "stock": {
+          "min": 6982.342825000008,
+          "ene": 1387.5038658828594,
+          "yiy": 6652.980230500022,
+          "ala": 2473.592985920259,
+          "ara": 0,
+          "tuk": 4165.496649000013,
+          "etk": 2502.7250000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "fd850eb6f16146f375c78d8b003187217b7a184399e5f3abb7033a0303f91a24"
+      },
+      "sameVision": {
+        "day": 7230,
+        "rng": 989362189,
+        "relations": [
+          {
+            "id": 10,
+            "type": "0.3",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "0.3",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ],
+          [
+            1498,
+            3,
+            -1,
+            13
+          ]
+        ],
+        "stock": {
+          "min": 6982.342825000008,
+          "ene": 1387.5038658828594,
+          "yiy": 6652.980230500022,
+          "ala": 2473.592985920259,
+          "ara": 0,
+          "tuk": 4165.496649000013,
+          "etk": 2502.7250000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "fd850eb6f16146f375c78d8b003187217b7a184399e5f3abb7033a0303f91a24"
+      },
+      "sameRelation": {
+        "day": 7230,
+        "rng": 989362189,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 2
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            949,
+            6,
+            5,
+            null
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ],
+          [
+            1498,
+            3,
+            -1,
+            13
+          ]
+        ],
+        "stock": {
+          "min": 6982.342825000008,
+          "ene": 1387.5038658828594,
+          "yiy": 6652.980230500022,
+          "ala": 2473.592985920259,
+          "ara": 0,
+          "tuk": 4165.496649000013,
+          "etk": 2502.7250000000026
+        },
+        "fronts": 3,
+        "fleets": 115,
+        "sha256": "de3ff05c76acdd7429827a826d9a97cdf07e84ed35807deb7f2d230dfdefb65d"
+      }
+    },
+    {
+      "day": 7275.5,
+      "N": {
+        "day": 7275.5,
+        "rng": 718444801,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            20,
+            6,
+            93,
+            null
+          ],
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            1120,
+            5,
+            -1,
+            33
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 7010.403697000008,
+          "ene": 1394.4677306252356,
+          "yiy": 6682.276034500022,
+          "ala": 2486.6751292425156,
+          "ara": 0,
+          "tuk": 4183.028544600013,
+          "etk": 2513.0200000000027
+        },
+        "fronts": 3,
+        "fleets": 114,
+        "sha256": "fdeedc691fc5f6d4775342457f3d31fe617f4c96496738a0ce5ad90d2253f669"
+      },
+      "R": {
+        "day": 7275.5,
+        "rng": 718444801,
+        "relations": [
+          {
+            "id": 10,
+            "type": "0.6",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "0.6",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            20,
+            6,
+            93,
+            null
+          ],
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            1120,
+            5,
+            -1,
+            33
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 7010.403697000008,
+          "ene": 1394.4677306252356,
+          "yiy": 6682.276034500022,
+          "ala": 2486.6751292425156,
+          "ara": 0,
+          "tuk": 4183.028544600013,
+          "etk": 2513.0200000000027
+        },
+        "fronts": 3,
+        "fleets": 114,
+        "sha256": "d2f729f36d4485b08087567c958ae79b60e911b0977a619d0fb659220895f692"
+      },
+      "R2": {
+        "day": 7275.5,
+        "rng": 718444801,
+        "relations": [
+          {
+            "id": 10,
+            "type": "0.6",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "0.6",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            20,
+            6,
+            93,
+            null
+          ],
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            1120,
+            5,
+            -1,
+            33
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 7010.403697000008,
+          "ene": 1394.4677306252356,
+          "yiy": 6682.276034500022,
+          "ala": 2486.6751292425156,
+          "ara": 0,
+          "tuk": 4183.028544600013,
+          "etk": 2513.0200000000027
+        },
+        "fronts": 3,
+        "fleets": 114,
+        "sha256": "d2f729f36d4485b08087567c958ae79b60e911b0977a619d0fb659220895f692"
+      },
+      "sameVision": {
+        "day": 7275.5,
+        "rng": 718444801,
+        "relations": [
+          {
+            "id": 10,
+            "type": "0.6",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "0.6",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            20,
+            6,
+            93,
+            null
+          ],
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            1120,
+            5,
+            -1,
+            33
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 7010.403697000008,
+          "ene": 1394.4677306252356,
+          "yiy": 6682.276034500022,
+          "ala": 2486.6751292425156,
+          "ara": 0,
+          "tuk": 4183.028544600013,
+          "etk": 2513.0200000000027
+        },
+        "fronts": 3,
+        "fleets": 114,
+        "sha256": "d2f729f36d4485b08087567c958ae79b60e911b0977a619d0fb659220895f692"
+      },
+      "sameRelation": {
+        "day": 7275.5,
+        "rng": 718444801,
+        "relations": [
+          {
+            "id": 10,
+            "type": "NaN",
+            "contact": true,
+            "reverse": "undefined"
+          },
+          {
+            "id": 11,
+            "type": "NaN",
+            "contact": false,
+            "reverse": "undefined"
+          }
+        ],
+        "player": [
+          {
+            "id": 10,
+            "knows": false,
+            "relation": "-100",
+            "war": false,
+            "ally": false
+          },
+          {
+            "id": 11,
+            "knows": true,
+            "relation": "-100",
+            "war": true,
+            "ally": false
+          },
+          {
+            "id": 12,
+            "knows": true,
+            "relation": "0",
+            "war": false,
+            "ally": false
+          }
+        ],
+        "systems": [
+          {
+            "id": 5,
+            "name": "Pyreityr",
+            "seen": true,
+            "visible": false,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 13,
+            "name": "Morlith",
+            "seen": true,
+            "visible": true,
+            "owner": 3,
+            "visiblePorts": 3
+          },
+          {
+            "id": 73,
+            "name": "Xanaedeth",
+            "seen": true,
+            "visible": true,
+            "owner": -1,
+            "visiblePorts": 0
+          },
+          {
+            "id": 82,
+            "name": "Solemir",
+            "seen": true,
+            "visible": false,
+            "owner": 3,
+            "visiblePorts": 0
+          },
+          {
+            "id": 84,
+            "name": "Pyriphor",
+            "seen": true,
+            "visible": true,
+            "owner": 2,
+            "visiblePorts": 0
+          }
+        ],
+        "foreignFleets": [
+          [
+            20,
+            6,
+            93,
+            null
+          ],
+          [
+            75,
+            3,
+            13,
+            null
+          ],
+          [
+            588,
+            3,
+            13,
+            null
+          ],
+          [
+            1120,
+            5,
+            -1,
+            33
+          ],
+          [
+            1209,
+            3,
+            13,
+            null
+          ]
+        ],
+        "stock": {
+          "min": 7010.403697000008,
+          "ene": 1394.4677306252356,
+          "yiy": 6682.276034500022,
+          "ala": 2486.6751292425156,
+          "ara": 0,
+          "tuk": 4183.028544600013,
+          "etk": 2513.0200000000027
+        },
+        "fronts": 3,
+        "fleets": 114,
+        "sha256": "fdeedc691fc5f6d4775342457f3d31fe617f4c96496738a0ce5ad90d2253f669"
+      }
+    }
+  ]
+}

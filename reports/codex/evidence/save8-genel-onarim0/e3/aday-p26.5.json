@@ -1,5 +1,5 @@
 {
- "root": "/tmp/claude-0/s/356252736442/scratchpad/adaywt",
+ "root": "/workspace/Star-save8-onarim",
  "src": {
   "file": "s500-42-180.save.gz",
   "sha": "acd39f23acc2b23d"
@@ -925,7 +925,7 @@
   "r2Reach": true,
   "r2Diff": null
  },
- "ms": 577850,
+ "ms": 6125594,
  "final": {
   "day": 6146.5,
   "N": "bba21bbcf6b3a540",

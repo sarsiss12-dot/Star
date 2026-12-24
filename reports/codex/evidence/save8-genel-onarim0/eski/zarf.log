@@ -1,0 +1,7 @@
+PASS geçersiz sistem sahibi system Save8 ve RNG aynı
+PASS normal stok null empire Save8 ve RNG aynı
+PASS stratejik stok negatif empire Save8 ve RNG aynı
+PASS stratejik stok sayı sınırı empire Save8 ve RNG aynı
+PASS stratejik stok metin empire Save8 ve RNG aynı
+PASS sahte stratejik yatak strategicDeposit Save8 ve RNG aynı
+GEÇEN: 6 KALAN: 0
