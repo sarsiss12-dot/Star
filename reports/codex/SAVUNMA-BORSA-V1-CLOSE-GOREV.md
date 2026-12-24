@@ -1,0 +1,10 @@
+# STARS — SAVUNMA-BORSA-V1-CLOSE
+PR #133, dal codex/stars-savunma-borsa-v1. Bilinen önceki HEAD c3803b277fdf448e4b008674f0fd5675ff291069. AGENTS.md, önceki görev ve kanıtları oku; güncel HEAD'den devam et. Kanıtlanmış işleri tekrarlama.
+## Enerji kalkanı
+Sistem bazlı aç/kapa; sistem sahibi gemileri ve nötronyum yapıları için %30 hasar azaltma; emilen hasar kadar enerji tüketimi, yetersiz enerjide yalnız karşılanabilen koruma. Mavi harita katmanı. Çifte buff, negatif enerji, ücretsiz koruma yok. AI, Save8 ve host otoritesi uyumu.
+## Nötronyum
+Ayrı yüzdesel buff yok. Temel gücü anlamlı artır; sabit savunma eşdeğer maliyetli gemilerden daha avantajlı olsun. Aynı sistemde sınırsız inşa, gerçek maliyet ve kuyruk korunur. Kalkandan yararlanır. Sağ panelde adet/toplam güç/hasar gruplandırılır. Muharebe, yıkım ve fetih doğrulanır.
+## Borsa
+Mevcut sistemi yeniden yazma. AI ilan oluşturma ve değerlendirme sıklığını artır; önemsiz tek seferlik teklifler yerine ekonomik ölçeğe, üretim, rezerv, açık ve fazlaya uygun anlamlı miktarlar; aylık transferlere ağırlık. Özel materyal uyumu ve enerjinin savaş kapasitesini sınırlayan rolü korunur. Spam, kaynak yaratma, sürdürülemez transfer ve CPU yükü önlenir.
+## Kabul
+Önceki sınır/fetih ve Zorpol kanıtlarını koru; etkilenen Save8/RNG N/R/R2, 100/500 sistem, MP host/misafir, eski kayıt uyumu, kaynak muhasebesi, UI ve performans testlerini çalıştır. CPU karşılaştırmasında A/A gürültüsünü ayır. Fiziksel Android, WAN/LAN veya Render yapılmadıysa NOT RUN yaz. Testleri gevşetme. Türkçe sonuç raporu, ham kanıtlar, değişen dosyalar, HEAD ve PASS/KISMEN/FAIL kararı. PROJE-DURUMU ve yol planını güncelle: multiplayer sohbet askıda; sırada kalan saha/özel materyal kabulü, ardından Kültür ve Medeniyet V3. Kültürü bu fazda kodlama. Her gelişmeyi git'e kaydet; mevcut PR/dalda kal. Main merge, Render dağıtımı, yayın ve ücretli işlem yok. Kullanım ekonomisi: hedefli inceleme ve test, gereksiz tam tarama yok.
