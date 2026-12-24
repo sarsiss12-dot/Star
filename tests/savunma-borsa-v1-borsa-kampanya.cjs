@@ -13,6 +13,9 @@ const h=runtime({root,processGlobal:true});
 globalThis.__startSave=save.toString('utf8');
 globalThis.__months=months;
 assert(h.run('deserialize(__startSave)'));
+// Hedefli kol: borsa yasası zorla açılır. Sonuç "doğal" sayılmaz, çıktıya forced:true yazılır.
+const forced=process.env.STARS_FORCE_BORSA==='1';
+if(forced)h.run('G.council.laws.borsaKur=true;if(!Commerce.boardOpen())throw Error("borsa açılamadı")');
 h.run(`G.autoSave=false;G.speed=0;
  var startDay=G.day,marketAt=Commerce.boardOpen()?G.day:null,aiMonths=0,openAiMonths=0, crisisMonths=0, aidMonths=0;
  var summary={review:0,reviewActors:{},route:0,routeBudget:0,posts:{once:0,monthly:0},failedPosts:0,bids:0,counters:0,
@@ -50,6 +53,7 @@ h.run(`G.autoSave=false;G.speed=0;
  summary.neutron=G.sys.reduce((sum,s)=>sum+(s.neutron?.units.length||Number(s.built?.notron_kale!==undefined)),0);
  summary.shields=G.sys.filter(s=>s.built?.yorunge_kalkani!==undefined).length;
 `);
+const saveHash=createHash('sha256').update(h.run('serialize()')).digest('hex');
 const result=JSON.parse(h.run('JSON.stringify({systems:G.sys.length,seed:G.seed,startDay,end:G.day,marketAt,aiMonths,openAiMonths,aidMonths,crisisMonths,rng:RND_STATE,summary})'));
 if(process.env.STARS_PRIVATE_CHECKPOINT)fs.writeFileSync(process.env.STARS_PRIVATE_CHECKPOINT,h.run('serialize()'),{mode:0o600});
-process.stdout.write(JSON.stringify({input:createHash('sha256').update(save).digest('hex'),months,...result})+'\n');
+process.stdout.write(JSON.stringify({input:createHash('sha256').update(save).digest('hex'),months,forced,saveHash,...result})+'\n');

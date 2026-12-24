@@ -85,7 +85,7 @@ test('L3 · süresiz eşleşme: tek ücret, ikinci kabul ret, stok yüklemede, t
   assert.equal(r.m,true);assert.equal(r.mUntil,FOREVER);assert.equal(r.ma,true);
   assert.deepEqual(r.legs.slice().sort(),['ene:20:60:6','min:15:60:6'],'aylık sözleşme koşulları ilandan aynen');assert.equal(r.cSpan,180,'sözleşme 6 ay × 30 gün, süresiz DEĞİL');assert.equal(r.cFinite,true);});
 
-test('L4 · kota: 4 süresiz → 5. ret; 30 günde 6; defter 64; AI süresiz veremez; AI turu 120 gün + aiTalk 210 aynı',()=>{
+test('L4 · kota: 4 süresiz → 5. ret; 30 günde 6; defter 64; AI süresiz veremez; AI turu 120 gün + aiTalk 30',()=>{
   const h=world();
   const r=J(h,`(()=>{const ok=[];for(let i=0;i<4;i++)ok.push(Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:10+i,mode:'once',price:null,days:0}).ok);
     const fifth=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:20,mode:'once',price:null,days:0}).why,fifthFinite=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:20,mode:'once',price:null,days:90}).why;
@@ -103,7 +103,7 @@ test('L4 · kota: 4 süresiz → 5. ret; 30 günde 6; defter 64; AI süresiz ver
   assert.deepEqual(r.ok,[true,true,true,true]);assert.match(r.fifth,/Açık ilan sınırın dolu \(4\)/);assert.match(r.fifthFinite,/Açık ilan sınırın dolu \(4\)/,'süresiz ilanlar kotayı sonlu ilan gibi tutar');
   assert.equal(r.more[0],true);assert.equal(r.more[1],'ok');assert.match(r.recent,/30 günde en çok 6/);
   assert.match(r.ai,/yalnız oyuncunun açık seçimiyle/,'AI süresiz ilan veremez');assert.match(r.full,/defteri dolu \(64\)/);
-  assert.ok(r.ai2.length>=1,'AI turu ilan açtı');assert.ok(r.ai2.every(x=>x.span===120&&!x.f),'AI ilanı 120 gün, sonlu');assert.ok(r.talk.includes(210),'aiTalk = gün + 120 + 90');});
+  assert.ok(r.ai2.length>=1,'AI turu ilan açtı');assert.ok(r.ai2.every(x=>x.span===120&&!x.f),'AI ilanı 120 gün, sonlu');assert.ok(r.talk.includes(30),'aiTalk = gün + 30 (SAVUNMA-BORSA-V1 kadansı; eskiden 120 + 90). Açık ilan varken aynı mal zaten ilan edilmez');});
 
 test('L5 · kapanış kapıları: borsa kapanınca cancelled, sahip ölünce invalid, temas kopunca yabancıdan gizli, iptal yetkisi sürer',()=>{
   const h=world();

@@ -221,7 +221,7 @@ test('C1 · AI aylık SABİT fiyatlı alış ilanı; AI teklif, son onay; iki ar
 
 test('C2 · AI sabit fiyatlı tek seferlik satış ilanı (karşılık açık olan mal); kabulde tek teslim',()=>{
   const h=world();
-  const r=J(h,`(()=>{const a=G.emps[1];a.res.ene=3000;a.inc.ene=0;needy(a);a.aiTalk={'borsa:ala':{until:G.day+999}};
+  const r=J(h,`(()=>{const a=G.emps[1];/* SAVUNMA-BORSA-V1: aylık satış önceliklidir; tek seferlik yol için hiçbir malda aylık net fazla yok */a.res.ene=3000;for(const r of ['ene','min','yiy','tuk'])a.inc[r]=0;needy(a);a.aiTalk={'borsa:ala':{until:G.day+999}};
     Commerce.boardAiTick(a,{routes:96});const L=(G.market?.board?.list||[]).find(L=>L.by===a.id&&L.mode==='once');
     return L?{side:L.side,r:L.r,v:L.v,price:L.price}:null;})()`);
   console.log('C2 '+JSON.stringify(r));
@@ -252,7 +252,7 @@ test('F8 · borsa AI turu kendi rota bütçesiyle çalışır (500/16 kök neden
   assert.ok(grouped.size>=2,'birden çok AI borsa turuna girdi');
   for(const row of grouped.values()){
     assert.equal(row.reduce((sum,n)=>sum+n,0),r.K,'her AI ayda aynı rota payını alır');
-    assert.deepEqual(row,r.scheduled?[6,5,5]:[r.K]);
+    assert.deepEqual(row,r.scheduled?[16,16,16]:[r.K]);
   }});
 
 test('E1 · ihtiyacı olmayan AI alış ilanı açmaz ve borsaKur istemez',()=>{
