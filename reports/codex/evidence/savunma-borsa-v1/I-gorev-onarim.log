@@ -1,0 +1,4 @@
+PASS iki filo, tek tehdit ataması, geçerli rota, elle askıya alma ve Save8/RNG {"a":[11],"b":[],"targets":[11,33],"eta":10,"id":11,"enemy":true}
+PASS bedelli tek onarım, muharebede bekleme ve sonradan alınan hasarı koruma {"q":{"ok":true,"cost":{"min":10,"ala":5},"damage":120,"days":10},"first":true,"duplicate":false,"cost":10,"paused":true,"equal":true,"remaining":25}
+PASS gerçek bedel ve yeni kimlikle bir kez yeniden inşa, devirde otomasyon sona erer {"single":1,"cost":4,"paid":4,"id":1,"next":2,"plan":false}
+PASS salt okuma, güncel ve eski istihbarat, yetkisiz kalkan durumu kapalı {"live":{"neutron":1,"normal":0,"shield":"unknown","power":440,"day":8},"old":{"neutron":1,"normal":0,"shield":"unknown","power":440,"day":8,"stale":true},"unknown":null,"unchanged":true}

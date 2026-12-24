@@ -1,3 +1,14 @@
+# Güncel yol planı — 24 Aralık 2026
+
+| Sıra | İş | Durum |
+|---|---|---|
+| 1 | SAVUNMA-BORSA-V1 saha kabulü ve özel materyal kabulünün kalanı | Teknik aday hazır (taslak PR #133). Fiziksel cihaz, LAN/WAN ve Render sınaması kullanıcıda |
+| 2 | Kültür ve Medeniyet V3 | Sırada. Kodlanmadı, kapsamı ayrı görev belgesiyle açılacak |
+| Askıda | Multiplayer sohbet | Kullanıcı yeniden açana kadar plan dışı |
+
+Aşağıdaki bölümler tarihsel plan kaydıdır.
+
+---
 # 95B sonrası güncel yol haritası — 16 Ekim 2026
 
 95B tamamlandı: üç federasyon türü; kaynak karşılıklı avantajlar; anayasa, kabul/ihraç/seçim ve savaş kararları; açık oyuncu onayı; 12 aylık tür geçişi ve kabulden 120 aylık bekleme; AI'nın bağımsız siyasi kuruluş/yönetimi; kompakt mevcut panel. 78 paket / 4764 başarılı kontrol / 0 kalan / 0 zaman aşımı. Save v8 ve tek 2B kamera korunur. `STARS-GELISTIRME-NOTLARI-2026-10-15.md` aynen korunmuştur.
