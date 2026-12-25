@@ -6275,6 +6275,7 @@ function structTick(dt){
       }
       if(Number.isSafeInteger(w.remoteTask)&&typeof RemoteConstruction!=='undefined')RemoteConstruction.completed(sys,w);
       G._structAt = -1;                     // indeks geçersiz
+      cultureStructDone(e,sys,w.key);
       if (S.sp === 'claim' && sys.owner < 0) territoryOwnerSet(sys, e.id);
       if (S.sp === 'def') sys.def = sysDefense(sys);
       recalcMods(e);

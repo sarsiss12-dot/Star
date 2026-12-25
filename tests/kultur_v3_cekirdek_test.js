@@ -19,7 +19,7 @@ const cult=()=>{const h=world();h.run(STEP+`
 test('T1 · katalog tasarımla birebir: 6 ağaç, 13 uzmanlaşma, 77 düğüm, 15 sentez, 13 nihai güç; doğrulayıcı temiz',()=>{
  const h=runtime();
  const o=J(h,`({n:CULTURE_NODES.length,x:CULTURE_SYNTHESES.length,t:Object.keys(CULTURE_TREES).length,s:Object.keys(CULTURE_SPECS).length,nihai:CULTURE_NODES.filter(x=>x.kind==='nihai').length,issues:CULTURE_ISSUES,live:CULTURE_LIVE_IDS,nodes:CULTURE_NODES,syn:CULTURE_SYNTHESES})`);
- assert.deepEqual([o.t,o.s,o.n,o.x,o.nihai],[6,13,77,15,13]);assert.deepEqual(o.issues,[]);assert.deepEqual(o.live,['I0','I1','IY0','IY1']);
+ assert.deepEqual([o.t,o.s,o.n,o.x,o.nihai],[6,13,77,15,13]);assert.deepEqual(o.issues,[]);for(const id of ['I0','I1','IY0','IY1'])assert.ok(o.live.includes(id),id);
  let src=null;try{src=require('../research/kultur-v3-cekirdek/katalog-cikar.cjs');}catch(e){console.log('  tasarım commit karşılaştırması NOT RUN ('+String(e.message).split('\n')[0].slice(0,80)+')');}
  if(src){assert.deepEqual(o.nodes.map(x=>[x.id,x.tree,x.spec,x.kind,x.n,x.k,x.ay,x.req]),src.nodes.map(x=>[x.id,x.tree,x.spec,x.kind,x.n,x.k,x.ay,x.req]));
   assert.deepEqual(o.syn.map(x=>[x.id,x.trees,x.n,x.k,x.ay]),src.X.map(x=>[x.id,x.trees,x.n,x.k,x.ay]));}
@@ -43,7 +43,7 @@ test('T3 · gelir formülü tasarımın kontrol değerlerini verir; olgun koloni
 test('T4 · satın alma: yetersiz puan, eksik önkoşul, uygulanmamış düğüm, bayat ve çift emir reddedilir; ret hiçbir şeyi değiştirmez',()=>{
  const h=cult();
  const o=J(h,`(()=>{const out={},same=f=>{const a=serialize(),r=RND_STATE,x=f();if(serialize()!==a||RND_STATE!==r)throw Error('ret durumu değiştirdi');return x.code;};
-  cultureState(E);out.az=same(()=>cultureAdopt(E,'I0'));give(200);out.on=same(()=>cultureAdopt(E,'I1'));out.yok=same(()=>cultureAdopt(E,'E0'));out.bilinmez=same(()=>cultureAdopt(E,'ZZ9'));
+  cultureState(E);out.az=same(()=>cultureAdopt(E,'I0'));give(200);out.on=same(()=>cultureAdopt(E,'I1'));out.yok=same(()=>cultureAdopt(E,'D1'));out.bilinmez=same(()=>cultureAdopt(E,'ZZ9'));
   const q=cultureQuote(E,'I0');out.ok=cultureAdopt(E,'I0',q.rev);out.cift=same(()=>cultureAdopt(E,'I0',q.rev));out.yuva=same(()=>cultureAdopt(E,'I1'));
   G.day+=179.5;cultureTick(.5);out.erken=cultureHas(E,'I0');G.day+=.5;cultureTick(.5);out.tam=cultureHas(E,'I0');
   out.bayat=same(()=>cultureAdopt(E,'I1',q.rev));const s=E.culture;out.st=[s.k,s.in,s.out,s.rev,s.jobs.length];
@@ -52,7 +52,7 @@ test('T4 · satın alma: yetersiz puan, eksik önkoşul, uygulanmamış düğüm
 });
 test('T5 · kilitler (şema düzeyi, bütün düğümler test için açık): en çok iki yol, yol başına bir uzmanlaşma, nihai güç, sentez',()=>{
  const h=cult();
- const o=J(h,`(()=>{for(const x of CULTURE_BY_ID.values())CULTURE_LIVE[x.id]='test';const c=id=>{give(1000);return cultureQuote(E,id).blockers.map(b=>b.code);},out={};
+ const o=J(h,`(()=>{for(const x of CULTURE_BY_ID.values()){CULTURE_LIVE[x.id]='test';delete CULTURE_LOCKED[x.id];}const c=id=>{give(1000);return cultureQuote(E,id).blockers.map(b=>b.code);},out={};
   for(const id of ['I0','I1','IY0'])adopt(id);out.IM0=c('IM0');out.IY4=c('IY4');adopt('E0');out.B0=c('B0');out.X03once=c('X03');
   for(const id of ['IY1','IY2','IY4','E1','ET0','ET1','ET2'])adopt(id);out.X03yarim=c('X03');adopt('ET4');out.X03=c('X03');out.X10=c('X10');
   cultureAdopt(E,'IY3');out.yuva=c('X03');G.day+=90;cultureTick(.5);const r=cultureAdopt(E,'X03');out.al=r.ok;out.sentezVarken=c('ET3');
@@ -94,7 +94,7 @@ test('T8 · doldurulan gezegende iş kapanır ve koloni ezilmez; AI habitat ve i
 test('T9 · bildirim: düğüm başına bir uygunluk kartı, ayda en çok bir; tamamlanma kartı; başka devletin olayı görünmez',()=>{
  const h=cult();
  const o=J(h,`(()=>{G.inbox=[];give(500);step(3);const list=()=>G.inbox.filter(n=>n.kind==='kultur').map(n=>n.key),a=list();cultureAdopt(E,'I0');G.day+=180;cultureTick(.5);step(1);const b=list();const A=G.emps[1];cultureState(A).done.push('I0');cultureNote(A,'culture-finished:1:I0','x','y');return {a,b,c:list().length};})()`);
- assert.deepEqual(o.a,['culture-eligible:0:I0']);assert.deepEqual(o.b,['culture-eligible:0:I0','culture-finished:0:I0','culture-eligible:0:I1']);assert.equal(o.c,3);
+ const ilk=['E0','A0','B0'].map(k=>'culture-eligible:0:'+k);assert.deepEqual(o.a,ilk);assert.deepEqual(o.b,[...ilk,'culture-finished:0:I0','culture-eligible:0:I1']);assert.equal(o.c,5);
 });
 test('T10 · kayıt: ortasında kaydedilen benimseme, etüt ve modül aynı sürer; bozuk kültür kaydı reddedilir, dünya değişmez',()=>{
  const h=cult();
@@ -113,7 +113,7 @@ const SIZES={100:{size:'ulu',aiCount:11,seed:404},500:{size:'s500',aiCount:16,se
 const accounts=h=>J(h,`G.emps.filter(e=>e.culture).map(e=>[e.id,e.culture.k,e.culture.in,e.culture.out,e.culture.grow])`);
 for(const [n,months] of [[100,14],[500,4]])test('T11-'+n+' · doğal galakside puan muhasebesi: her ay gelir toplamı = in, k = in − out; kayıt / yükleme sonrası aynı dünya',()=>{
  const h=galaxy(root,{...SIZES[n],culture:true});
- const o=J(h,`(()=>{const sum={};let bad=0;const m0=cultureMonth;cultureMonth=function(){const before=G.emps.map(e=>e.culture?{k:e.culture.k,g:e.culture.grow}:{k:0,g:0});m0();G.emps.forEach((e,i)=>{if(!cultureActor(e))return;const add=cultureIncome(e).total+8*(e.culture.grow-(before[i]?.g||0));sum[e.id]=(sum[e.id]||0)+add;if(e.culture.k!==(before[i]?.k||0)+add)bad++;});};step(${months});cultureMonth=m0;return {bad,ok:G.emps.every(e=>!e.culture||e.culture.in===sum[e.id]&&e.culture.k===e.culture.in-e.culture.out),sys:G.sys.length,p:G.p.culture};})()`);
+ const o=J(h,`(()=>{const sum={},odul={};let bad=0;const m0=cultureMonth,p0=cultureAwardPay;cultureAwardPay=(e,st)=>odul[e.id]=p0(e,st);cultureMonth=function(){const before=G.emps.map(e=>e.culture?{k:e.culture.k,g:e.culture.grow}:{k:0,g:0});m0();G.emps.forEach((e,i)=>{if(!cultureActor(e))return;const add=cultureIncome(e).total+8*(e.culture.grow-(before[i]?.g||0))+(odul[e.id]||0);if(odul[e.id]>8)bad++;sum[e.id]=(sum[e.id]||0)+add;if(e.culture.k!==(before[i]?.k||0)+add)bad++;});};step(${months});cultureMonth=m0;cultureAwardPay=p0;return {bad,ok:G.emps.every(e=>!e.culture||e.culture.in===sum[e.id]&&e.culture.k===e.culture.in-e.culture.out),sys:G.sys.length,p:G.p.culture};})()`);
  assert.equal(o.bad,0);assert.equal(o.ok,true);assert.equal(o.sys,n);
  h.sb.S=h.run('serialize()');const h2=runtime();h2.sb.S=h.sb.S;assert.equal(h2.run('deserialize(S)'),true);h2.run(STEP+'G.autoSave=false;G.speed=0;');
  for(const x of [h,h2])x.run('step(1)');assert.deepEqual(accounts(h2),accounts(h));

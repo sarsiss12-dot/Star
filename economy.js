@@ -732,6 +732,7 @@ function grantResearchTech(e,id,source='research'){
   const state=researchState(e),b=TECHS[id].b;
   e.techs[id]=true;
   state.history[id]={source,year:G.year,month:G.month,day:G.day};
+  cultureAwardTech(e,id,source);
   if(typeof aiPlanEvent==='function')aiPlanEvent(e,'research-completed',{tech:id,source});
   if(!e.ai && TECHS[id].origin){const b=techBenefits(id);say('Uzmanlaşma tamamlandı — '+TECHS[id].n+' · '+[...b.unlocks,...b.effects].join(' · '),'sci');}
   // A grant saves the work already invested, but never creates a second copy.
@@ -1283,6 +1284,7 @@ function colonyBuildTick(dt){
         continue;
       }
       col.b[w.key] = (col.b[w.key]||0) + 1;
+      cultureAwardBuilding(e,sys,pl,w.key);
       sys.def = sysDefense(sys);
       if (pl.owner === 0) say(B.n + ' tamamlandı — ' + (col.name || pl.name), 'win');
     }
@@ -5051,7 +5053,37 @@ const CULTURE_LIVE={
  I0:'İnşa Fizibilitesi: uzaktan inşaat panelinde sahiplik, ulaşım, işletme enerjisi ve toplam süre görünür.',
  I1:'Montaj İskelesi (200 Mineral, 65 Alaşım, 8 ay, ayda 5 Enerji) kurulabilir. İskelede İnşaat Gemisine 60 Mineral ve 20 Alaşım karşılığı bir Modül yüklenir; Modül sonraki projenin aynı tutardaki malzemesini karşılar.',
  IY0:'Yörünge Etüdü: İnşaat Gemisi bilinen uygun gezegeni 30 günde ve 45 Enerjiyle etüt eder.',
- IY1:'Habitat Kur: etüt edilmiş gezegende İnşaat Gemisiyle 12 ayda habitat kurulur. Habitat bilgisi araştırması da gerekir.'};
+ IY1:'Habitat Kur: etüt edilmiş gezegende İnşaat Gemisiyle 12 ayda habitat kurulur. Habitat bilgisi araştırması da gerekir.',
+ /* KÜLTÜR-V3-AĞAÇLAR */
+ E0:'Limanlarını, sözleşmelerini ve gelen yükleri tek listede gösterir. Tedarik Taslağı her kaynakta yerli üretim bedelini mevcut ithalatla karşılaştırır.',
+ A0:'Cephe İncele: savaşta olduğun devletler, filolarının ikmal durumu ve yoldaki takviyelerin varış süresi.',
+ B0:'Araştırma Yetkilerini Gör: özel alan araştırmaları ve kültür projelerinin istediği kamusal teknolojiler.',
+ D0:'Pazarlık Çerçevesi: temas kurduğun her devletle hangi antlaşmanın kimin imzasını beklediği ve engeli.',
+ S0:'Bilgi Yaşını Gör: canlı görüş, keşfedilmiş harita, istihbarat düzeyi ve kamu bilgisi ayrı ayrı.'
+};
+/* Kilitli düğüm nedeni. Kilitli düğüm satın alınamaz; bağımlısı da açılmaz. */
+const CULTURE_LOCKED=(()=>{
+ const out={},put=(why,...ids)=>{for(const id of ids)out[id]=why;};
+ put('Warp Drive bedeli ve boyutsal hareket kararı bekleniyor','BB0','BB1','BB2','BB3');
+ put('Uzak silahların görüş ve hedefleme kararı bekleniyor','AK1','AK2','BS1','BS3');
+ put('Kamusal diplomasi ve gizlilik kararı bekleniyor','D1','DA0','DA1','DA2','DA3','DH0','DH1','DH2','DH3','SH0','SH1','SH2','SH3','SM2');
+ put('Liman kirasının etkisi ve süresi tasarımda belirlenmedi','ET0');
+ put('Gereken Ticari Temsil hazır değil','ET1','ET2','ET3');
+ put('Kuşatma Yükünün hasar değeri tasarımda belirlenmedi','AT1');
+ put('Ele geçirilen sistem zaten ikmal verir; Geçici Deponun ek etkisi tasarımda belirlenmedi','AT3');
+ put('Şerit erişimi ve düşman alanı kuralı bekleniyor','BE3');
+ put('Hazırlanıyor','E1','EF0','EF1','EF2','EF3','A1','AT0','AT2','AK0','AK3','B1','BE0','BE1','BE2','BS0','BS2','IY2','IY3','IM0','IM1','IM2','IM3','S1','SM0','SM1','SM3');
+ put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
+ put('Sentezler sonraki fazda',...Array.from({length:15},(_,i)=>'X'+String(i+1).padStart(2,'0')));
+ return out;
+})();
+/* Özel materyal kapalı dünyada alternatif bedel onaylı değil */
+const CULTURE_STRATEGIC=['BE1','BE2'];
+function cultureLockText(id){
+ if(CULTURE_LOCKED[id])return CULTURE_LOCKED[id];
+ return CULTURE_STRATEGIC.includes(id)&&G.cfg?.strategic!==true?'Özel materyaller bu galakside kapalı; başka bedel onaylanmadı':'';
+}
+function cultureAvailable(id){ return Object.hasOwn(CULTURE_LIVE,id)&&!cultureLockText(id); }
 
 /* Katalog doğrulayıcı: kimlik, tür, bedel, eksik önkoşul, çakışma ve döngü. Boş dizi = geçerli. */
 function cultureCatalogIssues(nodes,syntheses=[]){
@@ -5113,15 +5145,15 @@ function cultureSummit(e,tree){ const st=cultureView(e);return st.done.some(id=>
 
 /* ---- gelir ---- */
 function cultureCapital(e,c){ return c.s===e.home&&e.colonies.find(x=>x.s===e.home)===c; }
+function cultureMatureAt(e,c){
+ const col=G.sys[c.s]?.planets[c.p]?.col;
+ if(!col||!(col.pop>=3)||!(col.stab>=40))return false;
+ const since=cultureView(e).own[c.s+':'+c.p];
+ return cultureCapital(e,c)||since!==undefined&&G.day-since>=360-1e-9;
+}
 function cultureMature(e){
- const own=cultureView(e).own;let n=0,pop=0;
- for(const c of e.colonies){
-  const col=G.sys[c.s]?.planets[c.p]?.col;
-  if(!col||!(col.pop>=3)||!(col.stab>=40))continue;
-  const since=own[c.s+':'+c.p];
-  if(!cultureCapital(e,c)&&!(since!==undefined&&G.day-since>=360-1e-9))continue;
-  n++;pop+=col.pop;
- }
+ let n=0,pop=0;
+ for(const c of e.colonies)if(cultureMatureAt(e,c)){n++;pop+=G.sys[c.s].planets[c.p].col.pop;}
  return {n,pop};
 }
 function cultureIncome(e){
@@ -5140,7 +5172,9 @@ function cultureMonth(){
   st.own=own;
   const inc=cultureIncome(e);let add=inc.total;
   if(st.grow<CULTURE_GROWTH.length&&inc.n>=CULTURE_GROWTH[st.grow]){add+=CULTURE_GROWTH_K;st.grow++;}
+  add+=cultureAwardPay(e,st);
   st.k+=add;st.in+=add;
+  if(st.ops)cultureOpsMonth(e,st);
   if(e.ai===false)cultureEligibleNote(e);
  }
 }
@@ -5154,7 +5188,7 @@ function cultureQuote(e,id){
  if(!cultureActor(e))no('actor','Bu devlet kültür seçemez');
  if(st.done.includes(id)){no('done','Benimsendi');return q;}
  if(st.jobs.some(j=>j.id===id)){no('adopting','Benimseniyor');return q;}
- if(!Object.hasOwn(CULTURE_LIVE,id))no('unavailable','Henüz uygulanmadı');
+ if(!cultureAvailable(id))no('unavailable','Hazır değil: '+(cultureLockText(id)||'henüz uygulanmadı'));
  const {trees,specs}=culturePaths(e);
  if(x.kind==='sentez'){
   if(x.trees.some(t=>!trees.includes(t))&&trees.length>=2)no('path','İki ana yolun bu sentezi oluşturmuyor');
@@ -5182,14 +5216,15 @@ function cultureTick(dt){
  if(!cultureOn())return;
  const now=cultureTick0();
  for(const e of G.emps){
-  const st=e.culture;if(!st||!st.jobs.length&&!st.work.length)continue;
-  if(e.dead){st.jobs=[];st.work=[];continue;}
+  const st=e.culture;if(!st||!st.jobs.length&&!st.work.length&&!st.ops)continue;
+  if(e.dead){st.jobs=[];st.work=[];delete st.ops;continue;}
   if(st.jobs.some(j=>j.due<=now)){
    const ready=st.jobs.filter(j=>j.due<=now).sort((a,b)=>a.due-b.due||(a.id<b.id?-1:1));
    st.jobs=st.jobs.filter(j=>j.due>now);
    for(const j of ready){st.done.push(j.id);st.rev++;cultureNote(e,'culture-finished:'+e.id+':'+j.id,'Benimsendi: '+CULTURE_BY_ID.get(j.id).n,CULTURE_LIVE[j.id]||'');}
   }
   if(st.work.length)cultureWorkTick(e,st,dt);
+  if(st.ops)cultureOpsTick(e,st,dt);
  }
 }
 function cultureEligibleNote(e){
@@ -5331,7 +5366,168 @@ function cultureEnvelopeIssue(d){
   if(!c.own||typeof c.own!=='object'||Array.isArray(c.own)||!Object.entries(c.own).every(([k,v])=>site(k)&&int(v)))return at+'.own';
   if(!Array.isArray(c.sites)||c.sites.length>256||!c.sites.every(site))return at+'.sites';
   if(!Array.isArray(c.work)||c.work.length>256||c.work.some(w=>!w||!['etut','habitat'].includes(w.t)||!site(w.s+':'+w.p)||!Number.isFinite(w.left)||!Number.isFinite(w.tot)||w.tot<=0||w.left<=0||w.left>w.tot))return at+'.work';
+  const extra=cultureTreesIssue(c,d,e);if(extra)return at+extra;
  }
  return null;
 }
 /* END KÜLTÜR-V3-ÇEKİRDEK */
+
+/* ═══ KÜLTÜR-V3-AĞAÇLAR ═══
+   Komut tablosu CULTURE_OPS tek yetkili giriştir (cultureCommand): düğüm benimsenmiş mi, bedel var mı, yer uygun mu burada denetlenir.
+   Süreli işler, depolar ve planlar e.culture.ops listesinde durur; liste yalnız kullanıldığında yazılır. CULTURE_JOBS her kaydın
+   doğrulayıcısı, gün / ay adımı ve kapanma kuralıdır. Tasarımda sayısı olmayan süreler raporda ÖNERİ diye işaretlidir. */
+const CULTURE_OPS={}, CULTURE_JOBS={}, CULTURE_OP_LIMIT=64, CULTURE_NONE=Object.freeze([]);
+function cultureOps(e,t){ const list=cultureOn()&&cultureView(e).ops;return list?t?list.filter(w=>w.t===t):list:CULTURE_NONE; }
+function cultureOpAdd(e,w){ const st=cultureState(e);(st.ops||(st.ops=[])).push(w);return w; }
+function cultureOpEnd(e,w){ const st=e.culture;st.ops=(st.ops||[]).filter(x=>x!==w);if(!st.ops.length)delete st.ops; }
+function cultureOpNote(e,w,title,sub){ cultureNote(e,'culture-op:'+e.id+':'+CULTURE_JOBS[w.t].node+':'+w.t+':'+(w.s??'')+':'+Math.floor(G.day),title,sub); }
+/* Yerel sabotaj (SM1) ile duran tesis */
+function cultureOff(s,key){ return !!s.cOff&&s.cOff[key]>G.day; }
+function cultureBuilt(e,sid,key){ const s=G.sys[sid];return !!s&&s.built?.[key]===e.id&&(s.owner<0||s.owner===e.id)&&!cultureOff(s,key); }
+function cultureSites(e,key){ return cultureOn()?G.sys.filter(s=>cultureBuilt(e,s.id,key)):CULTURE_NONE; }
+function cultureLedger(e,label,sid,fn){ if(typeof EconomyLedger!=='undefined')EconomyLedger.observe(label,'building',fn,sid===undefined?null:{system:sid});else fn(); }
+function cultureGain(e,label,sid,gain){ cultureLedger(e,label,sid,()=>{for(const r in gain)e.res[r]=(e.res[r]||0)+gain[r];}); }
+
+function cultureOpQuote(e,op,a=[]){
+ const O=Object.hasOwn(CULTURE_OPS,op)?CULTURE_OPS[op]:null,no=(why,cost={})=>({ok:false,why,cost});
+ if(!cultureOn())return no('Kültür ve Medeniyet bu galakside kapalı');
+ if(!O||!cultureActor(e)||!Array.isArray(a))return no('Kültür komutu geçersiz');
+ if(!cultureHas(e,O.node))return no('Gereken kültür: '+CULTURE_BY_ID.get(O.node).n);
+ let cost={...(typeof O.cost==='function'?O.cost(e,a):O.cost)},pool=0;
+ const why=O.why(e,a);
+ if(why)return no(why,cost);
+ if(O.adds&&cultureOps(e).length>=CULTURE_OP_LIMIT)return no('En çok '+CULTURE_OP_LIMIT+' kültür işi açık kalabilir',cost);
+ /* IM2: aynı sistemdeki ayrılmış yerel güç enerjinin bir kısmını karşılar */
+ if(O.at&&cost.ene){const w=cultureOps(e,'guc').find(w=>w.s===O.at(e,a));if(w){pool=Math.min(w.have,cost.ene);cost.ene-=pool;if(!cost.ene)delete cost.ene;}}
+ const r=missingStock(e,cost);
+ return r?no(RES[r].n+' yetersiz',cost):{ok:true,why:'',cost,pool};
+}
+function cultureCommand(e,op,a=[]){
+ const q=cultureOpQuote(e,op,a);if(!q.ok)return {ok:false,why:q.why};
+ const O=CULTURE_OPS[op];
+ if(Object.keys(q.cost).length)culturePay(e,q.cost,O.n,O.at?.(e,a));
+ if(q.pool)cultureOps(e,'guc').find(w=>w.s===O.at(e,a)).have-=q.pool;
+ O.run(e,a);
+ return {ok:true,text:O.did||O.n};
+}
+function cultureOpsTick(e,st,dt){
+ for(const w of st.ops.slice()){
+  const J=CULTURE_JOBS[w.t],why=J.lost?.(e,w);
+  if(why){cultureOpEnd(e,w);J.drop?.(e,w);cultureOpNote(e,w,J.n+' kapandı',why);continue;}
+  if(J.wait?.(e,w))continue;
+  if(J.tick){J.tick(e,w,dt);continue;}
+  if(w.left===undefined)continue;
+  w.left-=dt;if(w.left>1e-9)continue;
+  cultureOpEnd(e,w);J.done?.(e,w);
+ }
+}
+function cultureOpsMonth(e,st){ for(const w of st.ops.slice())if(e.culture.ops?.includes(w))CULTURE_JOBS[w.t].month?.(e,w); }
+
+/* ---- tek seferlik olay ödülleri: yalnız kanıtı motorun terminal kaydında olan üç sınıf ---- */
+const CULTURE_AWARDS={tek:4,bina:3,uzay:6}, CULTURE_AWARD_CAP=8;
+function cultureAwardKey(key){
+ const m=typeof key==='string'&&/^(tek|bina|uzay):(\w+)(?::([234]))?$/.exec(key);
+ return !!m&&(m[1]==='tek'?Object.hasOwn(BRANCH,m[2])&&!!m[3]:!m[3]&&(m[1]==='bina'?Object.hasOwn(BUILDINGS,m[2]):['ag','savunma','mega'].includes(m[2])));
+}
+/* Aynı anahtar devlet ömrü boyunca bir kez aday olur; tavana takılan olay devretmez. */
+function cultureAward(e,key){
+ if(!cultureActor(e))return;
+ const st=cultureState(e),ev=st.ev||(st.ev={used:[],pend:[]});
+ if(!ev.used.includes(key)){ev.used.push(key);ev.pend.push(key);}
+}
+function cultureAwardPay(e,st){
+ if(!st.ev?.pend.length)return 0;
+ const seen=new Set();let sum=0;
+ for(const key of st.ev.pend){const c=key.slice(0,key.indexOf(':')),k=CULTURE_AWARDS[c];if(seen.has(c)||sum+k>CULTURE_AWARD_CAP)continue;seen.add(c);sum+=k;}
+ st.ev.pend=[];return sum;
+}
+function cultureAwardTech(e,id,source){
+ const t=TECHS[id];if(cultureOn()&&source==='research'&&t&&t.t>=2&&t.t<=4&&!t.rep)cultureAward(e,'tek:'+t.b+':'+t.t);
+}
+function cultureAwardBuilding(e,sys,pl,key){
+ if(!cultureOn())return;
+ const c=e.colonies.find(c=>c.s===sys.id&&c.p===pl.i);if(c&&cultureMatureAt(e,c))cultureAward(e,'bina:'+key);
+}
+/* Uzay yapısı bitti: olay ödülü ve kültür yapılarının yerel sonucu */
+function cultureStructDone(e,sys,key){
+ if(!cultureOn())return;
+ const S=STRUCTS[key];
+ if(!S.culture){const c=S.mega?'mega':S.sp==='def'||key==='notron_kale'?'savunma':['role','trade','sensor'].includes(S.sp)?'ag':'';if(c)cultureAward(e,'uzay:'+c);return;}
+ for(const w of cultureOps(e,'hedef').filter(w=>w.s===sys.id&&w.k===key))cultureOpEnd(e,w);
+ if(key==='daire')cultureRingSync(e,sys);
+}
+function cultureTreesIssue(c,d,e){
+ if(c.ev!==undefined&&(!c.ev||!Array.isArray(c.ev.used)||!Array.isArray(c.ev.pend)||new Set(c.ev.used).size!==c.ev.used.length||!c.ev.used.every(cultureAwardKey)||
+  new Set(c.ev.pend).size!==c.ev.pend.length||!c.ev.pend.every(k=>c.ev.used.includes(k))))return '.ev';
+ if(c.ops===undefined)return '';
+ if(!Array.isArray(c.ops)||!c.ops.length||c.ops.length>CULTURE_OP_LIMIT+8)return '.ops';
+ const int=v=>Number.isSafeInteger(v)&&v>=0,num=(v,max=1e9)=>Number.isFinite(v)&&v>=0&&v<=max;
+ const x={int,num,sys:i=>int(i)&&i<d.sys.length,planet:(s,p)=>x.sys(s)&&int(p)&&!!d.sys[s].p[p],emp:i=>int(i)&&i<d.emps.length&&i!==e.id};
+ for(const w of c.ops){
+  if(!w||typeof w!=='object'||!Object.hasOwn(CULTURE_JOBS,w.t))return '.ops.t';
+  const J=CULTURE_JOBS[w.t];
+  if(!c.done.includes(J.node)||w.left!==undefined&&!(num(w.left,3600)&&w.left>0)||w.s!==undefined&&!x.sys(w.s)||!J.v(w,x))return '.ops.'+w.t;
+ }
+ return '';
+}
+
+/* ---- salt okunur görünümler: yerelde (misafirde kendi aynasından) hesaplanır, dünyaya yazmaz ---- */
+function cultureFmt(v){ const n=Math.round(v*10)/10;return (n>0?'+':n<0?'−':'')+String(Math.abs(n)).replace('.',','); }
+function cultureReport(e,id){
+ const rows=[],add=(n,v)=>rows.push([n,v]),name=i=>G.sys[i]?.name||'?';
+ if(id==='E0'){
+  const st=typeof Commerce!=='undefined'&&G.commerce?G.commerce:null,open=st?st.contracts.filter(c=>(c.a===e.id||c.b===e.id)&&!Commerce.closed(c)):[];
+  const ports=typeof Commerce!=='undefined'?Commerce.terminals(e):[];
+  add('Limanlar',ports.length?ports.slice(0,8).map(name).join(', ')+(ports.length>8?' +'+(ports.length-8):''):'Yok');
+  for(const c of open.slice(0,12))for(const l of c.legs)add((l.e===e.id?'→ ':'← ')+G.emps[l.e===e.id?l.to:l.e].name,l.v+' '+RES[l.r].n+' · '+name(l.source)+' → '+name(l.target)+(c.once?' · tek sefer':' · '+l.every+' günde bir'));
+  for(const v of st?st.convoys.filter(v=>v.to===e.id&&!Commerce.terminal(v)).slice(0,8):[])add('Gelen konvoy',v.amount+' '+RES[v.r].n+' · '+name(v.at)+' → '+name(v.target));
+  for(const r of ['min','ene','yiy','ala','tuk']){
+   const best=Object.values(BUILDINGS).filter(B=>B.g?.[r]>0&&!B.deposit&&(!B.tech||e.techs[B.tech])).sort((a,b)=>b.g[r]/(b.c.min||1)-a.g[r]/(a.c.min||1))[0];
+   const incoming=open.filter(c=>!c.once).flatMap(c=>c.legs).filter(l=>l.to===e.id&&l.r===r).reduce((n,l)=>n+l.v*30/l.every,0);
+   add('Tedarik Taslağı · '+RES[r].n,'aylık '+cultureFmt(e.inc?.[r]||0)+' · ithalat '+cultureFmt(incoming)+' · yerli: '+(best?best.n+' '+Object.entries(best.c).map(([k,v])=>v+' '+RES[k].n).join(' + ')+' → '+cultureFmt(best.g[r]):'bina yok'));
+  }
+ }else if(id==='A0'){
+  const foes=G.emps.filter(o=>!o.dead&&!o.wild&&e.war?.[o.id]);
+  if(!foes.length)add('Cephe','Savaşta değilsin');
+  for(const o of foes.slice(0,8))add('Cephe · '+o.name,G.sys.filter(s=>s.owner===o.id&&RemoteConstruction.known(e,s)).length+' bilinen sistem');
+  for(const f of G.fleets.filter(f=>f.e===e.id&&f.ships.length&&isArmed(f)).slice(0,12)){const d=supplyDistance(e,f);
+   add(f.name||'Filo #'+f.id,(f.sys>=0?name(f.sys):'yolda → '+name(f.mv?.to))+' · ikmal %'+Math.round(fleetSupply(e,f)*100)+(d?' · hatta '+d+' atlama':' · ikmal noktasında'));}
+  for(const f of G.fleets.filter(f=>f.e===e.id&&f.ships.length&&f.shipment).slice(0,8)){const t=G.fleets.find(x=>x.id===f.shipment.fleet),sid=t?(t.sys>=0?t.sys:t.mv?.to):f.shipment.sys;
+   add('Takviye · '+f.ships.length+' gemi',t||sid!==undefined?(t?t.name||'Filo #'+t.id:name(sid))+' · '+(!f.path.length&&!f.mv?'bekliyor':'~'+Math.ceil(culturePathDays(e,f,f.mv?[f.mv.to,...f.path.filter((v,i)=>i||v!==f.mv.to)]:f.path))+' gün'):'hedef filo yok');}
+ }else if(id==='B0'){
+  for(const [k,n,tech] of [['BE0','Alan Ölç',null],['BE2','Alan Yayıcı',null],['IY1','Habitat Kur','t_habitat']]){
+   const lock=cultureLockText(k),cost=k==='BE0'?1550:k==='BE2'?1850:0,w=cultureOps(e,'olcum').find(w=>w.k===(k==='BE0'?'alan':'kirici'));
+   add(CULTURE_BY_ID.get(k).n+' · '+n,lock?'Kilitli':tech?(e.techs[tech]?'✓ ':'○ ')+TECHS[tech].n:w?Math.floor(w.x)+' / '+cost+' bilim':cost+' bilim');
+  }
+  for(const b in BRANCH){const t=e.rq?.[b]&&TECHS[e.rq[b]];add(BRANCH[b].n,t?t.n+' · '+Math.floor(e.rp[b]||0)+' / '+Math.round(techCost(e,e.rq[b])):'Araştırma seçilmedi');}
+ }else if(id==='D0'){
+  const kinds=[['nap','Saldırmazlık'],['pact','Ticaret'],['ally','İttifak']];
+  const list=G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact?.[o.id]);
+  if(!list.length)add('Temas','Tanıdığın devlet yok');
+  for(const o of list.slice(0,16)){
+   const at=!!e.war?.[o.id];
+   add(o.name,at?'Savaşta · barış için iki tarafın imzası gerekir':kinds.map(([t,n])=>{
+    if(treatyAlreadyActive(e,o,{t}))return n+' ✓';
+    const q=dealValidity({from:e.id,to:o.id,give:[{t}],want:[],born:G.day,expires:G.day+540});
+    return n+': '+(q.ok?o.name+' imzası':q.reasons[0]||'uygun değil');}).join(' · '));
+  }
+ }else if(id==='S0'){
+  const known=G.sys.filter(s=>RemoteConstruction.known(e,s)),live=known.filter(cultureSees(e)).length;
+  add('Canlı görüş',live+' sistem');add('Keşfedilmiş harita',(known.length-live)+' sistem · sahiplik eski olabilir');add('Bilinmeyen',(G.sys.length-known.length)+' sistem');
+  for(const o of G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&e.contact?.[o.id]).slice(0,16)){const n=intelOf(e,o.id);
+   add(o.name,n>0?'istihbarat düzeyi '+n+' · canlı':'yalnız kamu bilgisi (ad, savaş, antlaşma)');}
+  for(const w of cultureOps(e,'kayit'))add('İnceleme · '+name(w.s),Math.floor(G.day-w.d)+' gün önce · '+(w.x.map(cultureFacility).join(', ')||'tesis yok'));
+ }
+ return rows;
+}
+/* Yol süresi (gün): motorun filo hızı ve gerçek hat uzunluğu */
+function culturePathDays(e,f,path){
+ let at=f.sys>=0?G.sys[f.sys]:f,days=0;
+ for(const id of path){const s=G.sys[id];if(!s)break;days+=dist(at,s)/Math.max(.001,fleetSpeed({...f,mv:null,sys:at===f?id:at.id}));at=s;}
+ return days;
+}
+/* Canlı görüş ölçütü; bağlamı bir kez kurar */
+function cultureSees(e){ if(e===G.p)return s=>pVis(s);const v=humanVisionContext(e).visible;return s=>v.has(s.id); }
+function cultureFacility(key){ return STRUCTS[key]?.n||BUILDINGS[key]?.n||key; }
+function cultureRingSync(e,sys){}
+/* END KÜLTÜR-V3-AĞAÇLAR */

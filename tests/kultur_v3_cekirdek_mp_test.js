@@ -26,7 +26,7 @@ test('M1 kültür ayarı yalnız true kabul edilir, dünyaya ve lobi görünüm�
 test('M2 satın alma: aktör kendi devleti, yetersiz puan / uygulanmamış / bayat / tekrar tek etki',()=>{
   assert.match(err(cmd(h,'B',{kind:'culture',node:'I0',rev:0})),/40/);
   h.run('for(const e of [B,C]){const s=cultureState(e);s.k+=200;s.in+=200;}');const c0=h.run('JSON.stringify(C.culture)'),rev=h.run('B.culture.rev');
-  assert.match(err(cmd(h,'B',{kind:'culture',node:'E0',rev})),/engine/);assert.equal(err(cmd(h,'B',{kind:'culture',node:'YOK',rev})),'bad-params');assert.equal(err(cmd(h,'B',{kind:'culture',node:'I0',rev,empire:3})),'bad-params');
+  assert.match(err(cmd(h,'B',{kind:'culture',node:'D1',rev})),/engine/);assert.equal(err(cmd(h,'B',{kind:'culture',node:'YOK',rev})),'bad-params');assert.equal(err(cmd(h,'B',{kind:'culture',node:'I0',rev,empire:3})),'bad-params');
   assert.match(err(cmd(h,'B',{kind:'culture',node:'I0',rev:rev+9})),/yeniden onayla/);assert.equal(h.run('B.culture.k'),200);
   assert.equal(err(cmd(h,'B',{kind:'culture',node:'I0',rev})),'ok');assert.equal(h.run('B.culture.k'),160);
   cmd(h,'B',null,true);assert.equal(h.run('B.culture.k'),160,'aynı cid');assert.notEqual(err(cmd(h,'B',{kind:'culture',node:'I0',rev})),'ok');assert.equal(h.run('B.culture.k+":"+B.culture.jobs.length'),'160:1');
