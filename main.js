@@ -5255,6 +5255,7 @@ function dailyTick(dt){
     if(G.fleets.some(f=>f.defenseOrder?.active))fleetDefenseTick();
   }
   fleetAutoReinforceTick();
+  cultureTick(dt);   /* KÜLTÜR-V3-ÇEKİRDEK: biten benimseme ve yerinde işler */
 }
 
 /* ---------- TİCARET SAVAŞI ----------
@@ -6007,12 +6008,17 @@ Object.assign(STRUCTS,{
 });
 STRUCTS.yorunge_kalkani={n:'Yörünge Enerji Kalkanı',ico:'◉',c:{min:340,ala:150},ay:10,on:['sys'],
   tech:'f_kalkan1',sp:'def',def:440,d:'Sistem sahibinin gemilerini ve Nötroniyum platformlarını korur. Gelen hasarın %30’una kadarını emer. Emilen her hasar için 1 enerji.'};
+STRUCTS.montaj_iskelesi={n:'Montaj İskelesi',ico:'⊞',c:{min:200,ala:65},ay:8,on:['sys'],g:{ene:-5},culture:'I1',
+  d:'İnşaat Gemisine Modül yükler. Modül, sonraki projenin 60 Mineral ve 20 Alaşımlık malzemesini karşılar. Ayda 5 enerji.'};
+/* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
+function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}
 // Kayıt ve ayna girdilerinde kaynak tüketimi sınırı. Normal inşa kotalarına ek bir oyun kuralı değildir.
 const NEUTRON_RECORD_LIMIT=16384;
 
 function structPlacementIssue(e,sys,key,claimAt){
   if(!e||!sys||!Object.hasOwn(STRUCTS,key))return 'Geçerli yapı veya sistem yok';
   const S=STRUCTS[key];
+  if(S.culture){const issue=cultureStructIssue(e,S.culture);if(issue)return issue;}
   if(key==='kapi'&&G.cfg?.gates===false)return 'Bu galakside yıldız kapısı inşası kapalı';
   if(S.tech&&!e.techs[S.tech])return 'Gereken araştırma: '+TECHS[S.tech].n;
   const material=(S.deposit||S.material)&&strategicStructureIssue(e,sys,key);
@@ -6120,10 +6126,11 @@ function structCost(e, key){
 function startStruct(e, sys, key, fleet){
   if (!structAllowed(e, sys, key)) return false;
   if ((STRUCTS[key].tech||fleet) && (!fleet || !G.fleets.includes(fleet) || fleet.e!==e.id || fleet.sys!==sys.id || fleet.mv || fleet.combat || fleet.building!==undefined || !fleet.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)))return false;
-  const c = structCost(e, key);
+  const c = cultureProjectCost(structCost(e, key), fleet);
   for (const r in c) if ((e.res[r]||0) < c[r]) return false;
   if (typeof missingStock === 'function' && missingStock(e, c)) return false;   /* ÖZEL-MATERYAL-EKONOMİSİ.0: imzalı sevkiyata ayrılmış özel materyal */
   for (const r in c) e.res[r] -= c[r];
+  cultureModuleUse(fleet);
   const S = STRUCTS[key];
   const days = Math.round(S.ay * 30 / (1 + (e.mods.buildMul || 0)));
   sys.work = sys.work || [];
@@ -9539,7 +9546,9 @@ function validSaveEnvelope(d){
     fleetIds.add(f.id);
     return false;
   });
-  return badFleet < 0 || loadReject('envelope', 'fleet', 'fl[' + badFleet + ']');
+  if (badFleet >= 0) return loadReject('envelope', 'fleet', 'fl[' + badFleet + ']');
+  const culture = cultureEnvelopeIssue(d);
+  return !culture || loadReject('envelope', 'culture', culture);
 }
 /* 90RC.2: yükleme onay ekranı kayıt metnini dünyaya dokunmadan tanır.
    Ayrıntılı uygulama kapısı yine deserialize/validSaveEnvelope'dur. */
@@ -10892,6 +10901,7 @@ function monthTick0(){
   updateVision();
   // yapay zekâ — her ay bir imparatorluk (yük dağıtımı)
   const ais = G.emps.filter(e=>e.ai && !e.dead);
+  cultureMonth();
   for (const e of ais) aiTurn(e);
   // Kapalı rastgele olaylar daha önceki hikâye bölümlerini de göstermez.
   if (G.cfg && G.cfg.randomEvents === false && G.chainQueue && G.chainQueue.length)

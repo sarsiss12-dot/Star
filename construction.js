@@ -21,11 +21,12 @@ const RemoteConstruction = {
     const placement=structPlacementIssue(e,s,key);
     if(placement)return no(placement);
     if(key!=='notron_kale'&&Object.values(this.state().queues).flat().some(t=>t.system===sid&&t.key===key&&t.state!=='building'))return no('Bu yapı için zaten bir görev var');
-    const cost=structCost(e,key),afford=Object.keys(cost).every(k=>(e.res[k]||0)>=cost[k]);
+    const cost=cultureProjectCost(structCost(e,key),f),afford=Object.keys(cost).every(k=>(e.res[k]||0)>=cost[k]);
     if(!afford)return no('Kaynaklar yetersiz');
     const start=from??(f.mv?f.mv.to:f.sys),path=route?this.route(e,f,s,start):null;
     if(route&&!path)return no('Güvenli, ikmalli ve erişilebilir rota yok');
-    return {ok:true,cost,path,why:'Kaynaklar varışta, inşaat başladığında harcanır',...(info?{info}:{})};
+    const plan=route&&cultureFeasibility(e,f,s,key,path),note=[info,plan].filter(Boolean).join(' · ');
+    return {ok:true,cost,path,why:'Kaynaklar varışta, inşaat başladığında harcanır',...(note?{info:note}:{})};
   },
   enqueue(f,sid,key){
     const st=this.state(),list=this.tasks(f);if(list.length>=this.queueLimit)return {ok:false,why:'Gemi başına en çok 16 görev'};
@@ -56,7 +57,7 @@ const RemoteConstruction = {
      yeni ödeme, hareket ya da kamera motoru yok. Rota SÜRESİ = explorationGraph maliyeti (uzaklık / hız, ikmal cezalı;
      güvensiz / kapalı / ikmalsiz düğüm elenir). Sıradaki işi veya manuel emri kesmez: yalnız boştaki gemi seçilir;
      isteğe bağlı olarak meşgul geminin kuyruğunun sonuna eklenir. */
-  idle(f){return !this.tasks(f).length&&!f.mv&&!f.path.length&&!f.combat&&f.building===undefined&&!f.ships.some(s=>s.busy!==undefined);},
+  idle(f){return !cultureWorkAt(G.emps[f.e],f.sys)&&!this.tasks(f).length&&!f.mv&&!f.path.length&&!f.combat&&f.building===undefined&&!f.ships.some(s=>s.busy!==undefined);},
   eta(e,f,sid,from){const ctx=explorationContext(e);ctx.frontier=new Set(ctx.known);const c=explorationGraph(e,{...f,sys:from,mv:null},ctx).cost[sid];return Number.isFinite(c)?c:null;},
   autoPick(e,sid,key,{queue=false}={}){
     const no=(why,x={})=>({ok:false,why,...x}),s=G.sys[sid];

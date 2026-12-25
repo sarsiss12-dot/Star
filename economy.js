@@ -1395,11 +1395,13 @@ function startColonyTerraform(e, sys, pl){
 /* ═══ HABITAT-KÜLTÜR-HAZIRLIK.0 D7–D8: YENİ HABİTAT ERİŞİMİNİN TEK KAPISI ═══
    Yeni habitat kurma yetkisi gelecekte İnşaat kültürünün (Kültür ve Medeniyet V3) gerçek açılımına bağlanacak. Bu ağaçta kültür
    düğümü / kimliği / şeması yok (V3 tasarım belgesi #117 ağacında bulunamadı); sahte kültür puanı, bedava yetki ya da otomatik hak
-   uydurulmaz → bugün her devlet (oyuncu, AI, MP uzak insan) için kapalı. t_habitat araştırması tek başına yetki VERMEZ; düğüm ve
+   uydurulmaz. t_habitat araştırması tek başına yetki VERMEZ; düğüm ve
    kimliği korunur (t_terra1 önkoşulu). Kurulu habitatlar (pl.hab), nüfus / üretim / Aether ayırıcısı ve habitatsız materyal yolları
-   bu kapıdan geçmez. Kültür bağlanırken yalnız habitatAccess değişir; çağıranlar canBuildNewHabitat / habitatAccess okur. */
+   bu kapıdan geçmez. Çağıranlar canBuildNewHabitat / habitatAccess okur.
+   KÜLTÜR-V3-ÇEKİRDEK: kapı yalnız kültür açık dünyada benimsenmiş IY1 (Yaşam Destek Modülü) ile açılır; kuruluş yerinde süreli iştir. */
 const HABITAT_LOCK_TEXT = 'İnşaat kültürü ile açılacak';
 function habitatAccess(e){
+  if (cultureHas(e, 'IY1')) return {ok:true, why:'', source:'IY1'};
   return {ok:false, why:HABITAT_LOCK_TEXT, source:null};
 }
 function canBuildNewHabitat(e){ return !!e && habitatAccess(e).ok === true; }
@@ -1425,9 +1427,10 @@ function canHabitat(e, sys, pl){
 }
 function buildHabitat(e, sys, pl){
   if (!canHabitat(e, sys, pl)) return false;
-  const c = BUILDINGS.habitat.c;
-  for (const r in c) if (e.res[r] < c[r]) return false;
-  for (const r in c) e.res[r] -= c[r];
+  return cultureHabitat(e, sys, pl).ok;                // etüt + İnşaat Gemisi + süre
+}
+/* Tamamlanan habitat işi → koloni (bedel iş başlarken ödendi) */
+function placeHabitat(e, sys, pl){
   territoryOwnerSet(pl, e.id);
   pl.hab = true;                                       // habitat kolonisi
   /* FAZ 21: kara savaşı altyapısı — shield (0-100) ve garrison.
@@ -4936,3 +4939,399 @@ function siegeStopRows(sys,viewer=G.p){
  return out;
 }
 /* END FIELD-WAR-SIEGE.0 SIEGE */
+/* ═══ KÜLTÜR-V3-ÇEKİRDEK ═══
+   Kaynak tasarım: reports/codex/kultur-medeniyet-v3/ (4c3bdc27). Katalog o belgelerden research/kultur-v3-cekirdek/katalog-cikar.cjs
+   ile çıkarıldı. K / ay değerleri tasarımın ÖNERİ değerleridir. Sistem yalnız cfg.culture===true olan dünyada çalışır; alan yoksa
+   hiçbir kültür alanı yazılmaz, RNG çekilmez. Yalnız CULTURE_LIVE düğümleri satın alınabilir; diğerleri kataloğun gösterimidir. */
+const CULTURE_TREES={ekonomi:{n:'Ekonomi',c:'#e8b04a',ico:'◈'},askeri:{n:'Askerî',c:'#ff7f6b',ico:'⚔'},bilim:{n:'Bilim',c:'#5fd8ef',ico:'✦'},
+ insaat:{n:'İnşaat',c:'#8f9bff',ico:'⌂'},diplomasi:{n:'Diplomasi',c:'#a5dc86',ico:'❖'},istihbarat:{n:'İstihbarat',c:'#c08cf0',ico:'◉'}};
+const CULTURE_SPECS={ET:"Ticari Ağ",EF:"Üretim Finansmanı",AT:"Taarruz",AK:"Kale ve Komuta",BB:"Boyutsal Fizik",BE:"Egzotik Fizik",BS:"Sentetik Zekâ",IY:"Yörünge Yerleşimleri",IM:"Mega Endüstri",DA:"Arabuluculuk",DH:"Siyasi Hegemonya",SH:"Hayalet Ağ",SM:"Örtülü Müdahale"};
+const CULTURE_KINDS={giris:'Yol girişi',ortak:'Ortak',uzmanlik:'Uzmanlaşma',zorunlu:'Zorunlu',istege:'İsteğe bağlı',nihai:'Nihai güç',sentez:'Sentez'};
+/* [kimlik, ağaç, uzmanlaşma|0, tür, ad, K, ay, önkoşullar, tasarım özeti] */
+const CULTURE_NODES=[
+ ["E0","ekonomi",0,"giris","İktisadî Kurumlar",40,6,[],"Liman ve teslim defterini birleştiren görünüm, Tedarik Taslağı komutu seçilen kendi kaynak için maliyeti karşılaştırır. Okuma bedelsiz, ticaretin mevcut maliyetleri yürürlükte."],
+ ["E1","ekonomi",0,"ortak","Tedarik Standartları",60,3,["E0"],"Limana Yedek Uç Belirle, sözleşme imzasında bir yedek kendi rıza zinciriyle rezerve edilir. 20 E ve 10 ET hazırlık, normal yük ve transit ayrı. Yedek sadece hala izinliyse işler."],
+ ["ET0","ekonomi","ET","uzmanlik","Ticari Temsil",90,6,["E1"],"Ticaret Temsilcisi sivil gemisi, 120 M/75 A, 90 gün, 3 E/ay. Temsilcilik Öner bilinen yabancı limana fiziksel varıştan sonra 25 ET ile imzalı, süreli kirayı önerir. Bir gemide bir görev."],
+ ["ET1","ekonomi","ET","zorunlu","Yerleşik Ticaret Heyeti",75,3,["ET0"],"200 M/8 E/ay ofis, temel kirada aynı geminin sürekli beklemesi gerekir. Heyeti Yerleştir ile ev sahibi onaylı ofis 12 ay aynı görevi üstlenir ve gemi başka limana gider."],
+ ["ET2","ekonomi","ET","zorunlu","Ticaret Fuarı",105,6,["ET0"],"Fuar Aç, fiziksel Temsilci ve liman, 60 E/30 TM/20 ET, 60 gün. Ev sahibinin izin verdiği iki imzacı bir süreli karşılıklı açık yük talebi yayımlar."],
+ ["ET3","ekonomi","ET","istege","Ticaret Tahkimi",65,3,["ET0"],"Teslim Teminatı bir sözleşmede 30 ET depo, 6 ay. Gerçek kayıp halinde imzacılar arasındaki teminattan sabit pay çözülür. Savaş veya kaynak üretimi oluşturmaz."],
+ ["ET4","ekonomi","ET","nihai","Galaktik Ticaret Birliği",300,18,["ET1","ET2"],"Aracı Merkez, 900 M/300 A/60 ET, 18 ay, 32 E/ay. Birlik Kur, Kapasite Açıkla, Hat Ayır. Üç imzacılı terminal ve yedek sözleşme hakları açılır."],
+ ["EF0","ekonomi","EF","uzmanlik","Sanayi Finansmanı",90,6,["E1"],"Sanayi Takas Merkezi, 240 M/75 A ve 6 E/ay. Üretim Taahhüdü aynı anda bir gerçek gelecek üretim partisini alıcının seçtiği mal için ayırır. 12 ET imza, fiili çıktı ve konvoy gerekir."],
+ ["EF1","ekonomi","EF","zorunlu","Yük Kaydırma",75,3,["EF0"],"Vardiyayı Değiştir tek kolonide onaylı sanayi binalarının bir bölümünün enerjisini 90 gün için rezerve eder. 40 E başlatma. Ayrılan enerji yoksa düşük öncelikli seçili üretim durur."],
+ ["EF2","ekonomi","EF","zorunlu","Üretim Kalıbı",105,6,["EF0"],"360 M/120 A, 10 E/ay Modüler Döküm. Parti Seç, 90 günde M+E girdisini A veya TM'ye dönüştürür. Örnek 90 M/40 E → 22 A veya 36 TM. Aynı hat bir parti, çıktı tek kez."],
+ ["EF3","ekonomi","EF","istege","Enerji Rezervleri",65,3,["EF0"],"180 M/55 A Akümülatör Sahası, 4 E/ay. Rezerve Et mevcut E'yi ana stoktan harcama dışı bölmeye koyar, ayda en çok 120. Çöz bir kez geri açar."],
+ ["EF4","ekonomi","EF","nihai","Sanayi Konsorsiyumu",300,18,["EF1","EF2"],"1100 M/360 A/80 ET Ürün Merkezi, 18 ay, 40 E/ay. Üretim Programı, Öncelik Ata, Üretim Alımı Teklif Et. İki kendi merkezi ve rızalı yabancı merkez bir programda çalışabilir."],
+ ["A0","askeri",0,"giris","Harekât Okulu",40,6,[],"Cephe İncele bilinen ikmal, hedef ve takviye takvimi önizlemesi. Okuma bedelsiz."],
+ ["A1","askeri",0,"ortak","Sefer Depoları",60,3,["A0"],"220 M/80 A İkmal Deposu, 8 ay/7 E aylık. Yedek Kargo Ata bir cepheye 50 M/30 E yollar, teslim olmadan stok desteği yok."],
+ ["AT0","askeri","AT","uzmanlik","Saldırı Doktrini",90,6,["A1"],"Öncü Grubu duruşu. Bir filoya 30 E/10 A hazırlık, sonraki yasal kuşatmada bedel karşılığı bombardıman ve iniş eşgüdümü."],
+ ["AT1","askeri","AT","zorunlu","Kuşatma Gemisi",75,3,["AT0"],"170 A/170 M gövde, 150 gün/28 E+4 A aylık. Kuşatma Yükü, 40 E/12 A. Gezegendeki kalkan veya yörünge savunması arasında tek hedef, donanma ateşi sınırlı."],
+ ["AT2","askeri","AT","zorunlu","Cephe Komuta Köprüsü",105,6,["AT0"],"340 M/180 A Komuta İskelesi, 10 ay/16 E. Harekâtı Zamanla en çok üç rızalı filoyu bilinen çıkış ve toplanma emrine bağlar, 40 ET/90 gün."],
+ ["AT3","askeri","AT","istege","Hızlı Köprübaşı",65,3,["AT0"],"Meşru işgalden sonra Geçici Depo Aç, 100 M/40 E ve 10 E/ay, 90 gün. Yeni ikmal yalnız bu depo dost elindeyken oluşur."],
+ ["AT4","askeri","AT","nihai","Yıldız Sefer Kuvveti",300,18,["AT1","AT2"],"Taarruz Titanı 1800 A/1200 M, isteğe bağlı 12 AE donanım, 24 ay/220 E+22 A aylık. Cepheyi Aç, Yarma Emri."],
+ ["AK0","askeri","AK","uzmanlik","Bölgesel Savunma",90,6,["A1"],"260 M/130 A Bölge Kontrol İstasyonu, 10 ay/10 E. Savunma Çevresi Seç, kendi üç sisteminden bir savunma planı. 25 ET ve mevcut giriş hakları."],
+ ["AK1","askeri","AK","zorunlu","Yıldız Topu",75,3,["AK0"],"İnşaat Gemisiyle 780 M/360 A, 16 ay, 36 E+4 A/ay. Mevziyi Kur / Destek Yetkisi, ev sistemi korunur, izinli destek 1 fiziksel sıçrama. 65 E+16 A/atış."],
+ ["AK2","askeri","AK","zorunlu","Dağıtık Ateş Ağı",105,6,["AK0"],"400 M/140 A Ateş Rölesi, 12 ay/18 E. İkinci Halka Aç, bir röle + doğrudan izinli canlı gözlemle 2 fiziksel sıçrama. 95 E+22 A/atış."],
+ ["AK3","askeri","AK","istege","Yedek Komutan",65,3,["AK0"],"240 M/110 A Yedek Komuta Gemisi, 120 gün/16 E. Çevreyi Devral 30 ET ile bir kapanan istasyonun bir bölgesel emrini 45 gün tutar. Ateş menzili artırmaz."],
+ ["AK4","askeri","AK","nihai","Kale Şebekesi",300,18,["AK1","AK2"],"1000 M/480 A Kale Kumanda Merkezi, 20 ay/52 E. Müttefik Savunma Daveti, Siper Döngüsü, Öncelikli Hedef."],
+ ["B0","bilim",0,"giris","Bilim Kurumları",40,6,[],"Araştırma Yetkilerini Gör özel alan ve gerekli kamusal teknolojileri ayırır. Salt okuma."],
+ ["B1","bilim",0,"ortak","Deney Ağları",60,3,["B0"],"250 M/65 A Deney İstasyonu, 9 ay/6 E. Saha Deneyi Ata, mevcut Bilim Gemisi ile kendi sisteminde 30 gün/30 E ölçüm. İleri komutlar bu saha raporunu altyapı kontrolü olarak kullanabilir."],
+ ["BB0","bilim","BB","uzmanlik","Boyutsal Fizik",90,6,["B1"],"Warp Drive araştırması 1.400 B + standart fizik II. Uygun filo sağ panelde Warp AÇIK/KAPALI ve hedef seçer. Navigasyon Merkezi 310 M/100 A, 10 ay/9 E. Enerji ve dayanıklılık aşağıda."],
+ ["BB1","bilim","BB","zorunlu","Boyutsal Gözlem",75,3,["BB0"],"360 M/110 A Boyutsal Gözlem İstasyonu, 10 ay/12 E. Hedef Ölç kendi veya izinli gözlem alanında 15 gün/45 E. Geçerli ölçüm görünür iniş penceresi verir."],
+ ["BB2","bilim","BB","zorunlu","Teleportation",105,6,["BB0"],"Sağ filo paneli Işınlan, haritadan hedef, 30 gün hazırlık, 30 gün toparlanma, 180 gün bekleme. Yetkili enerji, özel mal ve görünür uyarı gerekir."],
+ ["BB3","bilim","BB","istege","Warp Kalibrasyonu",65,3,["BB0"],"950 B + Warp Drive ile ileri ayar. Seyir Profili seçeneklerinden menzil 2,5 D veya enerji katsayısı %15 düşük. Komuta başına seçim, iki avantaj birlikte çalışmaz."],
+ ["BB4","bilim","BB","nihai","Boyutsal Sefer Ağı",300,18,["BB1","BB2"],"950 M/400 A/12 AE, 20 ay/32 E Sefer Çapası. Sefer Penceresi Aç ve Çapaya Geri Çağır."],
+ ["BE0","bilim","BE","uzmanlik","Egzotik Fizik",90,6,["B1"],"Tekillik Laboratuvarı 430 M/150 A, 12 ay/14 E. 1.550 B ile Alan Ölç. Bir sistemde yasal fiziksel alan deney yerini rezerve eder, anında hasar yok."],
+ ["BE1","bilim","BE","zorunlu","Egzotik Madde Döngüsü",75,3,["BE0"],"Depolama Kipi ve İleri Reaktör 450 M/170 A, 12 ay. Bir kip, 50 E/15 M başına bir alan yükü partiler. Stratejik ON'da 1 AE veya 1 N ek girdi siparişe göre."],
+ ["BE2","bilim","BE","zorunlu","Saha Kırıcı",105,6,["BE0"],"1.850 B özel teknoloji, 320 A/200 M/120 gün deney gemisi, 30 E+4 A/ay. Alan Yayıcı Kur, 90 E ve bir yük, 20 gün. Bir sistemde kalkan toparlanması veya sensör açıklığı kiplerinden biri."],
+ ["BE3","bilim","BE","istege","Egzotik Kalkan Hattı",65,3,["BE0"],"380 M/160 A alan perde tesisi, 9 ay/14 E. Perdeyi Dengele, 45 E, 60 gün süreyle bir şerit erişim yavaşlamasını veya düşman alanını hafifletir."],
+ ["BE4","bilim","BE","nihai","Tekillik Kumandası",300,18,["BE1","BE2"],"1000 M/530 A/18 N veya AE merkez, 24 ay/48 E. Çöküntü Alanı Projele, Sığınak Projele, Yönlendir."],
+ ["BS0","bilim","BS","uzmanlik","Sentetik Zekâ",90,6,["B1"],"340 M/120 A Montaj Tesisi, 12 ay/12 E. Montaj Başlat/Durdur, Hedef Nüfus. 110 M/35 A/45 E ve 90 gün/birim. Planet kapasitesi sınır."],
+ ["BS1","bilim","BS","zorunlu","Uzaktan Drone Doktrini",75,3,["BS0"],"460 A/260 M, 180 gün/45 E+6 A/ay Drone Ana Gemisi. Drone Harekâtı, iki fiziksel sıçrama. En çok 6 yük, 40 E+8 A dağıtım, kayıp başına 6 M/4 A/5 E yenileme."],
+ ["BS2","bilim","BS","zorunlu","Nanobot Bakım Zinciri",105,6,["BS0"],"280 A/240 M, 150 gün/22 E Nanobot Onarım Gemisi. Bakım Ata, en çok iki rızalı aynı sistem filosu. Ayda 100 gövde eşdeğeri, her 10 gövde için 8 E/3 M/2 A."],
+ ["BS3","bilim","BS","istege","Sentetik Muhafız",65,3,["BS0"],"260 A/190 M, 135 gün/24 E+4 A aylık Sentetik Muhafız Gemisi. Filoyu/Gemiyi Koru bir hedef seçer, 6 savunma yükü, önleme başına 6 E/2 A."],
+ ["BS4","bilim","BS","nihai","Kolektif Makine Bilinci",300,18,["BS1","BS2"],"Leviathan, Sentetik Evrim, Kolektif Bilinç Çekirdeği ve Makine Sürü Doktrini. Evrimi Başlat, Çekirdeğe Bağla, Konuşlandır, Sürü Harekâtını Planla. Bedeller aşağıda."],
+ ["I0","insaat",0,"giris","Kamu İşleri",40,6,[],"İnşa Fizibilitesi sahibi, ulaşım, fiili enerji ve zaman tahminini İnşaat Gemisi panelinde gösterir. Salt okuma."],
+ ["I1","insaat",0,"ortak","Modüler Yapı",60,3,["I0"],"200 M/65 A, 8 ay/5 E’lik Montaj İskelesi, Modül Taşı. Tek devredilemez parça 60 M/20 A, gerçek proje malzeme bedelinin bu kısmını karşılar. Taşıyıcı yoksa modül bekler."],
+ ["IY0","insaat","IY","uzmanlik","Yörünge Yerleşimleri",90,6,["I1"],"Yörünge Etüdü, İnşaat Gemisi bilinen uygun gezegen çevresinde 30 gün/45 E. Yalnız aday etüt eder. Teknik plan normal t_habitat araştırmasını ayrıca ister."],
+ ["IY1","insaat","IY","zorunlu","Yaşam Destek Modülü",75,3,["IY0"],"Habitat Kur. 540 M/180 A, 12 ay/14 E, 2 başlangıç nüfusu, 7 kapasite, mevcut bina limitine uyan 3 başlangıç slotu önerisi. Kurulum sonunda tek koloni."],
+ ["IY2","insaat","IY","zorunlu","Yörünge İkmali",105,6,["IY0"],"Habitat varsa 280 M/100 A, 8 ay/8 E ile Tedarik Düğümü. Acil Stok Ayır, 60 E/40 Y veya tür uygun rezerv. Bağımsız depodan tek kullanım, malzeme oluşmaz."],
+ ["IY3","insaat","IY","istege","Yaşam Dairesi",65,3,["IY0"],"300 M/100 A, 10 ay, 10 E/ay. Daireyi Kur var olan habitatın kapasitesini 7→10, işgücü yeteneği varsa slotu 3→4 açar. Sistem başına bir daire."],
+ ["IY4","insaat","IY","nihai","Yörünge Uygarlığı",300,18,["IY1","IY2"],"1300 M/460 A, 22 ay, 42 E Yörünge Merkezi. Yerleşim Ağı Kur, Nüfus Nakli, Güvenli Mod."],
+ ["IM0","insaat","IM","uzmanlik","Mega Endüstri",90,6,["I1"],"Zincir Proje Etüdü, yıldız/asteroit/tersane kaynaklarını haritalar. 80 E ve iki ayrı uygun inşa hedefi doğrulanır."],
+ ["IM1","insaat","IM","zorunlu","Asteroit Haddehanesi",75,3,["IM0"],"680 M/240 A, 14 ay, 19 E/ay uzay yapısı. Hammadde veya Gövde kipini seç. Öneri 40 M/20 E için 12 A eşdeğeri proje parçası, tek teslim."],
+ ["IM2","insaat","IM","zorunlu","Yıldız Kolektör Alanı",105,6,["IM0"],"900 M/380 A, 18 ay, 16 E bakım. Gücü Tahsis Et mevcut 48 E brütünden en çok 30'u görünür sabit kısıtla yerel projeye ayırır. Dağıtılmayan kaynak genel bütçeye girebilir."],
+ ["IM3","insaat","IM","istege","Yörünge Gemi Havuzu",65,3,["IM0"],"540 M/240 A, 14 ay, 20 E. Mega Projeye Havuz Ayır standart tersanedeki bir uzun gövde işini gerçek ücretiyle alternatif yuvaya alır."],
+ ["IM4","insaat","IM","nihai","Galaktik Sanayi Tezgâhı",300,18,["IM1","IM2"],"1.600 M/760 A, 26 ay/60 E, Mega Sözleşme Planla, Modül Tahsis Et, Kademeli Devreye Al."],
+ ["D0","diplomasi",0,"giris","Diplomatik Kurumlar",40,6,[],"Pazarlık Çerçevesi, mevcut elçi ve müzakere penceresinde kimden hangi imzanın alınacağını gösterir. Salt okuma."],
+ ["D1","diplomasi",0,"ortak","Elçilik Protokolü",60,3,["D0"],"Ortak Gündem Öner. Bir elçi, iki bilinen aktör, 12 ET ve 30 gün. İki ayrı katılım yanıtı, başvuru süresi."],
+ ["DA0","diplomasi","DA","uzmanlik","Arabuluculuk",90,6,["D1"],"Masa Aç, bilinen iki çekişen taraf. 30 ET/60 gün hazırlık, elçi görevde. Statüko, esir/koloni tavizi ve transit için mevcut teklif maddeleri ortak sunulur."],
+ ["DA1","diplomasi","DA","zorunlu","Karşılıklı Güvence",75,3,["DA0"],"Güvence Öner imzacı başına 30 ET veya yasal fiziksel depo, 6 ay. Gerçek ihlalde sonraki anlaşma koşulu doğar. Müdahil otomatik savaşa girmez."],
+ ["DA2","diplomasi","DA","zorunlu","Barış Konferansı",105,6,["DA0"],"Konferans Salonu 360 M/115 A/10 E aylık. Taviz Topla, 50 ET/90 gün, en çok dört aktör ve bir cephe. Dondurma/statüko son kapıda gerçek durumla sınanır."],
+ ["DA3","diplomasi","DA","istege","Ticari Normalleşme",65,3,["DA0"],"Geçiş Taahhüdü, 18 ET/45 gün. Rızalı iki tarafın ayrı transit ve ambargo maddeleri. Fiziksel teslimat başlarsa güvence aşaması etkin."],
+ ["DA4","diplomasi","DA","nihai","Galaktik Barış Kongresi",300,18,["DA1","DA2"],"950 M/240 A/100 ET Kongre Merkezi, 16 ay/26 E. Kongre Çağır, Güvence Paketi Sun, Uygulamayı İzle."],
+ ["DH0","diplomasi","DH","uzmanlik","Siyasi Hegemonya",90,6,["D1"],"Şartlı Ortaklık 25 ET ve 60 gün. Bir aktöre transit, pakt veya kaynak teslimi karşılığında açık siyasi taviz öner. Teklif kendi koşul kapısından geçer."],
+ ["DH1","diplomasi","DH","zorunlu","Yaptırım Koalisyonu",75,3,["DH0"],"Yaptırım Taahhüdü, 40 ET/90 gün. Bilinen hedefe karşı rızalı müttefikler kendi ambargo politikasını değerlendirir. İmzacının halkası ayrılırsa kalanlar bağımsız."],
+ ["DH2","diplomasi","DH","zorunlu","Ültimatom ve Gündem",105,6,["DH0"],"Ültimatom Sun, 55 ET/120 gün. Somut pakt ayrılığı, liman erişimi veya izin iptali talebi. Reddedilirse yalnız açık seçilmiş, daha önce yasal olarak onaylanmış araç yeniden teklif edilir."],
+ ["DH3","diplomasi","DH","istege","Karşı Teşvik",65,3,["DH0"],"Rakip Pakete Yanıt, 20 ET ve eldeki doğrulanmış teklif teminatı. Yeni masada 60 gün boyunca transit veya teslim tercihi."],
+ ["DH4","diplomasi","DH","nihai","Galaktik Güç Mutabakatı",300,18,["DH1","DH2"],"1.050 M/270 A/110 ET Misyon Merkezi, 18 ay/30 E. Blok Çağır, Yönümü Açıkla, Destek/Barış Paketi."],
+ ["S0","istihbarat",0,"giris","İstihbarat Dairesi",40,6,[],"Bilgi Yaşını Gör olası gözlem, canlı tespit ve kamu bilgisini aynı listede ayırır. Salt okuma."],
+ ["S1","istihbarat",0,"ortak","İstihbarat Hücreleri",60,3,["S0"],"210 M/70 A, 8 ay ve 5 E'lik Eğitim Bürosu. İnceleme Ata, 15 ET/60 gün, bir görünür hedefe mevcut ajan kaynağını bağlar. Ajan gözlem ve karşı istihbaratı aynı anda üstlenmez."],
+ ["SH0","istihbarat","SH","uzmanlik","Hayalet Ağ",90,6,["S1"],"180 A/150 M/105 gün, 17 E aylık Sızma Gemisi. Sessiz Seyir AÇIK/KAPALI, 25 E açma, +8 E/ay. Hafif ve ayrı görevli filo."],
+ ["SH1","istihbarat","SH","zorunlu","Gizli Gözetleme",75,3,["SH0"],"Dinleme Rölesi Bırak, Sızma Gemisi ve 110 M/40 A, 45 gün/6 E. Sahipsiz veya rızalı sabit bir düğümde bir canlı yerel kanalı sınırlı süre dinler."],
+ ["SH2","istihbarat","SH","zorunlu","Sensör Mücadelesi",105,6,["SH0"],"360 M/140 A, 12 ay ve 15 E'lik izleme dizisi. Tarama Darbesi 65 E, 20 gün, dost haklı bir sistem çevresinde kısa tespit eşiği açar. Sinyal Bastır başka bir anda yasal çatışmada 75 E."],
+ ["SH3","istihbarat","SH","istege","Düşük İmza Konvoy Koruması",65,3,["SH0"],"Sahte İz Çek Sızma Gemisiyle 45 E ve 10 M, 30 gün. Gerçek konvoydan uzakta süreli yanlış tehdit işareti. Yük, kimlik veya geçiş hakkı değişmez."],
+ ["SH4","istihbarat","SH","nihai","Sessiz Koridor Ağı",300,18,["SH1","SH2"],"980 M/360 A/50 ET Ağ Merkezi, 18 ay ve 34 E. Sızma Koridoru Hazırla, Geçici Sinyal Boşluğu, Geri Çekilme İşareti."],
+ ["SM0","istihbarat","SM","uzmanlik","Örtülü Müdahale",90,6,["S1"],"Operasyon Planla, 35 ET ve 60 gün. Oyun içi ajan rızalı olmayan hedefe mevcut istihbarat kurallarıyla ağ açar. Sonuç görünürlük ve kabul zincirinde."],
+ ["SM1","istihbarat","SM","zorunlu","Fiziksel Sabotaj",75,3,["SM0"],"Tesisi Aksat, 55 ET/40 E/90 gün hazırlanma. Görülmüş liman, sensör, çekirdek veya üretim birimini en çok 45 gün devreden çıkarır."],
+ ["SM2","istihbarat","SM","zorunlu","Sahte Fail",105,6,["SM0"],"Sahte Bayrak Araştırması, 65 ET/90 gün. Mekanik, mevcut sahte bayrak yolundaki tek küçük olaydan geniş, bir görünür fail varsayımı ve çelişki izi üretir."],
+ ["SM3","istihbarat","SM","istege","Karşı Karşılaşma",65,3,["SM0"],"Ağı Soruştur 30 ET/30 gün. Önce kendi devletine bakan mevcut izleri birleştirir, sahte rapora yeni kanıt ekler. Yabancı kaynak listesi yok."],
+ ["SM4","istihbarat","SM","nihai","Gölge Denge Operasyonu",300,18,["SM1","SM2"],"1050 M/290 A/90 ET Örtülü Ağ Kumandası, 18 ay/26 E. Eşzamanlı Operasyon, Kanıtı Açığa Çıkar, Ağı Geri Çek."]
+].map(([id,tree,spec,kind,n,k,ay,req,d])=>({id,tree,spec:spec||null,kind,n,k,ay,req,d}));
+/* [kimlik, iki ağaç, ad, K, ay, tasarım özeti]. İki yolun nihai gücü gerekir; iki yuvayı da kullanır. */
+const CULTURE_SYNTHESES=[
+ ["X01",["ekonomi","askeri"],"Sefer Tedarik Komutanlığı",360,24,"Rızalı Sefer Anlaşması, bir cephede gerçek yenileme partisi teslim edilince bir ikmal görevi açar. Komutanlık için 800 M/300 A, 16 ay, 34 E/ay."],
+ ["X02",["ekonomi","bilim"],"Uygulamalı Araştırma Ortaklığı",360,24,"Prototip Ortaklığı üretim hakkı ve bilinen teknoloji için alıcı ve satıcının ayrı imzasıyla tek üretim örneği, pilot testi, son sipariş. Merkez 960 M/260 A, 18 ay, 29 E/ay."],
+ ["X03",["ekonomi","insaat"],"Altyapı İmtiyazı",360,24,"Kurucu ve ev sahibi Tesis İmtiyazı imzalar. Bir İnşaat Gemisi gerçek bedelle kurar, mülkiyet ev sahibinde kalır ve işletme payı yalnız gerçek üretim/teslimden gelir."],
+ ["X04",["ekonomi","diplomasi"],"Galaktik Tedarik Anayasası",360,24,"Tedarik Sözleşmesi iki aktörün evet dediği, ekonomik koşulları fiili teslime bağlayan bir mutabakat. Merkez 800 M/65 ET, 15 ay, 21 E/ay, müzakere 55 ET/90 gün."],
+ ["X05",["ekonomi","istihbarat"],"Korunan Tedarik",360,24,"Hassas Sevkiyat sabit gerçek rotada manifestoyu mevcut yetkililere gösterir, dışarıya yalnız meşru sensör tespitinde kargo sınıfı. Merkez 780 M/240 A, 16 ay, 22 E/ay."],
+ ["X06",["askeri","bilim"],"Deneysel Müşterek Donanma",360,24,"Deney Filosu Kur bir komuta gövdesi ve üç destek birimi, mevcut ikmal ve ortak hedef slotuyla çalışır. 1.400 A/1.200 M/1.100 B, 24 ay, 125 E+15 A/ay."],
+ ["X07",["askeri","insaat"],"Cephe Mimarisi",360,24,"Cephe İnşa Planı savaş bölgesinde İnşaat Gemileriyle iki iş ve bir gerçek yedek hat. Ana proje 1.100 M/460 A, 20 ay, 46 E/ay ve etkin süre 150 gün."],
+ ["X08",["askeri","diplomasi"],"Garantör Kuvveti",360,24,"Garantör Çağır iki rızalı üçüncü tarafa kendi fiilen mevcut filolarıyla savunma veya barış güvence sözleşmesi sunar. Merkez 850 M/300 A, 18 ay, 26 E/ay. 60 ET + gerçek ikmal 180 gün."],
+ ["X09",["askeri","istihbarat"],"Operasyonel Aldatma",360,24,"Gerçek Hedefi Ört, yasal bir harekât emrine en çok bir sahte tehdit ve bir gerçek takviye bağlar. Komuta tesisi 910 M/360 A, 18 ay, 36 E/ay. 120 E/55 ET ve 60 gün plan."],
+ ["X10",["bilim","insaat"],"Uç Ortam Medeniyeti",360,24,"Uç Çevre Projesi doğal koloninin erişemediği çevrede yetkili bir fizik amaçlı tesis. 1.450 M/600 A/1.300 B, 24 ay, başlangıç 85 E/ay."],
+ ["X11",["bilim","diplomasi"],"Galaktik Teknoloji Güvencesi",360,24,"Gözetimli Teknoloji Programı bir araştırma varlığının kabul, gözlem ve askıya alınma koşullarını yasal sözleşmeye bağlar. Merkez 900 M/400 B, 16 ay, 19 E, aktör başına 35 ET."],
+ ["X12",["bilim","istihbarat"],"İmza ve Karşı İmza",360,24,"İmza Penceresi Aç tek özel görevi, canlı yetkili tespit veya karşı tarama ile süreli olarak birleştirir. Proje 950 M/380 A/1.200 B, 18 ay, 39 E."],
+ ["X13",["insaat","diplomasi"],"Müşterek Yerleşke",360,24,"Müşterek Yerleşke Antlaşması gerçek İnşaat Gemisi ile ev sahibi sistemde tesis, kullanım ve bakım paylarını ayırır. 930 M/360 A ve 40 E/ay, 20 ay, 55 ET/360 gün."],
+ ["X14",["insaat","istihbarat"],"Dirençli Altyapı Ağı",360,24,"Yedek Düğümü Bağla bir görünür tesis ve ayrı yetkili yedek. 1.120 M/410 A, 20 ay, 42 E. Etkinleştirme 110 E/30 ET, 90 gün."],
+ ["X15",["diplomasi","istihbarat"],"Gölge Konferansı",360,24,"Kanıt ve Taviz Masası bir gerçek diplomatik çağrı ile onun kararından ayrı tutulan örtülü bilgi kaynağı. Merkez 980 M/220 A, 18 ay, 27 E/ay."]
+].map(([id,trees,n,k,ay,d])=>({id,tree:null,trees,spec:null,kind:'sentez',n,k,ay,req:[],d}));
+const CULTURE_MODULE={min:60,ala:20}, CULTURE_SURVEY={ene:45,days:30}, CULTURE_HABITAT_MONTHS=12;
+/* Motor etkisi bağlı düğümler. Buraya yalnız çalışan etki eklenir. */
+const CULTURE_LIVE={
+ I0:'İnşa Fizibilitesi: uzaktan inşaat panelinde sahiplik, ulaşım, işletme enerjisi ve toplam süre görünür.',
+ I1:'Montaj İskelesi (200 Mineral, 65 Alaşım, 8 ay, ayda 5 Enerji) kurulabilir. İskelede İnşaat Gemisine 60 Mineral ve 20 Alaşım karşılığı bir Modül yüklenir; Modül sonraki projenin aynı tutardaki malzemesini karşılar.',
+ IY0:'Yörünge Etüdü: İnşaat Gemisi bilinen uygun gezegeni 30 günde ve 45 Enerjiyle etüt eder.',
+ IY1:'Habitat Kur: etüt edilmiş gezegende İnşaat Gemisiyle 12 ayda habitat kurulur. Habitat bilgisi araştırması da gerekir.'};
+
+/* Katalog doğrulayıcı: kimlik, tür, bedel, eksik önkoşul, çakışma ve döngü. Boş dizi = geçerli. */
+function cultureCatalogIssues(nodes,syntheses=[]){
+ const out=[],by=new Map(),all=[...nodes,...syntheses];
+ for(const x of all){
+  if(!x||typeof x.id!=='string'||!/^[A-Z]{1,2}\d{1,2}$/.test(x.id)){out.push('kimlik:'+String(x&&x.id));continue;}
+  if(by.has(x.id))out.push('çift kimlik:'+x.id);
+  by.set(x.id,x);
+  if(!Object.hasOwn(CULTURE_KINDS,x.kind))out.push('tür:'+x.id);
+  if(typeof x.n!=='string'||!x.n)out.push('ad:'+x.id);
+  if(!Number.isSafeInteger(x.k)||x.k<=0||!Number.isSafeInteger(x.ay)||x.ay<=0)out.push('bedel:'+x.id);
+  if(x.kind==='sentez'){
+   if(!Array.isArray(x.trees)||x.trees.length!==2||x.trees[0]===x.trees[1]||x.trees.some(t=>!Object.hasOwn(CULTURE_TREES,t)))out.push('sentez yolları:'+x.id);
+  }else{
+   if(!Object.hasOwn(CULTURE_TREES,x.tree))out.push('ağaç:'+x.id);
+   if(x.spec!==null&&!Object.hasOwn(CULTURE_SPECS,x.spec))out.push('uzmanlaşma:'+x.id);
+   if((x.spec===null)!==(x.kind==='giris'||x.kind==='ortak'))out.push('tür / uzmanlaşma çakışması:'+x.id);
+  }
+  if(!Array.isArray(x.req)||new Set(x.req).size!==x.req.length)out.push('önkoşul listesi:'+x.id);
+ }
+ const pairs=new Set(),roots=new Map();
+ for(const x of syntheses)if(Array.isArray(x.trees)){const key=[...x.trees].sort().join('+');if(pairs.has(key))out.push('çift sentez:'+key);pairs.add(key);}
+ for(const x of nodes){
+  if(x.kind==='giris'||x.kind==='uzmanlik'){const key=x.kind==='giris'?x.tree:x.spec;if(roots.has(key))out.push('çift kök:'+key);roots.set(key,x.id);}
+  for(const r of Array.isArray(x.req)?x.req:[]){
+   const y=by.get(r);
+   if(!y)out.push('eksik önkoşul:'+x.id+'<'+r);
+   else if(y.tree!==x.tree||y.spec!==null&&y.spec!==x.spec)out.push('ulaşılamaz önkoşul:'+x.id+'<'+r);
+  }
+ }
+ const mark=new Map();
+ const cyclic=id=>{if(mark.get(id)===2)return false;if(mark.get(id)===1)return true;mark.set(id,1);const x=by.get(id),bad=!!x&&Array.isArray(x.req)&&x.req.some(cyclic);mark.set(id,2);return bad;};
+ for(const id of by.keys())if(cyclic(id))out.push('döngü:'+id);
+ return out;
+}
+const CULTURE_ISSUES=cultureCatalogIssues(CULTURE_NODES,CULTURE_SYNTHESES);
+const CULTURE_BY_ID=new Map([...CULTURE_NODES,...CULTURE_SYNTHESES].map(x=>[x.id,x]));
+const CULTURE_LIVE_IDS=CULTURE_NODES.filter(x=>Object.hasOwn(CULTURE_LIVE,x.id)).map(x=>x.id);
+const CULTURE_EMPTY=Object.freeze({v:1,k:0,in:0,out:0,rev:0,grow:0,done:Object.freeze([]),jobs:Object.freeze([]),told:Object.freeze([]),own:Object.freeze({}),sites:Object.freeze([]),work:Object.freeze([])});
+const CULTURE_GROWTH=[2,5,10], CULTURE_GROWTH_K=8;
+
+function cultureOn(){ return G.cfg?.culture===true&&!CULTURE_ISSUES.length; }
+function cultureActor(e){ return cultureOn()&&!!e&&!e.dead&&!e.wild&&!e.crisisSide; }
+function cultureView(e){ return e?.culture||CULTURE_EMPTY; }        // salt okunur; devlete alan yazmaz
+function cultureState(e){ return e.culture||(e.culture={v:1,k:0,in:0,out:0,rev:0,grow:0,done:[],jobs:[],told:[],own:{},sites:[],work:[]}); }
+function cultureHas(e,id){ return cultureOn()&&cultureView(e).done.includes(id); }
+function cultureTick0(){ return Math.floor(G.day*2+1e-9); }          // yarım gün
+/* Ödenmiş (benimsenen / benimsenmiş) düğümlerden türetilen kalıcı seçimler */
+function culturePaths(e){
+ const st=cultureView(e),trees=[],specs={};
+ for(const id of [...st.done,...st.jobs.map(j=>j.id)]){
+  const x=CULTURE_BY_ID.get(id);if(!x||!x.tree)continue;
+  if(!trees.includes(x.tree))trees.push(x.tree);
+  if(x.spec)specs[x.tree]=x.spec;
+ }
+ return {trees,specs};
+}
+function cultureSummit(e,tree){ const st=cultureView(e);return st.done.some(id=>{const x=CULTURE_BY_ID.get(id);return x?.tree===tree&&x.kind==='nihai';}); }
+
+/* ---- gelir ---- */
+function cultureCapital(e,c){ return c.s===e.home&&e.colonies.find(x=>x.s===e.home)===c; }
+function cultureMature(e){
+ const own=cultureView(e).own;let n=0,pop=0;
+ for(const c of e.colonies){
+  const col=G.sys[c.s]?.planets[c.p]?.col;
+  if(!col||!(col.pop>=3)||!(col.stab>=40))continue;
+  const since=own[c.s+':'+c.p];
+  if(!cultureCapital(e,c)&&!(since!==undefined&&G.day-since>=360-1e-9))continue;
+  n++;pop+=col.pop;
+ }
+ return {n,pop};
+}
+function cultureIncome(e){
+ const m=cultureMature(e);
+ if(!cultureActor(e)||!m.n)return {total:0,base:0,colonies:0,population:0,n:m.n,pop:m.pop};
+ const colonies=Math.min(4,Math.floor(1.4*Math.sqrt(m.n))),population=Math.min(4,Math.floor(Math.sqrt(m.pop)/2));
+ return {total:4+colonies+population,base:4,colonies,population,n:m.n,pop:m.pop};
+}
+/* Ay sonu: egemenlik tarihleri, sabit gelir ve Medeniyet büyümesi. AI turundan hemen önce, devlet sırasıyla. */
+function cultureMonth(){
+ if(!cultureOn())return;
+ for(const e of G.emps){
+  if(!cultureActor(e))continue;
+  const st=cultureState(e),own={};
+  for(const c of e.colonies){const key=c.s+':'+c.p;own[key]=st.own[key]??Math.floor(G.day);}
+  st.own=own;
+  const inc=cultureIncome(e);let add=inc.total;
+  if(st.grow<CULTURE_GROWTH.length&&inc.n>=CULTURE_GROWTH[st.grow]){add+=CULTURE_GROWTH_K;st.grow++;}
+  st.k+=add;st.in+=add;
+  if(e.ai===false)cultureEligibleNote(e);
+ }
+}
+
+/* ---- satın alma: tek yetkili yol ---- */
+function cultureQuote(e,id){
+ const x=CULTURE_BY_ID.get(id),st=cultureView(e),blockers=[],no=(code,why)=>blockers.push({code,why});
+ if(!cultureOn())return {ok:false,id,blockers:[{code:'off',why:'Kültür ve Medeniyet bu galakside kapalı'}]};
+ if(!x)return {ok:false,id,blockers:[{code:'unknown',why:'Kültür düğümü bulunamadı'}]};
+ const q={ok:false,id,rev:st.rev,k:x.k,ay:x.ay,blockers};
+ if(!cultureActor(e))no('actor','Bu devlet kültür seçemez');
+ if(st.done.includes(id)){no('done','Benimsendi');return q;}
+ if(st.jobs.some(j=>j.id===id)){no('adopting','Benimseniyor');return q;}
+ if(!Object.hasOwn(CULTURE_LIVE,id))no('unavailable','Henüz uygulanmadı');
+ const {trees,specs}=culturePaths(e);
+ if(x.kind==='sentez'){
+  if(x.trees.some(t=>!trees.includes(t))&&trees.length>=2)no('path','İki ana yolun bu sentezi oluşturmuyor');
+  for(const t of x.trees)if(!cultureSummit(e,t))no('req','Gerekli: '+CULTURE_TREES[t].n+' yolunun nihai gücü');
+  if(st.jobs.length)no('slot','İki benimseme yuvası da boş olmalı');
+ }else{
+  if(!trees.includes(x.tree)&&trees.length>=2)no('path','İki ana yol seçildi; bu yol kapalı');
+  if(x.spec&&specs[x.tree]&&specs[x.tree]!==x.spec)no('spec','Bu yolda '+CULTURE_SPECS[specs[x.tree]]+' uzmanlaşması seçildi');
+  for(const r of x.req)if(!st.done.includes(r))no('req','Gerekli: '+CULTURE_BY_ID.get(r).n);
+  if(st.jobs.some(j=>{const y=CULTURE_BY_ID.get(j.id);return y.tree===x.tree||y.kind==='sentez';}))no('slot','Bu yolda başka bir düğüm benimseniyor');
+ }
+ if(st.k<x.k)no('k',(x.k-st.k)+' kültür puanı eksik');
+ q.ok=!blockers.length;return q;
+}
+function cultureAdopt(e,id,rev){
+ const q=cultureQuote(e,id);
+ if(!q.ok)return {ok:false,code:q.blockers[0].code,why:q.blockers[0].why};
+ if(rev!==undefined&&rev!==q.rev)return {ok:false,code:'stale',why:'Kültür durumu değişti; seçimi yeniden onayla'};
+ const st=cultureState(e),start=cultureTick0();
+ st.k-=q.k;st.out+=q.k;st.jobs.push({id,start,due:start+60*q.ay});st.rev++;
+ return {ok:true,id,k:q.k,ay:q.ay};
+}
+/* Gün adımı: biten benimsemeler (devlet, bitiş, düğüm sırası) ve yerinde kültür işleri. İşi olmayan devlet yalnız iki uzunluk okur. */
+function cultureTick(dt){
+ if(!cultureOn())return;
+ const now=cultureTick0();
+ for(const e of G.emps){
+  const st=e.culture;if(!st||!st.jobs.length&&!st.work.length)continue;
+  if(e.dead){st.jobs=[];st.work=[];continue;}
+  if(st.jobs.some(j=>j.due<=now)){
+   const ready=st.jobs.filter(j=>j.due<=now).sort((a,b)=>a.due-b.due||(a.id<b.id?-1:1));
+   st.jobs=st.jobs.filter(j=>j.due>now);
+   for(const j of ready){st.done.push(j.id);st.rev++;cultureNote(e,'culture-finished:'+e.id+':'+j.id,'Benimsendi: '+CULTURE_BY_ID.get(j.id).n,CULTURE_LIVE[j.id]||'');}
+  }
+  if(st.work.length)cultureWorkTick(e,st,dt);
+ }
+}
+function cultureEligibleNote(e){
+ const st=cultureView(e),id=CULTURE_LIVE_IDS.find(id=>!st.told.includes(id)&&cultureQuote(e,id).ok);
+ if(!id)return;
+ st.told.push(id);
+ const x=CULTURE_BY_ID.get(id);
+ cultureNote(e,'culture-eligible:'+e.id+':'+id,'Kültür seçilebilir: '+x.n,x.k+' kültür puanı · '+x.ay+' ay');
+}
+/* Yalnız sahibine bildirim. MP host'unda uzak insan için mp-core sarmalar. */
+function cultureNote(e,key,title,sub){
+ if(e===G.p&&!e.ai&&typeof UI!=='undefined'&&UI.notify)UI.notify({kind:'kultur',data:key.split(':')[2]||'',key,ico:'❂',cls:'sci',title,sub});
+ return title;
+}
+
+/* ---- İnşaat dilimi: I0 fizibilite ---- */
+function cultureFeasibility(e,f,sys,key,path){
+ if(!cultureHas(e,'I0')||!STRUCTS[key])return '';
+ const S=STRUCTS[key],days=Math.round(S.ay*30/(1+(e.mods.buildMul||0))),from=f.mv?f.mv.to:f.sys;
+ const eta=from===sys.id?0:RemoteConstruction.eta(e,f,sys.id,from),energy=S.g?.ene||0;
+ return 'Fizibilite: '+(sys.owner===e.id?'kendi sistemin':'sahipsiz sistem')+' · ulaşım '+(eta===null?'bilinmiyor':'~'+Math.ceil(eta)+' gün ('+path.length+' atlama)')+
+  ' · '+(energy?'enerji ayda '+(energy>0?'+':'−')+Math.abs(energy):'işletme enerjisi yok')+' · inşaat '+days+' gün'+(eta===null?'':' · toplam ~'+Math.ceil(eta+days)+' gün');
+}
+
+/* ---- I1: Montaj İskelesi ve Modül ---- */
+function cultureStructIssue(e,id){
+ if(!cultureOn())return 'Kültür ve Medeniyet bu galakside kapalı';
+ return cultureHas(e,id)?null:'Gereken kültür: '+CULTURE_BY_ID.get(id).n;
+}
+function cultureModuleShip(f,loaded){ return f?.ships.find(sh=>sh.c==='ins'&&(loaded?sh.mod===1:sh.mod===undefined)); }
+function cultureModuleIssue(e,f){
+ if(!cultureHas(e,'I1'))return 'Gereken kültür: '+CULTURE_BY_ID.get('I1').n;
+ if(!f||f.e!==e.id||!G.fleets.includes(f)||!f.ships.some(sh=>sh.c==='ins'))return 'İnşaat Gemisi gerekli';
+ if(f.mv||f.path.length||f.combat||f.building!==undefined)return 'Gemi iskelede ve boşta olmalı';
+ const sys=G.sys[f.sys];
+ if(sys?.built?.montaj_iskelesi!==e.id||sys.owner>=0&&sys.owner!==e.id)return 'Bu sistemde çalışan Montaj İskelen yok';
+ if(sys.cr>0)return 'Yörüngede çatışma sürüyor';
+ if(!cultureModuleShip(f,false))return 'Modül zaten yüklü';
+ const r=missingStock(e,CULTURE_MODULE);
+ return r?RES[r].n+' yetersiz':null;
+}
+function cultureModuleLoad(e,f){
+ const why=cultureModuleIssue(e,f);if(why)return {ok:false,why};
+ culturePay(e,CULTURE_MODULE,'Modül üretimi',f.sys);
+ cultureModuleShip(f,false).mod=1;
+ return {ok:true};
+}
+function culturePay(e,cost,label,sys){
+ const pay=()=>{for(const r in cost)e.res[r]-=cost[r];};
+ if(typeof EconomyLedger!=='undefined')EconomyLedger.observe(label,'building',pay,{system:sys});else pay();
+}
+/* Modül taşıyan filo ile malzeme bedeli */
+function cultureProjectCost(cost,f){
+ if(!cultureOn()||!cultureModuleShip(f,true))return cost;
+ const out={...cost};for(const r in CULTURE_MODULE)if(out[r])out[r]=Math.max(0,out[r]-CULTURE_MODULE[r]);
+ return out;
+}
+function cultureModuleUse(f){ if(cultureOn()){const sh=cultureModuleShip(f,true);if(sh)delete sh.mod;} }
+
+/* ---- IY0 / IY1: yerinde etüt ve habitat işi ---- */
+function cultureBuilder(e,sid){
+ return G.fleets.find(f=>f.e===e.id&&f.sys===sid&&!f.mv&&!f.path.length&&!f.combat&&f.building===undefined&&f.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined));
+}
+function cultureWorkAt(e,sid){ return cultureOn()?cultureView(e).work.find(w=>w.s===sid):undefined; }
+function cultureSurveyed(e,sys,pl){ return cultureView(e).sites.includes(sys.id+':'+pl.i); }
+function cultureOnSiteIssue(e,sys){
+ if(cultureWorkAt(e,sys.id))return 'Bu sistemde etüt veya habitat işi sürüyor';
+ if(sys.cr>0)return 'Yörüngede çatışma sürüyor';
+ return cultureBuilder(e,sys.id)?null:'Sistemde boşta bir İnşaat Gemisi gerekli';
+}
+function cultureSurveyIssue(e,sys,pl){
+ if(!cultureHas(e,'IY0'))return 'Gereken kültür: '+CULTURE_BY_ID.get('IY0').n;
+ if(!sys||!pl||!RemoteConstruction.known(e,sys)||!sys.surv.includes(e.id))return 'Gezegen taranmadı';
+ if(!habitatSiteOk(e,sys,pl))return 'Bu gezegen habitat için uygun değil';
+ if(cultureSurveyed(e,sys,pl))return 'Etüt tamamlandı';
+ const site=cultureOnSiteIssue(e,sys);if(site)return site;
+ return e.res.ene<CULTURE_SURVEY.ene?'Enerji yetersiz':null;
+}
+function cultureSurvey(e,sys,pl){
+ const why=cultureSurveyIssue(e,sys,pl);if(why)return {ok:false,why};
+ culturePay(e,{ene:CULTURE_SURVEY.ene},'Yörünge Etüdü',sys.id);
+ cultureState(e).work.push({t:'etut',s:sys.id,p:pl.i,left:CULTURE_SURVEY.days,tot:CULTURE_SURVEY.days});
+ return {ok:true};
+}
+function cultureHabitatCost(e,sys){ return cultureProjectCost(BUILDINGS.habitat.c,cultureBuilder(e,sys.id)); }
+function cultureHabitatIssue(e,sys,pl){
+ if(!e?.techs?.t_habitat)return 'Gereken araştırma: '+TECHS.t_habitat.n;
+ const access=habitatAccess(e);if(!access.ok)return 'Yeni habitat: '+access.why;
+ if(!habitatSiteOk(e,sys,pl))return 'Bu gezegen habitat için uygun değil';
+ if(!cultureSurveyed(e,sys,pl))return 'Önce Yörünge Etüdü gerekli';
+ const site=cultureOnSiteIssue(e,sys);if(site)return site;
+ const r=missingStock(e,cultureHabitatCost(e,sys));
+ return r?RES[r].n+' yetersiz':null;
+}
+function cultureHabitat(e,sys,pl){
+ const why=cultureHabitatIssue(e,sys,pl);if(why)return {ok:false,why};
+ const f=cultureBuilder(e,sys.id),cost=cultureHabitatCost(e,sys),days=Math.round(CULTURE_HABITAT_MONTHS*30/(1+(e.mods.buildMul||0)));
+ culturePay(e,cost,'Habitat inşaatı',sys.id);cultureModuleUse(f);
+ cultureState(e).work.push({t:'habitat',s:sys.id,p:pl.i,left:days,tot:days});
+ return {ok:true};
+}
+/* İş yalnız yörüngede boşta bir İnşaat Gemisi varken ilerler. Gezegen dolarsa iş kapanır, bedel iade edilmez. */
+function cultureWorkTick(e,st,dt){
+ for(const w of st.work.slice()){
+  const sys=G.sys[w.s],pl=sys.planets[w.p],close=()=>{st.work=st.work.filter(x=>x!==w);};
+  if(pl.owner>=0||pl.col||pl.shattered){close();cultureNote(e,'culture-work:'+e.id+':'+w.s+':'+G.day,pl.name+': '+(w.t==='etut'?'etüt':'habitat işi')+' kapandı','Gezegen artık boş değil. Bedel iade edilmez.');continue;}
+  if(sys.cr>0||!cultureBuilder(e,w.s))continue;
+  w.left-=dt;if(w.left>0)continue;
+  close();
+  if(w.t==='etut'){st.sites.push(w.s+':'+w.p);if(st.sites.length>256)st.sites.shift();cultureNote(e,'culture-work:'+e.id+':'+w.s+':'+G.day,'Etüt tamamlandı: '+pl.name,sys.name);continue;}
+  if(!habitatSiteOk(e,sys,pl)){cultureNote(e,'culture-work:'+e.id+':'+w.s+':'+G.day,pl.name+': habitat kurulamadı','Sistem başka bir devletin yönetiminde. Bedel iade edilmez.');continue;}
+  st.sites=st.sites.filter(k=>k!==w.s+':'+w.p);
+  placeHabitat(e,sys,pl);
+  cultureNote(e,'culture-work:'+e.id+':'+w.s+':'+G.day,'Habitat kuruldu: '+pl.name,sys.name);
+ }
+}
+
+/* ---- kayıt zarfı ---- */
+function cultureEnvelopeIssue(d){
+ const on=d.cfg.culture;
+ if(on!==undefined&&typeof on!=='boolean')return 'cfg.culture';
+ for(const f of d.fl)for(const sh of f.ships||[])if(sh&&sh.mod!==undefined&&(on!==true||sh.mod!==1||sh.c!=='ins'))return 'fl.ships.mod';
+ const int=v=>Number.isSafeInteger(v)&&v>=0,ids=list=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(id=>CULTURE_BY_ID.has(id));
+ for(const e of d.emps){
+  const c=e.culture,at='emps['+e.id+'].culture';if(c===undefined)continue;
+  if(on!==true||!c||typeof c!=='object'||c.v!==1)return at;
+  if(![c.k,c.in,c.out,c.rev,c.grow].every(int)||c.k!==c.in-c.out||c.grow>CULTURE_GROWTH.length)return at+'.k';
+  if(!ids(c.done)||!ids(c.told))return at+'.done';
+  if(!Array.isArray(c.jobs)||c.jobs.length>2||!ids(c.jobs.map(j=>j?.id))||c.jobs.some(j=>c.done.includes(j.id)||!int(j.start)||j.due!==j.start+60*CULTURE_BY_ID.get(j.id).ay))return at+'.jobs';
+  const paid=[...c.done,...c.jobs.map(j=>j.id)].map(id=>CULTURE_BY_ID.get(id));
+  if(paid.reduce((n,x)=>n+x.k,0)!==c.out)return at+'.out';
+  const specs=new Map();
+  for(const x of paid){
+   if(x.req.some(r=>!c.done.includes(r)))return at+'.req';
+   if(x.spec){if(specs.has(x.tree)&&specs.get(x.tree)!==x.spec)return at+'.spec';specs.set(x.tree,x.spec);}
+  }
+  if(new Set(paid.filter(x=>x.tree).map(x=>x.tree)).size>2)return at+'.path';
+  const site=k=>{const m=typeof k==='string'&&/^(\d+):(\d+)$/.exec(k);return !!m&&!!d.sys[+m[1]]?.p[+m[2]];};
+  if(!c.own||typeof c.own!=='object'||Array.isArray(c.own)||!Object.entries(c.own).every(([k,v])=>site(k)&&int(v)))return at+'.own';
+  if(!Array.isArray(c.sites)||c.sites.length>256||!c.sites.every(site))return at+'.sites';
+  if(!Array.isArray(c.work)||c.work.length>256||c.work.some(w=>!w||!['etut','habitat'].includes(w.t)||!site(w.s+':'+w.p)||!Number.isFinite(w.left)||!Number.isFinite(w.tot)||w.tot<=0||w.left<=0||w.left>w.tot))return at+'.work';
+ }
+ return null;
+}
+/* END KÜLTÜR-V3-ÇEKİRDEK */
