@@ -3373,6 +3373,28 @@ function counterIntelTick(){
 
 /* Bu sistemde hangi yapı mantıklı? Mega yapı yalnız zengin ve
    gelişmiş imparatorlukların hırsıdır. */
+/* SAHA-MATERYAL-KABUL2: başkent kalkanının savaş koşulu. Yalnız başkentteki tehdide bakmak kararı ölü kılıyordu: o tehdidi oluşturan
+   görünür düşman filosu, aiConstructionCandidate'in güvenlik süzgecinde (threatAtKnown>0) başkenti zaten aday dışı bırakır (ölçüm: tehditli
+   her ayda süzgeç kapalı). Kalkan artık baskından önce kurulur: süren gerçek savaşta düşmanın BİLİNEN bir sistemi başkente en çok
+   AI_SHIELD_REACH hiperhat (aiWarBudget'in savaş erişimiyle aynı sınır) uzaktaysa ya da kendi kolonisinde düşman tehdidi gözleniyorsa.
+   Barışta yanlış; gizli bilgi, RNG ve dünya yazımı yok. */
+const AI_SHIELD_REACH=6;
+function aiShieldThreat(e,home){
+  const foes=new Set(G.emps.filter(o=>!o.dead&&!o.wild&&!o.crisisSide&&e.war[o.id]).map(o=>o.id));
+  if(!foes.size)return false;
+  const known=aiView(e).systems,hops=new Map([[home.id,0]]),queue=[home.id];
+  for(let i=0;i<queue.length;i++){
+    const id=queue[i],depth=hops.get(id);
+    if(foes.has(known[id]?.owner))return true;
+    if(depth<AI_SHIELD_REACH)for(const n of G.sys[id].lanes)if(!hops.has(n)&&known[n]){hops.set(n,depth+1);queue.push(n);}
+  }
+  const seen=new Set();
+  for(const c of e.colonies||[]){
+    if(seen.has(c.s))continue;seen.add(c.s);
+    const s=G.sys[c.s];if(s&&s.owner===e.id&&aiDefenseThreat(e,s)>150)return true;
+  }
+  return false;
+}
 function aiPickStruct(e,sys,plan=aiEconomyPlan(e),hasOwnYard){
   if (typeof STRUCTS === 'undefined' || typeof structAllowed !== 'function') return null;
   // Permission is pure; test candidates lazily, once per key in this search.
@@ -3387,8 +3409,7 @@ function aiPickStruct(e,sys,plan=aiEconomyPlan(e),hasOwnYard){
     return Object.keys(c).every(r => (e.res[r] || 0) >= c[r] * (isStrategicResource(r)?1:pay));
   };
   if(sys.owner===e.id&&sys.id===e.home&&!plan.critical&&(e.inc.ene||0)>8&&(e.res.ene||0)>=300&&
-    allowed('yorunge_kalkani')&&karsilar('yorunge_kalkani')&&Object.values(e.war).some(Boolean)&&
-    aiDefenseThreat(e,sys)>150)return 'yorunge_kalkani';
+    allowed('yorunge_kalkani')&&karsilar('yorunge_kalkani')&&aiShieldThreat(e,sys))return 'yorunge_kalkani';
   if(sys.surv.includes(e.id)&&strategicWorldV2()&&aiStrategicEconomyReady(e)&&!plan.critical){
     if(sys.owner===e.id&&!neutronDefenseOwned(sys)&&!sys.work?.some(w=>w.key==='notron_kale')&&
        (e.res.neu||0)>=strategicBatch('neu')&&allowed('notron_kale')&&karsilar('notron_kale'))return 'notron_kale';
@@ -3564,6 +3585,7 @@ function aiConstructionCandidate0(e,f,budget){
   let benefit=0;for(const [r,v]of Object.entries(S.g||{}))benefit+=v*(1+(plan.rows[r]?.urgency||0)/8);
   if(key==='dyson')benefit+=45*(1+plan.rows.ene.urgency/8);
   if(key==='platform')benefit+=threatAtKnown(sy)*.05;
+  if(key==='yorunge_kalkani')benefit+=25;   /* SAHA-MATERYAL-KABUL2: ilk tersane halkasıyla aynı öncelik (tek yapı, yalnız savaşta seçilir) */
   if(S.deposit)benefit+=STRATEGIC[S.deposit].rate*9;
   if(S.material)benefit+=S.def/30;
   if(key==='tersane_h'&&!inventory.yards.length)benefit+=25;

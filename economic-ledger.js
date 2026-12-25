@@ -44,10 +44,14 @@ const EconomyLedger={
   for(const ev of events){
    if(ev.day<=cutoff)continue;
    const n=ev.changes[key]||0;
-   if(n<0){if(ev.kind==='cargoLoad')loaded-=n;else consumed-=n;}
+   if(n<0){consumed-=n;if(ev.kind==='cargoLoad')loaded-=n;}
    if(ev.kind==='cargoDelivery'&&n>0)delivered+=n;
    if(ev.kind==='production'&&ev.label==='Stratejik hammadde çıkarma'&&n>0)produced+=n;
   }
+  /* SAHA-MATERYAL-KABUL2: karma anlaşmada (anlık madde + kargo) ilk konvoy executeDeal'in atomik işlemi içinde yüklenir; defter bütün
+     işlemi tek "diplomasi" olayı yazar. Yüklenen miktar bu yüzden gerçek konvoylardan da okunur, yoksa yük "gider" görünürdü. */
+  let shipped=0;for(const v of G.commerce?.convoys||[])if(v.e===e.id&&v.r===key&&v.started>cutoff)shipped+=v.loaded;
+  loaded=Math.max(loaded,shipped);consumed=Math.max(0,consumed-loaded);
   for(const c of G.commerce?.contracts||[]){
    if(c.once||Commerce.closed(c))continue;
    for(const leg of c.legs)if(leg.r===key){
