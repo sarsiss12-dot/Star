@@ -6017,7 +6017,17 @@ Object.assign(STRUCTS,{
   modul_dokum:{n:'Modüler Döküm',ico:'⚒',c:{min:360,ala:120},ay:10,on:['sys'],g:{ene:-10},culture:'EF2',
     d:'90 Mineral ve 40 Enerjiyi 90 günde 22 Alaşıma veya 36 Tüketim Malına çevirir. Aynı anda bir parti. Ayda 10 enerji.'},
   aku:{n:'Akümülatör Sahası',ico:'▥',c:{min:180,ala:55},ay:8,on:['sys'],g:{ene:-4},culture:'EF3',
-    d:'Ayda en çok 120 enerjiyi harcama dışında tutar. Saha kaybedilirse rezerv de kaybolur. Ayda 4 enerji.'}
+    d:'Ayda en çok 120 enerjiyi harcama dışında tutar. Saha kaybedilirse rezerv de kaybolur. Ayda 4 enerji.'},
+  tedarik:{n:'Tedarik Düğümü',ico:'▤',c:{min:280,ala:100},ay:8,on:['sys'],g:{ene:-8},culture:'IY2',
+    d:'Kendi habitatının sisteminde, devlet stokundan bağımsız bir acil stok tutar. Ayda 8 enerji.'},
+  daire:{n:'Yaşam Dairesi',ico:'◎',c:{min:300,ala:100},ay:10,on:['sys'],g:{ene:-10},culture:'IY3',
+    d:'Sistemdeki ilk habitatının nüfus sınırını 7 yerine 10 yapar ve bir yapı yuvası ekler. Ayda 10 enerji.'},
+  hadde:{n:'Asteroit Haddehanesi',ico:'⚙',c:{min:680,ala:240},ay:14,on:['ast'],g:{ene:-19},culture:'IM1',
+    d:'40 Mineral ve 20 Enerjiyi 12 Alaşım değerinde proje parçasına çevirir. Ayda 19 enerji.'},
+  kolek:{n:'Yıldız Kolektör Alanı',ico:'☀',c:{min:900,ala:380},ay:18,on:['star'],g:{ene:32},culture:'IM2',
+    d:'Ayda 48 enerji üretir, 16 enerji bakım ister. En çok 30 enerjisi bu sistemdeki kültür komutlarına ayrılabilir.'},
+  havuz:{n:'Yörünge Gemi Havuzu',ico:'⌂',c:{min:540,ala:240},ay:14,on:['sys'],g:{ene:-20},culture:'IM3',
+    d:'Kendi tersanenin sistemindeki bir ağır gemi siparişini ek yuvada üretir. Ayda 20 enerji.'}
 });
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}
@@ -6027,7 +6037,7 @@ const NEUTRON_RECORD_LIMIT=16384;
 function structPlacementIssue(e,sys,key,claimAt){
   if(!e||!sys||!Object.hasOwn(STRUCTS,key))return 'Geçerli yapı veya sistem yok';
   const S=STRUCTS[key];
-  if(S.culture){const issue=cultureStructIssue(e,S.culture);if(issue)return issue;}
+  if(S.culture){const issue=cultureStructIssue(e,S.culture)||cultureSiteIssue(e,sys,key);if(issue)return issue;}
   if(key==='kapi'&&G.cfg?.gates===false)return 'Bu galakside yıldız kapısı inşası kapalı';
   if(S.tech&&!e.techs[S.tech])return 'Gereken araştırma: '+TECHS[S.tech].n;
   const material=(S.deposit||S.material)&&strategicStructureIssue(e,sys,key);
