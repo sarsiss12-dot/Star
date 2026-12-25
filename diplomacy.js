@@ -1116,7 +1116,7 @@ function envoyCap(e){
 }
 function envoysUsed(e){
   return Object.keys(e.envoy||{}).filter(k=>String(+k)===k &&
-    envoyPair(e,+k) && envoyRecord(e,k)).length;
+    envoyPair(e,+k) && envoyRecord(e,k)).length + (e.culture?.ops?cultureEnvoys(e):0);   /* KÜLTÜR-V3-AĞAÇLAR-3: masadaki elçi */
 }
 function setEnvoyTask(e,id,task){
   if (!Object.prototype.hasOwnProperty.call(ENVOY_TASKS,task))
@@ -8576,6 +8576,7 @@ function deepInvestigate(e){
     if (hasCivic(e, 'shadow')) sans += .20;
     if (hasCivic(e, 'counter')) sans += .15;
   }
+  if(cultureOn()&&(e.hitLog||[]).some(h=>h.framed!==undefined&&h.celiski))sans+=.15;   /* KÜLTÜR-V3-AĞAÇLAR-3: dosyadaki çelişki izi */
   sans = clamp(sans, .20, .88);
   if (rnd() > sans)
     return {ok:true, cozuldu:false, msg:'Soruşturma çıkmaza girdi — izler silinmiş'};

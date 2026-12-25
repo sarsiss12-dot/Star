@@ -125,7 +125,10 @@ function build(meId,o={}){
   for(const k of ['hitLog'])if(Array.isArray(mine[k]))for(const h of mine[k]){if(!h)continue;delete h.framed;if(!h.known)delete h.by;else if(Number.isInteger(h.by))h.by=piN(h.by);}
   if(Array.isArray(mine.whisperLog))for(const w of mine.whisperLog)if(w){for(const k of ['a','b'])if(Number.isInteger(w[k]))w[k]=piN(w[k]);}
   if(Array.isArray(mine.opLog))for(const h of mine.opLog)if(h&&Number.isInteger(h.o))h.o=piN(h.o);
-  if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops)if(Number.isInteger(w.e))w.e=piN(w.e);   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi (π) */
+  if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops){if(Number.isInteger(w.e))w.e=piN(w.e);if(Number.isInteger(w.vic))w.vic=piN(w.vic);if(Array.isArray(w.p))w.p=w.p.map(piN);}   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi, masanın imzacıları (π) */
+  /* KÜLTÜR-V3-AĞAÇLAR-3: yalnız bu oyuncunun imzacısı / ev sahibi / yetkili alıcısı olduğu kayıtlar ve tanıdığı devletlerin açık sözleşmeleri */
+  if(typeof cultureOn==='function'&&cultureOn())for(const [key,list] of [['mpCultureAsk',cultureAsks(me)],['mpCultureHosted',cultureHosted(me)],['mpCultureShared',cultureShared(me)],['mpCultureTrail',cultureHas(me,'SM2')?cultureTrails(me):[]],['mpCulturePublic',cultureHas(me,'D1')?culturePublic(me):[]]])
+    if(list.length)mine[key]=list.map(r=>{const x={...r};for(const k of ['by','a','b'])if(Number.isInteger(x[k]))x[k]=piN(x[k]);return x;});
   if(mine.overlord!=null)mine.overlord=piN(mine.overlord);
   if(mine.vassalContract)mine.vassalContract=vasC(mine.vassalContract);
   if(mine.vassalTalk)mine.vassalTalk=vasQ(mine.vassalTalk);
