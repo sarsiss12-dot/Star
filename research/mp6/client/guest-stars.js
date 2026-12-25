@@ -98,6 +98,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   'commerce','commerceConvoys','commerceNew','commerceRareShow','commercePropose','commerceConvoy','commerceLocate','commercePort','convoyToggle','strategicMapToggle',   /* TİCARET-AĞI.0 (Codex) */
   'portPickStep','portPickDone','portPickCancel','portPickToggle','portPickForm','portPickFormAuto','portPickDeal','portPickDealAuto','portPickGift','portPickGiftAuto',   /* LİMAN-HARİTA-SEÇİM.0: harita liman seçimi yerel görünüm + taslak; karar host'ta */
   'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewBatch','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
+  'cultureOpen','cultureTree','cultureNode','cultureAsk','cultureCancel','cultureBuy','cultureModule','cultureSurvey',   /* KÜLTÜR-V3-ÇEKİRDEK: görünüm + sarmalanan motor çağrıları */
   'news','shipmentsNews','noteStashAll','bigEmblemsToggle','relayLinksToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
   'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','defenseLayer','defensePage',
   'inboxEmpire','inboxReturn','inboxFederation','deal','dealAdd','dealRm','dealPledgeDays','dealDiscard','dealBack','peace','vsOpen','vsCancel','vsCounter','fedBallot',
@@ -472,6 +473,13 @@ function gate(){
     waits[cid]=res=>{if(res.status==='ok'){try{say((gaia?'Gaia terraform':'Terraform')+' emri onaylandı — '+pl.name,'win');}catch{}}else if(res.code!=='rules:same')toast(res.code==='command-unconfirmed'?why(res):'Host reddetti: '+why(res),true);};
     return {ok:false,pending:true,why:''};};
   wrap('startTerraform',terraSend(true));wrap('startGaiaTerraform',terraSend(true));wrap('startColonyTerraform',terraSend(false));
+  /* KÜLTÜR-V3-ÇEKİRDEK: ayna bakiyesi / ilerlemesi yerelde değişmez; sonuç host yanıtından kültür ekranına yazılır */
+  const cultureSend=(cmd,ok)=>{const cid=send(cmd);if(!cid)return {ok:false,why:'Host bağlı değil; emir gönderilmedi.'};
+    waits[cid]=res=>{const text=res.status==='ok'?ok:why(res);if(cmd.kind==='culture'&&UI._culture){UI._culture.msg=res.status==='ok'?'':text;UI.cultureRender();}
+      if(res.status==='ok'){try{say(text,'sci');}catch{}}else if(res.code!=='rules:same')toast(text,true);};return {ok:true,pending:true};};
+  wrap('cultureAdopt',(o,e,id,rev)=>mine(e)?cultureSend({kind:'culture',node:String(id),rev:rev??cultureView(e).rev},'Benimseme başladı: '+CULTURE_BY_ID.get(id)?.n):NOT_MP);
+  wrap('cultureModuleLoad',(o,e,f)=>mine(e)&&f?cultureSend({kind:'cultureModule',fleet:f.id},'Modül yüklendi'):NOT_MP);
+  wrap('cultureSurvey',(o,e,sys,pl)=>mine(e)&&sys&&pl?cultureSend({kind:'cultureSurvey',sys:sys.id,planet:pl.i},'Yörünge Etüdü başladı'):NOT_MP);
   wrap('buildHabitat',(o,e,sys,pl)=>mine(e)&&sys&&pl?!!send({kind:'habitat',sys:sys.id,planet:pl.i}):false);
   wrap('recruitLeader',(o,e,tip)=>mine(e)?r({kind:'leader',action:'hire',tip:String(tip)}):NOT_MP);
   wrap('assignLeader',(o,e,id,tip,t)=>{if(!mine(e))return NOT_MP;const x=r({kind:'leader',action:'assign',leader:+id,tip:String(tip),target:String(tip==='amiral'?+t:t)});
@@ -865,6 +873,7 @@ function rebuild0(){
      aynı dünya nesnesinde (el._surfaceWorld===G.emps) yerinde günceller; deserialize her kurulumda yeni G.emps yaratınca panel baştan
      yazılıyordu (titreme, kaydırma ve açık bölüm kaybı, dokunurken düğme kayması). Ayna aynı oyunun yeni hâlidir: önceki dünyaya bağlı
      yüzeyler yeni dünyaya taşınır; motorun kendi yerinde güncelleme (morph) yolu kullanılır. */
+  if(UI._culture?.world===oldEmps)UI._culture.world=G.emps;   // KÜLTÜR-V3-ÇEKİRDEK: açık ağaç / seçili düğüm ayna kurulumunda korunur
   if(S.started&&oldEmps)for(const el of doc.querySelectorAll('#diploPane,#panel,#modal,#modal>.mbox,#inbox')){if(el._surfaceWorld===oldEmps){el._surfaceWorld=G.emps;S.stats.surfaceKept=(S.stats.surfaceKept||0)+1;}}   // MP.6.4: federasyon sekmesi / açık bölümler / kaydırma canlı senkronda korunur (openFed dünya kimliği değişince GENEL'e döner)
   if(S.started){View.route=keep.route;View.routed=keep.routed;UI._openNote=keep.note;UI.pendingOffer=keep.offer;
     if(keep.sel!==null&&keep.sel!==undefined){let id=keep.sel;const seen=new Set();while(!seen.has(id)){seen.add(id);const r=(G.fleetJournal||[]).findLast(r=>r.owner===0&&r.fleet===id&&['merge','split'].includes(r.reason));if(!r)break;id=r.replacement;}View.sel=G.fleets.find(x=>x.id===keep.sel)||G.fleets.find(x=>x.id===id&&x.e===0)||null;}}

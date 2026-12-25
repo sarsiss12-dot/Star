@@ -5278,8 +5278,8 @@ function cultureHabitatCost(e,sys){ return cultureProjectCost(BUILDINGS.habitat.
 function cultureHabitatIssue(e,sys,pl){
  if(!e?.techs?.t_habitat)return 'Gereken araştırma: '+TECHS.t_habitat.n;
  const access=habitatAccess(e);if(!access.ok)return 'Yeni habitat: '+access.why;
- if(!habitatSiteOk(e,sys,pl))return 'Bu gezegen habitat için uygun değil';
  if(!cultureSurveyed(e,sys,pl))return 'Önce Yörünge Etüdü gerekli';
+ if(!habitatSiteOk(e,sys,pl))return 'Bu gezegen habitat için uygun değil';
  const site=cultureOnSiteIssue(e,sys);if(site)return site;
  const r=missingStock(e,cultureHabitatCost(e,sys));
  return r?RES[r].n+' yetersiz':null;
