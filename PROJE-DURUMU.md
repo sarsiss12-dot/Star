@@ -1,19 +1,23 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme: 2026-12-24 (SAVUNMA-BORSA-V1 kapanışı). Depo `sarsiss12-dot/Star`.
+Son güncelleme: 2026-12-25 (SAHA-MATERYAL-KABUL2). Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — SAVUNMA-BORSA-V1 (yayın yok) · sistem savunması ve aylık borsa
+## Güncel geliştirme adayı — SAHA-MATERYAL-KABUL2 (yayın yok) · Kültür V3 öncesi son teknik kabul
 
-`codex/stars-savunma-borsa-v1`, taslak PR #133 (taban #132 `a165367c`). Oyun 96h10p58m2sb1 / PWA stars-v96h10p58m2sb1 / MP.8.9b57m2sb1; Save8 v8, MP5 yazıcı ve MP4/MP5 okuyucu, protokol 1. ZIP üretilmedi, canlı servis değişmedi. Yörünge enerji kalkanı (sahibin gemileri ve Nötronyum için %30 azaltma, emilen hasar kadar enerji), sınırsız ayrı gövdeli Nötronyum platformu (3.600 savunma), filo savunma görevi, askerî istihbarat katmanı, onarım ve yeniden inşa planı, borsada aylık ağırlıklı AI ilanları. Ayrıntı, kanıt ve açıklar: [`reports/codex/SAVUNMA-BORSA-V1-SONUC.md`](reports/codex/SAVUNMA-BORSA-V1-SONUC.md).
+`codex/stars-saha-materyal-kabul2`, taslak PR `codex/stars-savunma-borsa-v1` (PR #133) dalına. Kimlik #133 ile aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. AI başkent kalkanına savaş erişimiyle karar verir, AI–AI ikili ticaret sefer miktarı sabit 16 yerine karşılanmamış ihtiyaca bağlıdır, karma anlaşma yükü gider sayılmaz ve misafirin 30 günlük özeti host ile aynıdır. Yedi özel materyalin muhasebesi 100/500 sistemde farksız. Kültür V3'e teknik engel yok; fiziksel saha ve özel oyuncu kayıtları NOT RUN. Ayrıntı: [`SAHA-MATERYAL-KABUL2-SONUC.md`](reports/codex/SAHA-MATERYAL-KABUL2-SONUC.md).
 
 Sıra:
 
-1. Kullanıcının cihazında saha kabulü (kalkan, Nötronyum, savunma görevi, borsa) ve özel materyal kabulünün kalanı.
-2. Ardından **Kültür ve Medeniyet V3**. Bu fazda kodlanmadı.
+1. **Kültür ve Medeniyet V3 çekirdeği.** Bu fazda kodlanmadı.
+2. Saha kabulü (kalkan, Nötronyum, savunma görevi, borsa, özel materyal) kullanıcının cihazında; kültür işini bekletmez.
 
 Multiplayer sohbet **askıda**: kullanıcı yeniden açana kadar planlanmaz ve kodlanmaz.
 
 p56 ile bu aday arasındaki fazların (p57, p58, p58m2 ve sonrası) tek satırlık özetleri [`CODEX-SON-RAPOR.md`](CODEX-SON-RAPOR.md) içindedir.
+
+## Önceki geliştirme adayı — SAVUNMA-BORSA-V1 (yayın yok) · sistem savunması ve aylık borsa
+
+`codex/stars-savunma-borsa-v1`, taslak PR #133 (taban #132 `a165367c`). Oyun 96h10p58m2sb1 / PWA stars-v96h10p58m2sb1 / MP.8.9b57m2sb1; Save8 v8, MP5 yazıcı ve MP4/MP5 okuyucu, protokol 1. ZIP üretilmedi, canlı servis değişmedi. Yörünge enerji kalkanı (sahibin gemileri ve Nötronyum için %30 azaltma, emilen hasar kadar enerji), sınırsız ayrı gövdeli Nötronyum platformu (3.600 savunma), filo savunma görevi, askerî istihbarat katmanı, onarım ve yeniden inşa planı, borsada aylık ağırlıklı AI ilanları. Ayrıntı, kanıt ve açıklar: [`reports/codex/SAVUNMA-BORSA-V1-SONUC.md`](reports/codex/SAVUNMA-BORSA-V1-SONUC.md).
 
 ## Önceki geliştirme adayı — p56 (FED-AI-SİYASET.0) · federasyonda ses ve çıkış, keşif geçidi
 

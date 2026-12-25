@@ -1,9 +1,10 @@
-# Güncel yol planı — 24 Aralık 2026
+# Güncel yol planı — 25 Aralık 2026
 
 | Sıra | İş | Durum |
 |---|---|---|
-| 1 | SAVUNMA-BORSA-V1 saha kabulü ve özel materyal kabulünün kalanı | Teknik aday hazır (taslak PR #133). Fiziksel cihaz, LAN/WAN ve Render sınaması kullanıcıda |
-| 2 | Kültür ve Medeniyet V3 | Sırada. Kodlanmadı, kapsamı ayrı görev belgesiyle açılacak |
+| Bitti | SAHA-MATERYAL-KABUL2, Kültür öncesi son teknik kabul | Teknik işler geçti (taslak PR, #133 üstünde). Kültüre engel yok |
+| 1 | Kültür ve Medeniyet V3 çekirdeği | Sırada. Kodlanmadı, kapsamı ayrı görev belgesiyle açılacak |
+| Paralel | Saha kabulü: fiziksel cihaz, LAN/WAN, Render, özel oyuncu kayıtları | Kullanıcıda. Kültür işini bekletmez |
 | Askıda | Multiplayer sohbet | Kullanıcı yeniden açana kadar plan dışı |
 
 Aşağıdaki bölümler tarihsel plan kaydıdır.

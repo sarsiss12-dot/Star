@@ -52,7 +52,11 @@ async function stageA(browser){
    await page.evaluate('window.monthOnce='+monthOnce.toString());
    const fx=await page.evaluate(aetherFixture);
    await test('A '+tag+' gezegen kartı: kolonileştirilemez dünya, yörünge tesisi, habitat gerekmez, araştırma kilidi',async()=>{
-    const t=await page.evaluate(()=>[...document.querySelectorAll('.materialDeposit')].map(x=>({way:x.dataset.way,text:x.innerText,opts:[...x.querySelectorAll('.materialOption')].map(o=>o.dataset.method+':'+o.dataset.ok)})));
+    /* Gemi sistemdeyken visionSync (SON-DÜZELTME-SAVE0) kartı er geç "Tesis yok" yapar; okuma anı yarışıyordu. İki durum da açıkça kurulur. */
+    const seen=await page.evaluate(sid=>{updateVision();UI.refresh(true);return [...document.querySelectorAll('.materialDeposit')].map(x=>x.innerText).find(x=>/Aether/.test(x))||'';},fx.sid);
+    assert.match(seen,/Tesis yok · iki yöntemden biri seçilebilir/);
+    const t=await page.evaluate(sid=>{G.vis.delete(sid);UI.refresh(true);return [...document.querySelectorAll('.materialDeposit')].map(x=>({way:x.dataset.way,text:x.innerText,opts:[...x.querySelectorAll('.materialOption')].map(o=>o.dataset.method+':'+o.dataset.ok)}));},fx.sid);
+    await page.evaluate(()=>{updateVision();UI.refresh(true);});
     const row=t.find(x=>/Aether/.test(x.text));assert.ok(row,'Aether satırı yok: '+JSON.stringify(t));
     /* ÇIKARIM-TERRAFORM.0 A2: tesis yokken kart iki yöntemi birlikte gösterir (data-way="choice"); şu an görünmeyen yabancı
        olmayan sistemde tesis / kilit durumu sızdırılmaz ("Tesis durumu bilinmiyor"), yörünge seçeneği araştırma kilidiyle. */

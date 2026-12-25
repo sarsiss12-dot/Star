@@ -1,0 +1,122 @@
+{
+ "root": "a4",
+ "save": "acik500.save",
+ "seconds": 8,
+ "arms": [
+  {
+   "speed": 0,
+   "share": false,
+   "zoom": "far",
+   "frames": 384,
+   "fps": 48,
+   "meanMs": 20.9,
+   "medianMs": 16.7,
+   "p95Ms": 33.4,
+   "p99Ms": 33.4,
+   "maxMs": 33.5,
+   "over50": 0,
+   "over250": 0,
+   "draw": {
+    "median": 3.1,
+    "p95": 10.2,
+    "max": 15
+   },
+   "daysAdvanced": 0,
+   "visibleSystems": 4,
+   "visibleFleets": 1,
+   "errors": []
+  },
+  {
+   "speed": 0,
+   "share": true,
+   "zoom": "far",
+   "frames": 359,
+   "fps": 44.9,
+   "meanMs": 22.3,
+   "medianMs": 16.7,
+   "p95Ms": 33.4,
+   "p99Ms": 33.4,
+   "maxMs": 33.4,
+   "over50": 0,
+   "over250": 0,
+   "draw": {
+    "median": 5.8,
+    "p95": 7.8,
+    "max": 15.9
+   },
+   "daysAdvanced": 0,
+   "visibleSystems": 196,
+   "visibleFleets": 98,
+   "errors": []
+  },
+  {
+   "speed": 0,
+   "share": true,
+   "zoom": "near",
+   "frames": 430,
+   "fps": 53.8,
+   "meanMs": 18.6,
+   "medianMs": 16.7,
+   "p95Ms": 33.3,
+   "p99Ms": 33.4,
+   "maxMs": 33.4,
+   "over50": 0,
+   "over250": 0,
+   "draw": {
+    "median": 4.1,
+    "p95": 5.4,
+    "max": 7.8
+   },
+   "daysAdvanced": 0,
+   "visibleSystems": 196,
+   "visibleFleets": 98,
+   "errors": []
+  },
+  {
+   "speed": 4,
+   "share": false,
+   "zoom": "far",
+   "frames": 172,
+   "fps": 21.5,
+   "meanMs": 54.5,
+   "medianMs": 33.3,
+   "p95Ms": 50.1,
+   "p99Ms": 2233.3,
+   "maxMs": 2516.6,
+   "over50": 9,
+   "over250": 2,
+   "draw": {
+    "median": 2.5,
+    "p95": 5,
+    "max": 13.3
+   },
+   "daysAdvanced": 46.3,
+   "visibleSystems": 4,
+   "visibleFleets": 1,
+   "errors": []
+  },
+  {
+   "speed": 4,
+   "share": true,
+   "zoom": "far",
+   "frames": 163,
+   "fps": 20.4,
+   "meanMs": 54.8,
+   "medianMs": 33.3,
+   "p95Ms": 66.6,
+   "p99Ms": 1916.6,
+   "maxMs": 2266.5,
+   "over50": 9,
+   "over250": 2,
+   "draw": {
+    "median": 5.3,
+    "p95": 9.7,
+    "max": 18.4
+   },
+   "daysAdvanced": 47.2,
+   "visibleSystems": 195,
+   "visibleFleets": 109,
+   "errors": []
+  }
+ ]
+}
