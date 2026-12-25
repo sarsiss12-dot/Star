@@ -1,0 +1,4 @@
+500 sistem, 17 devlet, 96 süren iş; bir oyun ayı, --cpu örnekleme profili (2 ay ortalaması)
+cultureTick önce 3191 ms, sonra 1466 ms; cultureSignAll önce 2865 ms, sonra 1139 ms
+İlk aydaki imzalar (ms): gecis 238 247 26 27 22 · ortaklik 254 235 238 · guvence_oner 1 1 · ultimatom 0
+Taban ilk, aday ikinci (N=8): p50 +3,45 % p95 +4,02 %; aday ilk, taban ikinci (N=16): abba-ters.json (taban adaydan p50 +1,16 % p95 +1,05 % yavaş)

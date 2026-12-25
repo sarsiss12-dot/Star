@@ -5,7 +5,7 @@
 | Kaynak | Değer |
 | --- | --- |
 | Taban | PR #137, `b3ebb7ee`; görev belgesi `907e2052` |
-| Kodun ve kanıtın doğrulanan commit'i | `@@HEAD@@` |
+| Kodun ve kanıtın doğrulanan commit'i | `5b27c1c0` |
 | Kimlik | `96h10p58m2sb1` / `MP.8.9b57m2sb1` / Save8 v8 / MP5 yazıcı, MP4+MP5 okuyucu / protokol 1 (değişmedi) |
 | Dal | `codex/stars-kultur-v3-agaclar3` |
 
@@ -115,7 +115,7 @@ Görev belgesinde olmayan ve benim seçtiğim sayılar. Hepsi dengelemede deği�
 | Yerel host + 2 misafir, gerçek tarayıcı | PASS: 100 sistem 9/0, 500 sistem 9/0 |
 | Mobil Chromium 800×360 ve 844×390 | PASS: yeni 10/0; önceki 14/0, 12/0, 8/0 |
 | Performans, kapalı dünya | PASS (aşağıda) |
-| Tam Node | @@NODE@@ |
+| Tam Node | Yeni gerileme yok: 337 paket, 7.552 geçen, 104 eski FAIL. FAIL satırları PR #137 ile birebir aynı |
 | Doğal oyunda baştan sona 26 düğüm | NOT RUN: puanlar testlerde fikstür |
 | Fiziksel Android, uzak internet, LAN, Render | NOT RUN |
 | Özel kullanıcı kayıtları | NOT RUN: dosyalar ortamda yok |
@@ -145,7 +145,7 @@ Açık kültürde stres kaydı (500 sistem, 17 devlet, 96 süren iş) gerçek bi
 | Filo düğmelerinde sistem adı iki kez yazıyordu | Görünüm |
 | Üç satırlık düğüm adı kartta kırpılıyordu | Görünüm |
 
-Önceki testlerde iki kilitli düğüm örneği artık açık olduğundan hâlâ kilitli düğümlerle değiştirildi (AK4, BB2). Beklentiler gevşetilmedi.
+Önceki testlerde iki kilitli düğüm örneği artık açık olduğundan hâlâ kilitli düğümlerle değiştirildi (AK4, BB2). Beklentiler gevşetilmedi. İlk tam koşuda 17 test `map.js` değiştiği için düştü (kaynak kilidi). Üç harita satırı, projenin tam metin kuralıyla kilide kaydedildi; başka her değişiklik hâlâ yakalanıyor.
 
 ## 7. Kalanlar
 

@@ -1,0 +1,11 @@
+İlk koşu (fc707f85 sonrası, harita kaynak kilidi kayıtlı değildi):
+SUITES: 337 GEÇEN: 7448 KALAN: 111
+17 yeni FAIL, hepsi map.js kaynak kilidi; tests/helpers/kultur-v3-agaclar3-map-reviewed.json ile kayda alındı.
+
+Son koşu, commit 5b27c1c0:
+SUITES: 337 GEÇEN: 7465 KALAN: 94
+STARS_CONTROL_ROOT isteyen paketler kontrol köküyle yeniden koşulup birleştirildi. FAIL satırları PR #137 ile karşılaştırıldı (YENI satırı yok = yeni FAIL yok):
+#137 335 7518 104
+aday 337 7552 104
+fark kultur_v3_agaclar3_mp_test.js None (5, 0)
+fark kultur_v3_agaclar3_test.js None (29, 0)

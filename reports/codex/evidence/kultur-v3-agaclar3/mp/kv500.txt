@@ -1,27 +1,27 @@
-SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":736,"buildMs":792,"diff":[],"leak":[]}
-SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":874,"buildMs":918,"diff":[],"leak":[]}
-PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":11.9,"p95":11.9,"max":11.9},"longtask":{"n":0},"heapMB":25,"dom":1357,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":46.8,"p95":46.8,"max":46.8},"refresh":{"n":1,"med":3.1,"p95":3.1,"max":3.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":23,"dom":672,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":66.6,"p95":66.6,"max":66.6},"refresh":{"n":1,"med":9.7,"p95":9.7,"max":9.7},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":23,"dom":677,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":686,"buildMs":729,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":814,"buildMs":849,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":13,"p95":13,"max":13},"longtask":{"n":0},"heapMB":22,"dom":1357,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":65.4,"p95":65.4,"max":65.4},"refresh":{"n":1,"med":5.1,"p95":5.1,"max":5.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":25,"dom":672,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":27,"joinErrors":0},"C":{"build":{"n":2,"med":88.6,"p95":88.6,"max":88.6},"refresh":{"n":1,"med":2.1,"p95":2.1,"max":2.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":20,"dom":677,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
 PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
 PASS KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
-SYNC {"label":"KV2","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":660,"buildMs":709,"diff":[],"leak":[]}
-SYNC {"label":"KV2","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":798,"buildMs":907,"diff":[],"leak":[]}
+SYNC {"label":"KV2","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":658,"buildMs":714,"diff":[],"leak":[]}
+SYNC {"label":"KV2","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":786,"buildMs":852,"diff":[],"leak":[]}
 PASS KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
 PASS KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
-SYNC {"label":"KV4","who":"B","e":1,"rev":[14,14],"mirrorEq":true,"revMs":174,"buildMs":221,"diff":[],"leak":[]}
-SYNC {"label":"KV4","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":346,"buildMs":423,"diff":[],"leak":[]}
+SYNC {"label":"KV4","who":"B","e":1,"rev":[14,14],"mirrorEq":true,"revMs":223,"buildMs":287,"diff":[],"leak":[]}
+SYNC {"label":"KV4","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":351,"buildMs":410,"diff":[],"leak":[]}
 PASS KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
-SYNC {"label":"KV6","who":"B","e":1,"rev":[19,19],"mirrorEq":true,"revMs":435,"buildMs":480,"diff":[],"leak":[]}
-SYNC {"label":"KV6","who":"C","e":2,"rev":[16,16],"mirrorEq":true,"revMs":583,"buildMs":654,"diff":[],"leak":[]}
+SYNC {"label":"KV6","who":"B","e":1,"rev":[19,19],"mirrorEq":true,"revMs":463,"buildMs":518,"diff":[],"leak":[]}
+SYNC {"label":"KV6","who":"C","e":2,"rev":[16,16],"mirrorEq":true,"revMs":629,"buildMs":675,"diff":[],"leak":[]}
 PASS KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
-SYNC {"label":"KV7","who":"B","e":1,"rev":[20,20],"mirrorEq":true,"revMs":325,"buildMs":358,"diff":[],"leak":[]}
-SYNC {"label":"KV7","who":"C","e":2,"rev":[18,18],"mirrorEq":true,"revMs":448,"buildMs":485,"diff":[],"leak":[]}
+SYNC {"label":"KV7","who":"B","e":1,"rev":[20,20],"mirrorEq":true,"revMs":487,"buildMs":539,"diff":[],"leak":[]}
+SYNC {"label":"KV7","who":"C","e":2,"rev":[18,18],"mirrorEq":true,"revMs":587,"buildMs":624,"diff":[],"leak":[]}
 PASS KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
-SYNC {"label":"KV-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":176,"buildMs":231,"diff":[],"leak":[]}
-SYNC {"label":"KV-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":338,"buildMs":392,"diff":[],"leak":[]}
-SYNC {"label":"KV5","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":571,"buildMs":601,"diff":[],"leak":[]}
-SYNC {"label":"KV5","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":664,"buildMs":722,"diff":[],"leak":[]}
+SYNC {"label":"KV-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":143,"buildMs":220,"diff":[],"leak":[]}
+SYNC {"label":"KV-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":276,"buildMs":347,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":513,"buildMs":565,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":668,"buildMs":719,"diff":[],"leak":[]}
 PASS KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
-SYNC {"label":"KV8","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":478,"buildMs":538,"diff":[],"leak":[]}
-SYNC {"label":"KV8","who":"C","e":2,"rev":[13,13],"mirrorEq":true,"revMs":598,"buildMs":653,"diff":[],"leak":[]}
+SYNC {"label":"KV8","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":278,"buildMs":315,"diff":[],"leak":[]}
+SYNC {"label":"KV8","who":"C","e":2,"rev":[13,13],"mirrorEq":true,"revMs":381,"buildMs":463,"diff":[],"leak":[]}
 PASS KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz
 GEÇEN: 9 KALAN: 0

@@ -6,8 +6,9 @@
 | Bitti | KÜLTÜR-V3-ÇEKİRDEK: katalog, puan, satın alma, İnşaat'ın ilk dört düğümü | Teknik testler geçti (taslak PR, #134 üstünde). Varsayılan kapalı; sayılar öneri |
 | Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR: 77 düğümün 35'i | Teknik testler geçti (taslak PR, #135 üstünde). 29 düğüm kullanıcı kararı bekliyor, 13'ü nihai güç |
 | Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR-2: seçim kilidi, habitat sınırı, karar tablosu | Teknik testler geçti (taslak PR, #136 üstünde). Yeni düğüm açılmadı |
-| 1 | Bekleyen kültür kararları (29 düğüm) | Kullanıcıda: `KULTUR-V3-AGACLAR2-SONUC.md` 4. bölüm |
-| 2 | Sentezler ve nihai güçler | Kararlardan sonra |
+| Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR-3: kalan 29 düğümün 26'sı | Teknik testler geçti (taslak PR, #137 üstünde). BB2, DH3, SH3 kilitli; sayılar geçici |
+| 1 | Geçici değerlerin denenmesi | Kullanıcıda: `KULTUR-V3-AGACLAR3-SONUC.md` 4. bölüm |
+| 2 | Sentezler, nihai güçler ve Leviathan | Sırada |
 | 3 | Kültür AI'sı ve dengeleme | Sentezlerden sonra |
 | Paralel | Saha kabulü: fiziksel cihaz, LAN/WAN, Render, özel oyuncu kayıtları | Kullanıcıda. Kültür işini bekletmez |
 | Askıda | Multiplayer sohbet | Kullanıcı yeniden açana kadar plan dışı |
