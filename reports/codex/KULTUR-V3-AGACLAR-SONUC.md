@@ -23,7 +23,7 @@ Kimlik değişmedi; sb1 hiç yayınlanmadı. Manifest yalnız değişen çalış
 | N = R = R2 | PASS | 100 ve 500 sistem, süren kültür işleriyle |
 | Host + iki misafir, yerel | PASS | 100 ve 500 sistem 7/0 |
 | Doğal puanla zincir | PASS | Üretim Finansmanı 41. ayda kullanılabilir |
-| 500 sistem maliyeti | @@PERFK@@ | 5. bölüm |
+| 500 sistem maliyeti | PASS | 5. bölüm |
 | AI'nın kültür seçmesi, denge | Yapılmadı | Sonraki fazlar |
 | Android, LAN/WAN, Render, özel gerçek kayıtlar | NOT RUN | Bu ortamda yok |
 
@@ -136,7 +136,18 @@ Doğal birikimde puan, kaynak veya düğüm verilmedi. Yeni 100 sistemlik galaks
 
 ## 5. Performans ve regresyon
 
-@@PERF@@
+### 500 sistem maliyeti
+
+Geç oyun kaydı (gün 7.200), Node, aynı süreç, dönüşümlü sıra, 12 ay ölçümü ve 36 ayna ölçümü. "Kültür açık" kaydında 82 iş sürüyor.
+
+| Ölçüm | #134 | #134 tekrar (A/A) | Kültür kapalı | Kültür açık |
+| --- | ---: | ---: | ---: | ---: |
+| Ay hesabı ortanca (ms) | 9.945 | 9.857 | 9.968 | 10.018 |
+| Ay hesabı p95 (ms) | 10.268 | 10.376 | 10.427 | 10.350 |
+| İki misafir aynası ortanca (ms) | 28,4 | 28,4 | 28,1 | 28,6 |
+| İki misafir aynası p95 (ms) | 40,9 | 38,9 | 33,9 | 38,6 |
+
+Ay hesabı p95 farkı +%1,5; tasarımın sınırı +%5, aynı kodun kendisiyle farkı +%1,1. Kültür adımı ayda 23 ms sürüyor. Aynanın p95 değeri aynı kodda da oynuyor, bu yüzden oradan sonuç çıkarmadım; ortancalar eşit düzeyde. Kültür kapalıyken ay sonu kaydı #134 ile aynı. 500 sistemde ay dönümündeki eski donma sürüyor; bu fazdan gelmiyor ve çözülmedi.
 
 ### Tam Node koşusu
 
