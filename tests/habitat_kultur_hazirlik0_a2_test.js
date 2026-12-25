@@ -13,6 +13,11 @@ const J=(h,x)=>JSON.parse(h.run('JSON.stringify('+x+')'));
 const mk=()=>{const h=fresh(0,root);h.run(`var X=G.sys[30];X.star.ozel=false;X.planets.forEach(p=>{p.col=null;p.owner=-1;});X.built={};X.work=[];X.cr=0;
   function own(id,keys){territoryOwnerSet(X,id);X.built={};for(const k of keys)X.built[k]=id;G._structAt=-1;return orbitDefenseAlive(X,id);}`);return h;};
 
+/* Nötroniyum taban gücü ürün kararıyla değişti: 300 → 360 (SAVAŞ-SİSTEM-V2) → 1200 → 3600 (SAVUNMA-BORSA-V1, 6c0da723 öncesi denge ölçümü).
+   Bu paketin ölçtüğü kural (kimlik çarpanı ve çift sayım yok, materyal + araştırma şartı) aynı; değer sabit yazılır ki sessiz değişim FAIL versin.
+   Eski kökte (STARS_ROOT) o kökün kendi sabit tabanı: birimli platform yoksa 360 / 300. */
+const KALE=(()=>{const h=mk();return h.run("typeof restoreLegacyNeutron==='function'")?3600:h.run('STRUCTS.notron_kale.def')===360?360:300;})();
+
 test('A2-1 · aynı Savunma Platformu sahibi 0 / 1 / 5 / 11 → aynı yörünge gücü (220)',()=>{
  const h=mk();
  const n=J(h,`[0,1,5,11].map(id=>own(id,['platform']))`);
@@ -20,13 +25,13 @@ test('A2-1 · aynı Savunma Platformu sahibi 0 / 1 / 5 / 11 → aynı yörünge 
  return n;
 });
 
-test('A2-2 · tersane halkası 40 bir kez; Nötroniyum Kalkan 300 yalnız materyal + araştırma şartında (structDefense ile aynı); platform + kalkan çift sayılmaz',()=>{
+test('A2-2 · tersane halkası 40 bir kez; Nötroniyum platformu yalnız materyal + araştırma şartında (structDefense ile aynı); platform + kalkan çift sayılmaz',()=>{
  const h=mk();
  const n=J(h,`(()=>{const o={};o.yard=[0,5].map(id=>own(id,['tersane_h']));G.cfg.strategic=true;STRATEGIC_V2_WORLDS.set(G.sys,true);
   const e=G.emps[5];delete e.techs.m_zirh2;o.kaleNoTech=own(5,['notron_kale']);o.sysNoTech=structDefense(X);e.techs.m_zirh2=true;o.kale=own(5,['notron_kale']);o.sysKale=structDefense(X);
   o.both=own(5,['platform','notron_kale']);o.sysBoth=structDefense(X);o.all=own(5,['platform','notron_kale','tersane_h']);return o;})()`);
- assert.deepEqual(n.yard,[40,40]);assert.equal(n.kaleNoTech,0);assert.equal(n.sysNoTech,0);assert.equal(n.kale,300);assert.equal(n.sysKale,300);
- assert.equal(n.both,520);assert.equal(n.sysBoth,520);assert.equal(n.all,560);
+ assert.deepEqual(n.yard,[40,40]);assert.equal(n.kaleNoTech,0);assert.equal(n.sysNoTech,0);assert.equal(n.kale,KALE);assert.equal(n.sysKale,KALE);
+ assert.equal(n.both,220+KALE);assert.equal(n.sysBoth,220+KALE);assert.equal(n.all,260+KALE);
  return n;
 });
 
