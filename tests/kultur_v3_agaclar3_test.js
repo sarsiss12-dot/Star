@@ -255,4 +255,29 @@ test('BS1 / BS3 · bozuk kayıt reddi ve kayıt sonrası aynı çarpma',()=>{
  const g=roundTrip(h,[d=>{d.fl.find(f=>f.droT).droT='x';},d=>{d.fl.find(f=>f.droK).droK=7;},d=>{d.emps[0].culture.ops.find(w=>w.t==='dro').left=21;}]);
  g.sb.S=h.sb.S;assert.equal(g.run('deserialize(S)'),true);h.run('deserialize(S)');const go="(()=>{for(let i=0;i<60;i++){G.day+=.5;cultureTick(.5);}return JSON.stringify([G.fleets.map(f=>[f.id,f.ships,f.droK,f.droT]),G.emps.map(e=>e.res),RND_STATE]);})()";assert.equal(g.run(go),h.run(go));
 });
+/* ---- P7 sessiz filo katmanı ---- */
+const HUSH=`for(const s of G.sys){s.nest=null;s.ruin=null;s.nebulaS=false;s.built={};if(s.id){s.owner=-1;for(const p of s.planets){p.col=null;p.owner=-1;}}}G.sys[6].owner=1;E.contact[1]=A.contact[0]=true;A.dead=false;A.wild=false;E.mods.sensor=3;A.mods.sensor=3;G.fleets=[];
+ const Z=newFleet(E,3,[{c:'szm'}],'Gölge');const sees=()=>cultureDetects(A,Z);`;
+const hush=(...ids)=>{const h=cult(...ids);h.run(HUSH);return h;};
+test('SH0 · yalnız Sızma Gemisi filosu; 25 + ayda 8; iki sıçramadan yakın sensör, filo ya da kendi sistemi yakalar; bulutsu, bölme ve ödenmeyen bakım kuralları',()=>{
+ const h=hush('SH0');
+ const o=J(h,`(()=>{const out={gemi:[SHIPS.szm.cost,SHIPS.szm.days,SHIPS.szm.up]};out.acik=sees();out.bedel=spent(()=>op('sessiz',Z.id));out.cift=same(()=>op('sessiz',Z.id));const w=newFleet(E,3,[{c:'szm'},{c:'kor'}],'Karma');out.karma=same(()=>op('sessiz',w.id));G.fleets.pop();round();
+  out.uc=sees();Z.sys=4;out.iki=sees();A.mods.sensor=0;out.kisaSensor=sees();Z.sys=5;out.bir=sees();A.mods.sensor=3;Z.sys=4;G.sys[5].nebulaS=true;out.bulut=sees();G.sys[5].nebulaS=false;Z.sys=3;const d=newFleet(A,1,[{c:'kor'}],'Devriye');out.devriye=sees();d.sys=-1;out.yoldaki=sees();G.fleets.pop();
+  Z.sys=-1;Z.mv={from:3,to:4,t:.2};out.yol=sees();Z.mv=null;Z.sys=3;const e0=E.res.ene;cultureOpsMonth(E,E.culture);out.ay=e0-E.res.ene;E.res.ene=7;cultureOpsMonth(E,E.culture);out.kapandi=[cultureOps(E,'sessiz').length,E.res.ene,sees()];E.res.ene=100;must('sessiz',Z.id);Z.ships.push({c:'kor'});quiet(1);out.katildi=cultureOps(E,'sessiz').length;Z.ships.pop();must('sessiz',Z.id);out.kapat=op('sessiz_kapat',Z.id).ok&&sees();out.mayor=typeof isArmed==='function'&&isArmed(Z);return out;})()`);
+ assert.deepEqual(o.gemi,[{ala:180,min:150},105,17]);assert.equal(o.acik,true);assert.deepEqual(o.bedel,{ene:25});assert.match(o.cift,/zaten/);assert.match(o.karma,/Yalnız Sızma/);
+ assert.deepEqual([o.uc,o.iki,o.kisaSensor,o.bir,o.bulut,o.devriye,o.yoldaki,o.yol],[false,true,false,true,false,true,false,true]);assert.equal(o.ay,8);assert.deepEqual(o.kapandi,[0,7,true]);assert.equal(o.katildi,0);assert.equal(o.kapat,true);assert.equal(o.mayor,false);
+});
+test('SH1 · röle yalnız sahipsiz / müttefik sistemde; canlı görüş vermez; geçişi tarihiyle yazar, sessiz filoyu yazmaz; devriye 10 günde söndürür',()=>{
+ const h=hush('SH1');
+ const o=J(h,`(()=>{const out={};Z.sys=6;out.yabanci=same(()=>op('role',Z.id));Z.sys=3;out.bedel=spent(()=>op('role',Z.id));out.cift=same(()=>op('role',Z.id));Z.sys=0;E.mods.sensor=0;updateVision();out.gor=pVis(G.sys[3]);quiet(1);const t=newFleet(A,3,[{c:'kor'},{c:'kor'}],'Kervan');quiet(2);out.kayit=cultureOps(E,'role')[0].r.map(x=>x.slice(1));t.sys=6;quiet(12);t.sys=3;quiet(1);out.iki=cultureOps(E,'role')[0].r.length;
+  chain('SH0',A);const z=newFleet(A,3,[{c:'szm'}],'Gizli');cultureOpAdd(A,{t:'sessiz',f:z.id});quiet(1);out.gizli=cultureOps(E,'role')[0].r.length;round();E.war[1]=A.war[0]=true;quiet(9);out.once=cultureOps(E,'role').length;quiet(2);out.sonra=cultureOps(E,'role').length;
+  t.sys=6;Z.sys=3;must('role',Z.id);const e0=E.res.ene;cultureOpsMonth(E,E.culture);out.ay=e0-E.res.ene;G.sys[3].owner=2;quiet(1);out.sahip=cultureOps(E,'role').length;G.sys[3].owner=-1;must('role',Z.id);quiet(45);out.sure=cultureOps(E,'role').length;return out;})()`);
+ assert.match(o.yabanci,/sahipsiz/);assert.deepEqual(o.bedel,{min:110,ala:40});assert.match(o.cift,/rölen var/);assert.equal(o.gor,false);assert.deepEqual(o.kayit,[[1,2]]);assert.equal(o.iki,2);assert.equal(o.gizli,2);assert.deepEqual([o.once,o.sonra],[1,0]);assert.equal(o.ay,6);assert.equal(o.sahip,0);assert.equal(o.sure,0);
+});
+test('SH2 · darbe yakalama eşiğini üçe çıkarır, bastırma bire indirir; ikisi aynı anda sürmez; bedel, süre ve savaş şartı; SH3 kilitli',()=>{
+ const h=hush('SH2');h.run("chain('SH2',A);must('sessiz',Z.id);");
+ const o=J(h,`(()=>{const out={kilit:cultureLockText('SH3')};const r=(k,...x)=>cultureCommand(A,k,x);out.yok=r('darbe',6,6).why;put(6,'izleme_dizi',A);const e0=A.res.ene=1000;out.once=sees();out.ver=r('darbe',6,6).ok;out.bedel=e0-A.res.ene;out.uc=sees();A.mods.sensor=1;out.menzil=sees();A.mods.sensor=3;out.cift=r('darbe',6,6).why;round();quiet(20);out.bitti=sees();
+  put(0,'izleme_dizi');Z.sys=4;out.iki=sees();out.baris=same(()=>op('bastir',0,1,4));E.war[1]=A.war[0]=true;out.gemisiz=same(()=>op('bastir',0,1,2));out.bastirBedel=spent(()=>op('bastir',0,1,4));out.bastir=sees();out.birlikte=same(()=>op('darbe',0,0));round();r('darbe',6,6);out.karsi=sees();E.war[1]=A.war[0]=false;quiet(1);out.savasBitti=cultureOps(E,'bastir').length;return out;})()`);
+ assert.ok(o.kilit);assert.match(o.yok,/İzleme Dizisi/);assert.equal(o.once,false);assert.equal(o.ver,true);assert.equal(o.bedel,65);assert.equal(o.uc,true);assert.equal(o.menzil,false);assert.match(o.cift,/sürüyor/);assert.equal(o.bitti,false);assert.equal(o.iki,true);assert.match(o.baris,/Savaştığın/);assert.match(o.gemisiz,/Sızma/);assert.deepEqual(o.bastirBedel,{ene:75});assert.equal(o.bastir,false);assert.match(o.birlikte,/sürüyor/);assert.equal(o.karsi,true);assert.equal(o.savasBitti,0);
+});
 S.end();

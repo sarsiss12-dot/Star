@@ -390,6 +390,7 @@ function createHost(opts){
         fleets[f.id]={id:f.id,own:1,s:f.sys,to:f.path.length?f.path[f.path.length-1]:(f.mv?f.mv.to:f.sys),sh,
           nm:String(f.name||('Filo '+f.id)),pa:f.path.slice(0,24),mv:f.mv?[f.mv.from,f.mv.to,Math.round(f.mv.t*100)/100]:null,
           pw:Math.round(fleetPower(f)),st:st.t,au:explorationEnabled(f)?1:0};continue;}
+      if(!cultureDetects(e,f))continue;   /* SH0 */
       const warp=f.mv?.warp?G.sys[cultureWarpNear(f)].id:-1,seen=f.sys>=0?visible.has(f.sys):warp>=0?visible.has(warp):!!(f.mv&&(visible.has(f.mv.from)||visible.has(f.mv.to)));
       /* Yabancı filo: yalnız görünür sistemde; yoldaysa görünür uçtaki sistemde gösterilir (rota/hedef gitmez).
          Temas yoksa devlet kimliği gitmez (e:null). */

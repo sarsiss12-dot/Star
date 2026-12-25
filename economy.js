@@ -5122,6 +5122,9 @@ const CULTURE_LIVE={
  ET1:'Heyeti Yerleştir: kiraladığın limanda ofis kurar, gemiyi serbest bırakır. 200 Mineral, ayda 8 Enerji, en çok iki ofis.',
  ET2:'Fuar Aç: liman sahibiyle 60 gün boyunca 30 günde bir karşılıklı konvoy. 60 Enerji, 30 Tüketim Malı ve 20 Etki.',
  ET3:'Teslim Teminatı: iki taraf 30\'ar Etki yatırır; kaybolan her konvoy için gönderenin teminatından 10 Etki alıcıya geçer. 6 ay.',
+ SH0:'Sızma Gemisi üretilebilir. Sessiz Seyir açıkken filo, rakibin sensör ağına iki sıçramadan yakın değilse görünmez. 25 Enerji, ayda 8 Enerji.',
+ SH1:'Dinleme Rölesi: Sızma Gemisi sahipsiz ya da müttefik bir sisteme bırakır; 45 gün boyunca oradan geçen yabancı filoları tarihiyle yazar. 110 Mineral, 40 Alaşım, ayda 6 Enerji.',
+ SH2:'İzleme Dizisi kurulabilir. Tarama Darbesi 20 gün boyunca sessiz filoları bir sıçrama daha uzaktan yakalar; Sinyal Bastır savaştığın devletin yakalama menzilini bir azaltır.',
  SM2:'Fail Hipotezi: tuttuğun bir sahte bayrak izini yayarsın; o iki devleti tanıyan herkesin suçlanana ilişkisi 90 gün 8 düşer. İz çürürse ilişkiler geri gelir. 65 Etki.',
  SM3:'Ağı Soruştur: 30 günde sana karşı yapılmış en eski çözülmemiş operasyonun failini bulur, sahte kanıtlı kaydı işaretler. 30 Etki.'
 };
@@ -5130,7 +5133,7 @@ const CULTURE_LOCKED=(()=>{
  const out={},put=(why,...ids)=>{for(const id of ids)out[id]=why;};
  put('Gelişmiş ışınlanma ertelendi; özel materyal bedeli ve savunma uyarısı kararı bekleniyor','BB2');
  put('Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok','DH3');
- put('Gizli filo katmanı henüz yok','SH0','SH1','SH2','SH3');
+ put('Konvoya saldıranlar hedef seçerken sahte işareti okumuyor; işaretin etkisi olmazdı','SH3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
  put('Sentezler sonraki fazda',...Array.from({length:15},(_,i)=>'X'+String(i+1).padStart(2,'0')));
  return out;
@@ -6429,7 +6432,7 @@ const cultureNear=(a,b)=>a===b||G.sys[a].lanes.includes(b);
 /* Fiziksel hat: 1 = topun kendi sistemi ya da komşusu; 2 = aradaki çalışan kendi Ateş Rölesiyle. Kapı bağlantısı sayılmaz. */
 const cultureGunHop=(e,s,t)=>cultureNear(s,t)?1:cultureHas(e,'AK2')&&G.sys[s].lanes.some(m=>G.sys[m].lanes.includes(t)&&cultureBuilt(e,m,'ates_role'))?2:0;
 const cultureDefends=(e,sid)=>orbitDefenseAlive(G.sys[sid],e.id)>0||G.fleets.some(f=>f.e===e.id&&f.sys===sid&&!f.mv&&f.ships.length&&isArmed(f));
-const cultureGunFoe=(e,s,id,sees=cultureSees(e))=>{const f=G.fleets.find(f=>f.id===id&&f.ships.length);return !f||f.sys<0||f.mv||!(e.war?.[f.e]||G.emps[f.e]?.wild)?'Hedef, savaştığın ve yerinde duran bir filo olmalı':!sees(G.sys[f.sys])?'Hedefte canlı görüş yok':!cultureGunHop(e,s,f.sys)?'Hedef menzil dışında':!cultureDefends(e,f.sys)?'O sistemde destekleyecek savunman yok':null;};
+const cultureGunFoe=(e,s,id,sees=cultureSees(e))=>{const f=G.fleets.find(f=>f.id===id&&f.ships.length);return !f||f.sys<0||f.mv||!(e.war?.[f.e]||G.emps[f.e]?.wild)||!sees(G.sys[f.sys])||!cultureDetects(e,f)?'Hedef, canlı görüşünde yerinde duran ve savaştığın bir filo olmalı':!cultureGunHop(e,s,f.sys)?'Hedef menzil dışında':!cultureDefends(e,f.sys)?'O sistemde destekleyecek savunman yok':null;};
 CULTURE_JOBS.top={n:'Destek Atışı',node:'AK1',v:(w,x)=>x.sys(w.s)&&x.sys(w.y)&&x.int(w.f)&&x.num(w.left,CULTURE_GUN_DAYS),
  lost(e,w){if(!cultureBuilt(e,w.s,'yildiz_topu'))return 'Yıldız Topu kaybedildi ya da durdu.';const why=cultureGunFoe(e,w.s,w.f);return why?why+'.':G.fleets.find(f=>f.id===w.f).sys!==w.y?'Hedef yer değiştirdi.':'';},
  done(e,w){const f=G.fleets.find(f=>f.id===w.f),cost=CULTURE_GUN[cultureGunHop(e,w.s,w.y)];if(Object.keys(cost).some(r=>(e.res[r]||0)<cost[r])){cultureOpNote(e,w,'Destek Atışı yapılamadı','Enerji ya da alaşım yetmedi.');return;}
@@ -6532,7 +6535,7 @@ const CULTURE_DRONE={loads:6,dmg:22,hop:10,ready:10,point:2,cost:{ene:40,ala:8},
 const cultureHasShip=(f,c)=>!!f&&f.ships.some(s=>s.c===c);
 /* Fiziksel hat; kapı bağlantısı sayılmaz. İkinci sıçramada ara sisteme askerî erişim gerekir. */
 const cultureDroneHop=(e,s,t)=>cultureNear(s,t)?1:G.sys[s].lanes.some(m=>G.sys[m].lanes.includes(t)&&canEnter(e,G.sys[m]))?2:0;
-const cultureDroneFoe=(e,s,id,sees=cultureSees(e))=>{const f=G.fleets.find(f=>f.id===id&&f.ships.length);return !f||f.sys<0||f.mv||!(e.war?.[f.e]||G.emps[f.e]?.wild)?'Hedef, savaştığın ve yerinde duran bir filo olmalı':!sees(G.sys[f.sys])?'Hedefte canlı görüş yok':!canEnter(e,G.sys[f.sys])?'Hedef sistemin sahibinden geçiş iznin yok':!cultureDroneHop(e,s,f.sys)?'Hedef iki sıçramadan uzakta ya da ara sistem kapalı':null;};
+const cultureDroneFoe=(e,s,id,sees=cultureSees(e))=>{const f=G.fleets.find(f=>f.id===id&&f.ships.length);return !f||f.sys<0||f.mv||!(e.war?.[f.e]||G.emps[f.e]?.wild)||!sees(G.sys[f.sys])||!cultureDetects(e,f)?'Hedef, canlı görüşünde yerinde duran ve savaştığın bir filo olmalı':!canEnter(e,G.sys[f.sys])?'Hedef sistemin sahibinden geçiş iznin yok':!cultureDroneHop(e,s,f.sys)?'Hedef iki sıçramadan uzakta ya da ara sistem kapalı':null;};
 CULTURE_JOBS.dro={n:'Drone Harekâtı',node:'BS1',v:(w,x)=>x.int(w.f)&&x.sys(w.s)&&x.sys(w.y)&&x.int(w.h)&&x.num(w.left,20),
  lost(e,w){const f=cultureFleet(e,w.f);return !cultureHasShip(f,'dro')?'Drone Ana Gemisi kaybedildi.':f.sys!==w.s||f.mv?'Ana gemi yer değiştirdi; yoldaki yükler yitirildi.':'';},
  done(e,w){const f=G.fleets.find(x=>x.id===w.h),m=cultureFleet(e,w.f),why=!f||!f.ships.length||f.sys!==w.y?'Hedef yer değiştirdi':cultureDroneFoe(e,w.s,w.h);delete m.droK;if(why){cultureOpNote(e,w,'Drone Harekâtı hasarsız döndü',why+'.');return;}
@@ -6566,4 +6569,64 @@ CULTURE_OPS.koru={n:'Filoyu Koru',did:'Muhafız görevlendirildi',d:'Muhafız, a
  run(e,[id,h]){cultureOpAdd(e,{t:'koru',f:id,h,k:CULTURE_DRONE.loads});}};
 CULTURE_OPS.koru_sil={n:'Korumayı bitir',did:'Muhafız serbest',node:'BS3',cost:{},none:'Görevde muhafız yok',opts:e=>cultureOps(e,'koru').map(w=>[cultureLabel(e,cultureFleet(e,w.f))+' → '+cultureLabel(e,cultureFleet(e,w.h)),[w.f]]),
  why:(e,[id])=>cultureOps(e,'koru').some(w=>w.f===id)?null:'Görevde muhafız yok',run(e,[id]){cultureOpEnd(e,cultureOps(e,'koru').find(w=>w.f===id));}};
+/* ---- SH0–SH2: sessiz filo, dinleme rölesi, sensör mücadelesi ----
+   Tek tespit kuralı cultureDetects'tir; harita (map.js), misafir aynası (mirror.js) ve MP görünümü (mp-core.js) aynı işlevi okur. Yalnız Sızma Gemisinden oluşan, silahsız filo sessiz olabilir; bu yüzden tehdit, abluka ve AI hesapları (hepsi silahlı filo okur) değişmez.
+   Tespit kaynağı gözlemcinin KENDİ sistem ve filolarıdır; paylaşılan görüş, sensör yapısının uzun menzili ve Panoptikon tek başına yakalamaz. */
+const cultureSilentShip=f=>f.ships.length>0&&f.ships.every(s=>s.c==='szm');
+const cultureSilent=f=>cultureOn()&&cultureSilentShip(f)&&cultureOps(G.emps[f.e],'sessiz').some(w=>w.f===f.id);
+function cultureDetects(o,f){
+ if(f.e===o.id||!cultureSilent(f))return true;
+ const at=f.sys>=0?[f.sys]:f.mv?[f.mv.from,f.mv.to]:[],own=new Set();for(const x of G.fleets)if(x.e===o.id&&x.sys>=0&&x.ships.length)own.add(x.sys);
+ for(const y of at){
+  const T=Math.min(1+(o.mods?.sensor|0),2+(cultureOps(o,'darbe').some(w=>cultureHops(w.y,y,3))?1:0))-(cultureOps(G.emps[f.e],'bastir').some(w=>w.e===o.id&&w.y===y)?1:0);
+  const seen=new Set([y]);let ring=[y];
+  for(let d=0;d<=T;d++){
+   if(ring.some(id=>G.sys[id].owner===o.id||own.has(id)))return true;
+   const next=[];for(const id of ring)if(id===y||!G.sys[id].nebulaS)for(const n of G.sys[id].lanes)if(!seen.has(n)&&!G.sys[n].nebulaS){seen.add(n);next.push(n);}
+   ring=next;
+  }
+ }
+ return false;
+}
+function cultureHops(a,b,max){ const seen=new Set([a]);let ring=[a];for(let d=0;d<=max;d++){if(ring.includes(b))return true;ring=ring.flatMap(id=>G.sys[id].lanes).filter(n=>!seen.has(n)&&seen.add(n));}return false; }
+CULTURE_JOBS.sessiz={n:'Sessiz Seyir',node:'SH0',v:(w,x)=>x.int(w.f),
+ lost(e,w){const f=cultureFleet(e,w.f);return !f||!f.ships.length?'Filo artık yok.':!cultureSilentShip(f)?'Filoya başka gemi katıldı.':'';},
+ month(e,w){if((e.res.ene||0)>=8)cultureGain(e,'Sessiz Seyir',undefined,{ene:-8});else{cultureOpEnd(e,w);cultureOpNote(e,w,'Sessiz Seyir kapandı: '+cultureLabel(e,cultureFleet(e,w.f)),'Aylık 8 Enerji ödenemedi.');}},
+ text:(e,w)=>'Sessiz Seyir: '+cultureLabel(e,cultureFleet(e,w.f))+' · ayda 8 Enerji'};
+CULTURE_OPS.sessiz={n:'Sessiz Seyir · Aç',did:'Sessiz Seyir açıldı',d:'Filo yalnız Sızma Gemisinden oluşmalı. Rakibin kendi sistemine ya da filosuna sensörünün gördüğü ve en çok iki sıçrama uzaktaysa yine görünür.',node:'SH0',adds:true,cost:{ene:25},none:'Yalnız Sızma Gemisinden oluşan filo yok',
+ opts:e=>G.fleets.filter(f=>f.e===e.id&&cultureSilentShip(f)&&!cultureSilent(f)).slice(0,16).map(f=>[cultureLabel(e,f),[f.id]]),
+ why(e,[id]){const f=cultureFleet(e,id);return !f||!cultureSilentShip(f)?'Yalnız Sızma Gemisinden oluşan bir filo seç':f.combat?'Filo çatışmada':cultureSilent(f)?'Sessiz Seyir zaten açık':null;},
+ run(e,[id]){cultureOpAdd(e,{t:'sessiz',f:id});}};
+CULTURE_OPS.sessiz_kapat={n:'Sessiz Seyir · Kapat',did:'Sessiz Seyir kapandı',node:'SH0',cost:{},none:'Sessiz seyreden filo yok',opts:e=>cultureOps(e,'sessiz').map(w=>[cultureLabel(e,cultureFleet(e,w.f)),[w.f]]),
+ why:(e,[id])=>cultureOps(e,'sessiz').some(w=>w.f===id)?null:'Bu filo sessiz seyretmiyor',run(e,[id]){cultureOpEnd(e,cultureOps(e,'sessiz').find(w=>w.f===id));}};
+/* SH1: canlı görüş vermez; yalnız kendi düğümünden geçen yabancı filoların tarihli kaydını tutar. Sessiz filoyu yazmaz. */
+const cultureRelayOpen=(e,s)=>s.owner<0||s.owner===e.id||!!e.ally?.[s.owner];
+CULTURE_JOBS.role={n:'Dinleme Rölesi',node:'SH1',v:(w,x)=>x.sys(w.s)&&x.num(w.left,45)&&(w.c===undefined||x.num(w.c))&&Array.isArray(w.r)&&w.r.length<=16&&w.r.every(r=>Array.isArray(r)&&r.length===3&&x.int(r[0])&&Number.isInteger(r[1])&&r[1]>=-1&&x.int(r[2])),
+ lost:(e,w)=>!cultureRelayOpen(e,G.sys[w.s])?'Sistem artık başka bir devletin.':w.c!==undefined&&G.day-w.c>=10?'Düşman devriyesi röleyi bulup söndürdü.':'',
+ wait(e,w){
+  const day=Math.floor(G.day);
+  for(const f of G.fleets){if(f.sys!==w.s||f.e===e.id||!f.ships.length||cultureSilent(f))continue;const old=w.r.find(r=>r[1]===f.e&&r[2]===f.ships.length&&day-r[0]<=10);if(old)continue;w.r.push([day,f.e,f.ships.length]);if(w.r.length>16)w.r.shift();}
+  if(cultureHostileAt(e,w.s)&&!G.fleets.some(f=>f.e===e.id&&f.sys===w.s&&isArmed(f)))w.c??=G.day;else delete w.c;
+  return false;},
+ month(e,w){if((e.res.ene||0)>=6)cultureGain(e,'Dinleme Rölesi',w.s,{ene:-6});else{cultureOpEnd(e,w);cultureOpNote(e,w,'Dinleme Rölesi kapandı: '+G.sys[w.s].name,'Aylık 6 Enerji ödenemedi.');}},
+ done(e,w){cultureOpNote(e,w,'Dinleme Rölesi süresi doldu: '+G.sys[w.s].name,w.r.length?w.r.length+' geçiş yazıldı.':'Geçiş görülmedi.');},
+ text:(e,w)=>'Röle: '+G.sys[w.s].name+' · '+Math.ceil(w.left)+' gün · '+(w.r.length?w.r.slice(-4).reverse().map(([d,o,n])=>(o>=0&&(o===e.id||e.contact?.[o])?G.emps[o].name:'Bilinmeyen filo')+' '+n+' gemi, '+Math.max(0,Math.floor(G.day)-d)+' gün önce').join('; '):'geçiş yok')};
+CULTURE_OPS.role={n:'Dinleme Rölesi Bırak',did:'Dinleme Rölesi bırakıldı',node:'SH1',adds:true,cost:{min:110,ala:40},at:(e,[id])=>cultureFleet(e,id)?.sys,none:'Sahipsiz ya da müttefik bir sistemde duran Sızma Gemisi yok',
+ opts:e=>G.fleets.filter(f=>f.e===e.id&&f.ships.some(s=>s.c==='szm')&&cultureIdle(f)&&cultureRelayOpen(e,G.sys[f.sys])&&!cultureOps(e,'role').some(w=>w.s===f.sys)).slice(0,16).map(f=>[cultureLabel(e,f),[f.id]]),
+ why(e,[id]){const f=cultureFleet(e,id);return !f||!cultureIdle(f)||!f.ships.some(s=>s.c==='szm')?'Duran bir Sızma Gemisi seç':!cultureRelayOpen(e,G.sys[f.sys])?'Röle yalnız sahipsiz, kendi ya da müttefik sistemine bırakılır':cultureOps(e,'role').some(w=>w.s===f.sys)?'Bu sistemde rölen var':null;},
+ run(e,[id]){cultureOpAdd(e,{t:'role',s:cultureFleet(e,id).sys,left:45,r:[]});}};
+/* SH2: darbe ve bastırma aynı anda sürmez */
+const cultureArrayBusy=e=>cultureOps(e,'darbe').length||cultureOps(e,'bastir').length?'Bir tarama ya da bastırma sürüyor':null;
+const cultureArrayLost=cultureSiteLost('izleme_dizi','İzleme Dizisi kaybedildi.');
+CULTURE_JOBS.darbe={n:'Tarama Darbesi',node:'SH2',v:(w,x)=>x.sys(w.s)&&x.sys(w.y)&&x.num(w.left,20),lost:cultureArrayLost,text:(e,w)=>'Tarama Darbesi: '+G.sys[w.y].name+' çevresi · '+Math.ceil(w.left)+' gün'};
+CULTURE_OPS.darbe={n:'Tarama Darbesi',did:'Tarama Darbesi başladı',d:'20 gün boyunca seçilen sistemin üç sıçrama çevresinde, sensörünün gördüğü sessiz filolar bir sıçrama daha uzaktan yakalanır.',node:'SH2',adds:true,cost:{ene:65},at:(e,a)=>a[0],none:'Çalışan İzleme Dizisi yok',
+ groups:e=>cultureSites(e,'izleme_dizi').map(s=>[s.name,[s.id]]),opts:(e,[s])=>G.sys.filter(x=>x.owner===e.id||x.owner>=0&&e.ally?.[x.owner]).sort((a,b)=>dist(a,G.sys[s])-dist(b,G.sys[s])||a.id-b.id).slice(0,16).map(x=>[x.name,[x.id]]),
+ why:(e,[s,y])=>!cultureBuilt(e,s,'izleme_dizi')?'Çalışan İzleme Dizisi yok':!G.sys[y]||!(G.sys[y].owner===e.id||G.sys[y].owner>=0&&e.ally?.[G.sys[y].owner])?'Kendi ya da müttefik sistemi seç':cultureArrayBusy(e),
+ run(e,[s,y]){cultureOpAdd(e,{t:'darbe',s,y,left:20});}};
+CULTURE_JOBS.bastir={n:'Sinyal Bastırma',node:'SH2',v:(w,x)=>x.sys(w.s)&&x.sys(w.y)&&x.emp(w.e)&&x.num(w.left,20),lost:(e,w)=>cultureArrayLost(e,w)||(e.war?.[w.e]?'':'Savaş bitti.'),text:(e,w)=>'Sinyal bastırılıyor: '+G.sys[w.y].name+' · '+G.emps[w.e].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_OPS.bastir={n:'Sinyal Bastır',did:'Sinyal bastırılıyor',d:'20 gün boyunca savaştığın devlet, seçilen sistemdeki sessiz filonu bir sıçrama daha yakından görebilir.',node:'SH2',adds:true,cost:{ene:75},at:(e,a)=>a[0],none:'Çalışan İzleme Dizisi ya da savaştığın devlet yok',emp:i=>i===1,
+ groups:e=>cultureSites(e,'izleme_dizi').flatMap(s=>G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&e.war?.[o.id]).slice(0,8).map(o=>[s.name+' → '+o.name,[s.id,o.id]])).slice(0,16),
+ opts:e=>[...new Set(G.fleets.filter(f=>f.e===e.id&&f.sys>=0&&cultureSilentShip(f)).map(f=>f.sys))].slice(0,16).map(s=>[G.sys[s].name,[s]]),
+ why:(e,[s,o,y])=>!cultureBuilt(e,s,'izleme_dizi')?'Çalışan İzleme Dizisi yok':!cultureAlive(G.emps[o])||!e.war?.[o]?'Savaştığın bir devlet seç':!G.sys[y]||!G.fleets.some(f=>f.e===e.id&&f.sys===y&&cultureSilentShip(f))?'Sızma Geminin bulunduğu bir sistem seç':cultureArrayBusy(e),
+ run(e,[s,o,y]){cultureOpAdd(e,{t:'bastir',s,y,e:o,left:20});}};
 /* END KÜLTÜR-V3-AĞAÇLAR-3 */

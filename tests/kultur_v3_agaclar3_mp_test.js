@@ -54,4 +54,18 @@ test('M4 · warp: misafir emri host kuralından geçer, misafir bedeli host ile 
     G.fleets=G.fleets.filter(x=>x!==eye);return out;})()`);
   assert.equal(o.own,true);assert.deepEqual(o.gor,[-1,true,true,true,false]);assert.ok(o.uc===true||o.uc==='atla',String(o.uc));const c=guest(3);assert.equal(c.run('G.emps.every(e=>!e||e.mpCultureD===undefined)'),true);return o.uc;
 });
+test('M5 · sessiz filo: algılamayan oyuncunun aynasında, MP görünümünde ve host haritasında hiç yok; açılınca görünür; röle kaydında temassız devlet gizli; olmayan ve görülmeyen filo aynı yanıtı alır',()=>{
+  h.run(`G.fleets=G.fleets.filter(f=>f.e!==1&&f.e!==3&&f.e!==0);delete B.culture;{const s=cultureState(B);for(const id of ['S0','S1','SH0','SH1']){const x=CULTURE_BY_ID.get(id);s.done.push(id);s.in+=x.k;s.out+=x.k;}}
+    var ring=(s,n)=>{let r=[s],a=new Set(r);while(n--){r=r.flatMap(i=>G.sys[i].lanes).filter(i=>!a.has(i)&&a.add(i));}return [r,a];};
+    /* C ve host için: sahip sistemden tam üç sıçrama uzakta, sensör menzilinde */
+    var Y=null;for(const s of G.sys){if(s.owner>=0||s.nebulaS)continue;const [,two]=ring(s.id,2),[tri]=ring(s.id,3);if([...two].some(i=>[0,3].includes(G.sys[i].owner)))continue;const x=tri.find(i=>!G.sys[i].nebulaS&&G.sys[i].owner<0);if(x!==undefined){Y=[s.id,x];break;}}
+    C.mods.sensor=H.mods.sensor=4;var Q=newFleet(B,Y[0],[{c:'szm'}],'Gölge');newFleet(C,Y[1],[{c:'bil'}],'Göz C');newFleet(H,Y[1],[{c:'bil'}],'Göz H');updateVision();`);
+  const see=()=>J(h,`[mir(3).fl.some(f=>f.id===Q.id),View.fleetVisible(Q),humanVisionContext(C).visible.has(Y[0]),pVis(G.sys[Y[0]]),mir(1).fl.some(f=>f.id===Q.id)]`);
+  assert.deepEqual(see(),[true,true,true,true,true]);const id=h.run('Q.id');ret(()=>op('C','sessiz',id),/Gereken kültür|engine/);assert.equal(op('B','sessiz',id),'ok');assert.deepEqual(see(),[false,false,true,true,true]);
+  h.sb.out.length=0;h.run('MP.publish?.()');const leak=h.sb.out.filter(([c])=>c==='C').map(x=>x[1]).join('\n');assert.equal(new RegExp('"id":'+id+'[,}]').test(leak),false);assert.equal(JSON.stringify(J(h,'mir(3)')).includes('Gölge'),false);assert.equal(JSON.stringify(J(h,'mir(3)').emps).includes('sessiz'),false);
+  h.run(`{const s=cultureState(C);delete C.culture;const n=cultureState(C);for(const k of ['A0','A1','AK0','AK1']){const x=CULTURE_BY_ID.get(k);n.done.push(k);n.in+=x.k;n.out+=x.k;}}(G.sys[C.home].built||(G.sys[C.home].built={})).yildiz_topu=3;G.sys[C.home].owner=3;C.war[1]=B.war[3]=true;`);
+  const a=op('C','top',h.run('C.home'),id),b=op('C','top',h.run('C.home'),999999);assert.match(a,/canlı görüşünde/);assert.equal(a,b);
+  h.run(`cultureOpAdd(B,{t:'role',s:Y[0],left:45,r:[[Math.floor(G.day),0,2],[Math.floor(G.day),4,3]]});delete B.contact[4];`);const w=J(h,'mir(1)').emps[0].culture.ops.find(w=>w.t==='role');assert.deepEqual(w.r.map(r=>r[1]),[1,-1]);const g=guest(1);assert.match(g.run("CULTURE_JOBS.role.text(G.p,G.p.culture.ops.find(w=>w.t==='role'))"),/Bilinmeyen filo 3 gemi/);
+  assert.equal(op('B','sessiz_kapat',id),'ok');assert.deepEqual(see().slice(0,2),[true,true]);
+});
 console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;
