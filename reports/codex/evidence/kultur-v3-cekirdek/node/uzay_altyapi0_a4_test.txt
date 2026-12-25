@@ -1,0 +1,53 @@
+  ↳ A4-0 {"nul":{"mine":"nullit_ocagi","orbit":"nul_platformu","energy":6,"colony":{"kind":"colony","key":"nullit_ocagi"},"dead":{"kind":"orbit","key":"nul_platformu"},"mineHabOnly":true,"orbitTech":"m_nullit","mineTech":"m_nullit","extract":"m_nullit"},"aet":{"mine":"aether_ayirici","orbit":"aether_toplayici","energy":7,"colony":{"kind":"colony","key":"aether_ayirici"},"dead":{"kind":"orbit","key":"aether_toplayici"},"mineHabOnly":false,"orbitTech":"m_aether","mineTech":"m_aether","extract":"m_aether"},"qcr":{"mine":"kuantum_ocagi","orbit":"kuantum_madeni","energy":5,"colony":{"kind":"colony","key":"kuantum_ocagi"},"dead":{"kind":"orbit","key":"kuantum_madeni"},"mineHabOnly":true,"orbitTech":"m_robot","mineTech":"m_robot","extract":"m_robot"},"neu":{"mine":"notron_isleme","orbit":"notron_platformu","energy":8,"colony":{"kind":"colony","key":"notron_isleme"},"dead":{"kind":"orbit","key":"notron_platformu"},"mineHabOnly":true,"orbitTech":"m_dokum","mineTech":"m_dokum","extract":"m_dokum"},"nan":{"mine":"nano_isleme","orbit":"nano_madeni","energy":6,"colony":{"kind":"colony","key":"nano_isleme"},"dead":{"kind":"orbit","key":"nano_madeni"},"mineHabOnly":true,"orbitTech":"m_robot","mineTech":"m_robot","extract":"m_robot"},"exp":{"mine":"plazma_ayirici","orbit":"plazma_toplayici","energy":7,"colony":{"kind":"colony","key":"plazma_ayirici"},"dead":{"kind":"orbit","key":"plazma_toplayici"},"mineHabOnly":true,"orbitTech":"f_reaktor","mineTech":"f_reaktor","extract":"f_reaktor"},"bio":{"mine":"biyomadde_tesisi","orbit":"biyomadde_istasyonu","energy":4,"colony":{"kind":"colony","key":"biyomadde_tesisi"},"dead":{"kind":"orbit","key":"biyomadde_istasyonu"},"mineHabOnly":true,"orbitTech":"t_tarim","mineTech":"t_tarim","extract":"t_tarim"}}
+✓ A4-0 · her materyalde iki yol tanımlı; yol yalnız gezegen sınıfından; beş yeni yapı tablolarda, sıra sona eklendi
+  ↳ A4-nul {"yield":0.6,"staff":0.6,"food":0}
+✓ A4-nul koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+  ↳ A4-nul {"rate":1,"energy":6,"food":0}
+✓ A4-nul yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+  ↳ A4-nul {"issue":"Kolonileştirilemeyen dünya: Nulllit Ocağı yüzey kolonisi ister; yatak yörünge tesisiyle işlenebilir","legacy":1}
+✓ A4-nul yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+  ↳ A4-aet {"yield":0.75,"staff":0.6,"food":0}
+✓ A4-aet koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+  ↳ A4-aet {"rate":1.25,"energy":7,"food":0}
+✓ A4-aet yörünge yolu · gaz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+  ↳ A4-aet {"issue":null,"legacy":1.25}
+✓ A4-aet yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) İSTİSNA (Aether habitat yolu korunur); çift tesis tek verim
+  ↳ A4-qcr {"yield":0.45,"staff":0.6,"food":0}
+✓ A4-qcr koloni yolu · alp: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+  ↳ A4-qcr {"rate":0.75,"energy":5,"food":0}
+✓ A4-qcr yörünge yolu · buz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+  ↳ A4-qcr {"issue":"Kolonileştirilemeyen dünya: Kuantum Kristali Ocağı yüzey kolonisi ister; yatak yörünge tesisiyle işlenebilir","legacy":0.75}
+✓ A4-qcr yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+  ↳ A4-neu {"yield":0.3,"staff":0.6,"food":0}
+✓ A4-neu koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+  ↳ A4-neu {"rate":0.5,"energy":8,"food":0}
+✓ A4-neu yörünge yolu · ast: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+  ↳ A4-neu {"issue":"Kolonileştirilemeyen dünya: Nötroniyum İşleme Tesisi yüzey kolonisi ister; yatak yörünge tesisiyle işlenebilir","legacy":0.5}
+✓ A4-neu yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+  ↳ A4-nan {"yield":0.6,"staff":0.6,"food":0}
+✓ A4-nan koloni yolu · mak: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+  ↳ A4-nan {"rate":1,"energy":6,"food":0}
+✓ A4-nan yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+  ↳ A4-nan {"issue":"Kolonileştirilemeyen dünya: Nanomateryal İşleme Tesisi yüzey kolonisi ister; yatak yörünge tesisiyle işlenebilir","legacy":1}
+✓ A4-nan yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+  ↳ A4-exp {"yield":0.75,"staff":0.6,"food":0}
+✓ A4-exp koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+  ↳ A4-exp {"rate":1.25,"energy":7,"food":0}
+✓ A4-exp yörünge yolu · gaz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+  ↳ A4-exp {"issue":"Kolonileştirilemeyen dünya: Plazma Ayırıcısı yüzey kolonisi ister; yatak yörünge tesisiyle işlenebilir","legacy":1.25}
+✓ A4-exp yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+  ↳ A4-bio {"yield":0.9,"staff":0.6,"food":1.2}
+✓ A4-bio koloni yolu · oky: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+  ↳ A4-bio {"rate":1.5,"energy":4,"food":2}
+✓ A4-bio yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+  ↳ A4-bio {"issue":"Kolonileştirilemeyen dünya: Biyomadde Kültür Tesisi yüzey kolonisi ister; yatak yörünge tesisiyle işlenebilir","legacy":1.5}
+✓ A4-bio yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+  ↳ A4-eski {"nul":1,"aet":1.25,"qcr":0.75,"neu":0.5,"nan":1,"exp":1.25,"bio":1.5}
+✓ A4-eski · kolonileştirilebilir yataktaki eski yörünge tesisi (koloni tesisi yokken) üretmeye devam eder; yeni emir reddedilir
+  ↳ A4-doğal {"kuantum_madeni":39,"aether_toplayici":39,"nano_isleme":39,"plazma_toplayici":39,"biyomadde_tesisi":39,"nullit_ocagi":39,"notron_platformu":33}
+✓ A4-doğal · yeni beş yapının yolu doğal yatak dağılımında hiç yok (100/9 ve 500/16, seed 11/404/123) — doğal kanıt değil, fikstür kanıtı
+  ↳ A4-eski {"path":{"kind":"colony","key":"nullit_ocagi"},"issue":null,"orbit":null,"q":true,"v2":{"kind":"orbit","key":"nul_platformu"}}
+✓ A4-eski galaksi · V2 olmayan (pilot) galakside kolonileştirilemez dünyadaki Nulllit yatağı eskisi gibi koloni ocağıyla; yörünge platformu reddi
+  ↳ A4-kayıt {"before":[1,0,0,0.5,1,1.25,1.5],"ok":true,"ok2":true,"same":true,"after":[1,0,0,0.5,1,1.25,1.5],"keys":[0,0,0,1,1]}
+✓ A4-kayıt · yeni yapılar Save8 v8 turunda korunur (yörünge 3 + koloni 2), yüklemeden sonra aynı aylık verim; anahtar doğrulaması reddetmez
+GEÇEN: 26 KALAN: 0

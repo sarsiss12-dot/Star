@@ -1,0 +1,8 @@
+✓ M1 kültür ayarı yalnız true kabul edilir, dünyaya ve lobi görünümüne geçer
+✓ M2 satın alma: aktör kendi devleti, yetersiz puan / uygulanmamış / bayat / tekrar tek etki
+✓ M3 Modül, etüt ve habitat: yalnız kendi gemisi / kendi ilerlemesi; kapı gerekçesi host'tan; görünmeyen sistem ipucu vermez
+✓ M4 ayna: sahibinde tam ilerleme ve Modül; C aynasında kültür ve Modül izi yok; host kültürü sızmaz
+✓ M5 tamamlanma ve seçilebilir bildirimi uzak insanın kendi listesine bir kez düşer; host kartına düşmez
+✓ M6 paket gidiş-dönüş birebir; iş iki dünyada aynı biter; bozuk kültür ve ayar uyuşmazlığı reddedilir
+✓ M7 kapalı dünya: ayar, paket ve aynada alan yok; üç komut da reddedilir, Save8 değişmez
+GEÇEN: 7 KALAN: 0
