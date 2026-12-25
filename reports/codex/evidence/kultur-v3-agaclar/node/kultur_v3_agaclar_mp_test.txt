@@ -1,0 +1,6 @@
+✓ A1 cultureOp: bozuk biçim, bilinmeyen komut, benimsenmemiş düğüm ve başkasının tesisi reddedilir; bedel bir kez, aynı cid tek etki
+✓ A2 ayna: işler ve olay defteri yalnız sahibinde; hedef devlet kimliği misafirin sırasına çevrilir; duran tesis yalnız sahibine
+✓ A3 insan mağdur: limanı 45 gün durur, kendi bildiriminde fail yok; B sonucu kendi listesinde görür; host kartına düşmez
+✓ A4 paket gidiş-dönüş: işler, duran tesis ve ödül defteri birebir; iki dünya aynı sürer; bozuk iş reddedilir
+✓ A5 kapalı dünya: komut reddedilir, Save8 ve RNG değişmez
+GEÇEN: 5 KALAN: 0

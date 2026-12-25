@@ -138,7 +138,9 @@ Doğal birikimde puan, kaynak veya düğüm verilmedi. Yeni 100 sistemlik galaks
 
 @@PERF@@
 
-@@RUNALL@@
+### Tam Node koşusu
+
+333 paket: 7.501 geçen, 105 kalan. Bir FAIL yeniydi: özel materyal testi yapı listesinin sonunda yalnız eski yapıları bekliyordu. Beklenti kültür yapılarını ayıracak şekilde güncellendi, materyal sırası denetimi aynı kaldı: 26/0. Kalan 104 FAIL PR #135'teki listeyle vaka vaka aynı; bunlar eski ve bu fazda ele alınmadı.
 
 ## 6. Kararınızı bekleyen düğümler
 

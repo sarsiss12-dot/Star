@@ -1,0 +1,11 @@
+Aday (bf937399 öncesi 150906ac motoru) — PR #135 sürümünün tam koşusuna karşı
+ra-aday.txt:SUITES: 331 GEÇEN: 7467 KALAN: 108
+ra2.txt:SUITES: 333 GEÇEN: 7501 KALAN: 105
+331 333 fail 108 105
+kultur_v3_agaclar_mp_test.js None (5, 0, 'PASS')
+kultur_v3_agaclar_test.js None (26, 0, 'PASS')
+ozel_materyal_ekonomisi0_b_test.js (9, 1, 'FAIL') (10, 0, 'PASS')
+ozel_materyal_ekonomisi0_test.js (5, 3, 'FAIL') (8, 0, 'PASS')
+uzay_altyapi0_a4_test.js (26, 0, 'PASS') (25, 1, 'FAIL')
+YENI uzay_altyapi0_a4_test.js {'✗ A#-# · her materyalde iki yol tanımlı; yol yalnız gezegen sınıfından; beş yeni yapı tablolarda, sıra sona eklendi — AssertionError [ERR_ASSERTION]: Expected v'}
+uzay_altyapi0_a4 yapı sırası beklentisi bf937399'da güncellendi: 26/0. ozel_materyal_ekonomisi0 paketlerinin eski FAIL'leri #135 kapanışında zaten düzeltilmişti (karşılaştırılan koşu düzeltmeden önceydi).
