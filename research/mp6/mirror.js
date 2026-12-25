@@ -176,7 +176,7 @@ function build(meId,o={}){
     origin:me.origin,monoRes:me.monoRes,mizac:me.mizac,traits:J(me.traits),color:me.col,portraitVariant:me.portraitVariant||0};
   /* MP.6.1: ekonomi geçmişi — yalnız misafirin KENDİ satırı (devlet 0 olarak); başka devletlerin defteri girmez */
   const EH=G.economyHistory,row=EH&&EH.empires&&EH.empires[meId];
-  const economyHistory=row?{v:EH.v,started:EH.started,lastClosed:EH.lastClosed,next:EH.next,empires:{0:{...J(row),events:J(row.events.slice(-EH_EVENTS))}}}:undefined;   // son EH_EVENTS olay (boyut)
+  const economyHistory=row?{v:EH.v,started:EH.started,lastClosed:EH.lastClosed,next:EH.next,empires:{0:{...J(row),events:J(row.events.slice(-Math.max(EH_EVENTS,row.events.filter(x=>x.day>G.day-30).length)))}}}:undefined;   // son EH_EVENTS olay (boyut); SAHA-MATERYAL-KABUL2: 30 günlük özet (resourceSummary) host ile aynı kalsın diye son 30 günün hepsi (≤192)
   /* MP.6.4: oyuncuya özel haberler (host'ta o oyuncunun bakışıyla süzülmüş; host'un haber listesi girmez) — motorun Save8 haber biçimi */
   const nw=Array.isArray(o.news)?o.news.map(r=>{
     const row={...J(r),empires:(r.empires||[]).map(x=>({id:pi(x.id),name:x.name}))};

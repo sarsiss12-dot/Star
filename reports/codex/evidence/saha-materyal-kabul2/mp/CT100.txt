@@ -1,0 +1,8 @@
+PASS CT0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS CT-A0 · host fikstürü: V2 dünya, B başkentine yakın üç sahipsiz sistem; X düşük, Z yüksek yaşanabilirlik (kolonileştirilebilir sınıf) Nulllit, Y B kolonisi
+PASS CT-A8 · X düşük yaşanabilirlik: B gerçek pencereden Nulllit platformu emri (sınıf reddi yok), host kuyruğa alır, varışta tek ödeme, yapı ve aylık üretim
+PASS CT-A8 · Z yüksek yaşanabilirlik, kolonisiz: kart iki seçenek (koloni gerekli / yörünge açık), host emri kabul; aynı cid tekrarı ikinci görev açmaz
+PASS CT-A8 · Y B kolonisi: kartta iki seçenek açık; B gerçek dokunuşla Nulllit Ocağı kuyruklar → yörünge görünür gerekçeyle kapanır, host önizleme / emir reddeder
+PASS CT-A8 · C yetkisiz: B gemisiyle emir ve taranmamış X önizlemesi reddedilir; C aynasında X yatağı / B kuyruğu yok
+PASS CT-A8 · kayıt → yeni oda: X yapı, Z görevi, Y kuyruk kilidi aynı; ay üretimi tek kez
+GEÇEN: 7 KALAN: 0

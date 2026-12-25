@@ -1010,7 +1010,8 @@ const Commerce={
     const values=units(every),buyer={gain:values.buyer[r].gain,cost:values.buyer[q].cost,hardLock:values.hardLock},seller={gain:values.seller[q].gain,cost:values.seller[r].cost,hardLock:values.hardLock};
     if(buyer.hardLock||seller.hardLock||buyer.cost<=0||seller.gain<=0)continue;
     const low=seller.cost/seller.gain*1.04,high=buyer.gain/buyer.cost*.96;if(low>=high)continue;scan.ratios++;
-    const ratio=Math.sqrt(low*high),maxA=Math.min(16,cap,A[r].export*every/30,A[r].stock-A[r].reserve),maxB=Math.min(16,cap,B[q].export*every/30,B[q].stock-B[q].reserve);
+    const ratio=Math.sqrt(low*high),X=this.aiShipmentCap(A,B,r,q,every,ratio),
+     maxA=Math.min(X,cap,A[r].export*every/30,A[r].stock-A[r].reserve),maxB=Math.min(X>16?Math.max(16,X*ratio):16,cap,B[q].export*every/30,B[q].stock-B[q].reserve);
     const amount=Math.floor(Math.min(maxA,maxB/ratio)*10)/10,payment=Math.floor(amount*ratio*10)/10;if(amount<1||payment<1)continue;scan.amounts++;
     const n=make(amount,payment);
     if(buyer.gain*amount-buyer.cost*payment<=0||seller.gain*payment-seller.cost*amount<=0)continue;
@@ -1021,6 +1022,14 @@ const Commerce={
   if(!best)return null;
   const n=best.n,receiver=this.aiValue(b,n),owner=this.aiValue(a,{from:b.id,to:a.id,give:n.want,want:n.give});
   return receiver.net>0&&owner.net>0?n:null;
+ },
+ /* SAHA-MATERYAL-KABUL2: AI–AI düzenli sözleşmede sefer tavanı. Sabit 16, hattın / fazlanın / rezervin izin verdiği gerçek açığı kesiyordu.
+    Tavan yalnız karşılanmamış ihtiyaç (gelen sözleşme kargosu düşülmüş) 16'yı aşınca büyür; hat kapasitesi, ihraç payı, stok − rezerv, enerji
+    freni ve aylık sözleşme sınırları aynen kesmeye devam eder. */
+ aiShipmentCap(A,B,r,q,every,ratio){
+  const unmet=(S,k)=>{const x=S[k].need-(S[k].incoming||0);return Number.isFinite(x)&&x>0?x:0;};
+  const need=Math.max(unmet(B,r),unmet(A,q)/ratio)*every/30;
+  return Math.min(96,Math.max(16,Math.ceil(need*1.25)));
  },
  aiPlayerTerms(a,A,ports,b=G.p){
   // No reading player stocks/net to infer a hidden need. The player alone decides.

@@ -1,0 +1,6 @@
+PASS FQ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS FQ1 bağımsız listeler ve gerçek dokunuş; Save8, RNG, kamera ve emir sayaçları sabit
+PASS FQ2 yabancı filo kimliği yerelde reddedilir ve aynaya kısayol taşınmaz
+PASS FQ3 hızlı seçimden sonra gerçek harita dokunuşu tek host filo emri üretir
+PASS FQ4 B hattı kopar; aynı oda/oyuncu aynasıyla liste korunur ve yok edilen filo temizlenir
+GEÇEN: 5 KALAN: 0

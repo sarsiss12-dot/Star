@@ -1,0 +1,6 @@
+PASS SM0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+{"chips":14,"x":{"stock":44,"production":50,"consumption":6,"closedNet":null,"closedEnd":null,"loaded":0,"delivered":0,"plannedIn":0,"plannedOut":0,"reserved":0}}
+PASS SM1 · misafir B EKONOMİ panelinde yedi materyal seçilebilir; Kuantum gerçek dokunuşla seçilir, 30 günlük özet host ile aynı
+{"gun":255,"load":{"stock":41,"production":50,"consumption":6,"closedNet":null,"closedEnd":null,"loaded":3,"delivered":0,"plannedIn":0,"plannedOut":0,"reserved":0},"got":{"b":41,"c":3,"n":[["delivered",3,0]]},"b":{"stock":41,"production":0,"consumption":0,"closedNet":0,"closedEnd":240.40668,"loaded":0,"delivered":0,"plannedIn":0,"plannedOut":0,"reserved":0},"c":{"stock":3,"production":0,"consumption":0,"closedNet":0,"closedEnd":240.40668,"loaded":0,"delivered":3,"plannedIn":0,"plannedOut":0,"reserved":0}}
+PASS SM2 · C, B stoğunu göremez; B→C hediye: geçersiz miktar ret, 3 birim ayrılır, tek konvoy, tek teslim; iki panel host ile aynı
+GEÇEN: 3 KALAN: 0

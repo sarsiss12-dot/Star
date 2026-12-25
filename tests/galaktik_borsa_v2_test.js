@@ -217,8 +217,12 @@ test('A AI gerçek açık için fiyat ve eldeki rezervle tek acil işlem yapar',
  const before=serialize();aiMarketTick();return {...chosen,same:before===serialize()};})()`);
  assert.ok(r.energy>0&&r.pay>0);assert.ok(r.cool>120);assert.equal(r.same,true);
 });
-test('E yinelenen ilan uyarısı kişi ve neden bazında seyreltilir',()=>{
+/* SAHA-MATERYAL-KABUL2: 30 günlük uyarı penceresi SON-DÜZELTME-UYARI1 A'dan beri (34a30b6f) yalnız insan sahibin satırını yazar; bu
+   vaka eskiden AI devlet 1 ile kuruluydu ve AI'nın izini bekliyordu. Beklenti aynı, alıcılar gerçek insan koltukları (1 ve 2). AI alıcının
+   görünür kartı olmadığı ve iz bırakmadığı E2'de ayrıca denetlenir. */
+test('E yinelenen ilan uyarısı insan alıcıda kişi ve neden bazında seyreltilir',()=>{
  const h=world(),r=J(h,`(()=>{
+  for(const id of [1,2])G.emps[id].ai=false;
   const calls=[],previous=boardNote;
   boardNote=(ids,text,cls,id)=>calls.push({ids,text,cls,id});
   try{
@@ -231,5 +235,14 @@ test('E yinelenen ilan uyarısı kişi ve neden bazında seyreltilir',()=>{
   return calls.map(c=>[c.cls,c.ids,c.text]);
  })()`);
  assert.deepEqual(r,[['war',[0,1],'Rota kapalı'],['war',[2],'Rota kapalı'],['war',[0,1],'Liman değişti'],['win',[0,1],'Teslim'],['war',[0],'Rota kapalı']]);
+});
+test('E2 AI alıcı: görünür kart yok, pencere satırı yok; oyuncunun kartı yinelenen uyarıda bir kez',()=>{
+ const h=world(),r=J(h,`(()=>{
+  G.inbox=[];for(let i=0;i<3;i++)Commerce.boardTell([1],'Rota kapalı','war',12);
+  const ai={inbox:G.inbox.length,told:(G.market?.board?.told||[]).length};
+  for(let i=0;i<3;i++)Commerce.boardTell([0,1],'Rota kapalı','war',12);
+  return {ai,inbox:G.inbox.filter(n=>n.kind==='borsa').length,told:G.market.board.told.map(x=>x.slice(0,3))};
+ })()`);
+ assert.deepEqual(r,{ai:{inbox:0,told:0},inbox:1,told:[[0,12,'Rota kapalı']]});
 });
 end();

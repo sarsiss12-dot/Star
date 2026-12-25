@@ -1,0 +1,27 @@
+{
+ "note": "SAVUNMA-BORSA-V1 (#133) harita kalkan / Nötronyum katmanı; tam metin geri alımı → #132 (a165367c) map.js",
+ "beforeSha256": "0ea635215fe1d6e8a4698aaff58aeead1634fe72c0730dde1312bf5e909220e9",
+ "afterSha256": "2670e513c0808c5aa0b51dbec5c7b28823e4699a5f123a5d67c9a818ffee4f97",
+ "hunks": [
+  {
+   "before": "",
+   "after": "  defenseLayer:false,defensePick:null,\n"
+  },
+  {
+   "before": "",
+   "after": "  readDefenseIntel(s){\n    const key=[G.seed,G.p.id,G.p.home,G.W,G.H].join(':');\n    if(this.defenseWorld!==key){this.defenseWorld=key;this.defenseHistory=new Map();}\n    const current=pVis(s);\n    const record=G._defenseMirror&&s.owner!==G.p.id\n      ? (current?s.defenseIntel:null) : orbitalDefenseObservation(s,G.p,current);\n    if(record){\n      if(s.owner!==G.p.id)(this.defenseHistory||=new Map()).set(s.id,record);\n      return record;\n    }\n    const old=this.defenseHistory?.get(s.id);\n    return old&&old.day<=G.day?{...old,stale:true}:null;\n  },\n"
+  },
+  {
+   "before": "",
+   "after": "    if(this.defensePick){\n      const s=this.hit(sp).s;\n      const d=this.defensePick;\n      if(s?.owner===G.p.id&&s.seen.includes(G.p.id)){\n        if(d.targets.has(s.id))d.targets.delete(s.id);\n        else if(d.targets.size<DEFENSE_TARGET_LIMIT)d.targets.add(s.id);\n        UI.keepScroll=true;UI.refresh();\n      }\n      return;\n    }\n"
+  },
+  {
+   "before": "        if (s.work) s.work.forEach(w=>{ if (STRUCTS[w.key]) items.push({ico:STRUCTS[w.key].ico, done:false}); });\n",
+   "after": "        if(s.work)for(const w of s.work){\n          if(items.length>=4)break;\n          if(STRUCTS[w.key])items.push({ico:STRUCTS[w.key].ico,done:false});\n        }\n"
+  },
+  {
+   "before": "",
+   "after": "      }\n      if(this.defensePick?.targets.has(s.id)){\n        g.strokeStyle='#7daeff';g.lineWidth=2;\n        g.beginPath();g.arc(p.x,p.y,sr+8,0,Math.PI*2);g.stroke();\n      }\n      if(this.defenseLayer&&seen&&z>.19){\n        const info=this.readDefenseIntel(s);\n        if(info&&(info.neutron||info.normal||info.shield!=='none')){\n          const broke=info.shield==='on'&&s.owner===0&&G.p.res.ene<=0;\n          g.save();g.strokeStyle=broke?'#ffad53':info.shield==='on'?'#5b9bff':'#9aa4b6';\n          const live=info.shield==='on',rr=sr+(live?10+12*Math.min(1,z):5);   /* yıldız parıltısı ve seçim halkasının (sr+11) dışında kalır */\n          g.globalAlpha=info.stale?.45:1;g.lineWidth=live?2.6:1.1;\n          if(info.stale||!live)g.setLineDash([2,3]);\n          g.beginPath();g.arc(p.x,p.y,rr,0,Math.PI*2);\n          if(live){g.fillStyle=broke?'rgba(255,173,83,.20)':'rgba(84,150,255,.34)';g.fill();}\n          g.stroke();\n          if(live){   /* renk dışında işaret: çalışan kalkan ◈, enerjisiz ! */\n            g.setLineDash([]);g.font='bold 12px ui-monospace,monospace';g.textAlign='center';g.textBaseline='middle';\n            g.fillStyle=g.strokeStyle;g.fillText(broke?'!':'◈',p.x-rr*.72-4,p.y-rr*.72-4);\n          }\n          g.restore();\n        }\n"
+  }
+ ]
+}

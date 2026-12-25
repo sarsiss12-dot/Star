@@ -106,7 +106,9 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
   const r=await cmdx('B',{kind:'habitat',sys:X4,planet:hp});
   assert.notEqual(r.status,'ok');assert.match(JSON.stringify(r.detail),new RegExp(LOCK));
   assert.equal(await Hp().evaluate(b=>JSON.stringify(G.emps[b].res),b),r0);assert.equal(await Hp().evaluate(([X,p])=>G.sys[X].planets[p].col,[X4,hp]),null);
-  await showSys(B,X4);const lock=await B.evaluate(()=>[...document.querySelectorAll('.habLock')].map(x=>x.innerText));
+  /* b3510cad: kilitli inşaat satırları varsayılan olarak gizli (Ayarlar "Uygun olmayan inşaat seçeneklerini gizle"); seçenek kapalıyken gerekçesiyle görünür */
+  await B.evaluate(()=>{UI._hideLockedConstruction=true;});await showSys(B,X4);assert.equal(await B.evaluate(()=>document.querySelectorAll('.habLock').length),0,'varsayılanda gizli');
+  await B.evaluate(()=>{UI._hideLockedConstruction=false;});await showSys(B,X4);const lock=await B.evaluate(()=>[...document.querySelectorAll('.habLock')].map(x=>x.innerText));
   assert.ok(lock.length>=1,'kilit satırı yok');assert.match(lock[0],new RegExp(LOCK));
   assert.equal(await B.evaluate(()=>document.querySelectorAll('[data-a="habitat"]').length),0);
   await shot(B,'hk-d7-kilit');return {code:r.code,lock:lock[0]};

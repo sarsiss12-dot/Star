@@ -6,7 +6,9 @@ const path = require('node:path');
 const { runtime } = require('./helpers/runtime');
 
 const root = process.env.STARS_ROOT || path.resolve(__dirname, '..');
-const mode = process.env.STARS_SAHA_MODE || 'candidate';
+/* SAHA-MATERYAL-KABUL2: varsayılan ürünün yürürlükteki kuralı (v2: SAVAŞ-SİSTEM-V2, b3510cad — insan taraflı cephe yorgunlukla kapanmaz).
+   'candidate' d9a3fdb9'un ara kuralıdır (iki taraf ≥%85 → kapanış) ve yalnız o tarihsel kökle (STARS_ROOT) koşulur. */
+const mode = process.env.STARS_SAHA_MODE || 'v2';
 const base = mode === 'baseline';
 const technical = mode === 'technical';
 const v2 = mode === 'v2' || technical;

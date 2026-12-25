@@ -1,0 +1,184 @@
+faz96f4_trade_test.js.log:✓ needed alloy not in old top three signs real mutually profitable freight
+faz96f4_trade_test.js.log:✓ needed alloy at late day3330 signs real mutually profitable freight
+faz96f4_trade_test.js.log:✓ safe fourth-or-later port pair signs real mutually profitable freight
+faz96f4_trade_test.js.log:✓ observed pirate blockage remains a genuine route failure
+faz96f4_trade_test.js.log:✓ stock value threshold is retained without general acceptance bonus
+faz96f4_trade_test.js.log:✓ zero route budget reports no attempt and preserves the global limit
+faz96f4_trade_test.js.log:✓ bounded partial search is not labelled exhaustive route failure
+faz96f4_trade_test.js.log:✓ expanded terms, route memo and diagnostics leave Save v8 and RNG untouched
+faz96f4_trade_test.js.log:✓ canonical full-search terms equal optimized valuation in real states and across stock thresholds
+faz96f4_trade_test.js.log:GEÇEN: 9 KALAN: 0
+field_war_siege0_test.js.log:PASS W1 yeni savaş + olağan barış: tek cephe, kapanış nedeni / tarafı / tarihi defterde
+field_war_siege0_test.js.log:PASS W2 AI–AI zorunlu barışı: %100 yorgunlukta tek kapanış, Synarth aktörü, tek bildirim, yorgunluk 55
+field_war_siege0_test.js.log:PASS W3 AI–AI zorunlu ateşkesi: Kan Hukuku defteri tutar, neden exhaustion-lock, "barış imzalandı" denmez
+field_war_siege0_test.js.log:PASS W4 aynı hedefe art arda iki elle yeniden ilan: önizleme yorgunluk riskini gösterir; her savaş ayrı cephe, bir kez kapanır, toprak bir kez el değiştirir
+field_war_siege0_test.js.log:PASS W5 Fetih v2 zorunlu barış: hedef dışı işgal tam bir kez iade edilir; hedef sistem kazanana kalır; ikinci devir yok
+field_war_siege0_test.js.log:PASS W6 kayıt/yükleme: yeniden ilan edilmiş savaş ve yorgunluk aynı kalır; yüklemeden sonraki kapanış aynı gün ve nedenle
+field_war_siege0_test.js.log:PASS K1 sürekli savaş, kara ordusuz bombardıman: 6 ay ilerleme (1/6 … 6/6) ve tek sahiplik değişimi
+field_war_siege0_test.js.log:PASS K2 kara ordusu çıkarması: kalkan düşükken bir iki ayda alınır, tek sahiplik değişimi
+field_war_siege0_test.js.log:PASS K3 bekletilen (yürümeyen) kara ordusu son direnişi ateşkeste TUTMAZ: bombardıman kural süresinde sonuçlanır
+field_war_siege0_test.js.log:PASS K4 rotası kapalı (otomatik deneme sınırında) ordu sevkiyatı "yolda" sayılmaz
+field_war_siege0_test.js.log:PASS K5 kuşatma ortasında barış: sayaç sıfırlanır, garnizon toparlanır, panel somut neden söyler; yeni savaş eski sayaçtan devam etmez
+field_war_siege0_test.js.log:PASS K6 müttefik kara birlikleri garnizonu destekliyor: durum metni gerçek nedeni söyler
+field_war_siege0_test.js.log:PASS K7 kalkan yüksekken "Kalkan düşürülüyor"; ateşkeste "Kara ordusu bekleniyor"
+field_war_siege0_test.js.log:PASS K9 gerçekten yürüyen kara ordusu (birkaç durak uzakta) kuşatmayı ateşkeste bekletir, varınca çıkarma yapar; ateşkes kalkar
+field_war_siege0_test.js.log:PASS K8 MP aynası: savaşta ve yörüngede olan misafir ateşkes/destek alanlarını, barıştan sonra yalnız kamu savaş sonunu görür; yörüngede değilse hiçbiri
+field_war_siege0_test.js.log:PASS S1 tek liste, tek dokunuş: rota açılan iki (biri otomatik sınırda) yola çıkar, kapalı rota bekler, kayıp hedef bildirilir, yoldaki dokunulmaz; kaynak/gemi değişmez
+field_war_siege0_test.js.log:PASS S2 çift dokunuş: ikinci çağrı yola çıkanları yeniden başlatmaz (zaten yolda), yolları değişmez
+field_war_siege0_test.js.log:PASS S3 ortak rota bütçesi: 11 bekleyen → 8 rota hesabı şimdi, 3 sırada; sonraki filo adımında aranır
+field_war_siege0_test.js.log:PASS S4 kayıt/yükleme: sevkiyat durumları ve yolları korunur; yüklemeden sonra yeniden deneme aynı sonucu verir
+field_war_siege0_test.js.log:PASS S5 MP: misafir yalnız kendi sevkiyatlarını yeniden dener; başka oyuncununkine dokunmaz; boşsa açık ret
+field_war_siege0_test.js.log:GEÇEN: 20 KALAN: 0
+galaktik_borsa_v2_test.js.log:✓ A fiyat, yüzde 28/23, beş fiziksel kaynak, eski önizlemeyle tekrarlama yok
+galaktik_borsa_v2_test.js.log:✓ A yedi özel materyal alış, satış, ödeme ve yanlış kimlikte kapalı; ret saf
+galaktik_borsa_v2_test.js.log:✓ A çift, üçgen, bölünmüş ve hacim sınırı: net kaynak üretilmez
+galaktik_borsa_v2_test.js.log:✓ B #37 benzeri 78 yiyecek sıfır stokta nedenli ve atomik; 12 aylık açık da ret
+galaktik_borsa_v2_test.js.log:✓ B ilk sözleşme sonraki onayı sınırlar; öngörü depoya gelen kargoyu saymaz
+galaktik_borsa_v2_test.js.log:✓ C 150 birim iki gerçek konvoya ayrılır, tek tek teslim edilir; kapasite sınırı sürer
+galaktik_borsa_v2_test.js.log:✓ C AI açık ve liman kapasitesine göre 50/100 üstündeki aylık alışı açar
+galaktik_borsa_v2_test.js.log:✓ D yedi özel materyal düzenli fiziksel sözleşmede gerçekten teslim edilir
+galaktik_borsa_v2_test.js.log:✓ A Save8 yeni kur sayacı ve hacim kotası tekrar yüklemede tek
+galaktik_borsa_v2_test.js.log:✓ C/D Save8 N/R/R2 · yoldaki parçalar ve özel yük, tek teslim ve tek kayıp
+galaktik_borsa_v2_test.js.log:✓ D aktif özel ihracat sonraki AI ayında çalışır ve uygun sözleşme sürer
+galaktik_borsa_v2_test.js.log:✓ D gerçek stratejik çıkarım AI aylık ilanını tetikler ve yük fiziksel teslim edilir
+galaktik_borsa_v2_test.js.log:✓ D kapalı stratejik ayar, savaş ve ambargo düzenli kargoyu atomik reddeder
+galaktik_borsa_v2_test.js.log:✓ A AI gerçek açık için fiyat ve eldeki rezervle tek acil işlem yapar
+galaktik_borsa_v2_test.js.log:✓ E yinelenen ilan uyarısı insan alıcıda kişi ve neden bazında seyreltilir
+galaktik_borsa_v2_test.js.log:✓ E2 AI alıcı: görünür kart yok, pencere satırı yok; oyuncunun kartı yinelenen uyarıda bir kez
+galaktik_borsa_v2_test.js.log:GEÇEN: 16 KALAN: 0
+mp4_core_test.js.log:✓ senaryo hazır: gerçek komutlar, bekleyen MP.3 karşı teklifi, insan oyu bekleyen federasyon gündemi ve vasallık karşı teklifi
+mp4_core_test.js.log:✓ kayıt: paket Save8 + oturum + teklif deposu; jeton YOK (yalnız tuzlu SHA-256 özeti); kayıt almak Save8 ve RNG'yi değiştirmez; yarım işlem sırasında kayıt reddedilir
+mp4_core_test.js.log:✓ yükleme yeni süreçte: aynı galaksi, devam lobisi; B ve C cihazlarındaki jetonla AYNI devlete (3 ve 5) döner, jeton yenilenir; host başlatana kadar oyun ilerlemez
+mp4_core_test.js.log:✓ kimlik güvenliği: uydurma jeton, başka kaydın jetonu, eski (yenilenmiş) jeton ve jetonsuz kişi devleti alamaz; ziyaretçi talep/komut yapamaz ve devamda çıkarılır; host yalnız bağlı olmayan koltuk için onaylı kurtarma ya
+mp4_core_test.js.log:✓ DEVAM ET sonrası geç dönüş: C bağlanmadan oyun sürer (devleti AI'ya geçmez); jetonsuz yabancıya yalnız kayıt kimliği sorulur, oyuncu kaydı açılmaz; uydurma jeton reddedilir; C cihazındaki jetonla kendi devletine döner
+mp4_core_test.js.log:✓ MP.3 teklif kalıcılığı: karşı teklif turu, kimlik, süre ve geçmiş yüklenir; B karşı teklifi kabul eder → kaynaklar tam bir kez; eski tur ve ikinci kabul reddedilir; sıra/komut tekrarı geçmez
+mp4_core_test.js.log:✓ federasyon: yükleme sonrası B'nin bekleyen oyu AI tarafından verilmez; B kendi oyunu verir; korumalar YENİ host örneğine bağlı (aynı sayfada ikinci host dahil)
+mp4_core_test.js.log:✓ vasallık: bekleyen karşı teklif yüklenir; B kabul eder → gerçek sözleşme; sonraki ay vergi motorla akar; eski tur reddedilir
+mp4_core_test.js.log:✓ Save8 ve RNG eşitliği: kayıttan devam = kapanmadan devam (aynı komutlar, 60 gün). Motorun yükleme normalleştirmesi uygulanan kontrolle Save8 bayt bayt aynı; hiç yüklenmemiş dünyayla RNG aynı ve oyun durumu önbellek alanla
+mp4_core_test.js.log:✓ bozuk/sahte kayıt güvenle reddedilir: JSON, alan, biçim, sürüm, build, boyut, Save8 bozulması, bütünlük, Save sürümü, oyuncu eşlemesi, host, jeton özeti, teklif, tur, miktar; yükleme hatası önceki dünyayı korur
+mp4_core_test.js.log:✓ eski MP.0 meta (mpMeta:1) güvenle yükseltilir: FNV eşleşmesi zorunlu, açık jetonlar tuzlu özete çevrilir, teklif deposu boş; uyumsuz eski kayıt açık gerekçeyle reddedilir
+mp4_core_test.js.log:✓ aynı kayıt iki bağımsız oda dalı olarak açılabilir; global saveId kilidi vaat edilmez
+mp4_core_test.js.log:✓ SHA-256 standart test vektörleri (FIPS 180-4) ve Node crypto ile aynı
+mp4_core_test.js.log:✓ performans: 45 / 60 / 100 sistemde kayıt alma, doğrulama ve yükleme süresi, paket boyutu
+mp4_core_test.js.log:GEÇEN: 14 KALAN: 0
+ozel_materyaller_v2_test.js.log:✓ V1 · 100/500 sistem: klasik galaksi, RNG, pilot yatakları, stratejik kapalı ve yeni alanların erişim mesafesi
+ozel_materyaller_v2_test.js.log:✓ V3 · üç yörünge tesisi: tarama, ödeme, enerji, abluka, devir ve yıkım
+ozel_materyaller_v2_test.js.log:✓ V4 · gezegen üretimi, malzeme kullanan beş alternatif ve normal üretim kapısı
+ozel_materyaller_v2_test.js.log:✓ V5 · kısa hat Lojistik olmadan, uzun hat ancak Lojistik ve transit ile; tek sevk, hediye ve stok
+ozel_materyaller_v2_test.js.log:✓ V6 · AI tesisi seçer, sıfır stoktan çıkarır; ortak teslim alır ve ilgili üretimde harcar
+ozel_materyaller_v2_test.js.log:✓ V7 · Save8 yoldaki özel hediye, defter ve RNG; iki bağımsız devam aynı tek teslim
+ozel_materyaller_v2_test.js.log:✓ V9 · Nulllit ve Aether hediye, liman ve tek teslim; kapalı ayar yazmaz
+ozel_materyaller_v2_test.js.log:✗ V10 · onaylı harita etiketi geçer, taramayı atlayan etiket kaynak korumasında düşer — AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+ozel_materyaller_v2_test.js.log:✓ V12 · gerçek ayar doğrulaması ve lobi misafire yalnız kapalı bilgisini açıklar
+ozel_materyaller_v2_test.js.log:GEÇEN: 8 KALAN: 1
+reinf_route0_test.js.log:✓ R1 sipariş sınırdan önce, üretim sonra: takviye düşman sistemindeki ana filoya katılır
+reinf_route0_test.js.log:✓ R2 ana filo düşman sistemindeyken otomatik takviye sipariş verir ve teslim eder
+reinf_route0_test.js.log:✓ R3 yolda görünür düşman filosu: güvenli sapma rotasıyla ulaşır
+reinf_route0_test.js.log:✓ R4 güvenli rota yok: bekler, yer ve neden görünür; rota açılınca kendiliğinden devam eder; ikinci sipariş / ödeme yok
+reinf_route0_test.js.log:✓ R5 beklerken ana filo ulaşılabilir sisteme geçince hemen devam eder
+reinf_route0_test.js.log:✓ R6 bekleyen takviye kayıt / devam sonrası korunur ve rota açılınca teslim edilir
+reinf_route0_test.js.log:✓ R7 hedef sistemde görünür düşman filosu varken takviye girmez, bekler
+reinf_route0_test.js.log:✓ R8 AI devleti: düşman sistemindeki ana filoya takviye kuralı eskisiyle aynı
+reinf_route0_test.js.log:✓ R9 uzak insan devletin Otomatik Takviyesi sipariş verir, düşman sistemindeki ana filoya teslim eder
+reinf_route0_test.js.log:✓ R10 düşman toprak iddiasındaki boş sistemlerden geçerek ana filoya ulaşır
+reinf_route0_test.js.log:✓ R11 kolonili düşman ara sistemi kapalı; kendi silahlı filon tutuyorsa açık
+reinf_route0_test.js.log:✓ R12 müttefik sensörüyle görülen düşman filosu rota kararında tehdit; görünürlükten çıkınca gizli konum sızmaz
+reinf_route0_test.js.log:GEÇEN: 12 KALAN: 0
+saha_entegre0_conquest_test.js.log:✓ A1 yalnız Taarruz Ordusu (AI saldırgan)
+saha_entegre0_conquest_test.js.log:✓ A2 yalnız savaş gemileri (bombardımanla düşüş, 6. kuşatma ayı)
+saha_entegre0_conquest_test.js.log:✓ A3 Taarruz Ordusu + korvet (karma, saha 15K varyantı)
+saha_entegre0_conquest_test.js.log:✓ A4 Taarruz Ordusu + farklı savaş gemileri
+saha_entegre0_conquest_test.js.log:✓ A5 aynı sistemde iki ayrı oyuncu filosu (ordu + savaş)
+saha_entegre0_conquest_test.js.log:✓ A6 aynı sistemde müttefik filo
+saha_entegre0_conquest_test.js.log:✓ A7 host insan saldırgan (devlet 0 → devlet 1 gezegeni)
+saha_entegre0_conquest_test.js.log:✓ A8 MP misafir saldırgan (ai=false, devlet 0 değil)
+saha_entegre0_conquest_test.js.log:✓ A9 fetih anında başka bir savaş sürüyor
+saha_entegre0_conquest_test.js.log:✓ A10 gerçek kara savaşı zayiatı korunur: savaş gemisine dokunulmaz, yalnız ordu erir
+saha_entegre0_conquest_test.js.log:✓ A11 fetih sonrası garnizon: sıfır değil, aynı ordu iki kez sayılmaz; iki ay sonra taban + yörüngedeki ordu desteği
+saha_entegre0_conquest_test.js.log:GEÇEN: 11 KALAN: 0
+saha_materyal_kabul2_kalkan_test.js.log:✓ K1 · sürmekte olan savaşta bilinen düşman ≤6 hiperhat, başkent güvende: aday arama kalkanı döndürür ve gerçek iş başlar
+saha_materyal_kabul2_kalkan_test.js.log:✓ K2 · spam yok: barış, 7+ hiperhat, bilinmeyen düşman konumu, enerji açığı / düşük depo, yetersiz alaşım
+saha_materyal_kabul2_kalkan_test.js.log:GEÇEN: 2 KALAN: 0
+saha_materyal_kabul2_materyal_test.js.log:✓ M1 · katalog: yedi tür, her birinde koloni ve yörünge çıkarımı, araştırma, kullanım; hepsi kargo ve borsada seçilebilir, anlık takasta kapalı
+saha_materyal_kabul2_materyal_test.js.log:✓ M2 · hediye ve aylık ikili sözleşme, yedi türün her biri: ayırma → yükleme → tek teslim; defter = stok hareketi
+saha_materyal_kabul2_materyal_test.js.log:✓ M3 · karma anlaşma (Etki + kargo): ilk konvoy imzada yüklenir ve panelde "yüklenen" görünür, "gider" değil
+saha_materyal_kabul2_materyal_test.js.log:✓ M4 · konvoy kaybı ve yağma: gönderenden bir kez düşer, alıcıya geçmez, kayıp defterde; harcama ayrı "gider"
+saha_materyal_kabul2_materyal_test.js.log:✓ M5 · panel satırı: borsa stok kutusu ve ekonomi tablosu yedi materyali gösterir, gerçek yük / teslim / ayrılmış
+saha_materyal_kabul2_materyal_test.js.log:✓ M6 · host ↔ misafir: 30 günde 60 olaylı devletin materyal özeti misafirde aynı; öteki misafir göremez; yabancı koltuk komutu reddedilir
+saha_materyal_kabul2_materyal_test.js.log:GEÇEN: 6 KALAN: 0
+saha_materyal_kabul2_tavan_test.js.log:✓ T1 · gerçek açık 16'yı aşınca sefer büyür, ihtiyacın %25 üstünü ve 96'yı geçmez
+saha_materyal_kabul2_tavan_test.js.log:✓ T2 · açık küçükse, açık yoldaki sözleşmeyle karşılanıyorsa eski 16 aynen
+saha_materyal_kabul2_tavan_test.js.log:✓ T3 · sınırlar keser: hat kapasitesi, ihraç payı, stok − rezerv (iki bacak)
+saha_materyal_kabul2_tavan_test.js.log:GEÇEN: 3 KALAN: 0
+savas_saha_butunluk0_test.cjs.log:PASS tek taraf %100 ve karşılıklı baskıda cephe kuralı, açık barışta tek kapanış
+savas_saha_butunluk0_test.cjs.log:PASS uzak insan aktörü, iki cephe, ilk fetih ve aynı sistemi geri alma
+savas_saha_butunluk0_test.cjs.log:PASS AI–AI yorgunluğu ve bilinçli oyuncu barışı sonuç kaydına bir kez işlenir
+savas_saha_butunluk0_test.cjs.log:PASS açılış, sonradan katılan, ayrı barış, bağımsız cephe ve temas gizliliği
+savas_saha_butunluk0_test.cjs.log:GEÇEN: 4 KALAN: 0
+save8_genel_onarim0_test.js.log:PASS A1 N / R / R2 kilit adım: orta / 6 AI, 3 tohum, ay 8 + 15,5 gün kayıt, 75 gün her yarım gün Save8 + RNG, ay sonundan sonra _reach
+save8_genel_onarim0_test.js.log:PASS A2 yükle → kaydet bayt bayt aynı (ulu / 9, ay 24 sonu ve +12,5 gün; ikinci yük)
+save8_genel_onarim0_test.js.log:PASS A3 ay ortası ambargo: yükleme uygulanmış lüks / mod / gelir / ticaret ağını erken düşürmez (N ile aynı); ilk ay sonu ikisi de günceller
+save8_genel_onarim0_test.js.log:PASS A4 bozuk / düşmanca ekonomi alanı → yalnız o devlet eski yeniden hesap yolu; dünya yüklenir, değerler sonlu
+save8_genel_onarim0_test.js.log:PASS A5 misafir aynası (mpVisible) eski yeniden hesap yolunda kalır
+save8_genel_onarim0_test.js.log:PASS A6 sunum yolları (UI.refresh sistem / filo, View.draw seçili filo + lojistik, runRecovery) Save8 / RNG / _reach yazmaz
+save8_genel_onarim0_test.js.log:PASS A8 sonradan değişen devlet rengi (ayrılıkçı / ardıl deseni) ve mizaç önbelleği damgası yükle → kaydet bayt eşit; görünüm aynı
+save8_genel_onarim0_test.js.log:PASS A9 düşmanca Save8: sahte _reach / sahte sahip / bozuk stok / sahte ticaret bağı → çökme yok, sahte sınır yetkisi yok, sonlu stok, RNG yüklemede aynı
+save8_genel_onarim0_test.js.log:PASS A10 ay ortası lüks hakkını veren elenir: yükleme hakkı erken silmez / günlüğe yükleme gününü yazmaz; N / R Save8 + RNG ay sonu ötesi aynı
+save8_genel_onarim0_test.js.log:PASS A12 bozuk ticaret uçları / yol kimliği → eski hesap, harita çizilir, RNG ve stok aynı
+save8_genel_onarim0_test.js.log:PASS A11 eski MP host kaydı (p36, federasyon reformu haberi): UI.instInfoRows çökmez (K0: const atama TypeError) ve tür adını gösterir
+save8_genel_onarim0_test.js.log:PASS A7 ay ortası Garnizon odağı → claimOf / canEnter, bayt ve RNG N/R/R2 eşdeğer
+save8_genel_onarim0_test.js.log:GEÇEN: 12 KALAN: 0
+savunma-borsa-v1-ai.cjs.log:PASS AI kalkanı yalnız savaşta, gerçek tehditte ve enerjisi yeterken seçer {"calm":"bilim_ist","threat":{"t":4222,"k":"yorunge_kalkani"},"poor":"bilim_ist"}
+savunma-borsa-v1-ai.cjs.log:PASS AI kalkanı tehditte açar, enerji açığında ve tehdit bitince kapatır [true,false,true,false]
+savunma-borsa-v1-ai.cjs.log:PASS kalkanlı platform gerçek muharebede yıkılır, enerji düşer, fetihte kalkan kapanır
+savunma-borsa-v1-borsa.cjs.log:✓ 1 · talep ekonominin ölçeğiyle büyür; yüksek stokta ve gelen kargoda büyümez
+savunma-borsa-v1-borsa.cjs.log:✓ 2 · AI başına 30 günlük rota payı üç eşit tura bölünür; ilan taslağı en çok yarısını harcar
+savunma-borsa-v1-borsa.cjs.log:✓ 3 · aylık alım üretim ölçeğinde açılır, karşılık aylık ihracat payını aşmaz; açılışta stok değişmez
+savunma-borsa-v1-borsa.cjs.log:✓ 4 · önemsiz tek seferlik satış ilanı yok; aylık uygunsa aylık seçilir
+savunma-borsa-v1-borsa.cjs.log:✓ 5 · borsa kapalıyken tur hiç iş yapmaz; tur belleği dünyaya / kayda sızmaz
+savunma-borsa-v1-borsa.cjs.log:GEÇEN: 5 KALAN: 0
+savunma-borsa-v1-cekirdek.cjs.log:PASS kuyruk, ayrı iki gemi, 0/2/10/100/130 platform ve birer ödeme {"a":true,"b":true,"duplicate":false,"n":2,"initial":0,"spent":520,"cost":4,"counts":[2,10,100,130],"power":468000,"unique":130,"busy":null,"busy2":null}
+savunma-borsa-v1-cekirdek.cjs.log:PASS kalkan kapalı/tam/kısmi/enerjisiz, kendi gemisi ve yabancı gemi {"original":300,"start":0,"off":100,"foreign":false,"applied":true,"on":70,"budget":270,"partly":80,"empty":100,"pct":0.8196721311475411,"hull":85.3999999
+savunma-borsa-v1-cekirdek.cjs.log:PASS fazla ateş, tek enerji ve ayrı hasar alan ikinci platform {"ship":85.4,"shipAbsorption":36.6,"hull":85.39999999999999,"structure":28,"structureAbsorption":12,"damageNext":18,"remaining":451.4,"first":2}
+savunma-borsa-v1-cekirdek.cjs.log:PASS hasarlı Save8 R/R2, mükerrer yapı kimliğinde atomik ret
+savunma-borsa-v1-cekirdek.cjs.log:PASS sahip değişiminde kalkan kapanır ve hasar korunur {"count":129,"spent":451.4,"oldStock":451.4,"before":300,"after":300,"denied":false,"off":100,"retained":100,"power":464400}
+savunma-borsa-v1-cekirdek.cjs.log:PASS eski %50 hasarlı platform tek kanonik örneğe göçer [[{"id":1,"damage":900}],2,false,3600]
+savunma-borsa-v1-cekirdek.cjs.log:PASS ayna sahibin hasarlı platformunu verir ve yabancı ayrıntısını saklar {"own":1,"foreign":false,"foreignShield":false}
+savunma-borsa-v1-gorev-onarim.cjs.log:PASS iki filo, tek tehdit ataması, geçerli rota, elle askıya alma ve Save8/RNG {"a":[11],"b":[],"targets":[11,33],"eta":10,"id":11,"enemy":true}
+savunma-borsa-v1-gorev-onarim.cjs.log:PASS bedelli tek onarım, muharebede bekleme ve sonradan alınan hasarı koruma {"q":{"ok":true,"cost":{"min":10,"ala":5},"damage":120,"days":10},"first":true,"duplicate":false,"cost":10,"paused":true,"equal":true,"remaini
+savunma-borsa-v1-gorev-onarim.cjs.log:PASS gerçek bedel ve yeni kimlikle bir kez yeniden inşa, devirde otomasyon sona erer {"single":1,"cost":4,"paid":4,"id":1,"next":2,"plan":false}
+savunma-borsa-v1-gorev-onarim.cjs.log:PASS salt okuma, güncel ve eski istihbarat, yetkisiz kalkan durumu kapalı {"live":{"neutron":1,"normal":0,"shield":"unknown","power":440,"day":8},"old":{"neutron":1,"normal":0,"shield":"unknown","power":440,"day":8,"stal
+son_duzeltme_save0_test.js.log:✓ V1 · ay ortası filo varışı: N / R / R2 canlı görüş, paylaşım görüşü, liman tanıma ve aynı tikte haber kaydı eşit · {"day":1985.5,"vis":9,"news":{"k":true,"h":false}}
+son_duzeltme_save0_test.js.log:✓ V2 · kayıttan sonra ay sonu + 1 ay: her yarım gün N / R Save8 ve RNG birebir · {"half":109,"day":2040}
+son_duzeltme_save0_test.js.log:✓ V3 · ay ortası Sensör Dizisi (dört sıçrama) ve paylaşım iptali canlı görüşe adımda yansır, R ile eşit · {"sensorSys":6,"ai":2,"day":1981.5}
+son_duzeltme_save0_test.js.log:✓ V4 · tazeleme yalnız görünüm: keşif alanları (seen / nativeChart / surv / mapHabitats), Save8 ve RNG değişmez; MP sarmalayıcısı çağrılmaz · {"half":6,"moved":true,"uv":0}
+son_duzeltme_save0_test.js.log:✓ V5 · değişmeyen girdide BFS yok (anahtar eşit → visionSync false)
+son_duzeltme_save0_test.js.log:GEÇEN: 5 KALAN: 0
+uzay_altyapi0_a4_test.js.log:✓ A4-0 · her materyalde iki yol tanımlı; yol yalnız gezegen sınıfından; beş yeni yapı tablolarda, sıra sona eklendi
+uzay_altyapi0_a4_test.js.log:✓ A4-nul koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+uzay_altyapi0_a4_test.js.log:✓ A4-nul yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+uzay_altyapi0_a4_test.js.log:✓ A4-nul yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+uzay_altyapi0_a4_test.js.log:✓ A4-aet koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+uzay_altyapi0_a4_test.js.log:✓ A4-aet yörünge yolu · gaz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+uzay_altyapi0_a4_test.js.log:✓ A4-aet yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) İSTİSNA (Aether habitat yolu korunur); çift tesis tek verim
+uzay_altyapi0_a4_test.js.log:✓ A4-qcr koloni yolu · alp: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+uzay_altyapi0_a4_test.js.log:✓ A4-qcr yörünge yolu · buz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+uzay_altyapi0_a4_test.js.log:✓ A4-qcr yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+uzay_altyapi0_a4_test.js.log:✓ A4-neu koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+uzay_altyapi0_a4_test.js.log:✓ A4-neu yörünge yolu · ast: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+uzay_altyapi0_a4_test.js.log:✓ A4-neu yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+uzay_altyapi0_a4_test.js.log:✓ A4-nan koloni yolu · mak: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+uzay_altyapi0_a4_test.js.log:✓ A4-nan yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+uzay_altyapi0_a4_test.js.log:✓ A4-nan yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+uzay_altyapi0_a4_test.js.log:✓ A4-exp koloni yolu · col: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+uzay_altyapi0_a4_test.js.log:✓ A4-exp yörünge yolu · gaz: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+uzay_altyapi0_a4_test.js.log:✓ A4-exp yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+uzay_altyapi0_a4_test.js.log:✓ A4-bio koloni yolu · oky: araştırma, yörünge reddi, tek ödeme, kuyruk, aylık tek verim (kesirli), yiyecek, abluka, yıkma, kapalı ayar
+uzay_altyapi0_a4_test.js.log:✓ A4-bio yörünge yolu · cor: araştırma / tarama / sahiplik / abluka / kapalı gerekçesi, tek ödeme, iki gemi, aylık verim + bakım, parçalanma, devir
+uzay_altyapi0_a4_test.js.log:✓ A4-bio yanlış sınıf · koloni tesisi kolonileştirilemez dünyada (habitat) reddedilir; çift tesis tek verim
+uzay_altyapi0_a4_test.js.log:✓ A4-eski · kolonileştirilebilir yataktaki eski yörünge tesisi (koloni tesisi yokken) üretmeye devam eder; yeni emir reddedilir
+uzay_altyapi0_a4_test.js.log:✓ A4-doğal · yeni beş yapının yolu doğal yatak dağılımında hiç yok (100/9 ve 500/16, seed 11/404/123) — doğal kanıt değil, fikstür kanıtı
+uzay_altyapi0_a4_test.js.log:✓ A4-eski galaksi · V2 olmayan (pilot) galakside kolonileştirilemez dünyadaki Nulllit yatağı eskisi gibi koloni ocağıyla; yörünge platformu reddi
+uzay_altyapi0_a4_test.js.log:✓ A4-kayıt · yeni yapılar Save8 v8 turunda korunur (yörünge 3 + koloni 2), yüklemeden sonra aynı aylık verim; anahtar doğrulaması reddetmez
+uzay_altyapi0_a4_test.js.log:GEÇEN: 26 KALAN: 0
+faz93e_specialization_test.js: GEÇEN: 34 KALAN: 0 (beklenti düzeltildikten sonra)

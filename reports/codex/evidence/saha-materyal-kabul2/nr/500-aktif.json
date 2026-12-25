@@ -1,0 +1,152 @@
+{
+ "root": "/tmp/claude-0/s/356252736442/scratchpad/sm/a4",
+ "src": {
+  "file": "500.sav",
+  "sha": "f089f86c313e7ab2"
+ },
+ "pre": 0,
+ "post": 30,
+ "saveDay": 7231,
+ "saveSha": "f089f86c313e7ab2",
+ "saveRng": -679063866,
+ "load": {
+  "R": {
+   "sha": "f089f86c313e7ab2",
+   "rng": -679063866
+  },
+  "R2": {
+   "sha": "f089f86c313e7ab2",
+   "rng": -679063866
+  }
+ },
+ "steps": [
+  {
+   "day": 7231.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7232,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7232.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7233,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7260,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 7261,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  }
+ ],
+ "first": {
+  "R": {},
+  "R2": {}
+ },
+ "months": [
+  {
+   "day": 7260,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1642427324
+  }
+ ],
+ "atLoad": {
+  "save": true,
+  "rng": true,
+  "reach": true,
+  "saveDiff": null,
+  "reachDiff": [],
+  "reachDiffN": 0,
+  "r2Save": true,
+  "r2Rng": true,
+  "r2Reach": true,
+  "r2Diff": null
+ },
+ "ms": 46348,
+ "final": {
+  "day": 7261,
+  "N": "2bd718fc12fb9373",
+  "R": "2bd718fc12fb9373",
+  "R2": "2bd718fc12fb9373",
+  "rng": [
+   -1642427324,
+   -1642427324,
+   -1642427324
+  ]
+ }
+}

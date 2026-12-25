@@ -2,7 +2,13 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — SAVUNMA-BORSA-V1 (sb1 adayı, yayın yok; 24 Aralık 2026)
+## Son teslim — SAHA-MATERYAL-KABUL2 (sb1 kimliği, yayın yok; 25 Aralık 2026)
+
+- Ayrıntı `reports/codex/SAHA-MATERYAL-KABUL2-SONUC.md`, dal `codex/stars-saha-materyal-kabul2`, taslak PR #133 dalına. Kimlik aynı, manifest yalnız SHA (`ai.js`, `commerce.js`, `economic-ledger.js`; MP kaynağı `mirror.js`).
+- `ai.js aiShieldThreat` (`AI_SHIELD_REACH=6`; gerçek savaş + bilinen düşman sistemi, alan / RNG yok). `commerce.js aiShipmentCap` AI–AI ikili sefer tavanı (16–96, karşılanmamış ihtiyaç × 1,25). `resourceSummary` karma anlaşma yükünü gider saymaz; aynada son 30 günün ekonomi olayları (≤192).
+- Test: `node tests/saha_materyal_kabul2_{materyal,kalkan,tavan}_test.js`, `node tests/browser-saha-materyal-kabul2-sp.cjs`, `MP8_SCEN=SM` (`MP8_SB500=1`), `MP8_SCEN=H MP8_H100=1`. Araçlar `research/saha-materyal-kabul2/` (`materyal-defter`, `kalkan-huni`, `tavan-kampanya`). Sırada Kültür ve Medeniyet V3 çekirdeği; multiplayer sohbet askıda.
+
+## Önceki teslim — SAVUNMA-BORSA-V1 (sb1 adayı, yayın yok; 24 Aralık 2026)
 
 - Ayrıntı `reports/codex/SAVUNMA-BORSA-V1-SONUC.md`, dal `codex/stars-savunma-borsa-v1`, taslak PR #133 (taban #132 `a165367c`). 96h10p58m2sb1 / Save8 v8. Kalkan `orbitalShield*` (main.js), Nötronyum `sys.neutron.units` + `STRUCTS.notron_kale.def=3600`, filo görevi `defenseOrder`, onarım `defenseRepair` / `defensePlan`.
 - Borsa AI (`commerce.js`): `boardAiCfg.routes=48` (3 tur × 16), `boardReachOf / boardReachPairs` yalnız tur ömürlü `_boardReach` (Save8'e girmez; rotanın GEREKLİ koşulu — rota kuralı değişirse filtreyi de gözden geçir), aylık öncelik, 30 gün bekleme.
