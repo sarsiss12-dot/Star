@@ -224,4 +224,35 @@ test('BB3 · yalnız BB0 ister; 950 bilim; menzil 2,5 D ya da enerji katsayısı
   const u=far(2.01,2.5)[0],t=far(.9,2)[0],f=newFleet(E,0,[{c:'zir'}],'Sefer');for(const s of [u,t])if(s)eye(s.id);updateVision();out.u=!!u;const q=[0,1,2].map(p=>cultureWarpPlan(E,f,t.id,p));out.ene=q.map(x=>x.ene);out.d=q[0].d;out.std=u&&same(()=>op('warp',f.id,0,u.id));out.dus=u&&same(()=>op('warp',f.id,2,u.id));out.dort=same(()=>op('warp',f.id,3,t.id));out.uzun=u&&op('warp',f.id,1,u.id).ok;round();return out;})()`);
  assert.ok(o.kilit&&o.kilit4);assert.equal(o.bb3,'');assert.match(o.once,/Önce Warp/);assert.equal(o.ara,1050);assert.equal(o.u,true);assert.deepEqual(o.ene,[Math.ceil(30+24*o.d),Math.ceil(30+24*o.d),Math.ceil(30+24*.85*o.d)]);assert.match(o.std,/menzil/);assert.match(o.dus,/menzil/);assert.match(o.dort,/profil/);assert.equal(o.uzun,true);
 });
+/* ---- P6 drone ve karşı savunma (birlikte) ---- */
+const DRONE=`var a,m,t;for(const s of G.sys){s.nest=null;s.ruin=null;if(s.owner>0){s.owner=-1;for(const p of s.planets){p.col=null;p.owner=-1;}s.built={};}}a=0;m=1;t=2;G.sys[t].owner=-1;E.techs.f_lazer1=1;delete A.techs.f_lazer1;Object.assign(A.res,{ene:5000,ala:5000});for(const s of G.sys)s.built={};
+ const M=newFleet(E,a,[{c:'dro'}],'Ana'),F=newFleet(A,t,Array.from({length:4},()=>({c:'kru'})),'Akın');const eye=newFleet(E,t,[{c:'bil'}],'Göz');F.stance='agresif';updateVision();
+ const hp=()=>F.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0);function hit(){const b=hp();quiet(20);return b-hp();}`;
+const drone=(...ids)=>{const h=mil(...ids);h.run(DRONE);return h;};
+test('BS1 · iki sıçrama, canlı görüş, savaş ve ara sistem erişimi şart; 40+8 bir kez; hasar 6×22; dönüş ve hazırlık bitmeden yeni dalga yok; hedef kaçarsa hasar yok',()=>{
+ const h=drone('BS1');
+ const o=J(h,`(()=>{const out={gemi:[SHIPS.dro.cost,SHIPS.dro.days,SHIPS.dro.up,SHIPS.dro.upA]};F.sys=3;updateVision();out.uzak=same(()=>op('dro',M.id,F.id));F.sys=t;const g=G.fleets.indexOf(eye);G.fleets.splice(g,1);updateVision();if(pVis(G.sys[t])){G.vis.delete(t);}out.kor=same(()=>op('dro',M.id,F.id));G.fleets.push(eye);updateVision();
+  E.war[1]=false;out.baris=same(()=>op('dro',M.id,F.id));E.war[1]=true;G.sys[m].owner=2;G.emps[2].dead=false;E.contact[2]=true;out.ara=same(()=>op('dro',M.id,F.id));G.sys[m].owner=0;
+  out.bedel=spent(()=>op('dro',M.id,F.id));out.cift=same(()=>op('dro',M.id,F.id));round();const b=hp();quiet(19);out.erken=b-hp();quiet(1);out.hasar=b-hp();out.bekle=same(()=>op('dro',M.id,F.id));round();quiet(29);out.bekle2=same(()=>op('dro',M.id,F.id));quiet(1);out.sonra=op('dro',M.id,F.id).ok;
+  const c=hp();F.sys=3;quiet(20);out.kacti=[c-hp(),M.droK===undefined];F.sys=t;quiet(31);must('dro',M.id,F.id);M.sys=m;quiet(1);out.tasindi=[cultureOps(E,'dro').length,M.droK];M.sys=a;quiet(60);out.yenile=spent(()=>op('dro',M.id,F.id));
+  M.ships.push({c:'dro'});const n=newFleet(E,a,[M.ships.pop()],'Bölük');fleetFederalCopy(M,n);out.bol=[n.droK,n.droT===M.droT];return out;})()`);
+ assert.deepEqual(o.gemi,[{ala:460,min:260},180,45,6]);assert.match(o.uzak,/iki sıçrama/);assert.match(o.kor,/canlı görüş/);assert.match(o.baris,/savaş/);assert.match(o.ara,/ara sistem/);assert.deepEqual(o.bedel,{ene:40,ala:8});assert.match(o.cift,/yolda/);
+ assert.equal(o.erken,0);assert.ok(o.hasar>0&&o.hasar<=132+1e-6,o.hasar);assert.match(o.bekle,/dönüyor/);assert.match(o.bekle2,/dönüyor/);assert.equal(o.sonra,true);assert.deepEqual(o.kacti,[0,true]);assert.deepEqual(o.tasindi,[0,6]);assert.deepEqual(o.yenile,{ene:70,ala:32,min:36});assert.deepEqual(o.bol,[6,true]);return {hasar:o.hasar};
+});
+test('BS3 · muhafız ilk altı yükü önler, bedel yük başına 6+2; ikinci dalga doyurur; nokta savunması iki yük; ayrılan muhafız önlemez; önlenen yük saldırana ödetilir',()=>{
+ const h=drone('BS1');h.run("chain('BS3',A);chain('BS3');");
+ const o=J(h,`(()=>{const out={};const go=()=>{M.droT=0;delete M.droT;must('dro',M.id,F.id);const e=[A.res.ene,A.res.ala],d=hit();return [d,e[0]-A.res.ene,e[1]-A.res.ala,M.droK||0];};
+  out.yalin=go();A.techs.f_lazer1=1;F.stance='savunma';out.nokta=go();delete A.techs.f_lazer1;F.stance='agresif';
+  const g=newFleet(A,t,[{c:'sen'}],'Muhafız');const r=(k,...x)=>cultureCommand(A,k,x);out.uzakta=(g.sys=3,r('koru',g.id,F.id).why);g.sys=t;out.ver=r('koru',g.id,F.id).ok;out.cift=r('koru',g.id,F.id).why;round();out.muhafiz=go();out.ikinci=go();quiet(1);cultureOpsMonth(A,cultureState(A));out.k=cultureOps(A,'koru')[0].k;
+  A.res.ene=13;out.fakir=go();A.res.ene=5000;cultureOpsMonth(A,cultureState(A));g.sys=3;out.ayri=go();g.sys=t;out.sil=r('koru_sil',g.id).ok;out.bos=cultureOps(A,'koru').length;return out;})()`);
+ const near=(x,n)=>assert.ok(Math.abs(x-n)<1e-6,x+' ≠ '+n);
+ near(o.yalin[0],132);assert.deepEqual(o.yalin.slice(1),[0,0,0]);near(o.nokta[0],88);assert.equal(o.nokta[3],2);assert.match(o.uzakta,/Aynı sistemde/);assert.equal(o.ver,true);assert.match(o.cift,/görevi var/);
+ assert.deepEqual(o.muhafiz,[0,36,12,6]);near(o.ikinci[0],132);assert.equal(o.k,6);near(o.fakir[0],88);assert.deepEqual(o.fakir.slice(1),[12,4,2]);near(o.ayri[0],132);assert.equal(o.sil,true);assert.equal(o.bos,0);
+ return {yalin:o.yalin[0],nokta:o.nokta[0],muhafiz:o.muhafiz};
+});
+test('BS1 / BS3 · bozuk kayıt reddi ve kayıt sonrası aynı çarpma',()=>{
+ const h=drone('BS1');h.run("chain('BS3',A);const g=newFleet(A,t,[{c:'sen'}],'M');cultureCommand(A,'koru',[g.id,F.id]);must('dro',M.id,F.id);");
+ const g=roundTrip(h,[d=>{d.fl.find(f=>f.droT).droT='x';},d=>{d.fl.find(f=>f.droK).droK=7;},d=>{d.emps[0].culture.ops.find(w=>w.t==='dro').left=21;}]);
+ g.sb.S=h.sb.S;assert.equal(g.run('deserialize(S)'),true);h.run('deserialize(S)');const go="(()=>{for(let i=0;i<60;i++){G.day+=.5;cultureTick(.5);}return JSON.stringify([G.fleets.map(f=>[f.id,f.ships,f.droK,f.droT]),G.emps.map(e=>e.res),RND_STATE]);})()";assert.equal(g.run(go),h.run(go));
+});
 S.end();

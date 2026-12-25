@@ -5104,6 +5104,8 @@ const CULTURE_LIVE={
  AT3:'Geçici Depo Aç: kuşatma sürerken cephede 90 gün ikmal. 100 Mineral, 40 Enerji ve ayda 10 Enerji. Yedek kargoyla birlikte kullanılmaz.',
  AK1:'Yıldız Topu kurulabilir. Destek Yetkisi, bir sıçrama içindeki savunmanı 15 günlük hazırlıkla destekler. 65 Enerji ve 16 Alaşım.',
  AK2:'Ateş Rölesi kurulabilir; Yıldız Topu gerekir. Top, aradaki röle üzerinden iki sıçrama uzağa destek verir. 95 Enerji ve 22 Alaşım.',
+ BS1:'Drone Ana Gemisi üretilebilir. Drone Harekâtı, en çok iki sıçrama uzaktaki bir düşman filosuna altı yük gönderir. 40 Enerji ve 8 Alaşım; düşen her yük sonraki harekâtta yenilenir.',
+ BS3:'Sentetik Muhafız Gemisi üretilebilir. Koruduğu filoya gelen drone yüklerini ayda altıya kadar önler. Önleme başına 6 Enerji ve 2 Alaşım.',
  BB0:'Navigasyon Merkezi kurulabilir. Derin Uzay Sensörleri ve 1400 Bilim ile Warp Drive araştırılır; boştaki askerî ve bilim filoları hat dışından yakın bir sisteme uçar.',
  BB1:'Boyutsal Gözlem İstasyonu kurulabilir. Hedef Ölç, 15 günde hedefi ölçer; 60 gün boyunca canlı görüş olmadan da oraya warp başlatılır. 45 Enerji.',
  BB3:'Warp kalibrasyonu 950 Bilim. Her seferde uzun menzil ya da düşük enerji profili seçilir; ikisi birlikte çalışmaz.',
@@ -5127,7 +5129,6 @@ const CULTURE_LIVE={
 const CULTURE_LOCKED=(()=>{
  const out={},put=(why,...ids)=>{for(const id of ids)out[id]=why;};
  put('Gelişmiş ışınlanma ertelendi; özel materyal bedeli ve savunma uyarısı kararı bekleniyor','BB2');
- put('Uzak silahların görüş ve hedefleme kararı bekleniyor','BS1','BS3');
  put('Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok','DH3');
  put('Gizli filo katmanı henüz yok','SH0','SH1','SH2','SH3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
@@ -5283,7 +5284,7 @@ function cultureAdopt(e,id,rev){
 function cultureTick(dt){
  if(!cultureOn())return;
  const now=cultureTick0();
- for(const f of G.fleets)if(f.warpT<=G.day)delete f.warpT;
+ for(const f of G.fleets){if(f.warpT<=G.day)delete f.warpT;if(f.droT<=G.day)delete f.droT;}
  for(const e of G.emps){
   const st=e.culture;if(!st||!st.jobs.length&&!st.work.length&&!st.ops)continue;
   if(e.dead){for(const w of st.ops||[])CULTURE_JOBS[w.t].free?.(e,w);st.work=[];delete st.ops;continue;}   // ödenmiş seçim kalır; silinirse puan muhasebesi bozulur ve kayıt yüklenmez
@@ -5416,7 +5417,7 @@ function cultureEnvelopeIssue(d){
  const on=d.cfg.culture;
  if(on!==undefined&&typeof on!=='boolean')return 'cfg.culture';
  for(const f of d.fl)for(const sh of f.ships||[])if(sh&&sh.mod!==undefined&&(on!==true||sh.mod!==1&&sh.mod!==2||sh.c!=='ins'))return 'fl.ships.mod';
- for(const f of d.fl)if((f.mv?.warp!==undefined&&(on!==true||!(f.mv.warp>0&&f.mv.warp<=120)||!(f.mv.t>=0)||!d.sys[f.mv.from]||!d.sys[f.mv.to]))||f.warpT!==undefined&&(on!==true||!Number.isFinite(f.warpT)))return 'fl.warp';
+ for(const f of d.fl)if((f.mv?.warp!==undefined&&(on!==true||!(f.mv.warp>0&&f.mv.warp<=120)||!(f.mv.t>=0)||!d.sys[f.mv.from]||!d.sys[f.mv.to]))||f.warpT!==undefined&&(on!==true||!Number.isFinite(f.warpT))||f.droT!==undefined&&(on!==true||!Number.isFinite(f.droT))||f.droK!==undefined&&(on!==true||!(Number.isInteger(f.droK)&&f.droK>0&&f.droK<=6)))return 'fl.culture';
  for(const s of d.sys)for(const q of s.q||[])if(q&&q.havuz!==undefined&&(on!==true||q.havuz!==true))return 'sys.q.havuz';
  for(const s of d.sys)if(s.co!==undefined&&(on!==true||!s.co||typeof s.co!=='object'||!Object.keys(s.co).length||Object.entries(s.co).some(([k,v])=>!cultureOffKey(k)||!Number.isFinite(v)||v<0)))return 'sys.co';
  for(const s of d.sys)for(const p of s.p||[])if(p.col?.syn!==undefined&&(on!==true||!(Number.isSafeInteger(p.col.syn)&&p.col.syn>0)))return 'sys.p.col.syn';
@@ -6524,4 +6525,45 @@ CULTURE_OPS.hedef_olc={n:'Hedef Ölç',did:'Hedef ölçümü başladı',d:'15 g�
  opts(e,[s]){const sees=cultureSees(e);return G.sys.filter(x=>x.owner!==e.id&&sees(x)&&!cultureTargetForce(e,x.id)&&!cultureOps(e,'olcu').some(w=>w.y===x.id)).sort((a,b)=>dist(G.sys[s],a)-dist(G.sys[s],b)||a.id-b.id).slice(0,16).map(x=>[x.name,[x.id]]);},
  why:(e,[s,y])=>!cultureBuilt(e,s,'gozlem_ist')?'Çalışan Boyutsal Gözlem İstasyonu yok':cultureOps(e,'hedef_bak').some(w=>w.s===s)?'Bu istasyon bir hedef ölçüyor':!G.sys[y]||!cultureSees(e)(G.sys[y])?'Canlı görüşündeki bir sistemi seç':cultureOps(e,'olcu').some(w=>w.y===y)?'Bu hedefin geçerli ölçümü var':cultureTargetForce(e,y)?'Hedefte düşman savunması var':null,
  run(e,[s,y]){cultureOpAdd(e,{t:'hedef_bak',s,y,left:15});}};
+/* ---- BS1 / BS3: uzak drone ve karşı savunması ----
+   Harekât tek dalgadır: sıçrama başına 10 gün gidiş, 10 gün dönüş, 10 gün hazırlık. Çarpma anında savaş, canlı görüş ve hedefin yeri yeniden denetlenir; hedef kaçtıysa yükler hasarsız döner.
+   Önleme sırası sabittir: Sentetik Muhafız, sonra standart nokta savunması (Lazer Bataryaları araştırılmış ve filo SAVUNMA duruşunda). Önlenen yük yok olur; bedeli sonraki dağıtımda ödenir (f.droK; yoldayken altısı da eksik sayılır). */
+const CULTURE_DRONE={loads:6,dmg:22,hop:10,ready:10,point:2,cost:{ene:40,ala:8},lost:{min:6,ala:4,ene:5},guard:{ene:6,ala:2}};
+const cultureHasShip=(f,c)=>!!f&&f.ships.some(s=>s.c===c);
+/* Fiziksel hat; kapı bağlantısı sayılmaz. İkinci sıçramada ara sisteme askerî erişim gerekir. */
+const cultureDroneHop=(e,s,t)=>cultureNear(s,t)?1:G.sys[s].lanes.some(m=>G.sys[m].lanes.includes(t)&&canEnter(e,G.sys[m]))?2:0;
+const cultureDroneFoe=(e,s,id,sees=cultureSees(e))=>{const f=G.fleets.find(f=>f.id===id&&f.ships.length);return !f||f.sys<0||f.mv||!(e.war?.[f.e]||G.emps[f.e]?.wild)?'Hedef, savaştığın ve yerinde duran bir filo olmalı':!sees(G.sys[f.sys])?'Hedefte canlı görüş yok':!canEnter(e,G.sys[f.sys])?'Hedef sistemin sahibinden geçiş iznin yok':!cultureDroneHop(e,s,f.sys)?'Hedef iki sıçramadan uzakta ya da ara sistem kapalı':null;};
+CULTURE_JOBS.dro={n:'Drone Harekâtı',node:'BS1',v:(w,x)=>x.int(w.f)&&x.sys(w.s)&&x.sys(w.y)&&x.int(w.h)&&x.num(w.left,20),
+ lost(e,w){const f=cultureFleet(e,w.f);return !cultureHasShip(f,'dro')?'Drone Ana Gemisi kaybedildi.':f.sys!==w.s||f.mv?'Ana gemi yer değiştirdi; yoldaki yükler yitirildi.':'';},
+ done(e,w){const f=G.fleets.find(x=>x.id===w.h),m=cultureFleet(e,w.f),why=!f||!f.ships.length||f.sys!==w.y?'Hedef yer değiştirdi':cultureDroneFoe(e,w.s,w.h);delete m.droK;if(why){cultureOpNote(e,w,'Drone Harekâtı hasarsız döndü',why+'.');return;}
+  const sys=G.sys[w.y],foe=G.emps[f.e],name=f.name||'Filo #'+f.id;let n=CULTURE_DRONE.loads,stop=0;
+  for(const g of cultureOps(foe,'koru')){if(g.h!==f.id||cultureFleet(foe,g.f)?.sys!==w.y||!n)continue;
+   const c=CULTURE_DRONE.guard,k=Math.max(0,Math.min(n,g.k,Math.floor((foe.res.ene||0)/c.ene),Math.floor((foe.res.ala||0)/c.ala)));if(!k)continue;
+   culturePay(foe,{ene:c.ene*k,ala:c.ala*k},'Drone önleme',w.y);g.k-=k;n-=k;stop+=k;}
+  if(foe.techs?.f_lazer1&&f.stance==='savunma'){const k=Math.min(n,CULTURE_DRONE.point);n-=k;stop+=k;}
+  if(stop)m.droK=stop;
+  const hull=f.ships.reduce((t,s)=>t+maxHull(s.c,foe)*s.h,0),hit=n?applyDamage(foe,[f],Math.min(n*CULTURE_DRONE.dmg,hull),e,sys):{damage:0,killed:0};
+  if(n)warLedgerBattle(e.id,foe.id,{killed:0,damage:0},hit,false);if(!f.ships.length)G.fleets=G.fleets.filter(x=>x!==f);
+  cultureOpNote(e,w,'Drone Harekâtı: '+sys.name,name+' · '+Math.round(hit.damage)+' hasar'+(hit.killed?' · '+hit.killed+' gemi yok edildi':'')+(stop?' · '+stop+' yük önlendi':''));
+  if(cultureHuman(foe))cultureNote(foe,'culture-drone:'+foe.id+':'+w.y+':'+Math.floor(G.day*2),'Drone saldırısı: '+sys.name,name+' · '+Math.round(hit.damage)+' hasar'+(stop?' · '+stop+' yük önlendi':'')+'. Saldıranın yeri bilinmiyor.');},
+ text:(e,w)=>'Yükler yolda: '+G.sys[w.s].name+' → '+G.sys[w.y].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_OPS.dro={n:'Drone Harekâtı',did:'Drone yükleri yola çıktı',d:'Altı yük, yük başına en çok 22 hasar. Sıçrama başına 10 gün gidiş ve 10 gün dönüş, sonra 10 gün hazırlık. Hedef yer değiştirirse hasar olmaz; ana gemi yer değiştirirse yükler yitirilir.',node:'BS1',adds:true,none:'Hazır Drone Ana Gemisi ya da menzilde görülen düşman filosu yok',
+ cost(e,[id]){const k=cultureFleet(e,id)?.droK||0,c=CULTURE_DRONE;return {ene:c.cost.ene+k*c.lost.ene,ala:c.cost.ala+k*c.lost.ala,...(k?{min:k*c.lost.min}:{})};},
+ groups:e=>G.fleets.filter(f=>f.e===e.id&&cultureIdle(f)&&cultureHasShip(f,'dro')).slice(0,16).map(f=>[cultureLabel(e,f)+' · '+G.sys[f.sys].name,[f.id]]),
+ opts(e,[id]){const m=cultureFleet(e,id),sees=cultureSees(e);return m?G.fleets.filter(f=>f.e!==e.id&&!cultureDroneFoe(e,m.sys,f.id,sees)).slice(0,16).map(f=>[(f.name||'Filo #'+f.id)+' · '+G.sys[f.sys].name,[f.id]]):[];},
+ why(e,[id,h]){const m=cultureFleet(e,id);if(!cultureIdle(m)||!cultureHasShip(m,'dro'))return 'Boşta bir Drone Ana Gemisi seç';
+  if(cultureOps(e,'dro').some(w=>w.f===id))return 'Bu ana geminin yükleri yolda';if(m.droT>G.day)return 'Yükler dönüyor ya da hazırlanıyor: '+Math.ceil(m.droT-G.day)+' gün';
+  const why=cultureDroneFoe(e,m.sys,h);if(why)return why;const y=G.fleets.find(f=>f.id===h).sys;return cultureOps(e,'dro').filter(w=>w.y===y).length>=2?'Bu sisteme aynı anda en çok iki dalga gider':null;},
+ run(e,[id,h]){const m=cultureFleet(e,id),y=G.fleets.find(f=>f.id===h).sys,n=cultureDroneHop(e,m.sys,y)*CULTURE_DRONE.hop;m.droK=CULTURE_DRONE.loads;m.droT=G.day+2*n+CULTURE_DRONE.ready;cultureOpAdd(e,{t:'dro',f:id,s:m.sys,y,h,left:n});}};
+CULTURE_JOBS.koru={n:'Muhafız görevi',node:'BS3',v:(w,x)=>x.int(w.f)&&x.int(w.h)&&x.int(w.k)&&w.k<=6,
+ lost:(e,w)=>!cultureHasShip(cultureFleet(e,w.f),'sen')?'Sentetik Muhafız kaybedildi ya da filodan ayrıldı.':cultureFleet(e,w.h)?.ships.length?'':'Korunan filo artık yok.',
+ month(e,w){w.k=CULTURE_DRONE.loads;},
+ text:(e,w)=>'Koruma: '+cultureLabel(e,cultureFleet(e,w.h))+' · '+w.k+' / 6 yük'+(cultureFleet(e,w.f).sys>=0&&cultureFleet(e,w.f).sys===cultureFleet(e,w.h).sys?'':' · aynı sistemde değil')};
+CULTURE_OPS.koru={n:'Filoyu Koru',did:'Muhafız görevlendirildi',d:'Muhafız, aynı sistemdeyken seçilen filoya gelen drone yüklerini önler. Yük hakkı her ay yenilenir. Kendiliğinden takip etmez.',node:'BS3',adds:true,cost:{},none:'Aynı sistemde Sentetik Muhafız ve korunacak filo yok',
+ groups:e=>G.fleets.filter(f=>f.e===e.id&&f.sys>=0&&!f.mv&&cultureHasShip(f,'sen')&&!cultureOps(e,'koru').some(w=>w.f===f.id)).slice(0,16).map(f=>[cultureLabel(e,f)+' · '+G.sys[f.sys].name,[f.id]]),
+ opts(e,[id]){const g=cultureFleet(e,id);return g?G.fleets.filter(f=>f.e===e.id&&f.ships.length&&f.sys===g.sys&&!f.mv).slice(0,16).map(f=>[f===g?'Kendi filosu':cultureLabel(e,f),[f.id]]):[];},
+ why(e,[id,h]){const g=cultureFleet(e,id),f=cultureFleet(e,h);return !cultureHasShip(g,'sen')||g.sys<0||g.mv?'Duran bir Sentetik Muhafız seç':!f||!f.ships.length||f.sys!==g.sys||f.mv?'Aynı sistemde duran bir filonu seç':cultureOps(e,'koru').some(w=>w.f===id)?'Bu muhafızın bir görevi var':null;},
+ run(e,[id,h]){cultureOpAdd(e,{t:'koru',f:id,h,k:CULTURE_DRONE.loads});}};
+CULTURE_OPS.koru_sil={n:'Korumayı bitir',did:'Muhafız serbest',node:'BS3',cost:{},none:'Görevde muhafız yok',opts:e=>cultureOps(e,'koru').map(w=>[cultureLabel(e,cultureFleet(e,w.f))+' → '+cultureLabel(e,cultureFleet(e,w.h)),[w.f]]),
+ why:(e,[id])=>cultureOps(e,'koru').some(w=>w.f===id)?null:'Görevde muhafız yok',run(e,[id]){cultureOpEnd(e,cultureOps(e,'koru').find(w=>w.f===id));}};
 /* END KÜLTÜR-V3-AĞAÇLAR-3 */

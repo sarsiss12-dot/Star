@@ -500,6 +500,8 @@ Object.assign(SHIPS,{
  ykg:{n:'Yedek Komuta Gemisi',ab:'YKG',rng:0,hull:160,sh:50,dmg:0,spd:2.4,cost:{min:240,ala:110},up:16,rol:'destek',sz:2,days:120,culture:'AK3'},
  den:{n:'Deney Gemisi',ab:'DEN',rng:0,hull:200,sh:60,dmg:0,spd:2.2,cost:{ala:320,min:200},up:30,upA:4,rol:'destek',sz:4,days:120,culture:'BE2'},
  nbt:{n:'Nanobot Onarım Gemisi',ab:'NBT',rng:0,hull:200,sh:60,dmg:0,spd:2.4,cost:{ala:280,min:240},up:22,rol:'destek',sz:3,days:150,culture:'BS2'},
+ dro:{n:'Drone Ana Gemisi',ab:'DRO',rng:0,hull:300,sh:90,dmg:0,spd:1.9,cost:{ala:460,min:260},up:45,upA:6,rol:'destek',sz:4,days:180,culture:'BS1'},
+ sen:{n:'Sentetik Muhafız Gemisi',ab:'SEN',rng:0,hull:280,sh:110,dmg:0,spd:2.4,cost:{ala:260,min:190},up:24,upA:4,rol:'destek',sz:3,days:135,culture:'BS3'},
  ksg:{n:'Kuşatma Gemisi',ab:'KSG',rng:0,hull:260,sh:80,dmg:0,spd:2,cost:{ala:170,min:170},up:28,upA:4,rol:'destek',sz:3,days:150,culture:'AT1'},
  tem:{n:'Ticaret Temsilcisi',ab:'TEM',rng:0,hull:120,sh:30,dmg:0,spd:2.6,cost:{min:120,ala:75},up:3,rol:'destek',sz:1,days:90,culture:'ET0'}
 });
@@ -3610,7 +3612,9 @@ function fleetGroup(f){
 /* BETA-GALAXY.0: federal donanma kimliği — bölünen filo aynı federasyonda kalır, federal ve kişisel (ya da başka federasyonun)
    filoları birleşmez. Sahiplik/komuta (o anki başkan), kapasite (federal sayılmaz) ve bakım (fondan) böylece tutarlı kalır. */
 function fleetFedKey(f){ return f && f.federal ? 'fed:' + f.fedId : 'own'; }
-function fleetFederalCopy(src, nf){ if(nf&&src?.warpT>G.day)nf.warpT=src.warpT; if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
+/* KÜLTÜR-V3: seyir zayıflığı ve drone hazırlığı bölme / birleştirme ile silinmez */
+function fleetCultureCopy(src, to){ for(const k of ['warpT','droT','droK'])if(src?.[k]>(to[k]||0))to[k]=src[k]; }
+function fleetFederalCopy(src, nf){ if(nf)fleetCultureCopy(src,nf); if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
 /* Session-only order identity: never written into canonical Save8 or RNG. */
 const SHIP_ORDER_TOKENS=new WeakMap();let SHIP_ORDER_TOKEN_SEQ=0;
 function shipOrderToken(q){let token=SHIP_ORDER_TOKENS.get(q);if(!token){token='order:'+(++SHIP_ORDER_TOKEN_SEQ).toString(36);SHIP_ORDER_TOKENS.set(q,token);}return token;}
@@ -4292,7 +4296,7 @@ function followRallyFleet(f,budget){
       d.state='waiting';
       if(ana.mv || ana.combat || ana.retreating)return;
       fleetRemovalRecord(f,'merge',ana.id);redirectFleetReferences(f.e,f.id,ana.id);
-      if(f.warpT>(ana.warpT||0))ana.warpT=f.warpT;ana.ships.push(...f.ships);f.ships.length=0;
+      fleetCultureCopy(f,ana);ana.ships.push(...f.ships);f.ships.length=0;
       clearShipment(f);
       if(!empOf(f).ai)say('⚓ İkmal ' + (ana.name || 'filoya') + ' katıldı');
     } else clearShipment(f);
@@ -4458,7 +4462,7 @@ function mergeFleetInto(e,main,others,allowLost=false){
   if(plans.length&&!validFleetTemplate(counts))return {ok:false,why:'Birleşik bileşim güvenli sayı aralığını aşıyor; önce bileşimi düzenle'};
   for(const f of others){
     fleetRemovalRecord(f,'merge',main.id);redirectFleetReferences(e.id,f.id,main.id);
-    if(f.warpT>(main.warpT||0))main.warpT=f.warpT;main.ships.push(...f.ships);if(f.ord&&!main.ord)main.ord=f.ord;
+    fleetCultureCopy(f,main);main.ships.push(...f.ships);if(f.ord&&!main.ord)main.ord=f.ord;
     f.ships=[];
   }
   if(plans.length)main.composition={...plans[0].composition,counts,auto:plans.some(f=>f.composition.auto)};
