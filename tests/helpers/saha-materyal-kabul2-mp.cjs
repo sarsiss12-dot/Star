@@ -31,9 +31,15 @@ module.exports=async({pg,test,settle,advance,wait,tap,cmd,shot})=>{
   const mid=await H.evaluate(()=>[serialize(),RND_STATE]);assert.equal(mid[1],before[1]);
   assert.equal((await cmd('B',{kind:'gift',target:c,r:'qcr',v:3})).status,'ok');await settle('SM2 imza');
   assert.equal((await host(b,'qcr')).reserved,3);await same(B,b,'qcr');
-  for(let i=0;i<12&&(await H.evaluate(c=>G.emps[c].res.qcr||0,c))<3;i++)await advance(10);
+  /* korsan yağması ayrı sınanır (M4); burada tek teslim ölçülür → yabani silahlı filolar fikstürden çıkar */
+  await H.evaluate(()=>{const wild=f=>G.emps[f.e]?.wild;G.fleets=G.fleets.filter(f=>!wild(f));for(const s of G.sys)delete s.nest;MP1Host.host.publish();});
+  const convoy=()=>H.evaluate(b=>{const v=G.commerce.convoys.find(v=>v.r==='qcr'&&v.e===b);return v?v.status:null;},b),day=()=>H.evaluate(()=>G.day),d0=await day();
+  for(let i=0;i<6&&!(await convoy());i++)await advance(5);
+  await settle('SM2 yükleme');const load=await same(B,b,'qcr');assert.equal(load.loaded,3);assert.equal(load.consumption,6,'yük gider sayılmaz');assert.equal(load.stock,41);
+  /* iki başkent arası fikstür hattı uzundur; konvoy gerçek hızıyla gider (180 günlük sözleşme ömrü üst sınır) */
+  while((await convoy())!=='delivered'&&(await day())<d0+400)await advance(10);
   await settle('SM2 teslim');const got=await H.evaluate(([b,c])=>({b:G.emps[b].res.qcr,c:G.emps[c].res.qcr,n:G.commerce.convoys.filter(v=>v.r==='qcr'&&v.e===b).map(v=>[v.status,v.delivered,v.lost])}),[b,c]);
   assert.deepEqual(got.n,[['delivered',3,0]]);assert.equal(got.c,3);assert.equal(got.b,41);
-  const y=await same(C,c,'qcr'),x=await same(B,b,'qcr');assert.equal(y.delivered,3);assert.equal(x.loaded,3);console.log(JSON.stringify({got,b:x,c:y}));
+  const y=await same(C,c,'qcr'),x=await same(B,b,'qcr');assert.equal(y.delivered,3);assert.equal(y.stock,3);console.log(JSON.stringify({gun:(await day())-d0,load,got,b:x,c:y}));
  });
 };

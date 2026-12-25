@@ -1,0 +1,9 @@
+✓ 800x360 U1 EKONOMİ: yedi materyal dokunuşla seçilir; depo ve 30 günlük çıkarım doğru, taşma yok, salt okunur
+✓ 800x360 U2 BORSA formu: materyal dokunuşla seçilir, stok kutusu üretim / gider gösterir {"got":7}
+✓ 800x360 U3 tek yatak tek tesis: yörünge tesisi varken bina, bina varken yörünge tesisi reddedilir [null,"Bu yatakta Kuantum Kristali Madeni zaten kurulu — tek yatak, tek çıkarma tesisi","Bu yatakta Kuantum Kristali Ocağı zaten kurulu — tek yatak, tek çıkarma tesisi"]
+✓ 800x360 sayfa hatası yok
+✓ 844x390 U1 EKONOMİ: yedi materyal dokunuşla seçilir; depo ve 30 günlük çıkarım doğru, taşma yok, salt okunur
+✓ 844x390 U2 BORSA formu: materyal dokunuşla seçilir, stok kutusu üretim / gider gösterir {"got":7}
+✓ 844x390 U3 tek yatak tek tesis: yörünge tesisi varken bina, bina varken yörünge tesisi reddedilir [null,"Bu yatakta Kuantum Kristali Madeni zaten kurulu — tek yatak, tek çıkarma tesisi","Bu yatakta Kuantum Kristali Ocağı zaten kurulu — tek yatak, tek çıkarma tesisi"]
+✓ 844x390 sayfa hatası yok
+GEÇEN: 8 KALAN: 0

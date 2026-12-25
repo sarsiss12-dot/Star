@@ -111,6 +111,7 @@ if(SCEN==='Q'&&process.env.MP8_QSIZE==='100')Object.assign(CONF,{size:'ulu',ai:9
 if(SCEN==='Q'&&process.env.MP8_QSIZE==='500')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='BR'&&process.env.MP8_BR500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(process.env.SCALE0_MP){const c=JSON.parse(process.env.SCALE0_MP);Object.assign(CONF,c);}
+if(SCEN==='H'&&process.env.MP8_H100==='1')Object.assign(CONF,{size:'ulu',ai:9,seed:11});   /* SAHA-MATERYAL-KABUL2: H senaryosu 100 sistemde */
 if(process.env.MP8_SEED)CONF.seed=+process.env.MP8_SEED;   /* TİCARET-SAHA-MP-TAMAMLAMA.0: tohum seçimi (TE / TE500 tekrarları) */
 const MONTHS=+(process.env.MP8_MONTHS||CONF.months);
 const results=[],errors=[],metrics={scen:SCEN,conf:{...CONF,months:MONTHS},sync:[],cmds:[],perf:[],notes:[],net:{},resume:{}};
