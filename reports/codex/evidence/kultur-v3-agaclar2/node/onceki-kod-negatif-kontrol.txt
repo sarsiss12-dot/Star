@@ -1,0 +1,12 @@
+✗ K1 · ana yol sınırı: her giriş çifti (15); ikinci giriş ödenir ödenmez, benimseme bitmeden öteki dört yolun bütün düğümleri kapanır — AssertionError [ERR_ASSERTION]: ekonomi+ask
+✗ K2 · uzmanlaşma kilidi: açık sekiz kökün her biri ödenir ödenmez kardeş dalların bütün düğümleri kapanır; bitince ve yüklemeden sonra da kapalı — AssertionError [ERR_ASSERTION]
+✓ K3 · aynı anda gelen emirler: son yol yuvasına iki giriş ve iki kardeş kök; biri kabul, öteki iz bırakmaz; sıra ters çevrilince sonuç da döner
+✗ K4 · üretilmiş dünyada bekleyen benimseme kaydedilip yüklenir: 8 ay N = R (Save8 + RNG); kilit ve bitiş günü aynı — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-e
+✗ K5 · bozuk kayıt: üçüncü yol, kardeş dal, aynı yolda iki iş, sentez ve kilitli düğüm reddedilir; açık dünya değişmez — evalmachine.<anonymous>:1
+✗ K6 · sentez (şema düzeyi, bütün düğümler test için açık): öncesinde, sürerken ve sonrasında üçüncü yol ile kardeş dal kapalı; koşulsuz sentez kaydı reddedilir — AssertionEr
+✗ K7 · benimseme sürerken elenen devlet: ödenen seçim kalır, kayıt yüklenir ve kültür alamaz — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+✗ K8 · doğal birikim: üretilmiş 100 sistemlik galakside hediye puansız iki yol ve uzmanlaşma; sonra puan yetse de üçüncü yol ve kardeş dal kapalı — AssertionError [ERR_ASSERTION]: Expe
+✗ H1 · habitat: 340 Mineral, 90 Alaşım; başlangıç sınırı 5 ve 60 ay hesabı değiştirmez; ek enerji gideri yok; montaj 5 nüfusta durur, daireyle 10 — evalmachine.<anonymous>:3
+✗ H2 · eski habitatta 7 nüfus silinmez ve taşınmaz; daire 10 yapar; daire düşünce 10 nüfus kalır; kayıt aynı sürer — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep
+✓ H3 · kültür kapalı dünyada habitat sınırı eskisi gibi 7 (#134 eşitliği)
+GEÇEN: 2 KALAN: 9

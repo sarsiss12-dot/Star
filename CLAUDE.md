@@ -2,7 +2,13 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-AĞAÇLAR (sb1 kimliği, yayın yok; 25 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-AĞAÇLAR-2 (sb1 kimliği, yayın yok; 25 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-AGACLAR2-SONUC.md`, dal `codex/stars-kultur-v3-agaclar2`, taslak PR #136 dalına. 35 açık düğüm aynı; kalan 29 normal düğüm kullanıcı kararı bekliyor (karar tablosu §4, geçici değerler §5).
+- Seçim kuralının tek kaynağı `economy.js culturePickIssue` (en çok iki yol, yolda bir uzmanlaşma; ödenen = seçilmiş); `cultureQuote` ve `cultureEnvelopeIssue` okur. Kayıt kilitli / uygulanmamış düğümü (`.locked`), aynı yolda iki işi, zirvesiz sentezi reddeder: test fikstüründe kapalı düğüm verme. Elenen devletin `jobs`'ı silinmez (k = in − out). `cultureHabitatCap`: kültürde 5 / daireyle 10, kapalı dünyada 7.
+- Test: `node tests/kultur_v3_agaclar2_test.js`, `_mp_test.js`, `browser-kultur-v3-agaclar2-sp.cjs`, `MP8_SCEN=KV` (KV7). Sırada onaylanan düğümler, sentezler, nihai güçler; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-AĞAÇLAR (sb1 kimliği, yayın yok; 25 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-AGACLAR-SONUC.md`, dal `codex/stars-kultur-v3-agaclar`, taslak PR #135 dalına. 35/77 düğüm açık; kilit nedenleri `CULTURE_LOCKED`, özel materyal kapalıyken `CULTURE_STRATEGIC`.
 - `economy.js` `KÜLTÜR-V3-AĞAÇLAR` bloğu: `CULTURE_OPS` (komut), `CULTURE_JOBS` (süren iş: doğrulayıcı, kayıp, bitiş), tek kapı `cultureOpQuote/Command`, `e.culture.ops` (≤64), `sys.cOff` (SM1, tesis duran gün; Save8 `co`), `col.syn`, gemi `mod` 2, `queue[].havuz`. Yeni iş = `CULTURE_JOBS.<t>.v` doğrulayıcısı + kayıp kuralı; hedef devlet `w.e` aynada π'lenir. Yapı anahtarını bina anahtarıyla çakıştırma (`modul_dokum`).

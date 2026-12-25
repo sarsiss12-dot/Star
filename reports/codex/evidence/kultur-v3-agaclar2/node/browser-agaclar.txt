@@ -1,0 +1,13 @@
+✓ 800x360 A1 açık düğümler: bedel, süre, etki; benimsenmiş hâlde komut paneli yatayda taşmaz, düğmeler ≥44 px 35
+✓ 800x360 A2 kilitli düğümler: neden yazılı, benimseme düğmesi yok 57
+✓ 800x360 A3 rezerv, filo görevi ve kapalı seçenekler gerçek dokunuşla; tek ödeme {"t":"bakim","f":24,"l":[1,3]}
+✓ 800x360 A4 kültür gemileri tersanede yalnız benimsenince görünür {"a":["nbt"],"b":[]}
+✓ 800x360 A5 kaydet / yükle: işler, rezerv ve panel aynı sürer
+✓ 800x360 sayfa hatası yok
+✓ 844x390 A1 açık düğümler: bedel, süre, etki; benimsenmiş hâlde komut paneli yatayda taşmaz, düğmeler ≥44 px 35
+✓ 844x390 A2 kilitli düğümler: neden yazılı, benimseme düğmesi yok 57
+✓ 844x390 A3 rezerv, filo görevi ve kapalı seçenekler gerçek dokunuşla; tek ödeme {"t":"bakim","f":24,"l":[1,3]}
+✓ 844x390 A4 kültür gemileri tersanede yalnız benimsenince görünür {"a":["nbt"],"b":[]}
+✓ 844x390 A5 kaydet / yükle: işler, rezerv ve panel aynı sürer
+✓ 844x390 sayfa hatası yok
+GEÇEN: 12 KALAN: 0
