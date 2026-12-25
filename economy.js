@@ -589,7 +589,7 @@ function economyTick(init,reachReady=false){
       }
       const fg = focusMods(col);
       const hab = habOf(e, pl);
-      col.cap = pl.hab ? (cultureRing(e,pl)?10:7) : Math.max(4, Math.round(pl.sz * hab/100 * 1.5) + 3);
+      col.cap = pl.hab ? cultureHabitatCap(e,pl) : Math.max(4, Math.round(pl.sz * hab/100 * 1.5) + 3);
       const hive = !!physioOf(e).kovan || (RACES[e.race].win === 'kolonizasyon' && RACES[e.race].dip === 0);
       const target=colonyStabilityTarget(e,sys,pl,true,null,fatigue);
       /* FAZ 63: bombardıman altındaki koloni toparlanamaz —
@@ -5080,7 +5080,7 @@ const CULTURE_LIVE={
  EF2:'Modüler Döküm kurulabilir: 90 Mineral ve 40 Enerji, 90 günde 22 Alaşıma veya 36 Tüketim Malına dönüşür.',
  EF3:'Akümülatör Sahası kurulabilir: ayda en çok 120 Enerji harcama dışında tutulur ve bir kerede geri açılır.',
  IY2:'Habitatının sisteminde Tedarik Düğümü kurulabilir. Acil Stok Ayır, türünün tükettiği kaynaktan 40 birimi ayrı depoda tutar. 60 Enerji.',
- IY3:'Yaşam Dairesi kurulabilir: habitatın nüfus sınırı 7 yerine 10 olur ve bir yapı yuvası eklenir.',
+ IY3:'Yaşam Dairesi kurulabilir: habitatın nüfus sınırı 5 yerine 10 olur ve bir yapı yuvası eklenir.',
  IM0:'Zincir Proje Etüdü: iki ayrı inşa hedefini doğrular. Haddehane, Kolektör ve Gemi Havuzu yalnız etüt edilmiş hedefe kurulur. 80 Enerji.',
  IM1:'Asteroit Haddehanesi kurulabilir: 40 Mineral ve 20 Enerji karşılığı, sonraki proje veya gemi 12 Alaşım ucuzlar.',
  IM2:'Yıldız Kolektör Alanı kurulabilir: ayda net 32 Enerji. En çok 30 Enerji yerel kültür komutlarına ayrılabilir.',
@@ -5180,6 +5180,17 @@ function culturePaths(e){
  }
  return {trees,specs};
 }
+/* Kalıcı seçim kuralı: en çok iki ana yol, yolda bir uzmanlaşma. Satın alma (host, misafir) ve kayıt doğrulaması aynı işlevi okur.
+   Ödenen düğüm benimseme sürerken de sayılır; sentez iki yolunu da sayar, yeni yol ya da uzmanlaşma açmaz. */
+function culturePickIssue(list){
+ const trees=new Set(),specs=new Map();
+ for(const x of list){
+  for(const t of x.trees||[x.tree])trees.add(t);
+  if(x.spec){if(specs.has(x.tree)&&specs.get(x.tree)!==x.spec)return 'spec';specs.set(x.tree,x.spec);}
+ }
+ return trees.size>2?'path':null;
+}
+function culturePaid(st){ return [...st.done,...st.jobs.map(j=>j.id)].map(id=>CULTURE_BY_ID.get(id)); }
 function cultureSummit(e,tree){ const st=cultureView(e);return st.done.some(id=>{const x=CULTURE_BY_ID.get(id);return x?.tree===tree&&x.kind==='nihai';}); }
 
 /* ---- gelir ---- */
@@ -5228,15 +5239,14 @@ function cultureQuote(e,id){
  if(!cultureActor(e))no('actor','Bu devlet kültür seçemez');
  if(st.done.includes(id)){no('done','Benimsendi');return q;}
  if(st.jobs.some(j=>j.id===id)){no('adopting','Benimseniyor');return q;}
+ const {trees,specs}=culturePaths(e),shut=culturePickIssue([...culturePaid(st),x]);
+ if(shut==='path')no('path','Kalıcı kapalı: '+(x.kind==='sentez'?'seçtiğin ana yollar bu sentezi oluşturmuyor':'iki ana yolun '+trees.map(t=>CULTURE_TREES[t].n).join(' ve ')));
+ if(shut==='spec')no('spec','Kalıcı kapalı: bu yolda '+CULTURE_SPECS[specs[x.tree]]+' uzmanlaşması seçildi');
  if(!cultureAvailable(id))no('unavailable','Hazır değil: '+(cultureLockText(id)||'henüz uygulanmadı'));
- const {trees,specs}=culturePaths(e);
  if(x.kind==='sentez'){
-  if(x.trees.some(t=>!trees.includes(t))&&trees.length>=2)no('path','İki ana yolun bu sentezi oluşturmuyor');
   for(const t of x.trees)if(!cultureSummit(e,t))no('req','Gerekli: '+CULTURE_TREES[t].n+' yolunun nihai gücü');
   if(st.jobs.length)no('slot','İki benimseme yuvası da boş olmalı');
  }else{
-  if(!trees.includes(x.tree)&&trees.length>=2)no('path','İki ana yol seçildi; bu yol kapalı');
-  if(x.spec&&specs[x.tree]&&specs[x.tree]!==x.spec)no('spec','Bu yolda '+CULTURE_SPECS[specs[x.tree]]+' uzmanlaşması seçildi');
   for(const r of x.req)if(!st.done.includes(r))no('req','Gerekli: '+CULTURE_BY_ID.get(r).n);
   if(st.jobs.some(j=>{const y=CULTURE_BY_ID.get(j.id);return y.tree===x.tree||y.kind==='sentez';}))no('slot','Bu yolda başka bir düğüm benimseniyor');
  }
@@ -5257,7 +5267,7 @@ function cultureTick(dt){
  const now=cultureTick0();
  for(const e of G.emps){
   const st=e.culture;if(!st||!st.jobs.length&&!st.work.length&&!st.ops)continue;
-  if(e.dead){st.jobs=[];st.work=[];delete st.ops;continue;}
+  if(e.dead){st.work=[];delete st.ops;continue;}   // ödenmiş seçim kalır; silinirse puan muhasebesi bozulur ve kayıt yüklenmez
   if(st.jobs.some(j=>j.due<=now)){
    const ready=st.jobs.filter(j=>j.due<=now).sort((a,b)=>a.due-b.due||(a.id<b.id?-1:1));
    st.jobs=st.jobs.filter(j=>j.due>now);
@@ -5397,14 +5407,14 @@ function cultureEnvelopeIssue(d){
   if(![c.k,c.in,c.out,c.rev,c.grow].every(int)||c.k!==c.in-c.out||c.grow>CULTURE_GROWTH.length)return at+'.k';
   if(!ids(c.done)||!ids(c.told))return at+'.done';
   if(!Array.isArray(c.jobs)||c.jobs.length>2||!ids(c.jobs.map(j=>j?.id))||c.jobs.some(j=>c.done.includes(j.id)||!int(j.start)||j.due!==j.start+60*CULTURE_BY_ID.get(j.id).ay))return at+'.jobs';
-  const paid=[...c.done,...c.jobs.map(j=>j.id)].map(id=>CULTURE_BY_ID.get(id));
+  const paid=culturePaid(c),adopting=paid.slice(c.done.length);
+  if(adopting.length===2&&(adopting.some(x=>x.kind==='sentez')||adopting[0].tree===adopting[1].tree))return at+'.jobs';
   if(paid.reduce((n,x)=>n+x.k,0)!==c.out)return at+'.out';
-  const specs=new Map();
+  const shut=culturePickIssue(paid);if(shut)return at+'.'+shut;
   for(const x of paid){
-   if(x.req.some(r=>!c.done.includes(r)))return at+'.req';
-   if(x.spec){if(specs.has(x.tree)&&specs.get(x.tree)!==x.spec)return at+'.spec';specs.set(x.tree,x.spec);}
+   if(!Object.hasOwn(CULTURE_LIVE,x.id)||CULTURE_LOCKED[x.id]||CULTURE_STRATEGIC.includes(x.id)&&d.cfg.strategic!==true)return at+'.locked';
+   if(x.req.some(r=>!c.done.includes(r))||x.trees&&x.trees.some(t=>!c.done.some(id=>{const y=CULTURE_BY_ID.get(id);return y.tree===t&&y.kind==='nihai';})))return at+'.req';
   }
-  if(new Set(paid.filter(x=>x.tree).map(x=>x.tree)).size>2)return at+'.path';
   const site=k=>{const m=typeof k==='string'&&/^(\d+):(\d+)$/.exec(k);return !!m&&!!d.sys[+m[1]]?.p[+m[2]];};
   if(!c.own||typeof c.own!=='object'||Array.isArray(c.own)||!Object.entries(c.own).every(([k,v])=>site(k)&&int(v)))return at+'.own';
   if(!Array.isArray(c.sites)||c.sites.length>256||!c.sites.every(site))return at+'.sites';
@@ -5613,6 +5623,9 @@ function cultureRing(e,pl){
  const c=e.colonies.find(c=>G.sys[c.s]?.planets[c.p]===pl),s=c&&G.sys[c.s];
  return !!s&&cultureBuilt(e,s.id,'daire')&&cultureHabitatIn(e,s)===pl;
 }
+/* Habitat sınırı. Kültür dünyasında temel 5, çalışan Yaşam Dairesiyle 10 (tasarımın bitiş değeri); kapalı dünyada eski 7.
+   Sınırın altına inen eski habitatta nüfus silinmez, yalnız büyüme durur. */
+function cultureHabitatCap(e,pl){ return cultureOn()?cultureRing(e,pl)?10:5:7; }
 /* Kültür yapılarının yer koşulu (structPlacementIssue çağırır) */
 const CULTURE_CHAIN={hadde:'IM1',kolek:'IM2',havuz:'IM3'};
 function cultureSiteIssue(e,sys,key){

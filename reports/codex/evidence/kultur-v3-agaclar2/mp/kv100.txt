@@ -1,0 +1,9 @@
+PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
+PASS KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
+PASS KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
+PASS KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
+PASS KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
+PASS KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
+PASS KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
+GEÇEN: 8 KALAN: 0

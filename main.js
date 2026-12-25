@@ -6028,7 +6028,7 @@ Object.assign(STRUCTS,{
   tedarik:{n:'Tedarik Düğümü',ico:'▤',c:{min:280,ala:100},ay:8,on:['sys'],g:{ene:-8},culture:'IY2',
     d:'Kendi habitatının sisteminde, devlet stokundan bağımsız bir acil stok tutar. Ayda 8 enerji.'},
   daire:{n:'Yaşam Dairesi',ico:'◎',c:{min:300,ala:100},ay:10,on:['sys'],g:{ene:-10},culture:'IY3',
-    d:'Sistemdeki ilk habitatının nüfus sınırını 7 yerine 10 yapar ve bir yapı yuvası ekler. Ayda 10 enerji.'},
+    d:'Sistemdeki ilk habitatının nüfus sınırını 5 yerine 10 yapar ve bir yapı yuvası ekler. Ayda 10 enerji.'},
   hadde:{n:'Asteroit Haddehanesi',ico:'⚙',c:{min:680,ala:240},ay:14,on:['ast'],g:{ene:-19},culture:'IM1',
     d:'40 Mineral ve 20 Enerjiyi 12 Alaşım değerinde proje parçasına çevirir. Ayda 19 enerji.'},
   kolek:{n:'Yıldız Kolektör Alanı',ico:'☀',c:{min:900,ala:380},ay:18,on:['star'],g:{ene:32},culture:'IM2',

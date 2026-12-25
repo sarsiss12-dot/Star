@@ -1,7 +1,7 @@
 'use strict';
 /* KÜLTÜR-V3-ÇEKİRDEK — MP8_SCEN=KV: host + B + C gerçek STARS misafir arayüzü, yerel üretim relay'i (MP8_KV500=1 → 500 / 16).
    KV1 lobi ayarı herkese görünür, dünyada açık; KV2 B gerçek dokunuşla I0 alır, ekran ayna kurulumlarında korunur, C hiçbir şey görmez;
-   KV3 yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi, aynı cid; KV4 zincir: Modül, etüt, habitat misafirin gerçek düğmeleriyle; KV6 ağaç komutları (rezerv, inceleme) misafirin düğmeleriyle; KV5 kayıt → yeni oda.
+   KV3 yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi, aynı cid; KV4 zincir: Modül, etüt, habitat misafirin gerçek düğmeleriyle; KV6 ağaç komutları (rezerv, inceleme) misafirin düğmeleriyle; KV7 seçim kilidi: iki yolu dolu B ekranda ve emirde kapalı, C'nin aynı anda giden iki giriş emrinden biri kabul; KV5 kayıt → yeni oda.
    Puan ve iskele fikstürdür; zaman host motor adımıyla ilerler (doğal oyun sayılmaz). */
 const assert=require('node:assert/strict');
 module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origin,open,ctx,getCode,setCode,CANON,HOSTLIB,GUESTLIB,TIMERS})=>{
@@ -44,6 +44,14 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   const x=await cmdx('C',{kind:'cultureOp',op:'rezerv_coz',args:[fx.h]});assert.equal(x.status,'ok');await cmdx('C',{kind:'cultureOp',op:'rezerv_coz',args:[fx.h]},x.cid);assert.equal(await CH('G.emps[c].res.ene'),fx.ene);
   for(const y of [{op:'rezerv',args:[fx.h,60]},{op:'aksat',args:[fx.h,'liman']},{op:'incele',args:[fx.h],empire:c}])assert.notEqual((await cmdx('B',{kind:'cultureOp',...y})).status,'ok',y.op);
   assert.ok(!await C.evaluate(()=>/"t":"incele"|İnceleme/.test(JSON.stringify(MP6Stars.S.mirror))));await adv(61);await settle('KV6-b');assert.ok(await B.evaluate(()=>cultureOps(G.p,'kayit').length===1));for(const p of [B,C])await p.evaluate(()=>UI.act('closeDiplo'));await syncCheck('KV6');return fx;});
+ await test('KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C\'nin aynı anda giden iki yol emrinden biri kabul',async()=>{
+  await give(b,900);await give(c,900);await settle('KV7-a');const see=i=>Hp().evaluate(i=>JSON.stringify([G.emps[i].culture,RND_STATE]),i),o={};
+  await B.evaluate(()=>{UI.closeModal();UI.openCulture();});assert.equal(await B.locator('.cuTab[data-shut]').count(),4);
+  for(const [t,id,re] of [['bilim','B0',/Kalıcı kapalı: iki ana yolun (İnşaat ve İstihbarat|İstihbarat ve İnşaat)/],['insaat','IM0',/Kalıcı kapalı: bu yolda Yörünge Yerleşimleri/]]){await tap(B,'.cuTab[data-x="'+t+'"]');await tap(B,'.cuNode[data-x="'+id+'"]');assert.match(await B.evaluate(()=>document.getElementById('cuDetail').innerText),re);assert.equal(await B.locator('[data-a="cultureAsk"],[data-a="cultureBuy"]').count(),0);await shot(B,'kv7-'+id);
+   const k=await see(b),x=await cmdx('B',{kind:'culture',node:id,rev:await H('G.emps[b].culture.rev')});assert.notEqual(x.status,'ok');assert.match(JSON.stringify(x.detail),/Kalıcı kapalı/);assert.equal(await see(b),k);o[id]=x.detail;}
+  const rev=await Hp().evaluate(c=>G.emps[c].culture.rev,c),k0=await Hp().evaluate(c=>G.emps[c].culture.k,c),two=await Promise.all(['A0','B0'].map(node=>cmdx('C',{kind:'culture',node,rev})));assert.deepEqual(two.map(x=>x.status==='ok').sort(),[false,true],JSON.stringify(two));
+  const st=await Hp().evaluate(c=>({k:G.emps[c].culture.k,jobs:G.emps[c].culture.jobs.map(j=>j.id),yol:culturePaths(G.emps[c]).trees.length,kayit:cultureEnvelopeIssue(JSON.parse(serialize()))}),c);assert.equal(st.k,k0-40);assert.equal(st.jobs.length,1);assert.equal(st.yol,2);assert.equal(st.kayit,null);
+  await Hp().evaluate(()=>MP1Host.host.publish());await C.evaluate(()=>{UI.closeModal();UI.openCulture();});await wait(C,()=>document.querySelectorAll('.cuTab[data-shut]').length===4);for(const p of [B,C])await p.evaluate(()=>UI.act('closeDiplo'));await syncCheck('KV7');return {...o,...st};});
  await test('KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter',async()=>{
   const before=await H('JSON.stringify(G.emps.map(e=>e.culture))');await Hp().evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});await wait(Hp(),()=>MP1Host.lastSave?.ok);await newRoom('KV-yeni-oda');
   assert.equal(await H('JSON.stringify(G.emps.map(e=>e.culture))'),before);assert.equal(await H('MP1Host.host.lobby.settings.culture'),true);const {s,p}=M.f;await adv(301);await settle('KV5');

@@ -1,18 +1,22 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme: 2026-12-25 (KÜLTÜR-V3-AĞAÇLAR). Depo `sarsiss12-dot/Star`.
+Son güncelleme: 2026-12-25 (KÜLTÜR-V3-AĞAÇLAR-2). Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR (yayın yok) · altı ağacın ilk işlevsel düğümleri
+## Güncel geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR-2 (yayın yok) · seçim kilidi ve habitat kabulü
 
-`codex/stars-kultur-v3-agaclar`, taslak PR `codex/stars-kultur-v3-cekirdek` (PR #135) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. 77 kültür düğümünün 35'i gerçek etkiyle açık; 42 düğüm ve 15 sentez, nedeni yazılı olarak kilitli. Kültür varsayılan kapalı ve deneysel. Sonuç KISMEN. Rapor: `reports/codex/KULTUR-V3-AGACLAR-SONUC.md`.
+`codex/stars-kultur-v3-agaclar2`, taslak PR `codex/stars-kultur-v3-agaclar` (PR #136) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. İki ana yol sınırı ve kalıcı uzmanlaşma kilidi satın alma, host, misafir ve kayıt doğrulamasında tek kural; gerçek açık düğümlerle doğrulandı. Habitat sınırı 5, Yaşam Dairesiyle 10. Açık düğüm sayısı 35; kalan 29 normal düğüm kullanıcı kararı bekliyor. Sonuç KISMEN. Rapor: `reports/codex/KULTUR-V3-AGACLAR2-SONUC.md`.
 
 Sıra:
 
-1. Kullanıcı kararı: warp, uzak silahlar, kamusal diplomasi / gizlilik ve raporun 6. bölümündeki öteki konular.
-2. Sentezler ve nihai güçler, ardından AI ve dengeleme.
+1. Kullanıcı kararı: raporun 4. bölümündeki karar tablosu (warp, uzak silahlar, diplomasi / gizlilik, Ticaret Temsilcisi, Kuşatma Gemisi, Köprübaşı, Egzotik Kalkan).
+2. Onaylanan düğümler, sonra sentezler ve nihai güçler, ardından AI ve dengeleme.
 3. Saha kabulü kullanıcının cihazında; kültür işini bekletmez.
 
 Multiplayer sohbet **askıda**.
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR (yayın yok) · altı ağacın ilk işlevsel düğümleri
+
+`codex/stars-kultur-v3-agaclar`, taslak PR `codex/stars-kultur-v3-cekirdek` (PR #135) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. 77 kültür düğümünün 35'i gerçek etkiyle açık; 42 düğüm ve 15 sentez, nedeni yazılı olarak kilitli. Kültür varsayılan kapalı ve deneysel. Sonuç KISMEN. Rapor: `reports/codex/KULTUR-V3-AGACLAR-SONUC.md`.
 
 ## Önceki geliştirme adayı — KÜLTÜR-V3-ÇEKİRDEK (yayın yok) · ortak altyapı ve ilk İnşaat dilimi
 

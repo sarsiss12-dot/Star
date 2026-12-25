@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-AĞAÇLAR-2 · İki ana yol sınırı ve kalıcı uzmanlaşma kilidi satın alma, host, misafir ve kayıtta tek kural; gerçek açık düğümlerle doğrulandı. Elenen devletin kaydı artık yükleniyor, habitat sınırı 5. Kalan 29 düğüm için seçenekli karar tablosu. Taslak PR #136 dalına, yayın yok. Sonuç KISMEN: yeni düğüm açılmadı, kullanıcı kararı ve saha açık.](reports/codex/KULTUR-V3-AGACLAR2-SONUC.md)
+
 [KÜLTÜR-V3-AĞAÇLAR · Altı kültür ağacının ilk işlevsel dilimi: 77 düğümün 35'i gerçek motor etkisiyle açık, 42 düğüm ve 15 sentez nedeni yazılı kilitli. Varsayılan kapalı deneysel ayar. Taslak PR #135 dalına, yayın yok. Sonuç KISMEN: teknik testler geçti; bekleyen tasarım kararları, denge ve saha açık.](reports/codex/KULTUR-V3-AGACLAR-SONUC.md)
 
 [KÜLTÜR-V3-ÇEKİRDEK · Kültür ve Medeniyet V3 tasarımı Git geçmişinden doğrulandı (6/13/77/15/13); veri güdümlü katalog, puan ve tek yetkili satın alma, İnşaat ağacının ilk dört düğümü ve kültüre bağlı habitat; varsayılan kapalı deneysel ayar. Taslak PR #134 dalına, yayın yok. Sonuç KISMEN: teknik testler geçti, sayılar öneri, denge ve saha açık.](reports/codex/KULTUR-V3-CEKIRDEK-SONUC.md)

@@ -11888,12 +11888,12 @@ UI.cultureState=function(){
 };
 UI.cultureNodeState=function(q){
   const code=q.blockers[0]?.code;
-  return q.ok?'open':code==='done'||code==='adopting'?code:q.blockers.some(b=>b.code==='unavailable')?'off':q.blockers.some(b=>b.code==='path'||b.code==='spec')?'closed':'locked';
+  return q.ok?'open':code==='done'||code==='adopting'?code:code==='path'||code==='spec'?'closed':q.blockers.some(b=>b.code==='unavailable')?'off':'locked';
 };
 UI.cultureLeft=function(id){const j=cultureView(G.p).jobs.find(j=>j.id===id);return j?Math.max(0,Math.ceil((j.due/2-G.day)/30)):0;};
 UI.cultureNodeHtml=function(x,style){
   const q=cultureQuote(G.p,x.id),state=this.cultureNodeState(q),s=this.cultureState();
-  const foot={done:'✓ Benimsendi',adopting:'◷ '+this.cultureLeft(x.id)+' ay kaldı',off:'Hazır değil',closed:'Kapalı'}[state]||x.k+' puan · '+x.ay+' ay';
+  const foot={done:'✓ Benimsendi',adopting:'◷ '+this.cultureLeft(x.id)+' ay kaldı',off:'Hazır değil',closed:'🔒 Kalıcı kapalı'}[state]||x.k+' puan · '+x.ay+' ay';
   return `<button class="cuNode ${state}${s.node===x.id?' sel':''}" data-a="cultureNode" data-x="${x.id}" aria-pressed="${s.node===x.id}" style="${style}"><b>${esc(x.n)}</b><small>${foot}</small></button>`;
 };
 UI.cultureTreeHtml=function(tree){
@@ -11912,15 +11912,16 @@ UI.cultureTreeHtml=function(tree){
       lines+=`<path class="${cultureHas(G.p,r)?'on':''}" d="M${x1} ${y1}H${x.kind==='istege'?m:x1+7}V${x.kind==='istege'?y2:y2}H${cx}"/>`;}
     cards+=this.cultureNodeHtml(x,`left:${cx}px;top:${cy}px;width:${W}px;height:${H}px`);
   }
-  const heads=specs.map((k,i)=>`<div class="cuSpec" style="left:${PX*2}px;top:${i*(PY*2+TOP)+4}px">${esc(CULTURE_SPECS[k])}</div>`).join('');
+  const mine=culturePaths(G.p).specs[tree];
+  const heads=specs.map((k,i)=>`<div class="cuSpec" style="left:${PX*2}px;top:${i*(PY*2+TOP)+4}px">${mine&&mine!==k?'🔒 ':''}${esc(CULTURE_SPECS[k])}</div>`).join('');
   return `<div class="cuScene" style="width:${PX*4+W}px;height:${height}px"><svg width="${PX*4+W}" height="${height}" aria-hidden="true">${lines}</svg>${heads}${cards}</div>`;
 };
 UI.cultureDetailHtml=function(){
   const s=this.cultureState(),x=CULTURE_BY_ID.get(s.node),e=G.p;
-  if(!x){const inc=cultureIncome(e);
+  if(!x){const inc=cultureIncome(e),{trees,specs}=culturePaths(e);
     return `<h3>Kültür puanı</h3><div class="cuBig">${cultureView(e).k}</div>
       <div class="row"><span>Aylık gelir</span><b>+${inc.total}</b></div><div class="row"><span>Olgun koloni</span><b>${inc.n}</b></div><div class="row"><span>Nüfusları</span><b>${Math.floor(inc.pop)}</b></div>
-      <p class="mini">Olgun koloni: en az 3 nüfus, 40 istikrar ve 12 ay egemenlik. Başkent beklemez.</p><p class="mini">Ayrıntı için bir düğüme dokun. En çok iki ana yol seçilebilir.</p>`;}
+      <p class="mini">Olgun koloni: en az 3 nüfus, 40 istikrar ve 12 ay egemenlik. Başkent beklemez.</p><div class="row" data-culture="paths"><span>Ana yollar ${trees.length}/2</span><b>${trees.map(t=>esc(CULTURE_TREES[t].n+(specs[t]?' · '+CULTURE_SPECS[specs[t]]:''))).join('<br>')||'Seçilmedi'}</b></div><p class="mini">Ayrıntı için bir düğüme dokun. En çok iki ana yol ve yolda bir uzmanlaşma seçilir; seçim kalıcıdır.</p>`;}
   const q=cultureQuote(e,x.id),state=this.cultureNodeState(q),live=cultureAvailable(x.id),{trees}=culturePaths(e);
   let h=`<h3>${esc(x.n)}</h3><div class="mini">${x.tree?CULTURE_TREES[x.tree].n:x.trees.map(t=>CULTURE_TREES[t].n).join(' + ')} · ${x.spec?CULTURE_SPECS[x.spec]+' · ':''}${CULTURE_KINDS[x.kind]}</div>
     <div class="cuCost">${x.k} kültür puanı · ${x.ay} ay</div>`;
@@ -11929,9 +11930,10 @@ UI.cultureDetailHtml=function(){
   if(req.length)h+='<div class="cuReq">'+req.map(([n,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(n)}</span>`).join('')+'</div>';
   if(state==='done')return h+'<div class="cuState ok">✓ Benimsendi</div>'+this.cultureOpsHtml(x.id);
   if(state==='adopting')return h+`<div class="cuState">◷ Benimseniyor · ${this.cultureLeft(x.id)} ay kaldı</div>`;
-  if(live)h+=q.blockers.map(b=>`<div class="cuWhy">${esc(b.why)}</div>`).join('');
+  if(state==='closed')h+=`<div class="cuWhy" data-culture="shut">🔒 ${esc(q.blockers[0].why)}</div>`;
+  else if(live)h+=q.blockers.map(b=>`<div class="cuWhy">${esc(b.why)}</div>`).join('');
   if(s.msg)h+=`<div class="cuWhy" role="status">${esc(s.msg)}</div>`;
-  if(!live)return h;
+  if(!live||state==='closed')return h;
   if(s.ask===x.id&&q.ok){
     const lock=[];
     if(!trees.includes(x.tree))lock.push(trees.length?'İkinci ana yolun bu olur; diğer dört yol kapanır.':'Bu ana yolu seçersin.');
@@ -11970,7 +11972,7 @@ UI.cultureOpsHtml=function(id){
 };
 UI.cultureHtml=function(){
   const s=this.cultureState(),e=G.p,st=cultureView(e),{trees}=culturePaths(e);
-  const tab=(k,t)=>`<button class="cuTab${s.tree===k?' on':''}${trees.includes(k)?' mine':''}" data-a="cultureTree" data-x="${k}" style="--cu:${t.c}" aria-pressed="${s.tree===k}">${t.ico} ${t.n}</button>`;
+  const tab=(k,t)=>`<button class="cuTab${s.tree===k?' on':''}${trees.includes(k)?' mine':''}" data-a="cultureTree"${trees.length>=2&&CULTURE_TREES[k]&&!trees.includes(k)?' data-shut="1"':''} data-x="${k}" style="--cu:${t.c}" aria-pressed="${s.tree===k}">${trees.length>=2&&CULTURE_TREES[k]&&!trees.includes(k)?'🔒':t.ico} ${t.n}</button>`;
   const tabs=Object.entries(CULTURE_TREES).map(([k,t])=>tab(k,t)).join('')+tab('sentez',{n:'Sentezler',c:'#d7e3f4',ico:'❂'});
   const body=s.tree==='sentez'?`<div class="cuSyn">${CULTURE_SYNTHESES.map(x=>this.cultureNodeHtml(x,'')).join('')}</div>`:this.cultureTreeHtml(s.tree);
   return `<div class="dpBox cultureBox"><div class="dpHd"><span>❂ KÜLTÜR</span><span class="cuPts"><b>${st.k}</b> puan · +${cultureIncome(e).total}/ay</span><button class="riX" data-a="closeDiplo" aria-label="Kültür ekranını kapat">✕</button></div>

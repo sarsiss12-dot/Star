@@ -106,10 +106,10 @@ test('IY2 · acil stok: türün tükettiği kaynak ayrı depoda; tek açılış;
   out.r=cultureFood(E);out.bedel=spent(()=>op('acil',2));out.cift=same(()=>op('acil',2));const a=E.res[out.r];op('acil_ac',2);out.geri=E.res[out.r]-a;out.tekrar=same(()=>op('acil_ac',2));op('acil',2);round();delete G.sys[2].built.tedarik;cultureTick(.5);out.kayip=!E.culture.ops;return out;})()`);
  assert.match(o.yer,/habitatın gerekli/);assert.equal(o.yer2,null);assert.deepEqual(o.tur,['min','yiy','ene']);assert.deepEqual(o.bedel,o.r==='ene'?{ene:100}:{ene:60,[o.r]:40});assert.ok(o.cift&&o.tekrar);assert.equal(o.geri,40);assert.equal(o.kayip,true);
 });
-test('IY3 · Yaşam Dairesi: habitat sınırı 7 → 10 ve bir yuva; yalnız bir habitat; daire düşerse geri döner',()=>{
+test('IY3 · Yaşam Dairesi: habitat sınırı 5 → 10 ve bir yuva; yalnız bir habitat; daire düşerse geri döner',()=>{
  const h=cult('IY3');h.run(HAB);
  const o=J(h,`(()=>{const cap=()=>{HP.col.pop=6;HP.col.stab=60;economyTick();return [HP.col.cap,colonySlots(HP.col,E,HP)];},out={};out.once=cap();put(2,'daire');out.sonra=cap();out.normal=cultureRing(E,G.sys[0].planets[0]);const s=round();delete G.sys[2].built.daire;out.kayip=cap();return out;})()`);
- assert.deepEqual(o.sonra,[10,o.once[1]+1]);assert.equal(o.once[0],7);assert.deepEqual(o.kayip,o.once);assert.equal(o.normal,false);
+ assert.deepEqual(o.sonra,[10,o.once[1]+1]);assert.equal(o.once[0],5);assert.deepEqual(o.kayip,o.once);assert.equal(o.normal,false);
 });
 test('IM0 · zincir etüdü iki ayrı hedefi doğrular; haddehane, kolektör ve havuz yalnız etütlü hedefe; hedef bitince tüketilir',()=>{
  const h=cult('IM3','IM1','IM2');
