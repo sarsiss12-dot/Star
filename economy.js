@@ -1102,6 +1102,7 @@ function cancelShipOrders(e,sys,orders,stopLoop=false){
 function activeShipQueue(sys){
   const active = [], slots = yardCount(sys), owner=shipyardOwner(sys);
   if (sys.yardLock && sys.yardLock > (G.memAge || 0)) return active;
+  if (sys.cOff && cultureOff(sys,'tersane')) return active;
   const pool=cultureDockIndex(sys,owner);   // IM3: havuzdaki sipariş tersane yuvası tutmaz
   for (let i=0; i<sys.queue.length && active.length<slots; i++){
     const q=sys.queue[i], e=G.emps[q.e];
@@ -5094,7 +5095,11 @@ const CULTURE_LIVE={
  BE1:'İleri Reaktör kurulabilir: 50 Enerji, 15 Mineral ve 1 Aether ya da Nulllit ile 30 günde bir alan yükü hazırlar.',
  BE2:'Saha Kırıcı araştırması 1850 Bilim. Bitince Deney Gemisi üretilir; Alan Yayıcı, bulunduğu sistemde düşman kolonilerinin kalkan toparlanmasını 20 gün keser.',
  BS0:'Sentetik Montaj Tesisi kurulabilir: 110 Mineral, 35 Alaşım ve 45 Enerji, 90 günde bir birim nüfus. Sentetik nüfus yiyecek yerine ayda 1,2 Enerji tüketir.',
- BS2:'Nanobot Onarım Gemisi üretilebilir. Bakım Ata, aynı sistemdeki en çok iki filoya ayda 100 gövde onarır. Her 10 gövde 8 Enerji, 3 Mineral ve 2 Alaşım.'
+ BS2:'Nanobot Onarım Gemisi üretilebilir. Bakım Ata, aynı sistemdeki en çok iki filoya ayda 100 gövde onarır. Her 10 gövde 8 Enerji, 3 Mineral ve 2 Alaşım.',
+ S1:'Eğitim Bürosu kurulabilir. İnceleme Ata, boş bir ajanla gördüğün yabancı bir sistemin tesislerini 60 günde kaydeder. 15 Etki.',
+ SM0:'Operasyon Planla: ajanının bulunduğu devlette 60 günde örtülü ağ açar. 35 Etki.',
+ SM1:'Tesisi Aksat: ağın olan devletin bilinen bir limanını, tersanesini, sensörünü ya da uzay tesisini 90 gün hazırlıktan sonra 45 gün durdurur. 55 Etki ve 40 Enerji. Yakalanabilirsin.',
+ SM3:'Ağı Soruştur: 30 günde sana karşı yapılmış en eski çözülmemiş operasyonun failini bulur, sahte kanıtlı kaydı işaretler. 30 Etki.'
 };
 /* Kilitli düğüm nedeni. Kilitli düğüm satın alınamaz; bağımlısı da açılmaz. */
 const CULTURE_LOCKED=(()=>{
@@ -5107,7 +5112,6 @@ const CULTURE_LOCKED=(()=>{
  put('Kuşatma Yükünün hasar değeri tasarımda belirlenmedi','AT1');
  put('Ele geçirilen sistem zaten ikmal verir; Geçici Deponun ek etkisi tasarımda belirlenmedi','AT3');
  put('Şerit erişimi ve düşman alanı kuralı bekleniyor','BE3');
- put('Hazırlanıyor','S1','SM0','SM1','SM3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
  put('Sentezler sonraki fazda',...Array.from({length:15},(_,i)=>'X'+String(i+1).padStart(2,'0')));
  return out;
@@ -5200,6 +5204,7 @@ function cultureIncome(e){
 /* Ay sonu: egemenlik tarihleri, sabit gelir ve Medeniyet büyümesi. AI turundan hemen önce, devlet sırasıyla. */
 function cultureMonth(){
  if(!cultureOn())return;
+ cultureOffSweep();
  for(const e of G.emps){
   if(!cultureActor(e))continue;
   const st=cultureState(e),own={};
@@ -5383,6 +5388,7 @@ function cultureEnvelopeIssue(d){
  if(on!==undefined&&typeof on!=='boolean')return 'cfg.culture';
  for(const f of d.fl)for(const sh of f.ships||[])if(sh&&sh.mod!==undefined&&(on!==true||sh.mod!==1&&sh.mod!==2||sh.c!=='ins'))return 'fl.ships.mod';
  for(const s of d.sys)for(const q of s.q||[])if(q&&q.havuz!==undefined&&(on!==true||q.havuz!==true))return 'sys.q.havuz';
+ for(const s of d.sys)if(s.co!==undefined&&(on!==true||!s.co||typeof s.co!=='object'||!Object.keys(s.co).length||Object.entries(s.co).some(([k,v])=>!cultureOffKey(k)||!Number.isFinite(v)||v<0)))return 'sys.co';
  for(const s of d.sys)for(const p of s.p||[])if(p.col?.syn!==undefined&&(on!==true||!(Number.isSafeInteger(p.col.syn)&&p.col.syn>0)))return 'sys.p.col.syn';
  const int=v=>Number.isSafeInteger(v)&&v>=0,ids=list=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(id=>CULTURE_BY_ID.has(id));
  for(const e of d.emps){
@@ -5449,6 +5455,7 @@ function cultureCommand(e,op,a=[]){
 }
 function cultureOpsTick(e,st,dt){
  for(const w of st.ops.slice()){
+  if(!st.ops?.includes(w))continue;
   const J=CULTURE_JOBS[w.t],why=J.lost?.(e,w);
   if(why){cultureOpEnd(e,w);J.drop?.(e,w);cultureOpNote(e,w,J.n+' kapandı',why);continue;}
   if(J.wait?.(e,w))continue;
@@ -5898,6 +5905,81 @@ CULTURE_OPS.bakim={n:'Bakım Ata',did:'Bakım atandı',node:'BS2',adds:true,mult
 CULTURE_OPS.bakim_dur={n:'Bakımı bitir',did:'Bakım bitti',node:'BS2',cost:{},none:'Süren bakım yok',opts:e=>cultureOps(e,'bakim').map(w=>[cultureLabel(e,cultureFleet(e,w.f)||{id:w.f,sys:-1}),[w.f]]),
  why:(e,[f])=>cultureOps(e,'bakim').some(w=>w.f===f)?null:'Süren bakım yok',run(e,[f]){cultureOpEnd(e,cultureOps(e,'bakim').find(w=>w.f===f));}};
 
+/* ---- İstihbarat: S1, SM0, SM1, SM3 ---- */
+const cultureOffKey=k=>k==='liman'||k==='tersane'||Object.hasOwn(STRUCTS,k)&&!STRUCTS[k].mega&&(k==='tic_ist'||k==='sensor'||!!STRUCTS[k].g||!!STRUCTS[k].culture);
+/* Bir sistemde şu an görülen tesisler: { anahtar: sahip } */
+function cultureFacilities(sys){
+ const out={};for(const k in sys.built||{})if(cultureOffKey(k)&&(sys.owner<0||sys.owner===sys.built[k]))out[k]=sys.built[k];
+ for(const p of sys.planets)if(p.col&&p.owner>=0)for(const k of ['liman','tersane'])if(p.col.b?.[k]>0)out[k]=p.owner;
+ return out;
+}
+const cultureForeign=(e,s)=>s.owner>=0&&s.owner!==e.id&&!!e.contact?.[s.owner]&&!G.emps[s.owner].wild&&!G.emps[s.owner].dead;
+CULTURE_JOBS.incele={n:'İnceleme',node:'S1',v:(w,x)=>x.sys(w.s)&&x.num(w.left,60),
+ lost:(e,w)=>cultureSites(e,'egitim_buro').length?cultureForeign(e,G.sys[w.s])?'':'Sistem artık incelenebilir bir devletin değil.':'Eğitim Bürosu kalmadı.',
+ done(e,w){for(const r of cultureOps(e,'kayit'))if(r.s===w.s)cultureOpEnd(e,r);
+  const x=Object.keys(cultureFacilities(G.sys[w.s])).slice(0,24);cultureOpAdd(e,{t:'kayit',s:w.s,d:Math.floor(G.day),x});cultureOpNote(e,w,'İnceleme tamamlandı: '+G.sys[w.s].name,x.length?x.map(cultureFacility).join(', '):'Kayda değer tesis yok.');},
+ text:(e,w)=>'İnceleme: '+G.sys[w.s].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_JOBS.kayit={n:'İnceleme kaydı',node:'S1',v:(w,x)=>x.sys(w.s)&&x.int(w.d)&&Array.isArray(w.x)&&w.x.length<=24&&w.x.every(cultureOffKey),
+ text:(e,w)=>'Kayıt: '+G.sys[w.s].name+' · '+Math.floor(G.day-w.d)+' gün önce · '+(w.x.map(cultureFacility).join(', ')||'tesis yok')};
+CULTURE_OPS.incele={n:'İnceleme Ata',did:'İnceleme başladı',node:'S1',adds:true,cost:{etk:15},none:'Şu an gördüğün yabancı sistem yok',
+ opts(e){const home=G.sys[e.home]||G.sys[0],sees=cultureSees(e);return G.sys.filter(s=>cultureForeign(e,s)&&sees(s)).sort((a,b)=>dist(a,home)-dist(b,home)||a.id-b.id).slice(0,24).map(s=>[s.name+' · '+G.emps[s.owner].name,[s.id]]);},
+ why(e,[s]){return !cultureSites(e,'egitim_buro').length?'Çalışan Eğitim Bürosu yok':!G.sys[s]||!cultureSees(e)(G.sys[s])||!cultureForeign(e,G.sys[s])?'Şu an gördüğün, tanıdığın bir devletin sistemini seç':
+  cultureOps(e,'incele').some(w=>w.s===s)?'Bu sistem zaten inceleniyor':spiesUsed(e)>=spyCap(e)?'Boş ajan yok':null;},
+ run(e,[s]){cultureOpAdd(e,{t:'incele',s,left:60});}};
+
+/* SM0: e alanı hedef devlettir (misafir aynasında yeniden numaralanır) */
+const cultureAgent=(e,o)=>G.emps[o]&&!G.emps[o].dead&&e.spy?.[o]?'':'Ajanın artık orada değil.';
+CULTURE_JOBS.ag_plan={n:'Operasyon planı',node:'SM0',v:(w,x)=>x.emp(w.e)&&x.num(w.left,60),lost:(e,w)=>cultureAgent(e,w.e),
+ done(e,w){cultureOpAdd(e,{t:'ag',e:w.e});cultureOpNote(e,w,'Örtülü ağ kuruldu',G.emps[w.e].name);},text:(e,w)=>'Ağ hazırlanıyor: '+G.emps[w.e].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_JOBS.ag={n:'Örtülü ağ',node:'SM0',v:(w,x)=>x.emp(w.e),lost:(e,w)=>cultureAgent(e,w.e),text:(e,w)=>'Ağ: '+G.emps[w.e].name};
+CULTURE_OPS.ag_plan={n:'Operasyon Planla',did:'Operasyon planı başladı',node:'SM0',adds:true,cost:{etk:35},none:'Ajanın bulunan ve istihbaratı en az 1 olan devlet yok',
+ opts:e=>G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&e.spy?.[o.id]&&intelOf(e,o.id)>=1&&!cultureNet(e,o.id)).slice(0,16).map(o=>[o.name,[o.id]]),
+ why(e,[id]){const o=G.emps[id],c=spyTargetCheck(e,o);return !c.ok?c.why:!e.spy?.[id]?'Önce bu devlete ajan ata':intelOf(e,id)<1?'İstihbarat düzeyi en az 1 olmalı':cultureNet(e,id)?'Bu devlette ağın var ya da hazırlanıyor':null;},
+ run(e,[id]){cultureOpAdd(e,{t:'ag_plan',e:id,left:60});}};
+function cultureNet(e,id,ready){ return cultureOps(e).find(w=>(w.t==='ag'||!ready&&w.t==='ag_plan')&&w.e===id); }
+
+/* SM1: hedef tesis canlı görüşte ya da inceleme kaydında olmalı. Uygulama, yakalanma ve kayıt runOp sabotajıyla aynı risk ve zincirden geçer. */
+function cultureTargetOwner(e,s,k){
+ const sys=G.sys[s];if(!sys||!cultureOffKey(k))return -1;
+ if(cultureSees(e)(sys)){const o=cultureFacilities(sys)[k];return o===undefined?-1:o;}
+ return cultureOps(e,'kayit').some(w=>w.s===s&&w.x.includes(k))?sys.owner:-1;
+}
+CULTURE_JOBS.aksat={n:'Tesis aksatma',node:'SM1',v:(w,x)=>x.emp(w.e)&&x.sys(w.s)&&cultureOffKey(w.k)&&x.num(w.left,90),
+ lost:(e,w)=>cultureNet(e,w.e,true)?'':'Örtülü ağ dağıldı.',
+ done(e,w){
+  const sys=G.sys[w.s],o=G.emps[w.e];
+  if(cultureFacilities(sys)[w.k]!==w.e){cultureOpNote(e,w,'Operasyon boşa çıktı',cultureFacility(w.k)+' artık '+o.name+' yönetiminde değil.');return;}
+  const caught=rnd()<opRiskOf(e,o,OPS.sabotaj),what=cultureFacility(w.k)+' · '+sys.name;
+  (sys.cOff||(sys.cOff={}))[w.k]=G.day+45;G._structAt=-1;if(typeof Commerce!=='undefined')Commerce.memoReset();
+  (o.hitLog||(o.hitLog=[])).push({t:G.memAge||0,k:'sabotaj',by:e.id,caught,known:caught});if(o.hitLog.length>30)o.hitLog.shift();
+  (e.opLog||(e.opLog=[])).push({t:G.memAge||0,k:'sabotaj',o:o.id,caught,actorSummary:(what+' 45 gün durdu').slice(0,120)});if(e.opLog.length>20)e.opLog.shift();
+  cultureOpNote(e,w,'Tesis durdu: '+what,(caught?'Operasyon ifşa oldu; ilişki −30. Ağ dağıldı. ':'')+'45 gün çalışmayacak.');
+  cultureNote(o,'culture-hit:'+o.id+':S0:'+w.s+':'+Math.floor(G.day),'Tesis aksadı: '+what,'45 gün çalışmayacak. '+(caught?'Fail: '+e.name:'Fail bilinmiyor.'));
+  if(!caught)return;
+  cultureOpEnd(e,cultureNet(e,o.id,true));remember(o,e.id,'sabotaj');
+  e.rel[o.id]=clamp(e.rel[o.id]-30,-100,100);o.rel[e.id]=clamp(o.rel[e.id]-30,-100,100);
+  if(o.ai&&o.rel[e.id]<-60&&rnd()<.3)declareWar(o,e);},
+ text:(e,w)=>'Aksatma: '+cultureFacility(w.k)+' · '+G.sys[w.s].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_OPS.aksat={n:'Tesisi Aksat',did:'Operasyon hazırlanıyor',node:'SM1',adds:true,cost:{etk:55,ene:40},none:'Ağın olan bir devletin bilinen uygun tesisi yok',
+ groups:e=>[['Yakalanma: '+(cultureOps(e,'ag').map(w=>G.emps[w.e].name+' %'+Math.round(opRiskOf(e,G.emps[w.e],OPS.sabotaj)*100)).join(', ')||'ağ yok'),[]]],
+ opts(e){const sees=cultureSees(e),out=[];for(const w of cultureOps(e,'ag')){for(const s of G.sys){if(s.owner!==w.e&&s.owner>=0)continue;const live=sees(s),rec=!live&&cultureOps(e,'kayit').find(r=>r.s===s.id);
+   if(live||rec)for(const k of live?Object.entries(cultureFacilities(s)).filter(x=>x[1]===w.e).map(x=>x[0]):s.owner===w.e?rec.x:[])out.push([cultureFacility(k)+' · '+s.name,[s.id,k]]);if(out.length>=32)return out;}}return out;},
+ why(e,[s,k]){const o=cultureTargetOwner(e,s,k);return o<0||o===e.id?'Tesis bilinmiyor; önce gör ya da incele':!cultureNet(e,o,true)?'Bu devlette hazır örtülü ağın yok':cultureOps(e,'aksat').some(w=>w.e===o)?'Bu ağ bir operasyon hazırlıyor':cultureOff(G.sys[s],k)&&cultureSees(e)(G.sys[s])?'Tesis zaten durmuş':null;},
+ run(e,[s,k]){cultureOpAdd(e,{t:'aksat',e:cultureTargetOwner(e,s,k),s,k,left:90});}};
+/* Ay başı: süresi dolan aksatmalar kayıttan silinir */
+function cultureOffSweep(){ for(const s of G.sys)if(s.cOff){for(const k in s.cOff)if(s.cOff[k]<=G.day){delete s.cOff[k];G._structAt=-1;}if(!Object.keys(s.cOff).length)delete s.cOff;} }
+
+/* SM3: yalnız kendi mağdur kaydı; sahte kanıtı yerleştiren devletin adı verilmez */
+CULTURE_JOBS.sorus={n:'Ağ soruşturması',node:'SM3',v:(w,x)=>x.num(w.left,30),
+ done(e,w){
+  const list=e.hitLog||[],odd=list.find(h=>h.known&&h.framed!==undefined&&!h.celiski),open=list.find(h=>!h.known&&G.emps[h.by]),out=[];
+  if(open){const by=G.emps[open.by];open.known=true;open.foundAt=G.memAge||0;if(!by.dead){remember(e,by.id,'komplo');e.rel[by.id]=clamp(e.rel[by.id]-20,-100,100);}out.push((OPS[open.k]?.n||'Operasyon')+': fail '+by.name+'.');}
+  if(odd){odd.celiski=true;out.push((OPS[odd.k]?.n||'Operasyon')+' kaydındaki kanıt çelişkili; '+(G.emps[odd.by]?.name||'suçlanan devlet')+' gerçek fail olmayabilir.');}
+  cultureOpNote(e,w,'Ağ soruşturması bitti',out.join(' ')||'Açılacak iz bulunamadı.');},
+ text:(e,w)=>'Soruşturma: '+Math.ceil(w.left)+' gün'};
+CULTURE_OPS.sorus={n:'Ağı Soruştur',did:'Soruşturma başladı',node:'SM3',adds:true,cost:{etk:30},go:'Soruştur',
+ why:e=>cultureOps(e,'sorus').length?'Bir soruşturma sürüyor':e.hitLog?.length?null:'Sana karşı kayıtlı bir operasyon yok',run(e){cultureOpAdd(e,{t:'sorus',left:30});}};
+
 /* ---- salt okunur görünümler: yerelde (misafirde kendi aynasından) hesaplanır, dünyaya yazmaz ---- */
 function cultureFmt(v){ const n=Math.round(v*10)/10;return (n>0?'+':n<0?'−':'')+String(Math.abs(n)).replace('.',','); }
 function cultureReport(e,id){
@@ -5945,6 +6027,7 @@ function cultureReport(e,id){
    add(o.name,n>0?'istihbarat düzeyi '+n+' · canlı':'yalnız kamu bilgisi (ad, savaş, antlaşma)');}
   for(const w of cultureOps(e,'kayit'))add('İnceleme · '+name(w.s),Math.floor(G.day-w.d)+' gün önce · '+(w.x.map(cultureFacility).join(', ')||'tesis yok'));
  }
+ else if(id==='SM3')for(const h of (e.hitLog||[]).slice(-12).reverse())add((OPS[h.k]?.n||'Operasyon')+' · '+Math.max(0,(G.memAge||0)-h.t)+' ay önce',(h.known&&G.emps[h.by]?G.emps[h.by].name:'Fail bilinmiyor')+(h.celiski?' · kanıt çelişkili':''));
  return rows;
 }
 /* Yol süresi (gün): motorun filo hızı ve gerçek hat uzunluğu */

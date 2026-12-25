@@ -17,11 +17,11 @@ const Commerce={
  stats(id){const s=this.state();return s.stats[id]||(s.stats[id]={loaded:{},sent:{},received:{},lost:{},destroyed:{},plundered:{},lootReceived:{},deliveries:0,lastDay:null});},
  add(id,key,r,n){const s=this.stats(id);s[key][r]=(s[key][r]||0)+n;},
  known(e,s){return !!s&&(e.id===0?pSeen(s):(s.seen||[]).includes(e.id));},
- port(e,id){return !!e&&!e.dead&&(!!G.sys[id]?.planets.some(p=>p.owner===e.id&&p.col?.b?.liman>0)||this.station(e,id));},
+ port(e,id){return !!e&&!e.dead&&(!!G.sys[id]?.planets.some(p=>p.owner===e.id&&p.col?.b?.liman>0)&&!cultureOff(G.sys[id],'liman')||this.station(e,id));},
  /* TİCARET-ACİL-EKSİKLER.0: inşaat gemisinin kurduğu Ticaret İstasyonu (G.sys[id].built.tic_ist = kuran devlet) gerçek uç liman sayılır:
     yapının sahibi yaşıyor ve sistem sahipsiz ya da yine onun (ele geçirilmiş sistemdeki yabancı yapı liman olmaz). İstasyon stok tutmaz:
     yükleme / teslim devlet stokundan. Normal aktarma hakkı DEĞİŞMEDİ (istasyon aktarması yalnız genişletilmiş stratejik rota, relay()). */
- station(e,id){const s=G.sys[id];return !!e&&!e.dead&&!!s&&s.built?.tic_ist===e.id&&(s.owner<0||s.owner===e.id);},
+ station(e,id){const s=G.sys[id];return !!e&&!e.dead&&!!s&&s.built?.tic_ist===e.id&&(s.owner<0||s.owner===e.id)&&!cultureOff(s,'tic_ist');},
  /* uç liman listesi: koloni Ticaret Limanları (tradeHubs, aynı sıra) + kolonili limanı olmayan geçerli istasyon sistemleri (sistem kimliği sırası).
     Aynı sistemde koloni limanı da varsa sistem bir kez sayılır. tradeHubs (ekonomik ticaret geliri / AI liman tercihleri) değişmez. */
  terminals(e){const out=e?tradeHubs(e):[];if(!e||e.dead)return out;for(const s of G.sys)if(s.built&&s.built.tic_ist===e.id&&out.indexOf(s.id)<0&&this.station(e,s.id))out.push(s.id);return out;},

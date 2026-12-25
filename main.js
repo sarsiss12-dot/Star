@@ -4635,7 +4635,7 @@ function sensorShareActive(taker,giver){
 /* TEKNİK-KABUL.0 B12 (kullanıcı isteği): yerel bonus +1 → +3; teknolojisiz toplam 4 hiperhat (1 + 3 + mods.sensor). Tek sabit: dört görüş
    yolu, mp-core actorVision ve aiSensorGain bunu okur. Kesişen kapsama birleşir, bonus zincirlenmez / toplanmaz. */
 const SENSOR_ARRAY_BONUS = 3;
-function sensorStructSeed(e,s){return !!(e&&s.built&&s.built.sensor===e.id&&(s.owner===e.id||s.owner<0));}
+function sensorStructSeed(e,s){return !!(e&&s.built&&s.built.sensor===e.id&&(s.owner===e.id||s.owner<0)&&!cultureOff(s,'sensor'));}
 function sensorRangeVision(seeds){
   const best=new Map(),q=seeds.slice();
   for(let i=0;i<q.length;i++){
@@ -6048,7 +6048,9 @@ Object.assign(STRUCTS,{
   ileri_reaktor:{n:'İleri Reaktör',ico:'⚛',c:{min:450,ala:170},ay:12,on:['sys'],culture:'BE1',
     d:'Bir alan yükü hazırlar ve saklar. Yükü yalnız Deney Gemisi kullanır.'},
   montaj_tes:{n:'Sentetik Montaj Tesisi',ico:'⬡',c:{min:340,ala:120},ay:12,on:['sys'],g:{ene:-12},culture:'BS0',
-    d:'Bu sistemdeki kolonilerine 90 günde bir birim sentetik nüfus üretir. Ayda 12 enerji.'}
+    d:'Bu sistemdeki kolonilerine 90 günde bir birim sentetik nüfus üretir. Ayda 12 enerji.'},
+  egitim_buro:{n:'Eğitim Bürosu',ico:'✎',c:{min:210,ala:70},ay:8,on:['sys'],g:{ene:-5},culture:'S1',
+    d:'Boş bir ajan, gördüğün yabancı bir sistemi 60 gün inceler ve tarihli bir kayıt bırakır. Ayda 5 enerji.'}
 });
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}
@@ -6339,6 +6341,7 @@ function rebuildStructIndex(){
       if (!S) continue;
       /* C16: yabancı sistemde kalan eski kurucu değeri (eski kayıt; kayıt göçü yok) gelir / bonus üretmez. */
       if (sys.owner >= 0 && sys.owner !== owner) continue;
+      if (sys.cOff && cultureOff(sys,k)) continue;   /* SM1: aksatılmış tesis üretmez, bakım da istemez */
       const b = idx[owner] || (idx[owner] = {min:0, ene:0, ara:0, role:0, sensor:0, gate:[], dyson:0});
       if(S.deposit&&G.cfg.strategic&&G.emps[owner]?.techs[S.tech]&&(sys.owner<0||sys.owner===owner)&&!sys.cr&&sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&!strategicColonyMineActive(p,S.deposit))){
         if(!STRUCT_MATERIAL_SITES.has(b))STRUCT_MATERIAL_SITES.set(b,[]);
@@ -9346,7 +9349,7 @@ function serialize(){
       b:s.built, w:s.work, ry:s.rally, lb:s.loopBuild, br:s._reach,
       nd:s.neutron, es:s.orbitalShieldOn||undefined, dp:s.defensePlan,
       pu:s.pulsar, nb:s.nebulaS, wd:s.wander, wf:s.wanderFrom,
-      yl:s.yardLock, sh:s.supplyHack, rd:s.radiation})),
+      yl:s.yardLock, co:s.cOff, sh:s.supplyHack, rd:s.radiation})),
     // Elenen devletin keşif görevi yüklemede zaten kapanır. Aynı kuralı kayıt
     // görünümünde uygula, simülasyon nesnelerine ve yaşayan görevlere dokunma.
     emps: G.emps, fl: G.fleets.map(f=>f.explore&&G.emps[f.e]?.dead?{...f,explore:undefined}:f), nf: G.nextFleet
@@ -9725,6 +9728,7 @@ function applySaveData(d){
     const row=d.sys[s.id],legacy=s.built?.notron_kale!==undefined;
     restoreNeutronField(s,row.nd);
     restoreLegacyNeutron(s);
+    if(row.co)s.cOff=row.co;
     if(row.es===true&&s.owner>=0&&s.built?.yorunge_kalkani===s.owner)s.orbitalShieldOn=true;
     if(Array.isArray(d.mpVisible)&&row.di)s.defenseIntel=row.di;
     if(row.dp!==undefined){

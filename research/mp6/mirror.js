@@ -56,7 +56,7 @@ function build(meId,o={}){
       if(s.neutron)x.nd=J(s.neutron);
       if(s.orbitalShieldOn)x.es=true;
       if(s.defensePlan)x.dp=J(s.defensePlan);
-      x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);}
+      x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);if(s.cOff)x.co=J(s.cOff);}   /* KÜLTÜR-V3-AĞAÇLAR (SM1): kendi sisteminde duran tesis */
     else if(v&&s.built){
       x.b=J(s.built);
       for(const key of Object.keys(x.b)){
@@ -64,6 +64,7 @@ function build(meId,o={}){
         if(ore&&!s.planets.some(p=>p.strategic===ore&&strategicDepositKnown(me,s,p)))delete x.b[key];
       }
     }                                       // görünen yabancı uzay yapıları haritada görünür
+    if(s.cOff&&!mine){const c={};for(const k in s.cOff)if(s.built?.[k]===meId)c[k]=s.cOff[k];if(Object.keys(c).length)x.co=c;}
     if(ownRing){
       x.b={...x.b,tersane_h:meId};
       x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);
@@ -124,6 +125,7 @@ function build(meId,o={}){
   for(const k of ['hitLog'])if(Array.isArray(mine[k]))for(const h of mine[k]){if(!h)continue;delete h.framed;if(!h.known)delete h.by;else if(Number.isInteger(h.by))h.by=piN(h.by);}
   if(Array.isArray(mine.whisperLog))for(const w of mine.whisperLog)if(w){for(const k of ['a','b'])if(Number.isInteger(w[k]))w[k]=piN(w[k]);}
   if(Array.isArray(mine.opLog))for(const h of mine.opLog)if(h&&Number.isInteger(h.o))h.o=piN(h.o);
+  if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops)if(Number.isInteger(w.e))w.e=piN(w.e);   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi (π) */
   if(mine.overlord!=null)mine.overlord=piN(mine.overlord);
   if(mine.vassalContract)mine.vassalContract=vasC(mine.vassalContract);
   if(mine.vassalTalk)mine.vassalTalk=vasQ(mine.vassalTalk);

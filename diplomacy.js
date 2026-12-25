@@ -3553,6 +3553,7 @@ function spyCap(e){
 function spiesUsed(e){
   let n = 0;
   for (const k in (e.spy||{})) if (e.spy[k]) n++;
+  if (e.culture?.ops) n += cultureOps(e,'incele').length;   /* KÜLTÜR-V3-AĞAÇLAR (S1): incelemedeki ajan başka görev alamaz */
   return n;
 }
 /* 87A: arayüz ve yürütme aynı hedef kapısını kullanır; saf ön kontrol. */
