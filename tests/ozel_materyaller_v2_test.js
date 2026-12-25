@@ -90,7 +90,7 @@ test('V4 · gezegen üretimi, malzeme kullanan beş alternatif ve normal üretim
    G.cfg.strategic=false;var normal=shipBuildAccess(E,'kor').ok&&buildingOrderCost(E,home,'santral')!==null;`);
  assert.deepEqual(J(h,'products'),[1,1.5,2]);
  for(const [key,ok,remaining] of J(h,'uses'))assert.deepEqual([key,ok,remaining],[key,true,0]);
- assert.deepEqual(J(h,'structures'),{tersane:1,kuantum_lab:1,nano_dokum:1,plazma_hucresi:1,biyomadde_bahcesi:1,armor:300});
+ assert.deepEqual(J(h,'structures'),{tersane:1,kuantum_lab:1,nano_dokum:1,plazma_hucresi:1,biyomadde_bahcesi:1,armor:3600});   /* Nötronyum platformu: 300 → 3600 ürün kararı (6c0da723) */
  assert(h.run('normal'));
 });
 

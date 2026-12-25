@@ -8,7 +8,11 @@ test('zero route budget reports no attempt and preserves the global limit',()=>{
 test('bounded partial search is not labelled exhaustive route failure',()=>{const h=load(404,3330);h.run('var budget={routes:1};Commerce.aiPorts(G.emps[3],G.emps[4],budget)');assert.equal(h.run('budget.lastScan.tried'),1);assert(h.run('budget.lastScan.limited'));assert.equal(h.run('budget.routes'),0)});
 test('expanded terms, route memo and diagnostics leave Save v8 and RNG untouched',()=>{const h=load(404,2760);h.run('var a=G.emps[1],b=G.emps[3],before=serialize(),rng=RND_STATE;Commerce._aiRouteScope={paths:new Map()};for(let i=0;i<3;i++){const p=Commerce.aiPorts(a,b,{routes:96});Commerce.aiTerms(a,b,Commerce.aiBalance(a),Commerce.aiBalance(b),p)}Commerce._aiRouteScope=null');assert(h.run('serialize()===before&&RND_STATE===rng'));assert.equal(h.run('JSON.parse(serialize()).v'),8)});
 test('canonical full-search terms equal optimized valuation in real states and across stock thresholds',()=>{
- const ref=new Function(fs.readFileSync(path.join(__dirname,'baselines/96f3/commerce.js'),'utf8')+';return Commerce.aiTerms.toString()')().replace(/^aiTerms\(/,'function(').replaceAll('.slice(0,3)','').replace('.sort((x,y)=>A[y].export-A[x].export)','.sort((x,y)=>B[y].need-B[x].need||A[y].export-A[x].export)').replace('.sort((x,y)=>A[y].need-A[x].need)','.sort((x,y)=>A[y].need-A[x].need||B[y].export-B[x].export)');
+ const ref=new Function(fs.readFileSync(path.join(__dirname,'baselines/96f3/commerce.js'),'utf8')+';return Commerce.aiTerms.toString()')().replace(/^aiTerms\(/,'function(').replaceAll('.slice(0,3)','').replace('.sort((x,y)=>A[y].export-A[x].export)','.sort((x,y)=>B[y].need-B[x].need||A[y].export-A[x].export)').replace('.sort((x,y)=>A[y].need-A[x].need)','.sort((x,y)=>A[y].need-A[x].need||B[y].export-B[x].export)')
+  /* SAHA-MATERYAL-KABUL2: sabit 16 tavanı ürün kuralıyla değişti (aiShipmentCap). Bu test ARAMANIN eşdeğerliğini ölçer; başvuru da aynı tavanı okur,
+     tavanın kendisi tests/saha_materyal_kabul2_tavan_test.js'te sınanır. */
+  .replace('maxA=Math.min(16,','X=this.aiShipmentCap(A,B,r,q,every,ratio),maxA=Math.min(X,').replace('maxB=Math.min(16,','maxB=Math.min(X>16?Math.max(16,X*ratio):16,');
+ assert.ok(ref.includes('aiShipmentCap')&&!ref.includes('Math.min(16,'));
  let checked=0;
  for(const [seed,day]of [[404,2760],[404,3330],[2026,2460],[2026,3300]]){
  const h=load(seed,day);h.sb.reference=ref;h.run('Commerce.referenceF4=('+ref+')');
