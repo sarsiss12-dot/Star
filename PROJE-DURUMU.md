@@ -1,14 +1,26 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme: 2026-12-25 (SAHA-MATERYAL-KABUL2). Depo `sarsiss12-dot/Star`.
+Son güncelleme: 2026-12-25 (KÜLTÜR-V3-ÇEKİRDEK). Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — SAHA-MATERYAL-KABUL2 (yayın yok) · Kültür V3 öncesi son teknik kabul
+## Güncel geliştirme adayı — KÜLTÜR-V3-ÇEKİRDEK (yayın yok) · ortak altyapı ve ilk İnşaat dilimi
+
+`codex/stars-kultur-v3-cekirdek`, taslak PR `codex/stars-saha-materyal-kabul2` (PR #134) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. Kültür yeni oyunda varsayılan kapalı, deneysel bir ayar. Açıkken aylık puan gelir, İnşaat ağacının ilk dört düğümü (I0, I1, IY0, IY1) alınabilir ve habitat bu zincirle açılır. Kalan 73 düğüm ve 15 sentez görünür ama satın alınamaz. Kapalı dünya #134 ile bayt bayt aynı. Sonuç KISMEN: [`KULTUR-V3-CEKIRDEK-SONUC.md`](reports/codex/KULTUR-V3-CEKIRDEK-SONUC.md).
+
+Sıra:
+
+1. Kullanıcı kararı: puan ve bedel önerileri, habitat bedeli (raporun 6. bölümü).
+2. **KÜLTÜR-V3-AĞAÇLAR**, ardından sentezler, AI ve dengeleme.
+3. Saha kabulü kullanıcının cihazında; kültür işini bekletmez.
+
+Multiplayer sohbet **askıda**.
+
+## Önceki geliştirme adayı — SAHA-MATERYAL-KABUL2 (yayın yok) · Kültür V3 öncesi son teknik kabul
 
 `codex/stars-saha-materyal-kabul2`, taslak PR `codex/stars-savunma-borsa-v1` (PR #133) dalına. Kimlik #133 ile aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. AI başkent kalkanına savaş erişimiyle karar verir, AI–AI ikili ticaret sefer miktarı sabit 16 yerine karşılanmamış ihtiyaca bağlıdır, karma anlaşma yükü gider sayılmaz ve misafirin 30 günlük özeti host ile aynıdır. Yedi özel materyalin muhasebesi 100/500 sistemde farksız. Kültür V3'e teknik engel yok; fiziksel saha ve özel oyuncu kayıtları NOT RUN. Ayrıntı: [`SAHA-MATERYAL-KABUL2-SONUC.md`](reports/codex/SAHA-MATERYAL-KABUL2-SONUC.md).
 
 Sıra:
 
-1. **Kültür ve Medeniyet V3 çekirdeği.** Bu fazda kodlanmadı.
+1. Kültür ve Medeniyet V3 çekirdeği (sonraki fazda yapıldı, yukarıda).
 2. Saha kabulü (kalkan, Nötronyum, savunma görevi, borsa, özel materyal) kullanıcının cihazında; kültür işini bekletmez.
 
 Multiplayer sohbet **askıda**: kullanıcı yeniden açana kadar planlanmaz ve kodlanmaz.

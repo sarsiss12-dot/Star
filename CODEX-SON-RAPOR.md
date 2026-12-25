@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-ÇEKİRDEK · Kültür ve Medeniyet V3 tasarımı Git geçmişinden doğrulandı (6/13/77/15/13); veri güdümlü katalog, puan ve tek yetkili satın alma, İnşaat ağacının ilk dört düğümü ve kültüre bağlı habitat; varsayılan kapalı deneysel ayar. Taslak PR #134 dalına, yayın yok. Sonuç KISMEN: teknik testler geçti, sayılar öneri, denge ve saha açık.](reports/codex/KULTUR-V3-CEKIRDEK-SONUC.md)
+
 [SAHA-MATERYAL-KABUL2 · Kültür V3 öncesi son hedefli teknik kabul: yedi özel materyalin muhasebesi, AI başkent kalkanı, ihtiyaca bağlı ikili ticaret tavanı, eski test açıkları, H100. Taslak PR #133 dalına, yayın yok. Sonuç KISMEN: teknik işler geçti, saha ve özel kayıtlar NOT RUN; Kültür V3'e engel yok.](reports/codex/SAHA-MATERYAL-KABUL2-SONUC.md)
 
 [SAVUNMA-BORSA-V1 · Yörünge enerji kalkanı, 3.600 güçlü Nötronyum platformu, filo savunma görevi, onarım, aylık ağırlıklı AI borsası ve Save8 sınır onarımı. Taslak PR #133, yayın yok. Sonuç KISMEN: teknik ana işler geçti, saha kabulü açık.](reports/codex/SAVUNMA-BORSA-V1-SONUC.md)
