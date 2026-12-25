@@ -2,7 +2,13 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-ÇEKİRDEK (sb1 kimliği, yayın yok; 25 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-AĞAÇLAR (sb1 kimliği, yayın yok; 25 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-AGACLAR-SONUC.md`, dal `codex/stars-kultur-v3-agaclar`, taslak PR #135 dalına. 35/77 düğüm açık; kilit nedenleri `CULTURE_LOCKED`, özel materyal kapalıyken `CULTURE_STRATEGIC`.
+- `economy.js` `KÜLTÜR-V3-AĞAÇLAR` bloğu: `CULTURE_OPS` (komut), `CULTURE_JOBS` (süren iş: doğrulayıcı, kayıp, bitiş), tek kapı `cultureOpQuote/Command`, `e.culture.ops` (≤64), `sys.cOff` (SM1, tesis duran gün; Save8 `co`), `col.syn`, gemi `mod` 2, `queue[].havuz`. Yeni iş = `CULTURE_JOBS.<t>.v` doğrulayıcısı + kayıp kuralı; hedef devlet `w.e` aynada π'lenir. Yapı anahtarını bina anahtarıyla çakıştırma (`modul_dokum`).
+- Test: `node tests/kultur_v3_agaclar_test.js` (`KV3_ONLY=<regex>`), `_mp_test.js`, `browser-kultur-v3-agaclar-sp.cjs`, `MP8_SCEN=KV`. Araçlar `research/kultur-v3-agaclar/` (`dogal`, `etkin-kayit`). Test dünyasında devlete ikiden çok yol verme: kayıt ve ayna reddedilir. Sırada sentezler ve nihai güçler; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-ÇEKİRDEK (sb1 kimliği, yayın yok; 25 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-CEKIRDEK-SONUC.md`, dal `codex/stars-kultur-v3-cekirdek`, taslak PR #134 dalına. Tasarım `codex/stars-kultur-medeniyet-v3-belge` @ `4c3bdc27` (sayılar ÖNERİ). Yalnız `cfg.culture===true` (varsayılan yok); kapalı dünya #134 ile bayt eşit kalmalı.
 - `economy.js` `KÜLTÜR-V3-ÇEKİRDEK` bloğu: `CULTURE_NODES/LIVE/BY_ID`, `cultureCatalogIssues`, `cultureQuote/Adopt`, `cultureMonth/Tick`, `e.culture` (k = in − out). Yeni düğüm açmak = gerçek etki + `CULTURE_LIVE`. Yeni habitat `cultureHabitat` (etüt, gemi, süre); test fikstürü `placeHabitat` (`hk0-legacy-habitat`). Ayna `pl.hab` taşır.

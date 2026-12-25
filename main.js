@@ -495,6 +495,12 @@ Object.assign(BUILDINGS,{
  iktisat_b:{n:'İktisat Bürosu',c:{min:300,ala:45},up:3,g:{ene:8,ara:2},max:1,tech:'d_accounts',d:'Temel +8 yerel enerji ve +2 bilim; 4,8 enerji/ay bakım (taban 3 × 1,6). Nüfus, işgücü ve uygarlık çarpanları uygulanır. Ticaret stoklarını veya aktarımları değiştirmez.'},
  sinod_e:{n:'Sinod Evi',c:{min:310,ala:50},up:4,g:{etk:2,ara:3},max:1,tech:'d_synod',d:'Temel +2 etki ve +3 bilim; 6,4 enerji/ay bakım (taban 4 × 1,6). Nüfus, işgücü ve uygarlık çarpanları uygulanır.'}
 });
+/* KÜLTÜR-V3-AĞAÇLAR gemileri: silahsız destek. days = tasarımdaki yapım günü; gövde / kalkan / hız tasarımda yok (ÖNERİ). */
+Object.assign(SHIPS,{
+ ykg:{n:'Yedek Komuta Gemisi',ab:'YKG',rng:0,hull:160,sh:50,dmg:0,spd:2.4,cost:{min:240,ala:110},up:16,rol:'destek',sz:2,days:120,culture:'AK3'},
+ den:{n:'Deney Gemisi',ab:'DEN',rng:0,hull:200,sh:60,dmg:0,spd:2.2,cost:{ala:320,min:200},up:30,upA:4,rol:'destek',sz:4,days:120,culture:'BE2'},
+ nbt:{n:'Nanobot Onarım Gemisi',ab:'NBT',rng:0,hull:200,sh:60,dmg:0,spd:2.4,cost:{ala:280,min:240},up:22,rol:'destek',sz:3,days:150,culture:'BS2'}
+});
 SHIPS.esk={n:'Taarruz Eskortu',ab:'ESK',rng:1,hull:120,sh:30,dmg:32,spd:3.3,cost:{ala:64},up:13.8,upA:1.5,rol:'sav',sz:2,tech:'x_assault'};
 Object.assign(BUILDINGS,{
  oto_lab:{n:'Otomasyon Laboratuvarı',c:{min:280,ala:50},up:5,g:{ara:10},u:{tuk:1},max:1,tech:'x_automation',d:'Temel +10 bilim; 5 enerji ve 1 tüketim malı bakım. Nüfus/işgücü ve üretim çarpanları uygulanır.'},
@@ -3772,6 +3778,7 @@ const SUPPLY_FLOOR = .40;  // FAZ 54: taban güç (en fazla −%60)
 function isSupplyNode(e, sys){
   if (!sys) return false;
   if (sys.owner === e.id) return true;
+  if (e.culture?.ops && cultureSupplyNode(e, sys)) return true;   /* A1: teslim edilmiş yedek kargo */
   if (typeof claimOf === 'function' && claimOf(sys) === e.id) return true;
   if (sys.owner >= 0){
     const o = G.emps[sys.owner];
@@ -4628,7 +4635,7 @@ function sensorShareActive(taker,giver){
 /* TEKNİK-KABUL.0 B12 (kullanıcı isteği): yerel bonus +1 → +3; teknolojisiz toplam 4 hiperhat (1 + 3 + mods.sensor). Tek sabit: dört görüş
    yolu, mp-core actorVision ve aiSensorGain bunu okur. Kesişen kapsama birleşir, bonus zincirlenmez / toplanmaz. */
 const SENSOR_ARRAY_BONUS = 3;
-function sensorStructSeed(e,s){return !!(e&&s.built&&s.built.sensor===e.id&&(s.owner===e.id||s.owner<0));}
+function sensorStructSeed(e,s){return !!(e&&s.built&&s.built.sensor===e.id&&(s.owner===e.id||s.owner<0)&&!cultureOff(s,'sensor'));}
 function sensorRangeVision(seeds){
   const best=new Map(),q=seeds.slice();
   for(let i=0;i<q.length;i++){
@@ -6010,6 +6017,41 @@ STRUCTS.yorunge_kalkani={n:'Yörünge Enerji Kalkanı',ico:'◉',c:{min:340,ala:
   tech:'f_kalkan1',sp:'def',def:440,d:'Sistem sahibinin gemilerini ve Nötroniyum platformlarını korur. Gelen hasarın %30’una kadarını emer. Emilen her hasar için 1 enerji.'};
 STRUCTS.montaj_iskelesi={n:'Montaj İskelesi',ico:'⊞',c:{min:200,ala:65},ay:8,on:['sys'],g:{ene:-5},culture:'I1',
   d:'İnşaat Gemisine Modül yükler. Modül, sonraki projenin 60 Mineral ve 20 Alaşımlık malzemesini karşılar. Ayda 5 enerji.'};
+/* KÜLTÜR-V3-AĞAÇLAR yapıları. Süresi tasarımda yazmayan Takas Merkezi, Döküm ve Akümülatör eş bedelli yapıların süresini kullanır (ÖNERİ). */
+Object.assign(STRUCTS,{
+  takas:{n:'Sanayi Takas Merkezi',ico:'⇄',c:{min:240,ala:75},ay:8,on:['sys'],g:{ene:-6},culture:'EF0',
+    d:'Bir sözleşmenin gelecek partisi için aylık gerçek üretimi ayırır. Ayda 6 enerji.'},
+  modul_dokum:{n:'Modüler Döküm',ico:'⚒',c:{min:360,ala:120},ay:10,on:['sys'],g:{ene:-10},culture:'EF2',
+    d:'90 Mineral ve 40 Enerjiyi 90 günde 22 Alaşıma veya 36 Tüketim Malına çevirir. Aynı anda bir parti. Ayda 10 enerji.'},
+  aku:{n:'Akümülatör Sahası',ico:'▥',c:{min:180,ala:55},ay:8,on:['sys'],g:{ene:-4},culture:'EF3',
+    d:'Ayda en çok 120 enerjiyi harcama dışında tutar. Saha kaybedilirse rezerv de kaybolur. Ayda 4 enerji.'},
+  tedarik:{n:'Tedarik Düğümü',ico:'▤',c:{min:280,ala:100},ay:8,on:['sys'],g:{ene:-8},culture:'IY2',
+    d:'Kendi habitatının sisteminde, devlet stokundan bağımsız bir acil stok tutar. Ayda 8 enerji.'},
+  daire:{n:'Yaşam Dairesi',ico:'◎',c:{min:300,ala:100},ay:10,on:['sys'],g:{ene:-10},culture:'IY3',
+    d:'Sistemdeki ilk habitatının nüfus sınırını 7 yerine 10 yapar ve bir yapı yuvası ekler. Ayda 10 enerji.'},
+  hadde:{n:'Asteroit Haddehanesi',ico:'⚙',c:{min:680,ala:240},ay:14,on:['ast'],g:{ene:-19},culture:'IM1',
+    d:'40 Mineral ve 20 Enerjiyi 12 Alaşım değerinde proje parçasına çevirir. Ayda 19 enerji.'},
+  kolek:{n:'Yıldız Kolektör Alanı',ico:'☀',c:{min:900,ala:380},ay:18,on:['star'],g:{ene:32},culture:'IM2',
+    d:'Ayda 48 enerji üretir, 16 enerji bakım ister. En çok 30 enerjisi bu sistemdeki kültür komutlarına ayrılabilir.'},
+  havuz:{n:'Yörünge Gemi Havuzu',ico:'⌂',c:{min:540,ala:240},ay:14,on:['sys'],g:{ene:-20},culture:'IM3',
+    d:'Kendi tersanenin sistemindeki bir ağır gemi siparişini ek yuvada üretir. Ayda 20 enerji.'},
+  ikmal_depo:{n:'İkmal Deposu',ico:'▧',c:{min:220,ala:80},ay:8,on:['sys'],g:{ene:-7},culture:'A1',
+    d:'Cepheye yedek kargo yollar. Kargo yolda düşman filosuna yakalanırsa kaybolur. Ayda 7 enerji.'},
+  komuta_isk:{n:'Komuta İskelesi',ico:'⚑',c:{min:340,ala:180},ay:10,on:['sys'],g:{ene:-16},culture:'AT2',
+    d:'En çok üç kendi filonu aynı sisteme aynı günde ulaştırır. Ayda 16 enerji.'},
+  bolge_ist:{n:'Bölge Kontrol İstasyonu',ico:'⛨',c:{min:260,ala:130},ay:10,on:['sys'],g:{ene:-10},culture:'AK0',
+    d:'Buradaki boş silahlı filoların en çok üç sistemini kendiliğinden korumaya alır. Ayda 10 enerji.'},
+  deney_ist:{n:'Deney İstasyonu',ico:'⌬',c:{min:250,ala:65},ay:9,on:['sys'],g:{ene:-6},culture:'B1',
+    d:'Bilim Gemisi bu sistemde 30 günlük Saha Deneyi yapar. Raporu ileri araştırma tesisleri ister. Ayda 6 enerji.'},
+  tekil_lab:{n:'Tekillik Laboratuvarı',ico:'◉',c:{min:430,ala:150},ay:12,on:['sys'],g:{ene:-14},culture:'BE0',
+    d:'Bilim gelirini özel alan araştırmasına çevirir. Ayda 14 enerji.'},
+  ileri_reaktor:{n:'İleri Reaktör',ico:'⚛',c:{min:450,ala:170},ay:12,on:['sys'],culture:'BE1',
+    d:'Bir alan yükü hazırlar ve saklar. Yükü yalnız Deney Gemisi kullanır.'},
+  montaj_tes:{n:'Sentetik Montaj Tesisi',ico:'⬡',c:{min:340,ala:120},ay:12,on:['sys'],g:{ene:-12},culture:'BS0',
+    d:'Bu sistemdeki kolonilerine 90 günde bir birim sentetik nüfus üretir. Ayda 12 enerji.'},
+  egitim_buro:{n:'Eğitim Bürosu',ico:'✎',c:{min:210,ala:70},ay:8,on:['sys'],g:{ene:-5},culture:'S1',
+    d:'Boş bir ajan, gördüğün yabancı bir sistemi 60 gün inceler ve tarihli bir kayıt bırakır. Ayda 5 enerji.'}
+});
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}
 // Kayıt ve ayna girdilerinde kaynak tüketimi sınırı. Normal inşa kotalarına ek bir oyun kuralı değildir.
@@ -6018,7 +6060,7 @@ const NEUTRON_RECORD_LIMIT=16384;
 function structPlacementIssue(e,sys,key,claimAt){
   if(!e||!sys||!Object.hasOwn(STRUCTS,key))return 'Geçerli yapı veya sistem yok';
   const S=STRUCTS[key];
-  if(S.culture){const issue=cultureStructIssue(e,S.culture);if(issue)return issue;}
+  if(S.culture){const issue=cultureStructIssue(e,S.culture)||cultureSiteIssue(e,sys,key);if(issue)return issue;}
   if(key==='kapi'&&G.cfg?.gates===false)return 'Bu galakside yıldız kapısı inşası kapalı';
   if(S.tech&&!e.techs[S.tech])return 'Gereken araştırma: '+TECHS[S.tech].n;
   const material=(S.deposit||S.material)&&strategicStructureIssue(e,sys,key);
@@ -6275,6 +6317,7 @@ function structTick(dt){
       }
       if(Number.isSafeInteger(w.remoteTask)&&typeof RemoteConstruction!=='undefined')RemoteConstruction.completed(sys,w);
       G._structAt = -1;                     // indeks geçersiz
+      cultureStructDone(e,sys,w.key);
       if (S.sp === 'claim' && sys.owner < 0) territoryOwnerSet(sys, e.id);
       if (S.sp === 'def') sys.def = sysDefense(sys);
       recalcMods(e);
@@ -6298,6 +6341,7 @@ function rebuildStructIndex(){
       if (!S) continue;
       /* C16: yabancı sistemde kalan eski kurucu değeri (eski kayıt; kayıt göçü yok) gelir / bonus üretmez. */
       if (sys.owner >= 0 && sys.owner !== owner) continue;
+      if (sys.cOff && cultureOff(sys,k)) continue;   /* SM1: aksatılmış tesis üretmez, bakım da istemez */
       const b = idx[owner] || (idx[owner] = {min:0, ene:0, ara:0, role:0, sensor:0, gate:[], dyson:0});
       if(S.deposit&&G.cfg.strategic&&G.emps[owner]?.techs[S.tech]&&(sys.owner<0||sys.owner===owner)&&!sys.cr&&sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered&&!strategicColonyMineActive(p,S.deposit))){
         if(!STRUCT_MATERIAL_SITES.has(b))STRUCT_MATERIAL_SITES.set(b,[]);
@@ -9305,7 +9349,7 @@ function serialize(){
       b:s.built, w:s.work, ry:s.rally, lb:s.loopBuild, br:s._reach,
       nd:s.neutron, es:s.orbitalShieldOn||undefined, dp:s.defensePlan,
       pu:s.pulsar, nb:s.nebulaS, wd:s.wander, wf:s.wanderFrom,
-      yl:s.yardLock, sh:s.supplyHack, rd:s.radiation})),
+      yl:s.yardLock, co:s.cOff, sh:s.supplyHack, rd:s.radiation})),
     // Elenen devletin keşif görevi yüklemede zaten kapanır. Aynı kuralı kayıt
     // görünümünde uygula, simülasyon nesnelerine ve yaşayan görevlere dokunma.
     emps: G.emps, fl: G.fleets.map(f=>f.explore&&G.emps[f.e]?.dead?{...f,explore:undefined}:f), nf: G.nextFleet
@@ -9684,6 +9728,7 @@ function applySaveData(d){
     const row=d.sys[s.id],legacy=s.built?.notron_kale!==undefined;
     restoreNeutronField(s,row.nd);
     restoreLegacyNeutron(s);
+    if(row.co)s.cOff=row.co;
     if(row.es===true&&s.owner>=0&&s.built?.yorunge_kalkani===s.owner)s.orbitalShieldOn=true;
     if(Array.isArray(d.mpVisible)&&row.di)s.defenseIntel=row.di;
     if(row.dp!==undefined){

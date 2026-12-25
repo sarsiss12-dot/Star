@@ -39,9 +39,9 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
    await tap('[data-a="closeDiplo"]');assert.equal(await page.evaluate(()=>document.getElementById('diploPane').classList.contains('show')),false);
    const after=await page.evaluate(()=>[serialize(),RND_STATE]);assert.equal(after[1],before[1]);assert.equal(after[0],before[0]);return {head,sc};});
   await test(view+' K3 uygulanmamış düğüm açıkça işaretli, satın alma düğmesi yok; doğrudan çağrı da reddedilir',async()=>{
-   await page.evaluate(()=>UI.act('grpTog','emp'));await tap('#cultureBtn');await tap('.cuTab[data-x="ekonomi"]');await tap('.cuNode[data-x="E0"]');
-   const r=await page.evaluate(()=>({t:document.getElementById('cuDetail').innerText,btn:document.querySelectorAll('#cuDetail [data-a="cultureAsk"],#cuDetail [data-a="cultureBuy"]').length,off:document.querySelector('.cuNode[data-x="E0"]').innerText,call:(give(100),cultureAdopt(G.p,'E0').code)}));
-   assert.match(r.t,/Henüz uygulanmadı/);assert.equal(r.btn,0);assert.match(r.off,/Hazır değil/);assert.equal(r.call,'unavailable');await shot('uygulanmamis');});
+   await page.evaluate(()=>UI.act('grpTog','emp'));await tap('#cultureBtn');await tap('.cuTab[data-x="diplomasi"]');await tap('.cuNode[data-x="D1"]');
+   const r=await page.evaluate(()=>({t:document.getElementById('cuDetail').innerText,btn:document.querySelectorAll('#cuDetail [data-a="cultureAsk"],#cuDetail [data-a="cultureBuy"]').length,off:document.querySelector('.cuNode[data-x="D1"]').innerText,call:(give(100),cultureAdopt(G.p,'D1').code)}));
+   assert.match(r.t,/Hazır değil: Kamusal diplomasi/);assert.equal(r.btn,0);assert.match(r.off,/Hazır değil/);assert.equal(r.call,'unavailable');await shot('uygulanmamis');});
   await test(view+' K4 I0: onay adımı, tek ödeme, çift dokunuş korunur, geri sayım ve tamamlanma kartı',async()=>{
    await tap('.cuTab[data-x="insaat"]');await tap('.cuNode[data-x="I0"]');const k0=await page.evaluate(()=>G.p.culture.k);await tap('[data-a="cultureAsk"]');await shot('onay');assert.equal(await page.evaluate(()=>G.p.culture.k),k0);
    const b=await page.locator('[data-a="cultureBuy"]').boundingBox();await page.touchscreen.tap(b.x+20,b.y+b.height/2);await page.touchscreen.tap(b.x+20,b.y+b.height/2);await page.waitForTimeout(200);

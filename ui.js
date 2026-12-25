@@ -3222,7 +3222,7 @@ const UI = {
       if(shipments.length)h+='<details class="dcDetails"><summary>Bu tersanenin sevkiyatları · '+shipments.length+'</summary>'+shipments.map(f=>this.shipmentRow(f)).join('')+'</details>';
       h += `<div class="act2">`;
       for (const k in SHIPS){
-        if (SHIPS[k].crisisOnly||SHIPS[k].strategic&&!G.cfg.strategic) continue;
+        if (SHIPS[k].crisisOnly||SHIPS[k].strategic&&!G.cfg.strategic||SHIPS[k].culture&&!cultureHas(e,SHIPS[k].culture)) continue;
         const d = SHIPS[k];
         const access = shipBuildAccess(e, k);
         const locked = !access.ok;
@@ -11921,13 +11921,13 @@ UI.cultureDetailHtml=function(){
     return `<h3>Kültür puanı</h3><div class="cuBig">${cultureView(e).k}</div>
       <div class="row"><span>Aylık gelir</span><b>+${inc.total}</b></div><div class="row"><span>Olgun koloni</span><b>${inc.n}</b></div><div class="row"><span>Nüfusları</span><b>${Math.floor(inc.pop)}</b></div>
       <p class="mini">Olgun koloni: en az 3 nüfus, 40 istikrar ve 12 ay egemenlik. Başkent beklemez.</p><p class="mini">Ayrıntı için bir düğüme dokun. En çok iki ana yol seçilebilir.</p>`;}
-  const q=cultureQuote(e,x.id),state=this.cultureNodeState(q),live=Object.hasOwn(CULTURE_LIVE,x.id),{trees}=culturePaths(e);
+  const q=cultureQuote(e,x.id),state=this.cultureNodeState(q),live=cultureAvailable(x.id),{trees}=culturePaths(e);
   let h=`<h3>${esc(x.n)}</h3><div class="mini">${x.tree?CULTURE_TREES[x.tree].n:x.trees.map(t=>CULTURE_TREES[t].n).join(' + ')} · ${x.spec?CULTURE_SPECS[x.spec]+' · ':''}${CULTURE_KINDS[x.kind]}</div>
     <div class="cuCost">${x.k} kültür puanı · ${x.ay} ay</div>`;
-  h+=live?`<p>${esc(CULTURE_LIVE[x.id])}</p>`:`<p class="cuOff" data-culture="off">Henüz uygulanmadı. Satın alınamaz ve etkisi yoktur.</p><details><summary>Tasarım özeti</summary><p class="mini">${esc(x.d)}</p></details>`;
+  h+=live?`<p>${esc(CULTURE_LIVE[x.id])}</p>`:`<p class="cuOff" data-culture="off">Hazır değil: ${esc(cultureLockText(x.id)||'henüz uygulanmadı')}. Satın alınamaz.</p><details><summary>Tasarım özeti</summary><p class="mini">${esc(x.d)}</p></details>`;
   const req=x.kind==='sentez'?x.trees.map(t=>[CULTURE_TREES[t].n+' nihai gücü',cultureSummit(e,t)]):x.req.map(r=>[CULTURE_BY_ID.get(r).n,cultureHas(e,r)]);
   if(req.length)h+='<div class="cuReq">'+req.map(([n,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(n)}</span>`).join('')+'</div>';
-  if(state==='done')return h+'<div class="cuState ok">✓ Benimsendi</div>';
+  if(state==='done')return h+'<div class="cuState ok">✓ Benimsendi</div>'+this.cultureOpsHtml(x.id);
   if(state==='adopting')return h+`<div class="cuState">◷ Benimseniyor · ${this.cultureLeft(x.id)} ay kaldı</div>`;
   if(live)h+=q.blockers.map(b=>`<div class="cuWhy">${esc(b.why)}</div>`).join('');
   if(s.msg)h+=`<div class="cuWhy" role="status">${esc(s.msg)}</div>`;
@@ -11939,6 +11939,34 @@ UI.cultureDetailHtml=function(){
     return h+`<div class="cuAsk">${lock.map(t=>`<div>${esc(t)}</div>`).join('')}<div>Seçim kalıcıdır, puan iade edilmez.</div></div><button class="abtn pri" data-a="cultureBuy" data-x="${x.id}:${q.rev}">${x.k} puan öde</button><button class="abtn" data-a="cultureCancel">Vazgeç</button>`;
   }
   return h+`<button class="abtn ${q.ok?'pri':'dis'}" data-a="cultureAsk" data-x="${x.id}" ${q.ok?'':'disabled'}>Benimse · ${x.k} puan</button>`;
+};
+/* KÜLTÜR-V3-AĞAÇLAR: benimsenmiş düğümün görünümü ve komutları. Seçimler (_culture.pick) yerel kalır; karar motorun cultureOpQuote / cultureCommand yolunda. */
+UI.cultureOpsHtml=function(id){
+  const s=this.cultureState(),e=G.p,day=Math.floor(G.day);
+  if(s.rep?.id!==id||s.rep.day!==day)s.rep={id,day,rows:cultureReport(e,id)};
+  let h=s.msg?`<div class="cuWhy" role="status">${esc(s.msg)}</div>`:'';
+  if(s.rep.rows.length)h+='<div class="cuRep">'+s.rep.rows.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><b>${esc(v)}</b></div>`).join('')+'</div>';
+  for(const w of cultureOps(e))if(CULTURE_JOBS[w.t].node===id&&CULTURE_JOBS[w.t].text)
+    h+=`<div class="cuJob" data-job="${w.t}">${esc(CULTURE_JOBS[w.t].text(e,w))}</div>`;
+  for(const op of Object.keys(CULTURE_OPS).filter(k=>CULTURE_OPS[k].node===id)){
+    const O=CULTURE_OPS[op],groups=O.groups?O.groups(e):[['',[]]],pick=s.pick?.op===op?s.pick:{op,g:0,l:[]},g=groups[pick.g]||groups[0];
+    h+=`<div class="cuOp" data-op="${op}"><b>${esc(O.n)}</b>${O.d?`<div class="mini">${esc(O.d)}</div>`:''}`;
+    if(!g){h+=`<div class="cuWhy">${esc(O.none||'Uygun yer yok')}</div></div>`;continue;}
+    if(groups.length>1)h+='<div class="cuPick">'+groups.slice(0,24).map(([n],i)=>`<button class="cuChip${g===groups[i]?' on':''}" data-a="cultureGroup" data-x="${op}:${i}" aria-pressed="${g===groups[i]}">${esc(n)}</button>`).join('')+'</div>';
+    else if(g[0])h+=`<div class="mini">${esc(g[0])}</div>`;
+    const opts=O.opts?O.opts(e,g[1]).slice(0,32):null;
+    const go=(label,args)=>{const q=cultureOpQuote(e,op,args),cost=Object.keys(q.cost).length?' · '+this.cultureCost(e,q.cost):'';
+      return `<button class="abtn ${q.ok?'pri':'dis'}" data-a="cultureOp" data-x="${op}:${args.join(':')}" ${q.ok?'':'disabled'}>${esc(label)}${cost}</button>${q.ok?'':`<div class="cuWhy">${esc(q.why)}</div>`}`;};
+    if(!opts)h+=go(O.go||'Başlat',g[1]);
+    else if(!opts.length)h+=`<div class="cuWhy">${esc(O.none||'Uygun seçenek yok')}</div>`;
+    else if(O.multi){
+      const l=pick.l.filter(k=>opts.some(o=>o[1].join(':')===k));
+      h+='<div class="cuPick">'+opts.map(([n,a])=>`<button class="cuChip${l.includes(a.join(':'))?' on':''}" data-a="culturePick" data-x="${op}|${a.join(':')}" aria-pressed="${l.includes(a.join(':'))}">${esc(n)}</button>`).join('')+'</div>'+
+        go((O.go||'Başlat')+' · '+l.length+'/'+O.multi,[...g[1],...l.flatMap(k=>k.split(':').map(v=>/^-?\d+$/.test(v)?+v:v))]);
+    }else h+=opts.map(([n,a])=>go(n,[...g[1],...a])).join('');
+    h+='</div>';
+  }
+  return h;
 };
 UI.cultureHtml=function(){
   const s=this.cultureState(),e=G.p,st=cultureView(e),{trees}=culturePaths(e);
@@ -11952,7 +11980,7 @@ UI.openCulture=function(node){
   if(!cultureOn()){say('Kültür ve Medeniyet bu galakside kapalı','war');return;}
   const s=this.cultureState(),x=CULTURE_BY_ID.get(node);
   if(x){s.node=node;s.tree=x.tree||'sentez';}
-  s.ask=null;s.msg='';this.globalCur=null;
+  s.rep=null;s.ask=null;s.msg='';this.globalCur=null;
   this.surfaceRender($('diploPane'),this.cultureHtml(),'culture');$('diploPane').classList.add('show');
 };
 UI.cultureRender=function(automatic=false){
@@ -11991,6 +12019,11 @@ UI.cultureSiteHtml=function(e,s,pl){
   else if(a==='cultureNode'){s.node=s.node===x?null:x;s.ask=null;s.msg='';}
   else if(a==='cultureAsk'){s.ask=x;s.msg='';}
   else if(a==='cultureCancel')s.ask=null;
+  else if(a==='cultureGroup'){const [op,i]=x.split(':');s.pick={op,g:+i,l:[]};s.msg='';}
+  else if(a==='culturePick'){const [op,k]=x.split('|'),p=s.pick?.op===op?s.pick:s.pick={op,g:0,l:[]},n=CULTURE_OPS[op]?.multi||0;
+    p.l=p.l.includes(k)?p.l.filter(v=>v!==k):p.l.length<n?[...p.l,k]:p.l;s.msg='';}
+  else if(a==='cultureOp'){const [op,...raw]=String(x).split(':').filter(v=>v!==''),r=cultureCommand(G.p,op,raw.map(v=>/^-?\d+$/.test(v)?+v:v));
+    s.msg=r.ok?(r.pending?'Host onayı bekleniyor':''):r.why;s.rep=null;if(r.ok){s.pick=null;if(!r.pending){say(r.text,'sci');this.topbar();}}}
   else if(a==='cultureBuy'){const [id,rev]=String(x).split(':'),r=cultureAdopt(G.p,id,+rev);s.ask=null;s.msg=r.ok?(r.pending?'Host onayı bekleniyor':''):r.why;if(r.ok&&!r.pending)this.topbar();}
   this.cultureRender();
 };})();

@@ -17,11 +17,11 @@ const Commerce={
  stats(id){const s=this.state();return s.stats[id]||(s.stats[id]={loaded:{},sent:{},received:{},lost:{},destroyed:{},plundered:{},lootReceived:{},deliveries:0,lastDay:null});},
  add(id,key,r,n){const s=this.stats(id);s[key][r]=(s[key][r]||0)+n;},
  known(e,s){return !!s&&(e.id===0?pSeen(s):(s.seen||[]).includes(e.id));},
- port(e,id){return !!e&&!e.dead&&(!!G.sys[id]?.planets.some(p=>p.owner===e.id&&p.col?.b?.liman>0)||this.station(e,id));},
+ port(e,id){return !!e&&!e.dead&&(!!G.sys[id]?.planets.some(p=>p.owner===e.id&&p.col?.b?.liman>0)&&!cultureOff(G.sys[id],'liman')||this.station(e,id));},
  /* TİCARET-ACİL-EKSİKLER.0: inşaat gemisinin kurduğu Ticaret İstasyonu (G.sys[id].built.tic_ist = kuran devlet) gerçek uç liman sayılır:
     yapının sahibi yaşıyor ve sistem sahipsiz ya da yine onun (ele geçirilmiş sistemdeki yabancı yapı liman olmaz). İstasyon stok tutmaz:
     yükleme / teslim devlet stokundan. Normal aktarma hakkı DEĞİŞMEDİ (istasyon aktarması yalnız genişletilmiş stratejik rota, relay()). */
- station(e,id){const s=G.sys[id];return !!e&&!e.dead&&!!s&&s.built?.tic_ist===e.id&&(s.owner<0||s.owner===e.id);},
+ station(e,id){const s=G.sys[id];return !!e&&!e.dead&&!!s&&s.built?.tic_ist===e.id&&(s.owner<0||s.owner===e.id)&&!cultureOff(s,'tic_ist');},
  /* uç liman listesi: koloni Ticaret Limanları (tradeHubs, aynı sıra) + kolonili limanı olmayan geçerli istasyon sistemleri (sistem kimliği sırası).
     Aynı sistemde koloni limanı da varsa sistem bir kez sayılır. tradeHubs (ekonomik ticaret geliri / AI liman tercihleri) değişmez. */
  terminals(e){const out=e?tradeHubs(e):[];if(!e||e.dead)return out;for(const s of G.sys)if(s.built&&s.built.tic_ist===e.id&&out.indexOf(s.id)<0&&this.station(e,s.id))out.push(s.id);return out;},
@@ -449,14 +449,17 @@ const Commerce={
  cancel(id,actor){const c=this.state().contracts.find(c=>c.id===+id);if(!c||![c.a,c.b].includes(actor?.id)||this.closed(c))return {ok:false,why:'Sözleşme yok veya yetkin yok'};c.status='cancelled';c.reason='Yeni sefer yok; yoldaki yük geçerli limana teslim edilir. Anlaşma/liman kapalıysa en çok 180 gün bekler.';return {ok:true};},
  note(c,event){c.history=c.history||[];c.history.push({day:G.day,event});if(c.history.length>12)c.history.shift();},
  packets(l,once){return once||isStrategicResource(l.r)?1:Math.ceil(l.v/100);},
- dispatch(c){
+ /* KÜLTÜR-V3-AĞAÇLAR (EF0): ayrılmış parti yalnız sevk denemesi süresince stokta görünür */
+ dispatch(c){const held=culturePledgeOpen(c),ok=this.dispatch0(c);culturePledgeClose(held,ok);return ok;},
+ dispatch0(c){
   const st=this.state();if(this.closed(c))return false;
   if(G.day>=c.until){c.status='expired';c.reason='Süre doldu; yeni sefer yok, yoldaki kargolar ayrı sonuçlanır';return false;}
   if(st.convoys.some(v=>v.contract===c.id&&!this.terminal(v))){c.status='waiting';c.reason='Önceki karşılıklı sefer tamamlanıyor';return false;}
   if(st.convoys.filter(v=>!this.terminal(v)).length+c.legs.reduce((n,l)=>n+this.packets(l,c.once),0)>this.maxConvoys){c.status='waiting';c.reason='256 aktif konvoy sınırı; yük depoda, sevkiyat bekliyor';return false;}
   const legs=[];
-  for(const l of c.legs){
-   const a=G.emps[l.e],b=G.emps[l.to],why=this.legGate(a,b,l,{stock:true,once:c.once,pact:this.boardContractRight(c),before:c.id});
+  for(let l of c.legs){
+   const a=G.emps[l.e],b=G.emps[l.to],gate=x=>this.legGate(a,b,x,{stock:true,once:c.once,pact:this.boardContractRight(c),before:c.id});let why=gate(l);
+   if(why){const alt=cultureBackupLegs(c,c.legs.indexOf(l)).find(x=>!gate(x));if(alt){l=alt;why=null;}}   /* KÜLTÜR-V3-AĞAÇLAR (E1): yedek uç */
    if(why){c.status='blocked';c.reason=why;return false;}
    const sameLine=i=>i.e===l.e&&i.source===l.source&&i.target===l.target;
    const used=st.convoys.filter(v=>sameLine(v)&&v.started>G.day-30).reduce((sum,v)=>sum+v.loaded,0);

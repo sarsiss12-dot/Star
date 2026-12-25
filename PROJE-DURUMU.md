@@ -1,8 +1,20 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme: 2026-12-25 (KÜLTÜR-V3-ÇEKİRDEK). Depo `sarsiss12-dot/Star`.
+Son güncelleme: 2026-12-25 (KÜLTÜR-V3-AĞAÇLAR). Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-ÇEKİRDEK (yayın yok) · ortak altyapı ve ilk İnşaat dilimi
+## Güncel geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR (yayın yok) · altı ağacın ilk işlevsel düğümleri
+
+`codex/stars-kultur-v3-agaclar`, taslak PR `codex/stars-kultur-v3-cekirdek` (PR #135) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. 77 kültür düğümünün 35'i gerçek etkiyle açık; 42 düğüm ve 15 sentez, nedeni yazılı olarak kilitli. Kültür varsayılan kapalı ve deneysel. Sonuç KISMEN. Rapor: `reports/codex/KULTUR-V3-AGACLAR-SONUC.md`.
+
+Sıra:
+
+1. Kullanıcı kararı: warp, uzak silahlar, kamusal diplomasi / gizlilik ve raporun 6. bölümündeki öteki konular.
+2. Sentezler ve nihai güçler, ardından AI ve dengeleme.
+3. Saha kabulü kullanıcının cihazında; kültür işini bekletmez.
+
+Multiplayer sohbet **askıda**.
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-ÇEKİRDEK (yayın yok) · ortak altyapı ve ilk İnşaat dilimi
 
 `codex/stars-kultur-v3-cekirdek`, taslak PR `codex/stars-saha-materyal-kabul2` (PR #134) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. Kültür yeni oyunda varsayılan kapalı, deneysel bir ayar. Açıkken aylık puan gelir, İnşaat ağacının ilk dört düğümü (I0, I1, IY0, IY1) alınabilir ve habitat bu zincirle açılır. Kalan 73 düğüm ve 15 sentez görünür ama satın alınamaz. Kapalı dünya #134 ile bayt bayt aynı. Sonuç KISMEN: [`KULTUR-V3-CEKIRDEK-SONUC.md`](reports/codex/KULTUR-V3-CEKIRDEK-SONUC.md).
 

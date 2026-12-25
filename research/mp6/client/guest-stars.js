@@ -98,7 +98,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   'commerce','commerceConvoys','commerceNew','commerceRareShow','commercePropose','commerceConvoy','commerceLocate','commercePort','convoyToggle','strategicMapToggle',   /* TİCARET-AĞI.0 (Codex) */
   'portPickStep','portPickDone','portPickCancel','portPickToggle','portPickForm','portPickFormAuto','portPickDeal','portPickDealAuto','portPickGift','portPickGiftAuto',   /* LİMAN-HARİTA-SEÇİM.0: harita liman seçimi yerel görünüm + taslak; karar host'ta */
   'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewBatch','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
-  'cultureOpen','cultureTree','cultureNode','cultureAsk','cultureCancel','cultureBuy','cultureModule','cultureSurvey',   /* KÜLTÜR-V3-ÇEKİRDEK: görünüm + sarmalanan motor çağrıları */
+  'cultureOpen','cultureTree','cultureNode','cultureAsk','cultureCancel','cultureBuy','cultureModule','cultureSurvey','cultureGroup','culturePick','cultureOp',   /* KÜLTÜR-V3-ÇEKİRDEK: görünüm + sarmalanan motor çağrıları */
   'news','shipmentsNews','noteStashAll','bigEmblemsToggle','relayLinksToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
   'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','defenseLayer','defensePage',
   'inboxEmpire','inboxReturn','inboxFederation','deal','dealAdd','dealRm','dealPledgeDays','dealDiscard','dealBack','peace','vsOpen','vsCancel','vsCounter','fedBallot',
@@ -475,9 +475,10 @@ function gate(){
   wrap('startTerraform',terraSend(true));wrap('startGaiaTerraform',terraSend(true));wrap('startColonyTerraform',terraSend(false));
   /* KÜLTÜR-V3-ÇEKİRDEK: ayna bakiyesi / ilerlemesi yerelde değişmez; sonuç host yanıtından kültür ekranına yazılır */
   const cultureSend=(cmd,ok)=>{const cid=send(cmd);if(!cid)return {ok:false,why:'Host bağlı değil; emir gönderilmedi.'};
-    waits[cid]=res=>{const text=res.status==='ok'?ok:why(res);if(cmd.kind==='culture'&&UI._culture){UI._culture.msg=res.status==='ok'?'':text;UI.cultureRender();}
+    waits[cid]=res=>{const text=res.status==='ok'?ok:why(res);if((cmd.kind==='culture'||cmd.kind==='cultureOp')&&UI._culture){UI._culture.msg=res.status==='ok'?'':text;UI.cultureRender();}
       if(res.status==='ok'){try{say(text,'sci');}catch{}}else if(res.code!=='rules:same')toast(text,true);};return {ok:true,pending:true};};
   wrap('cultureAdopt',(o,e,id,rev)=>mine(e)?cultureSend({kind:'culture',node:String(id),rev:rev??cultureView(e).rev},'Benimseme başladı: '+CULTURE_BY_ID.get(id)?.n):NOT_MP);
+  wrap('cultureCommand',(o,e,op,args)=>mine(e)?cultureSend({kind:'cultureOp',op:String(op),args:args||[]},CULTURE_OPS[op]?.did||CULTURE_OPS[op]?.n||'Tamam'):NOT_MP);
   wrap('cultureModuleLoad',(o,e,f)=>mine(e)&&f?cultureSend({kind:'cultureModule',fleet:f.id},'Modül yüklendi'):NOT_MP);
   wrap('cultureSurvey',(o,e,sys,pl)=>mine(e)&&sys&&pl?cultureSend({kind:'cultureSurvey',sys:sys.id,planet:pl.i},'Yörünge Etüdü başladı'):NOT_MP);
   wrap('buildHabitat',(o,e,sys,pl)=>mine(e)&&sys&&pl?!!send({kind:'habitat',sys:sys.id,planet:pl.i}):false);

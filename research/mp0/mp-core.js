@@ -1139,6 +1139,10 @@ function createHost(opts){
     culture:{keys:['kind','node','rev'],check:c=>typeof c.node==='string'&&CULTURE_BY_ID.has(c.node)&&int(c.rev,0,2147483647),locate:()=>({}),why:()=>null,
       roots:e=>[e.res,...(e.culture?[e.culture]:[])],apply:(e,at,c)=>cultureAdopt(e,c.node,c.rev)},
     cultureModule:{keys:['kind','fleet'],check:c=>int(c.fleet,0,2147483647),locate:ownFleet,why:()=>null,roots:(e,{f})=>[e.res,f.ships],apply:(e,{f})=>cultureModuleLoad(e,f)},
+    /* KÜLTÜR-V3-AĞAÇLAR: bütün düğüm komutları tek kapıdan; kural, bedel ve hedef uygulama anında motorda */
+    cultureOp:{keys:['kind','op','args'],check:c=>typeof c.op==='string'&&Object.hasOwn(CULTURE_OPS,c.op)&&Array.isArray(c.args)&&c.args.length<=8&&
+        c.args.every(v=>int(v,0,2147483647)||typeof v==='string'&&/^[a-z_]{1,24}$/.test(v)),
+      locate:()=>({}),why:()=>null,roots:e=>[e.res,...(e.culture?[e.culture]:[])],apply:(e,at,c)=>cultureCommand(e,c.op,c.args)},
     cultureSurvey:{keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,31),
       locate(e,c){const sys=G.sys[c.sys],pl=sys.planets[c.planet];return pl?{sys,pl}:{err:'no-planet'};},
       why:()=>null,roots:e=>[e.res,...(e.culture?[e.culture]:[])],apply:(e,{sys,pl})=>cultureSurvey(e,sys,pl)},

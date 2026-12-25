@@ -28,7 +28,7 @@ test('A4-0 · her materyalde iki yol tanımlı; yol yalnız gezegen sınıfında
  const r=J(h,`(()=>{const out={};for(const k of STRATEGIC_IDS){const m=STRATEGIC[k];out[k]={mine:m.mine,orbit:m.orbit,energy:m.energy,
    colony:strategicDepositPath({strategic:k,t:'${'col'}'}),dead:strategicDepositPath({strategic:k,t:'cor'}),
    mineHabOnly:!!BUILDINGS[m.mine]?.habOnly,orbitTech:STRUCTS[m.orbit]?.tech,mineTech:BUILDINGS[m.mine]?.tech,extract:m.extract};}
-   return {out,structTail:Object.keys(STRUCTS).filter(k=>k!=='yorunge_kalkani'&&k!=='montaj_iskelesi').slice(-3)   /* kalkan SAVUNMA-BORSA-V1'de, iskele KÜLTÜR-V3-ÇEKİRDEK'te sona eklendi; materyal sırası aynı */,buildTail:Object.keys(BUILDINGS).slice(-2)};})()`);
+   return {out,structTail:Object.keys(STRUCTS).filter(k=>k!=='yorunge_kalkani'&&!STRUCTS[k].culture).slice(-3)   /* kalkan SAVUNMA-BORSA-V1'de, kültür yapıları KÜLTÜR-V3'te sona eklendi; materyal sırası aynı */,buildTail:Object.keys(BUILDINGS).slice(-2)};})()`);
  for(const k of KEYS){const x=r.out[k];
   assert.ok(BUILDINGS_HAS(h,x.mine),k+' koloni tesisi yok');assert.ok(x.orbit&&x.energy>0,k+' yörünge tesisi yok');
   assert.deepEqual(x.colony,{kind:'colony',key:x.mine});assert.deepEqual(x.dead,{kind:'orbit',key:x.orbit});
