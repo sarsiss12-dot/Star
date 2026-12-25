@@ -495,6 +495,10 @@ Object.assign(BUILDINGS,{
  iktisat_b:{n:'İktisat Bürosu',c:{min:300,ala:45},up:3,g:{ene:8,ara:2},max:1,tech:'d_accounts',d:'Temel +8 yerel enerji ve +2 bilim; 4,8 enerji/ay bakım (taban 3 × 1,6). Nüfus, işgücü ve uygarlık çarpanları uygulanır. Ticaret stoklarını veya aktarımları değiştirmez.'},
  sinod_e:{n:'Sinod Evi',c:{min:310,ala:50},up:4,g:{etk:2,ara:3},max:1,tech:'d_synod',d:'Temel +2 etki ve +3 bilim; 6,4 enerji/ay bakım (taban 4 × 1,6). Nüfus, işgücü ve uygarlık çarpanları uygulanır.'}
 });
+/* KÜLTÜR-V3-AĞAÇLAR gemileri: silahsız destek. days = tasarımdaki yapım günü; gövde / kalkan / hız tasarımda yok (ÖNERİ). */
+Object.assign(SHIPS,{
+ ykg:{n:'Yedek Komuta Gemisi',ab:'YKG',rng:0,hull:160,sh:50,dmg:0,spd:2.4,cost:{min:240,ala:110},up:16,rol:'destek',sz:2,days:120,culture:'AK3'}
+});
 SHIPS.esk={n:'Taarruz Eskortu',ab:'ESK',rng:1,hull:120,sh:30,dmg:32,spd:3.3,cost:{ala:64},up:13.8,upA:1.5,rol:'sav',sz:2,tech:'x_assault'};
 Object.assign(BUILDINGS,{
  oto_lab:{n:'Otomasyon Laboratuvarı',c:{min:280,ala:50},up:5,g:{ara:10},u:{tuk:1},max:1,tech:'x_automation',d:'Temel +10 bilim; 5 enerji ve 1 tüketim malı bakım. Nüfus/işgücü ve üretim çarpanları uygulanır.'},
@@ -3772,6 +3776,7 @@ const SUPPLY_FLOOR = .40;  // FAZ 54: taban güç (en fazla −%60)
 function isSupplyNode(e, sys){
   if (!sys) return false;
   if (sys.owner === e.id) return true;
+  if (e.culture?.ops && cultureSupplyNode(e, sys)) return true;   /* A1: teslim edilmiş yedek kargo */
   if (typeof claimOf === 'function' && claimOf(sys) === e.id) return true;
   if (sys.owner >= 0){
     const o = G.emps[sys.owner];
@@ -6027,7 +6032,13 @@ Object.assign(STRUCTS,{
   kolek:{n:'Yıldız Kolektör Alanı',ico:'☀',c:{min:900,ala:380},ay:18,on:['star'],g:{ene:32},culture:'IM2',
     d:'Ayda 48 enerji üretir, 16 enerji bakım ister. En çok 30 enerjisi bu sistemdeki kültür komutlarına ayrılabilir.'},
   havuz:{n:'Yörünge Gemi Havuzu',ico:'⌂',c:{min:540,ala:240},ay:14,on:['sys'],g:{ene:-20},culture:'IM3',
-    d:'Kendi tersanenin sistemindeki bir ağır gemi siparişini ek yuvada üretir. Ayda 20 enerji.'}
+    d:'Kendi tersanenin sistemindeki bir ağır gemi siparişini ek yuvada üretir. Ayda 20 enerji.'},
+  ikmal_depo:{n:'İkmal Deposu',ico:'▧',c:{min:220,ala:80},ay:8,on:['sys'],g:{ene:-7},culture:'A1',
+    d:'Cepheye yedek kargo yollar. Kargo yolda düşman filosuna yakalanırsa kaybolur. Ayda 7 enerji.'},
+  komuta_isk:{n:'Komuta İskelesi',ico:'⚑',c:{min:340,ala:180},ay:10,on:['sys'],g:{ene:-16},culture:'AT2',
+    d:'En çok üç kendi filonu aynı sisteme aynı günde ulaştırır. Ayda 16 enerji.'},
+  bolge_ist:{n:'Bölge Kontrol İstasyonu',ico:'⛨',c:{min:260,ala:130},ay:10,on:['sys'],g:{ene:-10},culture:'AK0',
+    d:'Buradaki boş silahlı filoların en çok üç sistemini kendiliğinden korumaya alır. Ayda 10 enerji.'}
 });
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}

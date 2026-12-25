@@ -3222,7 +3222,7 @@ const UI = {
       if(shipments.length)h+='<details class="dcDetails"><summary>Bu tersanenin sevkiyatları · '+shipments.length+'</summary>'+shipments.map(f=>this.shipmentRow(f)).join('')+'</details>';
       h += `<div class="act2">`;
       for (const k in SHIPS){
-        if (SHIPS[k].crisisOnly||SHIPS[k].strategic&&!G.cfg.strategic) continue;
+        if (SHIPS[k].crisisOnly||SHIPS[k].strategic&&!G.cfg.strategic||SHIPS[k].culture&&!cultureHas(e,SHIPS[k].culture)) continue;
         const d = SHIPS[k];
         const access = shipBuildAccess(e, k);
         const locked = !access.ok;
