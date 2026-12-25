@@ -1,0 +1,35 @@
+  ↳ {"acik":61,"kilitli":31}
+✓ P0-1 · her düğüm ya açık ya da nedeni yazılı kilitli; kilitlinin bağımlısı da kilitli; ret iz bırakmaz
+  ↳ {"D0":["Muhteşem Xel'Naga Otoritesi","Savaşta · barış için iki tarafın imzası gerekir"],"A0":["Birinci","Orrnex · ikmal %100 · ikmal noktasında"]}
+✓ P0-2 · salt okunur girişler (E0, A0, B0, D0, S0) gerçek veriyi gösterir, dünyaya ve RNG'ye dokunmaz
+✓ P0-3 · olay ödülleri: yalnız gerçek araştırma, olgun kolonide biten bina ve ilk uzay yapısı; anahtar bir kez, ay tavanı 8
+✓ E1 · yedek uç: asıl liman düşünce yalnız kendi ucu değişir; tek ödeme; geçersiz uç reddedilir; sefer yedekten teslim edilir
+✓ EF0 · Üretim Taahhüdü yalnız gerçek aylık net üretimi ayırır; sefer çıkınca biter, kapanınca mal döner; toplam korunur
+  ↳ {"enerji":14.399999999999999}
+✓ EF1 · vardiya: yalnız enerji krizinde seçili koloninin laboratuvarı durur ve enerji harcamaz; sanayi ve net tablo aynı kuralı okur
+✓ EF2 · döküm: girdi bir kez, 90 gün sonra tek teslim; çatışmada bekler; tesis düşerse parti yitirilir
+✓ EF3 · rezerv: ayda en çok 120, bir kez geri açılır, harcanabilir stokta görünmez; saha düşerse kaybolur; kayıt bozulursa reddedilir
+✓ IY2 · acil stok: türün tükettiği kaynak ayrı depoda; tek açılış; abluka ve düğüm kaybı
+✓ IY3 · Yaşam Dairesi: habitat sınırı 5 → 10 ve bir yuva; yalnız bir habitat; daire düşerse geri döner
+✓ IM0 · zincir etüdü iki ayrı hedefi doğrular; haddehane, kolektör ve havuz yalnız etütlü hedefe; hedef bitince tüketilir
+✓ IM1 · proje parçası: gemideki parça sonraki yapıyı, gövde parçası sonraki siparişi 12 Alaşım ucuzlatır ve bir kez tüketilir
+✓ IM2 · güç tahsisi enerji yaratmaz: ay başında ayrılır, yerel komutta harcanır, artanı döner
+✓ IM3 · gemi havuzu: ağır sipariş ek yuvada; tersane yuvası boşalır; ablukada durur, tesis düşerse olağan sıraya döner
+  ↳ {"gun":39,"kalan":66.4}
+✓ A1 · yedek kargo fiziksel yol alır; ulaşmadan ikmal yok; ulaşınca ikmal düğümü, filo bakımıyla tükenir; pusuda kaybolur
+  ↳ {"oncusuz_ay":6,"oncu_garnizon":3.2}
+✓ AT0 · öncü grubu: ordu yokken son direniş korunur, 18 ay sınırı işlemez; öncüsüz aynı kuşatmada koloni bombardımanla düşer
+  ↳ {"plan":3.135451505016718,"fark":0}
+✓ AT2 · zamanlanmış harekât: farklı uzaklıktaki iki filo aynı günlerde varır; yetkisiz filo ve 90 gün üstü yol reddedilir
+✓ AK0 + AK3 · bölgesel savunma: istasyondaki boş filo kendiliğinden bağlanır; istasyon düşünce emir durur; yedek komutan 45 gün sürdürür
+✓ B1 · saha deneyi: gemi istasyonda 30 gün kalmalı; ayrılırsa rapor yok; rapor tek ve tarihli
+✓ BE0 · alan ölçümü gerçek bilim gelirini emer, kamusal araştırma o ay ilerlemez; 1550 bilimde biter, artan bilim dallara döner
+  ↳ {"normal":4,"yayicili":1.3333333333333335}
+✓ BE1 + BE2 · alan yükü gerçek stratejik malzeme ister; yayıcı düşman kolonisinin aylık kalkan toparlanmasını etkin gün oranında keser
+✓ BS0 · sentetik montaj: tek ödeme, 90 gün, nüfus sınırı; sentetik birim yiyecek yerine enerji tüketir; hedef nüfus kendiliğinden başlatır
+✓ BS2 · nanobot bakımı: ayda en çok 100 gövde, gerçek malzeme; malzeme bitince kısmi; yalnız aynı sistem ve kendi filosu
+  ↳ {"gorus":"Şu an gördüğün, tanıdığın bir devletin sistemini seç"}
+✓ S1 · inceleme boş ajan, büro ve canlı görüş ister; ajan 60 gün bağlanır; tarihli tesis kaydı bırakır
+✓ SM0 + SM1 · ağ ve tesis aksatma: liman 45 gün gerçek liman sayılmaz, tersane durur; yakalanma, ilişki ve mağdur kaydı runOp zinciriyle aynı
+✓ SM3 · soruşturma en eski çözülmemiş izi açar ve sahte kanıtı işaretler; yerleştireni söylemez
+GEÇEN: 26 KALAN: 0

@@ -1,0 +1,7 @@
+  ↳ 48 yol + 10 kardeş ret
+✓ L1 gerçek emirle iki yol: ikinci giriş ödenince öteki dört yolun 48 düğümü, uzmanlaşma ödenince kardeş dallar kapanır; benimseme bitince de aynı
+✓ L2 aynı anda gelen emirler: gün ilerlemeden art arda iki emir; ilki kabul, ikincisi iz bırakmaz; tekrar iletilen kabul bir kez öder; oyuncular birbirini etkilemez
+✓ L3 kötü emirler: bilinmeyen düğüm, eksik / bozuk sürüm, başka devlet, sentez ve ek alan reddedilir
+✓ L4 misafirin kendi dünyası her düğümde host ile aynı kararı ve nedeni verir; başka oyuncunun seçimi gitmez
+✓ L5 paket: bekleyen uzmanlaşma yeni host'ta kilidi korur ve aynı gün biter; bütünlüğü yeniden hesaplanmış üç yollu / iki uzmanlaşmalı paket reddedilir
+GEÇEN: 5 KALAN: 0

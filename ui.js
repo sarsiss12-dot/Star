@@ -11897,7 +11897,7 @@ UI.cultureNodeHtml=function(x,style){
   return `<button class="cuNode ${state}${s.node===x.id?' sel':''}" data-a="cultureNode" data-x="${x.id}" aria-pressed="${s.node===x.id}" style="${style}"><b>${esc(x.n)}</b><small>${foot}</small></button>`;
 };
 UI.cultureTreeHtml=function(tree){
-  const W=104,H=48,PX=118,PY=56,TOP=22,nodes=CULTURE_NODES.filter(x=>x.tree===tree),specs=[...new Set(nodes.map(x=>x.spec).filter(Boolean))],pos={};
+  const W=110,H=48,PX=118,PY=56,TOP=22,nodes=CULTURE_NODES.filter(x=>x.tree===tree),specs=[...new Set(nodes.map(x=>x.spec).filter(Boolean))],pos={};
   const height=TOP+specs.length*(PY*2+TOP)-8;
   for(const x of nodes){
     const row=specs.indexOf(x.spec),n=+x.id.at(-1),base=TOP+row*(PY*2+TOP);

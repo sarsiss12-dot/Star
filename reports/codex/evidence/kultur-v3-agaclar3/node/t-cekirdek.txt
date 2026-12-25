@@ -1,0 +1,23 @@
+  ↳ {"live":["E0","E1","ET0","ET1","ET2","ET3","EF0","EF1","EF2","EF3","A0","A1","AT0","AT1","AT2","AT3","AK0","AK1","AK2","AK3","B0","B1","BB0","BB1","BB3","BE0","BE1","BE2","BE3","BS0","BS1","BS2","BS3","I0","I1","IY0","IY1","IY2","IY3","IM0","IM1","IM2","IM3","D0","D1","DA0","DA1","DA2","DA3","DH0","DH1","DH2","S0","S1","SH0","SH1","SH2","SM0","SM1","SM2","SM3"],"tasarim":true}
+✓ T1 · katalog tasarımla birebir: 6 ağaç, 13 uzmanlaşma, 77 düğüm, 15 sentez, 13 nihai güç; doğrulayıcı temiz
+✓ T2 · doğrulayıcı döngü, eksik önkoşul, çift kimlik, geçersiz bedel, çakışan uzmanlaşma ve çift sentezi reddeder
+✓ T3 · gelir formülü tasarımın kontrol değerlerini verir; olgun koloni yoksa 0; yeni koloni 12 ay bekler
+✓ T4 · satın alma: yetersiz puan, eksik önkoşul, uygulanmamış düğüm, bayat ve çift emir reddedilir; ret hiçbir şeyi değiştirmez
+✓ T5 · kilitler (şema düzeyi, bütün düğümler test için açık): en çok iki yol, yol başına bir uzmanlaşma, nihai güç, sentez
+  ↳ {"info":"Fizibilite: kendi sistemin · ulaşım ~2 gün (2 atlama) · işletme enerjisi yok · inşaat 270 gün · toplam ~272 gün"}
+✓ T6 · I0 fizibilite yalnız benimseyene; I1 Montaj İskelesi ve Modül: bir kez ödenir, bir projede tüketilir
+✓ T7 · habitat zinciri: IY1 öncesi kilit; etüt, araştırma, yerinde gemi ve 12 ay gerekir; tek ödeme; gemi ayrılınca iş durur
+✓ T8 · doldurulan gezegende iş kapanır ve koloni ezilmez; AI habitat ve iskele kuramaz, kültür satın almaz
+✓ T9 · bildirim: düğüm başına bir uygunluk kartı, ayda en çok bir; tamamlanma kartı; başka devletin olayı görünmez
+  ↳ {"k":"emps[0].culture.k","out":"emps[0].culture.out","jobs":"emps[0].culture.jobs","req":"emps[0].culture.req","id":"emps[0].culture.done","own":"emps[0].culture.own","work":"emps[0].culture.work"}
+✓ T10 · kayıt: ortasında kaydedilen benimseme, etüt ve modül aynı sürer; bozuk kültür kaydı reddedilir, dünya değişmez
+  ↳ {"sistem":100,"k":90,"in":90,"grow":0}
+✓ T11-100 · doğal galakside puan muhasebesi: her ay gelir toplamı = in, k = in − out; kayıt / yükleme sonrası aynı dünya
+  ↳ {"sistem":500,"k":24,"in":24,"grow":0}
+✓ T11-500 · doğal galakside puan muhasebesi: her ay gelir toplamı = in, k = in − out; kayıt / yükleme sonrası aynı dünya
+  ↳ {"fark":["events"]}
+✓ T12 · kültür açık ama seçim yapılmamış dünya, kültür alanları dışında kapalı dünyayla aynı (Save8 + RNG, 12 ay)
+✓ T13-100/404 · kültür kapalı dünya PR #134 ile her ay Save8 ve RNG olarak aynı (24 ay)
+✓ T13-100/23 · kültür kapalı dünya PR #134 ile her ay Save8 ve RNG olarak aynı (24 ay)
+✓ T13-500/23 · kültür kapalı dünya PR #134 ile her ay Save8 ve RNG olarak aynı (6 ay)
+GEÇEN: 16 KALAN: 0
