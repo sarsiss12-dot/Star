@@ -83,10 +83,11 @@ test('H1 · habitat: 340 Mineral, 90 Alaşım; başlangıç sınırı 5 ve 60 ay
  const h=cult();h.run(HAB+GRANT);
  const o=J(h,`(()=>{const out={bedel:BUILDINGS.habitat.c,ilk:[HP.col.cap,HP.col.pop],bina:{...HP.col.b}};out.aylar=[];for(let m=0;m<60;m++)out.aylar.push(ay());
   empireIncome(E);const a=E.inc.ene;HP.hab=false;empireIncome(E);const b=E.inc.ene;HP.hab=true;empireIncome(E);out.ene=[a-b,E.inc.ene-a];
-  grant('BS0');grant('IY3');(HS.built||(HS.built={})).montaj_tes=0;G._structAt=-1;out.montaj=[mont(),mont(),mont(),same(()=>({code:mont()}))];ring(true);ay();out.daire=[HP.col.cap,mont(),mont(),mont(),mont(),mont(),mont()];return out;})()`);
+  out.buyume=Math.floor(HP.col.pop);HP.col.pop=2;HP.col.grow=0;grant('BS0');grant('IY3');(HS.built||(HS.built={})).montaj_tes=0;G._structAt=-1;out.montaj=[mont(),mont(),mont(),same(()=>({code:mont()}))];ring(true);ay();out.daire=[HP.col.cap,mont(),mont(),mont(),mont(),mont(),mont()];return out;})()`);
  assert.deepEqual(o.bedel,{min:340,ala:90});assert.deepEqual(o.ilk,[5,2]);assert.deepEqual(o.bina,{santral:1});assert.ok(o.aylar.every(x=>x[0]===5));assert.deepEqual(o.ene,[0,0]);
  assert.deepEqual(o.montaj,[3,4,5,'Gezegen nüfus sınırında yer yok']);assert.deepEqual(o.daire,[10,6,7,8,9,10,'Gezegen nüfus sınırında yer yok']);
- return {dogalBuyume60Ay:o.aylar.at(-1)[1]-2};
+ /* KÜLTÜR-V3-AĞAÇLAR-3 kararı: habitat artık doğal büyür (önce 60 ayda 2'de kalıyordu) */
+ assert.equal(o.buyume,5);return {dogalBuyume60Ay:o.buyume-2};
 });
 test('H2 · eski habitatta 7 nüfus silinmez ve taşınmaz; daire 10 yapar; daire düşünce 10 nüfus kalır; kayıt aynı sürer',()=>{
  const h=cult();h.run(HAB+GRANT+`HP.col.cap=7;HP.col.pop=7;`);

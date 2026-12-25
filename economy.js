@@ -609,7 +609,7 @@ function economyTick(init,reachReady=false){
         const foodBonus = clamp((foodRatio - .5) * .3, -.25, .20);
         /* FAZ 52: fizyoloji büyüme katsayısı (litoit −%25, kuş +%10) */
         const phG = (typeof physioOf === 'function') ? (physioOf(e).growMul || 0) : 0;
-        col.grow += .30 * (1 + e.mods.growMul + phG + (fg.growMul||0) + clinic + foodBonus) * (hab/70) * clamp(col.stab/60, .3, 1.25);
+        col.grow += .30 * (1 + e.mods.growMul + phG + (fg.growMul||0) + clinic + foodBonus) * (cultureHabitatLife(pl,hab)/70) * clamp(col.stab/60, .3, 1.25);
         if (col.grow >= 1){ col.grow -= 1; col.pop++; }
       } else if (e.crisis === 'yiyecek' || e.crisis === 'mineral'){
         col.grow -= .25;
@@ -5626,6 +5626,10 @@ function cultureRing(e,pl){
 /* Habitat sınırı. Kültür dünyasında temel 5, çalışan Yaşam Dairesiyle 10 (tasarımın bitiş değeri); kapalı dünyada eski 7.
    Sınırın altına inen eski habitatta nüfus silinmez, yalnız büyüme durur. */
 function cultureHabitatCap(e,pl){ return cultureOn()?cultureRing(e,pl)?10:5:7; }
+/* KÜLTÜR-V3-AĞAÇLAR-3: habitat kapalı yaşam alanıdır; doğal büyüme alttaki gezegenin yaşanabilirliğini okumaz. 70 = büyüme formülünün
+   nötr değeri (çarpan 1). Tür, gıda, istikrar, kriz ve nüfus sınırı kuralları aynı kalır. Kapalı dünyada eski kural sürer. */
+const CULTURE_HABITAT_LIFE=70;
+function cultureHabitatLife(pl,hab){ return pl.hab&&cultureOn()?CULTURE_HABITAT_LIFE:hab; }
 /* Kültür yapılarının yer koşulu (structPlacementIssue çağırır) */
 const CULTURE_CHAIN={hadde:'IM1',kolek:'IM2',havuz:'IM3'};
 function cultureSiteIssue(e,sys,key){
