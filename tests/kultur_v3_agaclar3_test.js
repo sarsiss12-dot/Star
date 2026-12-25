@@ -132,4 +132,52 @@ test('ET3 · teminat: iki taraf 30 Etki; gerçek konvoy kaybında gönderenden a
   tick(4);const v=G.commerce.convoys.find(v=>v.e===0);Commerce.finish(v,'destroyed','test');tick(1);out.kayip=e();tick(3);out.birKez=e();out.sabit=sum()===t0;round();Commerce.cancel(c.id,E);tick(1);out.iade=e();out.sonuc=[sum()===t0,!E.culture.ops];return out;})()`);
  assert.deepEqual(o,{yatan:[470,470],kayip:[470,480],birKez:[470,480],sabit:true,iade:[490,510],sonuc:[true,true]});
 });
+
+/* ---- P4 askerî ve perde ---- */
+const MIL=`E.contact[1]=A.contact[0]=true;E.war[1]=A.war[0]=true;for(const e of [E,A]){e.dead=false;e.wild=false;}warLedgerOpen(0,1,null);G.fleets=[];
+ function foeSys(s,b={}){G.sys[s].owner=1;G.sys[s].nest=null;G.sys[s].ruin=null;G.sys[s].built=b;const T=G.sys[s].planets[0];T.owner=1;T.col=JSON.parse(JSON.stringify(G.sys[0].planets[0].col));Object.assign(T.col,{e:1,pop:8,stab:60,shield:0,garrison:400});A.colonies=[{s,p:0}];A.home=s;return T;}
+`;
+const mil=(...ids)=>{const h=cult(...ids);h.run(MIL);return h;};
+test('AT1 · yük gerçek muharebede tek yapıya, donanmanın yörüngeye ulaşan ateşi kadar ek hasar verir; bir kez; gemi ya da hedef yoksa yük geri gelir',()=>{
+ const h=mil('AT1');
+ const o=J(h,`(()=>{const out={};const T=foeSys(6,{platform:1,yorunge_kalkani:1});out.gemi=[SHIPS.ksg.cost,SHIPS.ksg.days,SHIPS.ksg.up,SHIPS.ksg.upA];const k=newFleet(E,6,[{c:'ksg'}],'Kuşatma');out.yalniz=same(()=>op('ksg_yuk',k.id,'platform'));const f=newFleet(E,6,Array.from({length:6},()=>({c:'kor'})),'Donanma');
+  out.olmayan=same(()=>op('ksg_yuk',k.id,'notron_kale'));out.bedel=spent(()=>op('ksg_yuk',k.id,'yorunge_kalkani'));out.cift=same(()=>op('ksg_yuk',k.id,'platform'));const w=E.culture.ops;round();
+  const D=()=>Object.entries(G.sys[6].orbitDamage||{}).reduce((n,x)=>n+x[1],0),hits=[];const seed=RND_STATE;const fire=()=>{RND_STATE=seed;G.sys[6].orbitDamage=undefined;delete G.sys[6].orbitDamage;for(const x of G.fleets)for(const s of x.ships)s.h=1;battleRound(G.sys[6],0,G.fleets.filter(x=>x.e===0),1,[],0,1);return {...G.sys[6].orbitDamage};};
+  for(const x of G.fleets)x.combat=2;out.yuklu=fire();out.harcandi=!E.culture.ops;for(const x of G.fleets)x.combat=2;out.yuksuz=fire();out.D=D();
+  must('ksg_yuk',k.id,'platform');const r=[E.res.ene,E.res.ala];delete G.sys[6].built.platform;quiet(1);out.iade=[E.res.ene-r[0],E.res.ala-r[1],!E.culture.ops];
+  G.sys[6].built={};for(const x of G.fleets)x.combat=0;T.col.shield=20;T.col.b.kale=2;const g=()=>{T.col.shield=20;invasionTick();return 20-T.col.shield;};out.duz=g();must('ksg_yuk',k.id,'gezegen',T.i);out.ekli=g();out.bitti=!E.culture.ops;return out;})()`);
+ assert.deepEqual(o.gemi,[{ala:170,min:170},150,28,4]);assert.ok(o.yalniz&&o.olmayan&&o.cift);assert.deepEqual(o.bedel,{ene:40,ala:12});assert.equal(o.harcandi,true);
+ const t=x=>Object.values(x).reduce((a,b)=>a+b,0);assert.ok(o.yuklu.yorunge_kalkani>(o.yuksuz.yorunge_kalkani||0));assert.ok(t(o.yuklu)<=2*t(o.yuksuz)+1e-6&&t(o.yuklu)>t(o.yuksuz),JSON.stringify([o.yuklu,o.yuksuz]));assert.deepEqual(o.iade,[40,12,true]);
+ const net=o.ekli-o.duz;assert.ok(net>0,JSON.stringify(o));assert.equal(o.bitti,true);return {yorunge:[t(o.yuksuz),t(o.yuklu)],kalkan:[o.duz,o.ekli]};
+});
+test('AT3 · Geçici Depo: yalnız fetihten önceki gerçek kuşatmada ikmal; ayda 10 Enerji; 90 gün; A1 stokuyla toplanmaz ve onu harcamaz; kuşatma kalkınca düşer',()=>{
+ const h=mil('AT3','A1');
+ const o=J(h,`(()=>{const out={};foeSys(6);const f=newFleet(E,6,[{c:'kor'},{c:'kor'}],'Cephe'),N=()=>isSupplyNode(E,G.sys[6]);out.once=N();out.bos=same(()=>op('depo',5));cultureOpAdd(E,{t:'ikmal',s:6,n:50});out.a1=same(()=>op('depo',6));delete E.culture.ops;
+  out.bedel=spent(()=>op('depo',6));out.ikmal=N();out.cift=same(()=>op('depo',6));round();const e=E.res.ene;cultureOpAdd(E,{t:'ikmal',s:6,n:50});cultureOpsMonth(E,E.culture);out.ay=[e-E.res.ene,cultureOps(E,'ikmal')[0].n];cultureOpEnd(E,cultureOps(E,'ikmal')[0]);
+  quiet(89);out.surer=N();quiet(2);out.doldu=N();must('depo',6);f.sys=5;quiet(1);out.dustu=N();f.sys=6;must('depo',6);G.sys[6].owner=0;quiet(1);out.fetih=!E.culture.ops;return out;})()`);
+ assert.deepEqual([o.once,o.ikmal,o.surer,o.doldu,o.dustu,o.fetih],[false,true,true,false,false,true]);assert.ok(o.bos&&o.cift);assert.match(o.a1,/A1/);assert.deepEqual(o.bedel,{min:100,ene:40});assert.deepEqual(o.ay,[10,50]);
+});
+test('AK1 · canlı görüş, gerçek savaş ve destekleyecek savunma şart; 15 gün; ham hasar bir turluk savunma ateşinin üçte birini aşmaz; görüş / barış / hareket atışı durdurur; bedel yalnız atışta',()=>{
+ const h=mil('AK1');
+ const o=J(h,`(()=>{const out={},S=G.sys[0],n=S.lanes[0];for(const s of [0,n]){G.sys[s].nest=null;G.sys[s].ruin=null;}G.sys[n].owner=0;const f=newFleet(A,n,Array.from({length:4},()=>({c:'kru'})),'Akın');updateVision();out.yok=same(()=>op('top',0,f.id));put(0,'yildiz_topu');out.savunmasiz=same(()=>op('top',0,f.id));const d=newFleet(E,n,Array.from({length:6},()=>({c:'kru'})),'Savunma');updateVision();
+  const far=G.sys.find(s=>s.id!==0&&s.id!==n&&!S.lanes.includes(s.id));f.sys=far.id;newFleet(E,far.id,[{c:'kor'}],'Uzak');updateVision();out.uzak=same(()=>op('top',0,f.id));f.sys=n;updateVision();
+  const r0={...E.res};must('top',0,f.id);out.hazirlik=Object.keys(r0).every(k=>r0[k]===E.res[k]);out.tek=same(()=>op('top',0,f.id));round();quiet(14);out.erken=E.res.ene===r0.ene;const hull=()=>f.ships.reduce((n,s)=>n+maxHull(s.c,A)*s.h,0),h0=hull(),power=sideStats(E,[d],A,1).dmg+orbitDefenseAlive(G.sys[n],0)*.08,m=warLedgerFind(0,1).metrics.map(x=>x.damageDealt+x.damageTaken),rr=warLedgerFind(0,1).metrics[0].rounds;quiet(1);
+  out.bedel=[r0.ene-E.res.ene,r0.ala-E.res.ala];out.hasar=h0-hull();out.tavan=power/3;out.defter=warLedgerFind(0,1).metrics.map((x,i)=>x.damageDealt+x.damageTaken-m[i]);out.tur=warLedgerFind(0,1).metrics[0].rounds-rr;out.sahip=G.sys[n].owner;out.bitti=!E.culture.ops;
+  const e=E.res.ene;must('top',0,f.id);f.sys=far.id;quiet(1);out.gitti=[!E.culture.ops,E.res.ene===e];f.sys=n;updateVision();must('top',0,f.id);makePeace(E,A,undefined,{force:true,quiet:true});quiet(1);out.baris=[!E.culture.ops,E.res.ene===e];return out;})()`);
+ assert.match(o.yok,/Yıldız Topu/);assert.match(o.savunmasiz,/savunman yok/);assert.match(o.uzak,/menzil/);assert.equal(o.hazirlik,true);assert.ok(o.tek);assert.equal(o.erken,true);assert.deepEqual(o.bedel,[65,16]);
+ assert.ok(o.hasar>0&&o.hasar<=o.tavan+1e-6,JSON.stringify([o.hasar,o.tavan]));assert.ok(o.defter.every(x=>Math.abs(x-o.hasar)<1e-6));assert.equal(o.tur,0);assert.equal(o.sahip,0);assert.equal(o.bitti,true);assert.deepEqual(o.gitti,[true,true]);assert.deepEqual(o.baris,[true,true]);return {hasar:o.hasar,tavan:o.tavan};
+});
+test('AK2 · ikinci sıçrama yalnız aradaki çalışan kendi rölesiyle; yıldız kapısı sayılmaz; 95 Enerji ve 22 Alaşım; hedef başına en çok iki top',()=>{
+ const h=mil('AK1','AK2');
+ const o=J(h,`(()=>{const out={};let a,m,t;for(const s of G.sys){const x=G.sys[s.lanes.find(i=>G.sys[i].lanes.length>1)],y=x&&x.lanes.find(i=>i!==s.id&&!s.lanes.includes(i));if(y!==undefined){a=s.id;m=x.id;t=y;break;}}for(const s of G.sys){s.nest=null;s.ruin=null;s.owner=-1;}
+  for(const s of [a,m,t])G.sys[s].owner=0;put(a,'yildiz_topu');const f=newFleet(A,t,[{c:'kru'},{c:'kru'}],'Akın');newFleet(E,t,Array.from({length:4},()=>({c:'kru'})),'Savunma');G.sys[a].built.kapi=0;G.sys[t].built={kapi:0};updateVision();out.kapi=same(()=>op('top',a,f.id));put(m,'ates_role');out.hop=cultureGunHop(E,a,t);
+  const r=[E.res.ene,E.res.ala];must('top',a,f.id);quiet(15);out.bedel=[r[0]-E.res.ene,r[1]-E.res.ala];const near=G.sys[t].lanes.slice(0,3);out.komsu=near.length;const guns=[t,m];for(const s of guns)put(s,'yildiz_topu');must('top',a,f.id);must('top',m,f.id);out.uc=same(()=>op('top',t,f.id));round();G.sys[m].built.ates_role=undefined;delete G.sys[m].built.ates_role;quiet(1);out.kalan=cultureOps(E,'top').map(w=>w.s===m);return out;})()`);
+ assert.match(o.kapi,/menzil/);assert.equal(o.hop,2);assert.deepEqual(o.bedel,[95,22]);assert.match(o.uc,/en çok iki/);assert.deepEqual(o.kalan,[true]);
+});
+test('BE3 · perde yalnız kendi sisteminde, yalnız etkin günlerde Alan Yayıcısını siler; özel materyal kapalıysa kilitli',()=>{
+ const h=mil('BE3');
+ const o=J(h,`(()=>{const out={kapali:cultureLockText('BE3')};G.cfg.strategic=true;out.acik=cultureLockText('BE3');chain('BE2',A);G.day=600;const c=G.sys[0].planets[0].col;c.b.kale=3;E.res.ene=9000;const gain=()=>{c.shield=0;groundTick();return c.shield;};out.normal=gain();cultureOpAdd(A,{t:'yayici',s:0,f:1,a:600,b:620});out.yok=same(()=>op('perde',0));put(0,'perde_tesisi');
+  G.day=630;out.alan=gain();G.day=610;out.bedel=spent(()=>op('perde',0));out.cift=same(()=>op('perde',0));round();G.day=630;out.yari=gain();cultureOps(E,'perde')[0].s=1;out.baska=gain();return out;})()`);
+ assert.match(o.kapali,/Özel materyaller/);assert.equal(o.acik,'');assert.deepEqual(o.bedel,{ene:45});assert.ok(o.yok&&o.cift);assert.equal(o.normal,4);assert.ok(Math.abs(o.alan-4/3)<1e-9);assert.ok(Math.abs(o.yari-8/3)<1e-9);assert.equal(o.baska,o.alan);
+});
 S.end();

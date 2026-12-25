@@ -33,7 +33,7 @@ test('L2 aynı anda gelen emirler: gün ilerlemeden art arda iki emir; ilki kabu
   assert.equal(h.run('B.culture.jobs.length'),0);ret(()=>buy('B','S0'),/iki ana yolun (Bilim ve Askerî|Askerî ve Bilim)/);});
 test('L3 kötü emirler: bilinmeyen düğüm, eksik / bozuk sürüm, başka devlet, sentez ve ek alan reddedilir',()=>{
   for(const x of [{node:'ZZ9',rev:1},{node:'B2',rev:1},{node:'A1'},{node:'A1',rev:-1},{node:'A1',rev:'1'},{node:['A1'],rev:1},{node:'__proto__',rev:1},{node:'A1',rev:1,empire:3},{node:'A1',rev:1,tree:'askeri'}])ret(()=>err(cmd('B',{kind:'culture',...x})),/^bad-params/);
-  ret(()=>buy('B','X06'),/Hazır değil|Gerekli/);ret(()=>buy('B','X07'),/Kalıcı kapalı: seçtiğin ana yollar/);ret(()=>buy('B','A1',99),/değişti/);ret(()=>buy('B','AK1'),/Hazır değil: Uzak silah/);});
+  ret(()=>buy('B','X06'),/Hazır değil|Gerekli/);ret(()=>buy('B','X07'),/Kalıcı kapalı: seçtiğin ana yollar/);ret(()=>buy('B','A1',99),/değişti/);ret(()=>buy('B','AK4'),/Hazır değil: Nihai/);});
 test('L4 misafirin kendi dünyası her düğümde host ile aynı kararı ve nedeni verir; başka oyuncunun seçimi gitmez',()=>{
   for(const [i,e] of [[1,'B'],[3,'C']]){const g=runtime({root:ROOT});g.sb.S=h.run(`JSON.stringify(mir(${i}))`);assert.equal(g.run('deserialize(S)'),true,JSON.stringify(g.run('saveLoadReject()')));
     const q=x=>`[...CULTURE_BY_ID.keys()].map(id=>[id,cultureQuote(${x},id).blockers])`;assert.deepEqual(J(g,q('G.p')),J(h,q(e)));assert.equal(g.run('G.emps.slice(1).some(e=>e&&e.culture)'),false);}});

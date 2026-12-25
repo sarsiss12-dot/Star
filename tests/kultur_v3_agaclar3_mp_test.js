@@ -31,6 +31,7 @@ test('M2 · gizlilik: bekleyen öneri, paylaşılan inceleme ve sahte iz yalnız
   assert.equal(op('B','guvence_oner',1,0),'ok');h.run("cultureOpAdd(B,{t:'kayit',s:5,d:Math.floor(G.day),x:[]});G.sys[5].owner=2;B.hitLog=[{t:0,k:'sabotaj',by:4,framed:3,caught:false,known:true}];");
   assert.equal(op('B','paylas',5,3),'ok');const c=J(h,'mir(3)').emps[0],b=J(h,'mir(1)').emps[0];
   assert.equal(c.mpCultureAsk,undefined);assert.equal(c.mpCultureShared.length,1);assert.deepEqual(c.mpCultureTrail,[{a:1,b:4,t:0}]);assert.equal(b.mpCultureTrail,undefined);assert.equal(JSON.stringify(b.hitLog).includes('framed'),false);assert.equal(b.mpCultureShared,undefined);
+  h.run("cultureOpAdd(B,{t:'kargo',s:0,p:[1,0],left:5})");assert.deepEqual(J(h,'mir(1)').emps[0].culture.ops.find(w=>w.t==='kargo').p,[1,0]);h.run("cultureOpEnd(B,B.culture.ops.find(w=>w.t==='kargo'))");   /* A1: p sistem yoludur, numara değişmez */
   for(const i of [1,3]){const g=guest(i),raw=JSON.stringify(J(h,`mir(${i})`).emps.slice(1));assert.equal(/culture|kayit|guvence/.test(raw),false);assert.equal(g.run('G.emps.slice(1).some(e=>e&&e.culture)'),false);}
   assert.equal(op('C','hipotez',1,4,0),'ok');const w=J(h,'mir(3)').emps[0].culture.ops.find(w=>w.t==='hipotez');assert.deepEqual([w.e,w.vic,w.p.includes(3)],[4,1,true]);assert.equal(h.run("C.culture.ops.find(w=>w.t==='hipotez').p.includes(0)"),true);
 });
