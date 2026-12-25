@@ -180,4 +180,48 @@ test('BE3 · perde yalnız kendi sisteminde, yalnız etkin günlerde Alan Yayıc
   G.day=630;out.alan=gain();G.day=610;out.bedel=spent(()=>op('perde',0));out.cift=same(()=>op('perde',0));round();G.day=630;out.yari=gain();cultureOps(E,'perde')[0].s=1;out.baska=gain();return out;})()`);
  assert.match(o.kapali,/Özel materyaller/);assert.equal(o.acik,'');assert.deepEqual(o.bedel,{ene:45});assert.ok(o.yok&&o.cift);assert.equal(o.normal,4);assert.ok(Math.abs(o.alan-4/3)<1e-9);assert.ok(Math.abs(o.yari-8/3)<1e-9);assert.equal(o.baska,o.alan);
 });
+/* ---- P5 warp ---- */
+const WARP=`E.techs.f_sensor=1;for(const s of G.sys){s.nest=null;s.ruin=null;if(s.id){for(const p of s.planets){p.col=null;p.owner=-1;}s.owner=-1;s.built={};}}Object.assign(G.sys[10],{x:0,y:75});Object.assign(G.sys[11],{x:0,y:115});G.fleets=[];const D=cultureWarpUnit(E),S0=G.sys[0];
+ function fly(n){const out=[];for(let i=0;i<n*2;i++){G.day+=.5;stepFleets(.5);cultureTick(.5);}}
+ const far=(a,b)=>G.sys.filter(s=>s.id!==0&&!S0.lanes.includes(s.id)&&dist(S0,s)/D>a&&dist(S0,s)/D<=b).sort((x,y)=>dist(S0,x)-dist(S0,y));
+ function eye(s){return newFleet(E,s,[{c:'bil'}],'Göz');}`;
+const warp=(...ids)=>{const h=cult(...ids);h.run(WARP);return h;};
+test('BB0 · araştırma kapısı, bedel ve süre tasarımdaki gibi; yol sistemsizdir; varışta 12 gün %20; düzenli hattan hızlı değil',()=>{
+ const h=warp('BB0');
+ const o=J(h,`(()=>{const out={D};delete E.techs.f_sensor;out.merkezsiz=same(()=>op('tek_warp',0));put(0,'nav_merkez');out.tek=same(()=>op('tek_warp',0));E.techs.f_sensor=1;must('tek_warp',0);out.cift=same(()=>op('tek_warp',0));E.res.ara=900;cultureResearch(E);out.ara=[E.res.ara,cultureOps(E,'warp_ar')[0].x];round();E.res.ara=900;cultureResearch(E);out.ara2=[E.res.ara,cultureWarpHas(E,'warp')];
+  const t=far(.9,2)[0],f=newFleet(E,0,[{c:'kru'},{c:'kru'},{c:'kor'}],'Sefer');updateVision();out.kor=same(()=>op('warp',f.id,0,t.id));const g=eye(t.id);updateVision();out.uzak=same(()=>op('warp',f.id,0,far(2.01,9)[0].id));out.profil=same(()=>op('warp',f.id,1,t.id));out.ayni=same(()=>op('warp',f.id,0,0));
+  const kol=newFleet(E,0,[{c:'kol'}],'Yerleşim');out.kol=same(()=>op('warp',kol.id,0,t.id));f.path=[S0.lanes[0]];out.emirli=same(()=>op('warp',f.id,0,t.id));f.path=[];f.combat=1;out.savas=same(()=>op('warp',f.id,0,t.id));f.combat=0;
+  const q=dist(S0,t)/D;out.q=q;out.liste=CULTURE_OPS.warp.opts(E,[f.id,0]).some(x=>x[1][0]===t.id);out.bedel=spent(()=>op('warp',f.id,0,t.id));out.beklenen=[Math.ceil(30+6*7*q),12*q];out.mv={...f.mv};out.sys0=[];round();fly(Math.floor(12*q)-1);out.yolda=[f.sys,cultureWarpNear(f),fleetStatus(f).t];S0.owner=-1;updateVision();S0.owner=0;out.emir=same(()=>op('warp',f.id,0,t.id));
+  const gor=pVis(G.sys[t.id]);G.fleets=G.fleets.filter(x=>x!==g);const sv=round();fly(4);out.var=[f.sys===t.id,f.path.length,f.mv,f.warpT-G.day>8];const tk=sideTakeMul([f]);fly(13);out.ceza=[tk/sideTakeMul([f]),f.warpT===undefined];
+  out.hat=dist(S0,G.sys[S0.lanes[0]])/fleetSpeed(f)<12*dist(S0,G.sys[S0.lanes[0]])/D;return out;})()`);
+ assert.match(o.merkezsiz,/Navigasyon/);assert.match(o.tek,/Derin Uzay/);assert.match(o.cift,/sürüyor/);assert.deepEqual(o.ara,[0,900]);assert.deepEqual(o.ara2,[400,true]);
+ assert.match(o.kor,/canlı görüş/);assert.match(o.uzak,/menzil/);assert.match(o.profil,/kalibrasyon/);assert.match(o.ayni,/Başka/);for(const k of ['kol','emirli','savas','emir'])assert.match(o[k],/Boşta/);assert.equal(o.liste,true);
+ assert.deepEqual(o.bedel,{ene:o.beklenen[0]});assert.ok(Math.abs(o.mv.warp-o.beklenen[1])<1e-9);assert.equal(o.yolda[0],-1);assert.match(o.yolda[2],/^WARP/);assert.deepEqual(o.var,[true,0,null,true]);assert.ok(Math.abs(o.ceza[0]-1.25)<1e-9);assert.equal(o.ceza[1],true);assert.equal(o.hat,true);return {q:o.q,bedel:o.bedel.ene,gun:o.mv.warp};
+});
+test('BB0 · sınır: izinsiz ülkeye kalkış ve iniş yok, izin yolda kalkarsa filo döner, bedel gelmez; düşmana iniş gerçek muharebe; bölme cezayı silmez; kayıt aynı günde aynı yerde sürer',()=>{
+ const h=warp('BB0');h.run("put(0,'nav_merkez');cultureOpAdd(E,{t:'warp_tek',k:'warp'})");
+ const o=J(h,`(()=>{const out={},t=far(.9,2)[0],f=newFleet(E,0,Array.from({length:6},()=>({c:'kru'})),'Sefer');E.contact[1]=A.contact[0]=true;for(const x of [E,A]){x.dead=false;x.wild=false;x.war={};x.ally={};}G.wildId=G.wildId;t.owner=1;const c=JSON.parse(JSON.stringify(S0.planets[0].col));t.planets[0].owner=1;t.planets[0].col=c;eye(t.id);updateVision();
+  out.izinsiz=same(()=>op('warp',f.id,0,t.id));A.passage={...(A.passage||{}),0:G.day+999};out.izin=op('warp',f.id,0,t.id).ok;const e0=E.res.ene;fly(3);delete A.passage[0];const T=f.mv.warp;fly(Math.ceil(T)-2);out.don=[f.mv&&f.mv.to,f.mv&&f.mv.back,f.path.join(),f.sys];fly(Math.ceil(T)+1);out.ev=[f.sys,f.path.length,E.res.ene===e0];
+  E.war[1]=A.war[0]=true;warLedgerOpen(0,1,null);const d=newFleet(A,t.id,Array.from({length:4},()=>({c:'kru'})),'Nöbet');f.combat=0;f.warpT=undefined;delete f.warpT;updateVision();must('warp',f.id,0,t.id);round();h_=serialize();fly(Math.ceil(f.mv.warp)+1);out.in=f.sys===t.id;const b=[f,d].map(x=>x.ships.reduce((n,s)=>n+s.h,0));for(let i=0;i<6;i++)combatTick(1);out.savas=[f,d].map((x,i)=>x.ships.reduce((n,s)=>n+s.h,0)<b[i]);
+  const y=newFleet(E,0,[{c:'kru'},{c:'kru'}],'Böl');y.warpT=G.day+9;const z=fleetFederalCopy(y,newFleet(E,0,[{c:'kru'}],'Yarı'));out.bol=z.warpT===y.warpT;delete z.warpT;y.combat=z.combat=0;out.bir=[mergeFleetInto(E,z,[y]).ok,z.warpT>G.day];return out;})()`);
+ assert.match(o.izinsiz,/geçiş iznin/);assert.equal(o.izin,true);assert.deepEqual(o.don,[0,true,'0',-1]);assert.deepEqual(o.ev,[0,0,true]);assert.equal(o.in,true);assert.deepEqual(o.savas,[true,true]);assert.equal(o.bol,true);assert.deepEqual(o.bir,[true,true]);
+ const g=roundTripFly(h);assert.equal(g[0],g[1]);
+});
+/* yolda kaydedilen filo: yüklenen dünya ile süren dünya aynı günde aynı yerde */
+function roundTripFly(h){const g=runtime();g.sb.S=h.run('h_');assert.equal(g.run('deserialize(S)'),true,JSON.stringify(g.run('saveLoadReject()')));h.sb.S=h.run('h_');h.run('deserialize(S)');const go="(()=>{for(let i=0;i<40;i++){G.day+=.5;stepFleets(.5);cultureTick(.5);}return JSON.stringify([G.day,G.fleets.map(f=>[f.id,f.sys,f.x,f.y,f.mv,f.warpT,f.path]),RND_STATE]);})()";
+ const d=JSON.parse(h.run('h_')),bad=JSON.parse(JSON.stringify(d));bad.fl.find(f=>f.mv?.warp).mv.warp=0;g.sb.S=JSON.stringify(bad);assert.equal(g.run('deserialize(S)'),false);const off=JSON.parse(JSON.stringify(d));off.cfg.culture=false;for(const e of off.emps)delete e.culture;g.sb.S=JSON.stringify(off);assert.equal(g.run('deserialize(S)'),false);
+ g.sb.S=h.run('h_');assert.equal(g.run('deserialize(S)'),true);return [h.run(go),g.run(go)];}
+test('BB1 · ölçüm 15 gün canlı görüş ister, düşman savunması bozar; geçerli ölçüm 60 gün görüşsüz kalkış açar',()=>{
+ const h=warp('BB1');h.run("put(0,'nav_merkez');cultureOpAdd(E,{t:'warp_tek',k:'warp'})");
+ const o=J(h,`(()=>{const out={},t=far(.9,2)[0],f=newFleet(E,0,[{c:'kru'}],'Sefer');let g=eye(t.id);updateVision();out.yok=same(()=>op('hedef_olc',0,t.id));put(0,'gozlem_ist');out.bedel=spent(()=>op('hedef_olc',0,t.id));out.cift=same(()=>op('hedef_olc',0,t.id));quiet(5);G.fleets=G.fleets.filter(x=>x!==g);updateVision();out.gor=pVis(t);quiet(1);out.kesik=cultureOps(E,'hedef_bak').length;out.kalkis0=same(()=>op('warp',f.id,0,t.id));
+  g=eye(t.id);updateVision();must('hedef_olc',0,t.id);quiet(5);E.war[1]=A.war[0]=true;A.dead=false;const d=newFleet(A,t.id,[{c:'kru'}],'Nöbet');quiet(1);out.savunma=cultureOps(E,'hedef_bak').length;out.savunmali=same(()=>op('hedef_olc',0,t.id));G.fleets=G.fleets.filter(x=>x!==d);
+  must('hedef_olc',0,t.id);quiet(15);round();out.olcu=cultureOps(E,'olcu').map(w=>w.y===t.id);G.fleets=G.fleets.filter(x=>x!==g);updateVision();out.gor2=pVis(t);out.kalkis=op('warp',f.id,0,t.id).ok;quiet(61);out.bitti=cultureOps(E,'olcu').length;return out;})()`);
+ assert.match(o.yok,/Gözlem İstasyonu/);assert.deepEqual(o.bedel,{ene:45});assert.match(o.cift,/ölçüyor/);assert.equal(o.gor,false);assert.equal(o.kesik,0);assert.match(o.kalkis0,/canlı görüş/);assert.equal(o.savunma,0);assert.match(o.savunmali,/savunması/);assert.deepEqual(o.olcu,[true]);assert.equal(o.gor2,false);assert.equal(o.kalkis,true);assert.equal(o.bitti,0);
+});
+test('BB3 · yalnız BB0 ister; 950 bilim; menzil 2,5 D ya da enerji katsayısı −%15, ikisi birlikte değil; BB2 kilitli',()=>{
+ const h=warp('BB3');h.run("put(0,'nav_merkez')");
+ const o=J(h,`(()=>{const out={kilit:cultureLockText('BB2'),kilit4:cultureLockText('BB4'),bb3:cultureLockText('BB3')};out.once=same(()=>op('tek_kalib',0));cultureOpAdd(E,{t:'warp_tek',k:'warp'});must('tek_kalib',0);E.res.ara=2000;cultureResearch(E);out.ara=E.res.ara;
+  const u=far(2.01,2.5)[0],t=far(.9,2)[0],f=newFleet(E,0,[{c:'zir'}],'Sefer');for(const s of [u,t])if(s)eye(s.id);updateVision();out.u=!!u;const q=[0,1,2].map(p=>cultureWarpPlan(E,f,t.id,p));out.ene=q.map(x=>x.ene);out.d=q[0].d;out.std=u&&same(()=>op('warp',f.id,0,u.id));out.dus=u&&same(()=>op('warp',f.id,2,u.id));out.dort=same(()=>op('warp',f.id,3,t.id));out.uzun=u&&op('warp',f.id,1,u.id).ok;round();return out;})()`);
+ assert.ok(o.kilit&&o.kilit4);assert.equal(o.bb3,'');assert.match(o.once,/Önce Warp/);assert.equal(o.ara,1050);assert.equal(o.u,true);assert.deepEqual(o.ene,[Math.ceil(30+24*o.d),Math.ceil(30+24*o.d),Math.ceil(30+24*.85*o.d)]);assert.match(o.std,/menzil/);assert.match(o.dus,/menzil/);assert.match(o.dort,/profil/);assert.equal(o.uzun,true);
+});
 S.end();

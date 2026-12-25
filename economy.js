@@ -5104,6 +5104,9 @@ const CULTURE_LIVE={
  AT3:'Geçici Depo Aç: kuşatma sürerken cephede 90 gün ikmal. 100 Mineral, 40 Enerji ve ayda 10 Enerji. Yedek kargoyla birlikte kullanılmaz.',
  AK1:'Yıldız Topu kurulabilir. Destek Yetkisi, bir sıçrama içindeki savunmanı 15 günlük hazırlıkla destekler. 65 Enerji ve 16 Alaşım.',
  AK2:'Ateş Rölesi kurulabilir; Yıldız Topu gerekir. Top, aradaki röle üzerinden iki sıçrama uzağa destek verir. 95 Enerji ve 22 Alaşım.',
+ BB0:'Navigasyon Merkezi kurulabilir. Derin Uzay Sensörleri ve 1400 Bilim ile Warp Drive araştırılır; boştaki askerî ve bilim filoları hat dışından yakın bir sisteme uçar.',
+ BB1:'Boyutsal Gözlem İstasyonu kurulabilir. Hedef Ölç, 15 günde hedefi ölçer; 60 gün boyunca canlı görüş olmadan da oraya warp başlatılır. 45 Enerji.',
+ BB3:'Warp kalibrasyonu 950 Bilim. Her seferde uzun menzil ya da düşük enerji profili seçilir; ikisi birlikte çalışmaz.',
  BE3:'Alan Perdesi Tesisi kurulabilir. Perdeyi Dengele, 60 gün boyunca o sistemdeki kolonilerini düşman Alan Yayıcısına karşı korur. 45 Enerji.',
  D1:'Ortak Gündem: sen ve iki devlet saldırmazlık ya da ticaret anlaşmasını birlikte imzalar. İki devlet ayrı yanıt verir. 12 Etki ve bir elçi.',
  DA0:'Arabulucu Masası: bildiğin bir savaşın iki tarafına barış ya da statüko önerirsin. 30 Etki, 60 gün ve bir elçi.',
@@ -5123,7 +5126,7 @@ const CULTURE_LIVE={
 /* Kilitli düğüm nedeni. Kilitli düğüm satın alınamaz; bağımlısı da açılmaz. */
 const CULTURE_LOCKED=(()=>{
  const out={},put=(why,...ids)=>{for(const id of ids)out[id]=why;};
- put('Warp Drive bedeli ve boyutsal hareket kararı bekleniyor','BB0','BB1','BB2','BB3');
+ put('Gelişmiş ışınlanma ertelendi; özel materyal bedeli ve savunma uyarısı kararı bekleniyor','BB2');
  put('Uzak silahların görüş ve hedefleme kararı bekleniyor','BS1','BS3');
  put('Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok','DH3');
  put('Gizli filo katmanı henüz yok','SH0','SH1','SH2','SH3');
@@ -5280,6 +5283,7 @@ function cultureAdopt(e,id,rev){
 function cultureTick(dt){
  if(!cultureOn())return;
  const now=cultureTick0();
+ for(const f of G.fleets)if(f.warpT<=G.day)delete f.warpT;
  for(const e of G.emps){
   const st=e.culture;if(!st||!st.jobs.length&&!st.work.length&&!st.ops)continue;
   if(e.dead){for(const w of st.ops||[])CULTURE_JOBS[w.t].free?.(e,w);st.work=[];delete st.ops;continue;}   // ödenmiş seçim kalır; silinirse puan muhasebesi bozulur ve kayıt yüklenmez
@@ -5412,6 +5416,7 @@ function cultureEnvelopeIssue(d){
  const on=d.cfg.culture;
  if(on!==undefined&&typeof on!=='boolean')return 'cfg.culture';
  for(const f of d.fl)for(const sh of f.ships||[])if(sh&&sh.mod!==undefined&&(on!==true||sh.mod!==1&&sh.mod!==2||sh.c!=='ins'))return 'fl.ships.mod';
+ for(const f of d.fl)if((f.mv?.warp!==undefined&&(on!==true||!(f.mv.warp>0&&f.mv.warp<=120)||!(f.mv.t>=0)||!d.sys[f.mv.from]||!d.sys[f.mv.to]))||f.warpT!==undefined&&(on!==true||!Number.isFinite(f.warpT)))return 'fl.warp';
  for(const s of d.sys)for(const q of s.q||[])if(q&&q.havuz!==undefined&&(on!==true||q.havuz!==true))return 'sys.q.havuz';
  for(const s of d.sys)if(s.co!==undefined&&(on!==true||!s.co||typeof s.co!=='object'||!Object.keys(s.co).length||Object.entries(s.co).some(([k,v])=>!cultureOffKey(k)||!Number.isFinite(v)||v<0)))return 'sys.co';
  for(const s of d.sys)for(const p of s.p||[])if(p.col?.syn!==undefined&&(on!==true||!(Number.isSafeInteger(p.col.syn)&&p.col.syn>0)))return 'sys.p.col.syn';
@@ -5849,6 +5854,7 @@ CULTURE_JOBS.olcum={n:'Özel araştırma',node:'BE0',v:(w,x)=>x.sys(w.s)&&Object
 CULTURE_JOBS.alan={n:'Deney alanı',node:'BE0',v:(w,x)=>x.sys(w.s),text:(e,w)=>'Ölçülmüş alan: '+G.sys[w.s].name};
 CULTURE_JOBS.tek={n:'Saha Kırıcı',node:'BE2',v:()=>true,text:()=>'Saha Kırıcı araştırması tamam · Deney Gemisi üretilebilir'};
 function cultureResearch(e){
+ cultureWarpResearch(e);   /* BB ile BE kardeş uzmanlıktır; iki araştırma birlikte bulunmaz */
  const w=cultureOps(e,'olcum')[0];if(!w||cultureOff(G.sys[w.s],'tekil_lab'))return;
  const n=Math.max(0,Math.min(e.res.ara||0,CULTURE_RESEARCH[w.k]-w.x));if(n){cultureGain(e,'Özel araştırma',w.s,{ara:-n});w.x+=n;}
  if(w.x<CULTURE_RESEARCH[w.k]-1e-9)return;
@@ -6445,4 +6451,77 @@ CULTURE_OPS.perde={n:'Perdeyi Dengele',did:'Perde etkin',d:'60 gün boyunca yaln
  opts:e=>cultureSites(e,'perde_tesisi').map(s=>[s.name,[s.id]]),why:(e,[s])=>!cultureBuilt(e,s,'perde_tesisi')?'Çalışan Alan Perdesi Tesisi yok':cultureOps(e,'perde').some(w=>w.s===s&&w.b>G.day)?'Perde zaten etkin':null,
  run(e,[s]){cultureOpAdd(e,{t:'perde',s,a:G.day,b:G.day+60});}};
 const cultureVeil=(e,s,a,b)=>cultureOps(e,'perde').reduce((n,w)=>n+(w.s===s?Math.max(0,Math.min(b,w.b)-Math.max(a,w.a)):0),0);
+/* ---- BB0 / BB1 / BB3: warp ----
+   Hat dışı tek bacak: f.mv.warp = süre (gün). Filo sistemsizdir (sys −1): görüş vermez, taramaz, savaşmaz. D = galaksinin medyan hiperhat uzunluğu (hat düzeni oyun içinde değişmez; misafir host'un değerini okur). */
+const CULTURE_WARP={range:2,far:2.5,days:12,base:30,rate:6,save:.85,weak:12,window:60},_cultureD=new WeakMap();
+function cultureWarpUnit(e){
+ if(cultureMirror())return e?.mpCultureD||Infinity;
+ let d=_cultureD.get(G.sys);if(d)return d;
+ const a=[];for(const s of G.sys)for(const n of s.lanes)if(n>s.id)a.push(dist(s,G.sys[n]));
+ a.sort((x,y)=>x-y);d=a.length?a[a.length>>1]:1;_cultureD.set(G.sys,d);return d;
+}
+function cultureWarpNear(f){ let at=0,best=Infinity;for(const s of G.sys){const d=dist(f,s);if(d<best){best=d;at=s.id;}}return at; }
+const cultureWarpHas=(e,k)=>cultureOps(e,'warp_tek').some(w=>w.k===k);
+/* Yalnız geleneksel askerî ve bilim gemileri */
+const cultureWarpFleet=(e,f)=>cultureIdle(f)&&f.ships.length>0&&f.ships.every(s=>['sav','ordu','bilim'].includes(SHIPS[s.c].rol)&&!SHIPS[s.c].culture&&s.busy===undefined)&&!f.retreating&&!(f.surv>0)&&!f.ord&&!f.defenseOrder?.active&&f.jointPlan===undefined&&!hasShipment(f)&&!cultureHostileAt(e,f.sys);
+function cultureWarpPlan(e,f,to,p=0){
+ const d=dist(G.sys[f.sys],G.sys[to])/cultureWarpUnit(e),size=f.ships.reduce((n,s)=>n+SHIPS[s.c].sz,0);
+ return {d,days:CULTURE_WARP.days*d,ene:Math.ceil(CULTURE_WARP.base+CULTURE_WARP.rate*(p===2?CULTURE_WARP.save:1)*size*d-1e-9),max:p===1?CULTURE_WARP.far:CULTURE_WARP.range};
+}
+/* Hedef bilgisi: canlı görüş ya da geçerli ölçüm (BB1) */
+const cultureWarpSeen=(e,s,sees)=>sees(s)||cultureOps(e,'olcu').some(w=>w.y===s.id);
+function cultureWarpIssue(e,f,to,p,sees=cultureSees(e)){
+ const s=G.sys[to];if(!s||to===f.sys)return 'Başka bir hedef sistem seç';
+ const q=cultureWarpPlan(e,f,to,p);
+ return q.d>q.max+1e-9?'Hedef warp menzili dışında':!cultureWarpSeen(e,s,sees)?'Hedefte canlı görüş ya da geçerli ölçüm yok':!canEnter(e,s)?'Bu sistemin sahibinden geçiş iznin yok':null;
+}
+const CULTURE_WARP_LAB={warp:1400,kalib:950},CULTURE_WARP_NAME={warp:'Warp Drive araştırması',kalib:'Warp kalibrasyonu'};
+CULTURE_JOBS.warp_ar={n:'Warp araştırması',node:'BB0',v:(w,x)=>x.sys(w.s)&&Object.hasOwn(CULTURE_WARP_LAB,w.k)&&x.num(w.x,CULTURE_WARP_LAB[w.k]),
+ lost:cultureSiteLost('nav_merkez','Navigasyon Merkezi kaybedildi. Birikmiş bilim yitirildi.'),text:(e,w)=>CULTURE_WARP_NAME[w.k]+': '+Math.floor(w.x)+' / '+CULTURE_WARP_LAB[w.k]+' bilim · '+G.sys[w.s].name};
+function cultureWarpResearch(e){
+ const w=cultureOps(e,'warp_ar')[0];if(!w||cultureOff(G.sys[w.s],'nav_merkez'))return;
+ const n=Math.max(0,Math.min(e.res.ara||0,CULTURE_WARP_LAB[w.k]-w.x));if(n){cultureGain(e,'Özel araştırma',w.s,{ara:-n});w.x+=n;}
+ if(w.x<CULTURE_WARP_LAB[w.k]-1e-9)return;
+ cultureOpEnd(e,w);cultureOpAdd(e,{t:'warp_tek',k:w.k});cultureOpNote(e,w,CULTURE_WARP_NAME[w.k]+' tamamlandı',G.sys[w.s].name);
+}
+CULTURE_JOBS.warp_tek={n:'Warp Drive',node:'BB0',v:(w,x)=>w.k==='warp'||w.k==='kalib',text:(e,w)=>w.k==='warp'?'Warp Drive araştırması tamam':'Warp kalibrasyonu tamam'};
+const cultureWarpStudy=(node,k,n,did,cost,need)=>CULTURE_OPS['tek_'+k]={n,did,d:cost+' Bilim. Araştırma bitene kadar bütün aylık bilim buraya gider.',node,adds:true,cost:{},none:'Çalışan Navigasyon Merkezi yok ya da araştırma tamam',
+ opts:e=>cultureWarpHas(e,k)?[]:cultureSites(e,'nav_merkez').map(s=>[s.name,[s.id]]),
+ why:(e,[s])=>cultureWarpHas(e,k)?'Araştırma tamam':!cultureBuilt(e,s,'nav_merkez')?'Çalışan Navigasyon Merkezi yok':need(e)||(cultureOps(e,'warp_ar').length?'Bir özel araştırma sürüyor':null),
+ run(e,[s]){cultureOpAdd(e,{t:'warp_ar',k,s,x:0});}};
+cultureWarpStudy('BB0','warp','Warp Drive Araştır','Warp Drive araştırması başladı',1400,e=>e.techs.f_sensor?null:'Önce '+TECHS.f_sensor.n+' araştırılmalı');
+cultureWarpStudy('BB3','kalib','Warp Kalibrasyonu','Warp kalibrasyonu başladı',950,e=>cultureWarpHas(e,'warp')?null:'Önce Warp Drive araştırılmalı');
+const CULTURE_WARP_MODE=['Standart','Uzun menzil','Düşük enerji'];
+CULTURE_OPS.warp={n:'Warp Seyri',did:'Filo warp seyrine girdi',d:'Enerjinin tamamı kalkışta ödenir, geri verilmez. Seyirde ve inişten sonra 12 gün filonun dayanıklılığı %20 düşer. Yolda görüş, tarama ve savaş yok.',node:'BB0',none:'Warp Drive, çalışan Navigasyon Merkezi, boşta uygun filo ya da menzilde uygun hedef yok',
+ cost(e,[id,p,to]){const f=cultureFleet(e,id);return f&&f.sys>=0&&G.sys[to]?{ene:cultureWarpPlan(e,f,to,p).ene}:{};},
+ groups(e){if(!cultureWarpHas(e,'warp')||!cultureSites(e,'nav_merkez').length)return [];
+  const mods=cultureHas(e,'BB3')&&cultureWarpHas(e,'kalib')?[0,1,2]:[0];
+  return G.fleets.filter(f=>f.e===e.id&&cultureWarpFleet(e,f)).slice(0,mods.length>1?8:16).flatMap(f=>mods.map(p=>[cultureLabel(e,f)+' · '+G.sys[f.sys].name+(mods.length>1?' · '+CULTURE_WARP_MODE[p]:''),[f.id,p]]));},
+ opts(e,[id,p]){const f=cultureFleet(e,id),sees=cultureSees(e);if(!f)return [];
+  return G.sys.filter(s=>!cultureWarpIssue(e,f,s.id,p,sees)).sort((a,b)=>dist(G.sys[f.sys],a)-dist(G.sys[f.sys],b)||a.id-b.id).slice(0,16).map(s=>{const q=cultureWarpPlan(e,f,s.id,p);return [s.name+' · '+Math.ceil(q.days)+' gün · '+q.ene+' enerji',[s.id]];});},
+ why(e,[id,p,to]){const f=cultureFleet(e,id);
+  if(!cultureWarpHas(e,'warp'))return 'Önce Warp Drive araştırılmalı';if(!cultureSites(e,'nav_merkez').length)return 'Çalışan Navigasyon Merkezi yok';
+  if(![0,1,2].includes(p)||p&&!(cultureHas(e,'BB3')&&cultureWarpHas(e,'kalib')))return 'Bu seyir profili için warp kalibrasyonu gerekli';
+  return !f||!cultureWarpFleet(e,f)?'Boşta, çatışmasız, yalnız askerî ya da bilim gemilerinden oluşan bir filo seç':cultureWarpIssue(e,f,to,p);},
+ run(e,[id,p,to]){const f=cultureFleet(e,id),q=cultureWarpPlan(e,f,to,p);cancelExploration(f);delete f.stalled;if(typeof RemoteConstruction!=='undefined')RemoteConstruction.manual(f);f.path=[to];f.mv={from:f.sys,to,t:0,warp:q.days};}};
+/* İniş anı: sınır kapandıysa filo inmeden kalktığı sisteme döner (bir kez; bedel geri gelmez) */
+function cultureWarpLand(f){
+ const e=empOf(f),m=f.mv;
+ if(!m.back&&!canEnter(e,G.sys[m.to])){
+  f.x=G.sys[m.to].x;f.y=G.sys[m.to].y;f.mv={from:m.to,to:m.from,t:0,warp:m.warp,back:true};f.path=[m.from];
+  cultureNote(e,'culture-warp:'+f.id+':'+Math.floor(G.day*2),'Warp inişi iptal: '+G.sys[m.to].name,'Geçiş iznin kalmadı. '+(f.name||'Filo #'+f.id)+' kalkış sistemine dönüyor.');return true;
+ }
+ f.warpT=G.day+CULTURE_WARP.weak;return false;
+}
+const cultureTargetForce=(e,sid)=>G.fleets.some(f=>f.sys===sid&&f.ships.length&&isArmed(f)&&(e.war?.[f.e]||G.emps[f.e]?.wild))||G.sys[sid].owner>=0&&!!e.war?.[G.sys[sid].owner]&&orbitDefenseAlive(G.sys[sid],G.sys[sid].owner)>0;
+CULTURE_JOBS.hedef_bak={n:'Hedef Ölçümü',node:'BB1',v:(w,x)=>x.sys(w.s)&&x.sys(w.y)&&x.num(w.left,15),
+ lost:(e,w)=>!cultureBuilt(e,w.s,'gozlem_ist')?'Boyutsal Gözlem İstasyonu çalışmıyor.':!cultureSees(e)(G.sys[w.y])?'Hedefte canlı görüş kesildi.':cultureTargetForce(e,w.y)?'Hedefteki düşman savunması ölçümü bozdu.':'',
+ done(e,w){cultureOpAdd(e,{t:'olcu',y:w.y,left:CULTURE_WARP.window});cultureOpNote(e,w,'Hedef ölçüldü: '+G.sys[w.y].name,'60 gün boyunca canlı görüş olmadan da bu sisteme warp başlatılabilir.');},
+ text:(e,w)=>'Hedef ölçülüyor: '+G.sys[w.y].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_JOBS.olcu={n:'İniş penceresi',node:'BB1',v:(w,x)=>x.sys(w.y)&&x.num(w.left,60),text:(e,w)=>'İniş penceresi: '+G.sys[w.y].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_OPS.hedef_olc={n:'Hedef Ölç',did:'Hedef ölçümü başladı',d:'15 gün boyunca hedefte canlı görüş gerekir. Görüş kesilir ya da düşman savunması belirirse ölçüm bozulur.',node:'BB1',adds:true,cost:{ene:45},at:(e,a)=>a[0],none:'Boşta Boyutsal Gözlem İstasyonu ya da görülen hedef yok',
+ groups:e=>cultureSites(e,'gozlem_ist').filter(s=>!cultureOps(e,'hedef_bak').some(w=>w.s===s.id)).map(s=>[s.name,[s.id]]),
+ opts(e,[s]){const sees=cultureSees(e);return G.sys.filter(x=>x.owner!==e.id&&sees(x)&&!cultureTargetForce(e,x.id)&&!cultureOps(e,'olcu').some(w=>w.y===x.id)).sort((a,b)=>dist(G.sys[s],a)-dist(G.sys[s],b)||a.id-b.id).slice(0,16).map(x=>[x.name,[x.id]]);},
+ why:(e,[s,y])=>!cultureBuilt(e,s,'gozlem_ist')?'Çalışan Boyutsal Gözlem İstasyonu yok':cultureOps(e,'hedef_bak').some(w=>w.s===s)?'Bu istasyon bir hedef ölçüyor':!G.sys[y]||!cultureSees(e)(G.sys[y])?'Canlı görüşündeki bir sistemi seç':cultureOps(e,'olcu').some(w=>w.y===y)?'Bu hedefin geçerli ölçümü var':cultureTargetForce(e,y)?'Hedefte düşman savunması var':null,
+ run(e,[s,y]){cultureOpAdd(e,{t:'hedef_bak',s,y,left:15});}};
 /* END KÜLTÜR-V3-AĞAÇLAR-3 */

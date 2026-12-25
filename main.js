@@ -3551,6 +3551,7 @@ function empOf(f){ return G.emps[f.e]; }
 function fleetStatus(f){
   if (!f.ships.length)             return {t:'YOK',     c:'id'};
   if (f.combat)                    return {t:'ÇATIŞMA', c:'ft'};
+  if (f.mv?.warp)                  return {t:'WARP ' + Math.max(1,Math.ceil((1-f.mv.t)*f.mv.warp)) + 'g', c:'go', d:G.sys[f.mv.to]?.name||''};
   if (f.surv > 0)                  return {t:'TARIYOR ' + Math.ceil(f.surv) + 'g', c:'wk'};
   if (f.ord && f.ord.t === 'kol'){
     const nm = G.sys[f.ord.s] ? G.sys[f.ord.s].name : '';
@@ -3609,7 +3610,7 @@ function fleetGroup(f){
 /* BETA-GALAXY.0: federal donanma kimliği — bölünen filo aynı federasyonda kalır, federal ve kişisel (ya da başka federasyonun)
    filoları birleşmez. Sahiplik/komuta (o anki başkan), kapasite (federal sayılmaz) ve bakım (fondan) böylece tutarlı kalır. */
 function fleetFedKey(f){ return f && f.federal ? 'fed:' + f.fedId : 'own'; }
-function fleetFederalCopy(src, nf){ if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
+function fleetFederalCopy(src, nf){ if(nf&&src?.warpT>G.day)nf.warpT=src.warpT; if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
 /* Session-only order identity: never written into canonical Save8 or RNG. */
 const SHIP_ORDER_TOKENS=new WeakMap();let SHIP_ORDER_TOKEN_SEQ=0;
 function shipOrderToken(q){let token=SHIP_ORDER_TOKENS.get(q);if(!token){token='order:'+(++SHIP_ORDER_TOKEN_SEQ).toString(36);SHIP_ORDER_TOKENS.set(q,token);}return token;}
@@ -4291,7 +4292,7 @@ function followRallyFleet(f,budget){
       d.state='waiting';
       if(ana.mv || ana.combat || ana.retreating)return;
       fleetRemovalRecord(f,'merge',ana.id);redirectFleetReferences(f.e,f.id,ana.id);
-      ana.ships.push(...f.ships);f.ships.length=0;
+      if(f.warpT>(ana.warpT||0))ana.warpT=f.warpT;ana.ships.push(...f.ships);f.ships.length=0;
       clearShipment(f);
       if(!empOf(f).ai)say('⚓ İkmal ' + (ana.name || 'filoya') + ' katıldı');
     } else clearShipment(f);
@@ -4457,7 +4458,7 @@ function mergeFleetInto(e,main,others,allowLost=false){
   if(plans.length&&!validFleetTemplate(counts))return {ok:false,why:'Birleşik bileşim güvenli sayı aralığını aşıyor; önce bileşimi düzenle'};
   for(const f of others){
     fleetRemovalRecord(f,'merge',main.id);redirectFleetReferences(e.id,f.id,main.id);
-    main.ships.push(...f.ships);if(f.ord&&!main.ord)main.ord=f.ord;
+    if(f.warpT>(main.warpT||0))main.warpT=f.warpT;main.ships.push(...f.ships);if(f.ord&&!main.ord)main.ord=f.ord;
     f.ships=[];
   }
   if(plans.length)main.composition={...plans[0].composition,counts,auto:plans.some(f=>f.composition.auto)};
@@ -4891,8 +4892,9 @@ function stepFleets(dt){
       const a = G.sys[f.mv.from], b = G.sys[f.mv.to];
       // Kapı kenarının yol bulmadaki 0.1 maliyeti hareket için de geçerli.
       const len = f.mv.gate ? .1 : Math.max(.1,dist(a,b));
-      f.mv.t += fleetSpeed(f)*dt/len;
+      f.mv.t += f.mv.warp ? dt/f.mv.warp : fleetSpeed(f)*dt/len;   /* BB0: sabit süreli hat dışı bacak */
       if (f.mv.t >= 1){
+        if (f.mv.warp && cultureWarpLand(f)) continue;
         f.sys = f.mv.to;
         f.x = b.x; f.y = b.y;
         f.mv = null;
@@ -5419,7 +5421,7 @@ function sideTakeMul(fleets){
   let t = 0, c = 0;
   for (const f of fleets){
     const st = STANCE[f.stance] || STANCE.agresif;
-    t += st.take * f.ships.length; c += f.ships.length;
+    t += st.take * (f.warpT>G.day ? 1.25 : 1) * f.ships.length; c += f.ships.length;   /* BB0: inişten sonra 12 gün etkin dayanıklılık −%20 */
   }
   return c ? t/c : 1;
 }
@@ -6057,6 +6059,10 @@ Object.assign(STRUCTS,{
     d:'Bir sıçrama içindeki savunmanı uzaktan destekler. Ayda 36 enerji ve 4 alaşım.'},
   ates_role:{n:'Ateş Rölesi',ico:'⌖',c:{min:400,ala:140},ay:12,on:['sys'],g:{ene:-18},culture:'AK2',
     d:'Yıldız Topu ateşini bir sıçrama uzağa taşır. Ayda 18 enerji.'},
+  nav_merkez:{n:'Navigasyon Merkezi',ico:'⌬',c:{min:310,ala:100},ay:10,on:['sys'],g:{ene:-9},culture:'BB0',
+    d:'Warp araştırmasını yürütür ve filolara hat dışı seyir hesabı verir. Ayda 9 enerji.'},
+  gozlem_ist:{n:'Boyutsal Gözlem İstasyonu',ico:'◎',c:{min:360,ala:110},ay:10,on:['sys'],g:{ene:-12},culture:'BB1',
+    d:'Hedef Ölç komutuyla warp hedefi ölçer. Ayda 12 enerji.'},
   perde_tesisi:{n:'Alan Perdesi Tesisi',ico:'◍',c:{min:380,ala:160},ay:9,on:['sys'],g:{ene:-14},culture:'BE3',
     d:'Perdeyi Dengele komutu için gerekir. Ayda 14 enerji.'},
   konf_salonu:{n:'Konferans Salonu',ico:'⚖',c:{min:360,ala:115},ay:10,on:['sys'],g:{ene:-10},culture:'DA2',

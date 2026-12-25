@@ -41,4 +41,17 @@ test('M3 · paket: bekleyen öneri, teminat ve hipotez yeni host\'ta aynı biter
   const see="JSON.stringify([G.emps.map(e=>[e.res.etk,e.rel,e.culture]),RND_STATE])";assert.equal(g.run(see),h.run(see));
   const go="for(let i=0;i<181;i++){G.day++;cultureTick(1);}"+see;assert.equal(g.run(go),h.run(go));assert.equal(h.run("G.emps.some(e=>cultureOps(e).some(w=>['guvence','hipotez'].includes(w.t)))"),false);
 });
+test('M4 · warp: misafir emri host kuralından geçer, misafir bedeli host ile aynı; yoldaki filoyu yalnız en yakın sistemi gören görür, uçları ve hedefi öğrenemez',()=>{
+  h.run(`delete B.culture;{const s=cultureState(B);for(const id of ['B0','B1','BB0']){const x=CULTURE_BY_ID.get(id);s.done.push(id);s.in+=x.k;s.out+=x.k;}}B.techs.f_sensor=1;var K=B.home;G.sys[K].owner=1;(G.sys[K].built||(G.sys[K].built={})).nav_merkez=1;G._structAt=-1;cultureOpAdd(B,{t:'warp_tek',k:'warp'});B.res.ene=5000;
+    var F=newFleet(B,K,[{c:'kru'}],'Sefer'),T=G.sys.filter(s=>s.id!==K&&s.owner<0&&!s.nest&&!s.ruin&&dist(G.sys[K],s)<=1.9*cultureWarpUnit(B)).sort((a,b)=>dist(G.sys[K],b)-dist(G.sys[K],a)||a.id-b.id)[0];newFleet(B,T.id,[{c:'bil'}],'Göz');`);
+  const [f,t]=J(h,'[F.id,T.id]');const g=guest(1);assert.equal(g.run('G.p.mpCultureD'),h.run('cultureWarpUnit(B)'));
+  assert.deepEqual(J(g,`cultureOpQuote(G.p,'warp',[${f},0,${t}])`),J(h,`cultureOpQuote(B,'warp',[${f},0,${t}])`));assert.equal(J(g,`cultureOpQuote(G.p,'warp',[${f},0,${t}])`).why,'');
+  ret(()=>op('B','warp',f,1,t),/profil/);ret(()=>op('C','warp',f,0,t),/engine/);assert.equal(op('B','warp',f,0,t),'ok');ret(()=>op('B','warp',f,0,t),/Boşta/);
+  h.run('for(let i=0;i<8;i++){G.day+=.5;stepFleets(.5);}');
+  const o=J(h,`(()=>{const N=G.sys[cultureWarpNear(F)],own=mir(1).fl.find(x=>x.id===F.id),out={own:own.mv.warp>0};
+    const eye=newFleet(C,N.id,[{c:'bil'}],'Göz C');const a=mir(3).fl.find(x=>x.id===F.id);out.gor=a&&[a.sys,a.x===N.x,a.y===N.y,a.mv.from===N.id&&a.mv.to===N.id&&a.mv.t===0,'warpT' in a];
+    const w=F.mv;for(const [from,to] of [[w.from,w.to]]){eye.sys=[from,to].find(i=>i!==N.id)??-1;const v=humanVisionContext(C).visible.has(N.id);out.uc=v?'atla':!mir(3).fl.some(x=>x.id===F.id);}
+    G.fleets=G.fleets.filter(x=>x!==eye);return out;})()`);
+  assert.equal(o.own,true);assert.deepEqual(o.gor,[-1,true,true,true,false]);assert.ok(o.uc===true||o.uc==='atla',String(o.uc));const c=guest(3);assert.equal(c.run('G.emps.every(e=>!e||e.mpCultureD===undefined)'),true);return o.uc;
+});
 console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;

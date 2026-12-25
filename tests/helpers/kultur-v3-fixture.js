@@ -10,7 +10,7 @@ const LIB=`G.cfg.culture=true;G.autoSave=false;E.ai=false;E.home=0;builder.path=
  function give(k,e=E){const s=cultureState(e);s.k+=k;s.in+=k;}
  function chain(id,e=E){const c=CULTURE_BY_ID.get(id);for(const r of c.req)chain(r,e);const s=cultureState(e);if(s.done.includes(id))return;give(c.k,e);s.k-=c.k;s.out+=c.k;s.done.push(id);}
  function put(sid,key,e=E){(G.sys[sid].built||(G.sys[sid].built={}))[key]=e.id;G._structAt=-1;}
- function same(f){const a=serialize(),r=RND_STATE,x=f();if(serialize()!==a||RND_STATE!==r)throw Error('ret durumu değiştirdi');if(x.ok)throw Error('kabul edildi');return x.why;}
+ function same(f){const a=serialize(),r=RND_STATE,x=f(),b=serialize();if(b!==a||RND_STATE!==r){let i=0;while(a[i]===b[i])i++;throw Error('ret durumu değiştirdi: '+a.slice(i-60,i+40)+' → '+b.slice(i-20,i+60));}if(x.ok)throw Error('kabul edildi');return x.why;}
  function op(k,...a){return cultureCommand(E,k,a);}
  function must(k,...a){const r=op(k,...a);if(!r.ok)throw Error(k+': '+r.why);return r;}
  function spent(f){const a={...E.res},r=f();if(!r.ok)throw Error(r.why);const o={};for(const k in a)if(Math.abs(a[k]-E.res[k])>1e-9)o[k]=Math.round((a[k]-E.res[k])*1e6)/1e6;return o;}

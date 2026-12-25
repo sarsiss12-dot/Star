@@ -1204,6 +1204,7 @@ const View = {
   fleetVisible(f){
     if (f.e === 0) return true;
     if (f.sys >= 0) return pVis(G.sys[f.sys]);
+    if (f.mv?.warp) return pVis(G.sys[cultureWarpNear(f)]);
     return f.mv && (pVis(G.sys[f.mv.from]) || pVis(G.sys[f.mv.to]));
   },
 
