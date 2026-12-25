@@ -11930,9 +11930,10 @@ UI.cultureDetailHtml=function(){
   if(req.length)h+='<div class="cuReq">'+req.map(([n,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(n)}</span>`).join('')+'</div>';
   if(state==='done')return h+'<div class="cuState ok">✓ Benimsendi</div>'+this.cultureOpsHtml(x.id);
   if(state==='adopting')return h+`<div class="cuState">◷ Benimseniyor · ${this.cultureLeft(x.id)} ay kaldı</div>`;
-  h+=q.blockers.filter(b=>live||b.code==='path'||b.code==='spec').map(b=>`<div class="cuWhy"${b.code==='path'||b.code==='spec'?' data-culture="shut"':''}>${esc(b.why)}</div>`).join('');
+  if(state==='closed')h+=`<div class="cuWhy" data-culture="shut">🔒 ${esc(q.blockers[0].why)}</div>`;
+  else if(live)h+=q.blockers.map(b=>`<div class="cuWhy">${esc(b.why)}</div>`).join('');
   if(s.msg)h+=`<div class="cuWhy" role="status">${esc(s.msg)}</div>`;
-  if(!live)return h;
+  if(!live||state==='closed')return h;
   if(s.ask===x.id&&q.ok){
     const lock=[];
     if(!trees.includes(x.tree))lock.push(trees.length?'İkinci ana yolun bu olur; diğer dört yol kapanır.':'Bu ana yolu seçersin.');
