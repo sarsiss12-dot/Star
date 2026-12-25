@@ -43,7 +43,8 @@ function build(meId,o={}){
       /* ÇIKARIM-TERRAFORM.0: ölü dünya (taranmış / kendi), terraform kademesi ve iş (görünür / kendi). Gaia uyuyan kraliçe riski (sleeper,
          wakeAt, woke, sleeperFleet, sabotajAy) hiç gitmez; normal iş yalnız sahibine. */
       if(p.shattered){q.shattered=true;if(p.devoured!==undefined)q.devoured=true;}
-      if(v||mine){if(Number.isInteger(p.terra)&&p.terra>0)q.terra=p.terra;
+      if(v||mine){if(p.hab)q.hab=p.hab;   /* KÜLTÜR-V3-ÇEKİRDEK: habitat yuva sınırı misafirde de host gibi (görünür / kendi) */
+        if(Number.isInteger(p.terra)&&p.terra>0)q.terra=p.terra;
         if(p.terraform&&Number.isInteger(p.terraform.by))q.terraform={by:piN(p.terraform.by),left:+p.terraform.left||0,total:+p.terraform.total||1};
         if(p.terraJob&&p.owner===meId)q.terraJob={left:+p.terraJob.left||0,tot:+p.terraJob.tot||1};}
       if(v||mine){q.owner=piN(p.owner);if(p.col){

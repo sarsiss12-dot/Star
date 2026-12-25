@@ -88,6 +88,7 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   UA:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},   /* UZAY-ALTYAPI.0 A2/A3: host + B + C (MP8_UA500=1 → 500 / 16) */
   CT:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},   /* ÇIKARIM-TERRAFORM.0 A8: host + B + C (MP8_CT500=1 → 500 / 16) */
   CTT:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},   /* ÇIKARIM-TERRAFORM.0 B9–B15 terraform: host + B + C (MP8_CTT500=1 → 500 / 16) */
+  KV:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6,culture:true},   /* KÜLTÜR-V3-ÇEKİRDEK: host + B + C (MP8_KV500=1 → 500 / 16) */
   HK:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},   /* HABITAT-KÜLTÜR-HAZIRLIK.0: söküm / habitat / sensör / röle host + B + C (MP8_HK500=1 → 500 / 16) */
   BR:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},TD:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6}}[SCEN];   /* TİCARET-SAHA-MP-TAMAMLAMA.0 Kapı B: Borsa misafir rota uygunluğu */   /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı, yenileme, yeni oda */   /* TİCARET-AI.0 Faz 0: ara liman, izin kaybı, liman fethi */   /* TİCARET-AĞ.1: anlık takas / fiziksel kargo */
 if(!CONF)throw Error('MP8_SCEN A|B|C|R|N|P|E|F|D|G|L|S|W|K|Q|Z');
@@ -105,6 +106,7 @@ if(SCEN==='FH'&&process.env.MP8_FH500==='1')Object.assign(CONF,{size:'s500',ai:1
 if(SCEN==='UA'&&process.env.MP8_UA500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='CT'&&process.env.MP8_CT500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='CTT'&&process.env.MP8_CTT500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
+if(SCEN==='KV'&&process.env.MP8_KV500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='HK'&&process.env.MP8_HK500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='WF'&&process.env.MP8_WF500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='Q'&&process.env.MP8_QSIZE==='100')Object.assign(CONF,{size:'ulu',ai:9,seed:11});
@@ -197,6 +199,13 @@ async function room({cutAtStart}={}){
     }
     await H.evaluate(seed=>{CFG.seed=seed;},CONF.seed);
     await tap(H,'#setup [data-a="start"]');
+  }
+  if(CONF.culture){   /* KÜLTÜR-V3-ÇEKİRDEK: anahtar gerçek dokunuşla */
+    await tap(H,'#mp7GalaxyBtn');
+    await tap(H,'#setup [data-a="togCulture"]');
+    await wait(H,()=>CFG.culture===true);
+    await tap(H,'#setup [data-a="start"]');
+    await wait(H,()=>MP1Host.lobby.settings?.culture===true);
   }
   if(process.env.MP8_MATERIAL_OFF==='1'){
     await tap(H,'#mp7GalaxyBtn');
@@ -641,6 +650,8 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='CT')await require('./helpers/cikarim-terraform0-mp.cjs')({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,lanes,
     origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='CTT')await require('./helpers/cikarim-terraform0-tf-mp.cjs')({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,lanes,
+    origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
+  if(SCEN==='KV')await require('./helpers/kultur-v3-cekirdek-mp.cjs')({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,
     origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
   if(SCEN==='HK')await require('./helpers/habitat-kultur-hazirlik0-mp.cjs')({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,lanes,
     origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},CANON,HOSTLIB,GUESTLIB,TIMERS});
