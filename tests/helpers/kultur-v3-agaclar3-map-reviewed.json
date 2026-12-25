@@ -1,0 +1,11 @@
+{
+ "note": "KÜLTÜR-V3-AĞAÇLAR-3: fleetVisible sessiz filo (SH0) ve warp seferi satırları; tam metin geri alımı → PR #137 (b3ebb7ee) map.js baytları",
+ "beforeSha256": "2670e513c0808c5aa0b51dbec5c7b28823e4699a5f123a5d67c9a818ffee4f97",
+ "afterSha256": "97ee461da34a7f5197909d892945b07851ecd408dfbc970d83792901753e01d5",
+ "hunks": [
+  {
+   "before": "    if (f.sys >= 0) return pVis(G.sys[f.sys]);\n",
+   "after": "    if (!cultureDetects(G.p,f)) return false;   /* SH0 */\n    if (f.sys >= 0) return pVis(G.sys[f.sys]);\n    if (f.mv?.warp) return pVis(G.sys[cultureWarpNear(f)]);\n"
+  }
+ ]
+}

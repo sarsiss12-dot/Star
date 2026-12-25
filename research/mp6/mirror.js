@@ -125,7 +125,11 @@ function build(meId,o={}){
   for(const k of ['hitLog'])if(Array.isArray(mine[k]))for(const h of mine[k]){if(!h)continue;delete h.framed;if(!h.known)delete h.by;else if(Number.isInteger(h.by))h.by=piN(h.by);}
   if(Array.isArray(mine.whisperLog))for(const w of mine.whisperLog)if(w){for(const k of ['a','b'])if(Number.isInteger(w[k]))w[k]=piN(w[k]);}
   if(Array.isArray(mine.opLog))for(const h of mine.opLog)if(h&&Number.isInteger(h.o))h.o=piN(h.o);
-  if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops)if(Number.isInteger(w.e))w.e=piN(w.e);   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi (π) */
+  if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops){if(Number.isInteger(w.e))w.e=piN(w.e);if(Number.isInteger(w.vic))w.vic=piN(w.vic);if(Array.isArray(w.p)&&cultureJobWho(w))w.p=w.p.map(piN);if(w.t==='role')w.r=w.r.map(([d,e,n])=>[d,e>=0&&contacted(e)?piN(e):-1,n]);}   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi, masanın imzacıları (π) */
+  /* KÜLTÜR-V3-AĞAÇLAR-3: yalnız bu oyuncunun imzacısı / ev sahibi / yetkili alıcısı olduğu kayıtlar ve tanıdığı devletlerin açık sözleşmeleri */
+  if(typeof cultureOn==='function'&&cultureOn()&&cultureHas(me,'BB0'))mine.mpCultureD=cultureWarpUnit(me);
+  if(typeof cultureOn==='function'&&cultureOn())for(const [key,list] of [['mpCultureAsk',cultureAsks(me)],['mpCultureHosted',cultureHosted(me)],['mpCultureShared',cultureShared(me)],['mpCultureTrail',cultureHas(me,'SM2')?cultureTrails(me):[]],['mpCulturePublic',cultureHas(me,'D1')?culturePublic(me):[]]])
+    if(list.length)mine[key]=list.map(r=>{const x={...r};for(const k of ['by','a','b'])if(Number.isInteger(x[k]))x[k]=piN(x[k]);return x;});
   if(mine.overlord!=null)mine.overlord=piN(mine.overlord);
   if(mine.vassalContract)mine.vassalContract=vasC(mine.vassalContract);
   if(mine.vassalTalk)mine.vassalTalk=vasQ(mine.vassalTalk);
@@ -143,13 +147,14 @@ function build(meId,o={}){
   const fl=[];
   for(const f of G.fleets){
     if(f.e===meId){const c=J(f);c.e=0;if(c.mv){c.mv.from=c.mv.from;c.mv.to=c.mv.to;}fl.push(c);continue;}
-    if(!f.ships.length)continue;
-    const at=f.sys>=0?f.sys:(f.mv&&visible.has(f.mv.from)?f.mv.from:f.mv?f.mv.to:-1);
+    if(!f.ships.length||!cultureDetects(me,f))continue;   /* SH0: algılanmayan sessiz filo hiç gönderilmez */
+    const warp=f.mv?.warp?cultureWarpNear(f):-1;   /* BB0: hat dışı filo yalnız o an en yakın sistemi görene, o sistemin konumuyla görünür; uçlar gitmez */
+    const at=f.sys>=0?f.sys:warp>=0?warp:(f.mv&&visible.has(f.mv.from)?f.mv.from:f.mv?f.mv.to:-1);
     if(at<0||!visible.has(at))continue;
-    const s=G.sys[at],moving=f.mv&&visible.has(f.mv.from)&&visible.has(f.mv.to);
-    fl.push({id:f.id,e:pi(f.e),sys:moving?-1:at,x:moving?f.x:s.x,y:moving?f.y:s.y,ships:f.ships.map(x=>({c:x.c,h:Number.isFinite(x.h)?Math.max(0,Math.min(1,x.h)):1})),path:[],mv:moving?{from:f.mv.from,to:f.mv.to,t:f.mv.t}:null,ord:null,name:contacted(f.e)?f.name:'Bilinmeyen filo',
+    const s=G.sys[at],moving=f.mv&&warp<0&&visible.has(f.mv.from)&&visible.has(f.mv.to);
+    fl.push({id:f.id,e:pi(f.e),sys:moving||warp>=0?-1:at,x:moving?f.x:s.x,y:moving?f.y:s.y,ships:f.ships.map(x=>({c:x.c,h:Number.isFinite(x.h)?Math.max(0,Math.min(1,x.h)):1})),path:[],mv:moving?{from:f.mv.from,to:f.mv.to,t:f.mv.t}:warp>=0?{from:warp,to:warp,t:0}:null,ord:null,name:contacted(f.e)?f.name:'Bilinmeyen filo',
       /* MP-SYNC-FED.1: görünür sistemde ÇATIŞAN yabancı filo misafir haritasında da çatışmada (kırmızı halka + can çubuğu, host ile aynı); yolda / görünmeyende 0 */
-      stance:'savunma',combat:!moving&&f.combat?2:0,surv:0,auto:false,repairing:0,supply:1});
+      stance:'savunma',combat:!moving&&warp<0&&f.combat?2:0,surv:0,auto:false,repairing:0,supply:1});
   }
   /* ---- federasyonlar: kamu kabuğu (üyelik haritada görünür). MP.6.1: ÜYE misafire kendi federasyonunun oylaması,
      davetleri ve son oy sonucu (gerçek STARS federasyon penceresi ve gelen kutusu); davet edilen misafire yalnız KENDİ daveti;

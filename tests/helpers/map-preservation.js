@@ -10,6 +10,12 @@ const {createHash}=require('crypto');
 // Historical referans-sha.json remains intact. Arbitrary changes still fail.
 // SAVE8-GENEL-ONARIM.0: draw → _drawBody sarmalayıcısı + mapHideCache; tam metin hunk geri alımı (save8-genel-onarim0-reviewed).
 function isMapInfrastructurePreserved(source){
+  // KÜLTÜR-V3-AĞAÇLAR-3: fleetVisible sessiz filo ve warp satırları; tam metin hunk geri alımı → #137 (b3ebb7ee) map.js baytları.
+  {const kv=require('./kultur-v3-agaclar3-map-reviewed.json'),h=s=>createHash('sha256').update(s).digest('hex');
+   if(h(source)===kv.afterSha256){
+    for(const {before,after} of kv.hunks){if(source.split(after).length!==2)return false;source=source.replace(after,()=>before);}
+    if(h(source)!==kv.beforeSha256)return false;
+   }}
   // SAVUNMA-BORSA-V1 (#133): kalkan / Nötronyum harita katmanı; tam metin hunk geri alımı → #132 (a165367c) map.js baytları.
   {const sb=require('./savunma-borsa-v1-map-reviewed.json'),h=s=>createHash('sha256').update(s).digest('hex');
    if(h(source)===sb.afterSha256){

@@ -21,7 +21,7 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   await adv(181);await wait(B,()=>/Benimsendi/.test(document.querySelector('.cuNode[data-x="I0"]')?.innerText||''));await B.evaluate(()=>UI.act('closeDiplo'));await syncCheck('KV2');
   const seen=await C.evaluate(()=>({own:G.emps[0].culture?.done?.length||0,others:G.emps.filter((e,i)=>i&&e.culture).length,raw:/"done":\["I0"\]/.test(JSON.stringify(MP6Stars.S.mirror))}));assert.deepEqual(seen,{own:0,others:0,raw:false});});
  await test('KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez',async()=>{
-  await give(b,400);const rev=await H('G.emps[b].culture.rev'),r={stale:await cmdx('B',{kind:'culture',node:'I1',rev:rev+3}),off:await cmdx('B',{kind:'culture',node:'D1',rev}),extra:await cmdx('B',{kind:'culture',node:'I1',rev,empire:c})};
+  await give(b,400);const rev=await H('G.emps[b].culture.rev'),r={stale:await cmdx('B',{kind:'culture',node:'I1',rev:rev+3}),off:await cmdx('B',{kind:'culture',node:'DH3',rev}),extra:await cmdx('B',{kind:'culture',node:'I1',rev,empire:c})};
   const f=await Hp().evaluate(b=>{const e=G.emps[b],s=G.sys[e.home];Object.assign(e.res,{min:5000,ala:5000,ene:5000});e.techs.t_habitat=true;s.built=s.built||{};s.built.montaj_iskelesi=b;let p=s.planets.find(p=>habitatSiteOk(e,s,p));if(!p){p=s.planets.find(p=>!p.col);p.t=Object.keys(PLANETS).find(t=>!['hab','ast'].includes(PLANETS[t].k));delete p.strategic;}if(!s.surv.includes(b))s.surv.push(b);
    const f=newFleet(e,s.id,[{c:'ins'}],'KV Usta');MP1Host.host.publish();return {f:f.id,s:s.id,p:p.i,ok:habitatSiteOk(e,s,p)};},b);assert.equal(f.ok,true);M.f=f;
   r.fleet=await cmdx('C',{kind:'cultureModule',fleet:f.f});for(const [k,v] of Object.entries(r))assert.notEqual(v.status,'ok',k);
@@ -56,6 +56,37 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   const before=await H('JSON.stringify(G.emps.map(e=>e.culture))');await Hp().evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});await wait(Hp(),()=>MP1Host.lastSave?.ok);await newRoom('KV-yeni-oda');
   assert.equal(await H('JSON.stringify(G.emps.map(e=>e.culture))'),before);assert.equal(await H('MP1Host.host.lobby.settings.culture'),true);const {s,p}=M.f;await adv(301);await settle('KV5');
   assert.deepEqual(await B.evaluate(([s,p])=>[G.sys[s].planets[p].hab,G.sys[s].planets[p].owner,G.emps[0].culture.work.length],[s,p]),[true,0,0]);await syncCheck('KV5');});
+ await test('KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz',async()=>{
+  const fx=await Hp().evaluate(([b,c])=>{const go=(e,...ids)=>{delete e.culture;const s=cultureState(e),add=id=>{const n=CULTURE_BY_ID.get(id);for(const r of n.req)add(r);if(!s.done.includes(id)){s.done.push(id);s.in+=n.k;s.out+=n.k;}};for(const id of ids)add(id);};
+   const [h,x,y]=[G.p,G.emps[b],G.emps[c]];go(x,'DH1','SM0');for(const f of G.fleets.filter(f=>[b,c].includes(f.e)))if(f.mv||f.path.length){f.sys=f.sys>=0?f.sys:f.mv.from;f.mv=null;f.path=[];}
+   for(const p of [h,x,y]){Object.assign(p.res,{min:5000,ala:5000,ene:5000,etk:500});for(const q of [h,x,y])if(p!==q){p.contact[q.id]=true;p.rel[q.id]=60;delete p.nap?.[q.id];delete p.ally?.[q.id];}}
+   x.spy={...x.spy,[c]:{cd:0}};x.intel={...x.intel,[c]:2};const e=cultureEnvelopeIssue(JSON.parse(serialize()));MP1Host.host.publish();return {env:e,names:[h.name,x.name,y.name],q:cultureOpQuote(x,'ag_plan',[c]),g:cultureOpQuote(x,'gundem',['nap',0,c])};},[b,c]);
+  assert.equal(fx.env,null);assert.equal(fx.g.ok,true,JSON.stringify(fx.g));await settle('KV8-a');
+  const loc=(p,x)=>p.evaluate(x=>MP1Join.empireId===x?0:x===0?MP1Join.empireId:x,x);
+  await B.evaluate(()=>{UI.closeModal();UI.openCulture('D1');});const g=B.locator('.cuOp[data-op="gundem"]');await g.waitFor();
+  const lc=await loc(B,c),lh=await loc(B,0);
+  const gi=await B.evaluate(()=>CULTURE_OPS.gundem.groups(G.p).findIndex(x=>x[1][0]==='nap'));await tap(B,'[data-a="cultureGroup"][data-x="gundem:'+gi+'"]');
+  for(const x of [lc,lh])await tap(B,'[data-a="culturePick"][data-x="gundem|'+x+'"]');const goX=await B.locator('.cuOp[data-op="gundem"] [data-a="cultureOp"]').getAttribute('data-x');assert.deepEqual(goX.split(':').slice(2).map(Number).sort(),[lc,lh].sort());
+  await tap(B,'[data-a="cultureOp"][data-x="'+goX+'"]');await wait(Hp(),b=>cultureAsks(G.p).some(q=>q.by===b),b);await shot(B,'kv8-oneri');
+  const asks=await Hp().evaluate(c=>[cultureAsks(G.p).length,cultureAsks(G.emps[c]).length],c);assert.deepEqual(asks,[1,1]);await settle('KV8-b');
+  const text=await C.evaluate(()=>{UI.closeModal();UI.openCulture();return document.querySelector('#cuDetail .cuIn').innerText;});for(const n of fx.names)assert.ok(text.includes(n),n+' ← '+text);await shot(C,'kv8-kutu');
+  await tap(C,'#cuDetail [data-x^="yanit:"][data-x$=":1"]');await wait(Hp(),c=>!cultureAsks(G.emps[c]).length,c);assert.equal(await H('!!G.emps[b].nap?.[0]'),false);
+  await Hp().evaluate(()=>{UI.closeModal();UI.openCulture();});await tap(Hp(),'#cuDetail [data-x^="yanit:"][data-x$=":1"]');await adv(1);
+  assert.deepEqual(await Hp().evaluate(([b,c])=>[[0,b],[0,c],[b,c]].map(([x,y])=>!!G.emps[x].nap?.[y]&&!!G.emps[y].nap?.[x]),[b,c]),[true,true,true]);await Hp().evaluate(()=>UI.act('closeDiplo'));
+  await settle('KV8-c');await B.evaluate(()=>{UI.closeModal();UI.openCulture('SM0');});await tap(B,'[data-a="cultureOp"][data-x="ag_plan:'+lc+'"]');await wait(Hp(),b=>cultureOps(G.emps[b],'ag_plan').length===1,b);assert.equal(await H("cultureOps(G.emps[b],'ag_plan')[0].e"),c);
+  await adv(1);await settle('KV8-d');assert.match(await B.evaluate(()=>{UI.openCulture('SM0');return document.querySelector('#cuDetail .cuJob').innerText;}),new RegExp(fx.names[2]));assert.ok(!await C.evaluate(()=>/ag_plan/.test(JSON.stringify(MP6Stars.S.mirror))));
+  /* warp + sessiz filo */
+  const w=await Hp().evaluate(([b,c])=>{const go=(e,...ids)=>{delete e.culture;const s=cultureState(e),add=id=>{const n=CULTURE_BY_ID.get(id);for(const r of n.req)add(r);if(!s.done.includes(id)){s.done.push(id);s.in+=n.k;s.out+=n.k;}};for(const id of ids)add(id);};
+   const x=G.emps[b],y=G.emps[c],h=G.sys[y.home];go(y,'BB0');y.techs.f_sensor=1;h.built={...h.built,nav_merkez:c};G._structAt=-1;cultureOpAdd(y,{t:'warp_tek',k:'warp'});const f=newFleet(y,h.id,[{c:'kor'}],'KV Warp'),U=cultureWarpUnit(y);
+   const t=G.sys.filter(s=>s!==h&&dist(s,h)<=2*U&&canEnter(y,s)&&!h.lanes.includes(s.id)).sort((a,b)=>dist(a,h)-dist(b,h))[0];newFleet(y,t.id,[{c:'bil'}],'KV Göz');
+   go(x,'SH0');const own=new Set(G.sys.filter(s=>s.owner===c).map(s=>s.id)),at=G.sys.find(s=>s.owner<0&&!s.nebulaS&&s!==t&&!own.has(s.id)&&!G.fleets.some(q=>q.e===c&&q.sys>=0&&cultureHops(q.sys,s.id,2))&&![...own].some(o=>cultureHops(o,s.id,2)));
+   const z=newFleet(x,at.id,[{c:'szm'}],'KV Gölge');if(!at.surv.includes(b))at.surv.push(b);updateVision();MP1Host.host.publish();return {f:f.id,t:t.id,z:z.id,at:at.id,env:cultureEnvelopeIssue(JSON.parse(serialize())),why:cultureOpQuote(y,'warp',[f.id,0,t.id])};},[b,c]);assert.equal(w.env,null);assert.equal(w.why.ok,true,JSON.stringify(w.why));await settle('KV8-e');
+  await C.evaluate(()=>{UI.closeModal();UI.openCulture('BB0');});const gx=await C.evaluate(f=>{const e=[...document.querySelectorAll('.cuOp[data-op="warp"] [data-a="cultureGroup"]')].find(e=>/KV Warp/.test(e.innerText));return e?e.dataset.x:null;},w.f);if(gx)await tap(C,'.cuOp[data-op="warp"] [data-x="'+gx+'"]');
+  await tap(C,'[data-a="cultureOp"][data-x="warp:'+w.f+':0:'+w.t+'"]');await wait(Hp(),f=>G.fleets.find(x=>x.id===f).mv?.warp>0,w.f);await adv(1);await settle('KV8-f');await shot(C,'kv8-warp');
+  assert.equal(await C.evaluate(f=>fleetStatus(G.fleets.find(x=>x.id===f)).t.startsWith('WARP'),w.f),true);assert.ok(!await B.evaluate(f=>MP6Stars.S.mirror.fl.some(x=>x.id===f&&x.mv&&x.mv.from!==x.mv.to),w.f));
+  await B.evaluate(()=>{UI.closeModal();UI.openCulture('SH0');});await tap(B,'[data-a="cultureOp"][data-x="sessiz:'+w.z+'"]');await wait(Hp(),z=>cultureSilent(G.fleets.find(f=>f.id===z)),w.z);await adv(1);await settle('KV8-g');
+  assert.deepEqual([await B.evaluate(z=>G.fleets.some(f=>f.id===z),w.z),await C.evaluate(z=>G.fleets.some(f=>f.id===z)||/KV Gölge|"sessiz"/.test(JSON.stringify(MP6Stars.S.mirror)),w.z)],[true,false]);
+  for(const p of [B,C])await p.evaluate(()=>UI.act('closeDiplo'));await syncCheck('KV8');return {oneri:goX,hedef:c,gor:lc};});
  async function newRoom(label){
   const oldCode=getCode();await ctx.H.close();
   const h=await open('H');pg.H=h;await h.addInitScript(TIMERS);await h.goto(origin.H+'/');

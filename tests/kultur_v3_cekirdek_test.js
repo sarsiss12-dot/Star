@@ -43,7 +43,7 @@ test('T3 · gelir formülü tasarımın kontrol değerlerini verir; olgun koloni
 test('T4 · satın alma: yetersiz puan, eksik önkoşul, uygulanmamış düğüm, bayat ve çift emir reddedilir; ret hiçbir şeyi değiştirmez',()=>{
  const h=cult();
  const o=J(h,`(()=>{const out={},same=f=>{const a=serialize(),r=RND_STATE,x=f();if(serialize()!==a||RND_STATE!==r)throw Error('ret durumu değiştirdi');return x.code;};
-  cultureState(E);out.az=same(()=>cultureAdopt(E,'I0'));give(200);out.on=same(()=>cultureAdopt(E,'I1'));out.yok=same(()=>cultureAdopt(E,'D1'));out.bilinmez=same(()=>cultureAdopt(E,'ZZ9'));
+  cultureState(E);out.az=same(()=>cultureAdopt(E,'I0'));give(200);out.on=same(()=>cultureAdopt(E,'I1'));out.yok=same(()=>cultureAdopt(E,'DH3'));out.bilinmez=same(()=>cultureAdopt(E,'ZZ9'));
   const q=cultureQuote(E,'I0');out.ok=cultureAdopt(E,'I0',q.rev);out.cift=same(()=>cultureAdopt(E,'I0',q.rev));out.yuva=same(()=>cultureAdopt(E,'I1'));
   G.day+=179.5;cultureTick(.5);out.erken=cultureHas(E,'I0');G.day+=.5;cultureTick(.5);out.tam=cultureHas(E,'I0');
   out.bayat=same(()=>cultureAdopt(E,'I1',q.rev));const s=E.culture;out.st=[s.k,s.in,s.out,s.rev,s.jobs.length];

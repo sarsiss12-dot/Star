@@ -28,9 +28,9 @@ test('P0-1 · her düğüm ya açık ya da nedeni yazılı kilitli; kilitlinin b
  const h=cult();
  const o=J(h,`(()=>{const bad=[],lock={},live=[];G.cfg.strategic=true;for(const x of CULTURE_BY_ID.values()){const L=Object.hasOwn(CULTURE_LIVE,x.id),K=!!CULTURE_LOCKED[x.id];if(L===K)bad.push(x.id);if(L)live.push(x.id);else lock[x.id]=cultureLockText(x.id);
    if(L&&x.req.some(r=>!Object.hasOwn(CULTURE_LIVE,r)))bad.push('zincir:'+x.id);}
-  for(const O of Object.values(CULTURE_OPS))if(!live.includes(O.node))bad.push('komut:'+O.n);for(const j of Object.values(CULTURE_JOBS))if(!live.includes(j.node))bad.push('iş:'+j.n);
-  give(9000);const red=same(()=>cultureAdopt(E,'D1'));delete G.cfg.strategic;return {bad,live:live.length,lock:Object.keys(lock).length,red,ozel:[cultureLockText('BE1'),cultureAvailable('BE0')],komut:[same(()=>op('yok')),same(()=>cultureCommand(A,'yok',[]))]};})()`);
- assert.deepEqual(o.bad,[]);assert.equal(o.live+o.lock,92);assert.match(o.red,/Kamusal diplomasi/);assert.match(o.komut[0],/geçersiz/);
+  for(const O of Object.values(CULTURE_OPS))if(O.node&&!live.includes(O.node))bad.push('komut:'+O.n);for(const j of Object.values(CULTURE_JOBS))if(!live.includes(j.node))bad.push('iş:'+j.n);
+  give(9000);const red=same(()=>cultureAdopt(E,'DH3'));delete G.cfg.strategic;return {bad,live:live.length,lock:Object.keys(lock).length,red,ozel:[cultureLockText('BE1'),cultureAvailable('BE0')],komut:[same(()=>op('yok')),same(()=>cultureCommand(A,'yok',[]))]};})()`);
+ assert.deepEqual(o.bad,[]);assert.equal(o.live+o.lock,92);assert.match(o.red,/rakip/i);assert.match(o.komut[0],/geçersiz/);
  return {acik:o.live,kilitli:o.lock};
 });
 test('P0-2 · salt okunur girişler (E0, A0, B0, D0, S0) gerçek veriyi gösterir, dünyaya ve RNG\'ye dokunmaz',()=>{

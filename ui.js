@@ -10371,7 +10371,7 @@ function renderSetup(){
     h += tog('🌀 Yıldız Kapıları', 'Hazır ağ vermez. Açıkken devletler kapı inşa edebilir; izinli kapılar hızlı ulaşım ve ikmal sağlar. Kapalıyken yeni inşa ve kullanım yok',
              'togGate', c.gates !== false);
     h += tog('✧ Özel Materyaller', 'Stratejik yataklar, çıkarma tesisleri ve özel kargo. Kapalıyken standart ekonomi ve üretim sürer', 'togStrategic', c.strategic !== false);
-    h += tog('❂ Kültür ve Medeniyet · deneysel', 'Kültür puanı, kalıcı yollar ve İnşaat kültürüyle habitat. Şimdilik yalnız dört İnşaat düğümü seçilebilir', 'togCulture', c.culture === true);
+    h += tog('❂ Kültür ve Medeniyet · deneysel', 'Kültür puanı ve kalıcı yollar. Kilitli düğümler nedeniyle birlikte gösterilir', 'togCulture', c.culture === true);
     h += tog('🎲 Rastgele Hikâye Olayları',
       'Maden kazası, salgın, tesadüfi hikâye zincirleri ve galaktik çalkantılar; diplomasi, casusluk, savaş ve keşif devam eder. Bilim anomalileri ayrı ayardır (aşağıda)',
       'togRandomEvents', c.randomEvents !== false);
@@ -11897,7 +11897,7 @@ UI.cultureNodeHtml=function(x,style){
   return `<button class="cuNode ${state}${s.node===x.id?' sel':''}" data-a="cultureNode" data-x="${x.id}" aria-pressed="${s.node===x.id}" style="${style}"><b>${esc(x.n)}</b><small>${foot}</small></button>`;
 };
 UI.cultureTreeHtml=function(tree){
-  const W=104,H=48,PX=118,PY=56,TOP=22,nodes=CULTURE_NODES.filter(x=>x.tree===tree),specs=[...new Set(nodes.map(x=>x.spec).filter(Boolean))],pos={};
+  const W=110,H=48,PX=118,PY=56,TOP=22,nodes=CULTURE_NODES.filter(x=>x.tree===tree),specs=[...new Set(nodes.map(x=>x.spec).filter(Boolean))],pos={};
   const height=TOP+specs.length*(PY*2+TOP)-8;
   for(const x of nodes){
     const row=specs.indexOf(x.spec),n=+x.id.at(-1),base=TOP+row*(PY*2+TOP);
@@ -11915,6 +11915,13 @@ UI.cultureTreeHtml=function(tree){
   const mine=culturePaths(G.p).specs[tree];
   const heads=specs.map((k,i)=>`<div class="cuSpec" style="left:${PX*2}px;top:${i*(PY*2+TOP)+4}px">${mine&&mine!==k?'🔒 ':''}${esc(CULTURE_SPECS[k])}</div>`).join('');
   return `<div class="cuScene" style="width:${PX*4+W}px;height:${height}px"><svg width="${PX*4+W}" height="${height}" aria-hidden="true">${lines}</svg>${heads}${cards}</div>`;
+};
+/* KÜLTÜR-V3-AĞAÇLAR-3: imzacıya gelen öneriler, limanındaki yabancı temsilcilikler; düğüm istemez */
+UI.cultureAsksHtml=function(){
+  const e=G.p,name=id=>esc(G.emps[id]?.name||'?');
+  return cultureAsks(e).map(q=>`<div class="cuOp cuIn" data-ask="${q.by}:${q.u}"><b>${name(q.by)} · ${esc(q.n)}</b><div class="mini">${esc(q.x)} ${q.left} gün.</div><button class="abtn pri" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:1">Onayla</button><button class="abtn" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:0">Reddet</button></div>`).join('')+
+    cultureHosted(e).map(q=>`<div class="cuOp cuIn" data-host="${q.by}:${q.u}"><b>${name(q.by)} temsilciliği</b><div class="mini">${esc(G.sys[q.s]?.name||'?')} · ${q.left} gün.</div><button class="abtn" data-a="cultureOp" data-x="kira_red:${q.by}:${q.u}">Kapat</button></div>`).join('')+
+    cultureShared(e).map(q=>`<div class="cuJob">${name(q.by)} incelemesi: ${esc(G.sys[q.s]?.name||'?')} · ${Math.floor(G.day-q.d)} gün önce · ${esc(q.x.map(cultureFacility).join(', ')||'tesis yok')}</div>`).join('');
 };
 UI.cultureDetailHtml=function(){
   const s=this.cultureState(),x=CULTURE_BY_ID.get(s.node),e=G.p;
@@ -11976,7 +11983,7 @@ UI.cultureHtml=function(){
   const tabs=Object.entries(CULTURE_TREES).map(([k,t])=>tab(k,t)).join('')+tab('sentez',{n:'Sentezler',c:'#d7e3f4',ico:'❂'});
   const body=s.tree==='sentez'?`<div class="cuSyn">${CULTURE_SYNTHESES.map(x=>this.cultureNodeHtml(x,'')).join('')}</div>`:this.cultureTreeHtml(s.tree);
   return `<div class="dpBox cultureBox"><div class="dpHd"><span>❂ KÜLTÜR</span><span class="cuPts"><b>${st.k}</b> puan · +${cultureIncome(e).total}/ay</span><button class="riX" data-a="closeDiplo" aria-label="Kültür ekranını kapat">✕</button></div>
-    <div class="cuTabs" id="cuTabs">${tabs}</div><div class="cuBody" style="--cu:${s.tree==='sentez'?'#d7e3f4':CULTURE_TREES[s.tree].c}"><div class="cuTree" id="cuTree">${body}</div><div class="cuDetail" id="cuDetail">${this.cultureDetailHtml()}</div></div></div>`;
+    <div class="cuTabs" id="cuTabs">${tabs}</div><div class="cuBody" style="--cu:${s.tree==='sentez'?'#d7e3f4':CULTURE_TREES[s.tree].c}"><div class="cuTree" id="cuTree">${body}</div><div class="cuDetail" id="cuDetail">${this.cultureAsksHtml()}${this.cultureDetailHtml()}</div></div></div>`;
 };
 UI.openCulture=function(node){
   if(!cultureOn()){say('Kültür ve Medeniyet bu galakside kapalı','war');return;}

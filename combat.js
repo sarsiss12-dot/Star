@@ -128,6 +128,8 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
     ? orbitalStructDamage(sys,B,incomingB-hitB.damage-(hitB.absorbed||0)) : null;
   const siegeA = orbitA>0&&!fa.some(f=>f.ships.length)
     ? orbitalStructDamage(sys,A,incomingA-hitA.damage-(hitA.absorbed||0)) : null;
+  if(siegeB&&ea.culture?.ops)cultureSiegeFire(ea,fa,sys,B,incomingB-hitB.damage-(hitB.absorbed||0),siegeB);   /* AT1 */
+  if(siegeA&&eb.culture?.ops)cultureSiegeFire(eb,fb,sys,A,incomingA-hitA.damage-(hitA.absorbed||0),siegeA);
   const kb = hitB.killed, ka = hitA.killed;
   battleReportRound(report, band, sa, sb, fa, fb, hitA, hitB);
   if(siegeA?.damage||siegeB?.damage){

@@ -1,15 +1,15 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme: 2026-12-25 (KÜLTÜR-V3-AĞAÇLAR-2). Depo `sarsiss12-dot/Star`.
+Son güncelleme: 2026-12-25 (KÜLTÜR-V3-AĞAÇLAR-3). Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR-2 (yayın yok) · seçim kilidi ve habitat kabulü
+## Güncel geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR-3 (yayın yok) · kalan düğümlerin uygulanması
 
-`codex/stars-kultur-v3-agaclar2`, taslak PR `codex/stars-kultur-v3-agaclar` (PR #136) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. İki ana yol sınırı ve kalıcı uzmanlaşma kilidi satın alma, host, misafir ve kayıt doğrulamasında tek kural; gerçek açık düğümlerle doğrulandı. Habitat sınırı 5, Yaşam Dairesiyle 10. Açık düğüm sayısı 35; kalan 29 normal düğüm kullanıcı kararı bekliyor. Sonuç KISMEN. Rapor: `reports/codex/KULTUR-V3-AGACLAR2-SONUC.md`.
+`codex/stars-kultur-v3-agaclar3`, taslak PR `codex/stars-kultur-v3-agaclar2` (PR #137) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. 77 düğümün 61'i açık: diplomasi masası, ticaret temsilciliği, kuşatma yükü, uzak destek ateşi, warp, drone ve sessiz filo eklendi. BB2, DH3 ve SH3 nedeni yazılı kilitli. Seçilen sayılar geçici. Sonuç KISMEN. Rapor: `reports/codex/KULTUR-V3-AGACLAR3-SONUC.md`.
 
 Sıra:
 
-1. Kullanıcı kararı: raporun 4. bölümündeki karar tablosu (warp, uzak silahlar, diplomasi / gizlilik, Ticaret Temsilcisi, Kuşatma Gemisi, Köprübaşı, Egzotik Kalkan).
-2. Onaylanan düğümler, sonra sentezler ve nihai güçler, ardından AI ve dengeleme.
+1. Geçici değerlerin gerçek oyunda denenmesi (raporun 4. bölümü).
+2. 13 nihai güç, 15 sentez ve Leviathan; ardından kapsamlı AI ve dengeleme.
 3. Saha kabulü kullanıcının cihazında; kültür işini bekletmez.
 
 Multiplayer sohbet **askıda**.

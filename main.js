@@ -499,7 +499,12 @@ Object.assign(BUILDINGS,{
 Object.assign(SHIPS,{
  ykg:{n:'Yedek Komuta Gemisi',ab:'YKG',rng:0,hull:160,sh:50,dmg:0,spd:2.4,cost:{min:240,ala:110},up:16,rol:'destek',sz:2,days:120,culture:'AK3'},
  den:{n:'Deney Gemisi',ab:'DEN',rng:0,hull:200,sh:60,dmg:0,spd:2.2,cost:{ala:320,min:200},up:30,upA:4,rol:'destek',sz:4,days:120,culture:'BE2'},
- nbt:{n:'Nanobot Onarım Gemisi',ab:'NBT',rng:0,hull:200,sh:60,dmg:0,spd:2.4,cost:{ala:280,min:240},up:22,rol:'destek',sz:3,days:150,culture:'BS2'}
+ nbt:{n:'Nanobot Onarım Gemisi',ab:'NBT',rng:0,hull:200,sh:60,dmg:0,spd:2.4,cost:{ala:280,min:240},up:22,rol:'destek',sz:3,days:150,culture:'BS2'},
+ szm:{n:'Sızma Gemisi',ab:'SZM',rng:0,hull:60,sh:20,dmg:0,spd:3,cost:{ala:180,min:150},up:17,upA:0,rol:'destek',sz:1,days:105,culture:'SH0'},
+ dro:{n:'Drone Ana Gemisi',ab:'DRO',rng:0,hull:300,sh:90,dmg:0,spd:1.9,cost:{ala:460,min:260},up:45,upA:6,rol:'destek',sz:4,days:180,culture:'BS1'},
+ sen:{n:'Sentetik Muhafız Gemisi',ab:'SEN',rng:0,hull:280,sh:110,dmg:0,spd:2.4,cost:{ala:260,min:190},up:24,upA:4,rol:'destek',sz:3,days:135,culture:'BS3'},
+ ksg:{n:'Kuşatma Gemisi',ab:'KSG',rng:0,hull:260,sh:80,dmg:0,spd:2,cost:{ala:170,min:170},up:28,upA:4,rol:'destek',sz:3,days:150,culture:'AT1'},
+ tem:{n:'Ticaret Temsilcisi',ab:'TEM',rng:0,hull:120,sh:30,dmg:0,spd:2.6,cost:{min:120,ala:75},up:3,rol:'destek',sz:1,days:90,culture:'ET0'}
 });
 SHIPS.esk={n:'Taarruz Eskortu',ab:'ESK',rng:1,hull:120,sh:30,dmg:32,spd:3.3,cost:{ala:64},up:13.8,upA:1.5,rol:'sav',sz:2,tech:'x_assault'};
 Object.assign(BUILDINGS,{
@@ -3549,6 +3554,7 @@ function empOf(f){ return G.emps[f.e]; }
 function fleetStatus(f){
   if (!f.ships.length)             return {t:'YOK',     c:'id'};
   if (f.combat)                    return {t:'ÇATIŞMA', c:'ft'};
+  if (f.mv?.warp)                  return {t:'WARP ' + Math.max(1,Math.ceil((1-f.mv.t)*f.mv.warp)) + 'g', c:'go', d:G.sys[f.mv.to]?.name||''};
   if (f.surv > 0)                  return {t:'TARIYOR ' + Math.ceil(f.surv) + 'g', c:'wk'};
   if (f.ord && f.ord.t === 'kol'){
     const nm = G.sys[f.ord.s] ? G.sys[f.ord.s].name : '';
@@ -3607,7 +3613,9 @@ function fleetGroup(f){
 /* BETA-GALAXY.0: federal donanma kimliği — bölünen filo aynı federasyonda kalır, federal ve kişisel (ya da başka federasyonun)
    filoları birleşmez. Sahiplik/komuta (o anki başkan), kapasite (federal sayılmaz) ve bakım (fondan) böylece tutarlı kalır. */
 function fleetFedKey(f){ return f && f.federal ? 'fed:' + f.fedId : 'own'; }
-function fleetFederalCopy(src, nf){ if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
+/* KÜLTÜR-V3: seyir zayıflığı ve drone hazırlığı bölme / birleştirme ile silinmez */
+function fleetCultureCopy(src, to){ for(const k of ['warpT','droT','droK'])if(src?.[k]>(to[k]||0))to[k]=src[k]; }
+function fleetFederalCopy(src, nf){ if(nf)fleetCultureCopy(src,nf); if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
 /* Session-only order identity: never written into canonical Save8 or RNG. */
 const SHIP_ORDER_TOKENS=new WeakMap();let SHIP_ORDER_TOKEN_SEQ=0;
 function shipOrderToken(q){let token=SHIP_ORDER_TOKENS.get(q);if(!token){token='order:'+(++SHIP_ORDER_TOKEN_SEQ).toString(36);SHIP_ORDER_TOKENS.set(q,token);}return token;}
@@ -4289,7 +4297,7 @@ function followRallyFleet(f,budget){
       d.state='waiting';
       if(ana.mv || ana.combat || ana.retreating)return;
       fleetRemovalRecord(f,'merge',ana.id);redirectFleetReferences(f.e,f.id,ana.id);
-      ana.ships.push(...f.ships);f.ships.length=0;
+      fleetCultureCopy(f,ana);ana.ships.push(...f.ships);f.ships.length=0;
       clearShipment(f);
       if(!empOf(f).ai)say('⚓ İkmal ' + (ana.name || 'filoya') + ' katıldı');
     } else clearShipment(f);
@@ -4455,7 +4463,7 @@ function mergeFleetInto(e,main,others,allowLost=false){
   if(plans.length&&!validFleetTemplate(counts))return {ok:false,why:'Birleşik bileşim güvenli sayı aralığını aşıyor; önce bileşimi düzenle'};
   for(const f of others){
     fleetRemovalRecord(f,'merge',main.id);redirectFleetReferences(e.id,f.id,main.id);
-    main.ships.push(...f.ships);if(f.ord&&!main.ord)main.ord=f.ord;
+    fleetCultureCopy(f,main);main.ships.push(...f.ships);if(f.ord&&!main.ord)main.ord=f.ord;
     f.ships=[];
   }
   if(plans.length)main.composition={...plans[0].composition,counts,auto:plans.some(f=>f.composition.auto)};
@@ -4889,8 +4897,9 @@ function stepFleets(dt){
       const a = G.sys[f.mv.from], b = G.sys[f.mv.to];
       // Kapı kenarının yol bulmadaki 0.1 maliyeti hareket için de geçerli.
       const len = f.mv.gate ? .1 : Math.max(.1,dist(a,b));
-      f.mv.t += fleetSpeed(f)*dt/len;
+      f.mv.t += f.mv.warp ? dt/f.mv.warp : fleetSpeed(f)*dt/len;   /* BB0: sabit süreli hat dışı bacak */
       if (f.mv.t >= 1){
+        if (f.mv.warp && cultureWarpLand(f)) continue;
         f.sys = f.mv.to;
         f.x = b.x; f.y = b.y;
         f.mv = null;
@@ -5417,7 +5426,7 @@ function sideTakeMul(fleets){
   let t = 0, c = 0;
   for (const f of fleets){
     const st = STANCE[f.stance] || STANCE.agresif;
-    t += st.take * f.ships.length; c += f.ships.length;
+    t += st.take * (f.warpT>G.day ? 1.25 : 1) * f.ships.length; c += f.ships.length;   /* BB0: inişten sonra 12 gün etkin dayanıklılık −%20 */
   }
   return c ? t/c : 1;
 }
@@ -5560,7 +5569,7 @@ function orbitalDefenseObservation(s,e,visible){
     orbitalStructPower(s,'platform')+orbitalStructPower(s,'kale_u')+orbitalStructPower(s,'yorunge_kalkani');
   return {neutron,normal,shield,power,day:G.day};
 }
-function orbitalStructDamage(sys, defender, amount){
+function orbitalStructDamage(sys, defender, amount, only){   /* only: yalnız bu yapı (AT1) */
   let damage=0, left=0, absorbed=0;
   if(sys.owner!==defender||!(amount>0))return {damage,left};
   const neutron=neutronDefensePower(sys);
@@ -5569,7 +5578,7 @@ function orbitalStructDamage(sys, defender, amount){
   if(neutron&&!keys.includes('notron_kale'))keys.push('notron_kale');
   const energy=orbitalShieldBudget(sys,defender);
   for(const key of keys.sort()){
-    if(!STRUCTS[key]?.def)continue;
+    if(!STRUCTS[key]?.def||only&&key!==only)continue;
     if(key==='notron_kale'&&neutron){
       const hull=STRUCTS.notron_kale.def*.5,units=sys.neutron.units;
       let destroyed=0;
@@ -6050,7 +6059,21 @@ Object.assign(STRUCTS,{
   montaj_tes:{n:'Sentetik Montaj Tesisi',ico:'⬡',c:{min:340,ala:120},ay:12,on:['sys'],g:{ene:-12},culture:'BS0',
     d:'Bu sistemdeki kolonilerine 90 günde bir birim sentetik nüfus üretir. Ayda 12 enerji.'},
   egitim_buro:{n:'Eğitim Bürosu',ico:'✎',c:{min:210,ala:70},ay:8,on:['sys'],g:{ene:-5},culture:'S1',
-    d:'Boş bir ajan, gördüğün yabancı bir sistemi 60 gün inceler ve tarihli bir kayıt bırakır. Ayda 5 enerji.'}
+    d:'Boş bir ajan, gördüğün yabancı bir sistemi 60 gün inceler ve tarihli bir kayıt bırakır. Ayda 5 enerji.'},
+  yildiz_topu:{n:'Yıldız Topu',ico:'✴',c:{min:780,ala:360},ay:16,on:['sys'],g:{ene:-36,ala:-4},culture:'AK1',
+    d:'Bir sıçrama içindeki savunmanı uzaktan destekler. Ayda 36 enerji ve 4 alaşım.'},
+  ates_role:{n:'Ateş Rölesi',ico:'⌖',c:{min:400,ala:140},ay:12,on:['sys'],g:{ene:-18},culture:'AK2',
+    d:'Yıldız Topu ateşini bir sıçrama uzağa taşır. Ayda 18 enerji.'},
+  izleme_dizi:{n:'İzleme Dizisi',ico:'≋',c:{min:360,ala:140},ay:12,on:['sys'],g:{ene:-15},culture:'SH2',
+    d:'Tarama Darbesi ve Sinyal Bastır komutları için gerekir. Ayda 15 enerji.'},
+  nav_merkez:{n:'Navigasyon Merkezi',ico:'⌬',c:{min:310,ala:100},ay:10,on:['sys'],g:{ene:-9},culture:'BB0',
+    d:'Warp araştırmasını yürütür ve filolara hat dışı seyir hesabı verir. Ayda 9 enerji.'},
+  gozlem_ist:{n:'Boyutsal Gözlem İstasyonu',ico:'◎',c:{min:360,ala:110},ay:10,on:['sys'],g:{ene:-12},culture:'BB1',
+    d:'Hedef Ölç komutuyla warp hedefi ölçer. Ayda 12 enerji.'},
+  perde_tesisi:{n:'Alan Perdesi Tesisi',ico:'◍',c:{min:380,ala:160},ay:9,on:['sys'],g:{ene:-14},culture:'BE3',
+    d:'Perdeyi Dengele komutu için gerekir. Ayda 14 enerji.'},
+  konf_salonu:{n:'Konferans Salonu',ico:'⚖',c:{min:360,ala:115},ay:10,on:['sys'],g:{ene:-10},culture:'DA2',
+    d:'Barış Konferansı çağırmak için gerekir. Ayda 10 enerji.'}
 });
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}

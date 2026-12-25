@@ -1,0 +1,38 @@
+  ↳ {"cor":10,"buz":10,"vol":10,"tok":10,"gaz":10,"bzd":10}
+✓ H1 · habitat her yaşanmaz gezegende (gaz devi dahil) aynı hızla büyür; ek enerji gideri yok; 5 sınırında durur
+  ↳ {"tok":1.3281,"ac":1.007839216389189,"istikrar":[0.33202499999999996,0.133975]}
+✓ H2 · mevcut büyüme kuralları geçerli: kriz durdurur, düşük istikrar ve gıda darlığı yavaşlatır; daire 10 yapar; kapalı dünyada eski kural
+✓ D1 · Ortak Gündem: iki ayrı insan yanıtı, üç çift birlikte imzalanır; biri reddederse hiç antlaşma doğmaz; elçi masada sayılır
+✓ D1b · AI imzacı mevcut teklif değerlendirmesiyle yanıtlar: istekliyse 10 günde imzalar, isteksizse süre dolunca kapanır; RNG aynı
+  ↳ {"savasYok":"Tarafı olmadığın, bildiğin bir savaş seç","biliniyor":1,"taraf":"Tarafı olmadığın, bildiğin bir savaş seç","statuko":true,"bedel":{"etk":30},"sira":true,"kalan":["masa"],"bitti":true,"harc":30,"kapandi":true,"salon":"Çalışan Konferans Salonu gerekli","kon":{"etk":50},"erken":[true,true],"son":[false,false]}
+✓ DA0 / DA2 · arabulucu savaşın tarafı olamaz; iki rıza barışı mevcut deftere yazar; konferansta bütün çiftler birlikte biter
+✓ DA1 · güvence: iki taraf 30 Etki yatırır; saldıranın teminatı ötekine geçer, süre dolunca ve taraf elenince geri döner; toplam Etki korunur
+✓ DA3 / DH0 / DH1 / DH2 · transit ve ambargo ayrı madde; şartlı teklif mevcut kapıdan; yaptırımda her müttefik bağımsız; ültimatom yalnız istenen sözleşmeyi değiştirir
+✓ DK · bekleyen masa kaydı: gidiş-dönüş aynı, bozuk imzacı / yanıt / madde reddedilir
+✓ SM2 · yalnız gerçek sahte bayrak izi yayılır; üçüncü devletlerin ilişkisi 8 düşer, iz çürürse geri gelir; mağdurun dosyasında çelişki; haber faili açıklamaz
+✓ S1b · inceleme yalnız adı verilen devlete açılır; tarihli; tekrar ve sahibine paylaşım reddedilir
+✓ ET0 · kira: gemi limanda beklerken ev sahibi onaylar; 360 gün; 13. sözleşme yalnız o limandan; gemi giderse ya da ev sahibi kapatırsa biter; savaşta donar
+✓ ET1 · heyet: 200 Mineral, onaysız kapanırsa geri gelir; gemi serbest, ayda 8 Enerji, en çok iki; enerji yoksa ofis kapanır
+✓ ET2 · fuar: bedel bir kez, mal yalnız konvoyla iki yönde; 60 günde iki sefer; toplam mal korunur
+✓ ET3 · teminat: iki taraf 30 Etki; gerçek konvoy kaybında gönderenden alıcıya 10; süre ya da sözleşme bitince kalan döner; toplam Etki sabit
+  ↳ {"yorunge":[107.88352019812166,215.76704039624332],"kalkan":[3.7570499999999996,7.514099999999999]}
+✓ AT1 · yük gerçek muharebede tek yapıya, donanmanın yörüngeye ulaşan ateşi kadar ek hasar verir; bir kez; gemi ya da hedef yoksa yük geri gelir
+✓ AT3 · Geçici Depo: yalnız fetihten önceki gerçek kuşatmada ikmal; ayda 10 Enerji; 90 gün; A1 stokuyla toplanmaz ve onu harcamaz; kuşatma kalkınca düşer
+  ↳ {"hasar":160.81600000000003,"tavan":160.816}
+✓ AK1 · canlı görüş, gerçek savaş ve destekleyecek savunma şart; 15 gün; ham hasar bir turluk savunma ateşinin üçte birini aşmaz; görüş / barış / hareket atışı durdurur; bedel yalnız atışta
+✓ AK2 · ikinci sıçrama yalnız aradaki çalışan kendi rölesiyle; yıldız kapısı sayılmaz; 95 Enerji ve 22 Alaşım; hedef başına en çok iki top
+✓ BE3 · perde yalnız kendi sisteminde, yalnız etkin günlerde Alan Yayıcısını siler; özel materyal kapalıysa kilitli
+  ↳ {"q":1.5,"bedel":93,"gun":18}
+✓ BB0 · araştırma kapısı, bedel ve süre tasarımdaki gibi; yol sistemsizdir; varışta 12 gün %20; düzenli hattan hızlı değil
+✓ BB0 · sınır: izinsiz ülkeye kalkış ve iniş yok, izin yolda kalkarsa filo döner, bedel gelmez; düşmana iniş gerçek muharebe; bölme cezayı silmez; kayıt aynı günde aynı yerde sürer
+✓ BB1 · ölçüm 15 gün canlı görüş ister, düşman savunması bozar; geçerli ölçüm 60 gün görüşsüz kalkış açar
+✓ BB3 · yalnız BB0 ister; 950 bilim; menzil 2,5 D ya da enerji katsayısı −%15, ikisi birlikte değil; BB2 kilitli
+  ↳ {"hasar":132}
+✓ BS1 · iki sıçrama, canlı görüş, savaş ve ara sistem erişimi şart; 40+8 bir kez; hasar 6×22; dönüş ve hazırlık bitmeden yeni dalga yok; hedef kaçarsa hasar yok
+  ↳ {"yalin":132,"nokta":88,"muhafiz":[0,36,12,6]}
+✓ BS3 · muhafız ilk altı yükü önler, bedel yük başına 6+2; ikinci dalga doyurur; nokta savunması iki yük; ayrılan muhafız önlemez; önlenen yük saldırana ödetilir
+✓ BS1 / BS3 · bozuk kayıt reddi ve kayıt sonrası aynı çarpma
+✓ SH0 · yalnız Sızma Gemisi filosu; 25 + ayda 8; iki sıçramadan yakın sensör, filo ya da kendi sistemi yakalar; bulutsu, bölme ve ödenmeyen bakım kuralları
+✓ SH1 · röle yalnız sahipsiz / müttefik sistemde; canlı görüş vermez; geçişi tarihiyle yazar, sessiz filoyu yazmaz; devriye 10 günde söndürür
+✓ SH2 · darbe yakalama eşiğini üçe çıkarır, bastırma bire indirir; ikisi aynı anda sürmez; bedel, süre ve savaş şartı; SH3 kilitli
+GEÇEN: 29 KALAN: 0

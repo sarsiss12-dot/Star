@@ -478,7 +478,7 @@ function gate(){
     waits[cid]=res=>{const text=res.status==='ok'?ok:why(res);if((cmd.kind==='culture'||cmd.kind==='cultureOp')&&UI._culture){UI._culture.msg=res.status==='ok'?'':text;UI.cultureRender();}
       if(res.status==='ok'){try{say(text,'sci');}catch{}}else if(res.code!=='rules:same')toast(text,true);};return {ok:true,pending:true};};
   wrap('cultureAdopt',(o,e,id,rev)=>mine(e)?cultureSend({kind:'culture',node:String(id),rev:rev??cultureView(e).rev},'Benimseme başladı: '+CULTURE_BY_ID.get(id)?.n):NOT_MP);
-  wrap('cultureCommand',(o,e,op,args)=>mine(e)?cultureSend({kind:'cultureOp',op:String(op),args:args||[]},CULTURE_OPS[op]?.did||CULTURE_OPS[op]?.n||'Tamam'):NOT_MP);
+  wrap('cultureCommand',(o,e,op,args)=>mine(e)?cultureSend({kind:'cultureOp',op:String(op),args:(args||[]).map((v,i)=>Number.isInteger(v)&&CULTURE_OPS[op]?.emp?.(i)?real(v):v)},CULTURE_OPS[op]?.did||CULTURE_OPS[op]?.n||'Tamam'):NOT_MP);
   wrap('cultureModuleLoad',(o,e,f)=>mine(e)&&f?cultureSend({kind:'cultureModule',fleet:f.id},'Modül yüklendi'):NOT_MP);
   wrap('cultureSurvey',(o,e,sys,pl)=>mine(e)&&sys&&pl?cultureSend({kind:'cultureSurvey',sys:sys.id,planet:pl.i},'Yörünge Etüdü başladı'):NOT_MP);
   wrap('buildHabitat',(o,e,sys,pl)=>mine(e)&&sys&&pl?!!send({kind:'habitat',sys:sys.id,planet:pl.i}):false);

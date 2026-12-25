@@ -390,10 +390,11 @@ function createHost(opts){
         fleets[f.id]={id:f.id,own:1,s:f.sys,to:f.path.length?f.path[f.path.length-1]:(f.mv?f.mv.to:f.sys),sh,
           nm:String(f.name||('Filo '+f.id)),pa:f.path.slice(0,24),mv:f.mv?[f.mv.from,f.mv.to,Math.round(f.mv.t*100)/100]:null,
           pw:Math.round(fleetPower(f)),st:st.t,au:explorationEnabled(f)?1:0};continue;}
-      const seen=f.sys>=0?visible.has(f.sys):!!(f.mv&&(visible.has(f.mv.from)||visible.has(f.mv.to)));
+      if(!cultureDetects(e,f))continue;   /* SH0 */
+      const warp=f.mv?.warp?G.sys[cultureWarpNear(f)].id:-1,seen=f.sys>=0?visible.has(f.sys):warp>=0?visible.has(warp):!!(f.mv&&(visible.has(f.mv.from)||visible.has(f.mv.to)));
       /* Yabancı filo: yalnız görünür sistemde; yoldaysa görünür uçtaki sistemde gösterilir (rota/hedef gitmez).
          Temas yoksa devlet kimliği gitmez (e:null). */
-      if(seen)fleets[f.id]={id:f.id,e:maskOwner(e,f.e)===-2?null:f.e,s:f.sys>=0?(visible.has(f.sys)?f.sys:-1):(visible.has(f.mv.from)?f.mv.from:f.mv.to),n:f.ships.length};
+      if(seen)fleets[f.id]={id:f.id,e:maskOwner(e,f.e)===-2?null:f.e,s:f.sys>=0?(visible.has(f.sys)?f.sys:-1):warp>=0?warp:(visible.has(f.mv.from)?f.mv.from:f.mv.to),n:f.ships.length};
     }
     const emps={};
     for(const o of G.emps)if(o!==e&&!o.dead&&e.contact[o.id])emps[o.id]={id:o.id,n:o.name,col:o.col,war:!!e.war[o.id],rel:Math.round(e.rel[o.id]||0)};

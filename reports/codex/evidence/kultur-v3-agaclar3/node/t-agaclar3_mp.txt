@@ -1,0 +1,6 @@
+✓ M1 · misafir önerir, host ve öteki misafir ayrı ayrı yanıtlar; yetkisiz ve bozuk emir iz bırakmaz; antlaşma üç çiftte birlikte doğar
+✓ M2 · gizlilik: bekleyen öneri, paylaşılan inceleme ve sahte iz yalnız yetkili oyuncunun aynasında; misafir numarası doğru
+✓ M3 · paket: bekleyen öneri, teminat ve hipotez yeni host'ta aynı biter; Save8 ve RNG eşit; toplam Etki korunur
+✓ M4 · warp: misafir emri host kuralından geçer, misafir bedeli host ile aynı; yoldaki filoyu yalnız en yakın sistemi gören görür, uçları ve hedefi öğrenemez
+✓ M5 · sessiz filo: algılamayan oyuncunun aynasında, MP görünümünde ve host haritasında hiç yok; açılınca görünür; röle kaydında temassız devlet gizli; olmayan ve görülmeyen filo aynı yanıtı alır
+GEÇEN: 5 KALAN: 0

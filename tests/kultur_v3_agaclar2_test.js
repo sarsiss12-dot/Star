@@ -51,7 +51,7 @@ test('K4 · üretilmiş dünyada bekleyen benimseme kaydedilip yüklenir: 8 ay N
 });
 test('K5 · bozuk kayıt: üçüncü yol, kardeş dal, aynı yolda iki iş, sentez ve kilitli düğüm reddedilir; açık dünya değişmez',()=>{
  const h=cult();h.run(`take('E0','E1','EF0','A0');buy('EF1','A1');ok();function forge(ids,jobs){const d=JSON.parse(serialize()),c=d.emps[0].culture;if(jobs)c.jobs=[];c.out=0;c.done.push(...ids);if(jobs)c.jobs=jobs.map(id=>({id,start:2*Math.floor(G.day),due:2*Math.floor(G.day)+60*CULTURE_BY_ID.get(id).ay}));for(const id of [...c.done,...c.jobs.map(j=>j.id)])c.out+=CULTURE_BY_ID.get(id).k;c.k=c.in-c.out;const i=cultureEnvelopeIssue(d);G._t=0;delete G._t;const a=serialize()+RND_STATE,r=deserialize(JSON.stringify(d));if(serialize()+RND_STATE!==a)throw Error('dünya değişti');return [r,i&&i.split('.').at(-1)];}`);
- const o=J(h,`({temiz:cultureEnvelopeIssue(JSON.parse(serialize())),yol:forge(['B0']),yolIs:forge([],['EF1','B0']),dal:forge(['ET0']),dalIs:forge([],['ET0']),ayniYol:forge([],['EF1','EF2']),ayniYolA:forge([],['A1','A1']),sentez:forge(['X01']),sentezIs:forge([],['X01','EF1']),kilitli:forge(['A1','AK0','AK1'],['EF1']),nihai:forge(['EF1','EF2','EF4'],[])})`);
+ const o=J(h,`({temiz:cultureEnvelopeIssue(JSON.parse(serialize())),yol:forge(['B0']),yolIs:forge([],['EF1','B0']),dal:forge(['ET0']),dalIs:forge([],['ET0']),ayniYol:forge([],['EF1','EF2']),ayniYolA:forge([],['A1','A1']),sentez:forge(['X01']),sentezIs:forge([],['X01','EF1']),kilitli:forge(['A1','AK0','AK1','AK2','AK4'],['EF1']),nihai:forge(['EF1','EF2','EF4'],[])})`);
  assert.deepEqual(o,{temiz:null,yol:[false,'path'],yolIs:[false,'path'],dal:[false,'spec'],dalIs:[false,'spec'],ayniYol:[false,'jobs'],ayniYolA:[false,'jobs'],sentez:[false,'locked'],sentezIs:[false,'jobs'],kilitli:[false,'locked'],nihai:[false,'locked']});
 });
 test('K6 · sentez (şema düzeyi, bütün düğümler test için açık): öncesinde, sürerken ve sonrasında üçüncü yol ile kardeş dal kapalı; koşulsuz sentez kaydı reddedilir',()=>{
@@ -83,10 +83,11 @@ test('H1 · habitat: 340 Mineral, 90 Alaşım; başlangıç sınırı 5 ve 60 ay
  const h=cult();h.run(HAB+GRANT);
  const o=J(h,`(()=>{const out={bedel:BUILDINGS.habitat.c,ilk:[HP.col.cap,HP.col.pop],bina:{...HP.col.b}};out.aylar=[];for(let m=0;m<60;m++)out.aylar.push(ay());
   empireIncome(E);const a=E.inc.ene;HP.hab=false;empireIncome(E);const b=E.inc.ene;HP.hab=true;empireIncome(E);out.ene=[a-b,E.inc.ene-a];
-  grant('BS0');grant('IY3');(HS.built||(HS.built={})).montaj_tes=0;G._structAt=-1;out.montaj=[mont(),mont(),mont(),same(()=>({code:mont()}))];ring(true);ay();out.daire=[HP.col.cap,mont(),mont(),mont(),mont(),mont(),mont()];return out;})()`);
+  out.buyume=Math.floor(HP.col.pop);HP.col.pop=2;HP.col.grow=0;grant('BS0');grant('IY3');(HS.built||(HS.built={})).montaj_tes=0;G._structAt=-1;out.montaj=[mont(),mont(),mont(),same(()=>({code:mont()}))];ring(true);ay();out.daire=[HP.col.cap,mont(),mont(),mont(),mont(),mont(),mont()];return out;})()`);
  assert.deepEqual(o.bedel,{min:340,ala:90});assert.deepEqual(o.ilk,[5,2]);assert.deepEqual(o.bina,{santral:1});assert.ok(o.aylar.every(x=>x[0]===5));assert.deepEqual(o.ene,[0,0]);
  assert.deepEqual(o.montaj,[3,4,5,'Gezegen nüfus sınırında yer yok']);assert.deepEqual(o.daire,[10,6,7,8,9,10,'Gezegen nüfus sınırında yer yok']);
- return {dogalBuyume60Ay:o.aylar.at(-1)[1]-2};
+ /* KÜLTÜR-V3-AĞAÇLAR-3 kararı: habitat artık doğal büyür (önce 60 ayda 2'de kalıyordu) */
+ assert.equal(o.buyume,5);return {dogalBuyume60Ay:o.buyume-2};
 });
 test('H2 · eski habitatta 7 nüfus silinmez ve taşınmaz; daire 10 yapar; daire düşünce 10 nüfus kalır; kayıt aynı sürer',()=>{
  const h=cult();h.run(HAB+GRANT+`HP.col.cap=7;HP.col.pop=7;`);

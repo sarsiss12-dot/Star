@@ -1,0 +1,17 @@
+  ↳ {"cift":15,"ret":2310}
+✓ K1 · ana yol sınırı: her giriş çifti (15); ikinci giriş ödenir ödenmez, benimseme bitmeden öteki dört yolun bütün düğümleri kapanır
+  ↳ {"EF0":5,"AT0":5,"AK0":5,"BE0":10,"BS0":10,"IY0":5,"IM0":5,"SM0":5}
+✓ K2 · uzmanlaşma kilidi: açık sekiz kökün her biri ödenir ödenmez kardeş dalların bütün düğümleri kapanır; bitince ve yüklemeden sonra da kapalı
+✓ K3 · aynı anda gelen emirler: son yol yuvasına iki giriş ve iki kardeş kök; biri kabul, öteki iz bırakmaz; sıra ters çevrilince sonuç da döner
+✓ K4 · üretilmiş dünyada bekleyen benimseme kaydedilip yüklenir: 8 ay N = R (Save8 + RNG); kilit ve bitiş günü aynı
+✓ K5 · bozuk kayıt: üçüncü yol, kardeş dal, aynı yolda iki iş, sentez ve kilitli düğüm reddedilir; açık dünya değişmez
+  ↳ {"path":53,"spec":10}
+✓ K6 · sentez (şema düzeyi, bütün düğümler test için açık): öncesinde, sürerken ve sonrasında üçüncü yol ile kardeş dal kapalı; koşulsuz sentez kaydı reddedilir
+✓ K7 · benimseme sürerken elenen devlet: ödenen seçim kalır, kayıt yüklenir ve kültür alamaz
+  ↳ {"n":100,"m":47,"log":[[7,"A0"],[13,"I0"],[13,{"path":["E0","B0","D0","S0"]}],[22,"A1"],[34,"AK0"],[34,"spec"]],"k":91,"denge":true,"son":{"path":["E0","B0","D0","S0"],"spec":["AT0","AT1"],"unavailable":["X07"]},"kayit":null}
+✓ K8 · doğal birikim: üretilmiş 100 sistemlik galakside hediye puansız iki yol ve uzmanlaşma; sonra puan yetse de üçüncü yol ve kardeş dal kapalı
+  ↳ {"dogalBuyume60Ay":3}
+✓ H1 · habitat: 340 Mineral, 90 Alaşım; başlangıç sınırı 5 ve 60 ay hesabı değiştirmez; ek enerji gideri yok; montaj 5 nüfusta durur, daireyle 10
+✓ H2 · eski habitatta 7 nüfus silinmez ve taşınmaz; daire 10 yapar; daire düşünce 10 nüfus kalır; kayıt aynı sürer
+✓ H3 · kültür kapalı dünyada habitat sınırı eskisi gibi 7 (#134 eşitliği)
+GEÇEN: 11 KALAN: 0

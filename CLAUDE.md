@@ -2,7 +2,14 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-AĞAÇLAR-2 (sb1 kimliği, yayın yok; 25 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-AĞAÇLAR-3 (sb1 kimliği, yayın yok; 25 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-AGACLAR3-SONUC.md`, dal `codex/stars-kultur-v3-agaclar3`, taslak PR #137 dalına. 77 düğümün 61'i açık; BB2 / DH3 / SH3 kilitli, geçici değerler §4.
+- `economy.js` `KÜLTÜR-V3-AĞAÇLAR-3` bloğu. Çok taraflı öneri `cultureTable` (`agree` AI, `sign` imza; tek madde `executeDeal`'in kendi işlemi, çok madde `cultureSignAll` dış işlemi). `CULTURE_OPS.<op>.emp(i)` = i. argüman devlet kimliği (misafir `real()` çevirir; yazmazsan emir başka devlete gider). İş anahtarları benzersiz olmalı.
+- Filo görünürlüğü tek kapı `cultureDetects(o,f)` (sessiz filo) + warp'ta `cultureWarpNear`: yeni filo listesi / hedef seçici / ağ alanı ikisini de çağırır; ret metni gizli filoyla olmayan filoyu ayırt ettirmez. Yeni `map.js` satırı `tests/helpers/map-preservation.js`'ye tam metin hunk ister.
+- Test: `node tests/kultur_v3_agaclar3_test.js`, `_mp_test.js`, `browser-kultur-v3-agaclar3-sp.cjs`, `MP8_SCEN=KV` (KV8; `MP8_ONLY='KV0|KV8'`). Ölçüm fikstürü `research/kultur-v3-agaclar3/etkin-kayit.cjs`; `perf.cjs`'te sonra kurulan kol ~%2 yavaş, kökleri yer değiştir. Sırada nihai güçler ve sentezler; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-AĞAÇLAR-2 (sb1 kimliği, yayın yok; 25 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-AGACLAR2-SONUC.md`, dal `codex/stars-kultur-v3-agaclar2`, taslak PR #136 dalına. 35 açık düğüm aynı; kalan 29 normal düğüm kullanıcı kararı bekliyor (karar tablosu §4, geçici değerler §5).
 - Seçim kuralının tek kaynağı `economy.js culturePickIssue` (en çok iki yol, yolda bir uzmanlaşma; ödenen = seçilmiş); `cultureQuote` ve `cultureEnvelopeIssue` okur. Kayıt kilitli / uygulanmamış düğümü (`.locked`), aynı yolda iki işi, zirvesiz sentezi reddeder: test fikstüründe kapalı düğüm verme. Elenen devletin `jobs`'ı silinmez (k = in − out). `cultureHabitatCap`: kültürde 5 / daireyle 10, kapalı dünyada 7.

@@ -323,7 +323,7 @@ const Commerce={
   }
   if(!legs.length)return {legs,once};
   const active=st.contracts.filter(c=>!this.closed(c));
-  if(active.length>=this.maxContracts||[a,b].some(e=>active.filter(c=>c.a===e.id||c.b===e.id).length>=this.maxPerEmpire))return {why:'Aktif sözleşme sınırı dolu'};
+  if(active.length>=this.maxContracts||[a,b].some(e=>{const own=active.filter(c=>c.a===e.id||c.b===e.id);return own.length>=this.maxPerEmpire&&own.length>=this.maxPerEmpire+cultureLeaseSlots(e,own.flatMap(c=>c.legs).concat(legs));}))return {why:'Aktif sözleşme sınırı dolu'};
   for(const l of legs){
    const from=G.emps[l.e],why=this.legGate(from,G.emps[l.to],l,{stock:!proposal,once,grants,
     plan:!once?l:null,viewer,pact:all.some(i=>i.t==='pact')||this.boardSignRight()});if(why)return {why};
@@ -511,7 +511,7 @@ const Commerce={
    if(c&&n>0&&c.cycle>=2&&G.day-c.born>=180&&typeof rememberEvidence==='function')rememberEvidence(to,G.emps[v.e],'ticaretGuveni','freight:'+v.id,6);
    const e=G.emps[v.e];e.tradeFlow=e.tradeFlow||{};e.tradeFlow[v.to]=(e.tradeFlow[v.to]||0)+n;
   }else{v.lost+=n;this.add(v.e,'lost',v.r,n);this.add(v.e,'destroyed',v.r,n);if(c)c.lost[v.r]=(c.lost[v.r]||0)+n;}
-  v.amount=0;v.status=status;v.reason=reason;v.finished=G.day;v.receipt=v.id;this.note(v,status);
+  v.amount=0;v.status=status;v.reason=reason;v.finished=G.day;v.receipt=v.id;this.note(v,status);cultureConvoyLost(v);
   if(v.e===0||v.to===0)recordNews({category:'economy',empires:[v.e,v.to],scope:'player',system:status==='delivered'?v.target:v.at,key:'freight:'+v.id,title:status==='delivered'?'Kargo teslim edildi':'Ticaret kargosu kaybedildi',text:n.toFixed(1)+' '+RES[v.r].n+' · '+reason});return true;
  },
  attack(v,f){
