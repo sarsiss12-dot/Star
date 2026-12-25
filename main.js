@@ -8697,7 +8697,7 @@ const NOTE_EMP_KINDS  = ['peace','cncnew','wardec','sqOffer'];
 /* Serbest sayısal payload (imparatorluk referansı DEĞİL) */
 const NOTE_NUM_KINDS  = ['fedagenda','fedfound','fedfoundResult','crisis','criswarn','fedvote','crisend','transit','borsa'];   // TİCARET-SON-EKSİKLER.0: +transit · P59: +borsa (ilan kimliği)
 /* Sade dize payload */
-const NOTE_STR_KINDS  = ['cncvote','facdem','faccoup'];
+const NOTE_STR_KINDS  = ['kultur','cncvote','facdem','faccoup'];
 
 /* AI teklifini JSON-güvenli, ilkel alanlara indirger. */
 function encodeOffer(o){
