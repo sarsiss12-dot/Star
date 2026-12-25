@@ -99,7 +99,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   'portPickStep','portPickDone','portPickCancel','portPickToggle','portPickForm','portPickFormAuto','portPickDeal','portPickDealAuto','portPickGift','portPickGiftAuto',   /* LİMAN-HARİTA-SEÇİM.0: harita liman seçimi yerel görünüm + taslak; karar host'ta */
   'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewBatch','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
   'news','shipmentsNews','noteStashAll','bigEmblemsToggle','relayLinksToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
- 'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord',
+  'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','defenseLayer','defensePage',
   'inboxEmpire','inboxReturn','inboxFederation','deal','dealAdd','dealRm','dealPledgeDays','dealDiscard','dealBack','peace','vsOpen','vsCancel','vsCounter','fedBallot',
   'fedVoteYes','fedVoteNo','fedVoteNow','fedFoundType','fedFoundSelect','fedFoundEdit','fedFoundEditStop','fedFoundUpdate','fedFoundStart','fedFoundReply','fedFoundCancel','fedFoundFinish',
   /* MP.6.1 — motor işlevi MP komutuna çevrilen gerçek düğmeler */
@@ -130,7 +130,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
      tekil gemi nişangâhı, eski toplanma düğmesi (yalnız bilgi), savaş bildirimi duraklatma tercihi, savaş raporunu gizleme */
   'envoy','compositionEdit','jointPrepare','jointChooseTarget','aimSet','aimCancel','rallySet','warPauseToggle','dismissBattleReport','gobattle',
   /* MP.7.2 — motor işlevi MP komutuna çevrilen gerçek düğmeler */
-  'envoyTask','envoyRecall','compositionSave','compositionAuto','build2','jointRequest','jointCancel','fedWarRequest','ultimatum','patronage',
+  'envoyTask','envoyRecall','compositionSave','compositionAuto','build2','orbitalShield','defenseRepair','defensePlan','fleetDefensePick','fleetDefenseSave','fleetDefenseClose','fleetDefensePause','fleetDefenseCancel','jointRequest','jointCancel','fedWarRequest','ultimatum','patronage',
   /* MP.7.3 — Galaktik Konsey (pencere / tasarı seçimi yerel; son çağrılar motor işlevi sarmalayıcısıyla host komutuna) */
   'cncPane','billPick','bill','billTarget','cncFound','cncJoin','cncLeave','veto','permanent','throneBuild','reform','bribe','blackmail',
   /* MP.7.3 — siyasi entrikalar ve yıkıcı savaş (fısıltı seçimi, Panoptikon hedef kipi, onay pencereleri yerel) */
@@ -252,6 +252,14 @@ function gate(){
   wrap('queueShip',(o,e,sys,cls,oto)=>{if(oto||!mine(e)||!sys)return false;return acked({kind:'ship',sys:sys.id,key:String(cls)},()=>((SHIPS[cls]&&SHIPS[cls].n)||'Gemi')+' tezgâha kondu');});
   /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1: yörünge çıkarıcısı sökümü → dar host komutu structDismantle (host kararı; iyimser sonuç yok) */
   wrap('dismantleOrbitalStruct',(o,e,sys,key)=>{if(!mine(e)||!sys)return {ok:false,why:'—'};acked({kind:'structDismantle',sys:sys.id,key:String(key)},()=>((STRUCTS[key]&&STRUCTS[key].n)||'Tesis')+' söküldü');return {ok:true,pending:true};});
+  wrap('setOrbitalShield',(o,e,sys,on)=>mine(e)&&!!sys&&!!hostSays({kind:'orbitalShield',sys:sys.id,on},()=>on?'Yörünge kalkanı açıldı.':'Yörünge kalkanı kapatıldı.'));
+  wrap('setFleetDefense',(o,e,f,targets,action)=>mine(e)&&f?.e===0&&
+    !!hostSays({kind:'fleetDefense',fleet:f.id,targets,action},()=>'Filo savunma görevi güncellendi.'));
+  wrap('startDefenseRepair',(o,e,sys,key,id)=>mine(e)&&!!sys
+    ? {ok:!!hostSays({kind:'defenseRepair',sys:sys.id,key,id},()=>'Yörünge onarımı başladı.')}
+    : {ok:false,why:'Sistem yetkisi yok'});
+  wrap('setDefensePlan',(o,e,sys,mode)=>mine(e)&&!!sys&&
+    !!hostSays({kind:'defensePlan',sys:sys.id,mode},()=>'Savunma bakım planı güncellendi.'));
   wrap('queueDemolish',(o,e,sys,pl,k)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'demolish',sys:sys.id,planet:pl.i,key:String(k)})!==null;});
   wrap('cancelBuild',(o,e,sys,pl,idx)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'cancel',sys:sys.id,planet:pl.i,index:idx|0})!==null;});
   wrap('setFocus',(o,e,sys,pl,k)=>{if(!mine(e)||!sys||!pl)return false;return send({kind:'focus',sys:sys.id,planet:pl.i,key:String(k)})!==null;});

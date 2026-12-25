@@ -1,0 +1,4 @@
+PASS AI kalkanı yalnız savaşta, gerçek tehditte ve enerjisi yeterken seçer {"calm":"bilim_ist","threat":{"t":4222,"k":"yorunge_kalkani"},"poor":"bilim_ist"}
+PASS AI kalkanı tehditte açar, enerji açığında ve tehdit bitince kapatır [true,false,true,false]
+{"power":3600,"rounds":1,"spent":855,"minE":999144.9142857144,"left":0,"alive":60,"off":true,"owner":0,"same":true}
+PASS kalkanlı platform gerçek muharebede yıkılır, enerji düşer, fetihte kalkan kapanır

@@ -700,6 +700,7 @@ function strategicMapDeposits(e,s){
 const View = {
   cam:{x:2100, y:2100, z:.30}, vw:0, vh:0, dpr:1,
   sel:null, selSys:null, route:false, routed:false, hl:null, stars:[], flash:[],
+  defenseLayer:false,defensePick:null,
   cv:null, g:null,
 
   init(){
@@ -1214,8 +1215,31 @@ const View = {
      ReferenceError üretiyor ve filo satırı dokunuşu hiç
      çalışmıyordu. Parametre artık `screenPos`; gölgeleme imkânsız
      ve hit-test doğrudan parametreyi kullanıyor. */
+  readDefenseIntel(s){
+    const key=[G.seed,G.p.id,G.p.home,G.W,G.H].join(':');
+    if(this.defenseWorld!==key){this.defenseWorld=key;this.defenseHistory=new Map();}
+    const current=pVis(s);
+    const record=G._defenseMirror&&s.owner!==G.p.id
+      ? (current?s.defenseIntel:null) : orbitalDefenseObservation(s,G.p,current);
+    if(record){
+      if(s.owner!==G.p.id)(this.defenseHistory||=new Map()).set(s.id,record);
+      return record;
+    }
+    const old=this.defenseHistory?.get(s.id);
+    return old&&old.day<=G.day?{...old,stale:true}:null;
+  },
   tap(screenPos){
     const sp = screenPos;
+    if(this.defensePick){
+      const s=this.hit(sp).s;
+      const d=this.defensePick;
+      if(s?.owner===G.p.id&&s.seen.includes(G.p.id)){
+        if(d.targets.has(s.id))d.targets.delete(s.id);
+        else if(d.targets.size<DEFENSE_TARGET_LIMIT)d.targets.add(s.id);
+        UI.keepScroll=true;UI.refresh();
+      }
+      return;
+    }
     /* SAHA-ENTEGRE.0: haritadan fetih hedefi seçimi — bölge etiketi, çift dokunuş ve filo satırı dallarından ÖNCE; dokunuş yalnız seçimi değiştirir */
     if (this.claimPick){ const h0 = this.hit(sp); if (h0.s && typeof UI.claimPickToggle === 'function') UI.claimPickToggle(h0.s); return; }
     // 95D: identity hit boxes share the same collision-resolved screen bounds.
@@ -2465,7 +2489,10 @@ const View = {
       if (seen && z > .22 && (s.built || (s.work && s.work.length))){
         const items = [];
         if (s.built) for (const k in s.built) if (STRUCTS[k] && s.built[k] !== undefined) items.push({ico:STRUCTS[k].ico, done:true, own:s.built[k]});
-        if (s.work) s.work.forEach(w=>{ if (STRUCTS[w.key]) items.push({ico:STRUCTS[w.key].ico, done:false}); });
+        if(s.work)for(const w of s.work){
+          if(items.length>=4)break;
+          if(STRUCTS[w.key])items.push({ico:STRUCTS[w.key].ico,done:false});
+        }
         g.font = '10px ui-monospace,monospace'; g.textAlign = 'left';
         items.slice(0,4).forEach((it,ix)=>{
           g.globalAlpha = it.done ? 1 : .55;
@@ -2524,6 +2551,28 @@ const View = {
         g.strokeStyle = on ? '#ff9b3d' : 'rgba(255,155,61,.35)'; g.lineWidth = on ? 2.4 : 1;
         g.beginPath(); g.arc(p.x,p.y,sr+(on?9:6),0,Math.PI*2); g.stroke();
         if (on){ g.font = 'bold 11px ui-monospace,monospace'; g.textAlign = 'center'; g.fillStyle = '#ff9b3d'; g.fillText('⚑', p.x+sr+8, p.y-sr-4); }
+      }
+      if(this.defensePick?.targets.has(s.id)){
+        g.strokeStyle='#7daeff';g.lineWidth=2;
+        g.beginPath();g.arc(p.x,p.y,sr+8,0,Math.PI*2);g.stroke();
+      }
+      if(this.defenseLayer&&seen&&z>.19){
+        const info=this.readDefenseIntel(s);
+        if(info&&(info.neutron||info.normal||info.shield!=='none')){
+          const broke=info.shield==='on'&&s.owner===0&&G.p.res.ene<=0;
+          g.save();g.strokeStyle=broke?'#ffad53':info.shield==='on'?'#5b9bff':'#9aa4b6';
+          const live=info.shield==='on',rr=sr+(live?10+12*Math.min(1,z):5);   /* yıldız parıltısı ve seçim halkasının (sr+11) dışında kalır */
+          g.globalAlpha=info.stale?.45:1;g.lineWidth=live?2.6:1.1;
+          if(info.stale||!live)g.setLineDash([2,3]);
+          g.beginPath();g.arc(p.x,p.y,rr,0,Math.PI*2);
+          if(live){g.fillStyle=broke?'rgba(255,173,83,.20)':'rgba(84,150,255,.34)';g.fill();}
+          g.stroke();
+          if(live){   /* renk dışında işaret: çalışan kalkan ◈, enerjisiz ! */
+            g.setLineDash([]);g.font='bold 12px ui-monospace,monospace';g.textAlign='center';g.textBaseline='middle';
+            g.fillStyle=g.strokeStyle;g.fillText(broke?'!':'◈',p.x-rr*.72-4,p.y-rr*.72-4);
+          }
+          g.restore();
+        }
       }
       if (this.selSys === s){
         g.strokeStyle = '#6ff2c8'; g.lineWidth = 1.6;

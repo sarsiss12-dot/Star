@@ -1,0 +1,12 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":602,"buildMs":658,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":758,"buildMs":804,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":5,"p95":5,"max":5},"longtask":{"n":0},"heapMB":18,"dom":714,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":57.4,"p95":57.4,"max":57.4},"refresh":{"n":1,"med":2.1,"p95":2.1,"max":2.1},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":670,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":86.7,"p95":86.7,"max":86.7},"refresh":{"n":1,"med":4,"p95":4,"max":4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":678,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS SB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+{"ownRows":1,"on":false,"count":105,"damage":100,"min":69327,"job":null,"plan":"off","rng":1958112829}
+PASS SB1 gerçek yerel relay: sahip misafirin panelinde 105 platform ve kalkan, tarafsızda ayrıntı yok
+{"denied":"not-owner","ownerOn":true,"rngSame":true}
+PASS SB2 kalkan gerçek dokunmayla açılır, başka misafir değiştiremez
+{"mineral":9,"damageBefore":100,"damageAfter":0}
+PASS SB3 onarım gerçek dokunmayla tek ücret, başka misafir ve mükerrer onarım reddi
+PASS SB4 filo görevi yalnız kendi filoya ve yetkili sisteme yazılır
+GEÇEN: 5 KALAN: 0

@@ -1,0 +1,3 @@
+İlk sentetik yörünge koşusu FAIL. Yeni 1.200 güçte iki korvet iki turda kaybedildi ve 0 platform hasarı verdi.
+Üç kruvazör ile ayrı vurma penceresi kuruldu. İlk koşuda birikimli hasar 461.8000340886596 ve son tur 235.8548459774919 idi. Eski tek tur eşitliği bu iki ölçüyü karıştırıyordu.
+Son kontrol birikimli gerçek hasarla kalan gövdenin eşitliğini ve son turun pozitif, birikimli hasarı aşmayan gerçek miktarını ölçer.

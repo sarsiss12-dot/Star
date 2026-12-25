@@ -52,6 +52,9 @@ function build(meId,o={}){
           garrisonBase:p.col.garrisonBase||0,garrison:p.col.garrison||0,auto:false,hist:{peace:0,own:0,flips:0,sieges:0,crises:0},q:[]};}}
       return q;});
     if(mine){x.b=J(s.built);x.w=J(s.work);if(Array.isArray(x.w))for(const w of x.w)if(w&&Number.isInteger(w.e))w.e=piN(w.e);
+      if(s.neutron)x.nd=J(s.neutron);
+      if(s.orbitalShieldOn)x.es=true;
+      if(s.defensePlan)x.dp=J(s.defensePlan);
       x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);}
     else if(v&&s.built){
       x.b=J(s.built);
@@ -65,6 +68,10 @@ function build(meId,o={}){
       x.ry=s.rally&&Object.hasOwn(s.rally,meId)?{0:J(s.rally[meId])}:{};x.lb=J(s.loopBuild);x.yl=J(s.yardLock);
     }
     if(x.b)for(const k of Object.keys(x.b))x.b[k]=piN(x.b[k]); // same ID space as system owner and construction work
+    if(v&&!mine){
+      const defense=orbitalDefenseObservation(s,me,true);
+      if(defense)x.di=defense;
+    }
     return x;});
   /* ---- devletler ---- */
   const shell=e=>{
@@ -209,7 +216,8 @@ function build(meId,o={}){
     if(t.done!==undefined)x.done=t.done;if(t.term)x.term=t.term;if(t.renew)x.renew={end:t.renew.end};if(t.terms)x.trade=1;return x;});commerce.nextTransit=Math.max(...tx.map(t=>t.id))+1;}
   const battles=[];
   for(const s of G.sys){
-    if(!known.has(s.id)||!s.battleReport&&!s._battleExchanges&&s.orbitHeld!==meId)continue;
+    const ownDamage=s.owner===meId?validOrbitDamage(s,s.orbitDamage):null;
+    if(!known.has(s.id)||!s.battleReport&&!s._battleExchanges&&s.orbitHeld!==meId&&!ownDamage)continue;
     const r=validBattleReport(battleReportSource(s,meId));
     const other=r&&(r.a===meId?r.b:r.a);
     const rec={i:s.id};
@@ -218,7 +226,8 @@ function build(meId,o={}){
       if(!r.done&&s.cr>0)rec.cr=s.cr;
     }
     if(s.orbitHeld===meId&&visible.has(s.id))rec.oh=0;
-    if(rec.br||rec.oh===0)battles.push(rec);
+    if(ownDamage)rec.od=ownDamage;
+    if(rec.br||rec.oh===0||rec.od)battles.push(rec);
   }
   return {v:8,commerce,fleetJournal:(cleanFleetJournal(G.fleetJournal)||[]).filter(r=>r.owner===meId).slice(-32).map(r=>({...r,owner:0,wars:r.wars.map(piN)})),construction,mpVisible:[...visible],cfg,day:G.day,year:G.year,month:G.month,seed:o.cosmeticSeed|0,rs:1,log:J(o.log||[]),news,...(economyHistory?{economyHistory}:{}),...(battles.length?{simulation:{systems:battles}}:{}),W:G.W,H:G.H,
     world:{...(G.fedFounding?.proposals.some(p=>p.members.includes(meId))?{fedFounding:{v:1,next:Math.max(...G.fedFounding.proposals.filter(p=>p.members.includes(meId)).map(p=>p.id))+1,proposals:G.fedFounding.proposals.filter(p=>p.members.includes(meId)).map(p=>({...fedFoundProjectEdits(p,meId,piN),id:p.id,type:p.type,ballot:p.ballot,opened:p.opened,expires:p.expires,status:p.status,...(Number.isFinite(p.finished)?{finished:p.finished}:{}),...(Number.isInteger(p.fid)?{fid:p.fid}:{}),...(p.why?{why:p.by===meId?String(p.why).slice(0,600):'Kurucu veya ortakların kuruluş koşulları değişti'}:{}),by:piN(p.by),members:p.members.map(piN),replies:Object.fromEntries(Object.entries(p.replies).map(([id,r])=>[piN(+id),{...r,terms:r.terms===fedFoundTerms(p)?fedFoundTerms({...p,members:p.members.map(piN)}):'',why:+id===meId||p.by===meId?r.why:'Karar kaydedildi'}]))}))}}:{}),memAge:G.memAge,cncAge:G.cncAge,council,feds,fedUid:G.fedUid,friction:{},rebelAlliance:null,megaWatch:[],sandbox:false},

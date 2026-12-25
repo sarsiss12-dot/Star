@@ -20,7 +20,7 @@ const RemoteConstruction = {
     if(!this.known(e,s))return no('Hedef keşfedilmedi');
     const placement=structPlacementIssue(e,s,key);
     if(placement)return no(placement);
-    if(Object.values(this.state().queues).flat().some(t=>t.system===sid&&t.key===key&&t.state!=='building'))return no('Bu yapı için zaten bir görev var');
+    if(key!=='notron_kale'&&Object.values(this.state().queues).flat().some(t=>t.system===sid&&t.key===key&&t.state!=='building'))return no('Bu yapı için zaten bir görev var');
     const cost=structCost(e,key),afford=Object.keys(cost).every(k=>(e.res[k]||0)>=cost[k]);
     if(!afford)return no('Kaynaklar yetersiz');
     const start=from??(f.mv?f.mv.to:f.sys),path=route?this.route(e,f,s,start):null;

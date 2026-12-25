@@ -79,8 +79,10 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
      varsa geçerli — ve o da azaltılmış oranda.
      ═══════════════════════════════════════════════════════════ */
   // Filo dizisinin sırası savunmanın hangi tarafa yazılacağını belirlemez.
-  sa.dmg += orbitA*.08; sa.hull += orbitA*.5;
-  sb.dmg += orbitB*.08; sb.hull += orbitB*.5;
+  const shieldA=sys?.owner===A?orbitalStructPower(sys,'yorunge_kalkani'):0;
+  const shieldB=sys?.owner===B?orbitalStructPower(sys,'yorunge_kalkani'):0;
+  sa.dmg += (orbitA-shieldA)*.08; sa.hull += orbitA*.5;
+  sb.dmg += (orbitB-shieldB)*.08; sb.hull += orbitB*.5;
 
   /* FAZ 73: PULSAR — iki tarafın da kalkanı çalışmaz.
      Yıldızın manyetik darbesi enerji perdelerini söndürür;
@@ -119,19 +121,21 @@ function battleRound(sys, A, fa, B, fb, def, band, exchange=null){
   if (eb.crisisSide && ea.mods && ea.mods.crisisDmg) paktA += ea.mods.crisisDmg;
   if (ea.crisisSide && eb.mods && eb.mods.crisisDmg) paktB += eb.mods.crisisDmg;
   const incomingB = toB * ambA * paktA * evB, incomingA = toA * ambB * paktB * evA;
-  const hitB = applyDamage(eb, fb, incomingB, ea);
-  const hitA = applyDamage(ea, fa, incomingA, eb);
+  const hitB = applyDamage(eb, fb, incomingB, ea,sys);
+  const hitA = applyDamage(ea, fa, incomingA, eb,sys);
   // Filolar kalan ateşi karşılar. Yörüngeye ulaşan aynı atış ikinci kez gemi hasarı sayılmaz.
   const siegeB = orbitB>0&&!fb.some(f=>f.ships.length)
-    ? orbitalStructDamage(sys,B,incomingB-hitB.damage) : null;
+    ? orbitalStructDamage(sys,B,incomingB-hitB.damage-(hitB.absorbed||0)) : null;
   const siegeA = orbitA>0&&!fa.some(f=>f.ships.length)
-    ? orbitalStructDamage(sys,A,incomingA-hitA.damage) : null;
+    ? orbitalStructDamage(sys,A,incomingA-hitA.damage-(hitA.absorbed||0)) : null;
   const kb = hitB.killed, ka = hitA.killed;
   battleReportRound(report, band, sa, sb, fa, fb, hitA, hitB);
   if(siegeA?.damage||siegeB?.damage){
     report.last.orbitHit=[siegeB?.damage||0,siegeA?.damage||0];
     report.last.orbitLeft=[siegeA?.left||0,siegeB?.left||0];
   }
+  const absorbedA=(hitA.absorbed||0)+(siegeA?.absorbed||0),absorbedB=(hitB.absorbed||0)+(siegeB?.absorbed||0);
+  if(absorbedA||absorbedB)report.last.absorbed=[absorbedA,absorbedB];
   warLedgerBattle(A,B,hitA,hitB);
 
   // Gövde ve kalkan sınıf değerini muharebeye sokulan kuvvetle kıyasla.

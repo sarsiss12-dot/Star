@@ -10,7 +10,6 @@ const mode = process.env.STARS_SAHA_MODE || 'candidate';
 const base = mode === 'baseline';
 const technical = mode === 'technical';
 const v2 = mode === 'v2' || technical;
-const neutronDefense = v2 ? 360 : 300;
 const tests = process.argv.slice(2);
 let pass = 0, fail = 0;
 function test(name, check) {
@@ -326,20 +325,24 @@ if (tests.includes('filo')) {
   });
   test('Nötroniyum platformu, sahiplik devri, teknoloji ve yıkım',()=>{
     const h=world();
+    const modern=h.run("typeof restoreLegacyNeutron==='function'");
+    const neutronDefense=modern?1200:v2?360:300;
     h.run(`G.cfg.strategic=true;A.techs.m_zirh2=true;B.techs.m_zirh2=true;
       var S=G.sys.find(s=>s.owner<0&&!s.ruin&&!s.nest);territoryOwnerSet(S,A.id);
-      S.built={notron_kale:A.id};
+      S.built={notron_kale:A.id};if(typeof restoreLegacyNeutron==='function')restoreLegacyNeutron(S);
       var own=[structDefense(S),orbitDefenseAlive(S,A.id),orbitDefenseAlive(S,B.id)];
-      territoryOwnerSet(S,B.id);var transfer=[structDefense(S),orbitDefenseAlive(S,A.id),orbitDefenseAlive(S,B.id),S.built.notron_kale];
+      territoryOwnerSet(S,B.id);var transfer=[structDefense(S),orbitDefenseAlive(S,A.id),orbitDefenseAlive(S,B.id),S.neutron?.units.length?S.owner:S.built.notron_kale];
       delete B.techs.m_zirh2;var noTech=orbitDefenseAlive(S,B.id);
       B.techs.m_zirh2=true;var rng=RND_STATE,sid=S.id;if(!deserialize(serialize()))throw Error('Save8');
-      S=G.sys[sid];var saved=structDefense(S);delete S.built.notron_kale;var removed=structDefense(S);`);
+      S=G.sys[sid];var saved=structDefense(S);if(S.neutron)orbitalStructDamage(S,S.owner,saved);else delete S.built.notron_kale;var removed=structDefense(S);`);
     assert.deepEqual(json(h,'own'),[neutronDefense,neutronDefense,0]);
     assert.deepEqual(json(h,'transfer'),[neutronDefense,0,neutronDefense,1]);
     assert.equal(h.run('noTech'),0);
     assert.deepEqual(json(h,'[saved,removed,RND_STATE===rng]'),[neutronDefense,0,true]);
   });
   test('Nötroniyum üssü ve normal platformun muharebede verdiği hasar',()=>{
+    const modern=world().run("typeof restoreLegacyNeutron==='function'");
+    const neutronDefense=modern?1200:v2?360:300;
     const values=[];
     for(const key of ['platform','notron_kale']){
       const h=world();h.sb.key=key;

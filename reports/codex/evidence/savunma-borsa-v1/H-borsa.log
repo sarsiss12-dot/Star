@@ -1,0 +1,16 @@
+✓ 1 · talep ekonominin ölçeğiyle büyür; yüksek stokta ve gelen kargoda büyümez
+✓ 2 · AI başına 30 günlük rota payı üç eşit tura bölünür; ilan taslağı en çok yarısını harcar
+{"L":{"side":"buy","r":"ala","v":80,"mode":"monthly","months":12,"price":{"r":"ene","v":110}},"exp":878.3333333333334,"need":16.666666666666668,"same":true,"rng":true}
+✓ 3 · aylık alım üretim ölçeğinde açılır, karşılık aylık ihracat payını aşmaz; açılışta stok değişmez
+{"monthly":[["monthly","ene",80]],"tiny":[["monthly","ene",7]],"once":[["once","ala",220]]}
+✓ 4 · önemsiz tek seferlik satış ilanı yok; aylık uygunsa aylık seçilir
+✓ 5 · borsa kapalıyken tur hiç iş yapmaz; tur belleği dünyaya / kayda sızmaz
+{"pairs":237,"kept":68,"routed":67,"missed":0}
+✓ 1 · talep ekonominin ölçeğiyle büyür; yüksek stokta ve gelen kargoda büyümez
+✓ 2 · AI başına 30 günlük rota payı üç eşit tura bölünür; ilan taslağı en çok yarısını harcar
+{"L":{"side":"buy","r":"ala","v":80,"mode":"monthly","months":12,"price":{"r":"ene","v":110}},"exp":878.3333333333334,"need":16.666666666666668,"same":true,"rng":true}
+✓ 3 · aylık alım üretim ölçeğinde açılır, karşılık aylık ihracat payını aşmaz; açılışta stok değişmez
+{"monthly":[["monthly","ene",80]],"tiny":[["monthly","ene",7]],"once":[["once","ala",220]]}
+✓ 4 · önemsiz tek seferlik satış ilanı yok; aylık uygunsa aylık seçilir
+✓ 5 · borsa kapalıyken tur hiç iş yapmaz; tur belleği dünyaya / kayda sızmaz
+{"pairs":963,"kept":79,"routed":68,"missed":0}

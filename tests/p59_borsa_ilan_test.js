@@ -144,7 +144,7 @@ test('B3 · AI–AI karşı teklif: düşük teklif → karşı teklif → kabul
   assert.equal(r.s2,'agreed','teklif veren AI kabul eder');assert.equal(r.L.st,'matched');assert.deepEqual(r.L.terms,r.c1.ctr,'karşı teklif şartları');
   assert.equal(r.L.bid,'accepted');assert.equal(r.got,90,'varışta 60 yiyecek');});
 
-test('B9 · AI ilan ücretini yalnız uygulanabilir ilana öder: ortak yoksa ilan / ücret yok (90 gün bekler); varsa tek seferlik miktar hat hacmine iner',()=>{
+test('B9 · AI ilan ücretini yalnız uygulanabilir ilana öder: ortak yoksa ilan / ücret yok (30 gün bekler); varsa tek seferlik miktar hat hacmine iner',()=>{
   const h=world();
   const r=J(h,`(()=>{const a=G.emps[1];a.res.ene=3000;a.inc.ene=60;a.res.etk=400;
     const hubs=G.emps.filter(e=>e!==a).map(e=>[e,tradeHubs(e).map(id=>[id,G.sys[id].planets.find(p=>p.col&&p.owner===e.id&&p.col.b.liman)])]);
@@ -157,7 +157,7 @@ test('B9 · AI ilan ücretini yalnız uygulanabilir ilana öder: ortak yoksa ila
     const vol=L?Math.max(...tradeHubs(a).flatMap(s=>G.emps.filter(e=>e!==a&&tradeHubs(e).length).flatMap(e=>tradeHubs(e).map(t=>routeVolume(a,s,t))))):0;
     return {none,L:L&&{side:L.side,v:L.v,mode:L.mode,price:L.price},fee:e1-a.res.etk,vol};})()`);
   console.log('B9 '+JSON.stringify(r));
-  assert.equal(r.none.posted,0,'ortak yokken ilan yok');assert.equal(r.none.etk,0,'ücret ödenmez');assert.equal(r.none.cool,90,'aynı mal 90 gün denenmez');
+  assert.equal(r.none.posted,0,'ortak yokken ilan yok');assert.equal(r.none.etk,0,'ücret ödenmez');assert.equal(r.none.cool,30,'aynı mal 30 gün denenmez (SAVUNMA-BORSA-V1 kadansı; eskiden 90)');
   /* P60-BORSA-DOĞAL-KABUL.0 (bilinçli): ilan ücreti ilan anında değil eşleşmede (boardAccept) alınır → ilan açılırken Etki düşmez. */
   assert.ok(r.L,'ortak varken ilan açılır');assert.equal(r.L.side,'sell');assert.equal(r.fee,0,'ilan anında ücret yok (P60: eşleşmede)');
   if(r.L.mode==='once')assert.ok(r.L.v<=Math.floor(.9*r.vol),'tek seferlik miktar hat hacmine iner: '+r.L.v+' ≤ '+r.vol);});
@@ -196,7 +196,8 @@ test('B4 · ret durumları ve onaysız teklifin hiçbir şey tüketmemesi',()=>{
 
 test('B5 · süre dolumu, borsanın kapanması, ölen ilan sahibi kapatır; kaybolan konvoy mal yaratmaz',()=>{
   const h=world();
-  const r=J(h,`(()=>{const a=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:40,mode:'once',price:null,days:30});const ba=Commerce.boardBid(G.emps[1],a.id,{r:'ene',v:30});
+  /* SAVUNMA-BORSA-V1: AI artık ayda üç kez bakıyor ve açık ilanı 31 günde eşleştirebiliyor; burada yalnız kapanış nedenleri sınanır. */
+  const r=J(h,`(()=>{Commerce.boardAiSchedule=()=>{};const a=Commerce.boardPost(G.p,{side:'sell',r:'yiy',v:40,mode:'once',price:null,days:30});const ba=Commerce.boardBid(G.emps[1],a.id,{r:'ene',v:30});
     const b=Commerce.boardPost(G.emps[2],{side:'buy',r:'min',v:20,mode:'once',price:{r:'ene',v:20}});const c=Commerce.boardPost(G.emps[3],{side:'sell',r:'ala',v:20,mode:'once',price:null});
     sail(31);const exp=[Commerce.boardGet(a.id).st,Commerce.boardGet(a.id).bids[0].st];
     G.emps[3].dead=true;Commerce.boardTick();const dead=Commerce.boardGet(c.id).st;G.emps[3].dead=false;

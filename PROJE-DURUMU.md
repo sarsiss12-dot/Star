@@ -1,8 +1,21 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme: 2026-11-25 (FED-AI-SİYASET.0). Depo `sarsiss12-dot/Star`.
+Son güncelleme: 2026-12-24 (SAVUNMA-BORSA-V1 kapanışı). Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — p56 (FED-AI-SİYASET.0) · federasyonda ses ve çıkış, keşif geçidi
+## Güncel geliştirme adayı — SAVUNMA-BORSA-V1 (yayın yok) · sistem savunması ve aylık borsa
+
+`codex/stars-savunma-borsa-v1`, taslak PR #133 (taban #132 `a165367c`). Oyun 96h10p58m2sb1 / PWA stars-v96h10p58m2sb1 / MP.8.9b57m2sb1; Save8 v8, MP5 yazıcı ve MP4/MP5 okuyucu, protokol 1. ZIP üretilmedi, canlı servis değişmedi. Yörünge enerji kalkanı (sahibin gemileri ve Nötronyum için %30 azaltma, emilen hasar kadar enerji), sınırsız ayrı gövdeli Nötronyum platformu (3.600 savunma), filo savunma görevi, askerî istihbarat katmanı, onarım ve yeniden inşa planı, borsada aylık ağırlıklı AI ilanları. Ayrıntı, kanıt ve açıklar: [`reports/codex/SAVUNMA-BORSA-V1-SONUC.md`](reports/codex/SAVUNMA-BORSA-V1-SONUC.md).
+
+Sıra:
+
+1. Kullanıcının cihazında saha kabulü (kalkan, Nötronyum, savunma görevi, borsa) ve özel materyal kabulünün kalanı.
+2. Ardından **Kültür ve Medeniyet V3**. Bu fazda kodlanmadı.
+
+Multiplayer sohbet **askıda**: kullanıcı yeniden açana kadar planlanmaz ve kodlanmaz.
+
+p56 ile bu aday arasındaki fazların (p57, p58, p58m2 ve sonrası) tek satırlık özetleri [`CODEX-SON-RAPOR.md`](CODEX-SON-RAPOR.md) içindedir.
+
+## Önceki geliştirme adayı — p56 (FED-AI-SİYASET.0) · federasyonda ses ve çıkış, keşif geçidi
 
 `claude/stars-fed-ai-siyaset0` (p55 üstünde, taslak PR #81). Oyun 96h10p56 / PWA stars-v96h10p56 / MP.8.9b55; Save8 v8 (şema değişmedi), paket 4, protokol 1. ZIP `releases/stars-faz96h10p56.zip` (SHA-256 `76afe9a1e1ea7fe7d53e63d26f020c3552c601a97fc361b194e45fc25389018b`, CRC32 `BF4AFEB4`). AI üye tür uyumsuzluğunda önce mevcut reform oyunu önerir, reddedilince ve alternatif varken anayasal yoldan ayrılır; tür uyumsuz birliğe katılmaz; reform oyunda doymuş iyi niyet kırıldı; geçidi tıkayan görünür yuva / kalıntı ödül avına girer. 15 hücrede en büyük blok −0,074 (t≈−2,2), çalkantı yok, koloni / filo / ölüm plasebo bandında. Tam Node 256 / 6.649 / 279 (yeni FAIL yok). Fiziksel Android / Render NOT RUN. Ayrıntı `reports/claude/FED-AI-SIYASET0-SONUC.md`.
 

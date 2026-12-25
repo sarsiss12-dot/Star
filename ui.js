@@ -270,6 +270,7 @@ const UI = {
              aria-pressed="${BIG_EMBLEMS_ON}" title="Devletin görünür toprağının ortasına saydam büyük arma (filigran) — kapalıyken küçük armalar">🛡<span>Büyük armalar</span></button>
            <button class="tool${View.strategicLabels===false?'':' on'}" id="strategicMapBtn" data-a="strategicMapToggle"
              aria-pressed="${View.strategicLabels!==false}" title="Yalnız bilinen özel materyal yataklarını göster">✦<span>Özel materyaller</span></button>
+           <button class="tool${View.defenseLayer?' on':''}" id="defenseMapBtn" data-a="defenseLayer" aria-pressed="${!!View.defenseLayer}">◎<span>Askerî istihbarat</span></button>
          </div>
        </div>
 
@@ -1812,7 +1813,7 @@ const UI = {
         this.refresh(true);
         break;
       }
-      case 'stop': if (View.sel && View.sel.e===0){ cancelExploration(View.sel); if(hasShipment(View.sel))shipmentAction(G.p,View.sel,'cancel');else View.sel.path=[]; View.sel.ord=null; } this.refresh(); break;
+      case 'stop': if (View.sel && View.sel.e===0){ cancelExploration(View.sel); if(hasShipment(View.sel))shipmentAction(G.p,View.sel,'cancel');else View.sel.path=[]; View.sel.ord=null; pauseFleetDefense(View.sel); } this.refresh(); break;
       case 'stance': if (View.sel) View.sel.stance = View.sel.stance==='agresif'?'savunma':'agresif'; this.refresh(); break;
       case 'merge': this.mergeFleets(); break;
       case 'split': this.splitFleet(); break;
@@ -1941,10 +1942,57 @@ const UI = {
       case 'build2': {
         const [sid, k] = x.split(':');
         const sys = G.sys[+sid];
-        const f = G.fleets.find(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===+sid);
+        const f = G.fleets.find(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===+sid &&
+          (k!=='notron_kale' || !f.mv&&!f.combat&&f.building===undefined&&f.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)));
         if (startStruct(G.p, sys, k, f)) say(STRUCTS[k].n + ' inşaatı başladı — ' + sys.name, 'win');
         else say('İnşaat başlatılamadı — kaynak veya konum uygun değil');
         this.keepScroll = true; this.refresh(); break;
+      }
+      case 'orbitalShield': {
+        const [sid,on]=String(x).split(':');
+        if(setOrbitalShield(G.p,G.sys[Number(sid)],on==='1')){
+          this.keepScroll=true;this.refresh();
+        }
+        break;
+      }
+      case 'defenseLayer': {
+        View.defenseLayer=!View.defenseLayer;
+        const button=$('defenseMapBtn');
+        if(button){button.classList.toggle('on',View.defenseLayer);button.setAttribute('aria-pressed',String(View.defenseLayer));}
+        try{localStorage.setItem('stars:defenseLayer',View.defenseLayer?'on':'off');}catch{}
+        this.keepScroll=true;this.refresh();break;
+      }
+      case 'defenseRepair': {
+        const [sid,key,id]=String(x).split(':');
+        const r=startDefenseRepair(G.p,G.sys[Number(sid)],key,Number(id));
+        if(!r.ok&&r.why)say(r.why,'war');
+        this.keepScroll=true;this.refresh();break;
+      }
+      case 'defensePlan': {
+        const [sid,mode]=String(x).split(':');
+        setDefensePlan(G.p,G.sys[Number(sid)],mode);
+        this.keepScroll=true;this.refresh();break;
+      }
+      case 'defensePage': {
+        const [sid,page]=String(x).split(':').map(Number);
+        this._defensePage={sid,page};this.keepScroll=true;this.refresh();break;
+      }
+      case 'fleetDefensePick': {
+        const f=View.sel;
+        if(f?.e!==G.p.id||!isArmed(f))break;
+        View.defensePick={fleet:f.id,targets:new Set((f.defenseOrder?.targets||[]).filter(id=>G.sys[id]?.owner===G.p.id))};
+        this.keepScroll=true;this.refresh();break;
+      }
+      case 'fleetDefenseClose': View.defensePick=null;this.keepScroll=true;this.refresh();break;
+      case 'fleetDefenseSave':
+      case 'fleetDefensePause':
+      case 'fleetDefenseCancel': {
+        const f=View.sel,pick=View.defensePick;
+        const action=a==='fleetDefenseSave'?'start':a==='fleetDefensePause'?'pause':'cancel';
+        if(f&&setFleetDefense(G.p,f,pick?.fleet===f.id?[...pick.targets]:[],action)){
+          View.defensePick=null;this.keepScroll=true;this.refresh();
+        }
+        break;
       }
       case 'sInfo': {
         const S = STRUCTS[x];
@@ -2603,6 +2651,7 @@ const UI = {
             <div class="mini">${RANGE_NAMES[br.band]||''} · ${br.rounds}. tur ·
               bizim ikmal %${Math.round(br.mine.supply*100)}</div>`;
         }
+        if(br.absorbed>0)h+=`<div class="row"><span>Yörünge kalkanı</span><b>${fmt(br.absorbed)} hasar emildi · ${fmt(br.absorbed)} enerji</b></div>`;
         if(br.orbitLeft!==null&&(br.orbitHit>0||br.orbitTaken>0)){
           h+=`<div class="row"><span>Son tur yörünge yapısı hasarı</span>
             <b>Verdik ${fmt(br.orbitHit)} · Aldık ${fmt(br.orbitTaken)}</b></div>`;
@@ -3186,11 +3235,58 @@ const UI = {
     }
 
     // --- UZAY YAPILARI ---
+    if(View.defenseLayer&&s.owner!==e.id){
+      const info=View.readDefenseIntel(s);
+      const shield={on:'Açık',off:'Kapalı',none:'Yok',unknown:'Durumu bilinmiyor'};
+      h+=info?`<div class="box"><div class="bt">Askerî istihbarat · ${info.stale?'Son gözlem '+Math.max(0,Math.floor(G.day-info.day))+' gün önce':'Güncel'}</div>
+        <div class="bd">Platform ${info.normal} · Nötroniyum ${info.neutron} · Yörünge gücü ${fmt(info.power)} · Kalkan ${shield[info.shield]}</div></div>`:
+        '<div class="mini">Yörünge savunması bilinmiyor.</div>';
+    }
     if (surv){
       h += `<div class="ph">UZAY YAPILARI</div>`;
+      const repairLink=(key,id,label)=>{
+        const q=defenseRepairQuote(e,s,key,id);
+        if(!q.ok)return `<div class="mini">${label} · ${esc(q.why)}</div>`;
+        const cost=Object.entries(q.cost).map(([r,v])=>RES[r].ico+v).join(' ');
+        return `<button class="abtn" data-a="defenseRepair" data-x="${s.id}:${key}:${id}">${label} · ${cost} · ${q.days} gün</button>`;
+      };
+      if(s.owner===e.id&&s.neutron?.units.length){
+        const units=s.neutron.units,damage=units.reduce((sum,u)=>sum+u.damage,0);
+        const max=units.length*STRUCTS.notron_kale.def*.5;
+        h+=`<div class="box" data-orbital-defense="neutron"><div class="bt">▣ Nötroniyum Savunma Platformu ×${units.length}</div>
+          <div class="bd">${fmt(neutronDefensePower(s))} savunma · Gövde ${fmt(max-damage)} / ${fmt(max)}</div></div>`;
+        if(damage>0){
+          const damaged=units.filter(u=>u.damage>0),last=Math.floor((damaged.length-1)/6);
+          const page=this._defensePage?.sid===s.id?clamp(this._defensePage.page,0,last):0;
+          h+=`<div data-defense-repairs class="box"><div class="bt">Hasarlı platformlar · ${damaged.length}</div>
+            ${damaged.slice(page*6,(page+1)*6).map(u=>repairLink('notron_kale',u.id,'#'+u.id+' Onar')).join('')}
+            ${page>0?`<button class="abtn" data-a="defensePage" data-x="${s.id}:${page-1}">Önceki</button>`:''}
+            ${page<last?`<button class="abtn" data-a="defensePage" data-x="${s.id}:${page+1}">Sonraki</button>`:''}</div>`;
+        }
+      }
+      if(s.owner===e.id&&s.built?.yorunge_kalkani===e.id){
+        const active=s.orbitalShieldOn===true;
+        const state=active?(e.res.ene>0?'Açık':'Açık · Enerji yetersiz'):'Kapalı';
+        h+=`<div class="box" data-orbital-defense="shield"><div class="bt">◉ Yörünge Enerji Kalkanı · ${state}</div>
+          <div class="bd">%30’a kadar hasar emilimi · 1 hasar / 1 enerji</div>
+          <button class="abtn" data-a="orbitalShield" data-x="${s.id}:${active?0:1}">${active?'Kapat':'Aç'}</button></div>`;
+      }
+      if(s.owner===e.id){
+        for(const key of ['platform','yorunge_kalkani'])if(s.orbitDamage?.[key]>0)
+          h+=repairLink(key,0,STRUCTS[key].n+' onar');
+        if(s.defensePlan||s.neutron?.units.length||s.built?.platform===e.id||s.built?.yorunge_kalkani===e.id){
+          const mode=s.defensePlan?.mode||'off';
+          h+=`<div class="box"><div class="bt">Savunma bakımı · ${mode==='off'?'Kapalı':mode==='repair'?'Otomatik onarım':'Onarım ve yeniden inşa'}</div>
+            <div class="mini">Açıldığında hazır inşaat gemisini ve kendi kaynaklarını kullanır.</div>
+            <div class="act2">${mode!=='repair'?`<button class="abtn" data-a="defensePlan" data-x="${s.id}:repair">Otomatik onar</button>`:''}
+            ${mode!=='rebuild'?`<button class="abtn" data-a="defensePlan" data-x="${s.id}:rebuild">Mevcut savunmayı koru</button>`:''}
+            ${mode!=='off'?`<button class="abtn" data-a="defensePlan" data-x="${s.id}:off">Kapat</button>`:''}</div></div>`;
+        }
+      }
       if (s.built && Object.keys(s.built).length){
         for (const k in s.built){
           if (s.built[k] === undefined || !STRUCTS[k]) continue;
+          if(k==='yorunge_kalkani'&&s.owner===e.id)continue;
           const S = STRUCTS[k], ow = G.emps[s.built[k]];
           h += `<div class="box"><div class="bt"><span>${S.ico} ${S.n}</span>
             <span class="flag" style="background:${ow?ow.col:'#555'}"></span></div>
@@ -3198,9 +3294,12 @@ const UI = {
         }
       }
       if (s.work && s.work.length){
-        s.work.forEach(w=>{
+        const neutronJobs=s.work.filter(w=>w.key==='notron_kale'&&w.repair===undefined);
+        if(neutronJobs.length)h+=`<div class="box"><div class="bt">▣ Nötroniyum inşası ×${neutronJobs.length}</div>
+          <div class="bd">İlk tamamlanma ${Math.ceil(neutronJobs.reduce((best,w)=>Math.min(best,w.left),Infinity)/30)} ay</div></div>`;
+        s.work.filter(w=>w.key!=='notron_kale'||w.repair!==undefined).forEach(w=>{
           const S = STRUCTS[w.key];
-          h += `<div class="box" style="border-color:#ff9b3d"><div class="bt"><span>${S.ico} ${S.n}</span>
+          h += `<div class="box" style="border-color:#ff9b3d"><div class="bt"><span>${S.ico} ${S.n}${w.repair!==undefined?' · Onarım'+(s.cr>0?' bekliyor':''):''}</span>
             <span class="mono" style="color:#ff9b3d">${Math.ceil(w.left/30)} ay</span></div>
             <div class="bar em"><i style="width:${(1-w.left/w.tot)*100}%"></i></div></div>`;
         });
@@ -3306,6 +3405,17 @@ const UI = {
       }
       const st = fleetStatus(f);
       h += `<div class="row"><span>Durum</span><b><span class="stt ${st.c}">${st.t}</span></b></div>`;
+      if(isArmed(f)){
+        const d=f.defenseOrder,pick=View.defensePick?.fleet===f.id?View.defensePick:null;
+        const status={waiting:'Tehdit bekleniyor',ownership:'Yetkili hedef kalmadı',holding:'Savunuyor',supply:'İkmal veya gövde yetersiz',
+          blocked:'Güvenli rota yok',travel:'Savunmaya gidiyor',paused:'Duraklatıldı'};
+        if(pick)h+=`<div class="mini">Haritadan kendi sistemlerini seç · ${pick.targets.size} hedef</div>
+          <div class="act2"><button class="abtn pri" data-a="fleetDefenseSave" ${pick.targets.size?'':'disabled'}>Savunmayı başlat</button>
+          <button class="abtn" data-a="fleetDefenseClose">Vazgeç</button></div>`;
+        else h+=`<div class="row"><span>Filo savunması</span><b>${d?status[d.state]:'Görev yok'}${d?.eta?' · ilk tahmin '+d.eta+' gün':''}</b></div>
+          <div class="act2"><button class="abtn" data-a="fleetDefensePick">${d?'Hedefleri düzenle':'Savunma hedefi seç'}</button>${d?.active?'<button class="abtn" data-a="fleetDefensePause">Duraklat</button>':''}
+          ${d?'<button class="abtn" data-a="fleetDefenseCancel">İptal</button>':''}</div>`;
+      }
       if (st.d) h += `<div class="row"><span>Hedef</span><b>${esc(st.d)}</b></div>`;
       h += `<div class="row"><span>Konum</span><b>${f.sys>=0?esc(G.sys[f.sys].name):'transit'}</b></div>`;
       const hp = fleetHealth(f);
@@ -9398,6 +9508,16 @@ const UI = {
   },
   /* BORSA-SADE-PANEL.0 — İlan Oluştur formunun İÇİ (kök #mktForm bunu sarar). Yalnız yerel taslak (UI.boardUi) + salt okunur denetimler:
      boardSpecIssue / boardNorm / boardOnceCap / boardFee. boardView / boardRouteInfo çağırmaz; dünyaya yazmaz, RNG yok. */
+  boardStockHtml(keys){
+    const fmtValue=n=>n===null?'—':Number(n.toFixed(1)).toLocaleString('tr-TR');
+    return [...new Set(keys)].filter(k=>EconomyLedger.keys.includes(k)).map(k=>{
+      const r=EconomyLedger.resourceSummary(G.p,k),range=isStrategicResource(k)?'son 30 gün':'aylık düzenli hesap';
+      return `<div class="mini" data-board-stock="${k}"><b>${esc(RES[k].n)} · Depo ${fmtValue(r.stock)}</b>
+        · ${range}: üretim ${fmtValue(r.production)}, gider ${fmtValue(r.consumption)} · son kapanış farkı ${fmtValue(r.closedNet)}<br>
+        30 günde teslim alınan ${fmtValue(r.delivered)}, yüklenen ${fmtValue(r.loaded)}
+        · plan / 30 gün +${fmtValue(r.plannedIn)} −${fmtValue(r.plannedOut)}${r.reserved?' · ayrılmış '+fmtValue(r.reserved):''}</div>`;
+    }).join('');
+  },
   boardFormHtml(){
     const C=Commerce,M=this.boardUi(),e=G.p;let h='';
     const dir=L=>L.side==='sell'?'Satılık':'Aranıyor',per=L=>L.mode==='monthly'?` / ${L.every} gün · ${L.months} ay`:' · tek sefer';
@@ -9408,6 +9528,7 @@ const UI = {
     h+=slot('side',`<div class="mini">YÖN</div><div class="act2"><button class="abtn ${M.side==='sell'?'pri':''}" data-a="mktSel" data-x="side:sell">SATIYORUM</button><button class="abtn ${M.side==='buy'?'pri':''}" data-a="mktSel" data-x="side:buy">ALIYORUM</button></div>`);
     h+=slot('mode',`<div class="mini">TESLİM</div><div class="act2"><button class="abtn ${M.mode==='once'?'pri':''}" data-a="mktSel" data-x="mode:once">TEK SEFER (kargo)</button><button class="abtn ${M.mode==='monthly'?'pri':''}" data-a="mktSel" data-x="mode:monthly">AYLIK (sözleşme)</button></div>`);
     h+=slot('res',`<div class="mini">KAYNAK</div>${this.boardPick('r',M.r,this.boardResList(M.mode,false))}<div class="act2">${this.boardStep('v',M.v,[1,10,100])}<span class="mini"> stok ${Math.round(e.res[M.r]||0)}</span></div>`);let cap0='',mon='',prc='';
+    h+=slot('stocks',this.boardStockHtml(M.pmode==='fixed'?[M.r,M.pr]:[M.r]));
     if(M.mode==='once'){const cap=C.boardOnceCap(e),over=C.resources.includes(M.r)&&cap>0&&M.v>cap;cap0+=cap===null?`<div class="mini mktCap" data-over="0" data-state="pending">Rota uygunluğu host'ta denetleniyor… (kesin karar İLAN VER'de host'tan gelir)</div>`:`<div class="mini mktCap" data-over="${over?1:0}" data-state="ok">${cap?`Tek seferlik kargo bir liman hattının taşıma hacmini aşamaz: tanıdığın limanlara en çok ≈ ${cap} birim.`:'Temaslı bir devletin tanıdığın Ticaret Limanı yok: tek seferlik ilan şu an teslim edilemez.'}</div>`;
       if(over)cap0+=`<div class="act2"><button class="abtn pri mktCapFix" data-a="mktSel" data-x="v:${cap}">MİKTARI ${cap} BİRİME DÜŞÜR</button></div>`;}
     h+=slot('cap',cap0);
@@ -9457,6 +9578,7 @@ const UI = {
     const picks=key=>MARKET_RES.map(r=>`<button class="abtn ${M[key]===r?'pri':''}" data-a="instantSelect" data-x="${key}:${r}" aria-pressed="${M[key]===r}" ${M.busy||r===M[key==='sat'?'al':'sat']?'disabled':''}>${esc(RES[r].n)}</button>`).join('');
     return `<section class="box" id="instantMarket"><div class="ph">HIZLI İŞLEM</div><div class="mini">Konvoysuz işlem · fiziksel ilanlar düşük ücretli seçenek.</div>
       <div class="mini">VERİLEN KAYNAK</div><div class="act2">${picks('sat')}</div><div class="mini">ALINAN KAYNAK</div><div class="act2">${picks('al')}</div>
+      ${this.boardStockHtml([M.sat,M.al])}
       <div class="act2"><button class="abtn" data-a="instantFlip">⇄ YÖNÜ DEĞİŞTİR</button>${[-10,-1,1,10,'=50','=100'].map(d=>`<button class="abtn" data-a="instantStep" data-x="${d}">${typeof d==='number'&&d>0?'+':''}${String(d).replace('=','')}</button>`).join('')}</div>
       <div class="mini" id="instantQuote">${M.amount} ${esc(RES[M.sat].n)} ver${q.alinan!==undefined?` → ${fmt(q.alinan)} ${esc(RES[M.al].n)} al · stok ${fmt(Math.max(0,q.stockLeft))} · kalan 30 gün hacmi ${q.left}<br>Kur ${fmt(q.kurSat)} → ${fmt(q.kurAl)} · komisyon %${Math.round(q.fee*100)} (${fmt(q.komisyon)} ortak değer) · hacim fiyatları etkiler`:''}</div>
       <div role="status" class="mini" id="instantResult">${esc(M.note||q.why||'')}</div>

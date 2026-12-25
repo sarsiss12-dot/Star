@@ -523,11 +523,11 @@ function advanceMonthlyWorld(){
   if (typeof secessionTick === 'function') secessionTick(); // FAZ 41: ayrılıkçılar
 }
 
-function economyTick(init){
+function economyTick(init,reachReady=false){
   // ay başında önbellekleri boşalt
   for (const e of G.emps){ e._trAt = -1; e._powAt = -1; e._pressAt = -1; }
   G._structAt = -1;
-  refreshReach();
+  if(!reachReady)refreshReach();
   /* FAZ 85B: aylık dünya YALNIZ gerçek ay geçişinde ilerler.
      init === true (deserialize / setupGame) saf kalır: aşağıdaki
      döngü yalnız türetilmiş ekonomiyi (recalcMods, empireIncome,
