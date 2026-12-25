@@ -2,7 +2,13 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — SAHA-MATERYAL-KABUL2 (sb1 kimliği, yayın yok; 25 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-ÇEKİRDEK (sb1 kimliği, yayın yok; 25 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-CEKIRDEK-SONUC.md`, dal `codex/stars-kultur-v3-cekirdek`, taslak PR #134 dalına. Tasarım `codex/stars-kultur-medeniyet-v3-belge` @ `4c3bdc27` (sayılar ÖNERİ). Yalnız `cfg.culture===true` (varsayılan yok); kapalı dünya #134 ile bayt eşit kalmalı.
+- `economy.js` `KÜLTÜR-V3-ÇEKİRDEK` bloğu: `CULTURE_NODES/LIVE/BY_ID`, `cultureCatalogIssues`, `cultureQuote/Adopt`, `cultureMonth/Tick`, `e.culture` (k = in − out). Yeni düğüm açmak = gerçek etki + `CULTURE_LIVE`. Yeni habitat `cultureHabitat` (etüt, gemi, süre); test fikstürü `placeHabitat` (`hk0-legacy-habitat`). Ayna `pl.hab` taşır.
+- Test: `STARS_CONTROL_ROOT=<#134 kökü> node tests/kultur_v3_cekirdek_test.js` (16), `_mp_test.js` (7), `browser-kultur-v3-cekirdek-sp.cjs`, `MP8_SCEN=KV` (`MP8_KV500=1`). Araçlar `research/kultur-v3-cekirdek/`. Sırada KÜLTÜR-V3-AĞAÇLAR; multiplayer sohbet askıda.
+
+## Önceki teslim — SAHA-MATERYAL-KABUL2 (sb1 kimliği, yayın yok; 25 Aralık 2026)
 
 - Ayrıntı `reports/codex/SAHA-MATERYAL-KABUL2-SONUC.md`, dal `codex/stars-saha-materyal-kabul2`, taslak PR #133 dalına. Kimlik aynı, manifest yalnız SHA (`ai.js`, `commerce.js`, `economic-ledger.js`; MP kaynağı `mirror.js`).
 - `ai.js aiShieldThreat` (`AI_SHIELD_REACH=6`; gerçek savaş + bilinen düşman sistemi, alan / RNG yok). `commerce.js aiShipmentCap` AI–AI ikili sefer tavanı (16–96, karşılanmamış ihtiyaç × 1,25). `resourceSummary` karma anlaşma yükünü gider saymaz; aynada son 30 günün ekonomi olayları (≤192).

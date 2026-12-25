@@ -1,0 +1,460 @@
+{
+ "root": "/home/user/Star",
+ "src": {
+  "file": "e100.save",
+  "sha": "864e0c732406db81"
+ },
+ "pre": 10.5,
+ "post": 360,
+ "saveDay": 370.5,
+ "saveSha": "19201bc192c2a9cc",
+ "saveRng": 798680384,
+ "load": {
+  "R": {
+   "sha": "19201bc192c2a9cc",
+   "rng": 798680384
+  },
+  "R2": {
+   "sha": "19201bc192c2a9cc",
+   "rng": 798680384
+  }
+ },
+ "steps": [
+  {
+   "day": 371,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 371.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 372,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 372.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 390,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 420,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 450,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 480,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 510,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 540,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 570,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 600,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 630,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 660,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 690,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 720,
+   "m": true,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  },
+  {
+   "day": 730.5,
+   "m": false,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   }
+  }
+ ],
+ "first": {
+  "R": {},
+  "R2": {}
+ },
+ "months": [
+  {
+   "day": 390,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -807425841
+  },
+  {
+   "day": 420,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1390472914
+  },
+  {
+   "day": 450,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 162599211
+  },
+  {
+   "day": 480,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 651399887
+  },
+  {
+   "day": 510,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1699271802
+  },
+  {
+   "day": 540,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 876859475
+  },
+  {
+   "day": 570,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1473812214
+  },
+  {
+   "day": 600,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -857129144
+  },
+  {
+   "day": 630,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 801096475
+  },
+  {
+   "day": 660,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": 955038566
+  },
+  {
+   "day": 690,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -643491359
+  },
+  {
+   "day": 720,
+   "R": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "R2": {
+    "save": true,
+    "rng": true,
+    "reach": true
+   },
+   "rng": -1546244417
+  }
+ ],
+ "atLoad": {
+  "save": true,
+  "rng": true,
+  "reach": true,
+  "saveDiff": null,
+  "reachDiff": [],
+  "reachDiffN": 0,
+  "r2Save": true,
+  "r2Rng": true,
+  "r2Reach": true,
+  "r2Diff": null
+ },
+ "ms": 12068,
+ "final": {
+  "day": 730.5,
+  "N": "164a6049e2ce8b90",
+  "R": "164a6049e2ce8b90",
+  "R2": "164a6049e2ce8b90",
+  "rng": [
+   -354090574,
+   -354090574,
+   -354090574
+  ]
+ }
+}

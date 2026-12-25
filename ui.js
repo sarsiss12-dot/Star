@@ -284,6 +284,7 @@ const UI = {
            <button class="tool" id="coloniesBtn" data-a="colonies" title="Gezegenler / Habitatlar">🌍<span>Gezegenler / Habitatlar</span></button>
            <button class="tool" id="bilimBtn" data-a="globalPane" data-x="bilim"
              title="Bilim">✦<span>Bilim</span></button>
+           <button class="tool hidden" id="cultureBtn" data-a="cultureOpen" title="Kültür ve Medeniyet">❂<span>Kültür</span></button>
            <button class="tool" data-a="news" title="Galaktik Haberler">📰<span>Haberler</span></button>
            <button class="tool" data-a="diplomaticInbox" title="Kalıcı diplomatik gelen kutusu">✉<span>Gelen kutusu</span></button>
            <button class="tool" data-a="diploPane" title="Diplomasi">🤝<span>Diplomasi</span></button>
@@ -1846,7 +1847,7 @@ const UI = {
         const [sid, pi] = x.split(':').map(Number);
         const sys = G.sys[sid], pl = sys.planets[pi];
         /* D7: eski / bayat düğme de tek erişim kapısından reddedilir (gerekçe habitatAccess) */
-        if (!buildHabitat(G.p, sys, pl)) say(!canBuildNewHabitat(G.p) ? 'Yeni habitat: ' + habitatAccess(G.p).why : 'Habitat kurulamadı — kaynak yetersiz');
+        if (!buildHabitat(G.p, sys, pl)) say(!canBuildNewHabitat(G.p) ? 'Yeni habitat: ' + habitatAccess(G.p).why : cultureHabitatIssue(G.p, sys, pl) || 'Habitat kurulamadı');
         this.keepScroll = true; this.refresh(); break;
       }
       case 'reform': {
@@ -2269,6 +2270,7 @@ const UI = {
   },
   topbar(){
     this.drawWarFatigue();
+    this.cultureTopbar();
     if(this._topPointer)return; // Preserve native scrolling and the pressed target until release.
     const e=G.p,r=e.res,inc=e.inc,{count,minimized,wars,battles}=this.topStatusItems();
     const previous=$('resourceStrip'),left=previous?previous.scrollLeft:0;
@@ -2276,7 +2278,7 @@ const UI = {
     const risk=internalRiskSummary(e),riskCount=risk.colonies.length+Number(risk.schism.counter>0)+risk.subjects.length+Number(risk.ownVassal?.anger>=50);
     const html=`<div id="resourceStrip" aria-label="Kaynaklar; yatay kaydırılabilir" tabindex="0">`+
       ['min','ene','yiy','tuk','ala','etk'].map(cell).join('<div class="tsep"></div>')+
-      `<div class="tsep"></div><div class="res" title="Aylık araştırma: ${inc.ara}"><em style="color:${RES.ara.c}">${RES.ara.ico}</em><u>ARŞ</u><b>${fmt(inc.ara)}</b><s>/ay</s></div>
+      `<div class="tsep"></div><div class="res" title="Aylık araştırma: ${inc.ara}"><em style="color:${RES.ara.c}">${RES.ara.ico}</em><u>ARŞ</u><b>${fmt(inc.ara)}</b><s>/ay</s></div>${cultureOn()?`<button class="res" data-a="cultureOpen" title="Kültür puanı"><em style="color:#c9a6ff">❂</em><u>KÜL</u><b>${fmt(cultureView(e).k)}</b><s class="p">${sgn(cultureIncome(e).total)}</s></button>`:''}
       <div class="tsep"></div><div class="res" title="Filo kapasitesi"><em>⛴</em><u>FİLO</u><b>${fleetUsage(e)}/${Math.round(e.cap)}</b></div></div>
       <button id="topStatusBtn" class="topStatusBtn ${wars||battles?'hot':''} ${minimized?'hasMinimized':''}" data-a="topStatus" aria-label="${count} önemli durum${minimized?'; küçültülen olayı geri aç':'; listeyi aç'}" title="Savaş, olay ve kriz listesi">${riskCount?'⚠ '+riskCount+' KRİZ':(wars||battles?'⚔':'☰')+' +'+count}</button>`;
     const bar=$('topbar');if(bar._topHTML!==html||!bar.querySelector('#topStatusBtn')){bar.innerHTML=html;bar._topHTML=html;}
@@ -3077,6 +3079,8 @@ const UI = {
         h += ships.length
           ? `<div class="act2"><button class="abtn pri" data-a="colonize" data-x="${s.id}:${pl.i}">KOLONİ KUR</button></div>`
           : `<div class="mini" style="color:#ff9b3d">Koloni gemisi yok</div>`;
+      } else if (cultureHas(e, 'IY0') && habitatSiteOk(e, s, pl)){
+        h += this.cultureSiteHtml(e, s, pl);
       } else if (canHabitat(e, s, pl)){
         const c2 = BUILDINGS.habitat.c;
         const afford = Object.keys(c2).every(r=>e.res[r]>=c2[r]);
@@ -3308,7 +3312,7 @@ const UI = {
       h+=this.autoBuildHtml(e,s);
       const builders = G.fleets.filter(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===s.id);
       if(G.cfg.gates===false)h+='<div class="mini">Yıldız kapıları bu galakside kapalı: yeni inşa, geçiş ve kapı ikmali yok. Eski kapılar korunur; önceden ödenmiş işler ek bedel/iade olmadan tamamlanır ve pasif kalır.</div>';
-      const avail=Object.keys(STRUCTS).map(k=>[k,structPlacementIssue(e,s,k)]).filter(([,why])=>!why||!this.hideLockedConstruction());
+      const avail=structKeys().map(k=>[k,structPlacementIssue(e,s,k)]).filter(([,why])=>!why||!this.hideLockedConstruction());
       if (builders.length && avail.length){
         h += `<div class="mini" style="color:#6ff2c8">🔧 İnşaat gemisi burada — yapı seçebilirsin</div>`;
         h += `<div class="act2">`;
@@ -3365,7 +3369,7 @@ const UI = {
       const pin=this.fleetQuickOwn(f), pinned=pin && this.fleetQuickState().pins.has(f.id);
       const pinLabel=pinned?'Hızlı seçimden kaldır':'Hızlı seçime ekle';
       h += `<div class="fleetQuickHead"><div class="ph">${esc(f.name)}</div>${pin?`<button type="button" data-a="fleetQuickPin" data-x="${f.id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}">${pinned?'★':'☆'}</button>`:''}</div>`;
-      if(f.ships.some(sh=>sh.c==='ins')&&typeof ArchiveUI!=='undefined')h+=ArchiveUI.construction(f);
+      if(f.ships.some(sh=>sh.c==='ins')&&typeof ArchiveUI!=='undefined')h+=ArchiveUI.construction(f)+this.cultureFleetHtml(f);
       /* ═══════════════════════════════════════════════════════════
          FAZ 76 — SİSTEM FİLO LİSTESİ (ROSTER)
          Seçili filonun bulunduğu sistemde başka filolar da varsa
@@ -8710,6 +8714,7 @@ const UI = {
     /* SON-DÜZELTME-UYARI1 B: borsa kartı yalnız bilgidir (karar Borsa panosunda, defterde); açılınca okunmuş sayılır. Eskiden
        _openNote olarak tutuluyor, kayıtta (serializeEventsWorld) ve stash / küçültmede yeniden görünür kart oluyordu. */
     if(it.kind==='borsa'){this.drawInbox();this.boardFocus(+it.data);return;}
+    if(it.kind==='kultur'){this.drawInbox();if(CULTURE_BY_ID.has(it.data))this.openCulture(it.data);else if(G.sys[+it.data])this.act('selsys',it.data);return;}
     this._openNote = it;               // geri koyabilmek için sakla
     this.drawInbox();
     switch(it.kind){
@@ -10366,6 +10371,7 @@ function renderSetup(){
     h += tog('🌀 Yıldız Kapıları', 'Hazır ağ vermez. Açıkken devletler kapı inşa edebilir; izinli kapılar hızlı ulaşım ve ikmal sağlar. Kapalıyken yeni inşa ve kullanım yok',
              'togGate', c.gates !== false);
     h += tog('✧ Özel Materyaller', 'Stratejik yataklar, çıkarma tesisleri ve özel kargo. Kapalıyken standart ekonomi ve üretim sürer', 'togStrategic', c.strategic !== false);
+    h += tog('❂ Kültür ve Medeniyet · deneysel', 'Kültür puanı, kalıcı yollar ve İnşaat kültürüyle habitat. Şimdilik yalnız dört İnşaat düğümü seçilebilir', 'togCulture', c.culture === true);
     h += tog('🎲 Rastgele Hikâye Olayları',
       'Maden kazası, salgın, tesadüfi hikâye zincirleri ve galaktik çalkantılar; diplomasi, casusluk, savaş ve keşif devam eder. Bilim anomalileri ayrı ayardır (aşağıda)',
       'togRandomEvents', c.randomEvents !== false);
@@ -10577,6 +10583,7 @@ function setupClickHandler(e){
   else if (a === 'togPirate'){ CFG.pirates = (CFG.pirates === false); safeRenderSetup(); }
   else if (a === 'togGate'){ CFG.gates = (CFG.gates === false); safeRenderSetup(); }
   else if (a === 'togStrategic'){ CFG.strategic=CFG.strategic===false;safeRenderSetup(); }
+  else if (a === 'togCulture'){ if(CFG.culture===true)delete CFG.culture;else CFG.culture=true;safeRenderSetup(); }
   else if (a === 'togRandomEvents'){ CFG.randomEvents = (CFG.randomEvents === false); safeRenderSetup(); }
   else if (a === 'crisisPower'){
     CFG.crisisPower = x;
@@ -11021,7 +11028,7 @@ UI.autoBuildHtml=function(e,s){
   const fname=id=>{const f=G.fleets.find(f=>f.id===id);return f?esc(f.name||('Filo '+id)):'Gemi kaybedildi';};
   for(const t of tasks){const c=structCost(e,t.key);h+=`<div class="box autoTask" data-task="${t.id}"><b>${STRUCTS[t.key].ico} ${esc(STRUCTS[t.key].n)} · ${esc(RC.labels[t.state]||t.state)}</b><div class="mini">Gemi: ${fname(t.fleet)}${Number.isFinite(t.eta)?' · tahmini varış ~'+Math.max(0,Math.round(t.eta))+' gün':''} · Maliyet ${Object.entries(c).map(([r,v])=>RES[r].ico+v).join(' ')}</div><div class="mini">${esc(t.why||'')}</div>${t.state!=='building'?`<button class="abtn" data-a="remoteCancel" data-x="${t.fleet}:${t.id}">GÖREVİ İPTAL ET</button>`:''}</div>`;}
   for(const t of recent)h+=`<div class="mini">${esc(STRUCTS[t.key].n)} — ${esc(RC.labels[t.state]||t.state)}: ${esc(t.why||'')}</div>`;
-  const avail=Object.keys(STRUCTS).filter(k=>structAllowed(e,s,k)&&!tasks.some(t=>t.key===k)&&!s.work?.some(w=>w.key===k));
+  const avail=structKeys().filter(k=>structAllowed(e,s,k)&&!tasks.some(t=>t.key===k)&&!s.work?.some(w=>w.key===k));
   const msg=this._autoBuildMsg&&this._autoBuildMsg.sid===s.id?this._autoBuildMsg:null;
   if(!ships.length)h+='<div class="mini warnTxt" role="status">İnşaat gemisi gerekli — tersanede İNŞ üret. Seçenekler görünür kalır.</div>';
   if(avail.length){h+='<div class="act2 autoBuildRow">';
@@ -11872,3 +11879,119 @@ const WarCoal={st:null,req:0,last:0,view:null,
   };
   schedule();
 })();
+/* ═══ KÜLTÜR-V3-ÇEKİRDEK — kültür ekranı ═══
+   Yalnız açık ağacın düğümleri çizilir. Bütün kararlar motorun cultureQuote / cultureAdopt yolundan geçer;
+   misafirde aynı çağrılar host komutuna iner. Görünüm durumu (_culture) kayda girmez. */
+UI.cultureState=function(){
+  if(this._culture?.world!==G.emps){const {trees}=culturePaths(G.p);this._culture={world:G.emps,tree:trees[0]||'insaat',node:null,ask:null,msg:''};}
+  return this._culture;
+};
+UI.cultureNodeState=function(q){
+  const code=q.blockers[0]?.code;
+  return q.ok?'open':code==='done'||code==='adopting'?code:q.blockers.some(b=>b.code==='unavailable')?'off':q.blockers.some(b=>b.code==='path'||b.code==='spec')?'closed':'locked';
+};
+UI.cultureLeft=function(id){const j=cultureView(G.p).jobs.find(j=>j.id===id);return j?Math.max(0,Math.ceil((j.due/2-G.day)/30)):0;};
+UI.cultureNodeHtml=function(x,style){
+  const q=cultureQuote(G.p,x.id),state=this.cultureNodeState(q),s=this.cultureState();
+  const foot={done:'✓ Benimsendi',adopting:'◷ '+this.cultureLeft(x.id)+' ay kaldı',off:'Hazır değil',closed:'Kapalı'}[state]||x.k+' puan · '+x.ay+' ay';
+  return `<button class="cuNode ${state}${s.node===x.id?' sel':''}" data-a="cultureNode" data-x="${x.id}" aria-pressed="${s.node===x.id}" style="${style}"><b>${esc(x.n)}</b><small>${foot}</small></button>`;
+};
+UI.cultureTreeHtml=function(tree){
+  const W=104,H=48,PX=118,PY=56,TOP=22,nodes=CULTURE_NODES.filter(x=>x.tree===tree),specs=[...new Set(nodes.map(x=>x.spec).filter(Boolean))],pos={};
+  const height=TOP+specs.length*(PY*2+TOP)-8;
+  for(const x of nodes){
+    const row=specs.indexOf(x.spec),n=+x.id.at(-1),base=TOP+row*(PY*2+TOP);
+    pos[x.id]=x.kind==='giris'?[0,(height-H)/2]:x.kind==='ortak'?[PX,(height-H)/2]:n===0?[PX*2,base+PY/2]:n===1?[PX*3,base]:n===2?[PX*3,base+PY]:n===4?[PX*4,base]:[PX*4,base+PY];
+  }
+  let lines='',cards='';
+  for(const x of nodes){
+    const [cx,cy]=pos[x.id];
+    for(const r of x.req){const [ax,ay]=pos[r],x1=ax+W,y1=ay+H/2,y2=cy+H/2,m=cx-7;
+      /* isteğe bağlı düğüm köke bağlıdır; çizgi iki zorunlu kardeşin arasından geçer */
+      const mid=x.kind==='istege'?pos[r][1]+H/2:y1;
+      lines+=`<path class="${cultureHas(G.p,r)?'on':''}" d="M${x1} ${y1}H${x.kind==='istege'?m:x1+7}V${x.kind==='istege'?y2:y2}H${cx}"/>`;}
+    cards+=this.cultureNodeHtml(x,`left:${cx}px;top:${cy}px;width:${W}px;height:${H}px`);
+  }
+  const heads=specs.map((k,i)=>`<div class="cuSpec" style="left:${PX*2}px;top:${i*(PY*2+TOP)+4}px">${esc(CULTURE_SPECS[k])}</div>`).join('');
+  return `<div class="cuScene" style="width:${PX*4+W}px;height:${height}px"><svg width="${PX*4+W}" height="${height}" aria-hidden="true">${lines}</svg>${heads}${cards}</div>`;
+};
+UI.cultureDetailHtml=function(){
+  const s=this.cultureState(),x=CULTURE_BY_ID.get(s.node),e=G.p;
+  if(!x){const inc=cultureIncome(e);
+    return `<h3>Kültür puanı</h3><div class="cuBig">${cultureView(e).k}</div>
+      <div class="row"><span>Aylık gelir</span><b>+${inc.total}</b></div><div class="row"><span>Olgun koloni</span><b>${inc.n}</b></div><div class="row"><span>Nüfusları</span><b>${Math.floor(inc.pop)}</b></div>
+      <p class="mini">Olgun koloni: en az 3 nüfus, 40 istikrar ve 12 ay egemenlik. Başkent beklemez.</p><p class="mini">Ayrıntı için bir düğüme dokun. En çok iki ana yol seçilebilir.</p>`;}
+  const q=cultureQuote(e,x.id),state=this.cultureNodeState(q),live=Object.hasOwn(CULTURE_LIVE,x.id),{trees}=culturePaths(e);
+  let h=`<h3>${esc(x.n)}</h3><div class="mini">${x.tree?CULTURE_TREES[x.tree].n:x.trees.map(t=>CULTURE_TREES[t].n).join(' + ')} · ${x.spec?CULTURE_SPECS[x.spec]+' · ':''}${CULTURE_KINDS[x.kind]}</div>
+    <div class="cuCost">${x.k} kültür puanı · ${x.ay} ay</div>`;
+  h+=live?`<p>${esc(CULTURE_LIVE[x.id])}</p>`:`<p class="cuOff" data-culture="off">Henüz uygulanmadı. Satın alınamaz ve etkisi yoktur.</p><details><summary>Tasarım özeti</summary><p class="mini">${esc(x.d)}</p></details>`;
+  const req=x.kind==='sentez'?x.trees.map(t=>[CULTURE_TREES[t].n+' nihai gücü',cultureSummit(e,t)]):x.req.map(r=>[CULTURE_BY_ID.get(r).n,cultureHas(e,r)]);
+  if(req.length)h+='<div class="cuReq">'+req.map(([n,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(n)}</span>`).join('')+'</div>';
+  if(state==='done')return h+'<div class="cuState ok">✓ Benimsendi</div>';
+  if(state==='adopting')return h+`<div class="cuState">◷ Benimseniyor · ${this.cultureLeft(x.id)} ay kaldı</div>`;
+  if(live)h+=q.blockers.map(b=>`<div class="cuWhy">${esc(b.why)}</div>`).join('');
+  if(s.msg)h+=`<div class="cuWhy" role="status">${esc(s.msg)}</div>`;
+  if(!live)return h;
+  if(s.ask===x.id&&q.ok){
+    const lock=[];
+    if(!trees.includes(x.tree))lock.push(trees.length?'İkinci ana yolun bu olur; diğer dört yol kapanır.':'Bu ana yolu seçersin.');
+    if(x.kind==='uzmanlik')lock.push(CULTURE_NODES.filter(y=>y.tree===x.tree&&y.kind==='uzmanlik'&&y!==x).map(y=>CULTURE_SPECS[y.spec]).join(' ve ')+' kapanır.');
+    return h+`<div class="cuAsk">${lock.map(t=>`<div>${esc(t)}</div>`).join('')}<div>Seçim kalıcıdır, puan iade edilmez.</div></div><button class="abtn pri" data-a="cultureBuy" data-x="${x.id}:${q.rev}">${x.k} puan öde</button><button class="abtn" data-a="cultureCancel">Vazgeç</button>`;
+  }
+  return h+`<button class="abtn ${q.ok?'pri':'dis'}" data-a="cultureAsk" data-x="${x.id}" ${q.ok?'':'disabled'}>Benimse · ${x.k} puan</button>`;
+};
+UI.cultureHtml=function(){
+  const s=this.cultureState(),e=G.p,st=cultureView(e),{trees}=culturePaths(e);
+  const tab=(k,t)=>`<button class="cuTab${s.tree===k?' on':''}${trees.includes(k)?' mine':''}" data-a="cultureTree" data-x="${k}" style="--cu:${t.c}" aria-pressed="${s.tree===k}">${t.ico} ${t.n}</button>`;
+  const tabs=Object.entries(CULTURE_TREES).map(([k,t])=>tab(k,t)).join('')+tab('sentez',{n:'Sentezler',c:'#d7e3f4',ico:'❂'});
+  const body=s.tree==='sentez'?`<div class="cuSyn">${CULTURE_SYNTHESES.map(x=>this.cultureNodeHtml(x,'')).join('')}</div>`:this.cultureTreeHtml(s.tree);
+  return `<div class="dpBox cultureBox"><div class="dpHd"><span>❂ KÜLTÜR</span><span class="cuPts"><b>${st.k}</b> puan · +${cultureIncome(e).total}/ay</span><button class="riX" data-a="closeDiplo" aria-label="Kültür ekranını kapat">✕</button></div>
+    <div class="cuTabs" id="cuTabs">${tabs}</div><div class="cuBody" style="--cu:${s.tree==='sentez'?'#d7e3f4':CULTURE_TREES[s.tree].c}"><div class="cuTree" id="cuTree">${body}</div><div class="cuDetail" id="cuDetail">${this.cultureDetailHtml()}</div></div></div>`;
+};
+UI.openCulture=function(node){
+  if(!cultureOn()){say('Kültür ve Medeniyet bu galakside kapalı','war');return;}
+  const s=this.cultureState(),x=CULTURE_BY_ID.get(node);
+  if(x){s.node=node;s.tree=x.tree||'sentez';}
+  s.ask=null;s.msg='';this.globalCur=null;
+  this.surfaceRender($('diploPane'),this.cultureHtml(),'culture');$('diploPane').classList.add('show');
+};
+UI.cultureRender=function(automatic=false){
+  const pane=$('diploPane');if(!pane?.classList.contains('show')||pane._surfaceKey!=='culture')return;
+  if(!cultureOn()){this.act('closeDiplo');return;}
+  this.surfaceRender(pane,this.cultureHtml(),'culture',automatic);
+};
+/* Üst çubuk hücresi, araç düğmesi ve açık ekran; kültür kapalıysa yalnız düğme gizlenir */
+UI.cultureTopbar=function(){
+  $('cultureBtn')?.classList.toggle('hidden',!cultureOn());
+  this.cultureRender(true);
+};
+UI.cultureCost=function(e,c){return Object.entries(c).map(([r,v])=>`<span style="color:${(e.res[r]||0)>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ');};
+UI.cultureFleetHtml=function(f){
+  const e=G.p;if(f.e!==e.id||!cultureHas(e,'I1'))return '';
+  if(cultureModuleShip(f,true))return `<div class="mini" data-culture="module">⊞ Modül yüklü: sonraki projede ${CULTURE_MODULE.min} Mineral ve ${CULTURE_MODULE.ala} Alaşım düşer.</div>`;
+  const why=cultureModuleIssue(e,f);
+  return `<button class="abtn ${why?'dis':''}" data-a="cultureModule" data-x="${f.id}" ${why?'disabled':''}>⊞ Modül yükle · ${this.cultureCost(e,CULTURE_MODULE)}</button>${why?`<div class="mini">${esc(why)}</div>`:''}`;
+};
+UI.cultureSiteHtml=function(e,s,pl){
+  const work=cultureWorkAt(e,s.id),id=s.id+':'+pl.i;
+  if(work&&work.p===pl.i){const idle=!cultureBuilder(e,s.id);
+    return `<div class="mini" data-culture="work">🛰 ${work.t==='etut'?'Yörünge Etüdü':'Habitat inşaatı'} · ${Math.ceil(work.left)} gün kaldı${idle?' · İnşaat Gemisi bekleniyor':''}</div><div class="bar em"><i style="width:${(1-work.left/work.tot)*100}%"></i></div>`;}
+  const surveyed=cultureSurveyed(e,s,pl),why=surveyed?cultureHabitatIssue(e,s,pl):cultureSurveyIssue(e,s,pl);
+  const label=surveyed?`🛰 Habitat kur<br><span style="font-size:9px">${this.cultureCost(e,cultureHabitatCost(e,s))} · ${CULTURE_HABITAT_MONTHS} ay</span>`:`🛰 Yörünge Etüdü<br><span style="font-size:9px">${this.cultureCost(e,{ene:CULTURE_SURVEY.ene})} · ${CULTURE_SURVEY.days} gün</span>`;
+  return `<div class="act2"><button class="abtn ${why?'dis':'pri'}" data-a="${surveyed?'habitat':'cultureSurvey'}" data-x="${id}" ${why?'disabled':''}>${label}</button></div>${why?`<div class="mini">${esc(why)}</div>`:''}`;
+};
+(function(){const act0=UI.act;UI.act=function(a,x,el){
+  if(typeof a!=='string'||!a.startsWith('culture'))return act0.apply(this,arguments);
+  if(a==='cultureOpen'){this.openCulture(x);return;}
+  if(!cultureOn())return;
+  const s=this.cultureState(),done=(r,text)=>{if(!r.ok)say(r.why,'war');else if(!r.pending&&text)say(text,'sci');};
+  if(a==='cultureModule'){done(cultureModuleLoad(G.p,G.fleets.find(f=>f.id===+x)),'Modül yüklendi');this.keepScroll=true;this.refresh(true);return;}
+  if(a==='cultureSurvey'){const [sid,pi]=String(x).split(':').map(Number),sy=G.sys[sid];done(cultureSurvey(G.p,sy,sy?.planets[pi]),'Yörünge Etüdü başladı');this.keepScroll=true;this.refresh(true);return;}
+  if(a==='cultureTree'){s.tree=x;s.node=null;s.ask=null;s.msg='';}
+  else if(a==='cultureNode'){s.node=s.node===x?null:x;s.ask=null;s.msg='';}
+  else if(a==='cultureAsk'){s.ask=x;s.msg='';}
+  else if(a==='cultureCancel')s.ask=null;
+  else if(a==='cultureBuy'){const [id,rev]=String(x).split(':'),r=cultureAdopt(G.p,id,+rev);s.ask=null;s.msg=r.ok?(r.pending?'Host onayı bekleniyor':''):r.why;if(r.ok&&!r.pending)this.topbar();}
+  this.cultureRender();
+};})();
+/* END KÜLTÜR-V3-ÇEKİRDEK */
