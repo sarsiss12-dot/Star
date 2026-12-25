@@ -18,6 +18,8 @@ const world=(n,{war=true,known=true,seed=11}={})=>{const h=runtime({root});h.run
  if(${war}){A.war[B.id]=B.war[A.id]=1;}
  for(const s of ${known}?[S,T]:[S])if(!s.surv.includes(A.id))s.surv.push(A.id);
  (A.mapOwners||={})[T.id]=${known}?B.id:-1;updateVision();rich();
+ /* gözlem kaydı: T'ye kadarki yol biliniyor; T yalnız known iken */
+ A.aiIntel={v:1,powers:{},systems:Object.fromEntries(G.sys.filter(s=>hops.get(s.id)<=${n}&&(s!==T||${known})).map(s=>[s.id,{owner:s.owner,defense:0,colonies:0,capital:false,day:G.day}]))};
  var ins=newFleet(A,S.id,[{c:'ins'}]);
  function aday(){const before=RND_STATE;const c=aiConstructionCandidate(A,ins,{routes:30});if(RND_STATE!==before)throw Error('RNG');return {key:c?.key||null,pick:aiPickStruct(A,S),threat:aiDefenseThreat(A,S)};}`);return h;};
 

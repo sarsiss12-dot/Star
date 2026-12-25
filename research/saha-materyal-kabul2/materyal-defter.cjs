@@ -10,7 +10,7 @@ const [root,file,months]=process.argv.slice(2),raw=fs.readFileSync(file),h=runti
 globalThis.__s=(file.endsWith('.gz')?gunzipSync(raw):raw).toString('utf8');assert(h.run('deserialize(__s)'));
 const obs=process.env.OBS!=='0',forced=process.env.STARS_FORCE_BORSA==='1';
 h.run(`G.autoSave=false;if(${forced})G.council.laws.borsaKur=true;
- var CTX=[],K7=STRATEGIC_IDS,ROW={},DAYS=[],START={},STACK={},LOST0={},WAY0={},NEG=0,BAD=[],SUM={signed:{},delivered:{},lostN:0,gift:0,borsa:0,ikili:0,deliveredBy:{borsa:{},ikili:{},hediye:{}}},CHK={n:0,skip:0};
+ var HAD={},ORDER={},CTX=[],K7=STRATEGIC_IDS,ROW={},DAYS=[],START={},STACK={},LOST0={},WAY0={},NEG=0,BAD=[],SUM={signed:{},delivered:{},lostN:0,gift:0,borsa:0,ikili:0,deliveredBy:{borsa:{},ikili:{},hediye:{}}},CHK={n:0,skip:0};
  var way=()=>{const o={};for(const v of G.commerce?.convoys||[])if(K7.includes(v.r)&&!Commerce.terminal(v))o[v.r]=(o[v.r]||0)+v.amount;return o;};
  function cls(){const c=CTX.at(-1);if(c)return c;const st=new Error().stack.split('\\n').slice(3,9).map(l=>(/at (?:Object\\.)?([\\w$.]+)/.exec(l)||[])[1]).filter(x=>x&&!/^(set|cls|Proxy)/.test(x));const k=st[0]||'?';STACK[k]=(STACK[k]||0)+1;return 'harcama:'+k;}
  if(${obs}){
@@ -18,8 +18,8 @@ h.run(`G.autoSave=false;if(${forced})G.council.laws.borsaKur=true;
   {const f=strategicExtraction;strategicExtraction=function(){CTX.push('cikarim');try{return f.apply(this,arguments);}finally{CTX.pop();}};}
   wrap(Commerce,'dispatch','yukleme');wrap(Commerce,'finish','teslim');wrap(Commerce,'attack','yagma');
   {const f=Commerce.finish;Commerce.finish=function(v,s){const n=v.amount,r=f.apply(this,arguments);if(r&&K7.includes(v.r)){if(s==='delivered'){SUM.delivered[v.r]=(SUM.delivered[v.r]||0)+n;const c=this.state().contracts.find(c=>c.id===v.contract),t=v.borsa?'borsa':c?.gift?'hediye':'ikili';SUM.deliveredBy[t][v.r]=(SUM.deliveredBy[t][v.r]||0)+n;}else SUM.lostN+=n;}return r;};}
-  for(const e of G.emps){if(e.wild)continue;for(const k of K7){let val=e.res[k];const id=e.id+':'+k;START[id]=val??0;ROW[id]={};
-    Object.defineProperty(e.res,k,{enumerable:val!==undefined,configurable:true,get(){return val;},set(n){const d=(n??0)-(val??0);if(val===undefined&&n!==undefined)Object.defineProperty(e.res,k,{enumerable:true});val=n;if(!d)return;const c=cls();ROW[id][c]=(ROW[id][c]||0)+d;DAYS.push([G.day,id,c,d]);if(n<-1e-9)NEG++;}});}}
+  for(const e of G.emps){if(e.wild)continue;HAD[e.id]=Object.keys(e.res);for(const k of K7){let val=e.res[k];const id=e.id+':'+k;START[id]=val??0;ROW[id]={};if(val!==undefined)(ORDER[e.id]||=[]).push(k);
+    Object.defineProperty(e.res,k,{enumerable:val!==undefined,configurable:true,get(){return val;},set(n){const d=(n??0)-(val??0);if(val===undefined&&n!==undefined)(ORDER[e.id]||=[]).push(k),Object.defineProperty(e.res,k,{enumerable:true});val=n;if(!d)return;const c=cls();ROW[id][c]=(ROW[id][c]||0)+d;DAYS.push([G.day,id,c,d]);if(n<-1e-9)NEG++;}});}}
   WAY0=way();for(const v of G.commerce?.convoys||[])if(K7.includes(v.r))LOST0[v.r]=(LOST0[v.r]||0)+v.lost;
  }
  function denetle(){const cut=G.day-30;const acc={};for(const [d,id,c,n] of DAYS){if(d<=cut)continue;const a=acc[id]||={p:0,c:0,l:0,t:0};if(c==='cikarim')a.p+=n;else if(c==='yukleme')a.l-=n;else if(c==='teslim')a.t+=n;else if(n<0)a.c-=n;}
@@ -27,6 +27,9 @@ h.run(`G.autoSave=false;if(${forced})G.council.laws.borsaKur=true;
    for(const [x,y,n] of [[r.production,a.p,'üretim'],[r.consumption,a.c,'tüketim'],[r.loaded,a.l,'yükleme'],[r.delivered,a.t,'teslim'],[r.stock,e.res[k]??0,'stok']])if(Math.abs(x-y)>1e-6&&BAD.length<20)BAD.push([Math.floor(G.day),e.id,k,n,x,y]);}}
  var ayS=Math.floor(G.day/30);
  for(let i=0;i<${+months}*60&&!G.over;i++){const m=Math.floor(G.day/30);G.day+=.5;dailyTick(.5);structTick(.5);colonyBuildTick(.5);autoExploreTick();if(Math.floor(G.day/30)>m){monthTick();if(${obs}&&m+1-ayS>=2)denetle();}}
+ /* erişimciler kaldırılır; alanlar motorun ilk yazma sırasıyla geri konur (Save8 metni gözlemsiz koşuyla aynı) */
+ if(${obs})for(const e of G.emps){if(e.wild||!ROW[e.id+':nul'])continue;const keep=Object.keys(e.res).filter(k=>K7.includes(k)),v={};for(const k of K7){v[k]=e.res[k];}
+  const rest=Object.entries(e.res).filter(([k])=>!K7.includes(k)),had=HAD[e.id];const all=had.concat(keep.filter(k=>!had.includes(k)).sort((a,b)=>K7.includes(a)&&K7.includes(b)?ORDER[e.id].indexOf(a)-ORDER[e.id].indexOf(b):0));for(const k of [...Object.keys(e.res),...K7])delete e.res[k];const m=Object.fromEntries(rest);for(const k of all)e.res[k]=K7.includes(k)?v[k]:m[k];for(const [k,n] of rest)if(!(k in e.res))e.res[k]=n;}
  if(${obs})for(const c of G.commerce?.contracts||[])for(const l of c.legs)if(K7.includes(l.r)&&c.born>=ayS*30)SUM.signed[l.r]=(SUM.signed[l.r]||0)+1;`);
 const sha=createHash('sha256').update(h.run('serialize()')).digest('hex').slice(0,16);
 const o=JSON.parse(h.run('JSON.stringify({n:G.sys.length,day:G.day,over:!!G.over,rng:RND_STATE,ROW,START,WAY0,WAY:way(),STACK,NEG,BAD,CHK,SUM,open:Commerce.boardOpen(),END:Object.fromEntries(G.emps.filter(e=>!e.wild).flatMap(e=>K7.map(k=>[e.id+":"+k,e.res[k]??0]))),neutron:G.sys.reduce((n,s)=>n+(s.neutron?.units.length||0),0)})'));

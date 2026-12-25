@@ -81,6 +81,7 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   TE:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   ZP:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   SB:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
+  SM:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   FQ:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   WF:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},
   FH:{size:'ulu',ai:9,seed:11,months:0,guests:2,every:6},   /* FED-HARITA-TICARET-UX.0: host + B + C (MP8_FH500=1 → 500 / 16) */
@@ -99,7 +100,7 @@ if(SCEN==='AM'&&process.env.MP8_AM500==='1')Object.assign(CONF,{size:'s500',ai:1
 if(SCEN==='TE'&&process.env.MP8_TE500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='BV'&&process.env.MP8_BV500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='FQ'&&process.env.MP8_FQ500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
-if(SCEN==='SB'&&process.env.MP8_SB500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
+if((SCEN==='SB'||SCEN==='SM')&&process.env.MP8_SB500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='FH'&&process.env.MP8_FH500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='UA'&&process.env.MP8_UA500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
 if(SCEN==='CT'&&process.env.MP8_CT500==='1')Object.assign(CONF,{size:'s500',ai:16,seed:404});
@@ -621,6 +622,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='W')await require('./helpers/war-goals0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin});
   if(SCEN==='K')await require('./helpers/field-war-siege0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin});
   if(SCEN==='ZP')await require('./helpers/savas-teknik-kabul1-mp.cjs')({pg,test,settle,advance,wait,tap,open,origin,getCode:()=>code});
+  if(SCEN==='SM')await require('./helpers/saha-materyal-kabul2-mp.cjs')({pg,test,settle,advance,wait,tap,cmd,shot});
   if(SCEN==='SB')await require('./helpers/savunma-borsa-v1-mp.cjs')({pg,test,settle,advance,wait,tap,cmd,shot});
   if(SCEN==='Q')await require('./helpers/war-coalition0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin});
   if(SCEN==='Z')await require('./helpers/mp-field-fix0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin,open,ctx,startRelay,stopRelay,getCode:()=>code,setCode:c=>{code=c;},
