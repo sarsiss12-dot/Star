@@ -6105,9 +6105,10 @@ function cultureOffer(p,o,give,want=[]){ return {from:p.id,to:o.id,give,want,bor
 function cultureWould(p,o,give,want=[]){ return aiWithPreservedPowerCache(()=>{const f=cultureOffer(p,o,give,want);return dealQuote(f).ok&&aiRespond(o,f).v==='kabul';}); }   /* karşı teklif isteyen AI kabul etmiş sayılmaz */
 function cultureSignAll(offers){
  if(!offers.length)return 'İmzalanacak yeni madde yok';
- const tx=dealTxBegin();let why=null;
+ /* Tek maddede executeDeal'in kendi işlemi yeter; ikinci tam kopya yalnız birden çok anlaşma birlikte bağlanırken alınır */
+ const tx=offers.length>1?dealTxBegin():null;let why=null;
  try{for(const f of offers)if(!executeDeal(f)){why=dealQuote(f).reasons?.[0]||'Anlaşma uygulanamadı';break;}}catch(err){why='Anlaşma uygulanamadı';}
- if(why){dealTxRollback(tx);if(typeof Commerce!=='undefined')Commerce.memoReset();}
+ if(why){if(tx)dealTxRollback(tx);if(typeof Commerce!=='undefined')Commerce.memoReset();}
  return why;
 }
 function cultureNews(e,w,title,text){ recordNews({category:'politics',scope:'public',empires:[...new Set([e.id,...w.p])],key:'culture-table:'+e.id+':'+w.u,title,text}); }
