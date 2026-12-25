@@ -371,7 +371,7 @@ function tradeInfo(e){
 function empireIncome(e, detail=true){
   const report=detail&&typeof EconomyLedger!=='undefined'?EconomyLedger.incomeReport(e):null;
   const inc = {min:0,ene:0,yiy:0,ala:0,ara:0,etk:0,tuk:0};
-  let food = 0, upk = 0, pops = 0;
+  let food = 0, upk = 0, pops = 0, synE = 0;
   for (const c of e.colonies){
     const sys = G.sys[c.s], pl = sys.planets[c.p];
     if (!pl.col || pl.owner !== e.id) continue;
@@ -386,7 +386,9 @@ function empireIncome(e, detail=true){
     if(report){for(const k in o)report.add('Taht gemisi / açlık çarpanı',k,o[k]-original[k],sys.id);for(const [key,n] of Object.entries(pl.col.b)){if(cultureLowPriority(key)&&cultureShiftOff(e,sys,pl))continue;const B=BUILDINGS[key];for(const k in B.u||{})report.add('Bina girdisi: '+B.n,k,-B.u[k]*n*colonyStaffing(pl.col),sys.id);report.add('Bina enerji bakımı: '+B.n,'ene',-(B.up||0)*n*1.6,sys.id);}}
     for (const k in o) inc[k] += o[k];
     for(const key in use)if(key in inc)inc[key]-=use[key]||0;
-    food += pl.col.pop * 1.15;                    // nüfus başına ağır beslenme yükü
+    const syn = pl.col.syn ? cultureSynthetic(pl.col) : 0;   /* BS0: sentetik nüfus yiyecek değil enerji tüketir */
+    food += (pl.col.pop - syn) * 1.15;                    // nüfus başına ağır beslenme yükü
+    synE += syn*1.2;
     pops += pl.col.pop;
     const shiftOff=cultureShiftOff(e,sys,pl);
     for (const k in pl.col.b) if(!(shiftOff&&cultureLowPriority(k))) upk += (BUILDINGS[k].up||0) * pl.col.b[k];
@@ -439,6 +441,7 @@ function empireIncome(e, detail=true){
   }
   inc.tuk -= cgNeed;
   mark(e.mods.warTuk&&Object.keys(e.war).some(k=>e.war[k])?'Nüfus tüketim malı ve savaş paniği':'Nüfus tüketim malı tüketimi');
+  if (synE){ inc.ene -= synE; report?.add('Sentetik nüfus','ene',-synE); }
   const bio = RACES[e.race].bio;
   /* ═══ FAZ 52: FİZYOLOJİ BESLENMESİ ═══
      Litoit mineral yer, makine enerji, bitkisel fotosentezle
@@ -767,6 +770,7 @@ function restoreResearch(){
 }
 function researchTick(e){
   syncResearchPlan(e);
+  if(e.culture?.ops)cultureResearch(e);
   const active=Object.keys(BRANCH).filter(b=>researchReady(e,e.rq[b]));
   const income=Math.max(0,Number.isFinite(e.res.ara)?e.res.ara:0);
   if(active.length){
@@ -970,7 +974,7 @@ function shipBuildAccess(e, cls){
   if (!d) return {ok:false, why:'Bilinmeyen gemi'};
   if(d.strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik üretim içermiyor'};
   if (d.crisisOnly && !e.crisisSide) return {ok:false, why:'Yalnız kriz tarafı üretebilir'};
-  if (d.culture){const why=cultureStructIssue(e,d.culture);if(why)return {ok:false,why};}
+  if (d.culture){const why=cultureStructIssue(e,d.culture)||(cls==='den'&&!cultureOps(e,'tek').length?'Saha Kırıcı araştırması gerekli':'');if(why)return {ok:false,why};}
   if (d.tech && !(e.techs && e.techs[d.tech]))
     return {ok:false, why:'Araştırma gerekli: ' + (TECHS[d.tech] ? TECHS[d.tech].n : d.tech)};
   if(cls==='hzir'&&!e.techs.m_zirhli)return {ok:false,why:'Araştırma gerekli: '+TECHS.m_zirhli.n};
@@ -1635,6 +1639,7 @@ function garrisonOf(col, e, pl){
    Kalkan tavana doğru yavaşça dolar, kuşatmada erir (erime
    mekaniği sonraki fazda; şu an yalnız doluş). */
 function groundTick(){
+  const holds=cultureFieldHolds();   /* BE2 */
   for (const e of G.emps){
     if (e.dead || e.wild) continue;
     for (const c of e.colonies){
@@ -1659,7 +1664,7 @@ function groundTick(){
       if (col.shield === undefined) col.shield = 0;
       /* Enerji varsa kalkan onarılır; yoksa yavaşça söner */
       const enerjiVar = (e.inc && e.inc.ene >= 0) || (e.res.ene || 0) > 50;
-      if (col.shield < cap && enerjiVar) col.shield = Math.min(cap, col.shield + 4);
+      if (col.shield < cap && enerjiVar) col.shield = Math.min(cap, col.shield + 4*(holds?1-cultureFieldHold(holds,sys.id,e):1));
       else if (col.shield > cap) col.shield = Math.max(cap, col.shield - 3);
       else if (!enerjiVar) col.shield = Math.max(0, col.shield - 2);
       /* GARNİZON YENİDEN TOPLANIR, IŞINLANMAZ.
@@ -5083,7 +5088,13 @@ const CULTURE_LIVE={
  AT0:'Öncü Grubu: 30 Enerji ve 10 Alaşım. Filonun sonraki kuşatmasında son garnizon kırılmadan ordu beklenir; 18 aylık bekleme sınırı kalkar.',
  AT2:'Komuta İskelesi kurulabilir. Harekâtı Zamanla, en çok üç filonu 90 gün içinde aynı güne buluşturur. 40 Etki.',
  AK0:'Bölge Kontrol İstasyonu kurulabilir. Savunma Çevresi Seç, istasyondaki boş filoları en çok üç sisteminin savunmasına bağlar. 25 Etki.',
- AK3:'Yedek Komuta Gemisi üretilebilir. Çevreyi Devral, düşen bir istasyonun savunma emrini 45 gün sürdürür. 30 Etki.'
+ AK3:'Yedek Komuta Gemisi üretilebilir. Çevreyi Devral, düşen bir istasyonun savunma emrini 45 gün sürdürür. 30 Etki.',
+ B1:'Deney İstasyonu kurulabilir. Saha Deneyi Ata, Bilim Gemisiyle 30 günde bir saha raporu hazırlar. 30 Enerji.',
+ BE0:'Tekillik Laboratuvarı kurulabilir. Alan Ölç, raporu olan sistemde 1550 Bilim ister; ölçüm sürerken aylık bilim oraya gider.',
+ BE1:'İleri Reaktör kurulabilir: 50 Enerji, 15 Mineral ve 1 Aether ya da Nulllit ile 30 günde bir alan yükü hazırlar.',
+ BE2:'Saha Kırıcı araştırması 1850 Bilim. Bitince Deney Gemisi üretilir; Alan Yayıcı, bulunduğu sistemde düşman kolonilerinin kalkan toparlanmasını 20 gün keser.',
+ BS0:'Sentetik Montaj Tesisi kurulabilir: 110 Mineral, 35 Alaşım ve 45 Enerji, 90 günde bir birim nüfus. Sentetik nüfus yiyecek yerine ayda 1,2 Enerji tüketir.',
+ BS2:'Nanobot Onarım Gemisi üretilebilir. Bakım Ata, aynı sistemdeki en çok iki filoya ayda 100 gövde onarır. Her 10 gövde 8 Enerji, 3 Mineral ve 2 Alaşım.'
 };
 /* Kilitli düğüm nedeni. Kilitli düğüm satın alınamaz; bağımlısı da açılmaz. */
 const CULTURE_LOCKED=(()=>{
@@ -5096,7 +5107,7 @@ const CULTURE_LOCKED=(()=>{
  put('Kuşatma Yükünün hasar değeri tasarımda belirlenmedi','AT1');
  put('Ele geçirilen sistem zaten ikmal verir; Geçici Deponun ek etkisi tasarımda belirlenmedi','AT3');
  put('Şerit erişimi ve düşman alanı kuralı bekleniyor','BE3');
- put('Hazırlanıyor','B1','BE0','BE1','BE2','BS0','BS2','S1','SM0','SM1','SM3');
+ put('Hazırlanıyor','S1','SM0','SM1','SM3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
  put('Sentezler sonraki fazda',...Array.from({length:15},(_,i)=>'X'+String(i+1).padStart(2,'0')));
  return out;
@@ -5372,6 +5383,7 @@ function cultureEnvelopeIssue(d){
  if(on!==undefined&&typeof on!=='boolean')return 'cfg.culture';
  for(const f of d.fl)for(const sh of f.ships||[])if(sh&&sh.mod!==undefined&&(on!==true||sh.mod!==1&&sh.mod!==2||sh.c!=='ins'))return 'fl.ships.mod';
  for(const s of d.sys)for(const q of s.q||[])if(q&&q.havuz!==undefined&&(on!==true||q.havuz!==true))return 'sys.q.havuz';
+ for(const s of d.sys)for(const p of s.p||[])if(p.col?.syn!==undefined&&(on!==true||!(Number.isSafeInteger(p.col.syn)&&p.col.syn>0)))return 'sys.p.col.syn';
  const int=v=>Number.isSafeInteger(v)&&v>=0,ids=list=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(id=>CULTURE_BY_ID.has(id));
  for(const e of d.emps){
   const c=e.culture,at='emps['+e.id+'].culture';if(c===undefined)continue;
@@ -5775,6 +5787,116 @@ CULTURE_OPS.cevre_sil={n:'Çevreyi kaldır',did:'Savunma çevresi kaldırıldı'
 CULTURE_OPS.devral={n:'Çevreyi Devral',did:'Çevre devralındı',node:'AK3',cost:{etk:30},none:'Devralınacak düşmüş istasyon yok',opts:e=>cultureOps(e,'cevre').filter(w=>w.off!==undefined&&w.until===undefined).map(w=>[G.sys[w.s].name,[w.s]]),
  why(e,[s]){const w=cultureOps(e,'cevre').find(w=>w.s===s);return !w||w.off===undefined||w.until!==undefined?'Devralınacak düşmüş istasyon yok':cultureReserve(e)?null:'Çatışmada olmayan bir Yedek Komuta Gemisi gerekli';},
  run(e,[s]){const w=cultureOps(e,'cevre').find(w=>w.s===s);w.until=G.day+45;cultureResume(e,w);}};
+
+/* ---- Bilim: B1, BE0–BE2, BS0, BS2 ---- */
+const cultureLabel=(e,f)=>cultureFleetName(f);
+const cultureIdle=f=>!!f&&f.sys>=0&&!f.mv&&!f.path.length&&!f.combat&&f.building===undefined;
+CULTURE_JOBS.saha={n:'Saha Deneyi',node:'B1',v:(w,x)=>x.sys(w.s)&&x.int(w.f)&&x.num(w.left,30),
+ lost:(e,w)=>{const f=cultureFleet(e,w.f);return !cultureBuilt(e,w.s,'deney_ist')?'Deney İstasyonu kaybedildi.':!f||!fleetHasRole(f,'bilim')||f.sys!==w.s||f.mv?'Bilim Gemisi sistemden ayrıldı.':'';},
+ wait:(e,w)=>G.sys[w.s].cr>0,
+ done(e,w){for(const r of cultureOps(e,'rapor'))if(r.s===w.s)cultureOpEnd(e,r);cultureOpAdd(e,{t:'rapor',s:w.s,d:Math.floor(G.day)});cultureOpNote(e,w,'Saha raporu hazır',G.sys[w.s].name);},
+ text:(e,w)=>'Saha Deneyi: '+G.sys[w.s].name+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_JOBS.rapor={n:'Saha raporu',node:'B1',v:(w,x)=>x.sys(w.s)&&x.int(w.d),text:(e,w)=>'Saha raporu: '+G.sys[w.s].name+' · '+Math.floor(G.day-w.d)+' gün önce'};
+CULTURE_OPS.saha={n:'Saha Deneyi Ata',did:'Saha Deneyi başladı',node:'B1',adds:true,cost:{ene:30},at:(e,[id])=>cultureFleet(e,id)?.sys,none:'Deney İstasyonunun sisteminde boşta Bilim Gemisi yok',
+ opts:e=>G.fleets.filter(f=>f.e===e.id&&f.ships.length&&cultureIdle(f)&&fleetHasRole(f,'bilim')&&cultureBuilt(e,f.sys,'deney_ist')).slice(0,16).map(f=>[cultureLabel(e,f),[f.id]]),
+ why(e,[id]){const f=cultureFleet(e,id);return !f||!fleetHasRole(f,'bilim')||!cultureIdle(f)?'Boşta bir Bilim Gemisi seç':!cultureBuilt(e,f.sys,'deney_ist')?'Gemi, Deney İstasyonunun sisteminde olmalı':cultureOps(e,'saha').some(w=>w.s===f.sys)?'Bu istasyonda bir deney sürüyor':G.sys[f.sys].cr>0?'Yörüngede çatışma sürüyor':null;},
+ run(e,[id]){const f=cultureFleet(e,id);f.auto=false;cultureOpAdd(e,{t:'saha',s:f.sys,f:id,left:30});}};
+
+/* Özel araştırma: aylık bilim geliri kamusal dallardan önce buraya gider. k: alan (BE0) | kirici (BE2) */
+const CULTURE_RESEARCH={alan:1550,kirici:1850};
+CULTURE_JOBS.olcum={n:'Özel araştırma',node:'BE0',v:(w,x)=>x.sys(w.s)&&Object.hasOwn(CULTURE_RESEARCH,w.k)&&x.num(w.x,CULTURE_RESEARCH[w.k]),
+ lost:cultureSiteLost('tekil_lab','Tekillik Laboratuvarı kaybedildi. Birikmiş bilim yitirildi.'),
+ text:(e,w)=>(w.k==='alan'?'Alan Ölçümü: ':'Saha Kırıcı araştırması: ')+Math.floor(w.x)+' / '+CULTURE_RESEARCH[w.k]+' bilim · '+G.sys[w.s].name};
+CULTURE_JOBS.alan={n:'Deney alanı',node:'BE0',v:(w,x)=>x.sys(w.s),text:(e,w)=>'Ölçülmüş alan: '+G.sys[w.s].name};
+CULTURE_JOBS.tek={n:'Saha Kırıcı',node:'BE2',v:()=>true,text:()=>'Saha Kırıcı araştırması tamam · Deney Gemisi üretilebilir'};
+function cultureResearch(e){
+ const w=cultureOps(e,'olcum')[0];if(!w||cultureOff(G.sys[w.s],'tekil_lab'))return;
+ const n=Math.max(0,Math.min(e.res.ara||0,CULTURE_RESEARCH[w.k]-w.x));if(n){cultureGain(e,'Özel araştırma',w.s,{ara:-n});w.x+=n;}
+ if(w.x<CULTURE_RESEARCH[w.k]-1e-9)return;
+ cultureOpEnd(e,w);cultureOpAdd(e,w.k==='alan'?{t:'alan',s:w.s}:{t:'tek'});
+ cultureOpNote(e,w,w.k==='alan'?'Alan ölçümü tamamlandı':'Saha Kırıcı araştırması tamamlandı',G.sys[w.s].name);
+}
+CULTURE_OPS.alan_olc={n:'Alan Ölç',did:'Alan ölçümü başladı',d:'1550 Bilim. Ölçüm bitene kadar bütün aylık bilim buraya gider.',node:'BE0',adds:true,cost:{},none:'Saha raporu olan çalışan Tekillik Laboratuvarı yok',
+ opts:e=>cultureSites(e,'tekil_lab').filter(s=>cultureOps(e,'rapor').some(w=>w.s===s.id)).map(s=>[s.name,[s.id]]),
+ why:(e,[s])=>!cultureBuilt(e,s,'tekil_lab')?'Çalışan Tekillik Laboratuvarı yok':!cultureOps(e,'rapor').some(w=>w.s===s)?'Önce bu sistemde Saha Deneyi yapılmalı':cultureOps(e,'alan').some(w=>w.s===s)?'Bu alan ölçüldü':cultureOps(e,'olcum').length?'Bir özel araştırma sürüyor':null,
+ run(e,[s]){cultureOpAdd(e,{t:'olcum',k:'alan',s,x:0});}};
+CULTURE_OPS.kirici={n:'Saha Kırıcı Araştır',did:'Saha Kırıcı araştırması başladı',d:'1850 Bilim. Araştırma bitene kadar bütün aylık bilim buraya gider.',node:'BE2',adds:true,cost:{},none:'Alanı ölçülmüş çalışan Tekillik Laboratuvarı yok',
+ opts:e=>cultureOps(e,'tek').length?[]:cultureOps(e,'alan').filter(w=>cultureBuilt(e,w.s,'tekil_lab')).map(w=>[G.sys[w.s].name,[w.s]]),
+ why:(e,[s])=>cultureOps(e,'tek').length?'Araştırma tamam':!cultureBuilt(e,s,'tekil_lab')||!cultureOps(e,'alan').some(w=>w.s===s)?'Alanı ölçülmüş çalışan Tekillik Laboratuvarı gerekli':cultureOps(e,'olcum').length?'Bir özel araştırma sürüyor':null,
+ run(e,[s]){cultureOpAdd(e,{t:'olcum',k:'kirici',s,x:0});}};
+
+/* BE1: reaktör başına tek yük; hazırlanma süresi tasarımda yok (30 gün, ÖNERİ) */
+CULTURE_JOBS.yuk={n:'Alan yükü',node:'BE1',v:(w,x)=>x.sys(w.s)&&(w.ok===true&&w.left===undefined||w.ok===undefined&&x.num(w.left,30)),
+ lost:cultureSiteLost('ileri_reaktor','İleri Reaktör kaybedildi. Alan yükü yitirildi.'),wait:(e,w)=>G.sys[w.s].cr>0,
+ done(e,w){cultureOpAdd(e,{t:'yuk',s:w.s,ok:true});cultureOpNote(e,w,'Alan yükü hazır',G.sys[w.s].name);},
+ text:(e,w)=>'Alan yükü: '+G.sys[w.s].name+(w.ok?' · hazır':' · '+Math.ceil(w.left)+' gün')};
+CULTURE_OPS.yuk={n:'Yük Hazırla',did:'Alan yükü hazırlanıyor',node:'BE1',adds:true,cost:(e,a)=>({ene:50,min:15,...(['aet','nul'].includes(a[1])?{[a[1]]:1}:{})}),at:(e,a)=>a[0],none:'Çalışan İleri Reaktör yok',
+ groups:e=>cultureSites(e,'ileri_reaktor').map(s=>[s.name,[s.id]]),opts:()=>['aet','nul'].map(r=>[RES[r].n+' ile',[r]]),
+ why:(e,[s,r])=>!cultureBuilt(e,s,'ileri_reaktor')?'Çalışan İleri Reaktör yok':!['aet','nul'].includes(r)?'Malzeme geçersiz':cultureOps(e,'yuk').some(w=>w.s===s)?'Reaktörde bir yük var':G.sys[s].cr>0?'Yörüngede çatışma sürüyor':null,
+ run(e,[s]){cultureOpAdd(e,{t:'yuk',s,left:30});}};
+
+/* BE2: a–b arası etkin gün. Aylık kalkan toparlanması, alanın o ay içinde etkin olduğu gün oranında azalır. */
+CULTURE_JOBS.yayici={n:'Alan Yayıcı',node:'BE2',v:(w,x)=>x.sys(w.s)&&x.int(w.f)&&x.num(w.a)&&x.num(w.b)&&w.b>=w.a&&w.b-w.a<=20,
+ tick(e,w){if(G.day<w.b){const f=cultureFleet(e,w.f);if(!f||f.sys!==w.s||f.mv||!f.ships.some(sh=>sh.c==='den'))w.b=Math.max(w.a,G.day);}else if(G.day-w.b>=30)cultureOpEnd(e,w);},
+ text:(e,w)=>'Alan Yayıcı: '+G.sys[w.s].name+(G.day<w.b?' · '+Math.ceil(w.b-G.day)+' gün daha etkin':' · sona erdi')};
+function cultureFieldHolds(){
+ if(!cultureOn())return null;let out=null;
+ for(const e of G.emps)for(const w of cultureOps(e,'yayici')){const n=Math.max(0,Math.min(G.day,w.b)-Math.max(G.day-30,w.a))/30;if(n>0)(out||(out=[])).push({e,s:w.s,n});}
+ return out;
+}
+function cultureFieldHold(list,sid,owner){ let n=0;for(const h of list)if(h.s===sid&&h.e.war?.[owner.id])n=Math.max(n,h.n);return Math.min(1,n); }
+CULTURE_OPS.yayici={n:'Alan Yayıcı Kur',did:'Alan Yayıcı çalışıyor',node:'BE2',adds:true,cost:{ene:90},none:'Savaştaki bir düşman kolonisinin sisteminde boşta Deney Gemisi yok',
+ opts:e=>G.fleets.filter(f=>f.e===e.id&&f.ships.some(sh=>sh.c==='den')&&cultureIdle(f)&&cultureSiege(e,f)).slice(0,16).map(f=>[cultureLabel(e,f),[f.id]]),
+ why(e,[id]){const f=cultureFleet(e,id);return !f||!f.ships.some(sh=>sh.c==='den')||!cultureIdle(f)?'Boşta bir Deney Gemisi seç':!cultureSiege(e,f)?'Gemi, savaştaki bir düşman kolonisinin sisteminde olmalı':
+  cultureOps(e,'yayici').some(w=>w.f===id&&w.b>G.day)?'Yayıcı zaten çalışıyor':cultureOps(e,'yuk').some(w=>w.ok)?null:'Hazır bir alan yükü gerekli';},
+ run(e,[id]){cultureOpEnd(e,cultureOps(e,'yuk').find(w=>w.ok));cultureOpAdd(e,{t:'yayici',s:cultureFleet(e,id).sys,f:id,a:G.day,b:G.day+20});}};
+
+/* BS0 */
+function cultureSynthetic(col){ return Math.min(col.syn||0,col.pop); }
+const cultureColony=(e,s,p)=>{const pl=G.sys[s]?.planets[p];return pl?.col&&pl.owner===e.id?pl:null;};
+const cultureColonyName=pl=>pl.col?.name||pl.name;
+function cultureAssemblyIssue(e,s,p){
+ const pl=cultureColony(e,s,p);
+ return !pl?'Kendi kolonini seç':!cultureBuilt(e,s,'montaj_tes')?'Bu sistemde çalışan Sentetik Montaj Tesisi yok':cultureOps(e,'montaj').some(w=>w.s===s)?'Tesiste bir montaj sürüyor':
+  G.sys[s].cr>0?'Yörüngede çatışma sürüyor':pl.col.pop+1>(pl.col.cap??0)+1e-9?'Gezegen nüfus sınırında yer yok':null;
+}
+const CULTURE_SYNTH={min:110,ala:35,ene:45};
+CULTURE_JOBS.montaj={n:'Montaj',node:'BS0',v:(w,x)=>x.planet(w.s,w.p)&&x.num(w.left,90),
+ lost:(e,w)=>!cultureColony(e,w.s,w.p)?'Koloni kaybedildi.':cultureSiteLost('montaj_tes','Montaj Tesisi kaybedildi.')(e,w),
+ wait:(e,w)=>{const c=G.sys[w.s].planets[w.p].col;return G.sys[w.s].cr>0||cultureOff(G.sys[w.s],'montaj_tes')||c.pop+1>c.cap+1e-9&&w.left<=1;},
+ done(e,w){const c=G.sys[w.s].planets[w.p].col;c.syn=Math.floor(cultureSynthetic(c))+1;c.pop+=1;cultureOpNote(e,w,'Sentetik birim hazır',cultureColonyName(G.sys[w.s].planets[w.p]));},
+ text:(e,w)=>'Montaj: '+cultureColonyName(G.sys[w.s].planets[w.p])+' · '+Math.ceil(w.left)+' gün'};
+CULTURE_JOBS.nufus={n:'Hedef Nüfus',node:'BS0',v:(w,x)=>x.planet(w.s,w.p)&&x.int(w.n)&&w.n>0&&w.n<=500,
+ lost:(e,w)=>cultureColony(e,w.s,w.p)?'':'Koloni kaybedildi.',
+ month(e,w){if(cultureColony(e,w.s,w.p).col.pop+1<=w.n+1e-9)cultureCommand(e,'montaj',[w.s,w.p]);},
+ text:(e,w)=>'Hedef Nüfus: '+cultureColonyName(G.sys[w.s].planets[w.p])+' · '+w.n};
+const cultureAssemblyOpts=e=>cultureSites(e,'montaj_tes').flatMap(s=>s.planets.filter(p=>p.col&&p.owner===e.id).map(p=>[cultureColonyName(p)+' · '+Math.floor(p.col.pop)+'/'+p.col.cap,[s.id,p.i]]));
+CULTURE_OPS.montaj={n:'Montaj Başlat',did:'Montaj başladı',node:'BS0',adds:true,cost:CULTURE_SYNTH,at:(e,a)=>a[0],none:'Montaj Tesisinin sisteminde kolonin yok',opts:cultureAssemblyOpts,why:(e,[s,p])=>cultureAssemblyIssue(e,s,p),run(e,[s,p]){cultureOpAdd(e,{t:'montaj',s,p,left:90});}};
+CULTURE_OPS.montaj_dur={n:'Montajı Durdur',did:'Montaj durdu',d:'Harcanan malzeme geri gelmez.',node:'BS0',cost:{},none:'Süren montaj yok',opts:e=>cultureOps(e,'montaj').map(w=>[cultureColonyName(G.sys[w.s].planets[w.p]),[w.s]]),
+ why:(e,[s])=>cultureOps(e,'montaj').some(w=>w.s===s)?null:'Süren montaj yok',run(e,[s]){cultureOpEnd(e,cultureOps(e,'montaj').find(w=>w.s===s));}};
+CULTURE_OPS.nufus={n:'Hedef Nüfus',did:'Hedef değişti',d:'Nüfus hedefin altındaysa her ay başında yeni montaj başlar.',node:'BS0',adds:true,cost:{},none:'Montaj Tesisinin sisteminde kolonin yok',
+ groups:cultureAssemblyOpts,opts:(e,[s,p])=>{const c=G.sys[s].planets[p].col,a=Math.floor(c.pop);return [['Kapat',[0]],...[1,2,5].map(n=>a+n).filter(n=>n<=c.cap).map(n=>[String(n),[n]]),...(c.cap>a+5?[['Sınır · '+c.cap,[c.cap]]]:[])];},
+ why:(e,[s,p,n])=>!cultureColony(e,s,p)||!cultureBuilt(e,s,'montaj_tes')?'Bu sistemde çalışan Sentetik Montaj Tesisi yok':!Number.isInteger(n)||n<0||n>500?'Hedef geçersiz':n===(cultureOps(e,'nufus').find(w=>w.s===s&&w.p===p)?.n||0)?'Hedef zaten bu':null,
+ run(e,[s,p,n]){const w=cultureOps(e,'nufus').find(w=>w.s===s&&w.p===p);if(!n)cultureOpEnd(e,w);else if(w)w.n=n;else cultureOpAdd(e,{t:'nufus',s,p,n});}};
+
+/* BS2: gövde gerçek maxHull üzerinden; malzeme bittiğinde kısmi onarım */
+CULTURE_JOBS.bakim={n:'Nanobot bakımı',node:'BS2',v:(w,x)=>x.int(w.f)&&Array.isArray(w.l)&&w.l.length>0&&w.l.length<=2&&w.l.every(x.int),
+ lost:(e,w)=>!cultureFleet(e,w.f)?.ships.some(sh=>sh.c==='nbt')?'Nanobot Onarım Gemisi yok.':w.l.some(id=>cultureFleet(e,id))?'':'Bakımdaki filolar yok.',
+ month(e,w){
+  const at=cultureFleet(e,w.f);if(!cultureIdle(at)||G.sys[at.sys].cr>0)return;
+  let left=100,used=0;
+  const can=()=>Math.min(left,e.res.ene/8*10-used,e.res.min/3*10-used,e.res.ala/2*10-used);
+  for(const id of w.l){const f=cultureFleet(e,id);if(!cultureIdle(f)||f.sys!==at.sys)continue;
+   for(const sh of f.ships){if(!(sh.h<.999))continue;const max=maxHull(sh.c,e),n=Math.min((1-sh.h)*max,can());if(n<=1e-9)continue;sh.h=Math.min(1,sh.h+n/max);left-=n;used+=n;}}
+  if(used)cultureGain(e,'Nanobot bakımı',at.sys,{ene:-used*.8,min:-used*.3,ala:-used*.2});},
+ text:(e,w)=>'Bakım: '+w.l.map(id=>cultureFleet(e,id)).filter(Boolean).map(f=>f.name||'Filo #'+f.id).join(', ')};
+CULTURE_OPS.bakim={n:'Bakım Ata',did:'Bakım atandı',node:'BS2',adds:true,multi:2,go:'Bakıma al',cost:{},none:'Nanobot Onarım Gemisiyle aynı sistemde başka filon yok',
+ groups:e=>G.fleets.filter(f=>f.e===e.id&&f.ships.some(sh=>sh.c==='nbt')&&f.sys>=0).slice(0,12).map(f=>[cultureLabel(e,f),[f.id]]),
+ opts:(e,[id])=>{const at=cultureFleet(e,id);return G.fleets.filter(f=>f.e===e.id&&f!==at&&f.sys===at.sys&&f.ships.length).slice(0,16).map(f=>[cultureLabel(e,f)+' · %'+Math.round(fleetHealth(f)*100),[f.id]]);},
+ why(e,[id,...l]){const at=cultureFleet(e,id);return !at||!at.ships.some(sh=>sh.c==='nbt')?'Nanobot Onarım Gemisi seç':!l.length||l.length>2||new Set(l).size!==l.length||l.some(x=>x===id||cultureFleet(e,x)?.sys!==at.sys||at.sys<0)?'Aynı sistemdeki bir ya da iki başka filonu seç':null;},
+ run(e,[f,...l]){const w=cultureOps(e,'bakim').find(w=>w.f===f);if(w)w.l=l;else cultureOpAdd(e,{t:'bakim',f,l});}};
+CULTURE_OPS.bakim_dur={n:'Bakımı bitir',did:'Bakım bitti',node:'BS2',cost:{},none:'Süren bakım yok',opts:e=>cultureOps(e,'bakim').map(w=>[cultureLabel(e,cultureFleet(e,w.f)||{id:w.f,sys:-1}),[w.f]]),
+ why:(e,[f])=>cultureOps(e,'bakim').some(w=>w.f===f)?null:'Süren bakım yok',run(e,[f]){cultureOpEnd(e,cultureOps(e,'bakim').find(w=>w.f===f));}};
 
 /* ---- salt okunur görünümler: yerelde (misafirde kendi aynasından) hesaplanır, dünyaya yazmaz ---- */
 function cultureFmt(v){ const n=Math.round(v*10)/10;return (n>0?'+':n<0?'−':'')+String(Math.abs(n)).replace('.',','); }

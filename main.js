@@ -497,7 +497,9 @@ Object.assign(BUILDINGS,{
 });
 /* KÜLTÜR-V3-AĞAÇLAR gemileri: silahsız destek. days = tasarımdaki yapım günü; gövde / kalkan / hız tasarımda yok (ÖNERİ). */
 Object.assign(SHIPS,{
- ykg:{n:'Yedek Komuta Gemisi',ab:'YKG',rng:0,hull:160,sh:50,dmg:0,spd:2.4,cost:{min:240,ala:110},up:16,rol:'destek',sz:2,days:120,culture:'AK3'}
+ ykg:{n:'Yedek Komuta Gemisi',ab:'YKG',rng:0,hull:160,sh:50,dmg:0,spd:2.4,cost:{min:240,ala:110},up:16,rol:'destek',sz:2,days:120,culture:'AK3'},
+ den:{n:'Deney Gemisi',ab:'DEN',rng:0,hull:200,sh:60,dmg:0,spd:2.2,cost:{ala:320,min:200},up:30,upA:4,rol:'destek',sz:4,days:120,culture:'BE2'},
+ nbt:{n:'Nanobot Onarım Gemisi',ab:'NBT',rng:0,hull:200,sh:60,dmg:0,spd:2.4,cost:{ala:280,min:240},up:22,rol:'destek',sz:3,days:150,culture:'BS2'}
 });
 SHIPS.esk={n:'Taarruz Eskortu',ab:'ESK',rng:1,hull:120,sh:30,dmg:32,spd:3.3,cost:{ala:64},up:13.8,upA:1.5,rol:'sav',sz:2,tech:'x_assault'};
 Object.assign(BUILDINGS,{
@@ -6038,7 +6040,15 @@ Object.assign(STRUCTS,{
   komuta_isk:{n:'Komuta İskelesi',ico:'⚑',c:{min:340,ala:180},ay:10,on:['sys'],g:{ene:-16},culture:'AT2',
     d:'En çok üç kendi filonu aynı sisteme aynı günde ulaştırır. Ayda 16 enerji.'},
   bolge_ist:{n:'Bölge Kontrol İstasyonu',ico:'⛨',c:{min:260,ala:130},ay:10,on:['sys'],g:{ene:-10},culture:'AK0',
-    d:'Buradaki boş silahlı filoların en çok üç sistemini kendiliğinden korumaya alır. Ayda 10 enerji.'}
+    d:'Buradaki boş silahlı filoların en çok üç sistemini kendiliğinden korumaya alır. Ayda 10 enerji.'},
+  deney_ist:{n:'Deney İstasyonu',ico:'⌬',c:{min:250,ala:65},ay:9,on:['sys'],g:{ene:-6},culture:'B1',
+    d:'Bilim Gemisi bu sistemde 30 günlük Saha Deneyi yapar. Raporu ileri araştırma tesisleri ister. Ayda 6 enerji.'},
+  tekil_lab:{n:'Tekillik Laboratuvarı',ico:'◉',c:{min:430,ala:150},ay:12,on:['sys'],g:{ene:-14},culture:'BE0',
+    d:'Bilim gelirini özel alan araştırmasına çevirir. Ayda 14 enerji.'},
+  ileri_reaktor:{n:'İleri Reaktör',ico:'⚛',c:{min:450,ala:170},ay:12,on:['sys'],culture:'BE1',
+    d:'Bir alan yükü hazırlar ve saklar. Yükü yalnız Deney Gemisi kullanır.'},
+  montaj_tes:{n:'Sentetik Montaj Tesisi',ico:'⬡',c:{min:340,ala:120},ay:12,on:['sys'],g:{ene:-12},culture:'BS0',
+    d:'Bu sistemdeki kolonilerine 90 günde bir birim sentetik nüfus üretir. Ayda 12 enerji.'}
 });
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}
