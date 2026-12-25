@@ -1,0 +1,92 @@
+ekonomi | E0 | İktisadî Kurumlar | 40 | 6 | AÇIK
+ekonomi | E1 | Tedarik Standartları | 60 | 3 | AÇIK
+ekonomi | ET0 | Ticari Temsil | 90 | 6 | kilit: Liman kirasının etkisi ve süresi tasarımda belirlenmedi
+ekonomi | ET1 | Yerleşik Ticaret Heyeti | 75 | 3 | kilit: Gereken Ticari Temsil hazır değil
+ekonomi | ET2 | Ticaret Fuarı | 105 | 6 | kilit: Gereken Ticari Temsil hazır değil
+ekonomi | ET3 | Ticaret Tahkimi | 65 | 3 | kilit: Gereken Ticari Temsil hazır değil
+ekonomi | ET4 | Galaktik Ticaret Birliği | 300 | 18 | kilit: Nihai güçler sonraki fazda
+ekonomi | EF0 | Sanayi Finansmanı | 90 | 6 | AÇIK
+ekonomi | EF1 | Yük Kaydırma | 75 | 3 | AÇIK
+ekonomi | EF2 | Üretim Kalıbı | 105 | 6 | AÇIK
+ekonomi | EF3 | Enerji Rezervleri | 65 | 3 | AÇIK
+ekonomi | EF4 | Sanayi Konsorsiyumu | 300 | 18 | kilit: Nihai güçler sonraki fazda
+askeri | A0 | Harekât Okulu | 40 | 6 | AÇIK
+askeri | A1 | Sefer Depoları | 60 | 3 | AÇIK
+askeri | AT0 | Saldırı Doktrini | 90 | 6 | AÇIK
+askeri | AT1 | Kuşatma Gemisi | 75 | 3 | kilit: Kuşatma Yükünün hasar değeri tasarımda belirlenmedi
+askeri | AT2 | Cephe Komuta Köprüsü | 105 | 6 | AÇIK
+askeri | AT3 | Hızlı Köprübaşı | 65 | 3 | kilit: Ele geçirilen sistem zaten ikmal verir; Geçici Deponun ek etkisi tasarımda belirlenmedi
+askeri | AT4 | Yıldız Sefer Kuvveti | 300 | 18 | kilit: Nihai güçler sonraki fazda
+askeri | AK0 | Bölgesel Savunma | 90 | 6 | AÇIK
+askeri | AK1 | Yıldız Topu | 75 | 3 | kilit: Uzak silahların görüş ve hedefleme kararı bekleniyor
+askeri | AK2 | Dağıtık Ateş Ağı | 105 | 6 | kilit: Uzak silahların görüş ve hedefleme kararı bekleniyor
+askeri | AK3 | Yedek Komutan | 65 | 3 | AÇIK
+askeri | AK4 | Kale Şebekesi | 300 | 18 | kilit: Nihai güçler sonraki fazda
+bilim | B0 | Bilim Kurumları | 40 | 6 | AÇIK
+bilim | B1 | Deney Ağları | 60 | 3 | AÇIK
+bilim | BB0 | Boyutsal Fizik | 90 | 6 | kilit: Warp Drive bedeli ve boyutsal hareket kararı bekleniyor
+bilim | BB1 | Boyutsal Gözlem | 75 | 3 | kilit: Warp Drive bedeli ve boyutsal hareket kararı bekleniyor
+bilim | BB2 | Teleportation | 105 | 6 | kilit: Warp Drive bedeli ve boyutsal hareket kararı bekleniyor
+bilim | BB3 | Warp Kalibrasyonu | 65 | 3 | kilit: Warp Drive bedeli ve boyutsal hareket kararı bekleniyor
+bilim | BB4 | Boyutsal Sefer Ağı | 300 | 18 | kilit: Nihai güçler sonraki fazda
+bilim | BE0 | Egzotik Fizik | 90 | 6 | AÇIK
+bilim | BE1 | Egzotik Madde Döngüsü | 75 | 3 | kilit: Özel materyaller bu galakside kapalı; başka bedel onaylanmadı
+bilim | BE2 | Saha Kırıcı | 105 | 6 | kilit: Özel materyaller bu galakside kapalı; başka bedel onaylanmadı
+bilim | BE3 | Egzotik Kalkan Hattı | 65 | 3 | kilit: Şerit erişimi ve düşman alanı kuralı bekleniyor
+bilim | BE4 | Tekillik Kumandası | 300 | 18 | kilit: Nihai güçler sonraki fazda
+bilim | BS0 | Sentetik Zekâ | 90 | 6 | AÇIK
+bilim | BS1 | Uzaktan Drone Doktrini | 75 | 3 | kilit: Uzak silahların görüş ve hedefleme kararı bekleniyor
+bilim | BS2 | Nanobot Bakım Zinciri | 105 | 6 | AÇIK
+bilim | BS3 | Sentetik Muhafız | 65 | 3 | kilit: Uzak silahların görüş ve hedefleme kararı bekleniyor
+bilim | BS4 | Kolektif Makine Bilinci | 300 | 18 | kilit: Nihai güçler sonraki fazda
+insaat | I0 | Kamu İşleri | 40 | 6 | AÇIK
+insaat | I1 | Modüler Yapı | 60 | 3 | AÇIK
+insaat | IY0 | Yörünge Yerleşimleri | 90 | 6 | AÇIK
+insaat | IY1 | Yaşam Destek Modülü | 75 | 3 | AÇIK
+insaat | IY2 | Yörünge İkmali | 105 | 6 | AÇIK
+insaat | IY3 | Yaşam Dairesi | 65 | 3 | AÇIK
+insaat | IY4 | Yörünge Uygarlığı | 300 | 18 | kilit: Nihai güçler sonraki fazda
+insaat | IM0 | Mega Endüstri | 90 | 6 | AÇIK
+insaat | IM1 | Asteroit Haddehanesi | 75 | 3 | AÇIK
+insaat | IM2 | Yıldız Kolektör Alanı | 105 | 6 | AÇIK
+insaat | IM3 | Yörünge Gemi Havuzu | 65 | 3 | AÇIK
+insaat | IM4 | Galaktik Sanayi Tezgâhı | 300 | 18 | kilit: Nihai güçler sonraki fazda
+diplomasi | D0 | Diplomatik Kurumlar | 40 | 6 | AÇIK
+diplomasi | D1 | Elçilik Protokolü | 60 | 3 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DA0 | Arabuluculuk | 90 | 6 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DA1 | Karşılıklı Güvence | 75 | 3 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DA2 | Barış Konferansı | 105 | 6 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DA3 | Ticari Normalleşme | 65 | 3 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DA4 | Galaktik Barış Kongresi | 300 | 18 | kilit: Nihai güçler sonraki fazda
+diplomasi | DH0 | Siyasi Hegemonya | 90 | 6 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DH1 | Yaptırım Koalisyonu | 75 | 3 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DH2 | Ültimatom ve Gündem | 105 | 6 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DH3 | Karşı Teşvik | 65 | 3 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+diplomasi | DH4 | Galaktik Güç Mutabakatı | 300 | 18 | kilit: Nihai güçler sonraki fazda
+istihbarat | S0 | İstihbarat Dairesi | 40 | 6 | AÇIK
+istihbarat | S1 | İstihbarat Hücreleri | 60 | 3 | AÇIK
+istihbarat | SH0 | Hayalet Ağ | 90 | 6 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+istihbarat | SH1 | Gizli Gözetleme | 75 | 3 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+istihbarat | SH2 | Sensör Mücadelesi | 105 | 6 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+istihbarat | SH3 | Düşük İmza Konvoy Koruması | 65 | 3 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+istihbarat | SH4 | Sessiz Koridor Ağı | 300 | 18 | kilit: Nihai güçler sonraki fazda
+istihbarat | SM0 | Örtülü Müdahale | 90 | 6 | AÇIK
+istihbarat | SM1 | Fiziksel Sabotaj | 75 | 3 | AÇIK
+istihbarat | SM2 | Sahte Fail | 105 | 6 | kilit: Kamusal diplomasi ve gizlilik kararı bekleniyor
+istihbarat | SM3 | Karşı Karşılaşma | 65 | 3 | AÇIK
+istihbarat | SM4 | Gölge Denge Operasyonu | 300 | 18 | kilit: Nihai güçler sonraki fazda
+sentez | X01 | Sefer Tedarik Komutanlığı | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X02 | Uygulamalı Araştırma Ortaklığı | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X03 | Altyapı İmtiyazı | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X04 | Galaktik Tedarik Anayasası | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X05 | Korunan Tedarik | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X06 | Deneysel Müşterek Donanma | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X07 | Cephe Mimarisi | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X08 | Garantör Kuvveti | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X09 | Operasyonel Aldatma | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X10 | Uç Ortam Medeniyeti | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X11 | Galaktik Teknoloji Güvencesi | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X12 | İmza ve Karşı İmza | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X13 | Müşterek Yerleşke | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X14 | Dirençli Altyapı Ağı | 360 | 24 | kilit: Sentezler sonraki fazda
+sentez | X15 | Gölge Konferansı | 360 | 24 | kilit: Sentezler sonraki fazda

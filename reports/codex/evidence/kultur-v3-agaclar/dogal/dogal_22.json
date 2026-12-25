@@ -1,0 +1,71 @@
+{
+ "done": [
+  "E0",
+  "E1",
+  "EF0",
+  "EF3"
+ ],
+ "in": 335,
+ "out": 255,
+ "k": 80,
+ "koloni": 1,
+ "ops": [
+  {
+   "t": "rezerv",
+   "s": 30,
+   "v": 30,
+   "m": 49,
+   "mv": 30
+  }
+ ],
+ "used": {
+  "rezerv": 1
+ },
+ "log": [
+  [
+   7,
+   "benimse E0",
+   2
+  ],
+  [
+   16,
+   "benimse E1",
+   4
+  ],
+  [
+   29,
+   "benimse EF0",
+   5
+  ],
+  [
+   35,
+   "kur takas",
+   47
+  ],
+  [
+   38,
+   "benimse EF3",
+   3
+  ],
+  [
+   41,
+   "kur aku",
+   24
+  ],
+  [
+   49,
+   "komut rezerv",
+   80
+  ]
+ ],
+ "chain": [
+  "E0",
+  "E1",
+  "EF0",
+  "EF3"
+ ],
+ "dengeli": true,
+ "ay": 49,
+ "tamam": true,
+ "sn": 7.4
+}

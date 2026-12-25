@@ -1,0 +1,49 @@
+{
+ "done": [
+  "B0",
+  "B1",
+  "BS0"
+ ],
+ "in": 762,
+ "out": 190,
+ "k": 572,
+ "koloni": 1,
+ "ops": [],
+ "used": {},
+ "log": [
+  [
+   7,
+   "benimse B0",
+   2
+  ],
+  [
+   16,
+   "benimse B1",
+   4
+  ],
+  [
+   19,
+   "kur deney_ist",
+   25
+  ],
+  [
+   29,
+   "benimse BS0",
+   5
+  ],
+  [
+   35,
+   "kur montaj_tes",
+   47
+  ]
+ ],
+ "chain": [
+  "B0",
+  "B1",
+  "BS0"
+ ],
+ "dengeli": true,
+ "ay": 110,
+ "tamam": false,
+ "sn": 16.246
+}

@@ -4,8 +4,9 @@
 |---|---|---|
 | Bitti | SAHA-MATERYAL-KABUL2, Kültür öncesi son teknik kabul | Teknik işler geçti (taslak PR, #133 üstünde). Kültüre engel yok |
 | Bitti | KÜLTÜR-V3-ÇEKİRDEK: katalog, puan, satın alma, İnşaat'ın ilk dört düğümü | Teknik testler geçti (taslak PR, #134 üstünde). Varsayılan kapalı; sayılar öneri |
-| 1 | KÜLTÜR-V3-AĞAÇLAR | Sırada. Önce puan, bedel ve habitat fiyatı kararı |
-| 2 | Sentezler | Ağaçlardan sonra |
+| Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR: 77 düğümün 35'i | Teknik testler geçti (taslak PR, #135 üstünde). 29 düğüm kullanıcı kararı bekliyor, 13'ü nihai güç |
+| 1 | Bekleyen kültür kararları | Kullanıcıda: warp, uzak silahlar, diplomasi / gizlilik, ağaç raporunun 6. bölümü |
+| 2 | Sentezler ve nihai güçler | Kararlardan sonra |
 | 3 | Kültür AI'sı ve dengeleme | Sentezlerden sonra |
 | Paralel | Saha kabulü: fiziksel cihaz, LAN/WAN, Render, özel oyuncu kayıtları | Kullanıcıda. Kültür işini bekletmez |
 | Askıda | Multiplayer sohbet | Kullanıcı yeniden açana kadar plan dışı |
