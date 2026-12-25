@@ -449,14 +449,17 @@ const Commerce={
  cancel(id,actor){const c=this.state().contracts.find(c=>c.id===+id);if(!c||![c.a,c.b].includes(actor?.id)||this.closed(c))return {ok:false,why:'Sözleşme yok veya yetkin yok'};c.status='cancelled';c.reason='Yeni sefer yok; yoldaki yük geçerli limana teslim edilir. Anlaşma/liman kapalıysa en çok 180 gün bekler.';return {ok:true};},
  note(c,event){c.history=c.history||[];c.history.push({day:G.day,event});if(c.history.length>12)c.history.shift();},
  packets(l,once){return once||isStrategicResource(l.r)?1:Math.ceil(l.v/100);},
- dispatch(c){
+ /* KÜLTÜR-V3-AĞAÇLAR (EF0): ayrılmış parti yalnız sevk denemesi süresince stokta görünür */
+ dispatch(c){const held=culturePledgeOpen(c),ok=this.dispatch0(c);culturePledgeClose(held,ok);return ok;},
+ dispatch0(c){
   const st=this.state();if(this.closed(c))return false;
   if(G.day>=c.until){c.status='expired';c.reason='Süre doldu; yeni sefer yok, yoldaki kargolar ayrı sonuçlanır';return false;}
   if(st.convoys.some(v=>v.contract===c.id&&!this.terminal(v))){c.status='waiting';c.reason='Önceki karşılıklı sefer tamamlanıyor';return false;}
   if(st.convoys.filter(v=>!this.terminal(v)).length+c.legs.reduce((n,l)=>n+this.packets(l,c.once),0)>this.maxConvoys){c.status='waiting';c.reason='256 aktif konvoy sınırı; yük depoda, sevkiyat bekliyor';return false;}
   const legs=[];
-  for(const l of c.legs){
-   const a=G.emps[l.e],b=G.emps[l.to],why=this.legGate(a,b,l,{stock:true,once:c.once,pact:this.boardContractRight(c),before:c.id});
+  for(let l of c.legs){
+   const a=G.emps[l.e],b=G.emps[l.to],gate=x=>this.legGate(a,b,x,{stock:true,once:c.once,pact:this.boardContractRight(c),before:c.id});let why=gate(l);
+   if(why){const alt=cultureBackupLegs(c,c.legs.indexOf(l)).find(x=>!gate(x));if(alt){l=alt;why=null;}}   /* KÜLTÜR-V3-AĞAÇLAR (E1): yedek uç */
    if(why){c.status='blocked';c.reason=why;return false;}
    const sameLine=i=>i.e===l.e&&i.source===l.source&&i.target===l.target;
    const used=st.convoys.filter(v=>sameLine(v)&&v.started>G.day-30).reduce((sum,v)=>sum+v.loaded,0);

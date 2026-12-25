@@ -6010,6 +6010,15 @@ STRUCTS.yorunge_kalkani={n:'Yörünge Enerji Kalkanı',ico:'◉',c:{min:340,ala:
   tech:'f_kalkan1',sp:'def',def:440,d:'Sistem sahibinin gemilerini ve Nötroniyum platformlarını korur. Gelen hasarın %30’una kadarını emer. Emilen her hasar için 1 enerji.'};
 STRUCTS.montaj_iskelesi={n:'Montaj İskelesi',ico:'⊞',c:{min:200,ala:65},ay:8,on:['sys'],g:{ene:-5},culture:'I1',
   d:'İnşaat Gemisine Modül yükler. Modül, sonraki projenin 60 Mineral ve 20 Alaşımlık malzemesini karşılar. Ayda 5 enerji.'};
+/* KÜLTÜR-V3-AĞAÇLAR yapıları. Süresi tasarımda yazmayan Takas Merkezi, Döküm ve Akümülatör eş bedelli yapıların süresini kullanır (ÖNERİ). */
+Object.assign(STRUCTS,{
+  takas:{n:'Sanayi Takas Merkezi',ico:'⇄',c:{min:240,ala:75},ay:8,on:['sys'],g:{ene:-6},culture:'EF0',
+    d:'Bir sözleşmenin gelecek partisi için aylık gerçek üretimi ayırır. Ayda 6 enerji.'},
+  modul_dokum:{n:'Modüler Döküm',ico:'⚒',c:{min:360,ala:120},ay:10,on:['sys'],g:{ene:-10},culture:'EF2',
+    d:'90 Mineral ve 40 Enerjiyi 90 günde 22 Alaşıma veya 36 Tüketim Malına çevirir. Aynı anda bir parti. Ayda 10 enerji.'},
+  aku:{n:'Akümülatör Sahası',ico:'▥',c:{min:180,ala:55},ay:8,on:['sys'],g:{ene:-4},culture:'EF3',
+    d:'Ayda en çok 120 enerjiyi harcama dışında tutar. Saha kaybedilirse rezerv de kaybolur. Ayda 4 enerji.'}
+});
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}
 // Kayıt ve ayna girdilerinde kaynak tüketimi sınırı. Normal inşa kotalarına ek bir oyun kuralı değildir.

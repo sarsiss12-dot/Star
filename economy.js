@@ -67,7 +67,7 @@ function colonyOutput(e, sys, pl, report=null){
       _vYiy = (_T.yiyMul || 0) * _k; _vEne = (_T.eneMul || 0) * _k;
     }
   }
-  const col = pl.col, o = {min:0,ene:0,yiy:0,ala:0,ara:0,etk:0,tuk:0}, use = {min:0};
+  const col = pl.col, o = {min:0,ene:0,yiy:0,ala:0,ara:0,etk:0,tuk:0}, use = {min:0}, shiftOff=cultureShiftOff(e,sys,pl);
   const scale = clamp(.55 + col.pop*.045, .55, 1.7);
   const staff = colonyStaffing(col);
   const sleepMul = hasCivic(e,'sleep') ? 1.45 : 1;
@@ -75,7 +75,7 @@ function colonyOutput(e, sys, pl, report=null){
   o.min += col.pop*.40*sleepMul; o.ene += col.pop*.34*sleepMul; o.ara += col.pop*.30*sleepMul; o.yiy += col.pop*.20*sleepMul;
   if(trace)trace('Nüfus taban üretimi');
   for (const k in col.b){
-    const n = col.b[k]; if (!n) continue;
+    const n = col.b[k]; if (!n||shiftOff&&cultureLowPriority(k)) continue;
     const B = BUILDINGS[k];
     for (const r in (B.g||{})) o[r] += B.g[r]*n*scale*staff;
     for (const r in (B.u||{})) use[r] = (use[r]||0) + B.u[r]*n*staff;
@@ -383,12 +383,13 @@ function empireIncome(e, detail=true){
                  (typeof hungerMul === 'function' ? hungerMul(e) : 1);
       if (rm !== 1) for (const k in o) o[k] *= rm;
     }
-    if(report){for(const k in o)report.add('Taht gemisi / açlık çarpanı',k,o[k]-original[k],sys.id);for(const [key,n] of Object.entries(pl.col.b)){const B=BUILDINGS[key];for(const k in B.u||{})report.add('Bina girdisi: '+B.n,k,-B.u[k]*n*colonyStaffing(pl.col),sys.id);report.add('Bina enerji bakımı: '+B.n,'ene',-(B.up||0)*n*1.6,sys.id);}}
+    if(report){for(const k in o)report.add('Taht gemisi / açlık çarpanı',k,o[k]-original[k],sys.id);for(const [key,n] of Object.entries(pl.col.b)){if(cultureLowPriority(key)&&cultureShiftOff(e,sys,pl))continue;const B=BUILDINGS[key];for(const k in B.u||{})report.add('Bina girdisi: '+B.n,k,-B.u[k]*n*colonyStaffing(pl.col),sys.id);report.add('Bina enerji bakımı: '+B.n,'ene',-(B.up||0)*n*1.6,sys.id);}}
     for (const k in o) inc[k] += o[k];
     for(const key in use)if(key in inc)inc[key]-=use[key]||0;
     food += pl.col.pop * 1.15;                    // nüfus başına ağır beslenme yükü
     pops += pl.col.pop;
-    for (const k in pl.col.b) upk += (BUILDINGS[k].up||0) * pl.col.b[k];
+    const shiftOff=cultureShiftOff(e,sys,pl);
+    for (const k in pl.col.b) if(!(shiftOff&&cultureLowPriority(k))) upk += (BUILDINGS[k].up||0) * pl.col.b[k];
   }
   const mark=report?report.empire(inc,upk*1.6):()=>{};
   inc.min *= (1+e.mods.minMul);
@@ -5059,7 +5060,12 @@ const CULTURE_LIVE={
  A0:'Cephe İncele: savaşta olduğun devletler, filolarının ikmal durumu ve yoldaki takviyelerin varış süresi.',
  B0:'Araştırma Yetkilerini Gör: özel alan araştırmaları ve kültür projelerinin istediği kamusal teknolojiler.',
  D0:'Pazarlık Çerçevesi: temas kurduğun her devletle hangi antlaşmanın kimin imzasını beklediği ve engeli.',
- S0:'Bilgi Yaşını Gör: canlı görüş, keşfedilmiş harita, istihbarat düzeyi ve kamu bilgisi ayrı ayrı.'
+ S0:'Bilgi Yaşını Gör: canlı görüş, keşfedilmiş harita, istihbarat düzeyi ve kamu bilgisi ayrı ayrı.',
+ E1:'Yedek Uç Belirle: bir sözleşmedeki kendi limanın kullanılamazsa sefer, seçtiğin ikinci limanından yapılır. 20 Enerji ve 10 Etki.',
+ EF0:'Sanayi Takas Merkezi kurulabilir. Üretim Taahhüdü, gönderdiğin bir sözleşmenin sonraki partisi için aylık net üretimi ayırır. 12 Etki.',
+ EF1:'Vardiyayı Değiştir: seçilen kolonide 90 gün boyunca sanayi enerjisi önce gelir. Enerji krizi çıkarsa o koloninin laboratuvarları durur ve enerji harcamaz. 40 Enerji.',
+ EF2:'Modüler Döküm kurulabilir: 90 Mineral ve 40 Enerji, 90 günde 22 Alaşıma veya 36 Tüketim Malına dönüşür.',
+ EF3:'Akümülatör Sahası kurulabilir: ayda en çok 120 Enerji harcama dışında tutulur ve bir kerede geri açılır.'
 };
 /* Kilitli düğüm nedeni. Kilitli düğüm satın alınamaz; bağımlısı da açılmaz. */
 const CULTURE_LOCKED=(()=>{
@@ -5072,7 +5078,7 @@ const CULTURE_LOCKED=(()=>{
  put('Kuşatma Yükünün hasar değeri tasarımda belirlenmedi','AT1');
  put('Ele geçirilen sistem zaten ikmal verir; Geçici Deponun ek etkisi tasarımda belirlenmedi','AT3');
  put('Şerit erişimi ve düşman alanı kuralı bekleniyor','BE3');
- put('Hazırlanıyor','E1','EF0','EF1','EF2','EF3','A1','AT0','AT2','AK0','AK3','B1','BE0','BE1','BE2','BS0','BS2','IY2','IY3','IM0','IM1','IM2','IM3','S1','SM0','SM1','SM3');
+ put('Hazırlanıyor','A1','AT0','AT2','AK0','AK3','B1','BE0','BE1','BE2','BS0','BS2','IY2','IY3','IM0','IM1','IM2','IM3','S1','SM0','SM1','SM3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
  put('Sentezler sonraki fazda',...Array.from({length:15},(_,i)=>'X'+String(i+1).padStart(2,'0')));
  return out;
@@ -5471,6 +5477,97 @@ function cultureTreesIssue(c,d,e){
  return '';
 }
 
+/* ---- Ekonomi: E1, EF0–EF3 ---- */
+function cultureContract(id){ return typeof Commerce!=='undefined'&&G.commerce?G.commerce.contracts.find(c=>c.id===id&&!Commerce.closed(c)):undefined; }
+/* e'nin sözleşme bacağındaki kendi ucu; yoksa null */
+function cultureLegEnd(e,l){ return !l?null:l.e===e.id?'source':l.to===e.id?'target':null; }
+function cultureBackupIssue(e,[cid,i,sid]){
+ const c=cultureContract(cid),l=c&&Number.isInteger(i)?c.legs[i]:null,end=cultureLegEnd(e,l);
+ if(!end)return 'Açık sözleşme bulunamadı';
+ if(cultureOps(e,'uc').some(w=>w.c===cid&&w.l===i))return 'Bu bacağın yedek ucu belirlendi';
+ if(!G.sys[sid]||sid===l.source||sid===l.target||!Commerce.port(e,sid))return 'Yedek uç kendi başka bir limanın olmalı';
+ return Commerce.legGate(G.emps[l.e],G.emps[l.to],{...l,[end]:sid},{once:c.once,pact:Commerce.boardContractRight(c),before:c.id});
+}
+/* dispatch: asıl uç reddedilince yalnız kendi ucunu değiştiren kayıtlı yedekler denenir */
+function cultureBackupLegs(c,i){
+ if(!cultureOn())return CULTURE_NONE;
+ const l=c.legs[i],out=[];
+ for(const id of [l.e,l.to]){const e=G.emps[id],w=cultureOps(e,'uc').find(w=>w.c===c.id&&w.l===i);if(w&&Commerce.port(e,w.s))out.push({...l,[cultureLegEnd(e,l)]:w.s});}
+ return out;
+}
+CULTURE_JOBS.uc={n:'Yedek uç',node:'E1',v:(w,x)=>x.int(w.c)&&x.int(w.l)&&x.sys(w.s),
+ tick(e,w){if(!cultureContract(w.c))cultureOpEnd(e,w);},
+ text:(e,w)=>{const l=cultureContract(w.c)?.legs[w.l];return 'Yedek uç: '+G.sys[w.s].name+(l?' · '+l.v+' '+RES[l.r].n:'');}};
+CULTURE_OPS.yedek_uc={n:'Yedek Uç Belirle',did:'Yedek uç belirlendi',node:'E1',adds:true,cost:{ene:20,etk:10},none:'Yedek uç alabilecek sözleşme veya ikinci liman yok',
+ groups:e=>(G.commerce?.contracts||[]).filter(c=>!Commerce.closed(c)).flatMap(c=>c.legs.map((l,i)=>cultureLegEnd(e,l)&&[(l.e===e.id?'→ ':'← ')+G.emps[l.e===e.id?l.to:l.e].name+' · '+l.v+' '+RES[l.r].n,[c.id,i]])).filter(Boolean),
+ opts:(e,[c,i])=>{const l=cultureContract(c)?.legs[i];return Commerce.terminals(e).filter(s=>l&&s!==l.source&&s!==l.target).map(s=>[G.sys[s].name,[s]]);},
+ why:cultureBackupIssue,run(e,[c,l,s]){cultureOpAdd(e,{t:'uc',c,l,s});}};
+
+/* EF0: tek parti. Her ay net üretim kadar mal stoktan ayrılır; sefer çıkarken stoğa döner, sefer çıkmazsa yeniden ayrılır. */
+CULTURE_JOBS.taahhut={n:'Üretim Taahhüdü',node:'EF0',v:(w,x)=>x.int(w.c)&&x.int(w.l)&&RES[w.r]&&x.num(w.v,1000)&&x.num(w.held,w.v+1e-6),
+ lost:(e,w)=>!cultureContract(w.c)?'Sözleşme kapandı. Ayrılan mal stoğa döndü.':cultureSites(e,'takas').length?'':'Sanayi Takas Merkezi kalmadı. Ayrılan mal stoğa döndü.',
+ drop(e,w){if(w.held)cultureGain(e,'Üretim Taahhüdü iadesi',undefined,{[w.r]:w.held});},
+ month(e,w){const n=Math.max(0,Math.min(w.v-w.held,e.inc?.[w.r]||0,e.res[w.r]||0));if(n){cultureGain(e,'Üretim Taahhüdü',undefined,{[w.r]:-n});w.held+=n;}},
+ text:(e,w)=>'Taahhüt: '+Math.floor(w.held*10)/10+' / '+w.v+' '+RES[w.r].n+' ayrıldı'};
+CULTURE_OPS.taahhut={n:'Üretim Taahhüdü',did:'Üretim Taahhüdü imzalandı',node:'EF0',adds:true,cost:{etk:12},none:'Mal gönderdiğin sürekli sözleşme yok',
+ opts:e=>(G.commerce?.contracts||[]).filter(c=>!Commerce.closed(c)&&!c.once).flatMap(c=>c.legs.map((l,i)=>l.e===e.id&&[l.v+' '+RES[l.r].n+' → '+G.emps[l.to].name,[c.id,i]])).filter(Boolean),
+ why(e,[cid,i]){const c=cultureContract(cid),l=c?.legs[i];
+  if(!l||l.e!==e.id||c.once)return 'Mal gönderdiğin sürekli bir sözleşme seç';
+  if(!cultureSites(e,'takas').length)return 'Çalışan Sanayi Takas Merkezi gerekli';
+  if(cultureOps(e,'taahhut').length)return 'Aynı anda bir parti taahhüt edilebilir';
+  return e.inc?.[l.r]>0?null:'Bu malda net üretimin yok';},
+ run(e,[c,l]){const x=cultureContract(c).legs[l];cultureOpAdd(e,{t:'taahhut',c,l,r:x.r,v:x.v,held:0});}};
+function culturePledges(c){
+ if(!cultureOn())return CULTURE_NONE;const out=[];
+ for(const l of c.legs)for(const w of cultureOps(G.emps[l.e],'taahhut'))if(w.c===c.id&&c.legs[w.l]===l)out.push({e:G.emps[l.e],w,n:w.held});
+ return out;
+}
+function culturePledgeOpen(c){ const list=culturePledges(c);for(const p of list){p.e.res[p.w.r]+=p.n;p.w.held=0;}return list; }
+function culturePledgeClose(list,sent){ for(const p of list)if(sent)cultureOpEnd(p.e,p.w);else{p.e.res[p.w.r]-=p.n;p.w.held=p.n;} }
+
+/* EF1: enerji krizinde seçili koloninin laboratuvarları durur; sanayi çalışır */
+function cultureLowPriority(key){ const g=BUILDINGS[key]?.g;return !!g&&g.ara>0&&!(g.min>0||g.ala>0||g.tuk>0||g.ene>0); }
+function cultureShiftOff(e,sys,pl){ return e.crisis==='enerji'&&!!e.culture?.ops&&cultureOps(e,'vardiya').some(w=>w.s===sys.id&&w.p===pl.i); }
+CULTURE_JOBS.vardiya={n:'Vardiya',node:'EF1',v:(w,x)=>x.planet(w.s,w.p)&&x.num(w.left),
+ lost:(e,w)=>G.sys[w.s].planets[w.p].owner===e.id?'':'Koloni artık senin değil.',
+ done(e,w){cultureOpNote(e,w,'Vardiya bitti: '+G.sys[w.s].planets[w.p].name,'Laboratuvarlar yeniden olağan düzende.');},
+ text:(e,w)=>'Vardiya: '+G.sys[w.s].planets[w.p].name+' · '+Math.ceil(w.left)+' gün'+(e.crisis==='enerji'?' · laboratuvarlar duruyor':'')};
+CULTURE_OPS.vardiya={n:'Vardiyayı Değiştir',did:'Vardiya değişti',node:'EF1',adds:true,cost:{ene:40},at:(e,a)=>a[0],none:'Hem sanayisi hem laboratuvarı olan kolonin yok',
+ opts:e=>e.colonies.map(c=>[G.sys[c.s].planets[c.p],c]).filter(([p])=>cultureShiftSite(p)).map(([p,c])=>[p.col.name||p.name,[c.s,c.p]]),
+ why(e,[s,p]){const pl=G.sys[s]?.planets[p];
+  if(!pl?.col||pl.owner!==e.id)return 'Kendi kolonini seç';
+  if(!cultureShiftSite(pl))return 'Kolonide hem sanayi hem laboratuvar olmalı';
+  return cultureOps(e,'vardiya').length?'Aynı anda bir kolonide vardiya değişebilir':null;},
+ run(e,[s,p]){cultureOpAdd(e,{t:'vardiya',s,p,left:90});}};
+function cultureShiftSite(pl){ const b=pl?.col?.b||{},k=Object.keys(b).filter(k=>b[k]>0);return k.some(cultureLowPriority)&&k.some(x=>{const g=BUILDINGS[x]?.g;return g&&(g.min>0||g.ala>0||g.tuk>0);}); }
+
+/* EF2 */
+const CULTURE_CAST={ala:22,tuk:36};
+CULTURE_JOBS.parti={n:'Döküm partisi',node:'EF2',v:(w,x)=>x.sys(w.s)&&Object.hasOwn(CULTURE_CAST,w.r)&&x.num(w.left,90),
+ lost:(e,w)=>G.sys[w.s].built?.modul_dokum===e.id&&(G.sys[w.s].owner<0||G.sys[w.s].owner===e.id)?'':'Tesis kaybedildi. Parti ve girdisi yitirildi.',
+ wait:(e,w)=>G.sys[w.s].cr>0||cultureOff(G.sys[w.s],'modul_dokum'),
+ done(e,w){cultureGain(e,'Modüler Döküm',w.s,{[w.r]:CULTURE_CAST[w.r]});cultureOpNote(e,w,'Parti hazır: '+CULTURE_CAST[w.r]+' '+RES[w.r].n,G.sys[w.s].name);},
+ text:(e,w)=>'Parti: '+CULTURE_CAST[w.r]+' '+RES[w.r].n+' · '+G.sys[w.s].name+' · '+Math.ceil(w.left)+' gün'+(G.sys[w.s].cr>0?' · çatışma nedeniyle bekliyor':'')};
+CULTURE_OPS.parti={n:'Parti Seç',did:'Döküm partisi başladı',node:'EF2',adds:true,cost:{min:90,ene:40},at:(e,a)=>a[0],none:'Çalışan Modüler Döküm yok',
+ groups:e=>cultureSites(e,'modul_dokum').map(s=>[s.name,[s.id]]),opts:()=>Object.keys(CULTURE_CAST).map(r=>[CULTURE_CAST[r]+' '+RES[r].n,[r]]),
+ why(e,[s,r]){return !cultureBuilt(e,s,'modul_dokum')?'Çalışan Modüler Döküm yok':!Object.hasOwn(CULTURE_CAST,r)?'Ürün geçersiz':cultureOps(e,'parti').some(w=>w.s===s)?'Bu hatta bir parti sürüyor':G.sys[s].cr>0?'Yörüngede çatışma sürüyor':null;},
+ run(e,[s,r]){cultureOpAdd(e,{t:'parti',s,r,left:90});}};
+
+/* EF3: m = son ayırma ayı, mv = o ay ayrılan (tavan 120) */
+CULTURE_JOBS.rezerv={n:'Enerji rezervi',node:'EF3',v:(w,x)=>x.sys(w.s)&&x.num(w.v)&&x.int(w.m)&&x.num(w.mv,120),
+ lost:(e,w)=>G.sys[w.s].built?.aku===e.id&&(G.sys[w.s].owner<0||G.sys[w.s].owner===e.id)?'':w.v?'Saha kaybedildi. '+w.v+' enerjilik rezerv yitirildi.':'Saha kaybedildi.',
+ month(e,w){if(!w.v&&w.m<Math.floor(G.day/30))cultureOpEnd(e,w);},
+ text:(e,w)=>'Rezerv: '+w.v+' enerji · '+G.sys[w.s].name};
+const cultureReserved=(e,s)=>cultureOps(e,'rezerv').find(w=>w.s===s),cultureMonthIx=()=>Math.floor(G.day/30);
+CULTURE_OPS.rezerv={n:'Rezerve Et',did:'Enerji ayrıldı',node:'EF3',adds:true,cost:(e,a)=>({ene:Number.isInteger(a[1])?a[1]:0}),none:'Çalışan Akümülatör Sahası yok',
+ groups:e=>cultureSites(e,'aku').map(s=>[s.name,[s.id]]),opts:()=>[30,60,120].map(v=>[v+' enerji',[v]]),
+ why(e,[s,v]){if(!cultureBuilt(e,s,'aku'))return 'Çalışan Akümülatör Sahası yok';if(![30,60,120].includes(v))return 'Miktar geçersiz';
+  const used=cultureOps(e,'rezerv').reduce((n,w)=>n+(w.m===cultureMonthIx()?w.mv:0),0);return used+v>120?'Bu ay en çok '+(120-used)+' enerji daha ayrılabilir':null;},
+ run(e,[s,v]){const w=cultureReserved(e,s),m=cultureMonthIx();if(!w)cultureOpAdd(e,{t:'rezerv',s,v,m,mv:v});else{w.mv=(w.m===m?w.mv:0)+v;w.m=m;w.v+=v;}}};
+CULTURE_OPS.rezerv_coz={n:'Çöz',did:'Rezerv açıldı',node:'EF3',cost:{},none:'Açılacak rezerv yok',opts:e=>cultureOps(e,'rezerv').filter(w=>w.v).map(w=>[w.v+' enerji · '+G.sys[w.s].name,[w.s]]),
+ why:(e,[s])=>cultureReserved(e,s)?.v&&cultureBuilt(e,s,'aku')?null:'Açılacak rezerv yok',
+ run(e,[s]){const w=cultureReserved(e,s),v=w.v;w.v=0;cultureGain(e,'Enerji rezervi açıldı',s,{ene:v});}};
+
 /* ---- salt okunur görünümler: yerelde (misafirde kendi aynasından) hesaplanır, dünyaya yazmaz ---- */
 function cultureFmt(v){ const n=Math.round(v*10)/10;return (n>0?'+':n<0?'−':'')+String(Math.abs(n)).replace('.',','); }
 function cultureReport(e,id){
@@ -5482,7 +5579,7 @@ function cultureReport(e,id){
   for(const c of open.slice(0,12))for(const l of c.legs)add((l.e===e.id?'→ ':'← ')+G.emps[l.e===e.id?l.to:l.e].name,l.v+' '+RES[l.r].n+' · '+name(l.source)+' → '+name(l.target)+(c.once?' · tek sefer':' · '+l.every+' günde bir'));
   for(const v of st?st.convoys.filter(v=>v.to===e.id&&!Commerce.terminal(v)).slice(0,8):[])add('Gelen konvoy',v.amount+' '+RES[v.r].n+' · '+name(v.at)+' → '+name(v.target));
   for(const r of ['min','ene','yiy','ala','tuk']){
-   const best=Object.values(BUILDINGS).filter(B=>B.g?.[r]>0&&!B.deposit&&(!B.tech||e.techs[B.tech])).sort((a,b)=>b.g[r]/(b.c.min||1)-a.g[r]/(a.c.min||1))[0];
+   const best=Object.values(BUILDINGS).filter(B=>B.g?.[r]>0&&!B.deposit&&!B.strategic&&(!B.tech||e.techs[B.tech])).sort((a,b)=>b.g[r]/(b.c.min||1)-a.g[r]/(a.c.min||1))[0];
    const incoming=open.filter(c=>!c.once).flatMap(c=>c.legs).filter(l=>l.to===e.id&&l.r===r).reduce((n,l)=>n+l.v*30/l.every,0);
    add('Tedarik Taslağı · '+RES[r].n,'aylık '+cultureFmt(e.inc?.[r]||0)+' · ithalat '+cultureFmt(incoming)+' · yerli: '+(best?best.n+' '+Object.entries(best.c).map(([k,v])=>v+' '+RES[k].n).join(' + ')+' → '+cultureFmt(best.g[r]):'bina yok'));
   }
