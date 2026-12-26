@@ -120,11 +120,57 @@ test('ET1 · heyet: 200 Mineral, onaysız kapanırsa geri gelir; gemi serbest, a
   const e=E.res.ene;cultureOpsMonth(E,E.culture);out.gider=e-E.res.ene;round();E.res.ene=3;cultureOpsMonth(E,E.culture);tick(1);out.kapandi=[E.res.ene,!E.culture.ops];return out;})()`);
  assert.deepEqual(o,{bedel:{min:200},iade:200,sure:360,surer:1,ikinci:'Bu limanda heyetin var',gider:8,kapandi:[3,true]});
 });
-test('ET2 · fuar: bedel bir kez, mal yalnız konvoyla iki yönde; 60 günde iki sefer; toplam mal korunur',()=>{
+test('ET2 · eski bekleyen fuar kaydı: ödenmiş bedel korunur, iki gerçek sefer biter; yeni fuar açılmaz',()=>{
  const h=trade('ET2');
- const o=J(h,`(()=>{const out={};must('temsil',SHIP.id);yes();const u=E.culture.ops[0].u;out.ayni=same(()=>op('fuar_ac',u,'min','min'));G.sys[0].planets[0].col.b.liman=G.sys[3].planets[0].col.b.liman=3;const T=r=>total(r),m0=T('min'),y0=T('yiy');out.bedel=spent(()=>op('fuar_ac',u,'yiy','min'));const a=[E.res.min,E.res.yiy];yes();
-  tick(3);out.yolda=[a[0]-E.res.min,E.res.yiy-a[1]];tick(26);out.ilk=E.res.yiy-a[1];round();tick(40);out.sefer=G.commerce.contracts.filter(c=>c.once).length;out.son=[a[0]-E.res.min,E.res.yiy-a[1]];out.toplam=[T('min')-m0,T('yiy')-y0];out.bitti=!cultureOps(E,'fuar').length;return out;})()`);
+ const o=J(h,`(()=>{const out={};must('temsil',SHIP.id);yes();const u=E.culture.ops[0].u;out.ayni=same(()=>op('fuar_ac',u,'yiy','min'));G.sys[0].planets[0].col.b.liman=G.sys[3].planets[0].col.b.liman=3;const T=r=>total(r),m0=T('min'),y0=T('yiy');
+  out.bedel={ene:60,tuk:30,etk:20};culturePay(E,out.bedel,'Fuar Aç');cultureOpAdd(E,{t:'fuar_ac',u:u+1,p:[1],q:[0],c:u,k:'yiy',j:'min',left:60});
+  const s=round();if(!deserialize(s))throw Error(JSON.stringify(saveLoadReject()));const e=G.p,b=G.emps[1],a=[e.res.min,e.res.yiy],q=cultureAsks(b)[0];
+  cultureCommand(b,'yanit',[q.by,q.u,1]);
+  tick(3);out.yolda=[a[0]-e.res.min,e.res.yiy-a[1]];tick(26);out.ilk=e.res.yiy-a[1];round();tick(40);out.sefer=G.commerce.contracts.filter(c=>c.once).length;out.son=[a[0]-e.res.min,e.res.yiy-a[1]];out.toplam=[T('min')-m0,T('yiy')-y0];out.bitti=!cultureOps(e,'fuar').length;return out;})()`);
  assert.ok(o.ayni);assert.deepEqual(o.bedel,{ene:60,tuk:30,etk:20});assert.deepEqual(o.yolda,[24,0]);assert.equal(o.ilk,24);assert.equal(o.sefer,2);assert.deepEqual(o.son,[48,48]);assert.deepEqual(o.toplam,[0,0]);assert.equal(o.bitti,true);
+});
+function supplyWorld(){
+ const h=trade('ET2');
+ h.run(`must('temsil',SHIP.id);yes();var leaseId=E.culture.ops[0].u;
+ G.sys[0].planets[0].col.b.liman=G.sys[3].planets[0].col.b.liman=3;
+ Object.assign(E.inc,{yiy:-50,min:120});Object.assign(A.inc,{yiy:100,min:-22});
+ var order=[leaseId,...cultureSupplyRows(E,[leaseId])[0][1]];`);
+ return h;
+}
+test('ET2 · aylık tedarik: Konsey ve borsa kapalıyken ikili rıza, gerçek yükleme ve üç teslimat',()=>{
+ const h=supplyWorld();
+ const o=J(h,`(()=>{const out={args:order.slice(1)},t=[total('min'),total('yiy')],stocks=[{...E.res},{...A.res}],rng=RND_STATE;
+  out.bedel=spent(()=>op('tedarik_agi',...order));
+  out.erken=[G.commerce.contracts.length,E.res.min===stocks[0].min,A.res.yiy===stocks[1].yiy];
+  out.baska=same(()=>cultureCommand(G.emps[2],'yanit',[E.id,cultureAsks(A)[0].u,1]));
+  out.cift=same(()=>op('tedarik_agi',...order));
+  const q=cultureAsks(A)[0];yes();out.tekrar=same(()=>cultureCommand(A,'yanit',[q.by,q.u,1]));
+  tick(4);out.yolda=[stocks[0].min-E.res.min,E.res.yiy-stocks[0].yiy];tick(86);
+  out.mal=[E.res.min-stocks[0].min,E.res.yiy-stocks[0].yiy];
+  out.son=[G.commerce.contracts.length,G.commerce.convoys.filter(v=>v.status==='delivered').length,total('min')-t[0],total('yiy')-t[1],RND_STATE===rng];return out;})()`);
+ assert.deepEqual(o.args,[0,'yiy','min',50,40]);assert.deepEqual(o.bedel,{});assert.deepEqual(o.erken,[0,true,true]);
+ assert.ok(o.baska&&o.cift&&o.tekrar);assert.deepEqual(o.yolda,[40,0]);
+ assert.deepEqual(o.mal,[-120,150]);assert.deepEqual(o.son,[1,6,0,0,true]);return o;
+});
+test('ET2 · kapasite, pakt ve onay sırasında savaş kapıları',()=>{
+ const h=supplyWorld();
+ const o=J(h,`(()=>{const out={};out.fazla=same(()=>op('tedarik_agi',...order.slice(0,-1),1000));
+  delete A.pact[E.id];out.pakt=same(()=>op('tedarik_agi',...order));A.pact[E.id]=true;
+  must('tedarik_agi',...order);E.war[A.id]=A.war[E.id]=true;out.savas=same(()=>yes());tick(1);
+  out.son=[G.commerce.contracts.length,cultureAsks(A).length];return out;})()`);
+ assert.ok(o.fazla);assert.match(o.pakt,/ticaret anlaşması/);assert.match(o.savas,/Savaş/);assert.deepEqual(o.son,[0,0]);
+});
+test('ET2 · bekleyen imza ve yoldaki yeni sözleşme yüklenir; N/R/R2 yük/id/stok ve RNG eşit',()=>{
+ const h=supplyWorld();
+ h.run("must('tedarik_agi',...order);");
+ const original=h.run('round()');let expected;
+ for(const mode of ['N','R','R2']){
+  if(mode!=='N'){h.sb.saveEt=original;assert.equal(h.run('deserialize(saveEt)'),true);}
+  h.run("var qEt=cultureAsks(G.emps[1])[0];cultureCommand(G.emps[1],'yanit',[qEt.by,qEt.u,1]);tick(4);");
+  if(mode==='R2'){h.sb.saveEt=h.run('round()');assert.equal(h.run('deserialize(saveEt)'),true);}
+  const result=J(h,"(()=>{tick(86);return [G.emps.slice(0,2).map(e=>e.res),G.commerce.contracts,G.commerce.convoys,RND_STATE];})()");
+  if(mode==='N')expected=result;else assert.deepEqual(result,expected,mode);
+ }
 });
 test('ET3 · teminat: iki taraf 30 Etki; gerçek konvoy kaybında gönderenden alıcıya 10; süre ya da sözleşme bitince kalan döner; toplam Etki sabit',()=>{
  const h=trade('ET3');
