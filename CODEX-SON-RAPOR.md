@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.0 · ET2 aylık fiziksel tedarik, eski fuar kayıtları, kilitli Boyutsal Lojistik ve 77 düğüm denetimi. Sonuç KISMEN. Taslak PR #139.](reports/codex/KULTUR-V3-KALITE0-SONUC.md)
+
 [KÜLTÜR-V3-AĞAÇLAR-3 · Kalan 29 normal düğümün 26'sı gerçek motor etkisiyle açıldı (77'nin 61'i): diplomasi masası, ticaret temsilciliği, kuşatma yükü, uzak destek ateşi, warp, drone ve sessiz filo. BB2, DH3 ve SH3 nedeni yazılı kilitli. Taslak PR #137 dalına, yayın yok. Sonuç KISMEN: teknik kapılar geçti; geçici değerler, denge ve saha açık.](reports/codex/KULTUR-V3-AGACLAR3-SONUC.md)
 
 [KÜLTÜR-V3-AĞAÇLAR-2 · İki ana yol sınırı ve kalıcı uzmanlaşma kilidi satın alma, host, misafir ve kayıtta tek kural; gerçek açık düğümlerle doğrulandı. Elenen devletin kaydı artık yükleniyor, habitat sınırı 5. Kalan 29 düğüm için seçenekli karar tablosu. Taslak PR #136 dalına, yayın yok. Sonuç KISMEN: yeni düğüm açılmadı, kullanıcı kararı ve saha açık.](reports/codex/KULTUR-V3-AGACLAR2-SONUC.md)

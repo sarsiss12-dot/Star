@@ -1,0 +1,16 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":593,"buildMs":713,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":900,"buildMs":1002,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":20.9,"p95":49.4,"max":49.4},"longtask":{"n":35,"med":87,"p95":115,"max":144},"heapMB":20,"dom":1352,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":3,"med":111.8,"p95":303.3,"max":303.3},"refresh":{"n":2,"med":33.6,"p95":33.6,"max":33.6},"longtask":{"n":28,"med":76,"p95":111,"max":135},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":19,"dom":677,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":38,"joinErrors":0},"C":{"build":{"n":3,"med":32.1,"p95":330.6,"max":330.6},"refresh":{"n":2,"med":21,"p95":21,"max":21},"longtask":{"n":28,"med":91,"p95":156,"max":181},"builds":3,"deltas":4,"resyncs":0,"minGap":600,"heapMB":18,"dom":685,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":34,"joinErrors":0}}}
+PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+NOT RUN KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
+NOT RUN KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
+NOT RUN KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
+NOT RUN KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
+NOT RUN KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
+NOT RUN KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
+NOT RUN KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
+NOT RUN KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz
+SYNC {"label":"KV9","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":518,"buildMs":712,"diff":[],"leak":[]}
+SYNC {"label":"KV9","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":1010,"buildMs":1192,"diff":[],"leak":[]}
+PASS KV9 · misafir aylık tedarik önerir, yalnız liman sahibi onaylar, konvoylar tek teslim edilir
+GEÇEN: 2 KALAN: 0
