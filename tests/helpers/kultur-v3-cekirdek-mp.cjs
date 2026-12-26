@@ -160,6 +160,7 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   },cId);
   assert.equal(new Set(v.ids).size,2);assert.deepEqual(v.legs.map(l=>l.v),[amounts[1],amounts[0]]);
   for(const l of v.legs)assert.equal(v.delivered[l.r],l.v);
+  M.supply={hostArgs:fx.args,chosen:amounts,deliveries:v};
   await settle('KV9-c');await syncCheck('KV9');return v;
  });
 };

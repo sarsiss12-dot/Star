@@ -1,8 +1,12 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme: 2026-12-25 (KÜLTÜR-V3-AĞAÇLAR-3). Depo `sarsiss12-dot/Star`.
+Son güncelleme 2026-12-26. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR-3 (yayın yok) · kalan düğümlerin uygulanması
+## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.0
+
+Taslak PR #139, #138 dalını hedefliyor. Aylık ET2 tedarik fiziksel kargo ve ikili rıza kullanıyor. BB2 Boyutsal Lojistik adıyla kilitli. 13 zirve ve 15 sentez tasarım incelemesinde. ET0/1 işletme modeli ve maddi ET3 sigortası sonraki ayrı iş. [Sonuç](reports/codex/KULTUR-V3-KALITE0-SONUC.md) · [Devir](reports/codex/KULTUR-V3-KALITE0-DEVIR.md)
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-AĞAÇLAR-3 · kalan düğümlerin uygulanması
 
 `codex/stars-kultur-v3-agaclar3`, taslak PR `codex/stars-kultur-v3-agaclar2` (PR #137) dalına. Kimlik aynı: 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8; ZIP yok, canlı servis değişmedi. 77 düğümün 61'i açık: diplomasi masası, ticaret temsilciliği, kuşatma yükü, uzak destek ateşi, warp, drone ve sessiz filo eklendi. BB2, DH3 ve SH3 nedeni yazılı kilitli. Seçilen sayılar geçici. Sonuç KISMEN. Rapor: `reports/codex/KULTUR-V3-AGACLAR3-SONUC.md`.
 

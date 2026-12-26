@@ -108,19 +108,19 @@ Her satır 300 K / 18 ay ek zirve ve standart 670 K / 42 benimseme ayı zincirin
 
 | Zirve | Özgün sonuç ve örnek | Karşılık ve kabul ölçüsü |
 | --- | --- | --- |
-| ET4 Ticaret Birliği | Bir merkez A'dan Mineral, B'den Yiyecek taşır. İmzalı erişim ve iki teslimden sonra aracılık ücreti alır. İlk deneme bir operasyon, tek hat çifti. | Ambargo veya ucuz rakip liman. Toplam mal korunarak pozitif net E ve ödeyenden tek tahsilat. |
+| ET4 Galaktik Ticaret Birliği | Bir merkez A'dan Mineral, B'den Yiyecek taşır. İmzalı erişim ve iki teslimden sonra aracılık ücreti alır. İlk deneme bir operasyon, tek hat çifti. | Ambargo veya ucuz rakip liman. Toplam mal korunarak pozitif net E ve ödeyenden tek tahsilat. |
 | EF4 Sanayi Konsorsiyumu | Bir fabrikadaki doğrulanmış yedek kapasiteyi diğer tesisteki gerçek girdi partisiyle bir son siparişe bağlar. | Girdi kesme veya normal üretim. 12 ayda artı teslim edilebilir üretim. |
 | AT4 Yıldız Sefer Kuvveti | Pahalı Titan kuşatmaya tek, görünür yarma penceresi açar. Kullanmak için ek gerçek filo ve ikmal gerekir. | Garnizonu dağıtmak veya ikmali kesmek. Normal Titan/kuşatma ile aynı güçte gün ve kayıp ölç. |
 | AK4 Kale Şebekesi | Bir komuta merkezi seçili dost sisteme var olan ateş hakkını devreder. Hedef ağırlaşınca yeni atış sayısı üretmez. | Kapsam dışı manevra ve röle vurma. Aynı hedefte üst üste ateş sınırı. |
 | BB4 Boyutsal Sefer Ağı | Bir geçici çapa uygun, imzalı ikmal yükünü açık ağırlık ve süre kotasıyla randevuda aktarır. Yıldız kapısı gibi bütün filoları geçirmez. | Çapa devri, abluka, izin çekme. Tek mal hareketi ve doğru yasal alternatif. |
-| BE4 Alan Ağı | Tesisler iki komşu göstergeyi tek, yerel ve süreli alana bağlar. Dost kargo da giriş gecikmesini görebilir. | Besleme gemisi ve reaktör kaybı. Hazırlık uyarısı ve süre sonu ayrı kontrol. |
+| BE4 Tekillik Kumandası | Tesisler iki komşu göstergeyi tek, yerel ve süreli alana bağlar. Dost kargo da giriş gecikmesini görebilir. | Besleme gemisi ve reaktör kaybı. Hazırlık uyarısı ve süre sonu ayrı kontrol. |
 | BS4 Kolektif Makine Bilinci | Leviathan hasarlı filosuna sürdürülebilir saha bakımı ve drone komut rölesi verir, çekirdek bağlantısı kesilince görev daralır. | Çekirdek/enerji hattını kesme, nokta savunması. Titan'a karşı hasar üstünlüğü gerektirmeden onarım/ikmal ölç. |
-| IY4 Yörünge Medeniyeti | Yeni gerçek sakin ve yörünge desteğiyle düşük kapasiteli iki mevcut habitatın arzını planlar. | Ticari abluka veya düzenli koloni. Yerli gıda/enerji bilançosu ve kalıcı nüfus. |
-| IM4 Mega Tersane Kompleksi | İkinci gerçek iş yuvasında ağır sipariş üretir. Birinci tersane aynı anda kendi işiyle devam eder. | Girdi kesme ve standart tersaneler. İki kuyrukta toplam bitiş sayısı. |
-| DA4 Galaktik Barış Düzeni | Taraflar şartlı takvim onaylar ve önceden belirlenen ihlalde gerçek teminat çözülür. | Ret, tek tarafın geri çekilmesi. Barış süresi ve kayıp teminat ayrı. |
-| DH4 Hegemonik Düzen | Bir ticaret koridoruna, önerilen bedelli ve süreli siyasi yükümlülük. | Karşı teklif, farklı hat veya ambargo. Etki maliyeti, tavizin ve ikamenin gerçekleşmesi. |
-| SH4 Hayalet Şebeke | İki meşru gözlem ucu tek konvoyu izler. Konvoyun görünürlük durumu iki tarafın kanıtıyla değişir. | Yerel tarama ve rota değişimi. Yetkisiz tarafa hiçbir gizli hücre akmamalı. |
-| SM4 Gölge Doktrini | Bir gerçek sabotajdan sonra teyitli şüpheye dayanan ikinci diplomatik seçenek. | Karşı delil ve tesis yedeği. Yanlış fail etkisi geri alınır; tek gerçek kesinti. |
+| IY4 Yörünge Uygarlığı | Yeni gerçek sakin ve yörünge desteğiyle düşük kapasiteli iki mevcut habitatın arzını planlar. | Ticari abluka veya düzenli koloni. Yerli gıda/enerji bilançosu ve kalıcı nüfus. |
+| IM4 Galaktik Sanayi Tezgâhı | İkinci gerçek iş yuvasında ağır sipariş üretir. Birinci tersane aynı anda kendi işiyle devam eder. | Girdi kesme ve standart tersaneler. İki kuyrukta toplam bitiş sayısı. |
+| DA4 Galaktik Barış Kongresi | Taraflar şartlı takvim onaylar ve önceden belirlenen ihlalde gerçek teminat çözülür. | Ret, tek tarafın geri çekilmesi. Barış süresi ve kayıp teminat ayrı. |
+| DH4 Galaktik Güç Mutabakatı | Bir ticaret koridoruna, önerilen bedelli ve süreli siyasi yükümlülük. | Karşı teklif, farklı hat veya ambargo. Etki maliyeti, tavizin ve ikamenin gerçekleşmesi. |
+| SH4 Sessiz Koridor Ağı | İki meşru gözlem ucu tek konvoyu izler. Konvoyun görünürlük durumu iki tarafın kanıtıyla değişir. | Yerel tarama ve rota değişimi. Yetkisiz tarafa hiçbir gizli hücre akmamalı. |
+| SM4 Gölge Denge Operasyonu | Bir gerçek sabotajdan sonra teyitli şüpheye dayanan ikinci diplomatik seçenek. | Karşı delil ve tesis yedeği. Yanlış fail etkisi geri alınır; tek gerçek kesinti. |
 
 ## 15 sentez için ön tasarım
 

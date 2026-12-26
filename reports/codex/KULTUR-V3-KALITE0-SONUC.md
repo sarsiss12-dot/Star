@@ -11,6 +11,8 @@
 | Görev dalı ve başlangıç | `codex/stars-kultur-v3-kalite0-gorev` · `f3c001bda923cb2220d0f03b9c2593a5e07d8893` |
 | Uygulama dalı | `codex/stars-kultur-v3-kalite0` |
 | İlk uygulama | `e4af4b207748d2bee28793076975c596eaaa6e77` |
+| Test edilen güncel ürün | `3e3cdeb0042444f98c36ca72428a094c0db4b52d` |
+| Teslim | [Taslak PR #139](https://github.com/sarsiss12-dot/Star/pull/139) |
 | Kimlikler | 96h10p58m2sb1 · MP.8.9b57m2sb1 · Save8 v8 · MP5 yazıcı, MP4+5 okuyucu · protokol 1 |
 
 AGENTS, GPT-DEVIR, CLAUDE, Ağaçlar 2/3 ve Galaktik Borsa raporları referans alındı. [Görev](KULTUR-V3-KALITE0-GOREV.md) · [Ağaçlar 2](KULTUR-V3-AGACLAR2-SONUC.md) · [Ağaçlar 3](KULTUR-V3-AGACLAR3-SONUC.md) · [Galaktik Borsa V2](GALAKTIK-BORSA-V2-SONUC.md)
@@ -20,6 +22,8 @@ AGENTS, GPT-DEVIR, CLAUDE, Ağaçlar 2/3 ve Galaktik Borsa raporları referans a
 ET2, devletin kendi aylık açık ve fazlasından, mevcut sözleşmelerinin hacminden, kendi stokundan, hat kapasitesinden ve standart kaynakların taban fiyat oranından ikili bir kargo taslağı çıkarır. Misafir öneride host'un mevcut aynada gönderdiği kendi aylık netini kullanır. UI en çok beş kendi limanına ve seçilen kiraya bakar. Miktar taslaktır. Karşı tarafın stok/rıza ve güzergâh doğrulaması host'ta olağan antlaşma ve Commerce işleminden geçer. Üç ay boyunca her 30 günde gerçek yükleme, seyahat ve teslimat vardır. Yürürlükteki pakt ile liman ve savaş/ambargo kapıları gerekir. Anlık borsa veya ilan yasası açılmaz. Beş standart mal önerilir. Stratejik mallar için olağan kargo ve ilgili lojistik kuralları ayrı işler.
 
 Teklif kabul edilmeden stok ve kargo değişmez. Kira ve iki limanın doğrulaması imzada yenilenir. Kullanılabilir kira 90 günün altına düşerse ya da temsilci kaybolursa bekleyen teklif kapanır. Kabul edilmiş düzenli sözleşme, imzalanan normal ticaret haklarına ve üç aylık süresine göre yürür. Eski fuar kayıtları eski bedel ve takvimle devam eder. Yeni fuar düğmesi kaldırıldı. Save8 v8 içinde yalnız mevcut kültür işi listesine `tedarik_agi` kaydı gelir. #138'in iş doğrulayıcısı bu yeni bekleyen iş türünü tanımaz. Eski #138 Save8'lerinin adayda okunması ve yeni aday içindeki devam senaryosu test kapsamındadır.
+
+Yerel MP fikstüründe host 40 Yiyecek / 32 Mineral önerirken, misafirin görebildiği hat 31 Yiyecek / 25 Mineral önerdi. Host imzada misafirin gerçekten seçtiği miktarı uyguladı. Kapasiteyi daha yüksek göstermek için gizli koloni bilgisi aynaya eklenmedi. [100 sistem](evidence/kultur-v3-kalite0/chromium-tedarik-son-100.log) · [500 sistem](evidence/kultur-v3-kalite0/chromium-tedarik-son-500.log)
 
 ### 12 ve 24 aylık kontrollü karşılaştırma
 
@@ -59,3 +63,18 @@ Altı ağaçta 77 düğüm, 13 uzmanlık, 13 zirve ve 15 sentez değerlendirildi
 1. ET0 için iki insan onaylı, belirli liman ve yükle sınırlı süreli hat pilotu. Eski +1 kotasına karşı bir paktı olmayan ama ticari olarak izinli çift, ev sahibi E payı, kapatma ve tükenen kapasite. 12/24 ay en az bir pozitif net enerji örneği ve tek tahsilat. ET1 gerçek muhasebe, yeniden satış ve üçüncü taraf kolu bunun üzerine. ET3 maddi tazmini, kayıp makbuzu ve önceden yatırılmış fonu doğruladıktan sonra ele al. ET4 kilitli.
 2. BB2 için tek sivil rota, iki doğrulanmış liman, tek yük. Varışta tek teslim, MP görünürlük ve Save8 devamı. Ardından yalnız kanıtlanmış bir zayıf düğümü ele al. Zirveleri ve sentezleri kitlesel açma.
 3. AI kültür seçimi ve aktif teklif, ekonomik ve askerî alternatifleri olan ayrı pilot. DH3 ve SH3 güvenli tetikleyiciler kanıtlanana kadar kilitli. Büyük denge ölçüsü ancak teknik geçişten sonra.
+
+## Kabul kanıtı
+
+| Kapı | Ölçüm |
+| --- | --- |
+| Hedefli ET0–3 ve BB | **PASS 12/0.** İki malın stok muhasebesi, altı teslim, savaş, pakt, kapasite, temsilci kaybı, üçüncü taraf ve mükerrer onay. [Günlük](evidence/kultur-v3-kalite0/hedefli-son.log) |
+| Eski fuar kaydı, yeni imza ve yük | **PASS.** Bekleyen eski fuar yüklenir. Yeni bekleyen imza ve hareket halindeki yükte N/R/R2 stok, sözleşme, konvoy ve RNG eşit. [Günlük](evidence/kultur-v3-kalite0/hedefli-son.log) |
+| Kapalı dünya | **PASS.** Aynı iki arşiv kaydı, 100/500 sistem, 120. ay ve üç ileri ay. İlk ve üç son Save8 SHA-256 ile RNG, #134/#138/aday arasında eşit. [Ham iz](evidence/kultur-v3-kalite0/kapali-esdeger.ndjson) |
+| Gerçek tek oyunculu Chromium | **PASS 12/0.** 800×360 ve 844×390, gerçek dokunma, etkin buton, açıklama ve taşma denetimi. [Günlük](evidence/kultur-v3-kalite0/chromium-sp-son.log) · [800×360](evidence/kultur-v3-kalite0/solo-800x360-tedarik.jpg) · [844×390](evidence/kultur-v3-kalite0/solo-844x390-tedarik.jpg) |
+| Gerçek MP, yeni KV9 | **PASS 2/0 + 2/0.** 100/500 sistem, yerel üretim relay, host + iki misafir. Kurulum, gerçek teklif ve onay, üçüncü tarafın reddi, tek yük ve iki ayna eşitliği. [100](evidence/kultur-v3-kalite0/chromium-tedarik-son-100.log) · [500](evidence/kultur-v3-kalite0/chromium-tedarik-son-500.log) |
+| Paket bütünlüğü | **PASS 19/19.** Çalışma zamanı hash'i güncellendi. [Manifest kontrolü](evidence/kultur-v3-kalite0/manifest.log) |
+| Fiziksel Android, WAN, LAN, Render | **NOT RUN.** Tarayıcılar ayrı yerel profillerde ve dokunmatik emülasyonla koştu. |
+| Doğal ET2 kampanyası ve genel AI kültür seçimi | **NOT RUN.** 12/24 ay ticaret karşılaştırması kontrollü. Doğal kayıt örneklemi yalnız kota denetimi. |
+
+Chromium ara tekrarında, tarayıcı açıkken değişen runtime hash'i yeni odanın sürüm korumasını tetikledi. Sabit sürümle eski KV senaryoları yeniden çalıştı. İlk yeni KV9 denemesi misafir ile host'un aynı tahmini kapasiteyi göstereceğini varsayıyordu. Host tahmini daha büyüktü. Son test, ekranda görünen yetkili miktarı seçip gerçek sözleşme ve teslimattaki aynı miktarı doğruladı. Solo fikstürünün ilk tekrarında eksik `pact` ve `intel` nesneleri ayrı kurulum hatasıydı. Ara kayıtlar son sonuçtan ayrıldı.
