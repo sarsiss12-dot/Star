@@ -6378,6 +6378,8 @@ function cultureSupplyOffer(e,w){
 }
 function cultureSupplyRows(e,[u]){
  const k=cultureLease(e,u);if(!k||k.left<30*CULTURE_SUPPLY_MONTHS)return [];
+ // Misafir aynayı kurarken yerel ekonomi özetini yeniden hesaplar. Teklifte host'un gönderdiği kendi netini kullan.
+ const net=cultureMirror()?MP6Stars.S.mirror?.emps?.[0]?.inc||e.inc:e.inc;
  const rows={in:{},out:{}},used=new Map(),line=l=>l.e+':'+l.source+':'+l.target;
  for(const c of G.commerce?.contracts||[])if(!Commerce.closed(c))for(const l of c.legs){
   const row=l.e===e.id?rows.out:l.to===e.id?rows.in:null;
@@ -6386,16 +6388,16 @@ function cultureSupplyRows(e,[u]){
   if(!c.once)row[l.r]=(row[l.r]||0)+amount;
   used.set(key,(used.get(key)||0)+amount);
  }
- const price=Object.fromEntries(CULTURE_GOODS.map(r=>[r,marketPrice(r)])),out=[];
+ const price=MARKET_BASE,out=[];  /* Açık borsa gerektirmeyen ortak teklif ölçeği. */
  for(const source of Commerce.terminals(e).slice(0,5)){
   const volume=Commerce.volume(e,source,k.s);
   const outRoom=volume-(used.get(line({e:e.id,source,target:k.s}))||0);
   const inRoom=volume-(used.get(line({e:k.e,source:k.s,target:source}))||0);
   for(const buy of CULTURE_GOODS){
-   const lack=Math.ceil(Math.max(0,-(e.inc?.[buy]||0)+(rows.out[buy]||0)-(rows.in[buy]||0)));
+   const lack=Math.ceil(Math.max(0,-(net?.[buy]||0)+(rows.out[buy]||0)-(rows.in[buy]||0)));
    if(!lack)continue;
    for(const sell of CULTURE_GOODS){
-    const spare=Math.floor(Math.min((e.inc?.[sell]||0)-(rows.out[sell]||0),e.res[sell]||0));
+    const spare=Math.floor(Math.min((net?.[sell]||0)-(rows.out[sell]||0),e.res[sell]||0));
     if(buy===sell||spare<1)continue;
     const m=Math.floor(Math.min(1000,inRoom,lack,Math.min(1000,outRoom,spare)*price[sell]/price[buy]));
     const y=Math.ceil(m*price[buy]/price[sell]-1e-9);

@@ -1,0 +1,140 @@
+[
+  {
+    "mode": "normal",
+    "months": 12,
+    "delta": {
+      "yiy": 600,
+      "min": -480,
+      "ene": 0,
+      "ala": 0,
+      "tuk": 0,
+      "etk": 0
+    },
+    "offers": 0,
+    "initial": 1,
+    "cargo": 24,
+    "first": 19,
+    "last": 349,
+    "lineCapacity": 60,
+    "agent": {
+      "min": 120,
+      "ala": 75
+    },
+    "agentUp": 3
+  },
+  {
+    "mode": "fuar",
+    "months": 12,
+    "delta": {
+      "yiy": 288,
+      "min": -288,
+      "ene": -360,
+      "ala": 0,
+      "tuk": -180,
+      "etk": -145
+    },
+    "offers": 6,
+    "initial": 1,
+    "cargo": 24,
+    "first": 19,
+    "last": 349,
+    "lineCapacity": 60,
+    "agent": {
+      "min": 120,
+      "ala": 75
+    },
+    "agentUp": 3
+  },
+  {
+    "mode": "tedarik",
+    "months": 12,
+    "delta": {
+      "yiy": 600,
+      "min": -480,
+      "ene": 0,
+      "ala": 0,
+      "tuk": 0,
+      "etk": -25
+    },
+    "offers": 4,
+    "initial": 1,
+    "cargo": 24,
+    "first": 19,
+    "last": 349,
+    "lineCapacity": 60,
+    "agent": {
+      "min": 120,
+      "ala": 75
+    },
+    "agentUp": 3
+  },
+  {
+    "mode": "normal",
+    "months": 24,
+    "delta": {
+      "yiy": 1200,
+      "min": -960,
+      "ene": 0,
+      "ala": 0,
+      "tuk": 0,
+      "etk": 0
+    },
+    "offers": 0,
+    "initial": 1,
+    "cargo": 48,
+    "first": 19,
+    "last": 709,
+    "lineCapacity": 60,
+    "agent": {
+      "min": 120,
+      "ala": 75
+    },
+    "agentUp": 3
+  },
+  {
+    "mode": "fuar",
+    "months": 24,
+    "delta": {
+      "yiy": 576,
+      "min": -576,
+      "ene": -720,
+      "ala": 0,
+      "tuk": -360,
+      "etk": -290
+    },
+    "offers": 12,
+    "initial": 1,
+    "cargo": 48,
+    "first": 19,
+    "last": 709,
+    "lineCapacity": 60,
+    "agent": {
+      "min": 120,
+      "ala": 75
+    },
+    "agentUp": 3
+  },
+  {
+    "mode": "tedarik",
+    "months": 24,
+    "delta": {
+      "yiy": 1200,
+      "min": -960,
+      "ene": 0,
+      "ala": 0,
+      "tuk": 0,
+      "etk": -50
+    },
+    "offers": 8,
+    "initial": 1,
+    "cargo": 48,
+    "first": 19,
+    "last": 709,
+    "lineCapacity": 60,
+    "agent": {
+      "min": 120,
+      "ala": 75
+    },
+    "agentUp": 3
+  }
+]

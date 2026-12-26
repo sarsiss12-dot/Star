@@ -160,6 +160,18 @@ test('ET2 · kapasite, pakt ve onay sırasında savaş kapıları',()=>{
   out.son=[G.commerce.contracts.length,cultureAsks(A).length];return out;})()`);
  assert.ok(o.fazla);assert.match(o.pakt,/ticaret anlaşması/);assert.match(o.savas,/Savaş/);assert.deepEqual(o.son,[0,0]);
 });
+test('ET2 · önceki sözleşme hat kapasitesini azaltır; gemi kaybından sonra pending imza uygulanamaz',()=>{
+ const h=supplyWorld();
+ const o=J(h,`(()=>{const t=terms();t.give[0].v=30;t.want[0].v=32;
+  if(!executeDeal(t))throw Error('Kontrol hattı imzalanmadı');
+  const next=cultureSupplyRows(E,[leaseId])[0][1];
+  must('tedarik_agi',leaseId,...next);
+  G.fleets=G.fleets.filter(f=>f!==SHIP);
+  const ret=same(()=>yes());quiet(1);
+  return {next,ret,act:G.commerce.contracts.length,ask:cultureAsks(A).length};})()`);
+ assert.deepEqual(o.next,[0,'yiy','min',28,22]);
+ assert.match(o.ret,/Temsilcisi limandan ayrıldı/);assert.deepEqual([o.act,o.ask],[1,0]);return o;
+});
 test('ET2 · bekleyen imza ve yoldaki yeni sözleşme yüklenir; N/R/R2 yük/id/stok ve RNG eşit',()=>{
  const h=supplyWorld();
  h.run("must('tedarik_agi',...order);");

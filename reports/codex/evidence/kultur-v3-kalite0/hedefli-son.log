@@ -1,0 +1,16 @@
+✓ ET0 · kira: gemi limanda beklerken ev sahibi onaylar; 360 gün; 13. sözleşme yalnız o limandan; gemi giderse ya da ev sahibi kapatırsa biter; savaşta donar
+✓ ET1 · heyet: 200 Mineral, onaysız kapanırsa geri gelir; gemi serbest, ayda 8 Enerji, en çok iki; enerji yoksa ofis kapanır
+✓ ET2 · eski bekleyen fuar kaydı: ödenmiş bedel korunur, iki gerçek sefer biter; yeni fuar açılmaz
+  ↳ {"args":[0,"yiy","min",50,40],"bedel":{},"erken":[0,true,true],"baska":"Öneri artık açık değil","cift":"Bu kira için bir aylık tedarik önerisi bekliyor","tekrar":"Öneri artık açık değil","yolda":[40,0],"mal":[-120,150],"son":[1,6,0,0,true]}
+✓ ET2 · aylık tedarik: Konsey ve borsa kapalıyken ikili rıza, gerçek yükleme ve üç teslimat
+✓ ET2 · kapasite, pakt ve onay sırasında savaş kapıları
+  ↳ {"next":[0,"yiy","min",28,22],"ret":"Ticaret Temsilcisi limandan ayrıldı.","act":1,"ask":0}
+✓ ET2 · önceki sözleşme hat kapasitesini azaltır; gemi kaybından sonra pending imza uygulanamaz
+✓ ET2 · bekleyen imza ve yoldaki yeni sözleşme yüklenir; N/R/R2 yük/id/stok ve RNG eşit
+✓ ET3 · teminat: iki taraf 30 Etki; gerçek konvoy kaybında gönderenden alıcıya 10; süre ya da sözleşme bitince kalan döner; toplam Etki sabit
+  ↳ {"q":1.5,"bedel":93,"gun":18}
+✓ BB0 · araştırma kapısı, bedel ve süre tasarımdaki gibi; yol sistemsizdir; varışta 12 gün %20; düzenli hattan hızlı değil
+✓ BB0 · sınır: izinsiz ülkeye kalkış ve iniş yok, izin yolda kalkarsa filo döner, bedel gelmez; düşmana iniş gerçek muharebe; bölme cezayı silmez; kayıt aynı günde aynı yerde sürer
+✓ BB1 · ölçüm 15 gün canlı görüş ister, düşman savunması bozar; geçerli ölçüm 60 gün görüşsüz kalkış açar
+✓ BB3 · yalnız BB0 ister; 950 bilim; menzil 2,5 D ya da enerji katsayısı −%15, ikisi birlikte değil; BB2 kilitli
+GEÇEN: 12 KALAN: 0

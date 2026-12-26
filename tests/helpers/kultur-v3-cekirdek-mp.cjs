@@ -108,4 +108,58 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   await h.evaluate(()=>MP1Host.host.local({kind:'speed',value:0}));await syncCheck(label);
  }
  await B.evaluate(()=>{try{UI.closeModal();}catch{}});
+ if(process.env.MP8_KV_SUPPLY==='1')await test('KV9 · misafir aylık tedarik önerir, yalnız liman sahibi onaylar, konvoylar tek teslim edilir',async()=>{
+  const fx=await Hp().evaluate(b=>{
+   const e=G.emps[b],o=G.p,source=e.home,target=o.home;
+   G.sys[target].x=G.sys[source].x+90;G.sys[target].y=G.sys[source].y;
+   delete e.culture;const st=cultureState(e);
+   for(const id of ['E0','E1','ET0','ET2']){st.done.push(id);st.in+=CULTURE_BY_ID.get(id).k;st.out+=CULTURE_BY_ID.get(id).k;}
+   for(const x of [e,o]){
+    const own=G.sys[x.home];own.planets.find(p=>p.owner===x.id&&p.col).col.b.liman=6;own.cr=0;
+    Object.assign(x.res,{min:5000,yiy:5000,etk:500});
+   }
+   e.inc.yiy=-40;e.inc.min=120;o.inc.yiy=100;o.inc.min=-22;
+   for(const [x,y] of [[e,o],[o,e]]){
+    (x.contact||(x.contact={}))[y.id]=true;(x.pact||(x.pact={}))[y.id]=true;(x.war||(x.war={}))[y.id]=false;
+    (x.intel||(x.intel={}))[y.id]=2;const s=G.sys[y.home];if(!s.seen.includes(x.id))s.seen.push(x.id);
+    if(!s.lanes.includes(x.home))s.lanes.push(x.home);
+   }
+   Commerce.memoReset();const f=newFleet(e,target,[{c:'tem',h:1}],'KV Temsil');
+   const offer=cultureCommand(e,'temsil',[f.id]);if(!offer.ok)throw Error(offer.why);
+   const q=cultureAsks(o).find(a=>a.by===b);cultureCommand(o,'yanit',[b,q.u,1]);updateVision();MP1Host.host.publish();
+   const k=cultureOps(e,'kira')[0],row=cultureSupplyRows(e,[k.u])[0],args=[k.u,...row[1]];
+   return {args,source,target,quote:cultureOpQuote(e,'tedarik_agi',args),base:[e.res.min,e.res.yiy,o.res.min,o.res.yiy],n:G.commerce?.contracts.length||0};
+  },b);
+  assert.equal(fx.quote.ok,true,JSON.stringify(fx));await settle('KV9-a');
+  await B.evaluate(()=>{UI.closeModal();UI.openCulture('ET2');});
+  await shot(B,'kv9-tedarik');
+  const state=await B.evaluate(([source,target])=>({buttons:[...document.querySelectorAll('#cuDetail [data-x^="tedarik_agi:"]')].map(b=>b.dataset.x),
+   net:MP6Stars.S.mirror.emps[0].inc,cap:Commerce.volume(G.p,source,target)}),[fx.source,fx.target]);
+  // Ayna, yabancı koloninin tam kapasitesini açıklamaz. Görünen kapasiteyle sunulan aynı hat/mal çiftini kullan.
+  const prefix='tedarik_agi:'+fx.args.slice(0,4).join(':')+':',key=state.buttons.find(x=>x.startsWith(prefix));
+  assert.ok(key,JSON.stringify({host:fx.args,guest:state}));
+  const amounts=key.split(':').slice(-2).map(Number);
+  assert.ok(amounts.every((v,i)=>v>0&&v<=fx.args[4+i]));
+  await tap(B,'#cuDetail [data-x="'+key+'"]');
+  await wait(Hp(),b=>cultureAsks(G.p).some(w=>w.by===b&&w.n==='Aylık Tedarik Öner'),b);
+  await settle('KV9-b');assert.equal(await H('G.commerce?.contracts.length||0'),fx.n);
+  assert.equal(await C.evaluate(()=>cultureAsks(G.p).some(w=>w.n==='Aylık Tedarik Öner')),false);
+  const u=await H('cultureAsks(G.p).find(w=>w.by===b&&w.n==="Aylık Tedarik Öner").u');
+  const localB=await C.evaluate(name=>G.emps.find(e=>e.name===name)?.id,await H('G.emps[b].name'));
+  assert.notEqual((await cmdx('C',{kind:'cultureOp',op:'yanit',args:[localB??0,u,1]})).status,'ok');
+  await Hp().evaluate(()=>{UI.closeModal();UI.openCulture();});
+  await tap(Hp(),'#cuDetail [data-x="yanit:'+b+':'+u+':1"]');
+  await wait(Hp(),n=>(G.commerce?.contracts.length||0)===n+1,fx.n);
+  assert.deepEqual(await H('[G.emps[b].res.min,G.emps[b].res.yiy,G.p.res.min,G.p.res.yiy]'),fx.base);
+  const cId=await H('G.commerce.contracts.at(-1).id');
+  const v=await Hp().evaluate(id=>{
+   const c=G.commerce.contracts.find(c=>c.id===id);
+   for(let i=0;i<30&&!c.lastDelivery;i++){G.day++;Commerce.tick(1);}
+   for(let i=0;i<10;i++){G.day++;Commerce.tick(1);}
+   MP1Host.host.publish();return {legs:c.legs,delivered:c.delivered,ids:G.commerce.convoys.filter(v=>v.contract===id&&v.status==='delivered').map(v=>v.id)};
+  },cId);
+  assert.equal(new Set(v.ids).size,2);assert.deepEqual(v.legs.map(l=>l.v),[amounts[1],amounts[0]]);
+  for(const l of v.legs)assert.equal(v.delivered[l.r],l.v);
+  await settle('KV9-c');await syncCheck('KV9');return v;
+ });
 };
