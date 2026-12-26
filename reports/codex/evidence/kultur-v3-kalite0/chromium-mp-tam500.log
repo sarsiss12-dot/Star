@@ -1,0 +1,30 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[4,4],"mirrorEq":true,"revMs":1216,"buildMs":1619,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[4,4],"mirrorEq":true,"revMs":2006,"buildMs":2196,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":280.7,"p95":280.7,"max":280.7},"longtask":{"n":40,"med":96,"p95":272,"max":381},"heapMB":20,"dom":1356,"intervals":2,"timeouts":1,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":4,"med":187.5,"p95":254,"max":254},"refresh":{"n":2,"med":30,"p95":30,"max":30},"longtask":{"n":32,"med":116,"p95":211,"max":231},"builds":4,"deltas":3,"resyncs":0,"minGap":750,"heapMB":15,"dom":672,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":43,"joinErrors":0},"C":{"build":{"n":3,"med":297.5,"p95":578.2,"max":578.2},"refresh":{"n":1,"med":22,"p95":22,"max":22},"longtask":{"n":32,"med":118,"p95":285,"max":321},"builds":3,"deltas":3,"resyncs":0,"minGap":1190,"heapMB":28,"dom":677,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":36,"joinErrors":0}}}
+PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+PASS KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
+SYNC {"label":"KV2","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":997,"buildMs":1211,"diff":[],"leak":[]}
+SYNC {"label":"KV2","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":1469,"buildMs":1666,"diff":[],"leak":[]}
+PASS KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
+PASS KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
+SYNC {"label":"KV4","who":"B","e":1,"rev":[21,21],"mirrorEq":true,"revMs":611,"buildMs":828,"diff":[],"leak":[]}
+SYNC {"label":"KV4","who":"C","e":2,"rev":[14,14],"mirrorEq":true,"revMs":1122,"buildMs":1417,"diff":[],"leak":[]}
+PASS KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
+SYNC {"label":"KV6","who":"B","e":1,"rev":[26,26],"mirrorEq":true,"revMs":572,"buildMs":782,"diff":[],"leak":[]}
+SYNC {"label":"KV6","who":"C","e":2,"rev":[19,19],"mirrorEq":true,"revMs":1080,"buildMs":1280,"diff":[],"leak":[]}
+PASS KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
+SYNC {"label":"KV7","who":"B","e":1,"rev":[27,27],"mirrorEq":true,"revMs":693,"buildMs":933,"diff":[],"leak":[]}
+SYNC {"label":"KV7","who":"C","e":2,"rev":[21,21],"mirrorEq":true,"revMs":1211,"buildMs":1393,"diff":[],"leak":[]}
+PASS KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
+SYNC {"label":"KV-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":429,"buildMs":692,"diff":[],"leak":[]}
+SYNC {"label":"KV-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":912,"buildMs":1087,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":552,"buildMs":764,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":1071,"buildMs":1477,"diff":[],"leak":[]}
+PASS KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
+SYNC {"label":"KV8","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":497,"buildMs":598,"diff":[],"leak":[]}
+SYNC {"label":"KV8","who":"C","e":2,"rev":[13,13],"mirrorEq":true,"revMs":837,"buildMs":992,"diff":[],"leak":[]}
+PASS KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz
+SYNC {"label":"KV9","who":"B","e":1,"rev":[16,16],"mirrorEq":true,"revMs":456,"buildMs":624,"diff":[],"leak":[]}
+SYNC {"label":"KV9","who":"C","e":2,"rev":[15,15],"mirrorEq":true,"revMs":1020,"buildMs":1113,"diff":[],"leak":[]}
+PASS KV9 · misafir aylık tedarik önerir, yalnız liman sahibi onaylar, konvoylar tek teslim edilir
+GEÇEN: 10 KALAN: 0

@@ -16,12 +16,17 @@ const cult=()=>{const h=world();h.run(STEP+`
  var HS=G.sys[2],HP=HS.planets.find(p=>!['hab','ast'].includes(PLANETS[p.t].k))||(HS.planets[0].t=Object.keys(PLANETS).find(t=>!['hab','ast'].includes(PLANETS[t].k)),HS.planets[0]);
  HP.owner=-1;HP.col=null;`);return h;};
 
-test('T1 · katalog tasarımla birebir: 6 ağaç, 13 uzmanlaşma, 77 düğüm, 15 sentez, 13 nihai güç; doğrulayıcı temiz',()=>{
+test('T1 · katalog: tasarımdaki kimlik ve zincirler, onaylı ET2/BB2 adları, 6 ağaç, 13 uzmanlık, 77 düğüm ve 15 sentez',()=>{
  const h=runtime();
  const o=J(h,`({n:CULTURE_NODES.length,x:CULTURE_SYNTHESES.length,t:Object.keys(CULTURE_TREES).length,s:Object.keys(CULTURE_SPECS).length,nihai:CULTURE_NODES.filter(x=>x.kind==='nihai').length,issues:CULTURE_ISSUES,live:CULTURE_LIVE_IDS,nodes:CULTURE_NODES,syn:CULTURE_SYNTHESES})`);
  assert.deepEqual([o.t,o.s,o.n,o.x,o.nihai],[6,13,77,15,13]);assert.deepEqual(o.issues,[]);for(const id of ['I0','I1','IY0','IY1'])assert.ok(o.live.includes(id),id);
  let src=null;try{src=require('../research/kultur-v3-cekirdek/katalog-cikar.cjs');}catch(e){console.log('  tasarım commit karşılaştırması NOT RUN ('+String(e.message).split('\n')[0].slice(0,80)+')');}
- if(src){assert.deepEqual(o.nodes.map(x=>[x.id,x.tree,x.spec,x.kind,x.n,x.k,x.ay,x.req]),src.nodes.map(x=>[x.id,x.tree,x.spec,x.kind,x.n,x.k,x.ay,x.req]));
+ const names={ET2:['Ticaret Fuarı','Galaktik Tedarik Ağı'],BB2:['Teleportation','Boyutsal Lojistik']};
+ for(const [id,[old,next]] of Object.entries(names)){
+  if(src)assert.equal(src.nodes.find(x=>x.id===id).n,old);
+  assert.equal(o.nodes.find(x=>x.id===id).n,next);
+ }
+ if(src){assert.deepEqual(o.nodes.map(x=>[x.id,x.tree,x.spec,x.kind,x.n,x.k,x.ay,x.req]),src.nodes.map(x=>[x.id,x.tree,x.spec,x.kind,names[x.id]?.[1]??x.n,x.k,x.ay,x.req]));
   assert.deepEqual(o.syn.map(x=>[x.id,x.trees,x.n,x.k,x.ay]),src.X.map(x=>[x.id,x.trees,x.n,x.k,x.ay]));}
  return {live:o.live,tasarim:!!src};
 });

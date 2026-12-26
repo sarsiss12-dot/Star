@@ -47,6 +47,33 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
   await test(view+' T4 yeni gemi sınıfları haritada çizilir, sessiz filo düğmesi açar / kapatır',async()=>{
    await page.evaluate(()=>{UI.closeModal();path('SH0','D1');UI.openCulture('SH0');});const id=await page.evaluate(()=>G.fleets.find(f=>f.e===0&&cultureSilentShip(f)).id);await tap('#cuDetail [data-x="sessiz:'+id+'"]');assert.equal(await page.evaluate(id=>cultureSilent(G.fleets.find(f=>f.id===id)),id),true);assert.match(await detail(),/Sessiz Seyir: SZM/);await shot('sessiz');await tap('#cuDetail [data-x="sessiz_kapat:'+id+'"]');assert.equal(await page.evaluate(id=>cultureSilent(G.fleets.find(f=>f.id===id)),id),false);
    await page.evaluate(()=>{UI.act('closeDiplo');const s=G.sys[G.p.home];View.cam.x=s.x;View.cam.y=s.y;View.cam.z=1.2;UI.refresh(true);});await page.waitForTimeout(500);await shot('gemiler');});
+  if(process.env.KV3_SUPPLY==='1')await test(view+' T5 aylık tedarik: dokunulan düğme gerçek miktarlarla teklif açar',async()=>{
+   const args=await page.evaluate(()=>{
+    UI.closeModal();path('ET2');const e=G.p,o=G.emps[1],a=G.sys[e.home],b=G.sys[o.home];
+    for(const [x,s,t] of [[e,a,b],[o,b,a]]){
+     s.planets.find(p=>p.owner===x.id&&p.col).col.b.liman=6;s.cr=0;
+     if(!s.lanes.includes(t.id))s.lanes.push(t.id);
+     if(!t.seen.includes(x.id))t.seen.push(x.id);
+    }
+    b.x=a.x+90;b.y=a.y;
+    for(const [x,y] of [[e,o],[o,e]]){
+     (x.contact||(x.contact={}))[y.id]=true;(x.pact||(x.pact={}))[y.id]=true;(x.war||(x.war={}))[y.id]=false;
+     (x.intel||(x.intel={}))[y.id]=3;x.ai=false;
+     Object.assign(x.res,{min:9000,yiy:9000,etk:900});
+    }
+    e.inc.min=120;e.inc.yiy=-40;o.inc.yiy=100;
+    Commerce.memoReset();const f=newFleet(e,b.id,[{c:'tem',h:1}],'Temsilci');
+    const q=cultureCommand(e,'temsil',[f.id]);if(!q.ok)throw Error(q.why);
+    const ask=cultureAsks(o)[0];cultureCommand(o,'yanit',[ask.by,ask.u,1]);
+    const k=cultureOps(e,'kira')[0],row=cultureSupplyRows(e,[k.u])[0];UI.openCulture('ET2');return [k.u,...row[1]];
+   });
+   assert.match(await detail(),/üç aylık ikili kargo/i);assert.deepEqual(await fit(),[]);
+   await shot('tedarik');const b=await tap('#cuDetail [data-x="tedarik_agi:'+args.join(':')+'"]');
+   assert.ok(b.height>=34);
+   assert.equal(await page.evaluate(()=>cultureAsks(G.emps[1]).some(w=>w.n==='Aylık Tedarik Öner')),true);
+   assert.match(await detail(),/Aylık Tedarik Öner gönderildi|bekleniyor/);
+   return args;
+  });
   await test(view+' sayfa hatası yok',async()=>assert.deepEqual(errors,[]));await ctx.close();}}
  finally{await browser.close();srv.close();}
  console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;

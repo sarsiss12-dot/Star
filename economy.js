@@ -4970,7 +4970,7 @@ const CULTURE_NODES=[
  ["E1","ekonomi",0,"ortak","Tedarik Standartları",60,3,["E0"],"Limana Yedek Uç Belirle, sözleşme imzasında bir yedek kendi rıza zinciriyle rezerve edilir. 20 E ve 10 ET hazırlık, normal yük ve transit ayrı. Yedek sadece hala izinliyse işler."],
  ["ET0","ekonomi","ET","uzmanlik","Ticari Temsil",90,6,["E1"],"Ticaret Temsilcisi sivil gemisi, 120 M/75 A, 90 gün, 3 E/ay. Temsilcilik Öner bilinen yabancı limana fiziksel varıştan sonra 25 ET ile imzalı, süreli kirayı önerir. Bir gemide bir görev."],
  ["ET1","ekonomi","ET","zorunlu","Yerleşik Ticaret Heyeti",75,3,["ET0"],"200 M/8 E/ay ofis, temel kirada aynı geminin sürekli beklemesi gerekir. Heyeti Yerleştir ile ev sahibi onaylı ofis 12 ay aynı görevi üstlenir ve gemi başka limana gider."],
- ["ET2","ekonomi","ET","zorunlu","Ticaret Fuarı",105,6,["ET0"],"Fuar Aç, fiziksel Temsilci ve liman, 60 E/30 TM/20 ET, 60 gün. Ev sahibinin izin verdiği iki imzacı bir süreli karşılıklı açık yük talebi yayımlar."],
+ ["ET2","ekonomi","ET","zorunlu","Galaktik Tedarik Ağı",105,6,["ET0"],"Kiraladığın limandan gereksinim ve kendi üretim fazlana göre üç aylık karşılıklı kargo öner. Miktarlar tarafların onayında sabitlenir, yükler normal konvoyla teslim edilir."],
  ["ET3","ekonomi","ET","istege","Ticaret Tahkimi",65,3,["ET0"],"Teslim Teminatı bir sözleşmede 30 ET depo, 6 ay. Gerçek kayıp halinde imzacılar arasındaki teminattan sabit pay çözülür. Savaş veya kaynak üretimi oluşturmaz."],
  ["ET4","ekonomi","ET","nihai","Galaktik Ticaret Birliği",300,18,["ET1","ET2"],"Aracı Merkez, 900 M/300 A/60 ET, 18 ay, 32 E/ay. Birlik Kur, Kapasite Açıkla, Hat Ayır. Üç imzacılı terminal ve yedek sözleşme hakları açılır."],
  ["EF0","ekonomi","EF","uzmanlik","Sanayi Finansmanı",90,6,["E1"],"Sanayi Takas Merkezi, 240 M/75 A ve 6 E/ay. Üretim Taahhüdü aynı anda bir gerçek gelecek üretim partisini alıcının seçtiği mal için ayırır. 12 ET imza, fiili çıktı ve konvoy gerekir."],
@@ -4994,9 +4994,9 @@ const CULTURE_NODES=[
  ["B1","bilim",0,"ortak","Deney Ağları",60,3,["B0"],"250 M/65 A Deney İstasyonu, 9 ay/6 E. Saha Deneyi Ata, mevcut Bilim Gemisi ile kendi sisteminde 30 gün/30 E ölçüm. İleri komutlar bu saha raporunu altyapı kontrolü olarak kullanabilir."],
  ["BB0","bilim","BB","uzmanlik","Boyutsal Fizik",90,6,["B1"],"Warp Drive araştırması 1.400 B + standart fizik II. Uygun filo sağ panelde Warp AÇIK/KAPALI ve hedef seçer. Navigasyon Merkezi 310 M/100 A, 10 ay/9 E. Enerji ve dayanıklılık aşağıda."],
  ["BB1","bilim","BB","zorunlu","Boyutsal Gözlem",75,3,["BB0"],"360 M/110 A Boyutsal Gözlem İstasyonu, 10 ay/12 E. Hedef Ölç kendi veya izinli gözlem alanında 15 gün/45 E. Geçerli ölçüm görünür iniş penceresi verir."],
- ["BB2","bilim","BB","zorunlu","Teleportation",105,6,["BB0"],"Sağ filo paneli Işınlan, haritadan hedef, 30 gün hazırlık, 30 gün toparlanma, 180 gün bekleme. Yetkili enerji, özel mal ve görünür uyarı gerekir."],
+ ["BB2","bilim","BB","zorunlu","Boyutsal Lojistik",105,6,["BB0"],"Bilinen ve izinli limanlar arasında hat dışı, süreli sivil ikmal konvoyu. Yük teslimi, kapasite ve erişim denetimi tamamlanınca açılır."],
  ["BB3","bilim","BB","istege","Warp Kalibrasyonu",65,3,["BB0"],"950 B + Warp Drive ile ileri ayar. Seyir Profili seçeneklerinden menzil 2,5 D veya enerji katsayısı %15 düşük. Komuta başına seçim, iki avantaj birlikte çalışmaz."],
- ["BB4","bilim","BB","nihai","Boyutsal Sefer Ağı",300,18,["BB1","BB2"],"950 M/400 A/12 AE, 20 ay/32 E Sefer Çapası. Sefer Penceresi Aç ve Çapaya Geri Çağır."],
+ ["BB4","bilim","BB","nihai","Boyutsal Sefer Ağı",300,18,["BB1","BB2"],"Sefer Çapası taslağı: 950 M/400 A/12 AE, 20 ay/32 E. Rızalı devletler arasında süreli ikmal kalkış penceresi ve kapasiteli buluşma ucu."],
  ["BE0","bilim","BE","uzmanlik","Egzotik Fizik",90,6,["B1"],"Tekillik Laboratuvarı 430 M/150 A, 12 ay/14 E. 1.550 B ile Alan Ölç. Bir sistemde yasal fiziksel alan deney yerini rezerve eder, anında hasar yok."],
  ["BE1","bilim","BE","zorunlu","Egzotik Madde Döngüsü",75,3,["BE0"],"Depolama Kipi ve İleri Reaktör 450 M/170 A, 12 ay. Bir kip, 50 E/15 M başına bir alan yükü partiler. Stratejik ON'da 1 AE veya 1 N ek girdi siparişe göre."],
  ["BE2","bilim","BE","zorunlu","Saha Kırıcı",105,6,["BE0"],"1.850 B özel teknoloji, 320 A/200 M/120 gün deney gemisi, 30 E+4 A/ay. Alan Yayıcı Kur, 90 E ve bir yük, 20 gün. Bir sistemde kalkan toparlanması veya sensör açıklığı kiplerinden biri."],
@@ -5051,7 +5051,7 @@ const CULTURE_SYNTHESES=[
  ["X03",["ekonomi","insaat"],"Altyapı İmtiyazı",360,24,"Kurucu ve ev sahibi Tesis İmtiyazı imzalar. Bir İnşaat Gemisi gerçek bedelle kurar, mülkiyet ev sahibinde kalır ve işletme payı yalnız gerçek üretim/teslimden gelir."],
  ["X04",["ekonomi","diplomasi"],"Galaktik Tedarik Anayasası",360,24,"Tedarik Sözleşmesi iki aktörün evet dediği, ekonomik koşulları fiili teslime bağlayan bir mutabakat. Merkez 800 M/65 ET, 15 ay, 21 E/ay, müzakere 55 ET/90 gün."],
  ["X05",["ekonomi","istihbarat"],"Korunan Tedarik",360,24,"Hassas Sevkiyat sabit gerçek rotada manifestoyu mevcut yetkililere gösterir, dışarıya yalnız meşru sensör tespitinde kargo sınıfı. Merkez 780 M/240 A, 16 ay, 22 E/ay."],
- ["X06",["askeri","bilim"],"Deneysel Müşterek Donanma",360,24,"Deney Filosu Kur bir komuta gövdesi ve üç destek birimi, mevcut ikmal ve ortak hedef slotuyla çalışır. 1.400 A/1.200 M/1.100 B, 24 ay, 125 E+15 A/ay."],
+ ["X06",["askeri","bilim"],"Deneysel Müşterek Donanma",360,24,"Sentez taslağı: rızalı müttefiklerin gerçek ikmal konvoyunu ortak harekât için ayırır; ikmal ancak teslimde hazırdır. Boyutsal erişim varsa izinli sivil yükler kullanabilir."],
  ["X07",["askeri","insaat"],"Cephe Mimarisi",360,24,"Cephe İnşa Planı savaş bölgesinde İnşaat Gemileriyle iki iş ve bir gerçek yedek hat. Ana proje 1.100 M/460 A, 20 ay, 46 E/ay ve etkin süre 150 gün."],
  ["X08",["askeri","diplomasi"],"Garantör Kuvveti",360,24,"Garantör Çağır iki rızalı üçüncü tarafa kendi fiilen mevcut filolarıyla savunma veya barış güvence sözleşmesi sunar. Merkez 850 M/300 A, 18 ay, 26 E/ay. 60 ET + gerçek ikmal 180 gün."],
  ["X09",["askeri","istihbarat"],"Operasyonel Aldatma",360,24,"Gerçek Hedefi Ört, yasal bir harekât emrine en çok bir sahte tehdit ve bir gerçek takviye bağlar. Komuta tesisi 910 M/360 A, 18 ay, 36 E/ay. 120 E/55 ET ve 60 gün plan."],
@@ -5120,7 +5120,7 @@ const CULTURE_LIVE={
  DH2:'Ültimatom: bir devletten ticaret anlaşmasını bozmasını, transit iznini geri almasını ya da sana transit vermesini istersin. 55 Etki, 120 gün.',
  ET0:'Ticaret Temsilcisi üretilebilir. Yabancı limanda 360 günlük kira alır; o limandan geçen bir sözleşme olağan 12 sınırına sayılmaz. 25 Etki.',
  ET1:'Heyeti Yerleştir: kiraladığın limanda ofis kurar, gemiyi serbest bırakır. 200 Mineral, ayda 8 Enerji, en çok iki ofis.',
- ET2:'Fuar Aç: liman sahibiyle 60 gün boyunca 30 günde bir karşılıklı konvoy. 60 Enerji, 30 Tüketim Malı ve 20 Etki.',
+ ET2:'Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir.',
  ET3:'Teslim Teminatı: iki taraf 30\'ar Etki yatırır; kaybolan her konvoy için gönderenin teminatından 10 Etki alıcıya geçer. 6 ay.',
  SH0:'Sızma Gemisi üretilebilir. Sessiz Seyir açıkken filo, rakibin sensör ağına iki sıçramadan yakın değilse görünmez. 25 Enerji, ayda 8 Enerji.',
  SH1:'Dinleme Rölesi: Sızma Gemisi sahipsiz ya da müttefik bir sisteme bırakır; 45 gün boyunca oradan geçen yabancı filoları tarihiyle yazar. 110 Mineral, 40 Alaşım, ayda 6 Enerji.',
@@ -5131,7 +5131,7 @@ const CULTURE_LIVE={
 /* Kilitli düğüm nedeni. Kilitli düğüm satın alınamaz; bağımlısı da açılmaz. */
 const CULTURE_LOCKED=(()=>{
  const out={},put=(why,...ids)=>{for(const id of ids)out[id]=why;};
- put('Gelişmiş ışınlanma ertelendi; özel materyal bedeli ve savunma uyarısı kararı bekleniyor','BB2');
+ put('Hat dışı konvoyun rota, teslimat ve Save8 denetimi tamamlanmadı','BB2');
  put('Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok','DH3');
  put('Konvoya saldıranlar hedef seçerken sahte işareti okumuyor; işaretin etkisi olmazdı','SH3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
@@ -6360,16 +6360,91 @@ cultureTable('heyet',cultureLeaseTable({n:'Heyeti Yerleştir',node:'ET1',days:60
 const CULTURE_FAIR=24,CULTURE_GOODS=['min','yiy','ala','tuk','ene'];
 const cultureFairOffer=(e,o,a,b)=>cultureOffer(e,o,[{t:'cargo',r:b,v:CULTURE_FAIR}],[{t:'cargo',r:a,v:CULTURE_FAIR}]);
 cultureTable('fuar_ac',cultureLeaseTable({n:'Fuar Aç',node:'ET2',days:60,cost:{ene:60,tuk:30,etk:20},d:'Kiraladığın limanın sahibiyle 60 günlük açık talep: 30 günde bir, iki yönde 24\'er birim konvoy.',none:'Süren kira yok',groups:cultureLeaseRows,
- opts:()=>CULTURE_GOODS.flatMap(a=>CULTURE_GOODS.filter(b=>b!==a).map(b=>[RES[a].n+' al, '+RES[b].n+' ver',[a,b]])),rec:(e,a)=>({c:a[0],k:a[1],j:a[2]}),v:(w,x)=>w.p.length===1&&x.int(w.c)&&CULTURE_GOODS.includes(w.k)&&CULTURE_GOODS.includes(w.j)&&w.k!==w.j,
+ opts:()=>[],rec:(e,a)=>({c:a[0],k:a[1],j:a[2]}),v:(w,x)=>w.p.length===1&&x.int(w.c)&&CULTURE_GOODS.includes(w.k)&&CULTURE_GOODS.includes(w.j)&&w.k!==w.j,
  say:(e,w)=>'Fuar · '+cultureName(w.p[0])+' · '+RES[w.k].n+' ⇄ '+RES[w.j].n,ask:(e,w)=>'60 günlük fuar: 30 günde bir 24 '+RES[w.k].n+' verir, 24 '+RES[w.j].n+' alırsın.',
- why:(e,[u,a,b])=>!cultureLease(e,u)?'Süren bir kira seç':!CULTURE_GOODS.includes(a)||!CULTURE_GOODS.includes(b)||a===b?'İki farklı mal seç':cultureOps(e,'fuar').length?'Aynı anda bir fuar açık olabilir':cultureLeaseOpen(e,cultureLease(e,u))?null:'Kira donduruldu',
- host(e,[u,a,b]){const q=dealQuote(cultureFairOffer(e,G.emps[cultureLease(e,u).e],a,b));return q.ok?null:q.reasons[0];},
+ why:()=> 'Yeni teklifler için Galaktik Tedarik Ağı kullanılır',
  agree(e,o,w){const f=cultureFairOffer(e,o,w.k,w.j);return cultureWould(e,o,f.give,f.want);},sign(e,w){const why=cultureSignAll([cultureFairOffer(e,G.emps[w.p[0]],w.k,w.j)]);if(!why)cultureOpAdd(e,{t:'fuar',e:w.p[0],k:w.k,j:w.j,d:Math.floor(G.day),left:60});return why;}}));
+delete CULTURE_OPS.fuar_ac;  /* Bekleyen ve imzalanmış eski fuarlar yüklenir. */
 CULTURE_JOBS.fuar={n:'Fuar',node:'ET2',v:(w,x)=>x.emp(w.e)&&CULTURE_GOODS.includes(w.k)&&CULTURE_GOODS.includes(w.j)&&x.int(w.d)&&x.num(w.left,60),
  lost:(e,w)=>!cultureAlive(G.emps[w.e])?'Karşı taraf yok oldu.':Commerce.pairGate(e,G.emps[w.e],true)||'',
  tick(e,w,dt){if((w.left-=dt)<=1e-9){cultureOpEnd(e,w);cultureOpNote(e,w,'Fuar bitti',cultureName(w.e));return;}
   if(G.day-w.d<30)return;w.d=Math.floor(G.day);const why=cultureSignAll([cultureFairOffer(e,G.emps[w.e],w.k,w.j)]);if(why)cultureOpNote(e,w,'Fuar konvoyu çıkamadı',why);},
  text:(e,w)=>'Fuar: '+cultureName(w.e)+' · '+RES[w.k].n+' ⇄ '+RES[w.j].n+' · '+Math.ceil(w.left)+' gün'};
+/* Bir kiradan, aynı iki devletin olağan kargo motoruna aylık alım ve satım. */
+const CULTURE_SUPPLY_MONTHS=3;
+function cultureSupplyOffer(e,w){
+ const k=cultureLease(e,w.c),item=(r,v,source,target)=>({t:'freight',r,v,source,target,every:30,months:CULTURE_SUPPLY_MONTHS});
+ return cultureOffer(e,G.emps[w.p[0]],[item(w.j,w.y,w.s,k.s)],[item(w.k,w.m,k.s,w.s)]);
+}
+function cultureSupplyRows(e,[u]){
+ const k=cultureLease(e,u);if(!k||k.left<30*CULTURE_SUPPLY_MONTHS)return [];
+ // Misafir aynayı kurarken yerel ekonomi özetini yeniden hesaplar. Teklifte host'un gönderdiği kendi netini kullan.
+ const net=cultureMirror()?MP6Stars.S.mirror?.emps?.[0]?.inc||e.inc:e.inc;
+ const rows={in:{},out:{}},used=new Map(),line=l=>l.e+':'+l.source+':'+l.target;
+ for(const c of G.commerce?.contracts||[])if(!Commerce.closed(c))for(const l of c.legs){
+  const row=l.e===e.id?rows.out:l.to===e.id?rows.in:null;
+  if(!row)continue;
+  const amount=l.v*30/l.every,key=line(l);
+  if(!c.once)row[l.r]=(row[l.r]||0)+amount;
+  used.set(key,(used.get(key)||0)+amount);
+ }
+ const price=MARKET_BASE,out=[];  /* Açık borsa gerektirmeyen ortak teklif ölçeği. */
+ for(const source of Commerce.terminals(e).slice(0,5)){
+  const volume=Commerce.volume(e,source,k.s);
+  const outRoom=volume-(used.get(line({e:e.id,source,target:k.s}))||0);
+  const inRoom=volume-(used.get(line({e:k.e,source:k.s,target:source}))||0);
+  for(const buy of CULTURE_GOODS){
+   const lack=Math.ceil(Math.max(0,-(net?.[buy]||0)+(rows.out[buy]||0)-(rows.in[buy]||0)));
+   if(!lack)continue;
+   for(const sell of CULTURE_GOODS){
+    const spare=Math.floor(Math.min((net?.[sell]||0)-(rows.out[sell]||0),e.res[sell]||0));
+    if(buy===sell||spare<1)continue;
+    const m=Math.floor(Math.min(1000,inRoom,lack,Math.min(1000,outRoom,spare)*price[sell]/price[buy]));
+    const y=Math.ceil(m*price[buy]/price[sell]-1e-9);
+    if(m<1)continue;
+    out.push([G.sys[source].name+' · Ayda '+m+' '+RES[buy].n+' al, '+y+' '+RES[sell].n+' ver',[source,buy,sell,m,y],m*price[buy]]);
+   }
+  }
+ }
+ return out.sort((a,b)=>b[2]-a[2]).slice(0,12).map(([label,args])=>[label,args]);
+}
+const cultureSupplyTerms=([c,s,k,j,m,y])=>({c,s,k,j,m,y});
+const cultureSupplyQty=v=>Number.isInteger(v)&&v>=1&&v<=1000;
+const cultureSupplyGoods=(k,j)=>k!==j&&CULTURE_GOODS.includes(k)&&CULTURE_GOODS.includes(j);
+function cultureSupplyVisible(e,w){
+ const o=G.emps[w.p[0]],k=cultureLease(e,w.c);
+ return Commerce.identifiedPort(e,G.sys[k.s],o)&&Commerce.identifiedPort(o,G.sys[w.s],e);
+}
+cultureTable('tedarik_agi',cultureLeaseTable({
+ n:'Aylık Tedarik Öner',node:'ET2',days:30,cost:{},quiet:true,
+ d:'Kira ortağınla üç aylık ikili kargo. Mevcut ticaret paktı, yasal rota ve boş kapasite gerekir. İki taraf onaylayınca miktarlar sabitlenir; normal sözleşme kuralları işler.',
+ none:'Kiralık liman veya aylık açığı karşılayacak üretim fazlası yok',groups:cultureLeaseRows,opts:cultureSupplyRows,
+ rec:(e,a)=>cultureSupplyTerms(a),
+ v:(w,x)=>w.p.length===1&&x.int(w.c)&&x.sys(w.s)&&cultureSupplyGoods(w.k,w.j)&&cultureSupplyQty(w.m)&&cultureSupplyQty(w.y),
+ say:(e,w)=>G.sys[w.s].name+' · 3 ay · ayda '+w.m+' '+RES[w.k].n+' al, '+w.y+' '+RES[w.j].n+' ver',
+ ask:(e,w)=>G.sys[w.s].name+' ile 3 ay boyunca ayda '+w.m+' '+RES[w.k].n+' gönderir, '+w.y+' '+RES[w.j].n+' alırsın.',
+ why(e,[u,s,k,j,m,y]){
+  const w=cultureLease(e,u);
+  if(!w||w.left<30*CULTURE_SUPPLY_MONTHS)return 'En az 90 gün süren bir kira seç';
+  if(!cultureSupplyGoods(k,j)||!cultureSupplyQty(m)||!cultureSupplyQty(y)||!Number.isInteger(s)||!Commerce.port(e,s))return 'Geçerli iki mal, miktar ve kendi çıkış limanını seç';
+  return cultureOps(e,'tedarik_agi').some(x=>x.c===u)?'Bu kira için bir aylık tedarik önerisi bekliyor':null;
+ },
+ host(e,a){
+  const terms=cultureSupplyTerms(a),w={...terms,p:[cultureLease(e,terms.c).e]};
+  const issue=CULTURE_TABLES.tedarik_agi.lost(e,w);
+  if(issue)return issue;
+  if(!cultureSupplyVisible(e,w))return 'İki limanın da karşı tarafta bilinmesi gerekir';
+  const q=dealQuote(cultureSupplyOffer(e,w));
+  return q.ok?null:'Tedarik hattı, kapasite veya stok koşulları sağlanmadı.';
+ },
+ lost(e,w){
+  const k=cultureLease(e,w.c),o=G.emps[w.p[0]];
+  if(!k||k.e!==w.p[0]||k.left<30*CULTURE_SUPPLY_MONTHS)return 'Kira kalmadı veya 90 günden kısa';
+  return CULTURE_JOBS.kira.lost(e,k)||Commerce.pairGate(e,o)||(!Commerce.port(e,w.s)?'Çıkış limanı kullanılamıyor.':'');
+ },
+ agree(e,o,w){const f=cultureSupplyOffer(e,w);return cultureWould(e,o,f.give,f.want);},
+ sign(e,w){return cultureSupplyVisible(e,w)?cultureSignAll([cultureSupplyOffer(e,w)]):'Liman bilgisi artık geçerli değil.';}
+}));
 /* ET3: her kayıp konvoyda göndericinin teminatından üçte bir alıcıya geçer; kalan süre sonunda döner */
 const CULTURE_GUARANTEE=10;
 CULTURE_JOBS.teminat={n:'Teslim Teminatı',node:'ET3',v:(w,x)=>cultureBondOk(w,x)&&w.p.length===1&&x.int(w.c)&&x.num(w.left,180),free:cultureBondFree,

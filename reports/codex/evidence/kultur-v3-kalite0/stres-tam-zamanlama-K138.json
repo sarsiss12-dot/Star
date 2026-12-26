@@ -1,0 +1,34 @@
+{
+  "mode": "frame",
+  "atLoad": {
+    "same": true,
+    "hashes": [
+      "6178145fd2f5a69eeec1c5cddca25497d4fc74a4aa5a29197a00fbe477a187ed",
+      "6178145fd2f5a69eeec1c5cddca25497d4fc74a4aa5a29197a00fbe477a187ed"
+    ],
+    "first": []
+  },
+  "after15": {
+    "same": true,
+    "hashes": [
+      "5fc73e770e293eb1adc6d99d9a1b7107f6a88ddcb3a623dcc09fa4d7c493f16d",
+      "5fc73e770e293eb1adc6d99d9a1b7107f6a88ddcb3a623dcc09fa4d7c493f16d"
+    ],
+    "first": []
+  },
+  "secondLoad": {
+    "same": true,
+    "hashes": [
+      "5fc73e770e293eb1adc6d99d9a1b7107f6a88ddcb3a623dcc09fa4d7c493f16d",
+      "5fc73e770e293eb1adc6d99d9a1b7107f6a88ddcb3a623dcc09fa4d7c493f16d"
+    ],
+    "first": []
+  },
+  "rng": {
+    "before": -881138500,
+    "restored": -881138500,
+    "after": 370711037,
+    "afterR": 370711037,
+    "afterR2": 370711037
+  }
+}

@@ -1,0 +1,13 @@
+✓ 800x360 T1 gelen öneri kutusu: devlet adı, şart ve iki ayrı düğme; gerçek dokunuşla KABUL antlaşmayı kurar, kutu kapanır [44,44]
+✓ 800x360 T2 warp: süre ve enerji düğmede; dokunuş filoyu hat dışına çıkarır; durum WARP; kayıt aynı yolculuğu sürdürür "Arnar · 10 gün · ⚡40"
+✓ 800x360 T3 yeni açılan 26 düğümün ekranı: hazır yazısı, komutlar, taşma yok, kilitli üç düğüm nedenini söyler "DA1:1 DA2:1 DA3:1 DH1:1 DH2:1 ET3:1 ET1:1 ET2:1 AT1:1 AT3:1 AK2:0 BE3:1 BB1:1 BB3:1 AK2:0 BS1:1 BS2:2 BS3:2 SM2:1 SH1:1 SH2:2 D1:1"
+✓ 800x360 T4 yeni gemi sınıfları haritada çizilir, sessiz filo düğmesi açar / kapatır
+✓ 800x360 T5 aylık tedarik: dokunulan düğme gerçek miktarlarla teklif açar [17024,30,"ene","min",59,43]
+✓ 800x360 sayfa hatası yok
+✓ 844x390 T1 gelen öneri kutusu: devlet adı, şart ve iki ayrı düğme; gerçek dokunuşla KABUL antlaşmayı kurar, kutu kapanır [44,44]
+✓ 844x390 T2 warp: süre ve enerji düğmede; dokunuş filoyu hat dışına çıkarır; durum WARP; kayıt aynı yolculuğu sürdürür "Arnar · 10 gün · ⚡40"
+✓ 844x390 T3 yeni açılan 26 düğümün ekranı: hazır yazısı, komutlar, taşma yok, kilitli üç düğüm nedenini söyler "DA1:1 DA2:1 DA3:1 DH1:1 DH2:1 ET3:1 ET1:1 ET2:1 AT1:1 AT3:1 AK2:0 BE3:1 BB1:1 BB3:1 AK2:0 BS1:1 BS2:2 BS3:2 SM2:1 SH1:1 SH2:2 D1:1"
+✓ 844x390 T4 yeni gemi sınıfları haritada çizilir, sessiz filo düğmesi açar / kapatır
+✓ 844x390 T5 aylık tedarik: dokunulan düğme gerçek miktarlarla teklif açar [17664,30,"ene","min",59,43]
+✓ 844x390 sayfa hatası yok
+GEÇEN: 12 KALAN: 0

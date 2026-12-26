@@ -1,0 +1,317 @@
+{
+  "worlds": [
+    {
+      "day": 3600,
+      "systems": 100,
+      "seed": 11,
+      "active": 4,
+      "counts": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "atLimit": 0,
+      "sha": "a431ba5541a8527e063e090b4b8435e97b84daf07b753730bdd8273d95890232"
+    },
+    {
+      "day": 5400,
+      "systems": 100,
+      "seed": 11,
+      "active": 5,
+      "counts": [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        3,
+        1
+      ],
+      "atLimit": 0,
+      "sha": "cfc7912bb86ab8b2de6473b5d03480c44398cf6f60a30611f424f03379aa94e8"
+    },
+    {
+      "day": 7200,
+      "systems": 100,
+      "seed": 11,
+      "active": 3,
+      "counts": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "d97e00ff3c24e8a509aabe1c4ac73492c8cd3b4a5a7c4f10509af52f64761419"
+    },
+    {
+      "day": 3600,
+      "systems": 100,
+      "seed": 404,
+      "active": 2,
+      "counts": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "d00627616a1783e5c0eb8279963a8744affec7767dba7eb350e414ce53d3234a"
+    },
+    {
+      "day": 5400,
+      "systems": 100,
+      "seed": 404,
+      "active": 1,
+      "counts": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "5f7ec4a20b55be031909b85f9833ada6a59c28b826ef270c1839ce2afddb7aa7"
+    },
+    {
+      "day": 7200,
+      "systems": 100,
+      "seed": 404,
+      "active": 1,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "5111ae5b3756bea45e75fd1e96994a949e28f420dce5b14f882de3fa2c13ec30"
+    },
+    {
+      "day": 3600,
+      "systems": 500,
+      "seed": 11,
+      "active": 0,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "2737356badf21d3e0b0d1773fe49423618a57c14fea7ddb53668ec214165ec45"
+    },
+    {
+      "day": 5400,
+      "systems": 500,
+      "seed": 11,
+      "active": 3,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "6dc8183aac9d54dd9ee93b42f8c8c21c7c71c414cfaa8415903434f718e6ece1"
+    },
+    {
+      "day": 7200,
+      "systems": 500,
+      "seed": 11,
+      "active": 0,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "ff8b533e94545276a0b2bd5362ceae042a0c9600e762e6fdaf16fbe8f27d393f"
+    },
+    {
+      "day": 3600,
+      "systems": 500,
+      "seed": 404,
+      "active": 2,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "atLimit": 0,
+      "sha": "9968f020b9872219b31c1f08fd4af8d081e76fe5fccf9bd61a5bbfcf0ef52e58"
+    }
+  ],
+  "warp": {
+    "D": 90,
+    "size": 2,
+    "speed": 95.67999999999999,
+    "rows": [
+      {
+        "x": 1,
+        "normalD": 0.9406354515050168,
+        "gateTravel": 0.001045150501672241,
+        "relayFactor": 0.7419354838709677,
+        "base": {
+          "d": 1,
+          "days": 12,
+          "ene": 42,
+          "max": 2
+        },
+        "far": {
+          "d": 1,
+          "days": 12,
+          "ene": 42,
+          "max": 2.5
+        },
+        "economy": {
+          "d": 1,
+          "days": 12,
+          "ene": 41,
+          "max": 2
+        },
+        "baseLegal": true,
+        "farLegal": true
+      },
+      {
+        "x": 2,
+        "normalD": 1.8812709030100336,
+        "gateTravel": 0.001045150501672241,
+        "relayFactor": 0.7419354838709677,
+        "base": {
+          "d": 2,
+          "days": 24,
+          "ene": 54,
+          "max": 2
+        },
+        "far": {
+          "d": 2,
+          "days": 24,
+          "ene": 54,
+          "max": 2.5
+        },
+        "economy": {
+          "d": 2,
+          "days": 24,
+          "ene": 51,
+          "max": 2
+        },
+        "baseLegal": true,
+        "farLegal": true
+      },
+      {
+        "x": 2.5,
+        "normalD": 2.351588628762542,
+        "gateTravel": 0.001045150501672241,
+        "relayFactor": 0.7419354838709677,
+        "base": {
+          "d": 2.5,
+          "days": 30,
+          "ene": 60,
+          "max": 2
+        },
+        "far": {
+          "d": 2.5,
+          "days": 30,
+          "ene": 60,
+          "max": 2.5
+        },
+        "economy": {
+          "d": 2.5,
+          "days": 30,
+          "ene": 56,
+          "max": 2
+        },
+        "baseLegal": false,
+        "farLegal": true
+      }
+    ]
+  }
+}

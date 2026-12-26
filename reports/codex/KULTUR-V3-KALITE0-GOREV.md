@@ -1,0 +1,65 @@
+# STARS — KÜLTÜR-V3-KALİTE.0
+## Ticari Ağ revizyonu + warp/ışınlanma ayrımı + tüm kültür dallarının oynanış denetimi
+
+**İş:** Codex · yüksek düşünme · ekonomik, hedefli geliştirme. Kullanıcı mevcut kültür dallarının oynanış etkilerini zayıf/dengesiz buluyor; özellikle ticaret ve Warp varken Teleportation'ın anlamsız kalmasını düzelteceğiz. Bu fazın hedefi daha çok düğümü açmak değil, seçilmeye değer kültürler oluşturmaktır.
+
+## 1. Kanonik başlangıç ve sınırlar
+
+- Depo `sarsiss12-dot/Star`; doğrulanmış oynanabilir geliştirme tabanı PR #138, `codex/stars-kultur-v3-agaclar3` @ `621aae42d25123598582538eafbb9b0cd485c88a`, kimlik `96h10p58m2sb1 / MP.8.9b57m2sb1`.
+- Bu görev dalı `codex/stars-kultur-v3-kalite0-gorev` yalnız görev belgesi ekler. Bundan çalışma dalı `codex/stars-kultur-v3-kalite0` oluştur; ilerlemişse farkı incele, mevcut işi silme. Taslak PR tabanı #138'in dalı. Main'e merge, rebase, force-push, ZIP/yayın/Render dağıtımı, ücretli işlem yok.
+- Önce AGENTS.md, GPT-DEVIR.md, CLAUDE.md; son raporlar `reports/codex/KULTUR-V3-AGACLAR2-SONUC.md`, `KULTUR-V3-AGACLAR3-SONUC.md`, kültür V3 tasarım klasörünün 00–12 belgeleri, güncel ticaret/borsa sonuçları ve gerçek katalog/motoru incele. Tasarım belgeleri ayrı daldaysa `codex/stars-kultur-medeniyet-v3-belge` @ `4c3bdc27`; uygulanmış kaynak her zaman tasarım metninden üstündür.
+- #138: 77 normal/nihai düğümün 61'i açık; BB2, DH3, SH3, 13 zirve ve 15 sentez kilitli. AI kültür seçmiyor. Kültür varsayılan kapalı/deneysel. Multiplayer **sohbet** askıda; diğer MP yetki, kayıt, gizlilik ve regresyon kapıları aynen geçerli.
+- İki ana ağaç sınırı (ilk satın alınca slot rezerve), her ağaçta kalıcı tek uzmanlık, iki zorunlu kardeş + isteğe bağlı üçüncü, iki zirveyle sentez; bunları değiştirme. Standart ticaret, bilim, inşaat, diplomasi ve casusluk kültürsüz de kullanılmalı. Habitat için #137/#138'deki 5/10 nüfus sınırı ve eski habitat koruması değişmesin.
+- Save8 v8, MP5 yazıcı/MP4+5 okuyucu, protokol 1, yayın kimliği korunur; pilot deseniyle gerekli runtime hash/koruma adaptörlerini kurallara uygun güncelle. Kültür kapalı dünya #134 ve #138 kontrolünde aynı emirlerle Save8/RNG eşit olmalı. Mevcut ticaret/AI/perf kazanımlarına dokunma.
+
+## 2. A — önce kanıtlı kalite denetimi (altı ağaç, 13 uzmanlık)
+
+Katalogdaki her düğümün gerçek etki, fiyat, süre, ek altyapı/işletme, alternatif standart mekanik, kullanım sıklığı, karşı hamle ve AI erişimini çıkar. Salt panel özelliği, boşa giden komut, mevcut mekanik tekrarı, savaş/tema olmayan oyunda anlamsız yetenek, rakibi kesin olarak kilitleyen güç ve ters maliyet/fayda işaretlensin. Teknik PASS ile oyuncu faydasını ayır. Seçilmesi yalnız teorik (AI henüz seçmiyor) olanı oynanabilir denge diye sunma.
+
+13 uzmanlaşmanın her biri için neden o dalı seçeyim, hangi durumda diğer dal daha iyi, küçük/orta/büyük devlette güç ve maliyet, mekanik kimlik ve önerilen düzeltme tablosu:
+- Ekonomi — Ticari Ağ ve Üretim Finansmanı (aşağıya bak; EF üretim kalıbı maliyet/çıktı/gerçek fabrika alternatifine göre karşılaştırılsın, sadece manuel öncelik UI'si olmamalı).
+- Askerî — Taarruz (kuşatma/Titan görevi, komuta ve ikmal), Kale ve Komuta (sabit savunma/uzak top, üst üste ateş ve ekonomik karşılık).
+- Bilim — Boyutsal (aşağıda), Egzotik (alan kontrolü gerçek rakip etkisi; sadece nadir BE2'yi engelleyen BE3'ün değerini ve warp karşı tedbirini tasarla), Sentetik (nüfus/enerji, drone maliyet-hasar, Muhafız karşıtı, onarım; Leviathan Titan'ın kopyası olmayacak).
+- İnşaat — Yerleşim (gerçek yeni koloniler, nüfus ve Aether erişimi), Mega Endüstri (gerçek ek üretim ve tersane kapasitesi; yalnız mevcut işi başka kuyruğa taşımak değil).
+- Diplomasi — Arabuluculuk (üçüncü taraf barış, somut meşru kazanç, tarafların ayrı rızası), Hegemonya (yaptırım ve siyasi taviz, DH3'ün gerçek tetikleyicisi).
+- İstihbarat — Hayalet Ağ (sızma/örtülü keşif, gerçek konvoy riski ve SH3), Örtülü Müdahale (standart casusluktan farklı gerçek sonuç, karşı kanıt; gizli filo mutlak görünmez olmayacak).
+- Bütün ortak girişlerde bilgi ekranı tek başına kültür ödülü sayılmaz. Standart faydalı bilgi normal UI'da erişilebilir kalmalı; kültür düğümlerine gerçek yetenek öner. Bu fazda ticaret ve Boyutsal dışındaki dallara toplu runtime değişikliği yapma, ancak sonraki faz için somut revizyon matrisi hazırla.
+
+## 3. B — Ticari Ağ'ı seçilmeye değer hâle getir (öncelikli uygulama)
+
+Kullanıcının amacı ticaretten gerçek stratejik ve sürdürülebilir enerji geliri, ekonomik bağımlılık ve alternatif güç merkezi yaratmak. Eski enerji/ticaret savaş dengesi korunmalı. Kendi ordusu zayıf fakat ticaret ağı güçlü devletin yaşama şansı olmalı. Düz yüzde buff'ı ya da yeni bir arayüz değil, gerçek ekonomik işlev.
+
+Mevcut etkileri önce ölç: ET0 +1 sözleşme (12 sınırı gerçekten kaç devlette dolu?), gemi/ofis bakım ve inşaat maliyeti, ET2 60 günlük 24 birimlik fuar yükü ve gerçek teslim, ET3 30 Etki teminatı / kayıp başına 10 Etki (kaybedilen fiziksel malın yerini tutuyor mu?). Kültür ve inşaat bütçesiyle vazgeçilen askerî/sentetik avantajı göster.
+
+**Onaylanan yeni yön:**
+- E0: ticaret/tedarik bilgisi normal UI'da erişilebilir; kültür girişi gerçek pratik ticari imkan açsın. E1: geçerli alternatif liman/tedarik zinciri, rıza ve kapasite içinde.
+- ET0 Ticari Temsil: gerçek gemi ve ev sahibinin izniyle süreli ticari erişim/liman kiralama; sözleşme kotası dışında gerçek fayda (ör. açıkça kiralanmış fiziksel kapasite ve düzenli alım-satım). Askerî veya sınırsız transit hakkı değil.
+- ET1 Ticaret Merkezi: ofis yalnız gemiyi serbest bırakmasın. Depolanmış gerçek mallar, aktarma ve yeniden satış/üçüncü tarafın yükünü yönlendirme; liman kapasitesi, işletme maliyeti ve rıza. Mevcut Commerce motoruna bağla.
+- ET2 Galaktik Tedarik Ağı: tek seferlik küçük fuar yerine gerçek aylık/uzun vadeli talep ve teklif eşleme, toplu alım/satım. Mevcut borsa, sözleşme ve konvoyları kullan; miktar talep, stok, rota ve mevcut kapasiteyle ölçeklensin. Borsa Konsey yasası kapalıysa borsa açılmış gibi davranma; yasal ikili ticaret kullanılabilir.
+- ET3 Ticaret Sigortası: gerçek kargo kaybı durumunda önceden ödenmiş sigorta primleri/teminat fonundan makul maddi tazmin. Tek kayıp tek ödeme, teslim edilen kargo/tam hasarlı kargo ayrımı, gerçek fon ve limit, fon yetersizliği, sahte trafik/kendi kendine kayıp ve çift ödeme engeli. Etki tek başına maddi kaybın tazmini değildir. Bu düğümün tam işlemi bu fazın bütçesini aşarsa tasarımı ve açık kalan kapıyı raporla; çalışıyor diye gösterme.
+- ET4 Galaktik Ticaret Birliği (şimdilik tasarım): A'nın Madenini C'ye, B'nin Yiyeceğini A'ya vb. fiziksel olarak aracılık eden merkezin, gerçekten teslim edilmiş ticaretten anlaşılmış ücret/komisyon (tercihen enerji) alması. Ücret gerçek ödeyenden, bir kez, sözleşme/teslim makbuzuyla; sıfırdan enerji/mal üretimi yok. İki taraf rızası ve iki bacağın yasal erişimi, depo sahipliği ve kapasitesi. Üçüncü tarafın ambargosunu/konsey yasağını dolanmak yok. Merkez kapatılırsa stok, taşınan yük, imzalar ve ücretler güvenli sonlanır. ET4'e kadar bütün ticaretin değeri ertelenmesin: erken ET0–2 de kendi başına güçlü olmalı.
+- Bu fazda gerçek ET0–ET2 iyileştirmesi ve mümkünse küçük, iki bacaklı aracı ticaret pilotu hedefle. Mevcut teslimat motoru yetmiyorsa ayrı bir geniş ticaret motoru yazma; mevcut güvenli mekanizmalarla somut düşük riskli kazanımı uygula, kalan aracılığı sonraki görev olarak böl. ET4'ü tam açma. Ticaret için tüm mal türleri (stratejik ON/OFF), diplomatik erişim, rota, ambargo, savaş, kapasite, ücret/yük kaybı, eski sözleşmeler ve Save8 kayıt uyumu korunur. Kullanıcının olağan ticareti yavaşlatma/zayıflatma.
+- Denge: sabit 24 birim veya +1 kota gibi değerler yerine gerçek talep/kapasite ve net getiriyle ölç. 12/24 aylık kontrol bütçesinde aynı başlangıç için kültürsüz normal ticaret, eski ET ve yeni ET (net enerji ve mal, teslim hacmi, işletme/kurulum, kârlılık, teslim süreleri, açık rota sayısı). Üç taraflı örnekte aracı gerçek kazanç sağlarken toplam mal/enerji korunmalı; rakip liman/rota değiştirerek rekabet edebilmeli. Somut sayılar ve gerekçe; otomatik keyfî buff yok.
+
+## 4. C — Boyutsal Fizik: Teleportation iptal, Boyutsal Lojistik
+
+PR #138'de Warp; 2 D, kalibrasyonla 2,5 D, 12 gün/D, 12 gün toparlanma. D medyan fiziksel hiperhat uzunluğu. Planlanan BB2 3 D, 30 gün hazırlık + 30 gün toparlanma + 180 gün bekleme, yüksek enerji ve Aether. 2 D'de Warp 24 gün iken Teleport 30 gün: fazla bedel aynı amaç. Warp normal doğrudan hiperhattaki gemiden daha yavaş olabilir, fakat hattı atlayarak zaman kazandırır; mevcut kurallarını bozma.
+
+- BB2 Teleportation'ı uygulama. ID'yi ve uzmanlık/önkoşul zincirini koruyarak **Boyutsal Lojistik** adına ve açıklamasına çevir. Gereksiz Işınlan komutu, gereksiz araştırma ve bağlı taslakları kaldır/düzelt (mevcutta gerçekten kullanılmış kayıt yoksa bunu kanıtla; eski kod/değerle kayıt varsa sessiz veri kaybı yapma).
+- Yeni gerçek görev: izinli, bilinen liman ve lojistik hedefler arasında hiperyol dışı süreli fiziksel sivil yük/ikmal konvoyu (gerçek cargo ID, miktar, enerji, rota, varış, risk ve kapasite), askerî warp'ın kendisi değil. Varışta teslim, ara sırada eşyayı kopyalama yok. Kapalı sınır/ambargo/abluka/tehdit, izin ve gecikme/kayıp, hedefin değişmesi, kayıt ve görünürlük; normal Commerce ve Warp ilkesini koru. Normal warp, kapı ve röle ile ayrımı net göster. Normal savaş gemisinin ikinci hareket düğmesi olmayacak.
+- Bu fazda BB2 için güvenli, dar gerçek pilot gerçekleştirilebiliyorsa yap; fiziksel Commerce hareketiyle güvenli bütünleşme bütçeyi aşarsa **açık nedenli kilitli** tut, tasarımı ve takip görevini commit et. Katalogda 'Işınlanma' oyuncuya vaat edilmesin. Kilidi sırf sayıyı yükseltmek için açma. BB4 Sefer Ağı, X06 ve diğer ilgili sentez açıklamalarını yeni yöne göre revize et: ileride çapa/ortak lojistik ve müttefik erişim, mevcut yıldız kapısının kopyası değil. Zirve/sentezleri şimdi açma.
+- Karşılaştır: 1 D, 2 D, 2,5 D (süre ve gerçek bedel), normal yol+kapı ve hat dışı alternatif, yasal/yasak hedef, tehlikeli çıkış, mevcut warp fiziki hareket ve kayıt. BB2 için en az bir gerçekten yeni, seçilmeye değer lojistik senaryo veya somut engel. Warp'ın savaş/enerji/gizlilik dengesine dokunma.
+
+## 5. D — 13 zirve, 15 sentez ve sonraki fazlar
+
+Tüm zirve/sentezlerin tasarımını oyun değerine göre tekrar incele; her birine bir benzersiz sonuç, uygulanabilir örnek, karşı hamle, mevcut mekanikle fark, yaklaşık yatırım ve açık tasarım kararı. Özellikle Ticari Ağ'la birleşen sentezler ve BB2 bağımlı paketleri uyumlu olsun. Kardan sonra kar getiren gereksiz bürokrasi, 300 K + 18 ay veya 360 K + 24 ay ve ağır bakım karşılığında yalnız mevcut komutu tekrarlama kabul edilmez. 670 K/tek zirve, 1.700 K/çift+sentez modelinin 6/8/12 K aylık gelir ve farklı devlet boyutunda fırsat maliyetini değerlendir, ancak puan sistemini bu fazda topluca değiştirme. Sayısal ayarlar gerekçeli ve öneri olarak kalsın. Tüm zirveleri/sentezleri şimdi implement etme.
+
+Sonraki fazları küçük iş paketlerine ayır: kalan Ticari Ağ ve Boyutsal lojistik (varsa), diğer zayıf düğümler, zirveler/sentezler, AI kültür seçimi/aktif teklifleri ve doğal denge. DH3 ve SH3 gerçek karşı mekanizmalar yapılmadan kilitli. Arayüz Türkçe ve dar yatay mobil.
+
+## 6. Kabul ve ekonomi
+
+Hedefli testleri önce, başarısız adayın gereksiz dev kampanyasını yapma. Ayrı kontrol kökü #138 ve kültür kapalı #134. Gerçek oyuncu eylemleri, yetkisiz/sahte misafir talebi, teklif/kapasite/teslim kimliği/idempotans, fon ve stok muhasebesi, izin iptali veya savaş, gemi kaybı, kayıt/yükleme (N=R=R2), host+iki misafir 100 ve 500 sistem, gizli bilgi ayrımı, 800×360 ve 844×390 mobil Chromium. Var olan kültür, ticaret, borsa ve MP paketleri; son adayda bir tam Node, 104 eski FAIL listesi ve yeni FAIL ayrımı. Testi silme/gevşetme. CPU koşuları sıra ile. Kapalı dünyada Save8/RNG eşit, 500 sistem ABBA/A/A kapalı p95 +%5 sınırı; açık kültür 96 iş / 11 imzalı önceki stresle kıyas, aynı yükte ölçek/inşa sırası etkisi. Genel AI kültür motoru bu fazda yapılmayacak, salt gözlem ve gerektiğinde gerçek öneriye mevcut AI rıza kapısı. Kullanıcının fiziksel cihazda test yapmasını şart koşma. Gerçek Android, WAN, LAN, Render denenmediyse NOT RUN. Doğal kampanya yerine fikstür kullanıldıysa açıkça belirt. Zaman/kullanım sınırlıysa birinci kanıtlı dilimde dur, kalanını ayrı görev yap; yarım veya sahte açılış bırakma.
+
+## 7. Teslim
+
+Türkçe `reports/codex/KULTUR-V3-KALITE0-SONUC.md` ve `CODEX-SON-RAPOR.md`, gerekli güncel devir/durum belgesi, kanıtlar `reports/codex/evidence/kultur-v3-kalite0/`. Rapor: önce/sonra gerçek ET etkileri ve net getirisi, hangi düğüm açık/kilitli ve neden, BB2 ve diğer Warp kuralları, 13 dal kalite matrisi ve 15 sentez/13 zirve önerisi, tasarım kararları vs gerçek kod ayrımı, test ve performans sonuçları, Save8/RNG, açık riskler ve sıradaki dar görev. GitHub çalışma dalına commit/push ve #138 dalına taslak PR, doğrulanmış HEAD ve PR linki. Raporun yazıldığı commit'i son yanıtta bildir. Merge, release, Render, ücretli iş veya multiplayer sohbet yok.
