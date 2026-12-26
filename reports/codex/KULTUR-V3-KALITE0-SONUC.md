@@ -12,6 +12,7 @@
 | Uygulama dalı | `codex/stars-kultur-v3-kalite0` |
 | İlk uygulama | `e4af4b207748d2bee28793076975c596eaaa6e77` |
 | Test edilen güncel ürün | `3e3cdeb0042444f98c36ca72428a094c0db4b52d` |
+| Tam Node taramasındaki katalog testi | `b357ab927504f815c0c36600bc842143b7519255` |
 | Teslim | [Taslak PR #139](https://github.com/sarsiss12-dot/Star/pull/139) |
 | Kimlikler | 96h10p58m2sb1 · MP.8.9b57m2sb1 · Save8 v8 · MP5 yazıcı, MP4+5 okuyucu · protokol 1 |
 
@@ -72,9 +73,36 @@ Altı ağaçta 77 düğüm, 13 uzmanlık, 13 zirve ve 15 sentez değerlendirildi
 | Eski fuar kaydı, yeni imza ve yük | **PASS.** Bekleyen eski fuar yüklenir. Yeni bekleyen imza ve hareket halindeki yükte N/R/R2 stok, sözleşme, konvoy ve RNG eşit. [Günlük](evidence/kultur-v3-kalite0/hedefli-son.log) |
 | Kapalı dünya | **PASS.** Aynı iki arşiv kaydı, 100/500 sistem, 120. ay ve üç ileri ay. İlk ve üç son Save8 SHA-256 ile RNG, #134/#138/aday arasında eşit. [Ham iz](evidence/kultur-v3-kalite0/kapali-esdeger.ndjson) |
 | Gerçek tek oyunculu Chromium | **PASS 12/0.** 800×360 ve 844×390, gerçek dokunma, etkin buton, açıklama ve taşma denetimi. [Günlük](evidence/kultur-v3-kalite0/chromium-sp-son.log) · [800×360](evidence/kultur-v3-kalite0/solo-800x360-tedarik.jpg) · [844×390](evidence/kultur-v3-kalite0/solo-844x390-tedarik.jpg) |
-| Gerçek MP, yeni KV9 | **PASS 2/0 + 2/0.** 100/500 sistem, yerel üretim relay, host + iki misafir. Kurulum, gerçek teklif ve onay, üçüncü tarafın reddi, tek yük ve iki ayna eşitliği. [100](evidence/kultur-v3-kalite0/chromium-tedarik-son-100.log) · [500](evidence/kultur-v3-kalite0/chromium-tedarik-son-500.log) |
+| Gerçek MP, KV0–KV9 | **PASS 10/0 + 10/0.** 100/500 sistem, yerel üretim relay, host + iki misafir. Kayıt/yeni oda ve diğer sekiz kontrolün yanında gerçek teklif ve onay, üçüncü tarafın reddi, tek yük ve iki ayna eşitliği. [100](evidence/kultur-v3-kalite0/chromium-mp-tam100.log) · [500](evidence/kultur-v3-kalite0/chromium-mp-tam500.log) |
+| Eski MP4 ve mevcut MP5 | **PASS.** Kültür çekirdek MP 7/0 ve paket/yeniden katılım. Mevcut p6/p7 MP4 gerçek paket fikstürlerinin ayrı tekrarı 4/0. [MP4](evidence/kultur-v3-kalite0/node-tekrar-beta_p01_compat.log) |
+| Açık kültür stres kaydı | **PASS N/R/R2.** 500 sistem, 96 eşzamanlı iş, 30 gün. Oyun döngüsüyle aynı adım sırası ve iki yükleme. #138 ve aday Save8/RNG sonuçları da eşit. [Aday](evidence/kultur-v3-kalite0/stres-tam-zamanlama-ADAY.json) · [#138](evidence/kultur-v3-kalite0/stres-tam-zamanlama-K138.json) |
 | Paket bütünlüğü | **PASS 19/19.** Çalışma zamanı hash'i güncellendi. [Manifest kontrolü](evidence/kultur-v3-kalite0/manifest.log) |
 | Fiziksel Android, WAN, LAN, Render | **NOT RUN.** Tarayıcılar ayrı yerel profillerde ve dokunmatik emülasyonla koştu. |
 | Doğal ET2 kampanyası ve genel AI kültür seçimi | **NOT RUN.** 12/24 ay ticaret karşılaştırması kontrollü. Doğal kayıt örneklemi yalnız kota denetimi. |
 
 Chromium ara tekrarında, tarayıcı açıkken değişen runtime hash'i yeni odanın sürüm korumasını tetikledi. Sabit sürümle eski KV senaryoları yeniden çalıştı. İlk yeni KV9 denemesi misafir ile host'un aynı tahmini kapasiteyi göstereceğini varsayıyordu. Host tahmini daha büyüktü. Son test, ekranda görünen yetkili miktarı seçip gerçek sözleşme ve teslimattaki aynı miktarı doğruladı. Solo fikstürünün ilk tekrarında eksik `pact` ve `intel` nesneleri ayrı kurulum hatasıydı. Ara kayıtlar son sonuçtan ayrıldı.
+
+İlk yoğun kayıt tekrarında iki sürümde de 7215. günde ilk fark `/fl/0/explore/target` alanındaydı. Eski ölçüm döngüsünde `autoExploreTick` çağrısı eksik olduğu için varıştan sonra keşif hedefi temizlenmeden kalıyordu. Yükleyici taranmış hedefi bırakıp rotayı yeniden değerlendiriyordu. Oyun döngüsünün keşif adımı eklenince ilk yükleme, 15 gün devam ve ikinci yükleme bayt düzeyinde eşitlendi. Ürün kodunda bu fark için değişiklik gerekmedi. [İlk ayrışma](evidence/kultur-v3-kalite0/stres-ayrisma-ADAY.json)
+
+### Tam Node ve tarihsel FAIL ayrımı
+
+Node 24.22.1, Linux, iki işçi. Ham tarama 43 dakika 32 saniye. **337 paket · 7.321 PASS · 93 FAIL.** Paket düzeyinde 276 PASS, 40 FAIL, bir zaman aşımı ve 20 NOT RUN. Önceki #138 raporundaki tamamlanmış 104 FAIL sayısı, eksik kontrol kökleri olan bu ham koşuyla doğrudan çıkarılmadı. [Ham özet](evidence/kultur-v3-kalite0/node-tam.json) · [Ham çıktı](evidence/kultur-v3-kalite0/node-tam.log)
+
+- 91 başarısız denetim, 39 pakette #138 ile aynı denetim adları ve sayılarıyla yeniden görüldü. Üç eski kaynak kilidindeki `economy.js` farkı da #138'de aynen mevcut. Katalog testi final taramada 13/0. Bu test yalnız onaylı ET2 ve BB2 adlarını değiştirir, diğer beklentileri aynen uygular. [Kontrol farkı](evidence/kultur-v3-kalite0/node-k138-fark.json) · [Katalog](evidence/kultur-v3-kalite0/node-cekirdek.log)
+- İlk ham taramada bulunamayan MP4 arşiv fikstürleri temin edilince test 4/0 geçti. Eski galaksi testine eksik `d64af78` kaynağı verildiğinde gerçek Save8 farkı iki sürümde de aynı ilk senaryoda sürdü. [MP4 tekrarı](evidence/kultur-v3-kalite0/node-tekrar-beta_p01_compat.log) · [Galaksi tekrarı](evidence/kultur-v3-kalite0/node-tekrar-beta_galaxy0.log)
+- Sıkı AI müzakere paketi ham taramada zaman aşımına uğradı. Doğrudan tekrar 69,2 saniyede 147/0 geçti. Bu sonuç ham toplamın içine eklenmedi. [Doğrudan tekrar](evidence/kultur-v3-kalite0/node-tekrar-faz86c_strict_deal_ai.log)
+- 20 tarihsel eşdeğerlik paketi kendi eski kontrol köklerini istedi. Bu koşuda **NOT RUN**. Kültürün #134 ve #138 ile eşdeğerliği ayrı kanıtta doğrulandı. İlk kısmi çalışma ortamında alt süreç çıktısı kaybolmuştu. O altyapı koşusu oyun sonucu sayılmadı.
+
+Kültür Node paketleri toplamı **105/0**. Fiziksel kargo 36/0, ilan 16/0, ilan MP 6/0, Galaktik Borsa V2 16/0, özel materyaller 9/0 ve PWA/MP sürüm kapısı 5/0. Eski hatalar yeniden doğrulandı. Yeni belirlenimci ürün FAIL'i saptanmadı.
+
+### Açık kültür performansı
+
+#138 fikstür üreticisiyle aynı 500 sistem arşivinden 96 iş oluşturuldu. Her iki sürümde 34 bekleyen onaydan 8'i ölçülen ayda `cultureSignAll` yoluna girdi. `dealTxBegin` tüm motor çağrılarıyla toplam 18 kez çalıştı. #138 raporunda 11 imza vardı. Eski kayıt birebir elde edilemedi, bu tekrarın aynı 96 işli girdiyle iki sürümü karşılaştırdığı kaydedildi.
+
+| Bir ay, aynı eski ölçüm adımları | #138 medyan, 4 örnek | Aday medyan, 4 örnek |
+| --- | ---: | ---: |
+| İşlemci süresi | 26.258 ms | 25.263 ms |
+| Kültür adımları, duvar süresi | 3.748 ms | 3.347 ms |
+| İşlem kopyaları, duvar süresi | 5.745 ms | 5.614 ms |
+
+Bir aday örneği 32.845 ms ile ötekilerden belirgin uzundu. Dört örnekten genel hızlanma veya açık stres p95 kararı çıkarılmadı. Kopya ve imza sayısı aynı, yükleme kabulü tam zamanlama ile ayrıca geçti. [Taban A](evidence/kultur-v3-kalite0/stres-K138-110011.json) · [Aday B](evidence/kultur-v3-kalite0/stres-ADAY-110205.json) · [Aday B ikinci sıra](evidence/kultur-v3-kalite0/stres-ADAY-110402.json) · [Taban A ikinci sıra](evidence/kultur-v3-kalite0/stres-K138-110600.json)

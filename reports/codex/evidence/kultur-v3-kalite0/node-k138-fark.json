@@ -1,0 +1,937 @@
+{
+  "candidate": "b357ab927504f815c0c36600bc842143b7519255",
+  "control": "621aae42d25123598582538eafbb9b0cd485c88a",
+  "sameCounts": 39,
+  "sameLabels": 39,
+  "rows": [
+    {
+      "name": "beta_fed_found0_events_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 10,
+        "fail": 1,
+        "labels": [
+          "FAIL anomali a5 açıklaması ve gerçek ödül 15; zincir gelecekteki ödülü şimdiki gibi göstermez"
+        ]
+      },
+      "control138": {
+        "pass": 10,
+        "fail": 1,
+        "labels": [
+          "FAIL anomali a5 açıklaması ve gerçek ödül 15; zincir gelecekteki ödülü şimdiki gibi göstermez"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "beta_galaxy0_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 8,
+        "fail": 1,
+        "labels": [
+          "FAIL G2 eski üç şekil (sarmal/halka/küme) kontrol d64af78 ile Save8 + RNG eşdeğer; yeni harita kökeni yalnız başlangıç görüşünü kaydeder"
+        ]
+      },
+      "control138": {
+        "pass": 8,
+        "fail": 1,
+        "labels": [
+          "FAIL G2 eski üç şekil (sarmal/halka/küme) kontrol d64af78 ile Save8 + RNG eşdeğer; yeni harita kökeni yalnız başlangıç görüşünü kaydeder"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "beta_p01_compat_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": null,
+        "fail": null,
+        "labels": [],
+        "first": [
+          "node:fs:483",
+          "    return binding.readFileUtf8(path, stringToFlags(options.flag));",
+          "                   ^",
+          "",
+          "Error: ENOENT: no such file or directory, open '/workspace/Star-kultur-v3-kalite0/reports/codex/evidence/beta0/storage-context-fixed/roundtrip.starsmp.json'"
+        ]
+      },
+      "control138": {
+        "pass": null,
+        "fail": null,
+        "labels": [],
+        "first": [
+          "node:fs:483",
+          "    return binding.readFileUtf8(path, stringToFlags(options.flag));",
+          "                   ^",
+          "",
+          "Error: ENOENT: no such file or directory, open '/workspace/Star-kalite-k138/reports/codex/evidence/beta0/storage-context-fixed/roundtrip.starsmp.json'"
+        ]
+      }
+    },
+    {
+      "name": "beta_p01_mirror_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 2,
+        "fail": 1,
+        "labels": [
+          "FAIL misafir kamu savaş kimliği ve kendi gözlem özetini alır; host katkı ve filo verisi aktarılmaz"
+        ]
+      },
+      "control138": {
+        "pass": 2,
+        "fail": 1,
+        "labels": [
+          "FAIL misafir kamu savaş kimliği ve kendi gözlem özetini alır; host katkı ve filo verisi aktarılmaz"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "bilim_panel_yenileme0_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 8,
+        "fail": 1,
+        "labels": [
+          "✗ N9 kuyruk hedefi CSS bloğu tam metin hash'iyle çıkarılır (PR #101 HTML), değiştirilmiş blok reddedilir"
+        ]
+      },
+      "control138": {
+        "pass": 8,
+        "fail": 1,
+        "labels": [
+          "✗ N9 kuyruk hedefi CSS bloğu tam metin hash'iyle çıkarılır (PR #101 HTML), değiştirilmiş blok reddedilir"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz85b_load_idempotency_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 132,
+        "fail": 4,
+        "labels": [
+          "✗ recalcMods init yolunda da çalışıyor",
+          "✗ empireIncome init yolunda da çalışıyor",
+          "✗ refreshLuxury init yolunda da çalışıyor",
+          "✗ refreshReach init yolunda da çalışıyor"
+        ]
+      },
+      "control138": {
+        "pass": 132,
+        "fail": 4,
+        "labels": [
+          "✗ recalcMods init yolunda da çalışıyor",
+          "✗ empireIncome init yolunda da çalışıyor",
+          "✗ refreshLuxury init yolunda da çalışıyor",
+          "✗ refreshReach init yolunda da çalışıyor"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz85c_crisis_save_continuity_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 142,
+        "fail": 2,
+        "labels": [
+          "✗ restoreCrisisWorld, rebuildDerivedStateAfterLoad ÖNCESİNDE",
+          "✗ restoreCrisisWorld, economyTick(true) ÖNCESİNDE"
+        ]
+      },
+      "control138": {
+        "pass": 142,
+        "fail": 2,
+        "labels": [
+          "✗ restoreCrisisWorld, rebuildDerivedStateAfterLoad ÖNCESİNDE",
+          "✗ restoreCrisisWorld, economyTick(true) ÖNCESİNDE"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz85d_campaign_save_continuity_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 185,
+        "fail": 2,
+        "labels": [
+          "✗ restoreCampaignWorld, rebuildDerivedStateAfterLoad ÖNCESİNDE",
+          "✗ restoreCampaignWorld, economyTick(true) ÖNCESİNDE"
+        ]
+      },
+      "control138": {
+        "pass": 185,
+        "fail": 2,
+        "labels": [
+          "✗ restoreCampaignWorld, rebuildDerivedStateAfterLoad ÖNCESİNDE",
+          "✗ restoreCampaignWorld, economyTick(true) ÖNCESİNDE"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz85e_event_inbox_continuity_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 123,
+        "fail": 28,
+        "labels": [
+          "✗ restoreEventsWorld rebuildDerivedStateAfterLoad ÖNCESİNDE",
+          "✗ restoreEventsWorld economyTick(true) ÖNCESİNDE",
+          "✗ kind \"sqOffer\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"pact\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"submit\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"cncvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"aideal\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"fedvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"peace\": codec var ve tüketici rotası çalışıyor",
+          "✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)",
+          "✗ modal teklifi yapan devleti gösteriyor",
+          "✗ modal statüko sonucunu ve donma uyarısını gösteriyor",
+          "✗ Kabul / Reddet / Daha sonra düğmeleri var",
+          "✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı",
+          "✗ çift dokunuş İKİNCİ barış üretmedi",
+          "✗ savaş gerçekten bitti",
+          "✗ RET statusQuoPeace çağırmadı",
+          "✗ RET sahiplik veya kaynak değiştirmedi",
+          "✗ RET yeni ceza uydurmadı (ilişki değişmedi)",
+          "✗ RET sonrası savaş sürüyor",
+          "✗ mevcut AI cooldown davranışı korundu",
+          "✗ eskimiş sqOffer \"geçersiz\" ekranı gösterdi",
+          "✗ eskimiş teklif statusQuoPeace ÇAĞIRMADI",
+          "✗ açılınca bildirim kutudan çıktı",
+          "✗ DAHA SONRA bildirimi TAM BİR KOPYA olarak geri koydu",
+          "✗ bildirim açılınca kutudan çıktı ve _openNote'a alındı",
+          "✗ serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı",
+          "✗ yüklemede açık bildirim inbox'a TEK KOPYA döndü"
+        ]
+      },
+      "control138": {
+        "pass": 123,
+        "fail": 28,
+        "labels": [
+          "✗ restoreEventsWorld rebuildDerivedStateAfterLoad ÖNCESİNDE",
+          "✗ restoreEventsWorld economyTick(true) ÖNCESİNDE",
+          "✗ kind \"sqOffer\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"pact\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"submit\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"cncvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"aideal\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"fedvote\": codec var ve tüketici rotası çalışıyor",
+          "✗ kind \"peace\": codec var ve tüketici rotası çalışıyor",
+          "✗ sqOffer tıklanınca GERÇEK modal açıldı (eskiden hiçbir şey olmuyordu)",
+          "✗ modal teklifi yapan devleti gösteriyor",
+          "✗ modal statüko sonucunu ve donma uyarısını gösteriyor",
+          "✗ Kabul / Reddet / Daha sonra düğmeleri var",
+          "✗ kabul statusQuoPeace'i TAM BİR KEZ çağırdı",
+          "✗ çift dokunuş İKİNCİ barış üretmedi",
+          "✗ savaş gerçekten bitti",
+          "✗ RET statusQuoPeace çağırmadı",
+          "✗ RET sahiplik veya kaynak değiştirmedi",
+          "✗ RET yeni ceza uydurmadı (ilişki değişmedi)",
+          "✗ RET sonrası savaş sürüyor",
+          "✗ mevcut AI cooldown davranışı korundu",
+          "✗ eskimiş sqOffer \"geçersiz\" ekranı gösterdi",
+          "✗ eskimiş teklif statusQuoPeace ÇAĞIRMADI",
+          "✗ açılınca bildirim kutudan çıktı",
+          "✗ DAHA SONRA bildirimi TAM BİR KOPYA olarak geri koydu",
+          "✗ bildirim açılınca kutudan çıktı ve _openNote'a alındı",
+          "✗ serialize AÇIK bildirimi runtime state'i DEĞİŞTİRMEDEN yakaladı",
+          "✗ yüklemede açık bildirim inbox'a TEK KOPYA döndü"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz85f_spatial_simulation_continuity_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 167,
+        "fail": 1,
+        "labels": [
+          "✗ simulation restore türetilmiş durumdan ÖNCE"
+        ]
+      },
+      "control138": {
+        "pass": 167,
+        "fail": 1,
+        "labels": [
+          "✗ simulation restore türetilmiş durumdan ÖNCE"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz86c_4h_map_input_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 82,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "control138": {
+        "pass": 82,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz86c_4h_r1_exact_regression_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 111,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "control138": {
+        "pass": 111,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz86c_4h_r2_surface_camera_layers_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 84,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "control138": {
+        "pass": 84,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz86c_4h_r3_surface_lifecycle_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 96,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "control138": {
+        "pass": 96,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz86c_4h_r4_diagnosis_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 92,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "control138": {
+        "pass": 92,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz86c_4h_r4_targeted_diag_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 94,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "control138": {
+        "pass": 94,
+        "fail": 1,
+        "labels": [
+          "✗ 93D bilim CSS ve değişmeyen 93C HTML"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz86c_strict_deal_ai_test.js",
+      "rawStatus": "TIMEOUT",
+      "candidate": {
+        "pass": null,
+        "fail": null,
+        "labels": [],
+        "first": [
+          "",
+          "A. DOSYA SINIRI VE KARANTİNA",
+          "  ✓ node --check ai.js",
+          "  ✓ node --check archive-ui.js",
+          "  ✓ node --check audio.js"
+        ]
+      },
+      "control138": null
+    },
+    {
+      "name": "faz86e_diplomacy_center_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 44,
+        "fail": 1,
+        "labels": [
+          "✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil)"
+        ]
+      },
+      "control138": {
+        "pass": 44,
+        "fail": 1,
+        "labels": [
+          "✗ Mobil CSS kontrolleri kapsamlıdır; tema değişkenleri tanımlıdır (yerleşim testi değil)"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz88a_1_ship_dispatch_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 29,
+        "fail": 1,
+        "labels": [
+          "✗ sabotajlı ilk tersane diğer geçerli tersaneyi engellemez"
+        ]
+      },
+      "control138": {
+        "pass": 29,
+        "fail": 1,
+        "labels": [
+          "✗ sabotajlı ilk tersane diğer geçerli tersaneyi engellemez"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz92b1_ship_lock_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 18,
+        "fail": 1,
+        "labels": [
+          "✗ AI direct production shares the same technology gate"
+        ]
+      },
+      "control138": {
+        "pass": 18,
+        "fail": 1,
+        "labels": [
+          "✗ AI direct production shares the same technology gate"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz93d_science_ui_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 19,
+        "fail": 1,
+        "labels": [
+          "✗ preservation guard rejects edits to both original UI and new science CSS"
+        ]
+      },
+      "control138": {
+        "pass": 19,
+        "fail": 1,
+        "labels": [
+          "✗ preservation guard rejects edits to both original UI and new science CSS"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz93d1_navy_production_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 16,
+        "fail": 1,
+        "labels": [
+          "✗ multiple yards, bounded monthly orders"
+        ]
+      },
+      "control138": {
+        "pass": 16,
+        "fail": 1,
+        "labels": [
+          "✗ multiple yards, bounded monthly orders"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz94b_exploration_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 36,
+        "fail": 1,
+        "labels": [
+          "✗ two simultaneous shipyards produce independent science fleets"
+        ]
+      },
+      "control138": {
+        "pass": 36,
+        "fail": 1,
+        "labels": [
+          "✗ two simultaneous shipyards produce independent science fleets"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz95c1_diplomacy_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 25,
+        "fail": 7,
+        "labels": [
+          "✗ askeri founding: live validator permits real paid founding and no automatic offense",
+          "✗ askeri candidate exclusion and all founder blockers are visible",
+          "✗ bilimsel founding: live validator permits real paid founding and no automatic offense",
+          "✗ bilimsel candidate exclusion and all founder blockers are visible",
+          "✗ ticaret founding: live validator permits real paid founding and no automatic offense",
+          "✗ ticaret candidate exclusion and all founder blockers are visible",
+          "✗ exact influence succeeds; failure then refreshed balance has no cached founder lock"
+        ]
+      },
+      "control138": {
+        "pass": 25,
+        "fail": 7,
+        "labels": [
+          "✗ askeri founding: live validator permits real paid founding and no automatic offense",
+          "✗ askeri candidate exclusion and all founder blockers are visible",
+          "✗ bilimsel founding: live validator permits real paid founding and no automatic offense",
+          "✗ bilimsel candidate exclusion and all founder blockers are visible",
+          "✗ ticaret founding: live validator permits real paid founding and no automatic offense",
+          "✗ ticaret candidate exclusion and all founder blockers are visible",
+          "✗ exact influence succeeds; failure then refreshed balance has no cached founder lock"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz95c1_logistics_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 23,
+        "fail": 1,
+        "labels": [
+          "✗ no connected hyperlane is distinguished from a closed border"
+        ]
+      },
+      "control138": {
+        "pass": 23,
+        "fail": 1,
+        "labels": [
+          "✗ no connected hyperlane is distinguished from a closed border"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz95c1_ui_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 28,
+        "fail": 1,
+        "labels": [
+          "✗ CSS preservation guard rejects modifications to new mobile rules as well as historical UI"
+        ]
+      },
+      "control138": {
+        "pass": 28,
+        "fail": 1,
+        "labels": [
+          "✗ CSS preservation guard rejects modifications to new mobile rules as well as historical UI"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz95e_news_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 19,
+        "fail": 1,
+        "labels": [
+          "✗ real war ledger edge and peace engine generate one readable event each"
+        ]
+      },
+      "control138": {
+        "pass": 19,
+        "fail": 1,
+        "labels": [
+          "✗ real war ledger edge and peace engine generate one readable event each"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz95e_ui_save_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 16,
+        "fail": 1,
+        "labels": [
+          "✗ reviewed mobile CSS is additive and rejects mutations"
+        ]
+      },
+      "control138": {
+        "pass": 16,
+        "fail": 1,
+        "labels": [
+          "✗ reviewed mobile CSS is additive and rejects mutations"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96c2_rebuild_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 23,
+        "fail": 1,
+        "labels": [
+          "✗ ledger and construction remain unchanged; cargo receipt memory is audited in 96F"
+        ]
+      },
+      "control138": {
+        "pass": 23,
+        "fail": 1,
+        "labels": [
+          "✗ ledger and construction remain unchanged; cargo receipt memory is audited in 96F"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96e_federation_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 28,
+        "fail": 1,
+        "labels": [
+          "✗ admission rejects allies and preserves world"
+        ]
+      },
+      "control138": {
+        "pass": 28,
+        "fail": 1,
+        "labels": [
+          "✗ admission rejects allies and preserves world"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96f3_demolition_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 8,
+        "fail": 1,
+        "labels": [
+          "✗ actual day2370 AI queues safe demolition, actual completion keeps mineral production"
+        ]
+      },
+      "control138": {
+        "pass": 8,
+        "fail": 1,
+        "labels": [
+          "✗ actual day2370 AI queues safe demolition, actual completion keeps mineral production"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96h0_building_safety_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 9,
+        "fail": 1,
+        "labels": [
+          "✗ the reviewed compact layout stays pinned and rejects loss of counter spacing or touch size"
+        ]
+      },
+      "control138": {
+        "pass": 9,
+        "fail": 1,
+        "labels": [
+          "✗ the reviewed compact layout stays pinned and rejects loss of counter spacing or touch size"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96h10_army_safety_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 8,
+        "fail": 3,
+        "labels": [
+          "✗ 96H.9 month 173: actor1 army 397 keeps its order into visible enemy strength and is lost on day 5240.5 (bug reproduced)",
+          "✗ invasion, combat and diplomacy rules keep their 96H.9 bytes",
+          "✗ only the reviewed 96H.10 army-safety blocks differ from 96H.9 ai.js"
+        ]
+      },
+      "control138": {
+        "pass": 8,
+        "fail": 3,
+        "labels": [
+          "✗ 96H.9 month 173: actor1 army 397 keeps its order into visible enemy strength and is lost on day 5240.5 (bug reproduced)",
+          "✗ invasion, combat and diplomacy rules keep their 96H.9 bytes",
+          "✗ only the reviewed 96H.10 army-safety blocks differ from 96H.9 ai.js"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96h31_compact_construction_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 5,
+        "fail": 10,
+        "labels": [
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: normal TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: poor TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: limit TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: queue TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: empty TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: locked TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: researched TypeError: Cannot read properties of null (reading '1')",
+          "✗ new grouping remains inside the build target with all22 named cards",
+          "✗ H3 simulation bytes are preserved except the separately tested H5 market guard",
+          "✗ review guard rejects compact height and hit-shape regressions"
+        ]
+      },
+      "control138": {
+        "pass": 5,
+        "fail": 10,
+        "labels": [
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: normal TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: poor TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: limit TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: queue TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: empty TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: locked TypeError: Cannot read properties of null (reading '1')",
+          "✗ H3 action, limit, queue, price, lock and detail contracts preserved: researched TypeError: Cannot read properties of null (reading '1')",
+          "✗ new grouping remains inside the build target with all22 named cards",
+          "✗ H3 simulation bytes are preserved except the separately tested H5 market guard",
+          "✗ review guard rejects compact height and hit-shape regressions"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96h8_campaign_cost_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 11,
+        "fail": 1,
+        "labels": [
+          "✗ only the reviewed 96H.8 campaign blocks differ from 96H.7.1 ai.js"
+        ]
+      },
+      "control138": {
+        "pass": 11,
+        "fail": 1,
+        "labels": [
+          "✗ only the reviewed 96H.8 campaign blocks differ from 96H.7.1 ai.js"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "faz96h9_invasion_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 9,
+        "fail": 2,
+        "labels": [
+          "✗ invasion, combat and diplomacy rules keep their 96H.8 bytes",
+          "✗ only the reviewed 96H.9 invasion blocks differ from 96H.8 ai.js"
+        ]
+      },
+      "control138": {
+        "pass": 9,
+        "fail": 2,
+        "labels": [
+          "✗ invasion, combat and diplomacy rules keep their 96H.8 bytes",
+          "✗ only the reviewed 96H.9 invasion blocks differ from 96H.8 ai.js"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "mp_p0_desync1_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 2,
+        "fail": 2,
+        "labels": [
+          "✗ A Halkı yatıştır · G.day=1000.1 (180 gün → 179.9999999999999): host kararı → fark paketi, tam ayna, host Save8 ve MP paketi aynı dünyadan yüklenir",
+          "✗ A Yerel özerklik · G.day=1650.0001 ≈ 2214.08 (720 gün bekleme → 720.0000000000002): host kararı → fark paketi, tam ayna, host Save8 ve MP paketi aynı dünyadan yüklenir"
+        ]
+      },
+      "control138": {
+        "pass": 2,
+        "fail": 2,
+        "labels": [
+          "✗ A Halkı yatıştır · G.day=1000.1 (180 gün → 179.9999999999999): host kararı → fark paketi, tam ayna, host Save8 ve MP paketi aynı dünyadan yüklenir",
+          "✗ A Yerel özerklik · G.day=1650.0001 ≈ 2214.08 (720 gün bekleme → 720.0000000000002): host kararı → fark paketi, tam ayna, host Save8 ve MP paketi aynı dünyadan yüklenir"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "mp_p0_guard_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 6,
+        "fail": 1,
+        "labels": [
+          "✗ G6 tekrarlı kopma: iadeden sonra yeni kopmada sayaç sıfırdan; kayıttan devam: seçenek pakette korunur, zamanlayıcı/eski bildirim taşınmaz; eski paket kapalı başlar"
+        ]
+      },
+      "control138": {
+        "pass": 6,
+        "fail": 1,
+        "labels": [
+          "✗ G6 tekrarlı kopma: iadeden sonra yeni kopmada sayaç sıfırdan; kayıttan devam: seçenek pakette korunur, zamanlayıcı/eski bildirim taşınmaz; eski paket kapalı başlar"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "mp3_core_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 10,
+        "fail": 1,
+        "labels": [
+          "✗ privacy: C never receives A–B offer ids, terms, amounts or counter rounds; only the parties get them"
+        ]
+      },
+      "control138": {
+        "pass": 10,
+        "fail": 1,
+        "labels": [
+          "✗ privacy: C never receives A–B offer ids, terms, amounts or counter rounds; only the parties get them"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "perf1_equivalence_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 3,
+        "fail": 1,
+        "labels": [
+          "✗ arındırılmış kaynaklar PERF.1 öncesi baytların kendisi: economy.js 96H.9/96H.10 özeti, economic-ledger.js MP.6.4 özeti"
+        ]
+      },
+      "control138": {
+        "pass": 3,
+        "fail": 1,
+        "labels": [
+          "✗ arındırılmış kaynaklar PERF.1 öncesi baytların kendisi: economy.js 96H.9/96H.10 özeti, economic-ledger.js MP.6.4 özeti"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    },
+    {
+      "name": "saha_guvence1_fleet_test.js",
+      "rawStatus": "FAIL",
+      "candidate": {
+        "pass": 4,
+        "fail": 2,
+        "labels": [
+          "✗ B2.1 eskortsuz ordu: 3 korvet + 12 Taarruz Ordusu, güçlü düşman filosu → korvetler muharebede, 12 ordu gemisi aynı adımda kural ile; kayıt \"combat\"",
+          "✗ B2.2 oyuncuya neden söylenir: muharebe raporunda \"12 silahsız gemi (Taarruz Ordusu ×12) eskortu kalmayınca hasar almadan imha edildi\"; okuma dünyayı / RNG'yi değiştirmez"
+        ]
+      },
+      "control138": {
+        "pass": 4,
+        "fail": 2,
+        "labels": [
+          "✗ B2.1 eskortsuz ordu: 3 korvet + 12 Taarruz Ordusu, güçlü düşman filosu → korvetler muharebede, 12 ordu gemisi aynı adımda kural ile; kayıt \"combat\"",
+          "✗ B2.2 oyuncuya neden söylenir: muharebe raporunda \"12 silahsız gemi (Taarruz Ordusu ×12) eskortu kalmayınca hasar almadan imha edildi\"; okuma dünyayı / RNG'yi değiştirmez"
+        ]
+      },
+      "sameCounts": true,
+      "sameLabels": true
+    }
+  ]
+}
