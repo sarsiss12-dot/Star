@@ -41,7 +41,7 @@ Yerel MP fikstüründe host 40 Yiyecek / 32 Mineral önerirken, misafirin göreb
 
 İlk teslim her kolda 19. gün, son teslim 349. ve 709. gün. Her kolda iki yönün yükü gerçek stoktan eksildi. Karşılaştırma bir yasal ve iki yönlü hat kullandı. Eski ve yeni ET hesabına, 90 günde üretilen temsilci için 120 M + 75 A ve 12/24 ay için 36/72 E nominal gemi bakımı eklenir. ET1 seçilirse 200 M ofis bedeli ve 96/192 E ofis bakımı ayrıca değerlendirilir. Gemiyi başka işte tutmak gemi bakımını ortadan kaldırmaz. Bu varlık bedelleri tabloda stok hareketine karıştırılmadı. [12/24 ay çıktısı](evidence/kultur-v3-kalite0/tedarik-kiyas.json)
 
-ET2 hattına ulaşmak 295 K ve 21 benimseme ayı ister. Aynı 295 K, Saldırı Doktrini ve Kuşatma Gemisi hattının 265 K maliyetini veya Sentetik Montaj ve Drone Ana Gemisi hattının 265 K maliyetini karşılar. Sipariş, tesis ve işletme bedelleri ayrı. ET0'ın +1 kotası, 100/500 sistemden 10 eski doğal kayıt kesitinde hiçbir normal devlete fayda sağlamadı. Gözlenen en yüksek aktif sözleşme sayısı 3. Bu kesitler #138'de yeniden açıldı. Bütün kampanyanın kullanım oranı veya oyunun ileri kapasite dağılımı olarak yorumlanmadı. ET3 30'ar Etki teminatından gerçek kayıp başına 10 Etki aktarır. Fiziksel malı geri getirmez. [Kota ve Warp ölçüleri](evidence/kultur-v3-kalite0/etki-audit.json)
+ET2 hattına ulaşmak 295 K ve 21 benimseme ayı ister. Aynı 295 K, Saldırı Doktrini ve Kuşatma Gemisi hattının 265 K maliyetini veya Sentetik Montaj ve Drone Ana Gemisi hattının 265 K maliyetini karşılar. Sipariş, tesis ve işletme bedelleri ayrı. ET0'ın +1 kotası, 100/500 sistemden 10 eski doğal kayıt kesitinde 128 devlet gözleminden hiçbirinde gerekli değildi. Gözlenen en yüksek aktif sözleşme sayısı 3. Bu kesitler sonraki çalışma zamanında yeniden açıldı. Bütün kampanyanın kullanım oranı veya oyunun ileri kapasite dağılımı olarak yorumlanmadı. ET3 30'ar Etki teminatından gerçek kayıp başına 10 Etki aktarır. Fiziksel malı geri getirmez. [Kota ve Warp ölçüleri](evidence/kultur-v3-kalite0/etki-audit.json)
 
 ## Boyutsal Fizik
 
@@ -71,7 +71,7 @@ Altı ağaçta 77 düğüm, 13 uzmanlık, 13 zirve ve 15 sentez değerlendirildi
 | --- | --- |
 | Hedefli ET0–3 ve BB | **PASS 12/0.** İki malın stok muhasebesi, altı teslim, savaş, pakt, kapasite, temsilci kaybı, üçüncü taraf ve mükerrer onay. [Günlük](evidence/kultur-v3-kalite0/hedefli-son.log) |
 | Eski fuar kaydı, yeni imza ve yük | **PASS.** Bekleyen eski fuar yüklenir. Yeni bekleyen imza ve hareket halindeki yükte N/R/R2 stok, sözleşme, konvoy ve RNG eşit. [Günlük](evidence/kultur-v3-kalite0/hedefli-son.log) |
-| Kapalı dünya | **PASS.** Aynı iki arşiv kaydı, 100/500 sistem, 120. ay ve üç ileri ay. İlk ve üç son Save8 SHA-256 ile RNG, #134/#138/aday arasında eşit. [Ham iz](evidence/kultur-v3-kalite0/kapali-esdeger.ndjson) |
+| Kapalı dünya | **PASS.** Aynı iki arşiv kaydı, 100/500 sistem, 120. ay ve üç ileri ay. İlk ve üç son Save8 SHA-256 ile RNG, #134/#138/aday arasında eşit. [100](evidence/kultur-v3-kalite0/kapali-100-tam-zamanlama.ndjson) · [500](evidence/kultur-v3-kalite0/cpu-tam-zamanlama.json) |
 | Gerçek tek oyunculu Chromium | **PASS 12/0.** 800×360 ve 844×390, gerçek dokunma, etkin buton, açıklama ve taşma denetimi. [Günlük](evidence/kultur-v3-kalite0/chromium-sp-son.log) · [800×360](evidence/kultur-v3-kalite0/solo-800x360-tedarik.jpg) · [844×390](evidence/kultur-v3-kalite0/solo-844x390-tedarik.jpg) |
 | Gerçek MP, KV0–KV9 | **PASS 10/0 + 10/0.** 100/500 sistem, yerel üretim relay, host + iki misafir. Kayıt/yeni oda ve diğer sekiz kontrolün yanında gerçek teklif ve onay, üçüncü tarafın reddi, tek yük ve iki ayna eşitliği. [100](evidence/kultur-v3-kalite0/chromium-mp-tam100.log) · [500](evidence/kultur-v3-kalite0/chromium-mp-tam500.log) |
 | Eski MP4 ve mevcut MP5 | **PASS.** Kültür çekirdek MP 7/0 ve paket/yeniden katılım. Mevcut p6/p7 MP4 gerçek paket fikstürlerinin ayrı tekrarı 4/0. [MP4](evidence/kultur-v3-kalite0/node-tekrar-beta_p01_compat.log) |
@@ -94,6 +94,18 @@ Node 24.22.1, Linux, iki işçi. Ham tarama 43 dakika 32 saniye. **337 paket · 
 - 20 tarihsel eşdeğerlik paketi kendi eski kontrol köklerini istedi. Bu koşuda **NOT RUN**. Kültürün #134 ve #138 ile eşdeğerliği ayrı kanıtta doğrulandı. İlk kısmi çalışma ortamında alt süreç çıktısı kaybolmuştu. O altyapı koşusu oyun sonucu sayılmadı.
 
 Kültür Node paketleri toplamı **105/0**. Fiziksel kargo 36/0, ilan 16/0, ilan MP 6/0, Galaktik Borsa V2 16/0, özel materyaller 9/0 ve PWA/MP sürüm kapısı 5/0. Eski hatalar yeniden doğrulandı. Yeni belirlenimci ürün FAIL'i saptanmadı.
+
+### Kapalı kültür CPU
+
+**PASS.** Aynı 500 sistem, 120. ay kaydı, bir oyun ayı, oyunun keşif adımı dahil. Denge için ABBA ve A/A sıraları, kol başına sekiz örnek. Node işlemci süresi ölçüldü. [Ham ölçüm ve Save8/RNG](evidence/kultur-v3-kalite0/cpu-tam-zamanlama.json)
+
+| Kol | p50 | p95 |
+| --- | ---: | ---: |
+| #138 A | 2.249 ms | 2.595 ms |
+| #138 A/A | 2.220 ms | 2.493 ms |
+| Aday | 2.161 ms | 2.460 ms |
+
+Aday p95 farkı −%5,19, A/A farkı −%3,90. Aday +%5 gerileme sınırının altında. A/A oynaması nedeniyle hızlanma iddiası yok. Keşif adımı içermeyen ilk karşılaştırma ayrı arşivlendi. [İlk ölçüm](evidence/kultur-v3-kalite0/cpu-kapali.json)
 
 ### Açık kültür performansı
 

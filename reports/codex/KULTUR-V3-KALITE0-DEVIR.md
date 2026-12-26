@@ -25,8 +25,12 @@ node research/kultur-v3-kalite0/kapali-kabul.cjs "$K134" "$K138" . "$K500" 2
 node "$K138/research/kultur-v3-agaclar3/etkin-kayit.cjs" "$K500" /tmp/kalite-etkin.save
 node research/kultur-v3-kalite0/stres.cjs "$K138" /tmp/kalite-etkin.save 2
 node research/kultur-v3-kalite0/stres.cjs . /tmp/kalite-etkin.save 2
+node research/kultur-v3-kalite0/stres-ayrisma.cjs "$K138" /tmp/kalite-etkin.save frame
+node research/kultur-v3-kalite0/stres-ayrisma.cjs . /tmp/kalite-etkin.save frame
 STARS_TEST_WORKERS=2 STARS_TEST_LOGS="$EV/node" node tests/run-all.js
 python tools/verify-release.py
 ```
 
 Donanım ölçümünde Chromium, Node regresyon ve başka CPU koşularını kapat. Pahalı arşivler nedeniyle kısmi Git çalışma alanında tarihsel test fikstürleri ve arşiv commit'leri eksik olabilir. Böyle bir paketi orijinal fikstür/köküyle koş. Kullanıcının ve repo kurallarının istediği ham FAIL ayrımını koru. Eski 104 toplamı, #138 raporunun referansı. Bu oturumda doğrudan karşılaştırılan testler kendi ham günlüklerinde gösterilir.
+
+Yoğun kayıt eşdeğerliği için `frame` kullan. Zamanlama dışında bırakılan keşif yenilemesinin, eski performans düzeneğinde yükleyicinin temizlediği bayat keşif hedeflerini bırakabildiği kanıtlandı. 96 iş girdisi 500 sistem, tohum 123 ve gün 7200 otomatik kampanya fikstüründen türetildi. Girdinin SHA-256 değeri ham stres JSON dosyalarında. Eski #138 raporunun 11 imzalı kaydı bu tekrarın girdisi değildi.
