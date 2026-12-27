@@ -5118,7 +5118,7 @@ const CULTURE_LIVE={
  DH0:'Şartlı Ortaklık: transit, ticaret anlaşması ya da kargo karşılığında siyasi bir hak istersin; teklif 60 gün açık kalır. 25 Etki.',
  DH1:'Yaptırım Taahhüdü: hedefe ambargo koyarsın, en çok dört müttefikin kendi ambargosuna ayrı karar verir. 40 Etki, 90 gün.',
  DH2:'Ültimatom: bir devletten ticaret anlaşmasını bozmasını, transit iznini geri almasını ya da sana transit vermesini istersin. 55 Etki, 120 gün.',
- ET0:'Ticaret Temsilcisi üretilebilir. Yabancı limanda 360 günlük kira alır; o limandan geçen bir sözleşme olağan 12 sınırına sayılmaz. 25 Etki.',
+ ET0:'Ticaret Temsilcisi üretilebilir. Yabancı limanda 360 günlük imtiyaz alır: ticaret anlaşmanız olmasa da iki liman arasında sürekli sözleşme yaparsın. Ev sahibine yük başına liman ücreti ödersin. 25 Etki.',
  ET1:'Heyeti Yerleştir: kiraladığın limanda ofis kurar, gemiyi serbest bırakır. 200 Mineral, ayda 8 Enerji, en çok iki ofis.',
  ET2:'Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir.',
  ET3:'Teslim Teminatı: iki taraf 30\'ar Etki yatırır; kaybolan her konvoy için gönderenin teminatından 10 Etki alıcıya geçer. 6 ay.',
@@ -5555,13 +5555,14 @@ function cultureLegEnd(e,l){ return !l?null:l.e===e.id?'source':l.to===e.id?'tar
 function cultureBackupIssue(e,[cid,i,sid]){
  const c=cultureContract(cid),l=c&&Number.isInteger(i)?c.legs[i]:null,end=cultureLegEnd(e,l);
  if(!end)return 'Açık sözleşme bulunamadı';
+ if(cultureConcessionBound(c))return 'İmtiyaz sözleşmesi yalnız kendi iki limanı arasında işler';
  if(cultureOps(e,'uc').some(w=>w.c===cid&&w.l===i))return 'Bu bacağın yedek ucu belirlendi';
  if(!G.sys[sid]||sid===l.source||sid===l.target||!Commerce.port(e,sid))return 'Yedek uç kendi başka bir limanın olmalı';
- return Commerce.legGate(G.emps[l.e],G.emps[l.to],{...l,[end]:sid},{once:c.once,pact:Commerce.boardContractRight(c),before:c.id});
+ return Commerce.legGate(G.emps[l.e],G.emps[l.to],{...l,[end]:sid},{once:c.once,pact:Commerce.contractRight(c),before:c.id});
 }
 /* dispatch: asıl uç reddedilince yalnız kendi ucunu değiştiren kayıtlı yedekler denenir */
 function cultureBackupLegs(c,i){
- if(!cultureOn())return CULTURE_NONE;
+ if(!cultureOn()||cultureConcessionBound(c))return CULTURE_NONE;
  const l=c.legs[i],out=[];
  for(const id of [l.e,l.to]){const e=G.emps[id],w=cultureOps(e,'uc').find(w=>w.c===c.id&&w.l===i);if(w&&Commerce.port(e,w.s))out.push({...l,[cultureLegEnd(e,l)]:w.s});}
  return out;
@@ -6324,31 +6325,114 @@ const culturePortOwner=(e,s)=>cultureContacts(e).find(o=>Commerce.knownTerminals
 const cultureLease=(e,u)=>cultureOps(e,'kira').find(w=>w.u===u);
 const cultureLeaseOpen=(e,w)=>!tradeBlocked(e,G.emps[w.e]);
 const cultureLeaseRows=e=>cultureOps(e,'kira').map(w=>[G.sys[w.s].name+' · '+cultureName(w.e),[w.u]]);
-CULTURE_JOBS.kira={n:'Liman kirası',node:'ET0',v:(w,x)=>x.emp(w.e)&&x.sys(w.s)&&x.int(w.f)&&x.int(w.u)&&x.num(w.left,360)&&(w.o===undefined||w.o===1),
+CULTURE_JOBS.kira={n:'Liman kirası',node:'ET0',v:(w,x)=>x.emp(w.e)&&x.sys(w.s)&&x.int(w.f)&&x.int(w.u)&&x.num(w.left,360)&&(w.o===undefined||w.o===1)&&(w.pay===undefined?w.b===undefined&&w.ucret===undefined:cultureConcessionOk(w,x)),
  lost(e,w){const o=G.emps[w.e],f=cultureFleet(e,w.f);return !cultureAlive(o)?'Liman sahibi yok oldu.':!Commerce.port(o,w.s)?'Liman artık bu devletin değil ya da çalışmıyor.':w.o||cultureAgentShip(f)&&f.sys===w.s&&!f.mv?'':'Ticaret Temsilcisi limandan ayrıldı.';},
  wait:(e,w)=>!cultureLeaseOpen(e,w),
  month(e,w){if(!w.o)return;if((e.res.ene||0)>=8)cultureGain(e,'Ticaret heyeti',w.s,{ene:-8});else{delete w.o;cultureOpNote(e,w,'Ticaret heyeti kapandı: '+G.sys[w.s].name,'Aylık 8 Enerji ödenemedi.');}},
- done(e,w){cultureOpNote(e,w,'Kira bitti: '+G.sys[w.s].name,cultureName(w.e));},
- text:(e,w)=>'Kira: '+G.sys[w.s].name+' · '+cultureName(w.e)+' · '+Math.ceil(w.left)+' gün'+(w.o?' · heyet yerleşik':'')+(cultureLeaseOpen(e,w)?'':' · savaş ya da ambargo nedeniyle donduruldu')};
-/* Kiralanan limanı kullanan sözleşmesi olan iki tarafa, olağan sınırın üstünde kira başına bir sözleşme hakkı */
+ done(e,w){cultureOpNote(e,w,(w.pay?'Liman imtiyazı':'Kira')+' bitti: '+G.sys[w.s].name,cultureName(w.e));},
+ text:(e,w)=>(w.pay?'İmtiyaz: '+G.sys[w.b].name+' ↔ ':'Kira: ')+G.sys[w.s].name+' · '+cultureName(w.e)+(w.pay?' · 30 günde yön başına '+w.pay+' birim · 100 birimde '+w.ucret+' Enerji':'')+' · '+Math.ceil(w.left)+' gün'+(w.o?' · heyet yerleşik':'')+(cultureLeaseOpen(e,w)?'':' · savaş ya da ambargo nedeniyle donduruldu')};
+/* KÜLTÜR-V3-KALİTE.1 (ET0): imtiyaz = belirli iki liman arasında, genel ticaret anlaşması olmadan sürekli sözleşme hakkı.
+   b kendi ucu, s ev sahibinin limanı, pay yön başına 30 günlük yük, ucret yüz birim yükün Enerji karşılığı. pay'sız eski kira ek sözleşme hakkını süresi
+   dolana dek korur. İmtiyaz başka antlaşma maddesi, askerî geçiş ya da üçüncü devlete aktarma hakkı vermez. */
+const CULTURE_FEES=[5,10], CULTURE_LEASE_ETK=25;
+const cultureConcessionOk=(w,x)=>Number.isInteger(w.pay)&&w.pay>=1&&w.pay<=1000&&CULTURE_FEES.includes(w.ucret)&&x.sys(w.b)&&w.b!==w.s;
+/* Kiracı x, ev sahibi o; misafir ev sahibi olduğunda kira kaydını host listesinden okur */
+function cultureConcessions(x,o){
+ const list=cultureMirror()&&x!==G.p?o===G.p?cultureHosted(o).filter(w=>w.by===x.id):CULTURE_NONE:cultureOps(x,'kira').filter(w=>w.e===o.id);
+ return list.filter(w=>w.pay&&!tradeBlocked(x,o));
+}
+/* Bu yöndeki yük canlı bir imtiyazın iki ucu arasında mı? {x: kiracı, w: kayıt} */
+function cultureConcession(a,b,l){
+ if(!cultureOn())return null;
+ for(const [x,o] of [[a,b],[b,a]])for(const w of cultureConcessions(x,o))if(l.e===x.id?l.source===w.b&&l.target===w.s:l.source===w.s&&l.target===w.b)return {x,w};
+ return null;
+}
+function cultureConcessionOf(c){
+ if(!cultureOn()||!c.imt)return null;
+ const x=G.emps[c.imt[0]],o=G.emps[c.a===c.imt[0]?c.b:c.a],w=x&&o?cultureConcessions(x,o).find(w=>w.u===c.imt[1]):null;
+ return w?{x,w}:null;
+}
+/* Ticaret anlaşması olmayan çiftte imtiyaz sözleşmesi başka limana kaydırılamaz */
+function cultureConcessionBound(c){ const a=G.emps[c.a],b=G.emps[c.b];return !!c.imt&&!(a?.pact?.[b?.id]&&b?.pact?.[a?.id]); }
+/* Ayrılmış pay yön başına bir kez kullanılır: süren sözleşmelerin aylık yükü + yeni yük */
+function cultureConcessionUsed({x,w},l){
+ return (G.commerce?.contracts||[]).filter(c=>!Commerce.closed(c)&&c.imt?.[0]===x.id&&c.imt[1]===w.u).flatMap(c=>c.legs).filter(i=>i.e===l.e).reduce((n,i)=>n+i.v*30/i.every,0);
+}
+function cultureConcessionRoom(im,legs,once){
+ for(const l of legs){const used=cultureConcessionUsed(im,l)+legs.filter(i=>i.e===l.e).reduce((n,i)=>n+i.v*30/(once?30:i.every),0);
+  if(used>im.w.pay+1e-7)return 'İmtiyaz payı aşılıyor: 30 günde yön başına '+im.w.pay+' birim';}
+ return null;
+}
+/* Ticaret anlaşması olan çiftte ücret alınmaz: imtiyaz orada yeni bir hak vermez */
+const cultureConcessionFree=(x,w)=>{const o=G.emps[w.e];return !!(x.pact?.[o.id]&&o.pact?.[x.id]);};
+function cultureConcessionFee({x,w},legs){ return cultureConcessionFree(x,w)?0:legs.reduce((n,l)=>n+l.v,0)*w.ucret/100; }
+function cultureConcessionPay({x,w},fee){ cultureGain(x,'Liman ücreti',w.s,{ene:-fee});cultureGain(G.emps[w.e],'Liman ücreti geliri',w.s,{ene:fee}); }
+/* Yükleme denetimi: imtiyazın 30 günlük payı gerçek yüklemelerle de aşılmaz */
+function cultureCargoHalt(c,im){
+ if(!im&&cultureConcessionBound(c))return Commerce.pairGate(G.emps[c.a],G.emps[c.b],true)||'Liman imtiyazı bitti; yeni yükleme yok';
+ if(im)for(const l of c.legs){const used=G.commerce.convoys.filter(v=>v.imt&&v.e===l.e&&v.source===l.source&&v.target===l.target&&v.started>G.day-30).reduce((n,v)=>n+v.loaded,0);
+  if(used+l.v>im.w.pay+1e-7)return 'İmtiyazın 30 günlük payı dolu';}
+ return null;
+}
+function cultureConvoyDone(v,n){ cultureConvoyLost(v); }
+/* Eski kiralar: kiralanan limanı kullanan sözleşmesi olan iki tarafa, kira başına olağan sınırın üstünde bir sözleşme hakkı */
 function cultureLeaseSlots(e,legs){
  if(!cultureOn())return 0;let n=0;
- for(const x of G.emps)for(const w of cultureOps(x,'kira'))if((x===e||w.e===e.id)&&cultureLeaseOpen(x,w)&&legs.some(l=>(l.source===w.s||l.target===w.s)&&(l.e===x.id||l.to===x.id)))n++;
+ for(const x of G.emps)for(const w of cultureOps(x,'kira'))if(!w.pay&&(x===e||w.e===e.id)&&cultureLeaseOpen(x,w)&&legs.some(l=>(l.source===w.s||l.target===w.s)&&(l.e===x.id||l.to===x.id)))n++;
  return n;
 }
-cultureTable('temsil',{n:'Temsilcilik Öner',node:'ET0',days:60,cost:{etk:25},d:'Yabancı limanda bekleyen Ticaret Temsilcisi ister. Kabulde 360 gün kira: o limandan geçen bir sözleşme olağan sınıra sayılmaz.',none:'Tanıdığın yabancı bir limanda boşta Ticaret Temsilcisi yok',quiet:true,
- opts:e=>G.fleets.filter(f=>f.e===e.id&&cultureAgentShip(f)&&cultureIdle(f)&&culturePortOwner(e,f.sys)).slice(0,16).map(f=>[G.sys[f.sys].name+' · '+culturePortOwner(e,f.sys).name,[f.id]]),
- parties:(e,a)=>[culturePortOwner(e,cultureFleet(e,a[0]).sys).id],rec:(e,a)=>({f:a[0],s:cultureFleet(e,a[0]).sys}),v:(w,x)=>w.p.length===1&&x.int(w.f)&&x.sys(w.s),
- say:(e,w)=>G.sys[w.s].name+' limanı · 360 gün',ask:(e,w)=>G.sys[w.s].name+' limanında 360 günlük temsilcilik. İkinize de bu limandan bir ek sözleşme hakkı verir.',
- why(e,[id]){const f=cultureFleet(e,id);return !cultureAgentShip(f)||!cultureIdle(f)?'Boşta bir Ticaret Temsilcisi seç':!culturePortOwner(e,f.sys)?'Temsilci, tanıdığın yabancı bir ticaret limanında beklemeli':cultureOps(e).some(w=>['kira','temsil'].includes(w.t)&&(w.s===f.sys&&!(w.t==='kira'&&w.left<=60)||w.f===id&&w.s!==f.sys&&!w.o))?'Bu liman ya da gemi için kira sürüyor':null;},
- lost(e,w){const f=cultureFleet(e,w.f);return !cultureAgentShip(f)||f.sys!==w.s||f.mv?'Ticaret Temsilcisi limandan ayrıldı.':!Commerce.port(G.emps[w.p[0]],w.s)?'Liman artık bu devletin değil.':Commerce.pairGate(e,G.emps[w.p[0]],true)||'';},
- agree:(e,o)=>(o.rel[e.id]||0)>=0&&trustOf(o,e.id)>embargoThreshold(o),
- sign(e,w){const old=cultureOps(e,'kira').find(x=>x.s===w.s);if(old)cultureOpEnd(e,old);cultureOpAdd(e,{t:'kira',e:w.p[0],s:w.s,f:w.f,u:w.u,...(old?.o?{o:1}:{}),left:360});return null;}});
+/* Kendi limanı b ile yabancı liman s arasındaki yön başına gerçek kapasite; açık hat yoksa 0 */
+function cultureLeaseVolume(e,o,b,s){
+ if(!Commerce.port(e,b)||b===s)return 0;const q=Math.min(1000,Math.floor(Math.min(Commerce.volume(e,b,s),Commerce.volume(o,s,b))));
+ return q>=1&&Commerce.route(e,o,b,s,{volume:q})&&Commerce.route(o,e,s,b,{volume:q})?q:0;
+}
+const cultureLeaseEnds=(e,o,s)=>Commerce.terminals(e).filter(b=>b!==s).sort((x,y)=>Commerce.volume(e,y,s)-Commerce.volume(e,x,s)||x-y).slice(0,4);
+const cultureLeaseTerms=(e,o,s)=>cultureLeaseEnds(e,o,s).flatMap(b=>CULTURE_FEES.map(p=>[G.sys[b].name+' ucu · 30 günde en çok ~'+cultureLeaseVolume(e,o,b,s)+' birim · 100 birimde '+p+' Enerji',[b,p]]));
+const cultureLeaseSay=(w,s,b)=>G.sys[b].name+' ↔ '+G.sys[s].name+' · 360 gün · 30 günde yön başına en çok '+w.pay+' birim · 100 birimde '+w.ucret+' Enerji liman ücreti';
+const cultureLeaseLimits='Yalnız bu hattı açar: ticaret anlaşması, askerî geçiş ya da başka devlete aktarma vermez. Kültür ekranından her an kapatabilirsin.';
+const cultureLeaseIssue=(e,o,s,b,p)=>!CULTURE_FEES.includes(p)?'Geçerli bir liman ücreti seç':!Number.isInteger(b)||!Commerce.port(e,b)||b===s?'Hattın kendi ucundaki limanını seç':null;
+const cultureLeaseHost=(e,o,s,b)=>Commerce.pairGate(e,o,true)||(!Commerce.identifiedPort(o,G.sys[b],e)?'Ev sahibi çıkış limanını tanımıyor':cultureLeaseVolume(e,o,b,s)?null:'İki liman arasında açık ve yasal hat yok');
+/* AI ev sahibi: mevcut teklif değerlendirmesi. Kazanç, payın yarısı kullanılırsa bir yılda alacağı ücret; bedel tek limanlık geçiş izni. */
+function cultureLeaseWorth(e,o,w){
+ if(!((o.rel[e.id]||0)>=-20&&trustOf(o,e.id)>embargoThreshold(o)))return false;
+ if(e.pact?.[o.id]&&o.pact?.[e.id])return (o.rel[e.id]||0)>=0;
+ return aiWithPreservedPowerCache(()=>{const f=cultureOffer(e,o,[{t:'res',r:'ene',v:Math.round(w.pay*2*.5*12*w.ucret/100)}],[{t:'portTransit'}]),v=evalOffer(o,f);return !v.hardLock&&v.net>0;});
+}
+cultureTable('temsil',{n:'Liman İmtiyazı Öner',node:'ET0',days:60,cost:{etk:CULTURE_LEASE_ETK},quiet:true,none:'Tanıdığın yabancı bir limanda boşta Ticaret Temsilcisi yok',
+ d:'Yabancı limanda bekleyen Ticaret Temsilcisi ister. Ticaret anlaşmanız olmasa da seçtiğin iki liman arasında sürekli sözleşme açar. Ev sahibi her yüklemede liman ücreti alır; boş imtiyaz ücret doğurmaz.',
+ groups:e=>G.fleets.filter(f=>f.e===e.id&&cultureAgentShip(f)&&cultureIdle(f)&&culturePortOwner(e,f.sys)).slice(0,16).map(f=>[G.sys[f.sys].name+' · '+culturePortOwner(e,f.sys).name,[f.id]]),
+ opts(e,[id]){const s=cultureFleet(e,id).sys;return cultureLeaseTerms(e,culturePortOwner(e,s),s);},
+ parties:(e,a)=>[culturePortOwner(e,cultureFleet(e,a[0]).sys).id],
+ rec(e,[f,b,p]){const s=cultureFleet(e,f).sys,o=culturePortOwner(e,s);return {f,s,b,r:p,m:cultureLeaseVolume(e,o,b,s)||1};},
+ /* r, m, b taşımayan kayıt önceki sürümde gönderilmiş temsilcilik önerisidir: aynı şartla (ek sözleşme hakkı) imzalanır */
+ v:(w,x)=>w.p.length===1&&x.int(w.f)&&x.sys(w.s)&&(w.m===undefined?w.b===undefined&&w.r===undefined:cultureConcessionOk({pay:w.m,ucret:w.r,b:w.b,s:w.s},x)),
+ say:(e,w)=>w.m?cultureLeaseSay({pay:w.m,ucret:w.r},w.s,w.b):G.sys[w.s].name+' limanı · 360 gün',
+ ask:(e,w)=>w.m?cultureLeaseSay({pay:w.m,ucret:w.r},w.s,w.b)+'. Ücreti her yüklemede '+e.name+' sana öder. '+cultureLeaseLimits:G.sys[w.s].name+' limanında 360 günlük temsilcilik. İkinize de bu limandan bir ek sözleşme hakkı verir.',
+ why(e,[id,b,p]){const f=cultureFleet(e,id);if(!cultureAgentShip(f)||!cultureIdle(f))return 'Boşta bir Ticaret Temsilcisi seç';const o=culturePortOwner(e,f.sys);
+  if(!o)return 'Temsilci, tanıdığın yabancı bir ticaret limanında beklemeli';
+  return cultureOps(e).some(w=>['kira','temsil'].includes(w.t)&&w.s===f.sys)?'Bu limanda kiran ya da bekleyen önerin var':cultureOps(e).some(w=>['kira','temsil'].includes(w.t)&&w.f===id&&!w.o)?'Bu gemi başka bir kirada görevli':cultureLeaseIssue(e,o,f.sys,b,p);},
+ host(e,[id,b]){const s=cultureFleet(e,id).sys;return cultureLeaseHost(e,culturePortOwner(e,s),s,b);},
+ lost(e,w){const f=cultureFleet(e,w.f);return !cultureAgentShip(f)||f.sys!==w.s||f.mv?'Ticaret Temsilcisi limandan ayrıldı.':!Commerce.port(G.emps[w.p[0]],w.s)?'Liman artık bu devletin değil.':w.m&&!Commerce.port(e,w.b)?'Kendi ucundaki liman kullanılamıyor.':Commerce.pairGate(e,G.emps[w.p[0]],true)||'';},
+ agree:(e,o,w)=>w.m?cultureLeaseWorth(e,o,{pay:w.m,ucret:w.r}):(o.rel[e.id]||0)>=0&&trustOf(o,e.id)>embargoThreshold(o),
+ sign(e,w){const old=cultureOps(e,'kira').find(x=>x.s===w.s);if(old)cultureOpEnd(e,old);cultureOpAdd(e,{t:'kira',e:w.p[0],s:w.s,f:w.f,u:old?.u??w.u,...(old?.o?{o:1}:{}),...(w.m?{b:w.b,pay:w.m,ucret:w.r}:{}),left:360});return null;}});
+/* Yenileme: son 60 günde 360 gün daha (25 Etki). pay'sız eski kira aynı sürede, bedelsiz imtiyaza çevrilir. Kira numarası korunur; süren sözleşmeler bağlı kalır. */
+cultureTable('kira_yenile',{n:'İmtiyazı Yenile',node:'ET0',days:60,quiet:true,none:'Son 60 gününde ya da eski biçimde kira yok',cost:(e,[u])=>cultureLease(e,u)?.pay?{etk:CULTURE_LEASE_ETK}:{},
+ d:'Ev sahibinin yeni onayıyla 360 gün uzar. Eski biçimdeki kira, kalan süresiyle ve bedelsiz imtiyaza çevrilir; ek sözleşme hakkının yerini alır.',
+ groups:e=>cultureOps(e,'kira').filter(w=>!w.pay||w.left<=60).map(w=>[G.sys[w.s].name+' · '+cultureName(w.e)+(w.pay?'':' · eski kira'),[w.u]]),
+ opts(e,[u]){const w=cultureLease(e,u);return w?cultureLeaseTerms(e,G.emps[w.e],w.s):[];},
+ parties:(e,[u])=>[cultureLease(e,u).e],rec(e,[u,b,p]){const w=cultureLease(e,u);return {c:u,b,r:p,m:cultureLeaseVolume(e,G.emps[w.e],b,w.s)||1};},
+ v:(w,x)=>w.p.length===1&&x.int(w.c)&&x.sys(w.b)&&Number.isInteger(w.m)&&w.m>=1&&w.m<=1000&&CULTURE_FEES.includes(w.r),
+ say:(e,w)=>cultureLeaseSay({pay:w.m,ucret:w.r},cultureLease(e,w.c)?.s??w.b,w.b),ask(e,w){const k=cultureLease(e,w.c);return cultureLeaseSay({pay:w.m,ucret:w.r},k?.s??w.b,w.b)+(k&&!k.pay?' (eski kira, kalan '+Math.ceil(k.left)+' gün)':'')+'. Ücreti her yüklemede '+e.name+' sana öder. '+cultureLeaseLimits;},
+ why(e,[u,b,p]){const w=cultureLease(e,u);return !w?'Süren bir kira seç':w.pay&&w.left>60?'Yenileme son 60 günde açılır':cultureLeaseIssue(e,G.emps[w.e],w.s,b,p);},
+ host(e,[u,b]){const w=cultureLease(e,u);return cultureLeaseHost(e,G.emps[w.e],w.s,b);},
+ lost(e,w){const k=cultureLease(e,w.c);return !k?'Kira bitti.':!Commerce.port(e,w.b)?'Kendi ucundaki liman kullanılamıyor.':Commerce.pairGate(e,G.emps[k.e],true)||'';},
+ agree:(e,o,w)=>cultureLeaseWorth(e,o,{pay:w.m,ucret:w.r}),
+ sign(e,w){const k=cultureLease(e,w.c);if(k.pay)k.left=360;k.b=w.b;k.pay=w.m;k.ucret=w.r;return null;}});
 CULTURE_OPS.kira_bitir={n:'Kirayı Bitir',did:'Kira bitti',node:'ET0',cost:{},none:'Süren kira yok',opts:cultureLeaseRows,why:(e,[u])=>cultureLease(e,u)?null:'Süren kira yok',run(e,[u]){cultureOpEnd(e,cultureLease(e,u));}};
 /* Ev sahibi kirayı her an bitirebilir (düğüm istemez) */
 function cultureHosted(e){
  if(!cultureOn()||!e)return CULTURE_NONE;if(cultureMirror())return e.mpCultureHosted||CULTURE_NONE;
- return G.emps.flatMap(x=>x===e?[]:cultureOps(x,'kira').filter(w=>w.e===e.id).map(w=>({by:x.id,u:w.u,s:w.s,left:Math.ceil(w.left)}))).slice(0,32);
+ return G.emps.flatMap(x=>x===e?[]:cultureOps(x,'kira').filter(w=>w.e===e.id).map(w=>({by:x.id,u:w.u,s:w.s,left:Math.ceil(w.left),...(w.pay?{b:w.b,pay:w.pay,ucret:w.ucret}:{})}))).slice(0,32);
 }
 CULTURE_OPS.kira_red={n:'Temsilciliği Kapat',did:'Temsilcilik kapandı',node:null,cost:{},emp:i=>i===0,why:(e,[by,u])=>cultureHosted(e).some(x=>x.by===by&&x.u===u)?null:'Temsilcilik artık yok',
  run(e,[by,u]){const x=G.emps[by],w=cultureLease(x,u);cultureOpEnd(x,w);cultureOpNote(x,w,'Kira kapandı: '+G.sys[w.s].name,e.name+' temsilciliği bitirdi.');}};
@@ -6388,11 +6472,12 @@ function cultureSupplyRows(e,[u]){
   if(!c.once)row[l.r]=(row[l.r]||0)+amount;
   used.set(key,(used.get(key)||0)+amount);
  }
+ const im=Commerce.pairBlock(e,G.emps[k.e])?.[0]==='pactMissing';   /* anlaşma yoksa yalnız imtiyazın kendi ucu ve payı */
  const price=MARKET_BASE,out=[];  /* Açık borsa gerektirmeyen ortak teklif ölçeği. */
- for(const source of Commerce.terminals(e).slice(0,5)){
-  const volume=Commerce.volume(e,source,k.s);
-  const outRoom=volume-(used.get(line({e:e.id,source,target:k.s}))||0);
-  const inRoom=volume-(used.get(line({e:k.e,source:k.s,target:source}))||0);
+ for(const source of im?k.pay?[k.b]:[]:Commerce.terminals(e).slice(0,5)){
+  const volume=Commerce.volume(e,source,k.s),cap=im?Math.min(volume,k.pay):volume;
+  const outRoom=cap-(used.get(line({e:e.id,source,target:k.s}))||0);
+  const inRoom=cap-(used.get(line({e:k.e,source:k.s,target:source}))||0);
   for(const buy of CULTURE_GOODS){
    const lack=Math.ceil(Math.max(0,-(net?.[buy]||0)+(rows.out[buy]||0)-(rows.in[buy]||0)));
    if(!lack)continue;
@@ -6417,7 +6502,7 @@ function cultureSupplyVisible(e,w){
 }
 cultureTable('tedarik_agi',cultureLeaseTable({
  n:'Aylık Tedarik Öner',node:'ET2',days:30,cost:{},quiet:true,
- d:'Kira ortağınla üç aylık ikili kargo. Mevcut ticaret paktı, yasal rota ve boş kapasite gerekir. İki taraf onaylayınca miktarlar sabitlenir; normal sözleşme kuralları işler.',
+ d:'Kira ortağınla üç aylık ikili kargo. Ticaret anlaşması ya da o hattın imtiyazı, yasal rota ve boş kapasite gerekir. İki taraf onaylayınca miktarlar sabitlenir; normal sözleşme kuralları işler.',
  none:'Kiralık liman veya aylık açığı karşılayacak üretim fazlası yok',groups:cultureLeaseRows,opts:cultureSupplyRows,
  rec:(e,a)=>cultureSupplyTerms(a),
  v:(w,x)=>w.p.length===1&&x.int(w.c)&&x.sys(w.s)&&cultureSupplyGoods(w.k,w.j)&&cultureSupplyQty(w.m)&&cultureSupplyQty(w.y),
@@ -6440,7 +6525,7 @@ cultureTable('tedarik_agi',cultureLeaseTable({
  lost(e,w){
   const k=cultureLease(e,w.c),o=G.emps[w.p[0]];
   if(!k||k.e!==w.p[0]||k.left<30*CULTURE_SUPPLY_MONTHS)return 'Kira kalmadı veya 90 günden kısa';
-  return CULTURE_JOBS.kira.lost(e,k)||Commerce.pairGate(e,o)||(!Commerce.port(e,w.s)?'Çıkış limanı kullanılamıyor.':'');
+  return CULTURE_JOBS.kira.lost(e,k)||Commerce.pairGate(e,o,!!cultureConcession(e,o,{e:e.id,source:w.s,target:k.s}))||(!Commerce.port(e,w.s)?'Çıkış limanı kullanılamıyor.':'');
  },
  agree(e,o,w){const f=cultureSupplyOffer(e,w);return cultureWould(e,o,f.give,f.want);},
  sign(e,w){return cultureSupplyVisible(e,w)?cultureSignAll([cultureSupplyOffer(e,w)]):'Liman bilgisi artık geçerli değil.';}

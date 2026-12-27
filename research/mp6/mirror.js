@@ -209,7 +209,7 @@ function build(meId,o={}){
   for(const t of tasks)(construction.queues[t.fleet]||(construction.queues[t.fleet]=[])).push({...J(t),empire:0});construction.history=history.map(t=>({...J(t),empire:0}));construction.next=Math.max(0,...tasks.map(t=>t.id),...history.map(t=>t.id))+1;
   const commerce=Commerce.empty(),personal=G.commerce?.contracts.filter(c=>(c.a===meId||c.b===meId)&&c.legs.every(l=>known.has(l.source)&&known.has(l.target)))||[];
   const ids=new Set(personal.map(c=>c.id));
-  for(const c of personal)commerce.contracts.push({...J(c),signature:'',a:piN(c.a),b:piN(c.b),legs:c.legs.map(l=>({...J(l),e:piN(l.e),to:piN(l.to)}))});
+  for(const c of personal)commerce.contracts.push({...J(c),...(c.imt?{imt:[piN(c.imt[0]),c.imt[1]]}:{}),signature:'',a:piN(c.a),b:piN(c.b),legs:c.legs.map(l=>({...J(l),e:piN(l.e),to:piN(l.to)}))});
   for(const v of G.commerce?.convoys||[])if(ids.has(v.contract)&&v.route.every(id=>known.has(id))){
     commerce.convoys.push({...J(v),e:piN(v.e),to:piN(v.to),attackers:[],history:[]});
   }

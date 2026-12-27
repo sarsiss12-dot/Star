@@ -11920,7 +11920,7 @@ UI.cultureTreeHtml=function(tree){
 UI.cultureAsksHtml=function(){
   const e=G.p,name=id=>esc(G.emps[id]?.name||'?');
   return cultureAsks(e).map(q=>`<div class="cuOp cuIn" data-ask="${q.by}:${q.u}"><b>${name(q.by)} · ${esc(q.n)}</b><div class="mini">${esc(q.x)} ${q.left} gün.</div><button class="abtn pri" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:1">Onayla</button><button class="abtn" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:0">Reddet</button></div>`).join('')+
-    cultureHosted(e).map(q=>`<div class="cuOp cuIn" data-host="${q.by}:${q.u}"><b>${name(q.by)} temsilciliği</b><div class="mini">${esc(G.sys[q.s]?.name||'?')} · ${q.left} gün.</div><button class="abtn" data-a="cultureOp" data-x="kira_red:${q.by}:${q.u}">Kapat</button></div>`).join('')+
+    cultureHosted(e).map(q=>`<div class="cuOp cuIn" data-host="${q.by}:${q.u}"><b>${name(q.by)} · ${q.pay?'liman imtiyazı':'temsilcilik'}</b><div class="mini">${q.pay?esc(G.sys[q.b]?.name||'?')+' ↔ ':''}${esc(G.sys[q.s]?.name||'?')} · ${q.left} gün${q.pay?' · 30 günde yön başına '+q.pay+' birim · 100 birimde '+q.ucret+' Enerji sana ödenir':''}.</div><button class="abtn" data-a="cultureOp" data-x="kira_red:${q.by}:${q.u}">Kapat</button></div>`).join('')+
     cultureShared(e).map(q=>`<div class="cuJob">${name(q.by)} incelemesi: ${esc(G.sys[q.s]?.name||'?')} · ${Math.floor(G.day-q.d)} gün önce · ${esc(q.x.map(cultureFacility).join(', ')||'tesis yok')}</div>`).join('');
 };
 UI.cultureDetailHtml=function(){
