@@ -1,0 +1,23 @@
+  ↳ {"boyutsal":{"gun":29,"durum":"delivered","enerji":-50,"gonderen":-80,"alan":80},"normal":{"gun":45,"durum":"delivered","enerji":0,"gonderen":-80,"alan":80}}
+✓ BL1 · açık BB2: 2 D uzağa 80 maden 24 gün seyirle bir kez iner; 8 D normal hat 40 gün; bedel 50 Enerji bir kez; hiperyol grafiği aynı
+✓ BL2 · kilit, Warp Drive, Navigasyon Merkezi, menzil, liman, tanımadığın hat ve bozuk madde reddedilir; hiçbiri iz bırakmaz
+  ↳ {"hatsiz":{"gun":29,"durum":"delivered","enerji":-50,"gonderen":-80,"alan":80},"yakin":[14,28]}
+✓ BL3 · normal hat olmasa da yasal uçlarla gider; yakın normal hat daha hızlı ve enerjisiz görünür
+  ↳ {"bekle":["Boyutsal sevkiyat için enerji yetersiz; yük depoda",10,0,0],"cik":[10,-80,1],"tek":10,"tekrar":"Bu sevkiyat zaten imzalandı","imza":true,"pay":["Son 30 günlük rota kapasitesi dolu; yük depoda bekliyor",0],"sonra":1}
+✓ BL4 · enerji ve kapasite gerçek stoktan: yetmezse imza yok; imzadan sonra biterse yük çıkmaz, ödeme alınmaz; hat payı ikinci yükle aşılamaz; enerji yükü bedelle toplanır
+  ↳ {"min":-40,"ene":-40,"yiy":-40,"ala":-40,"tuk":-40,"nul":-40,"aet":-40}
+✓ BL5 · mallar: beş normal mal ve açık özel materyalde Nulllit / Aetherium gider; özel materyal kapalıyken gitmez
+  ↳ {"ab":{"bekle":["blocked",true,0],"v":["delivered","Varış limanına ulaştı",0,80,4950]},"kay":["destroyed","Orrdex limanı çatışma ya da abluka altında · 180 gün sonra kargo kaybedildi",0,0,4950],"sav":["destroyed","Savaş nedeniyle ticaret kapalı · 180 gün sonra kargo kaybedildi",0,0,4950],"yag":["raided","Gerçek kargonun %40’ı ele geçirildi; kalanı imha edildi",0,0,4950]}
+✓ BL6 · yolda kayıp gerçektir: yakın düşman saldırısı yükün yüzde 40 kadarını alır, kalanı yok eder; varış ablukası bekletir, 180 günde kaybettirir; açılırsa tek teslim
+  ↳ {"once":["delivered","Varış limanına ulaştı",3,80,0],"baska":["delivered","Varış limanına ulaştı",4,80,0],"yok":["destroyed","Liman erişimi kapalı · Orrdex · açık alternatif yok · 180 gün sonra kargo kaybedildi",3,0,24],"iptal":[true,0,0,0]}
+✓ BL7 · liman kaybı ve el değiştirme: kalkmadan önce bekler; yolda liman yok olursa alıcının başka limanına normal hatla devam eder, yoksa kaybolur; izinsiz üçüncü sahibe inmez
+  ↳ {"s":true,"yol":[0,24],"var":[true,"delivered"],"takas":[20,40,[false,true]]}
+✓ BL8 · hediye: aynı kargo yolu, ilişki yalnız varışta; takasta karşı mal normal hattan gider
+✓ BL9 · kayıt: hazırlık, seyir, varış ve bitişte N=R=R2; bozuk ya da sahte kayıt reddedilir
+✓ BL10 · normal ticarete etkisi yok: BB2 benimsemek olağan konvoyun yolunu, süresini, bedelini ve RNG sırasını değiştirmez
+GEÇEN: 10 KALAN: 0
+✓ H1 · misafir: host önizlemesi mesafe, süre, bedel, kapasite verir; teklif → host onayı → tek yükleme, tek teslim
+✓ H2 · sahte ya da yetkisiz emir iz bırakmaz: BB2 olmayan C, yabancı çıkış, bilinmeyen liman, bozuk dim, eklenmiş bedel / süre, aşırı yük, karşı taraf adına istek
+✓ H3 · hediye ve ayna: misafir hediyesi hat dışı gider; ekran kutusu host yanıtını bekler; üçüncü taraf ne konvoyu ne bedeli görür; C'nin ekranında seçenek yok
+✓ H4 · paket: yoldaki boyutsal yük yeni host'ta aynı günde, aynı stokla biter; bozuk konvoy paketi reddedilir
+GEÇEN: 4 KALAN: 0

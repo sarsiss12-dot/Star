@@ -1,0 +1,7 @@
+'use strict';
+/* node dogal-firsat.cjs <Save8> — salt okunur: gerçek galakside D, tanışan devletlerin birbirini tanıdığı liman çiftleri, 2 D içindeki pay ve normal hatla süre kıyası (40 Mineral). BB2 koşulları aranmaz; yalnız coğrafya. */
+const {runtime}=require('../../tests/helpers/runtime'),h=runtime({root:require('path').resolve(__dirname,'../..')});h.sb.s=require('fs').readFileSync(process.argv[2],'utf8');
+console.log(h.run(`(()=>{if(!deserialize(s))throw Error('kayıt');const once=serialize(),rng=RND_STATE,L=G.emps.filter(e=>!e.dead&&!e.wild&&!e.crisisSide),D=cultureWarpUnit(L[0]);let cift=0,yakin=0,yok=0,hizli=0;const kaz=[];
+ for(const a of L)for(const b of L){if(a===b||Commerce.pairGate(a,b,true))continue;for(const x of Commerce.terminals(a))for(const y of Commerce.terminals(b)){const s=x.id??x,t=y.id??y;if(!Commerce.identifiedPort(a,G.sys[t],b)||!Commerce.identifiedPort(b,G.sys[s],a))continue;cift++;
+  const d=dist(G.sys[s],G.sys[t])/D;if(d>2||cultureHdEnd(a,b,s)||cultureHdEnd(a,b,t))continue;yakin++;const v=cultureHdView(a,b,s,t,'min',40);if(v.normal===null)yok++;else{const f=v.normal-v.eta;kaz.push(f);if(f>0)hizli++;}}}
+ kaz.sort((p,q)=>p-q);return JSON.stringify({sistem:G.sys.length,gun:G.day,D:+D.toFixed(1),normalGunD:+(D/Commerce.speed).toFixed(1),boyutsalGunD:12,taninanCift:cift,ikiDicinde:yakin,normalHatYok:yok,boyutsalHizli:hizli,kazancGun:kaz.length?[kaz[0],kaz[kaz.length>>1],kaz.at(-1)]:null,saltOkunur:serialize()===once&&RND_STATE===rng});})()`));

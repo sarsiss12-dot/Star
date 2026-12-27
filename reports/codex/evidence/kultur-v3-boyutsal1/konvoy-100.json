@@ -1,0 +1,28 @@
+{
+ "kayit": "c100.save",
+ "konvoy": 64,
+ "gun": 8,
+ "kollar": {
+  "yok": {
+   "medyanMs": 0.03,
+   "rota": 0,
+   "canli": 0
+  },
+  "normal": {
+   "medyanMs": 170.93,
+   "rota": 0,
+   "canli": 64
+  },
+  "boyutsal": {
+   "medyanMs": 170.94,
+   "rota": 0,
+   "canli": 64
+  }
+ },
+ "NRR2": [
+  "85c4ae2df46066cc:1939244941:64",
+  "85c4ae2df46066cc:1939244941:64",
+  "85c4ae2df46066cc:1939244941:64"
+ ],
+ "esit": true
+}

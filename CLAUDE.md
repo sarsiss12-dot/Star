@@ -2,7 +2,14 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-KALİTE.1 (sb1 kimliği, yayın yok; 27 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-BOYUTSAL.1 (sb1 kimliği, yayın yok; 27 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-BOYUTSAL1-SONUC.md`, devir `-DEVIR.md` (P2 portal devri). Dal `codex/stars-kultur-v3-boyutsal1`, taslak PR #140 dalına. BB2 açık (62/77).
+- `economy.js` `cultureHd*`: tek seferlik kargo bacağı `dim:true` + `fuel`, konvoyda `dim` = seyir günü (inişte 0). Bedel / süre yalnız host'ta `cultureHdPlan`; istemci yalnız `dim` gönderir (`hdQuote` önizleme). Kayıt bedeli haritadan yeniden hesaplar: oyun içinde `sys.lanes` değiştiren kod D'yi (`cultureWarpUnit`) bozar. Ayna denetimi `cultureHdMirror` (`S.on` ya da `S.building`; ilk kurulumda `on` kapalı).
+- Fikstürde D = 90, gerçek kayıtta 369–417: hız kıyasını `research/kultur-v3-boyutsal1/hat-kiyas.cjs 400` ve `dogal-firsat.cjs` ile yap.
+- Test: `node tests/kultur_v3_boyutsal1_test.js` (10), `_mp_test.js` (4), `browser-kultur-v3-boyutsal1-sp.cjs` (10), `MP8_KV_HD=1 MP8_SCEN=KV` (KV11). Sırada P2 Portal Gemisi; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-KALİTE.1 (sb1 kimliği, yayın yok; 27 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-KALITE1-SONUC.md`, devir `-DEVIR.md`, portal `KULTUR-V3-PORTAL-TASARIM-KARARI.md` (kalıcı, herkese açık; BB4 ve BB2 kilitli, motor yok). Dal `codex/stars-kultur-v3-kalite1`, taslak PR #140, #139 dalına (KALİTE.0: ET2 aylık tedarik).
 - İmtiyaz: `kira` kaydında `b/pay/ucret` (yoksa eski kira), `cultureConcession`, sözleşme `c.imt=[kiracı, no]`, konvoy `v.imt`, yükleme kapısı `cultureCargoHalt`. Aracılık: `araci_oner` → `araci` (depo `d`; `culturePledgeOpen/Close` yalnız yüklemede açar, `cultureConvoyDone` depoya alır, `cultureBrokerFree` bir kez iade eder), sözleşme `Commerce.concessionWith` ile imzalanır. İş kaydında `q/p/e/vic` alan adları ayrılmıştır.
