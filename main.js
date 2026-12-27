@@ -504,6 +504,8 @@ Object.assign(SHIPS,{
  dro:{n:'Drone Ana Gemisi',ab:'DRO',rng:0,hull:300,sh:90,dmg:0,spd:1.9,cost:{ala:460,min:260},up:45,upA:6,rol:'destek',sz:4,days:180,culture:'BS1'},
  sen:{n:'Sentetik Muhafız Gemisi',ab:'SEN',rng:0,hull:280,sh:110,dmg:0,spd:2.4,cost:{ala:260,min:190},up:24,upA:4,rol:'destek',sz:3,days:135,culture:'BS3'},
  ksg:{n:'Kuşatma Gemisi',ab:'KSG',rng:0,hull:260,sh:80,dmg:0,spd:2,cost:{ala:170,min:170},up:28,upA:4,rol:'destek',sz:3,days:150,culture:'AT1'},
+ /* BB4: tek kullanımlık. cost = özel materyal açık, costOff = kapalı dünya; bedeller ve 300 gün GEÇİCİ (KULTUR-V3-BOYUTSAL2-SONUC). */
+ por:{n:'Boyutsal Portal Gemisi',ab:'POR',rng:0,hull:420,sh:140,dmg:0,spd:1.4,cost:{min:2400,ala:1500,ene:3000,nul:20,aet:20},costOff:{min:3600,ala:2400,ene:6000},up:90,upA:10,rol:'destek',sz:5,days:300,culture:'BB4'},
  tem:{n:'Ticaret Temsilcisi',ab:'TEM',rng:0,hull:120,sh:30,dmg:0,spd:2.6,cost:{min:120,ala:75},up:3,rol:'destek',sz:1,days:90,culture:'ET0'}
 });
 SHIPS.esk={n:'Taarruz Eskortu',ab:'ESK',rng:1,hull:120,sh:30,dmg:32,spd:3.3,cost:{ala:64},up:13.8,upA:1.5,rol:'sav',sz:2,tech:'x_assault'};
@@ -3002,6 +3004,7 @@ function setupGame(cfg){
   if(typeof GalacticNews!=='undefined')G.news=GalacticNews.empty();
   if(typeof DiplomaticInbox!=='undefined')G.diplomaticInbox=DiplomaticInbox.empty();
   if(typeof RemoteConstruction!=='undefined')G.construction=RemoteConstruction.empty();
+  delete G.portals;
   if(typeof Commerce!=='undefined')G.commerce=Commerce.empty();
   if(cfg.anomalies==='normal')delete cfg.anomalies;   /* SAHA-ENTEGRE.0: varsayılan kayda yazılmaz (Save8 aynı) */
   G.cfg = cfg.strategic===false?cfg:{...cfg,strategic:true};
@@ -3555,6 +3558,8 @@ function fleetStatus(f){
   if (!f.ships.length)             return {t:'YOK',     c:'id'};
   if (f.combat)                    return {t:'ÇATIŞMA', c:'ft'};
   if (f.mv?.warp)                  return {t:'WARP ' + Math.max(1,Math.ceil((1-f.mv.t)*f.mv.warp)) + 'g', c:'go', d:G.sys[f.mv.to]?.name||''};
+  if (f.mv?.portal)                return {t:'PORTAL GEÇİŞİ', c:'go', d:pSeen(G.sys[f.mv.to])?G.sys[f.mv.to].name:'Bilinmeyen sistem'};
+  const prep = culturePortalJob(f);if (prep) return {t:'PORTAL HAZIRLIĞI ' + Math.ceil(prep.left) + 'g', c:'wk', d:G.sys[prep.y].name};
   if (f.surv > 0)                  return {t:'TARIYOR ' + Math.ceil(f.surv) + 'g', c:'wk'};
   if (f.ord && f.ord.t === 'kol'){
     const nm = G.sys[f.ord.s] ? G.sys[f.ord.s].name : '';
@@ -4419,7 +4424,7 @@ function fleetRemovalRecord(f,reason,replacement,detail){
 }
 function cleanFleetJournal(raw){
   if(!Array.isArray(raw))return undefined;
-  const reasons=['merge','split','combat','attrition','disband','colonization','radiation','rule','empty-cleanup'];
+  const reasons=['merge','split','combat','attrition','disband','colonization','radiation','rule','empty-cleanup','portal'];
   return raw.slice(-256).filter(r=>r&&Number.isSafeInteger(r.id)&&r.id>0&&Number.isFinite(r.day)&&Number.isInteger(r.owner)&&G.emps[r.owner]&&
     Number.isSafeInteger(r.fleet)&&r.fleet>=0&&reasons.includes(r.reason)&&Number.isInteger(r.sys)&&Number.isFinite(r.power)&&r.power>=0&&
     Number.isInteger(r.ships)&&r.ships>=0&&r.ships<=100000&&r.classes&&typeof r.classes==='object'&&!Array.isArray(r.classes)&&
@@ -4897,7 +4902,7 @@ function stepFleets(dt){
       const a = G.sys[f.mv.from], b = G.sys[f.mv.to];
       // Kapı kenarının yol bulmadaki 0.1 maliyeti hareket için de geçerli.
       const len = f.mv.gate ? .1 : Math.max(.1,dist(a,b));
-      f.mv.t += f.mv.warp ? dt/f.mv.warp : fleetSpeed(f)*dt/len;   /* BB0: sabit süreli hat dışı bacak */
+      f.mv.t += f.mv.warp ? dt/f.mv.warp : f.mv.portal ? dt : fleetSpeed(f)*dt/len;   /* BB0: sabit süreli hat dışı bacak */
       if (f.mv.t >= 1){
         if (f.mv.warp && cultureWarpLand(f)) continue;
         f.sys = f.mv.to;
@@ -4910,7 +4915,8 @@ function stepFleets(dt){
         if (!f.ships.length) continue;
         arrive(f, G.sys[f.sys]);
       } else {
-        f.x = lerp(a.x,b.x,f.mv.t); f.y = lerp(a.y,b.y,f.mv.t);
+        const at = f.mv.portal ? 0 : f.mv.t;   /* BB4: portaldaki filo haritada yol almaz; 1 gün sonra çıkıştadır */
+        f.x = lerp(a.x,b.x,at); f.y = lerp(a.y,b.y,at);
         f.sys = -1;
         if(oldSensorSys>=0&&sensorShareActive(G.p,G.emps[f.e]))sharedSensorsMoved=true;
       }
@@ -9344,7 +9350,7 @@ function serialize(){
        sınırı 5212'ye düşüp 30 sistemi ERİŞİLEMEZ yapıyordu.
        v8 KALIR — ek alan, okunamadığında deterministik olarak
        yeniden türetilir. */
-    W:G.W, H:G.H, ...(G.fleetJournal?.length?{fleetJournal:G.fleetJournal}:{}), warLedger:G.warLedger, settlements:G.settlements, jointOps:G.jointOps,
+    W:G.W, H:G.H, ...(G.fleetJournal?.length?{fleetJournal:G.fleetJournal}:{}), ...(G.portals?.length?{portals:G.portals}:{}), warLedger:G.warLedger, settlements:G.settlements, jointOps:G.jointOps,
     viewPrefs:{federations:FED_LINKS_ON,alliances:ALLY_LINKS_ON,wars:WAR_LINKS_ON,dismissedBattles:cleanBattleDismissals(G.dismissedBattleReports)},
     /* FAZ 85A: politik küresel durum tek alt nesnede */
     world: serializePoliticalWorld(),
@@ -9747,6 +9753,7 @@ function applySaveData(d){
      ÖNCE (bildirim payload'ları sistem/devlet referansı çözebilsin),
      her ikisi de türetilmiş durumdan ve gerçek tikten ÖNCE. */
   G.fleetJournal=cleanFleetJournal(d.fleetJournal);
+  if(d.portals)G.portals=d.portals.map(p=>({...p}));else delete G.portals;
   G._loadSimInfo = restoreSimulationWorld(d.simulation, d.v);
   for(const s of G.sys){
     const row=d.sys[s.id],legacy=s.built?.notron_kale!==undefined;

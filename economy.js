@@ -974,7 +974,7 @@ function shipBuildAccess(e, cls){
   if (!d) return {ok:false, why:'Bilinmeyen gemi'};
   if(d.strategic&&!G.cfg.strategic)return {ok:false,why:'Bu kayıt stratejik üretim içermiyor'};
   if (d.crisisOnly && !e.crisisSide) return {ok:false, why:'Yalnız kriz tarafı üretebilir'};
-  if (d.culture){const why=cultureStructIssue(e,d.culture)||(cls==='den'&&!cultureOps(e,'tek').length?'Saha Kırıcı araştırması gerekli':'');if(why)return {ok:false,why};}
+  if (d.culture){const why=cultureStructIssue(e,d.culture)||(cls==='den'&&!cultureOps(e,'tek').length?'Saha Kırıcı araştırması gerekli':cls==='por'?culturePortalYardIssue(e):'');if(why)return {ok:false,why};}
   if (d.tech && !(e.techs && e.techs[d.tech]))
     return {ok:false, why:'Araştırma gerekli: ' + (TECHS[d.tech] ? TECHS[d.tech].n : d.tech)};
   if(cls==='hzir'&&!e.techs.m_zirhli)return {ok:false,why:'Araştırma gerekli: '+TECHS.m_zirhli.n};
@@ -998,7 +998,8 @@ function shipCost(e, cls){
   let disc = (cls === 'kol') ? (1 + e.mods.colCost) : 1;
   /* FAZ 54: Kriz Hazırlığı tasarısı gemi maliyetini düşürür */
   disc *= (1 + ((e.mods && e.mods.shipCost) || 0));
-  for (const r in d.cost) out[r] = isStrategicResource(r)?d.cost[r]:Math.max(1,Math.round(d.cost[r]*disc));
+  const base = d.costOff&&!G.cfg.strategic?d.costOff:d.cost;   /* BB4: özel materyal kapalı dünyada olağan kaynakla daha pahalı karşılık */
+  for (const r in base) out[r] = isStrategicResource(r)?base[r]:Math.max(1,Math.round(base[r]*disc));
   return out;
 }
 function hasYard(sys){
@@ -4996,7 +4997,7 @@ const CULTURE_NODES=[
  ["BB1","bilim","BB","zorunlu","Boyutsal Gözlem",75,3,["BB0"],"360 M/110 A Boyutsal Gözlem İstasyonu, 10 ay/12 E. Hedef Ölç kendi veya izinli gözlem alanında 15 gün/45 E. Geçerli ölçüm görünür iniş penceresi verir."],
  ["BB2","bilim","BB","zorunlu","Boyutsal Lojistik",105,6,["BB0"],"Boyutsal Sevkiyat: kendi limanından bildiğin ve izinli bir yabancı limana hat dışı tek yük. En çok 2 D, 12 gün/D. Bedel 30 E + yük ve mesafeyle artan E, yüklemede bir kez."],
  ["BB3","bilim","BB","istege","Warp Kalibrasyonu",65,3,["BB0"],"950 B + Warp Drive ile ileri ayar. Seyir Profili seçeneklerinden menzil 2,5 D veya enerji katsayısı %15 düşük. Komuta başına seçim, iki avantaj birlikte çalışmaz."],
- ["BB4","bilim","BB","nihai","Boyutsal Portal Gemisi",300,18,["BB1","BB2"],"Tasarım taslağı, henüz açılmadı. Pahalı, tek kullanımlık Portal Gemisi iki bilinen sistem arasında kalıcı ve iki yönlü bir portal açar. Portal herkese açıktır, kapanmaz; olağan erişim ve savaş kuralları geçerlidir. Bedel ve süre pilotta dengelenecek."],
+ ["BB4","bilim","BB","nihai","Boyutsal Portal Gemisi",300,18,["BB1","BB2"],"Pahalı, tek kullanımlık Boyutsal Portal Gemisi iki bilinen sistem arasında 45 günde kalıcı ve iki yönlü bir portal açar. Portal herkese açıktır ve kapanmaz. Olağan erişim ve savaş kuralları geçerlidir."],
  ["BE0","bilim","BE","uzmanlik","Egzotik Fizik",90,6,["B1"],"Tekillik Laboratuvarı 430 M/150 A, 12 ay/14 E. 1.550 B ile Alan Ölç. Bir sistemde yasal fiziksel alan deney yerini rezerve eder, anında hasar yok."],
  ["BE1","bilim","BE","zorunlu","Egzotik Madde Döngüsü",75,3,["BE0"],"Depolama Kipi ve İleri Reaktör 450 M/170 A, 12 ay. Bir kip, 50 E/15 M başına bir alan yükü partiler. Stratejik ON'da 1 AE veya 1 N ek girdi siparişe göre."],
  ["BE2","bilim","BE","zorunlu","Saha Kırıcı",105,6,["BE0"],"1.850 B özel teknoloji, 320 A/200 M/120 gün deney gemisi, 30 E+4 A/ay. Alan Yayıcı Kur, 90 E ve bir yük, 20 gün. Bir sistemde kalkan toparlanması veya sensör açıklığı kiplerinden biri."],
@@ -5110,6 +5111,7 @@ const CULTURE_LIVE={
  BB1:'Boyutsal Gözlem İstasyonu kurulabilir. Hedef Ölç, 15 günde hedefi ölçer; 60 gün boyunca canlı görüş olmadan da oraya warp başlatılır. 45 Enerji.',
  BB2:'Boyutsal Sevkiyat: tek seferlik kargo ya da hediye, hiperyol olmadan kendi limanından en çok 2 D uzaktaki bildiğin yabancı bir limana gider. Warp Drive ve Navigasyon Merkezi gerekir. En az 30 Enerji; yük ve mesafeyle artar.',
  BB3:'Warp kalibrasyonu 950 Bilim. Her seferde uzun menzil ya da düşük enerji profili seçilir; ikisi birlikte çalışmaz.',
+ BB4:'Boyutsal Portal Gemisi üretilebilir (Warp Drive ve Navigasyon Merkezi gerekir). Gemi 45 günde bulunduğu sistemle bildiğin başka bir sistem arasında kalıcı portal açar ve bu işte harcanır. Mesafe sınırı yok. Portalı bütün devletler kullanabilir; filolar geçişi elle başlatır. Otomatik rota, konvoy ve rakip devlet kullanımı henüz yok.',
  BE3:'Alan Perdesi Tesisi kurulabilir. Perdeyi Dengele, 60 gün boyunca o sistemdeki kolonilerini düşman Alan Yayıcısına karşı korur. 45 Enerji.',
  D1:'Ortak Gündem: sen ve iki devlet saldırmazlık ya da ticaret anlaşmasını birlikte imzalar. İki devlet ayrı yanıt verir. 12 Etki ve bir elçi.',
  DA0:'Arabulucu Masası: bildiğin bir savaşın iki tarafına barış ya da statüko önerirsin. 30 Etki, 60 gün ve bir elçi.',
@@ -5135,7 +5137,6 @@ const CULTURE_LOCKED=(()=>{
  put('Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok','DH3');
  put('Konvoya saldıranlar hedef seçerken sahte işareti okumuyor; işaretin etkisi olmazdı','SH3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
- put('Kalıcı portal tasarlandı; motoru, haritası ve gemisi henüz yapılmadı','BB4');
  put('Sentezler sonraki fazda',...Array.from({length:15},(_,i)=>'X'+String(i+1).padStart(2,'0')));
  return out;
 })();
@@ -5420,6 +5421,7 @@ function cultureWorkTick(e,st,dt){
 function cultureEnvelopeIssue(d){
  const on=d.cfg.culture;
  if(on!==undefined&&typeof on!=='boolean')return 'cfg.culture';
+ const gate=culturePortalEnvelopeIssue(d,on===true);if(gate)return gate;
  for(const f of d.fl)for(const sh of f.ships||[])if(sh&&sh.mod!==undefined&&(on!==true||sh.mod!==1&&sh.mod!==2||sh.c!=='ins'))return 'fl.ships.mod';
  for(const f of d.fl)if((f.mv?.warp!==undefined&&(on!==true||!(f.mv.warp>0&&f.mv.warp<=120)||!(f.mv.t>=0)||!d.sys[f.mv.from]||!d.sys[f.mv.to]))||f.warpT!==undefined&&(on!==true||!Number.isFinite(f.warpT))||f.droT!==undefined&&(on!==true||!Number.isFinite(f.droT))||f.droK!==undefined&&(on!==true||!(Number.isInteger(f.droK)&&f.droK>0&&f.droK<=6)))return 'fl.culture';
  for(const s of d.sys)for(const q of s.q||[])if(q&&q.havuz!==undefined&&(on!==true||q.havuz!==true))return 'sys.q.havuz';
@@ -6939,4 +6941,80 @@ CULTURE_OPS.bastir={n:'Sinyal Bastır',did:'Sinyal bastırılıyor',d:'20 gün b
  opts:e=>[...new Set(G.fleets.filter(f=>f.e===e.id&&f.sys>=0&&cultureSilentShip(f)).map(f=>f.sys))].slice(0,16).map(s=>[G.sys[s].name,[s]]),
  why:(e,[s,o,y])=>!cultureBuilt(e,s,'izleme_dizi')?'Çalışan İzleme Dizisi yok':!cultureAlive(G.emps[o])||!e.war?.[o]?'Savaştığın bir devlet seç':!G.sys[y]||!G.fleets.some(f=>f.e===e.id&&f.sys===y&&cultureSilentShip(f))?'Sızma Geminin bulunduğu bir sistem seç':cultureArrayBusy(e),
  run(e,[s,o,y]){cultureOpAdd(e,{t:'bastir',s,y,e:o,left:20});}};
+/* ═══ KÜLTÜR-V3-BOYUTSAL.2 (BB4) — kalıcı portal ═══
+   G.portals = [{id,a,b,d}]: sahipsiz, kapanmaz, iki yönlü; a<b, id = sıra (silinmediği için sabit), d = açılış günü. Liste yalnız ilk portalda yazılır.
+   sys.lanes, yıldız kapıları, warp ve boyutsal sevkiyat bu listeyi okumaz: otomatik rota, konvoy, ikmal ve AI portal kullanmaz (P3).
+   Hazırlık açanın culture.ops kaydıdır {t:'portal',f:filo,s:giriş,y:çıkış,left}; geçiş filonun tek bacağıdır f.mv.portal = id (1 gün). */
+const CULTURE_PORTAL={days:45,ship:'por'};
+const culturePortals=()=>G.portals||CULTURE_NONE;
+const culturePortalPair=(a,b)=>culturePortals().find(p=>p.a===a&&p.b===b||p.a===b&&p.b===a);
+const culturePortalAt=sid=>culturePortals().filter(p=>p.a===sid||p.b===sid);
+const culturePortalExit=(p,sid)=>p.a===sid?p.b:p.a;
+const culturePortalShip=f=>!!f&&f.ships.some(s=>s.c===CULTURE_PORTAL.ship&&s.busy===undefined);
+const culturePortalJob=f=>f&&G.emps[f.e]?.culture?.ops?cultureOps(G.emps[f.e],'portal').find(w=>w.f===f.id):undefined;
+function culturePortalYardIssue(e){ return !cultureWarpHas(e,'warp')?'Önce Warp Drive araştırılmalı':!cultureSites(e,'nav_merkez').length?'Çalışan Navigasyon Merkezi yok':''; }
+/* Misafir yalnız gördüğü sistemin güncel sahibini bilir; gerisine host karar verir. */
+const culturePortalClosed=(e,s)=>(!cultureMirror()||pVis(s))&&!canEnter(e,s);
+/* Süren hazırlıklar: herkese açık uyarı yalnız iki uç ve kalan gündür; açan devlet ve gemi yazılmaz. */
+function culturePortalPreps(){
+ if(!cultureOn())return CULTURE_NONE;
+ if(cultureMirror())return G.p?.mpPortalPrep||CULTURE_NONE;
+ const out=[];for(const e of G.emps)if(!e.dead&&e.culture?.ops)for(const w of e.culture.ops)if(w.t==='portal'&&cultureFleet(e,w.f))out.push([w.s,w.y,Math.ceil(w.left)]);
+ return out;
+}
+const culturePortalName=(e,id)=>G.sys[id]?.seen.includes(e.id)?G.sys[id].name:'Bilinmeyen sistem';
+function culturePortalTell(e,w,title,sub){
+ for(const id of new Set([e.id,G.sys[w.s].owner,G.sys[w.y].owner])){const o=G.emps[id];if(o&&!o.dead)cultureNote(o,'culture-portal:'+o.id+':BB4:'+title.slice(0,8)+':'+w.s+':'+w.y+':'+Math.floor(G.day),title+': '+culturePortalName(o,w.s)+' ↔ '+culturePortalName(o,w.y),sub);}
+}
+CULTURE_JOBS.portal={n:'Portal hazırlığı',node:'BB4',v:(w,x)=>x.int(w.f)&&x.sys(w.s)&&x.sys(w.y)&&w.s!==w.y&&w.left>0&&w.left<=CULTURE_PORTAL.days,
+ lost(e,w){const f=cultureFleet(e,w.f);
+  return !culturePortalShip(f)?'Portal Gemisi filodan ayrıldı ya da yok edildi.':f.sys!==w.s||f.mv||f.path.length?'Filo giriş sisteminden ayrıldı. Gemi duruyor.':
+   culturePortalPair(w.s,w.y)?'Bu iki sistem arasında başka bir portal açıldı. Gemi duruyor.':!canEnter(e,G.sys[w.s])||!canEnter(e,G.sys[w.y])?'İki uçtan birine geçiş iznin kalmadı. Gemi duruyor.':null;},
+ wait:(e,w)=>cultureFleet(e,w.f).combat>0||G.sys[w.s].cr>0,
+ done(e,w){const f=cultureFleet(e,w.f),list=G.portals||(G.portals=[]);
+  list.push({id:list.length+1,a:Math.min(w.s,w.y),b:Math.max(w.s,w.y),d:Math.floor(G.day)});
+  if(f.ships.length===1)fleetLost(f,'portal');f.ships.splice(f.ships.findIndex(s=>s.c===CULTURE_PORTAL.ship&&s.busy===undefined),1);if(!f.ships.length)G.fleets=G.fleets.filter(x=>x!==f);
+  culturePortalTell(e,w,'Portal açıldı','Portal kalıcıdır ve bütün devletler kullanabilir.');
+  if(typeof GalacticNews!=='undefined')GalacticNews.emit({category:'territory',scope:'public',empires:[],key:'portal:'+list.length,important:true,title:'Kalıcı portal açıldı',text:'İki sistem arasında kalıcı bir portal açıldı. İki ucu haritada görünür ve bütün devletler kullanabilir.'});},
+ text:(e,w)=>'Portal hazırlığı: '+G.sys[w.s].name+' ↔ '+G.sys[w.y].name+' · '+Math.ceil(w.left)+' gün'};
+/* Filo bulunduğu sistemde boşta mı: hazırlık ve geçiş aynı kapıyı kullanır */
+function culturePortalIdle(e,f){
+ return !f||f.e!==e.id?'Kendi filonu seç':f.mv||f.sys<0?'Filo yolda':f.combat||f.retreating||G.sys[f.sys].cr>0?'Filo çatışma bölgesinde':
+  !cultureIdle(f)||f.surv>0||f.ord||hasShipment(f)||f.ships.some(s=>s.busy!==undefined)?'Filonun süren bir işi var':culturePortalJob(f)?'Filo portal hazırlığında':null;
+}
+function culturePortalIssue(e,f,to){
+ const s=G.sys[to],why=culturePortalIdle(e,f);
+ return why||(!culturePortalShip(f)?'Filoda Boyutsal Portal Gemisi yok':!s||to===f.sys?'Çıkış için başka bir sistem seç':!s.seen.includes(e.id)?'Çıkış, bildiğin bir sistem olmalı':
+  culturePortalPair(f.sys,to)?'Bu iki sistem arasında zaten portal var':culturePortalClosed(e,G.sys[f.sys])?G.sys[f.sys].name+' sahibinden geçiş iznin yok':culturePortalClosed(e,s)?s.name+' sahibinden geçiş iznin yok':null);
+}
+CULTURE_OPS.portal_ac={n:'Portal Aç',did:'Portal hazırlığı başladı',d:'Gemi 45 gün yerinde kalır, sonra harcanır. Ek bedel yok.',node:'BB4',adds:true,none:'Haritada Portal Gemisini seç; sağ paneldeki Portal Aç ile çıkışı işaretle',
+ groups:()=>[],why:(e,[id,to])=>culturePortalIssue(e,cultureFleet(e,id),to),
+ run(e,[id,to]){const f=cultureFleet(e,id),w=cultureOpAdd(e,{t:'portal',f:id,s:f.sys,y:to,left:CULTURE_PORTAL.days});cancelExploration(f);pauseFleetDefense(f);culturePortalTell(e,w,'Portal hazırlanıyor',CULTURE_PORTAL.days+' gün sonra iki sistem arasında kalıcı portal açılacak.');}};
+CULTURE_OPS.portal_iptal={n:'Hazırlığı İptal Et',did:'Portal hazırlığı iptal edildi',why:(e,[id])=>culturePortalJob(cultureFleet(e,id))?null:'Süren portal hazırlığı yok',
+ run(e,[id]){const w=culturePortalJob(cultureFleet(e,id));cultureOpEnd(e,w);culturePortalTell(e,w,'Portal hazırlığı durdu','Portal açılmadı.');}};
+/* Geçiş hakkı kültür istemez; silahlı filo olağan sınır kuralına uyar. Çıkışta geri sekme yok: filo olağan varışla iner. */
+CULTURE_OPS.portal_gec={n:'Portal Geçişi',did:'Filo portala girdi',
+ why(e,[id,pid]){const f=cultureFleet(e,id),p=culturePortals()[pid-1],why=culturePortalIdle(e,f);
+  return why||(!p||p.a!==f.sys&&p.b!==f.sys?'Filo bu portalın ucunda değil':fleetNeedsPass(f)&&culturePortalClosed(e,G.sys[culturePortalExit(p,f.sys)])?'Çıkış sisteminin sahibinden geçiş iznin yok':null);},
+ run(e,[id,pid]){const f=cultureFleet(e,id),to=culturePortalExit(culturePortals()[pid-1],f.sys);
+  cancelExploration(f);delete f.stalled;delete f._stallSaid;delete f.jointPlan;delete f.jointHoldUntil;pauseFleetDefense(f);if(typeof RemoteConstruction!=='undefined')RemoteConstruction.manual(f);
+  f.path=[to];f.mv={from:f.sys,to,t:0,portal:pid};f.sys=-1;   /* emir anında yolda: duraklatılmış oyunda da bölünemez, birleştirilemez */
+  if(sensorShareActive(G.p,e))refreshSharedVision();}};
+/* Kayıt: liste biçimi, benzersiz çift ve yoldaki filonun gerçek portalı */
+function culturePortalEnvelopeIssue(d,on){
+ const P=d.portals,int=v=>Number.isSafeInteger(v)&&v>=0;
+ if(P!==undefined){
+  if(!on||!Array.isArray(P)||!P.length)return 'portals';
+  const pairs=new Set();
+  for(let i=0;i<P.length;i++){const p=P[i];
+   if(!p||typeof p!=='object'||Object.keys(p).sort().join()!=='a,b,d,id'||p.id!==i+1||!int(p.a)||!int(p.b)||p.a>=p.b||p.b>=d.sys.length||!int(p.d)||p.d>d.day||pairs.has(p.a+':'+p.b))return 'portals['+i+']';
+   pairs.add(p.a+':'+p.b);}
+ }
+ for(const f of d.fl){const m=f.mv;if(!m||m.portal===undefined)continue;
+  const p=int(m.portal)?P?.[m.portal-1]:null;
+  if(!p||!(m.from===p.a&&m.to===p.b||m.from===p.b&&m.to===p.a)||!(m.t>=0&&m.t<1)||m.warp!==undefined||m.gate!==undefined||f.sys!==-1)return 'fl.portal';}
+ return null;
+}
+/* END KÜLTÜR-V3-BOYUTSAL.2 */
+
 /* END KÜLTÜR-V3-AĞAÇLAR-3 */
