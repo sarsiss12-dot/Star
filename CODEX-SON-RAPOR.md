@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.1 · ET0 liman imtiyazı (anlaşmasız sürekli hat, gerçek liman ücreti), ET1 Ticaret Merkezi (alım, depo, yeniden satış) ve kalıcı Portal Gemisi tasarım kararı. Taslak PR #139 dalına, yayın yok. Sonuç KISMEN: denge ve saha açık; portal ve BB2 kilitli.](reports/codex/KULTUR-V3-KALITE1-SONUC.md)
+
 [KÜLTÜR-V3-KALİTE.0 · ET2 aylık fiziksel tedarik, eski fuar kayıtları, kilitli Boyutsal Lojistik ve 77 düğüm denetimi. Sonuç KISMEN. Taslak PR #139.](reports/codex/KULTUR-V3-KALITE0-SONUC.md)
 
 [KÜLTÜR-V3-AĞAÇLAR-3 · Kalan 29 normal düğümün 26'sı gerçek motor etkisiyle açıldı (77'nin 61'i): diplomasi masası, ticaret temsilciliği, kuşatma yükü, uzak destek ateşi, warp, drone ve sessiz filo. BB2, DH3 ve SH3 nedeni yazılı kilitli. Taslak PR #137 dalına, yayın yok. Sonuç KISMEN: teknik kapılar geçti; geçici değerler, denge ve saha açık.](reports/codex/KULTUR-V3-AGACLAR3-SONUC.md)
