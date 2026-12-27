@@ -2,9 +2,13 @@
 
 Son güncelleme 2026-12-27. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.2
+## Güncel geliştirme adayı — SAVAŞ-DAVET-PAKT.0
 
-Taslak PR, #141 dalını (`codex/stars-kultur-v3-boyutsal1`) hedefliyor. BB4 Boyutsal Portal Gemisi açık: iki bilinen sistem arasında kalıcı, herkese açık portal kuruluyor ve filolar elle geçiyor. Otomatik rota, konvoy ve yapay zekâ kullanımı yok. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar geçti; bedel, denge ve saha açık. [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md) · [Devir](reports/codex/KULTUR-V3-BOYUTSAL2-DEVIR.md)
+Taslak PR #143, #142 dalını (`codex/stars-kultur-v3-boyutsal2`) hedefliyor. Hedefle saldırmazlık paktı olan devletler açık ihlal şartıyla savaşa davet edilebiliyor; ceza yalnız gerçek girişte ve bir kez. İki savaş ekranında tek onaylı toplu davet var. Kültür kapalıyken de geçerli. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ bedelleri ve saha açık. [Sonuç](reports/codex/SAVAS-DAVET-PAKT0-SONUC.md) · [Devir](reports/codex/SAVAS-DAVET-PAKT0-DEVIR.md)
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.2
+
+Taslak PR #142, #141 dalını (`codex/stars-kultur-v3-boyutsal1`) hedefliyor. BB4 Boyutsal Portal Gemisi açık: iki bilinen sistem arasında kalıcı, herkese açık portal kuruluyor ve filolar elle geçiyor. Otomatik rota, konvoy ve yapay zekâ kullanımı yok. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar geçti; bedel, denge ve saha açık. [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md) · [Devir](reports/codex/KULTUR-V3-BOYUTSAL2-DEVIR.md)
 
 ## Önceki geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.1
 
