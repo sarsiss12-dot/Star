@@ -1,0 +1,22 @@
+  ↳ {"warp":true,"puan":300,"puanSonra":0,"ay":18,"bedel":{"min":3600,"ene":6000,"ala":2400},"gun":300,"uretim":300,"yer":0,"ac":{},"erken":[],"sonra":[[[1,0,40]],false,0]}
+✓ PT1 · gerçek yol: BB4 puanla 18 ayda benimsenir, gemi tersanede 300 günde bir kez ödenir, portal ek bedelsiz açılır
+✓ PT2 · kilitler ve iki bedel: BB1 + BB2 ister, BB3 istemez; Warp Drive ve Navigasyon Merkezi olmadan üretilmez; özel materyal açıkken Nulllit ve Aether zorunlu
+✓ PT3 · açılış: iki uç aynı adımda, gemi bir kez harcanır, yanındaki filo gemileri kalır; aynı ve ters çift yeniden açılmaz; hat, D ve rota değişmez
+✓ PT4 · iki devlet aynı bağlantıyı ters yönlerden hazırlar: ilk biten açar, ötekinin gemisi durur ve başka hedefe gidebilir
+✓ PT5 · iptal, ayrılma, bölme, birleştirme, gemi kaybı ve iznin bitmesi hazırlığı durdurur; gemi (varsa) kalır, portal açılmaz; çatışma sayacı bekletir
+✓ PT6 · kalıcılık: kurucu elenir, kültürü silinir; portal durur, kapatma komutu yoktur, başka devlet geçer; aynı sistemden dokuz portal çıkar
+✓ PT7 · elle geçiş: kültürsüz, dost, tarafsız ve düşman filo olağan kuralla 1 günde iki yönde geçer; bedel yok, kendiliğinden giriş ve geri sekme yok
+  ↳ ["Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Kendi filonu seç","Kendi filonu seç","Filo çatışma bölgesinde","Filo çatışma bölgesinde","Filonun süren bir işi var","Filonun süren bir işi var","Filonun süren bir işi var","Filo portal hazırlığında","Filo yolda"]
+✓ PT8 · geçersiz geçiş iz bırakmaz: uzak filo, sahte portal, başkasının filosu, yolda, çatışmada, hazırlıkta, işi olan; yolda bölünmez, emir çıkıştan sürer
+✓ PT9 · çıkışta düşman filosu: olağan varış ve gerçek muharebe başlar; filo geri dönmez
+✓ PT10 · kayıt: hazırlık, iptal, açılış, geçiş ve varış anında N = R = R2; tek tüketim ve tek varış; portal olmayan kayıtta alan yazılmaz
+✓ PT11 · bozuk kayıt reddi: kapalı kültür, boş / fazla alanlı liste, sahte uç, ters sıra, çift bağlantı, ileri tarih, sahte geçiş ve hazırlık
+  ↳ {"ulu":{"sistem":100,"D":14.7,"portal":1,"ayni":true,"kayit":null},"s500":{"sistem":500,"D":34.3,"portal":1,"ayni":true,"kayit":null}}
+✓ PT12 · 100 ve 500 sistemde mesafe sınırı yok; portal otomatik rotaya, ikmale, ticaret hattına ve AI hedefine girmez
+GEÇEN: 12 KALAN: 0
+✓ PM1 · misafir hazırlığı: önizleme host kurallarıyla aynı, 45 günü host sayar, aynı emir ikinci iş açmaz, tek tüketim ve tek portal
+✓ PM2 · sahte ya da yetkisiz emir iz bırakmaz: başkasının gemisi, kültürsüz açma, bilinmeyen çıkış, bozuk argüman, açılmamış portal, başkasının hazırlığını iptal
+✓ PM3 · gizlilik: C yalnız iki ucu ve kalan günü bilir; açan devlet, gemi, sistemin gezegeni ve keşfi gelmez; açılınca iki uç ve portal kimliği gelir
+✓ PM4 · kültürsüz C: sivil filo geçer (1 gün, tek varış); silahlı filo sahip izni olmadan giremez, izinle ya da sahipsiz uca geçer; B dönüşte aynı portalı kullanır
+✓ PM5 · paket: süren hazırlık, açık portal ve yoldaki geçiş yeni host'ta aynı biter; sahte portal taşıyan paket reddedilir
+GEÇEN: 5 KALAN: 0

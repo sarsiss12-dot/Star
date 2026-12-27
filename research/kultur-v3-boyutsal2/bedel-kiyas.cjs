@@ -1,0 +1,8 @@
+'use strict';
+/* node bedel-kiyas.cjs <Save8> — salt okunur: yaşayan olağan devletlerin stoğu ve aylık neti; geç oyun varlıkları ve Portal Gemisi bedelinin bu stoklarla kıyası. */
+const {runtime}=require('../../tests/helpers/runtime'),h=runtime({root:require('path').resolve(__dirname,'../..')});h.sb.s=require('fs').readFileSync(process.argv[2],'utf8');
+console.log(h.run(`(()=>{if(!deserialize(s))throw Error('kayıt '+JSON.stringify(saveLoadReject()));const a=serialize(),rng=RND_STATE,L=G.emps.filter(e=>!e.dead&&!e.wild&&!e.crisisSide&&e.colonies.length),keys=['min','ene','ala','etk',...(G.cfg.strategic?STRATEGIC_IDS:[])];
+ const q=(l,p)=>{l=l.slice().sort((x,y)=>x-y);return Math.round(l[Math.floor((l.length-1)*p)]*10)/10;},row=f=>Object.fromEntries(keys.map(k=>{const l=L.map(e=>f(e,k)||0);return [k,[q(l,.25),q(l,.5),q(l,.75),q(l,1)]];}));
+ const cost={Colossus:SHIPS.col_s.cost,HiperkalkanZirhli:SHIPS.hzir.cost,YildizKapisi:STRUCTS.kapi.c,Dyson:STRUCTS.dyson.c,PortalAcik:SHIPS.por?.cost,PortalKapali:SHIPS.por?.costOff};
+ const pay=c=>c&&L.filter(e=>Object.entries(c).every(([r,v])=>(e.res[r]||0)>=v)).length,ay=c=>c&&q(L.map(e=>Math.max(0,...Object.entries(c).map(([r,v])=>{const n=e.inc[r]||0,d=v-(e.res[r]||0);return d<=0?0:n>0?d/n:999;}))),.5);
+ return JSON.stringify({sistem:G.sys.length,yil:G.year,ay:G.month,ozelMateryal:!!G.cfg.strategic,devlet:L.length,stokCeyrekler:row((e,k)=>e.res[k]),aylikNet:row((e,k)=>e.inc[k]),bedel:cost,bugunOdeyebilen:Object.fromEntries(Object.entries(cost).map(([k,c])=>[k,pay(c)])),ortancaBeklemeAy:Object.fromEntries(Object.entries(cost).map(([k,c])=>[k,ay(c)])),saltOkunur:serialize()===a&&RND_STATE===rng});})()`));

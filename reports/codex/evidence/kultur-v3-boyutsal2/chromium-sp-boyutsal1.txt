@@ -1,0 +1,11 @@
+✓ 800x360 Y1 teklif masası: çift seçimi, mesafe / süre / kapasite / bedel / normal hat kıyası; iki dokunuşla seçilir, teklif gerçek konvoy açar ve bir kez teslim eder {"eta":"~12 gün"}
+✓ 800x360 Y2 engeller: enerji yetmezse neden yazar ve düğme kapalı; normal hatta dönülür; BB2 yoksa kilit; BB0 yoksa kutu yok
+✓ 800x360 Y3 hediye: aynı kutu, gerçek dokunuşla gönderilir; Kültür ekranında düğüm açık ve komutu anlatır {"durum":[true,true,74]}
+✓ 800x360 Y4 haritadan liman seçimi boyutsal yükü korur; taslak yoldayken kayıt aynı yükü sürdürür
+✓ 800x360 sayfa hatası yok
+✓ 844x390 Y1 teklif masası: çift seçimi, mesafe / süre / kapasite / bedel / normal hat kıyası; iki dokunuşla seçilir, teklif gerçek konvoy açar ve bir kez teslim eder {"eta":"~12 gün"}
+✓ 844x390 Y2 engeller: enerji yetmezse neden yazar ve düğme kapalı; normal hatta dönülür; BB2 yoksa kilit; BB0 yoksa kutu yok
+✓ 844x390 Y3 hediye: aynı kutu, gerçek dokunuşla gönderilir; Kültür ekranında düğüm açık ve komutu anlatır {"durum":[true,true,74]}
+✓ 844x390 Y4 haritadan liman seçimi boyutsal yükü korur; taslak yoldayken kayıt aynı yükü sürdürür
+✓ 844x390 sayfa hatası yok
+GEÇEN: 10 KALAN: 0

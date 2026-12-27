@@ -1,0 +1,5 @@
+#141 341 7588 105
+aday 343 7606 104
+fark kultur_v3_boyutsal2_mp_test.js None (5, 0)
+fark kultur_v3_boyutsal2_test.js None (12, 0)
+fark ticaret_ag1_test.js (8, 1) (9, 0)

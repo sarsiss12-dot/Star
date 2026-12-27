@@ -2034,7 +2034,7 @@ const UI = {
                  ${satir('Aylık bakım', S.up, '#ff9b3d')}
                  ${S.rol ? `<div class="row"><span>Rol</span><b>${esc(S.rol)}</b></div>` : ''}
                  <div class="ph">MALİYET</div>
-                 ${Object.entries(S.cost||{}).map(([r,v])=>
+                 ${Object.entries(S.costOff&&!G.cfg.strategic?S.costOff:S.cost||{}).map(([r,v])=>
                    `<div class="row"><span>${RES[r].n}</span><b>${v}</b></div>`).join('')}
                </div>
                <div class="mft"><button class="ch" data-a="closem">
@@ -2593,6 +2593,7 @@ const UI = {
       h += `</div>`;
     }
     h += `<div class="row"><span>Hiper yol</span><b>${s.lanes.length} bağlantı</b></div>`;
+    h += this.portalSystemHtml(s);
 
     /* 86E: sağ panel kısa özet; ayrıntılı kararlar tek ilişki sayfasında. */
     if (owner && this.diploKnown(owner.id)){
@@ -3228,7 +3229,7 @@ const UI = {
         const locked = !access.ok;
         const cost = shipCost(e,k);
         const afford = Object.keys(cost).every(r=>e.res[r]>=cost[r]);
-        const missing=d.strategic&&missingStock(e,cost);
+        const missing=(d.strategic||d.costOff)&&missingStock(e,cost);
         h += `<button class="abtn ${locked||!afford?'dis':''}" ${locked||!afford?'disabled':''} data-a="ship" data-hold="ship:${k}" data-x="${s.id}:${k}" title="${esc(locked?access.why:missing?RES[missing].n+' yetersiz':d.n)}">${d.ab}<br>` +
              `<span style="font-size:9px">${locked?'<span style="color:#7d90ad">KİLİTLİ</span>':
                Object.entries(cost).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ')}</span></button>`;
@@ -3370,6 +3371,7 @@ const UI = {
       const pinLabel=pinned?'Hızlı seçimden kaldır':'Hızlı seçime ekle';
       h += `<div class="fleetQuickHead"><div class="ph">${esc(f.name)}</div>${pin?`<button type="button" data-a="fleetQuickPin" data-x="${f.id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}">${pinned?'★':'☆'}</button>`:''}</div>`;
       if(f.ships.some(sh=>sh.c==='ins')&&typeof ArchiveUI!=='undefined')h+=ArchiveUI.construction(f)+this.cultureFleetHtml(f);
+      h+=this.portalFleetHtml(f);
       /* ═══════════════════════════════════════════════════════════
          FAZ 76 — SİSTEM FİLO LİSTESİ (ROSTER)
          Seçili filonun bulunduğu sistemde başka filolar da varsa
@@ -7977,7 +7979,7 @@ const UI = {
        %90'ı aştığında oyuncuyu uyar — inşa yine de yapılabilir,
        ama körlemesine değil. */
     const e = G.p;
-    if(SHIPS[k].strategic){const r=missingStock(e,shipCost(e,k));if(r){say(RES[r].n+' yetersiz','war');return;}}
+    if(SHIPS[k].strategic||SHIPS[k].costOff){const r=missingStock(e,shipCost(e,k));if(r){say(RES[r].n+' yetersiz','war');return;}}
     const kul = (typeof fleetUsage === 'function') ? fleetUsage(e) : 0;
     const kap = Math.max(1, Math.round(e.cap || 1));
     const doluluk = kul / kap;
@@ -10927,10 +10929,10 @@ Object.assign(UI,{
     this._fleetRecoveryCache=null;
     const rows=fleetRecoveryGroups(G.p),g=rows.find(g=>g.id===+id)||rows[0],token=(this._fleetRecoverySeq=(this._fleetRecoverySeq||0)+1);
     const history=(G.fleetJournal||[]).filter(r=>r.owner===0).slice(-32).reverse();
-    if(!g){this.openModal('<div class="mhd">TAKVİYE KURTARMA</div><div class="mbd">Kayıp hedefli sevkiyat / sipariş yok.'+history.map(r=>`<div class="box">Gün ${Math.floor(r.day)} · Filo ${r.fleet}: ${esc(({merge:'Birleşme',split:'Tam ayırma',combat:'Savaşta tam kayıp',attrition:'İkmalsizlik',disband:'Terhis',colonization:'Koloni gemisi kullanıldı',radiation:'Radyasyon',rule:'Oyun kuralı','empty-cleanup':'Boş filo temizliği — önceki neden bilinmiyor'})[r.reason]||r.reason)}${r.detail?' · '+esc(r.detail):''}${r.replacement!==undefined?' → '+r.replacement:''} · ${r.ships} gemi · ${Math.round(r.power)} güç · ${r.jobs} sipariş / ${r.shipments} sevkiyat</div>`).join('')+'</div><div class="mft"><button class="ch" data-a="closem">KAPAT</button></div>');return;}
+    if(!g){this.openModal('<div class="mhd">TAKVİYE KURTARMA</div><div class="mbd">Kayıp hedefli sevkiyat / sipariş yok.'+history.map(r=>`<div class="box">Gün ${Math.floor(r.day)} · Filo ${r.fleet}: ${esc(({merge:'Birleşme',split:'Tam ayırma',combat:'Savaşta tam kayıp',attrition:'İkmalsizlik',disband:'Terhis',colonization:'Koloni gemisi kullanıldı',radiation:'Radyasyon',rule:'Oyun kuralı',portal:'Portal açılışında harcandı','empty-cleanup':'Boş filo temizliği — önceki neden bilinmiyor'})[r.reason]||r.reason)}${r.detail?' · '+esc(r.detail):''}${r.replacement!==undefined?' → '+r.replacement:''} · ${r.ships} gemi · ${Math.round(r.power)} güç · ${r.jobs} sipariş / ${r.shipments} sevkiyat</div>`).join('')+'</div><div class="mft"><button class="ch" data-a="closem">KAPAT</button></div>');return;}
     const choices=G.fleets.filter(f=>f.e===0&&f.ships.length&&!hasShipment(f)).map(f=>({label:'Filo: '+f.name+' (#'+f.id+')',target:{fleet:f.id}}));
     for(const s of G.sys)if(s.owner===0&&s.seen.includes(0))choices.push({label:'Toplanma: '+s.name,target:{sys:s.id}});
-    const last=history.find(r=>r.fleet===g.id),cause=last?({merge:'Birleşme',split:'Tam ayırma',combat:'Savaşta tam kayıp',attrition:'İkmalsizlik',disband:'Terhis',colonization:'Koloni gemisi kullanıldı',radiation:'Radyasyon',rule:'Oyun kuralı','empty-cleanup':'Boş filo temizliği; önceki neden bilinmiyor'})[last.reason]||last.reason:null;
+    const last=history.find(r=>r.fleet===g.id),cause=last?({merge:'Birleşme',split:'Tam ayırma',combat:'Savaşta tam kayıp',attrition:'İkmalsizlik',disband:'Terhis',colonization:'Koloni gemisi kullanıldı',radiation:'Radyasyon',rule:'Oyun kuralı',portal:'Portal açılışında harcandı','empty-cleanup':'Boş filo temizliği; önceki neden bilinmiyor'})[last.reason]||last.reason:null;
     const paid={};for(const {q} of g.jobs)for(const [k,v] of Object.entries(q.paid||{}))if(RES[k]&&Number.isFinite(v)&&v>=0)paid[k]=(paid[k]||0)+v;
     this.openModal(`<div class="mhd">⚠ ANA FİLO BULUNAMADI · #${g.id}</div><div class="mbd">
       <div class="mini">${cause?'Kayıtlı neden: '+esc(cause)+(last.detail?' · '+esc(last.detail):'')+' · Gün '+Math.floor(last.day)+' · '+last.ships+' gemi / '+Math.round(last.power)+' güç.':'Eski filonun kayıp nedeni kayıtta yok; kesin neden bilinmiyor.'} Mevcut gemiler korunur; eski filo yeniden yaratılmaz.</div>
@@ -12037,3 +12039,86 @@ UI.cultureSiteHtml=function(e,s,pl){
   this.cultureRender();
 };})();
 /* END KÜLTÜR-V3-ÇEKİRDEK */
+/* ═══ KÜLTÜR-V3-BOYUTSAL.2 (BB4) — portal ekranı ═══
+   Yalnız görünüm: karar cultureCommand'da. Simge, uyarı ve geri sayım haritanın üstüne ayrı katman olarak çizilir; simülasyonu ve RNG'yi okumaz / yazmaz.
+   Çizim sistem başına tek simgedir (portal sayısı rozet); bağlantı çizgisi yalnız seçilen portal için çizilir. */
+const PortalUI={pick:null,show:null,hits:[],drawn:0,
+ name:id=>pSeen(G.sys[id])?G.sys[id].name:'Bilinmeyen sistem',
+ where(a,b){const x=G.sys[b].x-G.sys[a].x,y=G.sys[b].y-G.sys[a].y;return ['doğu','güneydoğu','güney','güneybatı','batı','kuzeybatı','kuzey','kuzeydoğu'][(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8]+' · '+fmt(Math.round(Math.hypot(x,y)))+' birim';},
+ fleet(){const p=this.pick,f=p&&cultureFleet(G.p,p.f);return f&&culturePortalShip(f)&&f.sys>=0&&!f.mv?f:null;},
+ busy:()=>View.route||View.defensePick||View.claimPick||View.rallyForSys!==undefined||View.rallyFor!==undefined||View.panoptFor!==undefined||View.aimFleet!==undefined,
+ /* uç başına simge: sistem → portal sayısı; liste yalnız büyür */
+ ends(){const P=culturePortals();if(this._p!==P||this._n!==P.length){this._p=P;this._n=P.length;this._m=new Map();for(const p of P)for(const s of [p.a,p.b])this._m.set(s,(this._m.get(s)||0)+1);}return this._m;},
+ start(id){const f=cultureFleet(G.p,id);if(!f)return;this.pick={f:id,to:null};this.show=null;if(!$('modal').classList.contains('hidden'))UI.closeModal();this.bar();},
+ stop(){this.pick=null;$('portalBar')?.remove();},
+ choose(s){const f=this.fleet();if(!f){this.stop();return;}if(s){this.pick.to=s.id;UI.pulse?.(s);}this.bar();},
+ quote(){const p=this.pick;return p&&p.to!==null?cultureOpQuote(G.p,'portal_ac',[p.f,p.to]):{ok:false,why:''};},
+ bar(){const p=this.pick,f=this.fleet();if(!f){this.stop();return;}
+  let b=$('portalBar');if(!b){b=document.createElement('div');b.id='portalBar';b.className='claimBar portalBar';b.setAttribute('role','dialog');b.setAttribute('aria-label','Portal çıkışı seçimi');($('app')||document.body).appendChild(b);}
+  const q=this.quote();
+  b.innerHTML=`<span class="cbTxt" role="status">🌀 ${esc(G.sys[f.sys].name)} → <b>${p.to===null?'çıkışı haritada seç':esc(this.name(p.to))}</b>${p.to!==null&&!q.ok?`<br><span class="cuWhy">${esc(q.why)}</span>`:''}</span><button class="abtn ${q.ok?'pri':'dis'}" data-a="portalReview" ${q.ok?'':'disabled'}>DEVAM</button><button class="abtn" data-a="portalPickCancel">VAZGEÇ</button>`;},
+ review(){const p=this.pick,f=this.fleet(),q=this.quote();if(!f||!q.ok){this.bar();return;}
+  this.stop();   /* seçim çubuğu pencerenin üstünde kalırdı */
+  const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
+  UI.openModal(`<div class="mhd">🌀 PORTAL AÇ</div><div class="mbd">${row('Giriş',esc(G.sys[f.sys].name))}${row('Çıkış',esc(this.name(p.to)))}${row('Yön',this.where(f.sys,p.to))}${row('Hazırlık',CULTURE_PORTAL.days+' gün')}${row('Ek bedel','Yok')}
+   <div class="mini">Portal açılınca gemi harcanır. Portal kalıcıdır ve düşmanların dahil bütün devletler kullanabilir. Kapatılamaz.</div><div class="mini">Hazırlık boyunca iki uç herkese görünür. Gemi sistemden ayrılırsa ya da yok edilirse hazırlık durur.</div></div>
+   <div class="mft"><button class="ch" data-a="closem">VAZGEÇ</button><button class="ch" data-a="portalOpen" data-x="${p.f}:${p.to}">PORTALI AÇ</button></div>`,'war liveWorld portalReview');},
+ icon(g,x,y,r,t,c){g.lineWidth=Math.max(1.4,r*.2);g.strokeStyle=c;g.fillStyle='rgba(8,14,34,.9)';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+  for(let i=0;i<3;i++){const a=t/900+i*Math.PI*2/3;g.beginPath();g.arc(x,y,r,a,a+1.45);g.stroke();g.beginPath();g.arc(x,y,r*.52,-a*1.6,-a*1.6+1.2);g.stroke();}},
+ at(id,p){const k=clamp(View.cam.z*2.4,.7,1.4);return {x:p.x+17*k,y:p.y-15*k,r:9*k};},
+ draw(g,t){this.hits=[];this.drawn=0;if(!cultureOn())return;const ends=this.ends(),preps=culturePortalPreps();
+  if(this.pick&&!this.fleet())this.stop();
+  if(!ends.size&&!preps.length&&!this.pick)return;
+  const W=View.vw,H=View.vh,pos=id=>View.w2s(G.sys[id].x,G.sys[id].y),on=p=>p.x>-30&&p.y>-30&&p.x<W+30&&p.y<H+30;
+  const line=(a,b,c)=>{const p=pos(a),q=pos(b);g.setLineDash([7,7]);g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();g.setLineDash([]);for(const x of [p,q]){g.beginPath();g.arc(x.x,x.y,15+2*Math.sin(t/260),0,Math.PI*2);g.stroke();}};
+  g.save();g.textAlign='center';g.textBaseline='middle';
+  const s=this.show&&culturePortals()[this.show-1];if(s)line(s.a,s.b,'#b79bff');
+  const f=this.pick&&this.fleet();if(f){const p=pos(f.sys);g.strokeStyle='#ffc46b';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,15+2*Math.sin(t/260),0,Math.PI*2);g.stroke();if(this.pick.to!==null)line(f.sys,this.pick.to,'#ffc46b');}
+  for(const [id,n] of ends){const p=pos(id);if(!on(p))continue;const i=this.at(id,p);this.drawn++;this.hits.push({s:id,x:i.x,y:i.y,px:p.x,py:p.y});this.icon(g,i.x,i.y,i.r,t,'#b79bff');
+   if(n>1){g.font='bold 9px sans-serif';g.lineWidth=3;g.strokeStyle='rgba(4,7,14,.92)';g.strokeText('×'+n,i.x+i.r+6,i.y-i.r+1);g.fillStyle='#e6dcff';g.fillText('×'+n,i.x+i.r+6,i.y-i.r+1);}}
+  const warn=new Map();for(const [a,b,left] of preps)for(const id of [a,b])warn.set(id,Math.min(left,warn.get(id)??Infinity));
+  for(const [id,left] of warn){const p=pos(id);if(!on(p))continue;g.strokeStyle='rgba(255,155,61,'+(.6+.35*Math.sin(t/220))+')';g.lineWidth=2;g.setLineDash([5,4]);g.lineDashOffset=-t/60;g.beginPath();g.arc(p.x,p.y,19,0,Math.PI*2);g.stroke();g.setLineDash([]);
+   g.font='bold 11px sans-serif';g.lineWidth=3;g.strokeStyle='rgba(4,7,14,.92)';g.textAlign='right';g.strokeText('⚠ '+left+' gün',p.x-24,p.y);g.fillStyle='#ffb066';g.fillText('⚠ '+left+' gün',p.x-24,p.y);g.textAlign='center';}   /* sol taraf: üstte devlet arması, altta sistem adı var */
+  g.restore();},
+ tap(sp){if(this.pick){this.choose(View.hit(sp).s);return true;}
+  if(this.busy())return false;let best=null,bd=22;
+  for(const h of this.hits){const d=Math.hypot(h.x-sp.x,h.y-sp.y);if(d<bd&&d<=Math.hypot(h.px-sp.x,h.py-sp.y)){bd=d;best=h;}}
+  if(!best)return false;View.selSys=G.sys[best.s];UI.tab('sistem');UI.refresh();return true;}
+};
+UI.portalSystemHtml=function(s){
+ if(!cultureOn())return '';
+ const list=culturePortalAt(s.id),prep=culturePortalPreps().filter(p=>p[0]===s.id||p[1]===s.id);if(!list.length&&!prep.length)return '';
+ return `<div class="portalBox" data-portals="${list.length}"><div class="ph">🌀 PORTALLAR</div>`+prep.map(p=>`<div class="mini portalWarn">⚠ Portal hazırlanıyor: ${esc(PortalUI.name(p[0]===s.id?p[1]:p[0]))} · ${p[2]} gün</div>`).join('')+
+  list.map(p=>{const x=culturePortalExit(p,s.id),on=PortalUI.show===p.id;return `<div class="box portalRow"><div class="bt">⇄ ${esc(PortalUI.name(x))}</div><div class="mini">${PortalUI.where(s.id,x)} · iki yönlü · kalıcı</div><button class="abtn${on?' pri':''}" data-a="portalShow" data-x="${p.id}" aria-pressed="${on}">${on?'Bağlantıyı gizle':'Çıkışı haritada göster'}</button></div>`;}).join('')+
+  (list.length?'<div class="mini">Geçmek için buradaki filonu seç.</div>':'')+'</div>';
+};
+UI.portalFleetHtml=function(f){
+ if(!cultureOn()||f.e!==G.p.id)return '';
+ const w=culturePortalJob(f),list=f.sys>=0?culturePortalAt(f.sys):[];let h='';
+ if(f.mv?.portal)h+=`<div class="row"><span>🌀 Portal Geçişi</span><b>${esc(PortalUI.name(f.mv.to))}</b></div>`;
+ if(w)h+=`<div class="box portalBox"><div class="bt">🌀 Portal hazırlığı</div><div class="mini">${esc(PortalUI.name(w.s))} ↔ ${esc(PortalUI.name(w.y))} · ${Math.ceil(w.left)} gün kaldı</div><div class="bar em"><i style="width:${(1-w.left/CULTURE_PORTAL.days)*100}%"></i></div><button class="abtn" data-a="portalAbort" data-x="${f.id}">Hazırlığı İptal Et</button></div>`;
+ else if(culturePortalShip(f)&&!f.mv){const why=!cultureHas(G.p,'BB4')?'Gereken kültür: '+CULTURE_BY_ID.get('BB4').n:culturePortalIdle(G.p,f);
+  h+=`<div class="act2 portalBox"><button class="abtn ${why?'dis':'pri'}" data-a="portalPick" data-x="${f.id}" ${why?'disabled':''}>🌀 Portal Aç</button></div>${why?`<div class="mini">${esc(why)}</div>`:''}`;}
+ if(list.length)h+=`<div class="portalBox"><div class="ph">🌀 PORTAL GEÇİŞİ</div>`+list.map(p=>{const q=cultureOpQuote(G.p,'portal_gec',[f.id,p.id]),x=culturePortalExit(p,f.sys);
+  return `<div class="act2"><button class="abtn ${q.ok?'pri':'dis'}" data-a="portalGo" data-x="${f.id}:${p.id}" ${q.ok?'':'disabled'}>⇢ ${esc(PortalUI.name(x))} · 1 gün</button><button class="abtn portalEye" data-a="portalShow" data-x="${p.id}" aria-label="Çıkışı haritada göster" title="Çıkışı haritada göster">🗺</button></div>${q.ok?'':`<div class="mini">${esc(q.why)}</div>`}`;}).join('')+'</div>';
+ return h;
+};
+(function(){
+ const draw0=View.draw,tap0=View.tap,act0=UI.act;
+ View.draw=function(t){const r=draw0.apply(this,arguments);if(this.g)PortalUI.draw(this.g,t||0);return r;};
+ View.tap=function(sp){return PortalUI.tap(sp)?undefined:tap0.apply(this,arguments);};
+ document.addEventListener?.('keydown',e=>{if(PortalUI.pick&&e.key==='Escape'){PortalUI.stop();e.stopPropagation();}},true);
+ UI.act=function(a,x){
+  if(typeof a!=='string'||!a.startsWith('portal'))return act0.apply(this,arguments);
+  const run=(op,args)=>{const r=cultureCommand(G.p,op,args);if(!r.ok)say(r.why,'war');else if(!r.pending)say(r.text,'sci');this.keepScroll=true;this.refresh(true);return r;};
+  if(a==='portalPick')PortalUI.start(+x);
+  else if(a==='portalPickCancel')PortalUI.stop();
+  else if(a==='portalReview')PortalUI.review();
+  else if(a==='portalShow'){PortalUI.show=PortalUI.show===+x?null:+x;this.keepScroll=true;this.refresh(true);}
+  else if(a==='portalAbort')run('portal_iptal',[+x]);
+  else if(a==='portalGo')run('portal_gec',String(x).split(':').map(Number));
+  else if(a==='portalOpen'){this.closeModal();PortalUI.stop();run('portal_ac',String(x).split(':').map(Number));}
+ };
+})();
+/* END KÜLTÜR-V3-BOYUTSAL.2 */
+

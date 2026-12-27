@@ -1,0 +1,27 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":197,"buildMs":247,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":319,"buildMs":358,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":5.8,"p95":5.8,"max":5.8},"longtask":{"n":0},"heapMB":22,"dom":1353,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":38.3,"p95":38.3,"max":38.3},"refresh":{"n":1,"med":1.5,"p95":1.5,"max":1.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":20,"dom":677,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":37.6,"p95":37.6,"max":37.6},"refresh":{"n":1,"med":4.5,"p95":4.5,"max":4.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":685,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
+NOT RUN KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
+NOT RUN KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
+NOT RUN KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
+NOT RUN KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
+NOT RUN KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
+NOT RUN KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
+NOT RUN KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz
+SYNC {"label":"KV11-kopma","who":"B","e":1,"rev":[8,8],"mirrorEq":true,"revMs":761,"buildMs":786,"diff":[],"leak":[]}
+SYNC {"label":"KV11-kopma","who":"C","e":2,"rev":[7,7],"mirrorEq":true,"revMs":843,"buildMs":868,"diff":[],"leak":[]}
+SYNC {"label":"KV11-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":95,"buildMs":111,"diff":[],"leak":[]}
+SYNC {"label":"KV11-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":151,"buildMs":193,"diff":[],"leak":[]}
+SYNC {"label":"KV11","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":450,"buildMs":475,"diff":[],"leak":[]}
+SYNC {"label":"KV11","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":503,"buildMs":520,"diff":[],"leak":[]}
+PASS KV11 · Boyutsal Sevkiyat: misafir B gerçek dokunuşla seçer, misafir C onaylar; yolda kopma ve yeni oda sonrası tek teslim; sahte emir iz bırakmaz
+SYNC {"label":"KV12-kopma","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":784,"buildMs":800,"diff":[],"leak":[]}
+SYNC {"label":"KV12-kopma","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":821,"buildMs":837,"diff":[],"leak":[]}
+SYNC {"label":"KV12-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":134,"buildMs":143,"diff":[],"leak":[]}
+SYNC {"label":"KV12-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":179,"buildMs":230,"diff":[],"leak":[]}
+SYNC {"label":"KV12","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":314,"buildMs":340,"diff":[],"leak":[]}
+SYNC {"label":"KV12","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":365,"buildMs":382,"diff":[],"leak":[]}
+PASS KV12 · kalıcı portal: B gerçek dokunuşla hazırlar, C uyarıyı görür; açılınca kültürsüz C gerçek düğmeyle geçer; yolda kopma ve yeni odada tek tüketim / tek varış; sahte emir iz bırakmaz
+GEÇEN: 4 KALAN: 0

@@ -1,21 +1,34 @@
 # Güncel yol planı — 27 Aralık 2026
 
-| Sıra | İş | Durum |
+Kanonik son uygulama: KÜLTÜR-V3-BOYUTSAL.2, `codex/stars-kultur-v3-boyutsal2` (PR #141 üstünde taslak). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel**. Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
+
+| Sıra | İş | Durum / kabul ölçütü |
 |---|---|---|
-| Bitti | SAHA-MATERYAL-KABUL2, Kültür öncesi son teknik kabul | Teknik işler geçti (taslak PR, #133 üstünde). Kültüre engel yok |
-| Bitti | KÜLTÜR-V3-ÇEKİRDEK: katalog, puan, satın alma, İnşaat'ın ilk dört düğümü | Teknik testler geçti (taslak PR, #134 üstünde). Varsayılan kapalı; sayılar öneri |
-| Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR: 77 düğümün 35'i | Teknik testler geçti (taslak PR, #135 üstünde). 29 düğüm kullanıcı kararı bekliyor, 13'ü nihai güç |
-| Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR-2: seçim kilidi, habitat sınırı, karar tablosu | Teknik testler geçti (taslak PR, #136 üstünde). Yeni düğüm açılmadı |
-| Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR-3: kalan 29 düğümün 26'sı | Teknik testler geçti (taslak PR, #137 üstünde). BB2, DH3, SH3 kilitli; sayılar geçici |
-| Bitti (kısmen) | KÜLTÜR-V3-KALİTE.0: ET2 aylık tedarik, düğüm denetimi | Taslak PR #139 |
-| Bitti (kısmen) | KÜLTÜR-V3-KALİTE.1: liman imtiyazı, Ticaret Merkezi, kalıcı portal tasarımı | Taslak PR #140, #139 üstünde. Fiyat ve ücret basamakları geçici |
-| Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.1: BB2 tek seferlik boyutsal sevkiyat (portal planı P1) | Taslak PR, #140 üstünde. 12 gün / D denge kararı bekliyor |
-| Sırada | BB4 tek portal çifti (portal planı P2) | Ayrı görev belgesi gerekir: `KULTUR-V3-BOYUTSAL1-DEVIR.md`, `KULTUR-V3-PORTAL-TASARIM-KARARI.md` |
-| 1 | Geçici değerlerin denenmesi | Kullanıcıda: `KULTUR-V3-AGACLAR3-SONUC.md` 4. bölüm |
-| 2 | Sentezler, nihai güçler ve Leviathan | Sırada |
-| 3 | Kültür AI'sı ve dengeleme | Sentezlerden sonra |
-| Paralel | Saha kabulü: fiziksel cihaz, LAN/WAN, Render, özel oyuncu kayıtları | Kullanıcıda. Kültür işini bekletmez |
-| Askıda | Multiplayer sohbet | Kullanıcı yeniden açana kadar plan dışı |
+| Bitti | SAHA-MATERYAL-KABUL2, kültür öncesi teknik kabul | #133 üstünde, teknik işler geçti |
+| Bitti | KÜLTÜR-V3-ÇEKİRDEK: katalog, puan, satın alma, İnşaat'ın ilk dört düğümü | #135, teknik testler |
+| Bitti (kısmen) | AĞAÇLAR-1/2/3: altı ağaç, kalıcı seçim kilitleri, habitat 5/10, 61 işlevsel düğüm | #136–138; DH3 ve SH3 için mekanik tetikleyici eksik, denge açık |
+| Bitti (kısmen) | KÜLTÜR-V3-KALİTE.0/.1: ET2 tedarik, liman imtiyazı, Ticaret Merkezi, tüm dalların denetimi | #139–140; gerçek aracılık var, AI fiyat dengesi ve ET3 maddi sigorta açık |
+| Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.1 / P1: BB2 tek seferlik boyutsal sevkiyat | #141, gerçek tek teslim ve MP/kayıt testleri geçti; 2 D, 12 gün/D ve geçici bedel, BB3 sivil menzili ve süre dengesi açık |
+| Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.2 / P2: Kalıcı Portal Gemisi (BB4) | [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md). Gemi, 45 gün hazırlık, tek tüketim, kalıcı kamusal çift, elle geçiş, harita, kayıt ve MP çalışıyor. Bedel, süre ve doğal denge geçici; rota, AI ve konvoy P3'te |
+| **1 — Sırada** | **SAVAŞ-DAVET-PAKT.0: riskli savaş davetleri ve toplu davet** | Yeni kullanıcı kararı. Aşağıdaki kabul kapsamı; P2'den sonra ayrı hedefli diplomasi görevi. |
+| 2 | KÜLTÜR-V3-BOYUTSAL.3 / P3: portalların rota ağına, AI ve konvoylara entegrasyonu | Opt-in `Portalları kullan`, gerçek yol bulma ve teslim, AI kararları, çok sayıda portal stresi; 1/10/50 çift. |
+| 3 | Ekonomi kalite devamı | ET3 gerçek maddi sigorta, aracılıkta kıtlığa göre AI fiyat/risk, ET0–2 kullanım kalitesi, EF üretim getirisi; BB2 süre/bedel ve düzenli/yurt içi taşıma ayrı ölçüm. |
+| 4 | Diğer normal kültür yetenekleri ve zayıf etkiler | DH3 için gerçek AI kültür teklifi; SH3 için konvoy karşılığı; Egzotik/Filo alan kontrolü, temel bilgi düğümleri, üretim kapasitesi, drone dengesi. Kilidi yalnız gerçek etkide aç. |
+| 5 | Kalan 12 nihai güç | ET4/EF4, Titan, Kale, Tekillik, Leviathan, Yörünge Uygarlığı, Mega Endüstri, diplomasi ve istihbarat zirveleri. Paketlere böl, gerçek farklı oynanış ve karşı hamle. |
+| 6 | 15 kültür sentezi | Her iki seçili dal zirvesine bağlı gerçek birleşik yetenekler; iki ağaç sınırı korunur. |
+| 7 | Kapsamlı kültür AI ve genel denge | AI bağımsız seçim, gerçek yetenek kullanımı/karşı hamle, 100/500 sistem doğal kampanya, ekonomi/siyasi/askerî etki, kullanım ve süre dağılımı. 20 tarihsel/diğer atlanan testler ortam uygun olduğunda. |
+| Paralel | Saha kabulü | Fiziksel Android, LAN/WAN, Render ve özel oyuncu kayıtları. Kullanıcının cihaz testi yoksa geliştirmeyi bekletmez; NOT RUN ayrı. |
+| Askıda | Multiplayer sohbet | Kullanıcı yeniden açana kadar plan dışı; MP yetki/Save8/gizlilik regresyonları devam eder. |
+
+## SAVAŞ-DAVET-PAKT.0 — yeni karar ve kabul
+
+Kullanıcı, saldırmazlık paktı nedeniyle çoğu devletin savaş davetine kapalı olmasını istemiyor. **Bilinen uygun devletlerin tamamına koşullu davet gönderilebilmeli.** Mevcut kaynak #141 `diplomacy.js warSupportGate` saldırmazlık paktını doğrudan reddediyor; `declareWar` ise pakt ihlalini zaten işler (`remember`, `oathBreakRecord`, üçüncü devletlerde −14 ilişki). Yeni paralel savaş motoru değil, bu mevcut kuralın davetlere güvenli genişletilmesi.
+
+- İlan öncesi savaş hazırlığı ve mevcut savaşın destek davetinde NAP olan devlet listeden kaybolmasın / düğme kilitlenmesin: **"Kabul ve savaşa katılım pakt ihlali yaratır"** açık koşulu. Hedefle ittifakı olanlar için mevcut `breakAlly` şartı ve meşru fesih/ihanet kuralları korunur; yapılabilen koşullu davetler listelenir. Normal yasal savaş şartı olmayanlar (doktrin, gerçek vasallık/federasyon yetkisi, geçerli zorunlu barış dönemi, temas yok, karşı tarafta fiili savaş, gerçek Konsey yasağı gibi) davetle otomatik aşılmaz.
+- Davet/karşı teklif/salt kabul edilen ön taahhüt, NAP'ı tek başına bozmaz ve ceza kesmez. Gerçek katılımda mevcut `declareWar`/anlaşma atomik yolundan pakt ihlali, hafıza/itibar ve mevcut ilişki cezası **bir kez**. Pakt ceza hesaplanmadan önce yanlışlıkla silinmez. Katılım gerçekleşmez, plan iptal olur/sona erer veya yetki reddedilirse ücret/ceza/ihlâl yok. Yeni pakt/değişen savaş tarafları/şartlar varsa yeniden onay.
+- İnsanda açık, geri dönülemez sonuç onayı; AI'da gerçek vaatler (kaynak, toprak vb. mevcut sözleşme hakları), ilişki/sadakat/onur, karakter, savaş gücü/başarı, rota, diğer savaşlar, ekonomik çıkar ve itibar kaybına göre ret/karşı teklif/kabul. Dürüst devletlerin kolayca ihanete zorlanması yok, çıkarcı devletler yeterli faydayla ihlali göze alabilmeli. Daha önce doğrulanmış AI teklif ve savaş mantığı korunur. Askerî rota bulunamaması/iznin eksikliği mümkünse uyarı/karar girdisi; sahte geçiş hakkı/otomatik katılım yok.
+- **Tüm uygun devletlere davet gönder** / çoklu seçim; tek toplu önizleme ve açık onay, her devlet için ayrı mevcut teklif/yanıt, vaat edilen harcama toplamı ve gerçek rezerv kontrolü, tek taraflı otomatik savaş/ödeme yok. Zaten katılanlar/bekleyen teklif/ret ve bekleme süresi korunur; yinelenen teklif ve aynı kaynak vaadini iki kez harcama yok. Düşmanlığın gerçek tarafları veya bilinmeyen devletler için güvenli liste gerekçeleri. Mevcut federasyon/vasallık ve saldırmazlık haricindeki savaş yetkileri aynen.
+- Kabul: NAP'lı davet gönderme, reddetme/karşı teklif, hazırlığın iptali, gerçek savaşta tek ihanet cezası, çoklu davet ve ödeme, mevcut ittifak feshi regresyonu, AI onurlu/çıkarcı karşılaştırması, izin değişimi, MP host+misafir açık rıza, kayıt/RNG ve 100/500 sistem performansı. Kültür kapalı dünyada bu fazın **amaçlanan** diplomasi değişikliği normal oyuna da uygulanır; kapsam dışı kontrol eşdeğerliği ve fark raporu ayrı. Multiplayer sohbet askıda.
 
 Aşağıdaki bölümler tarihsel plan kaydıdır.
 
