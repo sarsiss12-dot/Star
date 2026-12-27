@@ -180,7 +180,7 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   const row=pick.split(':').slice(1),v=+row[3],pay=+row[5];await wait(Hp(),b=>cultureOps(G.emps[b],'araci_oner').length===1,b);await settle('KV10-b');
   const u=await H("cultureOps(G.emps[b],'araci_oner')[0].u");await C.evaluate(()=>{UI.closeModal();UI.openCulture();});await shot(C,'kv10-alici');
   const seen=await C.evaluate(()=>document.querySelector('#cuDetail').innerText);assert.ok(seen.includes(pay+' Enerji öder'),seen.slice(0,300));assert.ok(!seen.includes(row[4]+' Enerji al'));
-  await tap(C,'#cuDetail [data-x^="yanit:"][data-x$=":'+u+':1"]');await wait(Hp(),b=>cultureOps(G.emps[b],'araci_oner')[0]?.y.filter(Boolean).length===1,b);assert.equal(await H("cultureOps(G.emps[b],'araci').length"),0);
+  await tap(C,'#cuDetail [data-x^="yanit:"][data-x$=":'+u+':1"]');await wait(Hp(),b=>cultureOps(G.emps[b],'araci_oner')[0]?.q.filter(q=>q===1).length===1,b);assert.equal(await H("cultureOps(G.emps[b],'araci').length"),0);
   await Hp().evaluate(()=>{UI.closeModal();UI.openCulture();});await tap(Hp(),'#cuDetail [data-x="yanit:'+b+':'+u+':1"]');await wait(Hp(),b=>cultureOps(G.emps[b],'araci').length===1,b);
   const r=await Hp().evaluate(([b,c])=>{const e=G.emps[b],z=G.emps[c],y0=z.res.yiy,w=cultureOps(e,'araci')[0];let depo=0,erken=false;
    for(let i=0;i<90&&!G.commerce.convoys.some(v=>v.status==='delivered'&&v.e===b&&v.to===c&&v.r==='yiy');i++){G.day++;Commerce.tick(1);cultureTick(1);depo=Math.max(depo,w.d);if(w.x!==undefined&&!G.commerce.convoys.some(v=>v.contract!==w.x&&v.status==='delivered'&&v.to===b&&v.r==='yiy'))erken=true;}
