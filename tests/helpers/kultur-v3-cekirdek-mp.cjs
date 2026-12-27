@@ -120,12 +120,12 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
    }
    e.inc.yiy=-40;e.inc.min=120;o.inc.yiy=100;o.inc.min=-22;
    for(const [x,y] of [[e,o],[o,e]]){
-    (x.contact||(x.contact={}))[y.id]=true;(x.pact||(x.pact={}))[y.id]=true;(x.war||(x.war={}))[y.id]=false;
+    (x.contact||(x.contact={}))[y.id]=true;delete x.pact?.[y.id];(x.war||(x.war={}))[y.id]=false;   /* KALİTE.1: genel ticaret anlaşması yok, yalnız liman imtiyazı */
     (x.intel||(x.intel={}))[y.id]=2;const s=G.sys[y.home];if(!s.seen.includes(x.id))s.seen.push(x.id);
     if(!s.lanes.includes(x.home))s.lanes.push(x.home);
    }
    Commerce.memoReset();const f=newFleet(e,target,[{c:'tem',h:1}],'KV Temsil');
-   const offer=cultureCommand(e,'temsil',[f.id]);if(!offer.ok)throw Error(offer.why);
+   const offer=cultureCommand(e,'temsil',[f.id,source,10]);if(!offer.ok)throw Error(offer.why);
    const q=cultureAsks(o).find(a=>a.by===b);cultureCommand(o,'yanit',[b,q.u,1]);updateVision();MP1Host.host.publish();
    const k=cultureOps(e,'kira')[0],row=cultureSupplyRows(e,[k.u])[0],args=[k.u,...row[1]];
    return {args,source,target,quote:cultureOpQuote(e,'tedarik_agi',args),base:[e.res.min,e.res.yiy,o.res.min,o.res.yiy],n:G.commerce?.contracts.length||0};
@@ -162,5 +162,31 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   for(const l of v.legs)assert.equal(v.delivered[l.r],l.v);
   M.supply={hostArgs:fx.args,chosen:amounts,deliveries:v};
   await settle('KV9-c');await syncCheck('KV9');return v;
+ });
+ if(process.env.MP8_KV_SUPPLY==='1')await test('KV10 · üç insanlı aracılık: B önerir, host satıcı ve C alıcı kendi ekranında onaylar; anlaşma yok; mal depodan geçer, bir kez teslim edilir',async()=>{
+  const fx=await Hp().evaluate(([b,c])=>{
+   const e=G.emps[b],o=G.p,z=G.emps[c],h=G.sys[e.home],t=G.sys[z.home],st=cultureState(e);st.done.push('ET1');st.in+=CULTURE_BY_ID.get('ET1').k;st.out+=CULTURE_BY_ID.get('ET1').k;
+   for(const x of [e,o,z]){const s=G.sys[x.home];s.planets.find(p=>p.owner===x.id&&p.col).col.b.liman=6;s.cr=0;Object.assign(x.res,{min:5000,ene:5000,yiy:5000,ala:5000,tuk:5000,etk:500});x.war={};x.embargo={};for(const y of [e,o,z])delete x.pact?.[y.id];}
+   for(const [x,y] of [[e,z],[z,e]]){(x.contact||(x.contact={}))[y.id]=true;const s=G.sys[y.home];if(!s.seen.includes(x.id))s.seen.push(x.id);if(!s.lanes.includes(x.home))s.lanes=[...s.lanes,x.home];}
+   t.x=h.x-90;t.y=h.y;delete e.culture.ops;for(const k of G.commerce?.contracts||[])if(!Commerce.closed(k))Commerce.cancel(k.id,e);Commerce.memoReset();
+   const yes=x=>{const q=cultureAsks(x).find(a=>a.by===b),r=cultureCommand(x,'yanit',[b,q.u,1]);if(!r.ok)throw Error(r.why);},must=(op,a)=>{const r=cultureCommand(e,op,a);if(!r.ok)throw Error(op+' '+r.why);};
+   for(const x of [o,z]){must('temsil',[newFleet(e,x.home,[{c:'tem',h:1}],'KV Temsil').id,e.home,5]);yes(x);}
+   const u=cultureOps(e,'kira').map(w=>w.u);must('heyet',[cultureOps(e,'kira').find(w=>w.e===o.id).u]);yes(o);updateVision();MP1Host.host.publish();return {env:cultureEnvelopeIssue(JSON.parse(serialize()))};
+  },[b,c]);
+  assert.equal(fx.env,null);await settle('KV10-a');await B.evaluate(()=>{UI.closeModal();UI.openCulture('ET1');});
+  const [pick,gi]=await B.evaluate(()=>{const l=CULTURE_OPS.araci_oner.groups(G.p),g=l.find(x=>x[1][2]==='yiy'&&cultureLease(G.p,x[1][0]).o);return ['araci_oner:'+g[1].concat(CULTURE_OPS.araci_oner.opts(G.p,g[1])[0][1]).join(':'),l.indexOf(g)];});await tap(B,'#cuDetail [data-a="cultureGroup"][data-x="araci_oner:'+gi+'"]');
+  await shot(B,'kv10-merkez');const sel='#cuDetail [data-x="'+pick+'"]';
+  await tap(B,sel);
+  const row=pick.split(':').slice(1),v=+row[3],pay=+row[5];await wait(Hp(),b=>cultureOps(G.emps[b],'araci_oner').length===1,b);await settle('KV10-b');
+  const u=await H("cultureOps(G.emps[b],'araci_oner')[0].u");await C.evaluate(()=>{UI.closeModal();UI.openCulture();});await shot(C,'kv10-alici');
+  const seen=await C.evaluate(()=>document.querySelector('#cuDetail').innerText);assert.ok(seen.includes(pay+' Enerji öder'),seen.slice(0,300));assert.ok(!seen.includes(row[4]+' Enerji al'));
+  await tap(C,'#cuDetail [data-x^="yanit:"][data-x$=":'+u+':1"]');await wait(Hp(),b=>cultureOps(G.emps[b],'araci_oner')[0]?.q.filter(q=>q===1).length===1,b);assert.equal(await H("cultureOps(G.emps[b],'araci').length"),0);
+  await Hp().evaluate(()=>{UI.closeModal();UI.openCulture();});await tap(Hp(),'#cuDetail [data-x="yanit:'+b+':'+u+':1"]');await wait(Hp(),b=>cultureOps(G.emps[b],'araci').length===1,b);
+  const r=await Hp().evaluate(([b,c])=>{const e=G.emps[b],z=G.emps[c],y0=z.res.yiy,w=cultureOps(e,'araci')[0];let depo=0,erken=false;
+   for(let i=0;i<90&&!G.commerce.convoys.some(v=>v.status==='delivered'&&v.e===b&&v.to===c&&v.r==='yiy');i++){G.day++;Commerce.tick(1);cultureTick(1);depo=Math.max(depo,w.d);if(w.x!==undefined&&!G.commerce.convoys.some(v=>v.contract!==w.x&&v.status==='delivered'&&v.to===b&&v.r==='yiy'))erken=true;}
+   MP1Host.host.publish();return {al:z.res.yiy-y0,depo,erken,env:cultureEnvelopeIssue(JSON.parse(serialize()))};},[b,c]);
+  assert.deepEqual([r.al,r.erken,r.env],[v,false,null]);assert.ok(r.depo>=v);await settle('KV10-c');
+  await C.evaluate(()=>{UI.closeModal();UI.openCulture();});assert.match(await C.evaluate(()=>document.querySelector('#cuDetail').innerText),/aracılık/i);await shot(C,'kv10-cekil');
+  for(const p of [B,C,Hp()])await p.evaluate(()=>{UI.closeModal();UI.act('closeDiplo');});await syncCheck('KV10');return {row,...r};
  });
 };

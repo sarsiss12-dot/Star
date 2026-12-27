@@ -1,0 +1,21 @@
+✓ İM1 · anlaşmasız çiftte sürekli sözleşme yalnız imtiyaz hattında açılır; iki ayrı rıza; başka hak doğmaz; sahte ve tekrar öneri reddedilir
+✓ İM2 · pay ve hat gerçek sınır: payı aşan sözleşme reddedilir, boş imtiyaz ücret doğurmaz, enerji yetmezse yük çıkmaz ve ücret alınmaz
+✓ İM3 · ev sahibi kapatınca yoldaki yük teslim edilir, yeni yük çıkmaz; savaş ve ambargo dondurur; liman el değiştirirse biter
+✓ İM4 · normal ticarete etkisi yok: anlaşmalı çiftte imtiyaz ücret almaz, sözleşme işaretlenmez; anlaşma sonradan gelirse ücret kalkar
+✓ İM5 · AI ev sahibi mevcut teklif değerlendirmesiyle karar verir: düşük ilişkide ret, düşük ücret ve küçük payda ret; savaş / güvensizlik ayrı kapı
+✓ İM6 · eski kira: süresince ek hak ve sözleşmeler korunur, anlaşmasız hak vermez; bedelsiz ve yeni onayla imtiyaza döner; numara ve kalan süre aynı; yenileme 25 Etki
+✓ İM7 · kayıt: yoldaki imtiyaz yükü N=R=R2; bozuk imtiyaz ve sözleşme bağı reddedilir
+✓ İM8 · ET2 aylık tedarik anlaşmasız çiftte imtiyaz payını kullanır; eski kira anlaşma ister; pay dolunca satır çıkmaz
+✓ AR1 · iki ayrı onay; ilk konvoy varmadan satış yok; mal toplamı sabit; enerji yalnız alıcının konvoyuyla, ücretler ev sahiplerine
+✓ AR2 · satıcı ile alıcı arasındaki savaş, ambargo ya da yaptırım aracılıkla aşılmaz: öneri reddedilir, süren işte yeni yük çıkmaz
+✓ AR3 · kayıp konvoy: alımda ödenen enerji geri gelmez ve satış doğmaz; satışta mal bir kez kaybolur; stok çoğalmaz
+✓ AR4 · kapanış yolları: depo bir kez sahibinin stoğuna döner, yüklenmemiş satış iptal olur, yoldaki yük teslim edilir
+✓ AR5 · AI satıcı ve alıcı kendi değerlendirmesiyle imzalar; ihtiyacı olmayan ya da doğrudan ticaret yapabilen alıcı yüksek fiyatı reddeder; süren işte de yeniden sorulur
+✓ AR6 · kayıt: depoda ve yoldaki mal N=R=R2; bozuk aracılık kaydı reddedilir; elenen devlet kaydı yüklenir
+✓ AR7 · aynı kapasite iki kez kullanılmaz: aracılık, ET2 ve öteki sözleşmeler aynı payı paylaşır; 30 günlük gerçek yükleme payı aşmaz
+GEÇEN: 15 KALAN: 0
+✓ K1 · misafir ticaret anlaşması olmadan imtiyaz önerir; yalnız liman sahibi onaylar; yetkisiz ve bozuk emir iz bırakmaz
+✓ K2 · aracılık: misafir B önerir, host satıcı ve misafir C alıcı ayrı onaylar; ekran satırı host'ta geçerlidir; üçüncü tarafa ve C'ye satıcının fiyatı gitmez
+✓ K3 · gerçek teslim: mal toplamı sabit, tek teslim; ayna yalnız taraflara; tanınmayan satıcı C'ye açılmaz
+✓ K4 · paket: depo ve yoldaki yükle yeni host aynı sonucu verir; C çekilince depo B stoğuna bir kez döner
+GEÇEN: 4 KALAN: 0

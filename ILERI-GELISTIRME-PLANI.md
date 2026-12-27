@@ -1,4 +1,4 @@
-# Güncel yol planı — 25 Aralık 2026
+# Güncel yol planı — 27 Aralık 2026
 
 | Sıra | İş | Durum |
 |---|---|---|
@@ -7,6 +7,9 @@
 | Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR: 77 düğümün 35'i | Teknik testler geçti (taslak PR, #135 üstünde). 29 düğüm kullanıcı kararı bekliyor, 13'ü nihai güç |
 | Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR-2: seçim kilidi, habitat sınırı, karar tablosu | Teknik testler geçti (taslak PR, #136 üstünde). Yeni düğüm açılmadı |
 | Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR-3: kalan 29 düğümün 26'sı | Teknik testler geçti (taslak PR, #137 üstünde). BB2, DH3, SH3 kilitli; sayılar geçici |
+| Bitti (kısmen) | KÜLTÜR-V3-KALİTE.0: ET2 aylık tedarik, düğüm denetimi | Taslak PR #139 |
+| Bitti (kısmen) | KÜLTÜR-V3-KALİTE.1: liman imtiyazı, Ticaret Merkezi, kalıcı portal tasarımı | Taslak PR #140, #139 üstünde. Fiyat ve ücret basamakları geçici |
+| Sırada | BB2 tek sivil hat dışı rota (portal planının P1 adımı) | Ayrı görev belgesi gerekir: `KULTUR-V3-PORTAL-TASARIM-KARARI.md` |
 | 1 | Geçici değerlerin denenmesi | Kullanıcıda: `KULTUR-V3-AGACLAR3-SONUC.md` 4. bölüm |
 | 2 | Sentezler, nihai güçler ve Leviathan | Sırada |
 | 3 | Kültür AI'sı ve dengeleme | Sentezlerden sonra |

@@ -11920,7 +11920,7 @@ UI.cultureTreeHtml=function(tree){
 UI.cultureAsksHtml=function(){
   const e=G.p,name=id=>esc(G.emps[id]?.name||'?');
   return cultureAsks(e).map(q=>`<div class="cuOp cuIn" data-ask="${q.by}:${q.u}"><b>${name(q.by)} · ${esc(q.n)}</b><div class="mini">${esc(q.x)} ${q.left} gün.</div><button class="abtn pri" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:1">Onayla</button><button class="abtn" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:0">Reddet</button></div>`).join('')+
-    cultureHosted(e).map(q=>`<div class="cuOp cuIn" data-host="${q.by}:${q.u}"><b>${name(q.by)} temsilciliği</b><div class="mini">${esc(G.sys[q.s]?.name||'?')} · ${q.left} gün.</div><button class="abtn" data-a="cultureOp" data-x="kira_red:${q.by}:${q.u}">Kapat</button></div>`).join('')+
+    cultureHosted(e).map(q=>`<div class="cuOp cuIn" data-host="${q.by}:${q.u}"><b>${name(q.by)} · ${q.x?'aracılık':q.pay?'liman imtiyazı':'temsilcilik'}</b><div class="mini">${q.x?esc(q.x)+' ':''}${q.pay?esc(G.sys[q.b]?.name||'?')+' ↔ ':''}${esc(G.sys[q.s]?.name||'?')} · ${q.left} gün${q.pay?' · 30 günde yön başına '+q.pay+' birim · 100 birimde '+q.ucret+' Enerji sana ödenir':''}.</div><button class="abtn" data-a="cultureOp" data-x="kira_red:${q.by}:${q.u}">${q.x?'Çekil':'Kapat'}</button></div>`).join('')+
     cultureShared(e).map(q=>`<div class="cuJob">${name(q.by)} incelemesi: ${esc(G.sys[q.s]?.name||'?')} · ${Math.floor(G.day-q.d)} gün önce · ${esc(q.x.map(cultureFacility).join(', ')||'tesis yok')}</div>`).join('');
 };
 UI.cultureDetailHtml=function(){
@@ -11961,13 +11961,13 @@ UI.cultureOpsHtml=function(id){
     const O=CULTURE_OPS[op],groups=O.groups?O.groups(e):[['',[]]],pick=s.pick?.op===op?s.pick:{op,g:0,l:[]},g=groups[pick.g]||groups[0];
     h+=`<div class="cuOp" data-op="${op}"><b>${esc(O.n)}</b>${O.d?`<div class="mini">${esc(O.d)}</div>`:''}`;
     if(!g){h+=`<div class="cuWhy">${esc(O.none||'Uygun yer yok')}</div></div>`;continue;}
-    if(groups.length>1)h+='<div class="cuPick">'+groups.slice(0,24).map(([n],i)=>`<button class="cuChip${g===groups[i]?' on':''}" data-a="cultureGroup" data-x="${op}:${i}" aria-pressed="${g===groups[i]}">${esc(n)}</button>`).join('')+'</div>';
+    if(groups.length>1)h+='<div class="cuPick">'+groups.slice(0,48).map(([n],i)=>`<button class="cuChip${g===groups[i]?' on':''}" data-a="cultureGroup" data-x="${op}:${i}" aria-pressed="${g===groups[i]}">${esc(n)}</button>`).join('')+'</div>';
     else if(g[0])h+=`<div class="mini">${esc(g[0])}</div>`;
     const opts=O.opts?O.opts(e,g[1]).slice(0,32):null;
     const go=(label,args)=>{const q=cultureOpQuote(e,op,args),cost=Object.keys(q.cost).length?' · '+this.cultureCost(e,q.cost):'';
       return `<button class="abtn ${q.ok?'pri':'dis'}" data-a="cultureOp" data-x="${op}:${args.join(':')}" ${q.ok?'':'disabled'}>${esc(label)}${cost}</button>${q.ok?'':`<div class="cuWhy">${esc(q.why)}</div>`}`;};
     if(!opts)h+=go(O.go||'Başlat',g[1]);
-    else if(!opts.length)h+=`<div class="cuWhy">${esc(O.none||'Uygun seçenek yok')}</div>`;
+    else if(!opts.length)h+=`<div class="cuWhy">${esc(O.empty||O.none||'Uygun seçenek yok')}</div>`;
     else if(O.multi){
       const l=pick.l.filter(k=>opts.some(o=>o[1].join(':')===k));
       h+='<div class="cuPick">'+opts.map(([n,a])=>`<button class="cuChip${l.includes(a.join(':'))?' on':''}" data-a="culturePick" data-x="${op}|${a.join(':')}" aria-pressed="${l.includes(a.join(':'))}">${esc(n)}</button>`).join('')+'</div>'+

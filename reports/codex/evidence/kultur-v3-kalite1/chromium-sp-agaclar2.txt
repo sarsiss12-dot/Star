@@ -1,0 +1,9 @@
+✓ 800x360 S1 iki giriş gerçek dokunuşla; onay sonucu söyler; ikinci ödemeyle öteki dört yol hemen kilitli görünür [12,12,12,12]
+✓ 800x360 S2 uzmanlaşma: onay kapanacak dalları yazar; ödenince, benimseme sürerken kardeş dallar kilitli görünür; yazı taşmaz
+✓ 800x360 S3 kapalı düğüme doğrudan satın alma eylemi iz bırakmaz; kaydet / yükle sonrası ekran ve kilit aynı
+✓ 800x360 sayfa hatası yok
+✓ 844x390 S1 iki giriş gerçek dokunuşla; onay sonucu söyler; ikinci ödemeyle öteki dört yol hemen kilitli görünür [12,12,12,12]
+✓ 844x390 S2 uzmanlaşma: onay kapanacak dalları yazar; ödenince, benimseme sürerken kardeş dallar kilitli görünür; yazı taşmaz
+✓ 844x390 S3 kapalı düğüme doğrudan satın alma eylemi iz bırakmaz; kaydet / yükle sonrası ekran ve kilit aynı
+✓ 844x390 sayfa hatası yok
+GEÇEN: 8 KALAN: 0

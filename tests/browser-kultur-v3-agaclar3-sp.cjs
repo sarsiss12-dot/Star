@@ -57,13 +57,13 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
     }
     b.x=a.x+90;b.y=a.y;
     for(const [x,y] of [[e,o],[o,e]]){
-     (x.contact||(x.contact={}))[y.id]=true;(x.pact||(x.pact={}))[y.id]=true;(x.war||(x.war={}))[y.id]=false;
+     (x.contact||(x.contact={}))[y.id]=true;delete x.pact?.[y.id];(x.war||(x.war={}))[y.id]=false;
      (x.intel||(x.intel={}))[y.id]=3;x.ai=false;
      Object.assign(x.res,{min:9000,yiy:9000,etk:900});
     }
     e.inc.min=120;e.inc.yiy=-40;o.inc.yiy=100;
     Commerce.memoReset();const f=newFleet(e,b.id,[{c:'tem',h:1}],'Temsilci');
-    const q=cultureCommand(e,'temsil',[f.id]);if(!q.ok)throw Error(q.why);
+    const q=cultureCommand(e,'temsil',[f.id,e.home,10]);if(!q.ok)throw Error(q.why);
     const ask=cultureAsks(o)[0];cultureCommand(o,'yanit',[ask.by,ask.u,1]);
     const k=cultureOps(e,'kira')[0],row=cultureSupplyRows(e,[k.u])[0];UI.openCulture('ET2');return [k.u,...row[1]];
    });
@@ -73,6 +73,23 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
    assert.equal(await page.evaluate(()=>cultureAsks(G.emps[1]).some(w=>w.n==='Aylık Tedarik Öner')),true);
    assert.match(await detail(),/Aylık Tedarik Öner gönderildi|bekleniyor/);
    return args;
+  });
+  if(process.env.KV3_SUPPLY==='1')await test(view+' T6 Ticaret Merkezi: imtiyaz satırı ücreti, aracılık satırı alış / satış / net farkı yazar; dokunuş iki ortağa ayrı öneri açar, süren iş okunur',async()=>{
+   await page.evaluate(()=>{
+    UI.closeModal();path('ET1','ET2');const e=G.p,o=G.emps[1],z=G.emps.find(x=>x.id>1&&!x.wild&&!x.dead&&x.home>=0),a=G.sys[e.home];
+    for(const [i,x] of [e,o,z].entries()){const s=G.sys[x.home];s.planets.find(p=>p.owner===x.id&&p.col).col.b.liman=6;s.cr=0;Object.assign(x.res,{min:9000,ene:9000,yiy:9000,etk:900});x.war={};x.embargo={};x.pact={};
+     if(i){x.ai=false;x.contact[0]=e.contact[x.id]=true;if(!s.seen.includes(0))s.seen.push(0);if(!a.seen.includes(x.id))a.seen.push(x.id);if(!a.lanes.includes(s.id))a.lanes=[...a.lanes,s.id];if(!s.lanes.includes(a.id))s.lanes=[...s.lanes,a.id];s.x=a.x+(i===1?90:-90);s.y=a.y;}}
+    window.OZ=[o,z];Commerce.memoReset();updateVision();window.T=[o,z].map(x=>newFleet(e,x.home,[{c:'tem',h:1}],'Temsilci').id);UI.openCulture('ET0');});
+   const im=await page.evaluate(()=>[...document.querySelectorAll('#cuDetail [data-a="cultureOp"][data-x^="temsil:"]')].map(b=>b.innerText));assert.ok(im.length>=1&&im.every(t=>/ücret|Enerji/i.test(t)),im.slice(0,3).join('|'));assert.deepEqual(await fit(),[]);await shot('imtiyaz');
+   for(const f of await page.evaluate(()=>T)){const i=await page.evaluate(f=>CULTURE_OPS.temsil.groups(G.p).findIndex(x=>x[1][0]===f),f),chip='#cuDetail [data-a="cultureGroup"][data-x="temsil:'+i+'"]';if(await page.locator(chip).count())await tap(chip);await tap('#cuDetail [data-a="cultureOp"][data-x^="temsil:'+f+':"]');await page.evaluate(()=>{for(const x of OZ){const q=cultureAsks(x)[0];if(q)cultureCommand(x,'yanit',[q.by,q.u,1]);}UI.cultureRender();});}
+   await page.evaluate(()=>{const k=cultureOps(G.p,'kira').find(w=>w.e===OZ[0].id);cultureCommand(G.p,'heyet',[k.u]);const q=cultureAsks(OZ[0])[0];cultureCommand(OZ[0],'yanit',[q.by,q.u,1]);UI.openCulture('ET1');});
+   const sel=await page.evaluate(()=>{const g=CULTURE_OPS.araci_oner.groups(G.p).find(x=>x[1][2]==='yiy');return '#cuDetail [data-x="araci_oner:'+g[1].concat(CULTURE_OPS.araci_oner.opts(G.p,g[1])[0][1]).join(':')+'"]';});
+   await tap('#cuDetail [data-a="cultureGroup"][data-x="araci_oner:'+await page.evaluate(()=>CULTURE_OPS.araci_oner.groups(G.p).findIndex(x=>x[1][2]==='yiy'))+'"]');
+   const t=await page.locator(sel).innerText();assert.match(t,/Enerjiye al, \d+ Enerjiye sat/);assert.match(t,/\+\d/);assert.deepEqual(await fit(),[]);const box=await tap(sel);assert.ok(box.height>=34);await shot('araci');
+   assert.deepEqual(await page.evaluate(()=>OZ.map(o=>cultureAsks(o).filter(w=>w.n==='Aracılık Öner').length)),[1,1]);
+   await page.evaluate(()=>{for(const x of OZ){const q=cultureAsks(x)[0];cultureCommand(x,'yanit',[q.by,q.u,1]);}for(let i=0;i<20;i++){G.day++;Commerce.tick(1);cultureTick(1);}UI.cultureRender();});
+   assert.match(await detail(),/Merkez [^\n]*depoda/);assert.deepEqual(await fit(),[]);await page.locator('#cuDetail .cuJob').first().scrollIntoViewIfNeeded();await shot('araci-suren');
+   return {satir:t};
   });
   await test(view+' sayfa hatası yok',async()=>assert.deepEqual(errors,[]));await ctx.close();}}
  finally{await browser.close();srv.close();}

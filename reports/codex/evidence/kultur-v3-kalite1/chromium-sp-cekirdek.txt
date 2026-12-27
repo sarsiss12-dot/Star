@@ -1,0 +1,15 @@
+✓ 800x360 K1 kurulum anahtarı varsayılan KAPALI, dokunuşla açılır / kapanır / açılır
+✓ 800x360 K2 üst çubuktan açılır; 6 ağaç ve sentezler gezilir, ağaç kaydırılır, geri dönüş çalışır; görüntüleme Save8 / RNG değiştirmez {"head":"6 puan · +6/ay","sc":{"y":157,"over":157,"body":true,"small":0}}
+✓ 800x360 K3 uygulanmamış düğüm açıkça işaretli, satın alma düğmesi yok; doğrudan çağrı da reddedilir
+✓ 800x360 K4 I0: onay adımı, tek ödeme, çift dokunuş korunur, geri sayım ve tamamlanma kartı
+✓ 800x360 K5 zincir: I1 → iskele → Modül; IY0 → etüt; IY1 → habitat; hepsi gerçek düğmelerle, tek ödeme {"s":30,"p":1,"f":35}
+✓ 800x360 K6 kültür kapalı dünya: düğme, üst çubuk hücresi, iskele ve kültür alanı yok
+✓ 800x360 sayfa hatası yok
+✓ 844x390 K1 kurulum anahtarı varsayılan KAPALI, dokunuşla açılır / kapanır / açılır
+✓ 844x390 K2 üst çubuktan açılır; 6 ağaç ve sentezler gezilir, ağaç kaydırılır, geri dönüş çalışır; görüntüleme Save8 / RNG değiştirmez {"head":"6 puan · +6/ay","sc":{"y":127,"over":127,"body":true,"small":0}}
+✓ 844x390 K3 uygulanmamış düğüm açıkça işaretli, satın alma düğmesi yok; doğrudan çağrı da reddedilir
+✓ 844x390 K4 I0: onay adımı, tek ödeme, çift dokunuş korunur, geri sayım ve tamamlanma kartı
+✓ 844x390 K5 zincir: I1 → iskele → Modül; IY0 → etüt; IY1 → habitat; hepsi gerçek düğmelerle, tek ödeme {"s":30,"p":1,"f":35}
+✓ 844x390 K6 kültür kapalı dünya: düğme, üst çubuk hücresi, iskele ve kültür alanı yok
+✓ 844x390 sayfa hatası yok
+GEÇEN: 14 KALAN: 0

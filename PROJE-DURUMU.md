@@ -1,8 +1,12 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme 2026-12-26. Depo `sarsiss12-dot/Star`.
+Son güncelleme 2026-12-27. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.0
+## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.1
+
+Taslak PR #140, #139 dalını (`codex/stars-kultur-v3-kalite0`) hedefliyor. ET0 liman imtiyazı ve ET1 Ticaret Merkezi çalışıyor: ticaret anlaşması olmayan ortaklarla sürekli hat, alım, depo ve yeniden satış. Kalıcı Portal Gemisi yalnız tasarım; BB2 ve BB4 kilitli. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar geçti, denge ve saha açık. [Sonuç](reports/codex/KULTUR-V3-KALITE1-SONUC.md) · [Devir](reports/codex/KULTUR-V3-KALITE1-DEVIR.md) · [Portal kararı](reports/codex/KULTUR-V3-PORTAL-TASARIM-KARARI.md)
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.0
 
 Taslak PR #139, #138 dalını hedefliyor. Aylık ET2 tedarik fiziksel kargo ve ikili rıza kullanıyor. BB2 Boyutsal Lojistik adıyla kilitli. 13 zirve ve 15 sentez tasarım incelemesinde. ET0/1 işletme modeli ve maddi ET3 sigortası sonraki ayrı iş. [Sonuç](reports/codex/KULTUR-V3-KALITE0-SONUC.md) · [Devir](reports/codex/KULTUR-V3-KALITE0-DEVIR.md)
 
