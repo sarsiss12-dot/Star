@@ -1,0 +1,61 @@
+{
+ "kok": "Star",
+ "gunMs": {
+  "0+0": {
+   "med": 11.092,
+   "max": 12.543
+  },
+  "1+0": {
+   "med": 11.105,
+   "max": 11.164
+  },
+  "10+0": {
+   "med": 11.241,
+   "max": 11.562
+  },
+  "50+0": {
+   "med": 10.535,
+   "max": 10.93
+  },
+  "50+1": {
+   "med": 11.572,
+   "max": 12.579
+  }
+ },
+ "boyut": {
+  "portal0": 4130888,
+  "portal50": 4132466
+ },
+ "dogrulamaMs": 0.06,
+ "kare": {
+  "0": {
+   "simge": 0,
+   "tamMed": 9.9,
+   "tamP95": 11.7,
+   "katmanMed": 0,
+   "katmanP95": 0.1
+  },
+  "1": {
+   "simge": 2,
+   "tamMed": 9.7,
+   "tamP95": 10.5,
+   "katmanMed": 0.1,
+   "katmanP95": 0.2
+  },
+  "10": {
+   "simge": 18,
+   "tamMed": 9.9,
+   "tamP95": 10.8,
+   "katmanMed": 0.4,
+   "katmanP95": 0.5
+  },
+  "50": {
+   "simge": 91,
+   "tamMed": 11.5,
+   "tamP95": 12.5,
+   "katmanMed": 1.8,
+   "katmanP95": 2.2
+  },
+  "sistem": 500
+ }
+}

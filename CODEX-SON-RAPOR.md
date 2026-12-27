@@ -1,5 +1,7 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-BOYUTSAL.2 · BB4 Boyutsal Portal Gemisi açıldı: iki bilinen sistem arasında kalıcı, herkese açık portal; filolar elle geçer (77 düğümün 63'ü). Taslak PR #141 dalına, yayın yok. Sonuç KISMEN: teknik kapılar geçti; bedel, denge ve saha açık; rota, konvoy ve yapay zekâ sonraki fazda.](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md)
+
 [KÜLTÜR-V3-BOYUTSAL.1 · BB2 Boyutsal Lojistik açıldı: tek seferlik yük hiperyol olmadan 2 D uzaktaki limana gider (77 düğümün 62'si). Taslak PR #140 dalına, yayın yok. Sonuç KISMEN: teknik kapılar geçti; boyutsal yol gerçek galakside yakın normal hattan da hızlı, denge kararı ve saha açık.](reports/codex/KULTUR-V3-BOYUTSAL1-SONUC.md)
 
 [KÜLTÜR-V3-KALİTE.1 · ET0 liman imtiyazı (anlaşmasız sürekli hat, gerçek liman ücreti), ET1 Ticaret Merkezi (alım, depo, yeniden satış) ve kalıcı Portal Gemisi tasarım kararı. Taslak PR #140 (#139 dalına), yayın yok. Sonuç KISMEN: denge ve saha açık; portal ve BB2 kilitli.](reports/codex/KULTUR-V3-KALITE1-SONUC.md)

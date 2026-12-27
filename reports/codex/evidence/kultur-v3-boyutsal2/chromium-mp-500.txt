@@ -1,0 +1,51 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":767,"buildMs":816,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":876,"buildMs":920,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":12.4,"p95":12.4,"max":12.4},"longtask":{"n":0},"heapMB":26,"dom":1357,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":77.6,"p95":77.6,"max":77.6},"refresh":{"n":1,"med":3.5,"p95":3.5,"max":3.5},"longtask":{"n":1,"med":51,"p95":51,"max":51},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":27,"dom":672,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":28,"joinErrors":0},"C":{"build":{"n":2,"med":72.8,"p95":72.8,"max":72.8},"refresh":{"n":1,"med":12.1,"p95":12.1,"max":12.1},"longtask":{"n":1,"med":56,"p95":56,"max":56},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":21,"dom":677,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":24,"joinErrors":0}}}
+PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 16 AI, s500, seed 404; misafir gerçek STARS arayüzünde
+PASS KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
+SYNC {"label":"KV2","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":569,"buildMs":586,"diff":[],"leak":[]}
+SYNC {"label":"KV2","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":659,"buildMs":712,"diff":[],"leak":[]}
+PASS KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
+PASS KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
+SYNC {"label":"KV4","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":212,"buildMs":228,"diff":[],"leak":[]}
+SYNC {"label":"KV4","who":"C","e":2,"rev":[10,10],"mirrorEq":true,"revMs":293,"buildMs":330,"diff":[],"leak":[]}
+PASS KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
+SYNC {"label":"KV6","who":"B","e":1,"rev":[18,18],"mirrorEq":true,"revMs":510,"buildMs":513,"diff":[],"leak":[]}
+SYNC {"label":"KV6","who":"C","e":2,"rev":[15,15],"mirrorEq":true,"revMs":552,"buildMs":603,"diff":[],"leak":[]}
+PASS KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
+SYNC {"label":"KV7","who":"B","e":1,"rev":[19,19],"mirrorEq":true,"revMs":459,"buildMs":476,"diff":[],"leak":[]}
+SYNC {"label":"KV7","who":"C","e":2,"rev":[17,17],"mirrorEq":true,"revMs":539,"buildMs":562,"diff":[],"leak":[]}
+PASS KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
+SYNC {"label":"KV-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":110,"buildMs":155,"diff":[],"leak":[]}
+SYNC {"label":"KV-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":201,"buildMs":236,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":568,"buildMs":599,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":665,"buildMs":682,"diff":[],"leak":[]}
+PASS KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
+SYNC {"label":"KV8","who":"B","e":1,"rev":[12,12],"mirrorEq":true,"revMs":334,"buildMs":348,"diff":[],"leak":[]}
+SYNC {"label":"KV8","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":398,"buildMs":431,"diff":[],"leak":[]}
+PASS KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz
+SYNC {"label":"KV9","who":"B","e":1,"rev":[15,15],"mirrorEq":true,"revMs":595,"buildMs":627,"diff":[],"leak":[]}
+SYNC {"label":"KV9","who":"C","e":2,"rev":[14,14],"mirrorEq":true,"revMs":679,"buildMs":710,"diff":[],"leak":[]}
+PASS KV9 · misafir aylık tedarik önerir, yalnız liman sahibi onaylar, konvoylar tek teslim edilir
+SYNC {"label":"KV10","who":"B","e":1,"rev":[19,19],"mirrorEq":true,"revMs":97,"buildMs":136,"diff":[],"leak":[]}
+SYNC {"label":"KV10","who":"C","e":2,"rev":[18,18],"mirrorEq":true,"revMs":198,"buildMs":242,"diff":[],"leak":[]}
+PASS KV10 · üç insanlı aracılık: B önerir, host satıcı ve C alıcı kendi ekranında onaylar; anlaşma yok; mal depodan geçer, bir kez teslim edilir
+SYNC {"label":"KV11-kopma","who":"B","e":1,"rev":[25,25],"mirrorEq":true,"revMs":766,"buildMs":784,"diff":[],"leak":[]}
+SYNC {"label":"KV11-kopma","who":"C","e":2,"rev":[23,23],"mirrorEq":true,"revMs":833,"buildMs":848,"diff":[],"leak":[]}
+SYNC {"label":"KV11-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":116,"buildMs":150,"diff":[],"leak":[]}
+SYNC {"label":"KV11-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":196,"buildMs":228,"diff":[],"leak":[]}
+SYNC {"label":"KV11","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":398,"buildMs":429,"diff":[],"leak":[]}
+SYNC {"label":"KV11","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":511,"buildMs":571,"diff":[],"leak":[]}
+PASS KV11 · Boyutsal Sevkiyat: misafir B gerçek dokunuşla seçer, misafir C onaylar; yolda kopma ve yeni oda sonrası tek teslim; sahte emir iz bırakmaz
+FAIL KV12 · kalıcı portal: B gerçek dokunuşla hazırlar, C uyarıyı görür; açılınca kültürsüz C gerçek düğmeyle geçer; yolda kopma ve yeni odada tek tüketim / tek varış; sahte emir iz bırakmaz
+AssertionError [ERR_ASSERTION]: 458.91362654603813,-20.47505565228724
++ actual - expected
+
++ undefined
+- 'CANVAS'
+
+    at tests/helpers/kultur-v3-cekirdek-mp.cjs:224:10
+    at async test (tests/browser-mp8.cjs:121:162)
+    at async module.exports (tests/helpers/kultur-v3-cekirdek-mp.cjs:215:33)
+    at async tests/browser-mp8.cjs:654:18
+GEÇEN: 12 KALAN: 1

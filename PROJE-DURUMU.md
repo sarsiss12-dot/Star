@@ -2,9 +2,13 @@
 
 Son güncelleme 2026-12-27. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.1
+## Güncel geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.2
 
-Taslak PR, #140 dalını (`codex/stars-kultur-v3-kalite1`) hedefliyor. BB2 Boyutsal Lojistik açık: tek seferlik kargo ve hediye, hiperyol olmadan 2 D uzaktaki limana gidebiliyor. BB4 Portal Gemisi kilitli. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar geçti; denge kararı (12 gün / D) ve saha açık. [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL1-SONUC.md) · [Devir](reports/codex/KULTUR-V3-BOYUTSAL1-DEVIR.md)
+Taslak PR, #141 dalını (`codex/stars-kultur-v3-boyutsal1`) hedefliyor. BB4 Boyutsal Portal Gemisi açık: iki bilinen sistem arasında kalıcı, herkese açık portal kuruluyor ve filolar elle geçiyor. Otomatik rota, konvoy ve yapay zekâ kullanımı yok. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar geçti; bedel, denge ve saha açık. [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md) · [Devir](reports/codex/KULTUR-V3-BOYUTSAL2-DEVIR.md)
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.1
+
+Taslak PR #141, #140 dalını (`codex/stars-kultur-v3-kalite1`) hedefliyor. BB2 Boyutsal Lojistik açık: tek seferlik kargo ve hediye, hiperyol olmadan 2 D uzaktaki limana gidebiliyor. BB4 Portal Gemisi kilitli. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar geçti; denge kararı (12 gün / D) ve saha açık. [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL1-SONUC.md) · [Devir](reports/codex/KULTUR-V3-BOYUTSAL1-DEVIR.md)
 
 ## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.1
 

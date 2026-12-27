@@ -1,0 +1,22 @@
+{
+ "bos": {
+  "134": "açılır",
+  "141": "açılır",
+  "yeni": "açılır"
+ },
+ "hazirlik": {
+  "134": "ret {\"stage\":\"apply\",\"code\":\"exception\",\"path\":\"Cannot read properties of undefined (reading 'rol')\"}",
+  "141": "ret {\"stage\":\"envelope\",\"code\":\"culture\",\"path\":\"emps[0].culture.locked\"}",
+  "yeni": "açılır"
+ },
+ "acik": {
+  "134": "açılır",
+  "141": "ret {\"stage\":\"envelope\",\"code\":\"culture\",\"path\":\"emps[0].culture.locked\"}",
+  "yeni": "açılır"
+ },
+ "kapali": {
+  "134": "açılır",
+  "141": "açılır",
+  "yeni": "açılır"
+ }
+}

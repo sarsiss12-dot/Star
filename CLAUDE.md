@@ -2,7 +2,14 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-BOYUTSAL.1 (sb1 kimliği, yayın yok; 27 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-BOYUTSAL.2 (sb1 kimliği, yayın yok; 27 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md`, devir `-DEVIR.md` (P3 rota / AI / konvoy devri). Dal `codex/stars-kultur-v3-boyutsal2`, taslak PR #141 dalına. BB4 açık (63/77).
+- `economy.js` `KÜLTÜR-V3-BOYUTSAL.2` bloğu: `G.portals=[{id,a,b,d}]` (id = sıra, silinmez, kurucu yazılmaz; yalnız ilk portalda doğar), hazırlık `CULTURE_JOBS.portal`, geçiş `f.mv.portal=id` (1 gün, `sys` −1). Rota / ikmal / ticaret / AI `G.portals`'ı okumaz (PT12 kilitler). Gemi `por`: `cost` özel materyal açık, `costOff` kapalı; bedeller geçici.
+- Harita katmanı `ui.js PortalUI` (`View.draw/tap` sarmalı, `map.js` değişmedi); yeni seçim kipi `PortalUI.busy`'ye yazılır. Ayna: `portals` + `mpPortalPrep` ([giriş, çıkış, gün]); açan devlet gitmez.
+- Test: `node tests/kultur_v3_boyutsal2_test.js` (12), `_mp_test.js` (5), `browser-kultur-v3-boyutsal2-sp.cjs` (14), `MP8_KV_PT=1 MP8_SCEN=KV` (KV12). MP'de `settle` yalnız tam günü bekler: yarım günlük adımdan sonra koşulu ayrıca bekle. Sırada SAVAŞ-DAVET-PAKT.0; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-BOYUTSAL.1 (sb1 kimliği, yayın yok; 27 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-BOYUTSAL1-SONUC.md`, devir `-DEVIR.md` (P2 portal devri). Dal `codex/stars-kultur-v3-boyutsal1`, taslak PR #140 dalına. BB2 açık (62/77).
 - `economy.js` `cultureHd*`: tek seferlik kargo bacağı `dim:true` + `fuel`, konvoyda `dim` = seyir günü (inişte 0). Bedel / süre yalnız host'ta `cultureHdPlan`; istemci yalnız `dim` gönderir (`hdQuote` önizleme). Kayıt bedeli haritadan yeniden hesaplar: oyun içinde `sys.lanes` değiştiren kod D'yi (`cultureWarpUnit`) bozar. Ayna denetimi `cultureHdMirror` (`S.on` ya da `S.building`; ilk kurulumda `on` kapalı).

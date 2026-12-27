@@ -1,0 +1,15 @@
+✓ 800x360 P1 tersane: Portal Gemisi düğmesi bedeli gösterir, gerçek dokunuş bir kez öder; kültür düğümü açık ve sınırlarını yazar {"sel":"POR ◆3600 ▰2400 ⚡6000"}
+✓ 800x360 P2 Portal Aç: filo düğmesi → haritada çıkışa dokunma → özet → onay; ek bedel yok; iki uçta uyarı ve geri sayım
+✓ 800x360 P3 iptal gerçek düğmeyle gemiyi korur; yeniden hazırlık, açılışta gemi harcanır ve portal iki uçta simge olur; yeniden yükleme aynı (N = R Node PT10)
+✓ 800x360 P4 simgeye dokunma sistemi seçer; liste çıkış ve yönü yazar; “Çıkışı haritada göster” yalnız bu bağlantıyı çizer, kamerayı oynatmaz
+✓ 800x360 P5 Portal Geçişi: filo panelinden seçilen portala girer, 1 günde çıkar, geri sekmez; yolda durum yazar; silahlı filo izinsiz uca giremez
+✓ 800x360 P6 VAZGEÇ ve Escape seçimi kapatır; portalsız ve kültürsüz dünyada harita ek çizim yapmaz
+✓ 800x360 sayfa hatası yok
+✓ 844x390 P1 tersane: Portal Gemisi düğmesi bedeli gösterir, gerçek dokunuş bir kez öder; kültür düğümü açık ve sınırlarını yazar {"sel":"POR ◆3600 ▰2400 ⚡6000"}
+✓ 844x390 P2 Portal Aç: filo düğmesi → haritada çıkışa dokunma → özet → onay; ek bedel yok; iki uçta uyarı ve geri sayım
+✓ 844x390 P3 iptal gerçek düğmeyle gemiyi korur; yeniden hazırlık, açılışta gemi harcanır ve portal iki uçta simge olur; yeniden yükleme aynı (N = R Node PT10)
+✓ 844x390 P4 simgeye dokunma sistemi seçer; liste çıkış ve yönü yazar; “Çıkışı haritada göster” yalnız bu bağlantıyı çizer, kamerayı oynatmaz
+✓ 844x390 P5 Portal Geçişi: filo panelinden seçilen portala girer, 1 günde çıkar, geri sekmez; yolda durum yazar; silahlı filo izinsiz uca giremez
+✓ 844x390 P6 VAZGEÇ ve Escape seçimi kapatır; portalsız ve kültürsüz dünyada harita ek çizim yapmaz
+✓ 844x390 sayfa hatası yok
+GEÇEN: 14 KALAN: 0
