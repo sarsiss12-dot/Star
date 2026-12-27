@@ -118,7 +118,7 @@ const CommerceUI={selected:null,hits:[],token:null,
   UI.act('dealAdd',side+':portTransit');},
  amounts(o){return Commerce.cargoResources().filter(k=>o?.[k]>0).map(k=>o[k].toFixed(1)+' '+RES[k].n).join(' · ')||'—';},
  eta(c){if(Commerce.terminal(c))return 'Sefer sonuçlandı';if(c.status==='blocked')return 'Varış belirsiz';let days=Math.max(0,c.depart-G.day);for(let i=c.step;i<c.route.length-1;i++)days+=(i===0&&c.dim>0?c.dim:Math.max(1,dist(G.sys[c.route[i]],G.sys[c.route[i+1]])/Commerce.speed))*(i===c.step?1-c.t:1);return '~'+Math.ceil(days)+' gün';},
- hdRoute(c){const n=c.route.map(id=>G.sys[id]&&Commerce.known(G.p,G.sys[id])?G.sys[id].name:'Bilinmeyen sistem');return n.join(' → ')+' · ◇ ilk bacak hat dışı · yüklemede '+c.fuel+' Enerji ödendi';},
+ hdRoute(c){const n=c.route.map(id=>G.sys[id]&&Commerce.known(G.p,G.sys[id])?G.sys[id].name:'Bilinmeyen sistem');return n.join(' → ')+' · ◇ hat dışı'+(c.route.length>2?' ilk bacak':'')+(c.fuel?' · yüklemede '+c.fuel+' Enerji ödendi':'');},
  routeText(a,b,source,target,path){
   if(!path)return 'Hat engelli · Açık, izinli liman bağlantısı bulunamadı';
   const stops=Commerce.stops(a,path);

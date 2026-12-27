@@ -11,13 +11,13 @@
     "archive-ui.js": "472c04f89cbf99bf2df9b2a657898aa5a5151cc1bd018d8e93200cbff865f872",
     "audio.js": "6ddf6e388fa404394fee6220c2bfeeb3d1f9601c51a35ccdfe3181a8781942f7",
     "combat.js": "8eab6078e3700ab37de815daee23f417e962cc9229ee793e64bb66d1f27aa221",
-    "commerce-ui.js": "74ea392d3248eca0812aa3420bd2e9e15614a3a3ddbef21c9751665fe9ffb56b",
+    "commerce-ui.js": "c55fdb1c265d25449cde0f0488a18730fbdb13d11c9e72f7ce4ab66290f5b173",
     "commerce.js": "c2af1558675217735280ce316845f8c80adfb22cade59e11da7c2560903c5f11",
     "construction.js": "8a88ad4f8819fb41815c44963870eb4cab9611012c873b7a5d0ea641695b8ef4",
     "diplomacy.js": "a2c634dfbeed5ae7f7ea1fcb918fd86a23f9d20ddc4a23dd497ee6d621094406",
     "economic-ledger.js": "01a4d708801eaecd984b8f9223b09179476b7b4146535e626e44345f5d308161",
     "economy-ui.js": "fd8b63cf4d0f1da8299cdea50cd318ec5c23e6762146a8c7a2caf955360e365b",
-    "economy.js": "6ed8eb10542149517d41c05a6d8e281456c0fd92d18fb4cc213fdd3f8fadc404",
+    "economy.js": "94f3d633bf452f091d93de4224c24b0e4f0aee0d1ba74e560dccc2d4a412e3a3",
     "inbox.js": "c51bf0f011899fa7ccf4701e970532e42b36d85547a909bc5fe69e28227fce9b",
     "index.html": "71fc3e67b96f12b57fc7b91639dc32d844c2330fa7d1f39a1047381898a58665",
     "main.js": "dd12227af424ceafcf77b533f765897fcf9422809e4e027d9a77a14b25f994d7",
@@ -25,7 +25,7 @@
     "map.js": "97ee461da34a7f5197909d892945b07851ecd408dfbc970d83792901753e01d5",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "8da52d1b29c7947e11c0c427c2efa9a4c32876a73216fb06ac3a3e0097b2bc88",
-    "ui.js": "2624fe81c75144113a90609ce097a27633b806428b976ac5b3c89508d4a98b53"
+    "ui.js": "1d0b5bda2ce812f4604f7cb793f3c0f4652bc32e5599a139107a679272e12e4f"
   },
   "description": "Savunma kalkanı ve platformları, filo savunması, bakım, sınır sürekliliği ve aylık borsa kabul adayı."
 }

@@ -6811,7 +6811,7 @@ const cultureHdNum=d=>(Math.round(d*100)/100).toString().replace('.',',');
 /* Ekran ve misafir önizlemesi: yürürlükteki değerler + olağan hatla kıyas. Salt okunur. */
 function cultureHdView(a,b,s,t,r,v){
  const p=cultureHdPlan(a,s,t,r,v),cap=Math.floor(Commerce.volume(a,s,t)),need=p.ene+(r==='ene'?v:0),res=a.res[r]||0,ene=a.res.ene||0,prep=2*Commerce.prepareDays;
- const why=cultureHdIssue(a,b,s,t)||(v>cap?'Yük bu hattın kapasitesini aşıyor: '+cap+' birim':res<v?'Depoda yeterli '+RES[r].n+' yok':ene<need?'Enerji yetersiz: '+need+' gerekli, '+Math.floor(ene)+' var':null);
+ const why=cultureHdIssue(a,b,s,t)||(v>cap?'Yük bu hattın kapasitesini aşıyor: '+cap+' birim':res<v?'Depoda yeterli '+RES[r].n+' yok':ene<need?'Enerji yetersiz: '+need+' gerekli, '+Math.floor(ene)+' var':Commerce.freightPlan({from:a.id,to:b.id,give:[{t:'cargo',source:s,target:t,dim:true,r,v}],want:[]}).why||null);
  const lane=Commerce.port(b,t)&&Commerce.identifiedPort(a,G.sys[t],b)?Commerce.route(a,b,s,t,{volume:v}):null;
  return {ok:!why,why,d:p.d,days:Math.ceil(p.days),eta:Math.ceil(prep+p.days),prep,ene:p.ene,cap,normal:lane?Math.ceil(lane.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[lane[i]],G.sys[id])/Commerce.speed),prep)):null};
 }
