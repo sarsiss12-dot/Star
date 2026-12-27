@@ -4,7 +4,7 @@ Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strat
 
 ## Son teslim — KÜLTÜR-V3-KALİTE.1 (sb1 kimliği, yayın yok; 27 Aralık 2026)
 
-- Ayrıntı `reports/codex/KULTUR-V3-KALITE1-SONUC.md`, devir `-DEVIR.md`, portal `KULTUR-V3-PORTAL-TASARIM-KARARI.md` (kalıcı, herkese açık; BB4 ve BB2 kilitli, motor yok). Dal `codex/stars-kultur-v3-kalite1`, taslak PR #139 dalına (KALİTE.0: ET2 aylık tedarik).
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE1-SONUC.md`, devir `-DEVIR.md`, portal `KULTUR-V3-PORTAL-TASARIM-KARARI.md` (kalıcı, herkese açık; BB4 ve BB2 kilitli, motor yok). Dal `codex/stars-kultur-v3-kalite1`, taslak PR #140, #139 dalına (KALİTE.0: ET2 aylık tedarik).
 - İmtiyaz: `kira` kaydında `b/pay/ucret` (yoksa eski kira), `cultureConcession`, sözleşme `c.imt=[kiracı, no]`, konvoy `v.imt`, yükleme kapısı `cultureCargoHalt`. Aracılık: `araci_oner` → `araci` (depo `d`; `culturePledgeOpen/Close` yalnız yüklemede açar, `cultureConvoyDone` depoya alır, `cultureBrokerFree` bir kez iade eder), sözleşme `Commerce.concessionWith` ile imzalanır. İş kaydında `q/p/e/vic` alan adları ayrılmıştır.
 - Test: `node tests/kultur_v3_kalite1_test.js` (15), `_mp_test.js` (4), `MP8_KV_SUPPLY=1 MP8_SCEN=KV` (KV9, KV10), `KV3_SUPPLY=1 browser-kultur-v3-agaclar3-sp.cjs` (T5, T6). Araçlar `research/kultur-v3-kalite1/` (`ticaret-kiyas`, `dogal-fiyat`). Sırada BB2 tek sivil rota; multiplayer sohbet askıda.
 
