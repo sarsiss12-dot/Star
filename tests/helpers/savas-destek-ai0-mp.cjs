@@ -33,7 +33,7 @@ module.exports=async X=>{const {test,pg,metrics,out,sleep,shot,assert,wait,tap,s
    const ok=M.d1.cards.filter(c=>c.ok==='1');assert.ok(ok.length>=1,JSON.stringify(M.d1.cards));const bad=M.d1.cards.findIndex(c=>c.ok!=='1');assert.ok(bad<0||M.d1.cards.slice(bad).every(c=>c.ok!=='1'),'uygunlar önde');
    assert.equal(ok[0].id,cB,'müttefik C ilk sırada');assert.match(ok[0].txt,/müttefik/);assert.equal(M.d1.frame,true,'pencere çerçevesi');
    const n0=await H().evaluate(()=>MP1Host.host.dip.offers.length);
-   if(ok.length>1){await B().evaluate(()=>{const b=document.getElementById('warSupportAll');b.click();b.click();});}else await tap(B(),`[data-a="warCenterAsk"][data-x="${F}:${await lid(B(),E.T)}:${cB}"]`);
+   if(ok.length>1){await B().evaluate(()=>{const b=document.getElementById('warSupportAll');b.click();b.click();});await wait(B(),()=>!!document.getElementById('bulkSend'),undefined,10000);await sleep(500);await B().evaluate(()=>{const b=document.getElementById('bulkSend');b.click();b.click();});}   /* SAVAŞ-DAVET-PAKT.0: tek onay ekranı */else await tap(B(),`[data-a="warCenterAsk"][data-x="${F}:${await lid(B(),E.T)}:${cB}"]`);
    await wait(H(),n=>MP1Host.host.dip.offers.length>n,n0,20000);await wait(B(),()=>![...document.querySelectorAll('.supState')].some(s=>s.dataset.state==='sending'),undefined,20000);await sleep(1500);
    const all=await offers(n0);M.d1.allOffers=all;const os=all.filter(o=>o.from===E.B);M.d1.offers=os;
    M.d1.states=await B().evaluate(()=>[...document.querySelectorAll('.supCand')].map(c=>({id:+c.dataset.cand,state:c.querySelector('.supState')?.dataset.state||'',text:(c.querySelector('.supState')?.textContent||'').slice(0,120)})));

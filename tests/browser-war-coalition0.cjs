@@ -56,11 +56,11 @@ async function run(){
       await tap('.coalAllies > summary');await page.waitForSelector('[data-a="coalPick"][data-x="2"]');
       assert.equal(await page.evaluate(()=>!!document.querySelector('.coalOthers .coalCard[data-member="6"]')&&!document.querySelector('.coalOthers .coalCard[data-member="2"]')),true,'müttefikler önce, diğerleri "Diğer devletler" altında');
       await tap('.coalOthers > summary');await settle();
-      assert.equal(await stateOf(6),'blocked');assert.match(await page.locator('.coalCard[data-member="6"] .coalWhy').innerText(),/Hedefle saldırmazlık paktı var/);
+      assert.equal(await stateOf(6),'invitable');assert.match(await page.locator('.coalCard[data-member="6"]').innerText(),/saldırmazlık paktını ihlal eder/);   /* SAVAŞ-DAVET-PAKT.0 (kullanıcı kararı): paktlı aday kilitli değil, işaretli risk */
       await tap('[data-a="coalTerms"][data-x="2"]');for(let i=0;i<8;i++){await page.waitForSelector('[data-a="coalAmt"][data-x="2:ala:50"]');await tap('[data-a="coalAmt"][data-x="2:ala:50"]');}
       await page.screenshot({path:path.join(out,V+'-s3-sart.png')});await tap('[data-a="coalTermsDone"][data-x="2"]');
       await tap('[data-a="coalPick"][data-x="3"]');await tap('[data-a="coalPick"][data-x="5"]');await settle();
-      assert.match(await page.locator('#coalSend').innerText(),/Davetleri Gönder \(3\)/);await tap('#coalSend');await settle();
+      assert.match(await page.locator('#coalSend').innerText(),/Davetleri Gönder \(3\)/);await tap('#coalSend');await page.waitForTimeout(500);await tap('#bulkSend');await settle();   /* çoklu davet: tek onay ekranı */
       const st0={2:await stateOf(2),3:await stateOf(3),5:await stateOf(5)};assert.equal(st0[2],'accepted',JSON.stringify(st0));assert.equal(st0[3],'countered');assert.equal(st0[5],'rejected');
       await page.screenshot({path:path.join(out,V+'-s3-yanitlar.png')});
       await tap('[data-a="coalReply"][data-x="3:accept"]');await settle();assert.equal(await stateOf(3),'accepted');
