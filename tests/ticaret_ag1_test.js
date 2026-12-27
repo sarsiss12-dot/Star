@@ -52,7 +52,7 @@ test('A2 ittifak + kaynak reddedilir (ticari ödeme); cepheye katılım + kaynak
 test('A3 MP: dipItems cargo maddesini kabul eder; hediye komutu Commerce.sendGift (konvoy) kullanır, anlık stok yazmaz',()=>{
   const src=fs.readFileSync(path.join(ROOT,'research/mp0/mp-core.js'),'utf8');
   /* LİMAN-HARİTA-SEÇİM.0: cargo anahtarları CARGO_KEYS = t,r,v + isteğe bağlı açık liman çifti (source,target); başka anahtar yine reddedilir */
-  assert.ok(/const CARGO_KEYS=\['t','r','v','source','target'\];/.test(src)&&/it\.t==='cargo'&&onlyKeys\(it,CARGO_KEYS\)&&cargoPortsOk\(it\)/.test(src),'MP dipItems cargo maddesini {t,r,v[,source,target]} ile kabul eder');
+  assert.ok(/const CARGO_KEYS=\['t','r','v','source','target','dim'\];/.test(src)&&/const cargoDimOk=it=>!has\(it,'dim'\)\|\|it\.dim===true&&has\(it,'source'\);/.test(src)&&/it\.t==='cargo'&&onlyKeys\(it,CARGO_KEYS\)&&cargoPortsOk\(it\)&&cargoDimOk\(it\)/.test(src),'MP dipItems cargo maddesini {t,r,v[,source,target[,dim:true]]} ile kabul eder');   /* KÜLTÜR-V3-BOYUTSAL.1: dim yalnız true ve açık liman çiftiyle */
   assert.ok(/const ITEM_T=\['res','cargo'/.test(src),'paket öğe türleri cargo içerir');
   const gift=src.slice(src.indexOf("    gift:{say:'actor'"),src.indexOf("    /* statüko barışı"));
   assert.ok(/Commerce\.sendGift\(e,o,c\.r,c\.v[,)]/.test(gift),'MP hediye komutu konvoyla (LİMAN-HARİTA-SEÇİM.0: isteğe bağlı liman çifti 5. bağımsız değişken)');

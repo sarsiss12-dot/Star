@@ -93,7 +93,38 @@ Geliştirirken bir kusur bulundu ve düzeltildi: konvoy yoldayken odaya ilk kez 
 
 ## 5. Testler
 
-Tam Node koşusu sürüyor; bölüm koşu bitince tamamlanacak.
+### PASS
+
+| Kapı | Ölçüm |
+| --- | --- |
+| Yeni motor testleri | **10/0.** Kilit, menzil, hatsız çift, enerji ve kapasite, bütün mallar, saldırı, abluka, liman kaybı, hediye, bozuk kayıt, N=R=R2. [Günlük](evidence/kultur-v3-boyutsal1/hedefli.txt) |
+| Yeni MP testleri | **4/0.** Host önizlemesi, sahte emir, üçüncü tarafın görmemesi, yoldaki yükün yeni host'ta bitmesi. Aynı günlük |
+| Gerçek Chromium MP | **12/0 + 12/0.** 100 ve 500 sistem, yerel relay, host ve iki misafir. Misafir gerçek dokunuşla gönderdi, öteki onayladı; kopma, yolda kayıt ve yeni oda sonrası yük bir kez indi. 52 ayna denetiminde fark ve sızıntı yok. [100](evidence/kultur-v3-boyutsal1/chromium-mp-100.txt) · [500](evidence/kultur-v3-boyutsal1/chromium-mp-500.txt) |
+| Gerçek Chromium tek oyunculu | Yeni ekran **10/0**, eski dört kültür paketi 14/0, 12/0, 8/0, 14/0. 800×360 ve 844×390, dokunma ile. [Yeni ekran](evidence/kultur-v3-boyutsal1/chromium-sp-boyutsal1.txt) |
+| Kapalı kültür dünyası | 100 ve 500 sistemde üç ay boyunca Save8 ve RNG, #134 ve #140 ile birebir aynı |
+| 500 sistem p95 | Aday **−%6,7**, aynı kodun kendi oynaması +%1,9. Sınır +%5. [Ölçüm](evidence/kultur-v3-boyutsal1/kapali-500.json) |
+| 100 sistem p95 | Boş makinede aday −%8,6, oynama −%7,5. [Ölçüm](evidence/kultur-v3-boyutsal1/kapali-100.json) |
+| Açık kültür, eş yük | 500 sistem, 96 kültür işi. Sonuç #140 ile birebir; ortanca işlemci süresi +%2,8. N=R=R2. [Eşitlik](evidence/kultur-v3-boyutsal1/stres-frame-ADAY.json) |
+| Yolda 64 konvoy | 500 sistemde 8 gün: normal 383 ms, boyutsal 385 ms. 100 sistemde ikisi de 171 ms. N=R=R2. [500](evidence/kultur-v3-boyutsal1/konvoy-500.json) · [100](evidence/kultur-v3-boyutsal1/konvoy-100.json) |
+| Tam Node, son adayda bir kez | 341 paket. Bir test metni güncellendikten sonra **7.589 geçti**, #140'a göre yeni başarısızlık yok. [Fark](evidence/kultur-v3-boyutsal1/node-fark.txt) |
+
+Tam Node'daki tek yeni başarısızlık `ticaret_ag1_test.js` A3'tü. Test, kabul edilen kargo alanlarının kaynak metnini kilitliyor; yeni `dim` alanı listeye ve denetime eklendi, liste yine kapalı. O paket yeniden koşuldu: [9/0](evidence/kultur-v3-boyutsal1/ticaret-ag1-son.txt). Tam koşu yinelenmedi, çünkü koşudan sonra ürün kodu değişmedi.
+
+100 sistemin ilk ölçümü +%8,5 vermişti. O sırada aynı makinede başka bir ölçüm aracı çalışıyordu; ölçüm makine boşken yinelendi. [İlk ölçüm](evidence/kultur-v3-boyutsal1/kapali-100-ilk-yuklu.json) saklandı.
+
+### FAIL
+
+Tam Node'da **104 eski başarısızlık** duruyor; #140'ta da aynı adlarla 104'tü. Çoğu, eski sürüm baytlarını kilitleyen koruma testleridir. Hiçbiri silinmedi ya da gevşetilmedi.
+
+Chromium testlerinin ilk koşularında başarısızlıklar vardı:
+
+- **Ürün kusuru:** kutu, hattın 30 günlük payı dolu olsa da "gönderilebilir" diyordu. Artık önizleme de imzadaki denetimi kullanıyor (`614b195e`).
+- **Test kusuru:** hediye testinde yanlış kutu seçilmişti. Çok oyunculu fikstürde hat yakınındaki korsan yükü vurmuştu; bu, oyunun doğru davranışıdır.
+- **Eski beklenti:** `agaclar2` ekran testi BB2'yi "hazır değil" örneği olarak kullanıyordu. Denetim hâlâ kilitli olan BB4'e taşındı. [İlk koşu](evidence/kultur-v3-boyutsal1/chromium-sp-agaclar2-ilk.txt)
+
+### NOT RUN
+
+Fiziksel Android, LAN, WAN, Render. Doğal uzun kampanya. Özel oyuncu kayıtları bu ortamda yok.
 
 ## 6. Geçici değerler
 
