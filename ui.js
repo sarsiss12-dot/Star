@@ -12078,7 +12078,7 @@ const PortalUI={pick:null,show:null,hits:[],drawn:0,
    if(n>1){g.font='bold 9px sans-serif';g.lineWidth=3;g.strokeStyle='rgba(4,7,14,.92)';g.strokeText('×'+n,i.x+i.r+6,i.y-i.r+1);g.fillStyle='#e6dcff';g.fillText('×'+n,i.x+i.r+6,i.y-i.r+1);}}
   const warn=new Map();for(const [a,b,left] of preps)for(const id of [a,b])warn.set(id,Math.min(left,warn.get(id)??Infinity));
   for(const [id,left] of warn){const p=pos(id);if(!on(p))continue;g.strokeStyle='rgba(255,155,61,'+(.6+.35*Math.sin(t/220))+')';g.lineWidth=2;g.setLineDash([5,4]);g.lineDashOffset=-t/60;g.beginPath();g.arc(p.x,p.y,19,0,Math.PI*2);g.stroke();g.setLineDash([]);
-   g.font='bold 11px sans-serif';g.lineWidth=3;g.strokeStyle='rgba(4,7,14,.92)';g.strokeText('⚠ '+left+' gün',p.x,p.y-28);g.fillStyle='#ffb066';g.fillText('⚠ '+left+' gün',p.x,p.y-28);}
+   g.font='bold 11px sans-serif';g.lineWidth=3;g.strokeStyle='rgba(4,7,14,.92)';g.textAlign='right';g.strokeText('⚠ '+left+' gün',p.x-24,p.y);g.fillStyle='#ffb066';g.fillText('⚠ '+left+' gün',p.x-24,p.y);g.textAlign='center';}   /* sol taraf: üstte devlet arması, altta sistem adı var */
   g.restore();},
  tap(sp){if(this.pick){this.choose(View.hit(sp).s);return true;}
   if(this.busy())return false;let best=null,bd=22;
