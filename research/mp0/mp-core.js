@@ -142,7 +142,8 @@ const RES_K=['min','ene','yiy','ala','tuk','ara','etk'];
 const strategicCargoId=r=>typeof isStrategicResource==='function'?isStrategicResource(r):['nul','aet'].includes(r);
 /* LİMAN-HARİTA-SEÇİM.0: fiziksel kargoda isteğe bağlı açık liman çifti; ikisi birlikte ya da hiç (gerçek sistem kimliği, dönüştürülmez) */
 const cargoPortsOk=it=>!has(it,'source')&&!has(it,'target')||int(it.source,0,100000)&&int(it.target,0,100000)&&it.source!==it.target;
-const CARGO_KEYS=['t','r','v','source','target'];
+const CARGO_KEYS=['t','r','v','source','target','dim'];   /* KÜLTÜR-V3-BOYUTSAL.1: dim yalnız true ve açık liman çiftiyle */
+const cargoDimOk=it=>!has(it,'dim')||it.dim===true&&has(it,'source');
 function pkgItem(it){if(!plain(it)||!ITEM_T.includes(it.t)||Object.keys(it).length>8)return 'items';
   for(const [k,v] of Object.entries(it))if(!['number','string','boolean'].includes(typeof v)||typeof v==='number'&&!Number.isFinite(v)||typeof v==='string'&&v.length>40)return 'items';
   if(!warItemOk(it))return 'items';
@@ -150,7 +151,7 @@ function pkgItem(it){if(!plain(it)||!ITEM_T.includes(it.t)||Object.keys(it).leng
   if(it.t==='warJoin'&&(!onlyKeys(it,['t','target','front','plan','breakAlly','roster'])||has(it,'breakAlly')&&(it.breakAlly!==true||!has(it,'plan'))||
     has(it,'roster')&&(!has(it,'front')||typeof it.roster!=='string'||!/^c[0-9a-z]+-[0-9a-z]+-[0-9a-z]+$/.test(it.roster)||it.roster.length>32)||
     !int(it.target,0,63)||!((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front')))))return 'items';
-  if(it.t==='cargo'&&!cargoPortsOk(it))return 'items';
+  if(it.t==='cargo'&&!(cargoPortsOk(it)&&cargoDimOk(it)))return 'items';
   if(it.t==='cargo'&&strategicCargoId(it.r))return onlyKeys(it,CARGO_KEYS)&&int(it.v,1,12)?null:'amount';
   if((it.t==='res'||it.t==='cargo')&&(!RES_K.includes(it.r)||!Number.isFinite(it.v)||it.v<=0||it.v>1e7))return 'amount';return null;}
 /* Paketi doğrula (yan etkisiz). Metin ya da nesne alır. Önce boyut ve bütünlük, sonra şema. */
@@ -696,7 +697,7 @@ function createHost(opts){
   function warTarget(e,c){const o=G.emps[c.target];return o&&o!==e&&!o.dead&&e.contact&&e.contact[o.id]?o:null;}
   function diploTarget(e,c){const o=warTarget(e,c);return o&&!o.wild?o:null;}
   /* LİMAN-HARİTA-SEÇİM.0: hediye kargosu maddesi; source/port verilmişse açık liman çifti (yoksa eski otomatik seçim) */
-  function giftItem(c){return {t:'cargo',r:c.r,v:c.v,...(c.source!==undefined?{source:c.source,target:c.port}:{})};}
+  function giftItem(c){return {t:'cargo',r:c.r,v:c.v,...(c.source!==undefined?{source:c.source,target:c.port,...(c.dim?{dim:true}:{})}:{})};}
   /* MP.6.2 statüko teklifleri (oturum; Save8'e ve MP.4 paketine girmez): insan alıcı kendisi karar verir. Host'un devleti alıcıysa
      motorun tek oyunculu bildirimi (sqOffer) kullanılır, ama oyunu herkes için duraklatmaz (pause:false). */
   const SQ=[];
@@ -892,6 +893,10 @@ function createHost(opts){
     /* TİCARET-SON-EKSİKLER.0: çok taraflı transit onayı. Karar veren devlet her zaman oturum koltuğunun devletidir (istemci kimliği
        gönderemez); talep kimliği yalnız taraf olunan kayıtta geçerlidir. Tekrar edilen cid sonuç önbelleğinden döner; aynı devletin
        ikinci oyu motorda reddedilir (oy 'pending' değil). Uygulama motorun transitVote / transitCommit yolundadır (tek işlem). */
+    /* KÜLTÜR-V3-BOYUTSAL.1 (BB2): kendi limanından boyutsal sevkiyat önizlemesi; mesafe, süre, bedel, kapasite ve olağan hat kıyası host hesabı */
+    hdQuote:{ro:true,keys:['kind','target','source','port','r','v'],check:c=>int(c.target,0,63)&&int(c.source,0,4095)&&int(c.port,0,4095)&&c.source!==c.port&&Commerce.cargoResource(c.r)&&int(c.v,1,isStrategicResource(c.r)?12:1000),
+      locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},why:(e,{o},c)=>!cultureHas(e,'BB2')||!Commerce.port(e,c.source)||!Commerce.knownTerminals(e,o).includes(c.port)?'no-target':null,roots:()=>[],
+      apply:(e,{o},c)=>({ok:true,extra:pure(()=>cultureHdView(e,o,c.source,c.port,c.r,c.v))})},
     transitVote:{say:'actor',keys:['kind','id','yes'],check:c=>int(c.id,1,2147483647)&&typeof c.yes==='boolean',locate:()=>({}),
       why(e,at,c){const t=Commerce.transitGet(c.id);if(!t||!(t.by===e.id||Commerce.transitParties(t).includes(e.id)))return 'no-transit';
         if(t.st!=='pending')return {code:'transit',detail:['Talep sonuçlandı: '+Commerce.transitStates[t.st]]};
@@ -912,11 +917,11 @@ function createHost(opts){
       why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';return !!(e.embargo&&e.embargo[o.id])===c.on?'same':null;},
       roots:()=>[],
       apply(e,at,c){if(!setEmbargo(e,G.emps[c.target],c.on,c.on?'kararın':undefined))return false;G.emps.forEach(z=>{if(!z.dead)recalcMods(z);});return true;}},
-    gift:{say:'actor',keys:['kind','target','r','v','source','port'],check:c=>int(c.target,0,63)&&Commerce.cargoResource(c.r)&&int(c.v,1,isStrategicResource(c.r)?12:1000)&&(c.source===undefined&&c.port===undefined||int(c.source,0,100000)&&int(c.port,0,100000)&&c.source!==c.port),locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},
+    gift:{say:'actor',keys:['kind','target','r','v','source','port','dim'],check:c=>int(c.target,0,63)&&(c.dim===undefined||c.dim===true&&c.source!==undefined)&&Commerce.cargoResource(c.r)&&int(c.v,1,isStrategicResource(c.r)?12:1000)&&(c.source===undefined&&c.port===undefined||int(c.source,0,100000)&&int(c.port,0,100000)&&c.source!==c.port),locate:(e,c)=>{const o=diploTarget(e,c);return o?{o}:{err:'no-target'};},
       /* P59-BORSA-İLAN.0 R1: hediye tek yönlü fiziksel kargo (Commerce; ilişki varışta), anlık aktarım yok */
       why(e,at,c){const o=diploTarget(e,c);if(!o)return 'no-target';if((e.res[c.r]||0)<c.v)return 'resources';const q=dealQuote({from:e.id,to:o.id,give:[giftItem(c)],want:[]});return q.ok?null:{code:'rules',detail:[String(q.reasons[0]||'route')]};},
       roots:()=>[],
-      apply(e,at,c){const o=G.emps[c.target],ok=Commerce.sendGift(e,o,c.r,c.v,c.source!==undefined?{source:c.source,target:c.port}:undefined).ok;if(!ok)return false;
+      apply(e,at,c){const o=G.emps[c.target],ok=Commerce.sendGift(e,o,c.r,c.v,c.source!==undefined?{source:c.source,target:c.port,dim:c.dim}:undefined).ok;if(!ok)return false;
         say('🎁 '+c.v+' '+RES[c.r].n+' hediye kargosu yola çıkacak · ilişki varışta','win');
         if(remoteHuman(o))note(o.id,'Hediye kargosu — '+e.name+': '+c.v+' '+RES[c.r].n+' (varışta)','win');return true;}},
     /* statüko barışı: AI hedefe tek oyunculu 'statuko' gibi doğrudan (canStatusQuo kapısı); İNSAN hedefe teklif olur ve
@@ -1346,7 +1351,7 @@ function createHost(opts){
     if(!Array.isArray(list)||list.length>8)return null;const out=[];
     for(const it of list){if(!plain(it))return null;
       if(it.t==='res'&&onlyKeys(it,['t','r','v'])&&DIP_RES.includes(it.r)&&int(it.v,1,10000000))out.push({t:'res',r:it.r,v:it.v});
-      else if(it.t==='cargo'&&onlyKeys(it,CARGO_KEYS)&&cargoPortsOk(it)&&Commerce.cargoResource(it.r)&&int(it.v,1,strategicCargoId(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v,...(has(it,'source')?{source:it.source,target:it.target}:{})});   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti host'ta dealQuote / executeDeal ile denetlenir */
+      else if(it.t==='cargo'&&onlyKeys(it,CARGO_KEYS)&&cargoPortsOk(it)&&cargoDimOk(it)&&Commerce.cargoResource(it.r)&&int(it.v,1,strategicCargoId(it.r)?12:10000000))out.push({t:'cargo',r:it.r,v:it.v,...(has(it,'source')?{source:it.source,target:it.target,...(it.dim?{dim:true}:{})}:{})});   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti host'ta dealQuote / executeDeal ile denetlenir */
       else if(it.t==='warJoin'&&onlyKeys(it,['t','target','front','plan','breakAlly'])&&(!has(it,'breakAlly')||it.breakAlly===true&&has(it,'plan'))&&int(it.target,0,63)&&((int(it.front,1,2147483647)&&!has(it,'plan'))||(int(it.plan,1,2147483647)&&!has(it,'front'))))out.push({t:'warJoin',target:it.target,...(it.plan?{plan:it.plan}:{front:it.front}),...(it.breakAlly?{breakAlly:true}:{})});
       else if(it.t==='freight'&&onlyKeys(it,['t','r','v','source','target','every','months'])&&Commerce.cargoResource(it.r)&&int(it.v,1,isStrategicResource(it.r)?12:1000)&&int(it.source,0,100000)&&int(it.target,0,100000)&&int(it.every,30,180)&&int(it.months,3,120))out.push({...it});
       else if(it.t==='portTransit'&&transitItemOk(it))out.push({...it});
@@ -1408,6 +1413,7 @@ function createHost(opts){
     return null;
   }
   function dipGate(q,A,B,shown,shownKeys){
+    if((q.norm?.want||[]).some(it=>it.dim&&!shownKeys?.has(dealItemKey(it))))return {code:'quote',detail:['Boyutsal sevkiyatı yalnız yükü gönderen seçer']};   /* karşı tarafın kültürü yoklanamaz */
     {const ag=dipAssetGate(q.norm||{},A,B,shownKeys);if(ag)return ag;}
     {const pg=dipPeaceWithGate(q.norm||{},A,B,shownKeys);if(pg)return pg;}   /* MP-DIPLO5 NF-6 */
     /* MP-WARON.0: çok oyunculuda insan veren Genel Savaş Sözü son tarih taşır (kabulde savaş ilan edilmez; savaşı kendi onayıyla açar) */

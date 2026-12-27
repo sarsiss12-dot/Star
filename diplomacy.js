@@ -1300,7 +1300,7 @@ const DEAL_KINDS = {
 function dealLabel(it,observer){
   switch(it.t){
     case 'res':     return RES[it.r].ico + ' ' + it.v + ' ' + RES[it.r].n;
-    case 'cargo': return '▣ '+it.v+' '+RES[it.r].n+' · fiziksel kargo'+(it.source!==undefined?' · ⚓ '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?'):'');   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti */
+    case 'cargo': return '▣ '+it.v+' '+RES[it.r].n+' · fiziksel kargo'+(it.source!==undefined?' · ⚓ '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?'):'')+(it.dim?' · ◇ Boyutsal Sevkiyat':'');   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti */
     case 'freight': return '▱ '+it.v+' '+RES[it.r].n+'/sefer · '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?')+' · '+it.every+' günde / '+it.months+' ay';
     case 'tribute': return '⏳ Haraç: ' + it.v + ' ' + RES[it.r].n + '/ay · 10 yıl · toplam ' + Math.round(it.v*120) + ' ' + RES[it.r].n;
     case 'sys':     return '★ Sistem Devri: ' + (G.sys[it.id] ? G.sys[it.id].name : '?') + ' sistemi · kabulde devredilir';
@@ -1803,7 +1803,7 @@ function dealItemKey(it){
   if (!it || !it.t) return null;
   switch(it.t){
     case 'freight': return it.t+':'+it.r+':'+it.source+':'+it.target;
-    case 'cargo': return it.source!==undefined||it.target!==undefined?'cargo:'+it.r+':'+it.source+':'+it.target:'cargo:'+it.r;   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti ayrı hat */
+    case 'cargo': return it.source!==undefined||it.target!==undefined?'cargo:'+it.r+':'+it.source+':'+it.target+(it.dim?':hd':''):'cargo:'+it.r;   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti ayrı hat */
     case 'res': case 'tribute': return it.t + ':' + it.r;
     case 'sys': case 'tech':    return it.t + ':' + it.id;
     case 'lux':                 return it.t + ':' + it.k;
@@ -1899,6 +1899,10 @@ function normalizeDeal(offer){
           errors.push('Fiziksel kargo için çıkış ve varış limanı birlikte ve geçerli seçilmeli');continue;}
         it.source=raw.source;it.target=raw.target;
       }
+      if(it.t==='cargo'&&raw.dim!==undefined){   /* KÜLTÜR-V3-BOYUTSAL.1 (BB2) */
+        if(raw.dim!==true||it.source===undefined||!cultureOn()){errors.push('Boyutsal sevkiyat için çıkış ve varış limanı seçilmeli');continue;}
+        it.dim=true;
+      }
       if(it.t==='vassal'){it.type=raw.type;it.war=raw.war;if(!warVassalItemValid(it)){errors.push('Geçersiz teslim maddesi');continue;}}   // BETA-WAR-GOALS.0
       if(it.t==='landPromise'){it.sys=raw.sys;it.front=raw.front;if(!Number.isSafeInteger(it.sys)||!G.sys[it.sys]||!Number.isSafeInteger(it.front)||it.front<1){errors.push('Geçersiz toprak vaadi');continue;}}   // BETA-WAR-GOALS.0
       if(it.t==='warOn'&&raw.until!==undefined){if(!Number.isSafeInteger(raw.until)||raw.until<0){errors.push('Geçersiz savaş sözü son tarihi');continue;}it.until=raw.until;}   /* MP-WARON.0: son tarihli söz (yalnız alan verildiyse) */
@@ -1967,6 +1971,7 @@ function normalizeDeal(offer){
     const c = list.filter(i => i.t === 'cargo');
     if (c.length > 1 && c.some(i => i.source !== c[0].source || i.target !== c[0].target))
       errors.push('Aynı yöndeki fiziksel kargo maddeleri tek liman çifti kullanmalı');
+    if (c.length > 1 && c.some(i => i.dim)) errors.push('Boyutsal sevkiyat tek yük taşır; bu yönde bir mal bırak');
   }
   /* Simetrik antlaşma iki listede birden varsa TEK kanonik maddeye iner. */
   for (const t of DEAL_SYMMETRIC){
