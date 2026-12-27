@@ -2293,7 +2293,7 @@ function recordPlayerOfferRefusal(offer){
   // Aynı şartların eski kutu kopyalarını kaldır; farklı teklifler korunur.
   G.inbox = (G.inbox || []).filter(n=>n.kind!=='aideal' || playerOfferTermsKey(n.data)!==key);
   if(typeof DiplomaticInbox!=='undefined')for(const r of DiplomaticInbox.state().records)if(r.status==='pending'&&r.kind==='aideal'&&playerOfferTermsKey(r.note?.data)===key){r.status='rejected';r.finished=G.day;}
-  return true;
+  return !(offer.want||[]).some(i=>i.t==='warJoin'&&i.breakNap);   /* SAVAŞ-DAVET-PAKT.0: verdiğin sözü bozmayı reddetmek ilişkiyi düşürmez */
 }
 function dealExpired(offer){
   if (!offer) return false;

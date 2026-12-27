@@ -217,7 +217,7 @@ function attach(ad){
   /* misafir: anlaşma sayfası çizilince kutu (host'ta drawDeal sarmalayıcısı aynı işi yapar) */
   /* KARARIN ETKİSİ: tek oyunculu AI teklifinin ret yaptırımları (27 ay bekleme, ilişki −5) MP.3 kararında uygulanmaz; doğru metin */
   const dc0=ArchiveUI.decisionContext;ArchiveUI.decisionContext=function(r,f){if(!on()||!isMp(r))return dc0.apply(this,arguments);
-    return '<div class="box" id="mp71Context"><b>KARARIN ETKİSİ</b><p class="mini">Çok oyunculu teklif. Kabul: hükümler host\'ta mevcut işlem motoruyla (dealQuote / executeDeal) uygulanır; imza Etkisini gönderen öder, senden istenenler kabulde stokundan alınır. Ret: kaynak aktarımı veya anlaşma olmaz; gönderene "reddedildi" bildirimi gider. Karşı teklif: teklif "Karşı teklif gönderildi" olur, yeni şartlar gönderenin gelen kutusuna düşer (en çok 6 tur). Karşı tarafın stoğu sana gösterilmez; kabulde host denetler.</p></div>';};
+    return (r.status==='pending'&&r.kind==='aideal'?UI.napConsentHtml(DiplomaticInbox.deal(r)):'')+'<div class="box" id="mp71Context"><b>KARARIN ETKİSİ</b><p class="mini">Çok oyunculu teklif. Kabul: hükümler host\'ta mevcut işlem motoruyla (dealQuote / executeDeal) uygulanır; imza Etkisini gönderen öder, senden istenenler kabulde stokundan alınır. Ret: kaynak aktarımı veya anlaşma olmaz; gönderene "reddedildi" bildirimi gider. Karşı teklif: teklif "Karşı teklif gönderildi" olur, yeni şartlar gönderenin gelen kutusuna düşer (en çok 6 tur). Karşı tarafın stoğu sana gösterilmez; kabulde host denetler.</p></div>';};
   if(ad.role==='guest'){const dd0=UI.drawDeal;UI.drawDeal=function(){const r=dd0.apply(this,arguments);if(on())dealBox();return r;};}
   else installHost();
 }

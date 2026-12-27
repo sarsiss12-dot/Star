@@ -61,7 +61,8 @@ module.exports=async function({test,pg,metrics,out,sleep,shot,assert,wait,tap}){
     await B.waitForFunction(()=>/Davetleri Gönder \(2\)/.test(document.getElementById('coalSend')?.innerText||''),undefined,{timeout:5000}).catch(()=>{});   /* dokunuştan hemen sonra yüzey güncellemesi ~250 ms ertelenir (mevcut surfaceRender kuralı) */
     const lbl=await B.locator('#coalSend').innerText();assert.match(lbl,/Davetleri Gönder \(2\)/);
     const off0=await H.evaluate(()=>MP1Host.host.dip.offers.length);
-    const btn=B.locator('#coalSend');await btn.scrollIntoViewIfNeeded();await btn.tap();await btn.tap({force:true,noWaitAfter:true}).catch(()=>{});
+    const btn=B.locator('#coalSend');await btn.scrollIntoViewIfNeeded();await btn.tap();await B.waitForSelector('#bulkSend',{timeout:10000});await sleep(500);   /* SAVAŞ-DAVET-PAKT.0: çoklu davet tek onay ekranından gider */
+    const go=B.locator('#bulkSend');await go.scrollIntoViewIfNeeded();await go.tap();await go.tap({force:true,noWaitAfter:true}).catch(()=>{});
     await wait(H,([b,x])=>(G.warLedger.preparations||[]).some(p=>p.owner===b&&p.target===x&&(p.invites||[]).length>=2),[eB,fx.X],20000);
     await sleep(1500);
     const h=await H.evaluate(([b,x,c,y,n])=>{const ps=(G.warLedger.preparations||[]).filter(p=>p.owner===b&&p.target===x);const p=ps[0];return {preps:ps.length,opts:p.opts,inv:p.invites.map(v=>[v.member,v.state]),toC:MP1Host.host.dip.offers.slice(n).filter(o=>o.to===c).length};},[eB,fx.X,eC,fx.Y,off0]);
