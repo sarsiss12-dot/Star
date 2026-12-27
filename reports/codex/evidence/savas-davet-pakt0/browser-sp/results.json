@@ -1,0 +1,276 @@
+{
+ "results": [
+  {
+   "name": "800x360 P1 aday listesi ve tek onay ekranı",
+   "status": "PASS",
+   "f": {
+    "in": true,
+    "h": false,
+    "off": 0,
+    "scroll": false,
+    "foot": true
+   },
+   "g": {
+    "rows": [
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      3,
+      0,
+      1
+     ],
+     [
+      4,
+      0,
+      1
+     ],
+     [
+      5,
+      0,
+      1
+     ],
+     [
+      6,
+      1,
+      1
+     ]
+    ],
+    "btn": "5 Devlete Davet Gönder",
+    "total": "TOPLAM TAAHHÜT\nKaynak vaadi yok"
+   }
+  },
+  {
+   "name": "800x360 P2 toplam vaat stoğu aşarsa gönderim kapalı ve nedeni yazılı",
+   "status": "PASS",
+   "t": "Toplam vaat stoğunu aşıyor (Alaşım). Gönderim kapalı: vaadi azalt ya da aday çıkar."
+  },
+  {
+   "name": "800x360 P3 toplu gönderim → sonuç listesi → son ilanda gerçek giriş ve tek ceza",
+   "status": "PASS",
+   "inv": [
+    [
+     [
+      2,
+      "countered"
+     ],
+     [
+      3,
+      "countered"
+     ],
+     [
+      4,
+      "rejected"
+     ],
+     [
+      5,
+      "countered"
+     ],
+     [
+      6,
+      "accepted"
+     ]
+    ]
+   ],
+   "res": [
+    "✔ Gönderildi · Tharaeth Lejyonu: karşı teklif verdi — Şunları da eklersen kabul ederiz: ▰ 420 Alaşım",
+    "✔ Gönderildi · İxir Tahtı: karşı teklif verdi — Şunları da eklersen kabul ederiz: ▰ 550 Alaşım",
+    "✔ Gönderildi · Rhyvaur Şurası: reddetti — Bilinen güç veya askerî erişim desteği karşılamıyor",
+    "✔ Gönderildi · Sylraen Meclisi: karşı teklif verdi — Şunları da eklersen kabul ederiz: ▰ 600 Alaşım",
+    "✔ Gönderildi · Oriar Sendikası: kabul etti"
+   ],
+   "paid": 550
+  },
+  {
+   "name": "800x360 P4 oyuncuya paktlı davet: bilinçli rıza, ret, karşı teklif, kabul",
+   "status": "PASS",
+   "quick": 1,
+   "box": "⚠ SALDIRMAZLIK PAKTI\nKarvar Egemenliği ile saldırmazlık paktın var. Savaşa katılırsan paktı ihlal edersin; diplomatik itibar kaybı doğar.\nCeza: Karvar Egemenliği bunu çiğnenmiş söz olarak hatırlar; yaşayan diğer bütün devletlerin seninle ilişkisi −14 olur (tanıdığın 5 devlet) ve sözünü çiğnediğini hatırlarlar. Gerekçesiz savaş cezası varsa ondan ayrıdır. Yalnız gerçek savaş girişinde, bir kez ve yalnız sana yazılır.\nKabul ANINDA savaşa girersin; pakt o anda bozulur ve ceza hemen uygulanır.",
+   "yes": "PAKTI BOZ · SAVAŞA GİR"
+  },
+  {
+   "name": "800x360 P5 aktif cephe: riskli aday işaretli, toplu onay ve sonuç",
+   "status": "PASS",
+   "f": {
+    "in": true,
+    "h": false,
+    "off": 0,
+    "scroll": false,
+    "foot": true
+   },
+   "r": [
+    [
+     2,
+     1,
+     "✔ Gönderildi · Tharaeth Lejyonu: Karşı teklif geldi: Şunları da eklersen kabul ederiz: ▰ 400 Alaşım — Şartlı Teklif… ile müzakere et"
+    ],
+    [
+     3,
+     1,
+     "✔ Gönderildi · İxir Tahtı: Karşı teklif geldi: Şunları da eklersen kabul ederiz: ▰ 490 Alaşım — Şartlı Teklif… ile müzakere et"
+    ],
+    [
+     4,
+     1,
+     "✔ Gönderildi · Rhyvaur Şurası: Reddedildi: Bilinen güç veya askerî erişim desteği karşılamıyor"
+    ],
+    [
+     5,
+     1,
+     "✔ Gönderildi · Sylraen Meclisi: Karşı teklif geldi: Şunları da eklersen kabul ederiz: ▰ 530 Alaşım — Şartlı Teklif… ile müzakere et"
+    ],
+    [
+     6,
+     1,
+     "✔ Gönderildi · Oriar Sendikası: Karşı teklif geldi: Saldırmazlık sözümüzü bozmanın bedeli yüksek. Şunları da eklersen kabul ederiz: ▰ 410 Alaşım — Şartlı Teklif… ile müzakere et"
+    ]
+   ],
+   "st": {
+    "w": false,
+    "o": 0
+   }
+  },
+  {
+   "name": "800x360 P6 sayfa hatası yok",
+   "status": "PASS"
+  },
+  {
+   "name": "901x411 P1 aday listesi ve tek onay ekranı",
+   "status": "PASS",
+   "f": {
+    "in": true,
+    "h": false,
+    "off": 0,
+    "scroll": false,
+    "foot": true
+   },
+   "g": {
+    "rows": [
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      3,
+      0,
+      1
+     ],
+     [
+      4,
+      0,
+      1
+     ],
+     [
+      5,
+      0,
+      1
+     ],
+     [
+      6,
+      1,
+      1
+     ]
+    ],
+    "btn": "5 Devlete Davet Gönder",
+    "total": "TOPLAM TAAHHÜT\nKaynak vaadi yok"
+   }
+  },
+  {
+   "name": "901x411 P2 toplam vaat stoğu aşarsa gönderim kapalı ve nedeni yazılı",
+   "status": "PASS",
+   "t": "Toplam vaat stoğunu aşıyor (Alaşım). Gönderim kapalı: vaadi azalt ya da aday çıkar."
+  },
+  {
+   "name": "901x411 P3 toplu gönderim → sonuç listesi → son ilanda gerçek giriş ve tek ceza",
+   "status": "PASS",
+   "inv": [
+    [
+     [
+      2,
+      "countered"
+     ],
+     [
+      3,
+      "countered"
+     ],
+     [
+      4,
+      "rejected"
+     ],
+     [
+      5,
+      "countered"
+     ],
+     [
+      6,
+      "accepted"
+     ]
+    ]
+   ],
+   "res": [
+    "✔ Gönderildi · Tharaeth Lejyonu: karşı teklif verdi — Şunları da eklersen kabul ederiz: ▰ 420 Alaşım",
+    "✔ Gönderildi · İxir Tahtı: karşı teklif verdi — Şunları da eklersen kabul ederiz: ▰ 550 Alaşım",
+    "✔ Gönderildi · Rhyvaur Şurası: reddetti — Bilinen güç veya askerî erişim desteği karşılamıyor",
+    "✔ Gönderildi · Sylraen Meclisi: karşı teklif verdi — Şunları da eklersen kabul ederiz: ▰ 600 Alaşım",
+    "✔ Gönderildi · Oriar Sendikası: kabul etti"
+   ],
+   "paid": 550
+  },
+  {
+   "name": "901x411 P4 oyuncuya paktlı davet: bilinçli rıza, ret, karşı teklif, kabul",
+   "status": "PASS",
+   "quick": 1,
+   "box": "⚠ SALDIRMAZLIK PAKTI\nKarvar Egemenliği ile saldırmazlık paktın var. Savaşa katılırsan paktı ihlal edersin; diplomatik itibar kaybı doğar.\nCeza: Karvar Egemenliği bunu çiğnenmiş söz olarak hatırlar; yaşayan diğer bütün devletlerin seninle ilişkisi −14 olur (tanıdığın 5 devlet) ve sözünü çiğnediğini hatırlarlar. Gerekçesiz savaş cezası varsa ondan ayrıdır. Yalnız gerçek savaş girişinde, bir kez ve yalnız sana yazılır.\nKabul ANINDA savaşa girersin; pakt o anda bozulur ve ceza hemen uygulanır.",
+   "yes": "PAKTI BOZ · SAVAŞA GİR"
+  },
+  {
+   "name": "901x411 P5 aktif cephe: riskli aday işaretli, toplu onay ve sonuç",
+   "status": "PASS",
+   "f": {
+    "in": true,
+    "h": false,
+    "off": 0,
+    "scroll": false,
+    "foot": true
+   },
+   "r": [
+    [
+     2,
+     1,
+     "✔ Gönderildi · Tharaeth Lejyonu: Gönderiliyor…"
+    ],
+    [
+     3,
+     0,
+     "⛔ Gönderilmedi · İxir Tahtı: Gönderilmedi: uygunluk değişti"
+    ],
+    [
+     4,
+     0,
+     "⛔ Gönderilmedi · Rhyvaur Şurası: Gönderilmedi: uygunluk değişti"
+    ],
+    [
+     5,
+     0,
+     "⛔ Gönderilmedi · Sylraen Meclisi: Gönderilmedi: uygunluk değişti"
+    ],
+    [
+     6,
+     0,
+     "⛔ Gönderilmedi · Oriar Sendikası: Gönderilmedi: uygunluk değişti"
+    ]
+   ],
+   "st": {
+    "w": false,
+    "o": 0
+   }
+  },
+  {
+   "name": "901x411 P6 sayfa hatası yok",
+   "status": "PASS"
+  }
+ ]
+}
