@@ -1,0 +1,562 @@
+[
+ {
+  "normalD": 8,
+  "duzD": 2,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 45,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 44
+   }
+  },
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 50,
+   "defterFarki": [
+    0,
+    -50
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 44
+   }
+  }
+ },
+ {
+  "normalD": 5,
+  "duzD": 2,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 30,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 29
+   }
+  },
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 50,
+   "defterFarki": [
+    0,
+    -50
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 29
+   }
+  }
+ },
+ {
+  "normalD": 4,
+  "duzD": 2,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 25,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 24
+   }
+  },
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 50,
+   "defterFarki": [
+    0,
+    -50
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 24
+   }
+  }
+ },
+ {
+  "normalD": 2,
+  "duzD": 2,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 15,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 14
+   }
+  },
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 50,
+   "defterFarki": [
+    0,
+    -50
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 14
+   }
+  }
+ },
+ {
+  "normalD": "yok",
+  "duzD": 2,
+  "mal": "min",
+  "yuk": 80,
+  "normal": null,
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 50,
+   "defterFarki": [
+    0,
+    -50
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": null
+   }
+  }
+ },
+ {
+  "normalD": 8,
+  "duzD": 2,
+  "mal": "min",
+  "yuk": 20,
+  "normal": {
+   "gun": 45,
+   "durum": "delivered",
+   "alinan": 20,
+   "verilen": 20,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 35,
+    "cap": 84,
+    "normal": 44
+   }
+  },
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 20,
+   "verilen": 20,
+   "enerji": 35,
+   "defterFarki": [
+    0,
+    -35
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 35,
+    "cap": 84,
+    "normal": 44
+   }
+  }
+ },
+ {
+  "normalD": 8,
+  "duzD": 1,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 44,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 1,
+    "days": 12,
+    "eta": 16,
+    "prep": 4,
+    "ene": 40,
+    "cap": 84,
+    "normal": 44
+   }
+  },
+  "boyutsal": {
+   "gun": 16,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 40,
+   "defterFarki": [
+    0,
+    -40
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 1,
+    "days": 12,
+    "eta": 16,
+    "prep": 4,
+    "ene": 40,
+    "cap": 84,
+    "normal": 44
+   }
+  }
+ },
+ {
+  "normalD": 3,
+  "duzD": 1,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 19,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 1,
+    "days": 12,
+    "eta": 16,
+    "prep": 4,
+    "ene": 40,
+    "cap": 84,
+    "normal": 19
+   }
+  },
+  "boyutsal": {
+   "gun": 16,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 40,
+   "defterFarki": [
+    0,
+    -40
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 1,
+    "days": 12,
+    "eta": 16,
+    "prep": 4,
+    "ene": 40,
+    "cap": 84,
+    "normal": 19
+   }
+  }
+ },
+ {
+  "normalD": 8,
+  "duzD": 2,
+  "mal": "ene",
+  "yuk": 80,
+  "normal": {
+   "gun": 45,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 44
+   }
+  },
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 130,
+   "enerji": 50,
+   "defterFarki": [
+    -50,
+    -50
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 44
+   }
+  }
+ },
+ {
+  "normalD": 8,
+  "duzD": 2,
+  "mal": "nul",
+  "yuk": 8,
+  "normal": {
+   "gun": 45,
+   "durum": "delivered",
+   "alinan": 8,
+   "verilen": 8,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 44
+   }
+  },
+  "boyutsal": {
+   "gun": 29,
+   "durum": "delivered",
+   "alinan": 8,
+   "verilen": 8,
+   "enerji": 50,
+   "defterFarki": [
+    0,
+    -50
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 2,
+    "days": 24,
+    "eta": 28,
+    "prep": 4,
+    "ene": 50,
+    "cap": 84,
+    "normal": 44
+   }
+  }
+ },
+ {
+  "normalD": 8,
+  "duzD": 2.2,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 44,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": false,
+    "why": "Varış limanı menzil dışında: 2,2 D, en çok 2 D",
+    "d": 2.2,
+    "days": 27,
+    "eta": 31,
+    "prep": 4,
+    "ene": 52,
+    "cap": 84,
+    "normal": 44
+   }
+  },
+  "boyutsal": {
+   "yok": "Yüce Nyx Zihni → Varış limanı menzil dışında: 2,2 D, en çok 2 D"
+  }
+ },
+ {
+  "normalD": 1,
+  "duzD": 1,
+  "mal": "min",
+  "yuk": 80,
+  "normal": {
+   "gun": 9,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 0,
+   "defterFarki": [
+    0,
+    0
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 1,
+    "days": 12,
+    "eta": 16,
+    "prep": 4,
+    "ene": 40,
+    "cap": 84,
+    "normal": 9
+   }
+  },
+  "boyutsal": {
+   "gun": 16,
+   "durum": "delivered",
+   "alinan": 80,
+   "verilen": 80,
+   "enerji": 40,
+   "defterFarki": [
+    0,
+    -40
+   ],
+   "ekran": {
+    "ok": true,
+    "why": null,
+    "d": 1,
+    "days": 12,
+    "eta": 16,
+    "prep": 4,
+    "ene": 40,
+    "cap": 84,
+    "normal": 9
+   }
+  }
+ }
+]

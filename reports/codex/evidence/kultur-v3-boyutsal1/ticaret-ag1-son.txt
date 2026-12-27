@@ -1,0 +1,10 @@
+✓ A1 limansız düz kaynak takası REDDEDİLİR (P59 R1); sözleşme / konvoy / stok değişmez
+✓ A2 ittifak + kaynak reddedilir (ticari ödeme); cepheye katılım + kaynak siyasi yükümlülük olarak anlık kalır
+✓ A3 MP: dipItems cargo maddesini kabul eder; hediye komutu Commerce.sendGift (konvoy) kullanır, anlık stok yazmaz
+✓ A4 hediye (giftDo) limansız gönderilemez: stok, ilişki, sözleşme aynı (konvoylu yol p59 A4)
+✓ K1 fiziksel kargo: imzada alıcıya yazılmaz, yüklemede verenden düşer, varışta tek teslim; yüklenen = teslim + kayıp + yolda
+✓ K2 karma teklif (ittifak + kargo) rota/liman yoksa bütünüyle reddedilir: ittifak kurulmaz, dünya aynı
+✓ K3 aynı kargo teklifi ikinci kez yürütülemez; dealQuote (teklif hazırlığı) dünyayı değiştirmez
+✓ K4 Save8: yoldaki kargo ve kayıt → yükleme sonrası aynı; yükleme ikinci teslim üretmez
+✓ M1 MP host otoritesi: misafirin rotasız fiziksel kargo teklifi host'ta gerekçeyle reddedilir, bekleyen teklif oluşmaz; aynı düz kaynak teklifi de (P59 R1) reddedilir, Etki teklifi kabul edilir
+GEÇEN: 9 KALAN: 0

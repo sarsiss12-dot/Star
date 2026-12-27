@@ -1,0 +1,2 @@
+{"sistem":100,"gun":7200,"D":416.8,"normalGunD":23.2,"boyutsalGunD":12,"taninanCift":1804,"ikiDicinde":72,"normalHatYok":5,"boyutsalHizli":67,"kazancGun":[11,39,173],"saltOkunur":true}
+{"sistem":500,"gun":7200,"D":368.8,"normalGunD":20.5,"boyutsalGunD":12,"taninanCift":5286,"ikiDicinde":116,"normalHatYok":17,"boyutsalHizli":99,"kazancGun":[7,20,184],"saltOkunur":true}

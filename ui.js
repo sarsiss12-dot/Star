@@ -6279,7 +6279,7 @@ const UI = {
       const plan=Commerce.freightPlan(qd.norm);
       h+='<div class="mini">Tek seferlik kargo · İmza sevkiyatı açar. Mal yüklemede çıkar, varışta teslim edilir.</div>';
       for(const l of plan.legs||[]){const a=G.emps[l.e],b=G.emps[l.to];
-        h+='<p class="mini">'+esc(l.v+' '+RES[l.r].n+' · '+CommerceUI.routeText(a,b,l.source,l.target,Commerce.route(a,b,l.source,l.target,{extended:!!l.extended}))+(l.fuel?' · Yüklemede '+l.fuel+' enerji yakıt':''))+'</p>';}
+        h+='<p class="mini">'+esc(l.v+' '+RES[l.r].n+' · '+(l.dim?CommerceUI.hdRoute({route:[l.source,l.target]}):CommerceUI.routeText(a,b,l.source,l.target,Commerce.route(a,b,l.source,l.target,{extended:!!l.extended})))+(l.fuel?' · Yüklemede '+l.fuel+' enerji yakıt':''))+'</p>';}
     }
     const meCan   = !qd || qd.giveFail.length === 0;
     const themCan = !qd || qd.wantFail.length === 0;

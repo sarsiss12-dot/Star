@@ -1,0 +1,35 @@
+✓ 800x360 S1 iki giriş gerçek dokunuşla; onay sonucu söyler; ikinci ödemeyle öteki dört yol hemen kilitli görünür [12,12,12,12]
+✗ 800x360 S2 uzmanlaşma: onay kapanacak dalları yazar; ödenince, benimseme sürerken kardeş dallar kilitli görünür; yazı taşmaz — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Hazır değil/. Input:
+
+'Boyutsal Lojistik\n' +
+  'Bilim · Boyutsal Fizik · Zorunlu\n' +
+  '105 kültür puanı · 6 ay\n' +
+  '\n' +
+  'Boyutsal Sevkiyat: tek seferlik kargo ya da hediye, hiperyol olmadan kendi limanından en çok 2 D uzaktaki bildiğin yabancı bir limana gider. Warp Drive ve Navigasyon Merkezi gerekir. En az 30 Enerji; yük ve mesafeyle artar.\n' +
+  '\n' +
+  '○ Boyutsal Fizik\n' +
+  '🔒 Kalıcı kapalı: bu yolda Sentetik Zekâ uzmanlaşması seçildi'
+
+    at /home/user/Star/tests/browser-kultur-v3-agaclar2-sp.cjs:39:101
+    at async test (/home/user/Star/tests/browser-kultur-v3-agaclar2-sp.cjs:7:42)
+    at async /home/user/Star/tests/browser-kultur-v3-agaclar2-sp.cjs:36:3
+✓ 800x360 S3 kapalı düğüme doğrudan satın alma eylemi iz bırakmaz; kaydet / yükle sonrası ekran ve kilit aynı
+✓ 800x360 sayfa hatası yok
+✓ 844x390 S1 iki giriş gerçek dokunuşla; onay sonucu söyler; ikinci ödemeyle öteki dört yol hemen kilitli görünür [12,12,12,12]
+✗ 844x390 S2 uzmanlaşma: onay kapanacak dalları yazar; ödenince, benimseme sürerken kardeş dallar kilitli görünür; yazı taşmaz — AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Hazır değil/. Input:
+
+'Boyutsal Lojistik\n' +
+  'Bilim · Boyutsal Fizik · Zorunlu\n' +
+  '105 kültür puanı · 6 ay\n' +
+  '\n' +
+  'Boyutsal Sevkiyat: tek seferlik kargo ya da hediye, hiperyol olmadan kendi limanından en çok 2 D uzaktaki bildiğin yabancı bir limana gider. Warp Drive ve Navigasyon Merkezi gerekir. En az 30 Enerji; yük ve mesafeyle artar.\n' +
+  '\n' +
+  '○ Boyutsal Fizik\n' +
+  '🔒 Kalıcı kapalı: bu yolda Sentetik Zekâ uzmanlaşması seçildi'
+
+    at /home/user/Star/tests/browser-kultur-v3-agaclar2-sp.cjs:39:101
+    at async test (/home/user/Star/tests/browser-kultur-v3-agaclar2-sp.cjs:7:42)
+    at async /home/user/Star/tests/browser-kultur-v3-agaclar2-sp.cjs:36:3
+✓ 844x390 S3 kapalı düğüme doğrudan satın alma eylemi iz bırakmaz; kaydet / yükle sonrası ekran ve kilit aynı
+✓ 844x390 sayfa hatası yok
+GEÇEN: 6 KALAN: 2

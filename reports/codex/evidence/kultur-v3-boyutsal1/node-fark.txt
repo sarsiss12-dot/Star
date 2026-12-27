@@ -1,0 +1,6 @@
+#140 339 7575 104
+aday 341 7588 105
+fark kultur_v3_boyutsal1_mp_test.js None (4, 0)
+fark kultur_v3_boyutsal1_test.js None (10, 0)
+fark ticaret_ag1_test.js (9, 0) (8, 1)
+YENI ticaret_ag1_test.js {'✗ A# MP: dipItems cargo maddesini kabul eder; hediye komutu Commerce.sendGift (konvoy) kullanır, anlık stok yazmaz — MP dipItems cargo maddesini {t,r,v[,source,'}

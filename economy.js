@@ -4994,7 +4994,7 @@ const CULTURE_NODES=[
  ["B1","bilim",0,"ortak","Deney Ağları",60,3,["B0"],"250 M/65 A Deney İstasyonu, 9 ay/6 E. Saha Deneyi Ata, mevcut Bilim Gemisi ile kendi sisteminde 30 gün/30 E ölçüm. İleri komutlar bu saha raporunu altyapı kontrolü olarak kullanabilir."],
  ["BB0","bilim","BB","uzmanlik","Boyutsal Fizik",90,6,["B1"],"Warp Drive araştırması 1.400 B + standart fizik II. Uygun filo sağ panelde Warp AÇIK/KAPALI ve hedef seçer. Navigasyon Merkezi 310 M/100 A, 10 ay/9 E. Enerji ve dayanıklılık aşağıda."],
  ["BB1","bilim","BB","zorunlu","Boyutsal Gözlem",75,3,["BB0"],"360 M/110 A Boyutsal Gözlem İstasyonu, 10 ay/12 E. Hedef Ölç kendi veya izinli gözlem alanında 15 gün/45 E. Geçerli ölçüm görünür iniş penceresi verir."],
- ["BB2","bilim","BB","zorunlu","Boyutsal Lojistik",105,6,["BB0"],"Bilinen ve izinli limanlar arasında hat dışı, süreli sivil ikmal konvoyu. Yük teslimi, kapasite ve erişim denetimi tamamlanınca açılır."],
+ ["BB2","bilim","BB","zorunlu","Boyutsal Lojistik",105,6,["BB0"],"Boyutsal Sevkiyat: kendi limanından bildiğin ve izinli bir yabancı limana hat dışı tek yük. En çok 2 D, 12 gün/D. Bedel 30 E + yük ve mesafeyle artan E, yüklemede bir kez."],
  ["BB3","bilim","BB","istege","Warp Kalibrasyonu",65,3,["BB0"],"950 B + Warp Drive ile ileri ayar. Seyir Profili seçeneklerinden menzil 2,5 D veya enerji katsayısı %15 düşük. Komuta başına seçim, iki avantaj birlikte çalışmaz."],
  ["BB4","bilim","BB","nihai","Boyutsal Portal Gemisi",300,18,["BB1","BB2"],"Tasarım taslağı, henüz açılmadı. Pahalı, tek kullanımlık Portal Gemisi iki bilinen sistem arasında kalıcı ve iki yönlü bir portal açar. Portal herkese açıktır, kapanmaz; olağan erişim ve savaş kuralları geçerlidir. Bedel ve süre pilotta dengelenecek."],
  ["BE0","bilim","BE","uzmanlik","Egzotik Fizik",90,6,["B1"],"Tekillik Laboratuvarı 430 M/150 A, 12 ay/14 E. 1.550 B ile Alan Ölç. Bir sistemde yasal fiziksel alan deney yerini rezerve eder, anında hasar yok."],
@@ -5108,6 +5108,7 @@ const CULTURE_LIVE={
  BS3:'Sentetik Muhafız Gemisi üretilebilir. Koruduğu filoya gelen drone yüklerini ayda altıya kadar önler. Önleme başına 6 Enerji ve 2 Alaşım.',
  BB0:'Navigasyon Merkezi kurulabilir. Derin Uzay Sensörleri ve 1400 Bilim ile Warp Drive araştırılır; boştaki askerî ve bilim filoları hat dışından yakın bir sisteme uçar.',
  BB1:'Boyutsal Gözlem İstasyonu kurulabilir. Hedef Ölç, 15 günde hedefi ölçer; 60 gün boyunca canlı görüş olmadan da oraya warp başlatılır. 45 Enerji.',
+ BB2:'Boyutsal Sevkiyat: tek seferlik kargo ya da hediye, hiperyol olmadan kendi limanından en çok 2 D uzaktaki bildiğin yabancı bir limana gider. Warp Drive ve Navigasyon Merkezi gerekir. En az 30 Enerji; yük ve mesafeyle artar.',
  BB3:'Warp kalibrasyonu 950 Bilim. Her seferde uzun menzil ya da düşük enerji profili seçilir; ikisi birlikte çalışmaz.',
  BE3:'Alan Perdesi Tesisi kurulabilir. Perdeyi Dengele, 60 gün boyunca o sistemdeki kolonilerini düşman Alan Yayıcısına karşı korur. 45 Enerji.',
  D1:'Ortak Gündem: sen ve iki devlet saldırmazlık ya da ticaret anlaşmasını birlikte imzalar. İki devlet ayrı yanıt verir. 12 Etki ve bir elçi.',
@@ -5131,7 +5132,6 @@ const CULTURE_LIVE={
 /* Kilitli düğüm nedeni. Kilitli düğüm satın alınamaz; bağımlısı da açılmaz. */
 const CULTURE_LOCKED=(()=>{
  const out={},put=(why,...ids)=>{for(const id of ids)out[id]=why;};
- put('Hat dışı konvoyun rota, teslimat ve Save8 denetimi tamamlanmadı','BB2');
  put('Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok','DH3');
  put('Konvoya saldıranlar hedef seçerken sahte işareti okumuyor; işaretin etkisi olmazdı','SH3');
  put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
@@ -6779,6 +6779,53 @@ function cultureWarpLand(f){
   cultureNote(e,'culture-warp:'+f.id+':'+Math.floor(G.day*2),'Warp inişi iptal: '+G.sys[m.to].name,'Geçiş iznin kalmadı. '+(f.name||'Filo #'+f.id)+' kalkış sistemine dönüyor.');return true;
  }
  f.warpT=G.day+CULTURE_WARP.weak;return false;
+}
+/* ---- BB2: boyutsal sevkiyat ----
+   Tek seferlik fiziksel kargonun hat dışı tek bacağı. Sözleşme bacağı dim:true + fuel (enerji bedeli, yüklemede bir kez); konvoyda dim = seyir süresi (gün), inişte 0.
+   Konvoy kimliği, yükleme, kapasite, kayıp ve teslim Commerce'indir; sys.lanes, kapılar ve rota önbellekleri değişmez.
+   Menzil 2 D (BB3'ün 2,5 D profili sivil yüke uygulanmaz), 12 gün/D. Enerji warp formülüdür: 30 + 6 × büyüklük × D; 50 birim normal mal ya da 5 birim özel materyal bir büyüklüktür. */
+const CULTURE_HD={unit:50,rare:10};
+function cultureHdPlan(e,s,t,r,v){
+ const d=dist(G.sys[s],G.sys[t])/cultureWarpUnit(e),size=v*(isStrategicResource(r)?CULTURE_HD.rare:1)/CULTURE_HD.unit;
+ return {d,days:Math.max(1,CULTURE_WARP.days*d),ene:Math.ceil(CULTURE_WARP.base+CULTURE_WARP.rate*size*d-1e-9)};
+}
+/* Uç denetimi: çatışma, savaşılan ya da izinsiz üçüncü devletin sistemi. Hat dışı yol ara sistemden geçmediği için ara transit izni aranmaz. */
+function cultureHdEnd(a,b,id){
+ const s=G.sys[id],o=s?.owner>=0?G.emps[s.owner]:null;
+ return !s?'Liman sistemi geçersiz':s.cr>0?s.name+' limanı çatışma ya da abluka altında':o&&(a.war[o.id]||b.war[o.id])?s.name+' savaşılan bir devletin sistemi':
+  o&&o!==a&&o!==b&&!Commerce.portRight(o,a)&&!canEnter(a,s)?s.name+' sahibinden transit ya da geçiş izni yok':null;
+}
+function cultureHdIssue(a,b,s,t,loaded=false){
+ const no=Commerce.pairGate(a,b,true);if(no)return no;
+ if(!cultureHas(a,'BB0')||!cultureHas(a,'BB2'))return 'Boyutsal Lojistik benimsenmedi';
+ if(!cultureWarpHas(a,'warp'))return 'Önce Warp Drive araştırılmalı';
+ if(!cultureSites(a,'nav_merkez').length)return 'Çalışan Navigasyon Merkezi yok';
+ if(s===t||!Commerce.port(a,s))return 'Çıkış, kendi çalışan ticaret limanın olmalı';
+ if(!G.sys[t]||!Commerce.identifiedPort(a,G.sys[t],b)||!Commerce.port(b,t))return 'Varış, alıcının bildiğin çalışan ticaret limanı olmalı';
+ if(!Commerce.identifiedPort(b,G.sys[s],a))return 'Alıcı bu çıkış limanını tanımıyor';
+ const d=dist(G.sys[s],G.sys[t])/cultureWarpUnit(a);
+ if(d>CULTURE_WARP.range+1e-9)return 'Varış limanı menzil dışında: '+cultureHdNum(d)+' D, en çok '+CULTURE_WARP.range+' D';
+ return cultureHdEnd(a,b,s)||cultureHdEnd(a,b,t)||(!loaded&&G.raids?.[Commerce.key(s,t)]>G.day?'Bu hat yakın zamanda yağmalandı; '+Math.ceil(G.raids[Commerce.key(s,t)]-G.day)+' gün kapalı':null);
+}
+const cultureHdNum=d=>(Math.round(d*100)/100).toString().replace('.',',');
+/* Ekran ve misafir önizlemesi: yürürlükteki değerler + olağan hatla kıyas. Salt okunur. */
+function cultureHdView(a,b,s,t,r,v){
+ const p=cultureHdPlan(a,s,t,r,v),cap=Math.floor(Commerce.volume(a,s,t)),need=p.ene+(r==='ene'?v:0),res=a.res[r]||0,ene=a.res.ene||0,prep=2*Commerce.prepareDays;
+ const why=cultureHdIssue(a,b,s,t)||(v>cap?'Yük bu hattın kapasitesini aşıyor: '+cap+' birim':res<v?'Depoda yeterli '+RES[r].n+' yok':ene<need?'Enerji yetersiz: '+need+' gerekli, '+Math.floor(ene)+' var':Commerce.freightPlan({from:a.id,to:b.id,give:[{t:'cargo',source:s,target:t,dim:true,r,v}],want:[]}).why||null);
+ const lane=Commerce.port(b,t)&&Commerce.identifiedPort(a,G.sys[t],b)?Commerce.route(a,b,s,t,{volume:v}):null;
+ return {ok:!why,why,d:p.d,days:Math.ceil(p.days),eta:Math.ceil(prep+p.days),prep,ene:p.ene,cap,normal:lane?Math.ceil(lane.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[lane[i]],G.sys[id])/Commerce.speed),prep)):null};
+}
+/* Kayıt: bacak bedeli ve süresi haritadan yeniden hesaplanır; misafir aynasında harita eksik olabileceği için (ilk kurulum dahil) yalnız biçim denetlenir. */
+const cultureHdMirror=()=>typeof MP6Stars!=='undefined'&&!!(MP6Stars.S?.on||MP6Stars.S?.building);
+function cultureHdLegValid(l,once){
+ if(l.dim!==true||!once||!cultureOn()||l.extended!==undefined||l.source===l.target||!G.sys[l.source]||!G.sys[l.target]||!Number.isSafeInteger(l.fuel)||l.fuel<CULTURE_WARP.base)return false;
+ if(cultureHdMirror())return true;const p=cultureHdPlan(null,l.source,l.target,l.r,l.v);return p.d<=CULTURE_WARP.range+1e-9&&p.ene===l.fuel;
+}
+function cultureHdConvoyValid(v,c){
+ const l=c?.legs?.[v.leg];if(!l?.dim)return v.dim===undefined;
+ if(!v.once||v.extended!==undefined||!Number.isFinite(v.dim)||v.dim<0||v.fuel!==l.fuel||v.source!==l.source||v.r!==l.r||v.loaded!==l.v||v.e!==l.e||v.to!==l.to)return false;
+ if(!v.dim)return (v.hops??v.step)>0;
+ return v.step===0&&v.route[0]===l.source&&v.route[1]===l.target&&(cultureHdMirror()?v.dim<=CULTURE_WARP.days*CULTURE_WARP.range+1e-6:Math.abs(v.dim-cultureHdPlan(null,l.source,l.target,l.r,l.v).days)<1e-6);
 }
 const cultureTargetForce=(e,sid)=>G.fleets.some(f=>f.sys===sid&&f.ships.length&&isArmed(f)&&(e.war?.[f.e]||G.emps[f.e]?.wild))||G.sys[sid].owner>=0&&!!e.war?.[G.sys[sid].owner]&&orbitDefenseAlive(G.sys[sid],G.sys[sid].owner)>0;
 CULTURE_JOBS.hedef_bak={n:'Hedef Ölçümü',node:'BB1',v:(w,x)=>x.sys(w.s)&&x.sys(w.y)&&x.num(w.left,15),

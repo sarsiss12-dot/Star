@@ -9,7 +9,8 @@
 | Bitti (kısmen) | KÜLTÜR-V3-AĞAÇLAR-3: kalan 29 düğümün 26'sı | Teknik testler geçti (taslak PR, #137 üstünde). BB2, DH3, SH3 kilitli; sayılar geçici |
 | Bitti (kısmen) | KÜLTÜR-V3-KALİTE.0: ET2 aylık tedarik, düğüm denetimi | Taslak PR #139 |
 | Bitti (kısmen) | KÜLTÜR-V3-KALİTE.1: liman imtiyazı, Ticaret Merkezi, kalıcı portal tasarımı | Taslak PR #140, #139 üstünde. Fiyat ve ücret basamakları geçici |
-| Sırada | BB2 tek sivil hat dışı rota (portal planının P1 adımı) | Ayrı görev belgesi gerekir: `KULTUR-V3-PORTAL-TASARIM-KARARI.md` |
+| Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.1: BB2 tek seferlik boyutsal sevkiyat (portal planı P1) | Taslak PR, #140 üstünde. 12 gün / D denge kararı bekliyor |
+| Sırada | BB4 tek portal çifti (portal planı P2) | Ayrı görev belgesi gerekir: `KULTUR-V3-BOYUTSAL1-DEVIR.md`, `KULTUR-V3-PORTAL-TASARIM-KARARI.md` |
 | 1 | Geçici değerlerin denenmesi | Kullanıcıda: `KULTUR-V3-AGACLAR3-SONUC.md` 4. bölüm |
 | 2 | Sentezler, nihai güçler ve Leviathan | Sırada |
 | 3 | Kültür AI'sı ve dengeleme | Sentezlerden sonra |
