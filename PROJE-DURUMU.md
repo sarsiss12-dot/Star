@@ -4,7 +4,7 @@ Son güncelleme 2026-12-27. Depo `sarsiss12-dot/Star`.
 
 ## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.1
 
-Taslak PR, #139 dalını (`codex/stars-kultur-v3-kalite0`) hedefliyor. ET0 liman imtiyazı ve ET1 Ticaret Merkezi çalışıyor: ticaret anlaşması olmayan ortaklarla sürekli hat, alım, depo ve yeniden satış. Kalıcı Portal Gemisi yalnız tasarım; BB2 ve BB4 kilitli. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar için rapora bak, denge ve saha açık. [Sonuç](reports/codex/KULTUR-V3-KALITE1-SONUC.md) · [Devir](reports/codex/KULTUR-V3-KALITE1-DEVIR.md) · [Portal kararı](reports/codex/KULTUR-V3-PORTAL-TASARIM-KARARI.md)
+Taslak PR, #139 dalını (`codex/stars-kultur-v3-kalite0`) hedefliyor. ET0 liman imtiyazı ve ET1 Ticaret Merkezi çalışıyor: ticaret anlaşması olmayan ortaklarla sürekli hat, alım, depo ve yeniden satış. Kalıcı Portal Gemisi yalnız tasarım; BB2 ve BB4 kilitli. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik kapılar geçti, denge ve saha açık. [Sonuç](reports/codex/KULTUR-V3-KALITE1-SONUC.md) · [Devir](reports/codex/KULTUR-V3-KALITE1-DEVIR.md) · [Portal kararı](reports/codex/KULTUR-V3-PORTAL-TASARIM-KARARI.md)
 
 ## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.0
 
