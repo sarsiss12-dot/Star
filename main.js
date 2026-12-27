@@ -8791,6 +8791,7 @@ function encodeOffer(o){
         if(Number.isSafeInteger(it.front))e.front=it.front;
         if(Number.isSafeInteger(it.plan))e.plan=it.plan;
         if(Object.hasOwn(it,'breakAlly')){if(it.breakAlly!==true)return null;e.breakAlly=true;}
+        if(!warNapFieldsValid(it))return null;if(it.breakNap){e.breakNap=true;if(it.nap!==undefined)e.nap=it.nap;}   /* SAVAŞ-DAVET-PAKT.0 */
         if(it.roster!==undefined){if(!e.front||e.plan||!warRosterFieldValid(it.roster))return null;e.roster=it.roster;}
       }
       if(t==='freight')for(const k of ['source','every','months'])if(_num(it[k])!==null)e[k]=it[k];

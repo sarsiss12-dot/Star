@@ -24,7 +24,8 @@ test('C1 tek başına: görünüm hazırlık açmaz, kaynak/teklif/savaş yok; �
 });
 test('C2 karışık koalisyon: kaynaklı kabul, karşı teklif (kabul), ret, engelli aday; kısmi son onay yalnız geçerli kabullerle; bedel bir kez; bekleyen davet kapanır',()=>{
   const h=world();h.run(`T.nap=T.nap||{};G.emps[6].nap=G.emps[6].nap||{};G.emps[6].nap[1]=T.nap[6]=G.day+9999;`);   // 6: hedefle saldırmazlık paktı
-  const v0=cmd(h,{kind:'warCoalition',target:1,...fet(h)}).extra;const c6=v0.candidates.find(c=>c.id===6);assert.equal(c6.state,'blocked');assert.equal(c6.why,'Hedefle saldırmazlık paktı var');
+  const v0=cmd(h,{kind:'warCoalition',target:1,...fet(h)}).extra;const c6=v0.candidates.find(c=>c.id===6);/* SAVAŞ-DAVET-PAKT.0 (kullanıcı kararı): paktlı aday artık kilitli değil, işaretli risk; açık ihlal şartı yoksa davet engellenir */assert.equal(c6.state,'invitable');assert.equal(c6.breakNap,true);assert.match(c6.napWarn,/saldırmazlık paktını ihlal eder/);
+  assert.match(J(h,`warSupportGate(G.emps[6],A,{draft:true,target:1})`).why,/saldırmazlık/);
   assert.ok(v0.candidates.findIndex(c=>c.id===2)<v0.candidates.findIndex(c=>c.id===4),'müttefikler önce');
   const r=cmd(h,{kind:'warInvite',target:1,...fet(h),list:[{member:2,give:[{t:'res',r:'ala',v:400}]},{member:3},{member:5}]});assert.equal(r.ok,true,JSON.stringify(r));
   const by=Object.fromEntries(r.extra.results.map(x=>[x.member,x.result]));assert.equal(by[2],'accepted',JSON.stringify(r.extra.results));assert.equal(by[3],'countered');assert.equal(by[5],'rejected');

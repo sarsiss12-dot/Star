@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[SAVAŞ-DAVET-PAKT.0 · Hedefle saldırmazlık paktı olan devletlere açık ihlal şartlı savaş daveti; tek onaylı toplu davet; ceza yalnız gerçek girişte ve bir kez; yapay zekâ sözünün bedelini tartar. Taslak PR #143 (#142 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ bedelleri geçici, saha açık.](reports/codex/SAVAS-DAVET-PAKT0-SONUC.md)
+
+Başlangıç HEAD `b9b272d8`; commit'ler: `4b040ac2` (motor, yapay zekâ, ekran, MP), `8e2fcea2` (MP rıza kutusu, tarayıcı testleri), `100387ca` (ölçüm), ardından bu rapor. Node: 7.633 PASS, 104 eski FAIL, yeni FAIL yok. Bitiş SHA'sı teslim mesajında.
+
 [KÜLTÜR-V3-BOYUTSAL.2 · BB4 Boyutsal Portal Gemisi açıldı: iki bilinen sistem arasında kalıcı, herkese açık portal; filolar elle geçer (77 düğümün 63'ü). Taslak PR #141 dalına, yayın yok. Sonuç KISMEN: teknik kapılar geçti; bedel, denge ve saha açık; rota, konvoy ve yapay zekâ sonraki fazda.](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md)
 
 [KÜLTÜR-V3-BOYUTSAL.1 · BB2 Boyutsal Lojistik açıldı: tek seferlik yük hiperyol olmadan 2 D uzaktaki limana gider (77 düğümün 62'si). Taslak PR #140 dalına, yayın yok. Sonuç KISMEN: teknik kapılar geçti; boyutsal yol gerçek galakside yakın normal hattan da hızlı, denge kararı ve saha açık.](reports/codex/KULTUR-V3-BOYUTSAL1-SONUC.md)

@@ -1,0 +1,88 @@
+{
+ "kayit": "m100.save",
+ "saltOkuma": {
+  "kontrol": true,
+  "aday": true
+ },
+ "ayEsit": "0/0",
+ "kontrol": {
+  "adet": 4,
+  "adetNap": 4,
+  "aday_listesi": {
+   "n": 400,
+   "med": 1.748,
+   "p95": 2.883
+  },
+  "savas_merkezi": {
+   "n": 400,
+   "med": 0.007,
+   "p95": 0.01
+  },
+  "toplu_gonderim": {
+   "n": 400,
+   "med": 4.966,
+   "p95": 7.968
+  },
+  "aday_listesi_nap": {
+   "n": 400,
+   "med": 1.769,
+   "p95": 2.847
+  },
+  "toplu_gonderim_nap": {
+   "n": 400,
+   "med": 4.988,
+   "p95": 7.997
+  }
+ },
+ "aday": {
+  "adet": 4,
+  "adetNap": 0,
+  "aday_listesi": {
+   "n": 400,
+   "med": 1.768,
+   "p95": 2.714
+  },
+  "savas_merkezi": {
+   "n": 400,
+   "med": 0.007,
+   "p95": 0.01
+  },
+  "toplu_gonderim": {
+   "n": 400,
+   "med": 5.058,
+   "p95": 8.23
+  },
+  "aday_listesi_nap": {
+   "n": 400,
+   "med": 1.546,
+   "p95": 2.456
+  },
+  "toplu_gonderim_nap": {
+   "n": 400,
+   "med": 0.987,
+   "p95": 1.672
+  }
+ },
+ "fark": {
+  "aday_listesi": {
+   "med": "1.1%",
+   "p95": "-5.9%"
+  },
+  "savas_merkezi": {
+   "med": "0.0%",
+   "p95": "0.0%"
+  },
+  "toplu_gonderim": {
+   "med": "1.9%",
+   "p95": "3.3%"
+  },
+  "aday_listesi_nap": {
+   "med": "-12.6%",
+   "p95": "-13.7%"
+  },
+  "toplu_gonderim_nap": {
+   "med": "-80.2%",
+   "p95": "-79.1%"
+  }
+ }
+}

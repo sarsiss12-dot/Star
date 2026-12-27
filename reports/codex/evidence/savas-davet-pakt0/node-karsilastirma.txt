@@ -1,0 +1,7 @@
+#142 343 7606 104
+aday 346 7628 105
+fark mp_field_fix0_test.js (3, 0) (2, 1)
+fark savas_davet_pakt0_equivalence_test.js None (0, 0)
+fark savas_davet_pakt0_mp_test.js None (5, 0)
+fark savas_davet_pakt0_test.js None (18, 0)
+Sonradan: mp_field_fix0_test N2 yeni kurala güncellendi (3/0); eşdeğerlik paketi kontrol köküyle 4/0. Toplam 7633 PASS, 104 eski FAIL.

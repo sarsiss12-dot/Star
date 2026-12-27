@@ -47,7 +47,7 @@ async function test(name,fn){try{const r=await fn();results.push({name,status:'P
     await page.screenshot({path:path.join(out,view+'-w1-adaylar.png')});return {cards,ov};});
   await test(view+' W2 toplu destek isteği: her uygun adaya tek teklif, kabul eden mevcut cepheye katılır',async()=>{
     const n=await page.evaluate(()=>document.querySelectorAll('#warSupportRoot .supGate[data-ok="1"]').length);assert.ok(n>=2,'en az iki uygun aday: '+n);
-    await tap('#warSupportAll');await page.waitForFunction(()=>![...document.querySelectorAll('#warSupportRoot .supState')].some(s=>s.dataset.state==='sending'),undefined,{timeout:5000});
+    await tap('#warSupportAll');await page.waitForSelector('#bulkSend');await page.waitForTimeout(500);await tap('#bulkSend');await page.waitForFunction(()=>![...document.querySelectorAll('#warSupportRoot .supState')].some(s=>s.dataset.state==='sending'),undefined,{timeout:5000});
     const st=await page.evaluate(()=>[...document.querySelectorAll('#warSupportRoot .supCand')].map(c=>({id:+c.dataset.cand,state:c.querySelector('.supState')?.dataset.state||'',text:c.querySelector('.supState')?.textContent||''})));
     const asked=st.filter(s=>s.state);assert.equal(asked.length,n,'her uygun adaya bir teklif '+JSON.stringify(st));
     const joined=await page.evaluate(FX=>G.emps.filter(e=>e.war[FX.X]&&e.id!==0).map(e=>{const f=warLedgerFind(e.id,FX.X);return {id:e.id,camp:f&&f.campaign===FX.camp,parent:f&&f.parent};}),fx);

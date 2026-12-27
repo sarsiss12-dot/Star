@@ -34,9 +34,14 @@ test('N2 Savaşa Destek İste: aktif cephe + bekleyen hazırlık satırları war
   const F=J(h,'warLedgerFind(1,2).id');
   const rev0=h.run('MP.state.worldRevision'),r=cmd(h,'B',{kind:'warSupportList',to:3});assert.equal(r.status,'ok',JSON.stringify(r));assert.equal(h.run('MP.state.worldRevision'),rev0,'salt okuma');
   const row=r.extra.rows.find(x=>x.kind==='front'&&x.front===F);assert(row&&row.target===2&&/Cephe #/.test(row.label),'cephe satırı: '+JSON.stringify(r.extra.rows));
-  /* geçersiz: C hedefle saldırmazlık paktında → satır gerekçeli */
+  /* SAVAŞ-DAVET-PAKT.0 bilinçli kural değişikliği: C'nin hedefle saldırmazlık paktı satırı kilitlemez; satır ihlal işareti taşır. Şartsız teklif yine gönderilemez. */
   h.run('G.emps[3].nap=G.emps[3].nap||{};G.emps[2].nap=G.emps[2].nap||{};G.emps[3].nap[2]=G.emps[2].nap[3]=G.day+999;');
-  const r2=cmd(h,'B',{kind:'warSupportList',to:3}).extra.rows.find(x=>x.front===F);assert.equal(r2.ok,false);assert.match(r2.why,/saldırmazlık|ittifak/i);
+  const r2=cmd(h,'B',{kind:'warSupportList',to:3}).extra.rows.find(x=>x.front===F);assert.equal(r2.ok,true,JSON.stringify(r2));assert.equal(r2.breakNap,true,'ihlal işareti: '+JSON.stringify(r2));
+  const bare=cmd(h,'B',{kind:'offer',to:3,give:[],want:[{t:'warJoin',front:F,target:2}]});assert.notEqual(bare.status,'ok','açık şartsız teklif gitmez');assert.equal(J(h,'MP.dip.offers.length'),0);
+  /* gerçek engel: C hedefle müttefik → satır geçersiz ve gerekçeli */
+  h.run('G.emps[3].ally[2]=G.emps[2].ally[3]=true;');
+  const r3=cmd(h,'B',{kind:'warSupportList',to:3}).extra.rows.find(x=>x.front===F);assert.equal(r3.ok,false);assert.match(r3.why,/ittifak/i);
+  h.run('delete G.emps[3].ally[2];delete G.emps[2].ally[3];');
   h.run('delete G.emps[3].nap[2];delete G.emps[2].nap[3];');
   /* teklif: misafir B → misafir C, belirli cepheye bağlı */
   const o=cmd(h,'B',{kind:'offer',to:3,give:[],want:[{t:'warJoin',front:F,target:2}]});assert.equal(o.status,'ok',JSON.stringify(o));

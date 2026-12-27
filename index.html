@@ -1447,6 +1447,12 @@ html[data-ui-scaled] #menu .mwrap{max-width:min(860px,calc((100vw - 16px) / var(
 .mbox .coalFoot{position:sticky;bottom:0;z-index:2;flex-direction:row;flex-wrap:wrap;padding-top:8px;background:var(--hull);border-top:1px solid var(--line)}
 .mbox .coalFoot>.ch{flex:1 1 140px;text-align:center}
 .mbox .coalFoot>.ch.coalX{flex:0 0 auto}
+/* SAVAŞ-DAVET-PAKT.0 — pakt ihlali işareti ve toplu davet onayı */
+.napRisk{color:#ff9b3d;overflow-wrap:anywhere}
+.napConsent,.coalFlow .bulkRow[data-risk="1"]{border-color:#ff9b3d}
+.coalFlow .bulkRow{padding:7px 9px;margin:6px 0}
+.coalFlow .bulkRow .row{gap:6px;align-items:center}
+.coalFlow .bulkRow[data-on="0"]{opacity:.62}
 @media (max-height:430px){.coalFlow{font-size:11px}.mbox .coalFoot>.ch{padding:6px}}
 /* END WAR-COALITION.0 */
 /* MP-FIELD-FIX.0 — Fetih hedef seçimi: pasif önizleme düğmesi görsel olarak da pasif; neden düğmenin yanında */

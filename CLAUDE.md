@@ -2,12 +2,19 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-BOYUTSAL.2 (sb1 kimliği, yayın yok; 27 Aralık 2026)
+## Son teslim — SAVAŞ-DAVET-PAKT.0 (sb1 kimliği, yayın yok; 27 Aralık 2026)
+
+- Ayrıntı `reports/codex/SAVAS-DAVET-PAKT0-SONUC.md`, devir `-DEVIR.md`. Dal `codex/stars-savas-davet-pakt0`, taslak [PR #143](https://github.com/sarsiss12-dot/Star/pull/143), #142 dalına. Normal diplomasi (kültür kapalıyken de).
+- `warJoin` maddesi `breakNap:true` (açık pakt ihlali şartı) + `nap` (onayın bağlı olduğu paktın son günü; yalnız motor yazar, `warTermsPublic` / `dipView` ağdan siler). Katılım maddesini `warJoinTerm(katılan, madde)` (arayüzde `UI.warJoinItem`) ile kur; mühürlü maddeyi ağ komutuna vermeden `warTermsPublic`'ten geçir. Ceza yalnız `declareWar`'da, bir kez; gerekçesiz savaşın −16'sı (`judgeCasusBelli`) ayrıdır.
+- Toplu davet tek onay ekranı `WarBulk` (`WarCoal` + `WarCenterUI`, `#bulkSend`; 450 ms çift basış koruması); çoklu / riskli gönderim doğrudan gitmez. AI `aiNapBreach` (bedel 40–700, geçici), `aiNapAsk`.
+- Test: `node tests/savas_davet_pakt0_test.js` (18), `_mp_test.js` (5), `STARS_CONTROL_ROOT=<b9b272d8> _equivalence_test.js` (4), `browser-savas-davet-pakt0-sp.cjs` (12), `MP8_SCEN=DP` (4). Sırada P3 portal rota / AI / konvoy; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-BOYUTSAL.2 (sb1 kimliği, yayın yok; 27 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md`, devir `-DEVIR.md` (P3 rota / AI / konvoy devri). Dal `codex/stars-kultur-v3-boyutsal2`, taslak PR #141 dalına. BB4 açık (63/77).
 - `economy.js` `KÜLTÜR-V3-BOYUTSAL.2` bloğu: `G.portals=[{id,a,b,d}]` (id = sıra, silinmez, kurucu yazılmaz; yalnız ilk portalda doğar), hazırlık `CULTURE_JOBS.portal`, geçiş `f.mv.portal=id` (1 gün, `sys` −1). Rota / ikmal / ticaret / AI `G.portals`'ı okumaz (PT12 kilitler). Gemi `por`: `cost` özel materyal açık, `costOff` kapalı; bedeller geçici.
 - Harita katmanı `ui.js PortalUI` (`View.draw/tap` sarmalı, `map.js` değişmedi); yeni seçim kipi `PortalUI.busy`'ye yazılır. Ayna: `portals` + `mpPortalPrep` ([giriş, çıkış, gün]); açan devlet gitmez.
-- Test: `node tests/kultur_v3_boyutsal2_test.js` (12), `_mp_test.js` (5), `browser-kultur-v3-boyutsal2-sp.cjs` (14), `MP8_KV_PT=1 MP8_SCEN=KV` (KV12). MP'de `settle` yalnız tam günü bekler: yarım günlük adımdan sonra koşulu ayrıca bekle. Sırada SAVAŞ-DAVET-PAKT.0; multiplayer sohbet askıda.
+- Test: `node tests/kultur_v3_boyutsal2_test.js` (12), `_mp_test.js` (5), `browser-kultur-v3-boyutsal2-sp.cjs` (14), `MP8_KV_PT=1 MP8_SCEN=KV` (KV12). MP'de `settle` yalnız tam günü bekler: yarım günlük adımdan sonra koşulu ayrıca bekle. Multiplayer sohbet askıda.
 
 ## Önceki teslim — KÜLTÜR-V3-BOYUTSAL.1 (sb1 kimliği, yayın yok; 27 Aralık 2026)
 

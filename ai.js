@@ -2606,6 +2606,9 @@ function aiRespond(ai, offer){
   {const won=(offer.want||[]).find(x=>x.t==='warOn'&&x.until===undefined);if(won){const g=aiWarOnGate(ai,G.emps[won.target],G.emps[offer.from],offer.give||[]);if(!g.ok)return {v:'red',why:g.why};}}
   const join=(offer.want||[]).find(x=>x.t==='warJoin');
   if(join){const g=aiWarJoinGate(ai,G.emps[join.target],G.emps[offer.from],offer.give||[]);if(!g.ok)return {v:'red',why:g.why};}
+  /* SAVAŞ-DAVET-PAKT.0: paktı bozma şartı — onurlu AI ciddi neden olmadan pazarlık etmez; diğerleri ihlalin bedelini fiyata katar (itemValue) */
+  const breach=join&&join.breakNap&&warNapUntil(ai,G.emps[join.target])?aiNapBreach(ai,G.emps[join.target],G.emps[offer.from]):null;
+  if(breach&&breach.refuse)return {v:'red',why:G.emps[join.target].name+' ile saldırmazlık sözümüzü ciddi bir neden olmadan bozmayız'};
   const ev = evalOffer(ai, offer);
   /* ═══ FAZ 86C: SERT KİLİT PARA İLE AŞILAMAZ ═══ */
   if (ev.hardLock)
@@ -2688,7 +2691,7 @@ function aiRespond(ai, offer){
     }
     const list = extra.map(dealLabel).join(', ');
     return {v:'karsi', add: extra, ev,
-            why:'Şunları da eklersen kabul ederiz: ' + list};
+            why:(breach?'Saldırmazlık sözümüzü bozmanın bedeli yüksek. ':'')+'Şunları da eklersen kabul ederiz: ' + list};
   }
 
   // açık kapatılamıyor — ne kadar eksik olduğunu net söyle
@@ -5609,20 +5612,22 @@ function aiWarHelpAsk(e){
   const me=f.sides.indexOf(e.id),m=f.metrics?.[me]||{},own=aiKnownPower(e,e),theirs=aiKnownPower(e,enemy);
   const strained=theirs>own*.9||(m.shipsLost||0)>(m.shipsDestroyed||0)+2||(e.exh?.[enemy.id]||0)>=25;if(!strained)continue;
   const fed=typeof findFed==='function'?findFed(e):null;
-  const pool=G.emps.filter(o=>o!==e&&o!==enemy&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]&&!isPurifier(o)&&!aiKnownWar(e,o,enemy)&&!(e.aiTalk?.['warHelp:'+f.id+':'+o.id]?.until>G.day)&&
-   (e.ally[o.id]||fed&&fed===findFed(o)||(e.rel[o.id]||0)>=40)&&warSupportGate(o,e,{t:'warJoin',front:f.id,target:enemy.id}).ok)
+  const cand=risky=>G.emps.filter(o=>o!==e&&o!==enemy&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]&&!isPurifier(o)&&!aiKnownWar(e,o,enemy)&&!(e.aiTalk?.['warHelp:'+f.id+':'+o.id]?.until>G.day)&&
+   (e.ally[o.id]||fed&&fed===findFed(o)||(e.rel[o.id]||0)>=40)&&(!risky||warNapUntil(o,enemy))&&warSupportGate(o,e,risky?warJoinTerm(o,{t:'warJoin',front:f.id,target:enemy.id}):{t:'warJoin',front:f.id,target:enemy.id}).ok)
    .map(o=>({o,score:(e.ally[o.id]?3:0)+(fed&&fed===findFed(o)?2:0)+((e.rel[o.id]||0)>=40?1:0)})).sort((a,b)=>b.score-a.score||aiKnownPower(e,b.o)-aiKnownPower(e,a.o)||a.o.id-b.o.id);
+  let pool=cand(false),risky=false;
   if(!pool.length){
    const bloc=fedExternalWarRows(e,{front:f.id}).find(r=>r.ok&&e.ally[fedOf(r.id)?.leader]);
    if(bloc){const r=fedExternalWarInvite(e,bloc.id,{front:f.id});if(r.ok){(e.aiTalk||={}).warHelp={until:G.day+180,reason:'Dış federasyon desteği istendi'};aiPlanEvent(e,'war-fed-invite',{front:f.id,fed:bloc.id,pending:!!r.pending});return true;}}
-   continue;
+   /* SAVAŞ-DAVET-PAKT.0: paktsız aday ve dış blok yoksa, hedefle paktı olan dosttan açık ihlal şartıyla ve daha yüksek gerçek vaatle istenir; bekleme aynı */
+   if(aiNapAsk(e)){pool=cand(true);risky=!!pool.length;}if(!pool.length)continue;
   }const o=pool[0].o;
-  const r=(e.res.ala||0)>=400?'ala':'min',v=Math.min(300,Math.floor(Math.max(0,(e.res[r]||0)-200)*.06)),give=v>=20?[{t:'res',r,v}]:[];
+  const r=(e.res.ala||0)>=400?'ala':'min',v=Math.min(risky?600:300,Math.floor(Math.max(0,(e.res[r]||0)-200)*(risky?.12:.06))),give=v>=20?[{t:'res',r,v}]:[];
   (e.aiTalk||={}).warHelp={until:G.day+30,reason:'Savaş desteği isteği'};e.aiTalk['warHelp:'+f.id+':'+o.id]={until:G.day+180,reason:'Cepheye destek istendi'};
-  const res=aiCoalitionSend(e,o,give,[{t:'warJoin',front:f.id,target:enemy.id}]);
+  const res=aiCoalitionSend(e,o,give,[warJoinTerm(o,{t:'warJoin',front:f.id,target:enemy.id})]);
   /* gerekçeli ret (güç / erişim / kriz) aynı cephede kısa sürede değişmez: aynı adaya bir yıl yeniden sorulmaz (kampanyada 180 günlük tekrar istekler ölçüldü) */
   if(res.karar==='red')e.aiTalk['warHelp:'+f.id+':'+o.id].until=G.day+360;
-  aiPlanEvent(e,'war-help-ask',{front:f.id,other:o.id,payment:v>=20?r+':'+v:'yok',result:res.karar,applied:!!res.uygulandi,why:theirs>own*.9?'Bilinen güç dengesi aleyhimize':(m.shipsLost||0)>(m.shipsDestroyed||0)+2?'Cephede kayıplarımız ağır':'Savaş yorgunluğu arttı'});
+  aiPlanEvent(e,'war-help-ask',{front:f.id,other:o.id,payment:v>=20?r+':'+v:'yok',...(risky?{breakNap:true}:{}),result:res.karar,applied:!!res.uygulandi,why:theirs>own*.9?'Bilinen güç dengesi aleyhimize':(m.shipsLost||0)>(m.shipsDestroyed||0)+2?'Cephede kayıplarımız ağır':'Savaş yorgunluğu arttı'});
   return true;
  }
  return false;
@@ -5648,7 +5653,7 @@ function aiCoalitionDiplomacy(e){
    const eligible=friends.filter(o=>!aiKnownWar(e,o,enemy)&&aiFedHelp(e,o)).sort((a,b)=>aiKnownPower(e,b)-aiKnownPower(e,a)||a.id-b.id).slice(0,3);
    if(eligible.length){const created=aiCoalitionAuthorize(e,enemy,()=>warPrepareCreate(e,enemy.id,goal));if(created.ok){s.coalition={plan:created.id,after:G.day+Math.round(360/tensionMul())};aiPlanEvent(e,'coalition-prepare',{plan:created.id,target:enemy.id,why:'Mevcut bölgesel hedef için tek başına yetersiz, bilinen müttefik desteği erişilebilir'});
     const payment=Math.min(750,Math.floor(Math.max(0,e.res.min||0)*.06));
-    for(const o of eligible){const give=[...(payment>=20?[{t:'res',r:'min',v:payment}]:[]),{t:'passage'}],want=[{t:'warJoin',plan:created.id,target:enemy.id}];const r=aiCoalitionSend(e,o,give,want);aiPlanEvent(e,'coalition-offer',{plan:created.id,other:o.id,result:r.karar,applied:!!r.uygulandi});}return;}}
+    for(const o of eligible){const give=[...(payment>=20?[{t:'res',r:'min',v:payment}]:[]),{t:'passage'}],want=[aiNapAsk(e)?warJoinTerm(o,{t:'warJoin',plan:created.id,target:enemy.id}):{t:'warJoin',plan:created.id,target:enemy.id}];const r=aiCoalitionSend(e,o,give,want);aiPlanEvent(e,'coalition-offer',{plan:created.id,other:o.id,result:r.karar,applied:!!r.uygulandi});}return;}}
   }
  }
  // Only wars already known through the existing observer/ledger model.
@@ -5719,6 +5724,18 @@ function aiOathReputation(e,o){
  const known=G.emps.filter(x=>x!==e&&x!==o&&!x.dead&&!x.wild&&e.contact[x.id]).length;
  return clamp(known*.02,0,.30)*(1+.5*aiHonesty(e));   // gelecekte ortak bulmanın / itibarın bilinen maliyeti
 }
+/* SAVAŞ-DAVET-PAKT.0: saldırmazlık paktını bozarak savaşa katılmanın AI için maliyeti (itemValue birimi). Dürüstlük, doktrinin itibar
+   duyarlılığı, tanıyan devlet sayısı ve mevcut onur, hedefle / davet edenle ilişki, müttefiklik ve hedefe duyulan kin. Güç, rota, ekonomi ve
+   süren savaşlar aiWarJoinGate'te aynen denetlenir. refuse: dürüst AI (ahlak ≥ 2) kin, açık düşmanlık veya güçlü bağ yoksa sözünü bozmaz.
+   Deterministik; sayılar GEÇİCİ. */
+function aiNapBreach(ai,enemy,sponsor){
+ const hon=aiHonesty(ai),re=ai.rel?.[enemy.id]||0,rs=ai.rel?.[sponsor.id]||0,grudge=grudgeOf(ai,enemy.id),fed=typeof findFed==='function'?findFed(ai):null;
+ const bound=!!ai.ally?.[sponsor.id]||!!(fed&&fed===findFed(sponsor)),care=PERSONAS[personaKey(ai)]?.honorCare??1;
+ const parts={soz:130*(1+hon),itibar:aiOathReputation(ai,enemy)*400*care*clamp(1+honorOf(ai)/200,.5,1.25),hedef:re>0?re*2:re*.6,davetEden:-(bound?60:0)-Math.max(0,rs)*.6,kin:-grudge*.8};
+ return {cost:clamp(Object.values(parts).reduce((a,b)=>a+b,0),40,700),refuse:hon>=.6&&grudge<40&&re>-40&&!(bound&&rs>=60),parts};
+}
+/* Paktlı devletten ihlal isteme: dürüst AI başkasını söz bozmaya çağırmaz. */
+function aiNapAsk(e){return aiHonesty(e)<.6;}
 function aiOathStrain(e){return e&&e.ai?-aiHonesty(e)*15:0;}
 /* Kabul edilmiş federasyon savunma yükümlülüğü: AI üye bilerek kaçabilir. Bilinen güç oranı, bütçe, açık cepheler, kurbana
    ilişki ve dürüstlük; düşük getirili kaçış iki profilde de yapılmaz. Sonuç: hafıza + uyum + haber. */
