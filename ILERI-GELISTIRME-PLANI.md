@@ -1,6 +1,6 @@
 # Güncel yol planı — 27 Aralık 2026
 
-Kanonik son uygulama: KÜLTÜR-V3-BOYUTSAL.2, `codex/stars-kultur-v3-boyutsal2` (PR #141 üstünde taslak). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel**. Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
+Kanonik son uygulama: KÜLTÜR-V3-BOYUTSAL.2, `codex/stars-kultur-v3-boyutsal2` ([PR #142](https://github.com/sarsiss12-dot/Star/pull/142), #141 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel**. Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
 
 | Sıra | İş | Durum / kabul ölçütü |
 |---|---|---|
@@ -10,13 +10,14 @@ Kanonik son uygulama: KÜLTÜR-V3-BOYUTSAL.2, `codex/stars-kultur-v3-boyutsal2` 
 | Bitti (kısmen) | KÜLTÜR-V3-KALİTE.0/.1: ET2 tedarik, liman imtiyazı, Ticaret Merkezi, tüm dalların denetimi | #139–140; gerçek aracılık var, AI fiyat dengesi ve ET3 maddi sigorta açık |
 | Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.1 / P1: BB2 tek seferlik boyutsal sevkiyat | #141, gerçek tek teslim ve MP/kayıt testleri geçti; 2 D, 12 gün/D ve geçici bedel, BB3 sivil menzili ve süre dengesi açık |
 | Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.2 / P2: Kalıcı Portal Gemisi (BB4) | [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md). Gemi, 45 gün hazırlık, tek tüketim, kalıcı kamusal çift, elle geçiş, harita, kayıt ve MP çalışıyor. Bedel, süre ve doğal denge geçici; rota, AI ve konvoy P3'te |
-| **1 — Sırada** | **SAVAŞ-DAVET-PAKT.0: riskli savaş davetleri ve toplu davet** | Yeni kullanıcı kararı. Aşağıdaki kabul kapsamı; P2'den sonra ayrı hedefli diplomasi görevi. |
+| **1 — Sırada** | **SAVAŞ-DAVET-PAKT.0: riskli savaş davetleri ve toplu davet** | [Görev hazır](reports/codex/SAVAS-DAVET-PAKT0-GOREV.md), uygulama bekliyor. P2'den sonra ayrı hedefli diplomasi görevi. |
 | 2 | KÜLTÜR-V3-BOYUTSAL.3 / P3: portalların rota ağına, AI ve konvoylara entegrasyonu | Opt-in `Portalları kullan`, gerçek yol bulma ve teslim, AI kararları, çok sayıda portal stresi; 1/10/50 çift. |
 | 3 | Ekonomi kalite devamı | ET3 gerçek maddi sigorta, aracılıkta kıtlığa göre AI fiyat/risk, ET0–2 kullanım kalitesi, EF üretim getirisi; BB2 süre/bedel ve düzenli/yurt içi taşıma ayrı ölçüm. |
 | 4 | Diğer normal kültür yetenekleri ve zayıf etkiler | DH3 için gerçek AI kültür teklifi; SH3 için konvoy karşılığı; Egzotik/Filo alan kontrolü, temel bilgi düğümleri, üretim kapasitesi, drone dengesi. Kilidi yalnız gerçek etkide aç. |
 | 5 | Kalan 12 nihai güç | ET4/EF4, Titan, Kale, Tekillik, Leviathan, Yörünge Uygarlığı, Mega Endüstri, diplomasi ve istihbarat zirveleri. Paketlere böl, gerçek farklı oynanış ve karşı hamle. |
-| 6 | 15 kültür sentezi | Her iki seçili dal zirvesine bağlı gerçek birleşik yetenekler; iki ağaç sınırı korunur. |
-| 7 | Kapsamlı kültür AI ve genel denge | AI bağımsız seçim, gerçek yetenek kullanımı/karşı hamle, 100/500 sistem doğal kampanya, ekonomi/siyasi/askerî etki, kullanım ve süre dağılımı. 20 tarihsel/diğer atlanan testler ortam uygun olduğunda. |
+| 6 | Kapsamlı kültür AI | Bağımsız ağaç ve dal seçimi, gerçek zirve/yetenek kullanımı, karşı hamle ve fırsat maliyeti; kültür off regresyonu. |
+| 7 | Genel kültür denge ve kalite kabulü | 100/500 sistem doğal kampanya, ekonomi/siyasi/askerî etki, kullanım ve süre dağılımı. Zayıf/ezici ağaçları kanıtla ve düzelt; 20 tarihsel/diğer atlanan test ortam uygun olduğunda. |
+| **8 — En son** | **15 kültür sentezi** | Altı ana ağacın 15 ikili eşleşmesinin tamamı; mevcut 13 uzmanlığın ağaçlar arası 70 ikili varyantı tasarım matrisiyle karşılanacak. 15 sentez başlığı, 70 ayrı düğüm zorunluluğu değil. Her iki seçili dalın zirvesine bağlı gerçek birleşik yetenek, uzmanlığa özgü anlamlı fark, karşı hamle, AI kullanımı ve son birleşik denge; iki ağaç/tek dal sınırı korunur. Önce tasarım onayı, sonra uygulama paketleri. |
 | Paralel | Saha kabulü | Fiziksel Android, LAN/WAN, Render ve özel oyuncu kayıtları. Kullanıcının cihaz testi yoksa geliştirmeyi bekletmez; NOT RUN ayrı. |
 | Askıda | Multiplayer sohbet | Kullanıcı yeniden açana kadar plan dışı; MP yetki/Save8/gizlilik regresyonları devam eder. |
 
