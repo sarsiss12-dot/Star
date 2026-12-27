@@ -454,14 +454,14 @@ const Commerce={
  note(c,event){c.history=c.history||[];c.history.push({day:G.day,event});if(c.history.length>12)c.history.shift();},
  packets(l,once){return once||isStrategicResource(l.r)?1:Math.ceil(l.v/100);},
  /* KÜLTÜR-V3-AĞAÇLAR (EF0): ayrılmış parti yalnız sevk denemesi süresince stokta görünür */
- dispatch(c){const held=culturePledgeOpen(c),ok=this.dispatch0(c);culturePledgeClose(held,ok);return ok;},
- dispatch0(c){
+ dispatch(c){const held=culturePledgeOpen(c),ok=this.dispatch0(c,held);culturePledgeClose(held,ok);return ok;},
+ dispatch0(c,held=[]){
   const st=this.state();if(this.closed(c))return false;
-  const im=c.imt?cultureConcessionOf(c):null,halt=cultureOn()?cultureCargoHalt(c,im):null;
+  const im=c.imt?cultureConcessionOf(c):null,halt=cultureOn()?cultureCargoHalt(c,im,held):null;
   if(G.day>=c.until){c.status='expired';c.reason='Süre doldu; yeni sefer yok, yoldaki kargolar ayrı sonuçlanır';return false;}
   if(st.convoys.some(v=>v.contract===c.id&&!this.terminal(v))){c.status='waiting';c.reason='Önceki karşılıklı sefer tamamlanıyor';return false;}
   if(st.convoys.filter(v=>!this.terminal(v)).length+c.legs.reduce((n,l)=>n+this.packets(l,c.once),0)>this.maxConvoys){c.status='waiting';c.reason='256 aktif konvoy sınırı; yük depoda, sevkiyat bekliyor';return false;}
-  if(halt){c.status='blocked';c.reason=halt;return false;}
+  if(halt){[c.status,c.reason]=halt;return false;}
   const legs=[];
   for(let l of c.legs){
    const a=G.emps[l.e],b=G.emps[l.to],gate=x=>this.legGate(a,b,x,{stock:true,once:c.once,pact:this.contractRight(c),before:c.id});let why=gate(l);
@@ -1318,6 +1318,7 @@ Object.assign(Commerce,{
  boardSignRight(){return !!this._borsa&&this.boardOpen();},
  boardContractRight(c){return !!c?.borsa&&!c.once&&this.boardOpen();},
  /* KÜLTÜR-V3-KALİTE.1: genel ticaret anlaşması olmadan yeni yükleme hakkı veren sözleşme kökenleri */
+ concessionWith(im,fn){const old=this._imt;this._imt=im;try{return fn();}finally{this._imt=old;}},
  contractRight(c){return this.boardContractRight(c)||!!c?.imt&&!!cultureConcessionOf(c);},
  boardFee(){return Math.round((typeof marketFeeNow==='function'?marketFeeNow():.08)*100);},   /* piyasaReg: 8 → 3 Etki ilan ücreti */
  boardState(create=false){const m=G.market||(create&&typeof marketInit==='function'?marketInit():null);if(!m)return null;if(!m.board&&create)m.board={v:1,next:1,nextBid:1,list:[]};return m.board||null;},

@@ -1,0 +1,25 @@
+yerli kıyas | {"santral":[{"min":110},0,{"ene":6}],"ciftlik":[{"min":110},1,{"yiy":7}],"temsilci":[{"min":120,"ala":75},3],"taban":{"ene":1,"min":1.4,"ala":3.2,"yiy":1.1,"tuk":2.2}}
+12 ay | normal · anlaşma var | imza true | B min-480 yiy+600 | A min+480 yiy-600 | C  | ayda 0 E |  | eta 17,17 | yolda 0 depo 0
+12 ay | normal · anlaşma YOK | imza Genel ticaret anlaşması yok | B  | A  | C  | ayda 0 E |  | eta null | yolda 0 depo 0
+12 ay | eski ET2 (#139) · anlaşma var | imza undefined | B ene-36 min-600 ala-75 yiy+600 etk-25 | A min+480 yiy-600 | C  | ayda -3 E |  | eta 17,17 | yolda 0 depo 0
+12 ay | yeni ET2 · anlaşma var | imza undefined | B ene-36 min-600 ala-75 yiy+600 etk-25 | A min+480 yiy-600 | C  | ayda -3 E |  | eta 17,17 | yolda 0 depo 0
+12 ay | yeni ET0+ET2 · anlaşma YOK | imza undefined | B ene-90 min-600 ala-75 yiy+600 etk-25 | A ene+54 min+480 yiy-600 | C  | ayda -7.5 E |  | eta 17,17 | yolda 0 depo 0
+12 ay | merkez ×2 · liman 3 | imza true | B ene+3.6 min-320 ala-75 etk-50 | A ene+469.8 yiy-324 | C ene-656.4 yiy+297 | ayda 0.3 E | yiy,27,36,59 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · liman 6 | imza true | B ene+51 min-320 ala-75 etk-50 | A ene+665.4 yiy-456 | C ene-923.4 yiy+418 | ayda 4.25 E | yiy,38,51,83 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×1,5 · liman 6 | imza true | B ene-162.8 min-320 ala-75 etk-50 | A ene+861.6 yiy-600 | C ene-904.8 yiy+550 | ayda -13.57 E | yiy,50,66,82 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×1,5 · liman 3 (kârsız) | imza true | B ene-158.4 min-320 ala-75 etk-50 | A ene+626.4 yiy-432 | C ene-651 yiy+396 | ayda -13.2 E | yiy,36,48,59 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · liman 6 · anlaşmalı ortaklar (ücretsiz) | imza true | B ene+177 min-320 ala-75 etk-50 | A ene+612 yiy-456 | C ene-996 yiy+418 | ayda 14.75 E | yiy,38,51,83 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · liman 6 · ücret 10 | imza true | B ene-75 min-320 ala-75 etk-50 | A ene+718.8 yiy-456 | C ene-850.8 yiy+418 | ayda -6.25 E | yiy,38,51,83 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · düşük kapasite (liman 1, nüfus 6) | imza true | B ene-96.8 min-320 ala-75 etk-50 | A ene+104.4 yiy-72 | C ene-144.6 yiy+66 | ayda -8.07 E | yiy,6,8,13 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · liman 6 · 6. ayda iptal | imza true | B ene+5 min-320 ala-75 etk-50 | A ene+332.7 yiy-228 | C ene-461.7 yiy+228 | ayda 0.42 E | yiy,38,51,83 | eta 17,27 | yolda 0 depo 0
+[2 kayıp] 12 ay | merkez ×2 · liman 6 · her 120 günde alım konvoyu kaybı | imza true | B ene-102.9 min-320 ala-75 etk-50 | A ene+665.4 yiy-456 | C ene-769.5 yiy+342 | ayda -8.57 E | yiy,38,51,83 | eta 17,27 | yolda 2 depo 0
+[2 kayıp] 12 ay | merkez ×2 · liman 6 · her 120 günde satış konvoyu kaybı | imza true | B ene+51 min-320 ala-75 etk-50 | A ene+665.4 yiy-456 | C ene-923.4 yiy+342 | ayda 4.25 E | yiy,38,51,83 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · liman 6 · özel materyal AÇIK | imza true | B ene+51 min-320 ala-75 etk-50 | A ene+665.4 yiy-456 | C ene-923.4 yiy+418 | ayda 4.25 E | yiy,38,51,83 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · liman 6 · özel materyal KAPALI | imza true | B ene+51 min-320 ala-75 etk-50 | A ene+665.4 yiy-456 | C ene-923.4 yiy+418 | ayda 4.25 E | yiy,38,51,83 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez ×2 · liman 6 · 90 gün abluka | imza true | B ene-124.4 min-320 ala-75 yiy+38 etk-50 | A ene+558.9 yiy-418 | C ene-692.5 yiy+304 | ayda -10.37 E | yiy,38,51,83 | eta 17,117 | yolda 4 depo 0
+12 ay | merkez ×2 · liman 6 · AI ortaklar | imza true | B min-320 ala-75 etk-150 | A ene+778.8 min-264 yiy+744 | C ene+109.2 yiy-24 | ayda 0 E | yiy,38,51,83 | eta 17,27 | yolda 0 depo 0
+12 ay | merkez taban alış ×2 · liman 6 | imza true | B ene+164.4 min-320 ala-75 etk-50 | A ene+552 yiy-456 | C ene-923.4 yiy+418 | ayda 13.7 E | yiy,38,42,83 | eta 17,27 | yolda 2 depo 0
+12 ay | merkez taban alış ×1,5 · liman 6 · AI ortaklar, ilişki 60 | imza false | B ene-132 min-320 ala-75 etk-125 | A ene+60 min-264 yiy+1200 | C ene+960 yiy-120 | ayda -11 E | yiy,50,55,82 | eta null | yolda 0 depo 0
+12 ay | merkez taban alış ×1,5 · liman 6 · AI ortaklar, anlaşma var | imza false | B ene-132 min-320 ala-75 etk-100 | A ene+60 min-264 yiy+1200 | C ene+960 yiy-120 | ayda -11 E | yiy,50,55,82 | eta null | yolda 0 depo 0
+12 ay | merkez ×2 · liman 6 · AI ortaklar, anlaşma var | imza true | B ene+252 min-320 ala-75 etk-100 | A ene+672 min-264 yiy+744 | C ene-36 yiy-24 | ayda 21 E | yiy,38,51,83 | eta 17,27 | yolda 0 depo 0
+12 ay | merkez ×2 · AI · A–C doğrudan ticaret | imza false | B ene-132 min-320 ala-75 etk-150 | A ene+60 min-264 yiy+1200 | C ene+960 yiy-120 | ayda -11 E | yiy,38,51,83 | eta null | yolda 0 depo 0

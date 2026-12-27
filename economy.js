@@ -4968,8 +4968,8 @@ const CULTURE_KINDS={giris:'Yol girişi',ortak:'Ortak',uzmanlik:'Uzmanlaşma',zo
 const CULTURE_NODES=[
  ["E0","ekonomi",0,"giris","İktisadî Kurumlar",40,6,[],"Liman ve teslim defterini birleştiren görünüm, Tedarik Taslağı komutu seçilen kendi kaynak için maliyeti karşılaştırır. Okuma bedelsiz, ticaretin mevcut maliyetleri yürürlükte."],
  ["E1","ekonomi",0,"ortak","Tedarik Standartları",60,3,["E0"],"Limana Yedek Uç Belirle, sözleşme imzasında bir yedek kendi rıza zinciriyle rezerve edilir. 20 E ve 10 ET hazırlık, normal yük ve transit ayrı. Yedek sadece hala izinliyse işler."],
- ["ET0","ekonomi","ET","uzmanlik","Ticari Temsil",90,6,["E1"],"Ticaret Temsilcisi sivil gemisi, 120 M/75 A, 90 gün, 3 E/ay. Temsilcilik Öner bilinen yabancı limana fiziksel varıştan sonra 25 ET ile imzalı, süreli kirayı önerir. Bir gemide bir görev."],
- ["ET1","ekonomi","ET","zorunlu","Yerleşik Ticaret Heyeti",75,3,["ET0"],"200 M/8 E/ay ofis, temel kirada aynı geminin sürekli beklemesi gerekir. Heyeti Yerleştir ile ev sahibi onaylı ofis 12 ay aynı görevi üstlenir ve gemi başka limana gider."],
+ ["ET0","ekonomi","ET","uzmanlik","Ticari Temsil",90,6,["E1"],"Ticaret Temsilcisi sivil gemisi, 120 M/75 A, 90 gün, 3 E/ay. Bilinen yabancı limana fiziksel varıştan sonra 25 Etki ile 360 günlük liman imtiyazı önerir: tek hat, ticaret anlaşması gerekmez, ev sahibi yük başına liman ücreti alır."],
+ ["ET1","ekonomi","ET","zorunlu","Yerleşik Ticaret Heyeti",75,3,["ET0"],"200 M/8 E/ay heyet, imtiyazlı limanda gemiyi serbest bırakır. Ticaret Merkezi bir ortaktan aldığı malı kendi limanında depolar, öteki ortağa ayrı onayla yeniden satar. Kazanç yalnız teslim edilen yükün fiyat farkıdır."],
  ["ET2","ekonomi","ET","zorunlu","Galaktik Tedarik Ağı",105,6,["ET0"],"Kiraladığın limandan gereksinim ve kendi üretim fazlana göre üç aylık karşılıklı kargo öner. Miktarlar tarafların onayında sabitlenir, yükler normal konvoyla teslim edilir."],
  ["ET3","ekonomi","ET","istege","Ticaret Tahkimi",65,3,["ET0"],"Teslim Teminatı bir sözleşmede 30 ET depo, 6 ay. Gerçek kayıp halinde imzacılar arasındaki teminattan sabit pay çözülür. Savaş veya kaynak üretimi oluşturmaz."],
  ["ET4","ekonomi","ET","nihai","Galaktik Ticaret Birliği",300,18,["ET1","ET2"],"Aracı Merkez, 900 M/300 A/60 ET, 18 ay, 32 E/ay. Birlik Kur, Kapasite Açıkla, Hat Ayır. Üç imzacılı terminal ve yedek sözleşme hakları açılır."],
@@ -4996,7 +4996,7 @@ const CULTURE_NODES=[
  ["BB1","bilim","BB","zorunlu","Boyutsal Gözlem",75,3,["BB0"],"360 M/110 A Boyutsal Gözlem İstasyonu, 10 ay/12 E. Hedef Ölç kendi veya izinli gözlem alanında 15 gün/45 E. Geçerli ölçüm görünür iniş penceresi verir."],
  ["BB2","bilim","BB","zorunlu","Boyutsal Lojistik",105,6,["BB0"],"Bilinen ve izinli limanlar arasında hat dışı, süreli sivil ikmal konvoyu. Yük teslimi, kapasite ve erişim denetimi tamamlanınca açılır."],
  ["BB3","bilim","BB","istege","Warp Kalibrasyonu",65,3,["BB0"],"950 B + Warp Drive ile ileri ayar. Seyir Profili seçeneklerinden menzil 2,5 D veya enerji katsayısı %15 düşük. Komuta başına seçim, iki avantaj birlikte çalışmaz."],
- ["BB4","bilim","BB","nihai","Boyutsal Sefer Ağı",300,18,["BB1","BB2"],"Sefer Çapası taslağı: 950 M/400 A/12 AE, 20 ay/32 E. Rızalı devletler arasında süreli ikmal kalkış penceresi ve kapasiteli buluşma ucu."],
+ ["BB4","bilim","BB","nihai","Boyutsal Portal Gemisi",300,18,["BB1","BB2"],"Tasarım taslağı, henüz açılmadı. Pahalı, tek kullanımlık Portal Gemisi iki bilinen sistem arasında kalıcı ve iki yönlü bir portal açar. Portal herkese açıktır, kapanmaz; olağan erişim ve savaş kuralları geçerlidir. Bedel ve süre pilotta dengelenecek."],
  ["BE0","bilim","BE","uzmanlik","Egzotik Fizik",90,6,["B1"],"Tekillik Laboratuvarı 430 M/150 A, 12 ay/14 E. 1.550 B ile Alan Ölç. Bir sistemde yasal fiziksel alan deney yerini rezerve eder, anında hasar yok."],
  ["BE1","bilim","BE","zorunlu","Egzotik Madde Döngüsü",75,3,["BE0"],"Depolama Kipi ve İleri Reaktör 450 M/170 A, 12 ay. Bir kip, 50 E/15 M başına bir alan yükü partiler. Stratejik ON'da 1 AE veya 1 N ek girdi siparişe göre."],
  ["BE2","bilim","BE","zorunlu","Saha Kırıcı",105,6,["BE0"],"1.850 B özel teknoloji, 320 A/200 M/120 gün deney gemisi, 30 E+4 A/ay. Alan Yayıcı Kur, 90 E ve bir yük, 20 gün. Bir sistemde kalkan toparlanması veya sensör açıklığı kiplerinden biri."],
@@ -5051,12 +5051,12 @@ const CULTURE_SYNTHESES=[
  ["X03",["ekonomi","insaat"],"Altyapı İmtiyazı",360,24,"Kurucu ve ev sahibi Tesis İmtiyazı imzalar. Bir İnşaat Gemisi gerçek bedelle kurar, mülkiyet ev sahibinde kalır ve işletme payı yalnız gerçek üretim/teslimden gelir."],
  ["X04",["ekonomi","diplomasi"],"Galaktik Tedarik Anayasası",360,24,"Tedarik Sözleşmesi iki aktörün evet dediği, ekonomik koşulları fiili teslime bağlayan bir mutabakat. Merkez 800 M/65 ET, 15 ay, 21 E/ay, müzakere 55 ET/90 gün."],
  ["X05",["ekonomi","istihbarat"],"Korunan Tedarik",360,24,"Hassas Sevkiyat sabit gerçek rotada manifestoyu mevcut yetkililere gösterir, dışarıya yalnız meşru sensör tespitinde kargo sınıfı. Merkez 780 M/240 A, 16 ay, 22 E/ay."],
- ["X06",["askeri","bilim"],"Deneysel Müşterek Donanma",360,24,"Sentez taslağı: rızalı müttefiklerin gerçek ikmal konvoyunu ortak harekât için ayırır; ikmal ancak teslimde hazırdır. Boyutsal erişim varsa izinli sivil yükler kullanabilir."],
+ ["X06",["askeri","bilim"],"Deneysel Müşterek Donanma",360,24,"Sentez taslağı: rızalı müttefiklerin gerçek ikmal konvoyunu ortak harekât için ayırır; ikmal ancak teslimde hazırdır. Açılmış bir portalı olağan kuralla kullanabilir; kendisi portal açmaz."],
  ["X07",["askeri","insaat"],"Cephe Mimarisi",360,24,"Cephe İnşa Planı savaş bölgesinde İnşaat Gemileriyle iki iş ve bir gerçek yedek hat. Ana proje 1.100 M/460 A, 20 ay, 46 E/ay ve etkin süre 150 gün."],
  ["X08",["askeri","diplomasi"],"Garantör Kuvveti",360,24,"Garantör Çağır iki rızalı üçüncü tarafa kendi fiilen mevcut filolarıyla savunma veya barış güvence sözleşmesi sunar. Merkez 850 M/300 A, 18 ay, 26 E/ay. 60 ET + gerçek ikmal 180 gün."],
  ["X09",["askeri","istihbarat"],"Operasyonel Aldatma",360,24,"Gerçek Hedefi Ört, yasal bir harekât emrine en çok bir sahte tehdit ve bir gerçek takviye bağlar. Komuta tesisi 910 M/360 A, 18 ay, 36 E/ay. 120 E/55 ET ve 60 gün plan."],
- ["X10",["bilim","insaat"],"Uç Ortam Medeniyeti",360,24,"Uç Çevre Projesi doğal koloninin erişemediği çevrede yetkili bir fizik amaçlı tesis. 1.450 M/600 A/1.300 B, 24 ay, başlangıç 85 E/ay."],
- ["X11",["bilim","diplomasi"],"Galaktik Teknoloji Güvencesi",360,24,"Gözetimli Teknoloji Programı bir araştırma varlığının kabul, gözlem ve askıya alınma koşullarını yasal sözleşmeye bağlar. Merkez 900 M/400 B, 16 ay, 19 E, aktör başına 35 ET."],
+ ["X10",["bilim","insaat"],"Uç Ortam Medeniyeti",360,24,"Uç Çevre Projesi doğal koloninin erişemediği çevrede yetkili bir fizik amaçlı tesis. 1.450 M/600 A/1.300 B, 24 ay, başlangıç 85 E/ay. Portal gerekiyorsa ayrı ve bedelli bir Portal Gemisi ister."],
+ ["X11",["bilim","diplomasi"],"Galaktik Teknoloji Güvencesi",360,24,"Gözetimli Teknoloji Programı bir araştırma varlığının kabul, gözlem ve askıya alınma koşullarını yasal sözleşmeye bağlar. Merkez 900 M/400 B, 16 ay, 19 E, aktör başına 35 ET. Portal herkese açık kaldığından portala erişim sözleşme konusu olmaz."],
  ["X12",["bilim","istihbarat"],"İmza ve Karşı İmza",360,24,"İmza Penceresi Aç tek özel görevi, canlı yetkili tespit veya karşı tarama ile süreli olarak birleştirir. Proje 950 M/380 A/1.200 B, 18 ay, 39 E."],
  ["X13",["insaat","diplomasi"],"Müşterek Yerleşke",360,24,"Müşterek Yerleşke Antlaşması gerçek İnşaat Gemisi ile ev sahibi sistemde tesis, kullanım ve bakım paylarını ayırır. 930 M/360 A ve 40 E/ay, 20 ay, 55 ET/360 gün."],
  ["X14",["insaat","istihbarat"],"Dirençli Altyapı Ağı",360,24,"Yedek Düğümü Bağla bir görünür tesis ve ayrı yetkili yedek. 1.120 M/410 A, 20 ay, 42 E. Etkinleştirme 110 E/30 ET, 90 gün."],
@@ -5119,7 +5119,7 @@ const CULTURE_LIVE={
  DH1:'Yaptırım Taahhüdü: hedefe ambargo koyarsın, en çok dört müttefikin kendi ambargosuna ayrı karar verir. 40 Etki, 90 gün.',
  DH2:'Ültimatom: bir devletten ticaret anlaşmasını bozmasını, transit iznini geri almasını ya da sana transit vermesini istersin. 55 Etki, 120 gün.',
  ET0:'Ticaret Temsilcisi üretilebilir. Yabancı limanda 360 günlük imtiyaz alır: ticaret anlaşmanız olmasa da iki liman arasında sürekli sözleşme yaparsın. Ev sahibine yük başına liman ücreti ödersin. 25 Etki.',
- ET1:'Heyeti Yerleştir: kiraladığın limanda ofis kurar, gemiyi serbest bırakır. 200 Mineral, ayda 8 Enerji, en çok iki ofis.',
+ ET1:'Ticaret Merkezi: imtiyazlı limana heyet yerleşir (200 Mineral, ayda 8 Enerji, en çok iki). Bir ortaktan aldığın malı kendi limanında depolayıp öteki ortağa satarsın; ikisi ayrı onaylar, kazanç fiyat farkından gelir.',
  ET2:'Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir.',
  ET3:'Teslim Teminatı: iki taraf 30\'ar Etki yatırır; kaybolan her konvoy için gönderenin teminatından 10 Etki alıcıya geçer. 6 ay.',
  SH0:'Sızma Gemisi üretilebilir. Sessiz Seyir açıkken filo, rakibin sensör ağına iki sıçramadan yakın değilse görünmez. 25 Enerji, ayda 8 Enerji.',
@@ -5134,7 +5134,8 @@ const CULTURE_LOCKED=(()=>{
  put('Hat dışı konvoyun rota, teslimat ve Save8 denetimi tamamlanmadı','BB2');
  put('Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok','DH3');
  put('Konvoya saldıranlar hedef seçerken sahte işareti okumuyor; işaretin etkisi olmazdı','SH3');
- put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BB4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
+ put('Nihai güçler sonraki fazda','ET4','EF4','AT4','AK4','BE4','BS4','IY4','IM4','DA4','DH4','SH4','SM4');
+ put('Kalıcı portal tasarlandı; motoru, haritası ve gemisi henüz yapılmadı','BB4');
  put('Sentezler sonraki fazda',...Array.from({length:15},(_,i)=>'X'+String(i+1).padStart(2,'0')));
  return out;
 })();
@@ -5594,8 +5595,13 @@ function culturePledges(c){
  for(const l of c.legs)for(const w of cultureOps(G.emps[l.e],'taahhut'))if(w.c===c.id&&c.legs[w.l]===l)out.push({e:G.emps[l.e],w,n:w.held});
  return out;
 }
-function culturePledgeOpen(c){ const list=culturePledges(c);for(const p of list){p.e.res[p.w.r]+=p.n;p.w.held=0;}return list; }
-function culturePledgeClose(list,sent){ for(const p of list)if(sent)cultureOpEnd(p.e,p.w);else{p.e.res[p.w.r]-=p.n;p.w.held=p.n;} }
+function culturePledgeOpen(c){
+ const list=culturePledges(c);for(const p of list){p.e.res[p.w.r]+=p.n;p.w.held=0;}
+ const im=c.once&&c.imt&&cultureOn()?G.emps[c.imt[0]]:null,w=im?cultureOps(im,'araci').find(w=>w.x===c.id&&w.d>=w.v):null;   /* ET1: satılan parti depodan yüklenir */
+ if(w){im.res[w.r]+=w.v;w.d-=w.v;return [...list,{e:im,w,n:w.v,depo:true}];}
+ return list;
+}
+function culturePledgeClose(list,sent){ for(const p of list)if(p.depo){if(!sent){p.e.res[p.w.r]-=p.n;p.w.d+=p.n;}}else if(sent)cultureOpEnd(p.e,p.w);else{p.e.res[p.w.r]-=p.n;p.w.held=p.n;} }
 
 /* EF1: enerji krizinde seçili koloninin laboratuvarları durur; sanayi çalışır */
 function cultureLowPriority(key){ const g=BUILDINGS[key]?.g;return !!g&&g.ara>0&&!(g.min>0||g.ala>0||g.tuk>0||g.ene>0); }
@@ -6142,7 +6148,7 @@ function cultureTable(key,T){
    if(!e.culture?.ops?.includes(w))return;
    if((w.left-=dt)<=1e-9){cultureOpEnd(e,w);this.drop(e,w);cultureOpNote(e,w,T.n+' sona erdi',T.solo&&w.q.includes(1)?'Yanıt verenlerin kararı sürüyor.':'Süre doldu, imza tamamlanmadı.');}},
   text:cultureTableText};
- CULTURE_OPS[key]={n:T.n,did:T.n+' gönderildi',d:T.d,node:T.node,adds:true,multi:T.multi,go:T.go,cost:T.cost,none:T.none||'Uygun taraf yok',groups:T.groups,opts:T.opts,emp:T.emp,
+ CULTURE_OPS[key]={n:T.n,did:T.n+' gönderildi',d:T.d,node:T.node,adds:true,multi:T.multi,go:T.go,cost:T.cost,none:T.none||'Uygun taraf yok',empty:T.empty,groups:T.groups,opts:T.opts,emp:T.emp,
   why(e,a){return T.why(e,a)||(T.envoy&&envoysUsed(e)>=envoyCap(e)?'Boşta elçin yok':null)||(cultureOps(e,key).some(w=>w.p.join()===T.parties(e,a).join()&&JSON.stringify(T.rec(e,a))===JSON.stringify(cultureTableRec(w)))?'Aynı öneri bekliyor':null);},
   host:(e,a)=>T.host?.(e,a)||null,
   run(e,a){const p=T.parties(e,a),w=cultureOpAdd(e,{t:key,u:Math.round(G.day*2)*128+(cultureOps(e).reduce((n,w)=>w.u!==undefined&&Math.floor(w.u/128)===Math.round(G.day*2)?Math.max(n,w.u%128+1):n,0)),p,q:p.map(()=>0),...T.rec(e,a),left:T.days});
@@ -6155,7 +6161,7 @@ function cultureAnswer(e,w,i,yes){
  if(w.q.some(q=>q!==1)){if(yes)cultureOpNote(e,w,o.name+' onayladı: '+T.n,w.q.includes(0)?'Öteki yanıt bekleniyor.':'');return null;}
  const why=T.lost?.(e,w)||T.sign(e,w);cultureOpEnd(e,w);
  if(why){CULTURE_JOBS[w.t].drop(e,w);cultureOpNote(e,w,T.n+' imzalanamadı',why);return why;}
- cultureOpNote(e,w,T.n+' imzalandı',T.say(e,w));for(const id of w.p)if(cultureHuman(G.emps[id]))cultureNote(G.emps[id],'culture-sign:'+id+':'+e.id+':'+w.u,T.n+' imzalandı',e.name+' · '+T.say(e,w));
+ cultureOpNote(e,w,T.n+' imzalandı',T.say(e,w));for(const id of w.p)if(cultureHuman(G.emps[id]))cultureNote(G.emps[id],'culture-sign:'+id+':'+e.id+':'+w.u,T.n+' imzalandı',e.name+' · '+(T.sayTo||T.say)(e,w,G.emps[id]));
  if(!T.quiet)cultureNews(e,w,T.n+' imzalandı',e.name+': '+T.say(e,w));
  return null;
 }
@@ -6338,7 +6344,7 @@ const CULTURE_FEES=[5,10], CULTURE_LEASE_ETK=25;
 const cultureConcessionOk=(w,x)=>Number.isInteger(w.pay)&&w.pay>=1&&w.pay<=1000&&CULTURE_FEES.includes(w.ucret)&&x.sys(w.b)&&w.b!==w.s;
 /* Kiracı x, ev sahibi o; misafir ev sahibi olduğunda kira kaydını host listesinden okur */
 function cultureConcessions(x,o){
- const list=cultureMirror()&&x!==G.p?o===G.p?cultureHosted(o).filter(w=>w.by===x.id):CULTURE_NONE:cultureOps(x,'kira').filter(w=>w.e===o.id);
+ const list=cultureMirror()&&x!==G.p?o===G.p?cultureHosted(o).filter(w=>w.by===x.id&&w.pay):CULTURE_NONE:cultureOps(x,'kira').filter(w=>w.e===o.id);
  return list.filter(w=>w.pay&&!tradeBlocked(x,o));
 }
 /* Bu yöndeki yük canlı bir imtiyazın iki ucu arasında mı? {x: kiracı, w: kayıt} */
@@ -6368,13 +6374,19 @@ const cultureConcessionFree=(x,w)=>{const o=G.emps[w.e];return !!(x.pact?.[o.id]
 function cultureConcessionFee({x,w},legs){ return cultureConcessionFree(x,w)?0:legs.reduce((n,l)=>n+l.v,0)*w.ucret/100; }
 function cultureConcessionPay({x,w},fee){ cultureGain(x,'Liman ücreti',w.s,{ene:-fee});cultureGain(G.emps[w.e],'Liman ücreti geliri',w.s,{ene:fee}); }
 /* Yükleme denetimi: imtiyazın 30 günlük payı gerçek yüklemelerle de aşılmaz */
-function cultureCargoHalt(c,im){
- if(!im&&cultureConcessionBound(c))return Commerce.pairGate(G.emps[c.a],G.emps[c.b],true)||'Liman imtiyazı bitti; yeni yükleme yok';
+function cultureCargoHalt(c,im,held){
+ if(!im&&cultureConcessionBound(c))return ['blocked',Commerce.pairGate(G.emps[c.a],G.emps[c.b],true)||'Liman imtiyazı bitti; yeni yükleme yok'];
+ if(im&&c.once){const w=cultureOps(im.x,'araci').find(w=>w.c===c.id||w.x===c.id),x=w&&cultureBrokerEnds(im.x,w);
+  if(!x)return ['blocked','Aracılık kapandı'];if(cultureBrokerBan(x.A,x.C))return ['blocked','İki ortak arasında savaş, ambargo ya da ticaret yasağı var'];if(w.x===c.id&&!held.some(p=>p.depo))return ['waiting','Depoda satılacak tam parti yok'];}
  if(im)for(const l of c.legs){const used=G.commerce.convoys.filter(v=>v.imt&&v.e===l.e&&v.source===l.source&&v.target===l.target&&v.started>G.day-30).reduce((n,v)=>n+v.loaded,0);
-  if(used+l.v>im.w.pay+1e-7)return 'İmtiyazın 30 günlük payı dolu';}
+  if(used+l.v>im.w.pay+1e-7)return ['waiting','İmtiyazın 30 günlük payı dolu; yük depoda bekliyor'];}
  return null;
 }
-function cultureConvoyDone(v,n){ cultureConvoyLost(v); }
+function cultureConvoyDone(v,n){
+ cultureConvoyLost(v);if(!n||!v.imt||!cultureOn())return;
+ const e=G.emps[v.to],w=cultureOps(e,'araci').find(w=>w.c===v.contract&&w.r===v.r);   /* aracı alımı: varan mal genel stoktan depoya */
+ if(w){cultureGain(e,'Ticaret Merkezi deposu',w.h,{[w.r]:-n});w.d+=n;}
+}
 /* Eski kiralar: kiralanan limanı kullanan sözleşmesi olan iki tarafa, kira başına olağan sınırın üstünde bir sözleşme hakkı */
 function cultureLeaseSlots(e,legs){
  if(!cultureOn())return 0;let n=0;
@@ -6432,15 +6444,105 @@ CULTURE_OPS.kira_bitir={n:'Kirayı Bitir',did:'Kira bitti',node:'ET0',cost:{},no
 /* Ev sahibi kirayı her an bitirebilir (düğüm istemez) */
 function cultureHosted(e){
  if(!cultureOn()||!e)return CULTURE_NONE;if(cultureMirror())return e.mpCultureHosted||CULTURE_NONE;
- return G.emps.flatMap(x=>x===e?[]:cultureOps(x,'kira').filter(w=>w.e===e.id).map(w=>({by:x.id,u:w.u,s:w.s,left:Math.ceil(w.left),...(w.pay?{b:w.b,pay:w.pay,ucret:w.ucret}:{})}))).slice(0,32);
+ return G.emps.flatMap(x=>x===e?[]:cultureOps(x,'kira').filter(w=>w.e===e.id).map(w=>({by:x.id,u:w.u,s:w.s,left:Math.ceil(w.left),...(w.pay?{b:w.b,pay:w.pay,ucret:w.ucret}:{})})).concat(cultureOps(x,'araci').filter(w=>[w.a,w.b].some(u=>cultureLease(x,u)?.e===e.id)).map(w=>({by:x.id,u:w.u,s:w.h,left:Math.ceil(w.left),x:cultureBrokerAsk(x,w,e)})))).slice(0,32);
 }
 CULTURE_OPS.kira_red={n:'Temsilciliği Kapat',did:'Temsilcilik kapandı',node:null,cost:{},emp:i=>i===0,why:(e,[by,u])=>cultureHosted(e).some(x=>x.by===by&&x.u===u)?null:'Temsilcilik artık yok',
- run(e,[by,u]){const x=G.emps[by],w=cultureLease(x,u);cultureOpEnd(x,w);cultureOpNote(x,w,'Kira kapandı: '+G.sys[w.s].name,e.name+' temsilciliği bitirdi.');}};
+ run(e,[by,u]){const x=G.emps[by],b=cultureOps(x,'araci').find(w=>w.u===u);if(b){cultureOpEnd(x,b);cultureBrokerFree(x,b);cultureOpNote(x,b,'Aracılık kapandı: '+G.sys[b.h].name,e.name+' çekildi. Depodaki mal stoğuna döndü.');return;}
+  const w=cultureLease(x,u);cultureOpEnd(x,w);cultureOpNote(x,w,'Kira kapandı: '+G.sys[w.s].name,e.name+' temsilciliği bitirdi.');}};
 const cultureLeaseTable=x=>({solo:false,parties:(e,a)=>[cultureLease(e,a[0]).e],lost:(e,w)=>{const k=cultureLease(e,w.c);return !k?'Kira bitti.':cultureLeaseOpen(e,k)?'':'Savaş ya da ambargo başladı.';},...x});
 cultureTable('heyet',cultureLeaseTable({n:'Heyeti Yerleştir',node:'ET1',days:60,quiet:true,cost:{min:200},back:{min:200},d:'Kiraladığın limanda ofis: gemi serbest kalır, kira 12 ay yenilenir. Ayda 8 Enerji. En çok iki ofis. Onay çıkmazsa mineral geri gelir.',none:'Süren kira yok',opts:cultureLeaseRows,
  rec:(e,a)=>({c:a[0]}),v:(w,x)=>w.p.length===1&&x.int(w.c),say:(e,w)=>'Ofis · '+(G.sys[cultureLease(e,w.c)?.s]?.name||'liman'),ask:(e,w)=>(G.sys[cultureLease(e,w.c)?.s]?.name||'Liman')+' limanında 12 aylık yerleşik ofis.',
  why(e,[u]){const w=cultureLease(e,u);return !w?'Süren bir kira seç':w.o?'Bu limanda heyetin var':cultureOps(e,'kira').filter(x=>x.o).length+cultureOps(e,'heyet').length>=2?'En çok iki heyet yerleşebilir':cultureLeaseOpen(e,w)?null:'Kira donduruldu';},
  agree:(e,o)=>(o.rel[e.id]||0)>=10&&trustOf(o,e.id)>embargoThreshold(o),sign(e,w){const k=cultureLease(e,w.c);k.o=1;k.left=360;return null;}}));
+/* KÜLTÜR-V3-KALİTE.1 (ET1): Ticaret Merkezi — alım, depo ve yeniden satış. A satıcısı ile C alıcısı ayrı imzalar; iki bacak da sahibinin kendi
+   merkez limanı h ile imtiyazlı liman arasındaki olağan tek seferlik kargo sözleşmesidir. Mal ilk konvoy varınca depoya (d) girer; satış yalnız
+   depodaki tam partiden, gerçek yüklemede düşer. a / b imtiyaz no, v parti, g alış ve k satış Enerjisi, c / x süren alım ve satış sözleşmesi,
+   n / m sıradaki alım ve satış denemesi. Enerji yalnız alıcının konvoyuyla gelir. */
+const CULTURE_BROKER_BUY=[1,1.2], CULTURE_BROKER_CUTS=[1.5,1.75,2];   /* taban borsa ölçeğinin (MARKET_BASE) katı; basamaklar doğal kayıtlardaki AI kabul sınırından (dogal-fiyat.cjs) */
+const cultureBrokerGood=r=>r!=='ene'&&CULTURE_GOODS.includes(r);
+/* A–C arasında savaş, ambargo ya da doktrin yasağı varsa aracılık da işlemez; yalnız temas ya da ticaret anlaşması eksikliği engel değildir */
+const cultureBrokerBan=(a,c)=>{const k=Commerce.pairBlock(a,c,true)?.[0];return !!k&&k!=='noContact';};
+function cultureBrokerEnds(e,w){
+ const a=cultureLease(e,w.a),b=cultureLease(e,w.b);
+ return a?.pay&&b?.pay&&a.b===b.b&&a.e!==b.e?{a,b,h:a.b,A:G.emps[a.e],C:G.emps[b.e]}:null;
+}
+const cultureBrokerBuy=(e,w,x)=>cultureOffer(e,x.A,[{t:'cargo',r:'ene',v:w.g,source:x.h,target:x.a.s}],[{t:'cargo',r:w.r,v:w.v,source:x.a.s,target:x.h}]);
+const cultureBrokerSell=(e,w,x)=>cultureOffer(e,x.C,[{t:'cargo',r:w.r,v:w.v,source:x.h,target:x.b.s}],[{t:'cargo',r:'ene',v:w.k,source:x.b.s,target:x.h}]);
+/* AI tarafın aynı şartla bugün kazançlı çıkıp çıkmadığı; mal henüz depoda olmadığından yalnız değer ve kendi teslim gücü sorulur */
+const cultureLikes=(o,f)=>aiWithPreservedPowerCache(()=>{const v=evalOffer(o,f);return !v.hardLock&&v.net>0&&canDeliverItems(o,f.want,G.emps[f.from]);});
+const cultureDirect=(o,a)=>!Commerce.pairBlock(o,a)&&Commerce.terminals(o).some(s=>Commerce.knownTerminals(o,a).some(t=>s!==t&&Commerce.route(o,a,s,t,{volume:1})));
+/* İmtiyaz hattında, süren sözleşme ve öteki aracılıklardan artan aylık yer: [gelen, giden] */
+function cultureBrokerRoom(e,k){
+ const o=G.emps[k.e],cap=Math.min(k.pay,Commerce.volume(e,k.b,k.s),Commerce.volume(o,k.s,k.b)),used=[0,0];
+ for(const c of G.commerce?.contracts||[])if(!c.once&&!Commerce.closed(c))for(const l of c.legs)if(l.e===o.id&&l.source===k.s&&l.target===k.b)used[0]+=l.v*30/l.every;else if(l.e===e.id&&l.source===k.b&&l.target===k.s)used[1]+=l.v*30/l.every;
+ for(const w of cultureOps(e))if(w.t==='araci'||w.t==='araci_oner'){if(w.a===k.u){used[0]+=w.v;used[1]+=w.g;}if(w.b===k.u){used[0]+=w.k;used[1]+=w.v;}}
+ return used.map(n=>Math.floor(Math.max(0,cap-n)+1e-7));
+}
+const cultureBrokerFee=(e,x,w)=>cultureConcessionFee({x:e,w:x.a},[{v:w.v},{v:w.g}])+cultureConcessionFee({x:e,w:x.b},[{v:w.v},{v:w.k}]);
+function cultureBrokerRows(e,[a,b,r]){
+ const x=cultureBrokerEnds(e,{a,b});if(!x)return [];const A=cultureBrokerRoom(e,x.a),C=cultureBrokerRoom(e,x.b),out=[];
+ for(const buy of CULTURE_BROKER_BUY)for(const cut of CULTURE_BROKER_CUTS){
+  const p=MARKET_BASE[r],v=Math.floor(Math.min(A[0],A[1]/(p*buy),C[1],C[0]/(p*cut))+1e-7),g=Math.ceil(v*p*buy-1e-9),k=Math.floor(v*p*cut+1e-9);if(v<1||g>A[1])continue;
+  const net=k-g-cultureBrokerFee(e,x,{v,g,k});if(net<=0)continue;
+  out.push(['Ayda '+v+' '+RES[r].n+' · '+g+' Enerjiye al, '+k+' Enerjiye sat · ücretlerden sonra +'+Math.round(net*10)/10,[v,g,k],net]);
+ }
+ return out.sort((x,y)=>y[2]-x[2]).map(([n,a])=>[n,a]);
+}
+const cultureBrokerPairs=e=>{const l=cultureOps(e,'kira').filter(w=>w.pay);return l.flatMap(a=>l.filter(b=>a!==b&&a.b===b.b&&a.e!==b.e&&(a.o||b.o)).map(b=>[cultureName(a.e)+' → '+G.sys[a.b].name+' → '+cultureName(b.e),[a.u,b.u]]));};
+const cultureBrokerWho=(o,id)=>cultureKnows(o,id)?cultureName(id):'tanımadığın bir devlet';
+const cultureBrokerSay=w=>'ayda '+w.v+' '+RES[w.r].n+' · alış '+w.g+', satış '+w.k+' Enerji';
+const cultureBrokerAsk=(e,w,o)=>{const A=w.p?w.p[0]:cultureLease(e,w.a)?.e,C=w.p?w.p[1]:cultureLease(e,w.b)?.e;
+ return o.id===A?'12 ay boyunca ayda '+w.v+' '+RES[w.r].n+' satar, '+w.g+' Enerji alırsın. '+e.name+' malı '+G.sys[w.h].name+' merkezinde depolar ve '+cultureBrokerWho(o,C)+' için yeniden satar.'
+  :'12 ay boyunca ayda '+w.v+' '+RES[w.r].n+' alır, '+w.k+' Enerji ödersin. Mal, '+cultureBrokerWho(o,A)+' üretimi olup '+e.name+' merkezinden gelir.';};
+cultureTable('araci_oner',{n:'Aracılık Öner',node:'ET1',days:60,cost:{},quiet:true,none:'Aynı limanına bağlı iki imtiyaz ve en az birinde yerleşik heyet gerekir',empty:'Bu malda ücretleri karşılayan fiyat ya da boş kapasite yok',
+ d:'Ticaret Merkezi: bir ortaktan mal alır, kendi limanında depolar, öteki ortağa satarsın. İkisi ayrı onaylar. Satış yalnız depoya varan maldan yapılır. 12 ay sürer, kendiliğinden yenilenmez. Heyetin aylık 8 Enerjisi ayrıca ödenir.',
+ groups:e=>cultureBrokerPairs(e).flatMap(([n,a])=>CULTURE_GOODS.filter(cultureBrokerGood).map(r=>[n+' · '+RES[r].n,[...a,r]])).slice(0,48),opts:cultureBrokerRows,
+ parties:(e,[a,b])=>[cultureLease(e,a).e,cultureLease(e,b).e],rec:(e,[a,b,r,v,g,k])=>({a,b,h:cultureLease(e,a).b,r,v,g,k}),
+ v:(w,x)=>w.p.length===2&&cultureBrokerOk(w,x),say:(e,w)=>G.sys[w.h].name+' merkezi · '+cultureBrokerSay(w),ask:cultureBrokerAsk,sayTo:cultureBrokerAsk,
+ why(e,[a,b,r,v,g,k]){const x=cultureBrokerEnds(e,{a,b});
+  return !x?'Aynı limanına bağlı, iki ayrı devletle süren iki imtiyaz seç':!x.a.o&&!x.b.o?'En az bir limanda yerleşik heyet gerekli':!cultureBrokerGood(r)||![v,g,k].every(cultureSupplyQty)?'Geçerli mal, miktar ve bedel seç'
+   :cultureOps(e).some(w=>['araci','araci_oner'].includes(w.t)&&w.a===a&&w.b===b&&w.r===r)?'Bu iki ortak arasında aynı malın aracılığı var':null;},
+ host(e,[a,b,r,v,g,k]){const x=cultureBrokerEnds(e,{a,b}),A=cultureBrokerRoom(e,x.a),C=cultureBrokerRoom(e,x.b);
+  return cultureBrokerLost(e,{a,b,h:x.h,p:1})||(v>A[0]||g>A[1]||v>C[1]||k>C[0]?'İmtiyaz payı ya da hat kapasitesi yetmiyor':null);},
+ lost:(e,w)=>cultureBrokerLost(e,w),
+ agree(e,o,w){const x=cultureBrokerEnds(e,w);return !!x&&(o===x.A?cultureLikes(o,cultureBrokerBuy(e,w,x)):!cultureDirect(o,x.A)&&cultureLikes(o,cultureBrokerSell(e,w,x)));},
+ sign(e,w){const {a,b,h,r,v,g,k,u}=w;cultureOpAdd(e,{t:'araci',u,a,b,h,r,v,g,k,d:0,n:G.day,m:G.day,left:360});return null;}});
+const cultureBrokerOk=(w,x)=>x.int(w.a)&&x.int(w.b)&&w.a!==w.b&&x.sys(w.h)&&cultureBrokerGood(w.r)&&[w.v,w.g,w.k].every(cultureSupplyQty);
+function cultureBrokerLost(e,w){
+ const x=cultureBrokerEnds(e,w);
+ return !x||x.h!==w.h?'İmtiyazlardan biri bitti ya da değişti.':!x.a.o&&!x.b.o?'Yerleşik heyet kapandı.':!Commerce.port(e,w.h)?'Merkez limanı artık çalışmıyor ya da senin değil.':
+  w.p?(Commerce.pairGate(e,x.A,true)||Commerce.pairGate(e,x.C,true)||(cultureBrokerBan(x.A,x.C)?'İki ortak arasında savaş, ambargo ya da ticaret yasağı var.':'')):[w.c,w.x].some(id=>cultureBrokerDeal(id)?.status==='cancelled')?'Ortak, sözleşmeyi iptal etti.':'';
+}
+const cultureBrokerDeal=id=>id===undefined?undefined:G.commerce?.contracts.find(c=>c.id===id);
+/* Kapanış: depodaki mal tek kez sahibinin stoğuna döner; henüz yüklenmemiş sözleşme iptal edilir, yoldaki yük olağan kuralla sonuçlanır */
+function cultureBrokerFree(e,w){
+ for(const id of [w.c,w.x]){const c=cultureBrokerDeal(id);if(c&&!c.cycle&&!Commerce.closed(c))Commerce.cancel(id,e);}
+ if(w.d){const n=w.d;w.d=0;cultureGain(e,'Ticaret Merkezi deposu',w.h,{[w.r]:n});}
+}
+function cultureBrokerSign(e,k,o,f){
+ if(!cultureHuman(o)&&!cultureLikes(o,f))return cultureName(o.id)+' bu ay şartları kârlı bulmadı';
+ const id=Commerce.state().nextContract,why=Commerce.concessionWith({x:e,w:k},()=>cultureSignAll([f]));return why||id;
+}
+CULTURE_JOBS.araci={n:'Aracılık',node:'ET1',free:cultureBrokerFree,
+ v:(w,x)=>x.int(w.u)&&cultureBrokerOk(w,x)&&x.num(w.d,w.v*2+1e-6)&&x.num(w.n)&&x.num(w.m)&&w.left!==undefined&&x.num(w.left,360)&&[w.c,w.x].every(i=>i===undefined||x.int(i))&&(w.z===undefined||w.z===1),
+ lost:cultureBrokerLost,drop:cultureBrokerFree,
+ tick(e,w,dt){
+  if((w.left-=dt)<=1e-9){cultureOpEnd(e,w);cultureBrokerFree(e,w);cultureOpNote(e,w,'Aracılık bitti: '+G.sys[w.h].name,'Depoda kalan mal stoğuna döndü.');return;}
+  for(const key of ['c','x'])if(w[key]!==undefined){const c=cultureBrokerDeal(w[key]);if(!c||Commerce.closed(c)&&!G.commerce.convoys.some(v=>v.contract===c.id&&!Commerce.terminal(v)))delete w[key];}
+  const sell=w.x===undefined&&w.d>=w.v&&G.day>=w.m,buy=w.c===undefined&&w.d<=w.v&&G.day>=w.n;if(!sell&&!buy)return;
+  const x=cultureBrokerEnds(e,w);let why=cultureBrokerBan(x.A,x.C)?'İki ortak arasında savaş, ambargo ya da ticaret yasağı var':null;
+  if(why){if(sell)w.m=G.day+10;if(buy)w.n=G.day+10;}
+  if(!why&&sell){
+   e.res[w.r]+=w.v;w.d-=w.v;const id=cultureBrokerSign(e,x.b,x.C,cultureBrokerSell(e,w,x));e.res[w.r]-=w.v;w.d+=w.v;   /* imza stok denetimi; mal yüklemeye dek depoda */
+   if(typeof id==='number'){w.x=id;w.m=G.day+30;}else{why=id;w.m=G.day+10;}
+  }
+  if(buy&&!cultureBrokerBan(x.A,x.C)){const id=cultureBrokerSign(e,x.a,x.A,cultureBrokerBuy(e,w,x));if(typeof id==='number'){w.c=id;w.n=G.day+30;}else{why=id;w.n=G.day+10;}}
+  if(why&&!w.z)cultureOpNote(e,w,'Aracılık bekliyor: '+G.sys[w.h].name,why+'. 10 günde bir yeniden denenir.');
+  if(why)w.z=1;else delete w.z;
+ },
+ text(e,w){const x=cultureBrokerEnds(e,w);return 'Merkez '+G.sys[w.h].name+': '+(x?x.A.name+' → '+x.C.name+' · ':'')+cultureBrokerSay(w)+' · depoda '+Math.floor(w.d)+' / '+w.v*2+(w.c!==undefined?' · alım yolda':'')+(w.x!==undefined?' · satış yolda':'')+' · '+Math.ceil(w.left)+' gün'+(w.z?' · bekliyor':'');}};
+CULTURE_OPS.araci_bitir={n:'Aracılığı Bitir',did:'Aracılık bitti; depodaki mal stoğuna döndü',node:'ET1',cost:{},none:'Süren aracılık yok',opts:e=>cultureOps(e,'araci').map(w=>[G.sys[w.h].name+' · '+cultureBrokerSay(w),[w.u]]),
+ why:(e,[u])=>cultureOps(e,'araci').some(w=>w.u===u)?null:'Süren aracılık yok',run(e,[u]){const w=cultureOps(e,'araci').find(w=>w.u===u);cultureOpEnd(e,w);cultureBrokerFree(e,w);}};
 const CULTURE_FAIR=24,CULTURE_GOODS=['min','yiy','ala','tuk','ene'];
 const cultureFairOffer=(e,o,a,b)=>cultureOffer(e,o,[{t:'cargo',r:b,v:CULTURE_FAIR}],[{t:'cargo',r:a,v:CULTURE_FAIR}]);
 cultureTable('fuar_ac',cultureLeaseTable({n:'Fuar Aç',node:'ET2',days:60,cost:{ene:60,tuk:30,etk:20},d:'Kiraladığın limanın sahibiyle 60 günlük açık talep: 30 günde bir, iki yönde 24\'er birim konvoy.',none:'Süren kira yok',groups:cultureLeaseRows,
