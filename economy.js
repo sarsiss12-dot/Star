@@ -7000,6 +7000,50 @@ CULTURE_OPS.portal_gec={n:'Portal Geçişi',did:'Filo portala girdi',
   cancelExploration(f);delete f.stalled;delete f._stallSaid;delete f.jointPlan;delete f.jointHoldUntil;pauseFleetDefense(f);if(typeof RemoteConstruction!=='undefined')RemoteConstruction.manual(f);
   f.path=[to];f.mv={from:f.sys,to,t:0,portal:pid};f.sys=-1;   /* emir anında yolda: duraklatılmış oyunda da bölünemez, birleştirilemez */
   if(sensorShareActive(G.p,e))refreshSharedVision();}};
+/* ═══ KÜLTÜR-V3-BOYUTSAL.3 B — portal rota kenarı ═══
+   Yalnız f.usePortals===true olan filonun rotası portal kenarı görür; alan yoksa hiçbir yol bulucu, önbellek (TRADE_PATHS dahil) ve hareket kodu portala bakmaz.
+   Kenar sys.lanes'e yazılmaz: iki yönlü, 1 gün. findPath uzunlukla çalıştığı için bedeli filonun 1 günde aldığı yoldur; findPath sezgisiz Dijkstra'dır, uzağa kısa kenar en iyi yolu bozmaz.
+   Eşit maliyette önce bulunan (önce hat, sonra küçük portal id) kalır. İzin ve açıklık kalkış anında yeniden denetlenir. */
+let _portalEnds={list:null,n:0,map:null};
+function culturePortalEnds(){   /* sistem → çıkış listesi; liste yalnız büyür, yüklemede nesnesi değişir */
+ const P=culturePortals();
+ if(_portalEnds.list!==P||_portalEnds.n!==P.length){const map=new Map();for(const p of P)for(const [s,x] of [[p.a,p.b],[p.b,p.a]]){const l=map.get(s);if(l)l.push(x);else map.set(s,[x]);}_portalEnds={list:P,n:P.length,map};}
+ return _portalEnds.map;
+}
+const culturePortalUser=f=>!!f&&f.usePortals===true&&culturePortals().length>0;
+const culturePortalPace=f=>Math.max(.001,fleetSpeed({...f,sys:-1,mv:null}));
+/* u→v bacağı portaldan mı geçilir: hat da varsa kısa süren kullanılır (yol bulucuyla aynı ölçü) */
+function culturePortalLeg(f,u,v,pace){
+ const p=culturePortalUser(f)?culturePortalPair(u,v):null,e=p&&empOf(f);
+ if(!p||hasUsableGate(e,G.sys[u])&&hasUsableGate(e,G.sys[v]))return null;
+ return !G.sys[u].lanes.includes(v)||dist(G.sys[u],G.sys[v])*relayLegFactor(e,u,v,false)>(pace||culturePortalPace(f))?p:null;
+}
+/* Gösterim: rotanın bacakları (hat / kapı / warp / portal) ve tahmini gün; ardışık hat bacakları birleşir */
+function fleetRouteLegs(f){
+ const e=empOf(f),out=[],path=f.path.slice(),mv=f.mv;let u=mv?mv.from:f.sys;
+ if(mv&&path[0]!==mv.to)path.unshift(mv.to);
+ path.forEach((v,i)=>{const cur=i===0&&mv?mv:null,gate=cur?!!cur.gate:hasUsableGate(e,G.sys[u])&&hasUsableGate(e,G.sys[v]);
+  const k=cur?.warp?'warp':(cur?cur.portal:culturePortalLeg(f,u,v))?'portal':gate?'kapi':'hat';let days=cur?.warp||1;
+  if(k==='hat'||k==='kapi'){const leg={from:u,to:v,gate};days=(gate?.1:Math.max(.1,dist(G.sys[u],G.sys[v])))/Math.max(.001,Math.min(fleetSpeed({...f,sys:u,mv:null},leg),fleetSpeed({...f,sys:v,mv:null},leg)));}
+  if(cur)days*=1-cur.t;
+  const last=out.at(-1);if(last&&last.k===k&&k==='hat'){last.b=v;last.n++;last.days+=days;}else out.push({k,a:u,b:v,n:1,days});u=v;});
+ return out;
+}
+/* Filo yolunun portal bacakları (harita çizimi) */
+const culturePortalSteps=f=>!culturePortals().length||f.usePortals!==true&&!f.mv?.portal?null:new Set(f.path.flatMap((v,i)=>{const u=i?f.path[i-1]:f.mv?f.mv.from:f.sys;return (i===0&&f.mv?f.mv.portal:culturePortalLeg(f,u,v))?[i]:[];}));
+/* Tercih değişince yoldaki emir korunur: sürmekte olan bacak biter. Kapatınca kalan portal bacakları hatla değiştirilir (yol yoksa oraya kadar gider);
+   açınca yalnız tek hedefli açık emir (yolu bugünkü en kısa yolla aynıysa) portallı yolla yenilenir. */
+CULTURE_OPS.portal_tercih={n:'Portalları kullan',did:'Portal tercihi değişti',
+ why:(e,[id,on])=>{const f=cultureFleet(e,id);return !f||f.e!==e.id?'Kendi filonu seç':on!==0&&on!==1?'Kültür komutu geçersiz':(f.usePortals===true)===!!on?'Tercih zaten böyle':null;},
+ run(e,[id,on]){const f=cultureFleet(e,id),at=f.mv?f.mv.to:f.sys,head=f.mv&&f.path[0]===f.mv.to?1:0,rest=f.path.slice(head),to=rest.at(-1);
+  if(on){const p0=to===undefined||hasShipment(f)||f.jointPlan!==undefined||explorationEnabled(f)?null:findPathAllowed(e,f,at,to);f.usePortals=true;
+   if(p0&&p0.join()===rest.join()){const p1=findPathAllowed(e,f,at,to);if(p1)f.path=f.path.slice(0,head).concat(p1);}
+   return;}
+  delete f.usePortals;let u=at;const out=[];
+  for(const v of rest){if(G.sys[u].lanes.includes(v)||hasUsableGate(e,G.sys[u])&&hasUsableGate(e,G.sys[v]))out.push(v);
+   else{const p=findPathAllowed(e,f,u,v);if(!p){if(!e.ai)cultureNote(e,'culture-portal:'+e.id+':BB4:tercih:'+f.id+':'+Math.floor(G.day),cultureFleetName(f)+' '+G.sys[u].name+' sisteminde duracak','Portal tercihi kapatıldı ve hedefe hat üzerinden açık yol yok.');break;}out.push(...p);}
+   u=v;}
+  f.path=f.path.slice(0,head).concat(out);}};
 /* Kayıt: liste biçimi, benzersiz çift ve yoldaki filonun gerçek portalı */
 function culturePortalEnvelopeIssue(d,on){
  const P=d.portals,int=v=>Number.isSafeInteger(v)&&v>=0;
@@ -7010,7 +7054,7 @@ function culturePortalEnvelopeIssue(d,on){
    if(!p||typeof p!=='object'||Object.keys(p).sort().join()!=='a,b,d,id'||p.id!==i+1||!int(p.a)||!int(p.b)||p.a>=p.b||p.b>=d.sys.length||!int(p.d)||p.d>d.day||pairs.has(p.a+':'+p.b))return 'portals['+i+']';
    pairs.add(p.a+':'+p.b);}
  }
- for(const f of d.fl){const m=f.mv;if(!m||m.portal===undefined)continue;
+ for(const f of d.fl){if(f.usePortals!==undefined&&(!on||f.usePortals!==true))return 'fl.usePortals';const m=f.mv;if(!m||m.portal===undefined)continue;
   const p=int(m.portal)?P?.[m.portal-1]:null;
   if(!p||!(m.from===p.a&&m.to===p.b||m.from===p.b&&m.to===p.a)||!(m.t>=0&&m.t<1)||m.warp!==undefined||m.gate!==undefined||f.sys!==-1)return 'fl.portal';}
  return null;

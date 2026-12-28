@@ -12138,6 +12138,9 @@ const PortalUI={pick:null,show:null,hits:[],drawn:0,
   const line=(a,b,c)=>{const p=pos(a),q=pos(b);g.setLineDash([7,7]);g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();g.setLineDash([]);for(const x of [p,q]){g.beginPath();g.arc(x.x,x.y,15+2*Math.sin(t/260),0,Math.PI*2);g.stroke();}};
   g.save();g.textAlign='center';g.textBaseline='middle';
   const s=this.show&&culturePortals()[this.show-1];if(s)line(s.a,s.b,'#b79bff');
+  /* seçili filonun portal bacakları ve seçili sistemin portallarının öteki uçları */
+  const F=View.sel?.e===0?View.sel:null,J=F&&culturePortalSteps(F);if(J)for(const i of J)line(i?F.path[i-1]:F.mv?F.mv.from:F.sys,F.path[i],'#6ff2c8');
+  if(View.selSys&&ends.has(View.selSys.id))for(const x of culturePortalEnds().get(View.selSys.id)){const p=pos(x);if(!on(p))continue;g.strokeStyle='#b79bff';g.lineWidth=2.4;g.beginPath();g.arc(p.x,p.y,17+2.5*Math.sin(t/260),0,Math.PI*2);g.stroke();}
   const f=this.pick&&this.fleet();if(f){const p=pos(f.sys);g.strokeStyle='#ffc46b';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,15+2*Math.sin(t/260),0,Math.PI*2);g.stroke();if(this.pick.to!==null)line(f.sys,this.pick.to,'#ffc46b');}
   for(const [id,n] of ends){const p=pos(id);if(!on(p))continue;const i=this.at(id,p);this.drawn++;this.hits.push({s:id,x:i.x,y:i.y,px:p.x,py:p.y});this.icon(g,i.x,i.y,i.r,t,'#b79bff');
    if(n>1){g.font='bold 9px sans-serif';g.lineWidth=3;g.strokeStyle='rgba(4,7,14,.92)';g.strokeText('×'+n,i.x+i.r+6,i.y-i.r+1);g.fillStyle='#e6dcff';g.fillText('×'+n,i.x+i.r+6,i.y-i.r+1);}}
@@ -12157,10 +12160,19 @@ UI.portalSystemHtml=function(s){
   list.map(p=>{const x=culturePortalExit(p,s.id),on=PortalUI.show===p.id;return `<div class="box portalRow"><div class="bt">⇄ ${esc(PortalUI.name(x))}</div><div class="mini">${PortalUI.where(s.id,x)} · iki yönlü · kalıcı</div><button class="abtn${on?' pri':''}" data-a="portalShow" data-x="${p.id}" aria-pressed="${on}">${on?'Bağlantıyı gizle':'Çıkışı haritada göster'}</button></div>`;}).join('')+
   (list.length?'<div class="mini">Geçmek için buradaki filonu seç.</div>':'')+'</div>';
 };
+/* Rota türü ve süresi: yalnız kültür galaksisinde; bacaklar fleetRouteLegs'ten, tahmin bugünkü hızla */
+UI.fleetRouteHtml=function(f){
+ if(!f.mv&&!f.path.length)return '';
+ const legs=fleetRouteLegs(f),day=d=>d<1?'1 günden az':(Number.isInteger(d)?'':'~')+Math.ceil(d)+' gün',K={hat:'Hiperyol',kapi:'Yıldız kapısı',warp:'Warp',portal:'🌀 Portal'};
+ return `<div class="box fleetRoute" data-legs="${legs.map(l=>l.k).join()}"><div class="row"><span>Tahmini varış</span><b>${day(legs.reduce((n,l)=>n+l.days,0))}</b></div>${legs.map(l=>`<div class="mini">${K[l.k]} · ${esc(PortalUI.name(l.a))} → ${esc(PortalUI.name(l.b))}${l.n>1?' · '+l.n+' sıçrama':''} · ${day(l.days)}</div>`).join('')}</div>`;
+};
 UI.portalFleetHtml=function(f){
  if(!cultureOn()||f.e!==G.p.id)return '';
  const w=culturePortalJob(f),list=f.sys>=0?culturePortalAt(f.sys):[];let h='';
  if(f.mv?.portal)h+=`<div class="row"><span>🌀 Portal Geçişi</span><b>${esc(PortalUI.name(f.mv.to))}</b></div>`;
+ h+=UI.fleetRouteHtml(f);
+ /* tercih yalnız galakside portal varken (ya da açık bırakılmışsa) görünür */
+ if(f.usePortals||culturePortals().length)h+=`<div class="act2 portalBox"><button class="abtn ${f.usePortals?'pri':''}" data-a="portalPref" data-x="${f.id}:${f.usePortals?0:1}" aria-pressed="${!!f.usePortals}">${f.usePortals?'☑':'☐'} Portalları kullan</button></div>`;
  if(w)h+=`<div class="box portalBox"><div class="bt">🌀 Portal hazırlığı</div><div class="mini">${esc(PortalUI.name(w.s))} ↔ ${esc(PortalUI.name(w.y))} · ${Math.ceil(w.left)} gün kaldı</div><div class="bar em"><i style="width:${(1-w.left/CULTURE_PORTAL.days)*100}%"></i></div><button class="abtn" data-a="portalAbort" data-x="${f.id}">Hazırlığı İptal Et</button></div>`;
  else if(culturePortalShip(f)&&!f.mv){const why=!cultureHas(G.p,'BB4')?'Gereken kültür: '+CULTURE_BY_ID.get('BB4').n:culturePortalIdle(G.p,f);
   h+=`<div class="act2 portalBox"><button class="abtn ${why?'dis':'pri'}" data-a="portalPick" data-x="${f.id}" ${why?'disabled':''}>🌀 Portal Aç</button></div>${why?`<div class="mini">${esc(why)}</div>`:''}`;}
@@ -12181,6 +12193,7 @@ UI.portalFleetHtml=function(f){
   else if(a==='portalReview')PortalUI.review();
   else if(a==='portalShow'){PortalUI.show=PortalUI.show===+x?null:+x;this.keepScroll=true;this.refresh(true);}
   else if(a==='portalAbort')run('portal_iptal',[+x]);
+  else if(a==='portalPref')run('portal_tercih',String(x).split(':').map(Number));
   else if(a==='portalGo')run('portal_gec',String(x).split(':').map(Number));
   else if(a==='portalOpen'){this.closeModal();PortalUI.stop();run('portal_ac',String(x).split(':').map(Number));}
  };

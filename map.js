@@ -2098,12 +2098,13 @@ const View = {
       const nodes = [];
       if (f.mv) nodes.push(this.fleetPoint(f));
       else if (f.sys>=0) nodes.push({x:G.sys[f.sys].x, y:G.sys[f.sys].y});
-      f.path.forEach(id => nodes.push({x:G.sys[id].x, y:G.sys[id].y}));
+      const jumps = culturePortalSteps(f);   /* portal bacağı PortalUI katmanında çizilir */
+      f.path.forEach((id,i) => nodes.push({x:G.sys[id].x, y:G.sys[id].y, jump:!!jumps&&jumps.has(i)}));
       if (nodes.length > 1){
         g.strokeStyle = '#6ff2c8'; g.lineWidth = 1.4;
         g.setLineDash([5,5]); g.lineDashOffset = -(t/26)%10;
         g.beginPath();
-        nodes.forEach((n,i)=>{ const p = this.w2s(n.x,n.y); i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y); });
+        nodes.forEach((n,i)=>{ const p = this.w2s(n.x,n.y); i&&!n.jump?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y); });
         g.stroke(); g.setLineDash([]);
         const last = this.w2s(nodes[nodes.length-1].x, nodes[nodes.length-1].y);
         g.strokeStyle = '#6ff2c8';

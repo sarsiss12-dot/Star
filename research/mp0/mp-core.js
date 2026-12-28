@@ -764,7 +764,7 @@ function createHost(opts){
       locate(e,c){const f=G.fleets.find(x=>x.id===c.fleet);if(!f||f.e!==e.id||!f.ships||!f.ships.length)return {err:'not-owner'};return {f};},
       why(e,{f},c){const from=f.mv?f.mv.to:f.sys;if(!(from>=0))return 'no-position';
         if(from===c.to&&!f.path.length)return 'same';
-        const p=findPath(from,c.to,e);if(!p)return 'no-route';
+        const p=findPath(from,c.to,e,undefined,f);if(!p)return 'no-route';
         if(!pathAllowed(e,f,p,from)&&!findPathAllowed(e,f,from,c.to))return 'passage';return null;},
       roots:(e,{f})=>[f,...(G.construction?[G.construction]:[])],
       apply:(e,{f},c)=>{const ok=orderMove(f,c.to,false);if(ok)f.ord=null;return ok;}},
@@ -834,7 +834,7 @@ function createHost(opts){
         if(!f&&pool.length)f=pool.slice().sort((a,b)=>dist(a.sys>=0?G.sys[a.sys]:{x:a.x,y:a.y},sys)-dist(b.sys>=0?G.sys[b.sys]:{x:b.x,y:b.y},sys))[0];
         return f?{sys,pl,f}:{err:'no-colony-ship'};},
       why(e,{sys,pl,f}){if(f.sys===sys.id)return canColonize(e,sys,pl)?null:'cannot';if(colonyClaimedBy(pl,f.id))return 'claimed';
-        const from=f.mv?f.mv.to:f.sys;return from>=0&&findPath(from,sys.id,e)?null:'no-route';},
+        const from=f.mv?f.mv.to:f.sys;return from>=0&&findPath(from,sys.id,e,undefined,f)?null:'no-route';},
       roots:(e,{sys,pl,f})=>[f,pl,sys,e],
       apply(e,{sys,pl,f}){
         if(f.sys===sys.id){doColonize(e,sys,pl);const k=f.ships.findIndex(s=>s.c==='kol');if(k>=0){if(f.ships.length===1)fleetLost(f,'colonization');f.ships.splice(k,1);}if(!f.ships.length)G.fleets=G.fleets.filter(x=>x!==f);return true;}

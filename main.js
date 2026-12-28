@@ -3620,7 +3620,7 @@ function fleetGroup(f){
 function fleetFedKey(f){ return f && f.federal ? 'fed:' + f.fedId : 'own'; }
 /* KÜLTÜR-V3: seyir zayıflığı ve drone hazırlığı bölme / birleştirme ile silinmez */
 function fleetCultureCopy(src, to){ for(const k of ['warpT','droT','droK'])if(src?.[k]>(to[k]||0))to[k]=src[k]; }
-function fleetFederalCopy(src, nf){ if(nf)fleetCultureCopy(src,nf); if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
+function fleetFederalCopy(src, nf){ if(nf)fleetCultureCopy(src,nf); if(nf&&src?.usePortals)nf.usePortals=true; if (src && nf && src.federal){ nf.federal = true; nf.fedId = src.fedId; } return nf; }
 /* Session-only order identity: never written into canonical Save8 or RNG. */
 const SHIP_ORDER_TOKENS=new WeakMap();let SHIP_ORDER_TOKEN_SEQ=0;
 function shipOrderToken(q){let token=SHIP_ORDER_TOKENS.get(q);if(!token){token='order:'+(++SHIP_ORDER_TOKEN_SEQ).toString(36);SHIP_ORDER_TOKENS.set(q,token);}return token;}
@@ -4044,13 +4044,15 @@ function safestChoice(ev){
   return en;
 }
 
-function findPath(from, to, traveler, enter){
+/* fleet: yalnız portal tercihi açık filonun rotasında verilir (KÜLTÜR-V3-BOYUTSAL.3 B); verilmezse portal kenarı yoktur. */
+function findPath(from, to, traveler, enter, fleet){
   if (!Number.isInteger(from) || !Number.isInteger(to) || !G.sys[from] || !G.sys[to]) return null;
   if (from === to) return [];
   const gw = traveler ? gateNetwork(traveler) : null;
   const gateList = gw ? gw.list : null;
   const gateOk = gw ? gw.ok : (()=>false);
   const relays = traveler ? G.sys.some(s => s.built && s.built.role !== undefined) : false;
+  const pace = culturePortalUser(fleet) ? culturePortalPace(fleet) : 0, ends = pace ? culturePortalEnds() : null;
   const dd = new Array(G.sys.length).fill(Infinity);
   const prev = new Array(G.sys.length).fill(-1);
   const vis = new Array(G.sys.length).fill(false);
@@ -4081,6 +4083,11 @@ function findPath(from, to, traveler, enter){
         const nd2 = dd[u] + 0.1;
         if (nd2 < dd[v2]){ dd[v2] = nd2; prev[v2] = u; }
       }
+    }
+    if (ends) for (const v of ends.get(u) || []){
+      if (enter && !enter(v,u)) continue;
+      const nd = dd[u] + pace * (G.sys[v].radiation && v !== to ? 4 : 1);
+      if (nd < dd[v]){ dd[v] = nd; prev[v] = u; }
     }
   }
   if (dd[to] === Infinity) return null;
@@ -4203,10 +4210,10 @@ function orderMove(f, target, append, automatic=false, knownPath=null){
   const from = append ? start : (f.mv ? f.mv.to : f.sys);
   /* FAZ 47: kapı ağı yolcuya göre değişir — kendi/müttefik/açık
      sınır kapıları kısayol, düşman kapıları kapalı. */
-  let p = knownPath===null?findPath(from, target, empOf(f)):(Array.isArray(knownPath)?knownPath.slice():null);
+  let p = knownPath===null?findPath(from, target, empOf(f), undefined, f):(Array.isArray(knownPath)?knownPath.slice():null);
   if(knownPath!==null){
     if(!p||p.some(id=>!Number.isInteger(id)||!G.sys[id])||(p.length?p[p.length-1]!==target:from!==target))return false;
-    let at=from;for(const id of p){if(!G.sys[at].lanes.includes(id)&&!(hasUsableGate(empOf(f),G.sys[at])&&hasUsableGate(empOf(f),G.sys[id])))return false;at=id;}
+    let at=from;for(const id of p){if(!G.sys[at].lanes.includes(id)&&!(hasUsableGate(empOf(f),G.sys[at])&&hasUsableGate(empOf(f),G.sys[id]))&&!culturePortalLeg(f,at,id))return false;at=id;}
   }
   if (!p) return false;
   const e = empOf(f);
@@ -4249,7 +4256,7 @@ function orderMove(f, target, append, automatic=false, knownPath=null){
 /* yalnız girilebilir sistemlerden geçen en kısa yol (Dijkstra) */
 function findPathAllowed(e, f, from, to){
   // Hedef de sınır kapısından geçer. Gate/radyasyon maliyeti ortak kalır.
-  return findPath(from, to, e, (id,u)=>pathAllowed(e, f, [id], u));
+  return findPath(from, to, e, (id,u)=>pathAllowed(e, f, [id], u), f);
 }
 
 /* 93B: tamamlanmış geminin teslimatı, üretim siparişinden bağımsızdır.
@@ -4838,14 +4845,20 @@ function stepFleets(dt){
       // Her yeni bacakta güncel sınır ve gerçek bağlantı doğrulanır.
       const lane = here && here.lanes.includes(nxt);
       const gate = hasUsableGate(eMove,here) && hasUsableGate(eMove,G.sys[nxt]);
-      if (!here || !G.sys[nxt] || !pathAllowed(eMove,f,[nxt],f.sys) || (!lane && !gate)){
+      const portal = f.usePortals && here && !gate ? culturePortalLeg(f,f.sys,nxt) : null;
+      if (portal && here.cr > 0) continue;   /* çatışma bölgesinden portala girilmez (elle geçişle aynı kural) */
+      if (!here || !G.sys[nxt] || !pathAllowed(eMove,f,[nxt],f.sys) || (!lane && !gate && !portal)){
         if(explorationEnabled(f)){holdExploration(f,'route');continue;}
         const p = here && !hasShipment(f) && !jointReserved(f) ? findPathAllowed(eMove,f,f.sys,nxt) : null;
-        if (p && p.length) f.path = p.concat(f.path.slice(1));
+        /* portal bacağının çıkışı kapandıysa son hedefe başka yol aranır */
+        const alt = portal && !p && here && !hasShipment(f) && !jointReserved(f) && f.path.length>1 ? findPathAllowed(eMove,f,f.sys,f.path.at(-1)) : null;
+        if (alt && alt.length) f.path = alt;
+        else if (p && p.length) f.path = p.concat(f.path.slice(1));
         else {
           if(hasShipment(f))holdShipment(f,'blocked',!lane&&!gate?'Hiper-yol / yıldız kapısı bağlantısı değişti':'Askerî geçiş izni kapandı');
           else f.path = [];
-          if (f.e===0) say('Rota artık geçerli değil — filo mevcut sistemde bekliyor', 'war');
+          if (portal && !eMove.ai) cultureNote(eMove,'culture-portal:'+f.e+':BB4:kapali:'+f.id+':'+Math.floor(G.day),cultureFleetName(f)+' portala giremedi','Çıkış sisteminin sahibinden geçiş iznin yok; filo '+here.name+' sisteminde bekliyor.');
+          else if (f.e===0) say('Rota artık geçerli değil — filo mevcut sistemde bekliyor', 'war');
         }
         continue;
       }
@@ -4896,6 +4909,7 @@ function stepFleets(dt){
       }
       f.mv = {from:f.sys, to:nxt, t:0};
       if (gate) f.mv.gate = true;
+      if (portal) f.mv.portal = portal.id;
     }
     if (f.mv){
       const oldSensorSys=f.sys;
@@ -5006,7 +5020,7 @@ function explorationBlock(e,f,id,ctx,from){
   return '';
 }
 function explorationGraph(e,f,ctx){
-  const from=f.mv?f.mv.to:f.sys,n=G.sys.length;
+  const from=f.mv?f.mv.to:f.sys,n=G.sys.length,ends=culturePortalUser(f)?culturePortalEnds():null;
   const cost=Array(n).fill(Infinity),prev=Array(n).fill(-1),done=new Set(),reasons=new Set();
   if(!G.sys[from])return {cost,prev,from,reasons};
   cost[from]=0;
@@ -5029,6 +5043,11 @@ function explorationGraph(e,f,ctx){
       const legSpeed=!jump&&ctx.known.has(u)&&ctx.known.has(v)&&relayLegBonus(empOf(f),u,v,false)?Math.max(.001,fleetSpeed(probe,{from:u,to:v,gate:false})):speed;
       const value=best+distance/legSpeed*(1+(1-supply)*2);
       if(value<cost[v]){cost[v]=value;prev[v]=u;}
+    }
+    if(ends)for(const v of ends.get(u)||[]){
+      if(done.has(v))continue;
+      const reason=explorationBlock(e,f,v,ctx,u);if(reason){reasons.add(reason);continue;}
+      const value=best+1+(1-(ctx.supply.get(v)||1))*2;if(value<cost[v]){cost[v]=value;prev[v]=u;}
     }
   }
   return {cost,prev,from,reasons};
@@ -6594,10 +6613,10 @@ function reinforcementPassable(e,threats,id,target){
 /* One reverse, time-weighted graph per class, shared by every candidate yard.
    No per-ship or per-yard Dijkstra. Gate edges and live border rules included.
    ETA is a snapshot: target's next arrival, current speed and queue state. */
-function reinforcementRoutes(e,ships,target){
+function reinforcementRoutes(e,ships,target,fleet){
   const n=G.sys.length,eta=Array(n).fill(Infinity),next=Array(n).fill(-1),done=Array(n).fill(false);
   const threats=reinforcementThreats(e),gates=G.sys.map(s=>hasUsableGate(e,s));
-  const probe={e:e.id,ships,sys:0,path:[],ord:null};
+  const probe={e:e.id,ships,sys:0,path:[],ord:null},ends=culturePortalUser(fleet)?culturePortalEnds():null;
   const speeds=G.sys.map(s=>{probe.sys=s.id;return Math.max(.001,fleetSpeed(probe));});
   const incoming=Array.from({length:n},()=>[]);
   for(const s of G.sys)for(const to of s.lanes)if(G.sys[to])incoming[to].push(s.id);
@@ -6610,6 +6629,7 @@ function reinforcementRoutes(e,ships,target){
     if(v<0)break;done[v]=true;
     const sources=new Set(incoming[v]);
     if(gates[v])for(let i=0;i<n;i++)if(gates[i])sources.add(i);
+    if(ends)for(const u of ends.get(v)||[])if(!done[u]&&!bad(u)&&!bad(v)&&pathAllowed(e,probe,[v],u)&&eta[v]+1<eta[u]){eta[u]=eta[v]+1;next[u]=v;}
     for(const u of sources){
       if(u===v || done[u] || bad(u) || bad(v))continue;
       if(!pathAllowed(e,probe,[v],u))continue;
@@ -6623,7 +6643,7 @@ function reinforcementRoutes(e,ships,target){
   return {eta,next};
 }
 function reinforcementRoute(e,f,from,target){
-  const r=reinforcementRoutes(e,f.ships,target);
+  const r=reinforcementRoutes(e,f.ships,target,f);
   if(!Number.isFinite(r.eta[from]))return null;
   const path=[];let at=from;
   while(at!==target && path.length<G.sys.length){at=r.next[at];if(at<0)return null;path.push(at);}
