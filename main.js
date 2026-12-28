@@ -4845,7 +4845,7 @@ function stepFleets(dt){
       // Her yeni bacakta güncel sınır ve gerçek bağlantı doğrulanır.
       const lane = here && here.lanes.includes(nxt);
       const gate = hasUsableGate(eMove,here) && hasUsableGate(eMove,G.sys[nxt]);
-      const portal = f.usePortals && here && !gate ? culturePortalLeg(f,f.sys,nxt) : null;
+      const portal = here && !gate && culturePortalUser(f) ? culturePortalLeg(f,f.sys,nxt) : null;
       if (portal && here.cr > 0) continue;   /* çatışma bölgesinden portala girilmez (elle geçişle aynı kural) */
       if (!here || !G.sys[nxt] || !pathAllowed(eMove,f,[nxt],f.sys) || (!lane && !gate && !portal)){
         if(explorationEnabled(f)){holdExploration(f,'route');continue;}
@@ -6616,7 +6616,7 @@ function reinforcementPassable(e,threats,id,target){
 function reinforcementRoutes(e,ships,target,fleet){
   const n=G.sys.length,eta=Array(n).fill(Infinity),next=Array(n).fill(-1),done=Array(n).fill(false);
   const threats=reinforcementThreats(e),gates=G.sys.map(s=>hasUsableGate(e,s));
-  const probe={e:e.id,ships,sys:0,path:[],ord:null},ends=culturePortalUser(fleet)?culturePortalEnds():null;
+  const probe={e:e.id,ships,sys:0,path:[],ord:null},ends=culturePortalUser(fleet||probe)?culturePortalEnds():null;
   const speeds=G.sys.map(s=>{probe.sys=s.id;return Math.max(.001,fleetSpeed(probe));});
   const incoming=Array.from({length:n},()=>[]);
   for(const s of G.sys)for(const to of s.lanes)if(G.sys[to])incoming[to].push(s.id);

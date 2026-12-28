@@ -7010,7 +7010,8 @@ function culturePortalEnds(){   /* sistem → çıkış listesi; liste yalnız b
  if(_portalEnds.list!==P||_portalEnds.n!==P.length){const map=new Map();for(const p of P)for(const [s,x] of [[p.a,p.b],[p.b,p.a]]){const l=map.get(s);if(l)l.push(x);else map.set(s,[x]);}_portalEnds={list:P,n:P.length,map};}
  return _portalEnds.map;
 }
-const culturePortalUser=f=>!!f&&f.usePortals===true&&culturePortals().length>0;
+/* Oyuncunun filosunda tercih alanı, AI devletinde (vahşi ve kriz tarafı hariç) politika: rota yalnız daha kısa sürüyorsa portaldan geçer; AI için kayıt alanı yazılmaz. */
+const culturePortalUser=f=>{if(!f||!culturePortals().length)return false;if(f.usePortals===true)return true;const e=G.emps[f.e];return !!e&&!!e.ai&&!e.wild&&!e.crisisSide;};
 const culturePortalPace=f=>Math.max(.001,fleetSpeed({...f,sys:-1,mv:null}));
 /* u→v bacağı portaldan mı geçilir: hat da varsa kısa süren kullanılır (yol bulucuyla aynı ölçü) */
 function culturePortalLeg(f,u,v,pace){
@@ -7030,7 +7031,7 @@ function fleetRouteLegs(f){
  return out;
 }
 /* Filo yolunun portal bacakları (harita çizimi) */
-const culturePortalSteps=f=>!culturePortals().length||f.usePortals!==true&&!f.mv?.portal?null:new Set(f.path.flatMap((v,i)=>{const u=i?f.path[i-1]:f.mv?f.mv.from:f.sys;return (i===0&&f.mv?f.mv.portal:culturePortalLeg(f,u,v))?[i]:[];}));
+const culturePortalSteps=f=>!culturePortalUser(f)&&!f.mv?.portal?null:new Set(f.path.flatMap((v,i)=>{const u=i?f.path[i-1]:f.mv?f.mv.from:f.sys;return (i===0&&f.mv?f.mv.portal:culturePortalLeg(f,u,v))?[i]:[];}));
 /* Tercih değişince yoldaki emir korunur: sürmekte olan bacak biter. Kapatınca kalan portal bacakları hatla değiştirilir (yol yoksa oraya kadar gider);
    açınca yalnız tek hedefli açık emir (yolu bugünkü en kısa yolla aynıysa) portallı yolla yenilenir. */
 CULTURE_OPS.portal_tercih={n:'Portalları kullan',did:'Portal tercihi değişti',
