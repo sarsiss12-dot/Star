@@ -2,7 +2,11 @@
 
 Son güncelleme 2026-12-28. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.3
+## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.1A
+
+Taslak PR #146, #145 araştırma dalını (`codex/stars-kultur-v3-kalite-plan0`) hedefliyor. Diplomatik Kurumlar'ın bedeli ödenince Galaktik Konsey kurma hakkı doğuyor; kuruluşta en az iki gönüllü gerekiyor ve oyuncu yalnız kendi kabulüyle üye oluyor (kültür kapalıyken de). Sol panelde Gelişmiş Diplomasi var. Konsey ve Borsa zamanı öne gelmedi. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; üç eşik geçici, saha açık. Sırada yapay zekânın doğal kültür seçimi. [Sonuç](reports/codex/KULTUR-V3-KALITE1A-SONUC.md)
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.3
 
 Taslak PR #144, #143 dalını (`codex/stars-savas-davet-pakt0`) hedefliyor. Kalıcı portallar filo rotasında, takviyede, yapay zekâ kararında ve ticaret konvoyunda gerçek 1 günlük bacak olarak kullanılıyor; oyuncu tercihi varsayılan kapalı. Toplu savaş davetinde sabit sınır yok. Askerî ikmal portaldan geçmiyor. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ doğal oyunda portal kurmuyor, eşikler ve saha açık. [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL3-SONUC.md) · [Devir](reports/codex/KULTUR-V3-BOYUTSAL3-DEVIR.md)
 

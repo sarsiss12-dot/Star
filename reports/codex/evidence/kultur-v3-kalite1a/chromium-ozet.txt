@@ -1,0 +1,11 @@
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+mp73 | GEÇEN: 6 KALAN: 2 | 2
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+sp-koal | GEÇEN: 5 KALAN: 0 | 0
+sp-ticaret | GEÇEN: 27 KALAN: 0 | 0
+mp-BZ | GEÇEN: 3 KALAN: 3 | 3
+mp-KV | GEÇEN: 12 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0

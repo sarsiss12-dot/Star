@@ -2834,8 +2834,9 @@ function aiSpeech(e){
   return lines[Math.floor(rnd()*lines.length)];
 }
 /* ---------- AI KONSEY KURMA ----------
-   Pasifist bir AI yeterince temas ve etki biriktirdiğinde konseyi
-   kendi kurar. Oyuncu kurmazsa galakside yine de bir meclis doğar. */
+   Kuruluş hakkı (Pasifist 2+ ya da ödenmiş D0), etki ve gönüllüleri olan AI konseyi
+   kendi kurar; şartlar oyuncuyla aynı councilGate'ten gelir. Pasifist olmayan AI yalnız
+   diplomasiye yatkınsa bu bedeli öder (AI tercihi, kural değil). Oyuncu kurmazsa galakside yine de bir meclis doğar. */
 function aiTryFoundCouncil(){
   if (councilExists()) return;
   if (councilPaceYears() === 0) return;
@@ -2844,11 +2845,13 @@ function aiTryFoundCouncil(){
   if (G.cncAge < 60) return;                   // ~5 yıl
   const cands = G.emps.filter(e => {
     if (e.dead || e.wild || !e.ai) return false;
-    const mil = (e.ethics && e.ethics.mil) || 0;
-    if (mil > -2) return false;
-    if (false) return false;
+    const right = councilRight(e);
+    if (!right || right !== 'etik' && aiProfile(e).dip < .5) return false;
     if (RACES[e.race].dip <= .02) return false;
-    return canFoundCouncil(e).ok;
+    const q = canFoundCouncil(e);
+    /* yalnız oyuncu yanıtı eksikse çağrı açılır (küçük galaksi / çok oyunculu); RNG tüketmez */
+    if (q.code === 'gonullu' && q.have + q.wait >= COUNCIL_VOLUNTEERS && !councilCallOf(e.id)) councilInvite(e);
+    return q.ok;
   });
   if (!cands.length) return;
   // en diplomatik ve en zengin aday öne çıkar
@@ -2856,8 +2859,8 @@ function aiTryFoundCouncil(){
     const pa = aiProfile(a), pb = aiProfile(b);
     return (pb.dip * 400 + b.res.etk) - (pa.dip * 400 + a.res.etk);
   });
-  const founder = cands[0];
-  if (rnd() > .18) return;                    // her ay değil, zamanla
+  const asked = cands.find(e => councilCallOf(e.id) && !councilCallOf(e.id).x), founder = asked || cands[0];   // oyuncu onayı alınmış çağrı bekletilmez
+  if (!asked && rnd() > .18) return;          // her ay değil, zamanla
   const r = foundCouncil(founder);
   if (r.ok && UI && UI.councilFounded) UI.councilFounded(founder);
 }

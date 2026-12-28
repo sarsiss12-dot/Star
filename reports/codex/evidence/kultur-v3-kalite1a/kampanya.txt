@@ -1,0 +1,14 @@
+# kongre-zaman.cjs (#144 kökü | aday) — commit 93d528a2
+{"dunya":"orta:5:11:kapali","ay":180,"ilkFark":100,"kontrol":{"konsey":{"ay":100,"kongre":true,"uye":5,"oyuncu":false},"hak":115,"uyeSon":4,"yasa":["ticaretStd","sinirGuv","casusInfaz","muhafiz"]},"aday":{"konsey":{"ay":100,"kongre":true,"uye":3,"oyuncu":false},"hak":116,"uyeSon":4,"yasa":["sinirGuv","muhafiz","casusInfaz"]}}
+{"dunya":"orta:5:22","ay":180,"ilkFark":82,"kontrol":{"hak":31,"konsey":{"ay":82,"kongre":false,"uye":5,"oyuncu":true},"uyeSon":6,"yasa":["ticaretStd","savasYasak"]},"aday":{"hak":31,"konsey":{"ay":82,"kongre":false,"uye":4,"oyuncu":false},"uyeSon":5,"yasa":["ticaretStd","savasYasak","colYasak","serbest","gocSerbest"]}}
+{"dunya":"orta:7:404","ay":180,"ilkFark":64,"kontrol":{"hak":34,"konsey":{"ay":64,"kongre":false,"uye":7,"oyuncu":true},"uyeSon":7,"yasa":["ticaretStd","serbest"]},"aday":{"hak":34,"konsey":{"ay":64,"kongre":false,"uye":5,"oyuncu":false},"uyeSon":5,"yasa":["ticaretStd","serbest","savasYasak","colYasak"]}}
+{"dunya":"orta:5:99","ay":150,"ilkFark":95,"kontrol":{"hak":97,"konsey":{"ay":100,"kongre":true,"uye":6,"oyuncu":true},"uyeSon":6,"yasa":["ticaretStd"]},"aday":{"cagri":95,"hak":97,"konsey":{"ay":100,"kongre":true,"uye":4,"oyuncu":false},"uyeSon":5,"yasa":["ticaretStd","serbest"]}}
+{"dunya":"orta:5:7","ay":150,"ilkFark":67,"kontrol":{"hak":31,"konsey":{"ay":67,"kongre":false,"uye":5,"oyuncu":true},"uyeSon":5,"yasa":["ticaretStd","savasYasak"]},"aday":{"hak":31,"konsey":{"ay":67,"kongre":false,"uye":4,"oyuncu":false},"uyeSon":4,"yasa":["ticaretStd","savasYasak","colYasak","gocSerbest"]}}
+{"dunya":"orta:5:404","ay":150,"ilkFark":85,"kontrol":{"konsey":{"ay":85,"kongre":false,"uye":4,"oyuncu":false},"hak":144,"uyeSon":4,"yasa":["ticaretStd","savasYasak"]},"aday":{"konsey":{"ay":85,"kongre":false,"uye":4,"oyuncu":false},"hak":144,"uyeSon":4,"yasa":["ticaretStd","savasYasak"]}}
+{"dunya":"orta:9:42","ay":130,"ilkFark":67,"kontrol":{"hak":31,"konsey":{"ay":67,"kongre":false,"uye":8,"oyuncu":true},"uyeSon":9,"yasa":["ticaretStd"]},"aday":{"hak":31,"konsey":{"ay":67,"kongre":false,"uye":6,"oyuncu":false},"uyeSon":8,"yasa":["ticaretStd","savasYasak","colYasak"]}}
+# erken.cjs — tohum 22 (k144 = Pasifist yolu, Star = D0 yolu)
+{"kok":"k144","tohum":22,"yol":"etik","bolEtki":false,"konsey":30,"uye":4,"std":45,"oner":46,"borsa":49}
+{"kok":"Star","tohum":22,"yol":"D0","bolEtki":false,"d0Ode":7,"d0Bit":13,"etk350":31,"konsey":31,"uye":5,"std":46,"oner":47,"borsa":50}
+{"kok":"k144","tohum":22,"yol":"etik","bolEtki":true,"konsey":4,"uye":3,"oner":4,"borsa":7}
+{"kok":"Star","tohum":22,"yol":"D0","bolEtki":true,"etk350":1,"d0Ode":7,"konsey":7,"uye":3,"d0Bit":13,"std":22,"oner":23,"borsa":26}
+# esit.cjs (#144): m100.save 3 ay 4/4 nokta, yeni orta/11/22 48 ay 49/49 nokta Save8 + RNG birebir

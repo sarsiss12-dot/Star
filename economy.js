@@ -5074,7 +5074,7 @@ const CULTURE_LIVE={
  E0:'Limanlarını, sözleşmelerini ve gelen yükleri tek listede gösterir. Tedarik Taslağı her kaynakta yerli üretim bedelini mevcut ithalatla karşılaştırır.',
  A0:'Cephe İncele: savaşta olduğun devletler, filolarının ikmal durumu ve yoldaki takviyelerin varış süresi.',
  B0:'Araştırma Yetkilerini Gör: özel alan araştırmaları ve kültür projelerinin istediği kamusal teknolojiler.',
- D0:'Pazarlık Çerçevesi: temas kurduğun her devletle hangi antlaşmanın kimin imzasını beklediği ve engeli.',
+ D0:'Galaktik Konsey kurma hakkı: bedel ödendiği anda açılır, benimsemenin bitmesi beklenmez; 350 Etki ve en az iki gönüllü üye yine gerekir. Pazarlık Çerçevesi: temas kurduğun her devletle hangi antlaşmanın kimin imzasını beklediği ve engeli.',
  S0:'Bilgi Yaşını Gör: canlı görüş, keşfedilmiş harita, istihbarat düzeyi ve kamu bilgisi ayrı ayrı.',
  E1:'Yedek Uç Belirle: bir sözleşmedeki kendi limanın kullanılamazsa sefer, seçtiğin ikinci limanından yapılır. 20 Enerji ve 10 Etki.',
  EF0:'Sanayi Takas Merkezi kurulabilir. Üretim Taahhüdü, gönderdiğin bir sözleşmenin sonraki partisi için aylık net üretimi ayırır. 12 Etki.',

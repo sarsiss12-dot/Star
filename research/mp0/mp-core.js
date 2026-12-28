@@ -1308,6 +1308,10 @@ function createHost(opts){
       roots:()=>[],apply(e,{o}){const r=offerPatronage(e,o);return r&&r.ok?{ok:true,extra:{kabul:!!r.kabul,msg:String(r.msg||'').slice(0,200)}}:r;}},
     /* ═══ MP.7.3 — Galaktik Konsey, siyasi entrikalar, yıkıcı savaş (yardımcılar tablonun altında) ═══ */
     councilFound:{say:'actor',keys:['kind'],check:()=>true,locate:()=>({}),why(e){const q=canFoundCouncil(e);return q.ok?null:{code:'council',detail:[String(q.why||'').slice(0,160)]};},roots:()=>[],apply:e=>foundCouncil(e)},
+    /* KÜLTÜR-V3-KALİTE.1A: kurucu üyelik çağrısı / geri çekme / yanıt; kural ve bedel yalnız host'ta */
+    councilInvite:{keys:['kind'],check:()=>true,locate:()=>({}),why:()=>null,roots:()=>[],apply:e=>councilInvite(e)},
+    councilInviteCancel:{keys:['kind'],check:()=>true,locate:()=>({}),why:()=>null,roots:()=>[],apply:e=>councilInviteCancel(e)},
+    councilReply:{keys:['kind','by','accept'],check:c=>int(c.by,-1,63)&&typeof c.accept==='boolean',locate:()=>({}),why:()=>null,roots:()=>[],apply:(e,at,c)=>councilInviteReply(e,c.by,c.accept)},
     councilJoin:{say:'actor',keys:['kind'],check:()=>true,locate:()=>({}),why:()=>null,roots:()=>[],apply:e=>joinCouncil(e)?true:{ok:false,why:'Konseye katılamadın'}},
     councilLeave:{say:'actor',keys:['kind'],check:()=>true,locate:()=>({}),why:e=>cncOpen()&&inCouncil(e)?null:'no-council',roots:()=>[],apply:e=>leaveCouncil(e)?true:{ok:false,why:'Konsey üyesi değilsin'}},
     bill:{say:'actor',keys:['kind','key','target'],check:c=>typeof c.key==='string'&&has(RESOLUTIONS,c.key)&&(c.target===null||int(c.target,0,63)),

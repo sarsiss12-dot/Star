@@ -8253,6 +8253,7 @@ function serializePoliticalWorld(){
     council: G.council ? jsonSafeClone(G.council, null) : null,
     feds: jsonSafeClone(G.feds || [], []),
     ...(G.fedFounding?{fedFounding:jsonSafeClone(G.fedFounding,null)}:{}),
+    ...(G.cncCalls?.length?{cncCalls:jsonSafeClone(G.cncCalls,null)}:{}),
     fedUid: (typeof G.fedUid === 'number') ? G.fedUid : d.fedUid,
     friction: jsonSafeClone(G.friction || {}, {}),
     rebelAlliance: G.rebelAlliance ? jsonSafeClone(G.rebelAlliance, null) : null,
@@ -8270,6 +8271,7 @@ function resetPoliticalRuntimeState(){
   const d = politicalWorldDefaults();
   G.memAge = d.memAge; G.cncAge = d.cncAge;
   delete G.fedFounding;
+  delete G.cncCalls;
   G.council = d.council; G.feds = d.feds; G.fedUid = d.fedUid;
   G.friction = d.friction; G.rebelAlliance = d.rebelAlliance;
   G.megaWatch = d.megaWatch; G.sandbox = d.sandbox;
@@ -8316,6 +8318,7 @@ function restorePoliticalWorld(data, sv){
     if (f.contrib !== undefined && !(f.contrib && typeof f.contrib === 'object' && !Array.isArray(f.contrib) && Object.entries(f.contrib).every(([k, v]) => /^\d+$/.test(k) && v && typeof v === 'object' && ['ala','ene'].every(r => v[r] === undefined || Number.isFinite(v[r]) && v[r] >= 0)))) delete f.contrib;
   }
   if (has(data,'fedFounding')){const x=fedFoundRestore(data.fedFounding);if(x)G.fedFounding=x;}
+  if (has(data,'cncCalls') && !councilExists()){const x=councilCallsRestore(data.cncCalls);if(x)G.cncCalls=x;}
   if (has(data,'fedUid') && typeof data.fedUid === 'number') G.fedUid = data.fedUid;
   if (has(data,'friction') && data.friction && typeof data.friction === 'object')
     G.friction = jsonSafeClone(data.friction, {});

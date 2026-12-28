@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.1A · Diplomatik Kurumlar ödenince Konsey kurma hakkı, kurucu dışında en az iki gönüllü üye, oyuncu için açık rıza ve sol panelde Gelişmiş Diplomasi. Taslak PR #146 (#145 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ henüz kültür almıyor, üç eşik geçici, saha açık.](reports/codex/KULTUR-V3-KALITE1A-SONUC.md)
+
+Başlangıç HEAD `22b616b9` (oynanabilir taban `2eabec91`); commit'ler: `93d528a2` (motor, yapay zekâ, ekran, MP, testler), `5769fb04` (rıza düzeltmesi, yol haritası), ardından bu rapor. Node: 7.676 PASS, 104 eski FAIL, yeni FAIL yok. Bitiş SHA'sı teslim mesajında.
+
 [KÜLTÜR-V3-KALİTE-PLAN.0 · Altı ağaç, 13 uzmanlık ve 92 düğümün denetimi. 63 işlevsel; 100/500 sistemde AI kültür seçimi gözlenmedi. Konsey hakkı, şirket/banka, fiziksel tesisler ve bağımlılık öncelikli yol planı onay bekliyor.](reports/codex/KULTUR-V3-KALITE-PLAN0-SONUC.md)
 
 Kaynak oyun `2eabec91`, görev `b729babe`. Araştırma dalı `codex/stars-kultur-v3-kalite-plan0`. Hedefli Node 218/0, Chromium 20/0. Tam Node, uzun doğal kampanya, Android, LAN/WAN ve Render NOT RUN. Araştırma commit SHA’sı teslim mesajında.

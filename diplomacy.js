@@ -5035,36 +5035,112 @@ function voteWeightBreakdown(e){
     toplam: voteWeight(e).toFixed(1)
   };
 }
-function canFoundCouncil(e){
-  if (councilExists()) return {ok:false, why:'Galaktik Konsey zaten kurulmuş.'};
-  if (councilPaceYears() === 0) return {ok:false, why:'Bu galakside konsey devre dışı.'};
-  const mil = (e.ethics && e.ethics.mil) || 0;
-  if (mil > -2) return {ok:false, why:'Konseyi yalnızca Pasifist 2 veya üstü bir devlet kurabilir.'};
-  const known = G.emps.filter(o=>!o.dead && !o.wild && o.id!==e.id && e.contact[o.id]).length;
-  if (known < 2) return {ok:false, why:'En az 2 imparatorlukla temas gerekir (şu an ' + known + ').'};
-  if ((e.res.etk||0) < COUNCIL_COST) return {ok:false, why:COUNCIL_COST + ' etki gerekir.'};
+/* ═══ KÜLTÜR-V3-KALİTE.1A — Konsey kuruluş hakkı ve gönüllü üyelik ═══
+   Tek kapı councilGate (oyuncu, AI, host, misafir): kuruluş hakkı ya Pasifist 2+ etikten ya da bedeli ödenmiş D0'dan (benimseme sürerken de) gelir.
+   Kurucu dışında en az iki GÖNÜLLÜ gerekir. AI kararı kural tabanlıdır (RNG yok); insan yalnız çağrıya açık yanıtıyla üye olur, sonra KATIL ile girebilir.
+   Çağrı kaydı G.cncCalls yalnız insan adayı varken doğar: {by (−1 = galaktik kongre), at, until, ans:{id:0 bekliyor|1 evet|2 hayır}, x:1 geri çekildi}.
+   Çağrı bedelsizdir; 350 Etki yalnız kuruluş anında, bir kez kesilir — iptalde iade edilecek bir şey yoktur. */
+const COUNCIL_VOLUNTEERS = 2, COUNCIL_CALL_DAYS = 150, COUNCIL_CONVENTION_LEAD = 5, COUNCIL_CONVENTION_DAYS = 3600;
+function councilRight(e){
+  if (((e.ethics && e.ethics.mil) || 0) <= -2) return 'etik';
+  return typeof cultureOn === 'function' && cultureOn() && culturePaid(cultureView(e)).some(x => x.id === 'D0') ? 'kultur' : null;
+}
+function councilCallOf(by){ return (G.cncCalls || []).find(c => c.by === by) || null; }
+/* o, f'nin (f yoksa kongrenin) masasına oturur mu? st: evet | hayir | bekliyor | davetsiz */
+function councilVolunteer(o, f){
+  const h = fedFoundHuman(o), no = why => ({id:o.id, h, st:'hayir', why});
+  if (f && (f.war[o.id] || o.war[f.id])) return no('Kurucuyla savaşta');
+  if (f ? diploBlocked(f, o) : !h && isPurifier(o)) return no('Doktrini ortak masayı reddediyor');
+  if (h){
+    const c = councilCallOf(f ? f.id : -1), a = c && !c.x ? c.ans[o.id] : undefined;
+    return a === 1 ? {id:o.id, h, st:'evet', why:'Daveti kabul etti'} : a === 2 ? no('Daveti reddetti')
+      : a === 0 ? {id:o.id, h, st:'bekliyor', why:'Yanıtı bekleniyor'} : {id:o.id, h, st:'davetsiz', why:'Henüz davet edilmedi'};
+  }
+  if (RACES[o.race].dip <= .02) return no('Diplomasi tanımıyor');
+  if (f && (o.rel[f.id] || 0) < -35) return no('Kurucuya düşmanca bakıyor');
+  return {id:o.id, h, st:'evet', why:'Katılmaya istekli'};
+}
+function councilCandidates(e){
+  return G.emps.filter(o => !o.dead && !o.wild && !o.crisisSide && o.id !== e.id && e.contact[o.id]).map(o => councilVolunteer(o, e));
+}
+function councilGate(e){
+  if (e.mpCouncil && !councilExists()) return e.mpCouncil;   // MP misafiri: kararı host verir (ayna); başka devletlerin gizli verisi istemciye gelmez
+  if (councilExists()) return {ok:false, code:'var', why:'Galaktik Konsey zaten kurulmuş.', right:null, have:0, conds:[], cand:[]};
+  if (councilPaceYears() === 0) return {ok:false, code:'kapali', why:'Bu galakside konsey devre dışı.', right:null, have:0, conds:[], cand:[]};
+  const right = councilRight(e), cand = councilCandidates(e), have = cand.filter(c => c.st === 'evet').length, etk = Math.floor(e.res.etk || 0);
+  const kultur = typeof cultureOn === 'function' && cultureOn(), wait = cand.filter(c => c.st === 'bekliyor' || c.st === 'davetsiz').length;
+  const conds = [
+    {code:'hak', ok:!!right && !e.dead && !e.wild, n:'Kuruluş hakkı', d:right === 'kultur' ? 'Diplomatik Kurumlar' : right ? 'Pasifist etik' : 'Yok',
+      why:'Kuruluş hakkı gerekli: ' + (kultur ? 'Diplomatik Kurumlar kültürünü öde ya da ' : '') + 'Pasifist 2 veya üstü etik.'},
+    {code:'temas', ok:cand.length >= 2, n:'Temas', d:cand.length + ' / 2', why:'En az 2 imparatorlukla temas gerekir (şu an ' + cand.length + ').'},
+    {code:'etki', ok:(e.res.etk || 0) >= COUNCIL_COST, n:'Etki', d:etk + ' / ' + COUNCIL_COST, why:COUNCIL_COST + ' etki gerekir.'},
+    {code:'gonullu', ok:have >= COUNCIL_VOLUNTEERS, n:'Gönüllü üye', d:have + ' / ' + COUNCIL_VOLUNTEERS,
+      why:'Senden başka en az ' + COUNCIL_VOLUNTEERS + ' gönüllü üye gerekir (şu an ' + have + ')' + (wait ? '; oyunculara davet gönder ve yanıtlarını bekle.' : '.')}];
+  const bad = conds.find(c => !c.ok);
+  return {ok:!bad, ...(bad ? {code:bad.code, why:bad.why} : {}), right, have, wait, conds:conds.map(({code, ok, n, d}) => ({code, ok, n, d})), cand};
+}
+function canFoundCouncil(e){ return councilGate(e); }
+/* insan adaylara çağrı: bedelsiz; geri çekilip yeniden açılınca kabul yeniden sorulur, ret korunur (reddeden oyuncu yeniden rahatsız edilmez) */
+function councilCallOpen(by, ids, days){
+  let c = councilCallOf(by);
+  if (!c){ c = {by, at:G.day, until:G.day + days, ans:{}}; (G.cncCalls || (G.cncCalls = [])).push(c); }
+  if (c.x){ delete c.x; c.until = G.day + days; for (const k in c.ans) if (c.ans[k] === 1) c.ans[k] = 0; }
+  for (const id of ids) if (c.ans[id] === undefined) c.ans[id] = 0;
+  return c;
+}
+function councilInvite(e){
+  const q = councilGate(e), hard = q.conds.find(c => !c.ok && c.code !== 'gonullu' && c.code !== 'etki');
+  if (!q.conds.length || hard) return {ok:false, why:q.why};
+  const c = councilCallOf(e.id), ids = q.cand.filter(x => x.h && x.st === 'davetsiz').map(x => x.id);
+  if (!ids.length && !(c && c.x)) return {ok:false, why:c ? 'Davet zaten açık.' : 'Davet edilecek oyuncu yok.'};
+  councilCallOpen(e.id, ids, COUNCIL_CALL_DAYS);
   return {ok:true};
 }
+function councilInviteCancel(e){
+  const c = councilCallOf(e.id);
+  if (!c || c.x) return {ok:false, why:'Açık davet yok.'};
+  c.x = 1; return {ok:true};
+}
+function councilInviteReply(e, by, accept){
+  const c = councilCallOf(+by);
+  if (councilExists() || !c || c.x || !fedFoundHuman(e) || c.ans[e.id] === undefined || G.day > c.until) return {ok:false, why:'Bu davet artık geçerli değil.'};
+  const v = accept ? 1 : 2, f = c.by >= 0 ? G.emps[c.by] : null;
+  if (c.ans[e.id] === v) return {ok:false, why:'Yanıtın zaten kayıtlı.'};
+  if (accept && f && (f.war[e.id] || e.war[f.id] || diploBlocked(f, e))) return {ok:false, why:'Kurucuyla savaşta ya da doktrin engeli var.'};
+  c.ans[e.id] = v; return {ok:true};
+}
+function councilInvitesFor(e){ return councilExists() ? [] : (G.cncCalls || []).filter(c => !c.x && c.ans[e.id] !== undefined && G.day <= c.until); }
+function councilCallTick(){
+  if (!G.cncCalls) return;
+  G.cncCalls = councilExists() ? [] : G.cncCalls.filter(c => G.day <= c.until && (c.by < 0 || G.emps[c.by] && !G.emps[c.by].dead));
+  if (!G.cncCalls.length) delete G.cncCalls;
+}
+function councilCallsRestore(raw){
+  if (!Array.isArray(raw) || raw.length > 64) return null;
+  const id = x => Number.isInteger(x) && !!G.emps[x], seen = new Set(), out = [];
+  for (const c of raw){
+    if (!c || !(c.by === -1 || id(c.by)) || seen.has(c.by) || !Number.isFinite(c.at) || !Number.isFinite(c.until) || c.until <= c.at || !c.ans || typeof c.ans !== 'object') continue;
+    const ans = {};
+    for (const [k, v] of Object.entries(c.ans)) if (/^\d+$/.test(k) && id(+k) && +k !== c.by && [0, 1, 2].includes(v)) ans[k] = v;
+    seen.add(c.by); out.push({by:c.by, at:c.at, until:c.until, ans, ...(c.x === 1 ? {x:1} : {})});
+  }
+  return out.length ? out : null;
+}
+/* üyelik otomatik olmadığından kuruluş haberi herkese açıktır (üye olmayan oyuncu da öğrenip katılabilir) */
+function councilNews(){ recordNews({category:'council',scope:'public',empires:[],key:'council:born:'+G.day,title:'Galaktik Konsey kuruldu',text:G.council.name,important:true}); }
 function foundCouncil(e){
-  const chk = canFoundCouncil(e);
+  const chk = councilGate(e);
   if (!chk.ok) return chk;
   e.res.etk -= COUNCIL_COST;
-  const members = [e.id];
-  // barış hâlindeki tanıdıklar kurucu üye olur
-  for (const o of G.emps){
-    if (o.dead || o.wild || o.id === e.id) continue;
-    if (!e.contact[o.id] || e.war[o.id]) continue;
-    if (RACES[o.race].dip <= .02) continue;          // kovan zihni katılmaz
-    if (false) continue;
-    members.push(o.id);
-  }
+  const members = [e.id, ...chk.cand.filter(c => c.st === 'evet').map(c => c.id)];   // yalnız gönüllüler
   G.council = {
     name: councilName(), founder: e.id, members,
     laws: {}, targeted: {}, treasury: 0,
     president: e.id, termStart: G.day, terms: {},
-    voteIn: 12, vote: null, dead: false
+    voteIn: 12, vote: null, dead: false, born: G.day
   };
-  if(members.includes(0))recordNews({category:'council',scope:'player',empires:[0,...(e.id!==0?[e.id]:[])],title:'Galaktik Konsey kuruldu',text:G.council.name,important:true});
+  delete G.cncCalls;
+  councilNews();
   G.council.terms[e.id] = 1;
   G.council.firstLaw = 'ticaretStd';       // ilk gündem daima ortak ticaret
   say('GALAKTİK KONSEY KURULDU — ' + G.council.name + ' · ' + members.length + ' üye', 'win');
@@ -5580,20 +5656,25 @@ function foundCouncilByConvention(){
         G.emps.some(x => !x.dead && !x.wild && x.id !== o.id && o.contact[x.id]));
   if (uygun.length < 3) return false;               // meclis için en az üç taraf
 
-  uygun.sort((a,b) => voteWeight(b) - voteWeight(a));
-  const baskan = uygun[0];
+  /* KÜLTÜR-V3-KALİTE.1A: kongreye yalnız gönüllüler oturur; insan, kongre çağrısını kabul ettiyse kurucu üyedir */
+  const gelen = uygun.filter(o => !o.crisisSide && councilVolunteer(o, null).st === 'evet');
+  if (gelen.length < COUNCIL_VOLUNTEERS + 1) return false;
+  gelen.sort((a,b) => voteWeight(b) - voteWeight(a));
+  const baskan = gelen[0];
 
   G.council = {
     name: (typeof councilName === 'function') ? councilName() : 'Galaktik Konsey',
-    founder: baskan.id, members: uygun.map(o => o.id),
+    founder: baskan.id, members: gelen.map(o => o.id),
     laws: {}, targeted: {}, treasury: 0,
     president: baskan.id, terms: {}, termAge: 0,
-    voteIn: 2, vote: null, dead: false, byConvention: true
+    voteIn: 2, vote: null, dead: false, byConvention: true, born: G.day
   };
+  delete G.cncCalls;
   G.council.terms[baskan.id] = 1;
 
   say('GALAKTİK KONSEY KURULDU — ' + G.council.name + ' · ' +
-      uygun.length + ' üye · başkan ' + baskan.name, 'win');
+      gelen.length + ' üye · başkan ' + baskan.name, 'win');
+  councilNews();
   if (typeof UI !== 'undefined' && UI.councilFounded) UI.councilFounded(baskan);
 
   /* İlk yasa gündemi hazır: Evrensel Ticaret Standardı */
@@ -5601,10 +5682,18 @@ function foundCouncilByConvention(){
   return true;
 }
 
+/* Kongreden beş ay önce oyunculara sorulur; yanıtsız ya da ret veren üye yazılmaz. AI için kayıt tutulmaz. */
+function councilConventionCall(){
+  if (councilExists() || councilPaceYears() === 0 || (G.memAge || 0) < COUNCIL_FOUND_TURN - COUNCIL_CONVENTION_LEAD) return;
+  const ids = G.emps.filter(o => !o.dead && !o.wild && !o.crisisSide && fedFoundHuman(o) && G.emps.some(x => !x.dead && !x.wild && x.id !== o.id && o.contact[x.id])).map(o => o.id);
+  if (ids.length) councilCallOpen(-1, ids, COUNCIL_CONVENTION_DAYS);
+}
+
 function councilTick(){
   if (!councilExists()){
     /* Turu gelen konsey her hâlükârda doğar; gelmediyse pasifist bir
        imparatorluk erken kurabilir (aiTryFoundCouncil). */
+    councilCallTick(); councilConventionCall();
     if ((G.memAge || 0) >= COUNCIL_FOUND_TURN){
       if (!foundCouncilByConvention()) aiTryFoundCouncil();
     } else {
@@ -9699,6 +9788,8 @@ function canProposeBill(e){
   if (!c.members.includes(e.id)) return {ok:false, why:'Konsey üyesi değilsin'};
   if (c.vote) return {ok:false, why:'Halihazırda bir oylama sürüyor'};
   if (c.campaign) return {ok:false, why:'Kampanya dönemi sürüyor'};
+  /* KÜLTÜR-V3-KALİTE.1A: "ilk gündem daima ortak ticaret" — bu kuralla kurulan Konseyde (born) ilk oturum bitmeden tasarı sunulmaz; eski Konseyler aynen */
+  if (Number.isFinite(c.born) && c.firstLaw && !c.lastVote) return {ok:false, why:'İlk oturum Evrensel Ticaret Standardı\'na ayrıldı; sonra tasarı sunabilirsin'};
   if ((e.res.etk || 0) < BILL_COST)
     return {ok:false, why:BILL_COST + ' etki gerekir'};
   if (e._billCd && e._billCd > (G.memAge || 0))

@@ -1,7 +1,7 @@
 'use strict';
 /* MP.7.3 — Galaktik Konsey, siyasi entrikalar ve yıkıcı savaş host'un GERÇEK motorunda (Node vm).
    Dünya: seed 22, orta, 5 AI, misafir A=1, B=3 (mp3/mp71/mp72 testleriyle aynı). Konsey motorun kendi yoluyla (kongre, COUNCIL_FOUND_TURN)
-   kurulur; insan devletler motor kuralıyla kurucu üyedir. Sınanan: AI insan adına gündem / sponsor / oy üretmez; insan oyu yalnız kendi
+   kurulur; insan devletler kongre çağrısını kabul ederek kurucu üye olur (KÜLTÜR-V3-KALİTE.1A). Sınanan: AI insan adına gündem / sponsor / oy üretmez; insan oyu yalnız kendi
    komutuyla; oylama bütün insan üyeler oy verince (ya da 24 ay sınırında) kapanır; yinelenen / yetkisiz / eski oy; rüşvet-şantaj insan
    hedefe yapılmaz; daimi hükümdarlık insan üye varken talep edilemez; entrikalar aktörün kendi devletinde; uzak insan yokken Save8/RNG aynı. */
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
@@ -23,6 +23,7 @@ function world(){
     step(180);
     /* fikstür: insanlar ve AI'lar arasında temas (oynanmayan insanların keşfi yavaş); konsey ve oylama motorun KENDİ işlevleriyle */
     for(const a of G.emps)for(const b of G.emps)if(a!==b&&!a.wild&&!b.wild){a.contact[b.id]=true;}
+    if(typeof councilCallOpen==='function'){councilCallOpen(-1,[0,${A},${B}],3600);for(const i of [0,${A},${B}])if(!councilInviteReply(G.emps[i],-1,true).ok)throw Error('davet');}   // KÜLTÜR-V3-KALİTE.1A: insan yalnız çağrıyı kabul edince kurucu üyedir
     if(!foundCouncilByConvention())throw Error('council');startCouncilVote();if(!(G.council.vote&&!G.council.vote.done))throw Error('vote');
     for(const e of [0,${A},${B}])for(const r of ['min','ene','etk','ala'])G.emps[e].res[r]=Math.max(G.emps[e].res[r],3000);MP.publish();`);
   return h;
@@ -39,7 +40,7 @@ function lastView(h,who){const conn=CONN[who];let v=null,base=null;for(const [c,
 
 test('konsey motorun kendi yoluyla kurulur; açık oylamada AI uzak insan adına sponsor / oy / gündem destekçisi YAZMAZ',()=>{
   const h=world();const c=J(h,'G.council');
-  assert(c&&c.vote&&!c.vote.done,'council vote open');assert(c.members.includes(A)&&c.members.includes(B),'humans are members (engine convention)');
+  assert(c&&c.vote&&!c.vote.done,'council vote open');assert(c.members.includes(A)&&c.members.includes(B),'humans who accepted the convention call are members');
   for(const id of [A,B]){assert(!c.vote.yes.includes(id)&&!c.vote.no.includes(id),'no AI vote for human '+id);assert.notEqual(c.vote.sponsor,id,'human not auto-sponsor');
     for(const a of c.agenda||[]){assert(!a.backers.includes(id),'no AI backing for human');assert.notEqual(a.by,id);}}
   h.run('MP.publish()');assert(lastView(h,A).log.some(x=>/KONSEY OYLAMASI/.test(x.m)),'A notified');

@@ -288,6 +288,7 @@ const UI = {
            <button class="tool" data-a="news" title="Galaktik Haberler">📰<span>Haberler</span></button>
            <button class="tool" data-a="diplomaticInbox" title="Kalıcı diplomatik gelen kutusu">✉<span>Gelen kutusu</span></button>
            <button class="tool" data-a="diploPane" title="Diplomasi">🤝<span>Diplomasi</span></button>
+           <button class="tool" id="dipHubBtn" data-a="dipHub" title="Gelişmiş Diplomasi: açık işler, teklifler, yetki ve gerekçeler">⚖<span>Gelişmiş Diplomasi</span></button>
            <button class="tool" data-a="tab" data-x="intel"
              title="İstihbarat">🕵<span>İstihbarat</span></button>
            <button class="tool" id="cncBtn" data-a="cncPane"
@@ -1348,6 +1349,25 @@ const UI = {
         if (!r.ok) say(r.why, 'war');
         this.openCouncil(); break;
       }
+      case 'cncInvite': case 'cncInviteStop': {
+        const r = a === 'cncInvite' ? councilInvite(G.p) : councilInviteCancel(G.p);
+        if (!r.ok) say(r.why, 'war');
+        else if (!r.pending) say(a === 'cncInvite' ? 'Konsey daveti gönderildi' : 'Konsey daveti geri çekildi', 'sci');
+        this.openCouncil(); break;
+      }
+      case 'cncReply': {
+        const [by, y] = String(x).split(':'), r = councilInviteReply(G.p, +by, y === 'y');
+        if (!r.ok) say(r.why, 'war');
+        else if (!r.pending) say(y === 'y' ? 'Konsey davetini kabul ettin' : 'Konsey daveti reddedildi', 'sci');
+        this.drawInbox();
+        if (this.dipHubOpen()) this.dipHub(); else this.openCouncil();
+        break;
+      }
+      case 'cncJoinNote': {
+        this.closeModal();
+        if (joinCouncil(G.p)) say('Galaktik Konsey\'e katıldın', 'win'); else say('Katılamadın');
+        this.openCouncil(); break;
+      }
       case 'cncJoin': {
         if (joinCouncil(G.p)) say('Galaktik Konsey\'e katıldın', 'win');
         else say('Katılamadın');
@@ -2393,8 +2413,9 @@ const UI = {
     el._surfaceHTML=html;return true;
   },
   refreshCouncilPanel(){
+    if(this.dipHubOpen()){const day=Math.floor(G.day)+'|'+(G.p.res.etk|0)+'|'+DiplomaticInbox.pending()+'|'+JSON.stringify(G.cncCalls||0);if(this._dipHubDay!==day){this._dipHubDay=day;this.dipHub(null,true);}return;}
     const pane=$('diploPane');if(!pane.classList.contains('show')||pane._surfaceKey!=='council')return;
-    const key=JSON.stringify([Math.floor(G.day),G.council,G.p.res.etk,G.p.inc?.etk,G.p.ethics]);
+    const key=JSON.stringify([Math.floor(G.day),G.council,G.cncCalls,G.p.res.etk,G.p.inc?.etk,G.p.ethics]);
     if(this._councilKey!==key){this.openCouncil(true);this._councilKey=key;}
   },
 
@@ -5802,21 +5823,9 @@ const UI = {
     if (G.cfg && G.cfg.council === 'kapali'){
       h += `<div class="empty">Bu galakside Galaktik Konsey devre dışı bırakıldı.</div>`;
     } else if (!councilExists()){
-      const chk = canFoundCouncil(e);
-      const mil = (e.ethics && e.ethics.mil) || 0;
       h += `<div class="envRow"><span>DURUM</span><b style="color:#7d90ad">KONSEY YOK</b></div>`;
-      h += `<div class="mini" style="margin-bottom:10px">Galaktik Konsey, tüm galaksiyi bağlayan
-        kararlar alan bir meclistir: silahsızlanma, serbest ticaret, yaptırım, savaş yasağı.
-        Yalnızca <b>Pasifist 2 veya üstü</b> bir devlet kurabilir — barışı savunanlar masayı kurar.</div>`;
-      h += `<div class="row"><span>Senin askerî duruşun</span>
-        <b style="color:${mil<=-2?'#65e08a':'#ff5f6d'}">${mil<0?'PASİFİST '+Math.abs(mil):mil>0?'MİLİTARİST '+mil:'DENGELİ'}</b></div>`;
-      h += `<div class="row"><span>Kuruluş bedeli</span><b>${COUNCIL_COST} ◈</b></div>`;
-      h += `<div class="row"><span>Etkin</span><b>${fmt(e.res.etk)} ◈</b></div>`;
-      if (!chk.ok) h += `<div class="mini" style="color:#ff9b3d">${esc(chk.why)}</div>`;
-      h += `<div class="act2"><button class="abtn ${chk.ok?'pri':'dis'}" data-a="cncFound">
-        🌐 KONSEYİ KUR</button></div>`;
-      h += `<div class="mini" style="margin-top:8px">Kurulduğunda barış hâlindeki tüm tanıdıkların
-        kurucu üye olur. İdeolojini Pasifist'e çekmek için DEVLET panelindeki reformu kullanabilirsin.</div>`;
+      h += `<div class="mini" style="margin-bottom:10px">Galaktik Konsey, üyelerini ortak yasalarla bağlar: silahsızlanma, serbest ticaret, yaptırım, savaş yasağı.</div>`;
+      h += this.councilInvitesHtml() + this.councilGateHtml(e, true);
     } else {
       const c = G.council;
       const mem = inCouncil(e);
@@ -6213,6 +6222,7 @@ const UI = {
              : '<br><br><b style="color:#ff9b3d">Üye değilsin</b> — katılmazsan kararlarda söz hakkın olmaz ama yaptırımlardan da etkilenebilirsin.'}
        </div>
        <div class="mft">
+        ${mem || !c ? '' : '<button class="ch" data-a="cncJoinNote"><div class="cht">Konseye katıl</div></button>'}
         <button class="ch" data-a="cncOpenFromNote"><div class="cht">Konsey panelini aç</div></button>
         <button class="ch" data-a="closem"><div class="cht">Kapat</div></button>
        </div>`, 'sci');
@@ -8505,7 +8515,10 @@ const UI = {
      DiplomaticInbox'ında zaten vardı ama üst çubukta kart yoktu. Kart G.inbox dışında (Save8 / inboxUid değişmez); KABUL / RET
      tam Gelen kutusu penceresiyle aynı DiplomaticInbox.resolve yolu (misafirde host fedReply). */
   instInviteRows(){
-    const out=[],p=G.p;if(!p||typeof findFed==='function'&&findFed(p))return out;
+    const out=[],p=G.p;if(!p)return out;
+    /* KÜLTÜR-V3-KALİTE.1A: Konsey kurucu üyelik daveti; yanıt yalnız oyuncudan, Konsey penceresiyle aynı işlev */
+    for(const c of councilInvitesFor(p))if(c.ans[p.id]===0)out.push({key:'C:'+c.by+':'+c.at+':'+c.until,cnc:c.by,ico:'🌐',decision:true,title:'KONSEY DAVETİ — '+this.councilCaller(c.by),sub:'Kabul edersen Galaktik Konsey kurulduğunda kurucu üye olursun. Yanıt vermezsen üye yazılmazsın.'});
+    if(typeof findFed==='function'&&findFed(p))return out;
     for(const f of G.feds||[]){const inv=f.invites&&f.invites[p.id];if(!inv||!(inv.expires>G.day))continue;
       out.push({key:'I:'+f.id+':'+inv.expires,rec:'invite:'+f.id+':'+inv.expires,fid:f.id,inv,ico:'🏛',decision:true,title:'FEDERASYON DAVETİ — '+f.name,sub:(inv.admission==='vote'?'Üyelik oyu kabul edildi; katılman için onayın gerekiyor':'Katılım daveti')+' · '+(typeof fedType==='function'?fedType(f).n:'')+(typeof fedAdmissionAllianceText==='function'?' · '+fedAdmissionAllianceText(f,p.id,p):'')});}
     return out;
@@ -8518,6 +8531,8 @@ const UI = {
   instDecide(x){
     const [id,c]=String(x).split(':'),st=this._instInfo,r=st&&st.dec.find(d=>d.id===id);if(!r||(c!=='y'&&c!=='n'))return;
     if(r.wait){say('Karar gönderildi — yanıt bekleniyor','sci');return;}
+    if(r.cnc!==undefined){const q=councilInviteReply(G.p,r.cnc,c==='y');if(q.ok&&q.pending){r.wait=true;setTimeout(()=>{r.wait=false;},6000);}
+      say(q.ok?(q.pending?'Karar gönderildi — yanıt bekleniyor':c==='y'?'Konsey davetini kabul ettin':'Konsey daveti reddedildi'):q.why,q.ok?'sci':'war');this.drawInbox();return;}
     const rec=this.instInviteRecord(r);if(!rec){say('Davet artık geçerli değil','war');this.drawInbox();return;}
     const out=DiplomaticInbox.resolve(rec.id,c==='y','haracguzar',G.emps);if(out.ok&&out.pending)r.wait=true;
     say(out.ok?(out.pending?'Karar gönderildi — yanıt bekleniyor':(c==='y'?'Federasyona katıldın':'Davet reddedildi')):(out.why||'Karar verilemedi'),out.ok?'win':'war');
@@ -8537,7 +8552,7 @@ const UI = {
   },
   instInfoDismiss(id){const st=this._instInfo;if(!st)return false;const n=st.live.length;st.live=st.live.filter(r=>r.id!==String(id));if(st.live.length!==n)this.drawInbox();return st.live.length!==n;},
   instInfoOpen(id){
-    const st=this._instInfo,d=st&&st.dec.find(x=>x.id===String(id));if(d){const rec=this.instInviteRecord(d);if(rec&&typeof ArchiveUI!=='undefined'){ArchiveUI.open('inbox');ArchiveUI.record(rec.id);}else this.openFed();return;}
+    const st=this._instInfo,d=st&&st.dec.find(x=>x.id===String(id));if(d&&d.cnc!==undefined){this.openCouncil();return;}if(d){const rec=this.instInviteRecord(d);if(rec&&typeof ArchiveUI!=='undefined'){ArchiveUI.open('inbox');ArchiveUI.record(rec.id);}else this.openFed();return;}
     const r=st&&st.live.find(x=>x.id===String(id));if(!r)return;this.instInfoDismiss(id);
     if(r.council){this.openCouncil();return;}
     if(Number.isInteger(r.news)&&typeof ArchiveUI!=='undefined'&&typeof GalacticNews!=='undefined'&&GalacticNews.get(r.news)){ArchiveUI.open('news');ArchiveUI.detail(r.news);return;}
@@ -12200,3 +12215,61 @@ UI.portalFleetHtml=function(f){
 })();
 /* END KÜLTÜR-V3-BOYUTSAL.2 */
 
+/* KÜLTÜR-V3-KALİTE.1A — Konsey kuruluş şartları ve Gelişmiş Diplomasi merkezi. Yeni karar motoru yok: satırlar councilGate, DiplomaticInbox,
+   federasyon bekleyen işleri ve warJustifications'tan okunur; düğmeler var olan eylemlere gider. */
+UI.councilCaller=function(by){return by<0?'Galaktik kongre':G.emps[by]?.name||'?';};
+UI.councilInvitesHtml=function(){
+ return councilInvitesFor(G.p).map(c=>{const a=c.ans[G.p.id];
+  return `<div class="box cncAsk" data-by="${c.by}"><div class="bt"><span>🌐 ${esc(this.councilCaller(c.by))} kurucu üyeliğe çağırıyor</span></div><div class="mini">${a===1?'Kabul ettin; Konsey kurulduğunda üyesin.':a===2?'Reddettin; üye yazılmazsın.':'Yanıt vermezsen üye yazılmazsın.'}</div>
+   <div class="act2"><button class="abtn ${a===1?'dis':'pri'}" data-a="cncReply" data-x="${c.by}:y" ${a===1?'disabled':''}>KABUL ET</button><button class="abtn ${a===2?'dis':''}" data-a="cncReply" data-x="${c.by}:n" ${a===2?'disabled':''}>REDDET</button></div></div>`;}).join('');
+};
+UI.councilGateHtml=function(e,act){
+ const q=canFoundCouncil(e),call=councilCallOf(e.id),open=!!call&&!call.x;
+ let h=q.conds.map(c=>`<div class="row cncCond" data-cond="${c.code}" data-ok="${c.ok?1:0}"><span>${c.ok?'✓':'○'} ${esc(c.n)}</span><b style="color:${c.ok?'#65e08a':'#ff9b3d'}">${esc(c.d)}</b></div>`).join('');
+ if(q.why)h+=`<div class="mini cncWhy" style="color:#ff9b3d">${esc(q.why)}</div>`;
+ if(!act)return h;
+ const free=q.cand.filter(c=>c.st==='davetsiz').length;
+ h+=`<div class="act2"><button class="abtn ${q.ok?'pri':'dis'}" data-a="cncFound" ${q.ok?'':'disabled'}>🌐 KONSEYİ KUR · ${COUNCIL_COST} ◈</button>`+
+  (q.right&&(free||call&&call.x)?`<button class="abtn" data-a="cncInvite">Oyunculara davet gönder</button>`:'')+(open?`<button class="abtn" data-a="cncInviteStop">Daveti geri çek</button>`:'')+'</div>';
+ if(q.cand.length){const T={evet:['✓','#65e08a'],hayir:['✗','#ff5f6d'],bekliyor:['◷','#ffc46b'],davetsiz:['○','#7d90ad']};
+  h+='<div class="ph">TANIDIKLARIN</div>'+q.cand.map(c=>`<div class="row cncCand" data-st="${c.st}"><span>${esc(G.emps[c.id]?.name||'?')}</span><b style="color:${T[c.st][1]}">${T[c.st][0]} ${esc(c.why)}</b></div>`).join('');}
+ return h+'<div class="mini" style="margin-top:8px">Yalnız gönüllüler kurucu üye olur; davet bedelsizdir, Etki kuruluş anında bir kez ödenir. Üye olmayanlar sonra katılabilir.</div>';
+};
+UI.dipHubOpen=function(){const p=$('diploPane');return !!p&&p.classList.contains('show')&&p._surfaceKey==='dipHub';};
+UI.dipHub=function(tab,automatic=false){
+ if(tab)this._dipTab=tab;const t=this._dipTab||'isler',e=G.p,T={isler:['Açık İşler',this.dipHubJobs],teklif:['Teklifler',this.dipHubOffers],yetki:['Yetki ve Gerekçeler',this.dipHubRights]};
+ if(!automatic){DiplomaticInbox.sync();this.globalCur=null;}
+ const h=`<div class="dpBox dipHub"><div class="dpHd"><span>⚖ GELİŞMİŞ DİPLOMASİ</span><button class="riX" data-a="closeDiplo" aria-label="Kapat">✕</button></div>
+  <div class="dipTabs" role="tablist">${Object.keys(T).map(k=>`<button class="abtn ${k===t?'pri':''}" role="tab" aria-selected="${k===t}" data-a="dipHubTab" data-x="${k}">${T[k][0]}</button>`).join('')}</div><div class="dpBody" data-tab="${t}">${T[t][1].call(this,e)}</div></div>`;
+ this.surfaceRender($('diploPane'),h,'dipHub',automatic);$('diploPane').classList.add('show');
+};
+UI.dipGo=function(a,x,text,pri){return `<button class="abtn ${pri?'pri':''}" data-a="${a}"${x===undefined?'':` data-x="${esc(String(x))}"`}>${esc(text)}</button>`;};
+UI.dipHubJobs=function(e){
+ const rows=[],row=(k,text,btn)=>rows.push(`<div class="dipRow" data-kind="${k}"><span>${esc(text)}</span>${btn}</div>`),call=councilCallOf(e.id);
+ if(call&&!call.x&&!councilExists()){const q=canFoundCouncil(e);row('konsey','Konsey davetin açık · gönüllü '+q.have+' / 2'+(q.ok?' · kurabilirsin':''),this.dipGo('cncPane',undefined,'KONSEYE GİT',q.ok));}
+ if(cultureOn())for(const j of cultureView(e).jobs){const n=CULTURE_BY_ID.get(j.id);if(n.tree==='diplomasi')row('kultur','Benimseniyor: '+n.n+' · '+this.cultureLeft(j.id)+' ay',this.dipGo('cultureOpen',j.id,'KÜLTÜR'));}
+ for(const w of warPrepareView(e))if(w.owner===e.id&&w.state==='pending')row('savas','Savaş hazırlığı sürüyor · '+(G.emps[w.target]?.name||'?'),this.dipGo('activeWars',undefined,'SAVAŞ MERKEZİ'));
+ for(const it of this.fedPendingItems(typeof findFed==='function'?findFed(e):null))row('fed',it.text,this.dipGo('fedPane',undefined,'FEDERASYON'));
+ return rows.join('')||'<div class="empty">Bekleyen diplomatik işin yok.</div>';
+};
+UI.dipHubOffers=function(){
+ const list=DiplomaticInbox.state().records.filter(r=>r.status==='pending'&&r.expires>G.day).slice(-40).reverse();
+ return this.councilInvitesHtml()+(list.map(r=>`<div class="dipRow" data-rec="${r.id}"><span><b>${esc(r.title)}</b><br><i class="mini">${esc(r.name)} · ${Math.max(0,Math.ceil(r.expires-G.day))} gün</i></span>${this.dipGo('diplomaticRecord',r.id,'İNCELE',true)}</div>`).join('')||'<div class="empty">Yanıt bekleyen teklif yok.</div>')+
+  `<div class="act2">${this.dipGo('diplomaticInbox',undefined,'GELEN KUTUSU')}${this.dipGo('diploPane',undefined,'DİPLOMASİ')}</div>`;
+};
+UI.dipHubRights=function(e){
+ let h='<div class="ph">GALAKTİK KONSEY</div>';
+ if(councilExists())h+=`<div class="row"><span>${esc(G.council.name)}</span><b>${inCouncil(e)?'Üyesin':'Üye değilsin'}</b></div>`;
+ else h+=G.cfg?.council==='kapali'?'<div class="mini">Bu galakside Konsey devre dışı.</div>':this.councilGateHtml(e,false);
+ h+=`<div class="act2">${this.dipGo('cncPane',undefined,'🌐 KONSEYİ AÇ',!councilExists()&&canFoundCouncil(e).ok)}${cultureOn()?this.dipGo('cultureOpen','D0','❂ DİPLOMATİK KURUMLAR'):''}</div>`;
+ if(cultureOn()){const st=cultureView(e),own=CULTURE_NODES.filter(n=>n.tree==='diplomasi'&&st.done.includes(n.id));if(own.length)h+='<div class="ph">DİPLOMASİ KÜLTÜRÜN</div>'+own.map(n=>`<div class="dipRow"><span>${esc(n.n)}</span>${this.dipGo('cultureOpen',n.id,'KOMUTLAR')}</div>`).join('');}
+ const day=Math.floor(G.day);
+ if(this._dipJust?.day!==day||this._dipJust.world!==G.emps)this._dipJust={day,world:G.emps,rows:warPure(()=>G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]).map(o=>[o.name,warJustifications(e,o)]).filter(r=>r[1].length))};
+ h+='<div class="ph">SAVAŞ GEREKÇELERİN</div>'+(this._dipJust.rows.map(([n,l])=>`<div class="row dipJust"><span>${esc(n)}</span><b>${esc(l.map(j=>j.n).join(' · '))}</b></div>`).join('')||'<div class="mini">Kayıtlı gerekçen yok.</div>');
+ return h;
+};
+(function(){const act0=UI.act;UI.act=function(a,x){
+ if(a==='dipHub'){if(typeof closeAllGroups==='function')closeAllGroups();this.dipHub('isler');return;}
+ if(a==='dipHubTab'){this.dipHub(String(x));return;}
+ return act0.apply(this,arguments);};})();
+/* END KÜLTÜR-V3-KALİTE.1A */
