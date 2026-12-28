@@ -1,0 +1,15 @@
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+sp-davet3 | GEÇEN: 6 KALAN: 0 | 0
+sp-b2 | GEÇEN: 14 KALAN: 0 | 0
+sp-b1 | GEÇEN: 10 KALAN: 0 | 0
+sp-liman | GEÇEN: 27 KALAN: 0 NOT RUN: 0 | 0
+sp-ticaret | GEÇEN: 27 KALAN: 0 | 0
+sp-koal | GEÇEN: 5 KALAN: 0 | 0
+sp-davet0 | GEÇEN: 12 KALAN: 0 | 0
+sp-destek | GEÇEN: 9 KALAN: 0 | 0
+mp-DU | GEÇEN: 4 KALAN: 0 | 0
+mp-DP | GEÇEN: 4 KALAN: 0 | 0
+mp-Q | GEÇEN: 8 KALAN: 0 | 0
+mp-KV | GEÇEN: 11 KALAN: 1 | 1
+mp-TZ | GEÇEN: 8 KALAN: 0 | 0
+mp-KV yeniden (düzenek düzeltmesi sonrası) | GEÇEN: 12 KALAN: 0

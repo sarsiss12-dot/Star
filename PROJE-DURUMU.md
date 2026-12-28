@@ -1,8 +1,12 @@
 # STARS — Güncel proje durumu
 
-Son güncelleme 2026-12-27. Depo `sarsiss12-dot/Star`.
+Son güncelleme 2026-12-28. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — SAVAŞ-DAVET-PAKT.0
+## Güncel geliştirme adayı — KÜLTÜR-V3-BOYUTSAL.3
+
+Taslak PR #144, #143 dalını (`codex/stars-savas-davet-pakt0`) hedefliyor. Kalıcı portallar filo rotasında, takviyede, yapay zekâ kararında ve ticaret konvoyunda gerçek 1 günlük bacak olarak kullanılıyor; oyuncu tercihi varsayılan kapalı. Toplu savaş davetinde sabit sınır yok. Askerî ikmal portaldan geçmiyor. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ doğal oyunda portal kurmuyor, eşikler ve saha açık. [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL3-SONUC.md) · [Devir](reports/codex/KULTUR-V3-BOYUTSAL3-DEVIR.md)
+
+## Önceki geliştirme adayı — SAVAŞ-DAVET-PAKT.0
 
 Taslak PR #143, #142 dalını (`codex/stars-kultur-v3-boyutsal2`) hedefliyor. Hedefle saldırmazlık paktı olan devletler açık ihlal şartıyla savaşa davet edilebiliyor; ceza yalnız gerçek girişte ve bir kez. İki savaş ekranında tek onaylı toplu davet var. Kültür kapalıyken de geçerli. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ bedelleri ve saha açık. [Sonuç](reports/codex/SAVAS-DAVET-PAKT0-SONUC.md) · [Devir](reports/codex/SAVAS-DAVET-PAKT0-DEVIR.md)
 

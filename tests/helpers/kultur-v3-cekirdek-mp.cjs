@@ -94,7 +94,7 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   await tap(h,'#mp1Btn');await wait(h,()=>MP1Host.screen==='menu');
   await tap(h,'[data-m="saves"][data-mode="resume"]');await wait(h,()=>document.querySelector('#mp1 [data-save]'));
   await tap(h,'#mp1 [data-save] [data-m="resume"]');await wait(h,()=>document.getElementById('mp1Sheet'));
-  await tap(h,'#mp1Sheet [data-m="sheetOk"]');await wait(h,()=>MP1Host.lobby?.phase==='resume');
+  await tap(h,'#mp1Sheet [data-m="sheetOk"]');await wait(h,()=>MP1Host.lobby?.phase==='resume').catch(async e=>{throw Error(label+' kayıt açılmadı: '+await h.evaluate(()=>JSON.stringify([typeof saveLoadReject==='function'?saveLoadReject():null,document.getElementById('mp1')?.innerText.slice(0,500),document.getElementById('mp1Sheet')?.innerText.slice(0,400)])));});
   const code=await h.evaluate(()=>MP1Host.code);assert.notEqual(code,oldCode);setCode(code);
   await h.evaluate(CANON);await h.evaluate(HOSTLIB);
   for(const [i,n] of ['B','C'].entries()){const p=pg[n];await p.goto(origin[n]+'/mp/play?code='+code);
@@ -239,6 +239,8 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
  if(process.env.MP8_KV_P3==='1')await test('KV13 · portallı rota ve konvoy: kültürsüz C tercihi gerçek düğmeyle açar, rota çizilir, filo geçer; B masadan portallı yük gönderir, yoldaki tercihi düğmeyle değiştirir; kopma ve yeni odada tek teslim; yetkisiz / yinelenen emir ve sızıntı yok',async()=>{
   const fx=await Hp().evaluate(([b,c])=>{UI.setSpeed(0);G.cfg.randomEvents=false;const e=G.emps[b],z=G.emps[c],h=G.sys[e.home],t=G.sys[z.home],ai=G.emps.filter(o=>o.ai&&!o.dead&&!o.wild&&!o.crisisSide);
    for(const [x,y] of [[e,z],[z,e]]){const s=G.sys[x.home];s.planets.find(p=>p.owner===x.id&&p.col).col.b.liman=20;s.cr=0;Object.assign(x.res,{min:5000,ene:5000,yiy:5000,ala:5000,tuk:5000,etk:500});x.war={};x.embargo={};x.pact={};(x.contact||(x.contact={}))[y.id]=true;(x.intel||(x.intel={}))[y.id]=2;(x.passage||(x.passage={}))[y.id]=true;if(!s.seen.includes(y.id))s.seen.push(y.id);}
+   /* harita aşağıda değişir; KV11'in bitmiş boyutsal kaydı bedelini haritadan yeniden hesaplar, bu yüzden düzenekten çıkarılır (oyunda sistemler yer değiştirmez) */
+   if(G.commerce){const d=G.commerce.contracts.filter(k=>k.legs.some(l=>l.dim)).map(k=>k.id);if(G.commerce.convoys.some(v=>d.includes(v.contract)&&!Commerce.terminal(v)))throw Error('KV11 seferi sürüyor');G.commerce.contracts=G.commerce.contracts.filter(k=>!d.includes(k.id));G.commerce.convoys=G.commerce.convoys.filter(v=>!d.includes(v.contract));}
    /* tek uzun hat; portalı bir AI kurmuş gibi kanonik listeye yazılır (gerçek AI kuruluşu Node A1) */
    for(const s of G.sys)if(s!==h&&s!==t)s.lanes=s.lanes.filter(i=>i!==t.id);t.lanes=[h.id];if(!h.lanes.includes(t.id))h.lanes=h.lanes.concat(t.id);t.x=h.x+(h.x>G.W/2?-540:540);t.y=h.y;G.fleets=G.fleets.filter(f=>!G.emps[f.e]?.wild);G.raids={};delete e.culture;
    const n=(G.portals||(G.portals=[])).length+1;G.portals.push({id:n,a:Math.min(h.id,t.id),b:Math.max(h.id,t.id),d:Math.floor(G.day)});
