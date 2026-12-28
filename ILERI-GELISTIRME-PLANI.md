@@ -1,4 +1,4 @@
-# Güncel yol planı — 27 Aralık 2026
+# Güncel yol planı — 28 Aralık 2026
 
 Kanonik son uygulama: SAVAŞ-DAVET-PAKT.0, `codex/stars-savas-davet-pakt0` (taslak [PR #143](https://github.com/sarsiss12-dot/Star/pull/143), #142 üstünde). Kültür tarafında son uygulama KÜLTÜR-V3-BOYUTSAL.2 ([PR #142](https://github.com/sarsiss12-dot/Star/pull/142)). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel**. Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
 
@@ -10,8 +10,8 @@ Kanonik son uygulama: SAVAŞ-DAVET-PAKT.0, `codex/stars-savas-davet-pakt0` (tasl
 | Bitti (kısmen) | KÜLTÜR-V3-KALİTE.0/.1: ET2 tedarik, liman imtiyazı, Ticaret Merkezi, tüm dalların denetimi | #139–140; gerçek aracılık var, AI fiyat dengesi ve ET3 maddi sigorta açık |
 | Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.1 / P1: BB2 tek seferlik boyutsal sevkiyat | #141, gerçek tek teslim ve MP/kayıt testleri geçti; 2 D, 12 gün/D ve geçici bedel, BB3 sivil menzili ve süre dengesi açık |
 | Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.2 / P2: Kalıcı Portal Gemisi (BB4) | [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md). Gemi, 45 gün hazırlık, tek tüketim, kalıcı kamusal çift, elle geçiş, harita, kayıt ve MP çalışıyor. Bedel, süre ve doğal denge geçici; rota, AI ve konvoy P3'te |
-| Bitti (kısmen) | SAVAŞ-DAVET-PAKT.0: riskli savaş davetleri ve toplu davet | [Sonuç](reports/codex/SAVAS-DAVET-PAKT0-SONUC.md), taslak [PR #143](https://github.com/sarsiss12-dot/Star/pull/143). Paktlı devlete açık ihlal şartlı davet, tek onay ekranı, AI kararı, kayıt ve MP çalışıyor. AI bedelleri geçici; doğal oyunda kabul görülmedi, saha açık |
-| **1 — Sırada** | **KÜLTÜR-V3-BOYUTSAL.3 / P3: portalların rota ağına, AI ve konvoylara entegrasyonu** | Opt-in `Portalları kullan`, gerçek yol bulma ve teslim, AI kararları, çok sayıda portal stresi; 1/10/50 çift. |
+| Bitti (kısmen) | SAVAŞ-DAVET-PAKT.0: riskli savaş davetleri ve toplu davet | [Sonuç](reports/codex/SAVAS-DAVET-PAKT0-SONUC.md), taslak [PR #143](https://github.com/sarsiss12-dot/Star/pull/143). Paktlı devlete açık ihlal şartlı davet, tek onay ekranı, AI kararı, kayıt ve MP çalışıyor. AI bedelleri geçici; doğal oyunda kabul görülmedi, saha açık. İlan öncesinde 8 davet sınırı ve 16 kayıt satırı sınırı P3-A'da düzeltilecek. |
+| **1 — Sırada** | **KÜLTÜR-V3-BOYUTSAL.3 / P3: portalların rota ağına, AI ve konvoylara entegrasyonu** | [Görev hazır](reports/codex/KULTUR-V3-BOYUTSAL3-GOREV.md), uygulama bekliyor. A: toplu davet sınırı; B: opt-in `Portalları kullan` ve gerçek filo rotası; C: AI kullanım ve üretim; D: konvoylar ve teslim. 1/10/50 portal çifti stres testi (oyun limiti değil); askerî ikmal ve portal savunma tasarımı daha sonra. |
 | 2 | Ekonomi kalite devamı | ET3 gerçek maddi sigorta, aracılıkta kıtlığa göre AI fiyat/risk, ET0–2 kullanım kalitesi, EF üretim getirisi; BB2 süre/bedel ve düzenli/yurt içi taşıma ayrı ölçüm. |
 | 3 | Diğer normal kültür yetenekleri ve zayıf etkiler | DH3 için gerçek AI kültür teklifi; SH3 için konvoy karşılığı; Egzotik/Filo alan kontrolü, temel bilgi düğümleri, üretim kapasitesi, drone dengesi. Kilidi yalnız gerçek etkide aç. |
 | 4 | Kalan 12 nihai güç | ET4/EF4, Titan, Kale, Tekillik, Leviathan, Yörünge Uygarlığı, Mega Endüstri, diplomasi ve istihbarat zirveleri. Paketlere böl, gerçek farklı oynanış ve karşı hamle. |
