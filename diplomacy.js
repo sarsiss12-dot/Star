@@ -11339,7 +11339,7 @@ function fedExternalWarRows(sponsor,ref,target=null){
 
 function warPreparationsValid(rows){
  if(!Array.isArray(rows)||rows.length>64)return false;const ids=new Set();
- for(const p of rows){if(!p||!Number.isSafeInteger(p.id)||p.id<1||ids.has(p.id)||!G.emps[p.owner]||!G.emps[p.target]||p.owner===p.target||!Object.hasOwn(WAR_GOALS,p.goal)||!['pending','cancelled','launched'].includes(p.state)||!Number.isFinite(p.opened)||!Number.isFinite(p.expires)||p.opened<0||p.expires<=p.opened||!Array.isArray(p.commitments)||p.commitments.length>8||!warCoalitionFieldsValid(p))return false;ids.add(p.id);
+ for(const p of rows){if(!p||!Number.isSafeInteger(p.id)||p.id<1||ids.has(p.id)||!G.emps[p.owner]||!G.emps[p.target]||p.owner===p.target||!Object.hasOwn(WAR_GOALS,p.goal)||!['pending','cancelled','launched'].includes(p.state)||!Number.isFinite(p.opened)||!Number.isFinite(p.expires)||p.opened<0||p.expires<=p.opened||!Array.isArray(p.commitments)||p.commitments.length>G.emps.length||!warCoalitionFieldsValid(p))return false;ids.add(p.id);   /* KÜLTÜR-V3-BOYUTSAL.3 A: üst sınır galaksideki devlet sayısı (üyeler aşağıda benzersiz) */
   const members=new Set();for(const c of p.commitments){const n=encodeOffer(c.terms),j=n&&n.give.concat(n.want).filter(i=>i.t==='warJoin');if(!n||!G.emps[n.from]||!G.emps[n.to]||!['accepted','applied','withdrawn'].includes(c.state)||!Number.isFinite(c.at)||j.length!==1||j[0].plan!==p.id||j[0].target!==p.target||j[0].front!==undefined||(n.give.includes(j[0])?n.from:n.to)!==c.member||(n.give.includes(j[0])?n.to:n.from)!==p.owner||n.give.concat(n.want).some(i=>!['res','passage','warJoin'].includes(i.t)||i.t==='res'&&(!RES[i.r]||!Number.isFinite(i.v)||i.v<=0||i.v>DEAL_AMOUNT_LIMIT))||!G.emps[c.member]||members.has(c.member)||![n.from,n.to].includes(p.owner)||![n.from,n.to].includes(c.member))return false;members.add(c.member);}
  }return true;
 }
@@ -11355,7 +11355,7 @@ function warPrepareAccept(norm,archived){
  if(G._sideBuf)return false;const n=encodeOffer(sealWarSupportOffer(norm)),joins=n.give.concat(n.want).filter(x=>x.t==='warJoin'),j=joins[0],p=j&&warPreparation(j.plan);
  if(joins.length!==1||!p||n.give.concat(n.want).some(x=>!['res','passage','warJoin'].includes(x.t)))return false;
  const member=n.give.includes(j)?n.from:n.to; // encodeOffer allocates lists, j is an exact member of them
- if(p.owner===(member)||![n.from,n.to].includes(p.owner)||p.commitments.some(c=>c.member===member&&c.state!=='withdrawn'&&!warCommitStale(p,c))||p.commitments.filter(c=>c.member!==member).length>=8)return false;
+ if(p.owner===(member)||![n.from,n.to].includes(p.owner)||p.commitments.some(c=>c.member===member&&c.state!=='withdrawn'&&!warCommitStale(p,c)))return false;
  if(p.invites&&p.invites.some(v=>v.member===member&&v.state==='closed'&&!p.invites.some(w=>w.member===member&&w.at>v.at)))return false;   /* WAR-COALITION.0: koşulları değişen davet eski şartla kabul edilemez */
  const invite=warInviteLast(p,member);
  if(invite?.roster&&invite.roster!==warPrepRoster(p))return false;
@@ -12067,13 +12067,14 @@ function warCoalitionFieldsValid(p){
  if(p.opts!==undefined&&(!p.opts||typeof p.opts!=='object'||(p.goal==='fetih'?!(warFetihTargetsValid(p.opts.targets)&&p.opts.targets.every(id=>G.sys[id])):p.goal==='boyun'?!warVassalGoalTerms(p.opts.vtype,p.opts.war):true)))return false;
  if(p.commitments.some(c=>!warRosterFieldValid(c.roster)||c.sig!==undefined&&(typeof c.sig!=='string'||c.sig.length>2600)))return false;
  if(p.invites===undefined)return true;
- return Array.isArray(p.invites)&&p.invites.length<=16&&p.invites.every(v=>v&&G.emps[v.member]&&v.member!==p.owner&&['pending','accepted','countered','rejected','expired','closed'].includes(v.state)&&Number.isFinite(v.at)&&Number.isFinite(v.expires)&&warRosterFieldValid(v.roster)&&(v.why===undefined||typeof v.why==='string'&&v.why.length<=300)&&(v.counter===undefined||!!encodeOffer(v.counter))&&(v.terms===undefined||!!encodeOffer(v.terms))&&(v.offer===undefined||v.offer===null||Number.isSafeInteger(v.offer)));
+ return Array.isArray(p.invites)&&p.invites.length<=Math.max(16,G.emps.length)&&p.invites.every(v=>v&&G.emps[v.member]&&v.member!==p.owner&&['pending','accepted','countered','rejected','expired','closed'].includes(v.state)&&Number.isFinite(v.at)&&Number.isFinite(v.expires)&&warRosterFieldValid(v.roster)&&(v.why===undefined||typeof v.why==='string'&&v.why.length<=300)&&(v.counter===undefined||!!encodeOffer(v.counter))&&(v.terms===undefined||!!encodeOffer(v.terms))&&(v.offer===undefined||v.offer===null||Number.isSafeInteger(v.offer)));
 }
 function warInviteState(p,v){return ['pending','countered'].includes(v.state)&&G.day>=v.expires?'expired':v.state;}
 function warInviteLast(p,member){const r=(p.invites||[]).filter(v=>v.member===member);return r[r.length-1]||null;}
 function warInviteAdd(p,v){
  const rows=(p.invites||[]).filter(x=>x.member!==v.member);rows.push(v);
- while(rows.length>16){const i=rows.findIndex(x=>!['pending','countered'].includes(warInviteState(p,x)));rows.splice(i>=0?i:0,1);}
+ /* KÜLTÜR-V3-BOYUTSAL.3 A: üye başına tek satır; 16 yalnız geçmiş budama eşiği. Bekleyen, karşı teklifli ve kabul edilmiş kayıt hiç düşmez. */
+ while(rows.length>16){const i=rows.findIndex(x=>!['pending','countered','accepted'].includes(warInviteState(p,x)));if(i<0)break;rows.splice(i,1);}
  p.invites=rows;return v;
 }
 function warInviteMark(p,member,state,why){const v=p&&p.invites&&warInviteLast(p,member);if(!v)return;v.state=state;v.at=G.day;if(why)v.why=String(why).slice(0,300);else if(state==='accepted')delete v.why;if(state!=='countered')delete v.counter;}
@@ -12094,7 +12095,7 @@ function warCoalitionQuote(e,id){
  }
  const totals=list=>{const sums=new Map(),add=(id,r,n)=>{const k=id+':'+r;sums.set(k,(sums.get(k)||0)+n);};add(e.id,'etk',preview.cost);
   for(const {q} of list){for(const [id,items]of[[q.norm.from,q.norm.effectiveGive],[q.norm.to,q.norm.effectiveWant]])for(const i of items)if(i.t==='res')add(id,i.r,i.v);add(q.norm.from,'etk',q.cost);}return sums;};
- for(let guard=0;guard<9;guard++){const sums=totals(valid),short=[...sums].find(([k,n])=>(G.emps[+k.split(':')[0]].res[k.split(':')[1]]||0)<n);if(!short)break;
+ for(let guard=valid.length;guard>=0;guard--){const sums=totals(valid),short=[...sums].find(([k,n])=>(G.emps[+k.split(':')[0]].res[k.split(':')[1]]||0)<n);if(!short)break;
   const who=+short[0].split(':')[0];if(who===e.id)return no('Toplam bedel için kaynağın yetersiz ('+(RES[short[0].split(':')[1]]?.n||short[0].split(':')[1])+')');
   invalid.push({member:who,why:'Taahhüt ettiği kaynak artık yetmiyor'});valid=valid.filter(v=>v.c.member!==who);}
  const own={};for(const [k,n] of totals(valid)){const [id,r]=k.split(':');if(+id===e.id)own[r]=Math.round(n);}
@@ -12136,9 +12137,8 @@ function warInviteShort(e,p,list){
 }
 function warCoalitionInvite(e,id,list,hooks={}){
  const p=warPreparation(id);if(!p||p.owner!==e.id||warPreparationState(p)!=='pending')return {ok:false,why:'Hazırlık açık değil veya yetkin yok'};
- if(!Array.isArray(list)||!list.length||list.length>8||new Set(list.map(x=>x&&x.member)).size!==list.length)return {ok:false,why:'1–8 farklı devlet seç'};
+ if(!Array.isArray(list)||!list.length||list.length>G.emps.length||new Set(list.map(x=>x&&x.member)).size!==list.length)return {ok:false,why:'Her devleti bir kez olmak üzere en az bir devlet seç'};
  const busy=()=>new Set([...p.commitments.filter(c=>c.state==='accepted'&&!warCommitStale(p,c)).map(c=>c.member),...(p.invites||[]).filter(v=>['pending','countered'].includes(warInviteState(p,v))).map(v=>v.member)]);
- if(new Set([...busy(),...list.map(x=>x.member)]).size>8)return {ok:false,why:'Bir hazırlıkta en çok 8 destekçi / bekleyen davet'};
  /* SAVAŞ-DAVET-PAKT.0: açık kabul + bekleyen davet + yeni liste vaatlerinin toplamı stoktan fazlaysa hiçbiri gönderilmez (yarım, sessiz gönderim yok) */
  const over=warInviteShort(e,p,list);if(over)return {ok:false,why:over};
  const out=[],roster=warPrepRoster(p);
@@ -12219,8 +12219,37 @@ function warCoalitionView(e,targetId,goal,opts){
   const preview=warDeclarationPreview(e,target,g,o);
   if(!p&&opts&&!o){preview.blockers.push('Geçersiz savaş hedefi seçimi');preview.ok=false;}   /* geçersiz seçim sessizce hedefsiz ilana dönmez */
   return {ok:true,target:targetId,goal:g,opts:o,preview,prep:p?warPrepareView(e).find(x=>x.id===p.id):null,quote:p?warCoalitionQuote(e,p.id):null,
-   candidates:warCoalitionCandidates(e,target,p,preview),externalFeds:fedExternalWarRows(e,p?{plan:p.id}:null,target),limit:8,pledged:warInvitePledged(e,p),council:councilBlocksWar(e,target),day:Math.floor(G.day)};
+   candidates:warCoalitionCandidates(e,target,p,preview),externalFeds:fedExternalWarRows(e,p?{plan:p.id}:null,target),pledged:warInvitePledged(e,p),council:councilBlocksWar(e,target),day:Math.floor(G.day)};
  }));
+}
+/* ═══ KÜLTÜR-V3-BOYUTSAL.3 A — uzun davet listesi ═══
+   Davet sayısını yalnız galaksideki uygun devlet sayısı sınırlar. Ağda uzun liste kısa metne paketlenir (misafir çerçevesi 8192 karakter değişmez):
+   "üye:bayrak:öğe,öğe" satırları ';' ile; bayrak n = pakt ihlali şartı, a = ittifak bozma şartı; öğe "min500" ya da "gec" (geçiş izni). */
+function warInvitePack(list){return list.map(x=>x.member+':'+(x.breakNap?'n':'')+(x.breakAlly?'a':'')+':'+(x.give||[]).map(i=>i.t==='passage'?'gec':i.r+i.v).join(',')).join(';');}
+function warInviteUnpack(text){
+ if(typeof text!=='string'||!text||text.length>7000)return null;const out=[];
+ for(const row of text.split(';')){const m=/^(\d{1,2}):(n?a?):((?:gec|[a-z]{3}\d{1,8})(?:,(?:gec|[a-z]{3}\d{1,8}))*)?$/.exec(row);if(!m)return null;
+  out.push({member:+m[1],...(m[2].includes('a')?{breakAlly:true}:{}),...(m[2].includes('n')?{breakNap:true}:{}),...(m[3]?{give:m[3].split(',').map(i=>i==='gec'?{t:'passage'}:{t:'res',r:i.slice(0,3),v:+i.slice(3)})}:{})});}
+ return out;
+}
+/* Süren cephe için aday satırları (salt okuma): tek tek warSupportOptions sorgusu yerine tek okuma. */
+function warFrontSupportRows(e,front){
+ const f=(G.warLedger?.fronts||[]).find(f=>f.id===front&&f.ended===null&&f.sides.includes(e.id));if(!f)return [];
+ const target=f.sides.find(id=>id!==e.id),en=G.emps[target];if(!en||en.dead)return [];
+ return G.emps.filter(o=>o!==e&&o!==en&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]).map(o=>{const g=warSupportGate(o,e,warJoinTerm(o,{t:'warJoin',front,target}));
+  return {id:o.id,ok:!!g.ok,why:g.ok?'':String(g.why||''),...warNapRow(g,e,o,en)};});
+}
+/* Süren cepheye toplu destek daveti: liste ve toplam vaat önce bütünüyle denetlenir, sonra her adaya ayrı teklif gider (send = mevcut tekli teklif yolu). */
+function warSupportInviteAll(e,c,send){
+ const f=(G.warLedger?.fronts||[]).find(f=>f.id===c.front&&f.ended===null&&f.sides.includes(e.id)&&f.sides.includes(c.target)&&c.target!==e.id);
+ if(!f)return {ok:false,why:'Bu cephe artık açık değil'};
+ const list=c.members;if(!Array.isArray(list)||!list.length||list.length>G.emps.length||new Set(list).size!==list.length)return {ok:false,why:'Her devleti bir kez olmak üzere en az bir devlet seç'};
+ const give=c.give||[],nap=new Set(c.nap||[]),open=c.pledged||{};
+ for(const i of give)if(i.t==='res'&&i.v*list.length+(open[i.r]||0)>(e.res[i.r]||0))return {ok:false,why:'Toplam vaat stoğunu aşıyor: '+(i.v*list.length+(open[i.r]||0))+' '+(RES[i.r]?.n||i.r)+' vaat, '+Math.floor(e.res[i.r]||0)+' stok. Davet gönderilmedi; vaadi azalt veya aday çıkar'};
+ return {ok:true,results:list.map(id=>{const m=G.emps[id],it={t:'warJoin',front:c.front,target:c.target,...(nap.has(id)?{breakNap:true}:{})};
+  if(!m||m===e||m.id===c.target||m.dead||m.wild||!e.contact[m.id])return {member:id,ok:false,why:'Geçerli temaslı devlet değil'};
+  const g=warSupportGate(m,e,it);if(!g.ok)return {member:id,ok:false,why:String(g.why||'Uygun değil')};
+  return {member:id,...send(m,give.map(i=>({...i})),[it])};})};
 }
 /* Ortak komut uygulayıcı: tek oyunculu arayüz, host (MP1Host.local) ve mp-core aynı işlevi çağırır. Biçim {ok,extra|why}. */
 function warCoalOpts(c){return c.goal==='fetih'?(Array.isArray(c.targets)?{targets:c.targets.slice()}:null):c.goal==='boyun'?{vtype:c.vtype,war:c.war}:null;}
@@ -12242,7 +12271,9 @@ function warCoalitionCommand(e,c,hooks={}){
  if(c.kind==='warInvite'){
   const opts=warCoalOpts(c);let p=warCoalitionPending(e,c.target);
   if(!p){const over=Array.isArray(c.list)&&warInviteShort(e,{id:0,target:c.target,commitments:[]},c.list);if(over)return fail({why:over});   /* SAVAŞ-DAVET-PAKT.0: reddedilen toplu gönderim boş hazırlık bırakmaz */
-   const r=warPrepareCreate(e,c.target,c.goal,opts);if(!r.ok)return fail(r);p=warPreparation(r.id);}
+   const led=G.warLedger,had=led?.preparations,r=warPrepareCreate(e,c.target,c.goal,opts);if(!r.ok)return fail(r);p=warPreparation(r.id);
+   const first=warCoalitionInvite(e,p.id,c.list,hooks);if(first.ok)return {ok:true,extra:{plan:p.id,results:first.results}};
+   if(!led)delete G.warLedger;else if(had)led.preparations=had;else delete led.preparations;return fail(first);}   /* KÜLTÜR-V3-BOYUTSAL.3 A: reddedilen liste boş hazırlık bırakmaz */
   else if(opts){const u=warPrepareUpdate(e,p.id,c.goal,opts);if(!u.ok)return fail(u);}
   const r=warCoalitionInvite(e,p.id,c.list,hooks);return r.ok?{ok:true,extra:{plan:p.id,results:r.results}}:fail(r);
  }

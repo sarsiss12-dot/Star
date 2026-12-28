@@ -945,9 +945,21 @@ function createHost(opts){
        deposundan (dipSend) gider ve gerçek gelen kutusu kartı olur; kabulü executeDeal → warPrepareAccept. Görünüm yalnız hazırlığın sahibine. */
     warCoalition:{ro:true,keys:['kind','target','goal','targets','vtype','war'],check:c=>int(c.target,0,63)&&(c.goal===undefined||WAR_GOAL_MAIN.includes(c.goal))&&coalOptsOk(c),locate:()=>({}),
       why:(e,at,c)=>{const t=G.emps[c.target];return !t||t===e||!e.contact[t.id]?'no-target':null;},roots:()=>[],apply(e,at,c){return pure(()=>warCoalitionCommand(e,{...c,kind:'warCoalition'}));}},
-    warInvite:{keys:['kind','target','goal','targets','vtype','war','list'],check:c=>int(c.target,0,63)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c)&&Array.isArray(c.list)&&c.list.length>=1&&c.list.length<=8&&c.list.every(x=>plain(x)&&onlyKeys(x,['member','give','want','breakAlly','breakNap'])&&(x.breakAlly===undefined||x.breakAlly===true)&&(x.breakNap===undefined||x.breakNap===true)&&int(x.member,0,63)&&(x.give===undefined||coalTermsOk(x.give))&&(x.want===undefined||coalTermsOk(x.want))),locate:()=>({}),
+    warInvite:{keys:['kind','target','goal','targets','vtype','war','list','pack'],check:c=>int(c.target,0,63)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c)&&(c.list===undefined||c.pack===undefined)&&coalListOk(coalListOf(c)),locate:()=>({}),
       why:(e,at,c)=>{const t=G.emps[c.target];return !t||t===e||!e.contact[t.id]?'no-target':null;},roots:()=>[],
-      apply(e,at,c){return warCoalitionCommand(e,c,{human:(m,o0)=>{const o=warTermsPublic(o0);if(D.offers.filter(r=>r.status==='pending'&&r.from===e.id).length>=DIP_PENDING_OUT)return {ok:false,why:'Bekleyen teklif sınırı'};const r=dipSend(e,m,dipItems(o.give),dipItems(o.want),null);return r&&r.ok?{ok:true,offer:r.extra&&r.extra.offer}:{ok:false,why:'Teklif gönderilemedi'};}});}},
+      apply(e,at,c0){const {pack,...rest}=c0,c={...rest,list:coalListOf(c0)};return warCoalitionCommand(e,c,{human:(m,o0)=>{const o=warTermsPublic(o0);if(D.offers.filter(r=>r.status==='pending'&&r.from===e.id).length>=DIP_PENDING_OUT)return {ok:false,why:'Bekleyen teklif sınırı'};const r=dipSend(e,m,dipItems(o.give),dipItems(o.want),null);return r&&r.ok?{ok:true,offer:r.extra&&r.extra.offer}:{ok:false,why:'Teklif gönderilemedi'};}});}},
+    /* KÜLTÜR-V3-BOYUTSAL.3 A: süren cepheye toplu destek — tek salt okuma + tek komut; her aday mevcut 'offer' denetiminden ve dipSend'den geçer */
+    warFrontSupport:{ro:true,keys:['kind','front'],check:c=>int(c.front,1,2147483647),locate:()=>({}),
+      why:(e,at,c)=>!warCenterIndex(e).some(f=>f.id===c.front&&f.mine&&f.ended===null)?'no-target':null,roots:()=>[],
+      apply:(e,at,c)=>({ok:true,extra:{rows:pure(()=>warFrontSupportRows(e,c.front))}})},
+    warSupportInvite:{keys:['kind','front','target','give','members','nap'],
+      check:c=>{const ids=l=>Array.isArray(l)&&l.length<=64&&l.every(x=>int(x,0,63))&&new Set(l).size===l.length;return int(c.front,1,2147483647)&&int(c.target,0,63)&&coalTermsOk(c.give)&&ids(c.members)&&c.members.length>0&&ids(c.nap)&&c.nap.every(x=>c.members.includes(x));},
+      locate:()=>({}),why:()=>null,roots:()=>[],
+      apply(e,at,c){const pledged={};for(const o of D.offers)if(o.status==='pending'&&o.from===e.id)for(const i of o.give)if(i.t==='res')pledged[i.r]=(pledged[i.r]||0)+i.v;
+        const r=warSupportInviteAll(e,{...c,pledged},(m,give,want)=>{const o={kind:'offer',to:m.id,give,want},w=dipCheck(o)?COMMANDS.offer.why(e,{},o):'bad-params';
+          if(w)return {ok:false,why:(w.detail&&w.detail.join(' · '))||(w==='too-many'?'Bekleyen teklif sınırı':w==='duplicate'?'Aynı teklif zaten bekliyor':'Teklif gönderilemedi')};
+          const s=dipSend(e,m,dipItems(give),dipItems(want),null);return s&&s.ok?{ok:true,offer:s.extra.offer,...(s.extra.ai?{ai:s.extra.ai,why:String(D.offers.find(x=>x.id===s.extra.offer)?.why||'').slice(0,200)}:{})}:{ok:false,why:'Teklif gönderilemedi'};});
+        return r.ok?{ok:true,extra:{results:r.results}}:r;}},
     warInviteReply:{keys:['kind','id','member','action'],check:c=>int(c.id,1,2147483647)&&int(c.member,0,63)&&['accept','reject'].includes(c.action),locate:()=>({}),why:()=>null,roots:()=>[],apply:(e,at,c)=>warCoalitionCommand(e,c)},
     warInviteFederation:{keys:['kind','fid','front','target','goal','targets','vtype','war'],check:c=>int(c.fid,0,2147483647)&&
       (c.front!==undefined?int(c.front,1,2147483647)&&c.target===undefined&&c.goal===undefined&&c.targets===undefined&&c.vtype===undefined&&c.war===undefined:int(c.target,0,63)&&WAR_GOAL_MAIN.includes(c.goal)&&coalOptsOk(c)),
@@ -1369,6 +1381,8 @@ function createHost(opts){
   /* WAR-COALITION.0 yardımcıları: hedef seçenekleri, şart maddeleri, MP teklifi ↔ hazırlık daveti */
   function coalOptsOk(c){return (c.targets===undefined||warFetihTargetsValid(c.targets)&&c.targets.every(id=>int(id,0,4095)))&&(c.vtype===undefined||typeof c.vtype==='string'&&has(VASSAL_TYPES,c.vtype))&&(c.war===undefined||['none','defense','all'].includes(c.war));}
   function coalOptsOf(c){return c.goal==='fetih'&&Array.isArray(c.targets)?{targets:c.targets.slice()}:c.goal==='boyun'&&c.vtype?{vtype:c.vtype,war:c.war}:null;}
+  function coalListOf(c){return c.pack===undefined?c.list:warInviteUnpack(c.pack);}
+  function coalListOk(l){return Array.isArray(l)&&l.length>=1&&l.length<=64&&l.every(x=>plain(x)&&onlyKeys(x,['member','give','want','breakAlly','breakNap'])&&(x.breakAlly===undefined||x.breakAlly===true)&&(x.breakNap===undefined||x.breakNap===true)&&int(x.member,0,63)&&(x.give===undefined||coalTermsOk(x.give))&&(x.want===undefined||coalTermsOk(x.want)));}
   function coalTermsOk(l){return Array.isArray(l)&&l.length<=6&&l.every(i=>plain(i)&&(i.t==='passage'&&onlyKeys(i,['t'])||i.t==='res'&&onlyKeys(i,['t','r','v'])&&DIP_RES.includes(i.r)&&int(i.v,1,10000000)));}
   function coalPlanOf(r){const o=dipOffer(r),j=(o.give||[]).concat(o.want||[]).find(i=>i.t==='warJoin'&&i.plan);return j?warPreparation(j.plan):null;}
   function coalMark(r,state,why,counter){const p=coalPlanOf(r);if(!p||!p.invites)return;const member=r.from===p.owner?r.to:r.from;const v=(p.invites||[]).filter(x=>x.member===member).slice(-1)[0];if(!v)return;

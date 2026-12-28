@@ -6631,7 +6631,7 @@ const UI = {
     const group=(title,items)=>`<div class="ph">${title}</div>${items.length?items.map(v=>`<div class="mini">${esc(v.name)} · ${esc(v.side==='defense'?'Hedefin yanında':'Senin yanında')} · ${esc(v.why)}</div>`).join(''):'<div class="mini">Bilinen katılımcı yok.</div>'}`;
     this.openModal(`<div class="mhd">SAVAŞ İLANI ÖNİZLEMESİ</div><div class="mbd"><div class="lead">Hedef: ${esc(p.target.name)} · ${esc(WAR_GOALS[key]?.n||'Geçersiz hedef')}</div>
       <div class="mini">Etki bedeli: ${p.cost} ◈. Son onaya kadar savaş başlamaz. İttifak tek başına otomatik savaş katılımı değildir.</div>
-      <details><summary>İsteğe bağlı: Müttefikleri savaşa çağır</summary><p class="mini">İlan sonrasında seçilenlere ayrı gönüllü destek teklifi gönderilir. Ret, ilanını geri almaz. En fazla 8 davet.</p>${G.emps.filter(e=>e.id!==G.p.id&&e.id!==id&&!e.dead&&!e.wild&&!e.crisisSide&&G.p.contact[e.id]).map(e=>`<label class="row"><span>${esc(e.name)}</span><input type="checkbox" data-war-invite="${e.id}"></label>`).join('')}</details>
+      <details><summary>İsteğe bağlı: Müttefikleri savaşa çağır</summary><p class="mini">İlan sonrasında seçilenlere ayrı gönüllü destek teklifi gönderilir. Ret, ilanını geri almaz.</p>${G.emps.filter(e=>e.id!==G.p.id&&e.id!==id&&!e.dead&&!e.wild&&!e.crisisSide&&G.p.contact[e.id]).map(e=>`<label class="row"><span>${esc(e.name)}</span><input type="checkbox" data-war-invite="${e.id}"></label>`).join('')}</details>
       ${group('KESİN KATILACAKLAR',p.certain)}${group('KOŞULLU KATILABİLECEKLER',p.conditional)}
       <div class="ph">BİLİNMEYENLER</div><div class="mini">İstihbarat kapsamı dışındaki siyasi bağlantılar ve gizli taahhütler belirlenemez. Bu bölüm gizli devlet sayısını göstermez.</div>
       ${this.warPreviewGoalHtml(p)}${p.risks.map(v=>`<div class="mini">⚠ ${esc(v)}</div>`).join('')}${p.blockers.map(v=>`<div class="mini">Engel: ${esc(v)}</div>`).join('')}
@@ -6639,7 +6639,7 @@ const UI = {
     const pending={world:G.sys,player:G.p,id,key,opts,signature:p.signature};this._warPreview=pending;
     this._hook('warFinalConfirm',()=>{
       if(this._warPreview!==pending||G.sys!==pending.world||G.p!==pending.player)return;
-      const invites=[...document.querySelectorAll('[data-war-invite]:checked')].map(e=>+e.dataset.warInvite);if(invites.length>8){say('En fazla 8 davet seç');return;}this._warInvites=invites;
+      const invites=[...document.querySelectorAll('[data-war-invite]:checked')].map(e=>+e.dataset.warInvite);this._warInvites=invites;
       this._devourPending=null;
     this._warPreview=null;const current=warDeclarationPreview(G.p,G.emps[id],key,opts);
       if(current.signature!==pending.signature||!current.ok){this.warDeclarationPreview(id,key,opts);say('Koşullar değişti; güncel önizlemeyi yeniden onayla.','war');return;}
@@ -11297,20 +11297,25 @@ UI.napYesLabel=function(offer){const c=warNapConsent(G.p,offer);return !c||!c.ac
 /* Katılım maddesi: aday hedefle paktlıysa açık ihlal şartı eklenir (misafirde bilgi host satırından gelir) */
 UI.warJoinItem=function(joiner,it){
   const e=G.emps[joiner];if(!e)return it;
-  if(typeof MP6Stars!=='undefined'&&MP6Stars.S?.started&&joiner!==G.p.id){const r=(this.dealSupportRows(e)||[]).find(r=>it.plan?r.plan===it.plan:r.front===it.front);return r&&r.breakNap?{...it,breakNap:true}:it;}
+  if(typeof MP6Stars!=='undefined'&&MP6Stars.S?.started&&joiner!==G.p.id){const f=it.front&&this.frontSupportRows?.(it.front),r=f?f.find(r=>r.id===joiner):(this.dealSupportRows(e)||[]).find(r=>it.plan?r.plan===it.plan:r.front===it.front);return r&&r.breakNap?{...it,breakNap:true}:it;}
   return warJoinTerm(e,it);
 };
 /* Tek onay ekranı: b={rows:[{id,name,breakNap,napWarn,napText,breakAlly,terms}],out:Set,left:[{name,why}],free,pledged,extra,act}. Salt gösterim; gönderim çağıranın kendi yolundan. */
 const WarBulk={
- chosen(b){return b.rows.filter(r=>!b.out.has(r.id)).slice(0,b.free);},
+ chosen(b){return b.rows.filter(r=>!b.out.has(r.id));},
+ /* KÜLTÜR-V3-BOYUTSAL.3 A: onay ekranı açıkken liste değişirse yeni / riskli hâle gelen aday kendiliğinden seçilmez, düğme yeniden beklemeye girer ve neden yazılır */
+ sync(s,rows,left){const now=new Map(rows.map(r=>[r.id,{name:r.name,k:(r.breakNap?'n':'')+(r.breakAlly?'a':'')}])),was=s.seen;s.seen=now;if(!was)return;const t=[];
+  for(const [id,r] of now){const o=was.get(id);if(!o){s.out.add(id);t.push(r.name+' artık uygun; istersen ekle');}else if(o.k!==r.k){s.out.add(id);t.push(r.name+' için şart değişti; yeniden seç');}}
+  for(const [id,r] of was)if(!now.has(id))t.push(r.name+' listeden çıktı: '+((left||[]).find(x=>x.name===r.name)?.why||'artık uygun değil'));
+  if(t.length){s.note='Liste değişti, yeniden onayla. '+t.join(' · ');s.at=Date.now();}},
  sums(b){const s={...(b.pledged||{})};for(const r of this.chosen(b))for(const i of r.terms||[])if(i.t==='res')s[i.r]=(s[i.r]||0)+i.v;return s;},
  short(b){return Object.entries(this.sums(b)).find(([r,n])=>n>(G.p.res[r]||0))||null;},
  html(b){
   const on=this.chosen(b),ids=new Set(on.map(r=>r.id)),risky=on.filter(r=>r.breakNap).length,sums=this.sums(b),short=this.short(b),names=l=>l.map(i=>dealLabel(i)).join(' · ')||'karşılıksız katılım';
-  const row=r=>{const inn=ids.has(r.id),full=!inn&&!b.out.has(r.id);
-   return `<div class="box bulkRow" data-bulk="${r.id}" data-risk="${r.breakNap?1:0}" data-on="${inn?1:0}"><div class="row"><b>${esc(r.name)}</b><button class="abtn ${inn?'pri':''}" data-a="${b.act}Pick" data-x="${r.id}" aria-pressed="${inn}">${inn?'☑ Gönder':'☐ Hariç'}</button></div><div class="mini">Vaadin: ${esc(names(r.terms||[]))}${full?' · sınır dolu, gönderilmez':''}</div>${r.breakAlly?'<div class="mini warnTxt">⚠ Hedefle ikili ittifakını bozması istenir.</div>':''}${this.risk(r)}</div>`;};
+  const row=r=>{const inn=ids.has(r.id);
+   return `<div class="box bulkRow" data-bulk="${r.id}" data-risk="${r.breakNap?1:0}" data-on="${inn?1:0}"><div class="row"><b>${esc(r.name)}</b><button class="abtn ${inn?'pri':''}" data-a="${b.act}Pick" data-x="${r.id}" aria-pressed="${inn}">${inn?'☑ Gönder':'☐ Hariç'}</button></div><div class="mini">Vaadin: ${esc(names(r.terms||[]))}</div>${r.breakAlly?'<div class="mini warnTxt">⚠ Hedefle ikili ittifakını bozması istenir.</div>':''}${this.risk(r)}</div>`;};
   const norm=b.rows.filter(r=>!r.breakNap),risk=b.rows.filter(r=>r.breakNap);
-  let h=`<section class="box bulkHead"><b>TOPLU DAVET ONAYI · ${on.length} devlet</b><div class="mini">${on.length-risky} normal · ${risky} pakt ihlali riskli. Her devlete ayrı teklif gider ve her biri kendi kararını verir. Göndermek kabul, savaş, ödeme veya pakt bozma değildir.</div>${b.free<b.rows.length?`<div class="mini warnTxt">En çok ${b.free} yeni davet gönderilebilir.</div>`:''}</section>${b.extra||''}`;
+  let h=`<section class="box bulkHead"><b>TOPLU DAVET ONAYI · ${on.length} devlet</b><div class="mini">${on.length-risky} normal · ${risky} pakt ihlali riskli. Her devlete ayrı teklif gider ve her biri kendi kararını verir. Göndermek kabul, savaş, ödeme veya pakt bozma değildir.</div>${b.note?`<div class="mini warnTxt bulkNote" role="status">${esc(b.note)}</div>`:''}</section>${b.extra||''}`;
   if(norm.length)h+='<div class="ph">NORMAL ADAYLAR</div>'+norm.map(row).join('');
   if(risk.length)h+='<div class="ph">⚠ PAKT İHLALİ RİSKLİ ADAYLAR</div>'+risk.map(row).join('');
   if(b.left&&b.left.length)h+=`<details class="dcDetails bulkLeft"><summary>Gönderilmeyecek ${b.left.length} devlet ve nedeni</summary>${b.left.map(x=>`<div class="mini">${esc(x.name)}: ${esc(x.why)}</div>`).join('')}</details>`;
@@ -11501,8 +11506,8 @@ const WarCoal={st:null,req:0,last:0,view:null,
  },
  /* SAVAŞ-DAVET-PAKT.0: toplu davet — seçilenler (ids) ya da bütün uygun adaylar tek onay ekranına gelir */
  bulkOf(ids){const st=this.st,v=this.view,c=v.candidates||[],all=c.filter(r=>r.invitable&&(!ids||ids.includes(r.id)));
-  const used=c.filter(r=>['accepted','pending','countered'].includes(r.state)).length;
-  return {ids,act:'coalBulk',out:st.bulk?.out||new Set(),free:Math.max(0,v.limit-used),pledged:v.pledged||{},left:ids?[]:c.filter(r=>!r.invitable).map(r=>({name:r.name,why:(this.STATE[r.state]||'')+' · '+r.why})),
+  const left=c.filter(r=>!r.invitable).map(r=>({name:r.name,why:(this.STATE[r.state]||'')+' · '+r.why}));if(st.bulk)WarBulk.sync(st.bulk,all,left);
+  return {ids,act:'coalBulk',out:st.bulk?.out||new Set(),note:st.bulk?.note||'',pledged:v.pledged||{},left:ids?[]:left,
    rows:all.map(r=>({id:r.id,name:r.name,breakNap:r.breakNap,napWarn:r.napWarn,napText:r.napText,breakAlly:r.breakAlly,terms:st.terms[r.id]?.give||r.prior||[]}))};},
  bulkOpen(ids){const st=this.st;if(!this.view||st.busy)return;st.result=null;st.bulk={ids,out:new Set(),at:Date.now()};this.render();},
  termsEditor(id){const st=this.st,t=st.terms[id]||(st.terms[id]={give:[]}),pas=t.give.some(i=>i.t==='passage');
@@ -11534,7 +11539,7 @@ const WarCoal={st:null,req:0,last:0,view:null,
   /* 2 — müttefikler */
   h+=`<details class="dcDetails coalAllies" ${st.allies||prep||st.picks.length?'open':''}><summary data-a="coalAlliesFold">2 · MÜTTEFİKLERİ ÇAĞIR · isteğe bağlı</summary>`;
   if(v.council)h+='<div class="mini warnTxt">Galaktik Konsey yasağı varken koalisyon hazırlığı açılamaz; tek başına ilan Konsey cezasını göze alır.</div>';
-  h+=`<div class="mini">Önce müttefiklerin ve federasyon ortakların. Davet bedelsiz katılımdır; istersen şart eklersin. Gönderme ayrı onaydır; ilan ekranı tek başına teklif göndermez. En çok ${v.limit} destekçi / bekleyen davet.</div>`;
+  h+=`<div class="mini">Önce müttefiklerin ve federasyon ortakların. Davet bedelsiz katılımdır; istersen şart eklersin. Gönderme ayrı onaydır; ilan ekranı tek başına teklif göndermez.</div>`;
   h+=near.length?near.map(c=>this.card(c)).join(''):'<div class="mini">Erişilebilen müttefik veya federasyon ortağı yok.</div>';
   if(other.length){h+=`<details class="dcDetails coalOthers" ${st.others?'open':''}><summary data-a="coalOthersFold">Diğer devletler</summary><div class="mini">${other.length} temaslı devlet</div>${other.map(c=>this.card(c)).join('')}</details>`;}
   if(cands.some(c=>c.invitable))h+=`<button class="abtn" id="coalBulkAll" data-a="coalBulkAll" ${st.busy||v.council?'disabled':''}>Tüm uygun devletlere davet gönder…</button>`;
@@ -11597,10 +11602,10 @@ const WarCoal={st:null,req:0,last:0,view:null,
  },
  /* Birden çok aday ya da pakt ihlali riskli aday → önce tek onay ekranı; tek normal aday doğrudan */
  send(){const st=this.st,v=this.view;if(!st||!v||st.busy||!st.picks.length)return;
-  if(st.picks.length>1||v.candidates.some(c=>c.breakNap&&st.picks.includes(c.id))){this.bulkOpen(st.picks.slice(0,8));return;}
+  if(st.picks.length>1||v.candidates.some(c=>c.breakNap&&st.picks.includes(c.id))){this.bulkOpen(st.picks.slice());return;}
   this.sendRows(this.bulkOf(st.picks.slice(0,1)).rows);},
  sendRows(rows){const st=this.st;if(!rows.length||st.busy)return;
-  const list=rows.slice(0,8).map(r=>({member:r.id,give:(r.terms||[]).map(i=>({...i})),...(r.breakAlly?{breakAlly:true}:{}),...(r.breakNap?{breakNap:true}:{})}));
+  const list=rows.map(r=>({member:r.id,give:(r.terms||[]).map(i=>({...i})),...(r.breakAlly?{breakAlly:true}:{}),...(r.breakNap?{breakNap:true}:{})}));
   st.busy=true;st.msg='Davetler gönderiliyor…';this.render();
   this.cmd({kind:'warInvite',target:st.id,...this.cmdOpts(st),list},r=>{st.busy=false;
    if(!r.ok){st.msg='Davet gönderilemedi: '+(r.why||'');this.load();return;}
@@ -11615,18 +11620,18 @@ const WarCoal={st:null,req:0,last:0,view:null,
  act(a,x){const st=this.st;if(!st&&a!=='coalOpen')return false;
   if(a==='coalBulkAll'){this.bulkOpen(null);return true;}
   if(a==='coalBulkBack'){st.bulk=null;this.render();return true;}
-  if(a==='coalBulkPick'){const o=st.bulk?.out;if(o){const id=+x,b=this.bulkOf(st.bulk.ids),on=WarBulk.chosen(b).some(r=>r.id===id);if(on)o.add(id);else if(o.has(id))o.delete(id);else say('Davet sınırı dolu: önce bir aday çıkar','war');}this.render();return true;}
+  if(a==='coalBulkPick'){const o=st.bulk?.out;if(o){const id=+x,b=this.bulkOf(st.bulk.ids),on=WarBulk.chosen(b).some(r=>r.id===id);if(on)o.add(id);else o.delete(id);}this.render();return true;}
   if(a==='coalBulkSend'){if(!st.bulk||Date.now()-st.bulk.at<450)return true;const b=this.bulkOf(st.bulk.ids),rows=WarBulk.chosen(b);if(!rows.length||WarBulk.short(b))return true;st.bulk=null;this.sendRows(rows);return true;}
-  if(a==='coalPickAll'){st.picks=[...new Set(st.picks.concat((this.view?.candidates||[]).filter(c=>c.invitable&&!c.breakNap&&c.group==='near').map(c=>c.id)))].slice(0,8);this.render();return true;}
+  if(a==='coalPickAll'){st.picks=[...new Set(st.picks.concat((this.view?.candidates||[]).filter(c=>c.invitable&&!c.breakNap&&c.group==='near').map(c=>c.id)))];this.render();return true;}
   if(a==='coalFedInvite'){if(st.busy)return true;st.busy=true;this.render();
    this.cmd({kind:'warInviteFederation',fid:+x,target:st.id,...this.cmdOpts(st)},r=>{st.busy=false;st.msg=r.ok?'Federasyon daveti oylamaya gitti':r.why;this.load();});return true;}
-  if(a==='coalPick'){const id=+x,i=st.picks.indexOf(id);if(i>=0)st.picks.splice(i,1);else if(st.picks.length<8){st.picks.push(id);const c=(this.view?.candidates||[]).find(c=>c.id===id);if(c&&c.prior&&c.prior.length&&!(st.terms[id]&&st.terms[id].give.length))st.terms[id]={give:c.prior.map(i=>({...i}))};}else st.msg='En çok 8 devlet seçebilirsin';this.render();return true;}
+  if(a==='coalPick'){const id=+x,i=st.picks.indexOf(id);if(i>=0)st.picks.splice(i,1);else{st.picks.push(id);const c=(this.view?.candidates||[]).find(c=>c.id===id);if(c&&c.prior&&c.prior.length&&!(st.terms[id]&&st.terms[id].give.length))st.terms[id]={give:c.prior.map(i=>({...i}))};}this.render();return true;}
   if(a==='coalTerms'){st.editing=st.editing===+x?null:+x;this.render();return true;}
-  if(a==='coalTermsDone'){st.editing=null;if(!st.picks.includes(+x)&&st.picks.length<8)st.picks.push(+x);this.render();return true;}
+  if(a==='coalTermsDone'){st.editing=null;if(!st.picks.includes(+x))st.picks.push(+x);this.render();return true;}
   if(a==='coalAmt'){const[id,r,d]=String(x).split(':');const t=st.terms[+id]||(st.terms[+id]={give:[]});let it=t.give.find(i=>i.t==='res'&&i.r===r);
    if(!it&&RES[r]){it={t:'res',r,v:0};t.give.push(it);}if(it){it.v=Math.max(0,Math.min(Math.floor(G.p.res[r]||0),it.v+(+d)));if(!it.v)t.give.splice(t.give.indexOf(it),1);}this.render();return true;}
   if(a==='coalPassage'){const t=st.terms[+x]||(st.terms[+x]={give:[]}),i=t.give.findIndex(i=>i.t==='passage');if(i>=0)t.give.splice(i,1);else t.give.push({t:'passage'});this.render();return true;}
-  if(a==='coalEdit'){const c=(this.view?.candidates||[]).find(c=>c.id===+x);if(c&&c.counter){st.terms[c.id]={give:c.counter.want.filter(i=>i.t==='res'||i.t==='passage').map(i=>({...i}))};st.editing=c.id;if(!st.picks.includes(c.id)&&st.picks.length<8)st.picks.push(c.id);st.allies=true;}this.render();return true;}
+  if(a==='coalEdit'){const c=(this.view?.candidates||[]).find(c=>c.id===+x);if(c&&c.counter){st.terms[c.id]={give:c.counter.want.filter(i=>i.t==='res'||i.t==='passage').map(i=>({...i}))};st.editing=c.id;if(!st.picks.includes(c.id))st.picks.push(c.id);st.allies=true;}this.render();return true;}
   if(a==='coalReply'){const[id,act]=String(x).split(':'),prep=this.view?.prep,c=(this.view?.candidates||[]).find(c=>c.id===+id);if(!prep||st.busy)return true;st.busy=true;
    const done=r=>{st.busy=false;st.msg=r.ok?(act==='accept'?'Karşı teklif kabul edildi':'Karşı teklif reddedildi'):(r.why||'Yanıt reddedildi');this.load();};
    if(c&&c.human&&Number.isSafeInteger(c.offer))this.cmd({kind:'respond',offer:c.offer,action:act==='accept'?'accept':'reject'},done);else this.cmd({kind:'warInviteReply',id:prep.id,member:+id,action:act},done);return true;}
