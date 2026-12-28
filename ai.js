@@ -86,8 +86,9 @@ function aiEstimatedDefense(e,s){
 /* Route geometry is restricted to the observer's learned graph. The existing
    engine still validates legal access and performs all movement/costs. */
 function aiKnownRoute(e,f,from,to,observer=e,warTarget=null,nodeAllowed=null){
-  const view=aiView(observer),known=view.ctx.known;
-  if(!G.sys[from]||!G.sys[to]||!known.has(from)||!known.has(to))return null;
+  const view=aiView(observer),known=view.ctx.known,all=to===null;   /* to null: tek kaynaktan bütün bilinen sistemlere gün (aiPortalPlan) */
+  if(!G.sys[from]||!known.has(from)||!all&&(!G.sys[to]||!known.has(to)))return null;
+  const ends=culturePortalUser(f)?culturePortalEnds():null;
   const n=G.sys.length,cost=Array(n).fill(Infinity),prev=Array(n).fill(-1),done=new Set();
   const gates=[...known].filter(id=>(observer===e&&G.sys[id].owner===e.id||view.ctx.visible.has(id))&&hasUsableGate(e,G.sys[id]));cost[from]=0;
   for(let k=0;k<known.size;k++){
@@ -101,7 +102,13 @@ function aiKnownRoute(e,f,from,to,observer=e,warTarget=null,nodeAllowed=null){
       const value=best+(jump?.1:dist(G.sys[u],G.sys[id]))/speed;
       if(value<cost[id]){cost[id]=value;prev[id]=u;}
     }
+    if(ends)for(const id of ends.get(u)||[]){   /* açık portal: uçları herkese açık, ama yalnız bilinen ve girilebilen çıkış */
+      if(!known.has(id)||done.has(id)||best+1>=cost[id]||view.ctx.pirates.has(id)&&id!==to||nodeAllowed&&!nodeAllowed(id,u))continue;
+      if(!pathAllowed(e,f,[id],u)&&!(warTarget!==null&&view.systems[id]?.owner===warTarget))continue;
+      cost[id]=best+1;prev[id]=u;
+    }
   }
+  if(all)return cost;
   if(!Number.isFinite(cost[to]))return null;
   const path=[];let at=to;while(at!==from&&path.length<n){path.unshift(at);at=prev[at];if(at<0)return null;}
   return at===from?{path,eta:cost[to]}:null;
@@ -112,6 +119,50 @@ function aiWithPreservedPowerCache(preview){
  const keys=['_powAt','_powC','_pressAt','_press'],saved=G.emps.map(x=>[x,keys.map(k=>Object.getOwnPropertyDescriptor(x,k))]);
  try{return preview();}
  finally{for(const [x,values]of saved)keys.forEach((k,i)=>{if(values[i])Object.defineProperty(x,k,values[i]);else delete x[k];});}
+}
+/* ═══ KÜLTÜR-V3-BOYUTSAL.3 C — AI portal kurar ═══
+   Yalnız BB4'ü ve gemi üretim koşulları olan AI. Karar bilinen haritadan okunur, RNG kullanmaz; gemi olağan kuyruktan, olağan bedelle ve süreyle gelir, portal olağan 45 günlük komutla açılır.
+   Fayda = varış noktalarına kazanılan gün × önem; risk = güçlü rakibin aynı kapıdan kazandığı gün. Eşikler geçicidir (denge). */
+const AI_PORTAL={gain:45,open:15,net:120,cap:360,exits:6,every:3,keep:{min:800,ala:600,ene:1200}};
+function aiPortalTargets(e){   /* sistem → önem: kendi kolonileri / tersaneleri, savaş ya da hazırlık hedefi, ticaret ortağının limanı */
+ const w=new Map(),add=(id,n)=>{if(G.sys[id])w.set(id,(w.get(id)||0)+n);},plan=e.aiStrategy?.plan,foe=plan?.enemy!=null&&G.emps[plan.enemy];
+ for(const s of G.sys)if(s.owner===e.id&&(hasYard(s)||s.planets.some(p=>p.col&&p.owner===e.id)))add(s.id,hasYard(s)?2:1);
+ if(foe&&!foe.dead&&plan.target!=null&&['arm','ready','campaign'].includes(plan.stage))add(plan.target,e.war[foe.id]?4:2);
+ for(const c of G.commerce?.contracts||[])if(!c.once&&!Commerce.closed(c)&&(c.a===e.id||c.b===e.id))for(const l of c.legs)add(l.e===e.id?l.target:l.source,1);
+ return w;
+}
+function aiPortalPlan(e,from,min){
+ const view=aiView(e),known=view.ctx.known,probe={id:-1,e:e.id,ships:[{c:'kru',h:1}],path:[],mv:null,sys:from},C=aiKnownRoute(e,probe,from,null);if(!C)return null;
+ const T=[...aiPortalTargets(e)].filter(([id])=>known.has(id)&&id!==from),day=(D,id)=>Math.min(AI_PORTAL.cap,D[id]);
+ /* yakında açılacak portal rotaları değiştirir: bilinen iki ucundan biri yakınsa beklenir */
+ if(culturePortalPreps().some(([a,b])=>known.has(a)&&known.has(b)&&Math.min(C[a],C[b])<=AI_PORTAL.gain))return null;
+ const exits=new Map();for(const [id,w] of T)for(const x of [id,...G.sys[id].lanes])if(x!==from&&known.has(x)&&!view.ctx.pirates.has(x)&&day(C,x)-1>=min&&!culturePortalPair(from,x)&&canEnter(e,G.sys[x])&&(x===id||G.sys[x].owner===e.id||G.sys[x].owner<0)&&aiObservedThreat(e,x,false)<=0)exits.set(x,Math.max(exits.get(x)||0,w*day(C,id)-(x===id?0:1)));
+ const mine=Math.max(1,totalPower(e)),foes=G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&e.contact[o.id]&&!e.ally[o.id]&&(e.war[o.id]||(e.rel[o.id]||0)<-30)).map(o=>[aiKnownPower(e,o)/mine,aiKnownSystems(e,o.id).map(s=>s.id)]).filter(r=>r[0]>.9&&r[1].length);
+ let best=null;
+ for(const [x] of [...exits].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,AI_PORTAL.exits)){
+  const X=aiKnownRoute(e,probe,x,null);if(!X)continue;let gain=0,top=0,risk=0;
+  for(const [id,w] of T){const g=Math.max(0,day(C,id)-1-day(X,id));gain+=g*w;top=Math.max(top,g);}
+  for(const [r,ids] of foes){const near=D=>Math.min(...ids.map(id=>day(D,id)));risk+=Math.max(0,near(C)-1-near(X))*r*2;}
+  if(top>=min&&(!best||gain-risk>best.net))best={from,to:x,gain,risk,top,net:gain-risk};
+ }
+ return best;
+}
+function aiPortalTurn(e){
+ if(!cultureOn()||!cultureHas(e,'BB4')||cultureOps(e,'portal').length)return;
+ const f=G.fleets.find(f=>f.e===e.id&&culturePortalShip(f));
+ if(f){   /* eldeki gemi: bedeli ödenmiş; daha düşük eşikle en iyi çıkışı arar */
+  if(culturePortalIdle(e,f)||aiObservedThreat(e,f.sys,false)>0)return;
+  const own=G.sys[f.sys].owner===e.id,p=own?aiPortalPlan(e,f.sys,AI_PORTAL.open):null;
+  if(p&&p.net>=AI_PORTAL.open){if(cultureCommand(e,'portal_ac',[f.id,p.to]).ok)aiPlanEvent(e,'portal-open',{from:p.from,to:p.to,gain:Math.round(p.gain),risk:Math.round(p.risk)});}
+  else if(!own&&G.sys[e.home]?.owner===e.id)aiMove(e,f,e.home);
+  return;
+ }
+ if((G.year*12+G.month+e.id)%AI_PORTAL.every||G.sys.some(s=>s.queue?.some(q=>q.e===e.id&&q.cls===CULTURE_PORTAL.ship))||!shipBuildAccess(e,CULTURE_PORTAL.ship).ok)return;
+ const plan=aiEconomyPlan(e),cost=shipCost(e,CULTURE_PORTAL.ship);
+ if(plan.critical||missingStock(e,cost)||Object.entries(AI_PORTAL.keep).some(([r,n])=>(e.res[r]||0)-(cost[r]||0)-(plan.committed?.[r]||0)<n)||!aiShipPurchaseSustainable(e,CULTURE_PORTAL.ship,plan,plan.committed||{}))return;
+ const yards=G.sys.filter(s=>s.owner===e.id&&hasYard(s)&&!(s.yardLock>(G.memAge||0))&&!(s.cr>0)&&aiDefenseThreat(e,s)<=0).sort((a,b)=>(b.id===e.home)-(a.id===e.home)||yardCount(b)-yardCount(a)||a.id-b.id).slice(0,2);
+ let best=null;for(const y of yards){const p=aiPortalPlan(e,y.id,AI_PORTAL.gain);if(p&&p.net>=AI_PORTAL.net&&(!best||p.net>best.net))best=p;}
+ if(best&&queueShip(e,G.sys[best.from],CULTURE_PORTAL.ship))aiPlanEvent(e,'portal-order',{from:best.from,to:best.to,gain:Math.round(best.gain),risk:Math.round(best.risk)});
 }
 function aiWarBudget(e,o){
  return aiWithPreservedPowerCache(()=>{
@@ -2056,6 +2107,7 @@ function aiTurn(e){
 
   /* 93D.1 — bounded multi-yard production */
   aiShipProduction(e,my,prof);
+  aiPortalTurn(e);
 
   /* 94B: oyuncuyla aynı rezervasyon ve güvenli rota kuralları. */
   autoExploreTick(e.id);

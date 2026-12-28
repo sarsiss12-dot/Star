@@ -1,0 +1,42 @@
+'use strict';
+/* KÜLTÜR-V3-BOYUTSAL.3 C — AI açık portalı kullanır ve gerçekten kurar. Başlangıç fikstürdür (BB4, stok, uzak koloni); sipariş, 300 gün üretim, 45 gün hazırlık, tüketim ve geçiş motorun ay / gün döngüsünden gelir. */
+const {assert,J,suite,runtime}=require('./helpers/kultur-v3-fixture'),{aiWorld}=require('./helpers/kultur-v3-boyutsal3-ai-fixture');
+const S=suite(),test=S.test;
+const FULL='ready(M);var FAR=outpost(M);';
+test('A1 · tam zincir: AI kendi ay turunda sipariş verir (bedel bir kez), gemi 300 günde üretilir, 45 gün hazırlık, portal açılır, gemi tükenir; ardından aynı çifti yeniden kurmaz ve AI filosu portaldan geçer',()=>{
+ const h=aiWorld(FULL),o=J(h,`(()=>{const out={eta0:days2(M,FAR)};let ord=null,n=0;const q0=queueShip;queueShip=function(e,s,c,...r){const a={...e.res},ok=q0.call(this,e,s,c,...r);if(e===M&&c==='por'&&ok)ord={bedel:Object.fromEntries(Object.keys(shipCost(M,'por')).map(k=>[k,a[k]-e.res[k]])),gun:G.day,n:++n};return ok;};
+  let gemi=null,acik=null,prep=null;for(let m=0;m<18&&!acik;m++){step(1);if(pors(M)&&!gemi)gemi=G.day;if(cultureOps(M,'portal').length&&!prep)prep=G.day;if(gates().length)acik=G.day;}
+  Object.assign(out,{ord,gemi,prep,acik,portal:gates(),kalan:[pors(M),porq(M)],eta1:days2(M,FAR),iz:M.aiStrategy.history.filter(r=>r.kind.startsWith('portal')).map(r=>r.kind)});
+  rich(M);for(let m=0;m<8;m++)step(1);out.tekrar=[n,gates().length,porq(M),pors(M)];
+  const f=newFleet(M,M.home,[{c:'kru',h:1},{c:'kru',h:1}],'Geçen');out.emir=aiMove(M,f,FAR);out.yol=f.path.slice();out.alan='usePortals' in f;let t=0;while((f.mv||f.path.length)&&t<20){G.day+=.5;stepFleets(.5);t+=.5;}out.gecis=[f.sys===FAR,t];out.kayit=cultureEnvelopeIssue(JSON.parse(serialize()));return out;})()`);
+ assert.ok(o.eta0>45);assert.deepEqual(o.ord.bedel,{min:3600,ala:2400,ene:6000});assert.equal(o.ord.n,1);assert.ok(o.gemi-o.ord.gun>=300&&o.acik-o.prep>=30&&o.acik-o.gemi<=90,JSON.stringify(o));assert.equal(o.portal.length,1);assert.deepEqual(o.kalan,[0,0]);assert.equal(o.eta1,1);assert.deepEqual(o.iz,['portal-order','portal-open']);
+ assert.deepEqual(o.tekrar,[1,1,0,0]);assert.equal(o.emir,true);assert.equal(o.yol.length,1);assert.equal(o.alan,false);assert.deepEqual(o.gecis,[true,1]);assert.equal(o.kayit,null);return {eta:[Math.round(o.eta0),o.eta1],siparis:o.ord.gun,gemi:o.gemi,acik:o.acik};
+});
+test('A2 · kurmama kararları: BB4 yok, Warp Drive yok, Navigasyon Merkezi yok, düşük stok, yararsız (yakın) hedef, başkentte tehdit, zaten kuyrukta, zaten portal, yakında başka hazırlık, özel materyal yok; ret stoğa dokunmaz',()=>{
+ const run=(x,p=FULL)=>J(aiWorld(p),`(()=>{${x};const a=JSON.stringify(M.res),n=porq(M),r=RND_STATE;for(let i=0;i<3;i++){aiPortalTurn(M);G.month=(G.month+1)%12;}return [porq(M)-n,JSON.stringify(M.res)===a,RND_STATE===r];})()`),no=[0,true,true];
+ assert.deepEqual(run(''),[1,false,true],'karşı kol: koşullar tamamsa sipariş');
+ for(const [k,x] of Object.entries({bb4:"M.culture.done=M.culture.done.filter(i=>i!=='BB4')",warp:"M.culture.ops=[]",nav:"delete H.built.nav_merkez;G._structAt=-1",stok:"M.res.ala=2900",enerji:"M.res.ene=6500",kritik:"M.res.ene=50;M.res.yiy=0",kuyruk:"queueShip(M,H,'por')",portal:"G.portals=[{id:1,a:Math.min(M.home,FAR),b:Math.max(M.home,FAR),d:0}]",kultur:"G.cfg.culture=false",
+  hazirlik:"const o=G.emps[2],f=newFleet(o,H.id,[{c:'por',h:1}],'x');done(o,'BB4');(cultureState(o),o.culture.ops=[{t:'portal',f:f.id,s:H.id,y:FAR,left:20}])",ozel:"G.cfg.strategic=true;M.res.nul=M.res.aet=0",tehdit:"const o=G.emps[2];M.war[2]=o.war[1]=true;newFleet(o,H.id,Array.from({length:8},()=>({c:'kru',h:1})),'Saldıran')"}))assert.deepEqual(run(x),no,k);
+ assert.deepEqual(run('','ready(M);know(M);'),no,'uzak hedef yok');
+});
+test('A3 · açma anı: çıkış izni kapanırsa ya da yarar kalmazsa gemi bekler, harcanmaz; izin gelince açar; gemi yabancı yerdeyse eve döner',()=>{
+ const o=J(aiWorld(FULL),`(()=>{const out={},f=newFleet(M,M.home,[{c:'por',h:1}],'P'),o=G.emps[2];G.sys[FAR].planets.forEach(p=>{if(p.owner===1){p.owner=2;}});G.sys[FAR].owner=2;const pas={...o.passage};delete o.passage[1];o.war[1]=M.war[2]=false;M.ally[2]=o.ally[1]=false;M.colonies=M.colonies.filter(c=>c.s!==FAR);
+  aiPortalTurn(M);out.izinsiz=[cultureOps(M,'portal').length,pors(M)];G.sys[FAR].owner=1;G.sys[FAR].planets.forEach(p=>{if(p.owner===2)p.owner=1;});aiPortalTurn(M);out.acar=cultureOps(M,'portal').map(w=>[w.s,w.y]);cultureOpEnd(M,cultureOps(M,'portal')[0]);f.sys=G.sys[M.home].lanes.find(i=>G.sys[i].owner!==1);aiPortalTurn(M);out.eve=f.path.at(-1);out.far=FAR;out.home=M.home;return out;})()`);
+ assert.deepEqual(o.izinsiz,[0,1]);assert.deepEqual(o.acar,[[o.home,o.far]]);assert.equal(o.eve,o.home);
+});
+test('A4 · risk: çıkışın yanındaki daha güçlü düşman aynı kapıdan başkente yaklaşıyorsa risk faydayı aşar ve AI kurmaz; düşman zayıfken kurar',()=>{
+ const o=J(aiWorld(FULL),`(()=>{const o=G.emps[2],n=G.sys[FAR].lanes.find(i=>G.sys[i].owner<0)??G.sys[FAR].lanes[0];G.sys[n].nest=G.sys[n].ruin=null;G.sys[FAR].nebulaS=G.sys[n].nebulaS=false;territoryOwnerSet(G.sys[n],2);for(const s of G.sys)if(s.owner===2&&s.id!==n)territoryOwnerSet(s,-1);M.war[2]=o.war[1]=true;(M.intel||={})[2]=5;newFleet(M,M.home,Array.from({length:8},()=>({c:'kru',h:1})),'Muhafız');const plan=k=>{G.fleets=G.fleets.filter(f=>f.e!==2);newFleet(o,G.sys[n].id,Array.from({length:k},()=>({c:'zir',h:1})),'D');for(const x of G.emps){delete x._powAt;delete x._powC;delete x._pressAt;delete x._press;}aiObserve(M);const p=aiPortalPlan(M,M.home,45);return p&&[Math.round(p.gain),Math.round(p.risk),p.net>=AI_PORTAL.net];};return {zayif:plan(1),guclu:plan(40)};})()`);
+ assert.ok(o.zayif&&o.zayif[1]===0&&o.zayif[2],JSON.stringify(o));assert.ok(!o.guclu||!o.guclu[2]&&o.guclu[1]>o.guclu[0]*.5,JSON.stringify(o));return o;
+});
+test('A5 · kullanım: AI rotası yalnız bilinen, girilebilen ve daha kısa portalı seçer; bilinmeyen çıkış, kapalı sınır ve yakın hedef hatta kalır; savaş erişimi, sevkiyat ve ikmale dönüş aynı kenarı görür; kriz tarafı kullanmaz',()=>{
+ const o=J(aiWorld(FULL),`(()=>{const out={},f=newFleet(M,M.home,[{c:'kru',h:1}],'f'),r=()=>{const q=aiKnownRoute(M,f,f.sys,FAR);return q&&[q.path.length,Math.round(q.eta)];},P=x=>{G.portals=x;AI_VIEW_CACHE.clear?.();AI_VIEW_CACHE.delete?.(M);};out.hat=r();const link=[{id:1,a:Math.min(M.home,FAR),b:Math.max(M.home,FAR),d:0}];P(link);out.portal=r();
+  out.sevk=reinforcementRoute(M,f,M.home,FAR)?.length;const near=G.sys[M.home].lanes[0];out.yakin=aiKnownRoute(M,f,M.home,near).path;
+  const mid=G.sys.find(s=>s.owner<0&&s.id!==near&&!G.sys[FAR].lanes.includes(s.id)&&!G.sys[M.home].lanes.includes(s.id)).id;G.sys[mid].seen=G.sys[mid].seen.filter(x=>x!==1);P([{id:1,a:Math.min(M.home,mid),b:Math.max(M.home,mid),d:0}]);out.bilinmez=aiKnownRoute(M,f,M.home,mid);know(M);
+  G.sys[mid].owner=2;delete G.emps[2].passage[1];AI_VIEW_CACHE.delete(M);out.kapali=aiKnownRoute(M,f,M.home,mid)?.path.length??null;P(link);const c=G.emps[3];c.crisisSide=true;out.kriz=culturePortalUser({e:3});out.vahsi=G.emps.filter(e=>e.wild).map(e=>culturePortalUser({e:e.id}));out.insan=culturePortalUser({e:0});return out;})()`);
+ assert.ok(o.hat[1]>45&&o.hat[0]>1);assert.deepEqual(o.portal,[1,1]);assert.equal(o.sevk,1);assert.equal(o.yakin.length,1);assert.equal(o.bilinmez,null);assert.notEqual(o.kapali,1);assert.deepEqual([o.kriz,o.insan,o.vahsi.some(Boolean)],[false,false,false]);return o;
+});
+test('A6 · kurucu elenir: portal kalır, öteki AI kullanır, kuyruk ve hazırlık iz bırakmaz; süren işler kayıtta N = R (sipariş, üretim, hazırlık ortasında)',()=>{
+ const h=aiWorld(FULL);assert.deepEqual(J(h,`(()=>{const f=newFleet(M,M.home,[{c:'por',h:1}],'P');aiPortalTurn(M);days(46);const g=gates().length;M.dead=true;M.colonies=[];for(const s of G.sys)if(s.owner===1)s.owner=-1;purgeEmpire(M);days(5);const o=G.emps[3],k=newFleet(o,H.id,[{c:'kru',h:1}],'k');know(o);AI_VIEW_CACHE.delete(o);return [g,gates().length,aiKnownRoute(o,k,H.id,FAR).eta,aiPortalTurn(M)??null];})()`),[1,1,1,null]);
+ for(const n of [2,5,11.4]){const h=aiWorld(FULL);h.run(`for(let i=0;i<${Math.floor(n)};i++)step(1);days(${Math.round(n%1*30)});`);h.sb.K=h.run('serialize()');assert.equal(h.run('deserialize(K)'),true);h.sb.K=h.run('serialize()');const g=runtime();g.sb.K=h.sb.K;assert.equal(g.run('deserialize(K)'),true);const T='G.autoSave=false;for(let i=0;i<120;i++){G.day+=.5;dailyTick(.5);structTick(.5);}serialize()+RND_STATE';assert.equal(h.run(T)===g.run(T),true,'ay '+n);}
+});
+S.end();

@@ -1,0 +1,5 @@
+{"kayit":"m100.save","opt":"","sistem":100,"ai":9,"gun0":3600,"kultur":false,"portal":0,"bb4":[],"esitNokta":"25/25","ilkFark":null,"son":"6945f02ee224a330"}
+{"kayit":"m500.save","opt":"","sistem":500,"ai":16,"gun0":3600,"kultur":false,"portal":0,"bb4":[],"esitNokta":"7/7","ilkFark":null,"son":"577e6d21453538d2"}
+{"kayit":"yeni:orta:11:22","opt":"","sistem":45,"ai":11,"gun0":0,"kultur":true,"portal":0,"bb4":[],"esitNokta":"25/25","ilkFark":null,"son":"fa3083fc503da284"}
+{"kayit":"c500.save","opt":"","sistem":500,"ai":18,"gun0":7200,"kultur":true,"portal":0,"bb4":[],"esitNokta":"7/7","ilkFark":null,"son":"2eeb90d5e87f3637"}
+{"kayit":"c500.save","opt":"bb4yok","sistem":500,"ai":18,"gun0":7200,"kultur":true,"portal":0,"bb4":[],"esitNokta":"5/5","ilkFark":null,"son":"989920e268dab9e6"}

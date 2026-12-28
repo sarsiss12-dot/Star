@@ -56,7 +56,7 @@ test('PT5 · iptal, ayrılma, bölme, birleştirme, gemi kaybı ve iznin bitmesi
 test('PT6 · kalıcılık: kurucu elenir, kültürü silinir; portal durur, kapatma komutu yoktur, başka devlet geçer; aynı sistemden dokuz portal çıkar',()=>{
  const o=J(portal(),`(()=>{for(let i=0;i<9;i++)open(0,20+i);const n=culturePortalAt(0).length;E.dead=true;E.colonies=[];G.fleets=G.fleets.filter(f=>f.e!==0);quiet(30);G.sys[0].owner=-1;const f=ship(0,B,'kru'),r=go(B,f,3);fly();
   round();return {n,r:r.ok,sys:f.sys,kalan:gates().length,komut:Object.keys(CULTURE_OPS).filter(k=>k.startsWith('portal'))};})()`);
- assert.deepEqual(o,{n:9,r:true,sys:22,kalan:9,komut:['portal_ac','portal_iptal','portal_gec']});
+ assert.deepEqual(o,{n:9,r:true,sys:22,kalan:9,komut:['portal_ac','portal_iptal','portal_gec','portal_tercih']});
 });
 test('PT7 · elle geçiş: kültürsüz, dost, tarafsız ve düşman filo olağan kuralla 1 günde iki yönde geçer; bedel yok, kendiliğinden giriş ve geri sekme yok',()=>{
  const o=J(portal(),`(()=>{const out={};open(20,40);const k=ship(20,B,'kru'),s0=serialize().length;fly(5);out.kendiliginden=k.sys;const r0={...B.res};out.git=go(B,k,1).ok;out.yolda=[k.mv.portal,k.path.length];fly(1);out.var=[k.sys,k.mv,k.path.length];fly(5);out.sekme=k.sys;out.bedel=JSON.stringify(r0)===JSON.stringify(B.res);

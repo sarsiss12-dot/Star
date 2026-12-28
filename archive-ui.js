@@ -270,7 +270,9 @@ const WarCenterUI={
   const it={t:'warJoin',front,target:enemy},res=['min','ala','ene'].map(r=>RES[r].ico+' '+Math.floor(G.p.res[r]||0)).join(' · ');
   const lands=typeof warFetihCandidates==='function'?warFetihCandidates(G.p,G.emps[enemy]).length:0;
   /* misafirde temas / savaş bilgisi aynada eksik: uygunluk host'un warSupportList kararından (salt okuma; gelince kartlar yeniden çizilir) */
-  const gateOf=e=>{if(this.guest()&&typeof UI.dealSupportRows==='function'){const r=(UI.dealSupportRows(e)||[]).find(x=>x.kind==='front'&&x.front===front);return r?{ok:!!r.ok,why:r.why||'',breakNap:!!r.breakNap,napWarn:r.napWarn,napText:r.napText}:UI.dealSupportReady&&UI.dealSupportReady(e)?{ok:false,why:'Bu cepheye katılım için uygun değil (host)'}:{ok:false,why:'Host uygunluğu doğruluyor…',wait:true};}
+  const frows=this.guest()&&typeof UI.frontSupportRows==='function'?UI.frontSupportRows(front):undefined;   /* KÜLTÜR-V3-BOYUTSAL.3 A: bütün adaylar tek salt okuma */
+  const gateOf=e=>{if(frows!==undefined){const r=frows&&frows.find(x=>x.id===e.id);return r?{ok:!!r.ok,why:r.why||'',breakNap:!!r.breakNap,napWarn:r.napWarn,napText:r.napText}:frows?{ok:false,why:'Bu cepheye katılım için uygun değil (host)'}:{ok:false,why:'Host uygunluğu doğruluyor…',wait:true};}
+   if(this.guest()&&typeof UI.dealSupportRows==='function'){const r=(UI.dealSupportRows(e)||[]).find(x=>x.kind==='front'&&x.front===front);return r?{ok:!!r.ok,why:r.why||'',breakNap:!!r.breakNap,napWarn:r.napWarn,napText:r.napText}:UI.dealSupportReady&&UI.dealSupportReady(e)?{ok:false,why:'Bu cepheye katılım için uygun değil (host)'}:{ok:false,why:'Host uygunluğu doğruluyor…',wait:true};}
    const g=warSupportGate(e,G.p,warJoinTerm(e,it));return g.ok&&g.nap?{ok:true,why:g.why,breakNap:true,napWarn:WAR_NAP_WARN,napText:warNapPenaltyText(G.p,e,G.emps[enemy])}:g;};
   /* SAVAŞ-DESTEK-AI.0: aday önceliği müttefik > federasyon ortağı > dost (ilişki ≥40) > ortak düşman (istihbarat ≥2 ile bilinen
      düşmanlık); uygun adaylar önde. Gerekçe etiketleri yalnız oyuncunun bildiği bilgiden (gizli ekonomi / güç okunmaz). */
@@ -312,6 +314,13 @@ const WarCenterUI={
     bağımsız karar alır, ask() kendi çift teklif kilidini taşır. Bağlam o an açık destek penceresinin cephesi olmalı. */
  askAll(front,enemy,ids0=null,give=[]){const ctx=this._supCtx;if(!ctx||ctx.front!==front||ctx.enemy!==enemy)return 0;const it={t:'warJoin',front,target:enemy};let n=0;
   const ids=G.emps.filter(e=>e.id!==ctx.sponsor&&e.id!==enemy&&!e.dead&&!e.wild&&!e.crisisSide&&G.p.contact[e.id]&&!e.war[enemy]&&e.contact?.[enemy]!==false).map(e=>e.id);
+  /* KÜLTÜR-V3-BOYUTSAL.3 A: çok oyunculuda tek komut (host listeyi ve toplam vaadi birlikte denetler; aday başına ayrı emir hız sınırına takılıyordu) */
+  if(ids0&&(this.guest()||typeof MP1Host!=='undefined'&&MP1Host.host&&MP1Host.started)){const rows=(this._supRows||[]).filter(r=>ids0.includes(r.id)&&ids.includes(r.id)&&['','error'].includes(this.supState(front,r.id).state));if(!rows.length)return 0;
+   const sup=this._sup||(this._sup={});for(const r of rows)sup[front+':'+r.id]={state:'sending',day:G.day};
+   this.command({kind:'warSupportInvite',front,target:enemy,give:give.map(i=>({...i})),members:rows.map(r=>r.id),nap:rows.filter(r=>r.breakNap).map(r=>r.id)},r=>{
+    for(const x of rows){const q=r&&r.ok&&(r.extra.results||[]).find(q=>q.member===x.id),ai=q&&q.ai;
+     sup[front+':'+x.id]=!q||!q.ok?{state:'error',why:q?q.why:r&&(r.why||r.code||(r.detail||[]).join(' · '))||'host yanıt vermedi',day:G.day}:{state:ai==='kabul'?'accepted':ai==='red'?'rejected':ai==='karsi'?'countered':'pending',offer:q.offer||null,why:ai&&ai!=='kabul'&&q.why||'',day:G.day};}
+    if($('warSupportRoot')&&this._supCtx?.front===front)this.support(front,this._supCtx.sponsor);});return rows.length;}
   for(const id of ids){const e=G.emps[id],st=this.supState(front,id).state;if(!['','error'].includes(st)||ids0&&!ids0.includes(id))continue;
    let ok;if(this.guest()&&typeof UI.dealSupportRows==='function'){const r=(UI.dealSupportRows(e)||[]).find(x=>x.kind==='front'&&x.front===front);ok=!!(r&&r.ok&&(ids0||!r.breakNap));}else ok=warSupportGate(e,G.p,ids0?warJoinTerm(e,it):it).ok;   /* onay ekranı olmadan pakt ihlali istenmez */
    if(!ok)continue;this.ask(front,enemy,id,give);n++;}
@@ -320,7 +329,8 @@ const WarCenterUI={
  /* SAVAŞ-DAVET-PAKT.0 — toplu destek onayı: seçilen adaylar, ortak vaat (aday başına aynı) ve toplam taahhüt */
  bulkOf(){const s=this._supBulk,give=Object.entries(s.give).filter(([,v])=>v>0).map(([r,v])=>({t:'res',r,v}));
   const extra=`<section class="box bulkGive"><b>HER ADAYA VAADİN</b><div class="mini">Teklif kabul edilirse, katılımla birlikte bir kez ödenir.</div>${['ala','min','ene'].map(r=>`<div class="row coalRes"><span>${RES[r].ico} ${esc(RES[r].n)}</span><span class="act2"><button class="abtn" data-a="warCenterBulkAmt" data-x="${r}:-50" aria-label="${esc(RES[r].n)} azalt">−50</button><b>${s.give[r]||0}</b><button class="abtn" data-a="warCenterBulkAmt" data-x="${r}:50" aria-label="${esc(RES[r].n)} artır">+50</button></span></div>`).join('')}</section>`;
-  return {act:'warCenterBulk',out:s.out,free:this._supRows.length,pledged:typeof UI.mpPendingGive==='function'?UI.mpPendingGive():{},left:this._supLeft,extra,rows:this._supRows.map(r=>({...r,terms:give}))};},
+  WarBulk.sync(s,this._supRows,this._supLeft);
+  return {act:'warCenterBulk',out:s.out,note:s.note||'',pledged:typeof UI.mpPendingGive==='function'?UI.mpPendingGive():{},left:this._supLeft,extra,rows:this._supRows.map(r=>({...r,terms:give}))};},
  supResults(front){const s=this._supSent;if(!s||s.front!==front)return [];
   return s.ids.map(id=>{const st=this.supState(front,id);return {id,name:this.label(id),sent:st.state!=='error'&&st.state!=='',text:st.text||'Gönderilmedi: uygunluk değişti'};});},
  compose(front,sponsor,joiner){if(sponsor!==0&&joiner!==0)return;const r=this.status||this.index.find(x=>x.id===front),enemy=r?.sides.find(id=>id!==sponsor);if(!Number.isInteger(enemy))return;
@@ -328,6 +338,7 @@ const WarCenterUI={
   UI.dealMsg='Cephe #'+front+' · Kaynak ve geçiş şartlarını mevcut masada düzenle. Kabulde ödeme ve katılım birlikte, bir kez uygulanır. Karşı teklif aynı cephe kimliğini korur.';UI.drawDeal();
  },
  act(a,x){if(this.prepAct(a,x))return true;if(!['warCenter','warCenterTab','warCenterDetail','warCenterSupport','warCenterCompose','warCenterPeace','warCenterAsk','warCenterAskAll','warCenterAskFed','warCenterBulk','warCenterBulkPick','warCenterBulkAmt','warCenterBulkSend','warCenterBulkBack'].includes(a))return false;
+  if(Date.now()-(this._supSentAt||0)<450)return true;   /* toplu gönderim düğmesine çift dokunuş, sonuç ekranında aynı yerdeki düğmeye basmaz */
   if(String(a).startsWith('warCenterBulk')){const c=this._supCtx,s=this._supBulk;if(!c)return true;
    if(a==='warCenterBulk'){this._supBulk={front:c.front,out:new Set(),give:{},at:Date.now()};this._supSent=null;}
    else if(!s)return true;
@@ -335,7 +346,7 @@ const WarCenterUI={
    else if(a==='warCenterBulkPick'){const id=+x;if(s.out.has(id))s.out.delete(id);else s.out.add(id);}
    else if(a==='warCenterBulkAmt'){const[r,d]=String(x).split(':');if(['ala','min','ene'].includes(r))s.give[r]=Math.max(0,Math.min(Math.floor(G.p.res[r]||0),(s.give[r]||0)+(+d)));}
    else{if(Date.now()-s.at<450)return true;const b=this.bulkOf(),rows=WarBulk.chosen(b);if(!rows.length||WarBulk.short(b))return true;
-    const ids=rows.map(r=>r.id);this._supBulk=null;this._supSent={front:c.front,ids};this.askAll(c.front,c.enemy,ids,rows[0].terms);}
+    const ids=rows.map(r=>r.id);this._supBulk=null;this._supSent={front:c.front,ids};this._supSentAt=Date.now();this.askAll(c.front,c.enemy,ids,rows[0].terms);}
    this.support(c.front,c.sponsor);return true;}
   if(a==='warCenterAskFed'){const[front,fid]=String(x).split(':').map(Number);if(this._fedSending)return true;this._fedSending=true;
    this.command({kind:'warInviteFederation',front,fid},r=>{this._fedSending=false;this._fedList=null;say(r.ok?'Federasyon daveti oylamaya gitti':r.why||r.code||'Davet reddedildi','dip');if($('warSupportRoot')&&this._supCtx?.front===front)this.support(front,this._supCtx.sponsor);});return true;}
@@ -386,4 +397,4 @@ Object.assign(WarCenterUI,{
  }
 });
 
-WarCenterUI.sendInvites=function(front,enemy,ids){for(const to of ids.slice(0,8))this.command({kind:'offer',to,give:[],want:[{t:'warJoin',front,target:enemy}]},r=>say((this.label(to)||'Devlet')+' · '+(r.ok?(r.extra?.ai||'Katılım daveti gönderildi'):r.why||r.code||'Davet reddedildi'),'dip'));};
+WarCenterUI.sendInvites=function(front,enemy,ids){for(const to of ids)this.command({kind:'offer',to,give:[],want:[{t:'warJoin',front,target:enemy}]},r=>say((this.label(to)||'Devlet')+' · '+(r.ok?(r.extra?.ai||'Katılım daveti gönderildi'):r.why||r.code||'Davet reddedildi'),'dip'));};

@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — SAVAŞ-DAVET-PAKT.0 (sb1 kimliği, yayın yok; 27 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-BOYUTSAL.3 (sb1 kimliği, yayın yok; 28 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-BOYUTSAL3-SONUC.md`, devir `-DEVIR.md`. Dal `codex/stars-kultur-v3-boyutsal3`, taslak [PR #144](https://github.com/sarsiss12-dot/Star/pull/144), #143 dalına. Düğüm sayısı aynı (63/92).
+- Tercih alanları (yalnız kullanılınca): filo `usePortals`, sözleşme bacağı / konvoy `por`, konvoy portal içinde `gate` (≤1 gün). AI politika olarak kullanır, alan yazmaz (`culturePortalUser`, `Commerce.portalOn`). `por` ile `dim` birlikte olmaz. Portal kenarı `sys.lanes`'e yazılmaz; `Commerce.route` çağrısına `portal:` geçir, gün toplamını `Commerce.pathDays` ile al.
+- AI kurma `ai.js aiPortalPlan / aiPortalTurn` (`AI_PORTAL` geçici); doğal oyunda BB4 alınmıyor, portal kurulmuyor. Portaldan askerî ikmal yok (karar açık). Toplu davette sabit sınır yok, süren cephede `warSupportInvite`.
+- `map.js` değişirse `kultur-v3-boyutsal3-map-reviewed.json` #143 `map.js`'inden yeniden üretilir.
+- Test: `node tests/kultur_v3_boyutsal3_{davet,rota,ai,konvoy}_test.js` (rota R9 ve konvoy K7 `STARS_CONTROL_ROOT=<720dbffb>`), `browser-kultur-v3-boyutsal3{,-davet}-sp.cjs`, `MP8_SCEN=DU`, `MP8_KV_P3=1 MP8_SCEN=KV` (KV13). Araçlar `research/kultur-v3-boyutsal3/` (`esit`, `perf`, `dogal-ai`). Sırada ET3 maddi sigorta ve AI fiyat / risk; multiplayer sohbet askıda.
+
+## Önceki teslim — SAVAŞ-DAVET-PAKT.0 (sb1 kimliği, yayın yok; 27 Aralık 2026)
 
 - Ayrıntı `reports/codex/SAVAS-DAVET-PAKT0-SONUC.md`, devir `-DEVIR.md`. Dal `codex/stars-savas-davet-pakt0`, taslak [PR #143](https://github.com/sarsiss12-dot/Star/pull/143), #142 dalına. Normal diplomasi (kültür kapalıyken de).
 - `warJoin` maddesi `breakNap:true` (açık pakt ihlali şartı) + `nap` (onayın bağlı olduğu paktın son günü; yalnız motor yazar, `warTermsPublic` / `dipView` ağdan siler). Katılım maddesini `warJoinTerm(katılan, madde)` (arayüzde `UI.warJoinItem`) ile kur; mühürlü maddeyi ağ komutuna vermeden `warTermsPublic`'ten geçir. Ceza yalnız `declareWar`'da, bir kez; gerekçesiz savaşın −16'sı (`judgeCasusBelli`) ayrıdır.

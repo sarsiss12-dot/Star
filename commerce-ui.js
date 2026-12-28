@@ -19,7 +19,8 @@ const CommerceUI={selected:null,hits:[],token:null,
    if(c.dim>0){const a=View.w2s(G.sys[c.route[0]].x,G.sys[c.route[0]].y),b=View.w2s(G.sys[c.route[1]].x,G.sys[c.route[1]].y);   /* KÜLTÜR-V3-BOYUTSAL.1: hat dışı seyir izi (doğru çizgi) */
     g.save();g.globalAlpha=c.id===this.selected?.95:.5;g.strokeStyle='#c9a2ff';g.lineWidth=c.id===this.selected?2:1.2;g.setLineDash([8,5]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);g.globalAlpha=1;g.beginPath();g.moveTo(x,y-11);g.lineTo(x+11,y);g.lineTo(x,y+11);g.lineTo(x-11,y);g.closePath();g.stroke();g.restore();}
    this.hits.push({x,y,id:c.id});View._mapLabelBlocks?.push({x:x-9,y:y-10,w:18,h:20});
-   if(c.id===this.selected){g.setLineDash([3,5]);g.beginPath();c.route.forEach((sid,i)=>{const sy=G.sys[sid],q=View.w2s(sy.x,sy.y);if(i>(c.dim>0?1:0))g.lineTo(q.x,q.y);else g.moveTo(q.x,q.y);});g.stroke();g.setLineDash([]);}
+   if(c.id===this.selected){g.setLineDash([3,5]);g.beginPath();const gates=this.gateLegs(c);c.route.forEach((sid,i)=>{const sy=G.sys[sid],q=View.w2s(sy.x,sy.y);if(i>(c.dim>0?1:0)&&!gates.has(i-1))g.lineTo(q.x,q.y);else g.moveTo(q.x,q.y);});g.stroke();
+    if(gates.size){g.strokeStyle='#c9a2ff';g.setLineDash([2,6]);g.beginPath();for(const i of gates){const a=G.sys[c.route[i]],b=G.sys[c.route[i+1]],p=View.w2s(a.x,a.y),q=View.w2s(b.x,b.y);g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);}g.stroke();}g.setLineDash([]);}
   }g.restore();
  },
  hit(p){if(!Commerce.state().visible)return null;return this.hits.find(h=>Math.hypot(h.x-p.x,h.y-p.y)<16);},
@@ -29,10 +30,10 @@ const CommerceUI={selected:null,hits:[],token:null,
   else if(mode==='convoys'){
    if(!convoys.length)h+='<div class="mini">Henüz konvoy yok; hayali geçmiş sefer oluşturulmaz.</div>';
    const rows=convoys.filter(c=>!Commerce.terminal(c)).concat(convoys.filter(c=>Commerce.terminal(c)).slice(-40).reverse());if(id){const selected=convoys.find(c=>c.id===+id);if(selected){const i=rows.indexOf(selected);if(i>=0)rows.splice(i,1);rows.unshift(selected);}}
-   for(const c of rows){const eta=this.eta(c);h+=`<div class="box"><div class="bt"><button class="abtn" data-a="commerceConvoy" data-x="${c.id}">▱ #${c.id} · ${esc(Commerce.labels[c.status])}</button><b>${c.amount.toFixed(1)} ${RES[c.r].n}</b></div><div class="mini">${esc(G.sys[c.source]?.name||'?')} → ${esc(G.sys[c.target]?.name||'?')} · ${esc(G.emps[c.e]?.name||'?')}</div><div class="mini">Konum: ${esc(G.sys[c.at]?.name||'?')}${c.t>0?' · yolda':''} · ${eta} · ${esc(c.reason)}</div><details><summary>Güzergâh</summary>${esc(c.dim!==undefined?this.hdRoute(c):this.routeText(G.emps[c.e],G.emps[c.to],c.source,c.target,c.route))}</details><div class="mini">Yüklenen ${c.loaded.toFixed(1)} · Teslim ${c.delivered.toFixed(1)} · Kayıp ${c.lost.toFixed(1)}</div><button class="abtn" data-a="commerceLocate" data-x="${c.id}">Haritada göster</button></div>`;}
+   for(const c of rows){const eta=this.eta(c);h+=`<div class="box"><div class="bt"><button class="abtn" data-a="commerceConvoy" data-x="${c.id}">▱ #${c.id} · ${esc(Commerce.labels[c.status])}</button><b>${c.amount.toFixed(1)} ${RES[c.r].n}</b></div><div class="mini">${esc(G.sys[c.source]?.name||'?')} → ${esc(G.sys[c.target]?.name||'?')} · ${esc(G.emps[c.e]?.name||'?')}</div><div class="mini">Konum: ${esc(G.sys[c.at]?.name||'?')}${c.t>0?' · yolda':''} · ${eta} · ${esc(c.reason)}</div><details><summary>Güzergâh</summary>${esc(c.dim!==undefined?this.hdRoute(c):this.routeText(G.emps[c.e],G.emps[c.to],c.source,c.target,c.route,c.por))}</details><div class="mini">Yüklenen ${c.loaded.toFixed(1)} · Teslim ${c.delivered.toFixed(1)} · Kayıp ${c.lost.toFixed(1)}</div><button class="abtn" data-a="commerceLocate" data-x="${c.id}">Haritada göster</button>${!Commerce.terminal(c)&&c.e===e.id?this.contractPortal(st.contracts.find(k=>k.id===c.contract)):''}</div>`;}
   }else{
    if(!contracts.length)h+='<div class="mini">Henüz kaynak sözleşmesi yok. Ticaret anlaşmalı bir devlet ve iki liman gerekir.</div>';
-   for(const c of contracts.slice().reverse()){h+=`<div class="box"><div class="bt"><b>#${c.id} · ${esc(G.emps[c.a]?.name||'?')} ↔ ${esc(G.emps[c.b]?.name||'?')}</b><span>${esc(Commerce.labels[c.status])}</span></div>`;for(const l of c.legs)h+=`<div class="mini">${esc(G.emps[l.e]?.name||'?')} → ${esc(G.emps[l.to]?.name||'?')}: <b>${l.v.toFixed(1)} ${RES[l.r].n}/sefer</b> · ${esc(G.sys[l.source]?.name||'?')} → ${esc(G.sys[l.target]?.name||'?')}${l.dim?' · ◇ Boyutsal, '+l.fuel+' Enerji':''}</div>`;h+=`<div class="mini">${c.once?'Tek sefer':c.legs[0].every+' günde bir'} · Kalan ${Math.max(0,Math.ceil((c.until-G.day)/30))} ay · Son teslimat ${c.lastDelivery===null?'—':'gün '+c.lastDelivery.toFixed(1)}</div><div class="mini">Teslim: ${this.amounts(c.delivered)} · Kayıp: ${this.amounts(c.lost)}</div><div class="mini">${esc(c.reason)}</div>${!Commerce.closed(c)?`<button class="abtn" data-a="commerceCancel" data-x="${c.id}">Yeni seferleri iptal et</button>`:''}<button class="abtn" data-a="commercePort" data-x="${c.legs[0].source}">Çıkış limanını göster</button></div>`;}
+   for(const c of contracts.slice().reverse()){h+=`<div class="box"><div class="bt"><b>#${c.id} · ${esc(G.emps[c.a]?.name||'?')} ↔ ${esc(G.emps[c.b]?.name||'?')}</b><span>${esc(Commerce.labels[c.status])}</span></div>`;for(const l of c.legs)h+=`<div class="mini">${esc(G.emps[l.e]?.name||'?')} → ${esc(G.emps[l.to]?.name||'?')}: <b>${l.v.toFixed(1)} ${RES[l.r].n}/sefer</b> · ${esc(G.sys[l.source]?.name||'?')} → ${esc(G.sys[l.target]?.name||'?')}${l.dim?' · ◇ Boyutsal, '+l.fuel+' Enerji':''}${l.por?' · portalları kullanır':''}</div>`;h+=`<div class="mini">${c.once?'Tek sefer':c.legs[0].every+' günde bir'} · Kalan ${Math.max(0,Math.ceil((c.until-G.day)/30))} ay · Son teslimat ${c.lastDelivery===null?'—':'gün '+c.lastDelivery.toFixed(1)}</div><div class="mini">Teslim: ${this.amounts(c.delivered)} · Kayıp: ${this.amounts(c.lost)}</div><div class="mini">${esc(c.reason)}</div>${!Commerce.closed(c)?`<button class="abtn" data-a="commerceCancel" data-x="${c.id}">Yeni seferleri iptal et</button>`:''}${this.contractPortal(c)}<button class="abtn" data-a="commercePort" data-x="${c.legs[0].source}">Çıkış limanını göster</button></div>`;}
   }
   h+=`<div class="ph">GERÇEK TİCARET SONUÇLARI</div><div class="mini">Yüklenen: ${this.amounts(stats.loaded)}<br>Teslim gönderilen: ${this.amounts(stats.sent)}<br>Gerçek alınan: ${this.amounts(stats.received)}<br>Kayıp: ${this.amounts(stats.lost)} (imha: ${this.amounts(stats.destroyed)})</div><div class="mini">Liman/ağ üretim katkısı ayrıdır; teorik sefer geliri yoktur. Kaynak yalnız fiziksel varışta eklenir. Kapalı rota/liman en çok 180 gün beklenir; sonra taşınan yük kayıptır.</div></div><div class="mft"><button class="ch" data-a="closem">Kapat</button></div>`;
   this.modal(h);$('modal').classList.add('commerceHost');const box=$('modal').querySelector('.mbd');if(box)box.style.cssText='max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain';this.token=G.sys;this.buttons();
@@ -117,9 +118,18 @@ const CommerceUI={selected:null,hits:[],token:null,
   if(side==='want'&&UI.deal&&UI.deal.to===+o)UI.deal.give.push({t:'res',r:'etk',v:Commerce.transitPay});
   UI.act('dealAdd',side+':portTransit');},
  amounts(o){return Commerce.cargoResources().filter(k=>o?.[k]>0).map(k=>o[k].toFixed(1)+' '+RES[k].n).join(' · ')||'—';},
- eta(c){if(Commerce.terminal(c))return 'Sefer sonuçlandı';if(c.status==='blocked')return 'Varış belirsiz';let days=Math.max(0,c.depart-G.day);for(let i=c.step;i<c.route.length-1;i++)days+=(i===0&&c.dim>0?c.dim:Math.max(1,dist(G.sys[c.route[i]],G.sys[c.route[i+1]])/Commerce.speed))*(i===c.step?1-c.t:1);return '~'+Math.ceil(days)+' gün';},
+ /* KÜLTÜR-V3-BOYUTSAL.3 D: konvoyun portal bacakları (rota sırası), yolun portal metni ve tercih düğmeleri */
+ gateLegs(c){const a=G.emps[c.e],out=new Set();if(culturePortals().length)c.route.forEach((id,i)=>{if(i<c.route.length-1&&(i===c.step&&c.t>0?c.gate:Commerce.portalLeg(id,c.route[i+1])&&(Commerce.portalOn(a,c.por)||!G.sys[id].lanes.includes(c.route[i+1]))))out.add(i);});return out;},
+ gateText(pairs){return pairs.length?' · portal '+pairs.map(p=>p.map(id=>Commerce.known(G.p,G.sys[id])?G.sys[id].name:'Bilinmeyen sistem').join(' ⇢ ')).join(', ')+' (1 gün)':'';},
+ pathGates(a,path,por){return path&&Commerce.portalOn(a,por)?path.slice(1).map((id,i)=>[path[i],id]).filter(([x,y])=>Commerce.portalLeg(x,y)):[];},
+ portalButton(on,a,x,id=''){return culturePortals().length||on?`<button class="abtn${on?' pri':''} portalPref" ${id?`id="${id}" `:''}data-a="${a}" data-x="${x}" aria-pressed="${!!on}">${on?'☑':'☐'} Portalları kullan</button>`:'';},
+ contractPortal(c){const l=Commerce.portalLegs(c,G.p)[0];return l&&(!Commerce.closed(c)||Commerce.portalLive(c,G.p).length)?this.portalButton(l.por===true,'commercePortal',c.id+':'+(l.por?0:1)):'';},
+ setPortal(x){const [id,on]=String(x).split(':').map(Number);if(this.token!==G.sys)return;
+  if(UI.guestCargoPortal?.(id,on))return;
+  const r=Commerce.setPortal(id,G.p,on===1);say(r.ok?(on?'Sevkiyat portalları kullanacak':'Sevkiyat yalnız hat kullanacak')+(r.why?' · '+r.why:''):r.why,r.ok?'sci':'war');},
+ eta(c){if(Commerce.terminal(c))return 'Sefer sonuçlandı';if(c.status==='blocked')return 'Varış belirsiz';let days=Math.max(0,c.depart-G.day);const gates=this.gateLegs(c);for(let i=c.step;i<c.route.length-1;i++)days+=(gates.has(i)?1:i===0&&c.dim>0?c.dim:Math.max(1,dist(G.sys[c.route[i]],G.sys[c.route[i+1]])/Commerce.speed))*(i===c.step?1-c.t:1);return '~'+Math.ceil(days)+' gün';},
  hdRoute(c){const n=c.route.map(id=>G.sys[id]&&Commerce.known(G.p,G.sys[id])?G.sys[id].name:'Bilinmeyen sistem');return n.join(' → ')+' · ◇ hat dışı'+(c.route.length>2?' ilk bacak':'')+(c.fuel?' · yüklemede '+c.fuel+' Enerji ödendi':'');},
- routeText(a,b,source,target,path){
+ routeText(a,b,source,target,path,por){
   if(!path)return 'Hat engelli · Açık, izinli liman bağlantısı bulunamadı';
   const stops=Commerce.stops(a,path);
   const names=stops.map((id,i)=>{
@@ -128,8 +138,8 @@ const CommerceUI={selected:null,hits:[],token:null,
    const p=s.planets.find(p=>p.col?.b?.liman&&Commerce.identifiedPort(G.p,s,G.emps[p.owner])&&Commerce.portRight(G.emps[p.owner],a));
    return s.name+(p&&p.owner!==a.id?' ('+G.emps[p.owner].name+' · transit)':'');
   });
-  const days=path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/Commerce.speed),2*Commerce.prepareDays);
-  return names.join(' → ')+' · ~'+Math.ceil(days)+' gün';
+  const days=Commerce.pathDays(a,path,por,2*Commerce.prepareDays);
+  return names.join(' → ')+this.gateText(this.pathGates(a,path,por))+' · ~'+Math.ceil(days)+' gün';
  },
  refreshTarget(){
   const target=$('cargoTarget'),partner=$('cargoPartner');
@@ -171,7 +181,7 @@ const CommerceUI={selected:null,hits:[],token:null,
     if(token!==seq||!box.isConnected)return;
     box.dataset.code=row?.code||'';
     const names=row?.stops.map(l=>G.sys[l.id]?.name||'Bilinmeyen sistem')||[];
-    box.textContent=(row?.why||'Host önizlemesi bekleniyor')+(names.length?' · '+names.join(' → '):'')+(row?.days?' · ~'+row.days+' gün':'');
+    box.textContent=(row?.why||'Host önizlemesi bekleniyor')+(names.length?' · '+names.join(' → '):'')+(row?.days?' · ~'+row.days+' gün':'')+(row?.gates?this.gateText(row.gates):'');
     if(!own.ok)box.textContent+=' · '+own.why;
     if(row?.code!=='permitNeeded')return;
     const nm=id=>esc(G.emps[id]?.name||'Bilinmeyen devlet');
@@ -181,7 +191,8 @@ const CommerceUI={selected:null,hits:[],token:null,
     section.hidden=false;updateButton();
    };
    box.textContent='Rota denetleniyor…';
-   if(!UI.guestCargoPreview?.(o.id,source,target,volA,volB,every,paint))paint(Commerce.preview(e,o,source,target,volA,volB,every));
+   const por=$('cargoPortal')?.getAttribute('aria-pressed')==='true'||undefined;
+   if(!UI.guestCargoPreview?.(o.id,source,target,volA,volB,every,paint,por))paint(Commerce.preview(e,o,source,target,volA,volB,every,por));
   };
   for(const id of ['cargoSource','cargoTarget','cargoGive','cargoWant','cargoGiveN','cargoWantN','cargoEvery','cargoMonths'])$(id).addEventListener('change',update);
   section.addEventListener('change',updateButton);
@@ -192,9 +203,10 @@ const CommerceUI={selected:null,hits:[],token:null,
   if(this.token!==G.sys)return;
   const reason=$('cargoReason'),source=$('cargoSource').value,target=$('cargoTarget').value;
   const every=+$('cargoEvery').value,months=+$('cargoMonths').value;
+  const por=$('cargoPortal')?.getAttribute('aria-pressed')==='true'?{por:true}:{};
   const n={from:G.p.id,to:+$('cargoPartner').value,
-   give:[{t:'freight',r:$('cargoGive').value,v:+$('cargoGiveN').value,source:+source,target:+target,every,months}],
-   want:[{t:'freight',r:$('cargoWant').value,v:+$('cargoWantN').value,source:+target,target:+source,every,months}]};
+   give:[{t:'freight',r:$('cargoGive').value,v:+$('cargoGiveN').value,source:+source,target:+target,every,months,...por}],
+   want:[{t:'freight',r:$('cargoWant').value,v:+$('cargoWantN').value,source:+target,target:+source,every,months,...por}]};
   if(UI.mpQuickOffer?.(n.to,n.give,n.want,result=>{if(reason.isConnected)reason.textContent=result?.status==='ok'?'Teklif host tarafından işlendi':(result?.why||'Host teklifi reddetti');}))return;
   const q=dealQuote(n);if(!q.ok){reason.textContent=q.reasons.join(' · ');return;}
   const result=aiRespond(G.emps[n.to],n);
@@ -234,6 +246,10 @@ const commerceAction96=UI.act;UI.act=function(a,x,el){switch(a){
  case 'transitExtend':CommerceUI.dealWith(+x,'give');return;
  case 'commerceRevoke':if(CommerceUI.token===G.sys){CommerceUI.transitOrder({kind:'revokePortTransit',target:+x},()=>revokePortTransit(G.p,G.emps[+x]));CommerceUI.open('transit');}return;
  case 'commerceCancel':if(CommerceUI.token===G.sys){Commerce.cancel(+x,G.p);CommerceUI.open();}return;
+ case 'commercePortal':CommerceUI.setPortal(x);if(!UI.guestCargoPortal)CommerceUI.open(String(el?.closest?.('.box')?.querySelector('[data-a="commerceConvoy"]')?'convoys':'contracts'));return;
+ case 'cargoPortalSet':{const b=$('cargoPortal');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.classList.toggle('pri',on);b.textContent=(on?'☑':'☐')+' Portalları kullan';$('cargoSource')?.dispatchEvent(new Event('change'));return;}
+ case 'dealPortal':{const d=UI.deal;if(!d||!['give','want'].includes(x))return;(d.por||(d.por={}))[x]=!d.por[x];UI.drawDeal();return;}
+ case 'giftPortal':UI._giftPor=UI._giftPor===+x?null:+x;UI.giftMenu(+x);return;
  case 'commerceConvoy':CommerceUI.selected=+x;CommerceUI.open('convoys',+x);return;
  case 'commerceLocate':CommerceUI.locate(+x);return;
  case 'commercePort':{const s=G.sys[+x];if(s&&pSeen(s)){UI.closeModal();View.selSys=s;View.panTo(s.x,s.y);}return;}
@@ -308,16 +324,16 @@ const PortPick={s:null,drawn:0,
   s.evals.set(key,{state:'pending'});s.res={key,state:'pending',why:'Önizleme bekleniyor…',stops:[],days:0};
   if(s.kind==='freight'){const c=s.ctx,paint=row=>{if(!row)return put('pending','Host önizlemesi alınamadı; teklifte yeniden denetlenir');
     put(row.code==='open'?'ok':row.code==='permitNeeded'?'permit':'blocked',row.why,(row.stops||[]).map(x=>x.id),row.days);};
-   if(!UI.guestCargoPreview?.(o.id,s.source,s.target,c.volA,c.volB,c.every,paint))paint(Commerce.preview(me,o,s.source,s.target,c.volA,c.volB,c.every));return;}
-  const items=(s.ctx.items?.()||[]).filter(i=>i.t==='cargo').map(i=>({t:'cargo',r:i.r,v:i.v,source:s.source,target:s.target,...(i.dim?{dim:true}:{})}));
+   if(!UI.guestCargoPreview?.(o.id,s.source,s.target,c.volA,c.volB,c.every,paint,c.por))paint(Commerce.preview(me,o,s.source,s.target,c.volA,c.volB,c.every,c.por));return;}
+  const items=(s.ctx.items?.()||[]).filter(i=>i.t==='cargo').map(i=>({t:'cargo',r:i.r,v:i.v,source:s.source,target:s.target,...(i.dim?{dim:true}:i.por?{por:true}:{})}));
   if(!items.length)return put('pending','Kargo maddesi yok; limanlar teklif eklendiğinde denetlenir');
   const give=s.side==='want'?[]:items,want=s.side==='want'?items:[];
   if(UI.guestDealQuote?.(o.id,give,want,q=>{if(!q)return put('pending','Host önizlemesi alınamadı; teklifte yeniden denetlenir');put(q.ok?'ok':'blocked',q.ok?'Host: hat uygun':(q.reasons[0]||'Host reddetti'));}))return;
   const n=normalizeDeal({from:me.id,to:o.id,give,want});if(n.errors.length)return put('blocked',n.errors[0]);
   const plan=Commerce.freightPlan(n,{proposal:true});if(plan.why)return put('blocked',plan.why);
-  const l=plan.legs[0],a=G.emps[l.e],b=G.emps[l.to],path=l.dim?[]:Commerce.route(a,b,l.source,l.target,{extended:!!l.extended})||[];
+  const l=plan.legs[0],a=G.emps[l.e],b=G.emps[l.to],path=l.dim?[]:Commerce.route(a,b,l.source,l.target,{extended:!!l.extended,portal:l.por})||[];
   if(l.dim){const q=cultureHdView(a,b,l.source,l.target,l.r,l.v);return put(q.ok?'ok':'blocked',q.why||'Boyutsal sevkiyat · '+cultureHdNum(q.d)+' D · '+q.ene+' Enerji',[l.source,l.target],q.eta);}
-  put('ok',l.extended?'Genişletilmiş stratejik rota (yakıt '+l.fuel+' enerji)':'Hat açık',path.length?Commerce.stops(a,path):[],path.length?Math.ceil(path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/Commerce.speed),2*Commerce.prepareDays)):0);},
+  put('ok',l.extended?'Genişletilmiş stratejik rota (yakıt '+l.fuel+' enerji)':'Hat açık'+CommerceUI.gateText(CommerceUI.pathGates(a,path,l.por)),path.length?Commerce.stops(a,path):[],path.length?Math.ceil(Commerce.pathDays(a,path,l.por,2*Commerce.prepareDays)):0);},
  name(id){const sy=G.sys[id];return sy&&pSeen(sy)?esc(sy.name)+(Commerce.stationOnly(id)?' 🏪':''):'—';},
  bar(){const s=this.s;let b=$('portPickBar');if(!s){if(b)b.remove();return;}
   if(!b){b=document.createElement('div');b.id='portPickBar';b.className='portPickBar';b.setAttribute('role','dialog');b.setAttribute('aria-label','Haritadan liman seçimi');($('app')||document.body).appendChild(b);}
@@ -376,10 +392,11 @@ const portPickAct0=UI.act;UI.act=function(a,x,el){
    limana çevrilmez: geçersiz seçenek seçili kalır, gerekçe görünür, "Otomatik uygun liman bul" bilinçli dönüştür. */
 CommerceUI.ports=null;
 CommerceUI.formSnap=function(){const v=id=>$(id)?.value;const box=$('modal').querySelector('.mbd');
- return {partner:+v('cargoPartner'),give:v('cargoGive'),giveN:v('cargoGiveN'),want:v('cargoWant'),wantN:v('cargoWantN'),every:v('cargoEvery'),months:v('cargoMonths'),scroll:box?box.scrollTop:0};};
+ return {partner:+v('cargoPartner'),give:v('cargoGive'),giveN:v('cargoGiveN'),want:v('cargoWant'),wantN:v('cargoWantN'),every:v('cargoEvery'),months:v('cargoMonths'),por:$('cargoPortal')?.getAttribute('aria-pressed')==='true'||undefined,scroll:box?box.scrollTop:0};};
 CommerceUI.formRestore=function(snap,focus){
  this.form(snap.partner);if(+$('cargoPartner')?.value!==snap.partner)return;
  for(const [id,k] of [['cargoGive','give'],['cargoGiveN','giveN'],['cargoWant','want'],['cargoWantN','wantN'],['cargoEvery','every'],['cargoMonths','months']])if($(id)&&snap[k]!==undefined)$(id).value=snap[k];
+ if(snap.por&&$('cargoPortal')?.getAttribute('aria-pressed')==='false')UI.act('cargoPortalSet');
  this._ppSilent=true;try{$('cargoSource')?.dispatchEvent(new Event('change'));}finally{this._ppSilent=false;}
  const box=$('modal').querySelector('.mbd');if(box)box.scrollTop=snap.scroll||0;if(focus&&$(focus))try{$(focus).focus({preventScroll:true});}catch{}};
 CommerceUI.portRow=function(){
@@ -388,7 +405,7 @@ CommerceUI.portRow=function(){
  const pin=(sel,id,label)=>{if(id===undefined||id===null)return;if([...sel.options].some(op=>+op.value===id&&op.value!=='')){sel.value=String(id);return;}
   const op=document.createElement('option');op.value='';op.dataset.invalid='1';op.textContent='— '+label+' artık seçilebilir değil —';sel.prepend(op);sel.value='';bad.push(label);};
  if(P){pin(src,P.source,'seçilen çıkış limanı');pin(dst,P.target,'seçilen varış limanı');}
- dst.closest('.row').insertAdjacentHTML('afterend',`<div class="row ppFormRow"><button class="abtn" data-a="portPickForm" data-x="source" id="cargoPickSource">HARİTADAN ÇIKIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickForm" data-x="target" id="cargoPickTarget">HARİTADAN VARIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickFormAuto" id="cargoPickAuto"${P?'':' hidden'}>Otomatik uygun liman bul</button></div><div class="mini ppMode" id="cargoPortMode" role="status"></div>`);
+ dst.closest('.row').insertAdjacentHTML('afterend',`<div class="row ppFormRow"><button class="abtn" data-a="portPickForm" data-x="source" id="cargoPickSource">HARİTADAN ÇIKIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickForm" data-x="target" id="cargoPickTarget">HARİTADAN VARIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickFormAuto" id="cargoPickAuto"${P?'':' hidden'}>Otomatik uygun liman bul</button></div>${this.portalButton(false,'cargoPortalSet','','cargoPortal')}<div class="mini ppMode" id="cargoPortMode" role="status"></div>`);
  const paint=()=>{const m=$('cargoPortMode');if(!m)return;const Q=this.ports&&this.ports.partner===partner?this.ports:null,nm=sel=>esc(sel.selectedOptions[0]?.textContent||'—');
   m.dataset.mode=bad.length?'invalid':Q?Q.how:'auto';
   m.innerHTML=bad.length?'✕ Elle seçilen liman geçersiz: '+esc(bad.join(', '))+'. Haritadan yeniden seç ya da “Otomatik uygun liman bul”. Teklif bu hâliyle gönderilmez.':
@@ -401,7 +418,7 @@ CommerceUI.portRow=function(){
 };
 CommerceUI.pickPorts=function(step){if(this.token!==G.sys||!$('cargoSource'))return;
  const snap=this.formSnap(),src=$('cargoSource').value,dst=$('cargoTarget').value;
- PortPick.start('freight',{partner:snap.partner,side:'give',step,source:src===''?null:+src,target:dst===''?null:+dst,ctx:{volA:+snap.giveN,volB:+snap.wantN,every:+snap.every},
+ PortPick.start('freight',{partner:snap.partner,side:'give',step,source:src===''?null:+src,target:dst===''?null:+dst,ctx:{volA:+snap.giveN,volB:+snap.wantN,every:+snap.every,por:snap.por},
   back:pick=>{if(pick)this.ports={partner:snap.partner,source:pick.source,target:pick.target,how:'map'};this.formRestore(snap,step==='target'?'cargoPickTarget':'cargoPickSource');}});};
 CommerceUI.autoPorts=function(){if(!$('cargoSource'))return;const snap=this.formSnap();this.ports=null;this.formRestore(snap,'cargoPickAuto');};
 {const form0=CommerceUI.form;CommerceUI.form=function(partner){const r=form0.call(this,partner);this.portRow();return r;};
@@ -411,7 +428,9 @@ CommerceUI.autoPorts=function(){if(!$('cargoSource'))return;const snap=this.form
    aynı alanları taşır. Seçim yoksa maddeler eski {t,r,v} biçiminde kalır (otomatik freightPlan aynen). */
 UI.dealPortsSync=function(d){if(!d)return;
  if(!d.ports){d.ports={};for(const side of ['give','want']){const c=d[side].find(i=>i&&i.t==='cargo'&&i.source!==undefined);if(c)d.ports[side]={source:c.source,target:c.target,...(c.dim?{dim:true}:{})};}}
+ if(!d.por){d.por={};for(const side of ['give','want'])if(d[side].some(i=>i?.t==='cargo'&&i.por))d.por[side]=true;}
  for(const side of ['give','want']){const P=d.ports[side];for(const it of d[side]){if(!it)continue;
+  if(it.t==='cargo'&&d.por[side]&&!P?.dim)it.por=true;else if(it.t==='cargo'||it.t==='res')delete it.por;
   if(it.t==='cargo'&&P){it.source=P.source;it.target=P.target;}else if(it.t==='cargo'||it.t==='res'){delete it.source;delete it.target;}
   if(it.t==='cargo'&&P?.dim)it.dim=true;else if(it.dim)delete it.dim;}}};
 UI.dealPortsHtml=function(d,side,o){
@@ -420,7 +439,7 @@ UI.dealPortsHtml=function(d,side,o){
  return `<div class="ppDeal mini" data-side="${side}" data-mode="${bad?'invalid':P?'map':'auto'}"><div>⚓ ${side==='give'?'Senin seferin (çıkış senin limanın)':'Karşı sefer (çıkış '+esc(o.name)+' limanı)'}: `+
   (P?`<b>Elle seçildi</b> · ${PortPick.name(P.source)} → ${PortPick.name(P.target)}${bad?' · <b style="color:#ff5f6d">✕ seçilen liman artık seçilebilir değil; teklif gönderilmez</b>':''}`:'<b>Otomatik seçildi</b> · imzada uygun liman çifti seçilir')+`</div>`+
   `<button class="abtn" data-a="portPickDeal" data-x="${side}:source">HARİTADAN ÇIKIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickDeal" data-x="${side}:target">HARİTADAN VARIŞ LİMANI SEÇ</button>`+
-  (P?`<button class="abtn" data-a="portPickDealAuto" data-x="${side}">Otomatik uygun liman bul</button>`:'')+`</div>`+(side==='give'?this.hdHtml(o,P,d.give.filter(i=>i&&i.t==='cargo'),'deal'):'');};
+  (P?`<button class="abtn" data-a="portPickDealAuto" data-x="${side}">Otomatik uygun liman bul</button>`:'')+(P?.dim?'':CommerceUI.portalButton(!!d.por?.[side],'dealPortal',side)+(d.por?.[side]?CommerceUI.cargoPlanHtml(me,o,side,d[side]):''))+`</div>`+(side==='give'?this.hdHtml(o,P,d.give.filter(i=>i&&i.t==='cargo'),'deal'):'');};
 UI.dealPickPorts=function(x){const [side,step]=String(x).split(':'),d=this.deal;if(!d||!['give','want'].includes(side))return;const to=d.to,P=d.ports?.[side];
  this.stashDiploDraft();
  PortPick.start('cargo',{partner:to,side,step,source:P?.source,target:P?.target,ctx:{items:()=>{const dd=this._diploDrafts?.[to]?.deal||this.deal;return dd?dd[side].slice():[];}},
@@ -428,18 +447,26 @@ UI.dealPickPorts=function(x){const [side,step]=String(x).split(':'),d=this.deal;
 UI.dealAutoPorts=function(side){const d=this.deal;if(!d||!d.ports)return;delete d.ports[side];this.drawDeal();};
 /* LİMAN-HARİTA-SEÇİM.0 · hediye: "Otomatik liman" (eski sendGift) ya da haritadan açık çift (UI._giftPorts, oturum). Tek yönlü; ters bacak yok. */
 UI._giftPorts=null;
+/* KÜLTÜR-V3-BOYUTSAL.3 D: portallı tek sefer / hediye önizlemesi (toplam süre, portal bacağı, hatla kıyas). Misafirde kesin süre host teklifinde. */
+CommerceUI.cargoPlanHtml=function(me,o,side,items){
+ const cargo=items.filter(i=>i&&i.t==='cargo');if(!cargo.length||PortPick.guest())return cargo.length?'<div class="mini cargoPlan" data-days="">Rota ve süre gönderimde host tarafından hesaplanır.</div>':'';
+ const plan=on=>{const list=cargo.map(({por,...i})=>on?{...i,por:true}:i),n=normalizeDeal({from:me.id,to:o.id,give:side==='give'?list:[],want:side==='give'?[]:list});if(n.errors.length)return {why:n.errors[0]};
+  const p=Commerce.freightPlan(n,{proposal:true});if(p.why)return p;const l=p.legs[0],a=G.emps[l.e],path=Commerce.route(a,G.emps[l.to],l.source,l.target,{volume:cargo.reduce((n,i)=>n+i.v,0),extended:!!l.extended,portal:l.por})||[];
+  return {days:Math.ceil(Commerce.pathDays(a,path,l.por,2*Commerce.prepareDays)),gates:CommerceUI.pathGates(a,path,l.por)};};
+ const P=plan(true),N=plan(false);
+ return `<div class="mini cargoPlan" data-days="${P.days??''}" data-lane="${N.days??''}">${P.why?'✕ '+esc(P.why):'Toplam ~'+P.days+' gün'+esc(CommerceUI.gateText(P.gates))+(P.gates.length?'':' · portal bu yük için daha kısa değil')} · yalnız hatla: ${N.why?'açık yol yok':'~'+N.days+' gün'}</div>`;};
 UI.giftPortsFor=function(id){const P=this._giftPorts;return P&&P.to===id?{source:P.source,target:P.target,...(P.dim?{dim:true}:{})}:undefined;};
 UI.giftPortsHtml=function(id){const o=G.emps[id],me=G.p;if(!o)return '';const P=this.giftPortsFor(id);
  const bad=P&&(!PortPick.cands(me).includes(P.source)||!PortPick.cands(o).includes(P.target));
- let route='';if(P?.dim)route=' · ◇ hat dışı';else if(P&&!bad&&!PortPick.guest()){const rare=isStrategicResource(this._giftSel?.r),target=Commerce.route(me,o,P.source,P.target)
-   ||(rare&&Commerce.route(me,o,P.source,P.target,{extended:true}));route=' · '+esc(CommerceUI.routeText(me,o,P.source,P.target,target));}else if(P&&!bad)route=' · rota gönderimde host tarafından denetlenir';
+ let route='';const por=this._giftPor===id&&!P?.dim||undefined;if(P?.dim)route=' · ◇ hat dışı';else if(P&&!bad&&!PortPick.guest()){const rare=isStrategicResource(this._giftSel?.r),target=Commerce.route(me,o,P.source,P.target,{portal:por})
+   ||(rare&&Commerce.route(me,o,P.source,P.target,{extended:true,portal:por}));route=' · '+esc(CommerceUI.routeText(me,o,P.source,P.target,target,por));}else if(P&&!bad)route=' · rota gönderimde host tarafından denetlenir';
  return `<div class="ppGift mini" data-mode="${bad?'invalid':P?'map':'auto'}"><div>⚓ Liman: `+(P?`<b>Elle seçildi</b> · ${PortPick.name(P.source)} → ${PortPick.name(P.target)}${route}${bad?' · <b style="color:#ff5f6d">✕ seçilen liman artık seçilebilir değil; hediye bu limanlarla gönderilemez</b>':''}`:'<b>Otomatik liman</b> · gönderimde uygun çift seçilir')+`</div>`+
-  `<button class="abtn${P?'':' pri'}" data-a="portPickGiftAuto" data-x="${id}" aria-pressed="${!P}">Otomatik liman</button><button class="abtn" data-a="portPickGift" data-x="${id}:source">HARİTADAN ÇIKIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickGift" data-x="${id}:target">HARİTADAN VARIŞ LİMANI SEÇ</button></div>`+(this._giftSel?.to===id?this.hdHtml(o,P,[{t:'cargo',r:this._giftSel.r,v:this._giftSel.v}],'gift'):'');};
+  `<button class="abtn${P?'':' pri'}" data-a="portPickGiftAuto" data-x="${id}" aria-pressed="${!P}">Otomatik liman</button><button class="abtn" data-a="portPickGift" data-x="${id}:source">HARİTADAN ÇIKIŞ LİMANI SEÇ</button><button class="abtn" data-a="portPickGift" data-x="${id}:target">HARİTADAN VARIŞ LİMANI SEÇ</button>${P?.dim?'':CommerceUI.portalButton(!!por,'giftPortal',id)}${por&&this._giftSel?.to===id?CommerceUI.cargoPlanHtml(me,o,'give',[{t:'cargo',r:this._giftSel.r,v:this._giftSel.v,...(P?{source:P.source,target:P.target}:{})}]):''}</div>`+(this._giftSel?.to===id?this.hdHtml(o,P,[{t:'cargo',r:this._giftSel.r,v:this._giftSel.v}],'gift'):'');};
 UI.giftPickPorts=function(x){const [id,step]=String(x).split(':').map((v,i)=>i?v:+v),o=G.emps[id];if(!o)return;const P=this.giftPortsFor(id),e=G.p;
  /* TİCARET-ACİL-EKSİKLER.0: önizleme hediye menüsünde SEÇİLİ gerçek mal + miktarla (eski sabit 200 birim kaldırıldı) */
  const S=this._giftSel&&this._giftSel.to===id&&(e.res[this._giftSel.r]||0)>=this._giftSel.v?this._giftSel:null;
  const r=S?S.r:(['min','ene','ala','tuk','yiy'].find(k=>(e.res[k]||0)>=200)||'min'),v=S?S.v:200;
- PortPick.start('gift',{partner:id,side:'give',step,source:P?.source,target:P?.target,ctx:{items:()=>[{t:'cargo',r,v,...(P?.dim?{dim:true}:{})}]},
+ PortPick.start('gift',{partner:id,side:'give',step,source:P?.source,target:P?.target,ctx:{items:()=>[{t:'cargo',r,v,...(P?.dim?{dim:true}:this._giftPor===id?{por:true}:{})}]},
   back:pick=>{if(pick)this._giftPorts={to:id,source:pick.source,target:pick.target,...(P?.dim?{dim:true}:{})};this.giftMenu(id);}});};
 /* ═══ KÜLTÜR-V3-BOYUTSAL.1 (BB2) — Boyutsal Sevkiyat seçeneği: masadaki "SEN VERİYORSUN" kargosu ve hediye. Yalnız görünüm + taslak; emir normal teklif / hediye
    yolundan gider. Değerler SP / host'ta cultureHdView, misafirde host'un salt okunur hdQuote yanıtıdır. */

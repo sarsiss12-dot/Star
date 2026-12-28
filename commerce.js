@@ -147,18 +147,29 @@ const Commerce={
   if(!extended)return this.volume(a,from,to);
   return routeVolume(a,from,to)+8*Number(G.sys[from].built?.tic_ist!==undefined)+8*Number(G.sys[to].built?.tic_ist!==undefined);
  },
- openEdge(a,b,from,to,extended=false,grants){
+ /* KÜLTÜR-V3-BOYUTSAL.3 D — konvoyda portal bacağı. Seçim yükü gönderenindir: bacakta / konvoyda por:true (yoksa kapalı); AI devleti politika olarak
+    kullanır, kayda yazılmaz. Portal bacağı 1 gün ve 1 sıçramadır; varış sisteminde hiperyolla AYNI denetim (openEnd) geçer. Geçiş sürerken
+    v.gate = portal kimliği. Hat da varsa kısa süren seçilir. Portal yoksa hiçbir çağrı farklı sonuç vermez. */
+ portalOn(a,por){return culturePortals().length>0&&(por===true||!!a&&!!a.ai&&!a.wild&&!a.crisisSide);},
+ portalLeg(from,to){if(!culturePortalEnds().get(from)?.includes(to))return null;return !G.sys[from].lanes.includes(to)||dist(G.sys[from],G.sys[to])/this.speed>1?culturePortalPair(from,to):null;},
+ legDays(from,to,on){return on&&this.portalLeg(from,to)?1:Math.max(1,dist(G.sys[from],G.sys[to])/this.speed);},
+ pathDays(a,path,por,base=0){const on=this.portalOn(a,por);return path.slice(1).reduce((n,id,i)=>n+this.legDays(path[i],id,on),base);},
+ convoyGate(v,a,from,to){return v.t>0?v.gate:this.portalOn(a,v.por)?this.portalLeg(from,to)?.id:undefined;},
+ convoyEdge(v,a,b,from,to,extended){return this.convoyGate(v,a,from,to)?this.openEnd(a,b,to,extended):this.openEdge(a,b,from,to,extended);},
+ openEdge(a,b,from,to,extended=false,grants){return !!G.sys[from]?.lanes.includes(to)&&this.openEnd(a,b,to,extended,grants);},
+ openEnd(a,b,to,extended=false,grants){
   const s=G.sys[to];
-  return !!s&&G.sys[from]?.lanes.includes(to)&&!(s.cr>0)&&this.known(a,s)&&this.known(b,s)&&
+  return !!s&&!(s.cr>0)&&this.known(a,s)&&this.known(b,s)&&
    !(s.owner>=0&&(a.war[s.owner]||b.war[s.owner]))&&
    (!extended||s.owner<0||s.owner===a.id||s.owner===b.id||this.portRight(G.emps[s.owner],a,grants));
  },
- route(a,b,source,target,{inFlight=false,avoidObserved=false,initialHops=0,initialPort=source,grants,volume=0,extended=false,routeCheck}={}){
+ route(a,b,source,target,{inFlight=false,avoidObserved=false,initialHops=0,initialPort=source,grants,volume=0,extended=false,routeCheck,portal}={}){
   if(!G.sys[source]||!G.sys[target]||source===target||initialHops>this.hopLimit)return null;
   if(extended&&!this.strategicLogistics(a,b))return null;
   if(!inFlight&&(!this.identifiedPort(a,G.sys[target],b)||!this.identifiedPort(b,G.sys[source],a)))return null;
   const risk=avoidObserved?this.aiHazards(a):null;
   if(risk?.has(source)||!inFlight&&G.raids?.[this.key(source,target)]>G.day)return null;
+  const ends=!routeCheck&&this.portalOn(a,portal)?culturePortalEnds():null;
   // Positive travel times. A system reached with fuel for another leg is a distinct state.
   const queue=[],best=new Map(),relays=new Map();
   const enqueue=(id,hops,cost,parent,origin)=>{
@@ -176,13 +187,15 @@ const Commerce={
    if(row.id===target){const path=[];for(let r=row;r;r=r.parent)path.push(r.id);return path.reverse();}
    if(row.hops>=this.hopLimit)continue;
    const s=G.sys[row.id];
-   for(const id of s.lanes){
-    if(!(routeCheck?routeCheck.edge(a,b,s.id,id):this.openEdge(a,b,s.id,id,extended,grants))||risk?.has(id))continue;
+   const gates=ends?.get(s.id),L=s.lanes.length,next=gates?s.lanes.concat(gates):s.lanes;
+   for(let i=0;i<next.length;i++){
+    const id=next[i];
+    if(!(i>=L?this.openEnd(a,b,id,extended,grants):routeCheck?routeCheck.edge(a,b,s.id,id):this.openEdge(a,b,s.id,id,extended,grants))||risk?.has(id))continue;
     let repeat=false;for(let r=row;r;r=r.parent)if(r.id===id){repeat=true;break;}
     if(repeat)continue;
     const n=G.sys[id];
     if(!relays.has(id))relays.set(id,routeCheck?routeCheck.relay(a,n):this.relay(a,n,grants,extended));
-    const days=row.cost+Math.max(1,dist(s,n)/this.speed);
+    const days=row.cost+(i>=L?1:Math.max(1,dist(s,n)/this.speed));
     const fits=!volume||id!==target&&!relays.get(id)||this.capacity(a,row.origin,id,extended)>=volume;
     if(id===target&&!fits)continue;
     const stop=id!==target&&relays.get(id)&&fits;
@@ -263,10 +276,10 @@ const Commerce={
    if(no)return a.name+' → '+no;
   }
   let route=it.dim?[it.source,it.target]:rare||live||grants?.size
-   ?this.route(a,b,it.source,it.target,{grants,volume:it.v,extended:!!it.extended,avoidObserved:rare})
-   :this.aiQuoteRoute(a,b,it.source,it.target,it.v);
+   ?this.route(a,b,it.source,it.target,{grants,volume:it.v,extended:!!it.extended,avoidObserved:rare,portal:it.por})
+   :this.aiQuoteRoute(a,b,it.source,it.target,it.v,it.por);
   if(!route&&rare&&!once&&plan&&this.strategicLogistics(a,b)){
-   route=this.route(a,b,it.source,it.target,{grants,volume:it.v,extended:true,avoidObserved:true});
+   route=this.route(a,b,it.source,it.target,{grants,volume:it.v,extended:true,avoidObserved:true,portal:it.por});
    if(route){plan.extended=true;plan.fuel=this.fuel(route);}
   }
   if(!route)return rare?'Stratejik kargo için açık ve izinli bağlantı bulunamadı':'Limanlar arasında beş sıçrama içinde açık ve izinli bağlantı bulunamadı';
@@ -290,6 +303,7 @@ const Commerce={
    if(!once){for(const it of goods)legs.push({...it,e:from.id,to:to.id});continue;}
    const gate=this.pairGate(from,to,true);if(gate)return {why:gate};
    const amount=goods.reduce((sum,i)=>sum+i.v,0),rare=goods.every(i=>isStrategicResource(i.r));
+   const por=goods[0].por;if(goods.some(i=>i.por!==por))return {why:'Aynı yöndeki kargo maddeleri aynı portal seçimini taşımalı'};
    let best=null,S=this.autoTerminals(from),D=this.autoTerminals(to);
    /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti (normalizeDeal tek çift garantiler) yalnız o hatta denenir; otomatik limana dönüş YOK.
       Karşı tarafın limanı yalnız teklifi verenin tanıdığı limansa kabul edilir (bilinmeyen / limansız sistem aynı genel gerekçe). */
@@ -312,11 +326,11 @@ const Commerce={
     const S0=S.slice().sort((x,y)=>gap(x,D)-gap(y,D)||x-y).slice(0,near);D=D.slice().sort((x,y)=>gap(x,S0)-gap(y,S0)||x-y).slice(0,near);S=S0;}
    for(const source of S)for(const target of D){
     if(source===target||G.sys[source].cr>0||G.sys[target].cr>0||amount>this.volume(from,source,target))continue;
-    const options={grants,volume:amount,avoidObserved:rare};
+    const options={grants,volume:amount,avoidObserved:rare,portal:por};
     const local=this.route(from,to,source,target,options);
     const path=local||(rare&&this.route(from,to,source,target,{...options,extended:true}));if(!path)continue;
     const extended=!local;
-    const cost=path.slice(1).reduce((sum,id,i)=>sum+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0);
+    const cost=this.pathDays(from,path,por);
     if(!best||best.extended&&!extended||best.extended===extended&&(cost<best.cost||cost===best.cost&&(source<best.source||source===best.source&&target<best.target)))
      best={source,target,cost,extended,path};
    }
@@ -398,7 +412,7 @@ const Commerce={
    .filter(l=>l.e===a.id&&l.source===source&&l.target===target).reduce((sum,l)=>sum+l.v*30/l.every,0),0);
   return reserved+volume*30/every<=this.volume(a,source,target)+1e-7;
  },
- preview(a,b,source,target,volA=0,volB=0,every=30){
+ preview(a,b,source,target,volA=0,volB=0,every=30,portal){
   const closed=(code,why)=>({open:false,stops:[],missing:[],missingPermitOwners:[],code,why});
   const im=this.pairBlock(a,b)?.[0]==='pactMissing'?cultureConcession(a,b,{e:a.id,source,target}):null,block=this.pairBlock(a,b,!!im);if(block)return closed(...block);
   if(!this.known(a,G.sys[target])||!this.identifiedPort(a,G.sys[target],b))
@@ -409,9 +423,9 @@ const Commerce={
   if(volA>this.volume(a,source,target)||volB>this.volume(b,target,source))return closed('capacity',volA>this.volume(a,source,target)?this.capacityText(a,source,target,volA):this.capacityText(b,target,source,volB));
   if(!this.lineHasCapacity(a,source,target,volA,every)||!this.lineHasCapacity(b,target,source,volB,every))
    return closed('capacity','Aylık hat kapasitesi dolu');
-  const plan=this.transitPlan(a,b,source,target,{volA,volB});
+  const plan=this.transitPlan(a,b,source,target,{volA,volB,portal});
   if(!plan){
-   if((volA||volB)&&this.transitPlan(a,b,source,target))return closed('capacity','Miktar, bilinen hattın taşıma kapasitesini aşıyor');
+   if((volA||volB)&&this.transitPlan(a,b,source,target,{portal}))return closed('capacity','Miktar, bilinen hattın taşıma kapasitesini aşıyor');
    const obstacle=this.corridorObstacle(a,b,source,target,volA,volB);
    if(obstacle)return closed(...obstacle);
    if(!this.knownCorridor(a,b,source,target))return closed('noKnownRoute','Bilinen güzergâhla iki yönlü rota doğrulanamadı');
@@ -428,11 +442,12 @@ const Commerce={
    legs.push({...l,s:id,pay:this.transitPay,end:l.c===a.id?owner.portTransit?.[l.c]??null:null});
   }
   const grants=new Set(plan.legs.map(l=>l.o+':'+l.c));
-  const path=this.route(a,b,source,target,{grants,volume:volA});
+  const path=this.route(a,b,source,target,{grants,volume:volA,portal});
   if(!path)return closed('noKnownRoute','Bilinen güzergâhla ileri yön doğrulanamadı');
   const stops=this.stops(a,path,grants).filter(id=>this.known(a,G.sys[id])).map(id=>({id}));
-  const days=2*this.prepareDays+path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0);
-  return {open:!legs.length,code:legs.length?'permitNeeded':'open',why:legs.length?'İki yön için ticari liman izni gerekli':'Hat açık',
+  const days=this.pathDays(a,path,portal,2*this.prepareDays);
+  const gates=this.portalOn(a,portal)?path.slice(1).map((id,i)=>[path[i],id]).filter(([x,y])=>this.portalLeg(x,y)&&this.known(a,G.sys[x])&&this.known(a,G.sys[y])):[];
+  return {...(gates.length?{gates}:{}),open:!legs.length,code:legs.length?'permitNeeded':'open',why:legs.length?'İki yön için ticari liman izni gerekli':'Hat açık',
     stops,missing:[...new Set(legs.map(l=>l.o))],missingPermitOwners:legs,total,
     stamp:legs.map(l=>[l.o,l.c,l.s,l.end].join(':')).join(','),days:Math.ceil(days)};
  },
@@ -442,7 +457,7 @@ const Commerce={
    const here=G.sys[v.route[i]],next=v.route[i+1];
    const extended=!!v.extended;
    if((i!==v.step||v.t===0)&&(extended?this.relay(a,here,null,true):this.memoRelay(a,here))&&this.capacity(a,origin,here.id,extended)>=v.amount){hops=0;origin=here.id;}
-   if(++hops>this.hopLimit||!(extended?this.openEdge(a,b,here.id,next,true):this.memoEdge(a,b,here.id,next))||next===v.target&&this.capacity(a,origin,next,extended)<v.amount)return here;
+   if(++hops>this.hopLimit||!(this.convoyGate({por:v.por,t:i===v.step?v.t:0,gate:v.gate},a,here.id,next)?this.openEnd(a,b,next,extended):extended?this.openEdge(a,b,here.id,next,true):this.memoEdge(a,b,here.id,next))||next===v.target&&this.capacity(a,origin,next,extended)<v.amount)return here;
   }
   return null;
  },
@@ -481,7 +496,7 @@ const Commerce={
    if(used+pending+l.v>this.volume(a,l.source,l.target)+1e-7){
     c.status='waiting';c.reason='Son 30 günlük rota kapasitesi dolu; yük depoda bekliyor';return false;
    }
-   const options={volume:l.v,extended:!!l.extended};
+   const options={volume:l.v,extended:!!l.extended,portal:l.por};
    const path=l.dim?[l.source,l.target]:this.route(a,b,l.source,l.target,{...options,avoidObserved:true})||(!isStrategicResource(l.r)&&this.route(a,b,l.source,l.target,options));
    if(!path){c.status='blocked';c.reason='Yüklemede liman erişimi değişti';return false;}
    const fuel=l.extended?this.fuel(path):l.dim?l.fuel:0;
@@ -504,6 +519,7 @@ const Commerce={
      reason:'Yük ayrıldı; alıcıya henüz eklenmedi',depart:G.day+this.prepareDays,started:G.day,updated:G.day,blockedSince:null,retryAt:G.day,riskAt:-1,attackers:[],receipt:null,history:[]};
     if(l.extended){v.extended=true;v.fuel=l.fuel;}
     if(l.dim){v.dim=cultureHdPlan(G.emps[l.e],l.source,l.target,l.r,l.v).days;v.fuel=l.fuel;}
+    if(l.por)v.por=true;
     if(c.borsa)v.borsa=c.borsa;
     if(c.imt)v.imt=1;
     if(c.once)v.once=true;st.convoys.push(v);this.add(v.e,'loaded',v.r,v.loaded);this.note(v,'loaded');
@@ -534,7 +550,8 @@ const Commerce={
   if(v.e===0||v.to===0)recordNews({category:'economy',empires:[v.e,v.to],scope:'player',system:status==='delivered'?v.target:v.at,key:'freight:'+v.id,title:status==='delivered'?'Kargo teslim edildi':'Ticaret kargosu kaybedildi',text:n.toFixed(1)+' '+RES[v.r].n+' · '+reason});return true;
  },
  attack(v,f){
-  if(!v||this.terminal(v)||!f||!f.ships?.length||!isArmed(f)||f.combat||f.e===v.e||v.attackers.includes(f.id))return false;
+  if(!v||this.terminal(v)||v.gate||   /* portal içindeki yük hiçbir sistemde değildir; giriş ve çıkışta eski kural */
+     !f||!f.ships?.length||!isArmed(f)||f.combat||f.e===v.e||v.attackers.includes(f.id))return false;
   const e=G.emps[v.e],raider=G.emps[f.e];if(!raider||raider.dead||!(e.war[f.e]||raider.wild&&G.cfg.pirates!==false)||Math.hypot(f.x-v.x,f.y-v.y)>160)return false;
   v.attackers.push(f.id);const loot=v.amount*.4;v.amount-=loot;v.lost+=loot;v.plundered+=loot;
   raider.res[v.r]=(raider.res[v.r]||0)+loot;this.add(v.e,'lost',v.r,loot);this.add(v.e,'plundered',v.r,loot);this.add(raider.id,'lootReceived',v.r,loot);
@@ -548,10 +565,50 @@ const Commerce={
   const armed=G.fleets.filter(f=>f.ships.length&&!f.combat&&isArmed(f));
   for(const v of live){const day=Math.floor(G.day/10);if(v.riskAt===day)continue;v.riskAt=day;for(const f of armed)if(this.attack(v,f))break;}
  },
- position(v){const a=G.sys[v.route[v.step]],b=G.sys[v.route[v.step+1]];if(!a)return;if(b&&v.status==='moving'){v.x=lerp(a.x,b.x,v.t);v.y=lerp(a.y,b.y,v.t);}else if(v.t===0){v.x=a.x;v.y=a.y;}},
+ position(v){const a=G.sys[v.route[v.step]],b=G.sys[v.route[v.step+1]];if(!a)return;if(b&&v.status==='moving'&&!v.gate){v.x=lerp(a.x,b.x,v.t);v.y=lerp(a.y,b.y,v.t);}else if(v.t===0||v.gate){v.x=a.x;v.y=a.y;}},
  block(v,why){if(v.blockedSince===null){v.blockedSince=G.day;if(v.dim>0)cultureNote(G.emps[v.e],'hd-wait:'+v.id+':'+Math.floor(G.day),'Boyutsal konvoy bekliyor',why+'. Engel '+this.waitLimit+' gün içinde kalkmazsa yük kaybolur.');}v.status='blocked';v.reason=why;if(G.day-v.blockedSince>=this.waitLimit)this.finish(v,'destroyed',why+' · 180 gün sonra kargo kaybedildi');},
  // TİCARET-FİNAL.0: aynı Commerce.tick çağrısı içinde (aynı gün, aynı dünya) kalan rota denetimindeki openEdge / relay sonuçları paylaşılır.
  // Tick içinde liman, izin, savaş, sahiplik, abluka (cr) ve görünürlük değişmez (saldırı yalnız stok / G.raids yazar); memo tick sonunda atılır.
+ /* Yoldaki konvoyun kalan yolu (kesintide ve portal tercihi değişince aynı arama): sürmekte olan bacak biter, sonrası yeniden aranır */
+ replan(v,a,b,at,moving,targets,por){
+  const extended=!!v.extended,used=v.hops??v.step,origin=v.legSource??v.source;
+  const stop=this.relay(a,G.sys[at],null,extended)&&this.capacity(a,origin,at,extended)>=v.amount;
+  const initialHops=stop?0:used+(moving?1:0);
+  let choice=null;
+  for(const target of targets){
+   if(G.sys[target].cr>0||!this.identifiedPort(a,G.sys[target],b))continue;
+   if(at===target&&(used+(moving?1:0)>this.hopLimit||this.capacity(a,origin,target,extended)<v.amount))continue;
+   const path=at===target?[at]:this.route(a,b,at,target,{inFlight:true,initialHops,initialPort:stop?at:origin,volume:v.amount,extended,avoidObserved:extended,portal:por});
+   if(!path||moving&&path.includes(v.at))continue;
+   const days=this.pathDays(a,path,por);
+   if(!choice||days<choice.days||days===choice.days&&target<choice.target)choice={target,path,days};
+  }
+  return choice;
+ },
+ reroute(v,choice,moving){const used=v.hops??v.step;v.target=choice.target;v.route=moving?[v.at,...choice.path]:choice.path;v.step=0;v.hops=used;},
+ /* Yükü gönderen kendi bacağının portal tercihini değiştirir: sonraki yüklemeler ve yoldaki kendi konvoyları. Kapatırken hatla açık yolu olmayan
+    konvoy portallı yolunda kalır (tercih yüzünden yük kaybolmaz). */
+ portalLegs(c,e){return c.legs.filter(l=>l.e===e.id&&!l.dim);},
+ portalLive(c,e){return this.state().convoys.filter(v=>v.contract===c.id&&v.e===e.id&&!this.terminal(v)&&v.dim===undefined);},
+ portalIssue(id,e,on){
+  const c=this.state().contracts.find(c=>c.id===id);
+  if(!c||!e||![c.a,c.b].includes(e.id))return 'Sözleşme yok veya yetkin yok';
+  const legs=this.portalLegs(c,e);if(!legs.length)return 'Portal tercihini yalnız yükü gönderen seçer';
+  if(this.closed(c)&&!this.portalLive(c,e).length)return 'Bu sözleşmenin yükleme ya da yolda konvoyu kalmadı';
+  if(on&&!culturePortals().length)return 'Açık portal yok';
+  return legs.every(l=>(l.por===true)===!!on)?'Tercih zaten böyle':null;
+ },
+ setPortal(id,e,on){
+  const why=this.portalIssue(id,e,on);if(why)return {ok:false,why};
+  const c=this.state().contracts.find(c=>c.id===id);let kept=0;
+  for(const l of this.portalLegs(c,e))if(on)l.por=true;else delete l.por;
+  for(const v of this.portalLive(c,e)){
+   const moving=v.t>0,at=moving?v.route[v.step+1]:v.at,p=this.replan(v,e,G.emps[v.to],at,moving,[v.target],on?true:undefined);
+   if(p){this.reroute(v,p,moving);v.retryAt=G.day;}else if(!on){if(v.route.slice(v.step+(moving?1:0)).some((id,i,r)=>i&&!G.sys[r[i-1]].lanes.includes(id))){kept++;continue;}}
+   if(on)v.por=true;else delete v.por;
+  }
+  return {ok:true,kept,why:kept?kept+' konvoyun hatla açık yolu yok; portallı yolunda kalıyor':''};
+ },
  memoRelay(a,s){const m=this._tickMemo;if(!m||s.id>65535)return this.relay(a,s);const k=a.id*65536+s.id;let v=m.relay.get(k);if(v===undefined){v=this.relay(a,s);m.relay.set(k,v);}return v;},
  memoEdge(a,b,from,to){const m=this._tickMemo;if(!m||a.id>255||b.id>255||from>65535||to>65535)return this.openEdge(a,b,from,to);const k=((a.id*256+b.id)*65536+from)*65536+to;let v=m.edge.get(k);if(v===undefined){v=this.openEdge(a,b,from,to);m.edge.set(k,v);}return v;},
  tick(dt){this._tickMemo={relay:new Map(),edge:new Map()};try{return this.tick0(dt);}finally{this._tickMemo=null;if(G.commerce?.transit)this.transitSweep();this.permitWarn();}},
@@ -584,22 +641,10 @@ const Commerce={
     // An interrupted edge keeps its exact progress. Replan its suffix from the arrival node.
     const next=v.route[v.step+1],moving=v.t>0;
     const at=moving?next:v.at;
-    if(moving&&!hd&&!this.openEdge(a,b,v.at,next,extended)){this.block(v,'Konvoyun bulunduğu hiperhat kapalı');continue;}
-    const used=v.hops??v.step;
-    const origin=v.legSource??v.source;
-    const stop=this.relay(a,G.sys[at],null,extended)&&this.capacity(a,origin,at,extended)>=v.amount;
-    const initialHops=stop?0:used+(moving?1:0);
-    let choice=null;
-    for(const target of targetLost?tradeHubs(b):[v.target]){
-     if(G.sys[target].cr>0||!this.identifiedPort(a,G.sys[target],b))continue;
-     if(at===target&&(used+(moving?1:0)>this.hopLimit||this.capacity(a,origin,target,extended)<v.amount))continue;
-     const path=at===target?[at]:this.route(a,b,at,target,{inFlight:true,initialHops,initialPort:stop?at:origin,volume:v.amount,extended,avoidObserved:extended});
-     if(!path||moving&&path.includes(v.at))continue;
-     const days=path.slice(1).reduce((sum,id,i)=>sum+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0);
-     if(!choice||days<choice.days||days===choice.days&&target<choice.target)choice={target,path,days};
-    }
+    if(moving&&!hd&&!this.convoyEdge(v,a,b,v.at,next,extended)){this.block(v,v.gate?'Portal çıkışı kapalı · '+G.sys[next].name:'Konvoyun bulunduğu hiperhat kapalı');continue;}
+    const choice=this.replan(v,a,b,at,moving,targetLost?tradeHubs(b):[v.target],v.por);
     if(!choice){this.block(v,v.reason?.startsWith('Liman bağlantısı kesildi')?v.reason:'Liman erişimi kapalı · '+G.sys[v.target].name+' · açık alternatif yok');continue;}
-    v.target=choice.target;v.route=moving?[v.at,...choice.path]:choice.path;v.step=0;v.hops=used;
+    this.reroute(v,choice,moving);
     }
    }
    const ready=Math.max(0,G.day-Math.max(G.day-dt,v.depart));
@@ -607,18 +652,18 @@ const Commerce={
    // Large ticks still account for each physical arrival.
    for(let hops=0;hops<v.route.length&&!this.terminal(v);hops++){
     if(v.at===v.target){this.finish(v,'delivered','Varış limanına ulaştı');break;}
-    const from=G.sys[v.route[v.step]],next=G.sys[v.route[v.step+1]],off=v.dim>0;
+    const from=G.sys[v.route[v.step]],next=G.sys[v.route[v.step+1]],off=v.dim>0,gate=!off&&from&&next?this.convoyGate(v,a,from.id,next.id):undefined;
     if(off){const no=v.t>0?cultureHdEnd(a,b,next.id):cultureHdIssue(a,b,from.id,next.id,true);if(no){this.block(v,no);break;}}   /* kalkışta tam denetim, seyirde uç denetimi */
-    else if(!from||!next||!this.openEdge(a,b,from.id,next.id,extended)){this.block(v,'Hiper-yol kapalı / düşman denetiminde');break;}
+    else if(!from||!next||!(gate?this.openEnd(a,b,next.id,extended):this.openEdge(a,b,from.id,next.id,extended))){this.block(v,gate?'Portal çıkışı kapalı / düşman denetiminde':'Hiper-yol kapalı / düşman denetiminde');break;}
     if(next.cr>0){this.block(v,'Sonraki sistem muharebe / abluka altında');break;}
     if(!v.t&&this.relay(a,from,null,extended)&&this.capacity(a,v.legSource??v.source,from.id,extended)>=v.amount){
      v.hops=0;if(from.id!==v.source)v.legSource=from.id;
     }
     if((v.hops??v.step)>=this.hopLimit){this.block(v,'Aktarma limanına erişilemiyor · '+from.name);break;}
     v.blockedSince=null;
-    const days=off?v.dim:Math.max(1,dist(from,next)/this.speed),need=(1-v.t)*days;
-    if(remaining<need){v.t+=remaining/days;remaining=0;this.position(v);break;}
-    remaining-=need;v.hops=(v.hops??v.step)+1;v.step++;v.at=next.id;v.t=0;v.x=next.x;v.y=next.y;if(off)v.dim=0;this.note(v,'arrived:'+next.id);
+    const days=off?v.dim:gate?1:Math.max(1,dist(from,next)/this.speed),need=(1-v.t)*days;
+    if(remaining<need){if(gate&&remaining>0){v.gate=gate;v.reason='Portaldan geçiyor · '+from.name+' → '+next.name;}v.t+=remaining/days;remaining=0;this.position(v);break;}
+    remaining-=need;v.hops=(v.hops??v.step)+1;v.step++;v.at=next.id;v.t=0;v.x=next.x;v.y=next.y;if(off)v.dim=0;if(gate)delete v.gate;this.note(v,'arrived:'+next.id);
     if(!armedAtArrival)armedAtArrival=G.fleets.filter(f=>f.ships.length&&isArmed(f)&&!f.combat);const threat=armedAtArrival.find(f=>(a.war[f.e]||G.emps[f.e]?.wild&&G.cfg.pirates!==false)&&Math.hypot(f.x-v.x,f.y-v.y)<=160&&!v.attackers.includes(f.id));if(threat)this.attack(v,threat);
     if(v.status==='attacked'||this.terminal(v))break;
     if(v.at===v.target){this.finish(v,'delivered','Varış limanına ulaştı');break;}if(remaining<=0)break;
@@ -646,13 +691,13 @@ const Commerce={
   const ports=owners.map(o=>tradeHubs(o).map(id=>[id,routeVolume(o,id,id),...G.emps.filter(e=>!e.dead&&this.identifiedPort(e,G.sys[id],o)).map(e=>e.id)]));
   return JSON.stringify([rights,ports,G.sys.map(s=>[s.owner,s.lanes,s.seen,s.cr]),
    G.emps.map(e=>[e.dead,e.war]),G.p?G.sys.map(s=>this.known(G.p,s)):[],
-   Object.entries(G.raids||{}).map(([key,until])=>[key,until>G.day])]);
+   Object.entries(G.raids||{}).map(([key,until])=>[key,until>G.day]),...(culturePortals().length?[culturePortals().length]:[])]);
  },
- aiQuoteRoute(a,b,source,target,volume=0){
-  const scope=this._aiRouteScope;if(!scope)return this.route(a,b,source,target,{volume});
-  const key=['quote',a.id,b.id,source,target,volume].join(':');
+ aiQuoteRoute(a,b,source,target,volume=0,portal){
+  const scope=this._aiRouteScope;if(!scope)return this.route(a,b,source,target,{volume,portal});
+  const key=['quote',a.id,b.id,source,target,volume].join(':')+(portal?':p':'');
   if(scope.paths.has(key))return scope.paths.get(key)?.slice()||null;
-  const path=this.route(a,b,source,target,{volume});if(scope.paths.size>=2048)scope.paths.clear();scope.paths.set(key,path?.slice()||null);return path;
+  const path=this.route(a,b,source,target,{volume,portal});if(scope.paths.size>=2048)scope.paths.clear();scope.paths.set(key,path?.slice()||null);return path;
  },
  aiPortRoute(a,b,source,target){
   const scope=this._aiRouteScope;if(!scope)return this.route(a,b,source,target,{avoidObserved:true});
@@ -674,7 +719,7 @@ const Commerce={
    if(G.sys[source].cr>0||G.sys[target].cr>0)continue;
    const path=this.aiPortRoute(a,b,source,target);if(!path)continue;
    if(path.some(id=>hazards.has(id)))continue;
-   const distance=path.slice(1).reduce((n,id,i)=>n+dist(G.sys[path[i]],G.sys[id]),0);
+   const on=this.portalOn(a),distance=path.slice(1).reduce((n,id,i)=>n+(on&&this.portalLeg(path[i],id)?this.speed:dist(G.sys[path[i]],G.sys[id])),0);
    const row={source,target,distance};found.push(row);
    if(!best||distance<best.distance)best=row;
   }
@@ -809,8 +854,8 @@ const Commerce={
  },
  // İki yönlü (a → b ve b → a) rota için gereken en küçük izin kümesi: aday sahiplerin bütün izinleriyle rota yoksa null; varsa her
  // izin sırayla çıkarılır, iki yön hâlâ açıksa düşer (deterministik, kimlik sırası). İzinsiz açıksa boş liste.
- transitPlan(a,b,source,target,{volA=0,volB=0,cands=null}={}){
-  const ok=g=>!!this.route(a,b,source,target,{grants:g,volume:volA})&&!!this.route(b,a,target,source,{grants:g,volume:volB});
+ transitPlan(a,b,source,target,{volA=0,volB=0,cands=null,portal}={}){
+  const ok=g=>!!this.route(a,b,source,target,{grants:g,volume:volA,portal})&&!!this.route(b,a,target,source,{grants:g,volume:volB,portal});
   if(ok(undefined))return {legs:[]};
   const [ca,cb]=cands||[this.transitCands(a,[a.id,b.id]),this.transitCands(b,[a.id,b.id])];
   const keys=ca.map(o=>o.id+':'+a.id).concat(cb.map(o=>o.id+':'+b.id));if(!keys.length)return null;
@@ -1106,7 +1151,7 @@ const Commerce={
     const l=plan.legs?.[0];
     if(!l){(buyer.aiTalk||={})[wait]={until:G.day+120};continue;}
     const path=this.route(seller,buyer,l.source,l.target,{avoidObserved:true,volume:qty,extended:!!l.extended});
-    const eta=path?path.slice(1).reduce((sum,id,i)=>sum+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),2*this.prepareDays):Infinity;
+    const eta=path?this.pathDays(seller,path,l.por,2*this.prepareDays):Infinity;
     const value=this.aiValue(buyer,{from:seller.id,to:buyer.id,give:want,want:give});
     if(eta>150||value.hardLock||value.net*(1-eta/400)<12)continue;
     const result=aiNegotiate(buyer,seller,give,want,true);
@@ -1267,6 +1312,11 @@ const Commerce={
      st.contracts.some(c=>!Array.isArray(c?.legs)||c.legs.some(l=>!l||!validMode(l)||isStrategicResource(l.r)&&(!Number.isInteger(l.v)||l.v<1||l.v>12))))
     throw Error('Bozuk stratejik kargo kaydı');
   if(st.contracts.some(c=>c.legs.some(l=>l.dim!==undefined&&!cultureHdLegValid(l,c.once))))throw Error('Bozuk boyutsal sevkiyat kaydı');
+  if(st.contracts.some(c=>c.legs.some(l=>l.por!==undefined&&(l.por!==true||!cultureOn()||l.dim!==undefined))))throw Error('Bozuk portal tercihi');
+  for(const v of st.convoys){
+   if(v.por!==undefined&&(v.por!==true||!cultureOn()||v.dim!==undefined))throw Error('Bozuk portal tercihi');
+   if(v.gate!==undefined){const p=culturePortals()[v.gate-1],x=v.route?.[v.step],y=v.route?.[v.step+1];if(!p||!(v.t>0&&v.t<=1)||!(p.a===x&&p.b===y||p.a===y&&p.b===x))throw Error('Bozuk portal konvoyu');}
+  }
   for(const c of st.contracts){if(!Number.isSafeInteger(c.id)||cids.has(c.id)||!Array.isArray(c.legs)||(c.once?c.legs.length<1||c.legs.length>10:c.legs.length!==2)||!num(c.next)||!num(c.until)||!num(c.cycle)||!this.labels[c.status])throw Error('Bozuk sözleşme');cids.add(c.id);if(c.borsa!==undefined&&(!Number.isSafeInteger(c.borsa)||c.borsa<1)||c.giftDo!==undefined&&(c.giftDo!==1||!c.gift)||c.imt!==undefined&&(!Array.isArray(c.imt)||c.imt.length!==2||![c.a,c.b].includes(c.imt[0])||!Number.isSafeInteger(c.imt[1])||c.imt[1]<0))throw Error('Bozuk borsa / hediye sözleşmesi');for(const l of c.legs)if(!this.cargoResource(l.r)||!num(l.v)||l.v<=0||!G.emps[l.e]||!G.emps[l.to]||!G.sys[l.source]||!G.sys[l.target])throw Error('Bozuk sözleşme yükü');}
   for(const v of st.convoys){if(v.borsa!==undefined&&(!Number.isSafeInteger(v.borsa)||v.borsa<1)||v.imt!==undefined&&v.imt!==1)throw Error('Bozuk borsa konvoyu');if(!Number.isSafeInteger(v.id)||ids.has(v.id)||!cids.has(v.contract)||!G.emps[v.e]||!G.emps[v.to]||!this.cargoResource(v.r)||!Array.isArray(v.route)||v.route.length>G.sys.length||new Set(v.route).size!==v.route.length||v.legSource!==undefined&&(!Number.isInteger(v.legSource)||!G.sys[v.legSource])||v.hops!==undefined&&(!Number.isInteger(v.hops)||v.hops<0||v.hops>this.hopLimit)||!v.route.length||v.route.some(id=>!G.sys[id])||!Number.isInteger(v.step)||v.step<0||v.step>=v.route.length||!num(v.t)||v.t>1||!['loaded','amount','delivered','lost','plundered','x','y','started','depart','riskAt'].filter(k=>!['x','y','riskAt'].includes(k)).every(k=>num(v[k]))||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!this.labels[v.status]||Math.abs(v.loaded-v.amount-v.delivered-v.lost)>1e-6||this.terminal(v)&&v.amount!==0)throw Error('Bozuk konvoy / kargo muhasebesi');ids.add(v.id);}
   {const hd=st.contracts.filter(c=>c.legs.some(l=>l.dim));for(const v of st.convoys){const c=hd.length?hd.find(c=>c.id===v.contract):undefined;if((c||v.dim!==undefined)&&!cultureHdConvoyValid(v,c))throw Error('Bozuk boyutsal konvoy');}}
@@ -1312,10 +1362,11 @@ const Commerce={
 Object.assign(Commerce,{
  /* P59 R1: HEDİYE düğmesi (SP / MP host) — tek yönlü fiziksel kargo; executeDeal tek işlem, ilişki varışta. */
  /* LİMAN-HARİTA-SEÇİM.0: ports={source,target} isteğe bağlı (haritadan seçim); verilmezse eski otomatik liman seçimi */
- sendGift(e,o,r,v,ports){
+ sendGift(e,o,r,v,ports,por){
   if(!e||!o||!this.cargoResource(r)||!Number.isInteger(v)||v<1||v>(isStrategicResource(r)?12:1000))return {ok:false,why:'Geçersiz hediye kaynağı veya miktarı'};
   const it={t:'cargo',r,v};
   if(ports!==undefined&&ports!==null){if(typeof ports!=='object'||ports.source===undefined||ports.target===undefined)return {ok:false,why:'Hediye için çıkış ve varış limanı birlikte seçilmeli'};it.source=ports.source;it.target=ports.target;if(ports.dim)it.dim=true;}
+  if(por)it.por=true;
   const n={from:e.id,to:o.id,give:[it],want:[]},q=dealQuote(n);if(!q.ok)return {ok:false,why:q.reasons[0]||'Liman / rota yok'};
   const old=this._gift;this._gift=true;let ok=false;try{ok=executeDeal(n);}finally{this._gift=old;}
   return ok?{ok:true}:{ok:false,why:'Hediye kargosu imzalanamadı'};
@@ -1691,9 +1742,9 @@ Object.assign(Commerce,{
   let eta=0,hops=0,cap=Infinity;   /* cap (P60): bulunan gerçek hattın sefer kapasitesi (routeVolume; legGate ile aynı ölçü) */
   for(const l of r.p?.legs||[]){
    if(budget){if(budget.routes<1)return {why:'Rota bütçesi'};budget.routes--;}
-   const path=this.route(G.emps[l.e],G.emps[l.to],l.source,l.target,{volume:l.v,extended:!!l.extended,grants:undefined});
+   const path=this.route(G.emps[l.e],G.emps[l.to],l.source,l.target,{volume:l.v,extended:!!l.extended,grants:undefined,portal:l.por});
    if(!path)return {why:'Limanlar arasında beş sıçrama içinde açık ve izinli bağlantı bulunamadı'};
-   eta=Math.max(eta,2*this.prepareDays+path.slice(1).reduce((n,id,i)=>n+Math.max(1,dist(G.sys[path[i]],G.sys[id])/this.speed),0));hops=Math.max(hops,path.length-1);
+   eta=Math.max(eta,this.pathDays(G.emps[l.e],path,l.por,2*this.prepareDays));hops=Math.max(hops,path.length-1);
    cap=Math.min(cap,this.volume(G.emps[l.e],l.source,l.target));
   }
   return {n:r.n,eta:Math.ceil(eta),hops,cap};
@@ -1705,12 +1756,12 @@ Object.assign(Commerce,{
     sayılmaz: sonuç gerek koşuldur; içinde olmayan hedef route() ile de bulunamaz. */
  boardReachOf(e,source){
   const memo=this._boardReach,key=e.id+':'+source;if(memo.has(key))return memo.get(key);
-  const seen=new Map([[source,0]]);let ring=[source];
+  const seen=new Map([[source,0]]),ends=this.portalOn(e)?culturePortalEnds():null;let ring=[source];
   while(ring.length){
    const next=[];
    for(const id of ring){
     const hops=seen.get(id);if(hops>=this.hopLimit)continue;
-    for(const to of G.sys[id].lanes){
+    for(const to of ends?.has(id)?G.sys[id].lanes.concat(ends.get(id)):G.sys[id].lanes){
      const n=G.sys[to],old=seen.get(to);if(old!==undefined&&old<=0)continue;
      if(n.cr>0||!this.known(e,n)||n.owner>=0&&e.war[n.owner])continue;
      const rk='r'+e.id+':'+to;let relay=memo.get(rk);if(relay===undefined){relay=this.relay(e,n);memo.set(rk,relay);}

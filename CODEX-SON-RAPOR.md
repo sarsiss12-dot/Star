@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-BOYUTSAL.3 · Kalıcı portallar rota ağına, yapay zekâya ve ticaret konvoylarına bağlandı; oyuncu tercihi varsayılan kapalı; toplu savaş davetinde 8 / 16 sınırı kalktı. Taslak PR #144 (#143 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ doğal oyunda portal kurmuyor, eşikler geçici, saha açık.](reports/codex/KULTUR-V3-BOYUTSAL3-SONUC.md)
+
+Başlangıç HEAD `720dbffb` (görev `077f4332`); commit'ler: `387716da` (A davet), `788dd90d` (B filo rotası), `6c2a1d5a` (C yapay zekâ), `ffdc33f9` (D konvoy), `33ea7303` (ölçüm), ardından bu rapor. Node: 7.660 PASS, 104 eski FAIL, yeni FAIL yok. Bitiş SHA'sı teslim mesajında.
+
 [SAVAŞ-DAVET-PAKT.0 · Hedefle saldırmazlık paktı olan devletlere açık ihlal şartlı savaş daveti; tek onaylı toplu davet; ceza yalnız gerçek girişte ve bir kez; yapay zekâ sözünün bedelini tartar. Taslak PR #143 (#142 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ bedelleri geçici, saha açık.](reports/codex/SAVAS-DAVET-PAKT0-SONUC.md)
 
 Başlangıç HEAD `b9b272d8`; commit'ler: `4b040ac2` (motor, yapay zekâ, ekran, MP), `8e2fcea2` (MP rıza kutusu, tarayıcı testleri), `100387ca` (ölçüm), ardından bu rapor. Node: 7.633 PASS, 104 eski FAIL, yeni FAIL yok. Bitiş SHA'sı teslim mesajında.
