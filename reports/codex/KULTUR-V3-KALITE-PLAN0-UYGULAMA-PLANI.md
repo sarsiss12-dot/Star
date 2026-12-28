@@ -1,33 +1,58 @@
-# Kültür V3 önerilen uygulama planı
+# Kültür V3 uygulama planı
 
-**Kullanıcı onayı bekliyor.** Bu plan araştırma dalında. Genel oyun hakkı, kaynak muhasebesi, Save8 v8, MP5 yazıcı / MP4+5 okuyucu, protokol 1, host yetkisi ve PERF.1/.2 her fazın değişmez kabul kapısıdır. Tahminler göreli. Her faz kendi kabulü, raporu ve geri dönüş planıyla ayrı PR. Bir fazın tasarım onayı sonraki fazları otomatik başlatmaz.
+**Kullanıcı 28 Aralık 2026'da planı aşağıdaki değişikliklerle onayladı.** Yön onayı sonraki fazları otomatik başlatmaz: her faz kendi kabulü, raporu ve geri dönüş planıyla ayrı PR. Genel oyun hakkı, kaynak muhasebesi, Save8 v8, MP5 yazıcı / MP4+5 okuyucu, protokol 1, host yetkisi ve PERF.1/.2 her fazın değişmez kabul kapısıdır. Tahminler göreli.
+
+## Onaylanan değişiklikler
+
+| Karar | Plandaki yeri |
+|---|---|
+| AI kültür seçimi erkene alındı | Faz 10, 1'in hemen ardına taşındı: **sıradaki faz** |
+| Diplomasi, endüstri, inşaat ve istihbarat güçlendirilecek | 7A/7B, 3–6 ve 8A/8B, 9 |
+| İnşaatın her gelişmesi fiziksel yapı ya da yeni inşaat seçeneği açar | 8A/8B kabul koşulu: yalnız çarpan veren düğüm kabul edilmez |
+| Egzotik Bilim özel materyaller kapalıyken de oynanır | 8B'de iki tarif (özel materyal açık / kapalı); BE1–3 kapalı dünyada da işlevsel olmalı. Bugün kapalı dünyada 60/92, BE1–3 kilitli |
+| Şirketler, bankacılık, 90 günlük temerrüt süresi ve meşru savaş gerekçesi planlanır | 3–4 şirket, 5 banka, 6 temerrüt. 90 gün teslim edilmiş borcun vadesinden sayılır; alacaklının engellediği süre işlemez; gerekçe yalnız süre dolunca doğar, borç kapanınca düşer |
+| Portallar kalıcı ve kamusal; askerî ikmal yalnız fiziksel taşımacılıkla | 12A'daki açık karar kapandı: portal ikmal ağına eklenmez. Portaldan ancak gerçek yük taşıyan gemi geçebilir |
+| Sentezler en sonda | Faz 14 |
+
+## Durum ve sıra
+
+| Sıra | Faz | Durum |
+|---|---|---|
+| 1 | 1A Konsey hakkı, 1B Gelişmiş Diplomasi | Uygulandı: [KÜLTÜR-V3-KALİTE.1A](KULTUR-V3-KALITE1A-SONUC.md). Kuruluşta gönüllülük şartı da bu fazda eklendi |
+| **2 — Sırada** | **10 · AI'nın doğal kültür seçimi ve ilerlemesi** | Bugün AI puan biriktiriyor, hiç düğüm almıyor. Kabul: 100/500 sistem, en az iki tohum, 60/120 ay; seçilen yol, uzmanlaşma, süren iş ve gerçek kullanım ayrı sayılır; D0 alan AI'ın Konsey kurma zamanı ve Borsa takvimi yeniden ölçülür |
+| 3 | 2A/2B · Teklif, işlem ve yetki altyapısı | Bekliyor |
+| 4 | 3 → 4A → 4B şirket, 5 banka, 6 temerrüt ve savaş gerekçesi | Bekliyor |
+| 5 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
+| 6 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
+| Son | 14 · Sentezler | Bekliyor |
 
 ```mermaid
 flowchart TD
-  A[0 · Karar ve sabit kontrol] --> B[1 · D0 Konsey hakkı ve sol panel erişimi]
-  A --> C[2 · Teklif, işlem ve yetki altyapısı]
+  A[0 · Karar ve sabit kontrol] --> B[1 · D0 Konsey hakkı ve Gelişmiş Diplomasi · bitti]
+  B --> K[10 · AI doğal kültür seçimi ve ilerlemesi · sırada]
+  K --> C[2 · Teklif, işlem ve yetki altyapısı]
   C --> D[3 · Yabancı işletme izin pilotu]
   D --> E[4 · Fiziksel şirket üretimi ve konvoy]
   C --> F[5 · Banka ve teslimli kredi]
   E --> F
-  F --> G[6 · Temerrüt, teminat ve sigorta]
+  F --> G[6 · 90 günlük temerrüt, teminat, savaş gerekçesi, sigorta]
   C --> H[7 · Diplomatik masalar, garanti ve yaptırım]
   G --> H
-  D --> I[8 · İnşaat ve yerli sanayi]
+  D --> I[8 · İnşaat, yerli sanayi, Egzotik iki tarif]
   C --> J[9 · İstihbarat ve konvoy imzası]
-  A --> K[10 · AI seçimi ve fırsat görünürlüğü]
   E --> L[11 · Dallara özel AI ve ekonomi]
   F --> L
   H --> L
   I --> L
   J --> L
-  K --> L
   L --> M[12 · Normal dal kabulü ve 12 zirve]
   M --> N[13 · Genel denge ve saha kampanyası]
   N --> O[14 · Sentezler 15 / 70]
 ```
 
-Kritik yol önce imza, kaynak ve temel sahiplik. D0/erişim ve AI seçim ölçümünün erken başlaması bağımsızdır. Konsey üyeliği, bedelli garantörlük, banka temerrüdü ve kültür AI fiyatını aynı PR’a koymayın. Kilitli SH3/DH3 açılışının kabulü için önce hedefleyici ve gerçek rakip teklif zinciri. Zirve incelemesindeki portal uygulaması mevcut, AI ve denge yeniden kabul edilir.
+Banka temerrüdünü, bedelli garantörlüğü ve kültür AI fiyatını aynı PR’a koymayın. Kilitli SH3/DH3 açılışının kabulü için önce hedefleyici ve gerçek rakip teklif zinciri. Portal uygulaması mevcut; AI ve denge yeniden kabul edilir.
+
+## Faz ayrıntıları
 
 | Faz · göreli iş | Hedef, kaynak ve bağımlılık | Kabul ve risk | Geri dönüş / migrasyon |
 |---|---|---|---|
@@ -61,6 +86,6 @@ Kritik yol önce imza, kaynak ve temel sahiplik. D0/erişim ve AI seçim ölçü
 4. 100 ve 500 sistem, en az 30 sıcak örnek ve sıra dengeli A/A/aday. Medyan, p95, en kötü, örnek sayısı, açık sözleşme/şirket/teklif adetleri. Kültür kapalı ve portalsız olağan p95 gerileme hedefi +%5 altında. 500 sistemde alternatif kapalı, orta ve stres portal ağı; 10/50/100 çift, 4/16/24 imzacı, 20/100 etkin şirket ve 50/200 kredi ayrı sentetik yük koşullarıdır. Hedeften büyük farkta aynı makinede tekrar, gürültü sınırına gelirse cihaz/saha kararı. Tek ay ve tek örnek karar vermez.
 5. Hedefli Node → sırayla Chromium SP → yerel relay çok oyunculu → doğal kısa/uzun kontrol → fiziksel cihaz ve gerçek LAN/WAN. Durum PASS/FAIL/NOT RUN. Eski beklenti değişikliği test gerekçesi ve kontrol kanıtı gerektirir. Oyunun ana dalı, ücretli hizmetler ve yayına alma bu araştırma dışında.
 
-### İlk onay paketi
+### Sonraki paketin girişi
 
-D0 ödenmiş hak ve mevcut yüzeye kısayol (1A/1B). Otomatik üyelik ve Borsa/ilk yasa için ayrı etki değerlendirmesi. P0–2 ortak altyapısı için en dar kontrat pilotu. İlk şirket olağan mineral/enerji, farklı mal kredisi ikinci paket, temerrüt için 90 gün ve alacaklı engelinde askı. Portalın kalıcı kamusal rolü korunur; askerî ikmal önerisi ayrı kararda. Sentezleri normal dal ve zirve kabulü tamamlanınca tekrar tasarlayın.
+KALİTE.1A'dan devralınanlar: Konsey hakkı `councilRight(e)` ile ödenmiş D0'ı okur; AI bu hakkı ancak diplomasi eğilimi en az 0,5 ise kullanır (geçici). AI bugün D0 almadığı için bu yol doğal oyunda hiç çalışmadı. AI kültür seçimi açılınca Konsey ve Borsa zamanı `research/kultur-v3-kalite1a/kongre-zaman.cjs` ile yeniden ölçülmeli. Portalın kalıcı kamusal rolü korunur. Sentezler, normal dal ve zirve kabulünden sonra yeniden tasarlanır.

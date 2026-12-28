@@ -5080,11 +5080,11 @@ function councilGate(e){
   return {ok:!bad, ...(bad ? {code:bad.code, why:bad.why} : {}), right, have, wait, conds:conds.map(({code, ok, n, d}) => ({code, ok, n, d})), cand};
 }
 function canFoundCouncil(e){ return councilGate(e); }
-/* insan adaylara çağrı: bedelsiz; geri çekilip yeniden açılınca eski yanıtlar korunur (reddeden oyuncu yeniden rahatsız edilmez) */
+/* insan adaylara çağrı: bedelsiz; geri çekilip yeniden açılınca kabul yeniden sorulur, ret korunur (reddeden oyuncu yeniden rahatsız edilmez) */
 function councilCallOpen(by, ids, days){
   let c = councilCallOf(by);
   if (!c){ c = {by, at:G.day, until:G.day + days, ans:{}}; (G.cncCalls || (G.cncCalls = [])).push(c); }
-  if (c.x){ delete c.x; c.until = G.day + days; }
+  if (c.x){ delete c.x; c.until = G.day + days; for (const k in c.ans) if (c.ans[k] === 1) c.ans[k] = 0; }
   for (const id of ids) if (c.ans[id] === undefined) c.ans[id] = 0;
   return c;
 }

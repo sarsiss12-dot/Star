@@ -33,11 +33,11 @@ test('K4 · insan asla kendiliğinden üye olmaz: çağrı bedelsiz, yanıtsız 
  assert.deepEqual([o.once[1],o.once[2]],['gonullu',1]);assert.match(o.kur,/davet gönder/);assert.deepEqual([o.cagri,o.etk,o.davet],[true,true,1]);assert.match(o.ikinci,/zaten açık/);assert.match(o.bekle,/gönüllü/);
  assert.deepEqual([o.acik[2],o.red[2],o.kabul[0]],[1,1,true]);assert.match(o.ayni,/zaten kayıtlı/);assert.deepEqual(o.son,[true,350,true,true]);assert.match(o.cift,/zaten kurulmuş/);assert.match(o.gec,/geçerli değil/);
 });
-test('K5 · iptal, süre ve ölüm: geri çekme ve 150 gün dolması Etki götürmez / getirmez; geri çekilen çağrıda onay sayılmaz; reddeden yeniden rahatsız edilmez; sahte yanıt iz bırakmaz',()=>{
+test('K5 · iptal, süre ve ölüm: geri çekme ve 150 gün dolması Etki götürmez / getirmez; geri çekilen çağrıda onay sayılmaz, yeniden açılınca kabul yeniden sorulur; reddeden yeniden rahatsız edilmez; sahte yanıt iz bırakmaz',()=>{
  const h=w('D0'),o=J(h,`(()=>{const out={};only(2);const X=N[1],a=E.res.etk;X.ai=false;councilInvite(E);councilInviteReply(X,0,true);out.ok=Q()[0];councilInviteCancel(E);out.geri=[Q()[0],councilInvitesFor(X).length,E.res.etk-a];out.cift=same(()=>councilInviteCancel(E));out.kapali=same(()=>councilInviteReply(X,0,false));
   councilInvite(E);out.yeniden=Q()[0];councilInviteReply(X,0,false);councilInviteCancel(E);councilInvite(E);out.sus=councilCallOf(0).ans[X.id];out.sahte=[same(()=>councilInviteReply(N[0],0,true)),same(()=>councilInviteReply(X,3,true)),same(()=>councilInviteReply(X,99,true))];
   G.day+=150;councilCallTick();out.surer=!!G.cncCalls;G.day+=1;out.gec=same(()=>councilInviteReply(X,0,true));councilCallTick();out.bitti=G.cncCalls===undefined;out.etk=E.res.etk-a;return out;})()`);
- assert.deepEqual([o.ok,o.geri,o.yeniden,o.sus,o.surer,o.bitti,o.etk],[true,[false,0,0],true,2,true,true,0]);for(const s of [o.cift,o.kapali,o.gec,...o.sahte])assert.ok(s);
+ assert.deepEqual([o.ok,o.geri,o.yeniden,o.sus,o.surer,o.bitti,o.etk],[true,[false,0,0],false,2,true,true,0]);for(const s of [o.cift,o.kapali,o.gec,...o.sahte])assert.ok(s);
 });
 test('K6 · ay 100 kongresi: yalnız gönüllüler; insan önceden çağrılır, yanıtsızsa üye değildir ve sonra katılabilir; kabul ederse kurucu üye; üçten az gönüllüde kurulmaz',()=>{
  const kur=(b,n=5)=>J(w(),`(()=>{for(const a of N)for(const b of N)if(a!==b)a.contact[b.id]=true;G.memAge=94;councilConventionCall();if(G.cncCalls)throw Error('erken');G.memAge=95;councilConventionCall();const c=councilInvitesFor(E);if(c.length!==1||c[0].by!==-1)throw Error('çağrı');${b};round();G.memAge=100;const r=foundCouncilByConvention();return [r,!!G.council&&G.council.members.includes(0),G.council?G.council.members.length:0,G.cncCalls===undefined,r&&joinCouncil(E)];})()`);
