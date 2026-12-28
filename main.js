@@ -8817,6 +8817,7 @@ function encodeOffer(o){
       if(t==='freight')for(const k of ['source','every','months'])if(_num(it[k])!==null)e[k]=it[k];
       if(t==='cargo'&&_num(it.source)!==null)e.source=it.source;   /* LİMAN-HARİTA-SEÇİM.0: açık kargo limanı kayıtta / karşı teklifte korunur */
       if(t==='cargo'&&it.dim===true)e.dim=true;   /* KÜLTÜR-V3-BOYUTSAL.1 */
+      if((t==='cargo'||t==='freight')&&it.por===true)e.por=true;   /* KÜLTÜR-V3-BOYUTSAL.3 D */
       if(t==='vassal'){if(_str(it.type)!==null)e.type=it.type;if(_str(it.war)!==null)e.war=it.war;}   // BETA-WAR-GOALS.0
       if(t==='landPromise'){if(Number.isSafeInteger(it.sys))e.sys=it.sys;if(Number.isSafeInteger(it.front))e.front=it.front;}   // BETA-WAR-GOALS.0
       if(t==='warOn'&&Number.isSafeInteger(it.until))e.until=it.until;   /* MP-WARON.0: son tarihli söz kartta / karşı teklifte korunur */
@@ -8845,7 +8846,7 @@ function encodeOffer(o){
 function offerSignature(o){
   const e = encodeOffer(o);
   if (!e) return null;
-  const p = l => l.map(x => (['freight','warJoin'].includes(x.t)||x.dim?JSON.stringify(x):x.t + ':' + (x.r || x.k || x.id || x.target || '') +
+  const p = l => l.map(x => (['freight','warJoin'].includes(x.t)||x.dim||x.por?JSON.stringify(x):x.t + ':' + (x.r || x.k || x.id || x.target || '') +
                             ':' + (x.v !== undefined ? x.v : (x.n || 0)))).join('+');
   return e.from + '|' + p(e.give) + '>' + p(e.want);
 }

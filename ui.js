@@ -1880,7 +1880,7 @@ const UI = {
         const o = G.emps[+id], e = G.p;
         const amt = +v;
         /* P59-BORSA-İLAN.0 R1: hediye anlık aktarım değil, tek yönlü fiziksel kargo; ilişki kazancı yalnız varışta (Commerce.finish gift) */
-        const sent=Commerce.sendGift(e,o,r,amt,typeof this.giftPortsFor==='function'?this.giftPortsFor(+id):undefined);   /* LİMAN-HARİTA-SEÇİM.0: elle seçilmişse açık liman çifti */
+        const sent=Commerce.sendGift(e,o,r,amt,typeof this.giftPortsFor==='function'?this.giftPortsFor(+id):undefined,this._giftPor===+id&&!this.giftPortsFor?.(+id)?.dim);   /* LİMAN-HARİTA-SEÇİM.0: elle seçilmişse açık liman çifti */
         if(!sent.ok){say('Hediye gönderilemedi: '+sent.why,'war');break;}
         say('🎁 '+amt+' '+RES[r].n+' hediye kargosu yola çıkacak · ilişki varışta artar','win');
         this.closeModal();
@@ -6281,7 +6281,7 @@ const UI = {
       const plan=Commerce.freightPlan(qd.norm);
       h+='<div class="mini">Tek seferlik kargo · İmza sevkiyatı açar. Mal yüklemede çıkar, varışta teslim edilir.</div>';
       for(const l of plan.legs||[]){const a=G.emps[l.e],b=G.emps[l.to];
-        h+='<p class="mini">'+esc(l.v+' '+RES[l.r].n+' · '+(l.dim?CommerceUI.hdRoute({route:[l.source,l.target]}):CommerceUI.routeText(a,b,l.source,l.target,Commerce.route(a,b,l.source,l.target,{extended:!!l.extended})))+(l.fuel?' · Yüklemede '+l.fuel+' enerji yakıt':''))+'</p>';}
+        h+='<p class="mini">'+esc(l.v+' '+RES[l.r].n+' · '+(l.dim?CommerceUI.hdRoute({route:[l.source,l.target]}):CommerceUI.routeText(a,b,l.source,l.target,Commerce.route(a,b,l.source,l.target,{extended:!!l.extended,portal:l.por}),l.por))+(l.fuel?' · Yüklemede '+l.fuel+' enerji yakıt':''))+'</p>';}
     }
     const meCan   = !qd || qd.giveFail.length === 0;
     const themCan = !qd || qd.wantFail.length === 0;

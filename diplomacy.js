@@ -1300,8 +1300,8 @@ const DEAL_KINDS = {
 function dealLabel(it,observer){
   switch(it.t){
     case 'res':     return RES[it.r].ico + ' ' + it.v + ' ' + RES[it.r].n;
-    case 'cargo': return '▣ '+it.v+' '+RES[it.r].n+' · fiziksel kargo'+(it.source!==undefined?' · ⚓ '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?'):'')+(it.dim?' · ◇ Boyutsal Sevkiyat':'');   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti */
-    case 'freight': return '▱ '+it.v+' '+RES[it.r].n+'/sefer · '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?')+' · '+it.every+' günde / '+it.months+' ay';
+    case 'cargo': return '▣ '+it.v+' '+RES[it.r].n+' · fiziksel kargo'+(it.source!==undefined?' · ⚓ '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?'):'')+(it.dim?' · ◇ Boyutsal Sevkiyat':'')+(it.por?' · portalları kullanır':'');   /* LİMAN-HARİTA-SEÇİM.0: açık liman çifti */
+    case 'freight': return '▱ '+it.v+' '+RES[it.r].n+'/sefer · '+(G.sys[it.source]?.name||'?')+' → '+(G.sys[it.target]?.name||'?')+' · '+it.every+' günde / '+it.months+' ay'+(it.por?' · portalları kullanır':'');
     case 'tribute': return '⏳ Haraç: ' + it.v + ' ' + RES[it.r].n + '/ay · 10 yıl · toplam ' + Math.round(it.v*120) + ' ' + RES[it.r].n;
     case 'sys':     return '★ Sistem Devri: ' + (G.sys[it.id] ? G.sys[it.id].name : '?') + ' sistemi · kabulde devredilir';
     case 'tech':    return '✦ ' + (TECHS[it.id] ? TECHS[it.id].n : '?');
@@ -1906,6 +1906,10 @@ function normalizeDeal(offer){
       if(it.t==='cargo'&&raw.dim!==undefined){   /* KÜLTÜR-V3-BOYUTSAL.1 (BB2) */
         if(raw.dim!==true||it.source===undefined||!cultureOn()){errors.push('Boyutsal sevkiyat için çıkış ve varış limanı seçilmeli');continue;}
         it.dim=true;
+      }
+      if((it.t==='cargo'||it.t==='freight')&&raw.por!==undefined){   /* KÜLTÜR-V3-BOYUTSAL.3 D: gönderenin portal tercihi */
+        if(raw.por!==true||it.dim||!cultureOn()){errors.push('Geçersiz portal tercihi');continue;}
+        it.por=true;
       }
       if(it.t==='vassal'){it.type=raw.type;it.war=raw.war;if(!warVassalItemValid(it)){errors.push('Geçersiz teslim maddesi');continue;}}   // BETA-WAR-GOALS.0
       if(it.t==='landPromise'){it.sys=raw.sys;it.front=raw.front;if(!Number.isSafeInteger(it.sys)||!G.sys[it.sys]||!Number.isSafeInteger(it.front)||it.front<1){errors.push('Geçersiz toprak vaadi');continue;}}   // BETA-WAR-GOALS.0
