@@ -1,10 +1,19 @@
 # Güncel yol planı — 28 Aralık 2026
 
-## Önerilen yeni plan — kullanıcı onayı bekliyor
+## Onaylı plan — 28 Aralık 2026
 
-Kapsamlı kültür denetimi, mevcut oyun dalı için [sonuç](reports/codex/KULTUR-V3-KALITE-PLAN0-SONUC.md) ve [bağımlılık öncelikli yeni yol planı](reports/codex/KULTUR-V3-KALITE-PLAN0-UYGULAMA-PLANI.md). Önerilen ilk iş, ödenmiş D0 ile Konsey kurma hakkı ve mevcut yüzeye sol panel erişimi. İmza/muhasebe altyapısı, yabancı tesis, banka, diğer dal revizyonları ve doğal AI kanıtı sonraki küçük paketlere ayrıldı. Sentezler son sırada. Aşağıdaki tarihsel planın durumları kendi teslimlerine aittir.
+Kullanıcı kültür yeniden tasarımını onayladı: [uygulama planı ve sıra](reports/codex/KULTUR-V3-KALITE-PLAN0-UYGULAMA-PLANI.md) · [denetim](reports/codex/KULTUR-V3-KALITE-PLAN0-SONUC.md).
 
-Kanonik son uygulama: KÜLTÜR-V3-BOYUTSAL.3, `codex/stars-kultur-v3-boyutsal3` (taslak [PR #144](https://github.com/sarsiss12-dot/Star/pull/144), #143 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
+1. Bitti (kısmen): **KÜLTÜR-V3-KALİTE.1A**, Konsey hakkı, gönüllü kuruluş, Gelişmiş Diplomasi. [Sonuç](reports/codex/KULTUR-V3-KALITE1A-SONUC.md), taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146).
+2. **Sırada: yapay zekânın doğal kültür seçimi ve ilerlemesi.** Konsey ve Borsa takvimi bu fazda yeniden ölçülür.
+3. Teklif, işlem ve yetki altyapısı; ardından yabancı işletme ve şirketler, bankacılık, 90 günlük temerrüt ve meşru savaş gerekçesi.
+4. Diplomasi, endüstri, inşaat ve istihbaratın güçlendirilmesi. İnşaatın her gelişmesi fiziksel yapı ya da yeni inşaat seçeneği açar. Egzotik Bilim özel materyaller kapalıyken de oynanır.
+5. Dallara özel yapay zekâ, kalan 12 zirve, genel denge ve saha.
+6. En son sentezler.
+
+Değişmez kararlar: portallar kalıcı ve kamusal; askerî ikmal yalnız fiziksel taşımacılıkla. Multiplayer sohbet askıda. Aşağıdaki tablo tarihseldir; sırası bu listeyle değişti.
+
+Kanonik son uygulama: KÜLTÜR-V3-KALİTE.1A, `codex/stars-kultur-v3-kalite1a` (taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146), #145 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
 
 | Sıra | İş | Durum / kabul ölçütü |
 |---|---|---|
@@ -16,7 +25,7 @@ Kanonik son uygulama: KÜLTÜR-V3-BOYUTSAL.3, `codex/stars-kultur-v3-boyutsal3` 
 | Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.2 / P2: Kalıcı Portal Gemisi (BB4) | [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL2-SONUC.md). Gemi, 45 gün hazırlık, tek tüketim, kalıcı kamusal çift, elle geçiş, harita, kayıt ve MP çalışıyor. Bedel, süre ve doğal denge geçici; rota, AI ve konvoy P3'te |
 | Bitti (kısmen) | SAVAŞ-DAVET-PAKT.0: riskli savaş davetleri ve toplu davet | [Sonuç](reports/codex/SAVAS-DAVET-PAKT0-SONUC.md), taslak [PR #143](https://github.com/sarsiss12-dot/Star/pull/143). Paktlı devlete açık ihlal şartlı davet, tek onay ekranı, AI kararı, kayıt ve MP çalışıyor. AI bedelleri geçici; doğal oyunda kabul görülmedi, saha açık. 8 davet ve 16 kayıt satırı sınırı P3-A'da kaldırıldı. |
 | Bitti (kısmen) | KÜLTÜR-V3-BOYUTSAL.3 / P3: portallar rota ağında, AI ve konvoylarda; toplu davet sınırı | [Sonuç](reports/codex/KULTUR-V3-BOYUTSAL3-SONUC.md), taslak [PR #144](https://github.com/sarsiss12-dot/Star/pull/144). Filo ve konvoy tercihi, gerçek geçiş ve teslim, AI sipariş zinciri, kayıt ve MP çalışıyor. AI doğal oyunda BB4 almıyor ve portal kurmuyor; eşikler geçici. Portaldan askerî ikmal ve portal savunması ayrı tasarım kararı. |
-| **1 — Sırada** | **Ekonomi kalite devamı** | ET3 gerçek maddi sigorta, aracılıkta kıtlığa göre AI fiyat/risk, ET0–2 kullanım kalitesi, EF üretim getirisi; BB2 süre/bedel ve düzenli/yurt içi taşıma ayrı ölçüm. |
+| 1 (eski sıra) | Ekonomi kalite devamı | ET3 gerçek maddi sigorta, aracılıkta kıtlığa göre AI fiyat/risk, ET0–2 kullanım kalitesi, EF üretim getirisi; BB2 süre/bedel ve düzenli/yurt içi taşıma ayrı ölçüm. |
 | 3 | Diğer normal kültür yetenekleri ve zayıf etkiler | DH3 için gerçek AI kültür teklifi; SH3 için konvoy karşılığı; Egzotik/Filo alan kontrolü, temel bilgi düğümleri, üretim kapasitesi, drone dengesi. Kilidi yalnız gerçek etkide aç. |
 | 4 | Kalan 12 nihai güç | ET4/EF4, Titan, Kale, Tekillik, Leviathan, Yörünge Uygarlığı, Mega Endüstri, diplomasi ve istihbarat zirveleri. Paketlere böl, gerçek farklı oynanış ve karşı hamle. |
 | 5 | Kapsamlı kültür AI | BB4 seçimi ve portal gemisi için birikim dahil. Bağımsız ağaç ve dal seçimi, gerçek zirve/yetenek kullanımı, karşı hamle ve fırsat maliyeti; kültür off regresyonu. |

@@ -1,0 +1,53 @@
+mp-KN: PASS KN0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+mp-KN: PASS KN1 misafir B: sol panel → Gelişmiş Diplomasi → Diplomatik Kurumlar gerçek dokunuşla ödenir; benimseme sürerken Konsey hakkı host kararıyla açılır
+mp-KN: PASS KN2 davet: B çağırır, bedel kesilmez; C ve host kartı görür, oyun durmaz; C kabul, host red eder; C host'un yanıtını görmez
+mp-KN: PASS KN3 kuruluş: çift basış tek 350 Etki; üyeler B, C ve gönüllü AI, reddeden host üye değil; üç dünyada aynı Konsey
+mp-KN: PASS KN4 kurulduktan sonra: ikinci kuruluş, eski çağrıya yanıt ve sıra atlayan Borsa yasası reddedilir; Etki değişmez
+mp-KN: GEÇEN: 5 KALAN: 0
+sp-k1a: ✓ 800x360 S1 sol panel → Gelişmiş Diplomasi iki dokunuşta açılır; menü ekrana sığar; üç sekme okunur, taşma yok, düğmeler ≥44 px {"sig":true,"h":44,"kaydir":14,"yazi":0}
+sp-k1a: ✓ 800x360 S2 D0: kısayol kültür ekranını açar, gerçek dokunuşla ödenir; benimseme sürerken Konsey hakkı açılır
+sp-k1a: ✓ 800x360 S3 Konsey penceresi: şartlar ve tanıdıkların kararı görünür; düşman AI gönüllü değil; kuruluş bir kez 350 Etki öder, yalnız gönüllüler üyedir
+sp-k1a: ✓ 800x360 S4 insan rızası: kongre daveti kart ve pencerede çıkar, oyun durmaz; reddet → üye değil; kurulunca KATIL çalışır
+sp-k1a: ✓ 800x360 S5 sürerken yenileme sekmeyi ve kaydırmayı korur; Save8 ve RNG değişmez; sayfa hatası yok
+sp-k1a: ✓ 844x390 S1 sol panel → Gelişmiş Diplomasi iki dokunuşta açılır; menü ekrana sığar; üç sekme okunur, taşma yok, düğmeler ≥44 px {"sig":true,"h":44,"kaydir":0,"yazi":0}
+sp-k1a: ✓ 844x390 S2 D0: kısayol kültür ekranını açar, gerçek dokunuşla ödenir; benimseme sürerken Konsey hakkı açılır
+sp-k1a: ✓ 844x390 S3 Konsey penceresi: şartlar ve tanıdıkların kararı görünür; düşman AI gönüllü değil; kuruluş bir kez 350 Etki öder, yalnız gönüllüler üyedir
+sp-k1a: ✓ 844x390 S4 insan rızası: kongre daveti kart ve pencerede çıkar, oyun durmaz; reddet → üye değil; kurulunca KATIL çalışır
+sp-k1a: ✓ 844x390 S5 sürerken yenileme sekmeyi ve kaydırmayı korur; Save8 ve RNG değişmez; sayfa hatası yok
+sp-k1a: GEÇEN: 10 KALAN: 0
+mp73: FAIL A1 rehber 1–8: oda, iki farklı devlet, hazır, başlat; iki ekranda galaksi; sürüm işareti lobi / başlangıç / MP çubuğunda ve /mp/version oyun build'iyle aynı
+mp73: 17 !== 18
+mp73: FAIL A2 rehber 9–12: misafir filosunu yürütür (gerçek orderMove → host), B → host diplomatik teklif ve host gelen kutusundan kabul eder; zaman iki ekranda ilerler
+mp73: PASS A3 rehber 13–15: misafir bağlantısı kopar ve döner → aynı devlet; host oyun kaydı alır (MP.4 paketi doğrulanır)
+mp73: PASS B1 konsey motorun kendi yoluyla kurulur (fikstür: temas); AI insanlar adına oy / sponsor yazmaz; B gerçek "KONSEY OYLAMASI" kartından Konsey ekranını açar ve EVET (dokunma) → host kaydeder, oylama açık kalır
+mp73: PASS B2 C (915×412) HAYIR verir; oylama host oy verene kadar açık; host kendi Konsey ekranından EVET → motor kapatır; tekrar oy reddedilir
+mp73: PASS B3 tasarı: B Konsey ekranından tasarı sunar (dokunma) → host kampanya sponsoru B; B AI üyeye rüşvet (dokunma) → host 200 mineral aktarır; insan üye C'ye rüşvet reddedilir; C'nin aynasında rüşvetin yönü yok
+mp73: PASS B4 entrika ve yıkıcı onay: B fısıltı ağını gerçek pencereden açar, iki AI seçer, gönderir → host motoru (B'nin günlüğü ya da motorun gerekçesi); onaysız yutma çağrısı host'a hiçbir şey göndermez
+mp73: PASS sayfa hataları yok
+mp73: GEÇEN: 6 KALAN: 2
+mp73-k144: FAIL A1 rehber 1–8: oda, iki farklı devlet, hazır, başlat; iki ekranda galaksi; sürüm işareti lobi / başlangıç / MP çubuğunda ve /mp/version oyun build'iyle aynı
+mp73-k144: 17 !== 18
+mp73-k144: FAIL A2 rehber 9–12: misafir filosunu yürütür (gerçek orderMove → host), B → host diplomatik teklif ve host gelen kutusundan kabul eder; zaman iki ekranda ilerler
+mp73-k144: GEÇEN: 0 KALAN: 2
+mp-CB: PASS CB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+mp-CB: PASS CB1 geçersiz kampanya yerine üç ay hazırlık alan borsa oyu üç insanı bekler
+mp-CB: PASS CB2 gerçek dokunmalar farklı oy verir; son host kararı tek borsa yasasını uygular
+mp-CB: GEÇEN: 3 KALAN: 0
+k144-CB: PASS CB0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+k144-CB: PASS CB1 geçersiz kampanya yerine üç ay hazırlık alan borsa oyu üç insanı bekler
+k144-CB: PASS CB2 gerçek dokunmalar farklı oy verir; son host kararı tek borsa yasasını uygular
+k144-CB: GEÇEN: 3 KALAN: 0
+mp-BZ: PASS BZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+mp-BZ: PASS BZ0 fikstür: Konsey + borsaKur, host / B / C limanları, temaslı AI ilanları (BS0 ile aynı)
+mp-BZ: PASS BZ1 B: hazır 90 gün + Süresiz aç / kapat / aç ve karışık dokunuşlar yerinde (panel değiştirme 0, host komutu 0, kart = taslak); host ve C değişmez
+mp-BZ: FAIL BZ2 B süresiz ilanı dokunuşla verir → host until = boardOpenEnd, ücret eşleşmede, Etki aynı; B İlanlarım ve C Pazar "Süresiz"
+mp-BZ: FAIL BZ3 C sonlu 90 gün → B "90 gün"; B hattı kopar / döner → "Süresiz" kalır; host 2000 gün ileri → B açık, C süresi doldu
+mp-BZ: FAIL BZ4 host kaydeder → YENİ oda → DEVAM ET: ilan defteri birebir (until 9e15); B yeni kodla döner, "Süresiz" görür; İPTAL → cancelled, ücret yok
+mp-BZ: GEÇEN: 3 KALAN: 3
+k144-BZ: PASS BZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+k144-BZ: PASS BZ0 fikstür: Konsey + borsaKur, host / B / C limanları, temaslı AI ilanları (BS0 ile aynı)
+k144-BZ: PASS BZ1 B: hazır 90 gün + Süresiz aç / kapat / aç ve karışık dokunuşlar yerinde (panel değiştirme 0, host komutu 0, kart = taslak); host ve C değişmez
+k144-BZ: FAIL BZ2 B süresiz ilanı dokunuşla verir → host until = boardOpenEnd, ücret eşleşmede, Etki aynı; B İlanlarım ve C Pazar "Süresiz"
+k144-BZ: FAIL BZ3 C sonlu 90 gün → B "90 gün"; B hattı kopar / döner → "Süresiz" kalır; host 2000 gün ileri → B açık, C süresi doldu
+k144-BZ: FAIL BZ4 host kaydeder → YENİ oda → DEVAM ET: ilan defteri birebir (until 9e15); B yeni kodla döner, "Süresiz" görür; İPTAL → cancelled, ücret yok
+k144-BZ: GEÇEN: 3 KALAN: 3

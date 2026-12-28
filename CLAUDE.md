@@ -2,7 +2,14 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-BOYUTSAL.3 (sb1 kimliği, yayın yok; 28 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-KALİTE.1A (sb1 kimliği, yayın yok; 28 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE1A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite1a`, taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146), #145 (KALİTE-PLAN.0) dalına. Plan `KULTUR-V3-KALITE-PLAN0-UYGULAMA-PLANI.md` kullanıcı onaylı.
+- Konsey kuruluşunun tek kapısı `councilGate(e)` (`canFoundCouncil` aynısı): hak `councilRight` (Pasifist 2 ya da ödenmiş D0), 2 temas, 350 Etki, kurucu dışında `COUNCIL_VOLUNTEERS=2` gönüllü. Kültür kapalıyken de geçerli. İnsan (`fedFoundHuman`) yalnız `councilInviteReply` kabulüyle kurucu üye olur: test fikstüründe `foundCouncilByConvention` öncesi `councilCallOpen(-1,[…],3600)` + yanıt gerekir. Alanlar yalnız kullanılınca: `G.cncCalls`, yeni Konseyde `born` (ilk oturum bitmeden tasarı yok; eski Konseyde alan yok, kural yok).
+- Arayüz `UI.dipHub` (Gelişmiş Diplomasi), `UI.councilGateHtml / councilInvitesHtml`. Misafir kapıyı aynadaki `mpCouncil`'den okur.
+- Test: `node tests/kultur_v3_kalite1a_test.js` (11), `_mp_test.js` (5), `browser-kultur-v3-kalite1a-sp.cjs` (10), `MP8_SCEN=KN` (5), `MP8_SCEN=CB` (3). Araçlar `research/kultur-v3-kalite1a/` (`kongre-zaman`, `erken`). Sırada AI'nın doğal kültür seçimi; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-BOYUTSAL.3 (sb1 kimliği, yayın yok; 28 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-BOYUTSAL3-SONUC.md`, devir `-DEVIR.md`. Dal `codex/stars-kultur-v3-boyutsal3`, taslak [PR #144](https://github.com/sarsiss12-dot/Star/pull/144), #143 dalına. Düğüm sayısı aynı (63/92).
 - Tercih alanları (yalnız kullanılınca): filo `usePortals`, sözleşme bacağı / konvoy `por`, konvoy portal içinde `gate` (≤1 gün). AI politika olarak kullanır, alan yazmaz (`culturePortalUser`, `Commerce.portalOn`). `por` ile `dim` birlikte olmaz. Portal kenarı `sys.lanes`'e yazılmaz; `Commerce.route` çağrısına `portal:` geçir, gün toplamını `Commerce.pathDays` ile al.

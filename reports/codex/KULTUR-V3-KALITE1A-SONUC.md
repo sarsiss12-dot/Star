@@ -2,7 +2,7 @@
 
 **Karar: KISMEN.** İstenen altı madde uygulandı, teknik kapılar geçti. Açık kalanlar: fiziksel Android, LAN/WAN ve Render denenmedi; yapay zekâ doğal oyunda henüz kültür almadığı için D0 yolunu kendiliğinden kullanmıyor (sıradaki faz); üç eşik geçici (§4).
 
-Taban: araştırma dalı `codex/stars-kultur-v3-kalite-plan0` @ `22b616b9` (PR #145). Oynanabilir taban PR #144 @ `2eabec91`; iki baş arasında oyun ve multiplayer dosyası farkı yok. Dal `codex/stars-kultur-v3-kalite1a`, taslak @PR@, #145 dalına. Kimlik 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8 / protokol 1 aynı. Yayın, ZIP, merge ve Render yok. Bitiş SHA'sı teslim mesajında.
+Taban: araştırma dalı `codex/stars-kultur-v3-kalite-plan0` @ `22b616b9` (PR #145). Oynanabilir taban PR #144 @ `2eabec91`; iki baş arasında oyun ve multiplayer dosyası farkı yok. Dal `codex/stars-kultur-v3-kalite1a`, taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146), #145 dalına. Kimlik 96h10p58m2sb1 / MP.8.9b57m2sb1 / Save8 v8 / protokol 1 aynı. Yayın, ZIP, merge ve Render yok. Bitiş SHA'sı teslim mesajında.
 
 ## 1. Ne değişti
 
@@ -54,11 +54,25 @@ Kültürsüz dünyada da gönüllülük kuralı geçerlidir. Konsey kurulana ya 
 
 ## 5. Testler
 
-@TEST@
+| Koşu | PASS | FAIL | Not |
+|---|---:|---:|---|
+| Yeni motor testi `kultur_v3_kalite1a_test.js` | 11 | 0 | hak, gönüllülük, rıza, iptal, süre, AI, erken Borsa, eski Konsey, kayıt, iki yol kilidi |
+| Yeni multiplayer testi `_mp_test.js` | 5 | 0 | host yetkisi, sahte emir, gizlilik, kayıt paketi |
+| Tam Node, 352 paket | 7.676 | 104 | 104'ü de #144'te aynı; **yeni FAIL yok** |
+| Chromium tek oyunculu, yeni ekran | 10 | 0 | 800×360 ve 844×390, gerçek dokunuş |
+| Yerel multiplayer `KN`: host ve iki misafir | 5 | 0 | misafir D0 öder, davet eder, kurar; host reddeder |
+| Chromium regresyon | 90 | 0 | olay kartları 11, kültür 14, portal 12, koalisyon 5, ticaret 27, MP Konsey oyu 3, MP kültür 12, MP olay 6 |
+| `browser-mp73`, MP `BZ` | 9 | 5 | FAIL'ler (A1, A2; BZ2–BZ4) #144'te aynı satırlarda; Konsey vakaları B1–B4 PASS |
+| Kapalı kültürde eşitlik | 2 | 0 | kayıttan 3 ay, yeni oyundan 48 ay bayt ve RNG aynı |
+| Hız, #144'e göre | ölçüldü | | 100 sistem (40 örnek) ay p95 −%1,9; 500 sistem (10 örnek) −%0,8; misafir aynası medyan 2,69 → 2,79 ms. Fark gürültü içinde |
+
+Tam Node `93d528a2` üzerinde koştu. Sonradan yapılan tek satırlık rıza düzeltmesi için diplomasi ve Konsey'e bağlı 121 paket yeniden koştu; sonuç paket paket aynı (4.628 PASS, 71 eski FAIL).
+
+Ham kayıtlar: [kampanya](evidence/kultur-v3-kalite1a/kampanya.txt) · [hız](evidence/kultur-v3-kalite1a/perf.txt) · [Chromium](evidence/kultur-v3-kalite1a/chromium.txt). Görüntüler: [yetki sekmesi](evidence/kultur-v3-kalite1a/browser-sp/800x360-yetki.png) · [Konsey](evidence/kultur-v3-kalite1a/browser-sp/800x360-konsey.png) · [davet](evidence/kultur-v3-kalite1a/browser-sp/844x390-davet.png).
 
 **NOT RUN:** fiziksel Android, LAN/WAN, canlı Render, özel oyuncu kayıtları, 500 sistemde uzun doğal kampanya.
 
-Bilinçli güncellenen eski testler: `mp73_council_test.js` ve `browser-mp73.cjs` insanların kongreyle otomatik üye olmasını bekliyordu, şimdi çağrıyı kabul ediyorlar; `faz95a_strategic_ai_test.js`'te ikinci gönüllü oyuncu daveti kabul ediyor.
+Bilinçli güncellenen eski testler: `mp73_council_test.js`, `browser-mp73.cjs` ve MP `CB` hazırlığı insanların kongreyle otomatik üye olmasını bekliyordu, şimdi çağrıyı kabul ediyorlar; `faz95a_strategic_ai_test.js`'te ikinci gönüllü oyuncu daveti kabul ediyor.
 
 ## 6. Teknik not
 

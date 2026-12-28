@@ -23,6 +23,9 @@ module.exports = async ({test,pg,metrics,wait,tap,settle,cmd,shot,lanes}) => {
         }
       }
       for(const e of supporters){e.res.ala = 0;e.inc.ala = -30;}
+      /* KÜLTÜR-V3-KALİTE.1A: insan kurucu üyelik için kongre çağrısını kabul etmeli */
+      councilCallOpen(-1,humans,3600);
+      for(const id of humans)if(!councilInviteReply(G.emps[id],-1,true).ok)throw Error('Davet kabul edilmedi');
       if (!foundCouncilByConvention()) throw Error('Konsey kurulmadı');
       const senate = G.council;
       senate.members = members;
