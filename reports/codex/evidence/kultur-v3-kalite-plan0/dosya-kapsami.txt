@@ -1,0 +1,27 @@
+Runtime ve MP kapsamı: git diff --cached --name-status 2eabec914647b6e24e317f34aa1b0edd5b70836a
+M	CODEX-SON-RAPOR.md
+M	ILERI-GELISTIRME-PLANI.md
+A	reports/codex/KULTUR-V3-KALITE-PLAN0-DUGUM-MATRISI.json
+A	reports/codex/KULTUR-V3-KALITE-PLAN0-DUGUM-MATRISI.md
+A	reports/codex/KULTUR-V3-KALITE-PLAN0-GOREV.md
+A	reports/codex/KULTUR-V3-KALITE-PLAN0-SONUC.md
+A	reports/codex/KULTUR-V3-KALITE-PLAN0-TASARIM.md
+A	reports/codex/KULTUR-V3-KALITE-PLAN0-UYGULAMA-PLANI.md
+A	reports/codex/KULTUR-V3-KALITE-PLAN0-UZMANLIKLAR.md
+A	reports/codex/evidence/kultur-v3-kalite-plan0/chromium-boyutsal3-davet.txt
+A	reports/codex/evidence/kultur-v3-kalite-plan0/chromium-boyutsal3.txt
+A	reports/codex/evidence/kultur-v3-kalite-plan0/chromium-davet-800x360.png
+A	reports/codex/evidence/kultur-v3-kalite-plan0/chromium-mp-kv.txt
+A	reports/codex/evidence/kultur-v3-kalite-plan0/chromium-portal-844x390.png
+A	reports/codex/evidence/kultur-v3-kalite-plan0/dogal-s500-22.json
+A	reports/codex/evidence/kultur-v3-kalite-plan0/dogal-s500-71.json
+A	reports/codex/evidence/kultur-v3-kalite-plan0/dogal-ulu-22.json
+A	reports/codex/evidence/kultur-v3-kalite-plan0/dogal-ulu-71.json
+A	reports/codex/evidence/kultur-v3-kalite-plan0/katalog.json
+A	reports/codex/evidence/kultur-v3-kalite-plan0/kontrollu.json
+A	reports/codex/evidence/kultur-v3-kalite-plan0/node-hedefli.txt
+A	reports/codex/evidence/kultur-v3-kalite-plan0/portal-perf-500.json
+A	reports/codex/evidence/kultur-v3-kalite-plan0/save8-k134.txt
+A	reports/codex/evidence/kultur-v3-kalite-plan0/save8-k142.txt
+A	reports/codex/evidence/kultur-v3-kalite-plan0/save8-k143.txt
+A	research/kultur-v3-kalite-plan0/denetim.cjs

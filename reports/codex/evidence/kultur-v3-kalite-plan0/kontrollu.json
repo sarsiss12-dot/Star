@@ -1,0 +1,576 @@
+{
+  "concession": [
+    {
+      "pact": false,
+      "hasLease": false,
+      "quote": false,
+      "reason": "Genel ticaret anlaşması yok",
+      "stock": 0
+    },
+    {
+      "pact": false,
+      "hasLease": true,
+      "quote": true,
+      "concession": true,
+      "delivered": {
+        "min": 60,
+        "ene": 30
+      },
+      "energy": 21,
+      "minerals": -60,
+      "influence": -25,
+      "resourceTotal": [
+        16000,
+        16000
+      ]
+    },
+    {
+      "pact": true,
+      "hasLease": false,
+      "quote": true,
+      "concession": false,
+      "delivered": {
+        "min": 60,
+        "ene": 30
+      },
+      "energy": 30,
+      "minerals": -60,
+      "influence": 0,
+      "resourceTotal": [
+        16000,
+        16000
+      ]
+    },
+    {
+      "pact": true,
+      "hasLease": true,
+      "quote": true,
+      "concession": false,
+      "delivered": {
+        "min": 60,
+        "ene": 30
+      },
+      "energy": 30,
+      "minerals": -60,
+      "influence": -25,
+      "resourceTotal": [
+        16000,
+        16000
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "far": 0.2,
+      "D": 90,
+      "regularDays": 42.4928556845359,
+      "cargoNormal": {
+        "d": 0.2,
+        "days": 2.4000000000000004,
+        "ene": 32
+      },
+      "cargoRare": {
+        "d": 0.2,
+        "days": 2.4000000000000004,
+        "ene": 42
+      },
+      "quote": true,
+      "warp": [
+        {
+          "d": 0.2,
+          "days": 2.4000000000000004,
+          "ene": 32,
+          "max": 2
+        },
+        {
+          "d": 0.2,
+          "days": 2.4000000000000004,
+          "ene": 32,
+          "max": 2.5
+        },
+        {
+          "d": 0.2,
+          "days": 2.4000000000000004,
+          "ene": 32,
+          "max": 2
+        }
+      ],
+      "gate": null,
+      "portalLegDays": 1
+    },
+    {
+      "far": 1,
+      "D": 90,
+      "regularDays": 40.8113883008419,
+      "cargoNormal": {
+        "d": 1,
+        "days": 12,
+        "ene": 36
+      },
+      "cargoRare": {
+        "d": 1,
+        "days": 12,
+        "ene": 90
+      },
+      "quote": true,
+      "warp": [
+        {
+          "d": 1,
+          "days": 12,
+          "ene": 36,
+          "max": 2
+        },
+        {
+          "d": 1,
+          "days": 12,
+          "ene": 36,
+          "max": 2.5
+        },
+        {
+          "d": 1,
+          "days": 12,
+          "ene": 36,
+          "max": 2
+        }
+      ],
+      "gate": null,
+      "portalLegDays": 1
+    },
+    {
+      "far": 1.5,
+      "D": 90,
+      "regularDays": 40.20690632574555,
+      "cargoNormal": {
+        "d": 1.5,
+        "days": 18,
+        "ene": 39
+      },
+      "cargoRare": {
+        "d": 1.5,
+        "days": 18,
+        "ene": 120
+      },
+      "quote": true,
+      "warp": [
+        {
+          "d": 1.5,
+          "days": 18,
+          "ene": 39,
+          "max": 2
+        },
+        {
+          "d": 1.5,
+          "days": 18,
+          "ene": 39,
+          "max": 2.5
+        },
+        {
+          "d": 1.5,
+          "days": 18,
+          "ene": 38,
+          "max": 2
+        }
+      ],
+      "gate": null,
+      "portalLegDays": 1
+    },
+    {
+      "far": 2,
+      "D": 90,
+      "regularDays": 40,
+      "cargoNormal": {
+        "d": 2,
+        "days": 24,
+        "ene": 42
+      },
+      "cargoRare": {
+        "d": 2,
+        "days": 24,
+        "ene": 150
+      },
+      "quote": true,
+      "warp": [
+        {
+          "d": 2,
+          "days": 24,
+          "ene": 42,
+          "max": 2
+        },
+        {
+          "d": 2,
+          "days": 24,
+          "ene": 42,
+          "max": 2.5
+        },
+        {
+          "d": 2,
+          "days": 24,
+          "ene": 41,
+          "max": 2
+        }
+      ],
+      "gate": null,
+      "portalLegDays": 1
+    },
+    {
+      "far": 2.3,
+      "D": 90,
+      "regularDays": 40.074813431681335,
+      "cargoNormal": {
+        "d": 2.3,
+        "days": 27.599999999999998,
+        "ene": 44
+      },
+      "cargoRare": {
+        "d": 2.3,
+        "days": 27.599999999999998,
+        "ene": 168
+      },
+      "quote": false,
+      "warp": [
+        {
+          "d": 2.3,
+          "days": 27.599999999999998,
+          "ene": 44,
+          "max": 2
+        },
+        {
+          "d": 2.3,
+          "days": 27.599999999999998,
+          "ene": 44,
+          "max": 2.5
+        },
+        {
+          "d": 2.3,
+          "days": 27.599999999999998,
+          "ene": 42,
+          "max": 2
+        }
+      ],
+      "gate": "Varış limanı menzil dışında: 2,3 D, en çok 2 D",
+      "portalLegDays": 1
+    }
+  ],
+  "council": [
+    {
+      "flag": false,
+      "mil": -2,
+      "gate": {
+        "ok": true
+      },
+      "outcome": {
+        "ok": true
+      },
+      "members": [
+        0,
+        2
+      ],
+      "price": 350,
+      "firstLaw": "ticaretStd",
+      "councilCost": 350
+    },
+    {
+      "flag": false,
+      "mil": 0,
+      "gate": {
+        "ok": false,
+        "why": "Konseyi yalnızca Pasifist 2 veya üstü bir devlet kurabilir."
+      },
+      "outcome": {
+        "ok": false,
+        "why": "Konseyi yalnızca Pasifist 2 veya üstü bir devlet kurabilir."
+      },
+      "members": [],
+      "price": 0,
+      "councilCost": 350
+    },
+    {
+      "flag": true,
+      "mil": -2,
+      "gate": {
+        "ok": true
+      },
+      "outcome": {
+        "ok": true
+      },
+      "members": [
+        0,
+        2
+      ],
+      "price": 350,
+      "firstLaw": "ticaretStd",
+      "councilCost": 350
+    },
+    {
+      "flag": true,
+      "mil": 0,
+      "gate": {
+        "ok": false,
+        "why": "Konseyi yalnızca Pasifist 2 veya üstü bir devlet kurabilir."
+      },
+      "outcome": {
+        "ok": false,
+        "why": "Konseyi yalnızca Pasifist 2 veya üstü bir devlet kurabilir."
+      },
+      "members": [],
+      "price": 0,
+      "councilCost": 350
+    }
+  ],
+  "habitat": [
+    {
+      "ring": false,
+      "population": 2,
+      "cap": 5,
+      "place": false,
+      "habitat": 1,
+      "shipOrSurfaceCost": {
+        "min": 289,
+        "ala": 96
+      }
+    },
+    {
+      "ring": true,
+      "population": 2,
+      "cap": 10,
+      "place": true,
+      "habitat": 1,
+      "shipOrSurfaceCost": {
+        "min": 289,
+        "ala": 96
+      }
+    }
+  ],
+  "industry": [
+    {
+      "on": false,
+      "res": {
+        "ok": false,
+        "why": "Kültür ve Medeniyet bu galakside kapalı"
+      },
+      "early": 0,
+      "delivered": 0,
+      "end": 0,
+      "mineral": 0,
+      "energy": 0,
+      "facility": {
+        "n": "Modüler Döküm",
+        "ico": "⚒",
+        "c": {
+          "min": 360,
+          "ala": 120
+        },
+        "ay": 10,
+        "on": [
+          "sys"
+        ],
+        "g": {
+          "ene": -10
+        },
+        "culture": "EF2",
+        "d": "90 Mineral ve 40 Enerjiyi 90 günde 22 Alaşıma veya 36 Tüketim Malına çevirir. Aynı anda bir parti. Ayda 10 enerji."
+      },
+      "alternative": {
+        "mine": {
+          "n": "Maden Ocağı",
+          "c": {
+            "min": 120
+          },
+          "up": 1,
+          "g": {
+            "min": 6
+          },
+          "max": 6,
+          "d": "Kabuktan mineral çıkarır."
+        },
+        "energy": {
+          "n": "Enerji Santrali",
+          "c": {
+            "min": 110
+          },
+          "up": 0,
+          "g": {
+            "ene": 6
+          },
+          "max": 6,
+          "d": "Yıldız enerjisini şebekeye aktarır."
+        },
+        "foundry": {
+          "n": "Tersane",
+          "c": {
+            "min": 260,
+            "ala": 45
+          },
+          "up": 2,
+          "g": {},
+          "max": 3,
+          "sp": "yard",
+          "d": "Bu sistemde gemi inşasına izin verir."
+        }
+      }
+    },
+    {
+      "on": true,
+      "res": {
+        "ok": true,
+        "text": "Döküm partisi başladı"
+      },
+      "early": 0,
+      "delivered": 22,
+      "end": 22,
+      "mineral": -90,
+      "energy": -40,
+      "facility": {
+        "n": "Modüler Döküm",
+        "ico": "⚒",
+        "c": {
+          "min": 360,
+          "ala": 120
+        },
+        "ay": 10,
+        "on": [
+          "sys"
+        ],
+        "g": {
+          "ene": -10
+        },
+        "culture": "EF2",
+        "d": "90 Mineral ve 40 Enerjiyi 90 günde 22 Alaşıma veya 36 Tüketim Malına çevirir. Aynı anda bir parti. Ayda 10 enerji."
+      },
+      "alternative": {
+        "mine": {
+          "n": "Maden Ocağı",
+          "c": {
+            "min": 120
+          },
+          "up": 1,
+          "g": {
+            "min": 6
+          },
+          "max": 6,
+          "d": "Kabuktan mineral çıkarır."
+        },
+        "energy": {
+          "n": "Enerji Santrali",
+          "c": {
+            "min": 110
+          },
+          "up": 0,
+          "g": {
+            "ene": 6
+          },
+          "max": 6,
+          "d": "Yıldız enerjisini şebekeye aktarır."
+        },
+        "foundry": {
+          "n": "Tersane",
+          "c": {
+            "min": 260,
+            "ala": 45
+          },
+          "up": 2,
+          "g": {},
+          "max": 3,
+          "sp": "yard",
+          "d": "Bu sistemde gemi inşasına izin verir."
+        }
+      }
+    }
+  ],
+  "diplomacy": [
+    {
+      "mode": "off",
+      "consent": false,
+      "result": {
+        "ok": false,
+        "why": "Kültür ve Medeniyet bu galakside kapalı"
+      },
+      "accepted": [],
+      "spent": 0,
+      "ended": false,
+      "pact": true,
+      "relation": 50,
+      "firstWar": false
+    },
+    {
+      "mode": "off",
+      "consent": true,
+      "result": {
+        "ok": false,
+        "why": "Kültür ve Medeniyet bu galakside kapalı"
+      },
+      "accepted": [],
+      "spent": 0,
+      "ended": false,
+      "pact": true,
+      "relation": 50,
+      "firstWar": false
+    },
+    {
+      "mode": "DA0",
+      "consent": false,
+      "result": {
+        "ok": true,
+        "text": "Arabulucu Masası gönderildi"
+      },
+      "accepted": [
+        true,
+        true
+      ],
+      "spent": 30,
+      "ended": false,
+      "pact": true,
+      "relation": 50,
+      "firstWar": false
+    },
+    {
+      "mode": "DA0",
+      "consent": true,
+      "result": {
+        "ok": true,
+        "text": "Arabulucu Masası gönderildi"
+      },
+      "accepted": [
+        true,
+        true
+      ],
+      "spent": 30,
+      "ended": true,
+      "pact": true,
+      "relation": 50,
+      "firstWar": false
+    },
+    {
+      "mode": "DH2",
+      "consent": false,
+      "result": {
+        "ok": true,
+        "text": "Ültimatom gönderildi"
+      },
+      "accepted": [
+        true
+      ],
+      "spent": 55,
+      "ended": false,
+      "pact": true,
+      "relation": 38,
+      "firstWar": false
+    },
+    {
+      "mode": "DH2",
+      "consent": true,
+      "result": {
+        "ok": true,
+        "text": "Ültimatom gönderildi"
+      },
+      "accepted": [
+        true
+      ],
+      "spent": 55,
+      "ended": false,
+      "pact": false,
+      "relation": 32,
+      "firstWar": false
+    }
+  ]
+}

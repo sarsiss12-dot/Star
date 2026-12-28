@@ -1,0 +1,5 @@
+PASS seed 11 · 36 ay birebir · ilk ihlal şartı yok
+PASS seed 22 · 36 ay birebir · ilk ihlal şartı yok
+PASS seed 404 · 36 ay birebir · ilk ihlal şartı yok
+PASS seed 22 kültür açık · 36 ay birebir · ilk ihlal şartı yok
+GEÇEN: 4 KALAN: 0
