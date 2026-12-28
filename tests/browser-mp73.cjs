@@ -169,6 +169,7 @@ let relay,px,base,tls,bH,bB,bC;
   await test('B1 konsey motorun kendi yoluyla kurulur (fikstür: temas); AI insanlar adına oy / sponsor yazmaz; B gerçek "KONSEY OYLAMASI" kartından Konsey ekranını açar ve EVET (dokunma) → host kaydeder, oylama açık kalır',async()=>{
     await room(H2,3,[[B2,'Bora',{name:'Saf Akıl Ağı',mizac:'teknokrasi',origin:'standart',ethics:['mat:2','mil:-1'],civics:['sinyal_avci']}],[C2,'Cem',{name:'Okyanus Ticaret Birliği',mizac:'tuccar',origin:'standart',ethics:['aut:-1','mat:1'],civics:['maden_lonca']}]]);
     await H2.evaluate(()=>{for(const a of G.emps)for(const b of G.emps)if(a!==b&&!a.wild&&!b.wild)a.contact[b.id]=true;for(const e of [0,1,2])for(const r of ['min','etk'])G.emps[e].res[r]=Math.max(G.emps[e].res[r],3000);
+      councilCallOpen(-1,G.emps.filter(e=>fedFoundHuman(e)).map(e=>e.id),3600);for(const e of G.emps)if(fedFoundHuman(e)&&!councilInviteReply(e,-1,true).ok)throw Error('davet');   // KÜLTÜR-V3-KALİTE.1A: insan üyelik için kabul etmeli
       if(!foundCouncilByConvention())throw Error('council');startCouncilVote();MP1Host.host.publish();});
     const v=await cv();assert(v&&!v.done);for(const id of [1,2])assert(!v.yes.includes(id)&&!v.no.includes(id),'no AI vote for human '+id);
     const key=await (await B2.waitForFunction(()=>{const n=(G.inbox||[]).find(n=>typeof n.key==='string'&&n.key.startsWith('mp73cnc:'));return n?n.key:false;},undefined,{timeout:30000,polling:100})).jsonValue();

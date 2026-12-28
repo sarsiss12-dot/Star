@@ -40,6 +40,7 @@ const CONF={A:{size:'orta',ai:5,seed:11,months:120,guests:1,every:6},B:{size:'bu
   Y:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6},
   SD:{size:'orta',ai:6,seed:22,months:0,guests:2,every:6},   /* SAVAŞ-DESTEK-AI.0 */
   DP:{size:'orta',ai:6,seed:22,months:0,guests:2,every:6},   /* SAVAŞ-DAVET-PAKT.0 */
+  KN:{size:'orta',ai:5,seed:22,months:0,guests:2,every:6,culture:true},   /* KÜLTÜR-V3-KALİTE.1A: D0 ile Konsey, insan rızası, Gelişmiş Diplomasi */
   DU:{size:'buyuk',ai:16,seed:22,months:0,guests:2,every:6},   /* KÜLTÜR-V3-BOYUTSAL.3 A: 8'den çok davet */
   FA:{size:'orta',ai:6,seed:22,months:0,guests:2,every:6},   /* FED-AI-SİYASET.0 */
   /* MP-WARON.0: Genel Savaş Sözü — host + B + C gerçek arayüz, karşı teklif, kayıt → yeni oda, normal savaş ilanıyla tutma, süre bozumu, hedef elenmesi, Savaş Merkezi taslağı */
@@ -696,6 +697,7 @@ async function campaign(fromMonth,toMonth){let round=Math.floor(fromMonth/CONF.e
   if(SCEN==='FA')await require('./helpers/fed-ai-siyaset0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},
     CANON,HOSTLIB,GUESTLIB,TIMERS,settle,cmd,advance});
   if(SCEN==='DP')await require('./helpers/savas-davet-pakt0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,settle,cmd});
+  if(SCEN==='KN')await require('./helpers/kultur-v3-kalite1a-mp.cjs')({test,pg,metrics,sleep,shot,assert,lanes,wait,tap,settle,cmd});
   if(SCEN==='DU')await require('./helpers/kultur-v3-boyutsal3-davet-mp.cjs')({test,pg,metrics,sleep,shot,assert,lanes,wait,tap,settle,cmd});
   if(SCEN==='SD')await require('./helpers/savas-destek-ai0-mp.cjs')({test,pg,metrics,out,sleep,shot,assert,lanes,wait,tap,errors,origin,open,ctx,getCode:()=>code,setCode:c=>{code=c;},
     CANON,HOSTLIB,GUESTLIB,TIMERS,settle,cmd,advance});

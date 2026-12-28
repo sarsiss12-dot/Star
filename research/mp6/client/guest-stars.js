@@ -133,7 +133,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   /* MP.7.2 — motor işlevi MP komutuna çevrilen gerçek düğmeler */
   'envoyTask','envoyRecall','compositionSave','compositionAuto','build2','orbitalShield','defenseRepair','defensePlan','fleetDefensePick','fleetDefenseSave','fleetDefenseClose','fleetDefensePause','fleetDefenseCancel','jointRequest','jointCancel','fedWarRequest','ultimatum','patronage',
   /* MP.7.3 — Galaktik Konsey (pencere / tasarı seçimi yerel; son çağrılar motor işlevi sarmalayıcısıyla host komutuna) */
-  'cncPane','billPick','bill','billTarget','cncFound','cncJoin','cncLeave','veto','permanent','throneBuild','reform','bribe','blackmail',
+  'cncPane','cncInvite','cncInviteStop','cncReply','cncJoinNote','dipHub','dipHubTab','billPick','bill','billTarget','cncFound','cncJoin','cncLeave','veto','permanent','throneBuild','reform','bribe','blackmail',
   /* MP.7.3 — siyasi entrikalar ve yıkıcı savaş (fısıltı seçimi, Panoptikon hedef kipi, onay pencereleri yerel) */
   'bmGo','fundSep','panoptRetarget','revolt','revoltConfirm','whisperMenu','whisperPick','whisperBlame','whisperGo','devour','devourConfirm','colFire',
   /* HABITAT-KÜLTÜR-HAZIRLIK.0 A1 — söküm onay penceresi yerel; SÖK → dismantleOrbitalStruct sarmalayıcısı → structDismantle */
@@ -354,6 +354,11 @@ function gate(){
     if(cid)S.aimCol=f.id+':'+sys.id;return !!cid;});
   /* MP.7.3 — Galaktik Konsey: gerçek Konsey ekranının motor işlevleri → host komutları (kural, maliyet, zar host'ta) */
   wrap('foundCouncil',(o,e)=>mine(e)?r({kind:'councilFound'}):o(e));
+  /* KÜLTÜR-V3-KALİTE.1A: çağrı ve yanıt host'ta; sonuç ayna ile gelir, ret bildirim olur */
+  const cncCall=(c,text)=>hostSays(c,()=>text)?{ok:true,pending:true}:{ok:false,why:'Host bağlı değil; karar gönderilmedi.'};
+  wrap('councilInvite',(o,e)=>mine(e)?cncCall({kind:'councilInvite'},'Konsey daveti gönderildi.'):NOT_MP);
+  wrap('councilInviteCancel',(o,e)=>mine(e)?cncCall({kind:'councilInviteCancel'},'Konsey daveti geri çekildi.'):NOT_MP);
+  wrap('councilInviteReply',(o,e,by,accept)=>mine(e)?cncCall({kind:'councilReply',by:by<0?-1:real(by),accept:!!accept},accept?'Konsey davetini kabul ettin.':'Konsey daveti reddedildi.'):NOT_MP);
   wrap('joinCouncil',(o,e)=>mine(e)?!!hostSays({kind:'councilJoin'},()=>'Konseye katıldın; host uyguladı.'):o(e));
   wrap('leaveCouncil',(o,e)=>mine(e)?!!hostSays({kind:'councilLeave'},()=>'Konseyden ayrıldın; host uyguladı.'):o(e));
   wrap('proposeBill',(o,e,key,t)=>mine(e)?r({kind:'bill',key:String(key),target:Number.isInteger(t)?real(t):null}):o(e,key,t));
