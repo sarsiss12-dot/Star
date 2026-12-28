@@ -1,5 +1,9 @@
 # Güncel yol planı — 28 Aralık 2026
 
+## Önerilen yeni plan — kullanıcı onayı bekliyor
+
+Kapsamlı kültür denetimi, mevcut oyun dalı için [sonuç](reports/codex/KULTUR-V3-KALITE-PLAN0-SONUC.md) ve [bağımlılık öncelikli yeni yol planı](reports/codex/KULTUR-V3-KALITE-PLAN0-UYGULAMA-PLANI.md). Önerilen ilk iş, ödenmiş D0 ile Konsey kurma hakkı ve mevcut yüzeye sol panel erişimi. İmza/muhasebe altyapısı, yabancı tesis, banka, diğer dal revizyonları ve doğal AI kanıtı sonraki küçük paketlere ayrıldı. Sentezler son sırada. Aşağıdaki tarihsel planın durumları kendi teslimlerine aittir.
+
 Kanonik son uygulama: KÜLTÜR-V3-BOYUTSAL.3, `codex/stars-kultur-v3-boyutsal3` (taslak [PR #144](https://github.com/sarsiss12-dot/Star/pull/144), #143 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
 
 | Sıra | İş | Durum / kabul ölçütü |

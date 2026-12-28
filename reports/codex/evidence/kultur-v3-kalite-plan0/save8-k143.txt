@@ -1,0 +1,28 @@
+  ↳ {"gun":[31.5,8,7.1]}
+✓ R1 · varsayılan kapalı: açık portal rotayı değiştirmez, alan yazılmaz; açılınca rota kısalır, elle geçiş her iki durumda çalışır; hat listesi değişmez
+  ↳ {"buyuk:1":[4,4],"buyuk:10":[14,21],"buyuk:50":[13,26],"s500:1":[0,0],"s500:10":[10,21],"s500:50":[12,60]}
+✓ R2 · en iyi yol: 100 / 500 sistem × 1 / 10 / 50 portal; findPath bedeli bağımsız Bellman-Ford başvurusuyla eşit, döngü yok, aynı girdi aynı yol; tercihsiz filo portalsız dünyayla aynı
+✓ R3 · çok portallı rota, sıraya ekleme, yolda yeni hedef ve durdurma: her bacak gerçek 1 gün, filo tek kopya, varış olağan
+✓ R4 · tercihi yolda değiştirmek filoyu çoğaltmaz / kaybetmez: bacak biter, kalan portallar hatla değişir, yol yoksa güvenli durur; açınca tek hedefli emir kısalır, elle çizilmiş yol korunur
+  ↳ 3
+✓ R5 · geçiş anında yeniden denetim: izin kapanırsa başka açık yol, yoksa girişte bekleme + neden; savaşta düşman ucu yasal; çatışma bölgesinden girilmez; sivil izinsiz geçer; çıkıştaki düşman filosuyla olağan muharebe
+✓ R6 · kültürsüz devlet de tercih açar ve portallı rota izler; kayıt: girişte, yolda ve çok bacak arasında N = R = R2; bozuk tercih reddedilir
+  ↳ {"sevk":[1,8]}
+✓ R7 · otomasyon: keşif, savunma görevi ve güvenli sevkiyat yalnız filonun kendi tercihiyle portal kullanır; ikmal uzak uca portaldan ulaşmaz
+✓ R8 · önbellek: ticaret rotaları portalı hiç görmez (portal öncesi / sonrası aynı); uç listesi yeni portalda ve yüklemede yenilenir; fiziksel hat kısaysa hat kullanılır
+  ↳ [[true,"19"],[true,"19"]]
+✓ R9 · eski sürüm sınırı: tercihli ve portallı yoldaki kayıt #143'te açılır; filo kaybolmaz, bilinmeyen bacakta hatla sürer ya da durur
+GEÇEN: 9 KALAN: 0
+  ↳ {"hat":44,"portal":35.5,"hatsiz":5}
+✓ K1 · tek sefer: tercih kapalıyken portal varken de hat (44 gün); açıkken 0-1 ⇢ 2-3 = 35 gün, konvoy girişte durur, 1 gün portalda; mal bir kez iner; hat graf ve hacim aynı
+  ↳ {"hat":{"n":10,"ok":10,"gun":[43],"yol":["0,1,2,3","3,2,1,0"],"d":[-100,100,100,-100]},"portal":{"n":12,"ok":12,"gun":[34],"yol":["0,1,2,3","3,2,1,0"],"d":[-120,120,120,-120]}}
+✓ K2 · düzenli sözleşme: iki yön ayrı yük, her sefer bir teslim; iki bacak da portaldan; toplamlar uyuşur; hediye aynı yoldan ve yalnız varışta iner
+✓ K3 · tercih değişikliği gerçek yola yansır: yalnız gönderen, tekrar yok; hazırlıkta / yolda açılır, kapatınca hatla döner; hatsız konvoy portallı yolunda kalır; portal içindeyken bacak biter
+✓ K4 · engel: çıkışta abluka → hatla sapma ya da güvenli bekleme, 180 günde tek kayıp, açılınca tek teslim; savaşan sahip, ambargo, tanınmayan çıkış ve hat kapasitesi eski kuralla reddeder; portal içindeki yük yağmalanamaz
+✓ K5 · bozuk ya da çelişen tercih reddedilir ve iz bırakmaz; kayıt: yolda / portal içinde N = R, bozuk alan yüklenmez
+  ↳ {"yok":["3,2,1,0",40],"ai":["3,2,1,0",31],"insan":40,"iki":"3,6,0","dog":"3,0","kendi":"0,1,2,3","kriz":false,"sevk":["0:43:false","1:34:false","0:14:false","1:14:false"]}
+✓ K6 · AI politikası: alan yazılmadan kısa yolu seçer, uzun portalı seçmez; insan ortağın bacağı hatta kalır; portal yokken AI ve insan rotası aynı; aylık AI teklifi portal süresiyle hesaplanır
+  ↳ {"yol":678,"yok":122,"portalli":153,"cok":34,"fark":[]}
+✓ K8 · ağırlıklı referans arayıcı (basit yolların tamamı, limanda sıfırlanan 5 sıçrama): 400 rastgele grafik × tercih açık / kapalı, döngü, kısa hatlı uzak uçlar, çoklu portal; gün eşit
+✓ K7 · eski sürüm (#143): yoldaki portal tercihli konvoy yüklenir; girişte hatla devam edip bir kez teslim eder
+GEÇEN: 8 KALAN: 0

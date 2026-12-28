@@ -1,0 +1,7 @@
+PASS 800x360 U1 ilan öncesi 15 aday tek onay ekranında: kaydırılır, tek tek çıkarılır, sığar; gönderimde hiçbir aday sessizce düşmez
+PASS 800x360 U2 süren cephe: uygun bütün adaylar tek ekranda, ortak vaat × aday toplamı; stok aşımı kapalı; gönderim aday başına tek teklif
+PASS 800x360 U3 sayfa hatası yok
+PASS 901x411 U1 ilan öncesi 15 aday tek onay ekranında: kaydırılır, tek tek çıkarılır, sığar; gönderimde hiçbir aday sessizce düşmez
+PASS 901x411 U2 süren cephe: uygun bütün adaylar tek ekranda, ortak vaat × aday toplamı; stok aşımı kapalı; gönderim aday başına tek teklif
+PASS 901x411 U3 sayfa hatası yok
+GEÇEN: 6 KALAN: 0

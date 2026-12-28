@@ -1,0 +1,5429 @@
+{
+  "sourceCommit": "2eabec914647b6e24e317f34aa1b0edd5b70836a",
+  "counts": {
+    "normal": 64,
+    "openNormal": 62,
+    "peaks": 13,
+    "openPeaks": 1,
+    "synth": 15,
+    "variants": 70,
+    "strategicOff": 60
+  },
+  "rows": [
+    {
+      "id": "E0",
+      "tree": "ekonomi",
+      "spec": null,
+      "kind": "giris",
+      "n": "İktisadî Kurumlar",
+      "k": 40,
+      "ay": 6,
+      "req": [],
+      "d": "Liman ve teslim defterini birleştiren görünüm, Tedarik Taslağı komutu seçilen kendi kaynak için maliyeti karşılaştırır. Okuma bedelsiz, ticaretin mevcut maliyetleri yürürlükte.",
+      "quality": "Bilgi P2",
+      "asset": "Defter ve tedarik önizlemesi",
+      "actual": "Limanlarını, sözleşmelerini ve gelen yükleri tek listede gösterir. Tedarik Taslağı her kaynakta yerli üretim bedelini mevcut ithalatla karşılaştırır.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Liman ve teslim defterini birleştiren görünüm, Tedarik Taslağı komutu seçilen kendi kaynak için maliyeti karşılaştırır. Okuma bedelsiz, ticaretin mevcut maliyetleri yürürlükte.",
+      "alternative": "Ekonomi ve Ticaret panelleri",
+      "proposal": "Gerçek net teslim ve maliyet makbuzuna kısayol",
+      "acceptance": "Önizleme kaynak veya hak yaratmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Önizleme kaynak veya hak yaratmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4970,
+        "engineLines": [
+          5074
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "E1",
+      "tree": "ekonomi",
+      "spec": null,
+      "kind": "ortak",
+      "n": "Tedarik Standartları",
+      "k": 60,
+      "ay": 3,
+      "req": [
+        "E0"
+      ],
+      "d": "Limana Yedek Uç Belirle, sözleşme imzasında bir yedek kendi rıza zinciriyle rezerve edilir. 20 E ve 10 ET hazırlık, normal yük ve transit ayrı. Yedek sadece hala izinliyse işler.",
+      "quality": "İşlev P1",
+      "asset": "Yedek uç emri ve alternatif yükleme",
+      "actual": "Yedek Uç Belirle: bir sözleşmedeki kendi limanın kullanılamazsa sefer, seçtiğin ikinci limanından yapılır. 20 Enerji ve 10 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Limana Yedek Uç Belirle, sözleşme imzasında bir yedek kendi rıza zinciriyle rezerve edilir. 20 E ve 10 ET hazırlık, normal yük ve transit ayrı. Yedek sadece hala izinliyse işler.",
+      "alternative": "Elle ikinci sözleşme/liman",
+      "proposal": "Rezerv ve değişen transit tek işlemde karar versin",
+      "acceptance": "Ana liman kapanınca bir defalık doğru düşüm",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Ana liman kapanınca bir defalık doğru düşüm",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4971,
+        "engineLines": [
+          5576,
+          5573,
+          5079
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "yedek_uc",
+            "name": "Yedek Uç Belirle",
+            "cost": {
+              "ene": 20,
+              "etk": 10
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "ET0",
+      "tree": "ekonomi",
+      "spec": "ET",
+      "kind": "uzmanlik",
+      "n": "Ticari Temsil",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "E1"
+      ],
+      "d": "Ticaret Temsilcisi sivil gemisi, 120 M/75 A, 90 gün, 3 E/ay. Bilinen yabancı limana fiziksel varıştan sonra 25 Etki ile 360 günlük liman imtiyazı önerir: tek hat, ticaret anlaşması gerekmez, ev sahibi yük başına liman ücreti alır.",
+      "quality": "İşlev P1",
+      "asset": "Ticaret Temsilcisi ve Liman İmtiyazı",
+      "actual": "Ticaret Temsilcisi üretilebilir. Yabancı limanda 360 günlük imtiyaz alır: ticaret anlaşmanız olmasa da iki liman arasında sürekli sözleşme yaparsın. Ev sahibine yük başına liman ücreti ödersin. 25 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Ticaret Temsilcisi sivil gemisi, 120 M/75 A, 90 gün, 3 E/ay. Bilinen yabancı limana fiziksel varıştan sonra 25 Etki ile 360 günlük liman imtiyazı önerir: tek hat, ticaret anlaşması gerekmez, ev sahibi yük başına liman ücreti alır.",
+      "alternative": "Normal anlaşma, mülkiyet veya transit",
+      "proposal": "Pilot imtiyazı gerçek kıt pazara bağla",
+      "acceptance": "Ev sahibi ret, bitiş ve ücret kayıt uzlaşması",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Ev sahibi ret, bitiş ve ücret kayıt uzlaşması",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4972,
+        "engineLines": [
+          6445,
+          6336,
+          5124
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_kalite1_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "tem",
+            "name": "Ticaret Temsilcisi",
+            "cost": {
+              "min": 120,
+              "ala": 75
+            },
+            "costOff": null,
+            "days": 90,
+            "energy": 3,
+            "alloys": 0,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "temsil",
+            "name": "Liman İmtiyazı Öner",
+            "description": "Yabancı limanda bekleyen Ticaret Temsilcisi ister. Ticaret anlaşmanız olmasa da seçtiğin iki liman arasında sürekli sözleşme açar. Ev sahibi her yüklemede liman ücreti alır; boş imtiyaz ücret doğurmaz.",
+            "cost": {
+              "etk": 25
+            }
+          },
+          {
+            "key": "kira_yenile",
+            "name": "İmtiyazı Yenile",
+            "description": "Ev sahibinin yeni onayıyla 360 gün uzar. Eski biçimdeki kira, kalan süresiyle ve bedelsiz imtiyaza çevrilir; ek sözleşme hakkının yerini alır.",
+            "cost": "dynamic"
+          },
+          {
+            "key": "kira_bitir",
+            "name": "Kirayı Bitir",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "ET1",
+      "tree": "ekonomi",
+      "spec": "ET",
+      "kind": "zorunlu",
+      "n": "Yerleşik Ticaret Heyeti",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "ET0"
+      ],
+      "d": "200 M/8 E/ay heyet, imtiyazlı limanda gemiyi serbest bırakır. Ticaret Merkezi bir ortaktan aldığı malı kendi limanında depolar, öteki ortağa ayrı onayla yeniden satar. Kazanç yalnız teslim edilen yükün fiyat farkıdır.",
+      "quality": "İşlev P1",
+      "asset": "Heyet ve ayrı aracılık deposu",
+      "actual": "Ticaret Merkezi: imtiyazlı limana heyet yerleşir (200 Mineral, ayda 8 Enerji, en çok iki). Bir ortaktan aldığın malı kendi limanında depolayıp öteki ortağa satarsın; ikisi ayrı onaylar, kazanç fiyat farkından gelir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "200 M/8 E/ay heyet, imtiyazlı limanda gemiyi serbest bırakır. Ticaret Merkezi bir ortaktan aldığı malı kendi limanında depolar, öteki ortağa ayrı onayla yeniden satar. Kazanç yalnız teslim edilen yükün fiyat farkıdır.",
+      "alternative": "Normal enerji yapısı veya doğrudan ticaret",
+      "proposal": "Alış/satış/ücret netini ve stokta kalma riskini göster",
+      "acceptance": "İki gerçek teslim ile tek devir, stok bir kere iade",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "İki gerçek teslim ile tek devir, stok bir kere iade",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4973,
+        "engineLines": [
+          6546,
+          6455,
+          5125
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_kalite1_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "heyet",
+            "name": "Heyeti Yerleştir",
+            "description": "Kiraladığın limanda ofis: gemi serbest kalır, kira 12 ay yenilenir. Ayda 8 Enerji. En çok iki ofis. Onay çıkmazsa mineral geri gelir.",
+            "cost": {
+              "min": 200
+            }
+          },
+          {
+            "key": "araci_oner",
+            "name": "Aracılık Öner",
+            "description": "Ticaret Merkezi: bir ortaktan mal alır, kendi limanında depolar, öteki ortağa satarsın. İkisi ayrı onaylar. Satış yalnız depoya varan maldan yapılır. 12 ay sürer, kendiliğinden yenilenmez. Heyetin aylık 8 Enerjisi ayrıca ödenir.",
+            "cost": {}
+          },
+          {
+            "key": "araci_bitir",
+            "name": "Aracılığı Bitir",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "ET2",
+      "tree": "ekonomi",
+      "spec": "ET",
+      "kind": "zorunlu",
+      "n": "Galaktik Tedarik Ağı",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "ET0"
+      ],
+      "d": "Kiraladığın limandan gereksinim ve kendi üretim fazlana göre üç aylık karşılıklı kargo öner. Miktarlar tarafların onayında sabitlenir, yükler normal konvoyla teslim edilir.",
+      "quality": "İşlev P1",
+      "asset": "Üç aylık fiziksel tedarik; eski fuar yolu",
+      "actual": "Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Kiraladığın limandan gereksinim ve kendi üretim fazlana göre üç aylık karşılıklı kargo öner. Miktarlar tarafların onayında sabitlenir, yükler normal konvoyla teslim edilir.",
+      "alternative": "Normal aynı yönlü konvoy",
+      "proposal": "Tedariki koruyup izinli şirket ruhsatını ayrı aç",
+      "acceptance": "Tedarik ve şirket birbirinin malını çift yazmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Tedarik ve şirket birbirinin malını çift yazmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4974,
+        "engineLines": [
+          6550,
+          6556,
+          5126
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_kalite1_test.js",
+        "line": 66,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "tedarik_agi",
+            "name": "Aylık Tedarik Öner",
+            "description": "Kira ortağınla üç aylık ikili kargo. Ticaret anlaşması ya da o hattın imtiyazı, yasal rota ve boş kapasite gerekir. İki taraf onaylayınca miktarlar sabitlenir; normal sözleşme kuralları işler.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "ET3",
+      "tree": "ekonomi",
+      "spec": "ET",
+      "kind": "istege",
+      "n": "Ticaret Tahkimi",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "ET0"
+      ],
+      "d": "Teslim Teminatı bir sözleşmede 30 ET depo, 6 ay. Gerçek kayıp halinde imzacılar arasındaki teminattan sabit pay çözülür. Savaş veya kaynak üretimi oluşturmaz.",
+      "quality": "Dar işlev P1",
+      "asset": "6 ay Etki teminatı; kayıp başına 10",
+      "actual": "Teslim Teminatı: iki taraf 30'ar Etki yatırır; kaybolan her konvoy için gönderenin teminatından 10 Etki alıcıya geçer. 6 ay.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Teslim Teminatı bir sözleşmede 30 ET depo, 6 ay. Gerçek kayıp halinde imzacılar arasındaki teminattan sabit pay çözülür. Savaş veya kaynak üretimi oluşturmaz.",
+      "alternative": "Eskort, alternatif rota ve risk kabulü",
+      "proposal": "Galaktik Banka; maddi sigortayı fon ve zarar makbuzuna bağla",
+      "acceptance": "<kaynak, miktar> gerçek borç ve zararda tek ödeme",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "<kaynak, miktar> gerçek borç ve zararda tek ödeme",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4975,
+        "engineLines": [
+          6639,
+          6649,
+          5127
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "teminat_oner",
+            "name": "Teslim Teminatı",
+            "description": "İki taraf 30'ar Etki yatırır. 6 ay içinde kaybolan her konvoyda gönderenin teminatından 10 Etki alıcıya geçer.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "ET4",
+      "tree": "ekonomi",
+      "spec": "ET",
+      "kind": "nihai",
+      "n": "Galaktik Ticaret Birliği",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "ET1",
+        "ET2"
+      ],
+      "d": "Aracı Merkez, 900 M/300 A/60 ET, 18 ay, 32 E/ay. Birlik Kur, Kapasite Açıkla, Hat Ayır. Üç imzacılı terminal ve yedek sözleşme hakları açılır.",
+      "quality": "Kilit P1",
+      "asset": "Galaktik Ticaret Birliği taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "Aracı Merkez, 900 M/300 A/60 ET, 18 ay, 32 E/ay. Birlik Kur, Kapasite Açıkla, Hat Ayır. Üç imzacılı terminal ve yedek sözleşme hakları açılır.",
+      "alternative": "Normal anlaşmalar ve pazar ilanı",
+      "proposal": "Farklı ev sahiplerinin izinli terminal konsolidasyonu",
+      "acceptance": "Teminat, teslim ve stok her ortak ayrılınca kapanır",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Teminat, teslim ve stok her ortak ayrılınca kapanır",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4976,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "EF0",
+      "tree": "ekonomi",
+      "spec": "EF",
+      "kind": "uzmanlik",
+      "n": "Sanayi Finansmanı",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "E1"
+      ],
+      "d": "Sanayi Takas Merkezi, 240 M/75 A ve 6 E/ay. Üretim Taahhüdü aynı anda bir gerçek gelecek üretim partisini alıcının seçtiği mal için ayırır. 12 ET imza, fiili çıktı ve konvoy gerekir.",
+      "quality": "İşlev P1",
+      "asset": "Takas Merkezi, sonraki partinin net üretim tahsisi",
+      "actual": "Sanayi Takas Merkezi kurulabilir. Üretim Taahhüdü, gönderdiğin bir sözleşmenin sonraki partisi için aylık net üretimi ayırır. 12 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Sanayi Takas Merkezi, 240 M/75 A ve 6 E/ay. Üretim Taahhüdü aynı anda bir gerçek gelecek üretim partisini alıcının seçtiği mal için ayırır. 12 ET imza, fiili çıktı ve konvoy gerekir.",
+      "alternative": "Stoktan normal sözleşme",
+      "proposal": "Kapasite ayırmayı gerçek kuyruk hakkı yap",
+      "acceptance": "Ayrılan mal iki taahhüde gitmez",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Ayrılan mal iki taahhüde gitmez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4977,
+        "engineLines": [
+          5587,
+          5582,
+          5080
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "takas",
+            "name": "Sanayi Takas Merkezi",
+            "cost": {
+              "min": 240,
+              "ala": 75
+            },
+            "months": 8,
+            "net": {
+              "ene": -6
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "taahhut",
+            "name": "Üretim Taahhüdü",
+            "cost": {
+              "etk": 12
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "EF1",
+      "tree": "ekonomi",
+      "spec": "EF",
+      "kind": "zorunlu",
+      "n": "Yük Kaydırma",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "EF0"
+      ],
+      "d": "Vardiyayı Değiştir tek kolonide onaylı sanayi binalarının bir bölümünün enerjisini 90 gün için rezerve eder. 40 E başlatma. Ayrılan enerji yoksa düşük öncelikli seçili üretim durur.",
+      "quality": "İşlev P1",
+      "asset": "90 gün öncelik; kriz sırasında laboratuvar durur",
+      "actual": "Vardiyayı Değiştir: seçilen kolonide 90 gün boyunca sanayi enerjisi önce gelir. Enerji krizi çıkarsa o koloninin laboratuvarları durur ve enerji harcamaz. 40 Enerji.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Vardiyayı Değiştir tek kolonide onaylı sanayi binalarının bir bölümünün enerjisini 90 gün için rezerve eder. 40 E başlatma. Ayrılan enerji yoksa düşük öncelikli seçili üretim durur.",
+      "alternative": "Elle bina/düzenli kaynak ithalatı",
+      "proposal": "Kıt enerjide üretim ve bilim bedelini aynı ekranda göster",
+      "acceptance": "Kriz dışında iki kol aynı; kriz günlerinde bilim maliyeti yazılır",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Kriz dışında iki kol aynı; kriz günlerinde bilim maliyeti yazılır",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4978,
+        "engineLines": [
+          5615,
+          5611,
+          5081
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "vardiya",
+            "name": "Vardiyayı Değiştir",
+            "cost": {
+              "ene": 40
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "EF2",
+      "tree": "ekonomi",
+      "spec": "EF",
+      "kind": "zorunlu",
+      "n": "Üretim Kalıbı",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "EF0"
+      ],
+      "d": "360 M/120 A, 10 E/ay Modüler Döküm. Parti Seç, 90 günde M+E girdisini A veya TM'ye dönüştürür. Örnek 90 M/40 E → 22 A veya 36 TM. Aynı hat bir parti, çıktı tek kez.",
+      "quality": "İşlev P1",
+      "asset": "Modüler Döküm, 90 M+40 E/90 gün",
+      "actual": "Modüler Döküm kurulabilir: 90 Mineral ve 40 Enerji, 90 günde 22 Alaşıma veya 36 Tüketim Malına dönüşür.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "360 M/120 A, 10 E/ay Modüler Döküm. Parti Seç, 90 günde M+E girdisini A veya TM'ye dönüştürür. Örnek 90 M/40 E → 22 A veya 36 TM. Aynı hat bir parti, çıktı tek kez.",
+      "alternative": "Yerel metalürji ve Borsa",
+      "proposal": "Gerçek girdili kıtlık tarifleri ve özel materyal kapalı alternatifi",
+      "acceptance": "Dönüşüm çıktı hesabı bir kez; bakım dahil pozitif kullanım eşiği",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Dönüşüm çıktı hesabı bir kez; bakım dahil pozitif kullanım eşiği",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4979,
+        "engineLines": [
+          5631,
+          5626,
+          5082
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "modul_dokum",
+            "name": "Modüler Döküm",
+            "cost": {
+              "min": 360,
+              "ala": 120
+            },
+            "months": 10,
+            "net": {
+              "ene": -10
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "parti",
+            "name": "Parti Seç",
+            "cost": {
+              "min": 90,
+              "ene": 40
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "EF3",
+      "tree": "ekonomi",
+      "spec": "EF",
+      "kind": "istege",
+      "n": "Enerji Rezervleri",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "EF0"
+      ],
+      "d": "180 M/55 A Akümülatör Sahası, 4 E/ay. Rezerve Et mevcut E'yi ana stoktan harcama dışı bölmeye koyar, ayda en çok 120. Çöz bir kez geri açar.",
+      "quality": "Dar işlev P1",
+      "asset": "Akümülatör sahasında 120 E/ay harcama dışı",
+      "actual": "Akümülatör Sahası kurulabilir: ayda en çok 120 Enerji harcama dışında tutulur ve bir kerede geri açılır.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "180 M/55 A Akümülatör Sahası, 4 E/ay. Rezerve Et mevcut E'yi ana stoktan harcama dışı bölmeye koyar, ayda en çok 120. Çöz bir kez geri açar.",
+      "alternative": "Normal stok ve bütçe yönetimi",
+      "proposal": "Çoklu işin kriz likiditesi olarak bağla",
+      "acceptance": "Temerrütte rezerv görünür; iptal çift iade yapmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Temerrütte rezerv görünür; iptal çift iade yapmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4980,
+        "engineLines": [
+          5642,
+          5647,
+          5083
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "aku",
+            "name": "Akümülatör Sahası",
+            "cost": {
+              "min": 180,
+              "ala": 55
+            },
+            "months": 8,
+            "net": {
+              "ene": -4
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "rezerv",
+            "name": "Rezerve Et",
+            "cost": "dynamic"
+          },
+          {
+            "key": "rezerv_coz",
+            "name": "Çöz",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "EF4",
+      "tree": "ekonomi",
+      "spec": "EF",
+      "kind": "nihai",
+      "n": "Sanayi Konsorsiyumu",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "EF1",
+        "EF2"
+      ],
+      "d": "1100 M/360 A/80 ET Ürün Merkezi, 18 ay, 40 E/ay. Üretim Programı, Öncelik Ata, Üretim Alımı Teklif Et. İki kendi merkezi ve rızalı yabancı merkez bir programda çalışabilir.",
+      "quality": "Kilit P1",
+      "asset": "Sanayi Konsorsiyumu taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "1100 M/360 A/80 ET Ürün Merkezi, 18 ay, 40 E/ay. Üretim Programı, Öncelik Ata, Üretim Alımı Teklif Et. İki kendi merkezi ve rızalı yabancı merkez bir programda çalışabilir.",
+      "alternative": "Koloni fabrikaları ve ithalat",
+      "proposal": "Bağımsız gerçek kuyruklar, ayrılmış girdi, fiziksel ürün",
+      "acceptance": "Her hattın girdi ve ürün kaydı bir kez, ele geçirme belirli",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Her hattın girdi ve ürün kaydı bir kez, ele geçirme belirli",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4981,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "A0",
+      "tree": "askeri",
+      "spec": null,
+      "kind": "giris",
+      "n": "Harekât Okulu",
+      "k": 40,
+      "ay": 6,
+      "req": [],
+      "d": "Cephe İncele bilinen ikmal, hedef ve takviye takvimi önizlemesi. Okuma bedelsiz.",
+      "quality": "Bilgi P2",
+      "asset": "Cephe ve takviye öngörüsü",
+      "actual": "Cephe İncele: savaşta olduğun devletler, filolarının ikmal durumu ve yoldaki takviyelerin varış süresi.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Cephe İncele bilinen ikmal, hedef ve takviye takvimi önizlemesi. Okuma bedelsiz.",
+      "alternative": "Filo/harita ve savaş merkezi",
+      "proposal": "Teslimli ikmal senaryosu önizlemesi",
+      "acceptance": "Gizli cephe/veri sızmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Gizli cephe/veri sızmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4982,
+        "engineLines": [
+          5075
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "A1",
+      "tree": "askeri",
+      "spec": null,
+      "kind": "ortak",
+      "n": "Sefer Depoları",
+      "k": 60,
+      "ay": 3,
+      "req": [
+        "A0"
+      ],
+      "d": "220 M/80 A İkmal Deposu, 8 ay/7 E aylık. Yedek Kargo Ata bir cepheye 50 M/30 E yollar, teslim olmadan stok desteği yok.",
+      "quality": "İşlev P1",
+      "asset": "İkmal Deposu ve gerçek Yedek Kargo",
+      "actual": "İkmal Deposu kurulabilir. Yedek Kargo Ata, 50 Mineral ve 30 Enerjilik kargoyu cepheye yollar. Kargo ulaşınca o sistem filolarına ikmal verir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "220 M/80 A İkmal Deposu, 8 ay/7 E aylık. Yedek Kargo Ata bir cepheye 50 M/30 E yollar, teslim olmadan stok desteği yok.",
+      "alternative": "Normal ikmal hattı ve Yıldız Kapısı",
+      "proposal": "Teslim/önleme makbuzu ve rota fırsat maliyeti",
+      "acceptance": "Teslim öncesi ikmal sıfır",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Teslim öncesi ikmal sıfır",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4983,
+        "engineLines": [
+          5766,
+          5750,
+          5090
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "ikmal_depo",
+            "name": "İkmal Deposu",
+            "cost": {
+              "min": 220,
+              "ala": 80
+            },
+            "months": 8,
+            "net": {
+              "ene": -7
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "kargo",
+            "name": "Yedek Kargo Ata",
+            "cost": {
+              "min": 50,
+              "ene": 30
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AT0",
+      "tree": "askeri",
+      "spec": "AT",
+      "kind": "uzmanlik",
+      "n": "Saldırı Doktrini",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "A1"
+      ],
+      "d": "Öncü Grubu duruşu. Bir filoya 30 E/10 A hazırlık, sonraki yasal kuşatmada bedel karşılığı bombardıman ve iniş eşgüdümü.",
+      "quality": "İşlev P1",
+      "asset": "Öncü Grubu; kuşatma sonunda ordu eşgüdümü",
+      "actual": "Öncü Grubu: 30 Enerji ve 10 Alaşım. Filonun sonraki kuşatmasında son garnizon kırılmadan ordu beklenir; 18 aylık bekleme sınırı kalkar.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Öncü Grubu duruşu. Bir filoya 30 E/10 A hazırlık, sonraki yasal kuşatmada bedel karşılığı bombardıman ve iniş eşgüdümü.",
+      "alternative": "Standart bombardıman ve çıkartma",
+      "proposal": "Maliyet karşılığında düşman takviyesine maruz kalan eşgüdüm",
+      "acceptance": "Geçersiz emirde harcama yok; ikmal ve yasal işgal şartı",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Geçersiz emirde harcama yok; ikmal ve yasal işgal şartı",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4984,
+        "engineLines": [
+          5782,
+          5786,
+          5091
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "oncu",
+            "name": "Öncü Grubu",
+            "cost": {
+              "ene": 30,
+              "ala": 10
+            }
+          },
+          {
+            "key": "oncu_son",
+            "name": "Öncü duruşunu bitir",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AT1",
+      "tree": "askeri",
+      "spec": "AT",
+      "kind": "zorunlu",
+      "n": "Kuşatma Gemisi",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "AT0"
+      ],
+      "d": "170 A/170 M gövde, 150 gün/28 E+4 A aylık. Kuşatma Yükü, 40 E/12 A. Gezegendeki kalkan veya yörünge savunması arasında tek hedef, donanma ateşi sınırlı.",
+      "quality": "İşlev P1",
+      "asset": "Kuşatma Gemisi ve bir kalkan/yörünge hedefi",
+      "actual": "Kuşatma Gemisi üretilebilir. Kuşatma Yükü, sonraki ateşte gezegen kalkanına ya da bir yörünge savunmasına donanmanın ateşi kadar ek hasar verir. 40 Enerji ve 12 Alaşım.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "170 A/170 M gövde, 150 gün/28 E+4 A aylık. Kuşatma Yükü, 40 E/12 A. Gezegendeki kalkan veya yörünge savunması arasında tek hedef, donanma ateşi sınırlı.",
+      "alternative": "Normal donanma ateşi",
+      "proposal": "Ağır hedefe niş rol, filo DPS ile çifte etkiyi ölç",
+      "acceptance": "Aynı alaşım gücünde savunma karşısında kırılma süresi",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Aynı alaşım gücünde savunma karşısında kırılma süresi",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4985,
+        "engineLines": [
+          6668,
+          6664,
+          5104
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "ksg",
+            "name": "Kuşatma Gemisi",
+            "cost": {
+              "ala": 170,
+              "min": 170
+            },
+            "costOff": null,
+            "days": 150,
+            "energy": 28,
+            "alloys": 4,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "ksg_yuk",
+            "name": "Kuşatma Yükü",
+            "description": "Sonraki ateşte tek hedefe, donanmanın aynı ateşi kadar ek hasar verir. Yanında silahlı filo gerekir.",
+            "cost": {
+              "ene": 40,
+              "ala": 12
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AT2",
+      "tree": "askeri",
+      "spec": "AT",
+      "kind": "zorunlu",
+      "n": "Cephe Komuta Köprüsü",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "AT0"
+      ],
+      "d": "340 M/180 A Komuta İskelesi, 10 ay/16 E. Harekâtı Zamanla en çok üç rızalı filoyu bilinen çıkış ve toplanma emrine bağlar, 40 ET/90 gün.",
+      "quality": "İşlev P1",
+      "asset": "Komuta İskelesi ile en çok 3 kendi filo",
+      "actual": "Komuta İskelesi kurulabilir. Harekâtı Zamanla, en çok üç filonu 90 gün içinde aynı güne buluşturur. 40 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "340 M/180 A Komuta İskelesi, 10 ay/16 E. Harekâtı Zamanla en çok üç rızalı filoyu bilinen çıkış ve toplanma emrine bağlar, 40 ET/90 gün.",
+      "alternative": "Elle eş zamanlı emir ve normal takviye",
+      "proposal": "Görünür buluşma, bekletme ve taahhüt iptali",
+      "acceptance": "Buluşma bozulunca kilit/rota deterministik kalkar",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Buluşma bozulunca kilit/rota deterministik kalkar",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4986,
+        "engineLines": [
+          5809,
+          5800,
+          5092
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "komuta_isk",
+            "name": "Komuta İskelesi",
+            "cost": {
+              "min": 340,
+              "ala": 180
+            },
+            "months": 10,
+            "net": {
+              "ene": -16
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "harekat",
+            "name": "Harekâtı Zamanla",
+            "cost": {
+              "etk": 40
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AT3",
+      "tree": "askeri",
+      "spec": "AT",
+      "kind": "istege",
+      "n": "Hızlı Köprübaşı",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "AT0"
+      ],
+      "d": "Meşru işgalden sonra Geçici Depo Aç, 100 M/40 E ve 10 E/ay, 90 gün. Yeni ikmal yalnız bu depo dost elindeyken oluşur.",
+      "quality": "İşlev P1",
+      "asset": "Kuşatma cephesinde 90 gün geçici ikmal",
+      "actual": "Geçici Depo Aç: kuşatma sürerken cephede 90 gün ikmal. 100 Mineral, 40 Enerji ve ayda 10 Enerji. Yedek kargoyla birlikte kullanılmaz.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Meşru işgalden sonra Geçici Depo Aç, 100 M/40 E ve 10 E/ay, 90 gün. Yeni ikmal yalnız bu depo dost elindeyken oluşur.",
+      "alternative": "A1 gerçek kargo ve normal dost ikmal",
+      "proposal": "Geçici depoyu ele geçirilebilir hedefle sınırla",
+      "acceptance": "A1 ile çift ikmal yok; cephe kapanınca bakım/ikmal kesilir",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "A1 ile çift ikmal yok; cephe kapanınca bakım/ikmal kesilir",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4987,
+        "engineLines": [
+          6690,
+          6686,
+          5105
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "depo",
+            "name": "Geçici Depo Aç",
+            "cost": {
+              "min": 100,
+              "ene": 40
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AT4",
+      "tree": "askeri",
+      "spec": "AT",
+      "kind": "nihai",
+      "n": "Yıldız Sefer Kuvveti",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "AT1",
+        "AT2"
+      ],
+      "d": "Taarruz Titanı 1800 A/1200 M, isteğe bağlı 12 AE donanım, 24 ay/220 E+22 A aylık. Cepheyi Aç, Yarma Emri.",
+      "quality": "Kilit P1",
+      "asset": "Taarruz Titanı taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "Taarruz Titanı 1800 A/1200 M, isteğe bağlı 12 AE donanım, 24 ay/220 E+22 A aylık. Cepheyi Aç, Yarma Emri.",
+      "alternative": "Ağır gövdeler ve normal bombardıman",
+      "proposal": "Komuta gemisiyle açık, kesilebilir cephe yarma penceresi",
+      "acceptance": "Aynı bütçe ve görünür savunmada asimetrik sonuç",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Aynı bütçe ve görünür savunmada asimetrik sonuç",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4988,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AK0",
+      "tree": "askeri",
+      "spec": "AK",
+      "kind": "uzmanlik",
+      "n": "Bölgesel Savunma",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "A1"
+      ],
+      "d": "260 M/130 A Bölge Kontrol İstasyonu, 10 ay/10 E. Savunma Çevresi Seç, kendi üç sisteminden bir savunma planı. 25 ET ve mevcut giriş hakları.",
+      "quality": "İşlev P1",
+      "asset": "Bölge İstasyonu ile 3 sistem savunması",
+      "actual": "Bölge Kontrol İstasyonu kurulabilir. Savunma Çevresi Seç, istasyondaki boş filoları en çok üç sisteminin savunmasına bağlar. 25 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "260 M/130 A Bölge Kontrol İstasyonu, 10 ay/10 E. Savunma Çevresi Seç, kendi üç sisteminden bir savunma planı. 25 ET ve mevcut giriş hakları.",
+      "alternative": "Filo savunma emri, savunma yapıları",
+      "proposal": "Yönlendirilen filo yoksa etkisiz; karşı baskın mümkün",
+      "acceptance": "Sahte tehdide yanlış taahhüt CPU maliyeti ölçülür",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Sahte tehdide yanlış taahhüt CPU maliyeti ölçülür",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4989,
+        "engineLines": [
+          5835,
+          5841,
+          5093
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "bolge_ist",
+            "name": "Bölge Kontrol İstasyonu",
+            "cost": {
+              "min": 260,
+              "ala": 130
+            },
+            "months": 10,
+            "net": {
+              "ene": -10
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "cevre",
+            "name": "Savunma Çevresi Seç",
+            "cost": {
+              "etk": 25
+            }
+          },
+          {
+            "key": "cevre_sil",
+            "name": "Çevreyi kaldır",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AK1",
+      "tree": "askeri",
+      "spec": "AK",
+      "kind": "zorunlu",
+      "n": "Yıldız Topu",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "AK0"
+      ],
+      "d": "İnşaat Gemisiyle 780 M/360 A, 16 ay, 36 E+4 A/ay. Mevziyi Kur / Destek Yetkisi, ev sistemi korunur, izinli destek 1 fiziksel sıçrama. 65 E+16 A/atış.",
+      "quality": "İşlev P1",
+      "asset": "Yıldız Topu, bir sıçrama ve 15 gün",
+      "actual": "Yıldız Topu kurulabilir. Destek Yetkisi, bir sıçrama içindeki savunmanı 15 günlük hazırlıkla destekler. 65 Enerji ve 16 Alaşım.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "İnşaat Gemisiyle 780 M/360 A, 16 ay, 36 E+4 A/ay. Mevziyi Kur / Destek Yetkisi, ev sistemi korunur, izinli destek 1 fiziksel sıçrama. 65 E+16 A/atış.",
+      "alternative": "Nötronyum platformu ve filo takviye",
+      "proposal": "Mühimmat ve canlı gözleme bağlı alan reddi",
+      "acceptance": "İzin/hat/nişan değişirse ücretsiz gizli hasar yok",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "İzin/hat/nişan değişirse ücretsiz gizli hasar yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4990,
+        "engineLines": [
+          6710,
+          6701,
+          5106
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "yildiz_topu",
+            "name": "Yıldız Topu",
+            "cost": {
+              "min": 780,
+              "ala": 360
+            },
+            "months": 16,
+            "net": {
+              "ene": -36,
+              "ala": -4
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "top",
+            "name": "Destek Yetkisi",
+            "description": "15 gün hazırlık. Atış anında 65 Enerji ve 16 Alaşım, röleyle uzak hedefte 95 Enerji ve 22 Alaşım harcanır. Görüş, savaş ya da hedef kaybolursa atış yapılmaz.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AK2",
+      "tree": "askeri",
+      "spec": "AK",
+      "kind": "zorunlu",
+      "n": "Dağıtık Ateş Ağı",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "AK0"
+      ],
+      "d": "400 M/140 A Ateş Rölesi, 12 ay/18 E. İkinci Halka Aç, bir röle + doğrudan izinli canlı gözlemle 2 fiziksel sıçrama. 95 E+22 A/atış.",
+      "quality": "İşlev P1",
+      "asset": "Ateş Rölesi ile top iki sıçrama",
+      "actual": "Ateş Rölesi kurulabilir; Yıldız Topu gerekir. Top, aradaki röle üzerinden iki sıçrama uzağa destek verir. 95 Enerji ve 22 Alaşım.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "400 M/140 A Ateş Rölesi, 12 ay/18 E. İkinci Halka Aç, bir röle + doğrudan izinli canlı gözlemle 2 fiziksel sıçrama. 95 E+22 A/atış.",
+      "alternative": "AK1 ve normal savunma filosu",
+      "proposal": "Röle kesilince uzak ateş düşsün; çoklu röle zinciri engeli",
+      "acceptance": "Aynı atış iki hedefe yazılmaz; gözlem yoksa ateş yok",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Aynı atış iki hedefe yazılmaz; gözlem yoksa ateş yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4991,
+        "engineLines": [
+          5107
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "ates_role",
+            "name": "Ateş Rölesi",
+            "cost": {
+              "min": 400,
+              "ala": 140
+            },
+            "months": 12,
+            "net": {
+              "ene": -18
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AK3",
+      "tree": "askeri",
+      "spec": "AK",
+      "kind": "istege",
+      "n": "Yedek Komutan",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "AK0"
+      ],
+      "d": "240 M/110 A Yedek Komuta Gemisi, 120 gün/16 E. Çevreyi Devral 30 ET ile bir kapanan istasyonun bir bölgesel emrini 45 gün tutar. Ateş menzili artırmaz.",
+      "quality": "Dar işlev P1",
+      "asset": "Yedek Komuta Gemisi 45 gün emir devralır",
+      "actual": "Yedek Komuta Gemisi üretilebilir. Çevreyi Devral, düşen bir istasyonun savunma emrini 45 gün sürdürür. 30 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "240 M/110 A Yedek Komuta Gemisi, 120 gün/16 E. Çevreyi Devral 30 ET ile bir kapanan istasyonun bir bölgesel emrini 45 gün tutar. Ateş menzili artırmaz.",
+      "alternative": "Normal filo savunma emri",
+      "proposal": "Kırılan savunma zincirinin zaman kazandıran yedeği",
+      "acceptance": "İkinci devralma süresiz uzatma yaratmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "İkinci devralma süresiz uzatma yaratmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4992,
+        "engineLines": [
+          5844,
+          5094
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "ykg",
+            "name": "Yedek Komuta Gemisi",
+            "cost": {
+              "min": 240,
+              "ala": 110
+            },
+            "costOff": null,
+            "days": 120,
+            "energy": 16,
+            "alloys": 0,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "devral",
+            "name": "Çevreyi Devral",
+            "cost": {
+              "etk": 30
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "AK4",
+      "tree": "askeri",
+      "spec": "AK",
+      "kind": "nihai",
+      "n": "Kale Şebekesi",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "AK1",
+        "AK2"
+      ],
+      "d": "1000 M/480 A Kale Kumanda Merkezi, 20 ay/52 E. Müttefik Savunma Daveti, Siper Döngüsü, Öncelikli Hedef.",
+      "quality": "Kilit P1",
+      "asset": "Kale Şebekesi taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "1000 M/480 A Kale Kumanda Merkezi, 20 ay/52 E. Müttefik Savunma Daveti, Siper Döngüsü, Öncelikli Hedef.",
+      "alternative": "Platform, yörünge kalkanı ve mevcut filo takviyesi",
+      "proposal": "Kalkan rotasyonu ve kaynaklı müdahale emri",
+      "acceptance": "Baskın veya abluka ile kesilebilir; tek ikmal muhasebesi",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Baskın veya abluka ile kesilebilir; tek ikmal muhasebesi",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4993,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "B0",
+      "tree": "bilim",
+      "spec": null,
+      "kind": "giris",
+      "n": "Bilim Kurumları",
+      "k": 40,
+      "ay": 6,
+      "req": [],
+      "d": "Araştırma Yetkilerini Gör özel alan ve gerekli kamusal teknolojileri ayırır. Salt okuma.",
+      "quality": "Bilgi P2",
+      "asset": "Gereken kamusal/özel teknolojiler",
+      "actual": "Araştırma Yetkilerini Gör: özel alan araştırmaları ve kültür projelerinin istediği kamusal teknolojiler.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Araştırma Yetkilerini Gör özel alan ve gerekli kamusal teknolojileri ayırır. Salt okuma.",
+      "alternative": "Normal araştırma ağacı",
+      "proposal": "Hiçbir teknolojiyi kapatmadan ölçüm iş emrine bağla",
+      "acceptance": "Normal araştırma erişimi eşit",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Normal araştırma erişimi eşit",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4994,
+        "engineLines": [
+          5076
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "B1",
+      "tree": "bilim",
+      "spec": null,
+      "kind": "ortak",
+      "n": "Deney Ağları",
+      "k": 60,
+      "ay": 3,
+      "req": [
+        "B0"
+      ],
+      "d": "250 M/65 A Deney İstasyonu, 9 ay/6 E. Saha Deneyi Ata, mevcut Bilim Gemisi ile kendi sisteminde 30 gün/30 E ölçüm. İleri komutlar bu saha raporunu altyapı kontrolü olarak kullanabilir.",
+      "quality": "İşlev P1",
+      "asset": "İstasyon ve 30 günde yerel saha raporu",
+      "actual": "Deney İstasyonu kurulabilir. Saha Deneyi Ata, Bilim Gemisiyle 30 günde bir saha raporu hazırlar. 30 Enerji.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "250 M/65 A Deney İstasyonu, 9 ay/6 E. Saha Deneyi Ata, mevcut Bilim Gemisi ile kendi sisteminde 30 gün/30 E ölçüm. İleri komutlar bu saha raporunu altyapı kontrolü olarak kullanabilir.",
+      "alternative": "Normal bilim gemisi araştırması",
+      "proposal": "Raporu hedef ve ölçülebilir saha penceresine bağla",
+      "acceptance": "Eski/yabancı rapor yetki vermiyor",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Eski/yabancı rapor yetki vermiyor",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4995,
+        "engineLines": [
+          5857,
+          5851,
+          5095
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "deney_ist",
+            "name": "Deney İstasyonu",
+            "cost": {
+              "min": 250,
+              "ala": 65
+            },
+            "months": 9,
+            "net": {
+              "ene": -6
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "saha",
+            "name": "Saha Deneyi Ata",
+            "cost": {
+              "ene": 30
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BB0",
+      "tree": "bilim",
+      "spec": "BB",
+      "kind": "uzmanlik",
+      "n": "Boyutsal Fizik",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "B1"
+      ],
+      "d": "Warp Drive araştırması 1.400 B + standart fizik II. Uygun filo sağ panelde Warp AÇIK/KAPALI ve hedef seçer. Navigasyon Merkezi 310 M/100 A, 10 ay/9 E. Enerji ve dayanıklılık aşağıda.",
+      "quality": "İşlev P1",
+      "asset": "Nav Merkezi, Warp Drive, hat dışı uygun filo",
+      "actual": "Navigasyon Merkezi kurulabilir. Derin Uzay Sensörleri ve 1400 Bilim ile Warp Drive araştırılır; boştaki askerî ve bilim filoları hat dışından yakın bir sisteme uçar.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Warp Drive araştırması 1.400 B + standart fizik II. Uygun filo sağ panelde Warp AÇIK/KAPALI ve hedef seçer. Navigasyon Merkezi 310 M/100 A, 10 ay/9 E. Enerji ve dayanıklılık aşağıda.",
+      "alternative": "Yıldız Kapısı, hiper röle, normal yol",
+      "proposal": "Keşif/kaçış değil ücretli tek filo sıçraması",
+      "acceptance": "Menzil, savaşsız kalkış, iniş zayıflığı ve tespit",
+      "ui": "Kültür kartı; bağlamsal filo/inşa paneli",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Menzil, savaşsız kalkış, iniş zayıflığı ve tespit",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4996,
+        "engineLines": [
+          6764,
+          6748,
+          5110
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "nav_merkez",
+            "name": "Navigasyon Merkezi",
+            "cost": {
+              "min": 310,
+              "ala": 100
+            },
+            "months": 10,
+            "net": {
+              "ene": -9
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "tek_warp",
+            "name": "Warp Drive Araştır",
+            "description": "1400 Bilim. Araştırma bitene kadar bütün aylık bilim buraya gider.",
+            "cost": {}
+          },
+          {
+            "key": "warp",
+            "name": "Warp Seyri",
+            "description": "Enerjinin tamamı kalkışta ödenir, geri verilmez. Seyirde ve inişten sonra 12 gün filonun dayanıklılığı %20 düşer. Yolda görüş, tarama ve savaş yok.",
+            "cost": "dynamic"
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BB1",
+      "tree": "bilim",
+      "spec": "BB",
+      "kind": "zorunlu",
+      "n": "Boyutsal Gözlem",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "BB0"
+      ],
+      "d": "360 M/110 A Boyutsal Gözlem İstasyonu, 10 ay/12 E. Hedef Ölç kendi veya izinli gözlem alanında 15 gün/45 E. Geçerli ölçüm görünür iniş penceresi verir.",
+      "quality": "İşlev P1",
+      "asset": "15 gün ölçüm, 60 gün canlı görüş yerine",
+      "actual": "Boyutsal Gözlem İstasyonu kurulabilir. Hedef Ölç, 15 günde hedefi ölçer; 60 gün boyunca canlı görüş olmadan da oraya warp başlatılır. 45 Enerji.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "360 M/110 A Boyutsal Gözlem İstasyonu, 10 ay/12 E. Hedef Ölç kendi veya izinli gözlem alanında 15 gün/45 E. Geçerli ölçüm görünür iniş penceresi verir.",
+      "alternative": "Güncel keşif ve müttefik sensör",
+      "proposal": "Önceden ölçülen hedefi önizlemede tarihli göster",
+      "acceptance": "Sahte, süresi geçmiş, izinsiz hedef reddi",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Sahte, süresi geçmiş, izinsiz hedef reddi",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4997,
+        "engineLines": [
+          6838,
+          6833,
+          5111
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "gozlem_ist",
+            "name": "Boyutsal Gözlem İstasyonu",
+            "cost": {
+              "min": 360,
+              "ala": 110
+            },
+            "months": 10,
+            "net": {
+              "ene": -12
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "hedef_olc",
+            "name": "Hedef Ölç",
+            "description": "15 gün boyunca hedefte canlı görüş gerekir. Görüş kesilir ya da düşman savunması belirirse ölçüm bozulur.",
+            "cost": {
+              "ene": 45
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BB2",
+      "tree": "bilim",
+      "spec": "BB",
+      "kind": "zorunlu",
+      "n": "Boyutsal Lojistik",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "BB0"
+      ],
+      "d": "Boyutsal Sevkiyat: kendi limanından bildiğin ve izinli bir yabancı limana hat dışı tek yük. En çok 2 D, 12 gün/D. Bedel 30 E + yük ve mesafeyle artan E, yüklemede bir kez.",
+      "quality": "İşlev P1",
+      "asset": "En çok 2 D sivil tek sevkiyat, 12 gün/D",
+      "actual": "Boyutsal Sevkiyat: tek seferlik kargo ya da hediye, hiperyol olmadan kendi limanından en çok 2 D uzaktaki bildiğin yabancı bir limana gider. Warp Drive ve Navigasyon Merkezi gerekir. En az 30 Enerji; yük ve mesafeyle artar.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Boyutsal Sevkiyat: kendi limanından bildiğin ve izinli bir yabancı limana hat dışı tek yük. En çok 2 D, 12 gün/D. Bedel 30 E + yük ve mesafeyle artan E, yüklemede bir kez.",
+      "alternative": "Normal hat, açık portal ve normal konvoy",
+      "proposal": "Kısa süre/geçici kıtlık için acil kargo; marj ölç",
+      "acceptance": "Aynı mal ve çiftte maliyet, ETA ve kayıp eşleştir",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Aynı mal ve çiftte maliyet, ETA ve kayıp eşleştir",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4998,
+        "engineLines": [
+          5112
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_boyutsal1_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BB3",
+      "tree": "bilim",
+      "spec": "BB",
+      "kind": "istege",
+      "n": "Warp Kalibrasyonu",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "BB0"
+      ],
+      "d": "950 B + Warp Drive ile ileri ayar. Seyir Profili seçeneklerinden menzil 2,5 D veya enerji katsayısı %15 düşük. Komuta başına seçim, iki avantaj birlikte çalışmaz.",
+      "quality": "Dar işlev P1",
+      "asset": "2,5 D askerî/bilim veya katsayı 0,85",
+      "actual": "Warp kalibrasyonu 950 Bilim. Her seferde uzun menzil ya da düşük enerji profili seçilir; ikisi birlikte çalışmaz.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "950 B + Warp Drive ile ileri ayar. Seyir Profili seçeneklerinden menzil 2,5 D veya enerji katsayısı %15 düşük. Komuta başına seçim, iki avantaj birlikte çalışmaz.",
+      "alternative": "Standart Warp, açık portal",
+      "proposal": "Profil seçimini mesafe ve enerji eşiğiyle anlaşılır kıl",
+      "acceptance": "BB2 menzili 2 D; iki profil üst üste çalışmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "BB2 menzili 2 D; iki profil üst üste çalışmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 4999,
+        "engineLines": [
+          6725,
+          6762,
+          5113
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "tek_kalib",
+            "name": "Warp Kalibrasyonu",
+            "description": "950 Bilim. Araştırma bitene kadar bütün aylık bilim buraya gider.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BB4",
+      "tree": "bilim",
+      "spec": "BB",
+      "kind": "nihai",
+      "n": "Boyutsal Portal Gemisi",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "BB1",
+        "BB2"
+      ],
+      "d": "Pahalı, tek kullanımlık Boyutsal Portal Gemisi iki bilinen sistem arasında 45 günde kalıcı ve iki yönlü bir portal açar. Portal herkese açıktır ve kapanmaz. Olağan erişim ve savaş kuralları geçerlidir.",
+      "quality": "İşlev P1/P2",
+      "asset": "Kalıcı sahipsiz portal, elle/rota/konvoy",
+      "actual": "Portal Gemisi, 45 gün, tek tüketim; 1 günlük kalıcı kamusal geçiş; elle, tercihli ağırlıklı filo/konvoy ve AI rota desteği.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Pahalı, tek kullanımlık Boyutsal Portal Gemisi iki bilinen sistem arasında 45 günde kalıcı ve iki yönlü bir portal açar. Portal herkese açıktır ve kapanmaz. Olağan erişim ve savaş kuralları geçerlidir.",
+      "alternative": "Kapı, Warp, röle, normal hat",
+      "proposal": "Önce AI ve dengede doğrula; eski metni güncelle",
+      "acceptance": "45 gün, tek gemi, 1 gün, iki uç, izin ve gerçek konvoy teslimi",
+      "ui": "Kültür kartı; bağlamsal filo/inşa paneli",
+      "ai": "AI erişimli: hazır BB4 ile sipariş/kurma ve kültürsüz mevcut ağı kullanma",
+      "natural": "Önceki hazır BB4 geç oyun kaydında 1 sipariş; müdahalesiz BB4/portal gözlenmedi",
+      "counter": "45 gün, tek gemi, 1 gün, iki uç, izin ve gerçek konvoy teslimi",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5000,
+        "engineLines": [
+          6948,
+          6990,
+          6969,
+          5114
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_boyutsal3_rota_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "por",
+            "name": "Boyutsal Portal Gemisi",
+            "cost": {
+              "min": 2400,
+              "ala": 1500,
+              "ene": 3000,
+              "nul": 20,
+              "aet": 20
+            },
+            "costOff": {
+              "min": 3600,
+              "ala": 2400,
+              "ene": 6000
+            },
+            "days": 300,
+            "energy": 90,
+            "alloys": 10,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "portal_ac",
+            "name": "Portal Aç",
+            "description": "Gemi 45 gün yerinde kalır, sonra harcanır. Ek bedel yok.",
+            "cost": null
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BE0",
+      "tree": "bilim",
+      "spec": "BE",
+      "kind": "uzmanlik",
+      "n": "Egzotik Fizik",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "B1"
+      ],
+      "d": "Tekillik Laboratuvarı 430 M/150 A, 12 ay/14 E. 1.550 B ile Alan Ölç. Bir sistemde yasal fiziksel alan deney yerini rezerve eder, anında hasar yok.",
+      "quality": "İşlev P1",
+      "asset": "Laboratuvar ve rapora bağlı 1550 B ölçüm",
+      "actual": "Tekillik Laboratuvarı kurulabilir. Alan Ölç, raporu olan sistemde 1550 Bilim ister; ölçüm sürerken aylık bilim oraya gider.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Tekillik Laboratuvarı 430 M/150 A, 12 ay/14 E. 1.550 B ile Alan Ölç. Bir sistemde yasal fiziksel alan deney yerini rezerve eder, anında hasar yok.",
+      "alternative": "Normal bilim kullanımı",
+      "proposal": "Hazır saha için ölçülebilir ön yeterlilik",
+      "acceptance": "Laboratuvar kaybında bilim/iş makbuzu",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Laboratuvar kaybında bilim/iş makbuzu",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5001,
+        "engineLines": [
+          5877,
+          5864,
+          5096
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "tekil_lab",
+            "name": "Tekillik Laboratuvarı",
+            "cost": {
+              "min": 430,
+              "ala": 150
+            },
+            "months": 12,
+            "net": {
+              "ene": -14
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "alan_olc",
+            "name": "Alan Ölç",
+            "description": "1550 Bilim. Ölçüm bitene kadar bütün aylık bilim buraya gider.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BE1",
+      "tree": "bilim",
+      "spec": "BE",
+      "kind": "zorunlu",
+      "n": "Egzotik Madde Döngüsü",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "BE0"
+      ],
+      "d": "Depolama Kipi ve İleri Reaktör 450 M/170 A, 12 ay. Bir kip, 50 E/15 M başına bir alan yükü partiler. Stratejik ON'da 1 AE veya 1 N ek girdi siparişe göre.",
+      "quality": "Ayar kilidi P1",
+      "asset": "Reaktör yükü, 30 gün ve gerçek özel girdi",
+      "actual": "İleri Reaktör kurulabilir: 50 Enerji, 15 Mineral ve 1 Aether ya da Nulllit ile 30 günde bir alan yükü hazırlar.",
+      "limit": "Özel materyal kapalıysa kilitli",
+      "status": "Ayar koşullu",
+      "designTerms": "Depolama Kipi ve İleri Reaktör 450 M/170 A, 12 ay. Bir kip, 50 E/15 M başına bir alan yükü partiler. Stratejik ON'da 1 AE veya 1 N ek girdi siparişe göre.",
+      "alternative": "Borsa ve normal stratejik üretim",
+      "proposal": "Kapalı haritada düşük verimli normal girdi varyantı",
+      "acceptance": "Açıkta gerçek özel girdi, kapalıda sahte yatak yok",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Açıkta gerçek özel girdi, kapalıda sahte yatak yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5002,
+        "engineLines": [
+          5891,
+          5887,
+          5097
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "ileri_reaktor",
+            "name": "İleri Reaktör",
+            "cost": {
+              "min": 450,
+              "ala": 170
+            },
+            "months": 12,
+            "net": {},
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "yuk",
+            "name": "Yük Hazırla",
+            "cost": "dynamic"
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BE2",
+      "tree": "bilim",
+      "spec": "BE",
+      "kind": "zorunlu",
+      "n": "Saha Kırıcı",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "BE0"
+      ],
+      "d": "1.850 B özel teknoloji, 320 A/200 M/120 gün deney gemisi, 30 E+4 A/ay. Alan Yayıcı Kur, 90 E ve bir yük, 20 gün. Bir sistemde kalkan toparlanması veya sensör açıklığı kiplerinden biri.",
+      "quality": "Ayar kilidi P1",
+      "asset": "Deney gemisi ve kalkan toparlanma kesintisi",
+      "actual": "Saha Kırıcı araştırması 1850 Bilim. Bitince Deney Gemisi üretilir; Alan Yayıcı, bulunduğu sistemde düşman kolonilerinin kalkan toparlanmasını 20 gün keser.",
+      "limit": "Özel materyal kapalıysa kilitli",
+      "status": "Ayar koşullu",
+      "designTerms": "1.850 B özel teknoloji, 320 A/200 M/120 gün deney gemisi, 30 E+4 A/ay. Alan Yayıcı Kur, 90 E ve bir yük, 20 gün. Bir sistemde kalkan toparlanması veya sensör açıklığı kiplerinden biri.",
+      "alternative": "Bombardıman, aksatma ve normal kuşatma",
+      "proposal": "Kısa okunur alan penceresi ve bağımsız karşı hamle",
+      "acceptance": "Kendi/müttefik/izinsiz hedef etkilenmez",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Kendi/müttefik/izinsiz hedef etkilenmez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5003,
+        "engineLines": [
+          5881,
+          5907,
+          5098
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "den",
+            "name": "Deney Gemisi",
+            "cost": {
+              "ala": 320,
+              "min": 200
+            },
+            "costOff": null,
+            "days": 120,
+            "energy": 30,
+            "alloys": 4,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "kirici",
+            "name": "Saha Kırıcı Araştır",
+            "description": "1850 Bilim. Araştırma bitene kadar bütün aylık bilim buraya gider.",
+            "cost": {}
+          },
+          {
+            "key": "yayici",
+            "name": "Alan Yayıcı Kur",
+            "cost": {
+              "ene": 90
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BE3",
+      "tree": "bilim",
+      "spec": "BE",
+      "kind": "istege",
+      "n": "Egzotik Kalkan Hattı",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "BE0"
+      ],
+      "d": "380 M/160 A alan perde tesisi, 9 ay/14 E. Perdeyi Dengele, 45 E, 60 gün süreyle bir şerit erişim yavaşlamasını veya düşman alanını hafifletir.",
+      "quality": "Ayar kilidi P1",
+      "asset": "Alan Perdesi, düşman alanına karşı 60 gün",
+      "actual": "Alan Perdesi Tesisi kurulabilir. Perdeyi Dengele, 60 gün boyunca o sistemdeki kolonilerini düşman Alan Yayıcısına karşı korur. 45 Enerji.",
+      "limit": "Özel materyal kapalıysa kilitli",
+      "status": "Ayar koşullu",
+      "designTerms": "380 M/160 A alan perde tesisi, 9 ay/14 E. Perdeyi Dengele, 45 E, 60 gün süreyle bir şerit erişim yavaşlamasını veya düşman alanını hafifletir.",
+      "alternative": "Filo müdahalesi ve normal kalkan",
+      "proposal": "Düşman alanı yokken acil cihaz yerine opsiyonel mobil perde",
+      "acceptance": "Megayapı ve sıradan kalkan rolü çakışmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Megayapı ve sıradan kalkan rolü çakışmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5004,
+        "engineLines": [
+          6719,
+          6716,
+          5115
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "perde_tesisi",
+            "name": "Alan Perdesi Tesisi",
+            "cost": {
+              "min": 380,
+              "ala": 160
+            },
+            "months": 9,
+            "net": {
+              "ene": -14
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "perde",
+            "name": "Perdeyi Dengele",
+            "description": "60 gün boyunca yalnız bu sistemdeki kolonilerini düşman Alan Yayıcısına karşı korur.",
+            "cost": {
+              "ene": 45
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BE4",
+      "tree": "bilim",
+      "spec": "BE",
+      "kind": "nihai",
+      "n": "Tekillik Kumandası",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "BE1",
+        "BE2"
+      ],
+      "d": "1000 M/530 A/18 N veya AE merkez, 24 ay/48 E. Çöküntü Alanı Projele, Sığınak Projele, Yönlendir.",
+      "quality": "Kilit P1",
+      "asset": "Tekillik Kumandası taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "1000 M/530 A/18 N veya AE merkez, 24 ay/48 E. Çöküntü Alanı Projele, Sığınak Projele, Yönlendir.",
+      "alternative": "Kalkan, yerel alan ve kapı altyapısı",
+      "proposal": "İki modlu geçici çöküntü/sığınak, uyarı ve söküm",
+      "acceptance": "Kalıcı rotayı veya kamu portalını silemez",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Kalıcı rotayı veya kamu portalını silemez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5005,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BS0",
+      "tree": "bilim",
+      "spec": "BS",
+      "kind": "uzmanlik",
+      "n": "Sentetik Zekâ",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "B1"
+      ],
+      "d": "340 M/120 A Montaj Tesisi, 12 ay/12 E. Montaj Başlat/Durdur, Hedef Nüfus. 110 M/35 A/45 E ve 90 gün/birim. Planet kapasitesi sınır.",
+      "quality": "İşlev P1",
+      "asset": "Sentetik montaj, tüketim 1,2 E/ay",
+      "actual": "Sentetik Montaj Tesisi kurulabilir: 110 Mineral, 35 Alaşım ve 45 Enerji, 90 günde bir birim nüfus. Sentetik nüfus yiyecek yerine ayda 1,2 Enerji tüketir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "340 M/120 A Montaj Tesisi, 12 ay/12 E. Montaj Başlat/Durdur, Hedef Nüfus. 110 M/35 A/45 E ve 90 gün/birim. Planet kapasitesi sınır.",
+      "alternative": "Biyolojik büyüme, normal ırk kapasitesi",
+      "proposal": "Boş yuva ve kıt işgücüne talep odaklı montaj",
+      "acceptance": "Kapasite, enerji, bakım ve fizyoloji maliyeti",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Kapasite, enerji, bakım ve fizyoloji maliyeti",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5006,
+        "engineLines": [
+          5933,
+          5934,
+          5099
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "montaj_tes",
+            "name": "Sentetik Montaj Tesisi",
+            "cost": {
+              "min": 340,
+              "ala": 120
+            },
+            "months": 12,
+            "net": {
+              "ene": -12
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "montaj",
+            "name": "Montaj Başlat",
+            "cost": {
+              "min": 110,
+              "ala": 35,
+              "ene": 45
+            }
+          },
+          {
+            "key": "montaj_dur",
+            "name": "Montajı Durdur",
+            "description": "Harcanan malzeme geri gelmez.",
+            "cost": {}
+          },
+          {
+            "key": "nufus",
+            "name": "Hedef Nüfus",
+            "description": "Nüfus hedefin altındaysa her ay başında yeni montaj başlar.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BS1",
+      "tree": "bilim",
+      "spec": "BS",
+      "kind": "zorunlu",
+      "n": "Uzaktan Drone Doktrini",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "BS0"
+      ],
+      "d": "460 A/260 M, 180 gün/45 E+6 A/ay Drone Ana Gemisi. Drone Harekâtı, iki fiziksel sıçrama. En çok 6 yük, 40 E+8 A dağıtım, kayıp başına 6 M/4 A/5 E yenileme.",
+      "quality": "İşlev P1",
+      "asset": "İki gerçek sıçrama, altı drone yükü",
+      "actual": "Drone Ana Gemisi üretilebilir. Drone Harekâtı, en çok iki sıçrama uzaktaki bir düşman filosuna altı yük gönderir. 40 Enerji ve 8 Alaşım; düşen her yük sonraki harekâtta yenilenir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "460 A/260 M, 180 gün/45 E+6 A/ay Drone Ana Gemisi. Drone Harekâtı, iki fiziksel sıçrama. En çok 6 yük, 40 E+8 A dağıtım, kayıp başına 6 M/4 A/5 E yenileme.",
+      "alternative": "Geleneksel takviye ve AK uzak ateş",
+      "proposal": "Tek saldırı ve yenileme profili, savunma askısı",
+      "acceptance": "Yasal hedef/izleme; kayıp yenileme bir kez",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Yasal hedef/izleme; kayıp yenileme bir kez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5007,
+        "engineLines": [
+          6865,
+          6851,
+          5108
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "dro",
+            "name": "Drone Ana Gemisi",
+            "cost": {
+              "ala": 460,
+              "min": 260
+            },
+            "costOff": null,
+            "days": 180,
+            "energy": 45,
+            "alloys": 6,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "dro",
+            "name": "Drone Harekâtı",
+            "description": "Altı yük, yük başına en çok 22 hasar. Sıçrama başına 10 gün gidiş ve 10 gün dönüş, sonra 10 gün hazırlık. Hedef yer değiştirirse hasar olmaz; ana gemi yer değiştirirse yükler yitirilir.",
+            "cost": "dynamic"
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BS2",
+      "tree": "bilim",
+      "spec": "BS",
+      "kind": "zorunlu",
+      "n": "Nanobot Bakım Zinciri",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "BS0"
+      ],
+      "d": "280 A/240 M, 150 gün/22 E Nanobot Onarım Gemisi. Bakım Ata, en çok iki rızalı aynı sistem filosu. Ayda 100 gövde eşdeğeri, her 10 gövde için 8 E/3 M/2 A.",
+      "quality": "İşlev P1",
+      "asset": "Nanobot gemisi ile iki filoya 100 gövde/ay",
+      "actual": "Nanobot Onarım Gemisi üretilebilir. Bakım Ata, aynı sistemdeki en çok iki filoya ayda 100 gövde onarır. Her 10 gövde 8 Enerji, 3 Mineral ve 2 Alaşım.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "280 A/240 M, 150 gün/22 E Nanobot Onarım Gemisi. Bakım Ata, en çok iki rızalı aynı sistem filosu. Ayda 100 gövde eşdeğeri, her 10 gövde için 8 E/3 M/2 A.",
+      "alternative": "Tersane ve normal onarım",
+      "proposal": "Tersaneden uzak harekâtta malzemeli bakım",
+      "acceptance": "Tam gövde/aynı yer/geçiş kuralları ve doğru debit",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Tam gövde/aynı yer/geçiş kuralları ve doğru debit",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5008,
+        "engineLines": [
+          5952,
+          5957,
+          5100
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "nbt",
+            "name": "Nanobot Onarım Gemisi",
+            "cost": {
+              "ala": 280,
+              "min": 240
+            },
+            "costOff": null,
+            "days": 150,
+            "energy": 22,
+            "alloys": 0,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "bakim",
+            "name": "Bakım Ata",
+            "cost": {}
+          },
+          {
+            "key": "bakim_dur",
+            "name": "Bakımı bitir",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BS3",
+      "tree": "bilim",
+      "spec": "BS",
+      "kind": "istege",
+      "n": "Sentetik Muhafız",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "BS0"
+      ],
+      "d": "260 A/190 M, 135 gün/24 E+4 A aylık Sentetik Muhafız Gemisi. Filoyu/Gemiyi Koru bir hedef seçer, 6 savunma yükü, önleme başına 6 E/2 A.",
+      "quality": "Dar işlev P1",
+      "asset": "Yalnız gelen drone yüküne koruma",
+      "actual": "Sentetik Muhafız Gemisi üretilebilir. Koruduğu filoya gelen drone yüklerini ayda altıya kadar önler. Önleme başına 6 Enerji ve 2 Alaşım.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "260 A/190 M, 135 gün/24 E+4 A aylık Sentetik Muhafız Gemisi. Filoyu/Gemiyi Koru bir hedef seçer, 6 savunma yükü, önleme başına 6 E/2 A.",
+      "alternative": "Askerî eskort ve normal kalkan",
+      "proposal": "Kısa menzil önleme ve savaş raporu; tetik sıklığını ölç",
+      "acceptance": "Dost hedef geçerli; ayda 6, önlenen kadar maliyet",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Dost hedef geçerli; ayda 6, önlenen kadar maliyet",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5009,
+        "engineLines": [
+          6877,
+          6882,
+          5109
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "sen",
+            "name": "Sentetik Muhafız Gemisi",
+            "cost": {
+              "ala": 260,
+              "min": 190
+            },
+            "costOff": null,
+            "days": 135,
+            "energy": 24,
+            "alloys": 4,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "koru",
+            "name": "Filoyu Koru",
+            "description": "Muhafız, aynı sistemdeyken seçilen filoya gelen drone yüklerini önler. Yük hakkı her ay yenilenir. Kendiliğinden takip etmez.",
+            "cost": {}
+          },
+          {
+            "key": "koru_sil",
+            "name": "Korumayı bitir",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "BS4",
+      "tree": "bilim",
+      "spec": "BS",
+      "kind": "nihai",
+      "n": "Kolektif Makine Bilinci",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "BS1",
+        "BS2"
+      ],
+      "d": "Leviathan, Sentetik Evrim, Kolektif Bilinç Çekirdeği ve Makine Sürü Doktrini. Evrimi Başlat, Çekirdeğe Bağla, Konuşlandır, Sürü Harekâtını Planla. Bedeller aşağıda.",
+      "quality": "Kilit P1",
+      "asset": "Kolektif Makine Bilinci / Leviathan taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "Leviathan, Sentetik Evrim, Kolektif Bilinç Çekirdeği ve Makine Sürü Doktrini. Evrimi Başlat, Çekirdeğe Bağla, Konuşlandır, Sürü Harekâtını Planla. Bedeller aşağıda.",
+      "alternative": "Ağır savaş gemileri ve sentetik montaj",
+      "proposal": "Bakım çekirdeğine bağlı drone ana gemisi",
+      "acceptance": "Çekirdek kesilince sürü güç kaybeder, özerk filo çoğalmaz",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Çekirdek kesilince sürü güç kaybeder, özerk filo çoğalmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5010,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "I0",
+      "tree": "insaat",
+      "spec": null,
+      "kind": "giris",
+      "n": "Kamu İşleri",
+      "k": 40,
+      "ay": 6,
+      "req": [],
+      "d": "İnşa Fizibilitesi sahibi, ulaşım, fiili enerji ve zaman tahminini İnşaat Gemisi panelinde gösterir. Salt okuma.",
+      "quality": "Bilgi P1",
+      "asset": "İnşa Fizibilitesi",
+      "actual": "İnşa Fizibilitesi: uzaktan inşaat panelinde sahiplik, ulaşım, işletme enerjisi ve toplam süre görünür.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "İnşa Fizibilitesi sahibi, ulaşım, fiili enerji ve zaman tahminini İnşaat Gemisi panelinde gösterir. Salt okuma.",
+      "alternative": "Uzaktan inşa ve yapı kartı",
+      "proposal": "Proje Yönetim Merkezi, gerçek inşaat sırası/ön malzeme",
+      "acceptance": "Normal inşa erişimi sürer",
+      "ui": "Kültür kartı; bağlamsal filo/inşa paneli",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Normal inşa erişimi sürer",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5011,
+        "engineLines": []
+      },
+      "test": {
+        "file": "tests/kultur_v3_cekirdek_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "I1",
+      "tree": "insaat",
+      "spec": null,
+      "kind": "ortak",
+      "n": "Modüler Yapı",
+      "k": 60,
+      "ay": 3,
+      "req": [
+        "I0"
+      ],
+      "d": "200 M/65 A, 8 ay/5 E’lik Montaj İskelesi, Modül Taşı. Tek devredilemez parça 60 M/20 A, gerçek proje malzeme bedelinin bu kısmını karşılar. Taşıyıcı yoksa modül bekler.",
+      "quality": "İşlev P1",
+      "asset": "Montaj İskelesi ve taşınan fiziksel parça",
+      "actual": "Montaj İskelesi (200 Mineral, 65 Alaşım, 8 ay, ayda 5 Enerji) kurulabilir. İskelede İnşaat Gemisine 60 Mineral ve 20 Alaşım karşılığı bir Modül yüklenir; Modül sonraki projenin aynı tutardaki malzemesini karşılar.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "200 M/65 A, 8 ay/5 E’lik Montaj İskelesi, Modül Taşı. Tek devredilemez parça 60 M/20 A, gerçek proje malzeme bedelinin bu kısmını karşılar. Taşıyıcı yoksa modül bekler.",
+      "alternative": "Normal inşa kaynakları",
+      "proposal": "Etap ve teslim makbuzu, ayrı prefabrik stok",
+      "acceptance": "Taşınan modül iki projede tüketilmez",
+      "ui": "Kültür kartı; bağlamsal filo/inşa paneli",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Taşınan modül iki projede tüketilmez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5012,
+        "engineLines": [
+          5344
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_cekirdek_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "montaj_iskelesi",
+            "name": "Montaj İskelesi",
+            "cost": {
+              "min": 200,
+              "ala": 65
+            },
+            "months": 8,
+            "net": {
+              "ene": -5
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IY0",
+      "tree": "insaat",
+      "spec": "IY",
+      "kind": "uzmanlik",
+      "n": "Yörünge Yerleşimleri",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "I1"
+      ],
+      "d": "Yörünge Etüdü, İnşaat Gemisi bilinen uygun gezegen çevresinde 30 gün/45 E. Yalnız aday etüt eder. Teknik plan normal t_habitat araştırmasını ayrıca ister.",
+      "quality": "İşlev P1",
+      "asset": "30 gün/45 E aday etüdü",
+      "actual": "Yörünge Etüdü: İnşaat Gemisi bilinen uygun gezegeni 30 günde ve 45 Enerjiyle etüt eder.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Yörünge Etüdü, İnşaat Gemisi bilinen uygun gezegen çevresinde 30 gün/45 E. Yalnız aday etüt eder. Teknik plan normal t_habitat araştırmasını ayrıca ister.",
+      "alternative": "Normal keşif ve habitat teknolojisi",
+      "proposal": "Yörünge İnşaat İstasyonu, gerçek kurulum yeri ve ekip",
+      "acceptance": "Yüzey kolonisiyle aynı yörünge çifti bozulmaz",
+      "ui": "Kültür kartı; bağlamsal filo/inşa paneli",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Yüzey kolonisiyle aynı yörünge çifti bozulmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5013,
+        "engineLines": [
+          5373
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_cekirdek_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IY1",
+      "tree": "insaat",
+      "spec": "IY",
+      "kind": "zorunlu",
+      "n": "Yaşam Destek Modülü",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "IY0"
+      ],
+      "d": "Habitat Kur. 540 M/180 A, 12 ay/14 E, 2 başlangıç nüfusu, 7 kapasite, mevcut bina limitine uyan 3 başlangıç slotu önerisi. Kurulum sonunda tek koloni.",
+      "quality": "İşlev P1",
+      "asset": "İnşaat Gemisiyle habitat; normal tech",
+      "actual": "Habitat Kur: etüt edilmiş gezegende İnşaat Gemisiyle 12 ayda habitat kurulur. Habitat bilgisi araştırması da gerekir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Habitat Kur. 540 M/180 A, 12 ay/14 E, 2 başlangıç nüfusu, 7 kapasite, mevcut bina limitine uyan 3 başlangıç slotu önerisi. Kurulum sonunda tek koloni.",
+      "alternative": "Yüzey kolonisi ve kültür kapalı normal habitat",
+      "proposal": "Gerçek nüfus ve yaşam desteği, yaşanabilirlik ayrımı",
+      "acceptance": "5 kapasite, 2 başlangıç ve bakım doğrula; çift koloni yok",
+      "ui": "Kültür kartı; bağlamsal filo/inşa paneli",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "5 kapasite, 2 başlangıç ve bakım doğrula; çift koloni yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5014,
+        "engineLines": [
+          5388
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_cekirdek_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IY2",
+      "tree": "insaat",
+      "spec": "IY",
+      "kind": "zorunlu",
+      "n": "Yörünge İkmali",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "IY0"
+      ],
+      "d": "Habitat varsa 280 M/100 A, 8 ay/8 E ile Tedarik Düğümü. Acil Stok Ayır, 60 E/40 Y veya tür uygun rezerv. Bağımsız depodan tek kullanım, malzeme oluşmaz.",
+      "quality": "Dar işlev P1",
+      "asset": "Tedarik Düğümü ve ayrılmış acil kaynak",
+      "actual": "Habitatının sisteminde Tedarik Düğümü kurulabilir. Acil Stok Ayır, türünün tükettiği kaynaktan 40 birimi ayrı depoda tutar. 60 Enerji.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Habitat varsa 280 M/100 A, 8 ay/8 E ile Tedarik Düğümü. Acil Stok Ayır, 60 E/40 Y veya tür uygun rezerv. Bağımsız depodan tek kullanım, malzeme oluşmaz.",
+      "alternative": "Genel rezerv ve konvoy",
+      "proposal": "Yaşam desteği için yerel girdili tedarik",
+      "acceptance": "Depo boşsa fayda yok, normal ikmal yaratmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Depo boşsa fayda yok, normal ikmal yaratmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5015,
+        "engineLines": [
+          5702,
+          5706,
+          5084
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "tedarik",
+            "name": "Tedarik Düğümü",
+            "cost": {
+              "min": 280,
+              "ala": 100
+            },
+            "months": 8,
+            "net": {
+              "ene": -8
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "acil",
+            "name": "Acil Stok Ayır",
+            "cost": "dynamic"
+          },
+          {
+            "key": "acil_ac",
+            "name": "Acil Stoku Aç",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IY3",
+      "tree": "insaat",
+      "spec": "IY",
+      "kind": "istege",
+      "n": "Yaşam Dairesi",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "IY0"
+      ],
+      "d": "300 M/100 A, 10 ay, 10 E/ay. Daireyi Kur var olan habitatın kapasitesini 7→10, işgücü yeteneği varsa slotu 3→4 açar. Sistem başına bir daire.",
+      "quality": "İşlev P1",
+      "asset": "Yaşam Dairesi 5→10 ve +1 yapı yuvası",
+      "actual": "Yaşam Dairesi kurulabilir: habitatın nüfus sınırı 5 yerine 10 olur ve bir yapı yuvası eklenir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "300 M/100 A, 10 ay, 10 E/ay. Daireyi Kur var olan habitatın kapasitesini 7→10, işgücü yeteneği varsa slotu 3→4 açar. Sistem başına bir daire.",
+      "alternative": "Yeni yüzey kolonisi veya habitat",
+      "proposal": "Yerinde genişleme, ilave gerçek iş/üyelik yönetimi",
+      "acceptance": "Düşen kapasite/kayıp kolonide sakinler çoğalmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Düşen kapasite/kayıp kolonide sakinler çoğalmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5016,
+        "engineLines": [
+          5654,
+          5085
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "daire",
+            "name": "Yaşam Dairesi",
+            "cost": {
+              "min": 300,
+              "ala": 100
+            },
+            "months": 10,
+            "net": {
+              "ene": -10
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IY4",
+      "tree": "insaat",
+      "spec": "IY",
+      "kind": "nihai",
+      "n": "Yörünge Uygarlığı",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "IY1",
+        "IY2"
+      ],
+      "d": "1300 M/460 A, 22 ay, 42 E Yörünge Merkezi. Yerleşim Ağı Kur, Nüfus Nakli, Güvenli Mod.",
+      "quality": "Kilit P1",
+      "asset": "Yörünge Uygarlığı taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "1300 M/460 A, 22 ay, 42 E Yörünge Merkezi. Yerleşim Ağı Kur, Nüfus Nakli, Güvenli Mod.",
+      "alternative": "Birden fazla normal koloni",
+      "proposal": "Kıt nüfusu taşıyan, ortak bakımlı ayrı habitat ağı",
+      "acceptance": "Göç varışta bir kez, tesis kopunca yasal dönüş",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Göç varışta bir kez, tesis kopunca yasal dönüş",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5017,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IM0",
+      "tree": "insaat",
+      "spec": "IM",
+      "kind": "uzmanlik",
+      "n": "Mega Endüstri",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "I1"
+      ],
+      "d": "Zincir Proje Etüdü, yıldız/asteroit/tersane kaynaklarını haritalar. 80 E ve iki ayrı uygun inşa hedefi doğrulanır.",
+      "quality": "İşlev P1",
+      "asset": "80 E ile iki tür hedef etüdü",
+      "actual": "Zincir Proje Etüdü: iki ayrı inşa hedefini doğrular. Haddehane, Kolektör ve Gemi Havuzu yalnız etüt edilmiş hedefe kurulur. 80 Enerji.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Zincir Proje Etüdü, yıldız/asteroit/tersane kaynaklarını haritalar. 80 E ve iki ayrı uygun inşa hedefi doğrulanır.",
+      "alternative": "Normal inşa tespiti",
+      "proposal": "Mega Proje İskelesi ve etaplı malzeme koyma",
+      "acceptance": "Yerel proje kilidi ve taşıyıcı kaybı",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Yerel proje kilidi ve taşıyıcı kaybı",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5018,
+        "engineLines": [
+          5689,
+          5687,
+          5086
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "zincir",
+            "name": "Zincir Proje Etüdü",
+            "description": "İki ayrı hedef seç. Yeni etüt, kurulmamış eski hedeflerin yerine geçer.",
+            "cost": {
+              "ene": 80
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IM1",
+      "tree": "insaat",
+      "spec": "IM",
+      "kind": "zorunlu",
+      "n": "Asteroit Haddehanesi",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "IM0"
+      ],
+      "d": "680 M/240 A, 14 ay, 19 E/ay uzay yapısı. Hammadde veya Gövde kipini seç. Öneri 40 M/20 E için 12 A eşdeğeri proje parçası, tek teslim.",
+      "quality": "Dar işlev P1",
+      "asset": "Haddehane, 40 M+20 E→12 A proje parçası",
+      "actual": "Asteroit Haddehanesi kurulabilir: 40 Mineral ve 20 Enerji karşılığı, sonraki proje veya gemi 12 Alaşım ucuzlar.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "680 M/240 A, 14 ay, 19 E/ay uzay yapısı. Hammadde veya Gövde kipini seç. Öneri 40 M/20 E için 12 A eşdeğeri proje parçası, tek teslim.",
+      "alternative": "Borsa, normal metalürji ve I1 ",
+      "proposal": "Birden çok seçilebilir ama fiziksel parça tipi",
+      "acceptance": "Çıktı stok/maliyet olarak çift yazılmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Çıktı stok/maliyet olarak çift yazılmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5019,
+        "engineLines": [
+          5715,
+          5711,
+          5087
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "hadde",
+            "name": "Asteroit Haddehanesi",
+            "cost": {
+              "min": 680,
+              "ala": 240
+            },
+            "months": 14,
+            "net": {
+              "ene": -19
+            },
+            "target": [
+              "ast"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "parca",
+            "name": "Proje Parçası",
+            "cost": {
+              "min": 40,
+              "ene": 20
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IM2",
+      "tree": "insaat",
+      "spec": "IM",
+      "kind": "zorunlu",
+      "n": "Yıldız Kolektör Alanı",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "IM0"
+      ],
+      "d": "900 M/380 A, 18 ay, 16 E bakım. Gücü Tahsis Et mevcut 48 E brütünden en çok 30'u görünür sabit kısıtla yerel projeye ayırır. Dağıtılmayan kaynak genel bütçeye girebilir.",
+      "quality": "İşlev P1",
+      "asset": "48 E brüt −16 bakım; 30 E yerel tahsis",
+      "actual": "Yıldız Kolektör Alanı kurulabilir: ayda net 32 Enerji. En çok 30 Enerji yerel kültür komutlarına ayrılabilir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "900 M/380 A, 18 ay, 16 E bakım. Gücü Tahsis Et mevcut 48 E brütünden en çok 30'u görünür sabit kısıtla yerel projeye ayırır. Dağıtılmayan kaynak genel bütçeye girebilir.",
+      "alternative": "Dyson ve normal enerji üretimi",
+      "proposal": "Tesise bağlı yerel güç sözleşmesi ve kesinti",
+      "acceptance": "Tahsis toplam 48'i aşmaz, iki proje aynı gücü alamaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Tahsis toplam 48'i aşmaz, iki proje aynı gücü alamaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5020,
+        "engineLines": [
+          5728,
+          5724,
+          5088
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "kolek",
+            "name": "Yıldız Kolektör Alanı",
+            "cost": {
+              "min": 900,
+              "ala": 380
+            },
+            "months": 18,
+            "net": {
+              "ene": 32
+            },
+            "target": [
+              "star"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "tahsis",
+            "name": "Gücü Tahsis Et",
+            "description": "Ayrılan enerji genel bütçeden düşer ve yalnız bu sistemdeki kültür komutlarını öder.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IM3",
+      "tree": "insaat",
+      "spec": "IM",
+      "kind": "istege",
+      "n": "Yörünge Gemi Havuzu",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "IM0"
+      ],
+      "d": "540 M/240 A, 14 ay, 20 E. Mega Projeye Havuz Ayır standart tersanedeki bir uzun gövde işini gerçek ücretiyle alternatif yuvaya alır.",
+      "quality": "İşlev P1",
+      "asset": "Gemi Havuzu tek ağır siparişi ayrı yuva",
+      "actual": "Yörünge Gemi Havuzu kurulabilir: bir ağır gemi siparişi tersane yuvasını boşaltıp havuzda üretilir.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "540 M/240 A, 14 ay, 20 E. Mega Projeye Havuz Ayır standart tersanedeki bir uzun gövde işini gerçek ücretiyle alternatif yuvaya alır.",
+      "alternative": "Çoklu tersane/tersane halkası",
+      "proposal": "Fiziksel ağır gövde hattı ve malzeme teslimi",
+      "acceptance": "Havuz/halkada aynı iş yok; iptal ve fetih tutarlı",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Havuz/halkada aynı iş yok; iptal ve fetih tutarlı",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5021,
+        "engineLines": [
+          5738,
+          5089
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "havuz",
+            "name": "Yörünge Gemi Havuzu",
+            "cost": {
+              "min": 540,
+              "ala": 240
+            },
+            "months": 14,
+            "net": {
+              "ene": -20
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "havuz_al",
+            "name": "Mega Projeye Havuz Ayır",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "IM4",
+      "tree": "insaat",
+      "spec": "IM",
+      "kind": "nihai",
+      "n": "Galaktik Sanayi Tezgâhı",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "IM1",
+        "IM2"
+      ],
+      "d": "1.600 M/760 A, 26 ay/60 E, Mega Sözleşme Planla, Modül Tahsis Et, Kademeli Devreye Al.",
+      "quality": "Kilit P1",
+      "asset": "Galaktik Sanayi Tezgâhı taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "1.600 M/760 A, 26 ay/60 E, Mega Sözleşme Planla, Modül Tahsis Et, Kademeli Devreye Al.",
+      "alternative": "Normal gemi ve megayapı kuyrukları",
+      "proposal": "Belirli etaplara eşzamanlı çalışan fiziksel şantiye",
+      "acceptance": "Finans ve EF4 ürünüyle çift hat yok",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Finans ve EF4 ürünüyle çift hat yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5022,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "D0",
+      "tree": "diplomasi",
+      "spec": null,
+      "kind": "giris",
+      "n": "Diplomatik Kurumlar",
+      "k": 40,
+      "ay": 6,
+      "req": [],
+      "d": "Pazarlık Çerçevesi, mevcut elçi ve müzakere penceresinde kimden hangi imzanın alınacağını gösterir. Salt okuma.",
+      "quality": "Bilgi P1",
+      "asset": "Pazarlık Çerçevesi",
+      "actual": "Pazarlık Çerçevesi: temas kurduğun her devletle hangi antlaşmanın kimin imzasını beklediği ve engeli.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Pazarlık Çerçevesi, mevcut elçi ve müzakere penceresinde kimden hangi imzanın alınacağını gösterir. Salt okuma.",
+      "alternative": "Normal diplomasi ve Pasifist Konsey",
+      "proposal": "Ödemeyle Konsey kurma + Gelişmiş Diplomasi",
+      "acceptance": "Alınmış/bekleyen D0 ile erişim, diğer Konsey kapıları",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Alınmış/bekleyen D0 ile erişim, diğer Konsey kapıları",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5023,
+        "engineLines": [
+          5077
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "D1",
+      "tree": "diplomasi",
+      "spec": null,
+      "kind": "ortak",
+      "n": "Elçilik Protokolü",
+      "k": 60,
+      "ay": 3,
+      "req": [
+        "D0"
+      ],
+      "d": "Ortak Gündem Öner. Bir elçi, iki bilinen aktör, 12 ET ve 30 gün. İki ayrı katılım yanıtı, başvuru süresi.",
+      "quality": "İşlev P1",
+      "asset": "3 imzacı, NAP/ticaret, 12 Etki",
+      "actual": "Ortak Gündem: sen ve iki devlet saldırmazlık ya da ticaret anlaşmasını birlikte imzalar. İki devlet ayrı yanıt verir. 12 Etki ve bir elçi.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Ortak Gündem Öner. Bir elçi, iki bilinen aktör, 12 ET ve 30 gün. İki ayrı katılım yanıtı, başvuru süresi.",
+      "alternative": "İki taraflı normal anlaşmalar",
+      "proposal": "Gündem takibi ve atomik çok imza ortak şeması",
+      "acceptance": "Bir ret veya değişen şart toplu işlemi iptal eder",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Bir ret veya değişen şart toplu işlemi iptal eder",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5024,
+        "engineLines": [
+          6183,
+          5116
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "gundem",
+            "name": "Ortak Gündem",
+            "description": "Sen ve iki devlet aynı antlaşmayı birlikte imzalar. Bir elçi ister.",
+            "cost": {
+              "etk": 12
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DA0",
+      "tree": "diplomasi",
+      "spec": "DA",
+      "kind": "uzmanlik",
+      "n": "Arabuluculuk",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "D1"
+      ],
+      "d": "Masa Aç, bilinen iki çekişen taraf. 30 ET/60 gün hazırlık, elçi görevde. Statüko, esir/koloni tavizi ve transit için mevcut teklif maddeleri ortak sunulur.",
+      "quality": "İşlev P1",
+      "asset": "İki savaşana barış/statüko, 30 Etki",
+      "actual": "Arabulucu Masası: bildiğin bir savaşın iki tarafına barış ya da statüko önerirsin. 30 Etki, 60 gün ve bir elçi.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Masa Aç, bilinen iki çekişen taraf. 30 ET/60 gün hazırlık, elçi görevde. Statüko, esir/koloni tavizi ve transit için mevcut teklif maddeleri ortak sunulur.",
+      "alternative": "Tarafların normal barışı",
+      "proposal": "Gönüllü hizmet ve gerçek arabuluculuk ücreti",
+      "acceptance": "Gelir imzadan ve benzersiz savaştan sonra",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Gelir imzadan ve benzersiz savaştan sonra",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5025,
+        "engineLines": [
+          6199,
+          5117
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "masa",
+            "name": "Arabulucu Masası",
+            "description": "Bildiğin bir savaşın iki tarafına barış ya da statüko önerir. Bir elçi ister. Barış harcını etkisi çok olan taraf öder.",
+            "cost": {
+              "etk": 30
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DA1",
+      "tree": "diplomasi",
+      "spec": "DA",
+      "kind": "zorunlu",
+      "n": "Karşılıklı Güvence",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "DA0"
+      ],
+      "d": "Güvence Öner imzacı başına 30 ET veya yasal fiziksel depo, 6 ay. Gerçek ihlalde sonraki anlaşma koşulu doğar. Müdahil otomatik savaşa girmez.",
+      "quality": "Dar işlev P1",
+      "asset": "30'ar Etki, 6 ay, saldıranın teminatı geçer",
+      "actual": "Güvence Öner: iki imzacı 30'ar Etki yatırır. 6 ay içinde savaş açanın teminatı ötekine geçer.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Güvence Öner imzacı başına 30 ET veya yasal fiziksel depo, 6 ay. Gerçek ihlalde sonraki anlaşma koşulu doğar. Müdahil otomatik savaşa girmez.",
+      "alternative": "NAP, ittifak, pakt ve federasyon",
+      "proposal": "Rızalı üçüncü taraf garantisi; teminatı ayrı tut",
+      "acceptance": "Yasal savunma hakkı, savaş otomatik açılmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Yasal savunma hakkı, savaş otomatik açılmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5026,
+        "engineLines": [
+          6228,
+          6238,
+          5118
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "guvence_oner",
+            "name": "Güvence Öner",
+            "description": "İki imzacı 30'ar Etki yatırır. 6 ay içinde savaş açanın teminatı ötekine geçer; kimse savaşa çekilmez.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DA2",
+      "tree": "diplomasi",
+      "spec": "DA",
+      "kind": "zorunlu",
+      "n": "Barış Konferansı",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "DA0"
+      ],
+      "d": "Konferans Salonu 360 M/115 A/10 E aylık. Taviz Topla, 50 ET/90 gün, en çok dört aktör ve bir cephe. Dondurma/statüko son kapıda gerçek durumla sınanır.",
+      "quality": "İşlev P1",
+      "asset": "Salon, en çok 4 devletin savaşları atomik biter",
+      "actual": "Konferans Salonu kurulabilir. Barış Konferansı, en çok dört devlet arasındaki savaşları birlikte bitirmeyi önerir. 50 Etki, 90 gün.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Konferans Salonu 360 M/115 A/10 E aylık. Taviz Topla, 50 ET/90 gün, en çok dört aktör ve bir cephe. Dondurma/statüko son kapıda gerçek durumla sınanır.",
+      "alternative": "Normal savaş ve barış sözleşmesi",
+      "proposal": "Sınırlı toprak/tazminat ve gerçek katkıyla çok imzalı konferans",
+      "acceptance": "Değişen savaş/katkıda tekrar imza, kısmi toplu ödeme yok",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Değişen savaş/katkıda tekrar imza, kısmi toplu ödeme yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5027,
+        "engineLines": [
+          6206,
+          5119
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "konf_salonu",
+            "name": "Konferans Salonu",
+            "cost": {
+              "min": 360,
+              "ala": 115
+            },
+            "months": 10,
+            "net": {
+              "ene": -10
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "taviz",
+            "name": "Barış Konferansı",
+            "description": "Çalışan Konferans Salonu ve bir elçi ister. Seçtiğin en çok dört devlet arasındaki bütün savaşlar birlikte biter ya da hiçbiri bitmez.",
+            "cost": {
+              "etk": 50
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DA3",
+      "tree": "diplomasi",
+      "spec": "DA",
+      "kind": "istege",
+      "n": "Ticari Normalleşme",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "DA0"
+      ],
+      "d": "Geçiş Taahhüdü, 18 ET/45 gün. Rızalı iki tarafın ayrı transit ve ambargo maddeleri. Fiziksel teslimat başlarsa güvence aşaması etkin.",
+      "quality": "İşlev P1",
+      "asset": "360 gün transit veya ambargo kaldırma",
+      "actual": "Geçiş Taahhüdü: iki devlet arasında 360 günlük karşılıklı transit ya da ambargoların kalkması. 18 Etki, 45 gün.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Geçiş Taahhüdü, 18 ET/45 gün. Rızalı iki tarafın ayrı transit ve ambargo maddeleri. Fiziksel teslimat başlarsa güvence aşaması etkin.",
+      "alternative": "Mevcut transit ve normal diplomasi",
+      "proposal": "Yasal süreli güvenlik sözleşmesi ve ayrı transit teklifi",
+      "acceptance": "Üyelik vetosu/oy devri yok, ayrılık tahsilatı açık",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Üyelik vetosu/oy devri yok, ayrılık tahsilatı açık",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5028,
+        "engineLines": [
+          6250,
+          5120
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "gecis",
+            "name": "Geçiş Taahhüdü",
+            "description": "İki devlet arasında 360 günlük karşılıklı transit ya da ambargoların kalkması. İkisi ayrı önerilir.",
+            "cost": {
+              "etk": 18
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DA4",
+      "tree": "diplomasi",
+      "spec": "DA",
+      "kind": "nihai",
+      "n": "Galaktik Barış Kongresi",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "DA1",
+        "DA2"
+      ],
+      "d": "950 M/240 A/100 ET Kongre Merkezi, 16 ay/26 E. Kongre Çağır, Güvence Paketi Sun, Uygulamayı İzle.",
+      "quality": "Kilit P1",
+      "asset": "Barış Kongresi taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "950 M/240 A/100 ET Kongre Merkezi, 16 ay/26 E. Kongre Çağır, Güvence Paketi Sun, Uygulamayı İzle.",
+      "alternative": "Konsey ve federasyon",
+      "proposal": "Kalıcı barış merkezi, süreli bağımsız garantiler",
+      "acceptance": "Üçüncü taraf koşulları ve görünürlük, tek garanti birikimi",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Üçüncü taraf koşulları ve görünürlük, tek garanti birikimi",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5029,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DH0",
+      "tree": "diplomasi",
+      "spec": "DH",
+      "kind": "uzmanlik",
+      "n": "Siyasi Hegemonya",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "D1"
+      ],
+      "d": "Şartlı Ortaklık 25 ET ve 60 gün. Bir aktöre transit, pakt veya kaynak teslimi karşılığında açık siyasi taviz öner. Teklif kendi koşul kapısından geçer.",
+      "quality": "İşlev P1",
+      "asset": "Dar 60 gün şartlı ortaklık",
+      "actual": "Şartlı Ortaklık: transit, ticaret anlaşması ya da kargo karşılığında siyasi bir hak istersin; teklif 60 gün açık kalır. 25 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Şartlı Ortaklık 25 ET ve 60 gün. Bir aktöre transit, pakt veya kaynak teslimi karşılığında açık siyasi taviz öner. Teklif kendi koşul kapısından geçer.",
+      "alternative": "Normal karşı teklif ve anlaşma",
+      "proposal": "Gerçek ekonomik teslim karşılığı sınırlı kamu taahhüdü",
+      "acceptance": "Rıza ve fiyat görünür, oy devredilmez",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Rıza ve fiyat görünür, oy devredilmez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5030,
+        "engineLines": [
+          6265,
+          5121
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "ortaklik",
+            "name": "Şartlı Ortaklık",
+            "description": "Karşılıklı teklif 60 gün açık kalır; karşı taraf uygun bulduğu gün imzalanır. Antlaşma harcı ayrıca alınır.",
+            "cost": {
+              "etk": 25
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DH1",
+      "tree": "diplomasi",
+      "spec": "DH",
+      "kind": "zorunlu",
+      "n": "Yaptırım Koalisyonu",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "DH0"
+      ],
+      "d": "Yaptırım Taahhüdü, 40 ET/90 gün. Bilinen hedefe karşı rızalı müttefikler kendi ambargo politikasını değerlendirir. İmzacının halkası ayrılırsa kalanlar bağımsız.",
+      "quality": "İşlev P1",
+      "asset": "Ambargo, en çok 4 müttefik ayrı imza",
+      "actual": "Yaptırım Taahhüdü: hedefe ambargo koyarsın, en çok dört müttefikin kendi ambargosuna ayrı karar verir. 40 Etki, 90 gün.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Yaptırım Taahhüdü, 40 ET/90 gün. Bilinen hedefe karşı rızalı müttefikler kendi ambargo politikasını değerlendirir. İmzacının halkası ayrılırsa kalanlar bağımsız.",
+      "alternative": "Tek taraflı genel ambargo",
+      "proposal": "Uygunları sayfala, koalisyon koşulu ve çıkışı ayrı",
+      "acceptance": "İmza kendine bağlı; stokta yük ve kamu eylemi ayrı",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "İmza kendine bağlı; stokta yük ve kamu eylemi ayrı",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5031,
+        "engineLines": [
+          6275,
+          5122
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "yaptirim",
+            "name": "Yaptırım Taahhüdü",
+            "description": "Hedefe ambargo koyarsın; seçtiğin müttefikler kendi ambargolarına ayrı karar verir.",
+            "cost": {
+              "etk": 40
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DH2",
+      "tree": "diplomasi",
+      "spec": "DH",
+      "kind": "zorunlu",
+      "n": "Ültimatom ve Gündem",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "DH0"
+      ],
+      "d": "Ültimatom Sun, 55 ET/120 gün. Somut pakt ayrılığı, liman erişimi veya izin iptali talebi. Reddedilirse yalnız açık seçilmiş, daha önce yasal olarak onaylanmış araç yeniden teklif edilir.",
+      "quality": "Dar işlev P1",
+      "asset": "Ticaret/transit tasfiyesi veya izin",
+      "actual": "Ültimatom: bir devletten ticaret anlaşmasını bozmasını, transit iznini geri almasını ya da sana transit vermesini istersin. 55 Etki, 120 gün.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Ültimatom Sun, 55 ET/120 gün. Somut pakt ayrılığı, liman erişimi veya izin iptali talebi. Reddedilirse yalnız açık seçilmiş, daha önce yasal olarak onaylanmış araç yeniden teklif edilir.",
+      "alternative": "Normal transit/ambargo/fesih",
+      "proposal": "Mevcut yasal fesih ile askerî destekten çekilme teklif et",
+      "acceptance": "Geçerli savaşı sessiz bitirme ve sahte gerekçe yok",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "İnsan başlattığında AI yanıtı mümkün; özerk kültür başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Geçerli savaşı sessiz bitirme ve sahte gerekçe yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5032,
+        "engineLines": [
+          6288,
+          5123
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "ultimatom",
+            "name": "Ültimatom",
+            "description": "Tek somut talep. İlişki kabulde 18, rette 12 düşer. Ret kendiliğinden savaş ya da ambargo başlatmaz.",
+            "cost": {
+              "etk": 55
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DH3",
+      "tree": "diplomasi",
+      "spec": "DH",
+      "kind": "istege",
+      "n": "Karşı Teşvik",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "DH0"
+      ],
+      "d": "Rakip Pakete Yanıt, 20 ET ve eldeki doğrulanmış teklif teminatı. Yeni masada 60 gün boyunca transit veya teslim tercihi.",
+      "quality": "Kilit P1",
+      "asset": "Rakip kültür teklifi üretimi eksik",
+      "actual": null,
+      "limit": "Rakip devletler henüz kültür teklifi vermiyor; yanıtlanacak teyitli rakip paket yok",
+      "status": "Kilitli",
+      "designTerms": "Rakip Pakete Yanıt, 20 ET ve eldeki doğrulanmış teklif teminatı. Yeni masada 60 gün boyunca transit veya teslim tercihi.",
+      "alternative": "Normal karşı teklif",
+      "proposal": "Süreli nüfuz sözleşmesi ve rakip teklif karşılığı",
+      "acceptance": "AI gerçek teklif üretir, itibar/sübvansiyon döngüsü yok",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "AI gerçek teklif üretir, itibar/sübvansiyon döngüsü yok",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5033,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "DH4",
+      "tree": "diplomasi",
+      "spec": "DH",
+      "kind": "nihai",
+      "n": "Galaktik Güç Mutabakatı",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "DH1",
+        "DH2"
+      ],
+      "d": "1.050 M/270 A/110 ET Misyon Merkezi, 18 ay/30 E. Blok Çağır, Yönümü Açıkla, Destek/Barış Paketi.",
+      "quality": "Kilit P1",
+      "asset": "Galaktik Güç Mutabakatı taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "1.050 M/270 A/110 ET Misyon Merkezi, 18 ay/30 E. Blok Çağır, Yönümü Açıkla, Destek/Barış Paketi.",
+      "alternative": "Federasyon, Konsey ve vasallık",
+      "proposal": "Ortak dış politika niyeti; işlem başına yeni rıza",
+      "acceptance": "Başka devletin oyu veya ordusuna komuta edilemez",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Başka devletin oyu veya ordusuna komuta edilemez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5034,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "S0",
+      "tree": "istihbarat",
+      "spec": null,
+      "kind": "giris",
+      "n": "İstihbarat Dairesi",
+      "k": 40,
+      "ay": 6,
+      "req": [],
+      "d": "Bilgi Yaşını Gör olası gözlem, canlı tespit ve kamu bilgisini aynı listede ayırır. Salt okuma.",
+      "quality": "Bilgi P1",
+      "asset": "Bilgi yaşı ve canlı/kamu ayrımı",
+      "actual": "Bilgi Yaşını Gör: canlı görüş, keşfedilmiş harita, istihbarat düzeyi ve kamu bilgisi ayrı ayrı.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Bilgi Yaşını Gör olası gözlem, canlı tespit ve kamu bilgisini aynı listede ayırır. Salt okuma.",
+      "alternative": "Normal sensör/keşif/istihbarat",
+      "proposal": "İstihbarat İşleme Merkezi, kanıtı duruma bağlar",
+      "acceptance": "Özel hedef yokken ayrıntı üretmez",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Özel hedef yokken ayrıntı üretmez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5035,
+        "engineLines": [
+          5078
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "S1",
+      "tree": "istihbarat",
+      "spec": null,
+      "kind": "ortak",
+      "n": "İstihbarat Hücreleri",
+      "k": 60,
+      "ay": 3,
+      "req": [
+        "S0"
+      ],
+      "d": "210 M/70 A, 8 ay ve 5 E'lik Eğitim Bürosu. İnceleme Ata, 15 ET/60 gün, bir görünür hedefe mevcut ajan kaynağını bağlar. Ajan gözlem ve karşı istihbaratı aynı anda üstlenmez.",
+      "quality": "İşlev P1",
+      "asset": "Eğitim Bürosu, sınırlı ajan inceleme işi",
+      "actual": "Eğitim Bürosu kurulabilir. İnceleme Ata, boş bir ajanla gördüğün yabancı bir sistemin tesislerini 60 günde kaydeder. 15 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "210 M/70 A, 8 ay ve 5 E'lik Eğitim Bürosu. İnceleme Ata, 15 ET/60 gün, bir görünür hedefe mevcut ajan kaynağını bağlar. Ajan gözlem ve karşı istihbaratı aynı anda üstlenmez.",
+      "alternative": "Normal ajan erişimi",
+      "proposal": "Ajan eğitimi için gerçek görev yuvası ve hazır olma süresi",
+      "acceptance": "Ajanı aynı anda iki iş veya savunma kullanmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Ajanı aynı anda iki iş veya savunma kullanmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5036,
+        "engineLines": [
+          5976,
+          6303,
+          5101
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "egitim_buro",
+            "name": "Eğitim Bürosu",
+            "cost": {
+              "min": 210,
+              "ala": 70
+            },
+            "months": 8,
+            "net": {
+              "ene": -5
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "incele",
+            "name": "İnceleme Ata",
+            "cost": {
+              "etk": 15
+            }
+          },
+          {
+            "key": "paylas",
+            "name": "İncelemeyi Paylaş",
+            "description": "Kayıt yalnız seçtiğin devlete tarihiyle görünür. Geri alınamaz.",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SH0",
+      "tree": "istihbarat",
+      "spec": "SH",
+      "kind": "uzmanlik",
+      "n": "Hayalet Ağ",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "S1"
+      ],
+      "d": "180 A/150 M/105 gün, 17 E aylık Sızma Gemisi. Sessiz Seyir AÇIK/KAPALI, 25 E açma, +8 E/ay. Hafif ve ayrı görevli filo.",
+      "quality": "İşlev P1",
+      "asset": "Silahsız Sızma Gemisi ve sessiz seyir",
+      "actual": "Sızma Gemisi üretilebilir. Sessiz Seyir açıkken filo, rakibin sensör ağına iki sıçramadan yakın değilse görünmez. 25 Enerji, ayda 8 Enerji.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "180 A/150 M/105 gün, 17 E aylık Sızma Gemisi. Sessiz Seyir AÇIK/KAPALI, 25 E açma, +8 E/ay. Hafif ve ayrı görevli filo.",
+      "alternative": "Normal bilim gemisi/yasal keşif",
+      "proposal": "Askerî amaç dışı keşif ve düşük imza",
+      "acceptance": "Filo birleştirme ile silah gizlenemez; MP konum sızmaz",
+      "ui": "Kültür kartı; bağlamsal filo/inşa paneli",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Filo birleştirme ile silah gizlenemez; MP konum sızmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5037,
+        "engineLines": [
+          6908,
+          6912,
+          5128
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [
+          {
+            "key": "szm",
+            "name": "Sızma Gemisi",
+            "cost": {
+              "ala": 180,
+              "min": 150
+            },
+            "costOff": null,
+            "days": 105,
+            "energy": 17,
+            "alloys": 0,
+            "role": "destek"
+          }
+        ],
+        "commands": [
+          {
+            "key": "sessiz",
+            "name": "Sessiz Seyir · Aç",
+            "description": "Filo yalnız Sızma Gemisinden oluşmalı. Rakibin kendi sistemine ya da filosuna sensörünün gördüğü ve en çok iki sıçrama uzaktaysa yine görünür.",
+            "cost": {
+              "ene": 25
+            }
+          },
+          {
+            "key": "sessiz_kapat",
+            "name": "Sessiz Seyir · Kapat",
+            "cost": {}
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SH1",
+      "tree": "istihbarat",
+      "spec": "SH",
+      "kind": "zorunlu",
+      "n": "Gizli Gözetleme",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "SH0"
+      ],
+      "d": "Dinleme Rölesi Bırak, Sızma Gemisi ve 110 M/40 A, 45 gün/6 E. Sahipsiz veya rızalı sabit bir düğümde bir canlı yerel kanalı sınırlı süre dinler.",
+      "quality": "İşlev P1",
+      "asset": "Dinleme rölesi 45 gün, geçen filo kaydı",
+      "actual": "Dinleme Rölesi: Sızma Gemisi sahipsiz ya da müttefik bir sisteme bırakır; 45 gün boyunca oradan geçen yabancı filoları tarihiyle yazar. 110 Mineral, 40 Alaşım, ayda 6 Enerji.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Dinleme Rölesi Bırak, Sızma Gemisi ve 110 M/40 A, 45 gün/6 E. Sahipsiz veya rızalı sabit bir düğümde bir canlı yerel kanalı sınırlı süre dinler.",
+      "alternative": "Sensör Dizisi ve normal gözlem",
+      "proposal": "Kaldırılabilir alıcı üssü ve zaman damgası",
+      "acceptance": "Kapsam dışı önbellek/ağ nesnesi gönderilmez",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Kapsam dışı önbellek/ağ nesnesi gönderilmez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5038,
+        "engineLines": [
+          6926,
+          6916,
+          5129
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "role",
+            "name": "Dinleme Rölesi Bırak",
+            "cost": {
+              "min": 110,
+              "ala": 40
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SH2",
+      "tree": "istihbarat",
+      "spec": "SH",
+      "kind": "zorunlu",
+      "n": "Sensör Mücadelesi",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "SH0"
+      ],
+      "d": "360 M/140 A, 12 ay ve 15 E'lik izleme dizisi. Tarama Darbesi 65 E, 20 gün, dost haklı bir sistem çevresinde kısa tespit eşiği açar. Sinyal Bastır başka bir anda yasal çatışmada 75 E.",
+      "quality": "İşlev P1",
+      "asset": "İzleme Dizisi ve sessiz tespit/bastırma",
+      "actual": "İzleme Dizisi kurulabilir. Tarama Darbesi 20 gün boyunca sessiz filoları bir sıçrama daha uzaktan yakalar; Sinyal Bastır savaştığın devletin yakalama menzilini bir azaltır.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "360 M/140 A, 12 ay ve 15 E'lik izleme dizisi. Tarama Darbesi 65 E, 20 gün, dost haklı bir sistem çevresinde kısa tespit eşiği açar. Sinyal Bastır başka bir anda yasal çatışmada 75 E.",
+      "alternative": "Panoptikon ve normal canlı sensör",
+      "proposal": "Savaşta kısa pencere, uzman destek gemisi",
+      "acceptance": "Geçerli savaş, simetrik tespit ve imza",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Geçerli savaş, simetrik tespit ve imza",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5039,
+        "engineLines": [
+          6934,
+          6939,
+          5130
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [
+          {
+            "key": "izleme_dizi",
+            "name": "İzleme Dizisi",
+            "cost": {
+              "min": 360,
+              "ala": 140
+            },
+            "months": 12,
+            "net": {
+              "ene": -15
+            },
+            "target": [
+              "sys"
+            ]
+          }
+        ],
+        "ships": [],
+        "commands": [
+          {
+            "key": "darbe",
+            "name": "Tarama Darbesi",
+            "description": "20 gün boyunca seçilen sistemin üç sıçrama çevresinde, sensörünün gördüğü sessiz filolar bir sıçrama daha uzaktan yakalanır.",
+            "cost": {
+              "ene": 65
+            }
+          },
+          {
+            "key": "bastir",
+            "name": "Sinyal Bastır",
+            "description": "20 gün boyunca savaştığın devlet, seçilen sistemdeki sessiz filonu bir sıçrama daha yakından görebilir.",
+            "cost": {
+              "ene": 75
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SH3",
+      "tree": "istihbarat",
+      "spec": "SH",
+      "kind": "istege",
+      "n": "Düşük İmza Konvoy Koruması",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "SH0"
+      ],
+      "d": "Sahte İz Çek Sızma Gemisiyle 45 E ve 10 M, 30 gün. Gerçek konvoydan uzakta süreli yanlış tehdit işareti. Yük, kimlik veya geçiş hakkı değişmez.",
+      "quality": "Kilit P1",
+      "asset": "Sahte iz mevcut konvoy hedefleyicide okunmuyor",
+      "actual": null,
+      "limit": "Konvoya saldıranlar hedef seçerken sahte işareti okumuyor; işaretin etkisi olmazdı",
+      "status": "Kilitli",
+      "designTerms": "Sahte İz Çek Sızma Gemisiyle 45 E ve 10 M, 30 gün. Gerçek konvoydan uzakta süreli yanlış tehdit işareti. Yük, kimlik veya geçiş hakkı değişmez.",
+      "alternative": "Rota değiştirme ve eskort",
+      "proposal": "Doğrulanabilir imza, şaşırtma veya gerçek eskort",
+      "acceptance": "Gerçek saldırı seçim değişir; kıyı/izin değişmez",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Gerçek saldırı seçim değişir; kıyı/izin değişmez",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5040,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SH4",
+      "tree": "istihbarat",
+      "spec": "SH",
+      "kind": "nihai",
+      "n": "Sessiz Koridor Ağı",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "SH1",
+        "SH2"
+      ],
+      "d": "980 M/360 A/50 ET Ağ Merkezi, 18 ay ve 34 E. Sızma Koridoru Hazırla, Geçici Sinyal Boşluğu, Geri Çekilme İşareti.",
+      "quality": "Kilit P1",
+      "asset": "Sessiz Koridor Ağı taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "980 M/360 A/50 ET Ağ Merkezi, 18 ay ve 34 E. Sızma Koridoru Hazırla, Geçici Sinyal Boşluğu, Geri Çekilme İşareti.",
+      "alternative": "Normal keşif, sensör ve transit",
+      "proposal": "İki fiziksel röle arasında sınırlı sivil/keşif penceresi",
+      "acceptance": "Taranabilir, silahlı filo ve kargo imtiyazı sızmaz",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Taranabilir, silahlı filo ve kargo imtiyazı sızmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5041,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SM0",
+      "tree": "istihbarat",
+      "spec": "SM",
+      "kind": "uzmanlik",
+      "n": "Örtülü Müdahale",
+      "k": 90,
+      "ay": 6,
+      "req": [
+        "S1"
+      ],
+      "d": "Operasyon Planla, 35 ET ve 60 gün. Oyun içi ajan rızalı olmayan hedefe mevcut istihbarat kurallarıyla ağ açar. Sonuç görünürlük ve kabul zincirinde.",
+      "quality": "İşlev P1",
+      "asset": "60 gün örtülü ağ ve gerçek ajan",
+      "actual": "Operasyon Planla: ajanının bulunduğu devlette 60 günde örtülü ağ açar. 35 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Operasyon Planla, 35 ET ve 60 gün. Oyun içi ajan rızalı olmayan hedefe mevcut istihbarat kurallarıyla ağ açar. Sonuç görünürlük ve kabul zincirinde.",
+      "alternative": "Normal casusluk",
+      "proposal": "Operasyon Merkezi, işgal edilmeyen yerel hazırlık",
+      "acceptance": "Yakalanma ve ajan/ekip maliyeti görünür",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Yakalanma ve ajan/ekip maliyeti görünür",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5042,
+        "engineLines": [
+          5987,
+          5984,
+          5102
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "ag_plan",
+            "name": "Operasyon Planla",
+            "cost": {
+              "etk": 35
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SM1",
+      "tree": "istihbarat",
+      "spec": "SM",
+      "kind": "zorunlu",
+      "n": "Fiziksel Sabotaj",
+      "k": 75,
+      "ay": 3,
+      "req": [
+        "SM0"
+      ],
+      "d": "Tesisi Aksat, 55 ET/40 E/90 gün hazırlanma. Görülmüş liman, sensör, çekirdek veya üretim birimini en çok 45 gün devreden çıkarır.",
+      "quality": "İşlev P1",
+      "asset": "90 gün hazırlık, 45 gün tesis aksatma",
+      "actual": "Tesisi Aksat: ağın olan devletin bilinen bir limanını, tersanesini, sensörünü ya da uzay tesisini 90 gün hazırlıktan sonra 45 gün durdurur. 55 Etki ve 40 Enerji. Yakalanabilirsin.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Tesisi Aksat, 55 ET/40 E/90 gün hazırlanma. Görülmüş liman, sensör, çekirdek veya üretim birimini en çok 45 gün devreden çıkarır.",
+      "alternative": "Normal sabotaj ve kuşatma",
+      "proposal": "Özel saha gemisiyle tek erişilen hedef, onarım karşı hamlesi",
+      "acceptance": "Üretim, tersane ve transit tam bir kere kesilir",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Üretim, tersane ve transit tam bir kere kesilir",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5043,
+        "engineLines": [
+          6015,
+          5999,
+          5103
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "aksat",
+            "name": "Tesisi Aksat",
+            "cost": {
+              "etk": 55,
+              "ene": 40
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SM2",
+      "tree": "istihbarat",
+      "spec": "SM",
+      "kind": "zorunlu",
+      "n": "Sahte Fail",
+      "k": 105,
+      "ay": 6,
+      "req": [
+        "SM0"
+      ],
+      "d": "Sahte Bayrak Araştırması, 65 ET/90 gün. Mekanik, mevcut sahte bayrak yolundaki tek küçük olaydan geniş, bir görünür fail varsayımı ve çelişki izi üretir.",
+      "quality": "İşlev P1",
+      "asset": "Fail hipotezi: −8, 90 gün, düzeltilebilir",
+      "actual": "Fail Hipotezi: tuttuğun bir sahte bayrak izini yayarsın; o iki devleti tanıyan herkesin suçlanana ilişkisi 90 gün 8 düşer. İz çürürse ilişkiler geri gelir. 65 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Sahte Bayrak Araştırması, 65 ET/90 gün. Mekanik, mevcut sahte bayrak yolundaki tek küçük olaydan geniş, bir görünür fail varsayımı ve çelişki izi üretir.",
+      "alternative": "Eski sahte bayrak ve diplomatik haber",
+      "proposal": "Kanıt yaşı ve itirazlı ilişki hafızası",
+      "acceptance": "Gerçek fail başka oyuncuya/seyirciye sızmaz",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Gerçek fail başka oyuncuya/seyirciye sızmaz",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5044,
+        "engineLines": [
+          6322,
+          6318,
+          5131
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "hipotez",
+            "name": "Fail Hipotezi",
+            "description": "Mağdurun dosyasında çelişki izi kalır; Derin Soruşturma ihtimali 15 puan artar.",
+            "cost": {
+              "etk": 65
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SM3",
+      "tree": "istihbarat",
+      "spec": "SM",
+      "kind": "istege",
+      "n": "Karşı Karşılaşma",
+      "k": 65,
+      "ay": 3,
+      "req": [
+        "SM0"
+      ],
+      "d": "Ağı Soruştur 30 ET/30 gün. Önce kendi devletine bakan mevcut izleri birleştirir, sahte rapora yeni kanıt ekler. Yabancı kaynak listesi yok.",
+      "quality": "İşlev P1",
+      "asset": "30 gün soruşturma, eski çözümsüz fail",
+      "actual": "Ağı Soruştur: 30 günde sana karşı yapılmış en eski çözülmemiş operasyonun failini bulur, sahte kanıtlı kaydı işaretler. 30 Etki.",
+      "limit": null,
+      "status": "Açık",
+      "designTerms": "Ağı Soruştur 30 ET/30 gün. Önce kendi devletine bakan mevcut izleri birleştirir, sahte rapora yeni kanıt ekler. Yabancı kaynak listesi yok.",
+      "alternative": "Normal karşı istihbarat",
+      "proposal": "Karşı istihbarat laboratuvarı, öncelikli dava seçimi",
+      "acceptance": "Yanlış kanıta itiraz, gecikme ve gizlilik",
+      "ui": "Kültür kartı; uygunsa İşlet/komut veya normal yapı/gemi kuyruğu",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Yanlış kanıta itiraz, gecikme ve gizlilik",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5045,
+        "engineLines": [
+          6032,
+          6025,
+          5132
+        ]
+      },
+      "test": {
+        "file": "tests/kultur_v3_agaclar3_test.js",
+        "line": null,
+        "scope": "ilgili paket; tek satır test kapsamı anlamına gelmez"
+      },
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": [
+          {
+            "key": "sorus",
+            "name": "Ağı Soruştur",
+            "cost": {
+              "etk": 30
+            }
+          }
+        ]
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    },
+    {
+      "id": "SM4",
+      "tree": "istihbarat",
+      "spec": "SM",
+      "kind": "nihai",
+      "n": "Gölge Denge Operasyonu",
+      "k": 300,
+      "ay": 18,
+      "req": [
+        "SM1",
+        "SM2"
+      ],
+      "d": "1050 M/290 A/90 ET Örtülü Ağ Kumandası, 18 ay/26 E. Eşzamanlı Operasyon, Kanıtı Açığa Çıkar, Ağı Geri Çek.",
+      "quality": "Kilit P1",
+      "asset": "Gölge Denge Operasyonu taslağı",
+      "actual": null,
+      "limit": "Nihai güçler sonraki fazda",
+      "status": "Kilitli",
+      "designTerms": "1050 M/290 A/90 ET Örtülü Ağ Kumandası, 18 ay/26 E. Eşzamanlı Operasyon, Kanıtı Açığa Çıkar, Ağı Geri Çek.",
+      "alternative": "Normal ajan ağı ve savaş sabotajı",
+      "proposal": "Sınırlı eşzamanlı operasyon, kanıt ve geri çekilme",
+      "acceptance": "Kaynak/ajan bir kez, gizli rapor beyaz liste",
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Özerk kültür seçimi veya düğüme özel başlatma kanıtı yok",
+      "natural": "Düğüme özgü müdahalesiz kullanım kanıtlanmadı",
+      "counter": "Kaynak/ajan bir kez, gizli rapor beyaz liste",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5046,
+        "engineLines": []
+      },
+      "test": null,
+      "runtimeAssets": {
+        "structures": [],
+        "ships": [],
+        "commands": []
+      },
+      "purchaseBalance": "Bağlanmış K kalıcı tercih sayılır; normal teknoloji/yasal izin ve kaynak kapıları işlemde ayrıca."
+    }
+  ],
+  "xr": [
+    {
+      "id": "X01",
+      "tree": null,
+      "trees": [
+        "ekonomi",
+        "askeri"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Sefer Tedarik Komutanlığı",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "ET4",
+          "EF4"
+        ],
+        [
+          "AT4",
+          "AK4"
+        ]
+      ],
+      "d": "Rızalı Sefer Anlaşması, bir cephede gerçek yenileme partisi teslim edilince bir ikmal görevi açar. Komutanlık için 800 M/300 A, 16 ay, 34 E/ay.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Rızalı Sefer Anlaşması, bir cephede gerçek yenileme partisi teslim edilince bir ikmal görevi açar. Komutanlık için 800 M/300 A, 16 ay, 34 E/ay.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5050,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Savaş ikmalinde fiilî teslim",
+      "base": "Rotalı lojistik, ikmal deposu ve sözleşme",
+      "risk": "İthalatın doğrudan savaş erişimine dönüşmesi",
+      "variants": [
+        {
+          "pair": "ET+AT",
+          "role": "yarma kargosu"
+        },
+        {
+          "pair": "ET+AK",
+          "role": "garnizon tedarik hattı"
+        },
+        {
+          "pair": "EF+AT",
+          "role": "teslimli kuşatma parçası"
+        },
+        {
+          "pair": "EF+AK",
+          "role": "top mühimmat stoğu"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X02",
+      "tree": null,
+      "trees": [
+        "ekonomi",
+        "bilim"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Uygulamalı Araştırma Ortaklığı",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "ET4",
+          "EF4"
+        ],
+        [
+          "BB4",
+          "BE4",
+          "BS4"
+        ]
+      ],
+      "d": "Prototip Ortaklığı üretim hakkı ve bilinen teknoloji için alıcı ve satıcının ayrı imzasıyla tek üretim örneği, pilot testi, son sipariş. Merkez 960 M/260 A, 18 ay, 29 E/ay.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Prototip Ortaklığı üretim hakkı ve bilinen teknoloji için alıcı ve satıcının ayrı imzasıyla tek üretim örneği, pilot testi, son sipariş. Merkez 960 M/260 A, 18 ay, 29 E/ay.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5051,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Rızalı prototip ve yerel lisans",
+      "base": "Fiziksel teslim, araştırma koşulu ve alan işleri",
+      "risk": "Normal teknolojiyi ithalatla atlama",
+      "variants": [
+        {
+          "pair": "ET+BB",
+          "role": "sivil lojistik deneyi"
+        },
+        {
+          "pair": "ET+BE",
+          "role": "yük teslim pilotu"
+        },
+        {
+          "pair": "ET+BS",
+          "role": "onarım parçası"
+        },
+        {
+          "pair": "EF+BB",
+          "role": "nav modülü"
+        },
+        {
+          "pair": "EF+BE",
+          "role": "reaktör partisi"
+        },
+        {
+          "pair": "EF+BS",
+          "role": "sentetik montaj girdisi"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X03",
+      "tree": null,
+      "trees": [
+        "ekonomi",
+        "insaat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Altyapı İmtiyazı",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "ET4",
+          "EF4"
+        ],
+        [
+          "IY4",
+          "IM4"
+        ]
+      ],
+      "d": "Kurucu ve ev sahibi Tesis İmtiyazı imzalar. Bir İnşaat Gemisi gerçek bedelle kurar, mülkiyet ev sahibinde kalır ve işletme payı yalnız gerçek üretim/teslimden gelir.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Kurucu ve ev sahibi Tesis İmtiyazı imzalar. Bir İnşaat Gemisi gerçek bedelle kurar, mülkiyet ev sahibinde kalır ve işletme payı yalnız gerçek üretim/teslimden gelir.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5052,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Fiziksel altyapı imtiyazı",
+      "base": "Şirket ve etaplı inşa",
+      "risk": "Ev sahibi veya stratejik yatağı çift sahiplenme",
+      "variants": [
+        {
+          "pair": "ET+IY",
+          "role": "ortak yaşam desteği"
+        },
+        {
+          "pair": "ET+IM",
+          "role": "yabancı tersane etabı"
+        },
+        {
+          "pair": "EF+IY",
+          "role": "bakım partisi"
+        },
+        {
+          "pair": "EF+IM",
+          "role": "prefabrik şantiye teslimi"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X04",
+      "tree": null,
+      "trees": [
+        "ekonomi",
+        "diplomasi"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Galaktik Tedarik Anayasası",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "ET4",
+          "EF4"
+        ],
+        [
+          "DA4",
+          "DH4"
+        ]
+      ],
+      "d": "Tedarik Sözleşmesi iki aktörün evet dediği, ekonomik koşulları fiili teslime bağlayan bir mutabakat. Merkez 800 M/65 ET, 15 ay, 21 E/ay, müzakere 55 ET/90 gün.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Tedarik Sözleşmesi iki aktörün evet dediği, ekonomik koşulları fiili teslime bağlayan bir mutabakat. Merkez 800 M/65 ET, 15 ay, 21 E/ay, müzakere 55 ET/90 gün.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5053,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Teslime ve rızaya bağlanan ticari anlaşma",
+      "base": "İmza, tedarik, kredi/teminat",
+      "risk": "Konsey veya banka mükerrer hakları",
+      "variants": [
+        {
+          "pair": "ET+DA",
+          "role": "garantili tarafsız teslim"
+        },
+        {
+          "pair": "ET+DH",
+          "role": "süreli yaptırım koşullu imtiyaz"
+        },
+        {
+          "pair": "EF+DA",
+          "role": "tazminat parti teslimi"
+        },
+        {
+          "pair": "EF+DH",
+          "role": "sözleşmeli sanayi tedarik alternatifi"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X05",
+      "tree": null,
+      "trees": [
+        "ekonomi",
+        "istihbarat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Korunan Tedarik",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "ET4",
+          "EF4"
+        ],
+        [
+          "SH4",
+          "SM4"
+        ]
+      ],
+      "d": "Hassas Sevkiyat sabit gerçek rotada manifestoyu mevcut yetkililere gösterir, dışarıya yalnız meşru sensör tespitinde kargo sınıfı. Merkez 780 M/240 A, 16 ay, 22 E/ay.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Hassas Sevkiyat sabit gerçek rotada manifestoyu mevcut yetkililere gösterir, dışarıya yalnız meşru sensör tespitinde kargo sınıfı. Merkez 780 M/240 A, 16 ay, 22 E/ay.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5054,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Korunan hassas kargo",
+      "base": "Ayrı stok, imza ve hedefleyici",
+      "risk": "Kargo/ödeme bilgisinin gizlilik dışına taşması",
+      "variants": [
+        {
+          "pair": "ET+SH",
+          "role": "düşük imzalı aracılık"
+        },
+        {
+          "pair": "ET+SM",
+          "role": "doğrulanan kayıp incelemesi"
+        },
+        {
+          "pair": "EF+SH",
+          "role": "gizli parti sevki"
+        },
+        {
+          "pair": "EF+SM",
+          "role": "stok sahteciliği soruşturması"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X06",
+      "tree": null,
+      "trees": [
+        "askeri",
+        "bilim"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Deneysel Müşterek Donanma",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "AT4",
+          "AK4"
+        ],
+        [
+          "BB4",
+          "BE4",
+          "BS4"
+        ]
+      ],
+      "d": "Sentez taslağı: rızalı müttefiklerin gerçek ikmal konvoyunu ortak harekât için ayırır; ikmal ancak teslimde hazırdır. Açılmış bir portalı olağan kuralla kullanabilir; kendisi portal açmaz.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Sentez taslağı: rızalı müttefiklerin gerçek ikmal konvoyunu ortak harekât için ayırır; ikmal ancak teslimde hazırdır. Açılmış bir portalı olağan kuralla kullanabilir; kendisi portal açmaz.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5055,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Fiilî deneysel filo görevi",
+      "base": "Yasal rota/alan/ikmal ve komuta",
+      "risk": "Portal üzerinden bedelsiz ikmal veya alan hasarı birikimi",
+      "variants": [
+        {
+          "pair": "AT+BB",
+          "role": "zamanlı toplanma ve ayrı gerçek ikmal"
+        },
+        {
+          "pair": "AT+BE",
+          "role": "kuşatma penceresi"
+        },
+        {
+          "pair": "AT+BS",
+          "role": "ileri onarım"
+        },
+        {
+          "pair": "AK+BB",
+          "role": "tepki rotası"
+        },
+        {
+          "pair": "AK+BE",
+          "role": "alan savunması"
+        },
+        {
+          "pair": "AK+BS",
+          "role": "drone önleme"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X07",
+      "tree": null,
+      "trees": [
+        "askeri",
+        "insaat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Cephe Mimarisi",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "AT4",
+          "AK4"
+        ],
+        [
+          "IY4",
+          "IM4"
+        ]
+      ],
+      "d": "Cephe İnşa Planı savaş bölgesinde İnşaat Gemileriyle iki iş ve bir gerçek yedek hat. Ana proje 1.100 M/460 A, 20 ay, 46 E/ay ve etkin süre 150 gün.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Cephe İnşa Planı savaş bölgesinde İnşaat Gemileriyle iki iş ve bir gerçek yedek hat. Ana proje 1.100 M/460 A, 20 ay, 46 E/ay ve etkin süre 150 gün.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5056,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Kesilebilir cephe şantiyesi",
+      "base": "Gerçek filo, etap ve mevcut ikmal",
+      "risk": "Normal işgal veya asimetrik rota hakları",
+      "variants": [
+        {
+          "pair": "AT+IY",
+          "role": "süreli yaşam desteği"
+        },
+        {
+          "pair": "AT+IM",
+          "role": "kuşatma parça hattı"
+        },
+        {
+          "pair": "AK+IY",
+          "role": "tahliye ve sığınak"
+        },
+        {
+          "pair": "AK+IM",
+          "role": "yerel savunma onarımı"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X08",
+      "tree": null,
+      "trees": [
+        "askeri",
+        "diplomasi"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Garantör Kuvveti",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "AT4",
+          "AK4"
+        ],
+        [
+          "DA4",
+          "DH4"
+        ]
+      ],
+      "d": "Garantör Çağır iki rızalı üçüncü tarafa kendi fiilen mevcut filolarıyla savunma veya barış güvence sözleşmesi sunar. Merkez 850 M/300 A, 18 ay, 26 E/ay. 60 ET + gerçek ikmal 180 gün.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Garantör Çağır iki rızalı üçüncü tarafa kendi fiilen mevcut filolarıyla savunma veya barış güvence sözleşmesi sunar. Merkez 850 M/300 A, 18 ay, 26 E/ay. 60 ET + gerçek ikmal 180 gün.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5057,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Rızalı üçüncü taraf savunma",
+      "base": "Garantörlük, savaş daveti ve mevcut yasal gate",
+      "risk": "Federasyon veya zorunlu savaş kopyası",
+      "variants": [
+        {
+          "pair": "AT+DA",
+          "role": "savunma için harekât desteği"
+        },
+        {
+          "pair": "AT+DH",
+          "role": "ücretli fakat yasal ikincil cephe"
+        },
+        {
+          "pair": "AK+DA",
+          "role": "saldırı sonrası tahliye koruması"
+        },
+        {
+          "pair": "AK+DH",
+          "role": "süreli savunma erişimi"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X09",
+      "tree": null,
+      "trees": [
+        "askeri",
+        "istihbarat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Operasyonel Aldatma",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "AT4",
+          "AK4"
+        ],
+        [
+          "SH4",
+          "SM4"
+        ]
+      ],
+      "d": "Gerçek Hedefi Ört, yasal bir harekât emrine en çok bir sahte tehdit ve bir gerçek takviye bağlar. Komuta tesisi 910 M/360 A, 18 ay, 36 E/ay. 120 E/55 ET ve 60 gün plan.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Gerçek Hedefi Ört, yasal bir harekât emrine en çok bir sahte tehdit ve bir gerçek takviye bağlar. Komuta tesisi 910 M/360 A, 18 ay, 36 E/ay. 120 E/55 ET ve 60 gün plan.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5058,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Gözlenebilir aldatma ve gerçek kuvvet",
+      "base": "Sinyal, keşif ve filo emirleri",
+      "risk": "Silahlı filoyu görünmez kılma veya rota sızıntısı",
+      "variants": [
+        {
+          "pair": "AT+SH",
+          "role": "sahte toplanma işareti"
+        },
+        {
+          "pair": "AT+SM",
+          "role": "teyitli kuşatma hedefi"
+        },
+        {
+          "pair": "AK+SH",
+          "role": "sensör pencereli savunma"
+        },
+        {
+          "pair": "AK+SM",
+          "role": "sabotaj sonrası geri dönüş"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X10",
+      "tree": null,
+      "trees": [
+        "bilim",
+        "insaat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Uç Ortam Medeniyeti",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "BB4",
+          "BE4",
+          "BS4"
+        ],
+        [
+          "IY4",
+          "IM4"
+        ]
+      ],
+      "d": "Uç Çevre Projesi doğal koloninin erişemediği çevrede yetkili bir fizik amaçlı tesis. 1.450 M/600 A/1.300 B, 24 ay, başlangıç 85 E/ay. Portal gerekiyorsa ayrı ve bedelli bir Portal Gemisi ister.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Uç Çevre Projesi doğal koloninin erişemediği çevrede yetkili bir fizik amaçlı tesis. 1.450 M/600 A/1.300 B, 24 ay, başlangıç 85 E/ay. Portal gerekiyorsa ayrı ve bedelli bir Portal Gemisi ister.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5059,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Uç çevrede araştırma ve yerleşim",
+      "base": "Habitat/şantiye ve özel saha",
+      "risk": "Aynı gezegende ikinci koloni veya kapı klonu",
+      "variants": [
+        {
+          "pair": "BB+IY",
+          "role": "uzak habitat ikmal deneyi"
+        },
+        {
+          "pair": "BB+IM",
+          "role": "uzak şantiye planı"
+        },
+        {
+          "pair": "BE+IY",
+          "role": "korumalı yaşam desteği"
+        },
+        {
+          "pair": "BE+IM",
+          "role": "reaktör şantiyesi"
+        },
+        {
+          "pair": "BS+IY",
+          "role": "sentetik bakım"
+        },
+        {
+          "pair": "BS+IM",
+          "role": "ağır gövde bakım partisi"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X11",
+      "tree": null,
+      "trees": [
+        "bilim",
+        "diplomasi"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Galaktik Teknoloji Güvencesi",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "BB4",
+          "BE4",
+          "BS4"
+        ],
+        [
+          "DA4",
+          "DH4"
+        ]
+      ],
+      "d": "Gözetimli Teknoloji Programı bir araştırma varlığının kabul, gözlem ve askıya alınma koşullarını yasal sözleşmeye bağlar. Merkez 900 M/400 B, 16 ay, 19 E, aktör başına 35 ET. Portal herkese açık kaldığından portala erişim sözleşme konusu olmaz.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Gözetimli Teknoloji Programı bir araştırma varlığının kabul, gözlem ve askıya alınma koşullarını yasal sözleşmeye bağlar. Merkez 900 M/400 B, 16 ay, 19 E, aktör başına 35 ET. Portal herkese açık kaldığından portala erişim sözleşme konusu olmaz.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5060,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Teknoloji varlığına süreli güvence",
+      "base": "Denetim penceresi ve imzalı protokol",
+      "risk": "Ortak portal erişimine tekel ve zorunlu oy",
+      "variants": [
+        {
+          "pair": "BB+DA",
+          "role": "hazırlık uyarısı"
+        },
+        {
+          "pair": "BB+DH",
+          "role": "tesis kullanım izni"
+        },
+        {
+          "pair": "BE+DA",
+          "role": "saha söküm denetimi"
+        },
+        {
+          "pair": "BE+DH",
+          "role": "sınır alanı kısıtı"
+        },
+        {
+          "pair": "BS+DA",
+          "role": "bakım izni"
+        },
+        {
+          "pair": "BS+DH",
+          "role": "bakım tedarik şartı"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X12",
+      "tree": null,
+      "trees": [
+        "bilim",
+        "istihbarat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "İmza ve Karşı İmza",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "BB4",
+          "BE4",
+          "BS4"
+        ],
+        [
+          "SH4",
+          "SM4"
+        ]
+      ],
+      "d": "İmza Penceresi Aç tek özel görevi, canlı yetkili tespit veya karşı tarama ile süreli olarak birleştirir. Proje 950 M/380 A/1.200 B, 18 ay, 39 E.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "İmza Penceresi Aç tek özel görevi, canlı yetkili tespit veya karşı tarama ile süreli olarak birleştirir. Proje 950 M/380 A/1.200 B, 18 ay, 39 E.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5061,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "İmza ve karşı tarama",
+      "base": "Gizlilik, sensör ve özel bilim varlığı",
+      "risk": "Gizli hedefi ham MP paketiyle açma",
+      "variants": [
+        {
+          "pair": "BB+SH",
+          "role": "iz kaybı önizlemesi"
+        },
+        {
+          "pair": "BB+SM",
+          "role": "iniş izi incelemesi"
+        },
+        {
+          "pair": "BE+SH",
+          "role": "geçici imza boşluğu"
+        },
+        {
+          "pair": "BE+SM",
+          "role": "alan kaydı ispatı"
+        },
+        {
+          "pair": "BS+SH",
+          "role": "keşif refakati"
+        },
+        {
+          "pair": "BS+SM",
+          "role": "bakım kaynak ispatı"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X13",
+      "tree": null,
+      "trees": [
+        "insaat",
+        "diplomasi"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Müşterek Yerleşke",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "IY4",
+          "IM4"
+        ],
+        [
+          "DA4",
+          "DH4"
+        ]
+      ],
+      "d": "Müşterek Yerleşke Antlaşması gerçek İnşaat Gemisi ile ev sahibi sistemde tesis, kullanım ve bakım paylarını ayırır. 930 M/360 A ve 40 E/ay, 20 ay, 55 ET/360 gün.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Müşterek Yerleşke Antlaşması gerçek İnşaat Gemisi ile ev sahibi sistemde tesis, kullanım ve bakım paylarını ayırır. 930 M/360 A ve 40 E/ay, 20 ay, 55 ET/360 gün.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5062,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Tesis kullanımı ve mülkiyet payı",
+      "base": "Şirket/pilot ruhsat ve fiziksel etap",
+      "risk": "Ruhsatın egemenlik ve askerî giriş vermesi",
+      "variants": [
+        {
+          "pair": "IY+DA",
+          "role": "ortak tarafsız yaşam desteği"
+        },
+        {
+          "pair": "IY+DH",
+          "role": "şartlı hizmet tesisi"
+        },
+        {
+          "pair": "IM+DA",
+          "role": "ortak onarım merkezi"
+        },
+        {
+          "pair": "IM+DH",
+          "role": "süreli üretim kapasitesi"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X14",
+      "tree": null,
+      "trees": [
+        "insaat",
+        "istihbarat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Dirençli Altyapı Ağı",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "IY4",
+          "IM4"
+        ],
+        [
+          "SH4",
+          "SM4"
+        ]
+      ],
+      "d": "Yedek Düğümü Bağla bir görünür tesis ve ayrı yetkili yedek. 1.120 M/410 A, 20 ay, 42 E. Etkinleştirme 110 E/30 ET, 90 gün.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Yedek Düğümü Bağla bir görünür tesis ve ayrı yetkili yedek. 1.120 M/410 A, 20 ay, 42 E. Etkinleştirme 110 E/30 ET, 90 gün.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5063,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Fiziksel yedek ile altyapı devamlılığı",
+      "base": "Yedek depo ve gizlilik görünümü",
+      "risk": "İki tesiste tek çıktıyı aynı anda almak",
+      "variants": [
+        {
+          "pair": "IY+SH",
+          "role": "korunan tahliye"
+        },
+        {
+          "pair": "IY+SM",
+          "role": "yaşam desteği denetimi"
+        },
+        {
+          "pair": "IM+SH",
+          "role": "yedek tersane koordinatı"
+        },
+        {
+          "pair": "IM+SM",
+          "role": "sabotaj sonrası doğrulanmış parça yönlendirme"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    },
+    {
+      "id": "X15",
+      "tree": null,
+      "trees": [
+        "diplomasi",
+        "istihbarat"
+      ],
+      "spec": null,
+      "kind": "sentez",
+      "n": "Gölge Konferansı",
+      "k": 360,
+      "ay": 24,
+      "req": [
+        [
+          "DA4",
+          "DH4"
+        ],
+        [
+          "SH4",
+          "SM4"
+        ]
+      ],
+      "d": "Kanıt ve Taviz Masası bir gerçek diplomatik çağrı ile onun kararından ayrı tutulan örtülü bilgi kaynağı. Merkez 980 M/220 A, 18 ay, 27 E/ay.",
+      "status": "Kilitli",
+      "requirement": "İki seçili ağacın kendi tamamlanmış zirvesi",
+      "actual": null,
+      "ui": "Katalog kilit nedeni; etkin emir yok",
+      "ai": "Motor yeteneği yok",
+      "natural": "Uygulanmamış",
+      "quality": "Kilit P1",
+      "asset": "V3 tasarımı",
+      "designTerms": "Kanıt ve Taviz Masası bir gerçek diplomatik çağrı ile onun kararından ayrı tutulan örtülü bilgi kaynağı. Merkez 980 M/220 A, 18 ay, 27 E/ay.",
+      "source": {
+        "file": "economy.js",
+        "catalogLine": 5064,
+        "engineLines": [
+          5142,
+          5269
+        ]
+      },
+      "theme": "Kanıt ve hakemli paket",
+      "base": "Gizli dosya ve açık imza",
+      "risk": "Zorla rıza ya da yetkisiz kanıt ifşası",
+      "variants": [
+        {
+          "pair": "DA+SH",
+          "role": "delil ile kolaylaştırma"
+        },
+        {
+          "pair": "DA+SM",
+          "role": "itiraza açık zarar arabuluculuğu"
+        },
+        {
+          "pair": "DH+SH",
+          "role": "gözlemci destekli yaptırım"
+        },
+        {
+          "pair": "DH+SM",
+          "role": "doğrulanabilen sözleşme ihlali"
+        }
+      ],
+      "acceptance": "Her varyant için gerçek girdi, rıza, karşı oyun ve Save8/MP; her iki yetkili zirve olmadan ret"
+    }
+  ]
+}

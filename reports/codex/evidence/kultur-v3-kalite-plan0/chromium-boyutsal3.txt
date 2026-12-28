@@ -1,0 +1,13 @@
+✓ 800x360 Q1 portal yokken tercih düğmesi yok; portal açılınca filo panelinde kapalı gelir, gerçek dokunuşla açılır
+✓ 800x360 Q2 haritadan verilen gerçek emir portallı rota kurar; panel bacakları, günleri ve varışı yazar; portal bacağı haritada kesik çizgi, taşma yok {"gun":[true,7,6.1176275976542405]}
+✓ 800x360 Q3 portal ucuna dokununca öteki uç haritada halkayla belirir; yolda tercih kapatılınca filo bacağı bitirir ve durduğu yeri söyler
+✓ 800x360 Q4 düzenli sözleşme formu ve teklif masası: portal tercihi kapalı gelir, gerçek dokunuşla açılınca süre kısalır ve portal bacağı yazar; gönderilen tek sefer gerçek konvoyla portaldan bir kez teslim edilir {"form":[34,5],"masa":[5,34]}
+✓ 800x360 Q5 hediye tercihi ve yoldaki konvoyun tercihi: düğmeler gerçek rotayı değiştirir, tekrar basış ikinci konvoy açmaz
+✓ 800x360 sayfa hatası yok
+✓ 844x390 Q1 portal yokken tercih düğmesi yok; portal açılınca filo panelinde kapalı gelir, gerçek dokunuşla açılır
+✓ 844x390 Q2 haritadan verilen gerçek emir portallı rota kurar; panel bacakları, günleri ve varışı yazar; portal bacağı haritada kesik çizgi, taşma yok {"gun":[true,7,6.1176275976542405]}
+✓ 844x390 Q3 portal ucuna dokununca öteki uç haritada halkayla belirir; yolda tercih kapatılınca filo bacağı bitirir ve durduğu yeri söyler
+✓ 844x390 Q4 düzenli sözleşme formu ve teklif masası: portal tercihi kapalı gelir, gerçek dokunuşla açılınca süre kısalır ve portal bacağı yazar; gönderilen tek sefer gerçek konvoyla portaldan bir kez teslim edilir {"form":[34,5],"masa":[5,34]}
+✓ 844x390 Q5 hediye tercihi ve yoldaki konvoyun tercihi: düğmeler gerçek rotayı değiştirir, tekrar basış ikinci konvoy açmaz
+✓ 844x390 sayfa hatası yok
+GEÇEN: 12 KALAN: 0

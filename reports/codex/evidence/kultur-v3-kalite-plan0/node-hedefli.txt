@@ -1,0 +1,371 @@
+
+### tests/kultur_v3_agaclar2_mp_test.js
+  ↳ 48 yol + 10 kardeş ret
+✓ L1 gerçek emirle iki yol: ikinci giriş ödenince öteki dört yolun 48 düğümü, uzmanlaşma ödenince kardeş dallar kapanır; benimseme bitince de aynı
+✓ L2 aynı anda gelen emirler: gün ilerlemeden art arda iki emir; ilki kabul, ikincisi iz bırakmaz; tekrar iletilen kabul bir kez öder; oyuncular birbirini etkilemez
+✓ L3 kötü emirler: bilinmeyen düğüm, eksik / bozuk sürüm, başka devlet, sentez ve ek alan reddedilir
+✓ L4 misafirin kendi dünyası her düğümde host ile aynı kararı ve nedeni verir; başka oyuncunun seçimi gitmez
+✓ L5 paket: bekleyen uzmanlaşma yeni host'ta kilidi korur ve aynı gün biter; bütünlüğü yeniden hesaplanmış üç yollu / iki uzmanlaşmalı paket reddedilir
+GEÇEN: 5 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_agaclar2_test.js
+  ↳ {"cift":15,"ret":2310}
+✓ K1 · ana yol sınırı: her giriş çifti (15); ikinci giriş ödenir ödenmez, benimseme bitmeden öteki dört yolun bütün düğümleri kapanır
+  ↳ {"EF0":5,"AT0":5,"AK0":5,"BE0":10,"BS0":10,"IY0":5,"IM0":5,"SM0":5}
+✓ K2 · uzmanlaşma kilidi: açık sekiz kökün her biri ödenir ödenmez kardeş dalların bütün düğümleri kapanır; bitince ve yüklemeden sonra da kapalı
+✓ K3 · aynı anda gelen emirler: son yol yuvasına iki giriş ve iki kardeş kök; biri kabul, öteki iz bırakmaz; sıra ters çevrilince sonuç da döner
+✓ K4 · üretilmiş dünyada bekleyen benimseme kaydedilip yüklenir: 8 ay N = R (Save8 + RNG); kilit ve bitiş günü aynı
+✓ K5 · bozuk kayıt: üçüncü yol, kardeş dal, aynı yolda iki iş, sentez ve kilitli düğüm reddedilir; açık dünya değişmez
+  ↳ {"path":53,"spec":10}
+✓ K6 · sentez (şema düzeyi, bütün düğümler test için açık): öncesinde, sürerken ve sonrasında üçüncü yol ile kardeş dal kapalı; koşulsuz sentez kaydı reddedilir
+✓ K7 · benimseme sürerken elenen devlet: ödenen seçim kalır, kayıt yüklenir ve kültür alamaz
+  ↳ {"n":100,"m":47,"log":[[7,"A0"],[13,"I0"],[13,{"path":["E0","B0","D0","S0"]}],[22,"A1"],[34,"AK0"],[34,"spec"]],"k":91,"denge":true,"son":{"path":["E0","B0","D0","S0"],"spec":["AT0","AT1"],"unavailable":["X07"]},"kayit":null}
+✓ K8 · doğal birikim: üretilmiş 100 sistemlik galakside hediye puansız iki yol ve uzmanlaşma; sonra puan yetse de üçüncü yol ve kardeş dal kapalı
+  ↳ {"dogalBuyume60Ay":3}
+✓ H1 · habitat: 340 Mineral, 90 Alaşım; başlangıç sınırı 5 ve 60 ay hesabı değiştirmez; ek enerji gideri yok; montaj 5 nüfusta durur, daireyle 10
+✓ H2 · eski habitatta 7 nüfus silinmez ve taşınmaz; daire 10 yapar; daire düşünce 10 nüfus kalır; kayıt aynı sürer
+✓ H3 · kültür kapalı dünyada habitat sınırı eskisi gibi 7 (#134 eşitliği)
+GEÇEN: 11 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_agaclar3_mp_test.js
+✓ M1 · misafir önerir, host ve öteki misafir ayrı ayrı yanıtlar; yetkisiz ve bozuk emir iz bırakmaz; antlaşma üç çiftte birlikte doğar
+✓ M2 · gizlilik: bekleyen öneri, paylaşılan inceleme ve sahte iz yalnız yetkili oyuncunun aynasında; misafir numarası doğru
+✓ M3 · paket: bekleyen öneri, teminat ve hipotez yeni host'ta aynı biter; Save8 ve RNG eşit; toplam Etki korunur
+✓ M4 · warp: misafir emri host kuralından geçer, misafir bedeli host ile aynı; yoldaki filoyu yalnız en yakın sistemi gören görür, uçları ve hedefi öğrenemez
+✓ M5 · sessiz filo: algılamayan oyuncunun aynasında, MP görünümünde ve host haritasında hiç yok; açılınca görünür; röle kaydında temassız devlet gizli; olmayan ve görülmeyen filo aynı yanıtı alır
+GEÇEN: 5 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_agaclar3_test.js
+  ↳ {"cor":10,"buz":10,"vol":10,"tok":10,"gaz":10,"bzd":10}
+✓ H1 · habitat her yaşanmaz gezegende (gaz devi dahil) aynı hızla büyür; ek enerji gideri yok; 5 sınırında durur
+  ↳ {"tok":1.3281,"ac":1.007839216389189,"istikrar":[0.33202499999999996,0.133975]}
+✓ H2 · mevcut büyüme kuralları geçerli: kriz durdurur, düşük istikrar ve gıda darlığı yavaşlatır; daire 10 yapar; kapalı dünyada eski kural
+✓ D1 · Ortak Gündem: iki ayrı insan yanıtı, üç çift birlikte imzalanır; biri reddederse hiç antlaşma doğmaz; elçi masada sayılır
+✓ D1b · AI imzacı mevcut teklif değerlendirmesiyle yanıtlar: istekliyse 10 günde imzalar, isteksizse süre dolunca kapanır; RNG aynı
+  ↳ {"savasYok":"Tarafı olmadığın, bildiğin bir savaş seç","biliniyor":1,"taraf":"Tarafı olmadığın, bildiğin bir savaş seç","statuko":true,"bedel":{"etk":30},"sira":true,"kalan":["masa"],"bitti":true,"harc":30,"kapandi":true,"salon":"Çalışan Konferans Salonu gerekli","kon":{"etk":50},"erken":[true,true],"son":[false,false]}
+✓ DA0 / DA2 · arabulucu savaşın tarafı olamaz; iki rıza barışı mevcut deftere yazar; konferansta bütün çiftler birlikte biter
+✓ DA1 · güvence: iki taraf 30 Etki yatırır; saldıranın teminatı ötekine geçer, süre dolunca ve taraf elenince geri döner; toplam Etki korunur
+✓ DA3 / DH0 / DH1 / DH2 · transit ve ambargo ayrı madde; şartlı teklif mevcut kapıdan; yaptırımda her müttefik bağımsız; ültimatom yalnız istenen sözleşmeyi değiştirir
+✓ DK · bekleyen masa kaydı: gidiş-dönüş aynı, bozuk imzacı / yanıt / madde reddedilir
+✓ SM2 · yalnız gerçek sahte bayrak izi yayılır; üçüncü devletlerin ilişkisi 8 düşer, iz çürürse geri gelir; mağdurun dosyasında çelişki; haber faili açıklamaz
+✓ S1b · inceleme yalnız adı verilen devlete açılır; tarihli; tekrar ve sahibine paylaşım reddedilir
+✓ ET0 · kira: gemi limanda beklerken ev sahibi onaylar; 360 gün; 13. sözleşme yalnız o limandan; gemi giderse ya da ev sahibi kapatırsa biter; savaşta donar
+✓ ET1 · heyet: 200 Mineral, onaysız kapanırsa geri gelir; gemi serbest, ayda 8 Enerji, en çok iki; enerji yoksa ofis kapanır
+✓ ET2 · eski bekleyen fuar kaydı: ödenmiş bedel korunur, iki gerçek sefer biter; yeni fuar açılmaz
+  ↳ {"args":[0,"yiy","min",50,40],"bedel":{},"erken":[0,true,true],"baska":"Öneri artık açık değil","cift":"Bu kira için bir aylık tedarik önerisi bekliyor","tekrar":"Öneri artık açık değil","yolda":[40,0],"mal":[-120,150],"son":[1,6,0,0,true]}
+✓ ET2 · aylık tedarik: Konsey ve borsa kapalıyken ikili rıza, gerçek yükleme ve üç teslimat
+✓ ET2 · kapasite, pakt ve onay sırasında savaş kapıları
+  ↳ {"next":[0,"yiy","min",28,22],"ret":"Ticaret Temsilcisi limandan ayrıldı.","act":1,"ask":0}
+✓ ET2 · önceki sözleşme hat kapasitesini azaltır; gemi kaybından sonra pending imza uygulanamaz
+✓ ET2 · bekleyen imza ve yoldaki yeni sözleşme yüklenir; N/R/R2 yük/id/stok ve RNG eşit
+✓ ET3 · teminat: iki taraf 30 Etki; gerçek konvoy kaybında gönderenden alıcıya 10; süre ya da sözleşme bitince kalan döner; toplam Etki sabit
+  ↳ {"yorunge":[107.88352019812166,215.76704039624332],"kalkan":[3.7570499999999996,7.514099999999999]}
+✓ AT1 · yük gerçek muharebede tek yapıya, donanmanın yörüngeye ulaşan ateşi kadar ek hasar verir; bir kez; gemi ya da hedef yoksa yük geri gelir
+✓ AT3 · Geçici Depo: yalnız fetihten önceki gerçek kuşatmada ikmal; ayda 10 Enerji; 90 gün; A1 stokuyla toplanmaz ve onu harcamaz; kuşatma kalkınca düşer
+  ↳ {"hasar":160.81600000000003,"tavan":160.816}
+✓ AK1 · canlı görüş, gerçek savaş ve destekleyecek savunma şart; 15 gün; ham hasar bir turluk savunma ateşinin üçte birini aşmaz; görüş / barış / hareket atışı durdurur; bedel yalnız atışta
+✓ AK2 · ikinci sıçrama yalnız aradaki çalışan kendi rölesiyle; yıldız kapısı sayılmaz; 95 Enerji ve 22 Alaşım; hedef başına en çok iki top
+✓ BE3 · perde yalnız kendi sisteminde, yalnız etkin günlerde Alan Yayıcısını siler; özel materyal kapalıysa kilitli
+  ↳ {"q":1.5,"bedel":93,"gun":18}
+✓ BB0 · araştırma kapısı, bedel ve süre tasarımdaki gibi; yol sistemsizdir; varışta 12 gün %20; düzenli hattan hızlı değil
+✓ BB0 · sınır: izinsiz ülkeye kalkış ve iniş yok, izin yolda kalkarsa filo döner, bedel gelmez; düşmana iniş gerçek muharebe; bölme cezayı silmez; kayıt aynı günde aynı yerde sürer
+✓ BB1 · ölçüm 15 gün canlı görüş ister, düşman savunması bozar; geçerli ölçüm 60 gün görüşsüz kalkış açar
+✓ BB3 · yalnız BB0 ister; 950 bilim; menzil 2,5 D ya da enerji katsayısı −%15, ikisi birlikte değil
+  ↳ {"hasar":132}
+✓ BS1 · iki sıçrama, canlı görüş, savaş ve ara sistem erişimi şart; 40+8 bir kez; hasar 6×22; dönüş ve hazırlık bitmeden yeni dalga yok; hedef kaçarsa hasar yok
+  ↳ {"yalin":132,"nokta":88,"muhafiz":[0,36,12,6]}
+✓ BS3 · muhafız ilk altı yükü önler, bedel yük başına 6+2; ikinci dalga doyurur; nokta savunması iki yük; ayrılan muhafız önlemez; önlenen yük saldırana ödetilir
+✓ BS1 / BS3 · bozuk kayıt reddi ve kayıt sonrası aynı çarpma
+✓ SH0 · yalnız Sızma Gemisi filosu; 25 + ayda 8; iki sıçramadan yakın sensör, filo ya da kendi sistemi yakalar; bulutsu, bölme ve ödenmeyen bakım kuralları
+✓ SH1 · röle yalnız sahipsiz / müttefik sistemde; canlı görüş vermez; geçişi tarihiyle yazar, sessiz filoyu yazmaz; devriye 10 günde söndürür
+✓ SH2 · darbe yakalama eşiğini üçe çıkarır, bastırma bire indirir; ikisi aynı anda sürmez; bedel, süre ve savaş şartı; SH3 kilitli
+GEÇEN: 33 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_agaclar_mp_test.js
+✓ A1 cultureOp: bozuk biçim, bilinmeyen komut, benimsenmemiş düğüm ve başkasının tesisi reddedilir; bedel bir kez, aynı cid tek etki
+✓ A2 ayna: işler ve olay defteri yalnız sahibinde; hedef devlet kimliği misafirin sırasına çevrilir; duran tesis yalnız sahibine
+✓ A3 insan mağdur: limanı 45 gün durur, kendi bildiriminde fail yok; B sonucu kendi listesinde görür; host kartına düşmez
+✓ A4 paket gidiş-dönüş: işler, duran tesis ve ödül defteri birebir; iki dünya aynı sürer; bozuk iş reddedilir
+✓ A5 kapalı dünya: komut reddedilir, Save8 ve RNG değişmez
+GEÇEN: 5 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_agaclar_test.js
+  ↳ {"acik":63,"kilitli":29}
+✓ P0-1 · her düğüm ya açık ya da nedeni yazılı kilitli; kilitlinin bağımlısı da kilitli; ret iz bırakmaz
+  ↳ {"D0":["Muhteşem Xel'Naga Otoritesi","Savaşta · barış için iki tarafın imzası gerekir"],"A0":["Birinci","Orrnex · ikmal %100 · ikmal noktasında"]}
+✓ P0-2 · salt okunur girişler (E0, A0, B0, D0, S0) gerçek veriyi gösterir, dünyaya ve RNG'ye dokunmaz
+✓ P0-3 · olay ödülleri: yalnız gerçek araştırma, olgun kolonide biten bina ve ilk uzay yapısı; anahtar bir kez, ay tavanı 8
+✓ E1 · yedek uç: asıl liman düşünce yalnız kendi ucu değişir; tek ödeme; geçersiz uç reddedilir; sefer yedekten teslim edilir
+✓ EF0 · Üretim Taahhüdü yalnız gerçek aylık net üretimi ayırır; sefer çıkınca biter, kapanınca mal döner; toplam korunur
+  ↳ {"enerji":14.399999999999999}
+✓ EF1 · vardiya: yalnız enerji krizinde seçili koloninin laboratuvarı durur ve enerji harcamaz; sanayi ve net tablo aynı kuralı okur
+✓ EF2 · döküm: girdi bir kez, 90 gün sonra tek teslim; çatışmada bekler; tesis düşerse parti yitirilir
+✓ EF3 · rezerv: ayda en çok 120, bir kez geri açılır, harcanabilir stokta görünmez; saha düşerse kaybolur; kayıt bozulursa reddedilir
+✓ IY2 · acil stok: türün tükettiği kaynak ayrı depoda; tek açılış; abluka ve düğüm kaybı
+✓ IY3 · Yaşam Dairesi: habitat sınırı 5 → 10 ve bir yuva; yalnız bir habitat; daire düşerse geri döner
+✓ IM0 · zincir etüdü iki ayrı hedefi doğrular; haddehane, kolektör ve havuz yalnız etütlü hedefe; hedef bitince tüketilir
+✓ IM1 · proje parçası: gemideki parça sonraki yapıyı, gövde parçası sonraki siparişi 12 Alaşım ucuzlatır ve bir kez tüketilir
+✓ IM2 · güç tahsisi enerji yaratmaz: ay başında ayrılır, yerel komutta harcanır, artanı döner
+✓ IM3 · gemi havuzu: ağır sipariş ek yuvada; tersane yuvası boşalır; ablukada durur, tesis düşerse olağan sıraya döner
+  ↳ {"gun":39,"kalan":66.4}
+✓ A1 · yedek kargo fiziksel yol alır; ulaşmadan ikmal yok; ulaşınca ikmal düğümü, filo bakımıyla tükenir; pusuda kaybolur
+  ↳ {"oncusuz_ay":6,"oncu_garnizon":3.2}
+✓ AT0 · öncü grubu: ordu yokken son direniş korunur, 18 ay sınırı işlemez; öncüsüz aynı kuşatmada koloni bombardımanla düşer
+  ↳ {"plan":3.135451505016718,"fark":0}
+✓ AT2 · zamanlanmış harekât: farklı uzaklıktaki iki filo aynı günlerde varır; yetkisiz filo ve 90 gün üstü yol reddedilir
+✓ AK0 + AK3 · bölgesel savunma: istasyondaki boş filo kendiliğinden bağlanır; istasyon düşünce emir durur; yedek komutan 45 gün sürdürür
+✓ B1 · saha deneyi: gemi istasyonda 30 gün kalmalı; ayrılırsa rapor yok; rapor tek ve tarihli
+✓ BE0 · alan ölçümü gerçek bilim gelirini emer, kamusal araştırma o ay ilerlemez; 1550 bilimde biter, artan bilim dallara döner
+  ↳ {"normal":4,"yayicili":1.3333333333333335}
+✓ BE1 + BE2 · alan yükü gerçek stratejik malzeme ister; yayıcı düşman kolonisinin aylık kalkan toparlanmasını etkin gün oranında keser
+✓ BS0 · sentetik montaj: tek ödeme, 90 gün, nüfus sınırı; sentetik birim yiyecek yerine enerji tüketir; hedef nüfus kendiliğinden başlatır
+✓ BS2 · nanobot bakımı: ayda en çok 100 gövde, gerçek malzeme; malzeme bitince kısmi; yalnız aynı sistem ve kendi filosu
+  ↳ {"gorus":"Şu an gördüğün, tanıdığın bir devletin sistemini seç"}
+✓ S1 · inceleme boş ajan, büro ve canlı görüş ister; ajan 60 gün bağlanır; tarihli tesis kaydı bırakır
+✓ SM0 + SM1 · ağ ve tesis aksatma: liman 45 gün gerçek liman sayılmaz, tersane durur; yakalanma, ilişki ve mağdur kaydı runOp zinciriyle aynı
+✓ SM3 · soruşturma en eski çözülmemiş izi açar ve sahte kanıtı işaretler; yerleştireni söylemez
+GEÇEN: 26 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal1_mp_test.js
+✓ H1 · misafir: host önizlemesi mesafe, süre, bedel, kapasite verir; teklif → host onayı → tek yükleme, tek teslim
+✓ H2 · sahte ya da yetkisiz emir iz bırakmaz: BB2 olmayan C, yabancı çıkış, bilinmeyen liman, bozuk dim, eklenmiş bedel / süre, aşırı yük, karşı taraf adına istek
+✓ H3 · hediye ve ayna: misafir hediyesi hat dışı gider; ekran kutusu host yanıtını bekler; üçüncü taraf ne konvoyu ne bedeli görür; C'nin ekranında seçenek yok
+✓ H4 · paket: yoldaki boyutsal yük yeni host'ta aynı günde, aynı stokla biter; bozuk konvoy paketi reddedilir
+GEÇEN: 4 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal1_test.js
+  ↳ {"boyutsal":{"gun":29,"durum":"delivered","enerji":-50,"gonderen":-80,"alan":80},"normal":{"gun":45,"durum":"delivered","enerji":0,"gonderen":-80,"alan":80}}
+✓ BL1 · açık BB2: 2 D uzağa 80 maden 24 gün seyirle bir kez iner; 8 D normal hat 40 gün; bedel 50 Enerji bir kez; hiperyol grafiği aynı
+✓ BL2 · kilit, Warp Drive, Navigasyon Merkezi, menzil, liman, tanımadığın hat ve bozuk madde reddedilir; hiçbiri iz bırakmaz
+  ↳ {"hatsiz":{"gun":29,"durum":"delivered","enerji":-50,"gonderen":-80,"alan":80},"yakin":[14,28]}
+✓ BL3 · normal hat olmasa da yasal uçlarla gider; yakın normal hat daha hızlı ve enerjisiz görünür
+  ↳ {"bekle":["Boyutsal sevkiyat için enerji yetersiz; yük depoda",10,0,0],"cik":[10,-80,1],"tek":10,"tekrar":"Bu sevkiyat zaten imzalandı","imza":true,"pay":["Son 30 günlük rota kapasitesi dolu; yük depoda bekliyor",0],"sonra":1}
+✓ BL4 · enerji ve kapasite gerçek stoktan: yetmezse imza yok; imzadan sonra biterse yük çıkmaz, ödeme alınmaz; hat payı ikinci yükle aşılamaz; enerji yükü bedelle toplanır
+  ↳ {"min":-40,"ene":-40,"yiy":-40,"ala":-40,"tuk":-40,"nul":-40,"aet":-40}
+✓ BL5 · mallar: beş normal mal ve açık özel materyalde Nulllit / Aetherium gider; özel materyal kapalıyken gitmez
+  ↳ {"ab":{"bekle":["blocked",true,0],"v":["delivered","Varış limanına ulaştı",0,80,4950]},"kay":["destroyed","Orrdex limanı çatışma ya da abluka altında · 180 gün sonra kargo kaybedildi",0,0,4950],"sav":["destroyed","Savaş nedeniyle ticaret kapalı · 180 gün sonra kargo kaybedildi",0,0,4950],"yag":["raided","Gerçek kargonun %40’ı ele geçirildi; kalanı imha edildi",0,0,4950]}
+✓ BL6 · yolda kayıp gerçektir: yakın düşman saldırısı yükün yüzde 40 kadarını alır, kalanı yok eder; varış ablukası bekletir, 180 günde kaybettirir; açılırsa tek teslim
+  ↳ {"once":["delivered","Varış limanına ulaştı",3,80,0],"baska":["delivered","Varış limanına ulaştı",4,80,0],"yok":["destroyed","Liman erişimi kapalı · Orrdex · açık alternatif yok · 180 gün sonra kargo kaybedildi",3,0,24],"iptal":[true,0,0,0]}
+✓ BL7 · liman kaybı ve el değiştirme: kalkmadan önce bekler; yolda liman yok olursa alıcının başka limanına normal hatla devam eder, yoksa kaybolur; izinsiz üçüncü sahibe inmez
+  ↳ {"s":true,"yol":[0,24],"var":[true,"delivered"],"takas":[20,40,[false,true]]}
+✓ BL8 · hediye: aynı kargo yolu, ilişki yalnız varışta; takasta karşı mal normal hattan gider
+✓ BL9 · kayıt: hazırlık, seyir, varış ve bitişte N=R=R2; bozuk ya da sahte kayıt reddedilir
+✓ BL10 · normal ticarete etkisi yok: BB2 benimsemek olağan konvoyun yolunu, süresini, bedelini ve RNG sırasını değiştirmez
+GEÇEN: 10 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal2_mp_test.js
+✓ PM1 · misafir hazırlığı: önizleme host kurallarıyla aynı, 45 günü host sayar, aynı emir ikinci iş açmaz, tek tüketim ve tek portal
+✓ PM2 · sahte ya da yetkisiz emir iz bırakmaz: başkasının gemisi, kültürsüz açma, bilinmeyen çıkış, bozuk argüman, açılmamış portal, başkasının hazırlığını iptal
+✓ PM3 · gizlilik: C yalnız iki ucu ve kalan günü bilir; açan devlet, gemi, sistemin gezegeni ve keşfi gelmez; açılınca iki uç ve portal kimliği gelir
+✓ PM4 · kültürsüz C: sivil filo geçer (1 gün, tek varış); silahlı filo sahip izni olmadan giremez, izinle ya da sahipsiz uca geçer; B dönüşte aynı portalı kullanır
+✓ PM5 · paket: süren hazırlık, açık portal ve yoldaki geçiş yeni host'ta aynı biter; sahte portal taşıyan paket reddedilir
+GEÇEN: 5 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal2_test.js
+  ↳ {"warp":true,"puan":300,"puanSonra":0,"ay":18,"bedel":{"min":3600,"ene":6000,"ala":2400},"gun":300,"uretim":300,"yer":0,"ac":{},"erken":[],"sonra":[[[1,0,40]],false,0]}
+✓ PT1 · gerçek yol: BB4 puanla 18 ayda benimsenir, gemi tersanede 300 günde bir kez ödenir, portal ek bedelsiz açılır
+✓ PT2 · kilitler ve iki bedel: BB1 + BB2 ister, BB3 istemez; Warp Drive ve Navigasyon Merkezi olmadan üretilmez; özel materyal açıkken Nulllit ve Aether zorunlu
+✓ PT3 · açılış: iki uç aynı adımda, gemi bir kez harcanır, yanındaki filo gemileri kalır; aynı ve ters çift yeniden açılmaz; hat, D ve rota değişmez
+✓ PT4 · iki devlet aynı bağlantıyı ters yönlerden hazırlar: ilk biten açar, ötekinin gemisi durur ve başka hedefe gidebilir
+✓ PT5 · iptal, ayrılma, bölme, birleştirme, gemi kaybı ve iznin bitmesi hazırlığı durdurur; gemi (varsa) kalır, portal açılmaz; çatışma sayacı bekletir
+✓ PT6 · kalıcılık: kurucu elenir, kültürü silinir; portal durur, kapatma komutu yoktur, başka devlet geçer; aynı sistemden dokuz portal çıkar
+✓ PT7 · elle geçiş: kültürsüz, dost, tarafsız ve düşman filo olağan kuralla 1 günde iki yönde geçer; bedel yok, kendiliğinden giriş ve geri sekme yok
+  ↳ ["Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Filo bu portalın ucunda değil","Kendi filonu seç","Kendi filonu seç","Filo çatışma bölgesinde","Filo çatışma bölgesinde","Filonun süren bir işi var","Filonun süren bir işi var","Filonun süren bir işi var","Filo portal hazırlığında","Filo yolda"]
+✓ PT8 · geçersiz geçiş iz bırakmaz: uzak filo, sahte portal, başkasının filosu, yolda, çatışmada, hazırlıkta, işi olan; yolda bölünmez, emir çıkıştan sürer
+✓ PT9 · çıkışta düşman filosu: olağan varış ve gerçek muharebe başlar; filo geri dönmez
+✓ PT10 · kayıt: hazırlık, iptal, açılış, geçiş ve varış anında N = R = R2; tek tüketim ve tek varış; portal olmayan kayıtta alan yazılmaz
+✓ PT11 · bozuk kayıt reddi: kapalı kültür, boş / fazla alanlı liste, sahte uç, ters sıra, çift bağlantı, ileri tarih, sahte geçiş ve hazırlık
+  ↳ {"ulu":{"sistem":100,"D":14.7,"portal":1,"ayni":true,"kayit":null},"s500":{"sistem":500,"D":34.3,"portal":1,"ayni":true,"kayit":null}}
+✓ PT12 · 100 ve 500 sistemde mesafe sınırı yok; portal otomatik rotaya, ikmale, ticaret hattına ve AI hedefine girmez
+GEÇEN: 12 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal3_ai_test.js
+  ↳ {"eta":[130,1],"siparis":30,"gemi":360,"acik":420}
+✓ A1 · tam zincir: AI kendi ay turunda sipariş verir (bedel bir kez), gemi 300 günde üretilir, 45 gün hazırlık, portal açılır, gemi tükenir; ardından aynı çifti yeniden kurmaz ve AI filosu portaldan geçer
+✓ A2 · kurmama kararları: BB4 yok, Warp Drive yok, Navigasyon Merkezi yok, düşük stok, yararsız (yakın) hedef, başkentte tehdit, zaten kuyrukta, zaten portal, yakında başka hazırlık, özel materyal yok; ret stoğa dokunmaz
+✓ A3 · açma anı: çıkış izni kapanırsa ya da yarar kalmazsa gemi bekler, harcanmaz; izin gelince açar; gemi yabancı yerdeyse eve döner
+  ↳ {"zayif":[129,0,true],"guclu":[120,3202,false]}
+✓ A4 · risk: çıkışın yanındaki daha güçlü düşman aynı kapıdan başkente yaklaşıyorsa risk faydayı aşar ve AI kurmaz; düşman zayıfken kurar
+  ↳ {"hat":[13,130],"portal":[1,1],"sevk":1,"yakin":[37],"bilinmez":null,"kapali":null,"kriz":false,"vahsi":[false],"insan":false}
+✓ A5 · kullanım: AI rotası yalnız bilinen, girilebilen ve daha kısa portalı seçer; bilinmeyen çıkış, kapalı sınır ve yakın hedef hatta kalır; savaş erişimi, sevkiyat ve ikmale dönüş aynı kenarı görür; kriz tarafı kullanmaz
+✓ A6 · kurucu elenir: portal kalır, öteki AI kullanır, kuyruk ve hazırlık iz bırakmaz; süren işler kayıtta N = R (sipariş, üretim, hazırlık ortasında)
+GEÇEN: 6 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal3_davet_test.js
+PASS D1 9, 17 ve 24 aday tek komutta: hiçbir aday sessizce düşmez, her adaya bir sonuç; eski 8 sınırı yok
+PASS D2 karma liste (normal, paktlı, işaretsiz paktlı, ittifaklı, temassız, bekleyen): her satır kendi gerekçesiyle; liste sırası korunur; tekrar gönderim ikinci teklif açmaz
+PASS D3 16'dan çok canlı kayıt: hiçbiri budanmaz, Save8 gidiş dönüşü bayt eşit; geçmiş (ret) satırı eklenince yalnız geçmiş düşer
+PASS D4 8'den çok gerçek kabul: 12 ön taahhüt kaydedilir, yüklenir, tek son onayda hepsi savaşa girer, bedel bir kez
+PASS D5 toplam vaat stoğu aşarsa hiçbiri gitmez, boş hazırlık kalmaz; çok sayıda yetmeyen katılımcı son onayda tek tek ve gerekçeyle dışarıda kalır
+PASS D6 eski sürüm sınırı: 16 ve altı davet / 8 ve altı kabul PR #143'te açılır ve bayt eşittir; üstü eski sürümde bozulmadan reddedilir
+PASS D7 onay ekranı: 24 aday tek listede, tek tek çıkarılır; liste değişince yeni / riskli aday kendiliğinden seçilmez, neden yazılır
+PASS D8 kısa metin paketi: 62 aday × 6 öğe misafir çerçevesine sığar, birebir açılır; bozuk metin reddedilir
+PASS D9 MP misafir: 22 adaylık davet (uzun liste kısa metinle), aday başına tek sonuç, insanlara tek bekleyen teklif; aşan toplam ve bozuk biçim reddi yan etkisiz
+PASS D10 MP süren cephe: tek salt okuma bütün adayları verir; 22 adaya tek komut, host aday başına ayrı karar; taraf olmayan / yabancı cephe / aşan vaat reddi
+GEÇEN: 10 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal3_konvoy_test.js
+  ↳ {"hat":44,"portal":35.5,"hatsiz":5}
+✓ K1 · tek sefer: tercih kapalıyken portal varken de hat (44 gün); açıkken 0-1 ⇢ 2-3 = 35 gün, konvoy girişte durur, 1 gün portalda; mal bir kez iner; hat graf ve hacim aynı
+  ↳ {"hat":{"n":10,"ok":10,"gun":[43],"yol":["0,1,2,3","3,2,1,0"],"d":[-100,100,100,-100]},"portal":{"n":12,"ok":12,"gun":[34],"yol":["0,1,2,3","3,2,1,0"],"d":[-120,120,120,-120]}}
+✓ K2 · düzenli sözleşme: iki yön ayrı yük, her sefer bir teslim; iki bacak da portaldan; toplamlar uyuşur; hediye aynı yoldan ve yalnız varışta iner
+✓ K3 · tercih değişikliği gerçek yola yansır: yalnız gönderen, tekrar yok; hazırlıkta / yolda açılır, kapatınca hatla döner; hatsız konvoy portallı yolunda kalır; portal içindeyken bacak biter
+✓ K4 · engel: çıkışta abluka → hatla sapma ya da güvenli bekleme, 180 günde tek kayıp, açılınca tek teslim; savaşan sahip, ambargo, tanınmayan çıkış ve hat kapasitesi eski kuralla reddeder; portal içindeki yük yağmalanamaz
+✓ K5 · bozuk ya da çelişen tercih reddedilir ve iz bırakmaz; kayıt: yolda / portal içinde N = R, bozuk alan yüklenmez
+  ↳ {"yok":["3,2,1,0",40],"ai":["3,2,1,0",31],"insan":40,"iki":"3,6,0","dog":"3,0","kendi":"0,1,2,3","kriz":false,"sevk":["0:43:false","1:34:false","0:14:false","1:14:false"]}
+✓ K6 · AI politikası: alan yazılmadan kısa yolu seçer, uzun portalı seçmez; insan ortağın bacağı hatta kalır; portal yokken AI ve insan rotası aynı; aylık AI teklifi portal süresiyle hesaplanır
+  ↳ {"yol":678,"yok":122,"portalli":153,"cok":34,"fark":[]}
+✓ K8 · ağırlıklı referans arayıcı (basit yolların tamamı, limanda sıfırlanan 5 sıçrama): 400 rastgele grafik × tercih açık / kapalı, döngü, kısa hatlı uzak uçlar, çoklu portal; gün eşit
+✓ K7 · eski sürüm (#143): yoldaki portal tercihli konvoy yüklenir; girişte hatla devam edip bir kez teslim eder
+GEÇEN: 8 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_boyutsal3_rota_test.js
+  ↳ {"gun":[31.5,8,7.1]}
+✓ R1 · varsayılan kapalı: açık portal rotayı değiştirmez, alan yazılmaz; açılınca rota kısalır, elle geçiş her iki durumda çalışır; hat listesi değişmez
+  ↳ {"buyuk:1":[4,4],"buyuk:10":[14,21],"buyuk:50":[13,26],"s500:1":[0,0],"s500:10":[10,21],"s500:50":[12,60]}
+✓ R2 · en iyi yol: 100 / 500 sistem × 1 / 10 / 50 portal; findPath bedeli bağımsız Bellman-Ford başvurusuyla eşit, döngü yok, aynı girdi aynı yol; tercihsiz filo portalsız dünyayla aynı
+✓ R3 · çok portallı rota, sıraya ekleme, yolda yeni hedef ve durdurma: her bacak gerçek 1 gün, filo tek kopya, varış olağan
+✓ R4 · tercihi yolda değiştirmek filoyu çoğaltmaz / kaybetmez: bacak biter, kalan portallar hatla değişir, yol yoksa güvenli durur; açınca tek hedefli emir kısalır, elle çizilmiş yol korunur
+  ↳ 3
+✓ R5 · geçiş anında yeniden denetim: izin kapanırsa başka açık yol, yoksa girişte bekleme + neden; savaşta düşman ucu yasal; çatışma bölgesinden girilmez; sivil izinsiz geçer; çıkıştaki düşman filosuyla olağan muharebe
+✓ R6 · kültürsüz devlet de tercih açar ve portallı rota izler; kayıt: girişte, yolda ve çok bacak arasında N = R = R2; bozuk tercih reddedilir
+  ↳ {"sevk":[1,8]}
+✓ R7 · otomasyon: keşif, savunma görevi ve güvenli sevkiyat yalnız filonun kendi tercihiyle portal kullanır; ikmal uzak uca portaldan ulaşmaz
+✓ R8 · önbellek: ticaret rotaları portalı hiç görmez (portal öncesi / sonrası aynı); uç listesi yeni portalda ve yüklemede yenilenir; fiziksel hat kısaysa hat kullanılır
+  ↳ [[true,"19"],[true,"19"]]
+✓ R9 · eski sürüm sınırı: tercihli ve portallı yoldaki kayıt #143'te açılır; filo kaybolmaz, bilinmeyen bacakta hatla sürer ya da durur
+GEÇEN: 9 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_cekirdek_mp_test.js
+✓ M1 kültür ayarı yalnız true kabul edilir, dünyaya ve lobi görünümüne geçer
+✓ M2 satın alma: aktör kendi devleti, yetersiz puan / uygulanmamış / bayat / tekrar tek etki
+✓ M3 Modül, etüt ve habitat: yalnız kendi gemisi / kendi ilerlemesi; kapı gerekçesi host'tan; görünmeyen sistem ipucu vermez
+✓ M4 ayna: sahibinde tam ilerleme ve Modül; C aynasında kültür ve Modül izi yok; host kültürü sızmaz
+✓ M5 tamamlanma ve seçilebilir bildirimi uzak insanın kendi listesine bir kez düşer; host kartına düşmez
+✓ M6 paket gidiş-dönüş birebir; iş iki dünyada aynı biter; bozuk kültür ve ayar uyuşmazlığı reddedilir
+✓ M7 kapalı dünya: ayar, paket ve aynada alan yok; üç komut da reddedilir, Save8 değişmez
+GEÇEN: 7 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_cekirdek_test.js
+  ↳ {"live":["E0","E1","ET0","ET1","ET2","ET3","EF0","EF1","EF2","EF3","A0","A1","AT0","AT1","AT2","AT3","AK0","AK1","AK2","AK3","B0","B1","BB0","BB1","BB2","BB3","BB4","BE0","BE1","BE2","BE3","BS0","BS1","BS2","BS3","I0","I1","IY0","IY1","IY2","IY3","IM0","IM1","IM2","IM3","D0","D1","DA0","DA1","DA2","DA3","DH0","DH1","DH2","S0","S1","SH0","SH1","SH2","SM0","SM1","SM2","SM3"],"tasarim":true}
+✓ T1 · katalog: tasarımdaki kimlik ve zincirler, onaylı ET2/BB2 adları, 6 ağaç, 13 uzmanlık, 77 düğüm ve 15 sentez
+✓ T2 · doğrulayıcı döngü, eksik önkoşul, çift kimlik, geçersiz bedel, çakışan uzmanlaşma ve çift sentezi reddeder
+✓ T3 · gelir formülü tasarımın kontrol değerlerini verir; olgun koloni yoksa 0; yeni koloni 12 ay bekler
+✓ T4 · satın alma: yetersiz puan, eksik önkoşul, uygulanmamış düğüm, bayat ve çift emir reddedilir; ret hiçbir şeyi değiştirmez
+✓ T5 · kilitler (şema düzeyi, bütün düğümler test için açık): en çok iki yol, yol başına bir uzmanlaşma, nihai güç, sentez
+  ↳ {"info":"Fizibilite: kendi sistemin · ulaşım ~2 gün (2 atlama) · işletme enerjisi yok · inşaat 270 gün · toplam ~272 gün"}
+✓ T6 · I0 fizibilite yalnız benimseyene; I1 Montaj İskelesi ve Modül: bir kez ödenir, bir projede tüketilir
+✓ T7 · habitat zinciri: IY1 öncesi kilit; etüt, araştırma, yerinde gemi ve 12 ay gerekir; tek ödeme; gemi ayrılınca iş durur
+✓ T8 · doldurulan gezegende iş kapanır ve koloni ezilmez; AI habitat ve iskele kuramaz, kültür satın almaz
+✓ T9 · bildirim: düğüm başına bir uygunluk kartı, ayda en çok bir; tamamlanma kartı; başka devletin olayı görünmez
+  ↳ {"k":"emps[0].culture.k","out":"emps[0].culture.out","jobs":"emps[0].culture.jobs","req":"emps[0].culture.req","id":"emps[0].culture.done","own":"emps[0].culture.own","work":"emps[0].culture.work"}
+✓ T10 · kayıt: ortasında kaydedilen benimseme, etüt ve modül aynı sürer; bozuk kültür kaydı reddedilir, dünya değişmez
+  ↳ {"sistem":100,"k":90,"in":90,"grow":0}
+✓ T11-100 · doğal galakside puan muhasebesi: her ay gelir toplamı = in, k = in − out; kayıt / yükleme sonrası aynı dünya
+  ↳ {"sistem":500,"k":24,"in":24,"grow":0}
+✓ T11-500 · doğal galakside puan muhasebesi: her ay gelir toplamı = in, k = in − out; kayıt / yükleme sonrası aynı dünya
+  ↳ {"fark":["events"]}
+✓ T12 · kültür açık ama seçim yapılmamış dünya, kültür alanları dışında kapalı dünyayla aynı (Save8 + RNG, 12 ay)
+✓ T13-100/404 · kültür kapalı dünya PR #134 ile her ay Save8 ve RNG olarak aynı (24 ay)
+✓ T13-100/23 · kültür kapalı dünya PR #134 ile her ay Save8 ve RNG olarak aynı (24 ay)
+✓ T13-500/23 · kültür kapalı dünya PR #134 ile her ay Save8 ve RNG olarak aynı (6 ay)
+GEÇEN: 16 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_kalite1_mp_test.js
+✓ K1 · misafir ticaret anlaşması olmadan imtiyaz önerir; yalnız liman sahibi onaylar; yetkisiz ve bozuk emir iz bırakmaz
+✓ K2 · aracılık: misafir B önerir, host satıcı ve misafir C alıcı ayrı onaylar; ekran satırı host'ta geçerlidir; üçüncü tarafa ve C'ye satıcının fiyatı gitmez
+✓ K3 · gerçek teslim: mal toplamı sabit, tek teslim; ayna yalnız taraflara; tanınmayan satıcı C'ye açılmaz
+✓ K4 · paket: depo ve yoldaki yükle yeni host aynı sonucu verir; C çekilince depo B stoğuna bir kez döner
+GEÇEN: 4 KALAN: 0
+EXIT 0
+
+### tests/kultur_v3_kalite1_test.js
+  ↳ {"once":["Genel ticaret anlaşması yok"],"sahte":["Geçerli bir liman ücreti seç","Geçerli bir liman ücreti seç","Hattın kendi ucundaki limanını seç","Hattın kendi ucundaki limanını seç","Boşta bir Ticaret Temsilcisi seç"],"bedel":{"etk":25},"cift":"Bu limanda kiran ya da bekleyen önerin var","metin":"Orrnex ↔ Orrdex · 360 gün · 30 günde yön başına en çok 60 birim · 100 birimde 10 Enerji liman ücreti. Ücreti her yüklemede Yüce Nyx Zihni sana öder. Yalnız bu hattı açar: ticaret anlaşması, askerî geçiş ya da başka devlete aktarma vermez. Kültür ekranından her an kapatabilirsin.","ucuncu":[0,"Öneri artık açık değil"],"onaysiz":false,"kayit":[1,3,0,60,10,360],"acik":true,"hak":[false,false,false,false,0],"ucuncuHat":["Genel ticaret anlaşması yok"],"tersUc":false,"imza":true,"imt":true,"yukleme":[-3.5,-11.5,-20],"teslim":{"min":60,"ene":45},"toplam":[16000,16000]}
+✓ İM1 · anlaşmasız çiftte sürekli sözleşme yalnız imtiyaz hattında açılır; iki ayrı rıza; başka hak doğmaz; sahte ve tekrar öneri reddedilir
+  ↳ {"bos":[0,0],"pay":"İmtiyaz payı aşılıyor: 30 günde yön başına 60 birim","asim":"İmtiyaz payı aşılıyor: 30 günde yön başına 60 birim","sigar":true,"dur":["Liman ücreti için enerji yetersiz",4,0,0,0],"cik":[95,2],"tek":95}
+✓ İM2 · pay ve hat gerçek sınır: payı aşan sözleşme reddedilir, boş imtiyaz ücret doğurmaz, enerji yetmezse yük çıkmaz ve ücret alınmaz
+  ↳ {"kapat":{"kapat":true,"d":{"min":20,"ene":10},"neden":["blocked","Liman imtiyazı bitti; yeni yükleme yok",1],"canli":0},"ambargo":{"dur":[true,true],"ac":true}}
+✓ İM3 · ev sahibi kapatınca yoldaki yük teslim edilir, yeni yük çıkmaz; savaş ve ambargo dondurur; liman el değiştirirse biter
+  ↳ [3,20,20]
+✓ İM4 · normal ticarete etkisi yok: anlaşmalı çiftte imtiyaz ücret almaz, sözleşme işaretlenmez; anlaşma sonradan gelirse ücret kalkar
+  ↳ {"g":{"0":[false,true,false,true],"20":[false,true,true,true],"90":[false,true,true,true],"-40":[false,false,false,false]},"saf":true,"ret":true,"kabul":1,"rng":true}
+✓ İM5 · AI ev sahibi mevcut teklif değerlendirmesiyle karar verir: düşük ilişkide ret, düşük ücret ve küçük payda ret; savaş / güvensizlik ayrı kapı
+  ↳ {"eskiKayit":true,"eski":[1,false],"bedel":{},"ucuncu":0,"yeni":[60,0,10,200,0],"erken":"Yenileme son 60 günde açılır","uzat":{"etk":25},"sonra":[360,5,77],"surer":[true,"active"]}
+✓ İM6 · eski kira: süresince ek hak ve sözleşmeler korunur, anlaşmasız hak vermez; bedelsiz ve yeni onayla imtiyaza döner; numara ve kalan süre aynı; yenileme 25 Etki
+✓ İM7 · kayıt: yoldaki imtiyaz yükü N=R=R2; bozuk imtiyaz ve sözleşme bağı reddedilir
+  ↳ {"satir":[0,"yiy","min",50,40],"imt":true,"d":{"min":120,"yiy":150},"kalan":[0,"yiy","min",50,40],"eski":"Genel ticaret anlaşması yok"}
+✓ İM8 · ET2 aylık tedarik anlaşmasız çiftte imtiyaz payını kullanır; eski kira anlaşma ister; pay dolunca satır çıkmaz
+  ↳ {"heyetsiz":"En az bir limanda yerleşik heyet gerekli","sahte":["Aynı limanına bağlı, iki ayrı devletle süren iki imtiyaz seç","Aynı limanına bağlı, iki ayrı devletle süren iki imtiyaz seç","Geçerli mal, miktar ve bedel seç","Geçerli mal, miktar ve bedel seç","İmtiyaz payı ya da hat kapasitesi yetmiyor","Geçerli mal, miktar ve bedel seç","İmtiyaz payı ya da hat kapasitesi yetmiyor"],"bedel":{},"cift":"Bu iki ortak arasında aynı malın aracılığı var","metin":["12 ay boyunca ayda 27 Yiyecek satar, 36 Enerji alırsın. Yüce Nyx Zihni malı Orrnex merkezinde depolar ve Primordial Qadesh Ağı için yeniden satar.","12 ay boyunca ayda 27 Yiyecek alır, 59 Enerji ödersin. Mal, Muhteşem Xel'Naga Otoritesi üretimi olup Yüce Nyx Zihni merkezinden gelir."],"tekOnay":[0,0],"tekrar":"Öneri artık açık değil","satis":4,"erken":0,"oynama":true,"row":["yiy",27,36,59],"gelir":[3,177,177],"C":81}
+✓ AR1 · iki ayrı onay; ilk konvoy varmadan satış yok; mal toplamı sabit; enerji yalnız alıcının konvoyuyla, ücretler ev sahiplerine
+✓ AR2 · satıcı ile alıcı arasındaki savaş, ambargo ya da yaptırım aracılıkla aşılmaz: öneri reddedilir, süren işte yeni yük çıkmaz
+  ↳ {"alim":[0,true,-27,4973],"satis":[-54,true,27],"v":27}
+✓ AR3 · kayıp konvoy: alımda ödenen enerji geri gelmez ve satış doğmaz; satışta mal bir kez kaybolur; stok çoğalmaz
+  ↳ {"bitir":[0,27,27,0,true,27,0,0,1],"ortak":[0,27,27,0,true,27,0,0,1],"imtiyaz":[0,27,27,0,true,27,0,0,1],"heyet":[0,27,27,0,true,27,0,0,1],"sozlesme":[0,27,27,0,true,27,0,0,1],"fetih":[0,27,27,0,true,27,0,0,1],"olum":[0,27,27,0,true,27,0,0,1]}
+✓ AR4 · kapanış yolları: depo bir kez sahibinin stoğuna döner, yüklenmemiş satış iptal olur, yoldaki yük teslim edilir
+  ↳ {"ihtiyac":["kabul",2,0,true],"tok":["ret",true],"dogrudan":["ret",true],"satici":["ret",true],"sonradan":["kabul",0,1,true]}
+✓ AR5 · AI satıcı ve alıcı kendi değerlendirmesiyle imzalar; ihtiyacı olmayan ya da doğrudan ticaret yapabilen alıcı yüksek fiyatı reddeder; süren işte de yeniden sorulur
+✓ AR6 · kayıt: depoda ve yoldaki mal N=R=R2; bozuk aracılık kaydı reddedilir; elenen devlet kaydı yüklenir
+  ↳ {"kalan":[[33,24],[1,33]],"pay":60,"w":[27,36,59],"ikinci":0,"max":59}
+✓ AR7 · aynı kapasite iki kez kullanılmaz: aracılık, ET2 ve öteki sözleşmeler aynı payı paylaşır; 30 günlük gerçek yükleme payı aşmaz
+GEÇEN: 15 KALAN: 0
+EXIT 0
+
+### tests/savas_davet_pakt0_test.js
+PASS N1 ilan öncesi: paktlı aday kilitli değil, işaretli risk; normal adayda işaret yok; önizleme gerçek cezayı söyler, dünya / RNG değişmez
+PASS N2 rızasız davet geçmez: breakNap yoksa gerekçeli engel; hazırlık / savaş / ceza yok
+PASS N3 gerçek engeller aşılmaz: ölü, temassız, vasal, evrensel barış, zorunlu barış dönemi, hedef müttefiki, karşı tarafta savaşan
+PASS N4 ön taahhüt: kabul paktı bozmaz, ceza ve ödeme yok; taahhüt rızayı ve paktın kimliğini taşır; son onayda gerçek giriş, tek ceza, −14
+PASS A1 aktif savaş: tekliften kabul anında gerçek giriş, tek ceza; ikinci uygulama yok
+PASS A2 başarısız giriş atomik: savaş ilanı geçmezse pakt, ilişki, ödeme değişmez
+PASS T1 pakt doğal sona ererse: taahhüt geçerli kalır, ihlal cezası uydurulmaz
+PASS T2 pakt yenilenirse / sonradan kurulursa: eski onay sayılmaz, yeniden onay ister; yeniden davetle geçer
+PASS T3 paktı olmayan devlete breakNap yazılırsa kayda geçmez (gelecekteki pakta açık çek yok)
+PASS T4 iptal / süre dolumu / ret: pakt ve ilişki aynı
+PASS S1 Save8: hazırlık, bekleyen riskli teklif, taahhüt ve başlamış savaş gidiş–dönüşte aynı; bozuk / eksik rıza reddedilir ya da rıza sayılmaz
+PASS S2 gelen kutusu: insan davetli uyarıyı ve kabulün anlamını görür; kabul pakt değişirse kapanır; ret / karşı teklif ceza üretmez; kabulde tek ceza
+PASS B1 toplu gönderim: karma havuzda her adaya ayrı gerçek yanıt; ikinci gönderim tekrar üretmez; toplam vaat stoğu aşarsa hiçbiri gitmez ve boş hazırlık kalmaz
+PASS E1 breakAlly kuralı değişmedi: ittifaklı aday yalnız hazırlıkta ve bağsızsa; pakt + ittifak birlikteyse iki şart da gerekir
+  c_yuksek kabul · ihlal bedeli 40 · madde 222 ·
+  c_dusuk karsi · ihlal bedeli 40 · madde 222 · Saldırmazlık sözümüzü bozmanın bedeli yüksek. Şunları da eklersen kabul ederiz: ▰ 410 Alaşım
+  d_yuksek red · ihlal bedeli 284 · madde 466 · Karvar Egemenliği ile saldırmazlık sözümüzü ciddi bir neden olmadan bozmayız
+  d_bag kabul · ihlal bedeli 177 · madde 359 ·
+PASS D1 AI kararı aynı dünyada vaat ve karakterle değişir: çıkarcı yüksek vaade kabul, düşük vaade karşı teklif / ret; dürüst sözünü bozmaz; ciddi neden (güçlü müttefik bağı) kararı açar; RNG yok
+PASS D2 paktsız davetin AI değeri ve kararı değişmez (ihlal bedeli yalnız ihlal şartında)
+  {"ok":true,"ev":{"day":0,"kind":"war-help-ask","objective":"survive","stage":null,"front":1,"other":6,"payment":"ala:600","breakNap":true,"result":"kabul","applied":true,"why":"Savaş yorgunluğu arttı"},"again":false,"rng":true,"why":"Oriar Sendikası → Belirli Savaşa Destek: Zaten tarafsın; yeni ücretli katılım yok","war":true,"oath":1}
+PASS D3 AI kendi zorlanan savaşında paktsız aday yoksa paktlı dosta açık ihlal şartıyla gider; bekleme aynı, tekrar yok; dürüst AI istemez
+PASS U1 Savaş Merkezi: onaysız toplu istek riskli adaya gitmez; onayla açık şart taşır; adaylar normal / riskli ayrılır
+GEÇEN: 18 KALAN: 0
+EXIT 0
+
+### tests/savas_davet_pakt0_mp_test.js
+PASS K1 ilan öncesi: işaretsiz davet geçmez; açık şartla C'nin kutusuna düşer; gönderme rıza değildir; C kabul eder → pakt durur; B ilan eder → C tek cezayla girer
+PASS K2 aktif savaş: warSupportList riski söyler; kabul anında giriş, tek ceza; ret ve karşı teklif ceza üretmez
+PASS K3 sahte komutlar: nap alanı, breakNap:false, metin değeri, yabancının kabulü ve davetsiz üçüncü taraf adına giriş reddedilir; dünya aynı
+PASS K4 pakt değişirse bekleyen teklif kapanır; doğal bitişte geçerli kalır ve ceza yok; MP kayıt paketi alanı taşır
+PASS K5 toplu davet MP: karma alıcı (insan + AI), toplam vaat stoğu aşarsa hiçbir teklif açılmaz
+GEÇEN: 5 KALAN: 0
+EXIT 0
+
+### tests/savas_davet_pakt0_equivalence_test.js
+PASS seed 11 · 36 ay birebir · ilk ihlal şartı yok
+PASS seed 22 · 36 ay birebir · ilk ihlal şartı yok
+PASS seed 404 · 36 ay birebir · ilk ihlal şartı yok
+PASS seed 22 kültür açık · 36 ay birebir · ilk ihlal şartı yok
+GEÇEN: 4 KALAN: 0
+EXIT 0

@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE-PLAN.0 · Altı ağaç, 13 uzmanlık ve 92 düğümün denetimi. 63 işlevsel; 100/500 sistemde AI kültür seçimi gözlenmedi. Konsey hakkı, şirket/banka, fiziksel tesisler ve bağımlılık öncelikli yol planı onay bekliyor.](reports/codex/KULTUR-V3-KALITE-PLAN0-SONUC.md)
+
+Kaynak oyun `2eabec91`, görev `b729babe`. Araştırma dalı `codex/stars-kultur-v3-kalite-plan0`. Hedefli Node 218/0, Chromium 20/0. Tam Node, uzun doğal kampanya, Android, LAN/WAN ve Render NOT RUN. Araştırma commit SHA’sı teslim mesajında.
+
 [KÜLTÜR-V3-BOYUTSAL.3 · Kalıcı portallar rota ağına, yapay zekâya ve ticaret konvoylarına bağlandı; oyuncu tercihi varsayılan kapalı; toplu savaş davetinde 8 / 16 sınırı kalktı. Taslak PR #144 (#143 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; yapay zekâ doğal oyunda portal kurmuyor, eşikler geçici, saha açık.](reports/codex/KULTUR-V3-BOYUTSAL3-SONUC.md)
 
 Başlangıç HEAD `720dbffb` (görev `077f4332`); commit'ler: `387716da` (A davet), `788dd90d` (B filo rotası), `6c2a1d5a` (C yapay zekâ), `ffdc33f9` (D konvoy), `33ea7303` (ölçüm), ardından bu rapor. Node: 7.660 PASS, 104 eski FAIL, yeni FAIL yok. Bitiş SHA'sı teslim mesajında.
