@@ -1311,7 +1311,7 @@ function createHost(opts){
     /* KÜLTÜR-V3-KALİTE.1A: kurucu üyelik çağrısı / geri çekme / yanıt; kural ve bedel yalnız host'ta */
     councilInvite:{keys:['kind'],check:()=>true,locate:()=>({}),why:()=>null,roots:()=>[],apply:e=>councilInvite(e)},
     councilInviteCancel:{keys:['kind'],check:()=>true,locate:()=>({}),why:()=>null,roots:()=>[],apply:e=>councilInviteCancel(e)},
-    councilReply:{keys:['kind','by','accept'],check:c=>int(c.by,-1,63)&&typeof c.accept==='boolean',locate:()=>({}),why:()=>null,roots:()=>[],apply:(e,at,c)=>councilInviteReply(e,c.by,c.accept)},
+    councilReply:{keys:['kind','by','no','accept'],check:c=>int(c.by,-1,63)&&int(c.no,0,Number.MAX_SAFE_INTEGER)&&typeof c.accept==='boolean',locate:()=>({}),why:()=>null,roots:()=>[],apply:(e,at,c)=>councilInviteReply(e,c.by,c.accept,c.no)},
     councilJoin:{say:'actor',keys:['kind'],check:()=>true,locate:()=>({}),why:()=>null,roots:()=>[],apply:e=>joinCouncil(e)?true:{ok:false,why:'Konseye katılamadın'}},
     councilLeave:{say:'actor',keys:['kind'],check:()=>true,locate:()=>({}),why:e=>cncOpen()&&inCouncil(e)?null:'no-council',roots:()=>[],apply:e=>leaveCouncil(e)?true:{ok:false,why:'Konsey üyesi değilsin'}},
     bill:{say:'actor',keys:['kind','key','target'],check:c=>typeof c.key==='string'&&has(RESOLUTIONS,c.key)&&(c.target===null||int(c.target,0,63)),
