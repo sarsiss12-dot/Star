@@ -17,6 +17,30 @@ Açık görevler (KALİTE.1B ve 2A'dan):
 - **AI portal gemisi kaynak planlaması:** maden, alaşım ve enerjiyi birlikte biriktiren hedef; yalnız alaşım biriktirmek denendi ve reddedildi.
 - **Kültür yeteneklerinin ekonomik verimliliği:** getiri / bedel ölçümü. 2× ve üstü çarpanda puan ay 60 dolayında açık gelişmeleri bitiriyor.
 
+## Saha görevleri — 29 Aralık 2026 (kullanıcı cihaz testi, AÇIK)
+
+Kullanıcının 2211.06 / 2212.05 civarı görüntüleri ve bildirdiği üç oynanış/arayüz sorunu; test edilen cihaz sürümü/HEAD kesinleştirilmedi. Bunlar yeni kültür özelliklerinden bağımsız kalite hatalarıdır; tamamlanmış sayılmaz. **Öncelik önerisi: SAHA-UX-ACIL.0, şirket pilotu (faz 3) öncesi ayrı, dar düzeltme paketi.** Aşağıdaki kabul koşulları gerçek oyun arayüzünde sınanacak; mevcut uzaktan inşaat motoru yeniden yazılmayacak.
+
+### SAHA-UX-01 · İnşaat gemisi — tek yapı listesi ve otomatik iş kuyruğu (P1)
+
+- Bir veya daha fazla kullanılabilir inşaat gemisi olan oyuncu, haritada uygun bir sisteme tıkladığında sağ Sistem panelinde doğrudan **tek** uzay yapısı kataloğu görmeli. Gemiyi ayrıca seçmek, sisteme yönlendirmek veya vardığında aynı yapıyı tekrar seçmek zorunda kalmamalı.
+- Yapı seçildiğinde motor uygun, yasal ve güvenli rotası olan boş gemiyi tercihen en erken varacak şekilde atamalı; gemi otomatik hedefe gidip geçerli koşullar altında inşa etmeli. Zaten hedefteki uygun boş gemi doğrudan başlasın.
+- Oyuncu başka uygun bir sistemde yeni yapı seçerse ve boş gemi yoksa talep kaybolmadan bekleyen iş kuyruğuna girsin; gemi boşalınca sıradaki uygun işe otomatik geçsin. Mevcut birden fazla gemiyle paralel iş yürütebilsin. Kaynak/izin/teknoloji/rota/yerleşim şartları, iptal ve gemi kaybı geçerli motor kapılarından geçsin; engel varsa anlaşılır durum ve gerekçe; iki kez kaynak düşümü, aynı iş için iki gemi veya mükerrer yapı yok.
+- Aynı sağ panelde yerel/uzaktan/otomatik inşaat için yinelenen bina listelerini kaldır; maliyet, süre, kilit nedeni, gemi/iş durumu ve mümkünse tek tıklamayla kuyruk iptali tek katalogla ilişkili gösterilsin. Tüm mevcut normal ve kültürel yapı seçenekleri korunmalı. Uzun liste kaydırılabilir olmalı.
+- Kabul: tek gemiyle iki farklı sistemde ardışık sipariş; iki gemiyle paralel sipariş; hedefte gemi var/yok; meşgul ve boş gemi; iptal, yetersiz kaynak, rota kapanması, gemi kaybı, aynı yapıya çift dokunma; kayıt-yükleme ve host/misafir aynı emir/tek maliyet. Mevcut `construction.js / RemoteConstruction` ve yapım kapıları esas alınır, kullanıcıya ikinci manuel adım dayatılmaz.
+
+### SAHA-UX-02 · Kültür gelişmesi uygunluk bildirimlerinin spam yapması (P1)
+
+- Kültür puanı her arttığında veya çok sayıda gelişme aynı anda ödenebilir hale geldiğinde her düğüm için ayrı **“Kültür seçilebilir”** olay/bildirim kartı çıkmasın. Bu uygunluk olaylarını üstteki oyun olay akışından kaldır; kültür düğümünde seçilebilir durum ve gerekirse kültür menüsünde tek, pasif sayaç/gösterge yeterli. Gerçek tamamlanma ve önemli diplomatik/oyun olayları kaybolmasın.
+- Kabul: aynı anda birden fazla kapı açılması, aylık puan kazanımı, çarpan 0,25×/1×/5×, puan harcayıp tekrar eşik geçme, kayıt-yükleme, MP yeniden bağlanma; uygunluk kartı yığını/tekrarlı event yok, doğru seçilebilir düğümler var. `cultureEligibleNote` yolu ve mevcut arşiv/bildirim regresyonu denetlenecek.
+
+### SAHA-UX-03 · Sol panel akordiyonu — bütün seçenekler erişilebilir (P1)
+
+- Sol menü akordiyonu açıldığında bütün oyun seçenekleri erişilebilir olmalı; mevcut seçenekler kesilmemeli, oyun alt barı/üst kaynak çubuğu arkasına taşmamalı. Kompakt, ekran yüksekliğine duyarlı yerleşim ve gerektiğinde menünün kendi dikey kaydırması; seçenekleri gizleyerek veya okunamaz küçültüp geçiştirmek yok.
+- Kabul: 800×360, 844×390 ve daha dar Android yatay görünümünde, üst/alt çubuklarla ve tarayıcı adres çubuğu farklıyken son öğeye kaydırma ve tıklama; kültür açık/kapalı, Gelişmiş Diplomasi dahil mevcut bütün seçenekler; aç/kapat, kaydırma, uzun etiket, yatay taşma ve SP/MP ortak ekran. Sonraki Şirketler/Banka menülerine de yer kalacak biçimde ölçeklenebilir olmalı.
+
+Bu kayıt yalnız görev planı güncellemesidir; runtime, main ve Render değişmez. Fiziksel cihaz kabulü yapılmadan PASS yazılmaz.
+
 Değişmez kararlar: portallar kalıcı ve kamusal; askerî ikmal yalnız fiziksel taşımacılıkla. Multiplayer sohbet askıda. Aşağıdaki tablo tarihseldir; sırası bu listeyle değişti.
 
 Kanonik son uygulama: KÜLTÜR-V3-KALİTE.2B, `codex/stars-kultur-v3-kalite2b` (taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149), #148 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
