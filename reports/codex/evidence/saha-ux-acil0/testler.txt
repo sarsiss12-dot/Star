@@ -1,0 +1,94 @@
+SAHA-UX-ACİL.0 ham test özetleri
+
+✓ U1 · tek gemi, farklı sistemlerde ardışık iş: gemi uzaktayken tek emirle gider; meşgulken ikinci iş sırada bekler, gemi boşalınca kendiliğinden yapılır; her bedel bir kez
+✓ U2 · iki gemi paralel; hedefteki gemi hemen başlar; üçüncü iş ilk boşalan gemiye gider
+✓ U3 · gemi yokken iş kaybolmaz; yeni gemi yapar. Yolda kaybedilen geminin işi ödemesiz sıraya döner, öbür gemi yapar
+✓ U4 · mükerrer: aynı yapı sırada / yolda / inşada / kuruluyken ikinci kez alınmaz, dünya değişmez; aynı karta art arda dokunuş tek emir
+✓ U5 · Nötroniyum platformu: birden çok iş alınır, iki gemi aynı sistemde ayrı ayrı bitirir; bedel iki kez, kayıtlar karışmaz
+✓ U6 · iptal: sıradaki ve yoldaki iş ödemesiz kalkar, yoldaki gemi durur; başlamış inşaat iptal edilmez; başka devletin işi bulunmaz
+✓ U7 · kaynak: yetmezse emir kaynağın adıyla ve izsiz reddedilir; sıradayken biterse iş nedenini yazıp bekler, uygun işin önünü kesmez, kaynak gelince yapılır
+✓ U8 · rota kapanırsa: yoldaki iş sınırlı denemeden sonra başarısız olmaz, sıraya döner; gemi öbür uygun işi yapar; rota açılınca iş tamamlanır
+✓ U9 · hedef yabancı olursa ya da yapı başka yoldan kurulursa iş gerekçeyle kapanır, ödeme yok; elle yönlendirilen geminin işi sıraya döner
+✓ U10 · kayıt: sırada, yolda ve inşada işler ortasından yüklenir, yüklenmemiş dünya ile aynı biter; bozuk sıra kaydı atılır; eski kayıttaki gemi arkası otomatik iş sıraya açılır
+✓ U11 · panel: gemi olsun olmasın tek katalog; her uygun yapı bir kez; eski listeler ve düğmeler yok; çizim rota aramaz ve dünyayı değiştirmez; yabancı sistemde kısa neden
+✓ U12 · AI yolu: hiçbir AI işi sıraya girmez, `pool` yalnız insan işi varken yazılır; insanın bekleyen işi AI kapısını kapatmaz
+✓ K1 · seçilebilir gelişme kart / haber üretmez (0,25× / 1× / 5×, çok eşik, harcayıp yeniden aşma); sayaç kuralla birebir; tamamlanma kartı kalır [6,6,6]
+✓ K2 · eski kayıt: birikmiş "seçilebilir" kartları yüklemede kalkar, tamamlanma ve başka kartlar kalır; `told` alanı bozulmadan yüklenir
+GEÇEN: 14 KALAN: 0
+✓ M1 · gemi yokken misafir emri sıraya girer; aynı cid ve yeni cid ikinci iş doğurmaz; başkasının sistemine emir yok; bekleyen iş paketle yeni odaya taşınır
+✓ M2 · ayna: sıradaki işi yalnız sahibi görür, kendi panelinde tek katalog ve İPTAL çizer; fark (delta) uygulanınca tam ayna ile aynı
+✓ M3 · önizleme (fleet -1) salt okunur; gemi çıkınca host sırayı işletir; bedel bir kez; misafir yalnız kendi işini iptal eder
+✓ M4 · eski istemci komutları (gemi seçerek remoteBuild / struct, queue:false) aynı kapılardan çalışır; olmayan komut alanı reddedilir
+✓ M5 · uzak insana seçilebilir kartı gitmez (1× / 5×, yeniden kurulum); aynada sayaç kurala eşit; tamamlanma bildirimi gider
+GEÇEN: 5 KALAN: 0
+
+== Tam Node (360 paket + kontrol köklü ikinci geçiş), #149 ile
+#149 358 7723 104
+aday 360 7742 104
+fark saha_ux_acil0_mp_test.js None (5, 0)
+fark saha_ux_acil0_test.js None (14, 0)
+
+== Chromium
+sp-ux0 | GEÇEN: 27 KALAN: 0 | 0
+mp-SU | GEÇEN: 7 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+sp-ome | GEÇEN: 12 KALAN: 0 | 0
+sp-acil | GEÇEN: 27 KALAN: 0 | 0
+sp-rival | GEÇEN: 8 KALAN: 1 | 1
+sp-95e | BROWSER GEÇEN: 28 KALAN: 15 | 15
+mp-UA | GEÇEN: 14 KALAN: 0 | 0
+mp-CT | GEÇEN: 7 KALAN: 0 | 0
+mp-W | GEÇEN: 4 KALAN: 0 | 0
+mp72 | GEÇEN: 8 KALAN: 1 | 1
+mp73 | GEÇEN: 6 KALAN: 3 | 3
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-k2b | GEÇEN: 12 KALAN: 0 | 0
+sp-k2a | GEÇEN: 10 KALAN: 0 | 0
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+sp-ag3 | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+mp-KV | GEÇEN: 14 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0
+sp-setup1 | GEÇEN: 8 KALAN: 0 | 0
+sp-setup1on | PASS 2 | 0
+sp-hud | PASS 5 | 0
+(sp-rival: maliyet satırı eklendikten sonra 9/0; sp-95e, mp72 A1, mp73 A1/A2/BD2 FAIL vakaları #149'da aynı)
+
+✓ 800×360 N outMap: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"✧\nMateryal yatakları","eylem":"strategicMapToggle"}
+✓ 800×360 N outEmp: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":14,"kaydırma":true,"son":"📊\nEkonomi","eylem":"globalPane"}
+✓ 800×360 N çeşitleri: yan panel kapalı, kültür kapalı, adres çubuğu açılıp yükseklik 56 piksel azalınca (menü açıkken) ve arayüz %80 / %125 ölçekte son seçenek erişilir {"panelKapalı:outMap":15,"panelKapalı:outEmp":14,"kültürKapalı:outMap":15,"kültürKapalı:outEmp":13,"ölçek80:outMap":15,"ölçek80:outEmp":14,"ölçek125:outMap":15,"ölçek125:outEmp":14}
+✓ 800×360 N gelecek: Şirketler ve Banka + uzun etiket eklenince de hepsi erişilir (geçici test düğmeleri) {"n":17}
+✓ 800×360 K kültür: seçilebilir gelişmeler kart üretmez; menü düğmesinde ve kültür ekranında tek sayaç; tamamlanan gelişme kartı çıkar {"sayaç":6}
+✓ 800×360 Y1 gemi yokken: sistemde tek katalog, bir dokunuş işi sıraya alır, ödeme yok; hızlı ikinci dokunuş ikinci iş doğurmaz
+✓ 800×360 Y2 gemi üretilince iş kendiliğinden atanır; başka sistemde ikinci iş sıraya girer; "Bütün inşaat işleri"nden iptal ve yeniden emir; ikisi ardışık biter, bedel birer kez {"a":0,"b":0,"kalan":0,"para":500,"bedel":500}
+✓ 800×360 Y3 bilgi (i) gerçek rota / bedel / neden; kilitli yapılar tek düğmeyle neden göstererek açılır; İNŞ filosunun FİLO sayfasında kopya katalog yok; yatay taşma yok {"açık":9,"hepsi":45}
+✓ 800×360 Z sayfa hatası yok
+✓ 844×390 N outMap: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"✧\nMateryal yatakları","eylem":"strategicMapToggle"}
+✓ 844×390 N outEmp: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":14,"kaydırma":false,"son":"📊\nEkonomi","eylem":"globalPane"}
+✓ 844×390 N çeşitleri: yan panel kapalı, kültür kapalı, adres çubuğu açılıp yükseklik 56 piksel azalınca (menü açıkken) ve arayüz %80 / %125 ölçekte son seçenek erişilir {"panelKapalı:outMap":15,"panelKapalı:outEmp":14,"kültürKapalı:outMap":15,"kültürKapalı:outEmp":13,"ölçek80:outMap":15,"ölçek80:outEmp":14,"ölçek125:outMap":15,"ölçek125:outEmp":14}
+✓ 844×390 N gelecek: Şirketler ve Banka + uzun etiket eklenince de hepsi erişilir (geçici test düğmeleri) {"n":17}
+✓ 844×390 K kültür: seçilebilir gelişmeler kart üretmez; menü düğmesinde ve kültür ekranında tek sayaç; tamamlanan gelişme kartı çıkar {"sayaç":6}
+✓ 844×390 Y1 gemi yokken: sistemde tek katalog, bir dokunuş işi sıraya alır, ödeme yok; hızlı ikinci dokunuş ikinci iş doğurmaz
+✓ 844×390 Y2 gemi üretilince iş kendiliğinden atanır; başka sistemde ikinci iş sıraya girer; "Bütün inşaat işleri"nden iptal ve yeniden emir; ikisi ardışık biter, bedel birer kez {"a":0,"b":0,"kalan":0,"para":500,"bedel":500}
+✓ 844×390 Y3 bilgi (i) gerçek rota / bedel / neden; kilitli yapılar tek düğmeyle neden göstererek açılır; İNŞ filosunun FİLO sayfasında kopya katalog yok; yatay taşma yok {"açık":9,"hepsi":45}
+✓ 844×390 Z sayfa hatası yok
+✓ 740×320 N outMap: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"✧\nMateryal yatakları","eylem":"strategicMapToggle"}
+✓ 740×320 N outEmp: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":14,"kaydırma":true,"son":"📊\nEkonomi","eylem":"globalPane"}
+✓ 740×320 N çeşitleri: yan panel kapalı, kültür kapalı, adres çubuğu açılıp yükseklik 56 piksel azalınca (menü açıkken) ve arayüz %80 / %125 ölçekte son seçenek erişilir {"panelKapalı:outMap":15,"panelKapalı:outEmp":14,"kültürKapalı:outMap":15,"kültürKapalı:outEmp":13,"ölçek80:outMap":15,"ölçek80:outEmp":14,"ölçek125:outMap":15,"ölçek125:outEmp":14}
+✓ 740×320 N gelecek: Şirketler ve Banka + uzun etiket eklenince de hepsi erişilir (geçici test düğmeleri) {"n":17}
+✓ 740×320 K kültür: seçilebilir gelişmeler kart üretmez; menü düğmesinde ve kültür ekranında tek sayaç; tamamlanan gelişme kartı çıkar {"sayaç":6}
+✓ 740×320 Y1 gemi yokken: sistemde tek katalog, bir dokunuş işi sıraya alır, ödeme yok; hızlı ikinci dokunuş ikinci iş doğurmaz
+✓ 740×320 Y2 gemi üretilince iş kendiliğinden atanır; başka sistemde ikinci iş sıraya girer; "Bütün inşaat işleri"nden iptal ve yeniden emir; ikisi ardışık biter, bedel birer kez {"a":0,"b":0,"kalan":0,"para":500,"bedel":500}
+✓ 740×320 Y3 bilgi (i) gerçek rota / bedel / neden; kilitli yapılar tek düğmeyle neden göstererek açılır; İNŞ filosunun FİLO sayfasında kopya katalog yok; yatay taşma yok {"açık":9,"hepsi":45}
+✓ 740×320 Z sayfa hatası yok
+GEÇEN: 27 KALAN: 0
+
+PASS SU0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS SU1 misafirin gemisi yokken Sistem panelinde tek katalog; gerçek dokunuş host'ta işi sıraya koyar, ödeme yok; hızlı ikinci dokunuş tek iş
+PASS SU2 gemiler çıkınca host sırayı işletir; B başka sistemde ikinci işi verir; iki gemi paralel, misafir durumları görür
+PASS SU3 gizlilik / yetki: C aynasında B işi yok; C, B'nin işini iptal edemez ve sistemine emir veremez; aynı emrin tekrarı ikinci iş açmaz
+PASS SU4 iptal gerçek dokunuşla; hat kopup dönünce iş listesi host ile aynı, yeniden verilen emir çalışır
+PASS SU5 host yürütür: iki yapı B adına bir kez kurulur, iki bedel birer kez; misafir tamamlandığını görür
+PASS SU6 kültür: puan gelince ne host'ta ne misafirde "seçilebilir" kartı; misafir menüsünde sayaç host kuralıyla aynı
+GEÇEN: 7 KALAN: 0

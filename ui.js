@@ -11032,7 +11032,7 @@ UI.buildJobHtml=function(t,site=true){
   const RC=RemoteConstruction,S=STRUCTS[t.key],f=t.fleet<0?null:G.fleets.find(f=>f.id===t.fleet),w=t.state==='building'&&G.sys[t.system].work?.find(w=>w.remoteTask===t.id);
   return `<div class="box autoTask" data-task="${t.id}" data-state="${t.fleet<0?'pool':t.state}"><div class="bt"><span>${S.ico} ${esc(S.n)}</span><b>${esc(RC.labels[t.state]||t.state)}${w?' · '+Math.ceil(w.left/30)+' ay':''}</b></div>
     <div class="mini">${site?`<button class="jobSite" data-a="selsys" data-x="${t.system}">${esc(t.systemName)}</button> · `:''}${f?'Gemi: '+esc(f.name||'Filo '+f.id)+(t.state!=='building'&&t.eta>0?' · tahmini varış ~'+Math.round(t.eta)+' gün':''):'Gemi bekliyor'}</div>
-    <div class="mini">${esc(t.why||'')}</div>${t.state!=='building'?`<button class="abtn" data-a="remoteCancel" data-x="${t.fleet}:${t.id}">İPTAL ET</button>`:''}</div>`;
+    <div class="mini">${esc(t.why||'')}</div>${t.state!=='building'?`<div class="mini">Maliyet ${Object.entries(structCost(G.p,t.key)).map(([r,v])=>RES[r].ico+v).join(' ')} · ${S.ay} ay · inşaat başlarken bir kez</div>`:''}${t.state!=='building'?`<button class="abtn" data-a="remoteCancel" data-x="${t.fleet}:${t.id}">İPTAL ET</button>`:''}</div>`;
 };
 UI.autoBuildHtml=function(e,s){
   if(!e||!s||typeof RemoteConstruction==='undefined')return '';
