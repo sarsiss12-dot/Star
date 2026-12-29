@@ -1,0 +1,32 @@
+'use strict';
+/* SAHA-UX-ACİL.0 — host + misafir B + misafir C, ayrı Chromium, gerçek STARS arayüzü ve gerçek dokunuş.
+   SU1 gemi yokken tek katalogdan emir; SU2 gemi çıkınca host atar, B ikinci işi başka sisteme verir, paralel; SU3 C hiçbir işi görmez, yetkisiz emir yok; SU4 iptal, kopma / dönüş; SU5 bedel bir kez; SU6 kültür kartı yok, sayaç aynı. */
+module.exports=async X=>{const {test,pg,metrics,sleep,shot,assert,lanes,wait,tap,settle,cmd}=X;const M=metrics.su={},H=()=>pg.H,B=()=>pg.B,C=()=>pg.C,E={};
+ for(const n of ['B','C'])E[n]=await pg[n].evaluate(()=>MP1Join.empireId);
+ const clean=p=>p.evaluate(()=>{for(let i=0;i<6&&!document.getElementById('modal').classList.contains('hidden');i++)UI.closeModal();try{UI.act('closeDiplo');}catch{}});
+ const F=await H().evaluate(b=>{try{UI.closeModal();}catch{}MP1Host.host.local({kind:'speed',value:0});const e=G.emps[b],h=G.sys[e.home],n=h.lanes.map(i=>G.sys[i]).find(s=>s.owner<0)||G.sys[h.lanes[0]];n.owner=-1;n.nest=null;for(const s of [h,n]){s.built={};s.work=[];for(const k of ['seen','surv'])if(!s[k].includes(b))s[k].push(b);}
+   for(const r of ['min','ene','ala','yiy','tuk','etk'])e.res[r]=5000;G.fleets=G.fleets.filter(f=>f.e!==b);const K=s=>structKeys().filter(k=>!STRUCTS[k].mega&&!STRUCTS[k].deposit&&k!=='karakol'&&structAllowed(e,s,k));const out={h:h.id,n:n.id,a:K(h)[0],b:K(n).find(k=>k!==K(h)[0])};MP1Host.host.publish();return out;},E.B);await settle('su0');
+ const sel=(s,k)=>`#panel [data-a="autoBuild"][data-x="${s}:${k}"]`,open=async(p,s)=>{await clean(p);await p.evaluate(s=>{View.sel=null;View.selSys=G.sys[s];UI.tab('sistem');UI.refresh(true);},s);};
+ const jobs=()=>H().evaluate(b=>RemoteConstruction.jobs(G.emps[b]).map(t=>[t.system,t.key,t.fleet>=0,t.state]),E.B),para=()=>H().evaluate(b=>G.emps[b].res.min,E.B);
+ const adim=(n)=>H().evaluate(n=>{for(let i=0;i<n;i++){G.day+=1;RemoteConstruction.tick();stepFleets(1);structTick(1);}MP1Host.host.publish();},n);
+ await test('SU1 misafirin gemisi yokken Sistem panelinde tek katalog; gerçek dokunuş host\'ta işi sıraya koyar, ödeme yok; hızlı ikinci dokunuş tek iş',async()=>{
+  await open(B(),F.h);assert.deepEqual(await B().evaluate(()=>[document.querySelectorAll('#panel [data-catalog]').length,document.querySelectorAll('[data-a="build2"],[data-a="remoteBuild"]').length]),[1,0]);const m=await para();await tap(B(),sel(F.h,F.a));await B().locator(sel(F.h,F.a)).tap({timeout:1500,force:true}).catch(()=>{});
+  await wait(H(),b=>RemoteConstruction.jobs(G.emps[b]).length===1,E.B,15000);await settle('su1');assert.deepEqual(await jobs(),[[F.h,F.a,false,'queued']]);assert.equal(await para(),m);await wait(B(),()=>document.querySelector('#panel .autoTask[data-state="pool"]'),undefined,15000);await shot(B(),'su1-sirada');});
+ await test('SU2 gemiler çıkınca host sırayı işletir; B başka sistemde ikinci işi verir; iki gemi paralel, misafir durumları görür',async()=>{
+  await H().evaluate(([b,h])=>{newFleet(G.emps[b],h,[{c:'ins'}],'SU 1');RemoteConstruction.tick();newFleet(G.emps[b],h,[{c:'ins'}],'SU 2');MP1Host.host.publish();},[E.B,F.h]);await settle('su2');await open(B(),F.n);await tap(B(),sel(F.n,F.b));await wait(H(),b=>RemoteConstruction.jobs(G.emps[b]).length===2,E.B,15000);await settle('su2b');
+  const j=await jobs();assert.deepEqual(j.map(x=>x[2]),[true,true]);await open(B(),F.n);await tap(B(),'#panel [data-a="buildJobs"]');assert.equal(await B().evaluate(()=>document.querySelectorAll('#panel .autoTask').length)>=2,true);await shot(B(),'su2-paralel');});
+ await test('SU3 gizlilik / yetki: C aynasında B işi yok; C, B\'nin işini iptal edemez ve sistemine emir veremez; aynı emrin tekrarı ikinci iş açmaz',async()=>{
+  assert.deepEqual(await C().evaluate(()=>[RemoteConstruction.jobs(G.p).length,Object.keys(G.construction?.queues||{}).length,(G.construction?.pool||[]).length]),[0,0,0]);const t=await H().evaluate(b=>{const t=RemoteConstruction.jobs(G.emps[b])[1];return [t.fleet,t.id];},E.B);
+  for(const [n,x] of [['C',{kind:'remoteCancel',fleet:t[0],id:t[1]}],['C',{kind:'remoteAuto',sys:F.h,key:F.a,queue:true}],['B',{kind:'remoteAuto',sys:F.n,key:F.b,queue:true}]]){const r=await cmd(n,x);assert.notEqual(r.status,'ok',JSON.stringify([x,r]));}assert.equal((await jobs()).length,2);});
+ await test('SU4 iptal gerçek dokunuşla; hat kopup dönünce iş listesi host ile aynı, yeniden verilen emir çalışır',async()=>{
+  const m=await para();await open(B(),F.n);await tap(B(),'#panel .autoTask [data-a="remoteCancel"]');await wait(H(),b=>RemoteConstruction.jobs(G.emps[b]).length===1,E.B,15000);assert.equal(await para(),m);
+  await B().context().setOffline(true);await sleep(1200);await B().context().setOffline(false);await wait(B(),()=>MP1Join.ws?.readyState===1&&MP1Join.hostOnline,undefined,30000);await settle('su4');assert.equal(await B().evaluate(()=>RemoteConstruction.jobs(G.p).length),1);
+  await open(B(),F.n);await tap(B(),sel(F.n,F.b));await wait(H(),b=>RemoteConstruction.jobs(G.emps[b]).length===2,E.B,15000);});
+ await test('SU5 host yürütür: iki yapı B adına bir kez kurulur, iki bedel birer kez; misafir tamamlandığını görür',async()=>{
+  const r0=await H().evaluate(([b,k])=>k.reduce((n,x)=>n+(structCost(G.emps[b],x).min||0),0),[E.B,[F.a,F.b]]);await adim(900);await settle('su5');const o=await H().evaluate(([b,f])=>[G.sys[f.h].built[f.a],G.sys[f.n].built[f.b],RemoteConstruction.jobs(G.emps[b]).length,5000-G.emps[b].res.min],[E.B,F]);assert.deepEqual(o,[E.B,E.B,0,r0]);
+  assert.deepEqual(await B().evaluate(f=>[G.sys[f.h].built[f.a],G.sys[f.n].built[f.b],RemoteConstruction.jobs(G.p).length],F),[0,0,0]);await open(B(),F.n);await shot(B(),'su5-bitti');M.bedel=r0;});
+ await test('SU6 kültür: puan gelince ne host\'ta ne misafirde "seçilebilir" kartı; misafir menüsünde sayaç host kuralıyla aynı',async()=>{
+  const n=await H().evaluate(b=>{const s=cultureState(G.emps[b]);s.k+=300;s.in+=300;const h=cultureState(G.p);h.k+=300;h.in+=300;for(let i=0;i<3;i++)cultureMonth();MP1Host.host.publish();return CULTURE_LIVE_IDS.filter(id=>cultureQuote(G.emps[b],id).ok).length;},E.B);await settle('su6');await sleep(800);await clean(B());
+  for(const p of [H(),B()])assert.equal(await p.evaluate(()=>[...document.querySelectorAll('.nCard')].some(x=>/seçilebilir/i.test(x.innerText))||G.inbox.some(x=>/culture-eligible/.test(x.key||''))),false);
+  await tap(B(),'#grpEmp .grpHead');await wait(B(),n=>document.getElementById('cultureReady')?.innerText===String(n),n,8000);await shot(B(),'su6-sayac');M.sayac=n;});
+};

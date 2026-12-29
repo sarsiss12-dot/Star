@@ -131,7 +131,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
      tekil gemi nişangâhı, eski toplanma düğmesi (yalnız bilgi), savaş bildirimi duraklatma tercihi, savaş raporunu gizleme */
   'envoy','compositionEdit','jointPrepare','jointChooseTarget','aimSet','aimCancel','rallySet','warPauseToggle','dismissBattleReport','gobattle',
   /* MP.7.2 — motor işlevi MP komutuna çevrilen gerçek düğmeler */
-  'envoyTask','envoyRecall','compositionSave','compositionAuto','build2','orbitalShield','defenseRepair','defensePlan','fleetDefensePick','fleetDefenseSave','fleetDefenseClose','fleetDefensePause','fleetDefenseCancel','jointRequest','jointCancel','fedWarRequest','ultimatum','patronage',
+  'envoyTask','envoyRecall','compositionSave','compositionAuto','buildJobs','buildLocked','buildJump','orbitalShield','defenseRepair','defensePlan','fleetDefensePick','fleetDefenseSave','fleetDefenseClose','fleetDefensePause','fleetDefenseCancel','jointRequest','jointCancel','fedWarRequest','ultimatum','patronage',
   /* MP.7.3 — Galaktik Konsey (pencere / tasarı seçimi yerel; son çağrılar motor işlevi sarmalayıcısıyla host komutuna) */
   'cncPane','cncInvite','cncInviteStop','cncReply','cncJoinNote','dipHub','dipHubTab','billPick','bill','billTarget','cncFound','cncJoin','cncLeave','veto','permanent','throneBuild','reform','bribe','blackmail',
   /* MP.7.3 — siyasi entrikalar ve yıkıcı savaş (fısıltı seçimi, Panoptikon hedef kipi, onay pencereleri yerel) */
@@ -141,12 +141,9 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
 /* MP.6.1 — UI.act kapısında doğrudan MP komutuna çevrilen düğmeler (tek oyunculu kodları dünyayı yerelde değiştirir) */
 const sel=()=>View.sel&&View.sel.e===0&&G.fleets.includes(View.sel)?View.sel:null;
 const ACT={
-  remoteBuild:x=>{S.remoteFleet=+x;ArchiveUI.build(+x);},
-  remoteConfirm:()=>{const token=UI._constructionToken,fleet=S.remoteFleet,sys=+doc.getElementById('remoteTarget')?.value,key=doc.getElementById('remoteStructure')?.value,b=doc.getElementById('remoteConfirm');const cid=send({kind:'remoteBuild',fleet,sys,key});if(!cid)return;if(b)b.disabled=true;waits[cid]=res=>{toast(res.status==='ok'?'Host onayladı; kaynaklar inşa başladığında kesilir.':'Host reddetti: '+why(res),res.status!=='ok');if(res.status==='ok'){if(UI._constructionToken===token)UI.closeModal();}else if(b?.isConnected&&UI._constructionToken===token)b.disabled=false;};},
   remoteCancel:x=>{const[fleet,id]=String(x).split(':').map(Number);send({kind:'remoteCancel',fleet,id});},
-  /* BETA-RIVAL-BLOCS.0 — koloni panelinden otomatik inşaat gemisi: gemiyi host seçer ve doğrular */
-  autoBuild:x=>{const[sys,key]=String(x).split(':');const cid=send({kind:'remoteAuto',sys:+sys,key,queue:false});if(!cid)return;waits[cid]=res=>{const ok=res.status==='ok';UI._autoBuildMsg=ok?null:{sid:+sys,key,why:why(res),canQueue:/kuyruğa ekle/.test(why(res))};toast(ok?'Host gemiyi atadı; kaynaklar inşa başladığında bir kez kesilir.':'Host reddetti: '+why(res),!ok);};},
-  autoBuildQueue:x=>{const[sys,key]=String(x).split(':');const cid=send({kind:'remoteAuto',sys:+sys,key,queue:true});if(!cid)return;waits[cid]=res=>{const ok=res.status==='ok';UI._autoBuildMsg=null;toast(ok?'Host görevi meşgul geminin kuyruğuna ekledi.':'Host reddetti: '+why(res),!ok);};},
+  /* SAHA-UX-ACİL.0 — tek yapı kataloğu: gemiyi host seçer, boşta gemi yoksa bekleme sırasına alır; çift dokunuş tek komut */
+  autoBuild:x=>{if(UI.autoBuildRepeat(x))return;const[sys,key]=String(x).split(':');const cid=send({kind:'remoteAuto',sys:+sys,key,queue:true});if(!cid){UI._autoTap=null;return;}waits[cid]=res=>{const ok=res.status==='ok';UI._autoBuildMsg=ok?null:{sid:+sys,key,why:why(res)};toast(ok?(res.extra?.fleet<0?'Host işi bekleme sırasına aldı; boşalan ilk uygun gemi yapacak.':'Host gemiyi atadı; kaynaklar inşa başladığında bir kez kesilir.'):'Host reddetti: '+why(res),!ok);UI.buildRefresh(x);};},
   spd:x=>send({kind:'speed',value:+x|0}),
   stop:()=>{const f=sel();return f&&send({kind:'stop',fleet:f.id});},
   stance:()=>{const f=sel();return f&&send({kind:'stance',fleet:f.id});},
@@ -315,7 +312,7 @@ function gate(){
   /* MP.7.2 — filo bileşimi: gerçek bileşim penceresi (kaydet / otomatik) → 'composition' (motorun setFleetTemplate'i host'ta) */
   wrap('setFleetTemplate',(o,e,f,counts,auto)=>{if(!mine(e)||!f)return o(e,f,counts,auto);const k={};for(const c of fleetTemplateClasses())k[c]=Math.max(0,Math.round(+counts[c]||0));
     return hostSays({kind:'composition',fleet:f.id,counts:k,auto:!!auto},()=>'Filo bileşimi host\'ta kaydedildi.')?{ok:true}:{ok:false,why:'Host bağlı değil; emir gönderilmedi.'};});
-  /* MP.7.2 — inşaat gemisiyle yapı (build2) → 'struct' (motorun startStruct'ı host'ta) */
+  /* MP.7.2 — motorun startStruct çağrısı misafirde yerel çalışmaz → 'struct' (host'ta) */
   wrap('startStruct',(o,e,sys,key,f)=>{if(!mine(e)||!sys)return o(e,sys,key,f);return !!hostSays({kind:'struct',sys:sys.id,key:String(key),fleet:f?f.id:null},()=>'İnşaat host\'ta başladı.');});
   /* MP.7.2 — ortak askerî destek: talep / iptal → 'jointRequest' / 'jointCancel'. Panel verisi (müttefikler, aynı sefer, planlar)
      host'un 'joint' görünümünden: aynada savaş defteri ve ortak sefer kaydı yok. */

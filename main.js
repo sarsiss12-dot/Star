@@ -147,7 +147,7 @@ function strategicDepositHolder(sys,pl,key,side){
   if(!orbit)return null;
   if(sys.built?.[orbit]!==undefined)return {method:'orbit',state:'built',owner:sys.built[orbit]};
   const w=sys.work?.find(w=>w.key===orbit);if(w)return {method:'orbit',state:'work',owner:w.e};
-  for(const list of Object.values(G.construction?.queues||{}))for(const t of list)
+  for(const list of [...Object.values(G.construction?.queues||{}),G.construction?.pool||[]])for(const t of list)
     if(t.system===sys.id&&t.key===orbit&&t.state!=='building'&&(sys.owner<0||sys.owner===t.empire))return {method:'orbit',state:'task',owner:t.empire};
   return null;
 }
@@ -8882,6 +8882,7 @@ function encodeNote(it){
 function decodeNote(rec){
   if (!rec || typeof rec !== 'object') return null;
   const kind = _str(rec.kind); if (!kind) return null;
+  if (kind==='kultur' && String(rec.key).startsWith('culture-eligible:')) return null;   /* SAHA-UX-ACİL.0: eski kaydın "seçilebilir" kartı geri gelmez (sayaç Kültür düğmesinde) */
   const out = {};
   for (const f of NOTE_FIELDS){
     const v = rec[f];

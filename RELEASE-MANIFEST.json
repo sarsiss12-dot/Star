@@ -8,24 +8,24 @@
   "file_count": 19,
   "files": {
     "ai.js": "28ece116c2761aed9666f2972c7af46ba1472a9c1ffbec9dd8a5422fa7ef33d4",
-    "archive-ui.js": "5f19bec550776dbfa672877181a8ac941ef76f9ee7486fe61356fbb7fd182088",
+    "archive-ui.js": "840b2ea6025b8a1a88c4c3c46835da5cfadbec1bd9a44b6c7151a76f5ee9092f",
     "audio.js": "6ddf6e388fa404394fee6220c2bfeeb3d1f9601c51a35ccdfe3181a8781942f7",
     "combat.js": "8eab6078e3700ab37de815daee23f417e962cc9229ee793e64bb66d1f27aa221",
     "commerce-ui.js": "fdcb8e215a639cd5de908204b7531a14243deedb4f504c445434e201c6193560",
     "commerce.js": "a9513b9724b6b1bc6b2329c496f2d594025f96959a43323ec9c8fafe20266879",
-    "construction.js": "8a88ad4f8819fb41815c44963870eb4cab9611012c873b7a5d0ea641695b8ef4",
+    "construction.js": "0fcb37129e16c7b054878e2552739c9c221f13078902ed2433afa970efca338d",
     "diplomacy.js": "421313207b8a06321e31c2389546e300d377ca93ad6ef68c8eabbfd9d4bb847b",
     "economic-ledger.js": "8b677878e63e6977a796f67568cf69094c035f19899a7daaafaf6dc49a3d6990",
     "economy-ui.js": "8a6fa63f2e2549300a6c4d62989d9ec6c8e6f35c8b772bd932085b0656dca6da",
-    "economy.js": "0cbe3059eb8261ddd9232e1c43a7de9b391f6479ca6e58df2df389a5a8180d31",
+    "economy.js": "80c60b373881067d6d27e61b3296f6e421a713914f6fb67d39e3932410f5892a",
     "inbox.js": "83fe2e6c7439a929fe4ee6fc4828502743c362f2046cf9f7c5e13c0e96f3fa00",
-    "index.html": "b32462c24cae2f06cbd69406ff09d870f2ad91b5ff4c5eb27d0d320b6b505ce0",
-    "main.js": "a45d7dff90672b385756c7aa7e33f14876a524bbf52659c6b94dbaadff368298",
+    "index.html": "e7f0988a581feeda0e3b87d2aa6aae8c8711282d02b8a38e824b9362964e262c",
+    "main.js": "04cc1e0bcb2b4d261479958b12242c5a187b4878c4b0fc1c6c92daf09a461694",
     "manifest.json": "6b8305490e9a55e983388bc5bf7a3ebe7fdb3e8e7a2b7fe3cce3da191b52f310",
     "map.js": "37d723bb521c13d788a5043ee0da37644a964bfa5c24bddc0764d7a66f1f240a",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "8da52d1b29c7947e11c0c427c2efa9a4c32876a73216fb06ac3a3e0097b2bc88",
-    "ui.js": "85d1fd5c0553352a50f717bca103187f9c6f6038af217401d59b124d4eba6e38"
+    "ui.js": "a870857628f52066f5d50b6ff282d4f06dd3b6409aabaed7760972c9f9997f6e"
   },
   "description": "Savunma kalkanı ve platformları, filo savunması, bakım, sınır sürekliliği ve aylık borsa kabul adayı."
 }

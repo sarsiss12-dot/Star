@@ -5066,7 +5066,7 @@ const CULTURE_SYNTHESES=[
 const CULTURE_PART={ala:12}, CULTURE_MODULE={min:60,ala:20}, CULTURE_SURVEY={ene:45,days:30}, CULTURE_HABITAT_MONTHS=12;
 /* Motor etkisi bağlı düğümler. Buraya yalnız çalışan etki eklenir. */
 const CULTURE_LIVE={
- I0:'İnşa Fizibilitesi: uzaktan inşaat panelinde sahiplik, ulaşım, işletme enerjisi ve toplam süre görünür.',
+ I0:'İnşa Fizibilitesi: yapı kataloğundaki i bilgisinde sahiplik, ulaşım, işletme enerjisi ve toplam süre görünür.',
  I1:'Montaj İskelesi (200 Mineral, 65 Alaşım, 8 ay, ayda 5 Enerji) kurulabilir. İskelede İnşaat Gemisine 60 Mineral ve 20 Alaşım karşılığı bir Modül yüklenir; Modül sonraki projenin aynı tutardaki malzemesini karşılar.',
  IY0:'Yörünge Etüdü: İnşaat Gemisi bilinen uygun gezegeni 30 günde ve 45 Enerjiyle etüt eder.',
  IY1:'Habitat Kur: etüt edilmiş gezegende İnşaat Gemisiyle 12 ayda habitat kurulur. Habitat bilgisi araştırması da gerekir.',
@@ -5255,7 +5255,6 @@ function cultureMonth(){
   add+=cultureAwardPay(e,st)*mul;
   st.k+=add;st.in+=add;
   if(st.ops)cultureOpsMonth(e,st);
-  if(e.ai===false)cultureEligibleNote(e);
  }
 }
 
@@ -5306,13 +5305,6 @@ function cultureTick(dt){
   if(st.work.length)cultureWorkTick(e,st,dt);
   if(st.ops)cultureOpsTick(e,st,dt);
  }
-}
-function cultureEligibleNote(e){
- const st=cultureView(e),id=CULTURE_LIVE_IDS.find(id=>!st.told.includes(id)&&cultureQuote(e,id).ok);
- if(!id)return;
- st.told.push(id);
- const x=CULTURE_BY_ID.get(id);
- cultureNote(e,'culture-eligible:'+e.id+':'+id,'Kültür seçilebilir: '+x.n,x.k+' kültür puanı · '+x.ay+' ay');
 }
 /* Yalnız sahibine bildirim. MP host'unda uzak insan için mp-core sarmalar. */
 function cultureNote(e,key,title,sub){

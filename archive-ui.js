@@ -161,23 +161,16 @@ const ArchiveUI = {
       const out=DiplomaticInbox.resolve(rid,yes,$('inboxVassalType')?.value||'haracguzar',w);say(out.ok?out.note||'Diplomatik karar kaydedildi':out.why,out.ok?'win':'war');this.record(rid);UI.topbar();};
     if(r.status==='pending'&&r.kind!=='fedrequest'){UI._hook('inboxYes',()=>resolve(true));UI._hook('inboxNo',()=>resolve(false));if(r.kind==='aideal')UI._hook('inboxCounter',()=>{if(UI._archiveToken!==token||world!==G.emps||DiplomaticInbox.get(id)!==record||!DiplomaticInbox.gate(record).ok)return;UI.aiDealOpen(r.note.data);UI._hooks.offCounter();});}
   },
+  /* SAHA-UX-ACİL.0: yapı seçimi yalnız Sistem panelindeki katalogdadır; burada geminin işleri ve bekleme sırası */
   construction(f){
-    const rows=RemoteConstruction.tasks(f),history=RemoteConstruction.state().history.filter(t=>t.fleet===f.id).slice(-4).reverse();
-    return `<div class="ph">UZAKTAN İNŞAAT</div><button class="abtn pri" data-a="remoteBuild" data-x="${f.id}">Hedef ve yapı seç · kuyruğa ekle</button><div class="mini">Haritada sistem seçip bu düğmeye dönebilirsin. Kaynaklar varışta harcanır.</div>`+
-      [...rows,...history].map(t=>`<article class="box news95e"><b>${esc(t.systemName)} · ${esc(STRUCTS[t.key].n)}</b><div class="mini">${esc(RemoteConstruction.labels[t.state])} · ${esc(t.why)}</div>${rows.includes(t)&&t.state!=='building'?`<button class="abtn" data-a="remoteCancel" data-x="${f.id}:${t.id}">İptal</button>`:''}</article>`).join('');
-  },
-  build(fid){
-    const f=G.fleets.find(f=>f.id===+fid&&f.e===0&&f.ships.some(s=>s.c==='ins'));if(!f)return;
-    const known=G.sys.filter(s=>pSeen(s)),selected=View.selSys&&pSeen(View.selSys)?View.selSys.id:known[0]?.id;
-    UI.openModal(`<div class="mhd"><span>UZAKTAN İNŞAAT · ${esc(f.name)}</span></div><div class="mbd archive95e"><div class="archiveTools"><select id="remoteTarget" aria-label="Hedef sistem">${known.map(s=>`<option value="${s.id}" ${s.id===selected?'selected':''}>${esc(s.name)}</option>`).join('')}</select><select id="remoteStructure" aria-label="Yapı türü">${structKeys().map(k=>[k,STRUCTS[k]]).filter(([,v])=>G.cfg.strategic||!v.deposit&&!v.material).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('')}</select></div><div id="remoteQuote"></div></div><div class="mft"><button id="remoteConfirm" data-a="remoteConfirm" class="ch">Kuyruğa eklemeyi onayla</button><button class="ch" data-a="closem">Vazgeç</button></div>`);
-    const quoteToken={};UI._constructionToken=quoteToken;
-    let quoteSeq=0;const quote=()=>{const seq=++quoteSeq,sys=+$('remoteTarget').value,key=$('remoteStructure').value,paint=q=>{if(UI._constructionToken!==quoteToken||seq!==quoteSeq||!$('remoteQuote')||!$('remoteConfirm'))return;$('remoteQuote').innerHTML='<p>'+esc(q.why)+'</p>'+(q.info?'<p class="remoteInfo">'+esc(q.info)+'</p>':'')+(q.ok?'<p>'+Object.entries(q.cost).map(([k,v])=>esc(RES[k].n)+': '+v).join(' · ')+'</p><p>'+(q.hops??q.path?.length??0)+' atlama · Kaynaklar varışta harcanır.</p>':'');$('remoteConfirm').disabled=!q.ok;};
-      if(globalThis.MP6Stars?.S.started){$('remoteConfirm').disabled=true;$('remoteQuote').textContent='Host önizlemesi bekleniyor…';MP6Stars.remoteQuote(f.id,sys,key,paint);}else paint(RemoteConstruction.gate(f,sys,key,{from:RemoteConstruction.tasks(f).at(-1)?.system}));};
-    $('remoteTarget').value=String(selected??'');$('remoteStructure').value='bilim_ist';$('remoteTarget').addEventListener('change',quote);$('remoteStructure').addEventListener('change',quote);quote();
-    const world=G.emps,token=quoteToken;UI._hook('remoteConfirm',()=>{if(UI._constructionToken!==token||world!==G.emps)return;const q=RemoteConstruction.enqueue(f,+$('remoteTarget').value,$('remoteStructure').value);say(q.ok?'İnşaat görevi kuyruğa eklendi':q.why,q.ok?'win':'war');if(q.ok){UI.closeModal();UI.refresh();}else quote();});
+    const history=RemoteConstruction.state().history.filter(t=>t.fleet===f.id).slice(-4).reverse(),rows=RemoteConstruction.tasks(f),wait=RemoteConstruction.pool(G.p);
+    return `<div class="ph">İNŞAAT İŞLERİ</div><div class="mini">Yeni yapı için haritada sisteme dokun; boştaki gemi kendiliğinden gider.</div>`+
+      (rows.length?rows.map(t=>UI.buildJobHtml(t)).join(''):'<div class="mini">Bu geminin işi yok.</div>')+
+      (wait.length?`<div class="ph">BEKLEME SIRASI · ${wait.length}</div>`+wait.map(t=>UI.buildJobHtml(t)).join(''):'')+
+      history.map(t=>`<div class="mini">${esc(t.systemName)} · ${esc(STRUCTS[t.key].n)} — ${esc(RemoteConstruction.labels[t.state])}: ${esc(t.why)}</div>`).join('');
   },
   act(a,x){
-    if(!['news','newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','inboxEmpire','remoteBuild','remoteCancel','inboxReturn','inboxFederation','shipmentsNews','sozRecord'].includes(a))return false;
+    if(!['news','newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','inboxEmpire','remoteCancel','inboxReturn','inboxFederation','shipmentsNews','sozRecord'].includes(a))return false;
     if(a==='shipmentsNews')this.shipments();
     if(a==='news'||a==='diplomaticInbox')this.open(a==='news'?'news':'inbox');
     if(a==='newsDetail')this.detail(+x);
@@ -196,8 +189,7 @@ const ArchiveUI = {
     if(a==='inboxEmpire'){const r=DiplomaticInbox.get(x);if(r&&GalacticNews.known(r.from)&&!G.emps[r.from]?.dead){this.remember();this.returnRecord={id:r.id,world:G.emps};UI.closeModal();UI.openDiplo();UI.selectDiploIdentity(r.from);say('Teklife dönmek için durum listesindeki Gelen kutusuna dön seçeneğini kullan');}}
     if(a==='inboxFederation'){this.remember();this.returnRecord={id:+x,world:G.emps};UI.closeModal();UI.openFed();UI.fedTab='votes';UI.openFed();}
     if(a==='inboxReturn'&&this.returnRecord?.world===G.emps)this.record(this.returnRecord.id);
-    if(a==='remoteBuild')this.build(x);
-    if(a==='remoteCancel'){const [fid,id]=x.split(':').map(Number),f=G.fleets.find(f=>f.id===fid&&f.e===0);if(f){const q=RemoteConstruction.cancel(f,id);if(!q.ok)say(q.why);UI.refresh();}}
+    if(a==='remoteCancel'){const q=RemoteConstruction.cancelJob(G.p,+x.split(':')[1]);if(!q.ok)say(q.why);UI.keepScroll=true;UI.refresh(true);}
     return true;
   }
 };

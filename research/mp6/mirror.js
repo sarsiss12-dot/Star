@@ -220,8 +220,8 @@ function build(meId,o={}){
         blackmailed:(cp.blackmailed||[]).map(b=>({id:piN(b&&b.id!==undefined?b.id:b),yon:0})),agenda:null,target:piN(cp.target),...(cp.hedefId!==undefined?{hedefId:piN(cp.hedefId)}:{}),byPlayer:cp.sponsor===meId}:null};})();
   /* Konsey çağrısı: kurucu kendi çağrısının bütün yanıtlarını, davetli yalnız kendi yanıtını görür */
   const cncCalls=(G.cncCalls||[]).filter(c=>c.by===meId||councilCallLive(c)&&c.ans[meId]!==undefined).map(c=>({by:c.by<0?-1:piN(c.by),at:c.at,until:c.until,ans:c.by===meId?remapKeys(c.ans):{0:c.ans[meId]},...(c.x?{x:1}:{}),...(c.n?{n:c.n}:{})}));
-  const construction=RemoteConstruction.empty(),tasks=Object.values(G.construction?.queues||{}).flat().filter(t=>t.empire===meId),history=(G.construction?.history||[]).filter(t=>t.empire===meId).slice(-128);
-  for(const t of tasks)(construction.queues[t.fleet]||(construction.queues[t.fleet]=[])).push({...J(t),empire:0});construction.history=history.map(t=>({...J(t),empire:0}));construction.next=Math.max(0,...tasks.map(t=>t.id),...history.map(t=>t.id))+1;
+  const construction=RemoteConstruction.empty(),tasks=Object.values(G.construction?.queues||{}).flat().filter(t=>t.empire===meId),pool=(G.construction?.pool||[]).filter(t=>t.empire===meId),history=(G.construction?.history||[]).filter(t=>t.empire===meId).slice(-128);
+  for(const t of tasks)(construction.queues[t.fleet]||(construction.queues[t.fleet]=[])).push({...J(t),empire:0});if(pool.length)construction.pool=pool.map(t=>({...J(t),empire:0}));construction.history=history.map(t=>({...J(t),empire:0}));construction.next=Math.max(0,...tasks.map(t=>t.id),...pool.map(t=>t.id),...history.map(t=>t.id))+1;
   const commerce=Commerce.empty(),personal=G.commerce?.contracts.filter(c=>(c.a===meId||c.b===meId)&&c.legs.every(l=>known.has(l.source)&&known.has(l.target)))||[];
   const ids=new Set(personal.map(c=>c.id));
   for(const c of personal)commerce.contracts.push({...J(c),...(c.imt?{imt:[piN(c.imt[0]),c.imt[1]]}:{}),signature:'',a:piN(c.a),b:piN(c.b),legs:c.legs.map(l=>({...J(l),e:piN(l.e),to:piN(l.to)}))});

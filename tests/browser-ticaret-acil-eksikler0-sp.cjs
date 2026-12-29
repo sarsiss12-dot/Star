@@ -182,13 +182,11 @@ function setupWorld(){
     assert(fixture.hidden,'sırf bilinen sistem yatağı göstermemeli');
     await page.evaluate(F=>{const sy=G.sys[F.st];sy.surv.push(0);View.selSys=sy;UI.refresh(true);},F);
     assert.match(await page.locator('.materialDeposit').first().innerText(),/Kuantum Kristali/);
-    await page.evaluate(id=>ArchiveUI.build(id),fixture.id);
-    await page.locator('#remoteStructure').selectOption('kuantum_madeni');
-    assert.match(await page.locator('#remoteQuote').innerText(),/Gereken araştırma/);
-    assert(await page.locator('#remoteConfirm').isDisabled());
-    await page.evaluate(()=>{G.p.techs.m_robot=true;document.getElementById('remoteStructure').dispatchEvent(new Event('change'));});
+    const card='#panel [data-a="autoBuild"][data-x="'+F.st+':kuantum_madeni"]',show=()=>page.evaluate(()=>{UI._hideLockedConstruction=false;UI.refresh(true);});
+    await show();assert.match(await page.locator(card).innerText(),/Gereken araştırma/);assert(await page.locator(card).isDisabled());
+    await page.evaluate(()=>{G.p.techs.m_robot=true;});await show();
     const before=await page.evaluate(()=>G.p.res.min);
-    await tap('#remoteConfirm');
+    await tap(card);
     const r=await page.evaluate(({F,fixture,before})=>{
       const f=G.fleets.find(f=>f.id===fixture.id),task=RemoteConstruction.tasks(f)[0];
       return {key:task?.key,site:task?.system,spent:before-G.p.res.min,expected:F.st};
