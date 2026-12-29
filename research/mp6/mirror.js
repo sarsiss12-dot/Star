@@ -128,6 +128,7 @@ function build(meId,o={}){
   if(Array.isArray(mine.whisperLog))for(const w of mine.whisperLog)if(w){for(const k of ['a','b'])if(Number.isInteger(w[k]))w[k]=piN(w[k]);}
   if(Array.isArray(mine.opLog))for(const h of mine.opLog)if(h&&Number.isInteger(h.o))h.o=piN(h.o);
   if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops){if(Number.isInteger(w.e))w.e=piN(w.e);if(Number.isInteger(w.vic))w.vic=piN(w.vic);if(Array.isArray(w.p)&&cultureJobWho(w))w.p=w.p.map(piN);if(w.t==='role')w.r=w.r.map(([d,e,n])=>[d,e>=0&&contacted(e)?piN(e):-1,n]);}   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi, masanın imzacıları (π) */
+  if(Array.isArray(mine.culture?.rc))for(const r of mine.culture.rc)r.p=r.p.map(piN);   /* KÜLTÜR-V3-KALİTE.2A: kendi makbuzları (imzacılar π) */
   /* KÜLTÜR-V3-AĞAÇLAR-3: yalnız bu oyuncunun imzacısı / ev sahibi / yetkili alıcısı olduğu kayıtlar ve tanıdığı devletlerin açık sözleşmeleri */
   if(typeof cultureOn==='function'&&cultureOn()&&cultureHas(me,'BB0'))mine.mpCultureD=cultureWarpUnit(me);
   if(typeof culturePortalPreps==='function'){const l=culturePortalPreps();if(l.length)mine.mpPortalPrep=J(l);}   /* BB4: süren hazırlıkların iki ucu ve kalan günü herkese açık; açan devlet gitmez */

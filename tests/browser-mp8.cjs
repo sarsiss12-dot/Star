@@ -207,6 +207,7 @@ async function room({cutAtStart}={}){
     await tap(H,'#mp7GalaxyBtn');
     await tap(H,'#setup [data-a="togCulture"]');
     await wait(H,()=>CFG.culture===true);
+    if(process.env.MP8_KV_K2==='1'){await tap(H,'#setup [data-a="cultureMul"][data-x="1.5"]');await wait(H,()=>CFG.cultureMul===1.5);}   /* KÜLTÜR-V3-KALİTE.2A */
     await tap(H,'#setup [data-a="start"]');
     await wait(H,()=>MP1Host.lobby.settings?.culture===true);
   }

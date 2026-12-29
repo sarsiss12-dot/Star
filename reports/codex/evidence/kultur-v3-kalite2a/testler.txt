@@ -1,0 +1,91 @@
+Kültür kapalı / açık eşitlik (esit.cjs, kontrol #147):
+{"kayit":"yeni:orta:7:404:ozel","kultur":false,"gun":1440,"ham":"49/49","makbuzsuz":"49/49","ilkFark":null,"makbuz":[],"dugum":0,"son":"c7e629719515f7b3"}
+{"kayit":"yeni:orta:5:11:ozel:kultur","kultur":true,"gun":1800,"ham":"61/61","makbuzsuz":"61/61","ilkFark":null,"makbuz":[],"dugum":33,"son":"9b457bbd64dc26b2"}
+{"kayit":"p-7.save","kultur":true,"gun":6270,"ham":"16/25","makbuzsuz":"25/25","ilkFark":null,"makbuz":["gundem:imza"],"dugum":144,"son":"092d35628ac7d0d2"}
+{"kayit":"p-61.save","kultur":true,"gun":5220,"ham":"17/25","makbuzsuz":"25/25","ilkFark":null,"makbuz":["gundem:imza"],"dugum":145,"son":"d55925625e7eb1d5"}
+{"kayit":"yeni:orta:5:23","kultur":false,"gun":1440,"ham":"49/49","makbuzsuz":"49/49","ilkFark":null,"makbuz":[],"dugum":0,"son":"3825c46b91319765"}
+{"kayit":"c100.save","kultur":true,"gun":7920,"ham":"1/25","makbuzsuz":"25/25","ilkFark":null,"makbuz":["gecis:imza","gecis:sure","masa:sure","guvence_oner:sure","masa:sure","guvence_oner:sure","yaptirim:imza","yaptirim:bozuk","ultimatom:imza","ortaklik:sure","ortaklik:sure","ultimatom:sure","guvence_oner:imza","gecis:imza","gecis:sure","guvence_oner:sure","yaptirim:bozuk","ultimatom:imza","ortaklik:sure","ortaklik:sure","yaptirim:sure","ultimatom:sure"],"dugum":133,"son":"d7ad7364c8a04dc1"}
+
+Çarpan (carpan.cjs):
+{"boy":"orta","ai":8,"tohum":22,"mul":0.25,"30 ayda bir [kazanılan, düğüm ortanca, düğüm en çok, eldeki]":[[56.25,1,1,16.25],[116.25,2,2,16.25],[178.25,2,3,74.75],[243,3,4,49.25]],"kayit":"geçerli"}
+{"boy":"orta","ai":8,"tohum":22,"mul":1,"30 ayda bir [kazanılan, düğüm ortanca, düğüm en çok, eldeki]":[[228,2,2,38],[468,6,7,25],[720,9,10,43],[977,11,12,145]],"kayit":"geçerli"}
+{"boy":"orta","ai":8,"tohum":22,"mul":2,"30 ayda bir [kazanılan, düğüm ortanca, düğüm en çok, eldeki]":[[450,4,5,40],[936,12,12,66],[1440,12,12,558],[2024,12,13,1154]],"kayit":"geçerli"}
+{"boy":"orta","ai":8,"tohum":22,"mul":5,"30 ayda bir [kazanılan, düğüm ortanca, düğüm en çok, eldeki]":[[1125,11,11,255],[2340,12,12,1395],[3620,12,13,2710],[5080,12,13,4210]],"kayit":"geçerli"}
+
+Toplam ay süresi (toplam-ay.cjs; sonuncuda kollar ters: kontrol = aday):
+{"kayit":"c100.save","kontrol":{"med":963,"toplam":23324,"ay":[1387,1511,1153,1160,975,970,799,926,817,860,927,861,786,975,813,783,1011,974,857,1023,832,963,1049,912]},"aday":{"med":932,"toplam":23090,"ay":[1341,1654,1102,1099,949,919,797,893,777,844,954,836,774,963,837,774,1054,954,859,1012,824,932,1030,912]},"fark":"-1.0%"}
+{"kayit":"p-7.save","kontrol":{"med":641,"toplam":16136,"ay":[939,835,672,737,622,616,607,758,556,704,584,545,580,641,508,682,577,600,587,656,641,788,648,1053]},"aday":{"med":646,"toplam":16088,"ay":[898,868,678,716,609,579,580,773,565,693,559,547,602,638,532,671,573,605,595,671,659,775,646,1056]},"fark":"-0.3%"}
+{"kayit":"c500.save","kontrol":{"med":18232,"toplam":70756,"ay":[16680,17562,18232,18282]},"aday":{"med":18231,"toplam":72284,"ay":[16885,18231,18090,19078]},"fark":"2.2%"}
+{"kayit":"p-61.save","kontrol":{"med":756,"toplam":18266,"ay":[871,660,769,711,692,643,548,598,558,728,891,756,637,863,641,871,972,773,685,833,720,869,1017,960]},"aday":{"med":724,"toplam":18014,"ay":[787,643,781,713,641,647,549,595,583,694,862,724,638,828,653,867,902,760,657,817,704,906,988,1075]},"fark":"-1.4%"}
+
+İmza maliyeti (maliyet.cjs):
+{"kayit":"m100.save","sistem":100,"bayt":1291331,"olc_taraf_2":{"ac":0.19,"son":15.92,"geri":29.1},"olc_taraf_4":{"ac":0.17,"son":17.36,"geri":43.48},"olc_taraf_16":{"ac":0.15,"son":28.57,"geri":56.79},"olc_taraf_24":{"ac":0.16,"son":39.02,"geri":67.67},"olc_tam_2":{"ac":0.12,"son":48.25,"geri":86.64},"olc_tam_4":{"ac":0.14,"son":45.57,"geri":85.96},"olc_tam_16":{"ac":0.15,"son":47.58,"geri":93.05},"olc_tam_24":{"ac":0.15,"son":46.63,"geri":91.51}}
+{"kayit":"m500.save","sistem":500,"bayt":1937075,"olc_taraf_2":{"ac":0.23,"son":20.45,"geri":44.97},"olc_taraf_4":{"ac":0.13,"son":23.48,"geri":46.62},"olc_taraf_16":{"ac":0.15,"son":41.33,"geri":79.89},"olc_taraf_24":{"ac":0.16,"son":46.81,"geri":92.61},"olc_tam_2":{"ac":0.12,"son":69.07,"geri":138.65},"olc_tam_4":{"ac":0.14,"son":72.94,"geri":141.67},"olc_tam_16":{"ac":0.17,"son":72.12,"geri":136.52},"olc_tam_24":{"ac":0.15,"son":80.82,"geri":137.1}}
+
+Tam Node ve karşılaştırma (#147 → aday): 354 / 7693 / 104 → 356 / 7708 / 104; fark yalnız iki yeni paket.
+
+Chromium (PASS / FAIL):
+sp-k2a | GEÇEN: 10 KALAN: 0 | 0
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+mp-CB | GEÇEN: 3 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+mp73 | GEÇEN: 6 KALAN: 2 | 2
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-ag3 | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+sp-koal | GEÇEN: 5 KALAN: 0 | 0
+sp-ticaret | GEÇEN: 27 KALAN: 0 | 0
+mp-BZ | GEÇEN: 3 KALAN: 3 | 3
+mp-KV | GEÇEN: 13 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0
+
+
+== sp-k2a
+✓ 800x360 C1 çarpan seçici yalnız kültür açıkken; varsayılan 1×; yedi seçenek ≥44 px ve taşmasız; kültür kapanınca ayar silinir
+✓ 800x360 C2 oyunda çeyrek puan kaybolmaz ve virgülle okunur; ekran çarpanı söyler; üst çubuk sığar [0.25,1.5,4.5]
+✓ 800x360 C3 öneri ekranı: gönder, şartı değiştir, geri çek gerçek dokunuşla; onay düşer, düğmeler ≥44 px ve taşmasız; sonuç makbuzda
+✓ 800x360 C4 gelen öneri: değişen şart uyarısı; değişmeden önce çizilmiş düğme yeni şartı onaylamaz; güncel düğme imzalar
+✓ 800x360 C5 kayıt gidiş-dönüşü aynı; ekran açıp kapatmak Save8 ve RNG değiştirmez; sayfa hatası yok
+✓ 844x390 C1 çarpan seçici yalnız kültür açıkken; varsayılan 1×; yedi seçenek ≥44 px ve taşmasız; kültür kapanınca ayar silinir
+✓ 844x390 C2 oyunda çeyrek puan kaybolmaz ve virgülle okunur; ekran çarpanı söyler; üst çubuk sığar [0.25,1.5,4.5]
+✓ 844x390 C3 öneri ekranı: gönder, şartı değiştir, geri çek gerçek dokunuşla; onay düşer, düğmeler ≥44 px ve taşmasız; sonuç makbuzda
+✓ 844x390 C4 gelen öneri: değişen şart uyarısı; değişmeden önce çizilmiş düğme yeni şartı onaylamaz; güncel düğme imzalar
+✓ 844x390 C5 kayıt gidiş-dönüşü aynı; ekran açıp kapatmak Save8 ve RNG değiştirmez; sayfa hatası yok
+GEÇEN: 10 KALAN: 0
+
+== mp-KV
+PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
+PASS KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
+PASS KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
+PASS KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
+PASS KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
+PASS KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
+PASS KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
+PASS KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz
+PASS KV11 · Boyutsal Sevkiyat: misafir B gerçek dokunuşla seçer, misafir C onaylar; yolda kopma ve yeni oda sonrası tek teslim; sahte emir iz bırakmaz
+PASS KV12 · kalıcı portal: B gerçek dokunuşla hazırlar, C uyarıyı görür; açılınca kültürsüz C gerçek düğmeyle geçer; yolda kopma ve yeni odada tek tüketim / tek varış; sahte emir iz bırakmaz
+PASS KV13 · portallı rota ve konvoy: kültürsüz C tercihi gerçek düğmeyle açar, rota çizilir, filo geçer; B masadan portallı yük gönderir, yoldaki tercihi düğmeyle değiştirir; kopma ve yeni odada tek teslim; yetkisiz / yinelenen emir ve sızıntı yok
+PASS KV14 · ortak sözleşme: host çarpanı herkeste aynı; B önerir, C onaylar, B şartı gerçek düğmeyle değiştirir, C'nin onayı düşer; kopma ve yeni odada öneri sürer; bayat / yetkisiz / mükerrer emir iz bırakmaz; tek imza
+GEÇEN: 13 KALAN: 0
+
+== mp73
+FAIL A1 rehber 1–8: oda, iki farklı devlet, hazır, başlat; iki ekranda galaksi; sürüm işareti lobi / başlangıç / MP çubuğunda ve /mp/version oyun build'iyle aynı
+FAIL A2 rehber 9–12: misafir filosunu yürütür (gerçek orderMove → host), B → host diplomatik teklif ve host gelen kutusundan kabul eder; zaman iki ekranda ilerler
+PASS A3 rehber 13–15: misafir bağlantısı kopar ve döner → aynı devlet; host oyun kaydı alır (MP.4 paketi doğrulanır)
+PASS B1 konsey motorun kendi yoluyla kurulur (fikstür: temas); AI insanlar adına oy / sponsor yazmaz; B gerçek "KONSEY OYLAMASI" kartından Konsey ekranını açar ve EVET (dokunma) → host kaydeder, oylama açık kalır
+PASS B2 C (915×412) HAYIR verir; oylama host oy verene kadar açık; host kendi Konsey ekranından EVET → motor kapatır; tekrar oy reddedilir
+PASS B3 tasarı: B Konsey ekranından tasarı sunar (dokunma) → host kampanya sponsoru B; B AI üyeye rüşvet (dokunma) → host 200 mineral aktarır; insan üye C'ye rüşvet reddedilir; C'nin aynasında rüşvetin yönü yok
+PASS B4 entrika ve yıkıcı onay: B fısıltı ağını gerçek pencereden açar, iki AI seçer, gönderir → host motoru (B'nin günlüğü ya da motorun gerekçesi); onaysız yutma çağrısı host'a hiçbir şey göndermez
+PASS sayfa hataları yok
+GEÇEN: 6 KALAN: 2
+
+== mp-BZ
+PASS BZ0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS BZ0 fikstür: Konsey + borsaKur, host / B / C limanları, temaslı AI ilanları (BS0 ile aynı)
+PASS BZ1 B: hazır 90 gün + Süresiz aç / kapat / aç ve karışık dokunuşlar yerinde (panel değiştirme 0, host komutu 0, kart = taslak); host ve C değişmez
+FAIL BZ2 B süresiz ilanı dokunuşla verir → host until = boardOpenEnd, ücret eşleşmede, Etki aynı; B İlanlarım ve C Pazar "Süresiz"
+FAIL BZ3 C sonlu 90 gün → B "90 gün"; B hattı kopar / döner → "Süresiz" kalır; host 2000 gün ileri → B açık, C süresi doldu
+FAIL BZ4 host kaydeder → YENİ oda → DEVAM ET: ilan defteri birebir (until 9e15); B yeni kodla döner, "Süresiz" görür; İPTAL → cancelled, ücret yok
+GEÇEN: 3 KALAN: 3
