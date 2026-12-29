@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[SAHA-UX-ACİL.0 · Cihaz testinde bildirilen üç sorun: tek uzay yapısı kataloğu ve kendiliğinden işleyen inşaat sırası, kültür kartları yerine sayaç, kaydırılan sol menü: KISMEN](reports/codex/SAHA-UX-ACIL0-SONUC.md) (taslak [PR #150](https://github.com/sarsiss12-dot/Star/pull/150), `codex/stars-saha-ux-acil0` → `codex/stars-kultur-v3-kalite2b`).
+
+Başlangıç HEAD `b5297b27`; commit'ler: `5b2679cf` (motor, ekran, MP, testler), `c49c8cc6` (maliyet satırı, kanıtlar), ardından bu rapor. Node: 360 paket, 7.742 PASS, 104 eski FAIL, yeni FAIL yok. Fiziksel cihaz NOT RUN. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma. Bitiş SHA'sı teslim mesajında.
+
 [KÜLTÜR-V3-KALİTE.2B · Sözleşme, bildirim, muhasebe ve yetki güvenliği (32 teklif sınırı kalktı, son imzada ödeme listesi sabit, Gelen Kutusu / kart / Ekonomi Defteri tek sözleşme numarasıyla bağlı): KISMEN](reports/codex/KULTUR-V3-KALITE2B-SONUC.md) (taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149), `codex/stars-kultur-v3-kalite2b` → `codex/stars-kultur-v3-kalite2a`).
 
 Başlangıç HEAD `3f0ddf49`; commit: `73221f54` (motor, ekran, MP, testler), ardından bu rapor. Node: 358 paket, 7.723 PASS, 104 eski FAIL, yeni FAIL yok. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma. Bitiş SHA'sı teslim mesajında.

@@ -2,7 +2,11 @@
 
 Son güncelleme 2026-12-29. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.2B
+## Güncel geliştirme adayı — SAHA-UX-ACİL.0
+
+Taslak PR #150, #149 dalını (`codex/stars-kultur-v3-kalite2b`) hedefliyor. Sistem panelinde tek uzay yapısı kataloğu var; uygun gemi kendiliğinden gidiyor, boşta gemi yoksa iş sırada bekliyor. "Kültür seçilebilir" kartları yerine sayaç var; sol menü kendi içinde kayıyor. Yapay zekâ yolu ve kültür kapalı dünya #149 ile bayt eşit. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti, kullanıcının cihazında denenmedi. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma. [Sonuç](reports/codex/SAHA-UX-ACIL0-SONUC.md).
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.2B
 
 Taslak PR #149, #148 dalını (`codex/stars-kultur-v3-kalite2a`) hedefliyor. Sözleşme önerileri Gelen Kutusu, bildirim kartı ve Ekonomi Defteri'nde tek numarayla izleniyor; 32 gelen teklif sınırı yetkiyi artık kesmiyor; son imzada ödeme listesi sabitleniyor. Kültür kapalı dünya #148 ile bayt eşit. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; rezervi kullanan ilk mekanik sonraki fazda, saha açık. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma. [Sonuç](reports/codex/KULTUR-V3-KALITE2B-SONUC.md).
 
