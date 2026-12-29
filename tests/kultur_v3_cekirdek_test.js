@@ -96,10 +96,10 @@ test('T8 · doldurulan gezegende iş kapanır ve koloni ezilmez; AI habitat ve i
   const A=G.emps[1];A.techs.t_habitat=1;out.ai=[canBuildNewHabitat(A),structPlacementIssue(A,G.sys[30],'montaj_iskelesi')!==null];step(3);out.aiDone=G.emps.filter(e=>e.ai&&e.culture).map(e=>e.culture.done.length+e.culture.jobs.length+e.culture.out).reduce((a,b)=>a+b,0);return out;})()`);
  assert.deepEqual(o,{is:0,sahip:1,ai:[false,true],aiDone:0});
 });
-test('T9 · bildirim: düğüm başına bir uygunluk kartı, ayda en çok bir; tamamlanma kartı; başka devletin olayı görünmez',()=>{
+test('T9 · bildirim (SAHA-UX-ACİL.0): seçilebilir düğüm kart üretmez, menü sayacı gösterir; tamamlanma kartı; başka devletin olayı görünmez',()=>{
  const h=cult();
- const o=J(h,`(()=>{G.inbox=[];give(500);step(3);const list=()=>G.inbox.filter(n=>n.kind==='kultur').map(n=>n.key),a=list();cultureAdopt(E,'I0');G.day+=180;cultureTick(.5);step(1);const b=list();const A=G.emps[1];cultureState(A).done.push('I0');cultureNote(A,'culture-finished:1:I0','x','y');return {a,b,c:list().length};})()`);
- const ilk=['E0','A0','B0'].map(k=>'culture-eligible:0:'+k);assert.deepEqual(o.a,ilk);assert.deepEqual(o.b,[...ilk,'culture-finished:0:I0','culture-eligible:0:I1']);assert.equal(o.c,5);
+ const o=J(h,`(()=>{G.inbox=[];give(500);step(3);const list=()=>G.inbox.filter(n=>n.kind==='kultur').map(n=>n.key),a=list();cultureAdopt(E,'I0');G.day+=180;cultureTick(.5);step(1);const b=list();const A=G.emps[1];cultureState(A).done.push('I0');cultureNote(A,'culture-finished:1:I0','x','y');return {a,b,c:list().length,n:UI.cultureReady().length};})()`);
+ assert.deepEqual(o.a,[]);assert.deepEqual(o.b,['culture-finished:0:I0']);assert.equal(o.c,1);assert.ok(o.n>=3);
 });
 test('T10 · kayıt: ortasında kaydedilen benimseme, etüt ve modül aynı sürer; bozuk kültür kaydı reddedilir, dünya değişmez',()=>{
  const h=cult();

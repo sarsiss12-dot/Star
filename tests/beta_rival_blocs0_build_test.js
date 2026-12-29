@@ -38,15 +38,17 @@ test('C3 bütün gemiler meşgul: açık neden + isteğe bağlı kuyruk; mevcut 
   const h=world();h.run(`var f=ins(T.id,"İnş B");var K2=Object.keys(STRUCTS).find(k=>k!==KEY&&structAllowed(E,T,k)&&k!=='kapi');var t0=RemoteConstruction.autoOrder(E,T.id,KEY);var r=RemoteConstruction.autoOrder(E,T.id,K2);`);
   assert.ok(h.run('!!K2'),'ikinci yapı');assert.equal(h.run('t0.ok'),true);assert.equal(h.run('r.ok'),false);assert.match(h.run('r.why'),/meşgul/);assert.equal(h.run('r.canQueue'),true);
   h.run('var q=RemoteConstruction.autoOrder(E,T.id,K2,{queue:true});');assert.equal(h.run('q.ok&&q.queued'),true,h.run('q.why'));
-  assert.deepEqual(J(h,'RemoteConstruction.tasks(f).map(t=>t.key)'),J(h,'[KEY,K2]'),'ilk iş başta kalır');
+  /* SAHA-UX-ACİL.0: ikinci iş gemiye bağlanmaz; ortak sırada bekler, ilk boşalan gemi alır */
+  assert.deepEqual(J(h,'[RemoteConstruction.tasks(f).map(t=>t.key),RemoteConstruction.pool(E).map(t=>t.key)]'),J(h,'[[KEY],[K2]]'),'ilk iş gemide kalır, ikincisi sırada');
 });
-test('C4 gemi yok: "İnşaat gemisi gerekli" — panel seçenekleri görünür ama pasif; ilk üretim bilgisi (insReady) Save8\'de korunur',()=>{
+test('C4 gemi yok: queue istemeyen emir "İnşaat gemisi gerekli"; panel (SAHA-UX-ACİL.0) aynı listeyi AÇIK gösterir, dokunulan iş sıraya girer; ilk üretim bilgisi (insReady) Save8\'de korunur',()=>{
   const h=world();h.run('E.insReady=true;');const r=J(h,'RemoteConstruction.autoOrder(E,T.id,KEY)');assert.equal(r.ok,false);assert.equal(r.noShips,true);assert.match(r.why,/İnşaat gemisi gerekli/);
-  const html=h.run('UI.autoBuildHtml(E,T)');assert.match(html,/İnşaat gemisi gerekli/);assert.match(html,/data-a="autoBuild"[^>]*disabled/);
+  const html=h.run('UI.autoBuildHtml(E,T)');assert.match(html,/İnşaat gemin yok/);assert.match(html,new RegExp('data-a="autoBuild" data-x="'+h.run('T.id+":"+KEY')+'" >'));
+  h.run('UI.refresh=()=>{};UI.act("autoBuild",T.id+":"+KEY);');assert.deepEqual(J(h,'RemoteConstruction.pool(E).map(t=>[t.key,t.fleet])'),[[h.run('KEY'),-1]]);
   h.run('var s=serialize();E.insReady=false;var ok=deserialize(s);');assert.equal(h.run('ok&&G.p.insReady'),true);
   const fresh=runtime();fresh.run(`setupGame({...CFG,seed:22,size:'orta',aiCount:5});G.fleets=G.fleets.filter(f=>!(f.e===0&&f.ships.some(s=>s.c==='ins')));`);
-  assert.equal(fresh.run('UI.autoBuildHtml(G.p,G.sys[G.p.home])'),'','hiç inşaat gemisi üretilmemiş eski oyunda bölüm yok');
-  fresh.run(`newFleet(G.p,G.p.home,[{c:'ins'}]);`);assert.match(fresh.run('UI.autoBuildHtml(G.p,G.sys[G.p.home])'),/OTOMATİK İNŞAAT GEMİSİ/,'eski kayıtta mevcut inşaat gemisi varsa erişilebilir');
+  assert.equal(fresh.run('(UI.autoBuildHtml(G.p,G.sys[G.p.home]).match(/data-catalog/g)||[]).length'),1,'hiç inşaat gemisi üretilmemiş oyunda da tek katalog');
+  fresh.run(`newFleet(G.p,G.p.home,[{c:'ins'}]);`);assert.match(fresh.run('UI.autoBuildHtml(G.p,G.sys[G.p.home])'),/1 inşaat gemisi · 1 boşta/,'mevcut inşaat gemisi sayılır');
 });
 test('C5 tersaneden ilk İNŞ çıkınca insReady yazılır (yalnız insan; AI alanı değişmez)',()=>{
   const h=world();h.run(`delete E.insReady;T.queue.push({cls:'ins',e:0,left:0,tot:1});for(let i=0;i<2;i++){G.day+=1;dailyTick(1);}`);assert.equal(h.run('E.insReady'),true);

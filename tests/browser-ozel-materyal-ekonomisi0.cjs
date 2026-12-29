@@ -64,23 +64,19 @@ async function stageA(browser){
     return {pl:fx.pl,text:row.text.replace(/\s+/g,' ').slice(0,160)};
    });
    await test('A '+tag+' uzaktan inşaat: kilit gerekçesi, süre/verim/bakım; teknolojiyle gerçek dokunuş kuyruğa ekler, varışta tek ödeme',async()=>{
-    await press('#panel [data-a="remoteBuild"], [data-a="remoteBuild"]');
-    await page.waitForSelector('#remoteStructure');
-    await page.selectOption('#remoteTarget',String(fx.sid));await page.selectOption('#remoteStructure','aether_toplayici');
-    try{await page.waitForFunction(()=>/Egzotik Akışkan/.test(document.getElementById('remoteQuote')?.innerText||''),null,{timeout:8000});}
-    catch(e){throw new Error('önizleme: '+await page.evaluate(()=>document.getElementById('remoteQuote')?.innerText+' | '+document.getElementById('remoteStructure')?.value+' | '+document.getElementById('remoteTarget')?.value));}
-    const lock=await page.evaluate(()=>({q:document.getElementById('remoteQuote').innerText,dis:document.getElementById('remoteConfirm').disabled}));
+    /* SAHA-UX-ACİL.0: ayrı pencere yok; Sistem panelindeki tek katalog. Bilgi (i) gerekçe / önizleme, kart düğmesi emir. */
+    const card='#panel [data-a="autoBuild"][data-x="'+fx.sid+':aether_toplayici"]',info='#panel [data-a="sInfo"][data-x="aether_toplayici:'+fx.sid+'"]';
+    const show=()=>page.evaluate(sid=>{UI._hideLockedConstruction=false;View.selSys=G.sys[sid];UI.tab('sistem');UI.refresh(true);},fx.sid);
+    const read=async()=>{await press(info);await page.waitForSelector('#structQuote');const q=await page.evaluate(()=>document.getElementById('structQuote').innerText);await page.evaluate(()=>UI.closeModal());return q;};
+    await show();const lock={dis:await page.locator(card).isDisabled(),q:await read()};
     assert.equal(lock.dis,true);assert.match(lock.q,/Gereken araştırma: Egzotik Akışkan Mühendisliği/);assert.match(lock.q,/\(eksik\)/);assert.match(lock.q,/7 enerji\/ay/);
-    await page.evaluate(()=>{G.p.techs.m_aether=true;});
-    await page.selectOption('#remoteStructure','bilim_ist');await page.selectOption('#remoteStructure','aether_toplayici');
-    try{await page.waitForFunction(()=>!document.getElementById('remoteConfirm').disabled,null,{timeout:8000});}
-    catch(e){throw new Error('onay kapalı: '+await page.evaluate(()=>document.getElementById('remoteQuote')?.innerText));}
-    const ok=await page.evaluate(()=>document.getElementById('remoteQuote').innerText);
+    await page.evaluate(()=>{G.p.techs.m_aether=true;});await show();assert.equal(await page.locator(card).isDisabled(),false);
+    const ok=await read();
     /* UZAY-ALTYAPI.0 A4: bilgi satırına gerçek bedel eklendi (Süre · Bedel · Araştırma); bedel parçası zorunlu */
     assert.match(ok,/Süre \d+ gün · Bedel \d+ Mineral · \d+ Alaşım · Araştırma: Egzotik Akışkan Mühendisliği ✓ · Verim 1\.25 Aether Gazı\/ay · Bakım 7 enerji\/ay/);
-    await page.screenshot({path:path.join(out,'A-onizleme-'+tag+'.png')});
+    await page.locator(card).scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'A-onizleme-'+tag+'.png')});
     const before=await page.evaluate(()=>({min:G.p.res.min,ala:G.p.res.ala}));
-    await press('#remoteConfirm');
+    await press(card);
     const st=await page.evaluate(([fid,sid,b])=>{const f=G.fleets.find(f=>f.id===fid);for(let i=0;i<20&&!G.sys[sid].work?.length;i++){RemoteConstruction.tick?.(1);dailyTick(.01);}
      const paid=b.min-G.p.res.min,dup=RemoteConstruction.enqueue(newFleet(G.p,sid,[{c:'ins'}],'İkinci'),sid,'aether_toplayici');
      return {tasks:RemoteConstruction.tasks(f).map(t=>t.key+':'+t.state),cost:structCost(G.p,'aether_toplayici'),paid:Math.round(paid*100)/100,works:G.sys[sid].work.length,dup:dup.ok,dupWhy:dup.why};},[fx.fid,fx.sid,before]);

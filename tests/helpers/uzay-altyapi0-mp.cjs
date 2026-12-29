@@ -47,37 +47,34 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
  /* kapalı <details> içindeki çip: önce üst özet satırına gerçek dokunuş (beta-board2 deseni) */
  const hit=async(p,s)=>{const e=p.locator(s).first();for(let i=0;i<4;i++){const sm=e.locator('xpath=ancestor::details[not(@open)]/summary').first();if(!await sm.count())break;await sm.scrollIntoViewIfNeeded();await sm.tap({timeout:8000});}
   await e.scrollIntoViewIfNeeded();await e.tap({timeout:8000});};
+ /* SAHA-UX-ACİL.0: uzaktan inşaat penceresi yok; Sistem panelindeki tek katalog. Bilgi penceresi (i) host önizlemesini, kart düğmesi emri verir; gemiyi host seçer. */
+ const cardOf=(sys,key)=>'#panel [data-a="autoBuild"][data-x="'+sys+':'+key+'"]';
+ const openSys=async sys=>{await B.evaluate(s=>{UI.closeModal();try{UI.act('closeDiplo');}catch{}UI._hideLockedConstruction=false;View.sel=null;View.selSys=G.sys[s];UI.tab('sistem');UI.refresh(true);},sys);};
  const openRemote=async(fleet,sys,key)=>{
-  await B.evaluate(f=>{UI.closeModal();View.selSys=G.sys[f.home];View.sel=null;UI.tab('filo');UI.refresh();},M.fx);
-  await hit(B,'#panel [data-a="selfleet"][data-x="'+fleet+'"]');await hit(B,'[data-a="remoteBuild"][data-x="'+fleet+'"]');
-  await B.locator('#remoteTarget').selectOption(String(sys));
-  /* tanı: yapı seçicisi yoksa pencerede ne olduğunu yaz (ilk koşuda pencere değişiyordu) */
-  if(!await B.locator('#remoteStructure').count()){const d=await B.evaluate(()=>({modal:document.querySelector('#modal .mhd')?.innerText||null,hidden:document.getElementById('modal')?.classList.contains('hidden'),body:(document.querySelector('#modal .mbd')?.innerText||'').slice(0,300)}));throw new Error('uzaktan inşaat penceresi kayboldu: '+JSON.stringify(d));}
-  try{await B.locator('#remoteStructure').selectOption(key,{timeout:8000});}
-  catch(err){const d=await B.evaluate(()=>({modal:document.querySelector('#modal .mhd')?.innerText||null,hidden:document.getElementById('modal')?.classList.contains('hidden'),
-   sel:[...document.querySelectorAll('#remoteStructure')].map(x=>({vis:!!x.offsetParent,dis:x.disabled,n:x.options.length,has:[...x.options].map(o=>o.value).slice(-12)})),
-   body:(document.querySelector('#modal .mbd')?.innerText||'').slice(0,300)}));throw new Error('yapı seçicisi: '+JSON.stringify(d)+' · '+String(err.message).split('\n')[0]);}
-  await wait(B,()=>{const q=document.getElementById('remoteQuote');return q&&!/bekleniyor/.test(q.textContent)&&q.textContent.length>0;});
-  return B.evaluate(()=>({text:document.getElementById('remoteQuote').innerText,info:document.querySelector('#remoteQuote .remoteInfo')?.innerText||'',disabled:document.getElementById('remoteConfirm').disabled}));
+  await openSys(sys);const disabled=await B.locator(cardOf(sys,key)).isDisabled();
+  await hit(B,'#panel [data-a="sInfo"][data-x="'+key+':'+sys+'"]');
+  await wait(B,()=>{const q=document.getElementById('structQuote');return q&&!/bekleniyor|hesaplanıyor/.test(q.textContent)&&q.textContent.length>0;});
+  const text=await B.evaluate(()=>document.getElementById('structQuote').innerText);return {text,info:text,disabled};
  };
+ const orderCard=async(sys,key)=>{await openSys(sys);await hit(B,cardOf(sys,key));};
+
  for(const key of ['aet','nan']){
-  await test('UA-A2 · B '+key+': araştırma yokken gerçek pencerede kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır',async()=>{
+  await test('UA-A2 · B '+key+': araştırma yokken gerçek katalogda kilit nedeni + süre / bedel / bakım; araştırmayla onay açılır',async()=>{
    const sys=M.fx[key==='aet'?'X':'Y'],st=STRUCT[key];
    const lock=await openRemote(M.fx.f1,sys,st);
    assert.equal(lock.disabled,true,'kilitliyken onay açık');assert.match(lock.text,/Gereken araştırma/);
    assert.match(lock.info,/Süre \d+ gün/);assert.match(lock.info,/Bedel \d+ Mineral/);assert.match(lock.info,/Bakım \d+ enerji/);
    await Hp().evaluate(([b,t])=>{G.emps[b].techs[t]=true;MP1Host.host.publish();},[ids[0],TECH[key]]);await settle('UA-A2-tek-'+key);
    /* settle tüm pencereleri kapatır (ayna kurulur): araştırma gelince pencere gerçek dokunuşla yeniden açılır */
-   await openRemote(M.fx.f1,sys,st);await wait(B,()=>!document.getElementById('remoteConfirm').disabled);
-   const ok=await B.evaluate(()=>document.getElementById('remoteQuote').innerText);assert.match(ok,/atlama/);
+   const open=await openRemote(M.fx.f1,sys,st),ok=open.text;assert.equal(open.disabled,false);assert.match(ok,/atlama/);
    await shot(B,'ua-a2-onizleme-'+key);await closeAll(B);return {lock:lock.text.slice(0,160),info:lock.info,ok:ok.slice(0,200)};
   });
  }
  await test('UA-A2 · B gerçek dokunuşla X Aether toplayıcı emri: host kuyruğa alır, kaynak varışta; aynı emir tekrarı ve C reddedilir, sızıntı yok',async()=>{
   const {X,f1,f3}=M.fx,st=STRUCT.aet;
-  await openRemote(f1,X,st);await wait(B,()=>!document.getElementById('remoteConfirm').disabled);
+  assert.equal((await openRemote(f1,X,st)).disabled,false);
   const before=await Hp().evaluate(b=>JSON.stringify(G.emps[b].res),ids[0]);
-  await tap(B,'#remoteConfirm');await wait(Hp(),id=>RemoteConstruction.state().queues[id]?.length===1,f1);
+  await orderCard(X,st);await wait(Hp(),id=>RemoteConstruction.state().queues[id]?.length===1,f1);
   assert.equal(await Hp().evaluate(b=>JSON.stringify(G.emps[b].res),ids[0]),before,'emirde kaynak kesildi');
   await wait(B,id=>RemoteConstruction.state().queues[id]?.length===1,f1);
   const rep=await cmdx('B',{kind:'remoteBuild',fleet:f1,sys:X,key:st});assert.notEqual(rep.status,'ok','tekrar emir kabul edildi');

@@ -58,7 +58,7 @@ module.exports=async function({test,pg,metrics,out,sleep,shot,assert,lanes,wait,
     const n2=await H.evaluate(()=>MP1Host.host.dip.offers.length);assert.equal(n2,n1,'aynı çerçeve ikinci teklif üretmez');
     await clean(B);await B.evaluate(()=>{try{UI.act('closeDiplo');}catch{}});await synced(B);M.W2.guestSees=await B.evaluate(x=>({overlord:G.emps[x].overlord,war:!!G.p.war[x]}),X);});
 
-  await test('W3 misafir gerçek koloni panelinden OTOMATİK İNŞAAT GEMİSİ → host remoteAuto; misafirin İNŞ gemisi atanır; güncel aynada panel görevi gösterir',async()=>{
+  await test('W3 misafir gerçek Sistem panelindeki tek katalogdan → host remoteAuto; misafirin İNŞ gemisi atanır; güncel aynada panel görevi gösterir',async()=>{
     const key=await H.evaluate(b=>{const e=G.emps[b],T=G.sys[e.home];for(const k of Object.keys(e.res))e.res[k]=99999;e.insReady=true;G.fleets=G.fleets.filter(f=>!(f.e===b&&f.ships.some(s=>s.c==='ins')));
       newFleet(e,T.id,[{c:'ins'}],'İnş W3');MP1Host.host.publish();return Object.keys(STRUCTS).find(k=>structAllowed(e,T,k)&&k!=='kapi');},eB);
     assert.ok(key,'uygun yapı');await clean(B);await B.evaluate(()=>{try{UI.act('closeDiplo');}catch{}});await synced(B);

@@ -284,7 +284,7 @@ const UI = {
            <button class="tool" id="coloniesBtn" data-a="colonies" title="Gezegenler / Habitatlar">🌍<span>Gezegenler / Habitatlar</span></button>
            <button class="tool" id="bilimBtn" data-a="globalPane" data-x="bilim"
              title="Bilim">✦<span>Bilim</span></button>
-           <button class="tool hidden" id="cultureBtn" data-a="cultureOpen" title="Kültür ve Medeniyet">❂<span>Kültür</span></button>
+           <button class="tool hidden" id="cultureBtn" data-a="cultureOpen" title="Kültür ve Medeniyet">❂<span>Kültür</span><b class="cuReady" id="cultureReady" hidden></b></button>
            <button class="tool" data-a="news" title="Galaktik Haberler">📰<span>Haberler</span></button>
            <button class="tool" data-a="diplomaticInbox" title="Kalıcı diplomatik gelen kutusu">✉<span>Gelen kutusu</span></button>
            <button class="tool" data-a="diploPane" title="Diplomasi">🤝<span>Diplomasi</span></button>
@@ -380,7 +380,14 @@ const UI = {
           top = Math.max(top, b.bottom + margin);
       }
       const left = Math.max(vx + margin, Math.min(r.right + 6, vx + vw - 56));
-      menu.style.maxWidth = Math.max(1, vx + vw - margin - left) / zoom + 'px';
+      /* SAHA-UX-ACİL.0: açık yan panel menüyü örtmez; iki sütuna yer kalıyorsa harita alanında kalır */
+      let right = vx + vw - margin;
+      const side = $('sidebar');
+      if (side && !side.classList.contains('off')){
+        const b = side.getBoundingClientRect();
+        if (b.width > 0 && b.left - margin - left >= 290) right = Math.min(right, b.left - margin);
+      }
+      menu.style.maxWidth = Math.max(1, right - left) / zoom + 'px';
       const width = menu.offsetWidth * zoom;
       for (const id of ['timepod','seltag']){
         const control = $(id);
@@ -396,6 +403,9 @@ const UI = {
       menu.style.left = left / zoom + 'px';
       menu.style.top = Math.max(top, Math.min(r.top + r.height/2 - height/2,
                                              bottom - height)) / zoom + 'px';
+      const more = () => menu.classList.toggle('more', menu.scrollTop + menu.clientHeight < menu.scrollHeight - 6);
+      if (!menu._more){ menu._more = more; menu.addEventListener('scroll', more, {passive:true}); }
+      more();
     }
   },
 
@@ -1960,15 +1970,6 @@ const UI = {
       case 'pact': this.diploAct('pact', +x); break;
       case 'endAlliance': this.confirmAllianceEnd(+x); break;
       case 'unpact': this.diploAct('unpact', +x); break;
-      case 'build2': {
-        const [sid, k] = x.split(':');
-        const sys = G.sys[+sid];
-        const f = G.fleets.find(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===+sid &&
-          (k!=='notron_kale' || !f.mv&&!f.combat&&f.building===undefined&&f.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)));
-        if (startStruct(G.p, sys, k, f)) say(STRUCTS[k].n + ' inşaatı başladı — ' + sys.name, 'win');
-        else say('İnşaat başlatılamadı — kaynak veya konum uygun değil');
-        this.keepScroll = true; this.refresh(); break;
-      }
       case 'orbitalShield': {
         const [sid,on]=String(x).split(':');
         if(setOrbitalShield(G.p,G.sys[Number(sid)],on==='1')){
@@ -2016,21 +2017,26 @@ const UI = {
         break;
       }
       case 'sInfo': {
-        const S = STRUCTS[x];
+        const [key,sid]=String(x).split(':'),S = STRUCTS[key],sys=sid===undefined?null:G.sys[+sid];
         if (!S) break;
-        const c = structCost(G.p, x);
+        const c = structCost(G.p, key),issue=sys&&structPlacementIssue(G.p,sys,key),ask=sys&&!issue,stat=S.deposit?strategicStructInfo(G.p,key):'';
         this.openModal(
           `<div class="mhd"><span>${S.ico} ${esc(S.n)}</span></div>
            <div class="mbd">${esc(S.d)}
              <div class="ph">İNŞA BEDELİ</div>
              ${Object.entries(c).map(([r,v])=>`<div class="row"><span>${RES[r].n}</span><b>${v}</b></div>`).join('')}
              <div class="row"><span>Süre</span><b>${S.ay} ay</b></div>
-             <div class="row"><span>Gereken</span><b>1 İnşaat Gemisi (tüketilir)</b></div>
+             <div class="row"><span>Gereken</span><b>1 İnşaat Gemisi (iş bitince yeniden boşa çıkar)</b></div>
+             ${sys?`<div class="ph">${esc(sys.name)}</div><div id="structQuote" class="mini">${ask?'Rota hesaplanıyor…':esc(issue)+(stat?'<br>'+esc(stat):'')}</div>`:''}
              ${S.g ? `<div class="ph">ÜRETİM</div>` + Object.entries(S.g).map(([r,v])=>
                `<div class="row"><span>${RES[r].n}</span><b style="color:#65e08a">+${v}/ay</b></div>`).join('') : ''}
              ${S.mega ? `<div class="mini" style="color:#ff9b3d;margin-top:8px">⚠ MEGA YAPI — uzun sürer ve düşman yıkabilir.</div>` : ''}
            </div>
            <div class="mft"><button class="ch" data-a="closem"><div class="cht">Kapat</div></button></div>`);
+        if(ask){const at=$('structQuote'),paint=q=>{if(!at?.isConnected)return;
+            const f=q.fleet&&(typeof q.fleet==='object'?q.fleet:G.fleets.find(f=>f.id===q.fleet));
+            at.innerHTML=!q.ok?esc(q.why):(f?esc(f.name)+(q.eta>0?' · ~'+Math.ceil(q.eta)+' gün yol · '+(q.hops||0)+' atlama':' · gemi bu sistemde'):esc(RemoteConstruction.waitWhy(G.p)))+(q.info||stat?'<br>'+esc(q.info||stat):'');};
+          if(globalThis.MP6Stars?.S.started){at.textContent='Host önizlemesi bekleniyor…';MP6Stars.remoteQuote(-1,+sid,key,paint);}else paint(RemoteConstruction.autoPick(G.p,+sid,key,{queue:true}));}
         break;
       }
       case 'bInfo': {
@@ -2758,6 +2764,8 @@ const UI = {
     if(pVis(s)||s.planets.some(p=>p.owner===0))for(const pl of s.planets){const last=pl.col&&pl.col.lastWarResult;
       if(last&&G.day-last.day<=90)h+=`<div class="mini">⚑ ${esc(pl.name)}: kontrol ${esc(G.emps[last.from]?.name||'Bilinmiyor')} → ${esc(G.emps[last.to]?.name||'Bilinmiyor')}</div>`;
     }
+    if(typeof RemoteConstruction!=='undefined'&&(s.owner<0||s.owner===e.id)){const n=RemoteConstruction.jobs(e).filter(t=>t.system===s.id).length;
+      h+=`<button class="abtn jobsTog" data-a="buildJump">🔧 Uzay yapısı kur${n?' · '+n+' iş':''} ↓</button>`;}
     h += `<div class="ph">GEZEGENLER</div>`;
     const folds=this.planetFolds();
     for (const pl of s.planets){
@@ -3269,7 +3277,7 @@ const UI = {
         '<div class="mini">Yörünge savunması bilinmiyor.</div>';
     }
     if (surv){
-      h += `<div class="ph">UZAY YAPILARI</div>`;
+      h += `<div class="ph" id="structHead">UZAY YAPILARI</div>`;
       const repairLink=(key,id,label)=>{
         const q=defenseRepairQuote(e,s,key,id);
         if(!q.ok)return `<div class="mini">${label} · ${esc(q.why)}</div>`;
@@ -3330,31 +3338,8 @@ const UI = {
             <div class="bar em"><i style="width:${(1-w.left/w.tot)*100}%"></i></div></div>`;
         });
       }
-      if(typeof ArchiveUI!=='undefined'&&View.sel?.e===0&&View.sel.ships.some(sh=>sh.c==='ins'))h+=`<button class="abtn pri" data-a="remoteBuild" data-x="${View.sel.id}">Seçili gemiyle bu sisteme uzaktan inşaat</button>`;
       h+=this.autoBuildHtml(e,s);
-      const builders = G.fleets.filter(f=>f.e===0 && fleetHasRole(f,'insaat') && f.sys===s.id);
       if(G.cfg.gates===false)h+='<div class="mini">Yıldız kapıları bu galakside kapalı: yeni inşa, geçiş ve kapı ikmali yok. Eski kapılar korunur; önceden ödenmiş işler ek bedel/iade olmadan tamamlanır ve pasif kalır.</div>';
-      const avail=structKeys().map(k=>[k,structPlacementIssue(e,s,k)]).filter(([,why])=>!why||!this.hideLockedConstruction());
-      if (builders.length && avail.length){
-        h += `<div class="mini" style="color:#6ff2c8">🔧 İnşaat gemisi burada — yapı seçebilirsin</div>`;
-        h += `<div class="act2">`;
-        for (const [k,why] of avail){
-          const S = STRUCTS[k], c = structCost(e, k);
-          const stock=missingStock(e,c),issue=why||(stock?RES[stock].n+' yetersiz':'');
-          h += `<div class="bWrap" style="flex:1;min-width:80px">
-            <button class="bInfo" data-a="sInfo" data-x="${k}">i</button>
-            <button class="abtn ${issue?'dis':S.mega?'pri':''}" data-a="build2" data-x="${s.id}:${k}" ${issue?'disabled':''} style="width:100%">
-            ${S.ico} ${S.n.split(' ')[0]}<br><span style="font-size:9px">` +
-            Object.entries(c).map(([r,v])=>`<span style="color:${e.res[r]>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ') +
-            ` · ${S.ay} ay${issue?' · '+esc(issue):''}</span></button></div>`;
-        }
-        h += `</div>`;
-      } else if (!builders.length){
-        const anyB = G.fleets.filter(f=>f.e===0 && fleetHasRole(f,'insaat'));
-        h += anyB.length
-          ? `<div class="act2">${anyB.slice(0,3).map(f=>`<button class="abtn pri" data-a="sendhere" data-x="${f.id}:${s.id}">${esc(f.name)} → BURAYA</button>`).join('')}</div>`
-          : `<div class="mini">Uzay yapısı için İnşaat Gemisi gerekir (tersanede İNŞ).</div>`;
-      }
     }
 
     // buradaki filolar
@@ -8903,7 +8888,7 @@ const UI = {
     this._amountToken=null;this._jointSendToken=null;
     this._shipCancelPending=null;
     this._shipmentPending=null;
-    this._aiDealToken = null;this._archiveToken=null;this._constructionToken=null;
+    this._aiDealToken = null;this._archiveToken=null;
     this._opPending = null;
     delete this._envoyMenuSpeed;
     /* FAZ 19: pencere türüne göre giriş sesi */
@@ -9075,7 +9060,7 @@ const UI = {
     this._compositionPending=null;
     this._shipCancelPending=null;
     this._shipmentPending=null;
-    this._aiDealToken = null;this._archiveToken=null;this._constructionToken=null;
+    this._aiDealToken = null;this._archiveToken=null;
     this._opPending = null;
     const envoySpeed=this._envoyMenuSpeed;
     delete this._envoyMenuSpeed;
@@ -11040,33 +11025,58 @@ function rivalSetupHtml(c){
   return h+`<div class="mini">Ayar; Militarist, Kriminal ve İzolasyonist AI devletlerinin TOPLAMINI belirler (geri kalan AI'lar öteki doktrinlerden). En az ile En çok eşitse sabit sayıdır. AI sayısı azalırsa aralık kendiliğinden uyarlanır. Doğal dağılım eski otomatik seçimdir. Özel dağılımda AI, bilinen devletlerin çoğunu toplayan federasyonlara katılmaya daha isteksiz olur.</div></div>`;
 }
 
-/* ═══ BETA-RIVAL-BLOCS.0 — koloni panelinden otomatik inşaat gemisi ═══
-   Panel rota HESAPLAMAZ (yalnız görev durumu + yapı listesi); rota/ETA yalnız düğmeye basıldığında RemoteConstruction.autoOrder'da.
-   MP misafirinde aynı düğmeler host'un remoteAuto komutuna iner (gemiyi host seçer). */
+/* ═══ SAHA-UX-ACİL.0 — Sistem panelinin tek uzay yapısı kataloğu (BETA-RIVAL-BLOCS.0 otomatik gemi seçiminin üstünde) ═══
+   Panel rota HESAPLAMAZ (görev durumu + yapı listesi); rota / gemi seçimi yalnız dokunuşta RemoteConstruction.autoOrder'da.
+   Boşta gemi yoksa iş bekleme sırasına girer. MP misafirinde düğme host'un remoteAuto komutuna iner (gemiyi host seçer). */
+UI.buildJobHtml=function(t,site=true){
+  const RC=RemoteConstruction,S=STRUCTS[t.key],f=t.fleet<0?null:G.fleets.find(f=>f.id===t.fleet),w=t.state==='building'&&G.sys[t.system].work?.find(w=>w.remoteTask===t.id);
+  return `<div class="box autoTask" data-task="${t.id}" data-state="${t.fleet<0?'pool':t.state}"><div class="bt"><span>${S.ico} ${esc(S.n)}</span><b>${esc(RC.labels[t.state]||t.state)}${w?' · '+Math.ceil(w.left/30)+' ay':''}</b></div>
+    <div class="mini">${site?`<button class="jobSite" data-a="selsys" data-x="${t.system}">${esc(t.systemName)}</button> · `:''}${f?'Gemi: '+esc(f.name||'Filo '+f.id)+(t.state!=='building'&&t.eta>0?' · tahmini varış ~'+Math.round(t.eta)+' gün':''):'Gemi bekliyor'}</div>
+    <div class="mini">${esc(t.why||'')}</div>${t.state!=='building'?`<div class="mini">Maliyet ${Object.entries(structCost(G.p,t.key)).map(([r,v])=>RES[r].ico+v).join(' ')} · ${S.ay} ay · inşaat başlarken bir kez</div>`:''}${t.state!=='building'?`<button class="abtn" data-a="remoteCancel" data-x="${t.fleet}:${t.id}">İPTAL ET</button>`:''}</div>`;
+};
 UI.autoBuildHtml=function(e,s){
-  if(!e||!s||!(s.owner===e.id||s.planets.some(p=>p.owner===e.id)))return '';
-  const ships=G.fleets.filter(f=>f.e===e.id&&f.ships.some(sh=>sh.c==='ins'));
-  if(!e.insReady&&!ships.length)return '';
-  const RC=RemoteConstruction,tasks=Object.values(RC.state().queues).flat().filter(t=>t.system===s.id&&t.empire===e.id),recent=RC.state().history.filter(t=>t.system===s.id&&t.empire===e.id).slice(-2);
-  let h='<div class="ph">OTOMATİK İNŞAAT GEMİSİ</div><div class="mini">Yapıyı seç; en erken varacak boş inşaat gemisi geçerli ve güvenli rotayla atanır. Kaynak inşa başladığında bir kez kesilir.</div>';
-  const fname=id=>{const f=G.fleets.find(f=>f.id===id);return f?esc(f.name||('Filo '+id)):'Gemi kaybedildi';};
-  for(const t of tasks){const c=structCost(e,t.key);h+=`<div class="box autoTask" data-task="${t.id}"><b>${STRUCTS[t.key].ico} ${esc(STRUCTS[t.key].n)} · ${esc(RC.labels[t.state]||t.state)}</b><div class="mini">Gemi: ${fname(t.fleet)}${Number.isFinite(t.eta)?' · tahmini varış ~'+Math.max(0,Math.round(t.eta))+' gün':''} · Maliyet ${Object.entries(c).map(([r,v])=>RES[r].ico+v).join(' ')}</div><div class="mini">${esc(t.why||'')}</div>${t.state!=='building'?`<button class="abtn" data-a="remoteCancel" data-x="${t.fleet}:${t.id}">GÖREVİ İPTAL ET</button>`:''}</div>`;}
-  for(const t of recent)h+=`<div class="mini">${esc(STRUCTS[t.key].n)} — ${esc(RC.labels[t.state]||t.state)}: ${esc(t.why||'')}</div>`;
-  const avail=structKeys().filter(k=>structAllowed(e,s,k)&&!tasks.some(t=>t.key===k)&&!s.work?.some(w=>w.key===k));
-  const msg=this._autoBuildMsg&&this._autoBuildMsg.sid===s.id?this._autoBuildMsg:null;
-  if(!ships.length)h+='<div class="mini warnTxt" role="status">İnşaat gemisi gerekli — tersanede İNŞ üret. Seçenekler görünür kalır.</div>';
-  if(avail.length){h+='<div class="act2 autoBuildRow">';
-    for(const k of avail){const S=STRUCTS[k],c=structCost(e,k),afford=Object.keys(c).every(r=>(e.res[r]||0)>=c[r]);
-      h+=`<button class="abtn ${afford&&ships.length?'':'dis'}" data-a="autoBuild" data-x="${s.id}:${k}" ${ships.length?'':'disabled'} aria-label="${esc(S.n)} için otomatik gemi">${S.ico} ${esc(S.n.split(' ')[0])}<br><span style="font-size:9px">${Object.entries(c).map(([r,v])=>`<span style="color:${(e.res[r]||0)>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ')} · ${S.ay}ay</span></button>`;}
-    h+='</div>';}
-  if(msg)h+=`<div class="mini warnTxt" role="status">${esc(STRUCTS[msg.key]?.n||'')}: ${esc(msg.why)}</div>${msg.canQueue?`<button class="abtn" data-a="autoBuildQueue" data-x="${s.id}:${msg.key}">MEŞGUL GEMİNİN KUYRUĞUNA EKLE</button>`:''}`;
+  if(!e||!s||typeof RemoteConstruction==='undefined')return '';
+  const RC=RemoteConstruction,all=RC.jobs(e),mine=all.filter(t=>t.system===s.id),cost=c=>Object.entries(c).map(([r,v])=>`<span style="color:${(e.res[r]||0)>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ');
+  let h=mine.filter(t=>t.state!=='building').map(t=>this.buildJobHtml(t,false)).join('');
+  for(const t of RC.state().history.filter(t=>t.system===s.id&&t.empire===e.id&&G.day-t.finished<=90).slice(-2))h+=`<div class="mini">${esc(STRUCTS[t.key].n)} — ${esc(RC.labels[t.state]||t.state)}: ${esc(t.why||'')}</div>`;
+  if(all.length){const wait=all.filter(t=>t.fleet<0).length,open=!!this._buildJobsOpen;
+    h+=`<button class="abtn jobsTog" data-a="buildJobs" aria-expanded="${open}">${open?'▾':'▸'} Bütün inşaat işleri · ${all.length}${wait?' ('+wait+' sırada)':''}</button>`+(open?all.map(t=>this.buildJobHtml(t)).join(''):'');}
+  if(s.owner>=0&&s.owner!==e.id)return h+`<div class="mini">${esc(structPlacementIssue(e,s,'bilim_ist')||'')}</div>`;
+  let claim;const at=()=>claim===undefined?claim=claimOf(s):claim,hide=this.hideLockedConstruction();let locked=0,cards='';
+  for(const k of structKeys()){
+    const S=STRUCTS[k];if(!G.cfg.strategic&&(S.deposit||S.material))continue;
+    const why=structPlacementIssue(e,s,k,at),job=k!=='notron_kale'&&mine.find(t=>t.key===k);
+    if(why&&!job){locked++;if(hide)continue;}
+    const c=structCost(e,k),short=!why&&!job&&missingStock(e,c),note=job?RC.labels[job.state]:why||(short?RES[short].n+' yetersiz':'');
+    cards+=`<div class="bWrap"><button class="bInfo" data-a="sInfo" data-x="${k}:${s.id}" aria-label="${esc(S.n)} bilgisi">i</button>
+      <button class="abtn ${job?'jobOn':note?'dis':S.mega?'pri':''}" data-a="autoBuild" data-x="${s.id}:${k}" ${note?'disabled':''}><span class="buildingName">${S.ico} ${esc(S.n)}</span><span class="buildingCost">${cost(c)} · ${S.ay} ay</span>${note?`<span class="buildWhy">${esc(note)}</span>`:''}</button></div>`;
+  }
+  const ships=RC.builders(e),idle=ships.filter(f=>RC.idle(f)).length,msg=this._autoBuildMsg?.sid===s.id?this._autoBuildMsg:null;
+  h+=`<div class="mini" role="status">${ships.length?`🔧 ${ships.length} inşaat gemisi · ${idle} boşta. Yapıya dokun: ${idle?'en erken varacak gemi gider':'iş sıraya girer, boşalan gemi yapar'}. Bedel inşaat başlarken bir kez ödenir.`:'İnşaat gemin yok — tersanede İNŞ üret. Seçtiğin iş sırada bekler.'}</div>`;
+  if(msg)h+=`<div class="mini warnTxt" role="alert">${esc(STRUCTS[msg.key]?.n||'')}: ${esc(msg.why)}</div>`;
+  h+=cards?`<div class="spaceGrid" data-catalog="${s.id}">${cards}</div>`:'<div class="mini">Bu sistemde şu an kurulabilecek yapı yok.</div>';
+  if(locked)h+=`<button class="abtn jobsTog" data-a="buildLocked">${hide?'Kilitli yapıları ve nedenlerini göster · '+locked:'Kilitli yapıları gizle'}</button>`;
   return h;
 };
+/* Aynı karta art arda dokunuş tek emirdir (Nötroniyum platformu birden çok kurulabildiği için motor kapısı yetmez) */
+UI.autoBuildRepeat=function(x){const now=Date.now(),p=this._autoTap;this._autoTap={x:String(x),at:now};return !!p&&p.x===String(x)&&now-p.at<900;};
+/* Oyuncunun dokunuşu hemen çizilir (otomatik yenileme koruması ~0,5 s geciktirirdi). Üste iş kartı eklenince dokunulan kart yerinde
+   kalır: kalmazsa hızlı ikinci dokunuş kayan listede İPTAL ET'e düşüyordu. */
+UI.buildRefresh=function(x){
+  const el=$('panel'),card=()=>[...(el?.querySelectorAll?.('[data-a="autoBuild"]')||[])].find(b=>b.dataset.x===String(x)),at=card()?.getBoundingClientRect?.().top;
+  this.refresh(true);const now=card()?.getBoundingClientRect?.().top;if(Number.isFinite(at)&&Number.isFinite(now)&&Math.abs(now-at)>.5)el.scrollTop+=now-at;
+};
 (function(){const act0=UI.act;UI.act=function(a,x,el){
-  if(a==='autoBuild'||a==='autoBuildQueue'){const[sid,key]=String(x).split(':'),r=RemoteConstruction.autoOrder(G.p,+sid,key,{queue:a==='autoBuildQueue'});
-    this._autoBuildMsg=r.ok?null:{sid:+sid,key,why:r.why,canQueue:!!r.canQueue};
-    say(r.ok?(STRUCTS[key].n+' · '+(G.fleets.find(f=>f.id===r.fleet)?.name||'inşaat gemisi')+(r.queued?' kuyruğuna eklendi':' atandı')+(Number.isFinite(r.eta)?' · ~'+Math.round(r.eta)+' gün':'')):r.why,r.ok?'sci':'war');
-    this.keepScroll=true;this.refresh(true);return;}
+  if(a==='autoBuild'){if(this.autoBuildRepeat(x))return;
+    const[sid,key]=String(x).split(':'),r=RemoteConstruction.autoOrder(G.p,+sid,key,{queue:true});
+    this._autoBuildMsg=r.ok?null:{sid:+sid,key,why:r.why};
+    say(r.ok?STRUCTS[key].n+(r.fleet<0?' sıraya alındı — '+r.task.why:' · '+(G.fleets.find(f=>f.id===r.fleet)?.name||'inşaat gemisi')+' atandı'+(r.eta>0?' · ~'+Math.ceil(r.eta)+' gün':'')):r.why,r.ok?'sci':'war');
+    this.buildRefresh(x);return;}
+  if(a==='buildJump'){$('structHead')?.scrollIntoView({block:'start'});return;}
+  if(a==='buildJobs'||a==='buildLocked'){
+    if(a==='buildJobs')this._buildJobsOpen=!this._buildJobsOpen;
+    else{this._hideLockedConstruction=!this.hideLockedConstruction();try{localStorage.setItem('stars:hideLockedConstruction',this._hideLockedConstruction?'on':'off');}catch{}}
+    this.refresh(true);return;}
   return act0.apply(this,arguments);};})();
 /* ═══ BETA-WAR-GOALS.0 — Savaş İlan Et: iki normal hedef, hedef/tür seçimi, gerekçe ve tutum önizlemesi; müzakere masasında savaş şartları ═══
    Görünüm durumu (_wgSel) yalnız bu pencerenin taslağıdır; Save8/ağ alanı değil. Son karar motorun warDeclarationPreview / setWarGoal / dealQuote yolundan. */
@@ -12077,11 +12087,12 @@ UI.cultureEditHtml=function(e,w){
   return '<div class="mini">Yeni şart seçilince verilmiş onaylar düşer. Son gün uzamaz, bedel yeniden alınmaz.</div>'+(out.join('')||'<div class="cuWhy">Bu öneride seçilebilecek başka şart yok</div>');
 };
 UI.cultureHtml=function(){
-  const s=this.cultureState(),e=G.p,st=cultureView(e),{trees}=culturePaths(e);
-  const tab=(k,t)=>`<button class="cuTab${s.tree===k?' on':''}${trees.includes(k)?' mine':''}" data-a="cultureTree"${trees.length>=2&&CULTURE_TREES[k]&&!trees.includes(k)?' data-shut="1"':''} data-x="${k}" style="--cu:${t.c}" aria-pressed="${s.tree===k}">${trees.length>=2&&CULTURE_TREES[k]&&!trees.includes(k)?'🔒':t.ico} ${t.n}</button>`;
+  const s=this.cultureState(),e=G.p,st=cultureView(e),{trees}=culturePaths(e),ready=this.cultureReady();
+  const cnt=k=>ready.filter(id=>(CULTURE_BY_ID.get(id).tree||'sentez')===k).length;
+  const tab=(k,t)=>`<button class="cuTab${s.tree===k?' on':''}${trees.includes(k)?' mine':''}" data-a="cultureTree"${trees.length>=2&&CULTURE_TREES[k]&&!trees.includes(k)?' data-shut="1"':''} data-x="${k}" style="--cu:${t.c}" aria-pressed="${s.tree===k}">${trees.length>=2&&CULTURE_TREES[k]&&!trees.includes(k)?'🔒':t.ico} ${t.n}${cnt(k)?`<b class="cuReady">${cnt(k)}</b>`:''}</button>`;
   const tabs=Object.entries(CULTURE_TREES).map(([k,t])=>tab(k,t)).join('')+tab('sentez',{n:'Sentezler',c:'#d7e3f4',ico:'❂'});
   const body=s.tree==='sentez'?`<div class="cuSyn">${CULTURE_SYNTHESES.map(x=>this.cultureNodeHtml(x,'')).join('')}</div>`:this.cultureTreeHtml(s.tree);
-  return `<div class="dpBox cultureBox"><div class="dpHd"><span>❂ KÜLTÜR</span><span class="cuPts"><b>${cultureNum(st.k)}</b> puan · +${cultureNum(cultureIncome(e).total)}/ay</span><button class="riX" data-a="closeDiplo" aria-label="Kültür ekranını kapat">✕</button></div>
+  return `<div class="dpBox cultureBox"><div class="dpHd"><span>❂ KÜLTÜR</span><span class="cuPts"><b>${cultureNum(st.k)}</b> puan · +${cultureNum(cultureIncome(e).total)}/ay${ready.length?` · <b class="cuReady">${ready.length}</b> seçilebilir`:''}</span><button class="riX" data-a="closeDiplo" aria-label="Kültür ekranını kapat">✕</button></div>
     <div class="cuTabs" id="cuTabs">${tabs}</div><div class="cuBody" style="--cu:${s.tree==='sentez'?'#d7e3f4':CULTURE_TREES[s.tree].c}"><div class="cuTree" id="cuTree">${body}</div><div class="cuDetail" id="cuDetail">${!s.node&&s.msg?`<div class="cuWhy" role="status">${esc(s.msg)}</div>`:''}${this.cultureAsksHtml()}${this.cultureDetailHtml()}</div></div></div>`;
 };
 UI.openCulture=function(node){
@@ -12096,9 +12107,18 @@ UI.cultureRender=function(automatic=false){
   if(!cultureOn()){this.act('closeDiplo');return;}
   this.surfaceRender(pane,this.cultureHtml(),'culture',automatic);
 };
+/* SAHA-UX-ACİL.0: seçilebilir gelişmeler yalnız pasif sayaçtır (kart / haber yok); kurallar cultureQuote'un kendisi, dünyaya yazmaz */
+UI.cultureReady=function(){
+  if(!cultureOn())return [];
+  const e=G.p,st=cultureView(e),key=[st.rev,st.k,st.done.length,st.jobs.length,G.cfg.strategic].join('|');
+  if(this._cuReady?.key!==key||this._cuReady.world!==G.emps)this._cuReady={key,world:G.emps,ids:CULTURE_LIVE_IDS.filter(id=>cultureQuote(e,id).ok)};
+  return this._cuReady.ids;
+};
 /* Üst çubuk hücresi, araç düğmesi ve açık ekran; kültür kapalıysa yalnız düğme gizlenir */
 UI.cultureTopbar=function(){
   $('cultureBtn')?.classList.toggle('hidden',!cultureOn());
+  const n=this.cultureReady().length,b=$('cultureReady');
+  if(b&&b.textContent!==String(n)){b.textContent=n;b.hidden=!n;b.title=n+' gelişme seçilebilir';}
   this.cultureRender(true);
 };
 UI.cultureCost=function(e,c){return Object.entries(c).map(([r,v])=>`<span style="color:${(e.res[r]||0)>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ');};

@@ -17,9 +17,19 @@ Açık görevler (KALİTE.1B ve 2A'dan):
 - **AI portal gemisi kaynak planlaması:** maden, alaşım ve enerjiyi birlikte biriktiren hedef; yalnız alaşım biriktirmek denendi ve reddedildi.
 - **Kültür yeteneklerinin ekonomik verimliliği:** getiri / bedel ölçümü. 2× ve üstü çarpanda puan ay 60 dolayında açık gelişmeleri bitiriyor.
 
-## Saha görevleri — 29 Aralık 2026 (kullanıcı cihaz testi, AÇIK)
+## Saha görevleri — 29 Aralık 2026 (kullanıcı cihaz testi)
 
-Kullanıcının 2211.06 / 2212.05 civarı görüntüleri ve bildirdiği üç oynanış/arayüz sorunu; test edilen cihaz sürümü/HEAD kesinleştirilmedi. Bunlar yeni kültür özelliklerinden bağımsız kalite hatalarıdır; tamamlanmış sayılmaz. **Öncelik önerisi: SAHA-UX-ACIL.0, şirket pilotu (faz 3) öncesi ayrı, dar düzeltme paketi.** Aşağıdaki kabul koşulları gerçek oyun arayüzünde sınanacak; mevcut uzaktan inşaat motoru yeniden yazılmayacak.
+**SAHA-UX-ACİL.0 sonucu:** üç görev uygulandı, [sonuç](reports/codex/SAHA-UX-ACIL0-SONUC.md), taslak [PR #150](https://github.com/sarsiss12-dot/Star/pull/150). Cihaz kabulü açıktır.
+
+| Görev | Uygulama | Chromium 800×360 / 844×390 / 740×320 | Host / misafir | Kullanıcının telefonu |
+|---|---|---|---|---|
+| SAHA-UX-01 | Bitti | PASS | PASS | NOT RUN |
+| SAHA-UX-02 | Bitti | PASS | PASS | NOT RUN |
+| SAHA-UX-03 | Bitti | PASS | ortak ekran, sayaç menüsü PASS | NOT RUN |
+
+Görevlerin özgün metni aşağıda durur.
+
+Kullanıcının 2211.06 / 2212.05 civarı görüntüleri ve bildirdiği üç oynanış/arayüz sorunu; test edilen cihaz sürümü/HEAD kesinleştirilmedi. Bunlar yeni kültür özelliklerinden bağımsız kalite hatalarıdır. **Öncelik önerisi: SAHA-UX-ACIL.0, şirket pilotu (faz 3) öncesi ayrı, dar düzeltme paketi.** Aşağıdaki kabul koşulları gerçek oyun arayüzünde sınanacak; mevcut uzaktan inşaat motoru yeniden yazılmayacak.
 
 ### SAHA-UX-01 · İnşaat gemisi — tek yapı listesi ve otomatik iş kuyruğu (P1)
 
@@ -39,11 +49,11 @@ Kullanıcının 2211.06 / 2212.05 civarı görüntüleri ve bildirdiği üç oyn
 - Sol menü akordiyonu açıldığında bütün oyun seçenekleri erişilebilir olmalı; mevcut seçenekler kesilmemeli, oyun alt barı/üst kaynak çubuğu arkasına taşmamalı. Kompakt, ekran yüksekliğine duyarlı yerleşim ve gerektiğinde menünün kendi dikey kaydırması; seçenekleri gizleyerek veya okunamaz küçültüp geçiştirmek yok.
 - Kabul: 800×360, 844×390 ve daha dar Android yatay görünümünde, üst/alt çubuklarla ve tarayıcı adres çubuğu farklıyken son öğeye kaydırma ve tıklama; kültür açık/kapalı, Gelişmiş Diplomasi dahil mevcut bütün seçenekler; aç/kapat, kaydırma, uzun etiket, yatay taşma ve SP/MP ortak ekran. Sonraki Şirketler/Banka menülerine de yer kalacak biçimde ölçeklenebilir olmalı.
 
-Bu kayıt yalnız görev planı güncellemesidir; runtime, main ve Render değişmez. Fiziksel cihaz kabulü yapılmadan PASS yazılmaz.
+Fiziksel cihaz kabulü yapılmadan PASS yazılmaz.
 
 Değişmez kararlar: portallar kalıcı ve kamusal; askerî ikmal yalnız fiziksel taşımacılıkla. Multiplayer sohbet askıda. Aşağıdaki tablo tarihseldir; sırası bu listeyle değişti.
 
-Kanonik son uygulama: KÜLTÜR-V3-KALİTE.2B, `codex/stars-kultur-v3-kalite2b` (taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149), #148 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
+Kanonik son uygulama: SAHA-UX-ACİL.0, `codex/stars-saha-ux-acil0` (taslak [PR #150](https://github.com/sarsiss12-dot/Star/pull/150), #149 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
 
 | Sıra | İş | Durum / kabul ölçütü |
 |---|---|---|

@@ -49,14 +49,17 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
   M.fx=fx;await syncCheck('CT-A0-fikstur');return fx;
  });
  if(!M.fx)return;
+ /* SAHA-UX-ACİL.0: uzaktan inşaat penceresi yok; Sistem panelindeki tek katalog. Bilgi penceresi (i) host önizlemesini, kart düğmesi emri verir; gemiyi host seçer. */
+ const cardOf=(sys,key)=>'#panel [data-a="autoBuild"][data-x="'+sys+':'+key+'"]';
+ const openSys=async sys=>{await B.evaluate(s=>{UI.closeModal();try{UI.act('closeDiplo');}catch{}UI._hideLockedConstruction=false;View.sel=null;View.selSys=G.sys[s];UI.tab('sistem');UI.refresh(true);},sys);};
  const openRemote=async(fleet,sys,key)=>{
-  await B.evaluate(f=>{UI.closeModal();View.selSys=G.sys[f.home];View.sel=null;UI.tab('filo');UI.refresh();},M.fx);
-  await hit(B,'#panel [data-a="selfleet"][data-x="'+fleet+'"]');await hit(B,'[data-a="remoteBuild"][data-x="'+fleet+'"]');
-  await B.locator('#remoteTarget').selectOption(String(sys));
-  await B.locator('#remoteStructure').selectOption(key,{timeout:8000});
-  await wait(B,()=>{const q=document.getElementById('remoteQuote');return q&&!/bekleniyor/.test(q.textContent)&&q.textContent.length>0;});
-  return B.evaluate(()=>({text:document.getElementById('remoteQuote').innerText,disabled:document.getElementById('remoteConfirm').disabled}));
+  await openSys(sys);const disabled=await B.locator(cardOf(sys,key)).isDisabled();
+  await hit(B,'#panel [data-a="sInfo"][data-x="'+key+':'+sys+'"]');
+  await wait(B,()=>{const q=document.getElementById('structQuote');return q&&!/bekleniyor|hesaplanıyor/.test(q.textContent)&&q.textContent.length>0;});
+  const text=await B.evaluate(()=>document.getElementById('structQuote').innerText);return {text,info:text,disabled};
  };
+ const orderCard=async(sys,key)=>{await openSys(sys);await hit(B,cardOf(sys,key));};
+
  const card=async sys=>{await B.evaluate(s=>{UI.closeModal();View.selSys=G.sys[s];View.sel=null;UI.tab('sistem');UI.refresh(true);},sys);
   await wait(B,()=>document.querySelector('.materialDeposit'));
   return B.evaluate(()=>[...document.querySelectorAll('.materialDeposit')].filter(x=>/Nulllit/.test(x.innerText)).map(x=>({way:x.dataset.way,text:x.innerText.replace(/\s+/g,' '),
@@ -65,7 +68,7 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
   const {X,f1}=M.fx,b=ids[0];
   const q=await openRemote(f1,X,ST);assert.equal(q.disabled,false,'onay kapalı: '+q.text);assert.doesNotMatch(q.text,/Kolonileştirilebilir dünya/);
   const before=await Hp().evaluate(b=>JSON.stringify(G.emps[b].res),b);
-  await tap(B,'#remoteConfirm');await wait(Hp(),id=>RemoteConstruction.state().queues[id]?.length===1,f1);
+  await orderCard(X,ST);await wait(Hp(),id=>RemoteConstruction.state().queues[id]?.length===1,f1);
   assert.equal(await Hp().evaluate(b=>JSON.stringify(G.emps[b].res),b),before,'emirde kaynak kesildi');
   const r0=await Hp().evaluate(b=>({...G.emps[b].res}),b);
   await Hp().evaluate(()=>{for(let i=0;i<60;i++){RemoteConstruction.tick();stepFleets(25);}RemoteConstruction.tick();MP1Host.host.publish();});

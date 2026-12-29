@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-KALİTE.2B (sb1 kimliği, yayın yok; 29 Aralık 2026)
+## Son teslim — SAHA-UX-ACİL.0 (sb1 kimliği, yayın yok; 29 Aralık 2026)
+
+- Ayrıntı `reports/codex/SAHA-UX-ACIL0-SONUC.md`. Dal `codex/stars-saha-ux-acil0`, taslak [PR #150](https://github.com/sarsiss12-dot/Star/pull/150), #149 dalına.
+- Uzay yapısının tek ekranı `UI.autoBuildHtml` (`[data-catalog]`, kart `data-a="autoBuild" data-x="sistem:yapı"`, bilgi `sInfo` + `#structQuote`). `build2`, `ArchiveUI.build`, `#remoteConfirm` kalktı: yeni yapı / test bu düğmeyi kullanır. Sıra `G.construction.pool` (görev `fleet:-1`, yalnız insan, boşsa alan yok): `RemoteConstruction.jobs / pool / cancelJob / poolTick`; otomatik iş gemiden `release` ile sıraya döner. Komut `remoteAuto {queue:true}`, `remoteQuote / remoteCancel` `fleet:-1` kabul eder.
+- Oyuncu dokunuşunda `keepScroll` verme (çizim ~0,5 s gecikir); listeyi kaydıran çizim `UI.buildRefresh` gibi dokunulan kartı yerinde tutmalı. `UI.closeModal` hızı geri açar: Chromium fikstüründe `UI.setSpeed`'i 0'a sabitle.
+- Kültür: `cultureEligibleNote` kalktı, `told` yalnız kayıt uyumu; sayaç `UI.cultureReady`. Üst kart listesi 6 karttır, bilgi kartı gerçek teklifi dışarı iter. Sol menü `positionToolMenus` + `index.html` "SAHA-UX-ACİL.0" CSS: yeni düğme `.grpOut` içine eklenir, başka iş gerekmez.
+- Test: `node tests/saha_ux_acil0_test.js` (14), `_mp_test.js` (5), `browser-saha-ux-acil0-sp.cjs` (27), `MP8_SCEN=SU` (7). Araç `research/saha-ux-acil0/esit.cjs`. Açık: Borsa gündemi, AI portal gemisi kaynak planı, yeteneklerin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-KALİTE.2B (sb1 kimliği, yayın yok; 29 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-KALITE2B-SONUC.md`. Dal `codex/stars-kultur-v3-kalite2b`, taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149), #148 dalına.
 - Sözleşme kimliği (teklif eden, `u`). Ekonomi Defteri bağı `link.soz=[by,u,rev?]`: sözleşme parasını yazan yeni kodu `cultureAs(e,w,fn)` içine al. Gelen Kutusu türü `sozlesme` (`contractPut/Get/End`, anahtar `soz:by:u`, tek kayıt; açık ≤256), kart `cultureDealNote`, uzlaşma `cultureBoxSync`. Kayıt yalnız görünümdür: yetki `cultureAskFind` + `cultureCommand`.
