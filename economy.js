@@ -6262,10 +6262,10 @@ function cultureBoxSync(){
   for(const w of cultureOps(me))if(cultureDeal(w))D.contractPut(cultureBoxRow(me,w),recs.get(D.contractKey(me.id,w.u)));
   for(const r of cultureSlips(me))D.contractPut({by:me.id,u:r.u,rev:r.rev||0,end:r.d,born:r.d,title:'Önerin: '+CULTURE_TABLES[r.t].n,sub:r.p.map(cultureName).join(', '),st:CULTURE_BOX[r.s],why:'Öneri '+CULTURE_SLIP[r.s],d:r.d},recs.get(D.contractKey(me.id,r.u)));
   return;}
- const live=new Set();
+ const live=new Set();let room=D.contractLimit;for(const r of recs.values())if(D.contractOpen(r))room--;   /* dolu kutuda yeni kayıt aranmaz */
  for(const e of G.emps)for(const w of cultureOps(e))if(cultureDeal(w)&&(e===me||w.p.includes(me.id))){
   const key=D.contractKey(e.id,w.u),r=recs.get(key);live.add(key);
-  if(!r||D.contractOpen(r)&&r.token!==String(w.rev||0))D.contractPut(cultureBoxRow(e,w),r||null);}
+  if(r?D.contractOpen(r)&&r.token!==String(w.rev||0):room-->0)D.contractPut(cultureBoxRow(e,w),r||null);}
  for(const [key,r] of recs)if(D.contractOpen(r)&&!live.has(key)){
   const [by,u]=key.slice(4).split(':').map(Number),x=cultureSlips(G.emps[by]).find(x=>x.u===u);D.contractEnd(r,x?CULTURE_BOX[x.s]:'invalid','Öneri '+CULTURE_SLIP[x?.s||'bozuk'],x?.d);}
 }
