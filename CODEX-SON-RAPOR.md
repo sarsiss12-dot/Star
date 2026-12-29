@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.2A · Şirket, banka ve gelişmiş diplomasi için ortak güvenli sözleşme altyapısı (yinelenmeyen numara, şart revizyonu, rezerv ve tek iade, makbuz, geri çekme, ya hep ya hiç imza) ve oyun öncesi kültür puanı çarpanı (0,25×–5×). Yinelenen öneri numarası hatası kapandı. Taslak PR #148 (#147 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; ödemeli sözleşmenin oyundaki ilk kullanıcısı sonraki fazda, saha açık.](reports/codex/KULTUR-V3-KALITE2A-SONUC.md)
+
+Başlangıç HEAD `b36f789b`; commit: `f61bddcf` (motor, ekran, MP, testler), ardından bu rapor. Node: 7.708 PASS, 104 eski FAIL, yeni FAIL yok. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 2B. Bitiş SHA'sı teslim mesajında.
+
 [KÜLTÜR-V3-KALİTE.1B · Yapay zekâ kültürünü kendi durumuna göre seçiyor ve ilerletiyor; Konsey davetinde süre ve eski yanıt hataları kapandı; kültür açık galakside zorunlu 60 ay beklemesi kalktı. Taslak PR #147 (#146 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; Borsa ve portal gemisi doğal oyunda açılmıyor, katsayılar geçici, saha açık.](reports/codex/KULTUR-V3-KALITE1B-SONUC.md)
 
 Başlangıç HEAD `36f60bb1`; commit'ler: `62f5277d` (Konsey, yapay zekâ, MP, testler), `bc1cbb77` (dal katsayıları, ölçüm araçları), ardından bu rapor. Node: 7.693 PASS, 104 eski FAIL, yeni FAIL yok. Bitiş SHA'sı teslim mesajında.
