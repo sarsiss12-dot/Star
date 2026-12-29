@@ -122,8 +122,17 @@ const ArchiveUI = {
     if(r.kind==='decision'){const d=f?.decisions?.[r.token];const L=typeof fedDecisionLabel==='function'?fedDecisionLabel(d):{n:'Ortak savaş kararı',d:''};text='Kabul: '+L.n+' şimdi uygulanır. '+L.d+' Hedef: '+UI.diploName(d?.target)+'. Evet diyen üyeler: '+(d?.approved||[]).map(id=>UI.diploName(id)).join(', ')+'. Her üyenin güncel savaş/antlaşma yetkisi yeniden denetlenir. Ret: bu oyuncunun gelen kutusu kaydı kapanır; federasyon kararı geçerliliğini korur.';}
     if(r.kind==='fedfound'||r.kind==='fedfoundResult'){const p=fedFoundGet(r.note?.data);if(!p)return '<p>Kuruluş geçmişi bu kayıtta bulunmuyor.</p>';const f=p.fid?fedOf(p.fid):null;return `<div class="box"><b>${esc(FED_TYPES[p.type].n)} · ${esc(FED_BALLOTS[p.ballot].n)}</b><p>${esc(fedDutyText({type:p.type,charter:{...fedDefaultCharter(p.type),ballot:p.ballot},laws:{}}))} Üyeler arasında ittifak oluşur.</p>${p.members.map(id=>`<p>${esc(G.emps[id]?.name||'Bilinmeyen kurucu')} — ${esc(p.replies[id]?.status||'bilinmiyor')} · ${esc(p.replies[id]?.why||'')}</p>`).join('')}<p>Durum: ${esc(p.status)} · Kuruluş bedeli ${fedFoundCost(G.emps[p.by])} Etki, yalnız önerenden ve başarıda bir kez.</p>${f?`<p>${esc(f.name)} · Lider: ${esc(G.emps[f.leader].name)}</p>`:''}<button class="abtn" data-a="fedPane">FEDERASYON BÖLÜMÜ</button></div>`;}
     if(r.kind==='fedvote')return '';
+    if(r.kind==='sozlesme')return this.contractHtml(r);
     return nap+'<div class="box"><b>KARARIN ETKİSİ</b><p class="mini">'+esc(text)+'</p></div>';
   },
+  /* KÜLTÜR-V3-KALİTE.2B — sözleşme kaydı: şart, süre, ayrılan pay ve bu sözleşmenin defter satırları (yalnız kendi defteri) */
+  contractHtml(r){
+    const [,by,u]=r.key.split(':').map(Number),own=by===G.p.id,w=own?cultureOwnTable(G.p,u):null,x=own?null:cultureDeals(G.p).find(x=>x.by===by&&x.u===u),pay=x&&!x.s&&!x.ok?x.pay:null,held=own?w?.esc?.[0]:x?.esc;
+    const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`,rows=(EconomyLedger.view(G.p)?.events||[]).filter(e=>e.link?.soz&&e.link.soz[0]===by&&e.link.soz[1]===u);
+    return '<div class="box sozBox" data-soz="'+by+':'+u+'">'+row('Sözleşme no','#'+u)+(+r.token?row('Şart değişikliği',r.token+'. kez'):'')+(pay?row('Onayda ayrılır',UI.cultureCost(G.p,pay)):'')+(held?row('Ayrılmış payın',Object.entries(held).map(([k,v])=>RES[k].ico+v).join(' ')):'')+'</div>'+
+      (r.why?`<p class="sozWhy">${esc(r.why)}</p>`:'')+(rows.length?'<div class="ph">BU SÖZLEŞMENİN EKONOMİ DEFTERİ</div>'+rows.slice(-12).map(e=>`<div class="row sozLedger" data-event="${e.id}"><span>gün ${Math.floor(e.day)} · ${esc(EconomyUI.eventLabel(e))}</span><b>${Object.entries(e.changes).map(([k,n])=>RES[k].ico+' '+EconomyUI.signed(n)).join(' · ')}</b></div>`).join(''):'');
+  },
+  contractRefresh(){if(this.mode==='inbox'&&this.selected&&!this.listVisible&&!$('modal').classList.contains('hidden')&&$('modal').classList.contains('archiveHost')&&DiplomaticInbox.get(this.selected)?.kind==='sozlesme')this.record(this.selected);},
   record(id){
     this.ensureWorld();DiplomaticInbox.sync();const r=DiplomaticInbox.get(id);if(!r)return;this.remember();if(this.mode!=='inbox'){this.mode='inbox';Object.assign(this,{filter:'',query:'',page:30,unreadOnly:false,pinnedOnly:false,selected:null,scroll:0},this.views.inbox||{});}this.selected=r.id;
     if(r.kind==='vassal'){UI.vsRecord(r.fid,r.id);return;}
@@ -132,12 +141,15 @@ const ArchiveUI = {
     const counterOK=gate.ok&&r.kind==='aideal',conditional=offer?.give.concat(offer.want).some(i=>i.t==='warJoin'&&i.plan)?'<p>KOŞULLU KABUL · Son savaş onayına kadar ödeme, geçiş veya savaş uygulanmaz.</p>':'';
     const annotate=html=>r.kind==='fedvote'||r.kind==='decision'&&f?UI.fedHelpMarkup(html,f):html;
     this.shell(annotate(`<div class="mbd archiveDetail archive95e"><h3>KARAR · ${esc(r.title)}</h3><div class="mini">${esc(this.date(r))} · ${esc(GalacticNews.known(r.from)?r.name:'Bilinmeyen devlet')} · ${esc(DiplomaticInbox.types[r.kind])} · ${esc(DiplomaticInbox.states[r.status])}</div><p>${esc(r.sub)}</p>${this.decisionContext(r,f)}${conditional}${terms}
-      <div class="mini">${Math.max(0,Math.ceil(r.expires-G.day))} gün · son gün ${Math.floor(r.expires)}</div>${gate.why?'<p id="inboxReason" role="status">'+esc(gate.why)+'</p>':''}
+      <div class="mini">${Math.max(0,Math.ceil(r.expires-G.day))} gün · son gün ${Math.floor(r.expires)}</div>${gate.why&&(r.kind!=='sozlesme'||r.status==='pending')?'<p id="inboxReason" role="status">'+esc(gate.why)+'</p>':''}
       ${GalacticNews.known(r.from)?`<button class="abtn" data-a="inboxEmpire" data-x="${r.id}">Devleti incele · teklif saklanır</button>`:''}
       ${f?`<button class="abtn" data-a="inboxFederation" data-x="${r.id}">Federasyon bölümünü aç · karar saklanır</button>`:''}
       ${r.kind==='submit'?'<div class="mini">Himaye, seçilen vasallık türünün mevcut yükümlülüklerini getirir.</div><select id="inboxVassalType" aria-label="Vasallık türü">'+Object.entries(VASSAL_TYPES).map(([k,v])=>`<option value="${k}">${esc(v.n)} — ${esc(v.d)}</option>`).join('')+'</select>':''}</div>`),
-      annotate(`${r.status==='pending'&&r.kind!=='fedrequest'?`<button id="inboxYes" data-a="inboxYes" class="ch" ${gate.ok?'':'disabled aria-describedby="inboxReason" data-help-reason="'+esc(gate.why||'Geçerli oy yok')+'"'}>${r.kind==='fedvote'?'EVET OYU VER':r.kind==='decision'?'KARARI UYGULA':offer&&UI.napYesLabel(offer)||'KABUL ET'}</button><button id="inboxNo" data-a="inboxNo" class="ch">${r.kind==='fedvote'?'HAYIR OYU VER':'REDDET'}</button>${r.kind==='aideal'?`<button id="inboxCounter" data-a="inboxCounter" class="ch" ${counterOK?'':'disabled aria-describedby="inboxReason"'}>Karşı teklif hazırla</button>`:''}`:''}<button class="ch" data-a="diplomaticInbox">Listeye dön</button>`));
-    const token={};UI._archiveToken=token;const world=G.emps,record=r,resolve=yes=>{if(UI._archiveToken!==token)return;let rid=id,w=world;
+      annotate(`${r.status==='pending'&&r.kind!=='fedrequest'?`<button id="inboxYes" data-a="inboxYes" class="ch" ${gate.ok?'':'disabled aria-describedby="inboxReason" data-help-reason="'+esc(gate.why||'Geçerli oy yok')+'"'}>${r.kind==='fedvote'?'EVET OYU VER':r.kind==='decision'?'KARARI UYGULA':offer&&UI.napYesLabel(offer)||'KABUL ET'}</button><button id="inboxNo" data-a="inboxNo" class="ch">${r.kind==='fedvote'?'HAYIR OYU VER':'REDDET'}</button>${r.kind==='aideal'?`<button id="inboxCounter" data-a="inboxCounter" class="ch" ${counterOK?'':'disabled aria-describedby="inboxReason"'}>Karşı teklif hazırla</button>`:''}`:''}${r.kind==='sozlesme'&&r.from===G.p.id&&r.status==='waiting'?`<button class="ch" data-a="cultureEditOpen" data-x="${r.key.split(':')[2]}">Şartı değiştir</button><button class="ch" data-a="cultureOp" data-x="geri_cek:${r.key.split(':')[2]}">Geri çek</button>`:''}<button class="ch" data-a="diplomaticInbox">Listeye dön</button>`));
+    if(r.kind==='sozlesme')for(const b of $('modal').querySelectorAll('.mft .ch'))b.style.minHeight='44px';   /* yatay telefonda dokunma alanı */
+    const token={};UI._archiveToken=token;const world=G.emps,record=r,seen=r.token,resolve=yes=>{if(UI._archiveToken!==token)return;let rid=id,w=world;
+      /* sözleşme: ekranda okunan şart ile güncel şart farklıysa yanıt gönderilmez */
+      if(r.kind==='sozlesme'){const cur=DiplomaticInbox.contractGet(...r.key.split(':').slice(1).map(Number));if(!cur)return;if(cur.token!==seen){say('Şartlar değişti; yeni öneriyi inceleyip yeniden yanıtla','war');this.record(cur.id);return;}}
       if(world!==G.emps||DiplomaticInbox.get(id)!==record){
         /* TİCARET-AĞ.2: yalnız MİSAFİRDE — ayna yenilenmesi aynı oyunun G.emps'ini ve kayıt nesnesini değiştirir; aynı mantıksal kayıt (key)
            hâlâ bekliyorsa güncel kayıtla karar verilir (host respond'u yeniden doğrular), değilse sessiz kaybolmaz. Tek oyunculu / host'ta
@@ -146,7 +158,7 @@ const ArchiveUI = {
         DiplomaticInbox.sync();const cur=DiplomaticInbox.state().records.find(x=>x.key===record.key);
         if(!cur||cur.status!=='pending'||!DiplomaticInbox.gate(cur).ok){say('Kayıt güncellendi — kararı yeniden gözden geçir','war');if(cur)this.record(cur.id);return;}
         rid=cur.id;w=G.emps;}
-      const out=DiplomaticInbox.resolve(rid,yes,$('inboxVassalType')?.value||'haracguzar',w);say(out.ok?'Diplomatik karar kaydedildi':out.why,out.ok?'win':'war');this.record(rid);UI.topbar();};
+      const out=DiplomaticInbox.resolve(rid,yes,$('inboxVassalType')?.value||'haracguzar',w);say(out.ok?out.note||'Diplomatik karar kaydedildi':out.why,out.ok?'win':'war');this.record(rid);UI.topbar();};
     if(r.status==='pending'&&r.kind!=='fedrequest'){UI._hook('inboxYes',()=>resolve(true));UI._hook('inboxNo',()=>resolve(false));if(r.kind==='aideal')UI._hook('inboxCounter',()=>{if(UI._archiveToken!==token||world!==G.emps||DiplomaticInbox.get(id)!==record||!DiplomaticInbox.gate(record).ok)return;UI.aiDealOpen(r.note.data);UI._hooks.offCounter();});}
   },
   construction(f){
@@ -165,7 +177,7 @@ const ArchiveUI = {
     const world=G.emps,token=quoteToken;UI._hook('remoteConfirm',()=>{if(UI._constructionToken!==token||world!==G.emps)return;const q=RemoteConstruction.enqueue(f,+$('remoteTarget').value,$('remoteStructure').value);say(q.ok?'İnşaat görevi kuyruğa eklendi':q.why,q.ok?'win':'war');if(q.ok){UI.closeModal();UI.refresh();}else quote();});
   },
   act(a,x){
-    if(!['news','newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','inboxEmpire','remoteBuild','remoteCancel','inboxReturn','inboxFederation','shipmentsNews'].includes(a))return false;
+    if(!['news','newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','inboxEmpire','remoteBuild','remoteCancel','inboxReturn','inboxFederation','shipmentsNews','sozRecord'].includes(a))return false;
     if(a==='shipmentsNews')this.shipments();
     if(a==='news'||a==='diplomaticInbox')this.open(a==='news'?'news':'inbox');
     if(a==='newsDetail')this.detail(+x);
@@ -180,6 +192,7 @@ const ArchiveUI = {
     if(a==='newsLocation'){const r=GalacticNews.get(x),s=GalacticNews.location(r);if(s){UI.closeModal();View.center(s.x,s.y);View.ping(s);View.selSys=s;UI.tab('sistem');}}
     if(a==='newsEmpire'){const [id,index]=x.split(':').map(Number),e=GalacticNews.get(id)?.empires[index],live=e&&G.emps[e.id];if(e&&live&&!live.dead&&GalacticNews.known(e.id)){UI.closeModal();UI.openDiplo();UI.selectDiploIdentity(e.id);}else if(e&&GalacticNews.known(e.id))say(e.name+' · tarihsel devlet; güncel diplomatik temsil yok');}
     if(a==='diplomaticRecord')this.record(+x);
+    if(a==='sozRecord'){DiplomaticInbox.sync();const [by,u]=String(x).split(':').map(Number),r=DiplomaticInbox.contractGet(by,u);if(r)this.record(r.id);else say('Bu sözleşmenin kaydı Gelen kutusunda yok');}
     if(a==='inboxEmpire'){const r=DiplomaticInbox.get(x);if(r&&GalacticNews.known(r.from)&&!G.emps[r.from]?.dead){this.remember();this.returnRecord={id:r.id,world:G.emps};UI.closeModal();UI.openDiplo();UI.selectDiploIdentity(r.from);say('Teklife dönmek için durum listesindeki Gelen kutusuna dön seçeneğini kullan');}}
     if(a==='inboxFederation'){this.remember();this.returnRecord={id:+x,world:G.emps};UI.closeModal();UI.openFed();UI.fedTab='votes';UI.openFed();}
     if(a==='inboxReturn'&&this.returnRecord?.world===G.emps)this.record(this.returnRecord.id);

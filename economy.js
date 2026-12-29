@@ -5466,7 +5466,7 @@ const CULTURE_OPS={}, CULTURE_JOBS={}, CULTURE_OP_LIMIT=64, CULTURE_NONE=Object.
 function cultureOps(e,t){ const list=cultureOn()&&cultureView(e).ops;return list?t?list.filter(w=>w.t===t):list:CULTURE_NONE; }
 function cultureOpAdd(e,w){ const st=cultureState(e);(st.ops||(st.ops=[])).push(w);return w; }
 function cultureOpEnd(e,w){ const st=e.culture;st.ops=(st.ops||[]).filter(x=>x!==w);if(!st.ops.length)delete st.ops; }
-function cultureOpNote(e,w,title,sub){ cultureNote(e,'culture-op:'+e.id+':'+CULTURE_JOBS[w.t].node+':'+w.t+':'+(w.s??'')+':'+Math.floor(G.day),title,sub); }
+function cultureOpNote(e,w,title,sub){ if(cultureDeal(w))cultureDealNote(e,e,w,title,sub);else cultureNote(e,'culture-op:'+e.id+':'+CULTURE_JOBS[w.t].node+':'+w.t+':'+(w.s??'')+':'+Math.floor(G.day)+(w.u===undefined?'':':'+w.u),title,sub); }
 /* Yerel sabotaj (SM1) ile duran tesis */
 function cultureOff(s,key){ return !!s.cOff&&s.cOff[key]>G.day; }
 function cultureBuilt(e,sid,key){ const s=G.sys[sid];return !!s&&s.built?.[key]===e.id&&(s.owner<0||s.owner===e.id)&&!cultureOff(s,key); }
@@ -5491,24 +5491,24 @@ function cultureOpQuote(e,op,a=[]){
 function cultureCommand(e,op,a=[]){
  const q=cultureOpQuote(e,op,a);if(!q.ok)return {ok:false,why:q.why};
  const O=CULTURE_OPS[op];
- if(Object.keys(q.cost).length)culturePay(e,q.cost,O.n,O.at?.(e,a));
+ if(Object.keys(q.cost).length)cultureAs(e,CULTURE_TABLES[op]?{u:cultureNo(e)}:{},()=>culturePay(e,q.cost,O.n,O.at?.(e,a)));   /* gönderme bedeli birazdan açılacak önerinin numarasını taşır */
  if(q.pool)cultureOps(e,'guc').find(w=>w.s===O.at(e,a)).have-=q.pool;
  const note=O.run(e,a);   /* yalnız imza sonucu metin döndürür */
  return typeof note==='string'?{ok:true,text:note,note}:{ok:true,text:O.did||O.n};
 }
 function cultureOpsTick(e,st,dt){
- for(const w of st.ops.slice()){
-  if(!st.ops?.includes(w))continue;
-  const J=CULTURE_JOBS[w.t],why=J.lost?.(e,w);
-  if(why){cultureOpEnd(e,w);J.drop?.(e,w);cultureOpNote(e,w,J.n+' kapandı',why);continue;}
-  if(J.wait?.(e,w))continue;
-  if(J.tick){J.tick(e,w,dt);continue;}
-  if(w.left===undefined)continue;
-  w.left-=dt;if(w.left>1e-9)continue;
-  cultureOpEnd(e,w);J.done?.(e,w);
- }
+ for(const w of st.ops.slice())if(st.ops?.includes(w)){if(w.u===undefined)cultureOpStep(e,w,dt);else cultureAs(e,w,()=>cultureOpStep(e,w,dt));}
 }
-function cultureOpsMonth(e,st){ for(const w of st.ops.slice())if(e.culture.ops?.includes(w))CULTURE_JOBS[w.t].month?.(e,w); }
+function cultureOpStep(e,w,dt){
+ const J=CULTURE_JOBS[w.t],why=J.lost?.(e,w);
+ if(why){cultureOpEnd(e,w);J.drop?.(e,w);cultureOpNote(e,w,J.n+' kapandı',why);return;}
+ if(J.wait?.(e,w))return;
+ if(J.tick){J.tick(e,w,dt);return;}
+ if(w.left===undefined)return;
+ w.left-=dt;if(w.left>1e-9)return;
+ cultureOpEnd(e,w);J.done?.(e,w);
+}
+function cultureOpsMonth(e,st){ for(const w of st.ops.slice())if(e.culture.ops?.includes(w))cultureAs(e,w,()=>CULTURE_JOBS[w.t].month?.(e,w)); }
 
 /* ---- tek seferlik olay ödülleri: yalnız kanıtı motorun terminal kaydında olan üç sınıf ---- */
 const CULTURE_AWARDS={tek:4,bina:3,uzay:6}, CULTURE_AWARD_CAP=8;
@@ -6134,6 +6134,8 @@ function cultureSignAll(offers){
    esc rezerv: tür pays(e,w) verirse her imzacının ödeyeceği Etki / araştırma, imzası anında stoğundan ayrılır ([teklif eden, ...p] sırası).
        Kapanışta sahibine bir kez döner, imzada alıcıya bir kez geçer; solo türde kullanılmaz. Mal ödemesi yalnız kargo maddesiyle yapılır (P59 R1).
    rc  makbuz: son 16 kapanış {u,t,p,s,d,rev}. Aynı emir yeniden gelirse iş yapılmaz, sonucu söylenir.
+   KALİTE.2B: sözleşmenin kimliği (teklif eden, u) çiftidir. Ekonomi Defteri olayı onu link.soz=[teklif eden, u, rev?] ile taşır (cultureAs);
+       Gelen Kutusu kaydı ve bildirim kartı da aynı kimlikle tektir (cultureBox / cultureDealNote).
    Tür alanları: terms = değişebilen kayıt alanları (yoksa şart değişmez), tx = 'deal' (imza kendi işlemini açar) | 'own' (yalnız taraflara yazar) |
    yok (tam işlem), max = en çok imzacı (yoksa 4). */
 const CULTURE_REVS=12,CULTURE_SLIPS=16,CULTURE_PAY=['etk','ara'];
@@ -6147,41 +6149,55 @@ function cultureAtomic(fn,scope){
  if(why){dealTxRollback(tx);if(typeof Commerce!=='undefined')Commerce.memoReset();}
  return why||null;
 }
+/* fn sürerken deftere yazılan her olay e'nin w.u numaralı sözleşmesine bağlanır; numarasız işte bağ yazılmaz */
+function cultureAs(e,w,fn){
+ if(w.u===undefined||typeof EconomyLedger==='undefined')return fn();
+ const old=EconomyLedger.soz;EconomyLedger.soz=[e.id,w.u,...(w.rev?[w.rev]:[])];try{return fn();}finally{EconomyLedger.soz=old;}
+}
+const cultureDeal=w=>w.u!==undefined&&!!w.q&&Object.hasOwn(CULTURE_TABLES,w.t);
 const cultureWho=(e,w)=>[e.id,...w.p];
 /* Kimliği verilen tarafın imzada ödeyeceği toplam; ödeme yoksa null */
-function cultureNeed(e,w,id){ const out={};for(const p of CULTURE_TABLES[w.t].pays?.(e,w)||[])if(p.from===id)out[p.r]=(out[p.r]||0)+p.v;return Object.keys(out).length?out:null; }
-function culturePaysIssue(e,w){
+function cultureNeed(e,w,id,pays=CULTURE_TABLES[w.t].pays?.(e,w)||[]){ const out={};for(const p of pays)if(p.from===id)out[p.r]=(out[p.r]||0)+p.v;return Object.keys(out).length?out:null; }
+function culturePaysIssue(e,w,pays=CULTURE_TABLES[w.t].pays?.(e,w)||[]){
  const who=cultureWho(e,w);
- return (CULTURE_TABLES[w.t].pays?.(e,w)||[]).every(p=>p.from!==p.to&&who.includes(p.from)&&who.includes(p.to)&&CULTURE_PAY.includes(p.r)&&Number.isFinite(p.v)&&p.v>0)?null:'Ödeme şartı geçersiz';
+ return pays.every(p=>p.from!==p.to&&who.includes(p.from)&&who.includes(p.to)&&CULTURE_PAY.includes(p.r)&&Number.isFinite(p.v)&&p.v>0)?null:'Ödeme şartı geçersiz';
 }
 /* have: tarafın bu öneride zaten ayrılmış payı (şart değişirken geri döner) */
 function cultureShort(e,w,id,have){ const o=G.emps[id],need=cultureNeed(e,w,id),r=need&&Object.keys(need).find(r=>stockAvailable(o,r)+(have?.[r]||0)<need[r]);return r?RES[r].n+' yetersiz':null; }
 function cultureEscTake(e,w,i){
  const id=cultureWho(e,w)[i],need=cultureNeed(e,w,id);if(!need)return;
- culturePay(G.emps[id],need,CULTURE_TABLES[w.t].n+' rezervi');(w.esc||(w.esc=cultureWho(e,w).map(()=>0)))[i]=need;
+ cultureAs(e,w,()=>culturePay(G.emps[id],need,CULTURE_TABLES[w.t].n+' rezervi'));(w.esc||(w.esc=cultureWho(e,w).map(()=>0)))[i]=need;
 }
 function cultureEscBack(e,w,only){
  const l=w.esc;if(!l)return;
- cultureWho(e,w).forEach((id,i)=>{const n=l[i];if(!n||only!==undefined&&only!==i)return;l[i]=0;cultureGain(G.emps[id],CULTURE_TABLES[w.t].n+' rezervi iadesi',undefined,n);});
+ cultureWho(e,w).forEach((id,i)=>{const n=l[i];if(!n||only!==undefined&&only!==i)return;l[i]=0;cultureAs(e,w,()=>cultureGain(G.emps[id],CULTURE_TABLES[w.t].n+' rezervi iadesi',undefined,n));});
  if(!l.some(Boolean))delete w.esc;
 }
-/* Bütün imzalar tamken: rezerv bugünkü şarta eşit mi, tür kendi imzasını atabiliyor mu; sonra ödeme. Hepsi olur ya da hiçbiri olmaz. */
+/* Bütün imzalar tamken ödeme listesi ve şartlar bir kez okunup sabitlenir; rezerv bu listeye eşit olmalıdır. Tür imzasını atarken kaydı
+   değiştirir, kapatır ya da hata verirse hiçbiri olmaz. Dağıtılan yalnız sabitlenen listedir: pays yeniden çağrılmaz. */
 function cultureCommit(e,w){
  const T=CULTURE_TABLES[w.t],who=cultureWho(e,w),mode=typeof T.tx==='function'?T.tx(w):T.tx;
+ const pays=JSON.parse(JSON.stringify(T.pays?.(e,w)||[])),mark=()=>JSON.stringify([w.t,w.u,w.rev||0,w.p,w.q,cultureTableRec(w),w.esc||0]),seal=mark();
  const run=()=>{
-  const l=w.esc||[],bad=culturePaysIssue(e,w)||(who.every((id,i)=>JSON.stringify(cultureNeed(e,w,id)||0)===JSON.stringify(l[i]||0))?null:'Ödeme şartı değişti');if(bad)return bad;
+  const l=w.esc||[],bad=culturePaysIssue(e,w,pays)||(who.every((id,i)=>JSON.stringify(cultureNeed(e,w,id,pays)||0)===JSON.stringify(l[i]||0))?null:'Ödeme şartı değişti');if(bad)return bad;
   const why=T.sign(e,w);if(why)return why;
-  if(w.esc){delete w.esc;for(const p of T.pays(e,w))cultureGain(G.emps[p.to],T.n+' ödemesi',undefined,{[p.r]:p.v});}
+  if(!e.culture?.ops?.includes(w)||mark()!==seal)return 'Şartlar imza sırasında değişti';
+  if(w.esc){delete w.esc;for(const p of pays)cultureGain(G.emps[p.to],T.n+' ödemesi',undefined,{[p.r]:p.v});}
   return null;
  };
- if(mode==='deal'&&!T.pays)return run();
+ /* Ödemesiz tek anlaşma kendi işlemini açar: executeDeal hata ya da ret durumunda kendisi geri alır */
+ if(mode==='deal'&&!T.pays)try{return run();}catch(err){return 'İşlem uygulanamadı';}
  return cultureAtomic(run,mode==='own'?[...who.map(id=>G.emps[id]),G.log,G.economyHistory].filter(Boolean):undefined);
 }
 const cultureSlips=e=>cultureView(e).rc||CULTURE_NONE;
 function cultureSlip(e,w,s){
  const st=cultureState(e),l=st.rc||(st.rc=[]);l.push({u:w.u,t:w.t,p:w.p.slice(),s,d:Math.floor(G.day),...(w.rev?{rev:w.rev}:{})});
  if(l.length>CULTURE_SLIPS)l.splice(l.reduce((m,r,i)=>r.u<l[m].u?i:m,0),1);
+ cultureBox(e,w,s);
+ /* İmza ve geri çekme kendi metniyle bildirilir; öteki kapanışları reddeden ve o an yanıt veren dışındaki imzacılar öğrenir */
+ if(!CULTURE_TABLES[w.t].solo&&s!=='imza'&&s!=='iptal')w.p.forEach((id,i)=>{const o=G.emps[id];if(w.q[i]!==2&&id!==_cultureBy&&cultureAlive(o)&&cultureHuman(o))cultureDealNote(o,e,w,CULTURE_TABLES[w.t].n+' kapandı: '+CULTURE_SLIP[s],'Teklif eden: '+e.name);});
 }
+let _cultureBy=null;   /* yanıtı işlenen devlet: sonucu emrin yanıtından öğrenir */
 function cultureSlipsOk(l,d,e){
  const int=v=>Number.isSafeInteger(v)&&v>=0;
  return Array.isArray(l)&&l.length>0&&l.length<=CULTURE_SLIPS&&new Set(l.map(r=>r?.u)).size===l.length&&l.every(r=>r&&int(r.u)&&Object.hasOwn(CULTURE_TABLES,r.t)&&Object.hasOwn(CULTURE_SLIP,r.s)&&int(r.d)&&
@@ -6192,13 +6208,73 @@ function cultureNo(e){ let last=-1;for(const w of cultureOps(e))if(w.u>last)last
 function cultureClosed(e,by,u){ const r=cultureSlips(G.emps[by]).find(r=>r.u===u&&(by===e.id||r.p.includes(e.id)));return 'Öneri artık açık değil'+(r?': '+CULTURE_SLIP[r.s]:''); }
 function cultureNews(e,w,title,text){ recordNews({category:'politics',scope:'public',empires:[...new Set([e.id,...w.p])],key:'culture-table:'+e.id+':'+w.u,title,text}); }
 function cultureTableText(e,w){ const T=CULTURE_TABLES[w.t];return T.n+': '+T.say(e,w)+' · '+w.p.map((id,i)=>cultureName(id)+(w.q[i]===1?' ✓':w.q[i]===2?' ✕':' bekleniyor')).join(', ')+' · '+Math.ceil(w.left)+' gün'; }
-/* İmzacıya gelen öneriler; misafirde host'un hesapladığı liste okunur */
+/* Tek önerinin imzacıya görünen satırı */
+function cultureAskRow(o,w,e){ const T=CULTURE_TABLES[w.t],pay=cultureNeed(o,w,e.id);return {by:o.id,u:w.u,n:T.n,x:T.ask(o,w,e),left:Math.ceil(w.left),...(w.rev?{rev:w.rev}:{}),...(pay?{pay}:{})}; }
+/* İmzacıya gelen önerilerin tamamı (ekran sayfalar). Misafirde host'un hesapladığı liste okunur */
 function cultureAsks(e){
  if(!cultureOn()||!e)return CULTURE_NONE;
- if(cultureMirror())return e.mpCultureAsk||CULTURE_NONE;
+ if(cultureMirror())return cultureDeals(e).filter(r=>!r.s&&!r.ok);
  const out=[];
- for(const o of G.emps)if(o!==e&&!o.dead)for(const w of cultureOps(o))if(w.u!==undefined&&w.q){const i=w.p.indexOf(e.id);if(i>=0&&!w.q[i]){const pay=cultureNeed(o,w,e.id);out.push({by:o.id,u:w.u,n:CULTURE_TABLES[w.t].n,x:CULTURE_TABLES[w.t].ask(o,w,e),left:Math.ceil(w.left),...(w.rev?{rev:w.rev}:{}),...(pay?{pay}:{})});}}
- return out.slice(0,32);
+ for(const o of G.emps)if(o!==e&&!o.dead)for(const w of cultureOps(o))if(cultureDeal(w)&&w.q[w.p.indexOf(e.id)]===0)out.push(cultureAskRow(o,w,e));
+ return out;
+}
+/* Yetki listeye bağlı değildir: yanıt, önerinin kendisini numarasıyla bulur */
+function cultureAskFind(e,by,u){
+ if(!cultureOn()||!e)return null;
+ if(cultureMirror())return cultureAsks(e).find(x=>x.by===by&&x.u===u)||null;
+ const w=cultureAskOf(e,[by,u]);return w&&!G.emps[by].dead&&w.q[w.p.indexOf(e.id)]===0?cultureAskRow(G.emps[by],w,e):null;
+}
+/* e'nin imzacısı olduğu açık ve son kapanan sözleşmeler (ok 1 / 2: yanıtladı, esc: ayrılan payı, s: sonuç). Host aynaya bunu koyar;
+   öteki imzacıların kimliği ve kararı girmez. */
+function cultureDeals(e){
+ if(!cultureOn()||!e)return CULTURE_NONE;
+ if(e.mpSoz)return e.mpSoz.map(r=>r.s?r:{...r,left:Math.max(0,Math.ceil(r.end-G.day))});
+ const out=[];
+ for(const o of G.emps)if(o!==e){
+  for(const w of cultureOps(o))if(cultureDeal(w)){const i=w.p.indexOf(e.id);if(i>=0)out.push({...cultureAskRow(o,w,e),end:Math.round((G.day+w.left)*100)/100,born:cultureBorn(w),...(w.q[i]?{ok:w.q[i]}:{}),...(CULTURE_TABLES[w.t].solo?{solo:1}:{}),...(w.esc?.[i+1]?{esc:w.esc[i+1]}:{})});}
+  for(const r of cultureSlips(o))if(r.p.includes(e.id))out.push({by:o.id,u:r.u,n:CULTURE_TABLES[r.t].n,s:r.s,d:r.d,...(r.rev?{rev:r.rev}:{})});
+ }
+ return out;
+}
+const cultureBorn=w=>Math.max(0,Math.floor(G.day+w.left-CULTURE_TABLES[w.t].days+1e-6));
+/* Açık önerilerde e'nin ayrılmış payı: kaynak → miktar */
+function cultureReserveOf(e){
+ const out={};if(!cultureOn()||!e)return out;const add=n=>{for(const r in n||{})out[r]=(out[r]||0)+n[r];};
+ for(const w of cultureOps(e))if(cultureDeal(w))add(w.esc?.[0]);
+ if(e.mpSoz)for(const r of e.mpSoz)add(r.esc);else for(const o of G.emps)if(o!==e)for(const w of cultureOps(o))if(w.esc&&cultureDeal(w)){const i=w.p.indexOf(e.id);if(i>=0)add(w.esc[i+1]);}
+ return out;
+}
+/* ---- Gelen Kutusu: G.p'nin taraf olduğu her sözleşme tek kayıttır (anahtar soz:<teklif eden>:<u>). Kayıt yalnız görünümdür; karar cultureCommand'dadır.
+   Yanıt bekleyen öneri 'pending', kendi önerin ya da onayladığın öneri 'waiting'; kapanış makbuzdan gelir. */
+const CULTURE_BOX={imza:'accepted',ret:'rejected',iptal:'cancelled',sure:'expired',bozuk:'invalid'};
+const cultureBoxOn=()=>cultureOn()&&!!G.p&&!G.p.ai&&typeof DiplomaticInbox!=='undefined';
+function cultureBoxRow(e,w,s){
+ const me=G.p,own=e===me,T=CULTURE_TABLES[w.t],q=own?1:w.q[w.p.indexOf(me.id)];
+ return {by:e.id,u:w.u,rev:w.rev||0,own,end:G.day+w.left,born:cultureBorn(w),title:(own?'Önerin: ':'')+T.n,sub:own?T.say(e,w)+' · Yanıt: '+w.p.map((id,i)=>cultureName(id)+(w.q[i]===1?' ✓':w.q[i]===2?' ✕':' bekleniyor')).join(', '):T.ask(e,w,me),
+  st:!own&&T.solo&&q?q===1?'accepted':'rejected':s?CULTURE_BOX[s]:q?'waiting':'pending',why:s?'Öneri '+CULTURE_SLIP[s]:''};
+}
+function cultureBox(e,w,s){ if(cultureBoxOn()&&!cultureMirror()&&(e===G.p||w.p.includes(G.p.id)))DiplomaticInbox.contractPut(cultureBoxRow(e,w,s)); }
+/* Günlük uzlaşma: metin yalnız değişen kayıtta yeniden kurulur. Misafir aynada bütün listeyi host satırlarından kurar. */
+function cultureBoxSync(){
+ if(!cultureBoxOn())return;const me=G.p,D=DiplomaticInbox,recs=new Map();for(const r of D.state().records)if(r.kind==='sozlesme')recs.set(r.key,r);
+ if(me.mpSoz){
+  for(const r of cultureDeals(me))D.contractPut({by:r.by,u:r.u,rev:r.rev||0,end:r.end??r.d,born:r.born??r.d,title:r.n,sub:r.x||'',st:r.s?CULTURE_BOX[r.s]:r.solo&&r.ok?r.ok===1?'accepted':'rejected':r.ok?'waiting':'pending',why:r.s?'Öneri '+CULTURE_SLIP[r.s]:'',d:r.d},recs.get(D.contractKey(r.by,r.u)));
+  for(const w of cultureOps(me))if(cultureDeal(w))D.contractPut(cultureBoxRow(me,w),recs.get(D.contractKey(me.id,w.u)));
+  for(const r of cultureSlips(me))D.contractPut({by:me.id,u:r.u,rev:r.rev||0,end:r.d,born:r.d,title:'Önerin: '+CULTURE_TABLES[r.t].n,sub:r.p.map(cultureName).join(', '),st:CULTURE_BOX[r.s],why:'Öneri '+CULTURE_SLIP[r.s],d:r.d},recs.get(D.contractKey(me.id,r.u)));
+  return;}
+ const live=new Set();let room=D.contractLimit;for(const r of recs.values())if(D.contractOpen(r))room--;   /* dolu kutuda yeni kayıt aranmaz */
+ for(const e of G.emps)for(const w of cultureOps(e))if(cultureDeal(w)&&(e===me||w.p.includes(me.id))){
+  const key=D.contractKey(e.id,w.u),r=recs.get(key);live.add(key);
+  if(r?D.contractOpen(r)&&r.token!==String(w.rev||0):room-->0)D.contractPut(cultureBoxRow(e,w),r||null);}
+ for(const [key,r] of recs)if(D.contractOpen(r)&&!live.has(key)){
+  const [by,u]=key.slice(4).split(':').map(Number),x=cultureSlips(G.emps[by]).find(x=>x.u===u);D.contractEnd(r,x?CULTURE_BOX[x.s]:'invalid','Öneri '+CULTURE_SLIP[x?.s||'bozuk'],x?.d);}
+}
+/* Sözleşme başına tek kart: yeni durum eskisinin yerine geçer. Uzak insana mp-core'un cultureNote sarmalayıcısı bildirir. */
+function cultureDealNote(o,e,w,title,sub){
+ if(o!==G.p||!cultureBoxOn()){cultureNote(o,'soz:'+e.id+':'+w.u+':'+(w.rev||0),title,sub);return;}
+ const key='soz:'+e.id+':'+w.u+':',r=DiplomaticInbox.contractGet(e.id,w.u);if(r&&!DiplomaticInbox.contractOpen(r)&&sub&&e===o)r.why=String(sub).slice(0,600);
+ G.inbox=(G.inbox||[]).filter(n=>typeof n.key!=='string'||!n.key.startsWith(key));
+ if(typeof UI!=='undefined'&&UI.notify)UI.notify({kind:r?'sozlesme':'kultur',data:r?e.id+':'+w.u+':'+(w.rev||0):CULTURE_TABLES[w.t].node,key:key+(w.rev||0),ico:'❂',cls:'sci',title,sub});   /* kutu doluysa kart Kültür ekranını açar */
 }
 /* Tanıdığın iki devlet arasında yürüyen açık sözleşmeler (herkese açık bilgi) */
 const CULTURE_PUBLIC={pact:'Ticaret',nap:'Saldırmazlık',portTransit:'Transit izni'};
@@ -6216,7 +6292,8 @@ function cultureTable(key,T){
    (w.esc===undefined||!!T.pays&&Array.isArray(w.esc)&&w.esc.length===w.p.length+1&&w.esc.every((n,i)=>n===0||n&&typeof n==='object'&&(!i||w.q[i-1]===1)&&Object.keys(n).length>0&&Object.entries(n).every(([r,v])=>CULTURE_PAY.includes(r)&&x.num(v)&&v>0)))&&T.v(w,x),
   lost:(e,w)=>w.p.some(id=>!cultureAlive(G.emps[id]))?'Taraflardan biri yok oldu.':!T.solo&&w.q.includes(2)?cultureName(w.p[w.q.indexOf(2)])+' reddetti.':T.lost?.(e,w)||'',
   /* s verilmezse kapanış koşul bozulmasıdır */
-  drop(e,w,s){cultureEscBack(e,w);if(T.back)cultureGain(e,T.n+' iadesi',undefined,T.back);T.fail?.(e,w);cultureSlip(e,w,s||(!T.solo&&w.q.includes(2)?'ret':'bozuk'));},free:cultureEscBack,
+  drop(e,w,s){cultureEscBack(e,w);if(T.back)cultureAs(e,w,()=>cultureGain(e,T.n+' iadesi',undefined,T.back));T.fail?.(e,w);cultureSlip(e,w,s||(!T.solo&&w.q.includes(2)?'ret':'bozuk'));},
+  free(e,w){cultureEscBack(e,w);cultureSlip(e,w,'bozuk');},   /* teklif eden yok oldu */
   tick(e,w,dt){
    if(Math.floor(G.day/10)!==Math.floor((G.day-dt)/10))w.p.forEach((id,i)=>{const o=G.emps[id];if(!w.q[i]&&!cultureHuman(o)&&!cultureShort(e,w,id)&&T.agree(e,o,w))cultureAnswer(e,w,i,1);});
    if(!e.culture?.ops?.includes(w))return;
@@ -6226,7 +6303,7 @@ function cultureTable(key,T){
   why(e,a){return T.why(e,a)||(T.envoy&&envoysUsed(e)>=envoyCap(e)?'Boşta elçin yok':null)||(cultureOps(e,key).some(w=>w.p.join()===T.parties(e,a).join()&&JSON.stringify(T.rec(e,a))===JSON.stringify(cultureTableRec(w)))?'Aynı öneri bekliyor':null)||(T.pays?cultureTableShort(e,key,a):null);},
   host:(e,a)=>T.host?.(e,a)||null,
   run(e,a){const p=T.parties(e,a),w=cultureOpAdd(e,{t:key,u:cultureNo(e),p,q:p.map(()=>0),...T.rec(e,a),left:T.days});
-   cultureEscTake(e,w,0);T.start?.(e,w);for(const id of p)if(cultureHuman(G.emps[id]))cultureNote(G.emps[id],'culture-ask:'+id+':'+e.id+':'+w.u,e.name+' öneriyor: '+T.n,T.ask(e,w,G.emps[id])+' Yanıt: Kültür ekranı.');}};
+   cultureEscTake(e,w,0);T.start?.(e,w);cultureBox(e,w);for(const id of p)if(cultureHuman(G.emps[id]))cultureDealNote(G.emps[id],e,w,e.name+' öneriyor: '+T.n,T.ask(e,w,G.emps[id])+' Yanıt: Gelen kutusu.');}};
 }
 function cultureTableRec(w){ const {t,u,p,q,left,rev,esc,...r}=w;return r; }
 /* Teklif eden hem ücreti hem kendi rezervini karşılayabilmeli */
@@ -6236,6 +6313,10 @@ function cultureTableShort(e,key,a){
  return r?RES[r].n+' yetersiz':null;
 }
 function cultureAnswer(e,w,i,yes){
+ const old=_cultureBy;_cultureBy=w.p[i];
+ try{return cultureAs(e,w,()=>cultureAnswerRun(e,w,i,yes));}finally{_cultureBy=old;if(e.culture?.ops?.includes(w))cultureBox(e,w);}
+}
+function cultureAnswerRun(e,w,i,yes){
  const T=CULTURE_TABLES[w.t],J=CULTURE_JOBS[w.t],o=G.emps[w.p[i]];
  if(T.solo){
   w.q[i]=yes?1:2;const why=yes?T.each(e,o,w):null;cultureOpNote(e,w,o.name+(yes&&!why?' katıldı':' katılmadı')+': '+T.n,why||'');
@@ -6249,20 +6330,20 @@ function cultureAnswer(e,w,i,yes){
  why=why||cultureCommit(e,w);cultureOpEnd(e,w);
  if(why){J.drop(e,w,'bozuk');cultureOpNote(e,w,T.n+' imzalanamadı',why);return why;}
  cultureSlip(e,w,'imza');
- cultureOpNote(e,w,T.n+' imzalandı',T.say(e,w));for(const id of w.p)if(cultureHuman(G.emps[id]))cultureNote(G.emps[id],'culture-sign:'+id+':'+e.id+':'+w.u,T.n+' imzalandı',e.name+' · '+(T.sayTo||T.say)(e,w,G.emps[id]));
+ cultureOpNote(e,w,T.n+' imzalandı',T.say(e,w));for(const id of w.p)if(cultureHuman(G.emps[id]))cultureDealNote(G.emps[id],e,w,T.n+' imzalandı',e.name+' · '+(T.sayTo||T.say)(e,w,G.emps[id]));
  if(!T.quiet)cultureNews(e,w,T.n+' imzalandı',e.name+': '+T.say(e,w));
  return null;
 }
 /* Yanıt: [teklif eden, öneri no, 0 / 1, görülen rev]. rev yoksa 0 sayılır: şartı değişmiş öneriye eski istemcinin onayı geçmez. */
 CULTURE_OPS.yanit={n:'Yanıt',did:'Yanıtın iletildi',node:null,cost:{},emp:i=>i===0,
- why(e,[by,u,yes,rev=0]){const q=[0,1].includes(yes)&&cultureAsks(e).find(x=>x.by===by&&x.u===u);return !q?G.emps[by]?cultureClosed(e,by,u):'Öneri artık açık değil':(q.rev||0)!==rev?'Şartlar değişti; yeni öneriyi inceleyip yeniden yanıtla':yes&&q.pay?cultureStockShort(e,q.pay):null;},
+ why(e,[by,u,yes,rev=0]){const q=[0,1].includes(yes)&&cultureAskFind(e,by,u);return !q?G.emps[by]?cultureClosed(e,by,u):'Öneri artık açık değil':(q.rev||0)!==rev?'Şartlar değişti; yeni öneriyi inceleyip yeniden yanıtla':yes&&q.pay?cultureStockShort(e,q.pay):null;},
  host(e,a){const w=cultureAskOf(e,a);return a[2]===1&&w&&CULTURE_TABLES[w.t].lost?.(G.emps[a[0]],w)||null;},
  run(e,[by,u,yes]){const w=cultureAskOf(e,[by,u]),why=cultureAnswer(G.emps[by],w,w.p.indexOf(e.id),yes===1);return why?'İmzalanamadı: '+why:undefined;}};
 const cultureStockShort=(e,need)=>{const r=missingStock(e,need);return r?RES[r].n+' yetersiz':null;};
 const cultureOwnTable=(e,u)=>cultureOps(e).find(w=>w.u===u&&w.q&&CULTURE_TABLES[w.t]);
 /* Geri çekme süre dolumuyla aynı kapanır: gönderme bedeli dönmez, rezerv ve iadeli bedel bir kez döner */
 CULTURE_OPS.geri_cek={n:'Öneriyi Geri Çek',did:'Öneri geri çekildi',node:null,cost:{},why:(e,[u])=>cultureOwnTable(e,u)?null:cultureClosed(e,e.id,u),
- run(e,[u]){const w=cultureOwnTable(e,u);cultureOpEnd(e,w);CULTURE_JOBS[w.t].drop(e,w,'iptal');for(const id of w.p)if(cultureHuman(G.emps[id]))cultureNote(G.emps[id],'culture-off:'+id+':'+e.id+':'+u,e.name+' öneriyi geri çekti: '+CULTURE_TABLES[w.t].n,'');}};
+ run(e,[u]){const w=cultureOwnTable(e,u);cultureOpEnd(e,w);CULTURE_JOBS[w.t].drop(e,w,'iptal');for(const id of w.p)if(cultureHuman(G.emps[id]))cultureDealNote(G.emps[id],e,w,e.name+' öneriyi geri çekti: '+CULTURE_TABLES[w.t].n,'');}};
 /* Şart değiştirme: [öneri no, görülen rev, ...türün kendi argümanları]. Taraflar ve terms dışındaki alanlar aynı kalır, son gün uzamaz, bedel yeniden alınmaz. */
 function cultureTerms(e,[u,rev,...a],host){
  const w=cultureOwnTable(e,u),T=w&&CULTURE_TABLES[w.t],no=why=>({why});
@@ -6283,8 +6364,8 @@ CULTURE_OPS.revize={n:'Şartı Değiştir',did:'Yeni şartlar gönderildi; önce
  why:(e,a)=>cultureTerms(e,a).why,host:(e,a)=>cultureTerms(e,a,true).why||null,
  run(e,a){
   const {w,T,rec}=cultureTerms(e,a,true);cultureEscBack(e,w);for(const k of T.terms)delete w[k];
-  Object.assign(w,rec);w.q=w.p.map(()=>0);w.rev=(w.rev||0)+1;cultureEscTake(e,w,0);
-  for(const id of w.p)if(cultureHuman(G.emps[id]))cultureNote(G.emps[id],'culture-ask:'+id+':'+e.id+':'+w.u+':'+w.rev,e.name+' şartları değiştirdi: '+T.n,T.ask(e,w,G.emps[id])+' Önceki onay geçersiz. Yanıt: Kültür ekranı.');
+  Object.assign(w,rec);w.q=w.p.map(()=>0);w.rev=(w.rev||0)+1;cultureEscTake(e,w,0);cultureBox(e,w);
+  for(const id of w.p)if(cultureHuman(G.emps[id]))cultureDealNote(G.emps[id],e,w,e.name+' şartları değiştirdi: '+T.n,T.ask(e,w,G.emps[id])+' Önceki onay geçersiz. Yanıt: Gelen kutusu.');
  }};
 function cultureAskOf(e,[by,u]){ return cultureMirror()||!G.emps[by]?null:cultureOps(G.emps[by]).find(w=>w.u===u&&w.q&&w.p.includes(e.id)); }
 
@@ -6338,7 +6419,7 @@ function cultureBondTake(e,w){
  const ends=cultureBondEnds(e,w).map(id=>G.emps[id]),poor=ends.find(o=>(o.res.etk||0)<CULTURE_BOND.etk);if(poor)return poor.name+' teminat için '+CULTURE_BOND.etk+' Etki bulamadı';
  for(const o of ends)culturePay(o,CULTURE_BOND,CULTURE_TABLES[w.t].n);return null;
 }
-const cultureBondOk=(w,x)=>Array.isArray(w.p)&&[1,2].includes(w.p.length)&&w.p.every(x.emp)&&Array.isArray(w.h)&&w.h.length===2&&w.h.every(n=>x.num(n,CULTURE_BOND.etk));
+const cultureBondOk=(w,x)=>Array.isArray(w.p)&&[1,2].includes(w.p.length)&&w.p.every(x.emp)&&Array.isArray(w.h)&&w.h.length===2&&w.h.every(n=>x.num(n,CULTURE_BOND.etk))&&(w.u===undefined||x.int(w.u));
 function cultureAggressor(a,b){ const x=G.emps[a].warDefense?.[b],y=G.emps[b].warDefense?.[a];return x&&y&&x.defensive!==y.defensive?(x.defensive?b:a):null; }
 CULTURE_JOBS.guvence={n:'Karşılıklı Güvence',node:'DA1',v:(w,x)=>cultureBondOk(w,x)&&x.num(w.left,180),free:cultureBondFree,
  lost(e,w){const [a,b]=cultureBondEnds(e,w);return cultureWar(a,b)?'Güvence bozuldu: '+(G.emps[cultureAggressor(a,b)]?.name||'taraflar')+' savaş açtı.':!cultureAlive(G.emps[a])||!cultureAlive(G.emps[b])?'Taraflardan biri yok oldu.':'';},
@@ -6356,7 +6437,7 @@ cultureTable('guvence_oner',{tx:'own',n:'Güvence Öner',node:'DA1',days:60,cost
  why:(e,[a,b])=>culturePairWhy(e,a,b)||(cultureOps(e,'guvence').some(w=>culturePairIds(e,w).join()===[a,b].join())?'Bu iki devletin güvencesi sürüyor':a===e.id&&(e.res.etk||0)<30?'Etki yetersiz':null),
  host:(e,[a,b])=>cultureMeet([a,b])||(cultureWar(a,b)?'Bu iki devlet savaşta':null),lost:(e,w)=>cultureWar(...culturePairIds(e,w))?'Taraflar savaşta.':'',
  agree(e,o,w){const x=G.emps[culturePairIds(e,w).find(id=>id!==o.id)];return (o.res.etk||0)>=60&&(o.rel[x.id]||0)>=-30&&aiWithPreservedPowerCache(()=>aiKnownPower(o,x)>=totalPower(o)*.6);},
- sign(e,w){const why=cultureBondTake(e,w);if(!why)cultureOpAdd(e,{t:'guvence',p:w.p,h:[30,30],left:180});return why;}});
+ sign(e,w){const why=cultureBondTake(e,w);if(!why)cultureOpAdd(e,{t:'guvence',u:w.u,p:w.p,h:[30,30],left:180});return why;}});
 
 /* DA3: transit ve ambargo ayrı maddedir */
 const CULTURE_NORMAL={transit:'Karşılıklı liman transiti',ambargo:'Ambargoların kalkması'};
@@ -6421,7 +6502,7 @@ CULTURE_OPS.paylas={n:'İncelemeyi Paylaş',did:'İnceleme paylaşıldı',d:'Kay
  run(e,[s,id]){const w=cultureOps(e,'kayit').find(w=>w.s===s);(w.p||(w.p=[])).push(id);if(cultureHuman(G.emps[id]))cultureNote(G.emps[id],'culture-share:'+id+':'+e.id+':'+s+':'+w.d,e.name+' bir inceleme paylaştı: '+G.sys[s].name,'Kültür ekranında duruyor.');}};
 function cultureShared(e){
  if(!cultureOn()||!e)return CULTURE_NONE;if(cultureMirror())return e.mpCultureShared||CULTURE_NONE;
- return G.emps.flatMap(o=>o===e||o.dead?[]:cultureOps(o,'kayit').filter(w=>w.p?.includes(e.id)).map(w=>({by:o.id,s:w.s,d:w.d,x:w.x.slice()}))).slice(0,32);
+ return G.emps.flatMap(o=>o===e||o.dead?[]:cultureOps(o,'kayit').filter(w=>w.p?.includes(e.id)).map(w=>({by:o.id,s:w.s,d:w.d,x:w.x.slice()})));
 }
 /* SM2: mevcut sahte bayrak eylemi (140 Etki) aynen durur; bu yalnız onun bıraktığı izi yayar ve mağdurun dosyasına çelişki izi ekler. */
 const CULTURE_SMEAR=8;
@@ -6489,7 +6570,7 @@ function cultureConcessionRoom(im,legs,once){
 /* Ticaret anlaşması olan çiftte ücret alınmaz: imtiyaz orada yeni bir hak vermez */
 const cultureConcessionFree=(x,w)=>{const o=G.emps[w.e];return !!(x.pact?.[o.id]&&o.pact?.[x.id]);};
 function cultureConcessionFee({x,w},legs){ return cultureConcessionFree(x,w)?0:legs.reduce((n,l)=>n+l.v,0)*w.ucret/100; }
-function cultureConcessionPay({x,w},fee){ cultureGain(x,'Liman ücreti',w.s,{ene:-fee});cultureGain(G.emps[w.e],'Liman ücreti geliri',w.s,{ene:fee}); }
+function cultureConcessionPay({x,w},fee){ cultureAs(x,w,()=>{cultureGain(x,'Liman ücreti',w.s,{ene:-fee});cultureGain(G.emps[w.e],'Liman ücreti geliri',w.s,{ene:fee});}); }
 /* Yükleme denetimi: imtiyazın 30 günlük payı gerçek yüklemelerle de aşılmaz */
 function cultureCargoHalt(c,im,held){
  if(!im&&cultureConcessionBound(c))return ['blocked',Commerce.pairGate(G.emps[c.a],G.emps[c.b],true)||'Liman imtiyazı bitti; yeni yükleme yok'];
@@ -6502,7 +6583,7 @@ function cultureCargoHalt(c,im,held){
 function cultureConvoyDone(v,n){
  cultureConvoyLost(v);if(!n||!v.imt||!cultureOn())return;
  const e=G.emps[v.to],w=cultureOps(e,'araci').find(w=>w.c===v.contract&&w.r===v.r);   /* aracı alımı: varan mal genel stoktan depoya */
- if(w){cultureGain(e,'Ticaret Merkezi deposu',w.h,{[w.r]:-n});w.d+=n;}
+ if(w){cultureAs(e,w,()=>cultureGain(e,'Ticaret Merkezi deposu',w.h,{[w.r]:-n}));w.d+=n;}
 }
 /* Eski kiralar: kiralanan limanı kullanan sözleşmesi olan iki tarafa, kira başına olağan sınırın üstünde bir sözleşme hakkı */
 function cultureLeaseSlots(e,legs){
@@ -6561,7 +6642,7 @@ CULTURE_OPS.kira_bitir={n:'Kirayı Bitir',did:'Kira bitti',node:'ET0',cost:{},no
 /* Ev sahibi kirayı her an bitirebilir (düğüm istemez) */
 function cultureHosted(e){
  if(!cultureOn()||!e)return CULTURE_NONE;if(cultureMirror())return e.mpCultureHosted||CULTURE_NONE;
- return G.emps.flatMap(x=>x===e?[]:cultureOps(x,'kira').filter(w=>w.e===e.id).map(w=>({by:x.id,u:w.u,s:w.s,left:Math.ceil(w.left),...(w.pay?{b:w.b,pay:w.pay,ucret:w.ucret}:{})})).concat(cultureOps(x,'araci').filter(w=>[w.a,w.b].some(u=>cultureLease(x,u)?.e===e.id)).map(w=>({by:x.id,u:w.u,s:w.h,left:Math.ceil(w.left),x:cultureBrokerAsk(x,w,e)})))).slice(0,32);
+ return G.emps.flatMap(x=>x===e?[]:cultureOps(x,'kira').filter(w=>w.e===e.id).map(w=>({by:x.id,u:w.u,s:w.s,left:Math.ceil(w.left),...(w.pay?{b:w.b,pay:w.pay,ucret:w.ucret}:{})})).concat(cultureOps(x,'araci').filter(w=>[w.a,w.b].some(u=>cultureLease(x,u)?.e===e.id)).map(w=>({by:x.id,u:w.u,s:w.h,left:Math.ceil(w.left),x:cultureBrokerAsk(x,w,e)}))));
 }
 CULTURE_OPS.kira_red={n:'Temsilciliği Kapat',did:'Temsilcilik kapandı',node:null,cost:{},emp:i=>i===0,why:(e,[by,u])=>cultureHosted(e).some(x=>x.by===by&&x.u===u)?null:'Temsilcilik artık yok',
  run(e,[by,u]){const x=G.emps[by],b=cultureOps(x,'araci').find(w=>w.u===u);if(b){cultureOpEnd(x,b);cultureBrokerFree(x,b);cultureOpNote(x,b,'Aracılık kapandı: '+G.sys[b.h].name,e.name+' çekildi. Depodaki mal stoğuna döndü.');return;}
@@ -6634,7 +6715,7 @@ const cultureBrokerDeal=id=>id===undefined?undefined:G.commerce?.contracts.find(
 /* Kapanış: depodaki mal tek kez sahibinin stoğuna döner; henüz yüklenmemiş sözleşme iptal edilir, yoldaki yük olağan kuralla sonuçlanır */
 function cultureBrokerFree(e,w){
  for(const id of [w.c,w.x]){const c=cultureBrokerDeal(id);if(c&&!c.cycle&&!Commerce.closed(c))Commerce.cancel(id,e);}
- if(w.d){const n=w.d;w.d=0;cultureGain(e,'Ticaret Merkezi deposu',w.h,{[w.r]:n});}
+ if(w.d){const n=w.d;w.d=0;cultureAs(e,w,()=>cultureGain(e,'Ticaret Merkezi deposu',w.h,{[w.r]:n}));}
 }
 function cultureBrokerSign(e,k,o,f){
  if(!cultureHuman(o)&&!cultureLikes(o,f))return cultureName(o.id)+' bu ay şartları kârlı bulmadı';
@@ -6759,7 +6840,7 @@ CULTURE_JOBS.teminat={n:'Teslim Teminatı',node:'ET3',v:(w,x)=>cultureBondOk(w,x
 function cultureConvoyLost(v){
  if(!cultureOn()||v.status!=='destroyed'&&v.status!=='raided')return;
  for(const e of [G.emps[v.e],G.emps[v.to]])for(const w of cultureOps(e,'teminat'))if(w.c===v.contract){const ends=[e.id,w.p[0]],i=ends.indexOf(v.e),n=i<0?0:Math.min(CULTURE_GUARANTEE,w.h[i]);if(!n)continue;
-  w.h[i]-=n;cultureGain(G.emps[ends[1-i]],'Teslim Teminatı',undefined,{etk:n});for(const id of ends)cultureNote(G.emps[id],'culture-bond:'+id+':'+v.id,'Teminat ödendi: '+n+' Etki',cultureName(v.e)+' konvoyu kayboldu · alıcı '+cultureName(v.to));}
+  w.h[i]-=n;cultureAs(e,w,()=>cultureGain(G.emps[ends[1-i]],'Teslim Teminatı',undefined,{etk:n}));for(const id of ends)cultureNote(G.emps[id],'culture-bond:'+id+':'+v.id,'Teminat ödendi: '+n+' Etki',cultureName(v.e)+' konvoyu kayboldu · alıcı '+cultureName(v.to));}
 }
 cultureTable('teminat_oner',{tx:'own',n:'Teslim Teminatı',node:'ET3',days:30,quiet:true,cost:{},d:'İki taraf 30\'ar Etki yatırır. 6 ay içinde kaybolan her konvoyda gönderenin teminatından 10 Etki alıcıya geçer.',none:'Süren sürekli sözleşmen yok',
  opts:e=>(G.commerce?.contracts||[]).filter(c=>!Commerce.closed(c)&&!c.once&&(c.a===e.id||c.b===e.id)).map(c=>[cultureName(c.a===e.id?c.b:c.a)+' · '+c.legs.map(l=>l.v+' '+RES[l.r].n).join(' ⇄ '),[c.id]]),
@@ -6768,7 +6849,7 @@ cultureTable('teminat_oner',{tx:'own',n:'Teslim Teminatı',node:'ET3',days:30,qu
  why(e,[id]){const c=cultureContract(id);return !c||c.once||c.a!==e.id&&c.b!==e.id?'Süren sürekli bir sözleşmeni seç':cultureOps(e,'teminat').some(w=>w.c===id)?'Bu sözleşmenin teminatı var':(e.res.etk||0)<30?'Etki yetersiz':null;},
  host:(e,[id])=>{const c=cultureContract(id),o=G.emps[c.a===e.id?c.b:c.a];return cultureOps(o,'teminat').some(w=>w.c===id)?'Bu sözleşmenin teminatı var':null;},
  lost:(e,w)=>cultureContract(w.c)?'':'Sözleşme kapandı.',agree:(e,o,w)=>(o.res.etk||0)>=60&&trustOf(o,e.id)>embargoThreshold(o),
- sign(e,w){const why=cultureBondTake(e,w);if(!why)cultureOpAdd(e,{t:'teminat',p:w.p,c:w.c,h:[30,30],left:180});return why;}});
+ sign(e,w){const why=cultureBondTake(e,w);if(!why)cultureOpAdd(e,{t:'teminat',u:w.u,p:w.p,c:w.c,h:[30,30],left:180});return why;}});
 /* ---- Askerî: AT1, AT3, AK1, AK2 ---- */
 /* AT1: yük tek hedefe, tek ateşte harcanır. Ek hasar aynı turda donanmanın o hedefe ulaşan kendi ateşini aşmaz. */
 const CULTURE_LOAD={ene:40,ala:12},CULTURE_ORBIT=['platform','yorunge_kalkani','notron_kale'];

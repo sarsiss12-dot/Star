@@ -21,8 +21,9 @@
 | 1 | 1A Konsey hakkı, 1B Gelişmiş Diplomasi | Uygulandı: [KÜLTÜR-V3-KALİTE.1A](KULTUR-V3-KALITE1A-SONUC.md). Kuruluşta gönüllülük şartı da bu fazda eklendi |
 | 2 | 10 · AI'nın doğal kültür seçimi ve ilerlemesi | Uygulandı: [KÜLTÜR-V3-KALİTE.1B](KULTUR-V3-KALITE1B-SONUC.md). On oyunda Konsey ay 35–71'de kuruldu, Borsa birinde açıldı (ay 116); BB4 üç AI'da ay 158'den sonra bitti, portal gemisi hiç yapılmadı. |
 | 3 | 2A · Teklif ve işlem altyapısı | Uygulandı: [KÜLTÜR-V3-KALİTE.2A](KULTUR-V3-KALITE2A-SONUC.md). Kültür puanı çarpanı da bu fazda eklendi |
-| **3 — Sırada** | **2B · Bildirim, muhasebe ve yetki görünümleri** | Bekliyor |
-| 4 | 3 → 4A → 4B şirket, 5 banka, 6 temerrüt ve savaş gerekçesi | Bekliyor |
+| 3 | 2B · Bildirim, muhasebe ve yetki görünümleri | Uygulandı: [KÜLTÜR-V3-KALİTE.2B](KULTUR-V3-KALITE2B-SONUC.md) |
+| **4 — Sırada** | **3 · Yabancı sistemlerde şirket kurma** (izin, saha ayırma, gerçek gemi) | Bekliyor |
+| 4 | 4A → 4B şirket üretimi ve kârı, 5 banka, 6 temerrüt ve savaş gerekçesi | Bekliyor |
 | 5 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
 | 6 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
 | Son | 14 · Sentezler | Bekliyor |
@@ -32,9 +33,9 @@ Sıraya bağlı olmayan açık görevler: Borsa gündemi, AI portal gemisi kayna
 ```mermaid
 flowchart TD
   A[0 · Karar ve sabit kontrol] --> B[1 · D0 Konsey hakkı ve Gelişmiş Diplomasi · bitti]
-  B --> K[10 · AI doğal kültür seçimi ve ilerlemesi · sırada]
-  K --> C[2 · Teklif, işlem ve yetki altyapısı]
-  C --> D[3 · Yabancı işletme izin pilotu]
+  B --> K[10 · AI doğal kültür seçimi ve ilerlemesi · bitti]
+  K --> C[2 · Teklif, işlem ve yetki altyapısı · bitti]
+  C --> D[3 · Yabancı sistemde şirket kurma · sırada]
   D --> E[4 · Fiziksel şirket üretimi ve konvoy]
   C --> F[5 · Banka ve teslimli kredi]
   E --> F
@@ -91,4 +92,4 @@ Banka temerrüdünü, bedelli garantörlüğü ve kültür AI fiyatını aynı P
 
 ### Sonraki paketin girişi
 
-KALİTE.1A'dan devralınanlar: Konsey hakkı `councilRight(e)` ile ödenmiş D0'ı okur; KALİTE.1B'den: AI Konsey zamanını `aiCouncilWill` ile kendi seçer; ölçüm aracı `research/kultur-v3-kalite1b/konsey-borsa.cjs`. KALİTE.2A'dan: yeni sözleşme türü `cultureTable` + `terms / pays / tx / max` ile eklenir; rezerv yalnız Etki ve araştırma taşır, mal ödemesi kargo maddesidir; 4'ten çok imzacı `max` ister. 2B'de makbuzlar (`culture.rc`) ve gönderilen / gelen öneriler Gelişmiş Diplomasi panelinde toplanabilir. Portal gemisi için AI stok planı faz 11'e devredildi: yalnız alaşım biriktirmek denendi, yetmedi (sonuç raporu §4). Portalın kalıcı kamusal rolü korunur. Sentezler, normal dal ve zirve kabulünden sonra yeniden tasarlanır.
+KALİTE.1A'dan devralınanlar: Konsey hakkı `councilRight(e)` ile ödenmiş D0'ı okur; KALİTE.1B'den: AI Konsey zamanını `aiCouncilWill` ile kendi seçer; ölçüm aracı `research/kultur-v3-kalite1b/konsey-borsa.cjs`. KALİTE.2A'dan: yeni sözleşme türü `cultureTable` + `terms / pays / tx / max` ile eklenir; rezerv yalnız Etki ve araştırma taşır, mal ödemesi kargo maddesidir; 4'ten çok imzacı `max` ister. KALİTE.2B'den: sözleşme parasını yazan kod `cultureAs` içinde çalışır, kutu / kart / defter kendiliğinden bağlanır; şirket izni ilk ödemeli tür olacaksa `pays` verir ve ödemenin oyun içi kabulünü üstlenir. Portal gemisi için AI stok planı faz 11'e devredildi: yalnız alaşım biriktirmek denendi, yetmedi (sonuç raporu §4). Portalın kalıcı kamusal rolü korunur. Sentezler, normal dal ve zirve kabulünden sonra yeniden tasarlanır.

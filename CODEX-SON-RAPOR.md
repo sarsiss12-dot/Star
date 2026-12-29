@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.2B · Sözleşme, bildirim, muhasebe ve yetki güvenliği (32 teklif sınırı kalktı, son imzada ödeme listesi sabit, Gelen Kutusu / kart / Ekonomi Defteri tek sözleşme numarasıyla bağlı): KISMEN](reports/codex/KULTUR-V3-KALITE2B-SONUC.md) (taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149), `codex/stars-kultur-v3-kalite2b` → `codex/stars-kultur-v3-kalite2a`).
+
+Başlangıç HEAD `3f0ddf49`; commit: `73221f54` (motor, ekran, MP, testler), ardından bu rapor. Node: 358 paket, 7.723 PASS, 104 eski FAIL, yeni FAIL yok. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma. Bitiş SHA'sı teslim mesajında.
+
 [KÜLTÜR-V3-KALİTE.2A · Şirket, banka ve gelişmiş diplomasi için ortak güvenli sözleşme altyapısı (yinelenmeyen numara, şart revizyonu, rezerv ve tek iade, makbuz, geri çekme, ya hep ya hiç imza) ve oyun öncesi kültür puanı çarpanı (0,25×–5×). Yinelenen öneri numarası hatası kapandı. Taslak PR #148 (#147 dalına), yayın yok. Sonuç KISMEN: teknik testler geçti; ödemeli sözleşmenin oyundaki ilk kullanıcısı sonraki fazda, saha açık.](reports/codex/KULTUR-V3-KALITE2A-SONUC.md)
 
 Başlangıç HEAD `b36f789b`; commit: `f61bddcf` (motor, ekran, MP, testler), ardından bu rapor. Node: 7.708 PASS, 104 eski FAIL, yeni FAIL yok. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 2B. Bitiş SHA'sı teslim mesajında.

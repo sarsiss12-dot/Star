@@ -8459,6 +8459,7 @@ const UI = {
   },
   noteRecord(it){
     if(!it||typeof DiplomaticInbox==='undefined'||!DiplomaticInbox.supported(it.kind))return null;
+    if(it.kind==='sozlesme'){const [by,u,rev]=String(it.data).split(':'),r=DiplomaticInbox.contractGet(+by,+u);return r&&r.status==='pending'&&r.token===rev?r:null;}
     const byId=Number.isInteger(it.rec)?DiplomaticInbox.get(it.rec):null;   // çok oyunculu kartın kayıt bağı
     if(byId)return byId.status==='pending'?byId:null;
     const st=DiplomaticInbox.state().records,hit=st.find(r=>r.status==='pending'&&r.note&&(r.note.uid===it.uid||typeof it.key==='string'&&r.note.key===it.key));if(hit)return hit;
@@ -8571,9 +8572,9 @@ const UI = {
   noteQuick(it){
     if(this.noteChoiceData(it))return this.noteChoiceMenu(it);
     if(it.kind==='cncvote')return this.cncQuick(it);   // BETA-EVENT-UX.0
-    if(!['aideal','pact','invite','fedvote','fedfound'].includes(it.kind))return '';
+    if(!['aideal','pact','invite','fedvote','fedfound','sozlesme'].includes(it.kind))return '';
     const r=this.noteRecord(it);if(!r)return '';
-    if(r._mpWait||it.kind==='fedfound'&&this.fedFoundWaiting?.(it.data)||it.kind==='fedvote'&&this.fedVoteWaiting?.(r.fid,r.token))return `<div class="nQuick" data-uid="${it.uid}"><span class="nqWait">Karar gönderildi — yanıt bekleniyor…</span></div>`;
+    if(r._mpWait||it.kind==='fedfound'&&this.fedFoundWaiting?.(it.data)||it.kind==='fedvote'&&this.fedVoteWaiting?.(r.fid,r.token)||it.kind==='sozlesme'&&this.contractWaiting?.(r))return `<div class="nQuick" data-uid="${it.uid}"><span class="nqWait">Karar gönderildi — yanıt bekleniyor…</span></div>`;
     const v=it.kind==='fedvote';
     return `<div class="nQuick" data-uid="${it.uid}"><button class="nq ok" data-a="noteQuick" data-x="${it.uid}:y">${v?'EVET':it.kind==='aideal'&&this.napYesLabel(DiplomaticInbox.deal(r))?'⚠ İNCELE':'KABUL'}</button>`+
       `<button class="nq no" data-a="noteQuick" data-x="${it.uid}:n">${v?'HAYIR':'REDDET'}</button>`+
@@ -8594,7 +8595,7 @@ const UI = {
     /* SAVAŞ-DAVET-PAKT.0: pakt ihlali şartı taşıyan teklif karttan kabul edilmez; uyarı ve cezanın yazdığı karar ekranı açılır */
     if(c==='y'&&r.kind==='aideal'&&this.napYesLabel(DiplomaticInbox.deal(r))){ArchiveUI.open('inbox');ArchiveUI.record(r.id);return;}
     const out=DiplomaticInbox.resolve(r.id,c==='y','haracguzar',G.emps);
-    say(out.ok?(out.pending?'Karar gönderildi — yanıt bekleniyor':'Diplomatik karar kaydedildi'):(out.why||'Karar verilemedi'),out.ok?'win':'war');
+    say(out.ok?(out.pending?'Karar gönderildi — yanıt bekleniyor':out.note||'Diplomatik karar kaydedildi'):(out.why||'Karar verilemedi'),out.ok?'win':'war');
     this.noteResume();this.drawInbox();this.topbar();
   },
   /* Görünür kartları olay geçmişine alır. Siyasi karar ve oyun hızı oyuncuya kalır. */
@@ -8727,7 +8728,7 @@ const UI = {
     if(typeof DiplomaticInbox!=='undefined'&&DiplomaticInbox.supported(it.kind)&&typeof ArchiveUI!=='undefined'){
       /* BETA-EVENT-UX.1: kuruluş SONUCU yalnız bilgidir (kaydı zaten kapalı); açılınca kart kalkar, kayıt Gelen kutusu geçmişinde kalır.
          Önceden açılsa da çubukta kalıyordu (takılı kart). */
-      if(it.kind==='fedfoundResult'){list.splice(i,1);this.drawInbox();}
+      if(it.kind==='fedfoundResult'||it.kind==='sozlesme'&&!this.noteRecord(it)){list.splice(i,1);this.drawInbox();}
       const rec=DiplomaticInbox.capture(it);if(rec){ArchiveUI.record(rec.id);return;}
     }
     list.splice(i, 1);
@@ -12002,12 +12003,16 @@ UI.cultureTreeHtml=function(tree){
   return `<div class="cuScene" style="width:${PX*4+W}px;height:${height}px"><svg width="${PX*4+W}" height="${height}" aria-hidden="true">${lines}</svg>${heads}${cards}</div>`;
 };
 /* KÜLTÜR-V3-AĞAÇLAR-3: imzacıya gelen öneriler, limanındaki yabancı temsilcilikler; düğüm istemez */
+/* KALİTE.2B: liste kesilmez, onar onar açılır; satır yalnız göründüğünde kurulur. Yanıt yetkisi listeye bağlı değildir. */
 UI.cultureAsksHtml=function(){
-  const e=G.p,name=id=>esc(G.emps[id]?.name||'?');
-  return cultureAsks(e).map(q=>`<div class="cuOp cuIn" data-ask="${q.by}:${q.u}"><b>${name(q.by)} · ${esc(q.n)}</b><div class="mini">${q.rev?'<b>Şartlar '+q.rev+'. kez değişti; önceki yanıt geçersiz.</b> ':''}${esc(q.x)} ${q.left} gün.${q.pay?' Onayda ayrılır: '+this.cultureCost(e,q.pay):''}</div><button class="abtn pri" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:1${q.rev?':'+q.rev:''}">Onayla</button><button class="abtn" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:0${q.rev?':'+q.rev:''}">Reddet</button></div>`).join('')+
-    cultureHosted(e).map(q=>`<div class="cuOp cuIn" data-host="${q.by}:${q.u}"><b>${name(q.by)} · ${q.x?'aracılık':q.pay?'liman imtiyazı':'temsilcilik'}</b><div class="mini">${q.x?esc(q.x)+' ':''}${q.pay?esc(G.sys[q.b]?.name||'?')+' ↔ ':''}${esc(G.sys[q.s]?.name||'?')} · ${q.left} gün${q.pay?' · 30 günde yön başına '+q.pay+' birim · 100 birimde '+q.ucret+' Enerji sana ödenir':''}.</div><button class="abtn" data-a="cultureOp" data-x="kira_red:${q.by}:${q.u}">${q.x?'Çekil':'Kapat'}</button></div>`).join('')+
-    cultureShared(e).map(q=>`<div class="cuJob">${name(q.by)} incelemesi: ${esc(G.sys[q.s]?.name||'?')} · ${Math.floor(G.day-q.d)} gün önce · ${esc(q.x.map(cultureFacility).join(', ')||'tesis yok')}</div>`).join('');
+  const e=G.p,name=id=>esc(G.emps[id]?.name||'?'),s=this.cultureState(),rows=[
+    ...cultureAsks(e).map(q=>()=>`<div class="cuOp cuIn" data-ask="${q.by}:${q.u}"><b>${name(q.by)} · ${esc(q.n)}</b><div class="mini">${q.rev?'<b>Şartlar '+q.rev+'. kez değişti; önceki yanıt geçersiz.</b> ':''}${esc(q.x)} ${q.left} gün.${q.pay?' Onayda ayrılır: '+this.cultureCost(e,q.pay):''}</div><button class="abtn pri" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:1${q.rev?':'+q.rev:''}">Onayla</button><button class="abtn" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:0${q.rev?':'+q.rev:''}">Reddet</button></div>`),
+    ...cultureHosted(e).map(q=>()=>`<div class="cuOp cuIn" data-host="${q.by}:${q.u}"><b>${name(q.by)} · ${q.x?'aracılık':q.pay?'liman imtiyazı':'temsilcilik'}</b><div class="mini">${q.x?esc(q.x)+' ':''}${q.pay?esc(G.sys[q.b]?.name||'?')+' ↔ ':''}${esc(G.sys[q.s]?.name||'?')} · ${q.left} gün${q.pay?' · 30 günde yön başına '+q.pay+' birim · 100 birimde '+q.ucret+' Enerji sana ödenir':''}.</div><button class="abtn" data-a="cultureOp" data-x="kira_red:${q.by}:${q.u}">${q.x?'Çekil':'Kapat'}</button></div>`),
+    ...cultureShared(e).map(q=>()=>`<div class="cuJob">${name(q.by)} incelemesi: ${esc(G.sys[q.s]?.name||'?')} · ${Math.floor(G.day-q.d)} gün önce · ${esc(q.x.map(cultureFacility).join(', ')||'tesis yok')}</div>`)],
+   n=Math.max(CULTURE_ASK_PAGE,s.asks||0);
+  return rows.slice(0,n).map(f=>f()).join('')+(rows.length>n?`<button class="abtn cuMore" data-a="cultureMore" data-x="${n+CULTURE_ASK_PAGE}">Daha fazla göster · ${rows.length-n} kaldı</button>`:'')+(e.mpSozN?`<div class="mini">${e.mpSozN} öneri daha sırada; süresi en yakın olanlar gösteriliyor.</div>`:'');
 };
+const CULTURE_ASK_PAGE=10;
 UI.cultureDetailHtml=function(){
   const s=this.cultureState(),x=CULTURE_BY_ID.get(s.node),e=G.p;
   if(!x){const inc=cultureIncome(e),{trees,specs}=culturePaths(e);
@@ -12115,6 +12120,7 @@ UI.cultureSiteHtml=function(e,s,pl){
   if(typeof a!=='string'||!a.startsWith('culture'))return act0.apply(this,arguments);
   if(a==='cultureOpen'){this.openCulture(x);return;}
   if(!cultureOn())return;
+  if(a==='cultureEditOpen'){const w=cultureOwnTable(G.p,+x);if(w){this.closeModal();this.openCulture(CULTURE_JOBS[w.t].node);this.cultureState().edit=w.u;this.cultureRender();}return;}
   const s=this.cultureState(),done=(r,text)=>{if(!r.ok)say(r.why,'war');else if(!r.pending&&text)say(text,'sci');};
   if(a==='cultureModule'){done(cultureModuleLoad(G.p,G.fleets.find(f=>f.id===+x)),'Modül yüklendi');this.keepScroll=true;this.refresh(true);return;}
   if(a==='cultureSurvey'){const [sid,pi]=String(x).split(':').map(Number),sy=G.sys[sid];done(cultureSurvey(G.p,sy,sy?.planets[pi]),'Yörünge Etüdü başladı');this.keepScroll=true;this.refresh(true);return;}
@@ -12122,12 +12128,14 @@ UI.cultureSiteHtml=function(e,s,pl){
   else if(a==='cultureNode'){s.node=s.node===x?null:x;s.ask=null;s.msg='';}
   else if(a==='cultureAsk'){s.ask=x;s.msg='';}
   else if(a==='cultureCancel')s.ask=null;
+  else if(a==='cultureMore')s.asks=Math.max(0,+x||0);
   else if(a==='cultureEdit'){s.edit=x===''?null:+x;s.msg='';}
   else if(a==='cultureGroup'){const [op,i]=x.split(':');s.pick={op,g:+i,l:[]};s.msg='';}
   else if(a==='culturePick'){const [op,k]=x.split('|'),p=s.pick?.op===op?s.pick:s.pick={op,g:0,l:[]},n=CULTURE_OPS[op]?.multi||0;
     p.l=p.l.includes(k)?p.l.filter(v=>v!==k):p.l.length<n?[...p.l,k]:p.l;s.msg='';}
   else if(a==='cultureOp'){const [op,...raw]=String(x).split(':').filter(v=>v!==''),r=cultureCommand(G.p,op,raw.map(v=>/^-?\d+$/.test(v)?+v:v));
-    s.msg=r.ok?(r.pending?'Host onayı bekleniyor':''):r.why;s.rep=null;if(r.ok){s.pick=null;s.edit=null;if(!r.pending){say(r.text,'sci');this.topbar();}}}
+    s.msg=r.ok?(r.pending?'Host onayı bekleniyor':''):r.why;s.rep=null;if(r.ok){s.pick=null;s.edit=null;if(!r.pending){say(r.text,'sci');this.topbar();}}
+    if(op==='geri_cek'||op==='yanit')ArchiveUI.contractRefresh();}
   else if(a==='cultureBuy'){const [id,rev]=String(x).split(':'),r=cultureAdopt(G.p,id,+rev);s.ask=null;s.msg=r.ok?(r.pending?'Host onayı bekleniyor':''):r.why;if(r.ok&&!r.pending)this.topbar();}
   this.cultureRender();
 };})();
@@ -12263,11 +12271,14 @@ UI.dipHubJobs=function(e){
  if(cultureOn())for(const j of cultureView(e).jobs){const n=CULTURE_BY_ID.get(j.id);if(n.tree==='diplomasi')row('kultur','Benimseniyor: '+n.n+' · '+this.cultureLeft(j.id)+' ay',this.dipGo('cultureOpen',j.id,'KÜLTÜR'));}
  for(const w of warPrepareView(e))if(w.owner===e.id&&w.state==='pending')row('savas','Savaş hazırlığı sürüyor · '+(G.emps[w.target]?.name||'?'),this.dipGo('activeWars',undefined,'SAVAŞ MERKEZİ'));
  for(const it of this.fedPendingItems(typeof findFed==='function'?findFed(e):null))row('fed',it.text,this.dipGo('fedPane',undefined,'FEDERASYON'));
+ const soz=DiplomaticInbox.state().records.filter(r=>r.kind==='sozlesme'&&r.status==='waiting');
+ for(const r of soz.slice(-10).reverse())row('sozlesme',r.title+' · '+r.sub+' · '+Math.max(0,Math.ceil(r.expires-G.day))+' gün',this.dipGo('diplomaticRecord',r.id,'İNCELE'));
+ if(soz.length>10)row('sozlesme',(soz.length-10)+' açık sözleşme önerisi daha',this.dipGo('diplomaticInbox',undefined,'GELEN KUTUSU'));
  return rows.join('')||'<div class="empty">Bekleyen diplomatik işin yok.</div>';
 };
 UI.dipHubOffers=function(){
- const list=DiplomaticInbox.state().records.filter(r=>r.status==='pending'&&r.expires>G.day).slice(-40).reverse();
- return this.councilInvitesHtml()+(list.map(r=>`<div class="dipRow" data-rec="${r.id}"><span><b>${esc(r.title)}</b><br><i class="mini">${esc(r.name)} · ${Math.max(0,Math.ceil(r.expires-G.day))} gün</i></span>${this.dipGo('diplomaticRecord',r.id,'İNCELE',true)}</div>`).join('')||'<div class="empty">Yanıt bekleyen teklif yok.</div>')+
+ const all=DiplomaticInbox.state().records.filter(r=>r.status==='pending'&&r.expires>G.day),list=all.slice(-40).reverse();
+ return this.councilInvitesHtml()+(list.map(r=>`<div class="dipRow" data-rec="${r.id}"><span><b>${esc(r.title)}</b><br><i class="mini">${esc(r.name)} · ${Math.max(0,Math.ceil(r.expires-G.day))} gün</i></span>${this.dipGo('diplomaticRecord',r.id,'İNCELE',true)}</div>`).join('')||'<div class="empty">Yanıt bekleyen teklif yok.</div>')+(all.length>40?`<div class="mini">${all.length-40} teklif daha Gelen kutusunda.</div>`:'')+
   `<div class="act2">${this.dipGo('diplomaticInbox',undefined,'GELEN KUTUSU')}${this.dipGo('diploPane',undefined,'DİPLOMASİ')}</div>`;
 };
 UI.dipHubRights=function(e){

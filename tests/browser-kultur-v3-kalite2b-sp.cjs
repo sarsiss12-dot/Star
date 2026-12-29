@@ -1,0 +1,57 @@
+'use strict';
+/* KÜLTÜR-V3-KALİTE.2B — sözleşme kaydı, kart, defter ve sayfalama: tek oyunculu gerçek Chromium, dokunmatik yatay 800×360 / 844×390.
+   Temas, Etki, ödenmiş düğümler ve ödemeli 'deneme' türü fikstürdür; karar ve gezinme gerçek dokunuştur. */
+const path=require('path'),fs=require('fs'),http=require('http'),assert=require('assert/strict');
+const {chromium}=require(require.resolve('playwright',{paths:[path.join(__dirname,'node_modules'),__dirname]}));
+const root=path.resolve(process.env.STARS_ROOT||path.join(__dirname,'..')),out=path.resolve(process.env.STARS_OUTPUT||path.join(__dirname,'../reports/codex/evidence/kultur-v3-kalite2b/browser-sp'));fs.mkdirSync(out,{recursive:true});
+let pass=0,fail=0;
+async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+name+(r?' '+JSON.stringify(r):''));}catch(e){fail++;console.log('✗ '+name+' — '+String(e&&e.stack||e).slice(0,900));}}
+(async()=>{
+ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(new URL(q.url,'http://x').pathname),f=path.join(root,u==='/'?'index.html':u.replace(/^\/+/,''));if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}
+  r.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
+ await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({executablePath:process.env.STARS_CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-gpu']});
+ try{for(const view of (process.env.KV3_VIEW||'800x360,844x390').split(',')){
+  const [width,height]=view.split('x').map(Number),ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:2}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const shot=async n=>{await page.waitForTimeout(250);await page.screenshot({path:path.join(out,view+'-'+n+'.png')});};
+  const tap=async sel=>{const l=page.locator(sel).first();await l.scrollIntoViewIfNeeded();await page.waitForTimeout(150);const b=await l.boundingBox();if(!b)throw Error('görünmüyor '+sel);
+   const hit=await page.evaluate(([x,y,s])=>{const e=document.elementFromPoint(x,y),t=document.querySelector(s);return !!e&&!!t&&(e===t||t.contains(e));},[b.x+b.width/2,b.y+b.height/2,sel]);if(!hit)throw Error('örtülü '+sel);
+   await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await page.waitForTimeout(200);return b;};
+  /* sel içindeki düğmeler: 44 px, ekran dışı, taşan yazı */
+  const fit=sel=>page.evaluate(sel=>[...document.querySelectorAll(sel)].flatMap(b=>{const r=b.getBoundingClientRect(),x=[];if(r.height<43.5||r.width<43.5)x.push('kucuk');if(r.left<-1||r.right>innerWidth+1)x.push('disari');if(b.scrollWidth>b.clientWidth+1)x.push('tasma');return x.map(y=>b.innerText+':'+y);}),sel);
+  await page.goto('http://127.0.0.1:'+srv.address().port+'/');
+  await page.evaluate(()=>{localStorage.clear();resetSetupNaming();leaveTitle('setup');Object.assign(CFG,{seed:22,size:'orta',aiCount:5,pirates:false,strategic:false,culture:true});delete CFG.cultureMul;SETUP_STEP='galaksi';safeRenderSetup();});
+  await page.evaluate(()=>startGame());
+  await page.waitForFunction(()=>typeof G!=='undefined'&&G.p&&!document.getElementById('game').classList.contains('hidden'),undefined,{timeout:60000});
+  await page.waitForFunction(()=>!!document.querySelector('#modal [data-a="advClose"]'),undefined,{timeout:5000}).catch(()=>{});
+  await page.evaluate(()=>{for(let i=0;i<6&&!document.getElementById('modal').classList.contains('hidden');i++){if(document.querySelector('#modal [data-a="advClose"]'))UI.act('advClose');else UI.closeModal();}UI.setSpeed(0);G.autoSave=false;G.cfg.randomEvents=false;G.inbox=[];});
+  await page.evaluate(()=>{const P=G.p;P.res.etk=500;const go=(e,id)=>{const n=CULTURE_BY_ID.get(id);for(const r of n.req)go(e,r);const s=cultureState(e);if(!s.done.includes(id)){s.in+=n.k;s.out+=n.k;s.done.push(id);}};go(P,'D1');
+   window.N=G.emps.filter(o=>o!==P&&!o.dead&&!o.wild&&!o.crisisSide).slice(0,2);for(const o of N){o.ai=false;for(const x of [P,...N])if(x!==o){o.contact[x.id]=x.contact[o.id]=true;o.war[x.id]=x.war[o.id]=false;o.rel[x.id]=x.rel[o.id]=60;}}});
+  await page.evaluate(()=>{const o=N[0],s=cultureState(o),go=id=>{const n=CULTURE_BY_ID.get(id);for(const r of n.req)go(r);if(!s.done.includes(id)){s.in+=n.k;s.out+=n.k;s.done.push(id);}};go('D1');o.res.etk=9000;
+   cultureTable('deneme',{n:'Deneme sözleşmesi',node:'D1',days:60,cost:{etk:5},quiet:true,emp:i=>i<2,terms:['v'],max:64,parties:(e,a)=>a.slice(0,-1),rec:(e,a)=>({v:a.at(-1)}),v:w=>w.v>0,say:(e,w)=>w.v+' Etki',ask:(e,w)=>w.v+' Etki ödersin; ortak depo açılır.',why:()=>null,pays:(e,w)=>w.p.map(id=>({from:id,to:e.id,r:'etk',v:w.v})),agree:()=>false,sign:()=>null});
+   window.ver=v=>{const r=cultureCommand(N[0],'deneme',[0,N[1].id,v]);if(!r.ok)throw Error(r.why);return N[0].culture.ops.at(-1).u;};window.rec=u=>DiplomaticInbox.contractGet(N[0].id,u);window.temiz=()=>{for(let i=0;i<6&&!document.getElementById('modal').classList.contains('hidden');i++)UI.closeModal();UI.act('closeDiplo');};});
+  await test(view+' E1 kart: tek öneri tek kart; KABUL payı bir kez ayırır, kart kalkar; şart değişince yeni kart gelir, eskisi yoktur; REDDET kapatır',async()=>{
+   const u=await page.evaluate(()=>{const u=ver(30);DiplomaticInbox.sync();UI.drawInbox();return u;});const q='.nQuick [data-a="noteQuick"]';assert.equal(await page.locator(q).count(),2);await shot('kart');const e0=await page.evaluate(()=>G.p.res.etk);await tap(q+'[data-x$=":y"]');
+   assert.deepEqual(await page.evaluate(([u,e])=>[rec(u).status,e-G.p.res.etk,G.inbox.filter(n=>/^soz:/.test(n.key)).length],[u,e0]),['waiting',30,0]);
+   await page.evaluate(u=>{const r=cultureCommand(N[0],'revize',[u,0,0,N[1].id,40]);if(!r.ok)throw Error(r.why);UI.drawInbox();},u);assert.deepEqual(await page.evaluate(([u,e])=>[rec(u).status,rec(u).token,e-G.p.res.etk,G.inbox.filter(n=>/^soz:/.test(n.key)).map(n=>n.data.split(':')[2])],[u,e0]),['pending','1',0,['1']]);
+   await tap(q+'[data-x$=":n"]');assert.deepEqual(await page.evaluate(u=>[rec(u).status,N[0].culture.ops===undefined],u),['rejected',true]);});
+  await test(view+' E2 Gelen Kutusu ayrıntısı: numara, süre, ayrılacak pay; okunurken değişen şart onaylanmaz; güncel onay ayrılan payı ve defter satırını gösterir',async()=>{
+   const u=await page.evaluate(()=>{temiz();const u=ver(25);UI.act('diplomaticInbox');return u;});await tap('[data-a="diplomaticRecord"][data-x="'+await page.evaluate(u=>rec(u).id,u)+'"]');let t=await page.evaluate(()=>document.getElementById('modal').innerText);assert.match(t,new RegExp('#'+u));assert.match(t,/Onayda ayrılır/i);assert.match(t,/Sözleşme önerisi/);assert.deepEqual(await fit('#modal .mft button'),[]);await shot('kayit');
+   await page.evaluate(u=>{const r=cultureCommand(N[0],'revize',[u,0,0,N[1].id,35]);if(!r.ok)throw Error(r.why);},u);const e0=await page.evaluate(()=>G.p.res.etk);await tap('#inboxYes');assert.deepEqual(await page.evaluate(u=>[G.p.res.etk,rec(u).status],u),[e0,'pending']);assert.match(await page.evaluate(()=>document.querySelector('.sozBox').innerText),/1\. kez/);
+   await tap('#inboxYes');assert.deepEqual(await page.evaluate(u=>[G.p.res.etk,rec(u).status],u),[e0-35,'waiting']);t=await page.evaluate(()=>[document.querySelector('.sozBox').innerText,document.querySelectorAll('.sozLedger').length,document.querySelectorAll('#inboxYes').length]);assert.match(t[0],/Ayrılmış payın[\s\S]*35/);assert.deepEqual(t.slice(1),[1,0]);await shot('onayli');
+   await page.evaluate(u=>{cultureCommand(N[1],'yanit',[N[0].id,u,1,1]);DiplomaticInbox.sync();},u);assert.equal(await page.evaluate(u=>rec(u).status,u),'accepted');});
+  await test(view+' E3 kendi önerin: kayıttan "Şartı değiştir" doğru sözleşmeyi açar, "Geri çek" kaydı kapatır ve iade defterde görünür',async()=>{
+   const u=await page.evaluate(()=>{temiz();const r=cultureCommand(G.p,'gundem',['nap',N[0].id,N[1].id]);if(!r.ok)throw Error(r.why);const u=G.p.culture.ops.find(w=>w.q).u;UI.act('sozRecord','0:'+u);return u;});assert.match(await page.evaluate(()=>document.getElementById('modal').innerText),/Öteki imza bekleniyor/);assert.deepEqual(await fit('#modal .mft button'),[]);await shot('kendi');
+   await tap('[data-a="cultureEditOpen"]');assert.deepEqual(await page.evaluate(()=>[UI._culture.edit,document.querySelectorAll('.cuJob [data-x^="revize:"]').length>0,document.getElementById('modal').classList.contains('hidden')]),[u,true,true]);await shot('sart');
+   await page.evaluate(u=>{temiz();UI.act('sozRecord','0:'+u);},u);await tap('#modal [data-x="geri_cek:'+u+'"]');assert.deepEqual(await page.evaluate(u=>[DiplomaticInbox.contractGet(0,u).status,G.p.culture.ops===undefined],u),['cancelled',true]);assert.match(await page.evaluate(()=>document.getElementById('modal').innerText),/Geri çekildi/);await shot('geri');});
+  await test(view+' E4 34 gelen öneri: Kültür ekranı onar açar, 34.sü yanıtlanır; kutu ve Diplomasi Merkezi hepsini sayar',async()=>{
+   const u=await page.evaluate(()=>{temiz();let u;for(const w of [...(N[0].culture.ops||[])])cultureCommand(N[0],'geri_cek',[w.u]);for(let v=101;v<=134;v++)u=ver(v);G.inbox=[];DiplomaticInbox.sync();UI.openCulture();UI._culture.node=null;UI.cultureRender();return u;});const say=()=>page.locator('#cuDetail [data-ask]').count();assert.equal(await say(),10);await page.evaluate(()=>document.querySelector('.cuMore').scrollIntoView({block:'center'}));await shot('sayfa');assert.deepEqual(await fit('.cuMore'),[]);
+   for(const n of [20,30,34]){await tap('.cuMore');assert.equal(await say(),n);}assert.equal(await page.locator('.cuMore').count(),0);await tap('#cuDetail [data-x$=":'+u+':1"]');assert.equal(await page.evaluate(u=>rec(u).status,u),'waiting');assert.equal(await page.evaluate(()=>DiplomaticInbox.pending()),33);});
+  await test(view+' E5 Ekonomi Defteri: ayrılmış pay satırı, Sözleşme süzgeci ve numaralı bağlantı kayda götürür',async()=>{
+   await page.evaluate(()=>{temiz();EconomyUI.open();});await tap('.ecoChip[data-x="etk"]');await tap('[data-a="ecoFilter"][data-x="soz"]');const t=await page.evaluate(()=>[document.querySelector('[data-eco="soz"]')?.innerText,document.querySelectorAll('[data-a="sozRecord"]').length]);assert.match(t[0],/134/);assert.ok(t[1]>=2);await page.evaluate(()=>document.querySelector('[data-a="sozRecord"]').scrollIntoView({block:'center'}));await shot('defter');await tap('[data-a="sozRecord"]');assert.equal(await page.locator('.sozBox').count(),1);});
+  await test(view+' E6 ekran gezinmesi Save8 / RNG değiştirmez; yükleme sonrası kutu ve kart aynı; yatay taşma ve sayfa hatası yok',async()=>{
+   assert.deepEqual(await page.evaluate(()=>{temiz();UI.act('diplomaticInbox');temiz();const a=serialize(),q=RND_STATE;UI.openCulture();UI.act('diplomaticInbox');temiz();const x=serialize()===a&&RND_STATE===q,f=()=>JSON.stringify(DiplomaticInbox.state().records.filter(r=>r.kind==='sozlesme').map(r=>[r.key,r.status])),b=f(),y=deserialize(a);return [x,y,f()===b,document.documentElement.scrollWidth<=innerWidth];}),[true,true,true,true]);assert.deepEqual(errors,[]);});
+  await ctx.close();
+ }}finally{await browser.close();srv.close();}
+ console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;
+})().catch(e=>{console.error(e);process.exit(1);});

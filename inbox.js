@@ -5,13 +5,14 @@
 function fedVoteSource(f){const p=f?.vote?.proposer;return Number.isInteger(p)&&G.emps[p]?p:f?.leader;}
 const DiplomaticInbox = {
   historyLimit:256, pendingLimit:512,
-  types:{fedagenda:'Federasyon gündem sonucu',fedfound:'Federasyon kuruluş daveti',fedfoundResult:'Federasyon kuruluş sonucu',vassal:'Vasallık sözleşmesi / bağımsızlık',fedrequest:'Federasyon üyelik sonucu',aideal:'Diplomatik teklif',pact:'İstihbarat anlaşması',submit:'Vasallık / himaye talebi',peace:'Barış teklifi',sqOffer:'Statüko barışı',fedvote:'Federasyon oylaması',invite:'Federasyona katılım daveti',decision:'Ortak savaş kararı'},
-  states:{countered:'Karşı teklif gönderildi',pending:'Bekliyor',accepted:'Kabul edildi',rejected:'Reddedildi',expired:'Süresi doldu',invalid:'Geçersizleşti'},
+  types:{fedagenda:'Federasyon gündem sonucu',fedfound:'Federasyon kuruluş daveti',fedfoundResult:'Federasyon kuruluş sonucu',vassal:'Vasallık sözleşmesi / bağımsızlık',fedrequest:'Federasyon üyelik sonucu',aideal:'Diplomatik teklif',pact:'İstihbarat anlaşması',submit:'Vasallık / himaye talebi',peace:'Barış teklifi',sqOffer:'Statüko barışı',fedvote:'Federasyon oylaması',invite:'Federasyona katılım daveti',decision:'Ortak savaş kararı',sozlesme:'Sözleşme önerisi'},
+  states:{countered:'Karşı teklif gönderildi',pending:'Bekliyor',waiting:'Öteki imza bekleniyor',cancelled:'Geri çekildi',accepted:'Kabul edildi',rejected:'Reddedildi',expired:'Süresi doldu',invalid:'Geçersizleşti'},
   empty(){return {v:1,next:1,records:[]};},
   state(){return G.diplomaticInbox||(G.diplomaticInbox=this.empty());},
   supported(kind){return Object.hasOwn(this.types,kind);},
   capture(note){
     if(!this.supported(note.kind)||!G.p)return null;
+    if(note.kind==='sozlesme'){const [by,u]=String(note.data).split(':').map(Number);return this.contractGet(by,u);}   /* kaydı cultureBox açar; kart kayıt doğurmaz */
     if(note.kind==='fedagenda')return this.state().records.find(r=>r.key===note.key)||null;
     const st=this.state(),kind=note.kind,data=note.data;
     const from=kind==='fedfound'||kind==='fedfoundResult'?fedFoundGet(data)?.by:kind==='aideal'||kind==='pact'||kind==='submit'?data?.from:kind==='fedvote'?fedVoteSource(fedOf(data)):data;
@@ -32,8 +33,30 @@ const DiplomaticInbox = {
     if(!G.emps[from])return;
     st.records.push({id:st.next++,key,kind,from,name:String(G.emps[from].name).slice(0,120),fid,token,expires,title:String(title).slice(0,180),sub:String(sub).slice(0,600),born:G.day,year:G.year,month:G.month,status:'pending'});
   },
+  /* KÜLTÜR-V3-KALİTE.2B — sözleşme önerileri. Kayıt kimliği (teklif eden, öneri no); satırı economy.js cultureBox* kurar, karar cultureCommand'dadır.
+     contractLimit yalnız kutudaki açık sözleşme kaydını sınırlar (öteki diplomatik tekliflere yer kalsın); yanıt yetkisi kayda bağlı değildir. */
+  contractLimit:256,
+  contractKey:(by,u)=>'soz:'+by+':'+u,
+  contractOpen:r=>r.status==='pending'||r.status==='waiting',
+  contractGet(by,u){const key=this.contractKey(by,u);return this.state().records.find(r=>r.key===key)||null;},
+  contractEnd(r,status,why,day){r.status=status;r.finished=Number.isFinite(day)?day:G.day;r.why=why||'';},
+  contractPut(x,rec=this.contractGet(x.by,x.u)){
+    const st=this.state(),open=x.st==='pending'||x.st==='waiting',mirror=!!G.p.mpSoz;
+    if(!rec){
+      if(!mirror&&(!open||st.records.filter(r=>r.kind==='sozlesme'&&this.contractOpen(r)).length>=this.contractLimit))return null;
+      const m=G.year*12+G.month-1-Math.floor(G.day/30)+Math.floor(x.born/30);
+      /* aynada kimlik sözleşmeden türer: yeniden kurulan listede aynı satır aynı kaydı açar */
+      rec={id:mirror?1e9+x.u*64+x.by:st.next++,key:this.contractKey(x.by,x.u),kind:'sozlesme',from:x.by,name:String(G.emps[x.by]?.name||'?').slice(0,120),title:'',sub:'',born:x.born,year:Math.floor(m/12),month:m%12+1,expires:x.end,status:'pending',token:'0'};
+      st.records.push(rec);
+    }
+    rec.title=String(x.title).slice(0,180);rec.sub=String(x.sub||'').slice(0,600);rec.token=String(x.rev);
+    if(rec.status==='pending'&&x.st!=='pending')G.inbox=(G.inbox||[]).filter(n=>n.kind!=='sozlesme'||!n.key.startsWith(rec.key+':'));   /* yanıtlanan ya da kapanan önerinin kartı kalkar; sonuç kartı ardından gelir */
+    if(open){rec.status=x.st;rec.expires=x.end;if(rec.why)delete rec.why;}else if(this.contractOpen(rec))this.contractEnd(rec,x.st,x.why,x.d);
+    if(!mirror)this.trim();return rec;
+  },
   sync(){
     if(!G.p)return;
+    if(typeof cultureBoxSync==='function')cultureBoxSync();
     if(typeof vassalInboxSync==='function')vassalInboxSync();
     for(const f of G.feds||[]){
       const inv=f.invites?.[G.p.id];
@@ -41,7 +64,7 @@ const DiplomaticInbox = {
       if(f.vote&&fedVoteCounts(f).waiting.includes(G.p.id))this.capture({kind:'fedvote',data:f.id,born:f.vote.opened,title:'Federasyon oylaması — '+f.name,sub:fedVoteLaw(f.vote)?.n||'Karar'});
       for(const d of Object.values(f.decisions||{}))if(d.state==='ready'&&d.expires>G.day&&f.members.includes(G.p.id)&&(d.by===G.p.id||f.leader===G.p.id))this.source('decision','decision:'+f.id+':'+d.id,d.by,f.id,String(d.id),d.expires,(typeof fedDecisionLabel==='function'?fedDecisionLabel(d).n:'Ortak savaş kararı')+' — '+f.name,'Hedef: '+(G.p.contact?.[d.target]?G.emps[d.target]?.name:'Bilinmeyen hedef')+' · uygulama: başkan veya öneren');
     }
-    for(const r of this.state().records)if(r.status==='pending'){
+    for(const r of this.state().records)if(r.status==='pending'&&r.kind!=='sozlesme'){
       if(G.day>=r.expires){r.status='expired';r.finished=G.day;continue;}
       if(r.kind==='fedrequest'){const row=fedOf(r.fid)?.admissionResults?.[r.token];if(row)r.sub=row.why;}
       /* MP.7.5: savaş bittiyse barış / statüko kaydı kapanır; aynı devletten daha yeni barış teklifi eskisinin yerine geçer (bekleyen eş kayıt birikmez) */
@@ -57,7 +80,7 @@ const DiplomaticInbox = {
     }
     this.trim();
   },
-  trim(){const st=this.state(),history=st.records.filter(r=>r.status!=='pending');if(history.length>this.historyLimit){const drop=new Set(history.slice(0,history.length-this.historyLimit).map(r=>r.id));st.records=st.records.filter(r=>!drop.has(r.id));}},
+  trim(){const st=this.state(),history=st.records.filter(r=>r.status!=='pending'&&r.status!=='waiting');if(history.length>this.historyLimit){const drop=new Set(history.slice(0,history.length-this.historyLimit).map(r=>r.id));st.records=st.records.filter(r=>!drop.has(r.id));}},
   get(id){return this.state().records.find(r=>r.id===+id);},
   pending(){return this.state().records.filter(r=>r.status==='pending'&&r.expires>G.day).length;},
   deal(r){if(r.kind==='aideal')return encodeOffer(r.note?.data);if(r.kind==='pact'){const t=r.note?.data?.tur;return {from:r.from,to:0,give:[{t}],want:t==='intel'?[{t}]:[],born:r.born,expires:r.expires};}if(r.kind==='peace')return {from:r.from,to:0,give:[{t:'peace'}],want:[],born:r.born,expires:r.expires};return null;},
@@ -65,7 +88,13 @@ const DiplomaticInbox = {
   findDeal(offer){if(!offer||offer.to!==0||offer.from===0)return null;const key=offerSignature(offer);return this.state().records.find(r=>r.kind==='aideal'&&r.note?.data?.born===offer.born&&offerSignature(r.note.data)===key)||null;},
   gate(r){
     const no=(why,terminal=false,status)=>({ok:false,why,terminal,status});
-    if(!r||r.status!=='pending')return no('Teklif sonuçlandı',true);
+    if(!r||r.status!=='pending')return no(r?.status==='waiting'?'Öteki imzalar bekleniyor':'Teklif sonuçlandı',true);
+    if(r.kind==='sozlesme'){
+      const [,by,u]=r.key.split(':').map(Number),x=cultureAskFind(G.p,by,u);
+      if(!x)return no(cultureClosed(G.p,by,u),true);
+      if(String(x.rev||0)!==r.token)return no('Şartlar değişti; güncel öneriyi aç');
+      const q=cultureOpQuote(G.p,'yanit',[by,u,1,...(x.rev?[x.rev]:[])]);return {ok:q.ok,why:q.why,row:x};
+    }
     if(G.day>=r.expires)return no('Teklifin süresi doldu',true,'expired');
     const o=G.emps[r.from];if(!G.p||G.p.dead||!o||o.dead)return no('Taraf artık mevcut değil',true);
     if(r.kind==='fedagenda')return no('Bilgilendirme — Federasyon gündem kuyruğunu incele',true,'accepted');
@@ -104,6 +133,7 @@ const DiplomaticInbox = {
   resolve(id,yes,option='haracguzar',world=G.emps){
     if(world!==G.emps)return {ok:false,why:'Oyun kaydı değişti; teklifi yeniden aç'};
     const r=this.get(id),gate=this.gate(r);if(!r||r.kind==='fedrequest'||gate.terminal||r.status!=='pending'||G.day>=r.expires||yes&&!gate.ok)return {ok:false,why:gate.why||'Teklif geçersiz'};
+    if(r.kind==='sozlesme'){const [,by,u]=r.key.split(':').map(Number),rev=+r.token;return cultureCommand(G.p,'yanit',[by,u,yes?1:0,...(rev?[rev]:[])]);}
     if(r.kind==='vassal'){const q=G.emps[r.fid]?.vassalTalk;return vassalReply(G.p,r.fid,q.id,q.round,yes?'accept':'reject',null,world);}
     let result={ok:true};const o=G.emps[r.from];
     if(yes){

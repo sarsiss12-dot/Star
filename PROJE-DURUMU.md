@@ -2,7 +2,11 @@
 
 Son güncelleme 2026-12-29. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.2A
+## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.2B
+
+Taslak PR #149, #148 dalını (`codex/stars-kultur-v3-kalite2a`) hedefliyor. Sözleşme önerileri Gelen Kutusu, bildirim kartı ve Ekonomi Defteri'nde tek numarayla izleniyor; 32 gelen teklif sınırı yetkiyi artık kesmiyor; son imzada ödeme listesi sabitleniyor. Kültür kapalı dünya #148 ile bayt eşit. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; rezervi kullanan ilk mekanik sonraki fazda, saha açık. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma. [Sonuç](reports/codex/KULTUR-V3-KALITE2B-SONUC.md).
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.2A
 
 Taslak PR #148, #147 dalını (`codex/stars-kultur-v3-kalite1b`) hedefliyor. Çok taraflı kültür önerileri ortak sözleşme altyapısına dönüştü: yinelenmeyen numara, şart değişince düşen onaylar, geri çekme, imzada ayrılan ve bir kez iade edilen rezerv, sonuç makbuzu, ya hep ya hiç imza. Galaksi ayarlarına kültür puanı çarpanı (0,25×–5×, varsayılan 1×) eklendi. Kültür kapalı dünya #147 ile bayt eşit. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; rezervi kullanan ilk mekanik sonraki fazda, saha açık. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 2B. [Sonuç](reports/codex/KULTUR-V3-KALITE2A-SONUC.md)
 

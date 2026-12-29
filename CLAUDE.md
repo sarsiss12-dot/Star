@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-KALİTE.2A (sb1 kimliği, yayın yok; 29 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-KALİTE.2B (sb1 kimliği, yayın yok; 29 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE2B-SONUC.md`. Dal `codex/stars-kultur-v3-kalite2b`, taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149), #148 dalına.
+- Sözleşme kimliği (teklif eden, `u`). Ekonomi Defteri bağı `link.soz=[by,u,rev?]`: sözleşme parasını yazan yeni kodu `cultureAs(e,w,fn)` içine al. Gelen Kutusu türü `sozlesme` (`contractPut/Get/End`, anahtar `soz:by:u`, tek kayıt; açık ≤256), kart `cultureDealNote`, uzlaşma `cultureBoxSync`. Kayıt yalnız görünümdür: yetki `cultureAskFind` + `cultureCommand`.
+- `cultureCommit` ödeme listesini bir kez okur ve mühürler; `sign` kaydın şartını / payını değiştiremez. Liste kesen kod (`slice`) yetki yoluna konmaz, ekranda `cultureMore` ile sayfalanır.
+- Ayna: imzacı satırları `emps[0].mpSoz` (en son alan; fark `ops.soz`, satır kimliğiyle), `mpSozN` kalan sayısı. `mpCultureAsk` kalktı.
+- Test: `node tests/kultur_v3_kalite2b_test.js` (9; `STARS_CONTROL_ROOT=<3f0ddf49>`), `_mp_test.js` (6), `browser-kultur-v3-kalite2b-sp.cjs` (12), `MP8_KV_K2B=1 MP8_SCEN=KV` (KV15). Araçlar `research/kultur-v3-kalite2b/` (`esit`, `yogun`). Tam Node'da `run-all` sonrası kontrol köklü paketler ayrıca koşulur. Açık: Borsa gündemi, AI portal gemisi kaynak planı, yeteneklerin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-KALİTE.2A (sb1 kimliği, yayın yok; 29 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-KALITE2A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite2a`, taslak [PR #148](https://github.com/sarsiss12-dot/Star/pull/148), #147 dalına.
 - Ortak sözleşme = `cultureTable(anahtar, T)` + `economy.js` "KÜLTÜR-V3-KALİTE.2A" bloğu; şirket / banka yeni motor değil yeni tür ekler: `terms` (değişebilen alanlar), `pays(e,w)` (yalnız etk / ara, rezerv `w.esc`), `tx` ('deal' | 'own' | tam), `max`. 'own' yalnız taraflara, günlüğe ve ekonomi geçmişine yazabilir (T4b kilitler); çoklu yazma `cultureAtomic` içinde. Numara `cultureNo`, makbuz `culture.rc` (≤16), kapanış yalnız `drop(e,w,neden)`.

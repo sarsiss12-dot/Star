@@ -1,0 +1,92 @@
+KÜLTÜR-V3-KALİTE.2B ham çıktılar (kontrol #148 @ 3f0ddf49)
+
+== kultur_v3_kalite2b_test.js (STARS_CONTROL_ROOT=#148)
+  ↳ {"eski":[32,false,"Öneri artık açık değil"]}
+✓ S1 · 40 gelen öneri: liste kesilmez, 33. ve sonrası da yanıtlanır; ekran onar onar açar; ev sahibi 40. kirayı da kapatır
+  ↳ {"eskiToplamFark":{"pays":1740,"sart":1880}}
+✓ S2 · ödeme listesi imzadan önce sabitlenir: pays sonradan başka tutar verse de, imza kaydı değiştirse, kapatsa ya da yeniden yanıtlasa da para ne çoğalır ne iki kez ödenir
+✓ S3 · eşzamanlı imza: aynı stoka iki öneri, şart değişirken gelen onay ve aynı adımda iki son imza; her pay bir kez ayrılır
+✓ S4 · Gelen Kutusu: gelen öneri tek kayıt ve tek karttır; revizyon aynı kaydı yeniler; onay, imza, ret, geri çekme ve süre dolumu kaydı bir kez kapatır
+✓ S5 · kendi önerin: tek kayıt "öteki imza bekleniyor", rozeti artırmaz; onay, imza, ret ve iptal aynı kayıtta; aynı gün aynı türden iki sözleşme ayrı bildirilir
+✓ S6 · Ekonomi Defteri: bedel, rezerv, iade ve ödeme aynı sözleşme numarasını taşır; adım başına tek satır; toplam gerçek stok farkına eşit; teminat ve iadesi aynı numarada
+  ↳ {"eskidenDonen":["waiting","waiting","waiting"]}
+✓ S7 · kayıt: bekleyen, imzalanan ve kapanan sözleşme kaydı, kart ve defter bağı yükle → kaydet aynı; bozuk bağ reddedilir; #148 yeni kaydı açar, yeni sürüm #148 kaydını açar
+✓ S8 · yoğun trafik: 600 açık öneride kutu 256 sözleşme kaydıyla sınırlı kalır, öteki diplomatik teklif girer, hepsi yanıtlanabilir, sıradaki kayıt yer açılınca gelir
+✓ S9 · teklif eden yok olursa bekleyen imzacı sonucu öğrenir; yapay zekâ devletinin olağan önerisi oyuncu kutusuna girmez
+GEÇEN: 9 KALAN: 0
+
+== kultur_v3_kalite2b_mp_test.js
+✓ B1 · misafir C 40 önerinin hepsini görür ve 40.yı yanıtlar; ayna farkı yalnız değişen satırı taşır ve tam aynayla aynı sonucu verir {"satirFarki":3692}
+✓ B2 · uzak imzacıya her geçiş bir bildirim: öneri, şart değişimi, imza, öteki imzacının reddi, süre dolumu, geri çekme; reddeden ve yanıtlayan kendi sonucunu emir yanıtından öğrenir
+✓ B3 · gizlilik: imzacı satırında yalnız izinli alanlar; öteki imzacının kararı, payı ve sözleşme bağı yok; taraf olmayan hiçbir şey almaz; defter bağındaki kimlik π ile çevrilir
+✓ B4 · kopma ve yeniden kurulum: aynı sözleşme aynı kayıt kimliğini alır, yinelenmez; kopukken değişen şart, kapanan öneri ve yinelenen emir iz bırakmaz
+✓ B5 · paket: açık öneri, kutu kaydı ve defter bağı yeni host'ta aynı; eski yanıt orada da tek kez geçer
+✓ B6 · yoğun trafik: 900 açık öneride ayna 512 satırla sınırlı, sayısı söylenir; listede olmayan öneri de numarasıyla yanıtlanır; fark boyu küçük kalır {"n":[512,388],"r":true,"ok":true,"soz":1}
+GEÇEN: 6 KALAN: 0
+
+== kultur_v3_kalite2a_test.js
+✓ T1 · numara hiç yinelenmez: aynı gün kapanan önerinin numarası yeni öneriye geçmez; eski onay yeni öneriyi imzalayamaz, sonucu söylenir
+✓ T2 · şart değişince bütün onaylar düşer: aynı numara, artan revizyon, uzamayan son gün, yeniden alınmayan bedel; eski revizyonlu yanıt iz bırakmaz; 12 sınırı
+✓ T3 · rezerv: imza anında ayrılır, imzada alıcıya bir kez geçer; ret, geri çekme, süre, elenme ve şart değişiminde sahibine bir kez döner; toplam Etki korunur
+✓ T4 · tümü ya da hiçbiri: imzanın her yerinde hata çıkarsa dünya, stoklar ve RNG öneri öncesi hâline döner, rezerv sahibine iner; mevcut türler dâhil
+✓ T4b · taraf kapsamlı işlem (tx own) yalnız taraflara, günlüğe ve ekonomi geçmişine yazar: kapsam dışında bayt farkı yok
+✓ T5 · imza anında yeniden doğrulama: koşulu bozulan öneri imzalanmaz; son imzada vazgeçen AI'nın onayı düşer, payı döner, öneri açık kalır
+✓ T6 · mükerrer: aynı kabul, ret ve geri çekme ikinci kez iş yapmaz; yabancı sonuç öğrenemez; defter kaydı ve imza haberi bir kez
+✓ T7 · kayıt: revizyon, rezerv ve makbuz gidiş-dönüşte aynı; bozuk alan ve tanınmayan tür açık gerekçeyle reddedilir, sessiz silinmez
+  ↳ {"bir":82,"ceyrek":20.5,"ekran":"380,5","bes":410}
+✓ T8 · çarpan: aylık gelir, büyüme ve olay ödülü birlikte çarpılır; kesir kaybolmaz; oyuncu ve AI eşit; bedel ve süre aynı
+✓ T9 · çarpan ayarı: 1× yazılmaz ve kayıt aynı; kültürsüz, listede olmayan ya da çeyrek dışı puan reddedilir; eski kayıt 1× sayılır
+GEÇEN: 10 KALAN: 0
+
+== Tam Node karşılaştırması
+#148 356 7708 104
+aday 358 7723 104
+fark kultur_v3_kalite2b_mp_test.js None (6, 0)
+fark kultur_v3_kalite2b_test.js None (9, 0)
+
+== esit.cjs (son kod)
+{"kayit":"yeni:orta:7:22","kultur":false,"gun":1800,"ham":"61/61","net":"61/61","ilkFark":null,"bag":0,"makbuz":[],"dugum":0,"son":"7a8b35320fb17301"}
+{"kayit":"yeni:kucuk:6:31:ozel","kultur":false,"gun":1080,"ham":"37/37","net":"37/37","ilkFark":null,"bag":0,"makbuz":[],"dugum":0,"son":"ee0787d24a56b1ca"}
+{"kayit":"yeni:kucuk:6:5:kultur","kultur":true,"gun":1800,"ham":"61/61","net":"61/61","ilkFark":null,"bag":0,"makbuz":[],"dugum":44,"son":"71145b7e5247fafb"}
+{"kayit":"c100.save","kultur":true,"gun":7920,"ham":"0/25","net":"25/25","ilkFark":null,"bag":4,"makbuz":["gecis:imza","gecis:sure","masa:sure","guvence_oner:sure","masa:sure","guvence_oner:sure","yaptirim:imza","yaptirim:bozuk","ultimatom:imza","ortaklik:sure","ortaklik:sure","ultimatom:sure","guvence_oner:imza","gecis:imza","gecis:sure","guvence_oner:sure","yaptirim:bozuk","ultimatom:imza","ortaklik:sure","ortaklik:sure","yaptirim:sure","ultimatom:sure"],"dugum":133,"son":"8773be5e07050687"}
+{"kayit":"p-7.save","kultur":true,"gun":5910,"ham":"13/13","net":"13/13","ilkFark":null,"bag":0,"makbuz":[],"dugum":144,"son":"bf7772c54bdc0e00"}
+{"kayit":"m500.save","kultur":false,"gun":3660,"ham":"3/3","net":"3/3","ilkFark":null,"bag":0,"makbuz":[],"dugum":0,"son":"af9ac6018d699e4c"}
+{"kayit":"c500.save","kultur":true,"gun":7260,"ham":"0/3","net":"3/3","ilkFark":null,"bag":4,"makbuz":["gecis:imza","gecis:imza","guvence_oner:sure","guvence_oner:sure","ortaklik:imza","yaptirim:bozuk","yaptirim:bozuk","ortaklik:sure","guvence_oner:imza","gecis:imza","gecis:sure","guvence_oner:sure","ortaklik:imza","yaptirim:bozuk","yaptirim:bozuk","ortaklik:sure","gecis:imza","gecis:sure","guvence_oner:sure","guvence_oner:sure","ultimatom:imza","ortaklik:imza","yaptirim:bozuk","yaptirim:bozuk","ortaklik:imza","guvence_oner:imza","gecis:imza","gecis:sure","guvence_oner:sure"],"dugum":195,"son":"e18867700cdd2e87"}
+
+== Chromium
+sp-k2b | GEÇEN: 12 KALAN: 0 | 0
+sp-k2a | GEÇEN: 10 KALAN: 0 | 0
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+mp-CB | GEÇEN: 3 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+mp73 | GEÇEN: 6 KALAN: 2 | 2
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-ag3 | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+sp-koal | GEÇEN: 5 KALAN: 0 | 0
+sp-ticaret | GEÇEN: 27 KALAN: 0 | 0
+mp-BZ | GEÇEN: 3 KALAN: 3 | 3
+mp-KV | GEÇEN: 14 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0
+FAIL A1 rehber 1–8: oda, iki farklı devlet, hazır, başlat; iki ekranda galaksi; sürüm işareti lobi / başlangıç / MP çubuğunda ve /mp/version oyun build'iyle aynı
+FAIL A2 rehber 9–12: misafir filosunu yürütür (gerçek orderMove → host), B → host diplomatik teklif ve host gelen kutusundan kabul eder; zaman iki ekranda ilerler
+FAIL BZ2 B süresiz ilanı dokunuşla verir → host until = boardOpenEnd, ücret eşleşmede, Etki aynı; B İlanlarım ve C Pazar "Süresiz"
+FAIL BZ3 C sonlu 90 gün → B "90 gün"; B hattı kopar / döner → "Süresiz" kalır; host 2000 gün ileri → B açık, C süresi doldu
+FAIL BZ4 host kaydeder → YENİ oda → DEVAM ET: ilan defteri birebir (until 9e15); B yeni kodla döner, "Süresiz" görür; İPTAL → cancelled, ücret yok
+PASS KV15 · sözleşme kaydı misafirde: kart ve Gelen Kutusu tek kayıt; C karttan onaylar, kopukken şart değişir, eski kart / emir iz bırakmaz; kayıttan imza; yeni odada kayıt ve defter bağı aynı; üçüncü taraf ve öteki imzacının payı görünmez
+
+== yogun.cjs
+{"kok":"k148","kayit":"m500.save","sistem":500,"ai":16,"oneri":900,"goren":32,"ilkKutu":0.1,"kutu":0.01,"liste":0.65,"ekran":0.5,"yanit":0.57,"ay":2228,"ayBos":2387,"kutuKaydi":0}
+{"kok":"Star","kayit":"m500.save","sistem":500,"ai":16,"oneri":900,"goren":900,"ilkKutu":3.6,"kutu":0.36,"liste":0.8,"ekran":0.54,"yanit":0.14,"ay":2480,"ayBos":2448,"kutuKaydi":256}
+{"kok":"k148","kayit":"m500.save","sistem":500,"ai":16,"oneri":900,"goren":32,"ilkKutu":0.1,"kutu":0.01,"liste":1.01,"ekran":0.54,"yanit":0.61,"ay":2382,"ayBos":2481,"kutuKaydi":0}
+{"kok":"Star","kayit":"m500.save","sistem":500,"ai":16,"oneri":900,"goren":900,"ilkKutu":2.6,"kutu":0.39,"liste":0.76,"ekran":0.61,"yanit":0.12,"ay":2421,"ayBos":2415,"kutuKaydi":256}
+{"kok":"k148","kayit":"m100.save","sistem":100,"ai":9,"oneri":200,"goren":32,"ilkKutu":0.2,"kutu":0.03,"liste":0.25,"ekran":0.25,"yanit":0.19,"ay":392,"ayBos":465,"kutuKaydi":0}
+{"kok":"Star","kayit":"m100.save","sistem":100,"ai":9,"oneri":200,"goren":200,"ilkKutu":2.2,"kutu":0.16,"liste":0.18,"ekran":0.23,"yanit":0.11,"ay":390,"ayBos":507,"kutuKaydi":200}
+
+== toplam-ay.cjs
+{"kayit":"m100.save","kontrol":{"med":386,"toplam":9581,"ay":[520,412,353,386,445,445,405,375,348,353,383,455,381,361,346,362,333,412,431,446,447,349,334,499]},"aday":{"med":395,"toplam":9657,"ay":[460,395,370,376,434,438,433,372,358,366,401,453,368,381,352,339,334,407,473,442,460,368,354,523]},"fark":"0.8%"}
+{"kayit":"c100.save","kontrol":{"med":1080,"toplam":26574,"ay":[1717,1847,1236,1265,990,1180,930,1112,948,1028,1092,934,838,1155,955,814,1159,1109,993,1080,1063,1040,1108,981]},"aday":{"med":1095,"toplam":26818,"ay":[1550,1801,1212,1214,1102,1069,1002,1095,981,1004,1105,1018,830,1152,1048,811,1249,1315,971,1082,905,1193,1165,944]},"fark":"0.9%"}
+{"kayit":"p-7.save","kontrol":{"med":751,"toplam":8913,"ay":[1150,922,751,787,653,612,574,784,616,766,616,682]},"aday":{"med":747,"toplam":8732,"ay":[1013,878,711,747,627,582,615,806,604,753,809,587]},"fark":"-2.0%"}
+{"kayit":"c500.save","kontrol":{"med":20374,"toplam":77479,"ay":[17860,17711,20374,21534]},"aday":{"med":21215,"toplam":79959,"ay":[18490,18609,21215,21645]},"fark":"3.2%"}
+{"kayit":"c500.save","kontrol":{"med":18271,"toplam":71466,"ay":[16748,18005,18442,18271]},"aday":{"med":18269,"toplam":71790,"ay":[16762,18052,18269,18707]},"fark":"0.5%"}
