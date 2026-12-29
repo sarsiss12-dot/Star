@@ -1,0 +1,28 @@
+== Chromium
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+mp-CB | GEÇEN: 3 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+mp73 | GEÇEN: 6 KALAN: 2 | 2
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+sp-koal | GEÇEN: 5 KALAN: 0 | 0
+sp-ticaret | GEÇEN: 27 KALAN: 0 | 0
+mp-BZ | GEÇEN: 3 KALAN: 3 | 3
+mp-KV | GEÇEN: 12 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0
+== Kapali kultur esitligi (son kod)
+{"kayit":"m100.save","sistem":100,"ai":9,"gun0":3600,"kultur":false,"konsey":true,"esitNokta":"13/13","ilkFark":null,"son":"e12488b87c3b105c"}
+{"kayit":"yeni:orta:5:22","sistem":45,"ai":6,"gun0":0,"kultur":false,"konsey":true,"esitNokta":"111/111","ilkFark":null,"son":"1ddb98337319888f"}
+{"kayit":"yeni:devasa:9:23","sistem":80,"ai":9,"gun0":0,"kultur":false,"konsey":false,"esitNokta":"49/49","ilkFark":null,"son":"7b122c11b39ad827"}
+{"kayit":"yeni:orta:9:404:ozel","sistem":45,"ai":9,"gun0":0,"kultur":false,"konsey":true,"esitNokta":"111/111","ilkFark":null,"son":"ed30f637aaf52cec"}
+== Yeni islevlerin payi
+{"kayit":"m500.save","kultur":false,"ayMs":1503,"yeniMs":0.8,"pay":"0.1%","islev":{"aiCultureAlloy":[149,0.1,0],"aiCultureWants":[3531,0.5,0],"aiCouncilSaving":[133,0,0],"aiCultureTurn":[102,0.2,0]}}
+{"kayit":"c500.save","kultur":true,"ayMs":16128,"yeniMs":50.9,"pay":"0.3%","islev":{"aiCultureBuilder":[31,0.1,0.1],"aiCultureAlloy":[168,0.9,0.2],"aiCultureWants":[2391,0.7,0.2],"aiCouncilSaving":[123,0,0],"aiCultureTurn":[114,49.1,30.9]}}
+{"kayit":"m100.save","kultur":false,"ayMs":316,"yeniMs":0.3,"pay":"0.1%","islev":{"aiCultureAlloy":[102,0.1,0.1],"aiCultureWants":[832,0.1,0],"aiCouncilSaving":[74,0,0.1],"aiCultureTurn":[60,0.1,0]}}
+{"kayit":"c100.save","kultur":true,"ayMs":1072,"yeniMs":5.3,"pay":"0.5%","islev":{"aiCultureAlloy":[102,0.3,0.1],"aiCultureWants":[112,0.1,0],"aiCultureBuilder":[12,0,0],"aiCouncilSaving":[83,0,0],"aiCultureTurn":[72,4.9,2.3]}}
+== Toplam ay suresi, #146 / bu surum
+{"kayit":"p-7.save","kontrol":{"med":648,"toplam":16630,"ay":[1358,1030,785,799,648,594,579,774,623,714,605,531,551,663,521,654,533,626,608,660,622,864,592,696]},"aday":{"med":653,"toplam":17476,"ay":[1338,1079,763,824,653,605,614,746,572,740,613,605,562,621,558,825,593,627,615,687,630,821,667,1118]},"fark":"5.1%"}
+{"kayit":"p-61.save","kontrol":{"med":751,"toplam":18630,"ay":[1168,770,962,749,543,729,556,677,579,706,733,758,675,1038,751,922,771,716,731,846,759,873,748,870]},"aday":{"med":764,"toplam":18891,"ay":[1202,716,854,799,711,714,565,619,605,764,912,754,668,858,751,881,990,750,650,840,707,802,914,865]},"fark":"1.4%"}
+{"kayit":"c100.save","kontrolToplam":13496,"adayToplam":13165,"fark":"-2.5%"}
+{"kayit":"c500.save","kontrolAy":[17617,17252],"adayAy":[16539,17336],"fark":"-2.9%"}
