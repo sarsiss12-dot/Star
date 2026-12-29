@@ -59,9 +59,12 @@ test('T4 · tümü ya da hiçbiri: imzanın her yerinde hata çıkarsa dünya, s
   A.pact[2]=B.pact[1]=true;dene('ultimatom',()=>must('ultimatom',1,'pakt',2),[1]);
   savas(1,2);E.intelP={1:100,2:100};E.intel={1:4,2:4};G.day+=720;dene('masa',k(()=>must('masa',1,2,'statuko'),'-statuko'),[1,2]);
   const a=dunya(),t=et();globalThis.BOZ=()=>{A.res.etk+=1000;G.sys[1].owner=2;return 'olmadı';};must('deneme',1,3,30);yes(1);const y=yes(3);out.gerekce=[y.text,et()===t-5,!E.culture.ops,son()];
-  globalThis.BOZ=()=>{E.res.etk+=7;w0().v=31;return null;};must('deneme',1,3,30);yes(1);yes(3);out.sart=[et(),t-10];return out;})()`);
+  globalThis.BOZ=()=>{E.res.etk+=7;w0().v=31;return null;};must('deneme',1,3,30);yes(1);const m=[E,A,C].map(o=>o.res.etk),z=yes(3);globalThis.BOZ=null;
+  /* imza kendi kaydının şartını değiştirir ve stoğa para koyarsa: hepsi geri alınır, herkes kendi payını alır */
+  out.sart=[z.text,et()===t-10,!E.culture.ops,son(),[E,A,C].map((o,i)=>o.res.etk-m[i])];return out;})()`);
  assert.equal(o.fark,undefined,o.fark);for(const k of ['guvence_oner','gecis-ambargo','ultimatom','masa-statuko'])assert.deepEqual(o[k],[true,true,true,'bozuk',true],k);
  assert.deepEqual(o.gerekce,['İmzalanamadı: olmadı',true,true,'bozuk']);
+ assert.deepEqual(o.sart,['İmzalanamadı: Şartlar imza sırasında değişti',true,true,'bozuk',[60,30,0]]);   /* KALİTE.2B: 2A'da sonuç hesaplanıyor, doğrulanmıyordu */
 });
 test('T4b · taraf kapsamlı işlem (tx own) yalnız taraflara, günlüğe ve ekonomi geçmişine yazar: kapsam dışında bayt farkı yok',()=>{
  const {trade}=require('./helpers/kultur-v3-kalite1-fixture'),h=trade(['ET1','ET3']);

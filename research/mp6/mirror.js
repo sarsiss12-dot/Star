@@ -20,6 +20,10 @@ const SHELL_PAIR=['warSince','warStart','warDefense','peaceAt','passage','portTr
 const STRIP_ME=['oathLog','aiIntel','aiStrategy','aiShipPlan','aiTalk','aiLastOp','_aiSpyNext','_prof','_trCache','_trSig','_press','_pressAt','_powC','_powAt','_trAt','_persAt'];
 const UNKNOWN_COL='#7d90ad';
 const EH_EVENTS=40;
+const SOZ_OPEN=512,SOZ_DONE=64,SOZ_SHARED=128,sozKey=r=>r.by+':'+r.u,sozOrder=(a,b)=>a.by-b.by||a.u-b.u;
+/* devlet 0 satırı ile sözleşme listesi ayrı farklanır: yoğun teklif trafiğinde her gün yalnız değişen satır gider */
+function sozDiff(a,b){const S=JSON.stringify,am=new Map((a||[]).map(r=>[sozKey(r),S(r)])),up=b.filter(r=>am.get(sozKey(r))!==S(r)),bm=new Set(b.map(sozKey)),rm=[...am.keys()].filter(k=>!bm.has(k));return !a||up.length||rm.length?{up,rm}:null;}
+function sozApply(a,d){const m=new Map((a||[]).map(r=>[sozKey(r),r]));for(const k of d.rm)m.delete(k);for(const r of d.up)m.set(sozKey(r),r);return [...m.values()].sort(sozOrder);}
 
 function build(meId,o={}){
   const N=G.emps.length,me=G.emps[meId];
@@ -100,7 +104,7 @@ function build(meId,o={}){
     x.history=(x.history||[]).map(h=>({...h,by:piN(h.by)}));x.paid=remapKeys(x.paid||{});
     if(x.disclosedWars)x.disclosedWars=Object.fromEntries(Object.entries(x.disclosedWars).map(([id,fr])=>[String(piN(+id)),(fr||[]).map(piN)]));return x;};
   const party=q=>!!q&&(q.lord===meId||q.sub===meId);
-  const mine=J(me);const risk=internalRiskSummary(me);if(risk.ownVassal)mine.mpInternalSelf=J(risk.ownVassal);if(risk.subjects.length)mine.mpInternalSubjects=risk.subjects.map(v=>({...v,id:piN(v.id)}));for(const k of STRIP_ME)delete mine[k];
+  let soz=null;const mine=J(me);const risk=internalRiskSummary(me);if(risk.ownVassal)mine.mpInternalSelf=J(risk.ownVassal);if(risk.subjects.length)mine.mpInternalSubjects=risk.subjects.map(v=>({...v,id:piN(v.id)}));for(const k of STRIP_ME)delete mine[k];
   mine.mapHabitats=knowledge.habitats;mine.mapOwners=Object.fromEntries(Object.entries(knowledge.owners).map(([id,owner])=>[id,piN(owner)]));
   mine.id=0;mine.ai=false;for(const k of EMP_MAPS)if(mine[k])mine[k]=remapKeys(mine[k]);
   if(mine.luxGrant&&typeof mine.luxGrant==='object')mine.luxGrant=Object.fromEntries(Object.entries(mine.luxGrant).map(([k,g])=>[k,piN(g)]));   /* MP-TECHLUX.0: kendisine verilen lüks erişimleri (veren kimliği π) */
@@ -132,12 +136,17 @@ function build(meId,o={}){
   /* KÜLTÜR-V3-AĞAÇLAR-3: yalnız bu oyuncunun imzacısı / ev sahibi / yetkili alıcısı olduğu kayıtlar ve tanıdığı devletlerin açık sözleşmeleri */
   if(typeof cultureOn==='function'&&cultureOn()&&cultureHas(me,'BB0'))mine.mpCultureD=cultureWarpUnit(me);
   if(typeof culturePortalPreps==='function'){const l=culturePortalPreps();if(l.length)mine.mpPortalPrep=J(l);}   /* BB4: süren hazırlıkların iki ucu ve kalan günü herkese açık; açan devlet gitmez */
-  if(typeof cultureOn==='function'&&cultureOn())for(const [key,list] of [['mpCultureAsk',cultureAsks(me)],['mpCultureHosted',cultureHosted(me)],['mpCultureShared',cultureShared(me)],['mpCultureTrail',cultureHas(me,'SM2')?cultureTrails(me):[]],['mpCulturePublic',cultureHas(me,'D1')?culturePublic(me):[]]])
+  if(typeof cultureOn==='function'&&cultureOn())for(const [key,list] of [['mpCultureHosted',cultureHosted(me)],['mpCultureShared',cultureShared(me).slice(-SOZ_SHARED)],['mpCultureTrail',cultureHas(me,'SM2')?cultureTrails(me):[]],['mpCulturePublic',cultureHas(me,'D1')?culturePublic(me):[]]])
     if(list.length)mine[key]=list.map(r=>{const x={...r};for(const k of ['by','a','b'])if(Number.isInteger(x[k]))x[k]=piN(x[k]);return x;});
+  /* KÜLTÜR-V3-KALİTE.2B: imzacısı olduğu sözleşmeler (öteki imzacıların kimliği / kararı girmez). Ağ sınırı: süresi en yakın SOZ_OPEN açık + en yeni
+     SOZ_DONE kapanmış satır; kalanların sayısı mpSozN. Yanıt yetkisi host'ta öneri numarasıyla bulunur, bu listeye bağlı değildir. Her zaman son alan (fark ayrı gider). */
+  if(typeof cultureOn==='function'&&cultureOn()){const l=cultureDeals(me),open=l.filter(r=>!r.s).sort((a,b)=>a.end-b.end||a.by-b.by||a.u-b.u),done=l.filter(r=>r.s).sort((a,b)=>b.d-a.d||a.by-b.by||a.u-b.u);
+    if(open.length>SOZ_OPEN)mine.mpSozN=open.length-SOZ_OPEN;soz=[...open.slice(0,SOZ_OPEN),...done.slice(0,SOZ_DONE)].map(r=>{const {left,...x}=r;x.by=piN(x.by);return x;}).sort(sozOrder);}
   if(mine.overlord!=null)mine.overlord=piN(mine.overlord);
   if(mine.vassalContract)mine.vassalContract=vasC(mine.vassalContract);
   if(mine.vassalTalk)mine.vassalTalk=vasQ(mine.vassalTalk);
   if(Array.isArray(mine.vassalTalkHistory))mine.vassalTalkHistory=mine.vassalTalkHistory.filter(party).map(vasQ);
+  if(soz)mine.mpSoz=soz;
   const emps=new Array(N);
   for(const e of G.emps){if(e===me){emps[0]=mine;continue;}const s=shell(e);
     /* misafirin vasalı (ya da senyörü): sözleşme ve misafirin taraf olduğu müzakere — gerçek STARS vasallık penceresi ve gelen kutusu */
@@ -188,7 +197,7 @@ function build(meId,o={}){
     origin:me.origin,monoRes:me.monoRes,mizac:me.mizac,traits:J(me.traits),color:me.col,portraitVariant:me.portraitVariant||0};
   /* MP.6.1: ekonomi geçmişi — yalnız misafirin KENDİ satırı (devlet 0 olarak); başka devletlerin defteri girmez */
   const EH=G.economyHistory,row=EH&&EH.empires&&EH.empires[meId];
-  const economyHistory=row?{v:EH.v,started:EH.started,lastClosed:EH.lastClosed,next:EH.next,empires:{0:{...J(row),events:J(row.events.slice(-Math.max(EH_EVENTS,row.events.filter(x=>x.day>G.day-30).length)))}}}:undefined;   // son EH_EVENTS olay (boyut); SAHA-MATERYAL-KABUL2: 30 günlük özet (resourceSummary) host ile aynı kalsın diye son 30 günün hepsi (≤192)
+  const economyHistory=row?{v:EH.v,started:EH.started,lastClosed:EH.lastClosed,next:EH.next,empires:{0:{...J(row),events:J(row.events.slice(-Math.max(EH_EVENTS,row.events.filter(x=>x.day>G.day-30).length))).map(x=>{if(x.link?.soz)x.link.soz[0]=piN(x.link.soz[0]);return x;})}}}:undefined;   // son EH_EVENTS olay (boyut); SAHA-MATERYAL-KABUL2: 30 günlük özet (resourceSummary) host ile aynı kalsın diye son 30 günün hepsi (≤192)
   /* MP.6.4: oyuncuya özel haberler (host'ta o oyuncunun bakışıyla süzülmüş; host'un haber listesi girmez) — motorun Save8 haber biçimi */
   const nw=Array.isArray(o.news)?o.news.map(r=>{
     const row={...J(r),empires:(r.empires||[]).map(x=>({id:pi(x.id),name:x.name}))};
@@ -264,7 +273,7 @@ function ehApply(m,d){if(d.all){m.economyHistory=d.all;return;}const x=m.economy
 function diff(a,b){
   const ops={};const S=JSON.stringify;
   for(const k of Object.keys(b)){
-    if(k==='sys'||k==='emps'){const up={};b[k].forEach((x,i)=>{if(S(x)!==S(a[k][i]))up[i]=x;});if(Object.keys(up).length)(ops.idx=ops.idx||{})[k]=up;}
+    if(k==='sys'||k==='emps'){const up={};b[k].forEach((x,i)=>{if(k==='emps'&&!i&&x.mpSoz){const {mpSoz:n,...p}=x,{mpSoz:o,...q}=a[k][0]||{},d=sozDiff(o,n);if(S(p)!==S(q))up[0]=p;if(d)ops.soz=d;}else if(S(x)!==S(a[k][i]))up[i]=x;});if(Object.keys(up).length)(ops.idx=ops.idx||{})[k]=up;}
     else if(k==='fl'){const am=new Map(a.fl.map(f=>[f.id,S(f)])),up=[],bm=new Set();for(const f of b.fl){bm.add(f.id);if(am.get(f.id)!==S(f))up.push(f);}
       const rm=a.fl.filter(f=>!bm.has(f.id)).map(f=>f.id);if(up.length||rm.length)ops.fl={up,rm,order:b.fl.map(f=>f.id)};}
     else if(k==='economyHistory'&&a[k]&&b[k]){const d=ehDiff(a[k],b[k]);if(d)ops.eh=d;}
@@ -276,7 +285,8 @@ function diff(a,b){
 function apply(m,ops){
   for(const [k,v] of Object.entries(ops.set||{}))m[k]=v;
   if(ops.eh)ehApply(m,ops.eh);
-  for(const [k,up] of Object.entries(ops.idx||{}))for(const [i,x] of Object.entries(up))m[k][+i]=x;
+  for(const [k,up] of Object.entries(ops.idx||{}))for(const [i,x] of Object.entries(up)){const s=k==='emps'&&i==='0'&&m[k][0]?.mpSoz;m[k][+i]=s?{...x,mpSoz:s}:x;}
+  if(ops.soz){const {mpSoz:o,...x}=m.emps[0];m.emps[0]={...x,mpSoz:sozApply(o,ops.soz)};}
   if(ops.fl){const by=new Map(m.fl.map(f=>[f.id,f]));for(const f of ops.fl.up)by.set(f.id,f);for(const id of ops.fl.rm)by.delete(id);m.fl=ops.fl.order.map(id=>by.get(id)).filter(Boolean);}
   return m;
 }

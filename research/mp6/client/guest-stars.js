@@ -98,7 +98,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   'commercePortal','cargoPortalSet','dealPortal','giftPortal','commerce','commerceConvoys','commerceNew','commerceRareShow','commercePropose','commerceConvoy','commerceLocate','commercePort','convoyToggle','strategicMapToggle',   /* TİCARET-AĞI.0 (Codex) */
   'portPickStep','portPickDone','portPickCancel','portPickToggle','portPickForm','portPickFormAuto','portPickDeal','portPickDealAuto','portPickGift','portPickGiftAuto','hdOn','hdOff',   /* LİMAN-HARİTA-SEÇİM.0: harita liman seçimi yerel görünüm + taslak; karar host'ta */
   'commerceTransit','transitVote','transitCancel','transitAsk','transitRenewBatch','transitRenewAsk','transitExtend','commerceRevoke',   /* TİCARET-SON-EKSİKLER.0: Commerce.transit* / revokePortTransit sarmalayıcıları host komutuna iner */
-  'cultureOpen','cultureTree','cultureNode','cultureAsk','cultureCancel','cultureBuy','cultureModule','cultureSurvey','cultureGroup','culturePick','cultureOp','cultureEdit','portalPref','portalPick','portalPickCancel','portalReview','portalOpen','portalShow','portalAbort','portalGo',   /* KÜLTÜR-V3-ÇEKİRDEK: görünüm + sarmalanan motor çağrıları */
+  'cultureOpen','cultureTree','cultureNode','cultureAsk','cultureCancel','cultureBuy','cultureModule','cultureSurvey','cultureGroup','culturePick','cultureOp','cultureEdit','cultureEditOpen','cultureMore','sozRecord','portalPref','portalPick','portalPickCancel','portalReview','portalOpen','portalShow','portalAbort','portalGo',   /* KÜLTÜR-V3-ÇEKİRDEK: görünüm + sarmalanan motor çağrıları */
   'news','shipmentsNews','noteStashAll','bigEmblemsToggle','relayLinksToggle','dealHelp','dealHelpPick','dealCargoMode',   /* SAHA-ENTEGRE.0: büyük armalar yerel görünüm (kapı engelliyordu) */
   'newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','defenseLayer','defensePage',
   'inboxEmpire','inboxReturn','inboxFederation','deal','dealAdd','dealRm','dealPledgeDays','dealDiscard','dealBack','peace','vsOpen','vsCancel','vsCounter','fedBallot',
@@ -706,7 +706,8 @@ function gate(){
   UI.eventChoiceWaiting=id=>decBusy('eventChoice::'+id);
   UI.fedFoundWaiting=id=>decBusy('fedFoundReply::'+id);
   UI.fedVoteWaiting=(fid,token)=>decBusy('fedVote:'+fid+':'+token);   // BETA-EVENT-UX.0: kart yeniden kurulsa da bekleyen oy görünür
-  DI.gate=function(rec){if(S.on&&rec?.kind==='fedfound'&&decBusy('fedFoundReply::'+rec.note.data))return {ok:false,why:'Karar host yanıtını bekliyor'};if(S.on&&rec&&(rec._mpWait||rec.mp&&decBusy('respond:'+rec.mp+':')))return {ok:false,why:'Karar gönderildi; host yanıtı bekleniyor'};if(S.on&&rec&&rec.mpSq!==undefined){return rec.status==='pending'?{ok:true,why:''}:{ok:false,why:'Teklif sonuçlandı',terminal:true};}
+  UI.contractWaiting=r=>decBusy(sozKey(r));   // KÜLTÜR-V3-KALİTE.2B
+  DI.gate=function(rec){if(S.on&&rec?.kind==='sozlesme'&&rec.status==='pending'&&decBusy(sozKey(rec)))return {ok:false,why:'Karar gönderildi; host yanıtı bekleniyor'};if(S.on&&rec?.kind==='fedfound'&&decBusy('fedFoundReply::'+rec.note.data))return {ok:false,why:'Karar host yanıtını bekliyor'};if(S.on&&rec&&(rec._mpWait||rec.mp&&decBusy('respond:'+rec.mp+':')))return {ok:false,why:'Karar gönderildi; host yanıtı bekleniyor'};if(S.on&&rec&&rec.mpSq!==undefined){return rec.status==='pending'?{ok:true,why:''}:{ok:false,why:'Teklif sonuçlandı',terminal:true};}
     if(S.on&&rec&&rec.mp){if(rec.status!=='pending')return {ok:false,why:'Teklif sonuçlandı',terminal:true};return {ok:true,why:''};}return gate0(rec);};
   DI.resolve=function(id,yes,option,world){
     if(!S.on)return resolve0(id,yes,option,world);
@@ -717,6 +718,7 @@ function gate(){
     else if(rec.mp)c={kind:'respond',offer:rec.mp,action:yes?'accept':'reject'};
     else if(rec.kind==='invite')c={kind:'fedReply',fed:rec.fid,action:yes?'accept':'reject'};
     else if(rec.kind==='fedvote')c={kind:'fedVote',fed:rec.fid,token:String(rec.token),yes:!!yes};
+    else if(rec.kind==='sozlesme'){const [,by,u]=rec.key.split(':').map(Number),rev=+rec.token;c={kind:'cultureOp',op:'yanit',args:[real(by),u,yes?1:0,...(rev?[rev]:[])]};}   // karar öneri numarası + görülen şartla; kayıt yalnız görünüm
     else if(rec.kind==='vassal'){const q=G.emps[rec.fid]?.vassalTalk;if(!q)return {ok:false,why:'Müzakere bulunamadı'};c={kind:'vassalReply',sub:real(rec.fid),id:q.id,round:q.round,action:yes?'accept':'reject'};}
     if(!c)return NOT_MP;
     /* MP.7.4: çift dokunma ikinci komut göndermez — bekleyen karar komut hedefine göre tutulur (ayna kaydı yeniden kursa da) */
@@ -725,9 +727,9 @@ function gate(){
     /* MP.7.4: sonuç host'tan gelene kadar kayıt BEKLİYOR kalır (iyimser "kabul edildi" yok); kart ve gelen kutusu yanıtla güncellenir */
     rec._mpWait=cid;rec.why='Karar host\'a gönderildi — yanıt bekleniyor';
     waits[cid]=res=>{delete rec._mpWait;if((S.decWait.get(dk)||{}).cid===cid)S.decWait.delete(dk);
-      if(res.status==='ok'){rec.status=yes?'accepted':'rejected';rec.finished=G.day;rec.why='';G.inbox=(G.inbox||[]).filter(n=>!(rec.mp&&n.key==='mp71:'+rec.mp)&&n.rec!==rec.id&&!(rec.note&&n.uid===rec.note.uid));}
+      if(res.status==='ok'){rec.status=yes?rec.kind==='sozlesme'?'waiting':'accepted':'rejected';rec.finished=G.day;rec.why='';G.inbox=(G.inbox||[]).filter(n=>!(rec.mp&&n.key==='mp71:'+rec.mp)&&!(rec.kind==='sozlesme'&&n.key===rec.key+':'+rec.token)&&n.rec!==rec.id&&!(rec.note&&n.uid===rec.note.uid));}
       else rec.why='Host reddetti: '+why(res);
-      toast(res.status==='ok'?'Kararın host\'ta uygulandı.':'Host reddetti: '+why(res),res.status!=='ok');try{UI.drawInbox();UI.topbar();if(typeof ArchiveUI!=='undefined'&&ArchiveUI.selected===rec.id&&!doc.getElementById('modal').classList.contains('hidden'))ArchiveUI.record(rec.id);}catch{}};
+      toast(res.status==='ok'?res.extra?.note||'Kararın host\'ta uygulandı.':'Host reddetti: '+why(res),res.status!=='ok');try{UI.drawInbox();UI.topbar();if(typeof ArchiveUI!=='undefined'&&ArchiveUI.selected===rec.id&&!doc.getElementById('modal').classList.contains('hidden'))ArchiveUI.record(rec.id);}catch{}};
     try{UI.drawInbox();}catch{}
     return {ok:true,pending:true};};
 }
@@ -924,7 +926,8 @@ function warAlerts(cards,initialWorld=false){
 }
 /* MP.6.1: MP.3 teklifleri (insan ya da AI → bu oyuncu) gerçek STARS gelen kutusuna 'aideal' kaydı olarak girer.
    Kimlikler aynadaki numaralara çevrilir; kabul/ret DiplomaticInbox.resolve → MP 'respond'. */
-const decKey=c=>c.kind+':'+(c.offer??c.fed??c.from??c.sub??'')+':'+(c.token??c.id??'');
+const sozKey=r=>'soz:'+real(+r.key.split(':')[1])+':'+r.key.split(':')[2];
+const decKey=c=>c.kind==='cultureOp'?'soz:'+c.args[0]+':'+c.args[1]:c.kind+':'+(c.offer??c.fed??c.from??c.sub??'')+':'+(c.token??c.id??'');
 const noteSig=n=>typeof n.key==='string'&&n.key?n.key:n.kind+':'+JSON.stringify(n.data===undefined?null:n.data);
 function personalDecisions(){
  const rows=G.p.decisions?.pending||[],live=rows.filter(n=>n.status==='pending'&&!S.resolvedChoices?.has(n.id));
@@ -968,6 +971,12 @@ function inboxOffers(){
     G.inboxUid=(G.inboxUid||0)+1;const item={kind:'fedvote',data:f.id,ico:'🏛',cls:'sci',pause:false,uid:G.inboxUid,born:Number.isFinite(f.vote.opened)?f.vote.opened:G.day,
       title:'Federasyon oylaması — '+f.name,sub:typeof UI.fedVoteSub==='function'?UI.fedVoteSub(f):(L?L.n:'Karar')+(f.vote.repeal?' — kaldırma':''),key};
     if(!DiplomaticInbox.capture(item))continue;G.inbox.push(item);changed=true;}
+  /* KÜLTÜR-V3-KALİTE.2B: sözleşme kayıtları aynadan (DiplomaticInbox.sync → cultureBoxSync), yanıt bekleyenler için kart; anahtar şart no taşır:
+     kaydırılan kart şart değişince yeniden görünür. Kapanış / imza sonucu host bildirimiyle gelir. */
+  if(typeof cultureOn==='function'&&cultureOn()){cultureBoxSync();
+    for(const r of DiplomaticInbox.state().records){if(r.kind!=='sozlesme'||r.status!=='pending')continue;const key=r.key+':'+r.token;if(S.swiped.has(key)||G.inbox.some(n=>n.key===key))continue;
+      G.inboxUid=(G.inboxUid||0)+1;G.inbox.push({kind:'sozlesme',data:key.slice(4),ico:'❂',cls:'sci',pause:false,uid:G.inboxUid,born:r.born,title:r.name+(+r.token?' şartları değiştirdi: ':' öneriyor: ')+r.title,sub:r.sub,key});changed=true;
+      if(G.inbox.filter(n=>n.kind==='sozlesme').length>=6)break;}}
   /* TİCARET-SON-EKSİKLER.0: oyuncunun oyu beklenen transit talebi için kart (aynadaki host kaydından; karar TİCARET → Liman izinleri) */
   for(const t of (G.commerce&&G.commerce.transit)||[]){if(t.st!=='pending'||t.votes[0]!=='pending')continue;const key='mptransit:'+t.id;if(G.inbox.some(n=>n.key===key))continue;
     G.inboxUid=(G.inboxUid||0)+1;G.inbox.push({kind:'transit',data:t.id,ico:'⚓',cls:'sci',pause:false,uid:G.inboxUid,born:Number.isFinite(t.born)?t.born:G.day,
