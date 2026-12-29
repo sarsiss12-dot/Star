@@ -1425,6 +1425,7 @@ function habitatSiteOk(e, sys, pl){
   if (pl.owner >= 0 || pl.col) return false;
   if (PLANETS[pl.t].k === 'hab') return false;        // yaşanabilir dünyaya gerek yok
   if (PLANETS[pl.t].k === 'ast') return false;
+  if (cultureFirmAt(sys.id, sys.planets.indexOf(pl))) return false;   // KÜLTÜR-V3-KALİTE.3: şirket sahası
   if (sys.owner >= 0 && sys.owner !== e.id) return false;
   const claim = claimOf(sys);
   if (claim >= 0 && claim !== e.id && !e.war[claim]){
@@ -5123,7 +5124,7 @@ const CULTURE_LIVE={
  DH2:'Ültimatom: bir devletten ticaret anlaşmasını bozmasını, transit iznini geri almasını ya da sana transit vermesini istersin. 55 Etki, 120 gün.',
  ET0:'Ticaret Temsilcisi üretilebilir. Yabancı limanda 360 günlük imtiyaz alır: ticaret anlaşmanız olmasa da iki liman arasında sürekli sözleşme yaparsın. Ev sahibine yük başına liman ücreti ödersin. 25 Etki.',
  ET1:'Ticaret Merkezi: imtiyazlı limana heyet yerleşir (200 Mineral, ayda 8 Enerji, en çok iki). Bir ortaktan aldığın malı kendi limanında depolayıp öteki ortağa satarsın; ikisi ayrı onaylar, kazanç fiyat farkından gelir.',
- ET2:'Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir.',
+ ET2:'Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir. Şirketler: yabancı bir sistemde sahibinin izniyle Şirket Madeni kur (üretim henüz açık değil).',
  ET3:'Teslim Teminatı: iki taraf 30\'ar Etki yatırır; kaybolan her konvoy için gönderenin teminatından 10 Etki alıcıya geçer. 6 ay.',
  SH0:'Sızma Gemisi üretilebilir. Sessiz Seyir açıkken filo, rakibin sensör ağına iki sıçramadan yakın değilse görünmez. 25 Enerji, ayda 8 Enerji.',
  SH1:'Dinleme Rölesi: Sızma Gemisi sahipsiz ya da müttefik bir sisteme bırakır; 45 gün boyunca oradan geçen yabancı filoları tarihiyle yazar. 110 Mineral, 40 Alaşım, ayda 6 Enerji.',
@@ -6287,11 +6288,11 @@ function cultureTable(key,T){
   drop(e,w,s){cultureEscBack(e,w);if(T.back)cultureAs(e,w,()=>cultureGain(e,T.n+' iadesi',undefined,T.back));T.fail?.(e,w);cultureSlip(e,w,s||(!T.solo&&w.q.includes(2)?'ret':'bozuk'));},
   free(e,w){cultureEscBack(e,w);cultureSlip(e,w,'bozuk');},   /* teklif eden yok oldu */
   tick(e,w,dt){
-   if(Math.floor(G.day/10)!==Math.floor((G.day-dt)/10))w.p.forEach((id,i)=>{const o=G.emps[id];if(!w.q[i]&&!cultureHuman(o)&&!cultureShort(e,w,id)&&T.agree(e,o,w))cultureAnswer(e,w,i,1);});
+   if(Math.floor(G.day/10)!==Math.floor((G.day-dt)/10))w.p.forEach((id,i)=>{const o=G.emps[id];if(w.q[i]||cultureHuman(o)||cultureShort(e,w,id))return;const ok=T.agree(e,o,w);if(ok||T.deny)cultureAnswer(e,w,i,ok?1:0);});
    if(!e.culture?.ops?.includes(w))return;
    if((w.left-=dt)<=1e-9){cultureOpEnd(e,w);this.drop(e,w,'sure');cultureOpNote(e,w,T.n+' sona erdi',T.solo&&w.q.includes(1)?'Yanıt verenlerin kararı sürüyor.':'Süre doldu, imza tamamlanmadı.');}},
   text:cultureTableText};
- CULTURE_OPS[key]={n:T.n,did:T.n+' gönderildi',d:T.d,node:T.node,adds:true,multi:T.multi,go:T.go,cost:T.cost,none:T.none||'Uygun taraf yok',empty:T.empty,groups:T.groups,opts:T.opts,emp:T.emp,
+ CULTURE_OPS[key]={n:T.n,did:T.n+' gönderildi',d:T.d,node:T.node,panel:T.panel,adds:true,multi:T.multi,go:T.go,cost:T.cost,none:T.none||'Uygun taraf yok',empty:T.empty,groups:T.groups,opts:T.opts,emp:T.emp,
   why(e,a){return T.why(e,a)||(T.envoy&&envoysUsed(e)>=envoyCap(e)?'Boşta elçin yok':null)||(cultureOps(e,key).some(w=>w.p.join()===T.parties(e,a).join()&&JSON.stringify(T.rec(e,a))===JSON.stringify(cultureTableRec(w)))?'Aynı öneri bekliyor':null)||(T.pays?cultureTableShort(e,key,a):null);},
   host:(e,a)=>T.host?.(e,a)||null,
   run(e,a){const p=T.parties(e,a),w=cultureOpAdd(e,{t:key,u:cultureNo(e),p,q:p.map(()=>0),...T.rec(e,a),left:T.days});
@@ -7129,6 +7130,142 @@ CULTURE_OPS.bastir={n:'Sinyal Bastır',did:'Sinyal bastırılıyor',d:'20 gün b
  opts:e=>[...new Set(G.fleets.filter(f=>f.e===e.id&&f.sys>=0&&cultureSilentShip(f)).map(f=>f.sys))].slice(0,16).map(s=>[G.sys[s].name,[s]]),
  why:(e,[s,o,y])=>!cultureBuilt(e,s,'izleme_dizi')?'Çalışan İzleme Dizisi yok':!cultureAlive(G.emps[o])||!e.war?.[o]?'Savaştığın bir devlet seç':!G.sys[y]||!G.fleets.some(f=>f.e===e.id&&f.sys===y&&cultureSilentShip(f))?'Sızma Geminin bulunduğu bir sistem seç':cultureArrayBusy(e),
  run(e,[s,o,y]){cultureOpAdd(e,{t:'bastir',s,y,e:o,left:20});}};
+/* ═══ KÜLTÜR-V3-KALİTE.3 — yabancı sistemde şirket (pilot) ═══
+   Tek tesis tipi: Şirket Madeni. Saha = (sistem, gök cismi); cisim Madencilik İstasyonunun kurulabildiği asteroit kuşağı ya da gaz / buz devidir.
+   Şirket yatırımcının culture.ops listesinde 'sirket' kaydıdır, yalnız imzadan sonra doğar. sys.built, sistem sahibi, structBonus ve gelir ona
+   bakmaz: bu aşamada üretim, pay, vergi ya da kargo YOKTUR (4A).
+     u kuruluş sözleşmesinin numarası (değişmez), i son yenileme sözleşmesi, e izni veren devlet, s / b saha, k tesis tipi, rev imzalanan şart no,
+     m ödenen toplam izin ücreti (Etki), r gelecekteki üretim payı (%; uygulanmaz), left kalan gün, st 0 inşaat bekliyor · 1 inşaatta · 2 kuruldu · 3 arşiv,
+     tot / kal inşaat günü, c ödenen inşaat bedeli, h askı nedeni; arşivde w kapanış nedeni, d günü, left arşivin kalan günü.
+   Aynı sahayı ikinci bir şirket, imzalı izin ya da olağan istasyon alamaz (cultureFirmBody ↔ structPlacementIssue). Fetih şirketi devretmez.
+   İnşaat ortak RemoteConstruction sırasındadır: görev 'firm' = u taşır; bedel yalnız cultureFirmStart'ta bir kez ödenir. */
+const CULTURE_FIRM={k:'maden',n:'Şirket Madeni',ico:'⛏',base:'maden_ist',prod:'Mineral',fees:[20,40,60],cuts:[20,30],years:[5,10],archive:8,keep:360,renew:360,worth:7};
+const CULTURE_FIRM_STATES=['İnşaat bekliyor','İnşaatta','Kuruldu','Arşiv'];
+const CULTURE_FIRM_HALT={el:'Sistem el değiştirdi: yeni sahibinden yeni izin gerekli',bos:'Sistemin sahibi yok: izin askıda',savas:'Savaş: izin askıda',ambargo:'Ambargo ya da ticaret yasağı: izin askıda'};
+const CULTURE_FIRM_END={iptal:'Yatırımcı kapattı',sure:'İzin süresi doldu',el:'Sistem el değiştirdi; inşaat başlamadan izin düştü',saha:'Saha yok oldu',taraf:'İzni veren devlet yok oldu'};
+const CULTURE_FIRM_IDLE='İşletme henüz açık değil: üretim, gelir ve pay yok.';
+const cultureFirmBodyKind=p=>!!p&&!p.shattered&&STRUCTS[CULTURE_FIRM.base].on.includes(PLANETS[p.t]?.k);
+const cultureFirms=(e,all)=>{const l=cultureOps(e,'sirket');return all?l:l.length?l.filter(w=>w.st<3):l;};
+const cultureFirm=(e,u)=>cultureFirms(e).find(w=>w.u===u);
+/* Sahadaki açık şirket ya da imzalı izin: {by, u} */
+function cultureFirmAt(sid,b){
+ if(!cultureOn())return null;
+ for(const e of G.emps)if(e.culture?.ops)for(const w of e.culture.ops)if(w.t==='sirket'&&w.s===sid&&w.b===b&&w.st<3)return {by:e.id,u:w.u};
+ const r=cultureMirror()&&G.p?.mpFirms?.find(r=>r.s===sid&&r.b===b);return r?{by:r.by,u:r.u}:null;
+}
+/* Olağan istasyon için uygun cisim kaldı mı (structPlacementIssue) */
+const cultureFirmFull=sys=>cultureOn()&&sys.planets.every((p,i)=>!STRUCTS[CULTURE_FIRM.base].on.includes(PLANETS[p.t].k)||!!cultureFirmAt(sys.id,i));
+/* Saha boş mu: ne koloni / habitat, ne şirket; olağan istasyon kuruluysa ya da inşaattaysa sistemdeki uygun cisimlerden biri onundur */
+function cultureFirmBody(sys,b){
+ const p=sys?.planets[b],K=CULTURE_FIRM.base;
+ if(!cultureFirmBodyKind(p))return 'Saha asteroit kuşağı ya da gaz / buz devi olmalı';
+ if(p.col||p.owner>=0||p.hab)return 'Sahada koloni ya da habitat var';
+ if(cultureFirmAt(sys.id,b))return 'Saha başka bir şirket izninde';
+ if((sys.built?.[K]!==undefined||sys.work?.some(w=>w.key===K))&&!sys.planets.some((x,i)=>i!==b&&cultureFirmBodyKind(x)&&!cultureFirmAt(sys.id,i)))return 'Sahada olağan '+STRUCTS[K].n+' var';
+ return cultureMirror()||!G.emps.some(e=>e.culture?.work?.some(w=>w.s===sys.id&&w.p===b))?null:'Sahada habitat projesi sürüyor';
+}
+const cultureFirmPlace=(s,b)=>G.sys[s].name+' · '+(G.sys[s].planets[b]?.name||'saha '+(b+1));
+/* İzin neden işlemiyor; boşsa açık. Kendi sisteminde izin gerekmez. */
+function cultureFirmHalt(e,w){
+ const s=G.sys[w.s];if(s.owner===e.id)return '';if(s.owner!==w.e)return s.owner<0?'bos':'el';
+ const g=Commerce.pairBlock(e,G.emps[w.e],true)?.[0];return !g?'':g==='atWar'?'savas':'ambargo';
+}
+/* Kuruluş (c yok) ya da kendi sahandaki açık şirketin yeni izni (c = şirket no) */
+const cultureFirmMine=(e,s,b)=>cultureFirms(e).find(w=>w.s===s&&w.b===b);
+const cultureFirmNew=(e,w)=>w.e!==G.sys[w.s].owner||w.left<=CULTURE_FIRM.renew;
+function cultureFirmDeal(e,s,b){
+ const y=G.sys[s],o=G.emps[y?.owner],f=y&&cultureFirmMine(e,s,b);
+ if(!y||!y.surv.includes(e.id))return 'Taradığın bir sistem seç';
+ if(y.owner<0)return 'Sahipsiz sistemde izin verecek devlet yok';
+ if(y.owner===e.id)return 'Kendi sisteminde izin gerekmez; olağan istasyon kur';
+ if(!cultureKnows(e,y.owner))return 'Sistemin sahibini tanımıyorsun';
+ if(f)return cultureFirmNew(e,f)?null:'Bu sahada açık iznin var; yenileme son '+CULTURE_FIRM.renew+' günde açılır';
+ return cultureFirmBody(y,b)||(cultureWar(e.id,o.id)?'Sistemin sahibiyle savaştasın':null);
+}
+const cultureFirmTerms=w=>'izin ücreti '+w.m+' Etki (imzada bir kez, iade edilmez) · '+w.y+' yıl · gelecekteki üretim payı %'+w.r+' (bu aşamada uygulanmaz)';
+const cultureFirmSay=w=>cultureFirmPlace(w.s,w.b)+' · '+(w.c===undefined?'':'izin yenileme · ')+CULTURE_FIRM.n+' · '+cultureFirmTerms(w);
+/* AI ev sahibi: olağan imtiyaz eşiği (ilişki, güven) + ücret sahanın yıllık bedelini karşılamalı. Geçici ölçü: yılda bir aylık istasyon üretimi
+   (7 Mineral; ölçüm research/kultur-v3-kalite3/ai-kabul.cjs). Gelecekteki pay uygulanmadığından hesaba katılmaz. */
+function cultureFirmWorth(e,o,w){
+ if(!((o.rel[e.id]||0)>=0&&trustOf(o,e.id)>embargoThreshold(o)))return false;
+ return aiWithPreservedPowerCache(()=>{const v=evalOffer(o,cultureOffer(e,o,[{t:'res',r:'etk',v:w.m}],[{t:'res',r:'min',v:CULTURE_FIRM.worth*w.y}]));return !v.hardLock&&v.net>0;});
+}
+cultureTable('sirket_izin',{terms:['m','r','y'],tx:'own',deny:true,panel:true,n:'Şirket İzni',node:'ET2',days:60,cost:{},quiet:true,none:'Açık başvurun yok',
+ d:'Yabancı bir sistemdeki asteroit kuşağına ya da gaz devine Şirket Madeni kurmak için sahibinden izin iste. Başvuru Ekonomi → Şirketler ekranından ya da sistem panelinden yapılır.',
+ groups:e=>cultureOps(e,'sirket_izin').map(w=>['',[w.s,w.b]]),opts:()=>CULTURE_FIRM.years.flatMap(y=>CULTURE_FIRM.cuts.flatMap(r=>CULTURE_FIRM.fees.map(m=>[m+' Etki · %'+r+' pay · '+y+' yıl',[m,r,y]]))),
+ parties:(e,[s])=>[G.sys[s].owner],
+ rec(e,[s,b,m,r,y]){const f=cultureFirmMine(e,s,b);return {s,b,m,r,y,...(f?{c:f.u}:{})};},
+ v:(w,x)=>w.p.length===1&&x.planet(w.s,w.b)&&CULTURE_FIRM.fees.includes(w.m)&&CULTURE_FIRM.cuts.includes(w.r)&&CULTURE_FIRM.years.includes(w.y)&&(w.c===undefined||x.int(w.c)),
+ say:(e,w)=>cultureFirmSay(w),
+ ask:(e,w)=>cultureFirmSay(w)+'. Sistem senin kalır, tesis '+e.name+' devletinin olur. Geçiş ya da filo hakkı vermez. '+CULTURE_FIRM_IDLE,
+ why:(e,[s,b,m,r,y])=>cultureFirmDeal(e,s,b)||(CULTURE_FIRM.fees.includes(m)&&CULTURE_FIRM.cuts.includes(r)&&CULTURE_FIRM.years.includes(y)?null:'Geçerli bir ücret, pay ve süre seç')||
+  (cultureOps(e,'sirket_izin').some(w=>w.s===s&&w.b===b)?'Bu saha için başvurun açık; şartını değiştirebilirsin':null),
+ host:(e,[s])=>Commerce.pairGate(e,G.emps[G.sys[s].owner],true),
+ lost(e,w){const o=G.sys[w.s].owner,f=w.c!==undefined&&cultureFirm(e,w.c);return o!==w.p[0]?'Sistem el değiştirdi.':w.c!==undefined?f&&f.s===w.s&&f.b===w.b?Commerce.pairGate(e,G.emps[o],true)||'':'Yenilenecek şirket artık yok.':cultureFirmBody(G.sys[w.s],w.b)||Commerce.pairGate(e,G.emps[o],true)||'';},
+ pays:(e,w)=>[{from:e.id,to:w.p[0],r:'etk',v:w.m}],
+ agree:cultureFirmWorth,
+ sign(e,w){
+  const f=w.c!==undefined&&cultureFirm(e,w.c),t={e:w.p[0],r:w.r,left:w.y*360,...(w.rev?{rev:w.rev}:{})};
+  if(f){Object.assign(f,t,{m:f.m+w.m,i:w.u});if(!w.rev)delete f.rev;delete f.h;return null;}
+  cultureOpAdd(e,{t:'sirket',u:w.u,s:w.s,b:w.b,k:CULTURE_FIRM.k,st:0,m:w.m,...t});return null;}});
+/* Kart sistemi açar; uzak insana mp-core'un cultureNote sarmalayıcısı bildirir */
+function cultureFirmNote(o,e,w,title,sub){ if(cultureAlive(o)&&cultureHuman(o))cultureNote(o,'sirket:'+e.id+':'+w.s+':'+w.u+':'+Math.floor(G.day),title,sub); }
+const cultureFirmBoth=(e,w,title,sub)=>{for(const o of new Set([e,G.emps[w.e]]))cultureFirmNote(o,e,w,title,o===e?sub:'Yatırımcı: '+e.name+'. '+sub);};
+/* Kapanış: hak düşer, ödenmiş ücret ve bedel geri gelmez (kayıp arşivde durur), saha boşalır */
+function cultureFirmClose(e,w,why){
+ const was=w.st;w.st=3;w.w=why;w.d=Math.floor(G.day);w.left=CULTURE_FIRM.keep;delete w.h;delete w.tot;delete w.kal;
+ RemoteConstruction.firmDrop(e,w.u,CULTURE_FIRM_END[why]);
+ const old=cultureFirms(e,true).filter(x=>x.st===3);for(const x of old.slice(0,Math.max(0,old.length-CULTURE_FIRM.archive)))cultureOpEnd(e,x);
+ cultureFirmBoth(e,w,'Şirket kapandı: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_END[why]+'. '+(was===2?'Tesis söküldü; ':was===1?'Yarım inşaat bırakıldı; ':'')+'ödenen izin ücreti ve bedel geri gelmez.');
+}
+CULTURE_JOBS.sirket={n:'Şirket',node:'ET2',
+ v:(w,x)=>x.int(w.u)&&x.emp(w.e)&&x.planet(w.s,w.b)&&w.k===CULTURE_FIRM.k&&[0,1,2,3].includes(w.st)&&x.int(w.m)&&w.m>0&&CULTURE_FIRM.cuts.includes(w.r)&&x.num(w.left)&&
+  (w.i===undefined||x.int(w.i))&&(w.rev===undefined||x.int(w.rev)&&w.rev>0&&w.rev<=CULTURE_REVS)&&(w.h===undefined||w.st<3&&Object.hasOwn(CULTURE_FIRM_HALT,w.h))&&
+  (w.st===1)===(w.tot!==undefined)&&(w.st===1?x.num(w.tot,3600)&&w.tot>0&&x.num(w.kal,w.tot)&&w.kal>0:w.kal===undefined)&&
+  (w.c===undefined?w.st===0||w.st===3:w.st>0&&!!w.c&&typeof w.c==='object'&&Object.entries(w.c).every(([r,v])=>Object.hasOwn(RES,r)&&x.num(v)))&&
+  (w.st===3?Object.hasOwn(CULTURE_FIRM_END,w.w)&&x.int(w.d):w.w===undefined&&w.d===undefined),
+ free(e,w){if(w.st<3)cultureFirmNote(G.emps[w.e],e,w,'Şirket kapandı: '+cultureFirmPlace(w.s,w.b),e.name+' yok oldu; saha boşaldı.');},
+ tick(e,w,dt){
+  if(w.st===3||G.sys[w.s].owner!==e.id)w.left-=dt;   /* saha kendi toprağındaysa izin süresi işlemez */
+  if(w.st===3){if(w.left<=1e-9)cultureOpEnd(e,w);return;}
+  const p=G.sys[w.s].planets[w.b],h=cultureFirmHalt(e,w);
+  if(!cultureFirmBodyKind(p)){cultureFirmClose(e,w,'saha');return;}
+  if(w.st===0&&(h==='el'||h==='bos'||G.sys[w.s].owner===e.id)){cultureFirmClose(e,w,cultureAlive(G.emps[w.e])?'el':'taraf');return;}   /* eski izin yeni egemende geçmez */
+  if(w.left<=1e-9){cultureFirmClose(e,w,'sure');return;}
+  if(h!==(w.h||'')){
+   if(h){w.h=h;RemoteConstruction.firmPause(e,w.u,CULTURE_FIRM_HALT[h]);}else delete w.h;
+   cultureFirmBoth(e,w,(h?'Şirket askıda: ':'Şirket izni yeniden açık: ')+cultureFirmPlace(w.s,w.b),h?CULTURE_FIRM_HALT[h]+'.':CULTURE_FIRM_STATES[w.st]+'.');}
+  if(w.st!==1||h||G.sys[w.s].cr>0)return;
+  if((w.kal-=dt)>1e-9)return;
+  w.st=2;delete w.tot;delete w.kal;RemoteConstruction.firmDone(e,w.u);
+  cultureFirmBoth(e,w,CULTURE_FIRM.n+' kuruldu: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_IDLE);}};
+/* İnşaat kapısı ve başlangıcı: RemoteConstruction 'firm' görevinde structPlacementIssue / startStruct yerine bunları çağırır */
+function cultureFirmBuildIssue(e,u){
+ const w=cultureFirm(e,u);if(!w)return 'Şirket izni artık yok';if(w.st)return w.st===1?'İnşaat sürüyor':'Tesis zaten kuruldu';
+ const h=cultureMirror()?w.h:cultureFirmHalt(e,w);return h?CULTURE_FIRM_HALT[h]:G.sys[w.s].cr>0?'Yörüngede çatışma sürüyor':null;
+}
+const cultureFirmCost=e=>structCost(e,CULTURE_FIRM.base),cultureFirmDays=e=>Math.max(1,Math.round(STRUCTS[CULTURE_FIRM.base].ay*30/(1+(e.mods.buildMul||0))));
+function cultureFirmStart(e,u,f){
+ const w=cultureFirm(e,u);if(cultureFirmBuildIssue(e,u)||f.sys!==w.s||f.mv||f.combat||f.building!==undefined)return false;
+ const sh=f.ships.find(x=>x.c==='ins'&&x.busy===undefined),cost=cultureProjectCost(cultureFirmCost(e),f);if(!sh||missingStock(e,cost))return false;
+ cultureAs(e,w,()=>culturePay(e,cost,CULTURE_FIRM.n+' inşaatı',w.s));cultureModuleUse(f);
+ w.c=cost;w.st=1;w.tot=w.kal=cultureFirmDays(e);sh.busy=w.s;f.building=w.s;return true;
+}
+CULTURE_OPS.sirket_kur={n:'Şirket Madeni Kur',did:'İnşaat işi verildi',node:null,cost:{},
+ why(e,[u]){return cultureFirmBuildIssue(e,u)||(RemoteConstruction.firmTask(e,u)?'Bu tesisin inşaat işi zaten var':null);},
+ host(e,[u]){const w=cultureFirm(e,u),q=RemoteConstruction.autoPick(e,w.s,CULTURE_FIRM.base,{queue:true,firm:u});return q.ok?null:q.why;},
+ run(e,[u]){const w=cultureFirm(e,u),r=RemoteConstruction.autoOrder(e,w.s,CULTURE_FIRM.base,{queue:true,firm:u});return !r.ok?'İş verilemedi: '+r.why:r.queued?CULTURE_FIRM.n+' sıraya alındı: '+r.task.why:CULTURE_FIRM.n+': gemi atandı'+(r.eta>0?', ~'+Math.ceil(r.eta)+' gün':'');}};
+CULTURE_OPS.sirket_kapat={n:'Şirketi Kapat',did:'Şirket kapandı',node:null,cost:{},why:(e,[u])=>cultureFirm(e,u)?null:'Açık şirket yok',run(e,[u]){const w=cultureFirm(e,u);cultureAs(e,w,()=>cultureFirmClose(e,w,'iptal'));}};
+/* e'nin gördüğü yabancı şirketler. Ev sahibi (ya da izni vermiş devlet) bütün kaydı görür; üçüncü devlet yalnız gördüğü sistemdeki inşaatı ve tesisi:
+   izin, ücret, pay, süre ve inşaat işi ona gitmez. sees(sistem no) o devletin görünürlüğüdür. */
+function cultureFirmRows(e,sees){
+ if(!cultureOn()||!e)return CULTURE_NONE;if(cultureMirror())return e.mpFirms||CULTURE_NONE;
+ const out=[];
+ for(const x of G.emps)if(x!==e)for(const w of cultureFirms(x)){
+  if(G.sys[w.s].owner===e.id||w.e===e.id)out.push({by:x.id,u:w.u,s:w.s,b:w.b,k:w.k,st:w.st,m:w.m,r:w.r,end:Math.round((G.day+w.left)*100)/100,...(w.h?{h:w.h}:{})});
+  else if(w.st&&sees(w.s)&&G.sys[w.s].surv.includes(e.id))out.push({by:cultureKnows(e,x.id)?x.id:-1,s:w.s,b:w.b,k:w.k,st:w.st});}
+ return out.sort((a,b)=>a.s-b.s||a.b-b.b);
+}
 /* ═══ KÜLTÜR-V3-BOYUTSAL.2 (BB4) — kalıcı portal ═══
    G.portals = [{id,a,b,d}]: sahipsiz, kapanmaz, iki yönlü; a<b, id = sıra (silinmediği için sabit), d = açılış günü. Liste yalnız ilk portalda yazılır.
    sys.lanes, yıldız kapıları, warp ve boyutsal sevkiyat bu listeyi okumaz: otomatik rota, konvoy, ikmal ve AI portal kullanmaz (P3).

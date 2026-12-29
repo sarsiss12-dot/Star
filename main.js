@@ -6129,7 +6129,8 @@ function structPlacementIssue(e,sys,key,claimAt){
   if(claim>=0&&claim!==e.id&&!e.war[claim])return 'Başka bir devletin geçerli hak iddiası var';
   if(S.on.includes('sys')||S.on.includes('any'))return null;
   if(S.on.includes('star'))return sys.star.ozel?'Bu yıldız türü yapıya uygun değil':null;
-  return sys.planets.some(p=>S.on.includes(PLANETS[p.t].k))?null:'Bu sistemde uygun gezegen türü yok';
+  if(!sys.planets.some(p=>S.on.includes(PLANETS[p.t].k)))return 'Bu sistemde uygun gezegen türü yok';
+  return key==='maden_ist'&&cultureFirmFull(sys)?'Uygun gök cismi yabancı şirket sahası':null;   /* KÜLTÜR-V3-KALİTE.3 */
 }
 function structAllowed(e,sys,key,claimAt){
   return !structPlacementIssue(e,sys,key,claimAt);
@@ -6322,6 +6323,7 @@ function structTick(dt){
       const released=builders?.get(sys.id);
       if(!released)continue;
       for (const f of released){
+        if(typeof RemoteConstruction!=='undefined'&&RemoteConstruction.firmBusy(f))continue;   /* KÜLTÜR-V3-KALİTE.3: şirket inşaatını kendi kaydı bitirir */
         delete f.building;
         for (const sh of f.ships) if (sh.busy === sys.id) delete sh.busy;
         const e2 = G.emps[f.e];

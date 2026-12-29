@@ -167,7 +167,7 @@ const ArchiveUI = {
     return `<div class="ph">İNŞAAT İŞLERİ</div><div class="mini">Yeni yapı için haritada sisteme dokun; boştaki gemi kendiliğinden gider.</div>`+
       (rows.length?rows.map(t=>UI.buildJobHtml(t)).join(''):'<div class="mini">Bu geminin işi yok.</div>')+
       (wait.length?`<div class="ph">BEKLEME SIRASI · ${wait.length}</div>`+wait.map(t=>UI.buildJobHtml(t)).join(''):'')+
-      history.map(t=>`<div class="mini">${esc(t.systemName)} · ${esc(STRUCTS[t.key].n)} — ${esc(RemoteConstruction.labels[t.state])}: ${esc(t.why)}</div>`).join('');
+      history.map(t=>`<div class="mini">${esc(t.systemName)} · ${esc(RemoteConstruction.name(t))} — ${esc(RemoteConstruction.labels[t.state])}: ${esc(t.why)}</div>`).join('');
   },
   act(a,x){
     if(!['news','newsContext','newsReturn','diplomaticInbox','newsDetail','newsEmpire','newsLocation','newsPin','newsUnread','newsPinned','newsReadAll','archiveMore','diplomaticRecord','inboxEmpire','remoteCancel','inboxReturn','inboxFederation','shipmentsNews','sozRecord'].includes(a))return false;

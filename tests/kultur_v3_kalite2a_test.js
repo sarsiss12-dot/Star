@@ -73,7 +73,7 @@ test('T4b · taraf kapsamlı işlem (tx own) yalnız taraflara, günlüğe ve ek
   const a=lease(SHIP,A,5),b=lease(SHIP2,C,5);must('heyet',a.u);yes(A);b.left=50;must('kira_yenile',b.u,0,10);yes(C);
   let row;for(const r of ['yiy','min','ala','ene','tuk'])row=row||(x=>x&&[r,...x[1]])(cultureBrokerRows(E,[a.u,b.u,r])[0]);must('araci_oner',a.u,b.u,...row);yes(A);yes(C);
   if(!executeDeal(deal(A,'min',5,'ene',5,0,3,3)))throw Error('sözleşme');must('teminat_oner',G.commerce.contracts[0].id);yes(A);return [L,Object.entries(CULTURE_TABLES).filter(([,T])=>T.tx==='own').map(([k])=>k).sort()];})()`);
- for(const k of ['araci_oner','heyet','kira_yenile','teminat_oner','temsil'])assert.equal(o[0][k],true,k+' '+JSON.stringify(o[0]));assert.deepEqual(o[1],['araci_oner','guvence_oner','heyet','kira_yenile','teminat_oner','temsil']);
+ for(const k of ['araci_oner','heyet','kira_yenile','teminat_oner','temsil'])assert.equal(o[0][k],true,k+' '+JSON.stringify(o[0]));assert.deepEqual(o[1],['araci_oner','guvence_oner','heyet','kira_yenile','sirket_izin','teminat_oner','temsil']);   /* sirket_izin: kapsamı kultur_v3_kalite3_test.js Ş15 */
 });
 test('T5 · imza anında yeniden doğrulama: koşulu bozulan öneri imzalanmaz; son imzada vazgeçen AI\'nın onayı düşer, payı döner, öneri açık kalır',()=>{
  const o=J(dip('D1','DA1'),`(()=>{const out={};must('guvence_oner',1,2);yes(1);A.war[2]=B.war[1]=true;out.savas=same(()=>yes(2));A.war={};B.war={};A.res.etk=10;const r=yes(2);out.teminat=[r.text,B.res.etk,A.res.etk,son()];A.res.etk=500;

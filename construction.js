@@ -12,6 +12,22 @@ const RemoteConstruction = {
   pool(e){return (this.state().pool||[]).filter(t=>t.empire===e.id);},
   jobs(e){const st=this.state();return [...Object.values(st.queues).flat().filter(t=>t.empire===e.id),...this.pool(e)];},
   builders(e){return G.fleets.filter(f=>f.e===e.id&&f.ships.some(sh=>sh.c==='ins'));},
+  /* KÜLTÜR-V3-KALİTE.3 — şirket işi: görev `firm` (şirket no) taşır, `key` bedel / süre tabanıdır. Yer kapısı ve ödeme economy.js cultureFirm*'da; gemi, rota ve
+     sıra kuralları olağan işle aynıdır. İlerleme şirket kaydındadır: başlamış tesis gemi kaybında da sürer. */
+  issue(e,s,key,firm){return firm===undefined?structPlacementIssue(e,s,key):cultureFirmBuildIssue(e,firm);},
+  same:(t,e,sid,key,firm)=>t.system===sid&&t.key===key&&t.firm===firm&&(firm===undefined||t.empire===e.id),
+  name(t){return t.firm===undefined?STRUCTS[t.key].n:CULTURE_FIRM.n;},
+  firmTask(e,u){return this.jobs(e).find(t=>t.firm===u);},
+  firmBusy(f){const t=this.tasks(f)[0];return !!t&&t.firm!==undefined&&t.state==='building';},
+  free(f,sid){if(!f||f.building!==sid)return;delete f.building;for(const s of f.ships)if(s.busy===sid)delete s.busy;},
+  firmEnd(e,u,state,why){
+    const t=this.firmTask(e,u);if(!t)return;const f=t.fleet<0?null:G.fleets.find(f=>f.id===t.fleet);
+    if(t.state==='building')this.free(f,t.system);else if(f&&t.state==='travel'&&this.tasks(f)[0]===t)f.path=f.mv?[f.mv.to]:[];
+    this.finish(f,t,state,why);
+  },
+  firmDone(e,u){this.firmEnd(e,u,'done','Tesis kuruldu; işletme henüz açık değil');},
+  firmDrop(e,u,why){const t=this.firmTask(e,u);this.firmEnd(e,u,'cancelled',why+(t?.state==='building'?'; ödenen bedel geri gelmez':'; kaynak harcanmadı'));},
+  firmPause(e,u,why){const t=this.firmTask(e,u);if(t?.state==='building')this.firmEnd(e,u,'cancelled',why+'; gemi serbest, ödenmiş inşaat izin açılınca kaldığı yerden sürer');},
   known(e,s){return s&&(e.id===0?pSeen(s):s.seen.includes(e.id));},
   route(e,f,s,from){
     const ctx=explorationContext(e);
@@ -19,23 +35,23 @@ const RemoteConstruction = {
     ctx.frontier=new Set(ctx.known);const probe={...f,sys:from,mv:null};
     return explorationPath(explorationGraph(e,probe,ctx),s.id);
   },
-  gate(f,sid,key,{route=true,from}={}){
-    const e=f&&G.emps[f.e],s=G.sys[sid],info=STRUCTS[key]?.deposit&&typeof strategicStructInfo==='function'?strategicStructInfo(e,key):null,no=why=>({ok:false,why,...(info?{info}:{})});
+  gate(f,sid,key,{route=true,from,firm}={}){
+    const e=f&&G.emps[f.e],s=G.sys[sid],info=firm===undefined&&STRUCTS[key]?.deposit&&typeof strategicStructInfo==='function'?strategicStructInfo(e,key):null,no=why=>({ok:false,why,...(info?{info}:{})});
     if(!f||!G.fleets.includes(f)||!e||e.dead||!f.ships.some(sh=>sh.c==='ins'))return no('Geçerli inşaat gemisi yok');
     if(!this.known(e,s))return no('Hedef keşfedilmedi');
-    const placement=structPlacementIssue(e,s,key);
+    const placement=this.issue(e,s,key,firm);
     if(placement)return no(placement);
-    if(key!=='notron_kale'&&(Object.values(this.state().queues).flat().some(t=>t.system===sid&&t.key===key&&t.state!=='building')||this.pool(e).some(t=>t.system===sid&&t.key===key)))return no('Bu yapı için zaten bir görev var');
+    if(key!=='notron_kale'&&(Object.values(this.state().queues).flat().some(t=>this.same(t,e,sid,key,firm)&&t.state!=='building')||this.pool(e).some(t=>this.same(t,e,sid,key,firm))))return no('Bu yapı için zaten bir görev var');
     const cost=cultureProjectCost(structCost(e,key),f),afford=Object.keys(cost).every(k=>(e.res[k]||0)>=cost[k]);
     if(!afford)return no('Kaynaklar yetersiz');
     const start=from??(f.mv?f.mv.to:f.sys),path=route?this.route(e,f,s,start):null;
     if(route&&!path)return no('Güvenli, ikmalli ve erişilebilir rota yok');
-    const plan=route&&cultureFeasibility(e,f,s,key,path),note=[info,plan].filter(Boolean).join(' · ');
+    const plan=route&&firm===undefined&&cultureFeasibility(e,f,s,key,path),note=[info,plan].filter(Boolean).join(' · ');
     return {ok:true,cost,path,why:'Kaynaklar varışta, inşaat başladığında harcanır',...(note?{info:note}:{})};
   },
-  enqueue(f,sid,key){
+  enqueue(f,sid,key,firm){
     const st=this.state(),list=this.tasks(f);if(list.length>=this.queueLimit)return {ok:false,why:'Gemi başına en çok 16 görev'};
-    const last=list.at(-1),from=last?.system??(f.mv?f.mv.to:f.sys),q=this.gate(f,sid,key,{from});if(!q.ok)return q;
+    const last=list.at(-1),from=last?.system??(f.mv?f.mv.to:f.sys),q=this.gate(f,sid,key,{from,firm});if(!q.ok)return q;
     const t={id:st.next++,fleet:f.id,empire:f.e,system:sid,systemName:String(G.sys[sid].name).slice(0,120),key,state:'queued',born:G.day,attempts:0,next:G.day,why:'Sırada; kaynaklar henüz harcanmadı'};
     (st.queues[f.id]||(st.queues[f.id]=[])).push(t);st.metrics.ordered++;if(G.emps[f.e].ai){st.metrics.aiOrdered++;if(!st.aiBuilders.includes(f.id))st.aiBuilders.push(f.id);if(st.aiBuilders.length>1024)st.aiBuilders.shift();}
     return {ok:true,task:t};
@@ -52,8 +68,8 @@ const RemoteConstruction = {
     st.history.push(t);if(st.history.length>this.historyLimit)st.history.shift();
     if(state==='done'){st.metrics.completed++;if(G.emps[t.empire]?.ai)st.metrics.aiCompleted++;}
     if(state==='failed'||state==='lost')st.metrics.failed++;
-    if(G.emps[t.empire]?.ai===false){if(t.empire===0)say('İnşaat görevi · '+STRUCTS[t.key].n+' · '+t.systemName+' — '+why,state==='done'?'win':'');
-      recordNews({category:'construction',scope:'player',empires:[t.empire],system:t.system,key:'construction:'+t.id,title:STRUCTS[t.key].n+' — '+this.labels[state],text:why});}
+    if(G.emps[t.empire]?.ai===false){if(t.empire===0)say('İnşaat görevi · '+this.name(t)+' · '+t.systemName+' — '+why,state==='done'?'win':'');
+      recordNews({category:'construction',scope:'player',empires:[t.empire],system:t.system,key:'construction:'+t.id,title:this.name(t)+' — '+this.labels[state],text:why});}
   },
   completed(sys,w){
     const st=this.state(),t=Object.values(st.queues).flat().find(t=>t.id===w.remoteTask),f=t&&G.fleets.find(f=>f.id===t.fleet);
@@ -75,41 +91,42 @@ const RemoteConstruction = {
      boşta gemi yokken istek bekleme sırasına (`pool`) alınır. */
   idle(f){return !cultureWorkAt(G.emps[f.e],f.sys)&&!this.tasks(f).length&&!f.mv&&!f.path.length&&!f.combat&&f.building===undefined&&!f.ships.some(s=>s.busy!==undefined);},
   eta(e,f,sid,from){const ctx=explorationContext(e);ctx.frontier=new Set(ctx.known);const c=explorationGraph(e,{...f,sys:from,mv:null},ctx).cost[sid];return Number.isFinite(c)?c:null;},
-  nearest(e,sid,key,ships){
+  nearest(e,sid,key,ships,firm){
     let best=null,blocked=0,first='';
     for(const f of ships){
-      const q=this.gate(f,sid,key);if(!q.ok){blocked++;first=first||q.why;continue;}
+      const q=this.gate(f,sid,key,{firm});if(!q.ok){blocked++;first=first||q.why;continue;}
       const eta=f.sys===sid?0:this.eta(e,f,sid,f.sys);if(eta===null){blocked++;continue;}
       if(!best||eta<best.eta||eta===best.eta&&f.id<best.fleet.id)best={fleet:f,eta,cost:q.cost,hops:q.path.length,...(q.info?{info:q.info}:{})};
     }
     return {best,blocked,why:first||'Güvenli, ikmalli ve erişilebilir rota yok'};
   },
-  autoPick(e,sid,key,{queue=false}={}){
+  autoPick(e,sid,key,{queue=false,firm}={}){
     const no=(why,x={})=>({ok:false,why,...x}),s=G.sys[sid];
     if(!e||e.dead||!this.known(e,s))return no('Hedef keşfedilmedi');
-    const placement=structPlacementIssue(e,s,key);
+    const placement=this.issue(e,s,key,firm);
     if(placement)return no(placement);
-    if(key!=='notron_kale'&&this.jobs(e).some(t=>t.system===sid&&t.key===key))return no('Bu yapı için zaten bir görev veya süren inşaat var');
+    if(key!=='notron_kale'&&this.jobs(e).some(t=>this.same(t,e,sid,key,firm)))return no('Bu yapı için zaten bir görev veya süren inşaat var');
     const ships=this.builders(e),idle=ships.filter(f=>this.idle(f)),busy=ships.length-idle.length;
     if(!ships.length&&!queue)return no('İnşaat gemisi gerekli',{noShips:true});
-    const {best,blocked,why}=this.nearest(e,sid,key,idle);
+    const {best,blocked,why}=this.nearest(e,sid,key,idle,firm);
     if(best)return {ok:true,...best,queued:false,busy,blocked};
-    if(ships.length&&!busy)return no(why,{busy,blocked,canQueue:false});
+    if(ships.length&&!busy&&firm===undefined)return no(why,{busy,blocked,canQueue:false});
     if(!queue)return no(blocked?why:'Bütün inşaat gemileri meşgul — istersen kuyruğa ekle',{busy,blocked,canQueue:true});
     const cost=structCost(e,key),short=missingStock(e,cost);
     if(short)return no(RES[short].n+' yetersiz',{busy,blocked});
     if(this.pool(e).length>=this.poolLimit)return no('En çok '+this.poolLimit+' iş sırada bekleyebilir',{busy,blocked});
-    return {ok:true,fleet:null,eta:null,cost,queued:true,busy,blocked,noShips:!ships.length};
+    return {ok:true,fleet:null,eta:null,cost,queued:true,busy,blocked,noShips:!ships.length,...(firm!==undefined&&blocked&&!busy?{wait:why}:{})};
   },
   waitWhy(e){return this.builders(e).length?'Boş inşaat gemisi bekleniyor; kaynak harcanmadı':'İnşaat gemisi yok — tersanede İNŞ üret; iş sırada bekler';},
   autoOrder(e,sid,key,opts={}){
     const p=this.autoPick(e,sid,key,opts);if(!p.ok)return p;
     if(!p.fleet){
-      const st=this.state(),t={id:st.next++,fleet:-1,empire:e.id,system:sid,systemName:String(G.sys[sid].name).slice(0,120),key,state:'queued',born:G.day,attempts:0,next:G.day,why:this.waitWhy(e),auto:true};
+      const st=this.state(),t={id:st.next++,fleet:-1,empire:e.id,system:sid,systemName:String(G.sys[sid].name).slice(0,120),key,state:'queued',born:G.day,attempts:0,next:G.day,why:p.wait?p.wait+'; sırada bekliyor':this.waitWhy(e),auto:true,...(opts.firm===undefined?{}:{firm:opts.firm})};
       (st.pool||(st.pool=[])).push(t);st.metrics.ordered++;return {ok:true,task:t,fleet:-1,eta:null,queued:true,cost:p.cost};
     }
-    const r=this.enqueue(p.fleet,sid,key);if(!r.ok)return r;
-    r.task.auto=true;if(Number.isFinite(p.eta))r.task.eta=Math.round(p.eta*10)/10;
+    const r=this.enqueue(p.fleet,sid,key,opts.firm);if(!r.ok)return r;
+    r.task.auto=true;if(opts.firm!==undefined)r.task.firm=opts.firm;   /* alan sırası restore() ile aynı */
+    if(Number.isFinite(p.eta))r.task.eta=Math.round(p.eta*10)/10;
     return {ok:true,task:r.task,fleet:p.fleet.id,eta:p.eta,queued:false,cost:p.cost};
   },
   /* Bekleyen işler sırayla dener: her iş en erken varacak boş gemiye gider; engelli iş nedenini yazar ve sonraki uygun işin önünü kesmez. */
@@ -118,13 +135,13 @@ const RemoteConstruction = {
     for(const t of st.pool.slice()){
       const e=G.emps[t.empire],s=G.sys[t.system];
       if(!e||e.dead||e.ai){this.finish(null,t,'cancelled','Devlet artık bu işi yürütmüyor; kaynak harcanmadı');continue;}
-      if(t.key!=='notron_kale'&&(s.built?.[t.key]!==undefined||s.work?.some(w=>w.key===t.key))||s.owner>=0&&s.owner!==e.id){this.finish(null,t,'failed',structPlacementIssue(e,s,t.key)||'Hedef koşulları değişti');continue;}
+      if(t.firm!==undefined?!cultureFirm(e,t.firm):t.key!=='notron_kale'&&(s.built?.[t.key]!==undefined||s.work?.some(w=>w.key===t.key))||s.owner>=0&&s.owner!==e.id){this.finish(null,t,'failed',this.issue(e,s,t.key,t.firm)||'Hedef koşulları değişti');continue;}
       if(!idle.has(e.id))idle.set(e.id,this.builders(e).filter(f=>this.idle(f)));
       const ships=idle.get(e.id);
       if(!ships.length){t.why=this.waitWhy(e);continue;}
       if(t.next>G.day||budget<=0)continue;
       const at=st.pool.indexOf(t);st.pool.splice(at,1);   // kendi kaydı "zaten görev var" sayılmaz
-      budget-=ships.length;const {best,why}=this.nearest(e,t.system,t.key,ships);
+      budget-=ships.length;const {best,why}=this.nearest(e,t.system,t.key,ships,t.firm);
       if(!best){st.pool.splice(at,0,t);t.why=why+'; sırada bekliyor';t.next=G.day+5;continue;}
       const f=best.fleet;ships.splice(ships.indexOf(f),1);
       t.fleet=f.id;t.next=G.day;t.attempts=0;t.eta=Math.round(best.eta*10)/10;t.why='Gemi atandı; kaynaklar henüz harcanmadı';
@@ -143,12 +160,13 @@ const RemoteConstruction = {
       const e=G.emps[f.e],s=G.sys[t.system];
       for(const x of list.slice(1))if(x.auto)this.release(x,this.waitWhy(e));   // eski kayıt: meşgul geminin arkasında bekleyen otomatik iş serbest gemiye açılır
       if(t.state==='building'){
-        if(s?.work?.some(w=>w.remoteTask===t.id&&w.e===f.e))continue;
+        if(t.firm!==undefined?cultureFirm(e,t.firm)?.st===1:s?.work?.some(w=>w.remoteTask===t.id&&w.e===f.e))continue;
+        if(t.firm!==undefined){this.free(f,t.system);this.finish(f,t,'failed','Başlanmış yapı artık mevcut değil');continue;}
         this.finish(f,t,s?.built?.[t.key]===f.e?'done':'failed',s?.built?.[t.key]===f.e?'Yapı tamamlandı':'Başlanmış yapı artık mevcut değil');continue;
       }
       if(f.combat||f.building!==undefined||f.ships.some(s=>s.busy!==undefined)){t.why='Gemi savaşta veya mevcut inşaatla meşgul';continue;}
       if(t.next>G.day)continue;
-      if(!s||!this.known(e,s)||!structAllowed(e,s,t.key)){if(t.auto&&s){if(t.state==='travel')f.path=f.mv?[f.mv.to]:[];this.release(t,structPlacementIssue(e,s,t.key)||'Hedef koşulları değişti',5);continue;}this.finish(f,t,'failed','Hedef, sahiplik, araştırma veya yapı koşulları değişti; kaynak harcanmadı');continue;}
+      if(!s||!this.known(e,s)||this.issue(e,s,t.key,t.firm)){if(t.auto&&s){if(t.state==='travel')f.path=f.mv?[f.mv.to]:[];this.release(t,this.issue(e,s,t.key,t.firm)||'Hedef koşulları değişti',5);continue;}this.finish(f,t,'failed','Hedef, sahiplik, araştırma veya yapı koşulları değişti; kaynak harcanmadı');continue;}
       if(t.state==='travel'&&(f.path.length||f.mv)){
         // Validate known threats before every next leg. Active legs cannot teleport.
         const ctx=explorationContext(e);let from=f.mv?f.mv.to:f.sys;
@@ -157,8 +175,8 @@ const RemoteConstruction = {
       }
       if(f.mv||f.path.length){t.why='Önce mevcut manuel rota tamamlanacak';continue;}
       if(f.sys===t.system){
-        if(!startStruct(e,s,t.key,f)){this.retry(f,t,'Varışta kaynak veya inşaat koşulları sağlanamadı');continue;}
-        const w=s.work.at(-1);w.remoteTask=t.id;t.state='building';t.why='Maliyet bir kez ödendi; mevcut yapı motoru çalışıyor';st.metrics.started++;if(e.ai)st.metrics.aiStarted++;continue;
+        if(!(t.firm===undefined?startStruct(e,s,t.key,f):cultureFirmStart(e,t.firm,f))){this.retry(f,t,'Varışta kaynak veya inşaat koşulları sağlanamadı');continue;}
+        if(t.firm===undefined)s.work.at(-1).remoteTask=t.id;t.state='building';t.why='Maliyet bir kez ödendi; mevcut yapı motoru çalışıyor';st.metrics.started++;if(e.ai)st.metrics.aiStarted++;continue;
       }
       if(budget<=0)continue;budget--;st.metrics.routeSearches++;
       const path=this.route(e,f,s,f.sys);
@@ -169,7 +187,7 @@ const RemoteConstruction = {
   restore(raw){
     const st=this.empty(),ids=new Set(),parse=t=>{
       if(!t||!Number.isSafeInteger(t.id)||t.id<1||ids.has(t.id)||!Number.isInteger(t.fleet)||!Number.isInteger(t.empire)||!Number.isInteger(t.system)||!G.sys[t.system]||!Object.hasOwn(STRUCTS,t.key)||!Object.hasOwn(this.labels,t.state))return null;
-      ids.add(t.id);return {id:t.id,fleet:t.fleet,empire:t.empire,system:t.system,systemName:String(t.systemName||G.sys[t.system].name).slice(0,120),key:t.key,state:t.state,born:Number.isFinite(t.born)?t.born:G.day,attempts:Math.min(4,Math.max(0,t.attempts|0)),next:Number.isFinite(t.next)?Math.min(t.next,G.day+20):G.day,why:String(t.why||'').slice(0,300),...(Number.isFinite(t.finished)?{finished:t.finished}:{}),...(t.auto===true?{auto:true}:{}),...(Number.isFinite(t.eta)&&t.eta>=0?{eta:Math.min(1e5,t.eta)}:{})};
+      ids.add(t.id);return {id:t.id,fleet:t.fleet,empire:t.empire,system:t.system,systemName:String(t.systemName||G.sys[t.system].name).slice(0,120),key:t.key,state:t.state,born:Number.isFinite(t.born)?t.born:G.day,attempts:Math.min(4,Math.max(0,t.attempts|0)),next:Number.isFinite(t.next)?Math.min(t.next,G.day+20):G.day,why:String(t.why||'').slice(0,300),...(Number.isFinite(t.finished)?{finished:t.finished}:{}),...(t.auto===true?{auto:true}:{}),...(Number.isSafeInteger(t.firm)&&t.firm>=0?{firm:t.firm}:{}),...(Number.isFinite(t.eta)&&t.eta>=0?{eta:Math.min(1e5,t.eta)}:{})};
     };
     if(raw?.v===1){
       for(const [fid,list] of Object.entries(raw.queues||{}).slice(0,1024)){
