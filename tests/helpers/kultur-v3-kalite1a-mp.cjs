@@ -17,7 +17,7 @@ module.exports=async X=>{const {test,pg,metrics,sleep,shot,assert,wait,tap,settl
   await clean(B());await B().evaluate(()=>UI.act('cncPane'));assert.equal(await B().locator('[data-a="cncFound"]').isDisabled(),true);await tap(B(),'[data-a="cncInvite"]');await wait(H(),b=>!!councilCallOf(b),E.B,15000);await settle('kn2');
   await wait(C(),()=>[...document.querySelectorAll('.nCard')].some(x=>/KONSEY DAVETİ/.test(x.innerText)),undefined,15000);await shot(C(),'kn2-kart');assert.equal(await H().evaluate(()=>councilInvitesFor(G.p).length),1);
   await hub(C(),'teklif');await tap(C(),'.cncAsk [data-a="cncReply"][data-x$=":y"]');await wait(H(),([b,c])=>councilCallOf(b)?.ans[c]===1,[E.B,E.C],15000);
-  await H().evaluate(b=>UI.act('cncReply',b+':n'),E.B);await settle('kn2b');assert.equal(await H().evaluate(b=>councilCallOf(b).ans[0],E.B),2);
+  await H().evaluate(b=>UI.act('cncReply',b+':'+councilCallNo(councilCallOf(b))+':n'),E.B);await settle('kn2b');assert.equal(await H().evaluate(b=>councilCallOf(b).ans[0],E.B),2);
   assert.equal(await C().evaluate(()=>Object.keys(G.cncCalls[0].ans).length),1);assert.equal(await B().evaluate(()=>Object.keys(G.cncCalls[0].ans).length),2);assert.equal(await H().evaluate(b=>G.emps[b].res.etk,E.B),1000);});
  await test('KN3 kuruluş: çift basış tek 350 Etki; üyeler B, C ve gönüllü AI, reddeden host üye değil; üç dünyada aynı Konsey',async()=>{
   await clean(B());await B().evaluate(()=>UI.act('cncPane'));await wait(B(),()=>document.querySelector('[data-a="cncFound"]')&&!document.querySelector('[data-a="cncFound"]').disabled,undefined,15000);await shot(B(),'kn3-kur');

@@ -1,0 +1,6 @@
+ulu 11 11 120 | Konsey 35 hak kultur üye 4 | Borsa  | 50 ticaretStd KABUL 6-2 · 68 muhafiz ret 5-4 · 86 parya KABUL 4-3 · 104 parya ret 3-3
+ulu 11 22 120 | Konsey 65 hak etik üye 3 | Borsa 116 | 80 ticaretStd KABUL 8-0 · 98 parya KABUL 5-4 · 116 borsaKur KABUL 4-5
+ulu 11 23 120 | Konsey 54 hak kultur üye 5 | Borsa  | 69 ticaretStd KABUL 4-2 · 87 savasYasak KABUL 5-1 · 105 parya KABUL 5-3
+ulu 11 404 120 | Konsey 47 hak etik üye 3 | Borsa  | 62 ticaretStd KABUL 7-0 · 80 savasYasak KABUL 8-2
+ulu 11 61 120 | Konsey 61 hak kultur üye 6 | Borsa  | 76 ticaretStd KABUL 9-2 · 94 parya KABUL 6-4 · 112 savasYasak KABUL 6-4
+ulu 11 7 120 | Konsey 54 hak kultur üye 7 | Borsa  | 69 ticaretStd KABUL 7-1 · 87 savasYasak KABUL 6-2 · 105 parya KABUL 7-1

@@ -1,19 +1,19 @@
-# Güncel yol planı — 28 Aralık 2026
+# Güncel yol planı — 29 Aralık 2026
 
 ## Onaylı plan — 28 Aralık 2026
 
 Kullanıcı kültür yeniden tasarımını onayladı: [uygulama planı ve sıra](reports/codex/KULTUR-V3-KALITE-PLAN0-UYGULAMA-PLANI.md) · [denetim](reports/codex/KULTUR-V3-KALITE-PLAN0-SONUC.md).
 
 1. Bitti (kısmen): **KÜLTÜR-V3-KALİTE.1A**, Konsey hakkı, gönüllü kuruluş, Gelişmiş Diplomasi. [Sonuç](reports/codex/KULTUR-V3-KALITE1A-SONUC.md), taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146).
-2. **Sırada: yapay zekânın doğal kültür seçimi ve ilerlemesi.** Konsey ve Borsa takvimi bu fazda yeniden ölçülür.
-3. Teklif, işlem ve yetki altyapısı; ardından yabancı işletme ve şirketler, bankacılık, 90 günlük temerrüt ve meşru savaş gerekçesi.
+2. Bitti (kısmen): **KÜLTÜR-V3-KALİTE.1B**, yapay zekânın doğal kültür seçimi ve Konsey düzeltmeleri. [Sonuç](reports/codex/KULTUR-V3-KALITE1B-SONUC.md), taslak [PR #147](https://github.com/sarsiss12-dot/Star/pull/147). On oyunda Konsey ay 35–71'de kuruldu, Borsa birinde açıldı (ay 116); BB4 üç AI'da ay 158'den sonra bitti, portal gemisi hiç yapılmadı.
+3. **Sırada: teklif, işlem ve yetki altyapısı;** ardından yabancı işletme ve şirketler, bankacılık, 90 günlük temerrüt ve meşru savaş gerekçesi.
 4. Diplomasi, endüstri, inşaat ve istihbaratın güçlendirilmesi. İnşaatın her gelişmesi fiziksel yapı ya da yeni inşaat seçeneği açar. Egzotik Bilim özel materyaller kapalıyken de oynanır.
 5. Dallara özel yapay zekâ, kalan 12 zirve, genel denge ve saha.
 6. En son sentezler.
 
 Değişmez kararlar: portallar kalıcı ve kamusal; askerî ikmal yalnız fiziksel taşımacılıkla. Multiplayer sohbet askıda. Aşağıdaki tablo tarihseldir; sırası bu listeyle değişti.
 
-Kanonik son uygulama: KÜLTÜR-V3-KALİTE.1A, `codex/stars-kultur-v3-kalite1a` (taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146), #145 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
+Kanonik son uygulama: KÜLTÜR-V3-KALİTE.1B, `codex/stars-kultur-v3-kalite1b` (taslak [PR #147](https://github.com/sarsiss12-dot/Star/pull/147), #146 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
 
 | Sıra | İş | Durum / kabul ölçütü |
 |---|---|---|

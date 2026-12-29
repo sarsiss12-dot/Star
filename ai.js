@@ -164,6 +164,181 @@ function aiPortalTurn(e){
  let best=null;for(const y of yards){const p=aiPortalPlan(e,y.id,AI_PORTAL.gain);if(p&&p.net>=AI_PORTAL.net&&(!best||p.net>best.net))best=p;}
  if(best&&queueShip(e,G.sys[best.from],CULTURE_PORTAL.ship))aiPlanEvent(e,'portal-order',{from:best.from,to:best.to,gain:Math.round(best.gain),risk:Math.round(best.risk)});
 }
+/* ═══ KÜLTÜR-V3-KALİTE.1B — AI kültür seçimi ve stratejik ilerleme ═══
+   AI'nın kültürü oyuncununkiyle aynı kapıdan geçer: puan cultureMonth'tan gelir, satın alma cultureAdopt, komut cultureCommand, yapı olağan inşaattır.
+   Karar kimlik, ekonomi, kendi toprağı, kendi bilgisindeki komşular ve uzun vadeli hedeften okunur; başka devletin kültürüne bakmaz.
+   Zar çekmez (küçük kişisel fark identityHash'ten), kayda yeni alan yazmaz: hangi yolda olduğu ödenmiş düğümlerden bulunur. Katsayılar geçicidir (denge). */
+const AI_CULTURE={noise:.22,acts:2,navy:.15,keep:{min:200,ala:50,ene:260,etk:60},
+ /* terimlerin ölçeği farklıdır; taban, dal ortalamalarını (106 devlet ölçümü) aynı düzeye çeker, sıralamayı devletin kendi durumu belirler */
+ base:{ET:-.02,EF:-.14,AT:.02,AK:.1,BB:-.05,IM:-.05,DH:.04,SH:.12,SM:.18},
+ goal:{security:{AK:.4,BS:.1,SM:.1},regional:{AT:.4,AK:.1,BB:.1,SM:.1},contain:{AT:.2,AK:.2,DH:.25,SM:.25,SH:.2},science:{BB:.2,BE:.2,BS:.2},economy:{EF:.3,IM:.3,ET:.1},
+  trade:{ET:.4,EF:.1,DA:.1},federation:{DA:.3,DH:.2,ET:.1},influence:{DH:.3,DA:.25},recovery:{EF:.3,IM:.2,AK:.15}},
+ struct:{nav_merkez:32,modul_dokum:30,montaj_tes:32,ikmal_depo:22,hadde:36,kolek:8,havuz:34}};
+function aiCultureFacts(e){
+ const own=G.sys.filter(s=>s.owner===e.id),home=G.sys[e.home],rows=aiEconomyPlan(e).rows,unit=cultureWarpUnit(e)||1,hot=k=>(rows[k]?.urgency||0)>0?1:0;
+ const known=G.emps.filter(o=>o!==e&&!o.dead&&!o.wild&&!o.crisisSide&&e.contact[o.id]),wars=known.filter(o=>e.war[o.id]);
+ return {p:aiProfile(e),et:e.ethics||{},goal:e.aiStrategy?.objective?.kind,known,wars:wars.length,cold:known.filter(o=>!e.war[o.id]&&(e.rel[o.id]||0)<-30).length,
+  losing:wars.some(o=>aiKnownPower(e,o)>totalPower(e)*1.25),threat:own.some(s=>aiObservedThreat(e,s.id,false)>0),ports:own.filter(s=>s.planets.some(p=>p.col?.b?.liman>0&&p.owner===e.id)).length,
+  pacts:known.filter(o=>e.pact?.[o.id]||e.ally?.[o.id]).length,theirWars:knownWarPairs(e).filter(w=>w.a!==e.id&&w.b!==e.id).length,far:home?Math.max(0,...e.colonies.map(c=>dist(G.sys[c.s],home)))/unit:0,
+  room:colonizeTargets(e).length,habitat:own.reduce((n,s)=>n+s.planets.filter(p=>habitatSiteOk(e,s,p)).length,0),rocks:own.filter(s=>s.planets.some(p=>PLANETS[p.t].k==='ast')).length,yards:own.filter(s=>hasYard(s)).length,
+  short:hot('ala')+hot('tuk'),power:hot('ene'),material:['nul','aet'].some(k=>(e.res[k]||0)>0||own.some(s=>s.planets.some(p=>p.strategic===k)))};
+}
+function aiCultureScores(e){
+ const f=aiCultureFacts(e),p=f.p,x=f.et,mil=x.mil||0,aut=x.aut||0,mat=x.mat||0,ahl=x.ahl||0,war=Math.min(2,f.wars),shut=isPurifier(e)||RACES[e.race].dip<=.02;
+ const s={
+  ET:p.eco*.55+p.dip*.3+Math.min(.2,f.ports*.04+f.pacts*.05)-(f.known.length<2?.5:0)-war*.1,
+  EF:p.eco*.7+f.short*.2+f.power*.1,
+  AT:p.war*.75+p.exp*.1+mil*.05+war*.15-(f.losing?.25:0),
+  AK:p.turtle*.8+(f.threat?.3:0)+(f.losing?.35:0)+f.cold*.05+aut*.03,
+  BB:p.sci*.45+p.exp*.3+Math.min(.35,f.far*.12)+(e.techs.f_sensor?.05:0),
+  BE:p.sci*.55+p.war*.3+(f.material?.25:0),
+  BS:p.sci*.45+p.eco*.2+mat*.06+(f.room?0:.2)+(RACES[e.race].bio==='makine'?.15:0),
+  IY:p.exp*.55+p.eco*.1+(f.room?0:.3)+Math.min(.15,f.habitat*.03)+(e.techs.t_habitat?.1:0),
+  IM:p.eco*.5+p.turtle*.2+f.power*.3+Math.min(.2,f.rocks*.05)+Math.min(.1,f.yards*.05)+mat*.03,
+  DA:p.dip*.75+ahl*.05-mil*.05+Math.min(.2,f.theirWars*.07)-war*.1,
+  DH:p.dip*.55+p.war*.15+aut*.05+Math.min(.25,f.pacts*.08)+f.cold*.04,
+  SH:p.spy*.7+p.war*.2+p.exp*.1,
+  SM:p.spy*.85-ahl*.04+Math.min(.3,(f.wars+f.cold)*.1)};
+ for(const k in s){
+  const need=CULTURE_NODES.filter(n=>n.spec===k&&(n.kind==='uzmanlik'||n.kind==='zorunlu'));   /* işlevi kapalı düğümü olan dal o oranda değersizdir (özel materyal kapalı → BE) */
+  s[k]+=(AI_CULTURE.base[k]||0)+(AI_CULTURE.goal[f.goal]?.[k]||0)+(identityHash('kv3:'+G.seed+':'+e.id+':'+k)%1000)/1000*AI_CULTURE.noise-need.filter(n=>!cultureAvailable(n.id)).length/need.length*1.5;
+  if(shut&&['ET','DA','DH'].includes(k))s[k]=-9;
+ }
+ return s;
+}
+/* tree verilirse o yolun uzmanlaşması, verilmezse skip dışındaki yolların en iyisi */
+function aiCultureBest(e,scores,tree,skip=[]){
+ return Object.keys(scores).map(k=>({k,t:CULTURE_NODES.find(n=>n.spec===k).tree,v:scores[k]})).filter(r=>r.v>-1&&(tree?r.t===tree:!skip.includes(r.t))).sort((a,b)=>b.v-a.v||(a.k<b.k?-1:1))[0]||null;
+}
+/* Sıradaki düğüm: önce ilk yolun zorunlu zinciri (BB'de portal işe yarıyorsa zirvesi), sonra ikinci yol, en son isteğe bağlılar.
+   Sırası gelmiş düğüm için puan biriktirilir; beklemek zorunda olan düğümün bedeli ayrılır, yalnız artan puan sonraki yola gider. */
+function aiCulturePick(e){
+ const st=cultureView(e);if(st.k<40||st.jobs.length>1)return null;
+ const {trees,specs}=culturePaths(e),paid=new Set(culturePaid(st).map(x=>x.id));let scores=null,best=null,hold=0;
+ const rate=()=>scores||(scores=aiCultureScores(e)),busy=t=>st.jobs.some(j=>CULTURE_BY_ID.get(j.id).tree===t);
+ const left=(t,kinds)=>CULTURE_NODES.filter(n=>n.tree===t&&!paid.has(n.id)&&kinds.includes(n.kind)&&cultureAvailable(n.id)&&(!n.spec||n.spec===specs[t]));
+ /* undefined = bu düğüm bekliyor, sıradakine bak; null = bu düğüm için biriktir */
+ const take=n=>{if(busy(n.tree)||n.req.some(r=>!st.done.includes(r))){hold+=n.k;return undefined;}return st.k-hold>=n.k?n.id:null;};
+ const chain=t=>{
+  let n=left(t,['giris','ortak','uzmanlik','zorunlu'])[0];
+  if(!n&&!specs[t]||n&&n.kind==='zorunlu'&&!specs[t]){best=aiCultureBest(e,rate(),t);n=best&&CULTURE_NODES.find(x=>x.spec===best.k&&x.kind==='uzmanlik');if(!n||!cultureAvailable(n.id))return undefined;}
+  if(n)return take(n);
+  n=left(t,['nihai'])[0];if(!n)return undefined;
+  if(busy(t)||n.req.some(r=>!st.done.includes(r)))return undefined;
+  if((G.memAge+e.id)%3)return null;   /* portal hesabı pahalı: üç ayda bir */
+  return aiCulturePortalWorth(e)?take(n):undefined;
+ };
+ for(const t of trees){const id=chain(t);if(id!==undefined)return id;}
+ if(trees.length<2){
+  best=aiCultureBest(e,rate(),null,trees);
+  if(best){const n=CULTURE_NODES.find(x=>x.tree===best.t&&x.kind==='giris');return take(n)||null;}
+ }
+ for(const t of trees){const n=left(t,['istege'])[0];if(n){const id=take(n);if(id!==undefined)return id;}}
+ return null;
+}
+function aiCulturePortalWorth(e){ const p=G.sys[e.home]?.owner===e.id&&!aiEconomyPlan(e).critical?aiPortalPlan(e,e.home,AI_PORTAL.gain):null;return !!p&&p.net>=AI_PORTAL.net; }
+
+/* ---- eldeki yetenekler: yalnız kendi kaynağıyla, rezervi koruyarak, ayda en çok iki komut ---- */
+function aiCultureCount(e,key){ let n=aiPendingSystems(e,key).size;for(const s of G.sys)if(s.built?.[key]===e.id)n++;return n; }
+/* İnşaat aramasının istediği kültür yapıları. Kapalı dünyada boş; arama penceresinde bir kez hesaplanır. */
+function aiCultureWants(e,plan){
+ if(!cultureOn()||!cultureView(e).done.length)return CULTURE_NONE;
+ const w=aiC6Window(e);if(w?.cult)return w.cult;
+ const out=[],one=(node,key,ok,max=1)=>{if(cultureHas(e,node)&&ok()&&aiCultureCount(e,key)<max)out.push(key);},goals=k=>cultureOps(e,'hedef').some(h=>h.k===k);
+ one('IM2','kolek',()=>goals('kolek'),4);one('IM1','hadde',()=>goals('hadde'));one('IM3','havuz',()=>goals('havuz'));
+ one('BB0','nav_merkez',()=>culturePaid(cultureView(e)).some(x=>x.id==='BB4'));
+ one('EF2','modul_dokum',()=>true,e.colonies.length>7?2:1);
+ one('BS0','montaj_tes',()=>(e.inc.ene||0)>25&&aiCultureAssembly(e).length>0);
+ one('A1','ikmal_depo',()=>Object.keys(e.war).some(k=>e.war[k]&&!G.emps[k]?.dead&&!G.emps[k]?.wild));
+ if(w)w.cult=out;return out;
+}
+/* Barışta, belirgin düşman yokken ve asgari donanma ayaktayken sıradaki kültür tesisinin alaşımı gemi ve öteki uzay inşaatından ayrılır;
+   yoksa stok her ay başka işe gider ve tesis hiç kurulmaz. Tesis kurulunca ayrım kendiliğinden kalkar. */
+function aiCultureAlloy(e,plan,inv){
+ if(!cultureOn()||plan.critical||plan.rows.ene.net<0||inv.combatUsage<e.cap*AI_CULTURE.navy)return 0;
+ const k=aiCultureWants(e,plan)[0],h=k?null:aiCultureHabitatPlace(e);
+ if(!k&&!h||!G.fleets.some(f=>f.e===e.id&&fleetHasRole(f,'insaat'))||G.emps.some(o=>o!==e&&!o.dead&&!o.wild&&e.contact[o.id]&&(e.war[o.id]||!e.ally[o.id]&&(e.rel[o.id]||0)<-40)))return 0;
+ if(h){const c=cultureHabitatCost(e,h.s);return e.res.min>=c.min?c.ala+AI_CULTURE.keep.ala+10:0;}
+ const c=structCost(e,k);return e.res.min+(e.inc.min||0)*6>=c.min*1.25?c.ala*1.25:0;   /* madeni yetişmeyecek tesis için alaşım bekletilmez */
+}
+function aiCultureAssembly(e){ return e.colonies.map(c=>[c,G.sys[c.s].planets[c.p]]).filter(([,p])=>p.col&&p.owner===e.id&&p.col.pop+3<=p.col.cap).map(([c])=>c.s); }
+function aiCultureSiteFor(e,sys,key){ return sys.owner===e.id&&(key==='montaj_tes'?aiCultureAssembly(e).includes(sys.id):CULTURE_CHAIN[key]||key==='nav_merkez'&&sys.id===e.home||key!=='nav_merkez'&&sys.planets.some(p=>p.col&&p.owner===e.id)); }
+function aiCultureCommand(e,op,args){
+ const q=cultureOpQuote(e,op,args),keep=AI_CULTURE.keep,plan=q.ok&&aiEconomyPlan(e);
+ if(!q.ok||q.cost.etk&&aiCouncilSaving(e)||Object.entries(q.cost).some(([r,n])=>(e.res[r]||0)-n-(plan.committed?.[r]||0)<(keep[r]||0)))return false;
+ if(!cultureCommand(e,op,args).ok)return false;
+ aiPlanEvent(e,'culture-'+op);return true;
+}
+const AI_CULTURE_ACTS=[
+ /* her satır: düğüm, uygun argümanları sırayla veren işlev (boş = bu ay iş yok) */
+ ['EF1','vardiya',e=>e.crisis==='enerji'?CULTURE_OPS.vardiya.opts(e).map(o=>o[1]):[]],
+ ['EF2','parti',e=>{const r=aiEconomyPlan(e).rows,k=(r.tuk?.urgency||0)>(r.ala?.urgency||0)?'tuk':'ala';return cultureSites(e,'modul_dokum').map(s=>[s.id,k]);}],
+ ['IM0','zincir',aiCultureChain],
+ ['IM1','parca',e=>(e.inc.ala||0)<25?cultureSites(e,'hadde').map(s=>[s.id,'govde']):[]],
+ ['IM3','havuz_al',e=>CULTURE_OPS.havuz_al.opts(e).map(o=>o[1])],
+ ['BS0','montaj',e=>aiEconomyPlan(e).critical?[]:cultureAssemblyOpts(e).map(o=>o[1])],
+ ['A1','kargo',e=>cultureSites(e,'ikmal_depo').flatMap(s=>CULTURE_OPS.kargo.opts(e,[s.id]).map(o=>[s.id,o[1][0]])).filter(a=>G.fleets.some(f=>f.e===e.id&&f.sys===a[1]&&isArmed(f)&&fleetSupply(e,f)<.85))],
+ ['SM1','aksat',e=>CULTURE_OPS.aksat.opts(e).map(o=>o[1]).filter(([s])=>e.war[G.sys[s].owner]&&opRiskOf(e,G.emps[G.sys[s].owner],OPS.sabotaj)<.5)],
+ ['SM0','ag_plan',e=>CULTURE_OPS.ag_plan.opts(e).map(o=>o[1]).filter(([o])=>e.war[o])],
+ ['SM3','sorus',e=>e.hitLog?.some(h=>!h.known)?[[]]:[]],
+ ['D1','gundem',aiCultureAgenda,360],
+ ['DA0','masa',e=>cultureKnownWars(e).filter(w=>(e.rel[w.a]||0)>=0&&(e.rel[w.b]||0)>=0&&G.emps[w.a].ai&&G.emps[w.b].ai).map(w=>[w.a,w.b,'baris']),180],
+ ['BB0','tek_warp',e=>culturePaid(cultureView(e)).some(x=>x.id==='BB4')&&(e.inc.ara||0)>=30?cultureSites(e,'nav_merkez').map(s=>[s.id]):[]]
+];
+/* İki hedef birlikte doğrulanır: önce eksik tekil tesisler, sonra ek kolektör. Eski hedef kurulmadan yenisi istenmez. */
+function aiCultureChain(e){
+ if(cultureOps(e,'hedef').length||aiEconomyPlan(e).critical)return [];
+ const want={kolek:cultureHas(e,'IM2')?4:0,hadde:cultureHas(e,'IM1')?1:0,havuz:cultureHas(e,'IM3')?1:0},pick=[];
+ for(const k in want)want[k]-=want[k]?aiCultureCount(e,k):0;
+ if(!Object.values(want).some(n=>n>0))return [];
+ const own=CULTURE_OPS.zincir.opts(e).map(o=>o[1]).filter(([k,s])=>G.sys[s].owner===e.id&&want[k]>0);
+ for(const k of ['kolek','hadde','havuz','kolek']){const t=own.find(o=>o[0]===k&&!pick.includes(o));if(t&&pick.length<2)pick.push(t);}
+ return pick.length===2?[pick.flat()]:[];
+}
+/* Ortak Gündem: ilişkisi en iyi iki AI komşu; insan oyuncuya öneri sonraki faza bırakıldı */
+function aiCultureAgenda(e){
+ const l=cultureContacts(e).filter(o=>o.ai&&!e.war[o.id]&&(e.rel[o.id]||0)>=10).sort((a,b)=>(e.rel[b.id]||0)-(e.rel[a.id]||0)||a.id-b.id).slice(0,4),out=[];
+ for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)for(const k of ['pact','nap'])out.push([k,l[i].id,l[j].id]);
+ return out;
+}
+function aiCultureResearch(e,id){
+ const seen=new Set(),first=t=>{if(seen.has(t)||e.techs[t]||!researchAccess(e,t).ok)return null;seen.add(t);if(researchReady(e,t))return t;for(const r of TECHS[t].r||[]){const x=first(r);if(x)return x;}return null;},t=first(id);
+ if(t)setResearchCurrent(e,TECHS[t].b,t);
+}
+function aiCultureTurn(e){
+ if(!cultureActor(e)||!e.ai)return;
+ const id=aiCulturePick(e);
+ if(id&&cultureAdopt(e,id,cultureView(e).rev).ok)aiPlanEvent(e,'culture-adopt',{node:id});
+ const st=cultureView(e);if(!st.done.length)return;
+ /* kültürün istediği olağan araştırma, hazırsa (ya da hazır olan ilk ön koşulu) dalında öne alınır; süren araştırmanın emeği bankada kalır */
+ for(const [node,tech] of [['BB1','f_sensor'],['IY0','t_habitat']])if(st.done.includes(node)&&!e.techs[tech])aiCultureResearch(e,tech);
+ let left=AI_CULTURE.acts;
+ for(const [node,op,list,wait] of AI_CULTURE_ACTS){
+  if(!left)return;if(!st.done.includes(node)||wait&&e.aiTalk?.['kultur:'+op]?.until>G.day)continue;
+  if(list(e).slice(0,8).some(a=>aiCultureCommand(e,op,a))){left--;if(wait)(e.aiTalk||(e.aiTalk={}))['kultur:'+op]={until:G.day+wait};}
+ }
+}
+/* Habitat: boş İnşaat Gemisi kendi sistemindeki en iyi yere gider, etüt eder, habitatı kurar. Etütten önce habitat bedeli de ayrılabilir olmalı. */
+function aiCultureHabitatPlace(e){
+ if(!cultureHas(e,'IY1')||!e.techs.t_habitat||cultureView(e).work.length||aiEconomyPlan(e).critical||(e.inc.ene||0)<20)return null;
+ const own=G.sys.filter(s=>s.owner===e.id&&s.surv.includes(e.id)&&!s.cr&&s.planets.some(p=>p.col&&p.owner===e.id)&&aiObservedThreat(e,s.id,false)<=0),n=own.reduce((n,s)=>n+s.planets.filter(p=>p.hab&&p.owner===e.id).length,0);
+ if(n>=1+Math.floor(e.colonies.length/4))return null;
+ const list=own.flatMap(s=>s.planets.filter(p=>habitatSiteOk(e,s,p)).map(p=>({s,p,v:cultureSurveyed(e,s,p)?2:s.id===e.home?1:0}))).sort((a,b)=>b.v-a.v||a.s.id-b.s.id||a.p.i-b.p.i);
+ return list[0]||null;
+}
+function aiCultureHabitatSite(e){
+ const x=aiCultureHabitatPlace(e);return x&&Object.entries(cultureHabitatCost(e,x.s)).every(([r,v])=>(e.res[r]||0)-v>=(AI_CULTURE.keep[r]||0))?x:null;
+}
+function aiCultureBuilder(e,f,job){   /* true: gemi kültür işinde, olağan inşaat görevi verilmez */
+ if(cultureWorkAt(e,f.sys))return true;
+ if(!job.done){job.done=true;job.at=aiCultureHabitatSite(e);}
+ const x=job.at;if(!x)return false;
+ if(f.sys!==x.s.id){if(!aiMove(e,f,x.s.id))return false;job.at=null;return true;}
+ job.at=null;const r=cultureSurveyed(e,x.s,x.p)?cultureHabitat(e,x.s,x.p):cultureSurvey(e,x.s,x.p);
+ if(r.ok)aiPlanEvent(e,'culture-habitat');return r.ok;
+}
+/* END KÜLTÜR-V3-KALİTE.1B */
+
 function aiWarBudget(e,o){
  return aiWithPreservedPowerCache(()=>{
   const plan=aiEconomyPlan(e),known=aiView(e),hops=new Map(),queue=[];
@@ -1515,7 +1690,7 @@ function aiShipProduction(e,my,prof){
  if(recovery)for(const [r,v]of Object.entries(recovery.cost))commitment[r]=(commitment[r]||0)+v;
  const threat=G.emps.some(o=>o!==e&&!o.dead&&!o.wild&&e.contact[o.id]&&!e.ally[o.id]&&(e.rel[o.id]||0)<-40);
  const underDefended=inv.combatUsage<e.cap*.35&&!plan.critical;
- const reserve=(e.megaReserve||0)+(e.colossusReserve||0)+(commitment.ala||0)+Math.max(war?12:24,Math.min(120,Math.max(0,e.inc.ala||0)*(war?1:underDefended?.75:2)));
+ const reserve=(e.megaReserve||0)+(e.colossusReserve||0)+(commitment.ala||0)+aiCultureAlloy(e,plan,inv)+Math.max(war?12:24,Math.min(120,Math.max(0,e.inc.ala||0)*(war?1:underDefended?.75:2)));
  let budget=Math.max(0,Math.min((e.res.ala||0)-reserve,Math.max(0,e.inc.ala||0)*(war?5:3)+(e.res.ala||0)*(war?.25:.15)));
  // 96C.1: low income must not permanently strand one affordable basic hull.
  // Payment, reserve, projected upkeep, research and capacity still gate buy().
@@ -2107,6 +2282,7 @@ function aiTurn(e){
 
   /* 93D.1 — bounded multi-yard production */
   aiShipProduction(e,my,prof);
+  aiCultureTurn(e);
   aiPortalTurn(e);
 
   /* 94B: oyuncuyla aynı rezervasyon ve güvenli rota kuralları. */
@@ -2837,11 +3013,40 @@ function aiSpeech(e){
    Kuruluş hakkı (Pasifist 2+ ya da ödenmiş D0), etki ve gönüllüleri olan AI konseyi
    kendi kurar; şartlar oyuncuyla aynı councilGate'ten gelir. Pasifist olmayan AI yalnız
    diplomasiye yatkınsa bu bedeli öder (AI tercihi, kural değil). Oyuncu kurmazsa galakside yine de bir meclis doğar. */
+/* KÜLTÜR-V3-KALİTE.1B: kültür açık galakside sabit 60 ay beklemesi ve %18 zarı yoktur. Şartlar councilGate'tedir; zaman, kurucunun kendi
+   kararıdır: diplomasi eğilimi, uzun vadeli hedef, açık savaş, başkent tehdidi, kritik ekonomi ve gönüllü sayısı. RNG çekmez, alan yazmaz.
+   Kültür kapalı galaksi eski takvimi aynen sürdürür (Save8 / RNG eşitliği). */
+const AI_COUNCIL={esik:.8,hedef:{influence:.3,federation:.25,trade:.2,security:-.1,regional:-.25,recovery:-.5}};
+function aiCouncilWill(e,q){
+ const wars=G.emps.filter(o=>!o.dead&&!o.wild&&!o.crisisSide&&e.war[o.id]).length;
+ return aiProfile(e).dip*.8+(q.right==='etik'?.15:.1)+(AI_COUNCIL.hedef[e.aiStrategy?.objective?.kind]||0)+Math.min(.2,(q.have-COUNCIL_VOLUNTEERS)*.05)
+  -wars*.2-(aiObservedThreat(e,e.home,false)>0?.3:0)-(aiEconomyPlan(e).critical?.4:0)+Math.min(.15,(G.cncAge||0)/400);
+}
+/* Konseye karar vermiş ve yalnız Etkisi eksik kalan AI, seçmeli Etki harcamalarını (gizli operasyon, istihbarat paktı, kültür komutu) erteler. */
+function aiCouncilSaving(e){
+ if(!cultureOn()||!e.ai||councilExists()||councilPaceYears()===0||RACES[e.race].dip<=.02||!councilRight(e))return false;
+ const q=canFoundCouncil(e);return q.code==='etki'&&q.have+q.wait>=COUNCIL_VOLUNTEERS&&aiCouncilWill(e,q)>=AI_COUNCIL.esik;
+}
+function aiFoundCouncilByChoice(){
+ let best=null;
+ for(const e of G.emps){
+  if(e.dead||e.wild||e.crisisSide||!e.ai||RACES[e.race].dip<=.02||!councilRight(e))continue;
+  const q=canFoundCouncil(e),wait=q.code==='gonullu'&&q.have+q.wait>=COUNCIL_VOLUNTEERS&&!councilCallOf(e.id);
+  if(!q.ok&&!wait)continue;
+  const will=aiCouncilWill(e,q);if(will<AI_COUNCIL.esik)continue;
+  if(wait){councilInvite(e);continue;}
+  if(!best||will>best.will)best={e,will};
+ }
+ if(!best)return;
+ const r=foundCouncil(best.e);
+ if(r.ok&&typeof UI!=='undefined'&&UI&&UI.councilFounded)UI.councilFounded(best.e);
+}
 function aiTryFoundCouncil(){
   if (councilExists()) return;
   if (councilPaceYears() === 0) return;
   // erken oyunda kimse kurmaz — ay sayacı, gün/yıl senkronundan bağımsız
   G.cncAge = (G.cncAge || 0) + 1;
+  if (cultureOn()) return aiFoundCouncilByChoice();
   if (G.cncAge < 60) return;                   // ~5 yıl
   const cands = G.emps.filter(e => {
     if (e.dead || e.wild || !e.ai) return false;
@@ -3516,6 +3721,8 @@ function aiPickStruct(e,sys,plan=aiEconomyPlan(e),hasOwnYard){
     }
   }
 
+  /* KÜLTÜR-V3-KALİTE.1B: benimsenmiş kültürün istediği tekil tesis (kapalı dünyada liste boş) */
+  for(const k of aiCultureWants(e,plan))if(aiCultureSiteFor(e,sys,k)&&allowed(k)&&karsilar(k))return k;
   /* Productive infrastructure precedes idle relays/defences. No hidden threat read. */
   const oncelik=[];
   if(e.techs.x_observer&&!e.crisis&&(e.inc.ene||0)>8)oncelik.push('derin_goz');
@@ -3631,16 +3838,17 @@ function aiConstructionCandidate0(e,f,budget){
   const at=hostileFleet.mv?hostileFleet.mv.to:hostileFleet.sys;if(view.ctx.visible.has(at))danger.set(at,(danger.get(at)||0)+fleetPower(hostileFleet));
  }
  const threatAtKnown=sy=>(danger.get(sy.id)||0)+sy.lanes.reduce((n,id)=>n+(danger.get(id)||0)*.5,0);
- const candidates=[],inventory=aiShipInventory(e),navalReserve=inventory.combatUsage<e.cap*.35?(shipCost(e,'kor').ala||0)*2:0;
+ const candidates=[],inventory=aiShipInventory(e),navalReserve=inventory.combatUsage<e.cap*.35?(shipCost(e,'kor').ala||0)*2:0,cultureHold=aiCultureAlloy(e,plan,inventory);
  for(const sy of G.sys){
   const record=aiKnownSystem(e,sy);if(!record||!view.ctx.known.has(sy.id)||record.owner>=0&&record.owner!==e.id||assigned.has(sy.id)||sy.work?.length)continue;
   if(view.ctx.visible.has(sy.id)&&(sy.nest||sy.ruin)||view.ctx.pirates.has(sy.id)||threatAtKnown(sy)>0)continue;
   const key=aiPickStruct(e,sy,plan,inventory.yards.length>0);if(!key)continue;
   if((G.construction?.history||[]).some(t=>t.empire===e.id&&t.system===sy.id&&t.key===key&&['failed','lost'].includes(t.state)&&G.day-(t.finished||0)<120))continue;
-  const cost=structCost(e,key);if(Object.entries(cost).some(([r,v])=>(e.res[r]||0)-(plan.committed[r]||0)<v*1.1+(r==='ala'?navalReserve:0)))continue;
+  const cost=structCost(e,key);if(Object.entries(cost).some(([r,v])=>(e.res[r]||0)-(plan.committed[r]||0)<v*1.1+(r==='ala'&&!STRUCTS[key].culture?Math.max(navalReserve,cultureHold):0)))continue;   /* kültür tesisinin alaşımı aiCultureAlloy ile önceden ayrılır */
   const S=STRUCTS[key];if((S.g?.ene||0)<0&&plan.rows.ene.net<0)continue;
   if(plan.critical&&!Object.entries(S.g||{}).some(([r,v])=>v>0&&plan.rows[r]?.net<0&&plan.rows[r]?.months<6))continue;
   let benefit=0;for(const [r,v]of Object.entries(S.g||{}))benefit+=v*(1+(plan.rows[r]?.urgency||0)/8);
+  if(S.culture)benefit+=AI_CULTURE.struct[key]||0;
   if(key==='dyson')benefit+=45*(1+plan.rows.ene.urgency/8);
   if(key==='platform')benefit+=threatAtKnown(sy)*.05;
   if(key==='yorunge_kalkani')benefit+=25;   /* SAHA-MATERYAL-KABUL2: ilk tersane halkasıyla aynı öncelik (tek yapı, yalnız savaşta seçilir) */
@@ -3694,9 +3902,10 @@ function aiStructTick(){
   const plan=aiEconomyPlan(e),tech=Object.keys(e.techs||{}).length;
   if(tech>=11&&(e.res.min||0)>1900&&e.megaWill===undefined){const prof=aiProfile(e),P=personaOf(e);let chance=.30+prof.sci*.35+prof.eco*.20+(P?.n==='Yayılmacı'?.20:P?.n==='Fanatik Arındırıcılar'?-.15:P?.n==='Militarist'?-.10:0);e.megaWill=rnd()<clamp(chance,0,.85);}
   e.megaReserve=!megaBuilds(e).length&&e.megaWill&&!plan.critical&&plan.policy==='growth'&&(e.res.min||0)>1900&&(e.res.ala||0)>500?780:0;
-  const builders=G.fleets.filter(f=>f.e===e.id&&fleetHasRole(f,'insaat'));
+  const builders=G.fleets.filter(f=>f.e===e.id&&fleetHasRole(f,'insaat')),hab={};
   for(const f of builders){
    if(remote&&remote.tasks(f).length||f.sys<0||f.path?.length||f.mv||f.combat||f.building!==undefined||f.ships.some(sh=>sh.busy!==undefined))continue;
+   if(cultureOn()&&aiCultureBuilder(e,f,hab))continue;
    const candidate=aiConstructionCandidate(e,f,searchBudget);
    if(!candidate){AIDiagnostics.note('builder:no-safe-funded-target',e);continue;}
    const result=remote?remote.enqueue(f,candidate.sy.id,candidate.key):{ok:f.sys===candidate.sy.id?startStruct(e,candidate.sy,candidate.key,f):aiMove(e,f,candidate.sy.id)};
@@ -4155,6 +4364,7 @@ function aiOpsTick(){
     if (e._lockTarget && e._lockTarget.until <= (G.memAge || 0)) delete e._lockTarget;
     aiPassiveIntel(e);
     if ((e.res.etk || 0) < 40) continue;
+    if (aiCouncilSaving(e)) continue;   // KÜLTÜR-V3-KALİTE.1B
 
     /* Operasyon sıklığı: diplomatik beceri ve mizaç belirler */
     const prof = aiProfile(e);
@@ -5132,6 +5342,7 @@ function aiIntelPactTick(){
     if (typeof isPurifier === 'function' && isPurifier(e)) continue;  // FAZ 73
     if (e._pactCd && e._pactCd > (G.memAge || 0)) continue;
     if ((e.res.etk || 0) < 140) continue;
+    if (aiCouncilSaving(e)) continue;   // KÜLTÜR-V3-KALİTE.1B
 
     const P = (typeof personaOf === 'function') ? personaOf(e) : null;
     /* İzolasyonist kimseye ağını açmaz */

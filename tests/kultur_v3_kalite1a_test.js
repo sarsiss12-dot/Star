@@ -44,14 +44,15 @@ test('K6 · ay 100 kongresi: yalnız gönüllüler; insan önceden çağrılır,
  const n=id(w()).length;assert.deepEqual(kur(''),[true,false,n,true,true]);assert.deepEqual(kur('councilInviteReply(E,-1,true)'),[true,true,n+1,true,false]);assert.deepEqual(kur('councilInviteReply(E,-1,false)'),[true,false,n,true,true]);
  assert.deepEqual(kur("N.slice(2).forEach(o=>o.dead=true)"),[false,false,0,false,false]);
 });
-test('K7 · AI aynı kapıdan geçer: hak ve gönüllü yoksa kuramaz, ödenmiş D0 ile kurar, 60 ay beklemesi ve %18 zarı aynı; diplomasiye uzak AI D0 hakkını kullanmaz; gönüllü yetmezse oyuncuyu çağırır',()=>{
- const run=b=>J(w(),`(()=>{const A=N[0];for(const o of N){for(const q of N)if(o!==q){o.contact[q.id]=true;o.rel[q.id]=0;}o.res.etk=0;o.ethics.mil=0;}A.res.etk=1000;G.cncAge=0;${b};let r=RND_STATE,k=0;while(!G.council&&k++<120){${'councilCallTick();'}aiTryFoundCouncil();if(G.cncAge<60&&RND_STATE!==r)throw Error('zar');}
+test('K7 · AI aynı kapıdan geçer: hak ve gönüllü yoksa kuramaz, ödenmiş D0 ile kurar, kültür kapalı dünyada 60 ay beklemesi ve %18 zarı aynı (kültür açıkken bekleme / zar yok: KALİTE.1B); diplomasiye uzak AI D0 hakkını kullanmaz; gönüllü yetmezse oyuncuyu çağırır',()=>{
+ const run=(b,on=true)=>J(w(),`(()=>{const A=N[0];for(const o of N){for(const q of N)if(o!==q){o.contact[q.id]=true;o.rel[q.id]=0;}o.res.etk=0;o.ethics.mil=0;}A.res.etk=1000;G.cncAge=0;${b};G.cfg.culture=${on};let r=RND_STATE,k=0;while(!G.council&&k++<120){${'councilCallTick();'}aiTryFoundCouncil();if(!G.council&&(${on}||G.cncAge<60)&&RND_STATE!==r)throw Error('zar');}
   return [!!G.council&&G.council.founder===A.id,G.cncAge,1000-A.res.etk,G.council?G.council.members.includes(0):null,!!councilCallOf(A.id)];})()`);
  assert.deepEqual(run(''),[false,120,0,null,false]);
- for(const b of ["pay(A);A._prof=null;aiProfile(A).dip=.9","A.ethics.mil=-2"]){const o=run(b);assert.equal(o[0],true,b);assert.ok(o[1]>=60);assert.deepEqual(o.slice(2,4),[350,false]);}
+ {const o=run("A.ethics.mil=-2",false);assert.equal(o[0],true);assert.ok(o[1]>=60);assert.deepEqual(o.slice(2,4),[350,false]);}
+ for(const b of ["pay(A);A._prof=null;aiProfile(A).dip=.9","A.ethics.mil=-2;A._prof=null;aiProfile(A).dip=.9"]){const o=run(b);assert.equal(o[0],true,b);assert.ok(o[1]<60,b+o[1]);assert.deepEqual(o.slice(2,4),[350,false]);}
  assert.equal(run("pay(A);A._prof=null;aiProfile(A).dip=.4")[0],false);
  assert.equal(run("A.ethics.mil=-2;A.res.etk=349")[0],false);
- const cagri="A.ethics.mil=-2;A.contact[0]=true;N.slice(2).forEach(o=>{A.contact[o.id]=false;})";assert.deepEqual(run(cagri).filter((x,i)=>[0,2,4].includes(i)),[false,0,true]);
+ const cagri="A.ethics.mil=-2;A._prof=null;aiProfile(A).dip=.9;A.contact[0]=true;N.slice(2).forEach(o=>{A.contact[o.id]=false;})";assert.deepEqual(run(cagri).filter((x,i)=>[0,2,4].includes(i)),[false,0,true]);
  const kabul=J(w(),`(()=>{const A=N[0];for(const o of N)o.res.etk=0;${cagri};A.res.etk=1000;G.cncAge=61;aiTryFoundCouncil();councilInviteReply(E,A.id,true);aiTryFoundCouncil();return [G.council.members,A.res.etk];})()`);assert.deepEqual(kabul,[[id(w())[0],0,id(w())[1]],650]);
 });
 test('K8 · erken Konsey: ilk oturum Ticaret Standardı\'nındır, kurucu Borsa yasasını öne alamaz; sonra alabilir; D0 ödemesi geri alınamaz, düğüm kaybı kurulmuş Konseyi bozmaz',()=>{

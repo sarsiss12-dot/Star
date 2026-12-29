@@ -5038,7 +5038,9 @@ function voteWeightBreakdown(e){
 /* ═══ KÜLTÜR-V3-KALİTE.1A — Konsey kuruluş hakkı ve gönüllü üyelik ═══
    Tek kapı councilGate (oyuncu, AI, host, misafir): kuruluş hakkı ya Pasifist 2+ etikten ya da bedeli ödenmiş D0'dan (benimseme sürerken de) gelir.
    Kurucu dışında en az iki GÖNÜLLÜ gerekir. AI kararı kural tabanlıdır (RNG yok); insan yalnız çağrıya açık yanıtıyla üye olur, sonra KATIL ile girebilir.
-   Çağrı kaydı G.cncCalls yalnız insan adayı varken doğar: {by (−1 = galaktik kongre), at, until, ans:{id:0 bekliyor|1 evet|2 hayır}, x:1 geri çekildi}.
+   Çağrı kaydı G.cncCalls yalnız insan adayı varken doğar: {by (−1 = galaktik kongre), at, until, ans:{id:0 bekliyor|1 evet|2 hayır}, x:1 geri çekildi, n: çağrı no}.
+   KÜLTÜR-V3-KALİTE.1B: süresi dolan çağrı bir sonraki ay başını beklemeden geçersizdir. n her yeni / yeniden açılan çağrıda büyür; yanıt gördüğü n'yi taşır,
+   eski çağrıya verilmiş gecikmiş yanıt yenisine yazılmaz. n'siz kayıt (eski sürüm; tek kez açılan kongre çağrısı) 0 sayılır.
    Çağrı bedelsizdir; 350 Etki yalnız kuruluş anında, bir kez kesilir — iptalde iade edilecek bir şey yoktur. */
 const COUNCIL_VOLUNTEERS = 2, COUNCIL_CALL_DAYS = 150, COUNCIL_CONVENTION_LEAD = 5, COUNCIL_CONVENTION_DAYS = 3600;
 function councilRight(e){
@@ -5046,13 +5048,15 @@ function councilRight(e){
   return typeof cultureOn === 'function' && cultureOn() && culturePaid(cultureView(e)).some(x => x.id === 'D0') ? 'kultur' : null;
 }
 function councilCallOf(by){ return (G.cncCalls || []).find(c => c.by === by) || null; }
+function councilCallLive(c){ return !!c && !c.x && G.day <= c.until; }
+function councilCallNo(c){ return c.n || 0; }
 /* o, f'nin (f yoksa kongrenin) masasına oturur mu? st: evet | hayir | bekliyor | davetsiz */
 function councilVolunteer(o, f){
   const h = fedFoundHuman(o), no = why => ({id:o.id, h, st:'hayir', why});
   if (f && (f.war[o.id] || o.war[f.id])) return no('Kurucuyla savaşta');
   if (f ? diploBlocked(f, o) : !h && isPurifier(o)) return no('Doktrini ortak masayı reddediyor');
   if (h){
-    const c = councilCallOf(f ? f.id : -1), a = c && !c.x ? c.ans[o.id] : undefined;
+    const c = councilCallOf(f ? f.id : -1), a = councilCallLive(c) ? c.ans[o.id] : undefined;
     return a === 1 ? {id:o.id, h, st:'evet', why:'Daveti kabul etti'} : a === 2 ? no('Daveti reddetti')
       : a === 0 ? {id:o.id, h, st:'bekliyor', why:'Yanıtı bekleniyor'} : {id:o.id, h, st:'davetsiz', why:'Henüz davet edilmedi'};
   }
@@ -5083,8 +5087,10 @@ function canFoundCouncil(e){ return councilGate(e); }
 /* insan adaylara çağrı: bedelsiz; geri çekilip yeniden açılınca kabul yeniden sorulur, ret korunur (reddeden oyuncu yeniden rahatsız edilmez) */
 function councilCallOpen(by, ids, days){
   let c = councilCallOf(by);
-  if (!c){ c = {by, at:G.day, until:G.day + days, ans:{}}; (G.cncCalls || (G.cncCalls = [])).push(c); }
-  if (c.x){ delete c.x; c.until = G.day + days; for (const k in c.ans) if (c.ans[k] === 1) c.ans[k] = 0; }
+  const n = Math.max(Math.round(G.day * 2) * 64 + 1, c ? councilCallNo(c) + 1 : 0);   // aynı gün yeniden açılsa da, kayıt silinip yeni çağrı doğsa da büyür
+  if (c && !c.x && !councilCallLive(c)){ G.cncCalls = G.cncCalls.filter(q => q !== c); c = null; }   // süresi dolmuş: yeni çağrı
+  if (!c){ c = {by, at:G.day, until:G.day + days, ans:{}, ...(by < 0 ? {} : {n})}; (G.cncCalls || (G.cncCalls = [])).push(c); }
+  if (c.x){ delete c.x; if (by >= 0) c.n = n; c.until = G.day + days; for (const k in c.ans) if (c.ans[k] === 1) c.ans[k] = 0; }
   for (const id of ids) if (c.ans[id] === undefined) c.ans[id] = 0;
   return c;
 }
@@ -5092,24 +5098,25 @@ function councilInvite(e){
   const q = councilGate(e), hard = q.conds.find(c => !c.ok && c.code !== 'gonullu' && c.code !== 'etki');
   if (!q.conds.length || hard) return {ok:false, why:q.why};
   const c = councilCallOf(e.id), ids = q.cand.filter(x => x.h && x.st === 'davetsiz').map(x => x.id);
-  if (!ids.length && !(c && c.x)) return {ok:false, why:c ? 'Davet zaten açık.' : 'Davet edilecek oyuncu yok.'};
+  if (!ids.length && !(c && !councilCallLive(c))) return {ok:false, why:c ? 'Davet zaten açık.' : 'Davet edilecek oyuncu yok.'};
   councilCallOpen(e.id, ids, COUNCIL_CALL_DAYS);
   return {ok:true};
 }
 function councilInviteCancel(e){
   const c = councilCallOf(e.id);
-  if (!c || c.x) return {ok:false, why:'Açık davet yok.'};
+  if (!councilCallLive(c)) return {ok:false, why:'Açık davet yok.'};
   c.x = 1; return {ok:true};
 }
-function councilInviteReply(e, by, accept){
+function councilInviteReply(e, by, accept, no){
   const c = councilCallOf(+by);
-  if (councilExists() || !c || c.x || !fedFoundHuman(e) || c.ans[e.id] === undefined || G.day > c.until) return {ok:false, why:'Bu davet artık geçerli değil.'};
+  if (councilExists() || !councilCallLive(c) || !fedFoundHuman(e) || c.ans[e.id] === undefined) return {ok:false, why:'Bu davet artık geçerli değil.'};
+  if (no !== undefined && no !== councilCallNo(c)) return {ok:false, why:'Davet yenilendi; güncel daveti yanıtla.'};
   const v = accept ? 1 : 2, f = c.by >= 0 ? G.emps[c.by] : null;
   if (c.ans[e.id] === v) return {ok:false, why:'Yanıtın zaten kayıtlı.'};
   if (accept && f && (f.war[e.id] || e.war[f.id] || diploBlocked(f, e))) return {ok:false, why:'Kurucuyla savaşta ya da doktrin engeli var.'};
   c.ans[e.id] = v; return {ok:true};
 }
-function councilInvitesFor(e){ return councilExists() ? [] : (G.cncCalls || []).filter(c => !c.x && c.ans[e.id] !== undefined && G.day <= c.until); }
+function councilInvitesFor(e){ return councilExists() ? [] : (G.cncCalls || []).filter(c => councilCallLive(c) && c.ans[e.id] !== undefined); }
 function councilCallTick(){
   if (!G.cncCalls) return;
   G.cncCalls = councilExists() ? [] : G.cncCalls.filter(c => G.day <= c.until && (c.by < 0 || G.emps[c.by] && !G.emps[c.by].dead));
@@ -5122,7 +5129,7 @@ function councilCallsRestore(raw){
     if (!c || !(c.by === -1 || id(c.by)) || seen.has(c.by) || !Number.isFinite(c.at) || !Number.isFinite(c.until) || c.until <= c.at || !c.ans || typeof c.ans !== 'object') continue;
     const ans = {};
     for (const [k, v] of Object.entries(c.ans)) if (/^\d+$/.test(k) && id(+k) && +k !== c.by && [0, 1, 2].includes(v)) ans[k] = v;
-    seen.add(c.by); out.push({by:c.by, at:c.at, until:c.until, ans, ...(c.x === 1 ? {x:1} : {})});
+    seen.add(c.by); out.push({by:c.by, at:c.at, until:c.until, ans, ...(c.x === 1 ? {x:1} : {}), ...(Number.isSafeInteger(c.n) && c.n > 0 ? {n:c.n} : {})});
   }
   return out.length ? out : null;
 }

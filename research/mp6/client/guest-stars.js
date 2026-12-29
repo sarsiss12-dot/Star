@@ -358,7 +358,7 @@ function gate(){
   const cncCall=(c,text)=>hostSays(c,()=>text)?{ok:true,pending:true}:{ok:false,why:'Host bağlı değil; karar gönderilmedi.'};
   wrap('councilInvite',(o,e)=>mine(e)?cncCall({kind:'councilInvite'},'Konsey daveti gönderildi.'):NOT_MP);
   wrap('councilInviteCancel',(o,e)=>mine(e)?cncCall({kind:'councilInviteCancel'},'Konsey daveti geri çekildi.'):NOT_MP);
-  wrap('councilInviteReply',(o,e,by,accept)=>mine(e)?cncCall({kind:'councilReply',by:by<0?-1:real(by),accept:!!accept},accept?'Konsey davetini kabul ettin.':'Konsey daveti reddedildi.'):NOT_MP);
+  wrap('councilInviteReply',(o,e,by,accept,no)=>mine(e)?cncCall({kind:'councilReply',by:by<0?-1:real(by),no:no??councilCallNo(councilCallOf(by)||{}),accept:!!accept},accept?'Konsey davetini kabul ettin.':'Konsey daveti reddedildi.'):NOT_MP);
   wrap('joinCouncil',(o,e)=>mine(e)?!!hostSays({kind:'councilJoin'},()=>'Konseye katıldın; host uyguladı.'):o(e));
   wrap('leaveCouncil',(o,e)=>mine(e)?!!hostSays({kind:'councilLeave'},()=>'Konseyden ayrıldın; host uyguladı.'):o(e));
   wrap('proposeBill',(o,e,key,t)=>mine(e)?r({kind:'bill',key:String(key),target:Number.isInteger(t)?real(t):null}):o(e,key,t));

@@ -7,14 +7,14 @@
   "parent_commit": "a165367c2ce98a19d70c482e6df6c2ce3114cb4e",
   "file_count": 19,
   "files": {
-    "ai.js": "292a552014e99e368985533a33a39cabd93110da3d7f4f924c56537b342f5085",
+    "ai.js": "28ece116c2761aed9666f2972c7af46ba1472a9c1ffbec9dd8a5422fa7ef33d4",
     "archive-ui.js": "b1b206c98a29bf00ceabc545375110512b372bf04dfe88c95be2af5210222540",
     "audio.js": "6ddf6e388fa404394fee6220c2bfeeb3d1f9601c51a35ccdfe3181a8781942f7",
     "combat.js": "8eab6078e3700ab37de815daee23f417e962cc9229ee793e64bb66d1f27aa221",
     "commerce-ui.js": "fdcb8e215a639cd5de908204b7531a14243deedb4f504c445434e201c6193560",
     "commerce.js": "a9513b9724b6b1bc6b2329c496f2d594025f96959a43323ec9c8fafe20266879",
     "construction.js": "8a88ad4f8819fb41815c44963870eb4cab9611012c873b7a5d0ea641695b8ef4",
-    "diplomacy.js": "63a80bd0bcce5014bbcd2bb5bbee5e817e478fda730a653ab626e790c96b2d5a",
+    "diplomacy.js": "421313207b8a06321e31c2389546e300d377ca93ad6ef68c8eabbfd9d4bb847b",
     "economic-ledger.js": "01a4d708801eaecd984b8f9223b09179476b7b4146535e626e44345f5d308161",
     "economy-ui.js": "fd8b63cf4d0f1da8299cdea50cd318ec5c23e6762146a8c7a2caf955360e365b",
     "economy.js": "7e486703f2a46c4341fdbb8d1746fa93ebb031268a539e5d925e79dfcb65abee",
@@ -25,7 +25,7 @@
     "map.js": "37d723bb521c13d788a5043ee0da37644a964bfa5c24bddc0764d7a66f1f240a",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "8da52d1b29c7947e11c0c427c2efa9a4c32876a73216fb06ac3a3e0097b2bc88",
-    "ui.js": "48dd199a9d824e779fac5eaa721b7a3ad4b8f9eadd85624c07d8e8c12d388da3"
+    "ui.js": "0abfe75b6e26f1150ce97a23b314bb596b965aec795524b1ae7f89889ebda268"
   },
   "description": "Savunma kalkanı ve platformları, filo savunması, bakım, sınır sürekliliği ve aylık borsa kabul adayı."
 }

@@ -125,7 +125,7 @@ for(const [n,months] of [[100,14],[500,4]])test('T11-'+n+' · doğal galakside p
  return {sistem:o.sys,k:o.p.k,in:o.p.in,grow:o.p.grow};
 });
 test('T12 · kültür açık ama seçim yapılmamış dünya, kültür alanları dışında kapalı dünyayla aynı (Save8 + RNG, 12 ay)',()=>{
- const a=galaxy(root,{size:'orta',aiCount:6,seed:404}),b=galaxy(root,{size:'orta',aiCount:6,seed:404,culture:true});
+ const a=galaxy(root,{size:'orta',aiCount:6,seed:404}),b=galaxy(root,{size:'orta',aiCount:6,seed:404,culture:true});b.run('aiCultureTurn=()=>{}');   // KÜLTÜR-V3-KALİTE.1B: AI artık seçim yapar; bu vaka yalnız seçimsiz dünyayı ölçer
  const strip=s=>{const d=JSON.parse(s);delete d.cfg.culture;for(const e of d.emps)delete e.culture;if(d.events){d.events=JSON.parse(JSON.stringify(d.events));}return d;};
  for(let m=1;m<=12;m++){a.run('step(1)');b.run('step(1);G.inbox=(G.inbox||[]).filter(n=>n.kind!=="kultur");');assert.equal(b.run('RND_STATE'),a.run('RND_STATE'),'RNG ay '+m);}
  const x=strip(a.run('serialize()')),y=strip(b.run('serialize()'));const diff=Object.keys(x).filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k]));

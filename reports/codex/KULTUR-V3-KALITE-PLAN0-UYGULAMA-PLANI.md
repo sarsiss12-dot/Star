@@ -19,8 +19,8 @@
 | Sıra | Faz | Durum |
 |---|---|---|
 | 1 | 1A Konsey hakkı, 1B Gelişmiş Diplomasi | Uygulandı: [KÜLTÜR-V3-KALİTE.1A](KULTUR-V3-KALITE1A-SONUC.md). Kuruluşta gönüllülük şartı da bu fazda eklendi |
-| **2 — Sırada** | **10 · AI'nın doğal kültür seçimi ve ilerlemesi** | Bugün AI puan biriktiriyor, hiç düğüm almıyor. Kabul: 100/500 sistem, en az iki tohum, 60/120 ay; seçilen yol, uzmanlaşma, süren iş ve gerçek kullanım ayrı sayılır; D0 alan AI'ın Konsey kurma zamanı ve Borsa takvimi yeniden ölçülür |
-| 3 | 2A/2B · Teklif, işlem ve yetki altyapısı | Bekliyor |
+| 2 | 10 · AI'nın doğal kültür seçimi ve ilerlemesi | Uygulandı: [KÜLTÜR-V3-KALİTE.1B](KULTUR-V3-KALITE1B-SONUC.md). On oyunda Konsey ay 35–71'de kuruldu, Borsa birinde açıldı (ay 116); BB4 üç AI'da ay 158'den sonra bitti, portal gemisi hiç yapılmadı. |
+| **3 — Sırada** | **2A/2B · Teklif, işlem ve yetki altyapısı** | Bekliyor |
 | 4 | 3 → 4A → 4B şirket, 5 banka, 6 temerrüt ve savaş gerekçesi | Bekliyor |
 | 5 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
 | 6 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
@@ -88,4 +88,4 @@ Banka temerrüdünü, bedelli garantörlüğü ve kültür AI fiyatını aynı P
 
 ### Sonraki paketin girişi
 
-KALİTE.1A'dan devralınanlar: Konsey hakkı `councilRight(e)` ile ödenmiş D0'ı okur; AI bu hakkı ancak diplomasi eğilimi en az 0,5 ise kullanır (geçici). AI bugün D0 almadığı için bu yol doğal oyunda hiç çalışmadı. AI kültür seçimi açılınca Konsey ve Borsa zamanı `research/kultur-v3-kalite1a/kongre-zaman.cjs` ile yeniden ölçülmeli. Portalın kalıcı kamusal rolü korunur. Sentezler, normal dal ve zirve kabulünden sonra yeniden tasarlanır.
+KALİTE.1A'dan devralınanlar: Konsey hakkı `councilRight(e)` ile ödenmiş D0'ı okur; KALİTE.1B'den: AI Konsey zamanını `aiCouncilWill` ile kendi seçer; ölçüm aracı `research/kultur-v3-kalite1b/konsey-borsa.cjs`. 2A için `councilCallOpen / councilInviteReply` çağrı numarası (`n`) teklif kimliği ve revizyonuna örnektir. Portal gemisi için AI stok planı faz 11'e devredildi: yalnız alaşım biriktirmek denendi, yetmedi (sonuç raporu §4). Portalın kalıcı kamusal rolü korunur. Sentezler, normal dal ve zirve kabulünden sonra yeniden tasarlanır.

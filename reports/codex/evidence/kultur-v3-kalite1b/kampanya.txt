@@ -1,0 +1,20 @@
+{"kosu":12,"devlet":170,"sag":166,"secmeyen":2,"kazanilan":186805,"harcanan":136765,"oran":73.2,"dugum":1854,"devletBasi":10.9,"habitat":10}
+ilk {"AT":33,"DA":24,"EF":21,"BB":21,"IM":15,"AK":11,"BS":10,"IY":10,"SM":6,"DH":5,"SH":4,"ET":4,"askeri":3,"BE":1}
+ikinci {"ET":27,"EF":24,"IM":21,"BB":17,"SM":14,"AT":12,"AK":11,"DH":9,"IY":8,"DA":7,"SH":4,"BE":4,"BS":2,"insaat":1}
+dugum {"E0":76,"E1":76,"A0":69,"A1":68,"B0":55,"B1":55,"I0":55,"I1":55,"D0":45,"D1":45,"EF0":45,"EF1":45,"AT0":45,"AT1":45,"EF2":44,"AT2":44,"BB0":38,"BB1":38,"BB2":38,"AT3":38,"EF3":37,"IM0":36,"IM1":36,"BB3":32,"DA0":31,"DA1":31,"DA2":31,"IM2":31,"ET0":30,"ET1":30,"DA3":29,"ET2":28,"IM3":28,"S0":28,"S1":28,"ET3":26,"AK0":22,"AK1":20,"SM0":20,"SM1":20,"IY0":18,"IY1":18,"IY2":18,"AK2":17,"SM2":17,"IY3":16,"DH0":14,"DH1":14,"SM3":14,"AK3":13,"DH2":13,"BS0":12,"BS1":12,"BS2":12,"BS3":9,"SH0":8,"SH1":8,"SH2":8,"BE0":5,"BE1":5,"BE2":4,"BE3":3,"BB4":3}
+komut {"parti":360,"gundem":68,"zincir":40,"sorus":40,"aksat":18,"masa":11,"parca":7,"ag_plan":6,"tek_warp":1}
+yapi {"modul_dokum":26,"kolek":16,"ikmal_depo":11,"hadde":6,"havuz":2,"nav_merkez":1}
+ayri cift 62 en sık [["DA+ET",11],["EF+IM",10],["AT+EF",8],["AT+BB",7],["BB+EF",5]]
+medyan ay {"D0":13,"D1":18,"DA0":32,"DA1":38,"DA2":54,"B0":13,"B1":18,"BB0":33,"BB1":40,"BB2":56,"DA3":99,"BB3":105,"BS0":32,"BS1":38,"BS2":54,"A0":13,"A1":19,"AK0":73,"AK1":78,"AK2":90,"BS3":104,"AK3":111,"E0":58,"E1":62,"EF0":66,"EF1":70,"EF2":83,"I0":56,"I1":59,"IM0":72,"IM1":77,"IM2":86,"AT0":33,"AT1":40,"AT2":56,"AT3":101,"EF3":103,"IY0":36,"IY1":43,"IY2":61,"IY3":104,"DH0":76,"DH1":82,"DH2":96,"ET0":76,"ET1":82,"ET2":97,"IM3":106,"ET3":107,"S0":57,"S1":61,"SH0":70,"SH1":74,"SH2":87,"SM0":74,"SM1":78,"SM2":92,"SM3":107,"BE0":70,"BE1":74,"BE2":87,"BE3":97,"BB4":166}
+s500 16 11 120  konsey 54 pasifist kultur üye 3 borsa - BB4 [] BB4 süren - portal - kayıt tamam 124 sn
+s500 16 22 120  konsey 71 pasifist etik üye 3 borsa - BB4 [] BB4 süren - portal - kayıt tamam 131 sn
+s500 16 404 120 ozel konsey 56 pasifist kultur üye 3 borsa - BB4 [] BB4 süren - portal - kayıt tamam 146 sn
+s500 16 61 90 ozel konsey 40 pasifist etik üye 3 borsa - BB4 [] BB4 süren - portal - kayıt tamam 81 sn
+ulu 11 11 120  konsey 35 yayilmaci kultur üye 4 borsa - BB4 [] BB4 süren - portal - kayıt tamam 37 sn
+ulu 11 22 120  konsey 65 pasifist etik üye 3 borsa 116 BB4 [] BB4 süren - portal - kayıt tamam 41 sn
+ulu 11 23 120  konsey 54 pasifist kultur üye 5 borsa - BB4 [] BB4 süren - portal - kayıt tamam 38 sn
+ulu 11 404 120 ozel konsey 48 pasifist etik üye 3 borsa - BB4 [] BB4 süren - portal - kayıt tamam 51 sn
+ulu 11 61 120  konsey 61 pasifist kultur üye 6 borsa - BB4 [] BB4 süren - portal - kayıt tamam 45 sn
+ulu 11 61 240  konsey 61 pasifist kultur üye 6 borsa - BB4 ["4@158","6@231"] BB4 süren 1 portal - kayıt tamam 137 sn
+ulu 11 7 120  konsey 54 pasifist kultur üye 7 borsa - BB4 [] BB4 süren - portal - kayıt tamam 50 sn
+ulu 11 7 240  konsey 54 pasifist kultur üye 7 borsa - BB4 ["8@166"] BB4 süren - portal - kayıt tamam 153 sn

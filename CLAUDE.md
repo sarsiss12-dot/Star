@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-KALİTE.1A (sb1 kimliği, yayın yok; 28 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-KALİTE.1B (sb1 kimliği, yayın yok; 29 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE1B-SONUC.md`. Dal `codex/stars-kultur-v3-kalite1b`, taslak [PR #147](https://github.com/sarsiss12-dot/Star/pull/147), #146 dalına.
+- AI kültürü `ai.js` "KÜLTÜR-V3-KALİTE.1B" bloğu (`aiCultureTurn` → `aiCultureScores / Pick`, `AI_CULTURE_ACTS`, `aiCultureWants / Alloy / Builder`): zar yok, kayda alan yok, kapalı dünyada başta döner. Yeni düğüm açılınca puan / komut satırını da ekle. Katsayı değişince `research/kultur-v3-kalite1b/dogal.cjs` + `ozet.cjs` ile dağılımı yeniden ölç.
+- Konsey: kültür açıkken AI `aiFoundCouncilByChoice` (60 ay / zar yok), kapalıyken eski takvim. Çağrı numarası `G.cncCalls[].n`; `councilInviteReply(e,by,accept,no)` ve host `councilReply` numara ister, canlılık tek kapı `councilCallLive`.
+- AI'nın seçim yapmadığını varsayan yeni test `aiCultureTurn=()=>{}` ile yalıtılır (`kultur_v3_cekirdek_test.js` T12). Hepsi-AI koşularda 0. devlet Konsey oyunu bekletir: `konsey-borsa.cjs` kullan.
+- Test: `node tests/kultur_v3_kalite1b_test.js` (13), `_mp_test.js` (4). Sırada 2A/2B teklif / işlem / yetki altyapısı; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-KALİTE.1A (sb1 kimliği, yayın yok; 28 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-KALITE1A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite1a`, taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146), #145 (KALİTE-PLAN.0) dalına. Plan `KULTUR-V3-KALITE-PLAN0-UYGULAMA-PLANI.md` kullanıcı onaylı.
 - Konsey kuruluşunun tek kapısı `councilGate(e)` (`canFoundCouncil` aynısı): hak `councilRight` (Pasifist 2 ya da ödenmiş D0), 2 temas, 350 Etki, kurucu dışında `COUNCIL_VOLUNTEERS=2` gönüllü. Kültür kapalıyken de geçerli. İnsan (`fedFoundHuman`) yalnız `councilInviteReply` kabulüyle kurucu üye olur: test fikstüründe `foundCouncilByConvention` öncesi `councilCallOpen(-1,[…],3600)` + yanıt gerekir. Alanlar yalnız kullanılınca: `G.cncCalls`, yeni Konseyde `born` (ilk oturum bitmeden tasarı yok; eski Konseyde alan yok, kural yok).
