@@ -169,6 +169,8 @@ function aiPortalTurn(e){
    Karar kimlik, ekonomi, kendi toprağı, kendi bilgisindeki komşular ve uzun vadeli hedeften okunur; başka devletin kültürüne bakmaz.
    Zar çekmez (küçük kişisel fark identityHash'ten), kayda yeni alan yazmaz: hangi yolda olduğu ödenmiş düğümlerden bulunur. Katsayılar geçicidir (denge). */
 const AI_CULTURE={noise:.22,acts:2,navy:.15,keep:{min:200,ala:50,ene:260,etk:60},
+ /* terimlerin ölçeği farklıdır; taban, dal ortalamalarını (106 devlet ölçümü) aynı düzeye çeker, sıralamayı devletin kendi durumu belirler */
+ base:{ET:-.02,EF:-.14,AT:.02,AK:.1,BB:-.05,IM:-.05,DH:.04,SH:.12,SM:.18},
  goal:{security:{AK:.4,BS:.1,SM:.1},regional:{AT:.4,AK:.1,BB:.1,SM:.1},contain:{AT:.2,AK:.2,DH:.25,SM:.25,SH:.2},science:{BB:.2,BE:.2,BS:.2},economy:{EF:.3,IM:.3,ET:.1},
   trade:{ET:.4,EF:.1,DA:.1},federation:{DA:.3,DH:.2,ET:.1},influence:{DH:.3,DA:.25},recovery:{EF:.3,IM:.2,AK:.15}},
  struct:{nav_merkez:32,modul_dokum:30,montaj_tes:32,ikmal_depo:22,hadde:36,kolek:8,havuz:34}};
@@ -184,7 +186,7 @@ function aiCultureFacts(e){
 function aiCultureScores(e){
  const f=aiCultureFacts(e),p=f.p,x=f.et,mil=x.mil||0,aut=x.aut||0,mat=x.mat||0,ahl=x.ahl||0,war=Math.min(2,f.wars),shut=isPurifier(e)||RACES[e.race].dip<=.02;
  const s={
-  ET:p.eco*.55+p.dip*.3+Math.min(.3,f.ports*.06+f.pacts*.08)-(f.known.length<2?.5:0)-war*.1,
+  ET:p.eco*.55+p.dip*.3+Math.min(.2,f.ports*.04+f.pacts*.05)-(f.known.length<2?.5:0)-war*.1,
   EF:p.eco*.7+f.short*.2+f.power*.1,
   AT:p.war*.75+p.exp*.1+mil*.05+war*.15-(f.losing?.25:0),
   AK:p.turtle*.8+(f.threat?.3:0)+(f.losing?.35:0)+f.cold*.05+aut*.03,
@@ -199,7 +201,7 @@ function aiCultureScores(e){
   SM:p.spy*.85-ahl*.04+Math.min(.3,(f.wars+f.cold)*.1)};
  for(const k in s){
   const need=CULTURE_NODES.filter(n=>n.spec===k&&(n.kind==='uzmanlik'||n.kind==='zorunlu'));   /* işlevi kapalı düğümü olan dal o oranda değersizdir (özel materyal kapalı → BE) */
-  s[k]+=(AI_CULTURE.goal[f.goal]?.[k]||0)+(identityHash('kv3:'+G.seed+':'+e.id+':'+k)%1000)/1000*AI_CULTURE.noise-need.filter(n=>!cultureAvailable(n.id)).length/need.length*1.5;
+  s[k]+=(AI_CULTURE.base[k]||0)+(AI_CULTURE.goal[f.goal]?.[k]||0)+(identityHash('kv3:'+G.seed+':'+e.id+':'+k)%1000)/1000*AI_CULTURE.noise-need.filter(n=>!cultureAvailable(n.id)).length/need.length*1.5;
   if(shut&&['ET','DA','DH'].includes(k))s[k]=-9;
  }
  return s;
