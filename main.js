@@ -1625,6 +1625,7 @@ function setupConfigError(cfg){
  if(cfg.strategic!==undefined&&typeof cfg.strategic!=='boolean')return 'Özel materyal ayarı geçersiz.';
  if(!SIZES[cfg.size]||SIZES[cfg.size].available===false||(cfg.shape!==undefined&&!SHAPES[cfg.shape]))return 'Geçersiz galaksi boyutu veya şekli.';
  if(cfg.planetMul!==undefined&&!PLANET_MULS.includes(cfg.planetMul))return 'Kolonileştirilebilir gezegen çarpanı geçersiz.';
+ if(cfg.cultureMul!==undefined&&!(cfg.culture===true&&CULTURE_MULS.includes(cfg.cultureMul)))return 'Kültür puanı çarpanı geçersiz.';   // KÜLTÜR-V3-KALİTE.2A
  if(cfg.tension!==undefined&&!(Object.hasOwn(TENSION_LEVELS,cfg.tension)&&cfg.tension!=='dengeli'))return 'Galaktik gerilim geçersiz.';   // BETA-WAR-GOALS.0
  if(cfg.anomalies!==undefined&&!(typeof ANOMALY_LEVELS!=='undefined'&&Object.hasOwn(ANOMALY_LEVELS,cfg.anomalies)))return 'Bilim anomalisi sıklığı geçersiz.';   // SAHA-ENTEGRE.0
  const n=aiCountFor(cfg);if(!Number.isInteger(n)||n<1||n>MAX_AI_COUNT)return 'AI devlet sayısı 1–48 arasında bir tam sayı olmalı.';

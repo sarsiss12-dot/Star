@@ -2,7 +2,11 @@
 
 Son güncelleme 2026-12-29. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.1B
+## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.2A
+
+Taslak PR #148, #147 dalını (`codex/stars-kultur-v3-kalite1b`) hedefliyor. Çok taraflı kültür önerileri ortak sözleşme altyapısına dönüştü: yinelenmeyen numara, şart değişince düşen onaylar, geri çekme, imzada ayrılan ve bir kez iade edilen rezerv, sonuç makbuzu, ya hep ya hiç imza. Galaksi ayarlarına kültür puanı çarpanı (0,25×–5×, varsayılan 1×) eklendi. Kültür kapalı dünya #147 ile bayt eşit. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; rezervi kullanan ilk mekanik sonraki fazda, saha açık. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 2B. [Sonuç](reports/codex/KULTUR-V3-KALITE2A-SONUC.md)
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.1B
 
 Taslak PR #147, #146 dalını (`codex/stars-kultur-v3-kalite1a`) hedefliyor. Yapay zekâ kültürünü kendi durumuna göre seçiyor, uzmanlaşıyor ve eldeki yetenekleri sınırlı ölçüde kullanıyor; kültür açık galakside Konsey zamanını kendi kararı belirliyor. On oyunda Konsey ay 35–71'de kuruldu, Borsa birinde açıldı (ay 116); BB4 üç AI'da ay 158'den sonra bitti, portal gemisi hiç yapılmadı. Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; katsayılar geçici, saha açık. Sırada ortak teklif, işlem ve yetki altyapısı. [Sonuç](reports/codex/KULTUR-V3-KALITE1B-SONUC.md)
 

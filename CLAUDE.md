@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-KALİTE.1B (sb1 kimliği, yayın yok; 29 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-KALİTE.2A (sb1 kimliği, yayın yok; 29 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE2A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite2a`, taslak [PR #148](https://github.com/sarsiss12-dot/Star/pull/148), #147 dalına.
+- Ortak sözleşme = `cultureTable(anahtar, T)` + `economy.js` "KÜLTÜR-V3-KALİTE.2A" bloğu; şirket / banka yeni motor değil yeni tür ekler: `terms` (değişebilen alanlar), `pays(e,w)` (yalnız etk / ara, rezerv `w.esc`), `tx` ('deal' | 'own' | tam), `max`. 'own' yalnız taraflara, günlüğe ve ekonomi geçmişine yazabilir (T4b kilitler); çoklu yazma `cultureAtomic` içinde. Numara `cultureNo`, makbuz `culture.rc` (≤16), kapanış yalnız `drop(e,w,neden)`.
+- Emirler `yanit [by,u,0/1,rev]`, `revize [u,rev,...]`, `geri_cek [u]`; `rev` yoksa 0. Yeni emirde `emp(i,args,e)` devlet kimliği argümanını bildirir (`revize` hedef türünkini kullanır).
+- Çarpan `cfg.cultureMul` (`cultureMulOf`; 1× yazılmaz, yalnız `cultureMonth / cultureIncome` okur); puan ekranda `cultureNum` ile yazılır. Yeni tek seferlik ödül `cultureMonth`'taki çarpılan toplamdan geçmeli.
+- Test: `node tests/kultur_v3_kalite2a_test.js` (10; `STARS_CONTROL_ROOT=<b36f789b>` eski sürüm kolları), `_mp_test.js` (5), `browser-kultur-v3-kalite2a-sp.cjs` (10), `MP8_KV_K2=1 MP8_SCEN=KV` (KV14). Araçlar `research/kultur-v3-kalite2a/` (`esit`, `maliyet`, `carpan`). Açık: Borsa gündemi, AI portal gemisi kaynak planı, yeteneklerin ekonomik verimliliği. Sırada 2B; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-KALİTE.1B (sb1 kimliği, yayın yok; 29 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-KALITE1B-SONUC.md`. Dal `codex/stars-kultur-v3-kalite1b`, taslak [PR #147](https://github.com/sarsiss12-dot/Star/pull/147), #146 dalına.
 - AI kültürü `ai.js` "KÜLTÜR-V3-KALİTE.1B" bloğu (`aiCultureTurn` → `aiCultureScores / Pick`, `AI_CULTURE_ACTS`, `aiCultureWants / Alloy / Builder`): zar yok, kayda alan yok, kapalı dünyada başta döner. Yeni düğüm açılınca puan / komut satırını da ekle. Katsayı değişince `research/kultur-v3-kalite1b/dogal.cjs` + `ozet.cjs` ile dağılımı yeniden ölç.

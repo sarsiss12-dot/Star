@@ -76,7 +76,7 @@ test('DA3 / DH0 / DH1 / DH2 · transit ve ambargo ayrı madde; şartlı teklif m
  assert.ok(o.gecersiz);assert.deepEqual(o.ub,{etk:55});assert.deepEqual(o.bozuldu,[true,true,18,false]);assert.deepEqual(o.ret,[true,12,false,false,true]);
 });
 test('DK · bekleyen masa kaydı: gidiş-dönüş aynı, bozuk imzacı / yanıt / madde reddedilir',()=>{
- const h=dip('DH1');h.run("human(1,2);must('ortaklik',1,'transit','nap');for(const i of [1,2])E.ally[i]=G.emps[i].ally[0]=true;must('yaptirim',3,1,2);yes(1,0)");
+ const h=dip('DH1');h.run("human(1,2);must('ortaklik',1,'transit','nap');for(const i of [1,2])E.ally[i]=G.emps[i].ally[0]=true;must('yaptirim',3,1,2);cultureCommand(A,'yanit',[0,ask(1)[1].u,0])");
  const f=k=>{const g=d=>k(d.emps[0].culture.ops);g.toString=()=>String(k);return g;};
  roundTrip(h,[f(l=>{l[0].p=[0];}),f(l=>{l[0].q=[3];}),f(l=>{l[0].k='yok';}),f(l=>{l[1].e=1;}),f(l=>{l[1].left=91;}),f(l=>{l[0].p=[999];})]);
 });

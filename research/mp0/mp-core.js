@@ -47,6 +47,7 @@ function publicGalaxy(settings){
   for(const key of ['shape','planetMul','tension','anomalies'])if(settings[key]!==undefined)result[key]=settings[key];   /* SAHA-ENTEGRE.0: anomalies (yalnız normal dışıyken) */
   if(settings.strategic===false)result.strategic=false;
   if(settings.culture===true)result.culture=true;   /* KÜLTÜR-V3-ÇEKİRDEK: yalnız açıkken yazılır */
+  if(cultureMulOf(settings)!==1)result.cultureMul=settings.cultureMul;   /* KÜLTÜR-V3-KALİTE.2A: yalnız 1 dışında */
   return {...result,...copyRivals(settings)};
 }
 function galaxyFromWorld(cfg){
@@ -205,9 +206,9 @@ function validatePackage(input,o={}){
   const ss=pkg.session;
   if(!plain(ss)||!onlyKeys(ss,['roomId','worldRevision','hostEmpireId','speed','capacity','settings','players','notes']))return fail('session');
   if(!int(ss.worldRevision,0,2147483647)||!int(ss.hostEmpireId,0,63)||!int(ss.speed,0,16)||!int(ss.capacity,2,8)||typeof ss.roomId!=='string'||ss.roomId.length>40)return fail('session');
-  if(ss.settings!==null&&(!plain(ss.settings)||!onlyKeys(ss.settings,['size','aiCount','shape','aiGuard','planetMul','tension','aiRivals','anomalies','strategic','culture'])||has(ss.settings,'strategic')&&ss.settings.strategic!==false||has(ss.settings,'culture')&&ss.settings.culture!==true||ss.settings.tension!==undefined&&!['sakin','calkantili'].includes(ss.settings.tension)||ss.settings.anomalies!==undefined&&!['kapali','seyrek','az','yogun'].includes(ss.settings.anomalies)||typeof ss.settings.size!=='string'||!int(ss.settings.aiCount,1,48)||(ss.settings.planetMul!==undefined&&!(typeof PLANET_MULS!=='undefined'&&PLANET_MULS.includes(ss.settings.planetMul)&&ss.settings.planetMul!==1))||ss.settings.aiGuard!==undefined&&ss.settings.aiGuard!==true))return fail('session');   // MP-P0-DESYNC2: aiGuard yalnız açıkken yazılır
+  if(ss.settings!==null&&(!plain(ss.settings)||!onlyKeys(ss.settings,['size','aiCount','shape','aiGuard','planetMul','tension','aiRivals','anomalies','strategic','culture','cultureMul'])||has(ss.settings,'cultureMul')&&cultureMulOf(ss.settings)===1||has(ss.settings,'strategic')&&ss.settings.strategic!==false||has(ss.settings,'culture')&&ss.settings.culture!==true||ss.settings.tension!==undefined&&!['sakin','calkantili'].includes(ss.settings.tension)||ss.settings.anomalies!==undefined&&!['kapali','seyrek','az','yogun'].includes(ss.settings.anomalies)||typeof ss.settings.size!=='string'||!int(ss.settings.aiCount,1,48)||(ss.settings.planetMul!==undefined&&!(typeof PLANET_MULS!=='undefined'&&PLANET_MULS.includes(ss.settings.planetMul)&&ss.settings.planetMul!==1))||ss.settings.aiGuard!==undefined&&ss.settings.aiGuard!==true))return fail('session');   // MP-P0-DESYNC2: aiGuard yalnız açıkken yazılır
   if(ss.settings?.strategic===false&&d.cfg?.strategic===true)return fail('strategic-mismatch');
-  if(ss.settings&&(ss.settings.culture===true)!==(d.cfg?.culture===true))return fail('culture-mismatch');
+  if(ss.settings&&(ss.settings.culture===true)!==(d.cfg?.culture===true)||ss.settings&&cultureMulOf(ss.settings)!==cultureMulOf(d.cfg))return fail('culture-mismatch');
   const worldRange=d.cfg?.aiRivals, sessionRange=ss.settings?.aiRivals;
   if(worldRange!==undefined&&!validRivals(worldRange,worldAI(d.cfg))||
     sessionRange!==undefined&&!validRivals(sessionRange,ss.settings.aiCount))return fail('rival-range');
@@ -1165,7 +1166,7 @@ function createHost(opts){
     /* KÜLTÜR-V3-AĞAÇLAR: bütün düğüm komutları tek kapıdan; kural, bedel ve hedef uygulama anında motorda */
     cultureOp:{keys:['kind','op','args'],check:c=>typeof c.op==='string'&&Object.hasOwn(CULTURE_OPS,c.op)&&Array.isArray(c.args)&&c.args.length<=8&&
         c.args.every(v=>int(v,0,2147483647)||typeof v==='string'&&/^[a-z_]{1,24}$/.test(v)),
-      locate:()=>({}),why:()=>null,roots:e=>[e.res,...(e.culture?[e.culture]:[])],apply:(e,at,c)=>cultureCommand(e,c.op,c.args)},
+      locate:()=>({}),why:()=>null,roots:e=>[e.res,...(e.culture?[e.culture]:[])],apply(e,at,c){const r=cultureCommand(e,c.op,c.args);return r.ok&&r.note?{ok:true,extra:{note:r.note}}:r;}},   /* imza son adımda bozulduysa yanıtlayan bunu öğrenir */
     cultureSurvey:{keys:['kind','sys','planet'],check:c=>int(c.sys,0,G.sys.length-1)&&int(c.planet,0,31),
       locate(e,c){const sys=G.sys[c.sys],pl=sys.planets[c.planet];return pl?{sys,pl}:{err:'no-planet'};},
       why:()=>null,roots:e=>[e.res,...(e.culture?[e.culture]:[])],apply:(e,{sys,pl})=>cultureSurvey(e,sys,pl)},
@@ -2205,7 +2206,7 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
       const input=ss.settings?publicGalaxy(ss.settings):null, worldSettings=G.cfg&&galaxyFromWorld(G.cfg);
       L.settings=worldSettings?.aiRivals?{...(input||worldSettings),aiCount:worldSettings.aiCount,...copyRivals(worldSettings)}:input;
       if(worldSettings?.strategic===false)L.settings={...(L.settings||worldSettings),strategic:false};
-      if(worldSettings?.culture===true)L.settings={...(L.settings||worldSettings),culture:true};
+      if(worldSettings?.culture===true)L.settings={...(L.settings||worldSettings),culture:true,...(worldSettings.cultureMul?{cultureMul:worldSettings.cultureMul}:{})};
       L.galaxyRev=1;L.seatNext=Math.max(1,...ss.players.map(x=>(x.seat|0)+1));
       L.resume={name:pkg.display.name,year:pkg.display.year,month:pkg.display.month,size:pkg.display.size,createdAt:pkg.createdAt};}
   }
@@ -2257,11 +2258,11 @@ else if(r.give.concat(r.want).some(it=>it.t!=='res'&&treatyAlreadyActive(a,b,it)
       if(typeof AI_VIEW_CACHE!=='undefined')AI_VIEW_CACHE.delete(e);}
     return n;}
   /* ---------- MP.1 lobi host API'si (ağdan erişilemez) ---------- */
-  const SETTINGS_KEYS=['size','shape','aiCount','seed','planetMul','tension','aiRivals','anomalies','strategic','culture'];
+  const SETTINGS_KEYS=['size','shape','aiCount','seed','planetMul','tension','aiRivals','anomalies','strategic','culture','cultureMul'];
   function configure(set){
     if(!L)return {ok:false,why:'no-lobby'};
     if(!['created','waiting','ready'].includes(L.phase))return {ok:false,why:'phase'};
-    if(!plain(set)||!onlyKeys(set,SETTINGS_KEYS)||has(set,'strategic')&&typeof set.strategic!=='boolean'||has(set,'culture')&&set.culture!==true||has(set,'aiRivals')&&!validRivals(set.aiRivals,set.aiCount))return {ok:false,why:'bad-settings'};
+    if(!plain(set)||!onlyKeys(set,SETTINGS_KEYS)||has(set,'strategic')&&typeof set.strategic!=='boolean'||has(set,'culture')&&set.culture!==true||has(set,'cultureMul')&&cultureMulOf(set)===1||has(set,'aiRivals')&&!validRivals(set.aiRivals,set.aiCount))return {ok:false,why:'bad-settings'};
     if(!has(SIZES,set.size)||SIZES[set.size].available===false||(set.shape!==undefined&&!has(SHAPES,set.shape))||(set.planetMul!==undefined&&!(PLANET_MULS.includes(set.planetMul)&&set.planetMul!==1))||(set.tension!==undefined&&!['sakin','calkantili'].includes(set.tension))||(set.anomalies!==undefined&&!['kapali','seyrek','az','yogun'].includes(set.anomalies))||!int(set.aiCount,1,48)||!int(set.seed,1,2147483647))return {ok:false,why:'bad-settings'};
     if(set.aiCount+(L.mode==='design'?L.capacity:1)>SIZES[set.size].sys)return {ok:false,why:'galaxy-too-small'};
     if(L.mode==='design'){
