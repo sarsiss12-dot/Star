@@ -15,6 +15,7 @@ const RemoteConstruction = {
   /* KÜLTÜR-V3-KALİTE.3 — şirket işi: görev `firm` (şirket no) taşır, `key` bedel / süre tabanıdır. Yer kapısı ve ödeme economy.js cultureFirm*'da; gemi, rota ve
      sıra kuralları olağan işle aynıdır. İlerleme şirket kaydındadır: başlamış tesis gemi kaybında da sürer. */
   issue(e,s,key,firm){return firm===undefined?structPlacementIssue(e,s,key):cultureFirmBuildIssue(e,firm);},
+  cost:(e,key,firm)=>firm===undefined?structCost(e,key):cultureFirmCost(e),
   same:(t,e,sid,key,firm)=>t.system===sid&&t.key===key&&t.firm===firm&&(firm===undefined||t.empire===e.id),
   name(t){return t.firm===undefined?STRUCTS[t.key].n:CULTURE_FIRM.n;},
   firmTask(e,u){return this.jobs(e).find(t=>t.firm===u);},
@@ -42,7 +43,7 @@ const RemoteConstruction = {
     const placement=this.issue(e,s,key,firm);
     if(placement)return no(placement);
     if(key!=='notron_kale'&&(Object.values(this.state().queues).flat().some(t=>this.same(t,e,sid,key,firm)&&t.state!=='building')||this.pool(e).some(t=>this.same(t,e,sid,key,firm))))return no('Bu yapı için zaten bir görev var');
-    const cost=cultureProjectCost(structCost(e,key),f),afford=Object.keys(cost).every(k=>(e.res[k]||0)>=cost[k]);
+    const cost=cultureProjectCost(this.cost(e,key,firm),f),afford=Object.keys(cost).every(k=>(e.res[k]||0)>=cost[k]);
     if(!afford)return no('Kaynaklar yetersiz');
     const start=from??(f.mv?f.mv.to:f.sys),path=route?this.route(e,f,s,start):null;
     if(route&&!path)return no('Güvenli, ikmalli ve erişilebilir rota yok');
@@ -112,7 +113,7 @@ const RemoteConstruction = {
     if(best)return {ok:true,...best,queued:false,busy,blocked};
     if(ships.length&&!busy&&firm===undefined)return no(why,{busy,blocked,canQueue:false});
     if(!queue)return no(blocked?why:'Bütün inşaat gemileri meşgul — istersen kuyruğa ekle',{busy,blocked,canQueue:true});
-    const cost=structCost(e,key),short=missingStock(e,cost);
+    const cost=this.cost(e,key,firm),short=missingStock(e,cost);
     if(short)return no(RES[short].n+' yetersiz',{busy,blocked});
     if(this.pool(e).length>=this.poolLimit)return no('En çok '+this.poolLimit+' iş sırada bekleyebilir',{busy,blocked});
     return {ok:true,fleet:null,eta:null,cost,queued:true,busy,blocked,noShips:!ships.length,...(firm!==undefined&&blocked&&!busy?{wait:why}:{})};

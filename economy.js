@@ -5124,7 +5124,7 @@ const CULTURE_LIVE={
  DH2:'Ültimatom: bir devletten ticaret anlaşmasını bozmasını, transit iznini geri almasını ya da sana transit vermesini istersin. 55 Etki, 120 gün.',
  ET0:'Ticaret Temsilcisi üretilebilir. Yabancı limanda 360 günlük imtiyaz alır: ticaret anlaşmanız olmasa da iki liman arasında sürekli sözleşme yaparsın. Ev sahibine yük başına liman ücreti ödersin. 25 Etki.',
  ET1:'Ticaret Merkezi: imtiyazlı limana heyet yerleşir (200 Mineral, ayda 8 Enerji, en çok iki). Bir ortaktan aldığın malı kendi limanında depolayıp öteki ortağa satarsın; ikisi ayrı onaylar, kazanç fiyat farkından gelir.',
- ET2:'Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir. Şirketler: yabancı bir sistemde sahibinin izniyle Şirket Madeni kur. İşletme ev sahibine imzalı Mineral payını verir, kalan mal yerel depoda birikir.',
+ ET2:'Aylık Tedarik Öner: kira ortağıyla üç ay boyunca karşılıklı fiziksel kargo. Miktar, açık ve üretim fazlasına göre önerilir. Şirketler: yabancı bir sistemde sahibinin izniyle Şirket Madeni kur. İşletme ev sahibine imzalı Mineral payını verir; kalan mal yerel depodan gerçek ticaret konvoyuyla seçtiğin limanına, istersen kendiliğinden taşınır.',
  ET3:'Teslim Teminatı: iki taraf 30\'ar Etki yatırır; kaybolan her konvoy için gönderenin teminatından 10 Etki alıcıya geçer. 6 ay.',
  SH0:'Sızma Gemisi üretilebilir. Sessiz Seyir açıkken filo, rakibin sensör ağına iki sıçramadan yakın değilse görünmez. 25 Enerji, ayda 8 Enerji.',
  SH1:'Dinleme Rölesi: Sızma Gemisi sahipsiz ya da müttefik bir sisteme bırakır; 45 gün boyunca oradan geçen yabancı filoları tarihiyle yazar. 110 Mineral, 40 Alaşım, ayda 6 Enerji.',
@@ -5301,8 +5301,8 @@ function cultureTick(dt){
    const archives=[];
    for(const w of st.ops||[]){
     if(w.t==='sirket'&&w.prod){
-     if(w.st<3||w.prod.stock)cultureFirmClose(e,w,'elenme');
-     if(w.left>dt&&w.prod.lost){w.left-=dt;archives.push(w);}
+     if(w.st<3||cultureFirmOnSite(w))cultureFirmClose(e,w,'elenme');
+     if(w.left>dt&&(w.prod.lost||w.sv?.air)){w.left-=dt;archives.push(w);}
     }else{if(w.t==='sirket')cultureFirmInvalidate();CULTURE_JOBS[w.t].free?.(e,w);}
    }
    st.work=[];if(archives.length)st.ops=archives;else delete st.ops;continue;}   // ödenmiş seçim kalır; silinirse puan muhasebesi bozulur ve kayıt yüklenmez
@@ -7144,25 +7144,30 @@ CULTURE_OPS.bastir={n:'Sinyal Bastır',did:'Sinyal bastırılıyor',d:'20 gün b
  opts:e=>[...new Set(G.fleets.filter(f=>f.e===e.id&&f.sys>=0&&cultureSilentShip(f)).map(f=>f.sys))].slice(0,16).map(s=>[G.sys[s].name,[s]]),
  why:(e,[s,o,y])=>!cultureBuilt(e,s,'izleme_dizi')?'Çalışan İzleme Dizisi yok':!cultureAlive(G.emps[o])||!e.war?.[o]?'Savaştığın bir devlet seç':!G.sys[y]||!G.fleets.some(f=>f.e===e.id&&f.sys===y&&cultureSilentShip(f))?'Sızma Geminin bulunduğu bir sistem seç':cultureArrayBusy(e),
  run(e,[s,o,y]){cultureOpAdd(e,{t:'bastir',s,y,e:o,left:20});}};
-/* ═══ KÜLTÜR-V3-KALİTE.3 / 4A — yabancı sistemde şirket ═══
+/* ═══ KÜLTÜR-V3-KALİTE.3 / 4A / 4B — yabancı sistemde şirket ═══
    Tek tesis tipi: Şirket Madeni. Saha = (sistem, gök cismi); cisim Madencilik İstasyonunun kurulabildiği asteroit kuşağı ya da gaz / buz devidir.
    Şirket yatırımcının culture.ops listesinde 'sirket' kaydıdır, yalnız imzadan sonra doğar. Olağan yapı ve gelirden ayrı muhasebeleştirilir.
-   prod yerel Mineral stoku, yarım günlük çalışma ve son üretim makbuzunu tutar. Yükleme ve teslim 4B kapsamındadır.
+   prod yerel Mineral stoku, yarım günlük çalışma ve son üretim makbuzunu tutar. Yükleme izni, rezerv ve sevkiyat sv alanındadır (KALİTE.4B bloğu).
      u kuruluş sözleşmesinin numarası (değişmez), i son yenileme sözleşmesi, e izni veren devlet, s / b saha, k tesis tipi, rev imzalanan şart no,
      m ödenen toplam izin ücreti (Etki), r imzalı ayni üretim payı (%), left kalan gün, st 0 inşaat bekliyor · 1 inşaatta · 2 kuruldu · 3 arşiv,
      tot / kal inşaat günü, c ödenen inşaat bedeli, h askı nedeni; arşivde w kapanış nedeni, d günü, left arşivin kalan günü.
    Aynı sahayı ikinci bir şirket, imzalı izin ya da olağan istasyon alamaz (cultureFirmBody ↔ structPlacementIssue). Fetih şirketi devretmez.
    İnşaat ortak RemoteConstruction sırasındadır: görev 'firm' = u taşır; bedel yalnız cultureFirmStart'ta bir kez ödenir. */
-const CULTURE_FIRM={k:'maden',n:'Şirket Madeni',ico:'⛏',base:'maden_ist',prod:'Mineral',fees:[20,40,60],cuts:[20,30],years:[5,10],archive:8,keep:360,renew:360,worth:7};
+const CULTURE_FIRM={k:'maden',n:'Şirket Madeni',ico:'⛏',base:'maden_ist',prod:'Mineral',fees:[20,40,60],cuts:[20,30],years:[5,10],archive:8,keep:360,renew:360,worth:7,cost:.6};   /* cost (geçici, KALİTE.4B ölçümü): yeni şirketin inşaat bedeli olağan istasyonun %60'ı; başlamış işin bedeli kayıtta durur */
 const CULTURE_FIRM_STATES=['İnşaat bekliyor','İnşaatta','Kuruldu','Arşiv'];
 const CULTURE_FIRM_HALT={el:'Sistem el değiştirdi: yeni sahibinden yeni izin gerekli',bos:'Sistemin sahibi yok: izin askıda',savas:'Savaş: izin askıda',ambargo:'Ambargo ya da ticaret yasağı: izin askıda'};
 const CULTURE_FIRM_END={iptal:'Yatırımcı kapattı',sure:'İzin süresi doldu',el:'Sistem el değiştirdi; inşaat başlamadan izin düştü',saha:'Saha yok oldu',taraf:'İzni veren devlet yok oldu',elenme:'Yatırımcı elendi'};
-const CULTURE_FIRM_IDLE='Depoda bekliyor — fiziksel sevkiyat 4B’de açılacak.';
-const CULTURE_FIRM_RUN='Ay sonunda ev sahibi imzalı Mineral payını ana stoğuna alır; kalan ürün tesisin kendi deposunda birikir.';
+const CULTURE_FIRM_IDLE='Malın senin; ana stoğuna yalnız konvoy varınca girer.';
+const CULTURE_FIRM_RUN='Ay sonunda ev sahibi imzalı Mineral payını ana stoğuna alır; kalan ürün tesisin kendi deposunda birikir ve gerçek konvoyla limanına taşınır.';
 const CULTURE_FIRM_WORK={scale:6000,month:60,energy:2,capacity:21,kind:'maden4a'};
 const cultureFirmPhysical=(sys,w)=>{const p=sys.planets[w.b];return cultureFirmBodyKind(p)&&!p.col&&!p.hab;};
 const cultureFirmGross=()=>STRUCTS[CULTURE_FIRM.base].g.min;
 const cultureFirmCapacity=()=>CULTURE_FIRM_WORK.capacity*CULTURE_FIRM_WORK.scale;
+/* Sahadaki mal: serbest stok + yükleme bekleyen rezerv; ikisi birlikte depoyu doldurur */
+const cultureFirmOnSite=w=>(w.prod?.stock||0)+(w.sv?.r?.v||0);
+const cultureFirmRoom=w=>cultureFirmCapacity()-cultureFirmOnSite(w);
+/* Yatırımcının henüz teslim ya da kayıp yazılmamış malı: kaydı budanmaz */
+const cultureFirmHeld=w=>cultureFirmOnSite(w)+(w.sv?.air||0);
 const cultureFirmUnit=()=>cultureFirmGross()*CULTURE_FIRM_WORK.scale/CULTURE_FIRM_WORK.month;
 const cultureFirmCut=(e,w)=>G.sys[w.s].owner===e.id?0:w.r;
 const cultureFirmYield=cut=>cultureFirmUnit()*(100-cut)/100;
@@ -7177,7 +7182,7 @@ function cultureFirmWork(e,w,now,dt){
  if(now<=0||p&&p.tick>=now)return;
  const previous=cultureTick0(G.day-dt);
  if(previous>=now)return;
- const room=cultureFirmCapacity()-(p?.stock||0);
+ const room=cultureFirmRoom(w);
  const sys=G.sys[w.s],allowed=!w.h&&!sys.cr&&!cultureOff(sys,CULTURE_FIRM.base);
  if(!allowed||room<cultureFirmYield(cultureFirmCut(e,w))){
   if(p&&Math.floor((now-1)/60)===p.period)p.tick=now;
@@ -7187,7 +7192,7 @@ function cultureFirmWork(e,w,now,dt){
  const start=period*CULTURE_FIRM_WORK.month;
  const work=now-Math.max(start,previous,p?.tick??start);
  if(work<=0)return;
- if(!p){w.k=CULTURE_FIRM_WORK.kind;w.prod={stock:0,tick:now,period,host,license,work};return;}
+ if(!p){if(w.k===CULTURE_FIRM.k)w.k=CULTURE_FIRM_WORK.kind;w.prod={stock:0,tick:now,period,host,license,work};return;}
  if(p.period===period&&p.host===host&&p.license===license){p.tick=now;p.work+=work;return;}
  Object.assign(p,{tick:now,period,host,license,work});
 }
@@ -7198,7 +7203,7 @@ function cultureFirmSettle(e,w){
  const work=p.work,period=p.period,sys=G.sys[w.s];p.work=0;
  if(!cultureFirmPhysical(sys,w)||p.host!==sys.owner||p.license!==(w.i??w.u))return;
  const cut=cultureFirmCut(e,w),unit=cultureFirmYield(cut),E=CULTURE_FIRM_WORK.energy/CULTURE_FIRM_WORK.month;
- const ticks=Math.max(0,Math.min(work,Math.floor((cultureFirmCapacity()-p.stock)/unit),Math.floor(stockAvailable(e,'ene')/E)));
+ const ticks=Math.max(0,Math.min(work,Math.floor(cultureFirmRoom(w)/unit),Math.floor(stockAvailable(e,'ene')/E)));
  if(!ticks)return;
  const gross=ticks*cultureFirmUnit(),local=ticks*unit,share=gross-local,energy=ticks*E;
  const id=[w.u,period,p.license,w.rev||0].join(':'),host=share?G.emps[p.host]:null;
@@ -7214,27 +7219,30 @@ function cultureFirmSettle(e,w){
   note:'Makbuz '+id+' · brüt '+cultureFirmText(gross)+' Mineral · ev sahibi '+cultureFirmText(share)+' · yerel depo +'+cultureFirmText(local)+' Mineral'});
 }
 function cultureFirmProdIssue(w,x){
- const p=w.prod;
- if(w.k===CULTURE_FIRM.k)return p===undefined;
- if(w.k!==CULTURE_FIRM_WORK.kind||!p||Object.keys(p).some(k=>!['stock','tick','period','host','license','work','last','total','lost'].includes(k))||w.st<2||!x.int(p.stock)||p.stock>cultureFirmCapacity()||
+ const p=w.prod,v=w.sv;
+ if(w.k===CULTURE_FIRM_SHIP.kind){if(!cultureFirmShipValid(w,x))return false;if(p===undefined)return w.st===2&&!v.no;}
+ else if(v!==undefined)return false;
+ else if(w.k===CULTURE_FIRM.k)return p===undefined;
+ const held=v?.r?.v||0,sent=held+(v?.air||0)+(v?.del||0);
+ if(w.k!==CULTURE_FIRM_WORK.kind&&w.k!==CULTURE_FIRM_SHIP.kind||!p||Object.keys(p).some(k=>!['stock','tick','period','host','license','work','last','total','lost'].includes(k))||w.st<2||!x.int(p.stock)||p.stock+held>cultureFirmCapacity()||
     !x.int(p.tick)||p.tick>x.tick||!x.int(p.period)||Math.floor((p.tick-1)/60)!==p.period||
     !x.int(p.host)||p.host>=x.emps||!x.int(p.license)||p.license<w.u||p.license>(w.i??w.u)||
     !x.int(p.work)||p.work>p.tick-p.period*60||w.st===3&&p.work!==0||
-    p.lost!==undefined&&(!x.int(p.lost)||p.lost<=0||p.lost>cultureFirmCapacity()||p.stock!==0||w.st!==3))return false;
+    p.lost!==undefined&&(!x.int(p.lost)||p.lost<=0||!v&&(p.lost>cultureFirmCapacity()||p.stock!==0||w.st!==3)))return false;
  const r=p.last;
- if(r===undefined)return p.stock===0&&p.lost===undefined&&p.total===undefined;
+ if(r===undefined)return p.stock===0&&!sent&&p.lost===undefined&&p.total===undefined;
  return !!r&&Object.keys(r).length===10&&x.int(r.period)&&r.period<=p.period&&x.int(r.license)&&r.license>=w.u&&r.license<=(w.i??w.u)&&
   x.int(r.rev)&&r.rev<=CULTURE_REVS&&x.int(r.host)&&r.host<x.emps&&x.int(r.ticks)&&r.ticks>0&&r.ticks<=60&&
   r.id===[w.u,r.period,r.license,r.rev].join(':')&&
   r.gross===r.ticks*cultureFirmUnit()&&[0,20,30].some(cut=>r.local===r.ticks*cultureFirmYield(cut))&&
-  r.share===r.gross-r.local&&r.energy===r.ticks*(CULTURE_FIRM_WORK.energy/60)&&x.int(p.total)&&p.total===p.stock+(p.lost||0)&&p.total>=r.local&&p.total<=cultureFirmCapacity();
+  r.share===r.gross-r.local&&r.energy===r.ticks*(CULTURE_FIRM_WORK.energy/60)&&x.int(p.total)&&p.total===p.stock+sent+(p.lost||0)&&p.total>=r.local&&(!!v||p.total<=cultureFirmCapacity());
 }
 function cultureFirmLoss(e,w,why){
- const p=w.prod;
+ const p=w.prod;cultureFirmRelease(w);
  if(!p?.stock)return;
- p.lost=p.stock;p.stock=0;
+ const n=p.stock;p.lost=(p.lost||0)+n;p.stock=0;
  if(typeof EconomyLedger!=='undefined')EconomyLedger.event(e.id,{label:'Şirket stoku kaybı',kind:'company',changes:{},
-  link:{system:w.s,soz:[e.id,w.i??w.u]},note:CULTURE_FIRM_END[why]+' · '+cultureFirmText(p.lost)+' Mineral'});
+  link:{system:w.s,soz:[e.id,w.i??w.u]},note:CULTURE_FIRM_END[why]+' · '+cultureFirmText(n)+' Mineral'});
 }
 function cultureFirmStatus(e,w){
  if(w.st!==2)return '';
@@ -7242,7 +7250,7 @@ function cultureFirmStatus(e,w){
  const sys=G.sys[w.s];
  if(!cultureFirmPhysical(sys,w))return 'Saha yok';
  if(sys.cr>0||cultureOff(sys,CULTURE_FIRM.base))return 'Çatışma, abluka ya da saha kesintisi';
- if(cultureFirmCapacity()-(w.prod?.stock||0)<cultureFirmYield(cultureFirmCut(e,w)))return 'Yerel depo dolu';
+ if(cultureFirmRoom(w)<cultureFirmYield(cultureFirmCut(e,w)))return 'Yerel depo dolu';
  if(stockAvailable(e,'ene')<CULTURE_FIRM_WORK.energy/60)return 'Bakım için Enerji yok';
  return '';
 }
@@ -7301,7 +7309,7 @@ function cultureFirmDeal(e,s,b){
 }
 const cultureFirmTerms=w=>'izin ücreti '+w.m+' Etki (imzada bir kez, iade edilmez) · '+w.y+' yıl · ayni Mineral payı %'+w.r;
 const cultureFirmSay=w=>cultureFirmPlace(w.s,w.b)+' · '+(w.c===undefined?'':'izin yenileme · ')+CULTURE_FIRM.n+' · '+cultureFirmTerms(w);
-/* Ev sahibi, ilk doluma kadar alabileceği ayni payı ihtiyatla indirger. Yerli istasyon fırsatı ve kesinti riski ayrı. */
+/* Ev sahibi, ilk doluma kadar (liman ulaşılabiliyorsa taşınan üretim boyunca) alabileceği ayni payı ihtiyatla indirger. Yerli istasyon fırsatı ve kesinti riski ayrı. */
 function cultureFirmWorth(e,o,w){
  if(!((o.rel[e.id]||0)>=0&&trustOf(o,e.id)>embargoThreshold(o)))return false;
  return aiWithPreservedPowerCache(()=>{const sys=G.sys[w.s],existing=w.c===undefined?null:cultureFirm(e,w.c),share=w.r/100;
@@ -7311,7 +7319,9 @@ function cultureFirmWorth(e,o,w){
   const space=existing?.st===2?0:CULTURE_FIRM_WORK.capacity;
   const works=existing?.st===2?0:STRUCTS[CULTURE_FIRM.base].ay;
   const months=Math.max(0,w.y*12-works)*chance;
-  const gain=Math.min(cultureFirmGross()*months,space/(1-share))*share;
+  /* KALİTE.4B: ulaşılan bir liman varsa depo dolmakla kalmaz; hattın taşıdığı kadar üretim ve pay sürer (rota riski payıyla) */
+  const line=validSite?cultureFirmLine(e,w.s,true):null;
+  const gain=Math.max(Math.min(cultureFirmGross()*months,space/(1-share)),line?Math.min(cultureFirmGross(),line.v/(1-share))*months*CULTURE_FIRM_SHIP.reach:0)*share;
   const otherSite=validSite&&sys.planets.some((p,b)=>b!==w.b&&cultureFirmBodyKind(p)&&!p.col&&!cultureFirmAt(sys.id,b));
   const opportunity=CULTURE_FIRM.worth*w.y*(otherSite ? .75 : 1.25);
   const v=evalOffer(o,cultureOffer(e,o,[{t:'res',r:'etk',v:w.m}], [{t:'res',r:'min',v:Math.max(1,opportunity-gain)}]));return !v.hardLock&&v.net>0;});
@@ -7341,8 +7351,8 @@ const cultureFirmBoth=(e,w,title,sub)=>{for(const o of new Set([e,G.emps[w.e]]))
 function cultureFirmClose(e,w,why){
  const was=w.st;cultureFirmInvalidate();if(why==='iptal'||why==='sure')cultureFirmSettle(e,w);if(w.prod)w.prod.work=0;if(why==='saha'||why==='elenme')cultureFirmLoss(e,w,why);w.st=3;w.w=why;w.d=Math.floor(G.day);w.left=CULTURE_FIRM.keep;delete w.h;delete w.tot;delete w.kal;
  RemoteConstruction.firmDrop(e,w.u,CULTURE_FIRM_END[why]);
- const old=cultureFirms(e,true).filter(x=>x.st===3&&!x.prod?.stock);for(const x of old.slice(0,Math.max(0,old.length-CULTURE_FIRM.archive)))cultureOpEnd(e,x);
- cultureFirmBoth(e,w,'Şirket kapandı: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_END[why]+'. '+(was===2?'Tesis söküldü; ':was===1?'Yarım inşaat bırakıldı; ':'')+'ödenen izin ücreti ve bedel geri gelmez.');
+ const old=cultureFirms(e,true).filter(x=>x.st===3&&!cultureFirmHeld(x));for(const x of old.slice(0,Math.max(0,old.length-CULTURE_FIRM.archive)))cultureOpEnd(e,x);
+ cultureFirmBoth(e,w,'Şirket kapandı: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_END[why]+'. '+(was===2?'Tesis söküldü; ':was===1?'Yarım inşaat bırakıldı; ':'')+'ödenen izin ücreti ve bedel geri gelmez.'+(w.prod?.stock||w.sv?.r?' '+cultureFirmText(cultureFirmOnSite(w))+' Mineral sahada donmuş depoda; geçerli yükleme izniyle taşınır.':''));
 }
 CULTURE_JOBS.sirket={n:'Şirket',node:'ET2',
  v:(w,x)=>x.int(w.u)&&x.emp(w.e)&&x.planet(w.s,w.b)&&cultureFirmProdIssue(w,x)&&[0,1,2,3].includes(w.st)&&x.int(w.m)&&w.m>0&&CULTURE_FIRM.cuts.includes(w.r)&&x.num(w.left)&&
@@ -7353,7 +7363,7 @@ CULTURE_JOBS.sirket={n:'Şirket',node:'ET2',
  month:cultureFirmMonth,
  free(e,w){if(w.st<3)cultureFirmNote(G.emps[w.e],e,w,'Şirket kapandı: '+cultureFirmPlace(w.s,w.b),e.name+' yok oldu; saha boşaldı.');},
  tick(e,w,dt){
-  if(w.st===3&&w.prod?.stock){if(!cultureFirmBodyKind(G.sys[w.s].planets[w.b]))cultureFirmLoss(e,w,'saha');return;}
+  if(w.st===3&&cultureFirmHeld(w)){if(!cultureFirmBodyKind(G.sys[w.s].planets[w.b]))cultureFirmLoss(e,w,'saha');else cultureFirmShipTick(e,w);return;}
   if(w.st===3||G.sys[w.s].owner!==e.id)w.left-=dt;   /* saha kendi toprağındaysa izin süresi işlemez */
   if(w.st===3){if(w.left<=1e-9)cultureOpEnd(e,w);return;}
   const sys=G.sys[w.s],h=cultureFirmHalt(e,w);
@@ -7363,7 +7373,7 @@ CULTURE_JOBS.sirket={n:'Şirket',node:'ET2',
   if(h!==(w.h||'')){
    if(h){w.h=h;RemoteConstruction.firmPause(e,w.u,CULTURE_FIRM_HALT[h]);}else delete w.h;
    cultureFirmBoth(e,w,(h?'Şirket askıda: ':'Şirket izni yeniden açık: ')+cultureFirmPlace(w.s,w.b),h?CULTURE_FIRM_HALT[h]+'.':CULTURE_FIRM_STATES[w.st]+'.');}
-  if(w.st===2){cultureFirmWork(e,w,cultureTick0(),dt);return;}
+  if(w.st===2){cultureFirmWork(e,w,cultureTick0(),dt);cultureFirmShipTick(e,w);return;}
   if(w.st!==1||h||G.sys[w.s].cr>0)return;
   if((w.kal-=dt)>1e-9)return;
   w.st=2;delete w.tot;delete w.kal;RemoteConstruction.firmDone(e,w.u);
@@ -7373,7 +7383,7 @@ function cultureFirmBuildIssue(e,u){
  const w=cultureFirm(e,u);if(!w)return 'Şirket izni artık yok';if(w.st)return w.st===1?'İnşaat sürüyor':'Tesis zaten kuruldu';
  const h=cultureMirror()?w.h:cultureFirmHalt(e,w);return h?CULTURE_FIRM_HALT[h]:G.sys[w.s].cr>0?'Yörüngede çatışma sürüyor':null;
 }
-const cultureFirmCost=e=>structCost(e,CULTURE_FIRM.base),cultureFirmDays=e=>Math.max(1,Math.round(STRUCTS[CULTURE_FIRM.base].ay*30/(1+(e.mods.buildMul||0))));
+const cultureFirmCost=e=>Object.fromEntries(Object.entries(structCost(e,CULTURE_FIRM.base)).map(([r,n])=>[r,Math.round(n*CULTURE_FIRM.cost)])),cultureFirmDays=e=>Math.max(1,Math.round(STRUCTS[CULTURE_FIRM.base].ay*30/(1+(e.mods.buildMul||0))));
 function cultureFirmStart(e,u,f){
  const w=cultureFirm(e,u);if(cultureFirmBuildIssue(e,u)||f.sys!==w.s||f.mv||f.combat||f.building!==undefined)return false;
  const sh=f.ships.find(x=>x.c==='ins'&&x.busy===undefined),cost=cultureProjectCost(cultureFirmCost(e),f);if(!sh||missingStock(e,cost))return false;
@@ -7394,10 +7404,214 @@ function cultureFirmRows(e,sees){
   if(w.e===e.id){
    const last=w.prod?.last;
    out.push({by:x.id,u:w.u,s:w.s,b:w.b,k:CULTURE_FIRM.k,st:w.st,m:w.m,r:w.r,end:Math.round((G.day+w.left)*100)/100,
-    ...(w.h?{h:w.h}:{}),...(last?.host===e.id&&last.share?{receipt:{id:last.id,period:last.period,share:last.share}}:{})});
+    ...(w.h?{h:w.h}:{}),...(last?.host===e.id&&last.share?{receipt:{id:last.id,period:last.period,share:last.share}}:{}),...cultureFirmHostLoad(e,w)});
   }else if(w.st&&(G.sys[w.s].owner===e.id||sees(w.s)&&G.sys[w.s].surv.includes(e.id)))out.push({by:cultureKnows(e,x.id)?x.id:-1,s:w.s,b:w.b,k:CULTURE_FIRM.k,st:w.st});}
+ for(const x of G.emps)if(x!==e)for(const w of cultureOps(x,'sirket'))if(w.st===3&&w.sv?.z?.e===e.id&&w.sv.z.end>G.day&&cultureFirmHeld(w))   /* kapanmış şirketin deposuna verilen izin; stok gitmez */
+  out.push({by:x.id,u:w.u,s:w.s,b:w.b,k:CULTURE_FIRM.k,st:3,...cultureFirmHostLoad(e,w)});
  return out.sort((a,b)=>a.s-b.s||a.b-b.b);
 }
+const cultureFirmHostLoad=(e,w)=>{const z=w.sv?.z;return z?.e===e.id&&z.end>G.day?{yuk:{m:z.m,a:z.a,end:Math.round(z.end*100)/100}}:{};};
+/* ═══ KÜLTÜR-V3-KALİTE.4B — şirket sevkiyatı ═══
+   Depodaki mal ana stoğa yalnız gerçek Commerce konvoyuyla ulaşır: rezerv → yükleme → teslim üç ayrı işlemdir, hepsi 1/6.000 Mineral tam sayıdır.
+     prod.total = prod.stock + sv.r.v + sv.air + sv.del + prod.lost   ve   prod.stock + sv.r.v ≤ depo.
+   sv (yalnız kullanılınca doğar; kaydın türü 'maden4b' olur, önceki sürüm açıkça reddeder):
+     t varış limanı · oto 1 / 0 otomatik sevkiyat · por portal tercihi · no son sevk no · r yükleme bekleyen rezerv {n,v,d,o} · air yoldaki · del teslim edilen ·
+     son son teslim makbuzu {n,v,d,t} · why / at bekleme nedeni ve sonraki deneme günü ·
+     z yükleme izni {u,rev,e,t,a,m,d,end,p,n}: izin no, şart no, veren devlet, liman, 30 günlük miktar, ücret, ilk / son gün, içinde bulunulan 30 günlük dilim ve yüklenen.
+   İzin yalnız bu şirketin kendi Minerali ve yazılı liman içindir; liman, transit, portal, filo ya da başka yükleme hakkı vermez. Kendi toprağında ve sahipsiz
+   sistemde izin gerekmez; açık şirkette ev sahibinin aynı sistemdeki limanında geçerli hak da yeter. Donmuş depo o günkü sahibin imzalı iznini ister. */
+const CULTURE_FIRM_SHIP={kind:'maden4b',fees:[5,10,20],years:[2,5,10],quotas:[7,14,21],retry:10,renew:180,ports:4,risk:.15,frozen:.35,reach:.75};
+const CULTURE_FIRM_WAIT={az:'Depoda taşınacak mal yok',hedef:'Varış limanı seçilmedi',izin:'Yükleme izni yok',bitti:'Yükleme izninin süresi doldu',el:'Sistem el değiştirdi: yeni sahibinden yükleme izni gerekli',
+ savas:'Savaş: sahadan yükleme kapalı',ambargo:'Ambargo ya da ticaret yasağı: sahadan yükleme kapalı',saha:'Sahada çatışma, abluka ya da kesinti var',liman:'Varış limanı kapalı',baskin:'Hat baskın nedeniyle kapalı',
+ rota:'Açık rota yok: bildiğin hatta en çok '+TRADE_HOP_LIMIT+' atlamada bir kullanabileceğin liman gerekli',hacim:'Hattın 30 günlük taşıma hacmi dolu',kota:'İznin 30 günlük miktarı dolu',sinir:'Yoldaki konvoy sınırı dolu',iptal:'Sevkiyat iptal edildi'};
+const cultureFirmUnits=n=>Math.round(n*CULTURE_FIRM_WORK.scale);
+const cultureFirmAny=(e,u)=>cultureOps(e,'sirket').find(w=>w.u===u);
+/* Sevkiyat yapabilen kayıt: kurulu tesis ya da malı kalan donmuş depo */
+const cultureFirmShips=w=>!!w&&(w.st===2||w.st===3&&cultureFirmHeld(w)>0);
+function cultureFirmSv(w){ if(!w.sv){w.sv={};w.k=CULTURE_FIRM_SHIP.kind;}return w.sv; }
+function cultureFirmRelease(w){ const r=w.sv?.r;if(!r)return 0;w.prod.stock+=r.v;delete w.sv.r;return r.v; }
+/* Malı sahadan alma hakkı: k (neden yeterli) ya da why (neden kapalı) */
+function cultureFirmRight(e,w){
+ const s=G.sys[w.s],z=w.sv?.z;if(s.owner===e.id)return {k:'own'};if(s.owner<0)return {k:'bos'};
+ const o=G.emps[s.owner],g=Commerce.pairBlock(e,o,true)?.[0];if(g)return {why:g==='atWar'?'savas':'ambargo'};
+ if(z&&z.e===s.owner&&z.end>G.day)return {k:'izin',z};
+ if(w.st===2&&w.e===s.owner&&Commerce.port(o,w.s)&&Commerce.portRight(o,e))return {k:'liman'};
+ return {why:z?z.e===s.owner?'bitti':'el':'izin'};
+}
+const cultureFirmSpan=z=>Math.floor((G.day-z.d)/30);
+const cultureFirmQuota=z=>z?z.a*CULTURE_FIRM_WORK.scale-(z.p===cultureFirmSpan(z)?z.n:0):Infinity;
+const cultureFirmPort=(w,q)=>q.z?q.z.t:w.sv?.t;
+/* Otomatik parti: depoda bir aylık üretimlik yer kalınca; hat ya da izin daha azını taşıyorsa o kadar */
+function cultureFirmBatch(e,w,t,z){ return Math.min(cultureFirmCapacity()-cultureFirmYield(cultureFirmCut(e,w))*CULTURE_FIRM_WORK.month,Math.floor(Commerce.volume(e,w.s,t))*CULTURE_FIRM_WORK.scale,z?z.a*CULTURE_FIRM_WORK.scale:Infinity); }
+function cultureFirmRoute(e,s,t,n,por){
+ if(s===t)return Commerce.port(e,s)?[s]:null;const o={volume:n,portal:por};
+ return Commerce.route(e,e,s,t,{...o,avoidObserved:true})||Commerce.route(e,e,s,t,o);
+}
+/* v alt birim bugün yüklenebilir mi; yetki, saha, liman, konvoy sınırı, hat, miktar ve rota. Rezerv kurulurken ve yüklemede aynı kapı geçer. */
+function cultureFirmGate(e,w,v){
+ const s=G.sys[w.s],q=cultureFirmRight(e,w),t=cultureFirmPort(w,q);if(q.why)return q.why;if(t===undefined)return 'hedef';
+ if(s.cr>0||cultureOff(s,CULTURE_FIRM.base))return 'saha';if(!Commerce.port(e,t)||G.sys[t].cr>0)return 'liman';
+ if(Commerce.liveCount()>=Commerce.maxConvoys)return 'sinir';if(cultureFirmQuota(q.z)<v)return 'kota';
+ const n=v/CULTURE_FIRM_WORK.scale;if(Commerce.lineUsed(e,w.s,t)+n>Commerce.volume(e,w.s,t)+1e-7)return 'hacim';
+ if(G.raids?.[Commerce.key(w.s,t)]>G.day)return 'baskin';
+ const route=cultureFirmRoute(e,w.s,t,n,w.sv?.por);return route?{t,route,z:q.z}:'rota';
+}
+/* Bugün gönderilebilecek miktar: serbest stok, hattın ve iznin kalan 30 günlük payı. Sığmayan kısım depoda kalır. */
+function cultureFirmPlan(e,w,auto){
+ const no=why=>({ok:false,why}),stock=w.prod?.stock||0,q=cultureFirmRight(e,w),t=cultureFirmPort(w,q);if(!stock)return no('az');if(q.why)return no(q.why);if(t===undefined)return no('hedef');
+ const line=Math.max(0,Math.floor((Commerce.volume(e,w.s,t)-Commerce.lineUsed(e,w.s,t))*CULTURE_FIRM_WORK.scale+1e-4)),quota=cultureFirmQuota(q.z),v=Math.min(stock,line,quota);
+ if(v<Math.min(stock,auto?cultureFirmBatch(e,w,t,q.z):CULTURE_FIRM_WORK.scale))return no(quota<line?'kota':'hacim');
+ const g=cultureFirmGate(e,w,v);return typeof g==='string'?no(g):{ok:true,v,t:g.t,route:g.route};
+}
+function cultureFirmReserve(e,w,auto){
+ const q=cultureFirmPlan(e,w,auto);if(!q.ok)return q.why;const s=cultureFirmSv(w);
+ s.no=(s.no||0)+1;w.prod.stock-=q.v;s.r={n:s.no,v:q.v,d:Math.floor(G.day),...(auto?{o:1}:{})};if(s.t===undefined)s.t=q.t;delete s.why;delete s.at;return null;
+}
+function cultureFirmEvent(e,w,label,note,convoy){
+ if(typeof EconomyLedger!=='undefined')EconomyLedger.event(e.id,{label,kind:'company',changes:{},link:{system:w.s,...(convoy===undefined?{}:{convoy}),soz:[e.id,w.i??w.u]},note});
+}
+const cultureFirmSlip=(w,n)=>'Sevk '+w.u+':'+n;
+/* Bekleme nedeni kartta durur; yalnız hak kapanınca bir kez bildirilir */
+function cultureFirmWaits(e,w,why){
+ const s=cultureFirmSv(w),old=s.why;s.why=why;s.at=Math.floor(G.day)+CULTURE_FIRM_SHIP.retry;
+ if(why!==old&&['bitti','el','liman','rota'].includes(why))cultureFirmNote(e,e,w,'Şirket sevkiyatı bekliyor: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_WAIT[why]+'.');
+}
+/* Rezerv kurulduktan en erken bir gün sonra: kapı yeniden geçilir, mal depodan bir kez çıkar. Geçemezse rezerv depoya döner. */
+function cultureFirmLoad(e,w){
+ const s=w.sv,r=s.r,g=cultureFirmGate(e,w,r.v);if(typeof g==='string'){cultureFirmRelease(w);cultureFirmWaits(e,w,g);return false;}
+ const c=Commerce.firmDispatch(e,{source:w.s,target:g.t,route:g.route,firma:[w.u,r.n],load:r.v/CULTURE_FIRM_WORK.scale,por:s.por});
+ if(g.z){const p=cultureFirmSpan(g.z);if(g.z.p!==p){g.z.p=p;g.z.n=0;}g.z.n+=r.v;}
+ s.air=(s.air||0)+r.v;delete s.r;
+ cultureFirmEvent(e,w,'Şirket deposundan konvoya yükleme',cultureFirmSlip(w,r.n)+' · '+cultureFirmText(r.v)+' Mineral · varış '+G.sys[g.t].name,c.id);return true;
+}
+function cultureFirmShipTick(e,w){
+ const s=w.sv;if(!s)return;if(s.r){if(G.day>=s.r.d+1)cultureFirmLoad(e,w);return;}
+ const stock=w.prod?.stock;if(!s.oto||!stock||G.day<(s.at||0))return;
+ if(w.st===2){const q=cultureFirmRight(e,w),t=cultureFirmPort(w,q);if(stock<(t===undefined?cultureFirmCapacity()/2:cultureFirmBatch(e,w,t,q.z)))return;}
+ const why=cultureFirmReserve(e,w,true);if(why)cultureFirmWaits(e,w,why);
+}
+/* Commerce kancaları: yağma ve son. Konvoy geçmişi budansa da toplamlar ve son makbuz kayıtta kalır. */
+function cultureFirmLoot(v){
+ const n=Math.floor(cultureFirmUnits(v.amount)*.4),e=G.emps[v.e],w=cultureFirmAny(e,v.firma[0]);
+ if(w?.sv&&n){w.sv.air-=n;if(!w.sv.air)delete w.sv.air;w.prod.lost=(w.prod.lost||0)+n;cultureFirmNote(e,e,w,'Şirket konvoyu yağmalandı: '+cultureFirmPlace(w.s,w.b),cultureFirmText(n)+' Mineral kaybedildi.');}
+ return n/CULTURE_FIRM_WORK.scale;
+}
+function cultureFirmConvoyEnd(v,amount,status,reason){
+ const e=G.emps[v.e],w=cultureFirmAny(e,v.firma[0]),s=w?.sv,n=cultureFirmUnits(amount);if(!s)return;
+ if(n){s.air-=n;if(!s.air)delete s.air;}
+ if(status==='delivered'){s.del=(s.del||0)+n;s.son={n:v.firma[1],v:n,d:Math.floor(G.day),t:v.target};cultureFirmEvent(e,w,'Şirket yükü ana stoğa girdi',cultureFirmSlip(w,v.firma[1])+' · +'+cultureFirmText(n)+' Mineral',v.id);return;}
+ if(n)w.prod.lost=(w.prod.lost||0)+n;cultureFirmNote(e,e,w,'Şirket yükü kayboldu: '+cultureFirmPlace(w.s,w.b),cultureFirmText(n)+' Mineral · '+reason);
+}
+function cultureFirmShipValid(w,x){
+ const s=w.sv,z=s?.z,r=s?.r,l=s?.son,N=CULTURE_FIRM_SHIP,pos=v=>x.int(v)&&v>0,opt=(v,f)=>v===undefined||f(v),no=s?.no||0;
+ return !!s&&typeof s==='object'&&!Array.isArray(s)&&w.st>1&&Object.keys(s).every(k=>['t','oto','por','no','r','air','del','son','why','at','z'].includes(k))&&
+  opt(s.t,x.sys)&&opt(s.oto,v=>v===0||v===1)&&opt(s.por,v=>v===true)&&opt(s.no,pos)&&opt(s.air,pos)&&opt(s.del,pos)&&opt(s.why,v=>Object.hasOwn(CULTURE_FIRM_WAIT,v))&&opt(s.at,x.int)&&
+  (no>0||!s.air&&!s.del&&!l&&!r)&&!!s.del===!!l&&
+  opt(r,r=>!!r&&r.n===no&&pos(r.v)&&x.int(r.d)&&opt(r.o,v=>v===1))&&opt(l,l=>!!l&&pos(l.n)&&l.n<=no&&pos(l.v)&&l.v<=s.del&&x.int(l.d)&&x.sys(l.t))&&
+  opt(z,z=>!!z&&x.int(z.u)&&z.u>w.u&&opt(z.rev,v=>pos(v)&&v<=CULTURE_REVS)&&x.int(z.e)&&z.e<x.emps&&x.sys(z.t)&&N.quotas.includes(z.a)&&N.fees.includes(z.m)&&x.num(z.d)&&x.num(z.end)&&z.end>z.d&&z.end-z.d<=3600&&
+   (z.p===undefined)===(z.n===undefined)&&opt(z.p,x.int)&&opt(z.n,v=>pos(v)&&v<=z.a*CULTURE_FIRM_WORK.scale));
+}
+function cultureFirmConvoyValid(v){
+ const f=v.firma,n=v.loaded*CULTURE_FIRM_WORK.scale;
+ return cultureOn()&&Array.isArray(f)&&f.length===2&&f.every(Number.isSafeInteger)&&f[0]>=0&&f[1]>0&&v.contract===0&&v.e===v.to&&v.r==='min'&&n>=1-1e-6&&n<=cultureFirmCapacity()+1e-6&&Math.abs(n-Math.round(n))<1e-6&&
+  ['once','imt','borsa','dim','extended','fuel'].every(k=>v[k]===undefined);
+}
+/* Yoldaki yük iki kayıtta aynı olmalı: şirketin air toplamı = süren konvoylarının yükü; sevk numarası bir kez kullanılır */
+function cultureFirmCargoIssue(st){
+ const sum=new Map(),seen=new Set();
+ for(const v of st.convoys)if(v.firma){
+  const e=G.emps[v.e],w=cultureFirmAny(e,v.firma[0]),key=v.e+':'+v.firma[0],id=key+':'+v.firma[1];if(seen.has(id))return true;seen.add(id);
+  if(w&&(v.firma[1]>(w.sv?.no||0)||w.sv.r?.n===v.firma[1]||w.s!==v.source))return true;
+  if(Commerce.terminal(v)||e.dead)continue;if(!w)return true;sum.set(key,(sum.get(key)||0)+cultureFirmUnits(v.amount));
+ }
+ if(!cultureOn())return seen.size>0;
+ for(const e of G.emps)if(!e.dead&&e.culture?.ops)for(const w of e.culture.ops)if(w.t==='sirket'&&(w.sv?.air||0)!==(sum.get(e.id+':'+w.u)||0))return true;
+ return false;
+}
+/* Sisteme en yakın kendi limanların: bugünkü rota, süre ve hat hacmi (salt okuma). Ekran için 10 günde bir yenilenir. */
+let _cultureFirmPorts=null;
+function cultureFirmPorts(e,s,fresh){
+ const own=cultureMirror()&&e.mpFirmPorts?.[s];if(own)return own;
+ const at=Math.floor(G.day/10),key=e.id+':'+s;if(_cultureFirmPorts?.w!==G.emps||_cultureFirmPorts.at!==at)_cultureFirmPorts={w:G.emps,at,m:new Map()};
+ const old=!fresh&&_cultureFirmPorts.m.get(key);if(old)return old;
+ const H=G.sys[s],l=Commerce.terminals(e).filter(t=>Commerce.port(e,t)).sort((a,b)=>dist(H,G.sys[a])-dist(H,G.sys[b])||a-b).slice(0,CULTURE_FIRM_SHIP.ports).map(t=>{
+  const v=Math.floor(Commerce.volume(e,s,t)),path=v>0?aiWithPreservedPowerCache(()=>cultureFirmRoute(e,s,t,1)):null;   /* görünüm: motorun güç önbelleği (Save8) ısınmaz */
+ return {t,v,days:path?Math.ceil(Commerce.prepareDays+Commerce.pathDays(e,path)):null,hops:path?path.length-1:null};});
+ l.sort((a,b)=>(a.days??1e9)-(b.days??1e9)||a.t-b.t);_cultureFirmPorts.m.set(key,l);return l;
+}
+const cultureFirmLine=(e,s,fresh)=>cultureFirmPorts(e,s,fresh).find(p=>p.days!==null)||null;
+/* Kartın sevkiyat durumu; misafirde host'un hesabı okunur (mpFirmShip) */
+function cultureFirmShipState(e,w){
+ const m=cultureMirror()&&e.mpFirmShip?.[w.u];if(m)return {k:m[0],why:m[1],wait:m[2]};
+ const q=cultureFirmRight(e,w),t=cultureFirmPort(w,q),s=w.sv||{},y=G.sys[w.s];
+ const why=q.why||(t===undefined?'hedef':y.cr>0||cultureOff(y,CULTURE_FIRM.base)?'saha':!Commerce.port(e,t)||G.sys[t].cr>0?'liman':'');
+ return {k:q.k||'',why,wait:!s.r&&s.at>G.day&&s.why||''};   /* why: hak / saha / liman kapalı · wait: son denemenin nedeni; elle gönderim yine denenebilir */
+}
+/* ---- yükleme izni ---- */
+const cultureFirmLoadTerms=w=>'izin ücreti '+w.m+' Etki (imzada bir kez) · 30 günde en çok '+w.a+' Mineral · '+w.y+' yıl';
+const cultureFirmPortName=(o,t)=>Commerce.known(o,G.sys[t])?G.sys[t].name:'yatırımcının kendi limanı';
+function cultureFirmLoadIssue(e,[c,h,m,a,y]){
+ const w=cultureFirmAny(e,c),N=CULTURE_FIRM_SHIP,s=w&&G.sys[w.s],z=w?.sv?.z;
+ if(!cultureFirmShips(w))return 'Kurulu tesis ya da mal kalan donmuş depo yok';
+ if(s.owner===e.id)return 'Kendi toprağında yükleme izni gerekmez';if(s.owner<0)return 'Sahipsiz sistemde izin verecek devlet yok; yükleme serbest';
+ if(!cultureKnows(e,s.owner))return 'Sistemin sahibini tanımıyorsun';if(cultureWar(e.id,s.owner))return 'Sistemin sahibiyle savaştasın';
+ if(!Number.isInteger(h)||!G.sys[h]||!Commerce.port(e,h))return 'Varış için çalışan bir limanını seç';
+ if(!N.fees.includes(m)||!N.quotas.includes(a)||!N.years.includes(y))return 'Geçerli bir ücret, miktar ve süre seç';
+ if(z&&z.e===s.owner&&z.t===h&&z.a>=a&&z.end-G.day>N.renew)return 'Bu liman için iznin sürüyor; yenileme son '+N.renew+' günde açılır';
+ if(!cultureMirror()&&cultureFirmRight(e,w).k==='liman')return 'Bu sistemdeki liman hakkın yeter; ayrı izin gerekmez';
+ return cultureOps(e,'sirket_yukleme').some(x=>x.c===c)?'Bu saha için yükleme başvurun açık; şartını değiştirebilirsin':null;
+}
+/* Ev sahibi: taşınabildiği sürece süren pay artı ücret; karşısında sahasından çıkan malın payı (risk) durur; payı bitmiş donmuş depoda bu pay büyüktür (frozen). Yatırımcının deposunu bilmez, en çoğunu varsayar. */
+function cultureFirmLoadWorth(e,o,w){
+ if(!((o.rel[e.id]||0)>=0&&trustOf(o,e.id)>embargoThreshold(o)))return false;
+ return aiWithPreservedPowerCache(()=>{
+  const f=cultureFirmAny(e,w.c),s=G.sys[w.s],N=CULTURE_FIRM_SHIP;if(!cultureFirmShips(f)||s.owner!==o.id)return false;
+  const cap=CULTURE_FIRM_WORK.capacity,cut=f.r/100,live=f.st===2&&f.e===o.id,line=cultureFirmPorts(e,w.s,true).find(p=>p.t===w.h),reach=line?.days?1:.25;
+  const chance=(s.cr>0?0:(o.rel[e.id]||0)>=50 ? .8 : .5)*reach,months=live?Math.min(w.y*12,f.left/30)*chance:0;
+  const flow=live?Math.min(cultureFirmGross()*(1-cut),w.a,line?.v||0):0,out=cap+flow*months;
+  const gain=live?Math.max(0,flow*months-cap)*cut/(1-cut):0;
+  const v=evalOffer(o,cultureOffer(e,o,[{t:'res',r:'etk',v:w.m}],[{t:'res',r:'min',v:Math.max(1,out*(live?N.risk:N.frozen)-gain)}]));return !v.hardLock&&v.net>0;});
+}
+cultureTable('sirket_yukleme',{terms:['m','a','y'],tx:'own',deny:true,panel:true,n:'Şirket Yükleme İzni',node:'ET2',days:60,cost:{},quiet:true,none:'Açık başvurun yok',
+ d:'Yabancı bir sistemdeki tesisinin ya da donmuş deponun Mineralini kendi limanına taşımak için sistemin sahibinden izin iste. Başvuru Şirketler ekranındaki tesis kartından yapılır.',
+ groups:e=>cultureOps(e,'sirket_yukleme').map(w=>['',[w.c,w.h]]),opts:()=>CULTURE_FIRM_SHIP.years.flatMap(y=>CULTURE_FIRM_SHIP.quotas.flatMap(a=>CULTURE_FIRM_SHIP.fees.map(m=>[m+' Etki · '+a+' / 30 gün · '+y+' yıl',[m,a,y]]))),
+ parties:(e,[c])=>[G.sys[cultureFirmAny(e,c).s].owner],
+ rec:(e,[c,h,m,a,y])=>({c,s:cultureFirmAny(e,c).s,h,m,a,y}),
+ v:(w,x)=>w.p.length===1&&x.int(w.c)&&w.s!==undefined&&x.sys(w.h)&&CULTURE_FIRM_SHIP.fees.includes(w.m)&&CULTURE_FIRM_SHIP.quotas.includes(w.a)&&CULTURE_FIRM_SHIP.years.includes(w.y),
+ say:(e,w)=>G.sys[w.s].name+' → '+G.sys[w.h].name+' · '+cultureFirmLoadTerms(w),
+ ask:(e,w,o)=>G.sys[w.s].name+' sahasından yalnız '+e.name+' şirketinin kendi Minerali yüklenir, varış: '+cultureFirmPortName(o,w.h)+' · '+cultureFirmLoadTerms(w)+'. Liman, geçiş ya da filo hakkı vermez; yük olağan ticaret konvoyuyla gider.',
+ why:cultureFirmLoadIssue,
+ host:(e,[c])=>Commerce.pairGate(e,G.emps[G.sys[cultureFirmAny(e,c).s].owner],true),
+ lost(e,w){const f=cultureFirmAny(e,w.c),o=G.sys[w.s].owner;return !cultureFirmShips(f)?'Taşınacak mal ya da tesis kalmadı.':o!==w.p[0]?'Sistem el değiştirdi.':!Commerce.port(e,w.h)?'Varış limanı kapandı.':Commerce.pairGate(e,G.emps[o],true)||'';},
+ pays:(e,w)=>[{from:e.id,to:w.p[0],r:'etk',v:w.m}],
+ agree:cultureFirmLoadWorth,
+ sign(e,w){
+  const f=cultureFirmAny(e,w.c);cultureFirmRelease(f);const s=cultureFirmSv(f),old=s.z;
+  const used=old&&old.e===w.p[0]&&old.p===cultureFirmSpan(old)?Math.min(old.n,w.a*CULTURE_FIRM_WORK.scale):0;   /* yenileme dolmuş 30 günlük payı sıfırlamaz */
+  s.z={u:w.u,...(w.rev?{rev:w.rev}:{}),e:w.p[0],t:w.h,a:w.a,m:w.m,d:G.day,end:G.day+w.y*360,...(used?{p:0,n:used}:{})};s.t=w.h;if(s.oto===undefined)s.oto=1;delete s.why;delete s.at;return null;}});
+/* ---- emirler: insan ve AI için aynı; hedef devlet kimliği taşımaz ---- */
+const cultureFirmShipsWhy=(e,u)=>cultureFirmShips(cultureFirmAny(e,u))?null:'Kurulu tesis ya da mal kalan donmuş depo yok';
+CULTURE_OPS.sirket_sevkiyat={n:'Sevkiyat Ayarı',did:'Sevkiyat ayarlandı',node:null,cost:{},   /* [şirket no, varış limanı, otomatik 0 / 1] */
+ why(e,[u,t,oto]){const w=cultureFirmAny(e,u),no=cultureFirmShipsWhy(e,u);if(no)return no;if(![0,1].includes(oto))return 'Otomatik ya da elle sevkiyat seç';
+  if(!Number.isInteger(t)||!G.sys[t]||!Commerce.port(e,t))return 'Varış için çalışan bir limanını seç';
+  const z=w.sv?.z;if(z&&z.e===G.sys[w.s].owner&&z.end>G.day&&z.t!==t)return 'Yükleme iznin '+G.sys[z.t].name+' limanı için; başka liman yeni izin ister';
+  return w.sv?.t===t&&(w.sv.oto||0)===oto&&w.sv.oto!==undefined?'Ayar zaten böyle':null;},
+ run(e,[u,t,oto]){const w=cultureFirmAny(e,u),s=cultureFirmSv(w);if(s.r&&(s.t!==t||!oto&&s.r.o))cultureFirmRelease(w);s.t=t;s.oto=oto;delete s.why;delete s.at;}};
+CULTURE_OPS.sirket_gonder={n:'Şimdi Gönder',did:'Sevkiyat hazırlanıyor',node:null,cost:{},
+ why(e,[u]){const w=cultureFirmAny(e,u);return cultureFirmShipsWhy(e,u)||(w.sv?.r?'Bir sevkiyat zaten hazırlanıyor':!w.prod?.stock?CULTURE_FIRM_WAIT.az:null);},
+ host(e,[u]){const q=cultureFirmPlan(e,cultureFirmAny(e,u));return q.ok?null:CULTURE_FIRM_WAIT[q.why];},
+ run(e,[u]){const w=cultureFirmAny(e,u);cultureFirmReserve(e,w);return cultureFirmText(w.sv.r.v)+' Mineral ayrıldı; '+G.sys[cultureFirmPort(w,cultureFirmRight(e,w))].name+' için yükleniyor';}};
+CULTURE_OPS.sirket_sevk_iptal={n:'Sevkiyatı İptal Et',did:'Ayrılan mal depoya döndü',node:null,cost:{},
+ why(e,[u]){const w=cultureFirmAny(e,u);return !w?'Şirket yok':w.sv?.r?null:w.sv?.air?'Yük yola çıktı; geri çağrılamaz':'Bekleyen sevkiyat yok';},
+ run(e,[u]){const w=cultureFirmAny(e,u);cultureFirmRelease(w);w.sv.why='iptal';w.sv.at=Math.floor(G.day)+CULTURE_FIRM_SHIP.retry;}};
+CULTURE_OPS.sirket_portal={n:'Portal Tercihi',did:'Portal tercihi değişti',node:null,cost:{},
+ why(e,[u,on]){const w=cultureFirmAny(e,u);return cultureFirmShipsWhy(e,u)||(![0,1].includes(on)?'Geçersiz tercih':on&&!culturePortals().length?'Açık portal yok':(w.sv?.por===true)===!!on?'Tercih zaten böyle':null);},
+ run(e,[u,on]){const s=cultureFirmSv(cultureFirmAny(e,u));if(on)s.por=true;else delete s.por;}};
+CULTURE_OPS.sirket_hepsi={n:'Bütün Tesislerde Otomatik Sevkiyat',did:'Bütün tesislerin sevkiyatı ayarlandı',node:null,cost:{},   /* yalnız limanı seçilmiş tesisler */
+ why:(e,[on])=>![0,1].includes(on)?'Geçersiz tercih':cultureOps(e,'sirket').some(w=>cultureFirmShips(w)&&w.sv?.t!==undefined&&(w.sv.oto||0)!==on)?null:'Değişecek tesis yok',
+ run(e,[on]){for(const w of cultureOps(e,'sirket'))if(cultureFirmShips(w)&&w.sv?.t!==undefined&&(w.sv.oto||0)!==on){if(!on&&w.sv.r?.o)cultureFirmRelease(w);w.sv.oto=on;delete w.sv.why;delete w.sv.at;}}};
+/* END KÜLTÜR-V3-KALİTE.4B */
+
 /* ═══ KÜLTÜR-V3-BOYUTSAL.2 (BB4) — kalıcı portal ═══
    G.portals = [{id,a,b,d}]: sahipsiz, kapanmaz, iki yönlü; a<b, id = sıra (silinmediği için sabit), d = açılış günü. Liste yalnız ilk portalda yazılır.
    sys.lanes, yıldız kapıları, warp ve boyutsal sevkiyat bu listeyi okumaz: otomatik rota, konvoy, ikmal ve AI portal kullanmaz (P3).

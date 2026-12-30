@@ -475,6 +475,18 @@ const Commerce={
  },
  cancel(id,actor){const c=this.state().contracts.find(c=>c.id===+id);if(!c||![c.a,c.b].includes(actor?.id)||this.closed(c))return {ok:false,why:'Sözleşme yok veya yetkin yok'};c.status='cancelled';c.reason='Yeni sefer yok; yoldaki yük geçerli limana teslim edilir. Anlaşma/liman kapalıysa en çok 180 gün bekler.';return {ok:true};},
  note(c,event){c.history=c.history||[];c.history.push({day:G.day,event});if(c.history.length>12)c.history.shift();},
+ /* Yola çıkan her yükün tek kaydı: sözleşme sevki ve şirket sevki (KÜLTÜR-V3-KALİTE.4B) aynı biçimi kullanır */
+ convoy(l,load,contract,cycle,leg,sy=G.sys[l.source]){return {id:this.state().nextConvoy++,contract,cycle,leg,e:l.e,to:l.to,source:l.source,target:l.target,r:l.r,
+  loaded:load,amount:load,delivered:0,lost:0,plundered:0,route:l.route.slice(),step:0,t:0,at:l.source,x:sy.x,y:sy.y,status:'preparing',
+  reason:'Yük ayrıldı; alıcıya henüz eklenmedi',depart:G.day+this.prepareDays,started:G.day,updated:G.day,blockedSince:null,retryAt:G.day,riskAt:-1,attackers:[],receipt:null,history:[]};},
+ liveCount(){let n=0;for(const v of this.state().convoys)if(!this.terminal(v))n++;return n;},
+ lineUsed(e,source,target){let n=0;for(const v of this.state().convoys)if(v.e===e.id&&v.source===source&&v.target===target&&v.started>G.day-30)n+=v.loaded;return n;},
+ /* KÜLTÜR-V3-KALİTE.4B — şirket sevki: yük tesisin yerel deposundan çıkar, ana stoktan DÜŞMEZ; gönderen ve alıcı aynı devlettir. firma=[şirket no, sevk no].
+    Rota, hat hacmi, 256 konvoy sınırı, seyir, baskın, abluka ve teslim sözleşme konvoyuyla aynıdır. Yetki ve rezerv economy.js cultureFirmLoad'dadır. */
+ firmDispatch(e,{source,target,route,firma,load,por}){
+  const v=this.convoy({e:e.id,to:e.id,source,target,r:'min',route},load,0,firma[1],0);
+  if(por)v.por=true;v.firma=firma;this.state().convoys.push(v);this.add(v.e,'loaded',v.r,v.loaded);this.note(v,'loaded');return v;
+ },
  packets(l,once){return once||isStrategicResource(l.r)?1:Math.ceil(l.v/100);},
  /* KÜLTÜR-V3-AĞAÇLAR (EF0): ayrılmış parti yalnız sevk denemesi süresince stokta görünür */
  dispatch(c){const held=culturePledgeOpen(c),ok=this.dispatch0(c,held);culturePledgeClose(held,ok);return ok;},
@@ -514,9 +526,7 @@ const Commerce={
    const l=legs[i],sy=G.sys[l.source],count=this.packets(l,c.once);
    for(let part=0;part<count;part++){
     const load=count===1?l.v:Math.min(100,l.v-part*100);
-    const v={id:st.nextConvoy++,contract:c.id,cycle:c.cycle,leg:i,e:l.e,to:l.to,source:l.source,target:l.target,r:l.r,
-     loaded:load,amount:load,delivered:0,lost:0,plundered:0,route:l.route.slice(),step:0,t:0,at:l.source,x:sy.x,y:sy.y,status:'preparing',
-     reason:'Yük ayrıldı; alıcıya henüz eklenmedi',depart:G.day+this.prepareDays,started:G.day,updated:G.day,blockedSince:null,retryAt:G.day,riskAt:-1,attackers:[],receipt:null,history:[]};
+    const v=this.convoy(l,load,c.id,c.cycle,i,sy);
     if(l.extended){v.extended=true;v.fuel=l.fuel;}
     if(l.dim){v.dim=cultureHdPlan(G.emps[l.e],l.source,l.target,l.r,l.v).days;v.fuel=l.fuel;}
     if(l.por)v.por=true;
@@ -530,7 +540,7 @@ const Commerce={
  },
  finish(v,status,reason){if(this.terminal(v))return false;const c=this.state().contracts.find(c=>c.id===v.contract),n=v.amount;
   if(status==='delivered'){
-   if(v.at!==v.target||v.route[v.step]!==v.target||!this.port(G.emps[v.to],v.target)||this.pairGate(G.emps[v.e],G.emps[v.to],c?.once||!!v.imt||this.boardContractRight(c)))return false;
+   if(v.at!==v.target||v.route[v.step]!==v.target||!this.port(G.emps[v.to],v.target)||!v.firma&&this.pairGate(G.emps[v.e],G.emps[v.to],c?.once||!!v.imt||this.boardContractRight(c)))return false;
    const to=G.emps[v.to];if(!to||to.dead)return this.finish(v,'destroyed','Alıcı devlet yok oldu; kargo kaybedildi');
    const stock=to.res[v.r]??(isStrategicResource(v.r)?0:NaN);
    if(!Number.isFinite(stock)||stock+n>Number.MAX_SAFE_INTEGER){v.status='blocked';v.reason='Alıcı depo sayı sınırı';return false;}
@@ -544,16 +554,16 @@ const Commerce={
     if(reward>0){to.rel[v.e]=clamp(to.rel[v.e]+reward,-100,100);(donor.giftAt||={})[v.to]=G.memAge||0;}
    }
    if(c&&n>0&&c.cycle>=2&&G.day-c.born>=180&&typeof rememberEvidence==='function')rememberEvidence(to,G.emps[v.e],'ticaretGuveni','freight:'+v.id,6);
-   const e=G.emps[v.e];e.tradeFlow=e.tradeFlow||{};e.tradeFlow[v.to]=(e.tradeFlow[v.to]||0)+n;
+   if(!v.firma){const e=G.emps[v.e];e.tradeFlow=e.tradeFlow||{};e.tradeFlow[v.to]=(e.tradeFlow[v.to]||0)+n;}
   }else{v.lost+=n;this.add(v.e,'lost',v.r,n);this.add(v.e,'destroyed',v.r,n);if(c)c.lost[v.r]=(c.lost[v.r]||0)+n;}
-  v.amount=0;v.status=status;v.reason=reason;v.finished=G.day;v.receipt=v.id;this.note(v,status);cultureConvoyDone(v,status==='delivered'?n:0);
+  v.amount=0;v.status=status;v.reason=reason;v.finished=G.day;v.receipt=v.id;this.note(v,status);cultureConvoyDone(v,status==='delivered'?n:0);if(v.firma){cultureFirmConvoyEnd(v,n,status,reason);return true;}
   if(v.e===0||v.to===0)recordNews({category:'economy',empires:[v.e,v.to],scope:'player',system:status==='delivered'?v.target:v.at,key:'freight:'+v.id,title:status==='delivered'?'Kargo teslim edildi':'Ticaret kargosu kaybedildi',text:n.toFixed(1)+' '+RES[v.r].n+' · '+reason});return true;
  },
  attack(v,f){
   if(!v||this.terminal(v)||v.gate||   /* portal içindeki yük hiçbir sistemde değildir; giriş ve çıkışta eski kural */
      !f||!f.ships?.length||!isArmed(f)||f.combat||f.e===v.e||v.attackers.includes(f.id))return false;
   const e=G.emps[v.e],raider=G.emps[f.e];if(!raider||raider.dead||!(e.war[f.e]||raider.wild&&G.cfg.pirates!==false)||Math.hypot(f.x-v.x,f.y-v.y)>160)return false;
-  v.attackers.push(f.id);const loot=v.amount*.4;v.amount-=loot;v.lost+=loot;v.plundered+=loot;
+  v.attackers.push(f.id);const loot=v.firma?cultureFirmLoot(v):v.amount*.4;v.amount-=loot;v.lost+=loot;v.plundered+=loot;
   raider.res[v.r]=(raider.res[v.r]||0)+loot;this.add(v.e,'lost',v.r,loot);this.add(v.e,'plundered',v.r,loot);this.add(raider.id,'lootReceived',v.r,loot);
   const c=this.state().contracts.find(c=>c.id===v.contract);if(c)c.lost[v.r]=(c.lost[v.r]||0)+loot;
   G.raids=G.raids||{};G.raids[this.key(v.source,v.target)]=G.day+90;this.note(v,'plundered:'+f.id);
@@ -624,7 +634,7 @@ const Commerce={
    if(this.terminal(v))continue;const a=G.emps[v.e],b=G.emps[v.to];
    if(!a||a.dead||!b||b.dead){this.finish(v,'destroyed','Taraflardan biri yok oldu');continue;}
    const extended=!!v.extended,hd=v.dim>0;   /* hd: hat dışı bacak henüz bitmedi */
-   const why=this.pairGate(a,b,v.once||!!v.imt||!!v.borsa&&this.boardOpen())||(extended&&!this.strategicLogistics(a,b)?'Stratejik lojistik yetkisi yok':null)||(G.sys[v.at]?.cr>0&&!(hd&&v.t>0)?'Konvoy sistemi muharebe ablukasında':null);
+   const why=(v.firma?null:this.pairGate(a,b,v.once||!!v.imt||!!v.borsa&&this.boardOpen()))||(extended&&!this.strategicLogistics(a,b)?'Stratejik lojistik yetkisi yok':null)||(G.sys[v.at]?.cr>0&&!(hd&&v.t>0)?'Konvoy sistemi muharebe ablukasında':null);
    if(why){this.block(v,why);continue;}
    if(v.status==='attacked'&&G.day<v.depart)continue;
    if(v.status==='preparing'&&G.day<v.depart)continue;
@@ -1303,7 +1313,7 @@ const Commerce={
    if(!g||typeof g!=='object'||Array.isArray(g)||Object.entries(g).some(([id,end])=>!/^\d+$/.test(id)||!G.emps[id]||+id===e.id||!Number.isFinite(end)||end<0||end>PORT_TRANSIT_PERMANENT))throw Error('Bozuk liman transit izni');
   }
   this._warnDay=undefined;
-  if(!raw){G.commerce=this.empty();return;}
+  if(!raw){G.commerce=this.empty();if(cultureFirmCargoIssue(G.commerce))throw Error('Şirket sevkiyatının konvoy kaydı yok');return;}
   if(raw.v!==1||!raw.stats||typeof raw.stats!=='object'||Array.isArray(raw.stats)||!raw.aiAt||typeof raw.aiAt!=='object'||!Array.isArray(raw.contracts)||!Array.isArray(raw.convoys)||raw.contracts.length>256||raw.convoys.length>this.maxConvoys+this.historyLimit)throw Error('Geçersiz ticaret kaydı');
   const st=JSON.parse(JSON.stringify(raw)),ids=new Set(),cids=new Set(),num=n=>Number.isFinite(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER;
   if(st.boardAiAt!==undefined&&(!Number.isSafeInteger(st.boardAiAt)||st.boardAiAt<0||st.boardAiAt>Math.floor(G.day/10)))throw Error('Bozuk borsa AI saati');
@@ -1318,7 +1328,7 @@ const Commerce={
    if(v.gate!==undefined){const p=culturePortals()[v.gate-1],x=v.route?.[v.step],y=v.route?.[v.step+1];if(!p||!(v.t>0&&v.t<=1)||!(p.a===x&&p.b===y||p.a===y&&p.b===x))throw Error('Bozuk portal konvoyu');}
   }
   for(const c of st.contracts){if(!Number.isSafeInteger(c.id)||cids.has(c.id)||!Array.isArray(c.legs)||(c.once?c.legs.length<1||c.legs.length>10:c.legs.length!==2)||!num(c.next)||!num(c.until)||!num(c.cycle)||!this.labels[c.status])throw Error('Bozuk sözleşme');cids.add(c.id);if(c.borsa!==undefined&&(!Number.isSafeInteger(c.borsa)||c.borsa<1)||c.giftDo!==undefined&&(c.giftDo!==1||!c.gift)||c.imt!==undefined&&(!Array.isArray(c.imt)||c.imt.length!==2||![c.a,c.b].includes(c.imt[0])||!Number.isSafeInteger(c.imt[1])||c.imt[1]<0))throw Error('Bozuk borsa / hediye sözleşmesi');for(const l of c.legs)if(!this.cargoResource(l.r)||!num(l.v)||l.v<=0||!G.emps[l.e]||!G.emps[l.to]||!G.sys[l.source]||!G.sys[l.target])throw Error('Bozuk sözleşme yükü');}
-  for(const v of st.convoys){if(v.borsa!==undefined&&(!Number.isSafeInteger(v.borsa)||v.borsa<1)||v.imt!==undefined&&v.imt!==1)throw Error('Bozuk borsa konvoyu');if(!Number.isSafeInteger(v.id)||ids.has(v.id)||!cids.has(v.contract)||!G.emps[v.e]||!G.emps[v.to]||!this.cargoResource(v.r)||!Array.isArray(v.route)||v.route.length>G.sys.length||new Set(v.route).size!==v.route.length||v.legSource!==undefined&&(!Number.isInteger(v.legSource)||!G.sys[v.legSource])||v.hops!==undefined&&(!Number.isInteger(v.hops)||v.hops<0||v.hops>this.hopLimit)||!v.route.length||v.route.some(id=>!G.sys[id])||!Number.isInteger(v.step)||v.step<0||v.step>=v.route.length||!num(v.t)||v.t>1||!['loaded','amount','delivered','lost','plundered','x','y','started','depart','riskAt'].filter(k=>!['x','y','riskAt'].includes(k)).every(k=>num(v[k]))||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!this.labels[v.status]||Math.abs(v.loaded-v.amount-v.delivered-v.lost)>1e-6||this.terminal(v)&&v.amount!==0)throw Error('Bozuk konvoy / kargo muhasebesi');ids.add(v.id);}
+  for(const v of st.convoys){if(v.borsa!==undefined&&(!Number.isSafeInteger(v.borsa)||v.borsa<1)||v.imt!==undefined&&v.imt!==1)throw Error('Bozuk borsa konvoyu');if(!Number.isSafeInteger(v.id)||ids.has(v.id)||(v.firma===undefined?!cids.has(v.contract):!cultureFirmConvoyValid(v))||!G.emps[v.e]||!G.emps[v.to]||!this.cargoResource(v.r)||!Array.isArray(v.route)||v.route.length>G.sys.length||new Set(v.route).size!==v.route.length||v.legSource!==undefined&&(!Number.isInteger(v.legSource)||!G.sys[v.legSource])||v.hops!==undefined&&(!Number.isInteger(v.hops)||v.hops<0||v.hops>this.hopLimit)||!v.route.length||v.route.some(id=>!G.sys[id])||!Number.isInteger(v.step)||v.step<0||v.step>=v.route.length||!num(v.t)||v.t>1||!['loaded','amount','delivered','lost','plundered','x','y','started','depart','riskAt'].filter(k=>!['x','y','riskAt'].includes(k)).every(k=>num(v[k]))||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!this.labels[v.status]||Math.abs(v.loaded-v.amount-v.delivered-v.lost)>1e-6||this.terminal(v)&&v.amount!==0)throw Error('Bozuk konvoy / kargo muhasebesi');ids.add(v.id);}
   {const hd=st.contracts.filter(c=>c.legs.some(l=>l.dim));for(const v of st.convoys){const c=hd.length?hd.find(c=>c.id===v.contract):undefined;if((c||v.dim!==undefined)&&!cultureHdConvoyValid(v,c))throw Error('Bozuk boyutsal konvoy');}}
   for(const [id,stats] of Object.entries(st.stats||{})){if(!G.emps[id]||!stats||!Number.isSafeInteger(stats.deliveries)||stats.deliveries<0)throw Error('Bozuk ticaret sayacı');for(const key of ['loaded','sent','received','lost','destroyed','plundered','lootReceived']){if(!stats[key]||typeof stats[key]!=='object'||Array.isArray(stats[key])||Object.entries(stats[key]).some(([r,n])=>!this.cargoResource(r)||!num(n)))throw Error('Bozuk kargo toplamı');}}
   if(st.clock!==null&&!num(st.clock))throw Error('Bozuk ticaret saati');
@@ -1346,6 +1356,7 @@ const Commerce={
     tids.add(t.id);}
    if(st.nextTransit<=Math.max(0,...tids))throw Error('Transit kimliği tekrar edebilir');
   }
+  if(cultureFirmCargoIssue(st))throw Error('Şirket sevkiyatı ile depo kaydı uyuşmuyor');
   G.commerce=st; // No dispatch, payment, arrival, history synthesis or RNG during loading.
  },
 };
