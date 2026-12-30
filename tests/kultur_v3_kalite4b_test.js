@@ -112,4 +112,10 @@ test('Y19 · imza kapsamı (tx own): yükleme izni, rezervi bırakan yenileme ve
   yuk();el();must('sirket_gonder',U);fir(U).sv.z.end=G.day+100;const r=!!sv().r;yuk();const b=!sv().r;must('sirket_kapat',U);fir(U).sv.z.end=G.day;yuk();kor();return {L,r,b,st:fir(U).st};})()`);
  assert.deepEqual(o,{L:[true,true,true],r:true,b:true,st:3});
 });
+test('Y20 · günlük baskın taraması: baskın koşulu yoksa defter hiç ölçüm yapmaz, koşul doğunca yük bir kez yağmalanır ve bir kez yazılır',()=>{
+ const o=J(sevk(),`(()=>{yuk();el();must('sirket_gonder',U);gec(1);const v=yol()[0],f=newFleet(C,v.at,[{c:'kor'}],'Baskın'),L=[],ob=EconomyLedger.observe;f.x=v.x;f.y=v.y;
+  EconomyLedger.observe=function(l){L.push(l);return ob.apply(this,arguments);};const tara=()=>{L.length=0;v.riskAt=-1;Commerce.raidTick();return [L.filter(l=>/Yağmacı/.test(l)).length,v.attackers.length];};
+  const out={filo:isArmed(f),baris:tara()};C.war[0]=true;E.war[C.id]=true;f.x+=161;out.uzak=tara();f.x-=161;out.savas=tara();out.kayip=v.lost>0;out.iki=tara();EconomyLedger.observe=ob;return out;})()`);
+ assert.deepEqual([o.filo,o.baris,o.uzak,o.savas,o.kayip,o.iki],[true,[0,0],[0,0],[1,1],true,[0,1]]);
+});
 S.end();

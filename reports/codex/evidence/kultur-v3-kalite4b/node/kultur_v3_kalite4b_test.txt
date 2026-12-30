@@ -25,4 +25,5 @@
 ✓ Y17 · defter özeti: şirket yükü ana stok gideri ya da sözleşme sevki sayılmaz; 12 ayda olay toplamı = gerçek stok farkı
 ✓ Y18 · çok tesis: her biri ayrı sayaç ve kimlik; toplu aç / kapat; ekran metni 4B öncesi ifadeleri taşımaz, dünyaya yazmaz
 ✓ Y19 · imza kapsamı (tx own): yükleme izni, rezervi bırakan yenileme ve donmuş depo izni yalnız taraflara, günlüğe ve ekonomi geçmişine yazar; RNG aynı
-GEÇEN: 19 KALAN: 0
+✓ Y20 · günlük baskın taraması: baskın koşulu yoksa defter hiç ölçüm yapmaz, koşul doğunca yük bir kez yağmalanır ve bir kez yazılır
+GEÇEN: 20 KALAN: 0

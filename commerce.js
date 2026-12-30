@@ -559,10 +559,14 @@ const Commerce={
   v.amount=0;v.status=status;v.reason=reason;v.finished=G.day;v.receipt=v.id;this.note(v,status);cultureConvoyDone(v,status==='delivered'?n:0);if(v.firma){cultureFirmConvoyEnd(v,n,status,reason);return true;}
   if(v.e===0||v.to===0)recordNews({category:'economy',empires:[v.e,v.to],scope:'player',system:status==='delivered'?v.target:v.at,key:'freight:'+v.id,title:status==='delivered'?'Kargo teslim edildi':'Ticaret kargosu kaybedildi',text:n.toFixed(1)+' '+RES[v.r].n+' · '+reason});return true;
  },
- attack(v,f){
+ /* Baskının salt okunur koşulu. Defter sarmalı attack'ı her çağrıda stok görüntüsüyle ölçer: günlük tarama önce buraya sorar */
+ raidable(v,f){
   if(!v||this.terminal(v)||v.gate||   /* portal içindeki yük hiçbir sistemde değildir; giriş ve çıkışta eski kural */
      !f||!f.ships?.length||!isArmed(f)||f.combat||f.e===v.e||v.attackers.includes(f.id))return false;
-  const e=G.emps[v.e],raider=G.emps[f.e];if(!raider||raider.dead||!(e.war[f.e]||raider.wild&&G.cfg.pirates!==false)||Math.hypot(f.x-v.x,f.y-v.y)>160)return false;
+  const e=G.emps[v.e],raider=G.emps[f.e];return !(!raider||raider.dead||!(e.war[f.e]||raider.wild&&G.cfg.pirates!==false)||Math.hypot(f.x-v.x,f.y-v.y)>160);
+ },
+ attack(v,f){
+  if(!this.raidable(v,f))return false;const raider=G.emps[f.e];
   v.attackers.push(f.id);const loot=v.firma?cultureFirmLoot(v):v.amount*.4;v.amount-=loot;v.lost+=loot;v.plundered+=loot;
   raider.res[v.r]=(raider.res[v.r]||0)+loot;this.add(v.e,'lost',v.r,loot);this.add(v.e,'plundered',v.r,loot);this.add(raider.id,'lootReceived',v.r,loot);
   const c=this.state().contracts.find(c=>c.id===v.contract);if(c)c.lost[v.r]=(c.lost[v.r]||0)+loot;
@@ -573,7 +577,7 @@ const Commerce={
  raidTick(){
   const st=this.state(),live=st.convoys.filter(v=>!this.terminal(v));if(!live.length)return;
   const armed=G.fleets.filter(f=>f.ships.length&&!f.combat&&isArmed(f));
-  for(const v of live){const day=Math.floor(G.day/10);if(v.riskAt===day)continue;v.riskAt=day;for(const f of armed)if(this.attack(v,f))break;}
+  for(const v of live){const day=Math.floor(G.day/10);if(v.riskAt===day)continue;v.riskAt=day;for(const f of armed)if(this.raidable(v,f)&&this.attack(v,f))break;}
  },
  position(v){const a=G.sys[v.route[v.step]],b=G.sys[v.route[v.step+1]];if(!a)return;if(b&&v.status==='moving'&&!v.gate){v.x=lerp(a.x,b.x,v.t);v.y=lerp(a.y,b.y,v.t);}else if(v.t===0||v.gate){v.x=a.x;v.y=a.y;}},
  block(v,why){if(v.blockedSince===null){v.blockedSince=G.day;if(v.dim>0)cultureNote(G.emps[v.e],'hd-wait:'+v.id+':'+Math.floor(G.day),'Boyutsal konvoy bekliyor',why+'. Engel '+this.waitLimit+' gün içinde kalkmazsa yük kaybolur.');}v.status='blocked';v.reason=why;if(G.day-v.blockedSince>=this.waitLimit)this.finish(v,'destroyed',why+' · 180 gün sonra kargo kaybedildi');},

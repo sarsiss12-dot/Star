@@ -1,0 +1,42 @@
+sp-ux0 | GEÇEN: 27 KALAN: 0 | 0
+mp-SU | GEÇEN: 7 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+sp-ome | GEÇEN: 12 KALAN: 0 | 0
+sp-acil | GEÇEN: 27 KALAN: 0 | 0
+sp-rival | GEÇEN: 7 KALAN: 2 | 2
+sp-95e | BROWSER GEÇEN: 28 KALAN: 15 | 15
+mp-UA | GEÇEN: 13 KALAN: 1 | 1
+mp-CT | GEÇEN: 7 KALAN: 0 | 0
+mp-W | GEÇEN: 4 KALAN: 0 | 0
+mp72 | GEÇEN: 8 KALAN: 1 | 1
+mp73 | GEÇEN: 6 KALAN: 3 | 3
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-k2b | GEÇEN: 12 KALAN: 0 | 0
+sp-k2a | GEÇEN: 10 KALAN: 0 | 0
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+sp-ag3 | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+mp-KV | GEÇEN: 16 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0
+sp-setup1 | GEÇEN: 8 KALAN: 0 | 0
+sp-setup1on |  | 0
+sp-hud |  | 0
+sp-k3 | GEÇEN: 15 KALAN: 0 | 0
+sp-k4 | GEÇEN: 15 KALAN: 0 | 0
+
+Yinelenen koşular (aynı makine, sırayla; aday = bu dal, 153 = #153 kökü):
+rival-aday-1 | GEÇEN: 7 KALAN: 2 | FAIL Gerçek düğmelerle ittifaksız kuruluş: iki AI kuruc;FAIL Gerçek düğmelerle ittifaksız üye daveti: Diplomasi;
+rival-153-1 | GEÇEN: 7 KALAN: 2 | FAIL Gerçek düğmelerle ittifaksız kuruluş: iki AI kuruc;FAIL Gerçek düğmelerle ittifaksız üye daveti: Diplomasi;
+UA-aday-1 | GEÇEN: 13 KALAN: 1 | FAIL UA-A2 · B aet: araştırma yokken gerçek katalogda ki;
+UA-153-1 | GEÇEN: 14 KALAN: 0 | 
+rival-aday-2 | GEÇEN: 7 KALAN: 2 | FAIL Gerçek düğmelerle ittifaksız kuruluş: iki AI kuruc;FAIL Gerçek düğmelerle ittifaksız üye daveti: Diplomasi;
+rival-153-2 | GEÇEN: 7 KALAN: 2 | FAIL Gerçek düğmelerle ittifaksız kuruluş: iki AI kuruc;FAIL Gerçek düğmelerle ittifaksız üye daveti: Diplomasi;
+UA-aday-2 | GEÇEN: 14 KALAN: 0 | 
+UA-153-2 | GEÇEN: 14 KALAN: 0 | 
+rival-aday-3 | GEÇEN: 7 KALAN: 2 | FAIL Gerçek düğmelerle ittifaksız kuruluş: iki AI kuruc;FAIL Gerçek düğmelerle ittifaksız üye daveti: Diplomasi;
+rival-153-3 | GEÇEN: 7 KALAN: 2 | FAIL Gerçek düğmelerle ittifaksız kuruluş: iki AI kuruc;FAIL Gerçek düğmelerle ittifaksız üye daveti: Diplomasi;
+UA-aday-3 | GEÇEN: 13 KALAN: 1 | FAIL UA-A2 · B aet: araştırma yokken gerçek katalogda ki;
+UA-153-3 | GEÇEN: 14 KALAN: 0 | 
+
+UA yalnız UA-A2 adımları, 5 tur: bu dal 2/5 temiz, 3/5 FAIL; #153 3/5 temiz, 2/5 FAIL (UA-A2 · B aet)
