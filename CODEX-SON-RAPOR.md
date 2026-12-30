@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.3 · Yabancı sistemde şirket pilotu: ev sahibinin imzasıyla saha izni, ayrılan ve bir kez ödenen Etki ücreti, ortak inşaat sırasıyla gerçek gemi, yatırımcının mülkü olan Şirket Madeni (üretim henüz kapalı): KISMEN](reports/codex/KULTUR-V3-KALITE3-SONUC.md) (taslak [PR #151](https://github.com/sarsiss12-dot/Star/pull/151), #150 dalına, yayın yok).
+
+Başlangıç HEAD `faca13a0` (görev `e8902787`); commit'ler: `e3ff67ae` (motor, ekran, MP, testler), `1a06aa85` (kanıtlar), ardından bu rapor. Node: 362 paket, 7.765 PASS, 104 eski FAIL, yeni FAIL yok. Fiziksel cihaz NOT RUN. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 4A şirket üretimi ve kârı. Bitiş SHA'sı teslim mesajında.
+
 [SAHA-UX-ACİL.0 · Cihaz testinde bildirilen üç sorun: tek uzay yapısı kataloğu ve kendiliğinden işleyen inşaat sırası, kültür kartları yerine sayaç, kaydırılan sol menü: KISMEN](reports/codex/SAHA-UX-ACIL0-SONUC.md) (taslak [PR #150](https://github.com/sarsiss12-dot/Star/pull/150), `codex/stars-saha-ux-acil0` → `codex/stars-kultur-v3-kalite2b`).
 
 Başlangıç HEAD `b5297b27`; commit'ler: `5b2679cf` (motor, ekran, MP, testler), `c49c8cc6` (maliyet satırı, kanıtlar), ardından bu rapor. Node: 360 paket, 7.742 PASS, 104 eski FAIL, yeni FAIL yok. Fiziksel cihaz NOT RUN. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada yabancı sistemlerde şirket kurma. Bitiş SHA'sı teslim mesajında.

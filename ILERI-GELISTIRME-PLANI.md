@@ -6,7 +6,7 @@ Kullanıcı kültür yeniden tasarımını onayladı: [uygulama planı ve sıra]
 
 1. Bitti (kısmen): **KÜLTÜR-V3-KALİTE.1A**, Konsey hakkı, gönüllü kuruluş, Gelişmiş Diplomasi. [Sonuç](reports/codex/KULTUR-V3-KALITE1A-SONUC.md), taslak [PR #146](https://github.com/sarsiss12-dot/Star/pull/146).
 2. Bitti (kısmen): **KÜLTÜR-V3-KALİTE.1B**, yapay zekânın doğal kültür seçimi ve Konsey düzeltmeleri. [Sonuç](reports/codex/KULTUR-V3-KALITE1B-SONUC.md), taslak [PR #147](https://github.com/sarsiss12-dot/Star/pull/147). On oyunda Konsey ay 35–71'de kuruldu, Borsa birinde açıldı (ay 116); BB4 üç AI'da ay 158'den sonra bitti, portal gemisi hiç yapılmadı.
-3. Bitti (kısmen): **KÜLTÜR-V3-KALİTE.2A**, ortak sözleşme altyapısı ve kültür puanı çarpanı. [Sonuç](reports/codex/KULTUR-V3-KALITE2A-SONUC.md), taslak [PR #148](https://github.com/sarsiss12-dot/Star/pull/148). **KÜLTÜR-V3-KALİTE.2B**, bildirim, muhasebe ve yetki güvenliği. [Sonuç](reports/codex/KULTUR-V3-KALITE2B-SONUC.md), taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149). **Sırada: yabancı sistemlerde şirket kurma;** ardından şirket üretimi ve kârı, bankacılık, 90 günlük temerrüt ve meşru savaş gerekçesi.
+3. Bitti (kısmen): **KÜLTÜR-V3-KALİTE.2A**, ortak sözleşme altyapısı ve kültür puanı çarpanı. [Sonuç](reports/codex/KULTUR-V3-KALITE2A-SONUC.md), taslak [PR #148](https://github.com/sarsiss12-dot/Star/pull/148). **KÜLTÜR-V3-KALİTE.2B**, bildirim, muhasebe ve yetki güvenliği. [Sonuç](reports/codex/KULTUR-V3-KALITE2B-SONUC.md), taslak [PR #149](https://github.com/sarsiss12-dot/Star/pull/149). **KÜLTÜR-V3-KALİTE.3**, yabancı sistemde şirket izni ve fiziksel kuruluş (üretim henüz kapalı). [Sonuç](reports/codex/KULTUR-V3-KALITE3-SONUC.md), taslak [PR #151](https://github.com/sarsiss12-dot/Star/pull/151). **Sırada: 4A şirket üretimi ve kârı;** ardından konvoy ve pay, bankacılık, 90 günlük temerrüt ve meşru savaş gerekçesi.
 4. Diplomasi, endüstri, inşaat ve istihbaratın güçlendirilmesi. İnşaatın her gelişmesi fiziksel yapı ya da yeni inşaat seçeneği açar. Egzotik Bilim özel materyaller kapalıyken de oynanır.
 5. Dallara özel yapay zekâ, kalan 12 zirve, genel denge ve saha.
 6. En son sentezler.
@@ -15,6 +15,7 @@ Açık görevler (KALİTE.1B ve 2A'dan):
 
 - **Borsa gündemi:** Konsey ay 35–71'de kuruluyor, Borsa on oyunun birinde açılıyor. Oturum aralığı ve gündem sırası incelenecek.
 - **AI portal gemisi kaynak planlaması:** maden, alaşım ve enerjiyi birlikte biriktiren hedef; yalnız alaşım biriktirmek denendi ve reddedildi.
+- **Şirket (KALİTE.3'ten):** ev sahibinin süre dolmadan izni kaldırması ve karşı teklifi yok (kamulaştırma tazminatı faz 6); enerji tesisi ertelendi, oyunda olağan enerji istasyonu yok; yapay zekâ şirket kurmuyor (faz 11).
 - **Kültür yeteneklerinin ekonomik verimliliği:** getiri / bedel ölçümü. 2× ve üstü çarpanda puan ay 60 dolayında açık gelişmeleri bitiriyor.
 
 ## Saha görevleri — 29 Aralık 2026 (kullanıcı cihaz testi)
@@ -53,7 +54,7 @@ Fiziksel cihaz kabulü yapılmadan PASS yazılmaz.
 
 Değişmez kararlar: portallar kalıcı ve kamusal; askerî ikmal yalnız fiziksel taşımacılıkla. Multiplayer sohbet askıda. Aşağıdaki tablo tarihseldir; sırası bu listeyle değişti.
 
-Kanonik son uygulama: SAHA-UX-ACİL.0, `codex/stars-saha-ux-acil0` (taslak [PR #150](https://github.com/sarsiss12-dot/Star/pull/150), #149 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
+Kanonik son uygulama: KÜLTÜR-V3-KALİTE.3, `codex/stars-kultur-v3-kalite3` (taslak [PR #151](https://github.com/sarsiss12-dot/Star/pull/151), #150 üstünde). Kültür: **62/64 normal + 1/13 zirve + 0/15 sentez = 63/92 işlevsel** (bu fazda düğüm açılmadı). Varsayılan kapalı/deneysel; genel denge ve doğal kullanım açık. İki ana ağaç, kalıcı tek uzmanlık kuralı korunur.
 
 | Sıra | İş | Durum / kabul ölçütü |
 |---|---|---|
