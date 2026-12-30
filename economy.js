@@ -5303,7 +5303,7 @@ function cultureTick(dt){
     if(w.t==='sirket'&&w.prod){
      if(w.st<3||w.prod.stock)cultureFirmClose(e,w,'elenme');
      if(w.left>dt&&w.prod.lost){w.left-=dt;archives.push(w);}
-    }else CULTURE_JOBS[w.t].free?.(e,w);
+    }else{if(w.t==='sirket')cultureFirmInvalidate();CULTURE_JOBS[w.t].free?.(e,w);}
    }
    st.work=[];if(archives.length)st.ops=archives;else delete st.ops;continue;}   // ödenmiş seçim kalır; silinirse puan muhasebesi bozulur ve kayıt yüklenmez
   if(st.jobs.some(j=>j.due<=now)){
@@ -7257,11 +7257,10 @@ function cultureFirmAt(sid,b){
  }
  if(cultureFirmSites?.world!==G.emps||cultureFirmSites.day!==G.day){
   const sites=new Map();
-  for(const e of G.emps)if(!e.dead&&e.culture?.ops)for(const w of e.culture.ops)if(w.t==='sirket'&&w.st<3)sites.set(w.s+':'+w.b,{by:e.id,u:w.u});
+  for(const e of G.emps)if(e.culture?.ops)for(const w of e.culture.ops)if(w.t==='sirket'&&w.st<3)sites.set(w.s+':'+w.b,{by:e.id,u:w.u});
   cultureFirmSites={world:G.emps,day:G.day,sites};
  }
- const hit=cultureFirmSites.sites.get(sid+':'+b);
- return hit&&!G.emps[hit.by].dead?hit:null;
+ return cultureFirmSites.sites.get(sid+':'+b)||null;
 }
 /* Olağan istasyon için uygun cisim kaldı mı (structPlacementIssue) */
 const cultureFirmFull=sys=>cultureOn()&&sys.planets.every((p,i)=>!STRUCTS[CULTURE_FIRM.base].on.includes(PLANETS[p.t].k)||!!cultureFirmAt(sys.id,i));
