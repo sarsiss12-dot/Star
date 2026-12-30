@@ -131,7 +131,7 @@ function build(meId,o={}){
   for(const k of ['hitLog'])if(Array.isArray(mine[k]))for(const h of mine[k]){if(!h)continue;delete h.framed;if(!h.known)delete h.by;else if(Number.isInteger(h.by))h.by=piN(h.by);}
   if(Array.isArray(mine.whisperLog))for(const w of mine.whisperLog)if(w){for(const k of ['a','b'])if(Number.isInteger(w[k]))w[k]=piN(w[k]);}
   if(Array.isArray(mine.opLog))for(const h of mine.opLog)if(h&&Number.isInteger(h.o))h.o=piN(h.o);
-  if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops){if(Number.isInteger(w.e))w.e=piN(w.e);if(Number.isInteger(w.vic))w.vic=piN(w.vic);if(Array.isArray(w.p)&&cultureJobWho(w))w.p=w.p.map(piN);if(w.t==='role')w.r=w.r.map(([d,e,n])=>[d,e>=0&&contacted(e)?piN(e):-1,n]);}   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi, masanın imzacıları (π) */
+  if(Array.isArray(mine.culture?.ops))for(const w of mine.culture.ops){if(Number.isInteger(w.e))w.e=piN(w.e);if(Number.isInteger(w.vic))w.vic=piN(w.vic);if(w.t==='sirket'&&w.prod){w.prod.host=piN(w.prod.host);if(w.prod.last)w.prod.last.host=piN(w.prod.last.host);}if(Array.isArray(w.p)&&cultureJobWho(w))w.p=w.p.map(piN);if(w.t==='role')w.r=w.r.map(([d,e,n])=>[d,e>=0&&contacted(e)?piN(e):-1,n]);}   /* KÜLTÜR-V3-AĞAÇLAR: örtülü ağ hedefi, masanın imzacıları (π) */
   if(Array.isArray(mine.culture?.rc))for(const r of mine.culture.rc)r.p=r.p.map(piN);   /* KÜLTÜR-V3-KALİTE.2A: kendi makbuzları (imzacılar π) */
   /* KÜLTÜR-V3-AĞAÇLAR-3: yalnız bu oyuncunun imzacısı / ev sahibi / yetkili alıcısı olduğu kayıtlar ve tanıdığı devletlerin açık sözleşmeleri */
   if(typeof cultureOn==='function'&&cultureOn()&&cultureHas(me,'BB0'))mine.mpCultureD=cultureWarpUnit(me);
@@ -139,7 +139,11 @@ function build(meId,o={}){
   if(typeof cultureOn==='function'&&cultureOn())for(const [key,list] of [['mpCultureHosted',cultureHosted(me)],['mpCultureShared',cultureShared(me).slice(-SOZ_SHARED)],['mpCultureTrail',cultureHas(me,'SM2')?cultureTrails(me):[]],['mpCulturePublic',cultureHas(me,'D1')?culturePublic(me):[]]])
     if(list.length)mine[key]=list.map(r=>{const x={...r};for(const k of ['by','a','b'])if(Number.isInteger(x[k]))x[k]=piN(x[k]);return x;});
   /* KÜLTÜR-V3-KALİTE.3: toprağındaki yabancı şirketler (izin şartlarıyla) ve gördüğü sistemdeki tesisler (şartsız); satır mutlak gün taşır, her gün değişmez */
-  if(typeof cultureFirmRows==='function'){const l=cultureFirmRows(me,sid=>ctx.visible.has(sid));if(l.length)mine.mpFirms=l.map(r=>({...r,by:piN(r.by)}));}
+  if(typeof cultureFirmRows==='function'){
+   const l=cultureFirmRows(me,sid=>ctx.visible.has(sid));if(l.length)mine.mpFirms=l.map(r=>({...r,by:piN(r.by)}));
+   const own=cultureFirms(me).filter(w=>w.st===2).map(w=>[w.u,cultureFirmStatus(me,w)]);
+   if(own.length)mine.mpFirmStatus=Object.fromEntries(own);
+  }
   /* KÜLTÜR-V3-KALİTE.2B: imzacısı olduğu sözleşmeler (öteki imzacıların kimliği / kararı girmez). Ağ sınırı: süresi en yakın SOZ_OPEN açık + en yeni
      SOZ_DONE kapanmış satır; kalanların sayısı mpSozN. Yanıt yetkisi host'ta öneri numarasıyla bulunur, bu listeye bağlı değildir. Her zaman son alan (fark ayrı gider). */
   if(typeof cultureOn==='function'&&cultureOn()){const l=cultureDeals(me),open=l.filter(r=>!r.s).sort((a,b)=>a.end-b.end||a.by-b.by||a.u-b.u),done=l.filter(r=>r.s).sort((a,b)=>b.d-a.d||a.by-b.by||a.u-b.u);
