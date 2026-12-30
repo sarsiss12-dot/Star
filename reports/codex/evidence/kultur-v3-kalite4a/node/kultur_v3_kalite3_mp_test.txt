@@ -1,0 +1,8 @@
+✓ M1 · misafir yatırımcı başvurur, misafir ev sahibi önce reddeder sonra imzalar; ücret bir kez el değiştirir; yapım emrinde gemiyi host seçer, bedeli host öder {"not":"Şirket Madeni: gemi atandı"}
+✓ M2 · yetki ve tekrar: başkasının şirketi kapatılamaz / kurulamaz, yabancı iş iptal edilemez; uydurma ücret, saha ve aktör geçmez; aynı emir numarası ikinci kez uygulanmaz
+✓ M3 · gizlilik: ev sahibi şartları görür, üçüncü misafir yalnız gördüğü tesisi görür; iş, gemi, başvuru ve ücret sızmaz; gün geçişi satırı değiştirmez, askıya alınma yalnız devlet satırını gönderir {"farkBoyu":4219}
+✓ M4 · misafir ekranı: yatırımcı kendi şirketini ve işini, ev sahibi topraktaki tesisi, üçüncü yalnız tesisi okur; ekran dünyaya yazmaz; yerel komut simülasyon yürütmez
+✓ M5 · paket: süren inşaat, açık başvuru, iş ve gemi yeni host'ta aynı; orada tamamlanır, ikinci ödeme yoktur; sürüm / protokol alanları değişmez {"mpVersion":5}
+✓ M6 · bildirim ve kapanış: uzak yatırımcı ve ev sahibi kurulumu birer kez duyar; kapatınca saha boşalır, ev sahibinin aynasından kalkar, yatırımcıda arşiv kalır
+✓ M7 · eski (#150) istemci: ev sahibi ve üçüncü oyuncunun aynası açılır, önerinin numarasıyla ret emri geçerlidir; şirketi olan yatırımcının aynasını açıkça reddeder, sessizce şirketsiz dünya kurmaz {"stage":"envelope","code":"culture","path":"emps[0].culture.rc"}
+GEÇEN: 7 KALAN: 0

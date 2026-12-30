@@ -24,7 +24,7 @@
 | 3 | 2B · Bildirim, muhasebe ve yetki görünümleri | Uygulandı: [KÜLTÜR-V3-KALİTE.2B](KULTUR-V3-KALITE2B-SONUC.md) |
 | 4 | 3 · Yabancı sistemlerde şirket kurma (izin, saha ayırma, gerçek gemi) | Uygulandı: [KÜLTÜR-V3-KALİTE.3](KULTUR-V3-KALITE3-SONUC.md). Tek pilot tesis Şirket Madeni; üretim ve pay kapalı |
 | 4 | 4A · Şirket üretimi, ayni pay, işletme gideri ve yerel depo | Uygulandı: [KALİTE.4A](KULTUR-V3-KALITE4A-SONUC.md) |
-| **4 — Sırada** | **4B · Gerçek yükleme, konvoy ve donmuş depo tasfiyesi** | [Devir sözleşmesi](KULTUR-V3-KALITE4A-SONUC.md#kayıt-ve-4b-devir-sözleşmesi). Daha sonra 5 banka ve 6 temerrüt |
+| **4 — Sırada** | **4B · Gerçek yükleme, konvoy ve donmuş depo tasfiyesi** | [Devir sözleşmesi](KULTUR-V3-KALITE4A-SONUC.md#6-4b-devir-sözleşmesi). Daha sonra 5 banka ve 6 temerrüt |
 | 5 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
 | 6 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
 | Son | 14 · Sentezler | Bekliyor |

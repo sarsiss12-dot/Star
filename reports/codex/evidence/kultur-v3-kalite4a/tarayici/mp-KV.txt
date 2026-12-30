@@ -1,0 +1,75 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":252,"buildMs":277,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":341,"buildMs":387,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":2,"med":7.9,"p95":7.9,"max":7.9},"longtask":{"n":0},"heapMB":21,"dom":1446,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":54.7,"p95":54.7,"max":54.7},"refresh":{"n":1,"med":3.3,"p95":3.3,"max":3.3},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":20,"dom":760,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":41.3,"p95":41.3,"max":41.3},"refresh":{"n":1,"med":6.4,"p95":6.4,"max":6.4},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":768,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS KV0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 9 AI, ulu, seed 11; misafir gerçek STARS arayüzünde
+PASS KV1 · lobi ayarı dünyada açık; üç oyuncuda da kültür düğmesi ve üst çubuk hücresi var
+SYNC {"label":"KV2","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":667,"buildMs":712,"diff":[],"leak":[]}
+SYNC {"label":"KV2","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":754,"buildMs":792,"diff":[],"leak":[]}
+PASS KV2 · B gerçek dokunuşla I0 alır: host tek ödeme, ekran ve seçim ayna kurulumlarında korunur; C'de iz yok
+PASS KV3 · yetki: bayat rev, uygulanmamış düğüm, başkasının gemisi reddedilir; aynı cid ikinci ödeme üretmez
+SYNC {"label":"KV4","who":"B","e":1,"rev":[14,14],"mirrorEq":true,"revMs":128,"buildMs":145,"diff":[],"leak":[]}
+SYNC {"label":"KV4","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":192,"buildMs":228,"diff":[],"leak":[]}
+PASS KV4 · zincir misafirin gerçek düğmeleriyle: Modül, etüt, habitat; bedel bir kez, bildirim B'de
+SYNC {"label":"KV6","who":"B","e":1,"rev":[19,19],"mirrorEq":true,"revMs":524,"buildMs":574,"diff":[],"leak":[]}
+SYNC {"label":"KV6","who":"C","e":2,"rev":[14,14],"mirrorEq":true,"revMs":624,"buildMs":661,"diff":[],"leak":[]}
+PASS KV6 · ağaç komutları misafirlerin gerçek düğmeleriyle: B inceleme, C rezerv; tek ödeme, aynı cid, yetki, birbirinde iz yok
+SYNC {"label":"KV7","who":"B","e":1,"rev":[20,20],"mirrorEq":true,"revMs":440,"buildMs":472,"diff":[],"leak":[]}
+SYNC {"label":"KV7","who":"C","e":2,"rev":[16,16],"mirrorEq":true,"revMs":539,"buildMs":578,"diff":[],"leak":[]}
+PASS KV7 · seçim kilidi: B üçüncü yolu ve kardeş dalı ekranda kapalı görür, emirle de alamaz; C'nin aynı anda giden iki yol emrinden biri kabul
+SYNC {"label":"KV-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":140,"buildMs":197,"diff":[],"leak":[]}
+SYNC {"label":"KV-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":241,"buildMs":276,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":452,"buildMs":497,"diff":[],"leak":[]}
+SYNC {"label":"KV5","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":553,"buildMs":620,"diff":[],"leak":[]}
+PASS KV5 · kayıt → yeni oda: ilerleme ve yarım habitat işi birebir; iş yeni odada bir kez biter
+SYNC {"label":"KV8","who":"B","e":1,"rev":[13,13],"mirrorEq":true,"revMs":356,"buildMs":389,"diff":[],"leak":[]}
+SYNC {"label":"KV8","who":"C","e":2,"rev":[13,13],"mirrorEq":true,"revMs":456,"buildMs":505,"diff":[],"leak":[]}
+PASS KV8 · AĞAÇLAR-3 misafir düğmeleriyle: B üçlü saldırmazlık önerir, C ve host kendi kutusundan onaylar; ajan planı doğru devlete gider; C warp seferi ve B sessiz filosu ötekinde iz bırakmaz
+SYNC {"label":"KV11-kopma","who":"B","e":1,"rev":[19,19],"mirrorEq":true,"revMs":784,"buildMs":828,"diff":[],"leak":[]}
+SYNC {"label":"KV11-kopma","who":"C","e":2,"rev":[18,18],"mirrorEq":true,"revMs":883,"buildMs":923,"diff":[],"leak":[]}
+SYNC {"label":"KV11-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":133,"buildMs":170,"diff":[],"leak":[]}
+SYNC {"label":"KV11-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":212,"buildMs":266,"diff":[],"leak":[]}
+SYNC {"label":"KV11","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":247,"buildMs":286,"diff":[],"leak":[]}
+SYNC {"label":"KV11","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":350,"buildMs":376,"diff":[],"leak":[]}
+PASS KV11 · Boyutsal Sevkiyat: misafir B gerçek dokunuşla seçer, misafir C onaylar; yolda kopma ve yeni oda sonrası tek teslim; sahte emir iz bırakmaz
+SYNC {"label":"KV12-kopma","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":866,"buildMs":920,"diff":[],"leak":[]}
+SYNC {"label":"KV12-kopma","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":980,"buildMs":996,"diff":[],"leak":[]}
+SYNC {"label":"KV12-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":129,"buildMs":166,"diff":[],"leak":[]}
+SYNC {"label":"KV12-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":209,"buildMs":265,"diff":[],"leak":[]}
+SYNC {"label":"KV12","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":989,"buildMs":1030,"diff":[],"leak":[]}
+SYNC {"label":"KV12","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":1091,"buildMs":1139,"diff":[],"leak":[]}
+PASS KV12 · kalıcı portal: B gerçek dokunuşla hazırlar, C uyarıyı görür; açılınca kültürsüz C gerçek düğmeyle geçer; yolda kopma ve yeni odada tek tüketim / tek varış; sahte emir iz bırakmaz
+SYNC {"label":"KV13-kopma","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":784,"buildMs":820,"diff":[],"leak":[]}
+SYNC {"label":"KV13-kopma","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":897,"buildMs":952,"diff":[],"leak":[]}
+SYNC {"label":"KV13-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":143,"buildMs":190,"diff":[],"leak":[]}
+SYNC {"label":"KV13-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":235,"buildMs":285,"diff":[],"leak":[]}
+SYNC {"label":"KV13-f","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":365,"buildMs":420,"diff":[],"leak":[]}
+SYNC {"label":"KV13-f","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":491,"buildMs":545,"diff":[],"leak":[]}
+SYNC {"label":"KV13","who":"B","e":1,"rev":[5,5],"mirrorEq":true,"revMs":448,"buildMs":816,"diff":[],"leak":[]}
+SYNC {"label":"KV13","who":"C","e":2,"rev":[5,5],"mirrorEq":true,"revMs":878,"buildMs":928,"diff":[],"leak":[]}
+PASS KV13 · portallı rota ve konvoy: kültürsüz C tercihi gerçek düğmeyle açar, rota çizilir, filo geçer; B masadan portallı yük gönderir, yoldaki tercihi düğmeyle değiştirir; kopma ve yeni odada tek teslim; yetkisiz / yinelenen emir ve sızıntı yok
+SYNC {"label":"KV14-kopma","who":"B","e":1,"rev":[9,9],"mirrorEq":true,"revMs":837,"buildMs":874,"diff":[],"leak":[]}
+SYNC {"label":"KV14-kopma","who":"C","e":2,"rev":[11,11],"mirrorEq":true,"revMs":933,"buildMs":986,"diff":[],"leak":[]}
+SYNC {"label":"KV14-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":135,"buildMs":179,"diff":[],"leak":[]}
+SYNC {"label":"KV14-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":243,"buildMs":296,"diff":[],"leak":[]}
+SYNC {"label":"KV14","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":491,"buildMs":541,"diff":[],"leak":[]}
+SYNC {"label":"KV14","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":619,"buildMs":688,"diff":[],"leak":[]}
+PASS KV14 · ortak sözleşme: host çarpanı herkeste aynı; B önerir, C onaylar, B şartı gerçek düğmeyle değiştirir, C'nin onayı düşer; kopma ve yeni odada öneri sürer; bayat / yetkisiz / mükerrer emir iz bırakmaz; tek imza
+SYNC {"label":"KV15-kopma","who":"B","e":1,"rev":[10,10],"mirrorEq":true,"revMs":832,"buildMs":867,"diff":[],"leak":[]}
+SYNC {"label":"KV15-kopma","who":"C","e":2,"rev":[12,12],"mirrorEq":true,"revMs":916,"buildMs":957,"diff":[],"leak":[]}
+SYNC {"label":"KV15-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":120,"buildMs":167,"diff":[],"leak":[]}
+SYNC {"label":"KV15-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":225,"buildMs":262,"diff":[],"leak":[]}
+SYNC {"label":"KV15","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":145,"buildMs":185,"diff":[],"leak":[]}
+SYNC {"label":"KV15","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":237,"buildMs":261,"diff":[],"leak":[]}
+PASS KV15 · sözleşme kaydı misafirde: kart ve Gelen Kutusu tek kayıt; C karttan onaylar, kopukken şart değişir, eski kart / emir iz bırakmaz; kayıttan imza; yeni odada kayıt ve defter bağı aynı; üçüncü taraf ve öteki imzacının payı görünmez
+SYNC {"label":"KV16-kopma","who":"B","e":1,"rev":[7,7],"mirrorEq":true,"revMs":736,"buildMs":791,"diff":[],"leak":[]}
+SYNC {"label":"KV16-kopma","who":"C","e":2,"rev":[9,9],"mirrorEq":true,"revMs":862,"buildMs":908,"diff":[],"leak":[]}
+SYNC {"label":"KV16-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":140,"buildMs":169,"diff":[],"leak":[]}
+SYNC {"label":"KV16-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":220,"buildMs":265,"diff":[],"leak":[]}
+SYNC {"label":"KV16-üretim","who":"B","e":1,"rev":[3,3],"mirrorEq":true,"revMs":495,"buildMs":527,"diff":[],"leak":[]}
+SYNC {"label":"KV16-üretim","who":"C","e":2,"rev":[3,3],"mirrorEq":true,"revMs":595,"buildMs":659,"diff":[],"leak":[]}
+SYNC {"label":"KV16-üretim-yeni-oda","who":"B","e":1,"rev":[1,1],"mirrorEq":true,"revMs":130,"buildMs":175,"diff":[],"leak":[]}
+SYNC {"label":"KV16-üretim-yeni-oda","who":"C","e":2,"rev":[1,1],"mirrorEq":true,"revMs":237,"buildMs":296,"diff":[],"leak":[]}
+SYNC {"label":"KV16","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":466,"buildMs":517,"diff":[],"leak":[]}
+SYNC {"label":"KV16","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":610,"buildMs":674,"diff":[],"leak":[]}
+PASS KV16 · yabancı sistemde şirket: B gerçek düğmelerle başvurur, C reddeder; yeni başvuru C kopukken değişir, eski onay geçmez, C imzalar; B yapım emri verir, gemiyi host seçer; süren inşaat yeni odada aynı kalır ve tek bedelle tamamlanır; yetkisiz / yinelenen / uydurma emir iz bırakmaz; üçüncü oyuncu şart görmez
+GEÇEN: 15 KALAN: 0

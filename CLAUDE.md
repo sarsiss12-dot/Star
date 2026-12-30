@@ -2,16 +2,18 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-KALİTE.4A (sb1 kimliği, yayın yok)
+## Son teslim — KÜLTÜR-V3-KALİTE.4A (sb1 kimliği, yayın yok; 30 Aralık 2026)
 
-- Sonuç ve [4B devir sözleşmesi](reports/codex/KULTUR-V3-KALITE4A-SONUC.md). Aylık brüt 7 Mineral, yatırımcı bakımı 2 Enerji, imzalı %20/%30 ayni pay ve 21 Mineral ayrı fiziksel depo. Ayrılmış taşıma bu fazda açılmadı.
-- `economy.js` `cultureFirmWork / cultureFirmMonth`, `CULTURE_JOBS.sirket`: `w.prod` tam 1/6.000 Mineral, yarım günlük çalışma, son dönem/ruhsat/revizyon makbuzu. `k:'maden4a'` #151 okuyucusunda açık ret. Etkin/kapalı ve donmuş depo şartları raporda. Yatırımcı ve ev sahibi aynada ayrı projeksiyon.
-- Testler: `tests/kultur_v3_kalite4a_test.js`, şirket Chromium SP ve KV16 gerçek yerel relay. Araçlar `research/kultur-v3-kalite4a/`. Sırada 4B yasal yükleme ve tasfiye, multiplayer sohbet askıda.
+- Ayrıntı ve 4B sözleşmesi (§6) `reports/codex/KULTUR-V3-KALITE4A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite4a-tamamlama`, taslak PR @@PR@@, #151 dalına; yarım kalan #152'nin commit'lerini içerir, o dal dokunulmadı.
+- `economy.js` "KALİTE.3 / 4A" bloğu: `CULTURE_FIRM_WORK` (7 Mineral, 2 Enerji, 21 depo; geçici), `cultureFirmWork` (yarım gün sayar, askıda saymaz), `cultureFirmSettle` (sayılan süreyi bir kez işler: ay kapanışı, yenileme öncesi, kapatma / süre dolumu; fetih ve saha yok oluşu düşürür). `w.prod.stock` 1/6.000 Mineral tam sayı; `w.k='maden4a'` kaydı #151'de açık ret. Donmuş depo `st:3` + stok, budanmaz.
+- `cultureFirmSites` günlük saha dizini: şirketi `cultureOpAdd` / `cultureFirmClose` dışında ekleyen ya da kapatan kod `cultureFirmInvalidate()` çağırmalı. Deftere kapsamlı yazım `EconomyLedger.sync(..., taraflar)`; önce açık kareyi kendi adıyla kapat.
+- Ayna: yatırımcı kendi `prod`'u + `mpFirmStatus`; ev sahibi yalnız `mpFirms[].receipt`. Yeni MP komutu yok.
+- Test: `STARS_CONTROL_ROOT=<ec06b8c9> node tests/kultur_v3_kalite4a_test.js` (13), `browser-kultur-v3-kalite3-sp.cjs` (15; `KV3_VIEW=800x360`), KV16. Araçlar `research/kultur-v3-kalite4a/` (`ekonomi`, `perf`, `yalitim`, `dogrula compare`). Sırada 4B yükleme ve donmuş depo tasfiyesi; multiplayer sohbet askıda.
 
 ## Önceki teslim — KÜLTÜR-V3-KALİTE.3 (sb1 kimliği, yayın yok; 29 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-KALITE3-SONUC.md`. Dal `codex/stars-kultur-v3-kalite3`, taslak [PR #151](https://github.com/sarsiss12-dot/Star/pull/151), #150 dalına.
-- `economy.js` "KÜLTÜR-V3-KALİTE.3" bloğu: başvuru `cultureTable('sirket_izin')` (`[s,b,m,r,y]`, `deny:true` = AI açıkça reddeder), imzalı şirket yatırımcının `CULTURE_JOBS.sirket` kaydı (`st` 0 izin / 1 inşaat / 2 kurulu / 3 arşiv, `h` askı, `m` ödenen ücret, `c` ödenen inşaat). `sys.built / owner` değişmez. Emirler `sirket_kur [u]`, `sirket_kapat [u]`; yeni MP komutu yok. Üretim 4A'da: payı `w.r`, tesis `w.k`'dan oku; `CULTURE_FIRM_IDLE` metni kalkmalı.
+- `economy.js` "KÜLTÜR-V3-KALİTE.3" bloğu: başvuru `cultureTable('sirket_izin')` (`[s,b,m,r,y]`, `deny:true` = AI açıkça reddeder), imzalı şirket yatırımcının `CULTURE_JOBS.sirket` kaydı (`st` 0 izin / 1 inşaat / 2 kurulu / 3 arşiv, `h` askı, `m` ödenen ücret, `c` ödenen inşaat). `sys.built / owner` değişmez. Emirler `sirket_kur [u]`, `sirket_kapat [u]`; yeni MP komutu yok. Üretim 4A'da açıldı.
 - İnşaat `RemoteConstruction` görevinde isteğe bağlı `firm` (şirket no); şirket kapıları `cultureFirmBuildIssue / Cost / Start`. Bu yolda `structPlacementIssue / startStruct` çağrılmaz; görev alan sırası `restore()` ile aynı kalmalı (`auto, firm, eta`).
 - Ayna `mine.mpFirms` (ev sahibine şartlı, üçüncüye yalnız gördüğü tesis; başvuru ve iş gitmez). Ekran `UI.openFirms / firmSystemHtml`, harita simgesi `FirmMap`.
 - Test: `STARS_CONTROL_ROOT=<faca13a0> node tests/kultur_v3_kalite3_test.js` (16), `_mp_test.js` (7), `browser-kultur-v3-kalite3-sp.cjs` (15), `MP8_KV_K3=1 MP8_SCEN=KV` (KV16; `MP8_ONLY='KV0|KV1 |KV16'`). Araçlar `research/kultur-v3-kalite3/` (`ai-kabul`, `perf`), eşitlik `research/saha-ux-acil0/esit.cjs`. Sırada 4A şirket üretimi ve kârı; multiplayer sohbet askıda.

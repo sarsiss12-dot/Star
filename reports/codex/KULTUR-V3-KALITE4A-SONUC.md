@@ -1,70 +1,170 @@
-# KÜLTÜR-V3-KALİTE.4A · Şirket üretimi ve gelir paylaşımı
+# KÜLTÜR-V3-KALİTE.4A · Şirket üretimi, ayni pay ve yerel depo
 
-Taban [PR #151](https://github.com/sarsiss12-dot/Star/pull/151) `ec06b8c9a3679483fdd31d01c4cd9bb0c4079755`. Görev `4752cebc`, geliştirme dalı `codex/stars-kultur-v3-kalite4a`, [taslak PR #152](https://github.com/sarsiss12-dot/Star/pull/152). Uygulama başı `0077a75c`. Son rapor SHA’sı teslim mesajında. Kimlik 96h10p58m2sb1 / MP.8.9b57m2sb1. Save8 v8, protokol 1, MP5 yazıcı ve MP4/5 okuyucu. Araştırma ve oyun içi uygulama. Dağıtım, yayın, ZIP ve birleştirme kapsam dışında.
+Taban [PR #151](https://github.com/sarsiss12-dot/Star/pull/151) `ec06b8c9`, görev `4752cebc`. Kimlik değişmedi: 96h10p58m2sb1 / MP.8.9b57m2sb1, Save8 v8, protokol 1, MP5 yazıcı, MP4/5 okuyucu. Yayın, ZIP, birleştirme ve Render yok. Bitiş SHA'sı teslim mesajında.
 
-## Oyuncunun gördüğü ve elde ettiği
+**Karar: KISMEN.** Üretim, pay, gider ve yerel depo gerçek motorda çalışıyor; otomatik kabul tamam. Yatırımcının malı 4B'ye kadar evine gelmiyor, bu yüzden şirketin bugün yatırımcıya net getirisi yok. Fiziksel telefon, LAN/WAN ve Render NOT RUN.
 
-1. ET2, ruhsat ücreti/rezervi ve gerçek İnşaat Gemisi şartları önceki gibi işler. Şirket, sistem sahibinin olağan yapı kaydına girmez. Yabancı sistemde kendi ayrı sahasını kullanır.
-2. Çalışan Şirket Madeni tam ayda **7 Mineral** üretir. Yatırımcı **2 Enerji** öder. %20 sözleşmede **1,4 Mineral** ev sahibinin ana stoğuna ve **5,6 Mineral** yatırımcının **yerel deposuna** gider. %30 sözleşmede **2,1 / 4,9**. İzin Etkisi imzada ayrıca ödenir. Mineral payı ayni vergidir.
-3. Depo en çok **21 Mineral**. Kapasite üç aylık brüt istasyon çıktısı, normal 60 birimlik örnek imtiyaz payı veya standart bir konvoy hacmi ölçeğinin altında. Tam açabilecek yarım günlük üretim kadar yer kalmadığında üretim ve bakım durur. Yatırımcının ana Mineral stoğuna vardığı görülen miktar **0**. Yerel rezerv oyuncunun harcanabilir bakiyesi değildir.
-4. Şirketler ve Sistem paneli iş durumu, izin, mevcut kaynak ve depo, gerçekleşen pay ve bakım, kurulum, son makbuz ve ayrı tahmini başa baş gösterir. Hazine hareketleri Ekonomi Defteri’nde, depo hareketi açıklama ve şirket kaydında. Üçüncü devlet yalnız görülebilen saha ve tesis durumunu alır.
+## 0. İki çalışma, tek sonuç
 
-## Takvim ve muhasebe
+Bu göreve daha önce başlanmış ve [taslak PR #152](https://github.com/sarsiss12-dot/Star/pull/152) (`451fb02b`) yarım bırakılmıştı: MP senaryosu FAIL, tam Node, ek Chromium ve aday maliyet ölçümü yoktu. Bu dal (`codex/stars-kultur-v3-kalite4a-tamamlama`) o commit'lerin üstünden devam eder; #152'nin dalına dokunulmadı. #152'ye göre düzeltilenler:
 
-- Her geçerli yarım gün yalnız uygun, kurulmuş ve rızası geçerli sahada sayılır. İnşaat bitiş aralığında iş sayılmaz. Aylık `cultureMonth` aynı 30 günlük dönemi bir kez kapatır. Üretim yerli gelir döngüsünün ardından ve AI turundan önce işlenir. Tekrar çağrı finansal hareketi yinelemez. Önizlemeler ve AI gelir penceresi üretim veya bakım işlemi çalıştırmaz.
-- Kapanışta saha, egemen/ruhsat, süre, çatışma/abluka ve sabotaj tekrar kontrol edilir. Yenileme yahut egemenin değişmesi yeni ruhsata açık dönemin birikmiş çalışma süresini taşımaz. Kapanışta hâlâ askıdaysa o dönemin bekleyen işi üretime dönüşmez; ücret alınmaz. Eski gerçekleşmiş makbuzlar değişmez. Tam ay dolmadan geçerli yarım günler, kapanışta izin ve şartlar geçerliyse orantılı ödenir.
-- Mineral 1/6.000 birim olarak tutulur. Tam yarım günlük brüt 700 alt birim. %20 pay 140, %30 pay 210 alt birim. Kalan 560/490 ayrı depoya eklenir. Enerji ancak fiilen işlenen yarım gün başına 2/60. Kısmi dönemde önce süre, depo boşluğu ve ödenebilir Enerji ile tamamlanacak tam yarım gün sayısı hesaplanır. Böylece brüt = ayni pay + depo artışı. Depo taşması ve negatif bakiye yok. UI üç ondalığa yuvarlayabilir; kanonik makbuz tam Mineral alt birimlerindedir.
-- Kimlik **şirket no : dönem : imzalı ruhsat no : revizyon**. Şirket, yatırımcı ve saha tek. Ev sahibinin makbuzunda kendi ayni payı ve imza, yatırımcının makbuzunda işletme gideri ve depo artışı. Stok tahsili ve gerçek kayıp olayları maaş/gelir önizlemesine eklenmedi, aylık kart spam’i yok.
-- Kapanış ve süre dolumu yeni üretimi durdurur, dolu arşiv satırı 360 gün/8 geçmiş budamasından muaftır. Yeniden kurulan şirket yeni no ve boş depo alır. Yeni egemen eski yığına ve ruhsata sahip olmaz. Yatırımcı sahayı fethederse dış pay sıfır olur; tek saha rezervi ve fiziksel depo muhasebesi sürer. Doğrulanmış saha yok oluşu ve yatırımcı elenmesi eldeki malı bir kez kayıp olarak kaydeder. Donmuş stok için yeni eylem eklenmedi.
+| Bulgu | Düzeltme |
+|---|---|
+| Yenileme, süre dolumu, kapatma ya da ayın son günü başlayan bir askı, o ay geçerli çalışılmış bütün günleri siliyordu | Sayılan süre bir kez işlenir: `cultureFirmSettle` (§2) |
+| Sistemde öbür uygun cisim parçalanmışsa şirketin sahasına ikinci tesis (olağan istasyon) kurulabiliyordu | `cultureFirmFull` yalnız sağlam cisimleri sayar |
+| Şirket hareketi deftere yazılırken aynı adımda önceden oluşmuş stok farkı "açıklanamayan fark" adını alıyordu | Önceki fark kendi işleminin adıyla yazılır |
+| Kart tek paragraf ve ham makbuz numarasıydı (`3072:10:3072:1`) | Satırlı kart, depo çubuğu, "Son üretim · 2210.01", dolma süresi, birden çok tesiste toplam |
+| Kurulmamış ve başvuru metinlerinde "Depoda bekliyor" yazıyordu | Orada işleyiş anlatılır; "Depoda bekliyor" yalnız stoku olan kartta |
+| MP KV16 FAIL, tam Node / Chromium / maliyet yok | Hepsi koşuldu (§7, §8) |
 
-## Kayıt ve 4B devir sözleşmesi
+## 1. Oyuncu ne görür
 
-Üretim gören mevcut `CULTURE_JOBS.sirket` kaydı yatırımcının `culture.ops` listesinde kalır. `u` kimlik, `s/b` sistem ve saha, `e` son ruhsatı veren, `i ?? u` son ruhsat no, `rev` şart revizyonu, `st` 0 izin / 1 inşaat / 2 kurulu / 3 kapalı, `c/m` ödenmiş inşaat ve Etki. Tesis kimliği aynı kalır, `k: 'maden4a'` eski okuyucu için açık uyumsuzluk işaretidir. Eski `k:'maden'` kayıt var olan tesisini korur ve ilk gerçek uygun aralıkta çalışmaya başlar. Geçmişe dönük yazım yok. #151 okuyucusu işaretli yatırımcı kaydını açıkça reddeder. Geri dönüşte üretim öncesi kopya kullanılır. Diğer tarafların ayna görünümünde depo ve bakım bulunmaz.
+1. Kurulu Şirket Madeni tam ayda **7 Mineral** çıkarır. Yatırımcı **2 Enerji** işletme gideri öder.
+2. %20 payda **1,4** ev sahibinin ana stoğuna, **5,6** yatırımcının tesisteki **yerel deposuna** gider; %30'da **2,1 / 4,9**. Pay sözleşmenin bölüşümüdür; ayrıca para vergisi yok.
+3. Depo **21 Mineral** alır, %20 payda yaklaşık 4, %30'da yaklaşık 5 ayda dolar. Dolunca üretim ve bakım birlikte durur, neden yazılır.
+4. Depodaki mal ana stoğa, ticarete ve gelir tahminine girmez. Kartta "Depoda bekliyor — fiziksel sevkiyat 4B'de açılacak" ve "Ana stoğa teslim edilen: 0" yazar.
+5. Şirket kapanırsa ya da izin dolarsa üretim biter, kalan mal arşiv kartında "Donmuş yerel depo" olarak görünür ve silinmez.
+6. Ev sahibi kendi payını ve son ay makbuzunu görür; yatırımcının deposunu görmez. Üçüncü devlet yalnız görebildiği tesisin varlığını bilir.
 
-`w.prod` alanları `stock` fiziksel Mineral (1/6.000), `tick` son örneklenen yarım gün, `period` çalışma dönemi, `host` o çalışmanın egemeni, `license` ruhsatı, `work` o dönemin uygun yarım günleri, `last` son üretim makbuzu, `total` depoya alınan miktar, `lost` doğrulanmış kayıp. 4A'da `total = stock + lost` (kayıp yoksa sıfır). `prod.last` içinde brüt, ayni pay, yerel miktar, enerji, iş sayısı ve ruhsat kimliği bulunur. Ayna kendi şirketinde ilgili devlet ID’lerini yeniden numaralandırır. Ev sahibine banka/stock/enerji gönderilmez, imzaladığı pay makbuzu verilir. Misafir yeni stok komutu almaz ve üretimi çalıştırmaz.
+Ekranlar: [üretim 800×360](evidence/kultur-v3-kalite4a/800x360-uretim.png) · [dolu depo 844×390](evidence/kultur-v3-kalite4a/844x390-dolu.png) · [üretim 740×320](evidence/kultur-v3-kalite4a/740x320-uretim.png) · [donmuş depo](evidence/kultur-v3-kalite4a/844x390-arsiv.png) · [misafirde üretim](evidence/kultur-v3-kalite4a/mp-uretim.png) · [misafir ev sahibi](evidence/kultur-v3-kalite4a/mp-ev-sahibi.png).
 
-**4B için bağlayıcı başlangıç koşulları.** Kaynak sahibi `(yatırımcı, şirket u, s, b, min)`. Teknede, tesiste ve hazinede aynı varlık yalnız bir yerde bulunabilir. 4B, ayırılan yükü ayrı alan/rezervde tutmalı, aynı depodan ikinci yükün teklif edilememesini kanıtlamalı. Yasal liman/yükleme yetkisi ayrı imzaya bağlı, şirket ruhsatı genel geçiş vermez. Gönderi imza, gerçek yükleme ve tek teslim kimliğiyle sayılmalı. Yüklemeden iptal yalnız rezervi kaldırır. Gerçek yükleme ile depo çıkışı bir kez, başarılı varış ile ana stok girişi bir kez. Kayıp veya geri dönüş, depodan ikinci kez düşmez. Donmuş `st:3` kayıtta devir hakkı sonraki ev sahibinin ayrıca geçerli yetkisine tabi, ürün el değişmez, üretim geri açılmaz; `total = eldeki + kayıp + fiziksel çıkış` biçimine genişletilmesi gerekir. Konvoy veya tasfiyenin bütün Save8/MP kabulü 4B’de yapılır.
+## 2. Ne zaman üretir
 
-## Denge ve geçici sayılar
+Çalışma yarım gün yarım gün sayılır, üretim ay kapanışında tek işlemle yazılır (yerli gelirden sonra, AI turundan önce). Zar yok.
 
-Olağan Madencilik İstasyonu `maden_ist` yalın katalog **220 Mineral, 40 Alaşım, 8 ay**, ayda 7 Mineral, doğrudan Enerji bakım kalemi yok. Şirket aynı saha ve inşa katsayıları ile çalışır; kontrollü yatırımcıda **212 M, 39 A, 40 Etki**. 4A **2 E/ay** bakımı yeni, geçici işletme seçimi. Olağan derin gözlemevinin 3 E/ay ve gezegen madeninin 1 E/ay kalemleri ölçek örneği. Şirket yerli istasyon hakkı ve genel kaynak çarpanlarını değiştirmez.
+| Durum | Sonuç |
+|---|---|
+| Kurulu, izin geçerli, sahada çatışma / abluka / sabotaj yok, depoda yer var | Yarım gün sayılır |
+| Savaş, ambargo, abluka, sabotaj, dolu depo | O günler sayılmaz, bedeli de alınmaz; önceki geçerli günler korunur |
+| İnşaatın bittiği aralık | Sayılmaz |
+| İzin yenilenir | O güne kadarki süre **eski payla** hemen işlenir, yeni pay sonraki günden başlar |
+| Yatırımcı kapatır ya da izin dolar | Kalan geçerli süre bir kez işlenir, sonra tesis kapanır |
+| Sistem el değiştirir | Eski ruhsatın işlenmemiş süresi düşer; yeni sahipte açık yeni imza gerekir |
+| Yatırımcı sahanın sahibi olur | Dış pay 0; aynı sahaya ikinci tesis kurulamaz, yerli gelir çarpanı uygulanmaz |
+| Saha yok olur / yatırımcı elenir | İşlenmemiş süre düşer, depodaki mal bir kez "kayıp" yazılır |
+| Enerji yetmez | Ancak ödenebilen yarım günler üretir; eksi bakiye oluşmaz |
 
-12/24/60 aylık motor fikstürü, inşaat sonrası işletme süresi, malı çıkaran 4B kapalı. Her hücre **ev sahibi Mineral / yerel Mineral / bakım Enerji**. Yatırımcı ana stok teslimi her hücrede 0.
+Her yarım gün 700 alt birimdir (1/6.000 Mineral), bu yüzden `brüt = ev sahibi payı + depo artışı` tam sayıyla sağlanır. Makbuz kimliği `şirket : dönem : ruhsat : revizyon`; aynı dönem ikinci kez yazılamaz. Önizleme, AI görünümü ve misafir ekranı üretim çalıştırmaz.
+
+**Kasıtlı aç/kapa kazanç vermez:** bedel ve üretim aynı yarım günlerden hesaplanır; kapatıp yeniden kurmak izin ücretini ve 220 Mineral / 40 Alaşımı yeniden ister.
+
+## 3. Geçici sayılar
+
+| Değer | Gerekçe |
+|---|---|
+| 7 Mineral / ay | Olağan Madencilik İstasyonu'nun çıktısı; koddan okunur (`STRUCTS.maden_ist.g.min`) |
+| 2 Enerji / ay | Yeni gider. Gezegen madeni 1, derin gözlemevi 3 Enerji öder; arası seçildi |
+| 21 Mineral depo | Üç aylık brüt üretim. En küçük iki Ticaret Limanı arasındaki 24 birimlik konvoy hacminin altında: 4B'de dolu depo tek seferde taşınabilir |
+| AI ev sahibi: beklenen çalışma %50 (ilişki ≥50 ise %80), fırsat bedeli başka uygun saha varsa ×0,75, son sahaysa ×1,25 | İhtiyatlı kestirim; doğal oyunla ayarlanmadı |
+
+## 4. Olağan istasyon ve ticaretle karşılaştırma
+
+Gerçek motor, 40 Etki ücret, 10 yıl izin, kurulu tesis; sevkiyat kapalı. Hücreler: ev sahibinin aldığı Mineral / yerel depodaki Mineral / ödenen Enerji. ([ham](evidence/kultur-v3-kalite4a/ekonomi.json))
 
 | Kol | 12 ay | 24 ay | 60 ay |
 |---|---|---|---|
-| %20, erişim açık | 5,25 / 21 / 7,5 | 5,25 / 21 / 7,5 | 5,25 / 21 / 7,5 |
-| %30, erişim açık | 8,995 / 20,988 / 8,567 | 8,995 / 20,988 / 8,567 | 8,995 / 20,988 / 8,567 |
+| %20 | 5,25 / 21 / 7,5 | 5,25 / 21 / 7,5 | 5,25 / 21 / 7,5 |
 | %20, ilk 12 ay abluka | 0 / 0 / 0 | 5,25 / 21 / 7,5 | 5,25 / 21 / 7,5 |
+| %30 | 8,995 / 20,988 / 8,567 | 8,995 / 20,988 / 8,567 | 8,995 / 20,988 / 8,567 |
 | %30, ilk 12 ay abluka | 0 / 0 / 0 | 8,995 / 20,988 / 8,567 | 8,995 / 20,988 / 8,567 |
-| Aynı yapım bütçeli olağan istasyon, istasyon erişimi var | 84 M hazine | 168 M hazine | 420 M hazine |
 
-Kendi uygun sahası varken olağan istasyon hazine ve bakım açısından daha elverişli. Normal ticaret sürekli hacim sağlayabilir, fiyat ve rızaya bağlı. Örneğin 7 M/ay için taban Borsa değeri 9,8 E/ay; piyasa etkisi, yükleme ve teslim farklı. Sabit alım 12/24/60 ayda 117,6/235,2/588 E-eş, ayrı kontrol hesabı. Şirketin faydası yabancı sahada ek fiziksel kapasite ve ev sahibine pay aktarımı. 4B sonrası varsayımsal aktif aylık marj, taban Mineral 1,4 E, Alaşım 3,2 E, bütün pay taşınıp satılabilir varsayımıyla %20 için 5,84 E-eş, %30 için 4,86. Nominal 436 E-eş sermayede 75/90 etkin ay, Etki ve taşıma/hasar hariç. İlk 12 ay kesinti halinde takvim uzar. Mineral fiyatı 1 E olursa 122/151 etkin ay; düşük fiyat veya taşıma gideri marjı yok edebilir. Bunlar 4A getirisi değil. [Ham motor kıyasları](evidence/kultur-v3-kalite4a/ekonomi.json)
+Olağan istasyon aynı sürelerde 84 / 168 / 420 Mineral'i doğrudan stoğa verir ve bakım ödemez. Aynı miktarı Borsa taban fiyatıyla almak 117,6 / 235,2 / 588 Enerji eder. Yani:
 
-Ev sahibi AI rızası mevcut güven ve ilişki kapısına bağlı. Gerçek ayni pay yalnız ilk depo dolumuna kadar değerleniyor. Alternatif uygun saha fırsat bedelini değiştiriyor; bilinen kesinti ve ilişki beklenen çalışma süresini indiriyor. Doğal şirket yatırımı başlatılmıyor, faz 11.
+- **Kendi toprağında uygun saha varsa olağan istasyon her zaman daha iyi.** Şirket bir üretim kestirmesi değil.
+- **Bugün (4B'siz) yatırımcı zarardadır:** ilk 21 birimden sonra üretim durur ve mal eve gelmez.
+- **4B sonrası varsayım:** bütün mal taşınıp taban fiyattan satılırsa inşaat bedeli %20 payda 75, %30 payda 90 çalışma ayında döner (izin Etkisi, taşıma ve risk hariç). Mineral fiyatı 1,4 yerine 1 Enerji olursa 122 / 151 ay. 5 yıllık izin (60 ay) bu hesapla kendini ödemez; 10 yıllık izin öder. 4B'nin denge kararı bununla verilmeli.
+- **İki devletin toplam katkısı:** ev sahibinin kullanmadığı sahadan ayda 1,4–2,1 Mineral ve bir kez izin Etkisi; yatırımcının ülkesinde yer kalmadığında ek kapasite.
 
-| Fırsat ve ilişki | 5 yıl, %20 | 5 yıl, %30 | 10 yıl, %20 ve %30 |
+**AI ev sahibinin kabulü** (20 / 40 / 60 Etki teklifleri):
+
+| Fırsat ve ilişki | 5 yıl, %20 | 5 yıl, %30 | 10 yıl |
 |---|---|---|---|
-| İkinci uygun saha var, +20 | 40/60 Etki | 20/40/60 Etki | 60 Etki |
-| İkinci uygun saha var, +65 | 20/40/60 Etki | 20/40/60 Etki | 60 Etki |
-| Son uygun saha, +20 veya +65 | 40/60 Etki | 40/60 Etki | Kabul yok |
+| Başka uygun saha var, ilişki +20 | 40, 60 | 20, 40, 60 | 60 |
+| Başka uygun saha var, ilişki +65 | 20, 40, 60 | 20, 40, 60 | 60 |
+| Son uygun saha | 40, 60 | 40, 60 | Kabul yok |
 
-## Doğrulama
+AI yalnız ilk depo dolumuna kadar gelecek payı hesaba katar; sevkiyat açılmadan "10 yıl boyunca pay" varsaymaz. Yenilemede depo doluysa payı 0 sayar. AI kendiliğinden şirket kurmaz (sonraki paket).
+
+## 5. Kayıt ve eski sürüm
+
+- Üretim verisi yalnız ilk gerçek çalışmada doğar (`w.prod`, `w.k='maden4a'`). Şirketi olan #151 kaydı yüklenir ve ilk geçerli yarım günden başlar; geçmişe dönük üretim yok.
+- **Üretim yapmış bir kayıt #151 sürümünde açılmaz** (sessiz veri kaybı yerine açık ret). Şirketler ekranında uyarı var. Geri dönmek için üretimden önceki kayıt kullanılmalı.
+- Bozuk stok, makbuz, numara ve aynı sahada iki açık şirket yükleme sırasında reddedilir.
+- Kültür kapalı ve özelliği kullanmayan dünyalar #151 ile Save8 ve RNG olarak bayt eşit (§7).
+
+## 6. 4B devir sözleşmesi
+
+Kayıt yatırımcının `culture.ops` listesindeki `CULTURE_JOBS.sirket` girdisidir.
+
+| Alan | Anlam |
+|---|---|
+| `u`, `s`, `b` | Şirket no, sistem, cisim |
+| `e`, `i ?? u`, `rev`, `r` | Son ruhsatı veren, ruhsat no, şart revizyonu, pay |
+| `st` | 0 izin · 1 inşaat · 2 kurulu · 3 arşiv (stok varsa donmuş depo; 360 gün / 8 kayıt budamasından muaf) |
+| `prod.stock` | Depodaki mal, 1/6.000 Mineral, sahibi her zaman yatırımcı |
+| `prod.total` | Depoya giren toplam; 4A'da `total = stock + lost` |
+| `prod.last` | Son makbuz: brüt, pay, yerel, Enerji, yarım gün, ruhsat, ev sahibi |
+| `prod.tick / period / host / license / work` | Süren dönemin sayacı |
+
+4B'nin uyması gerekenler:
+
+1. Yüklenecek mal önce ayrı bir rezerv alanına geçer; aynı mal ikinci kez teklif edilemez. İptal yalnız rezervi bırakır.
+2. Depodan çıkış gerçek yüklemede bir kez, ana stoğa giriş varışta bir kez, aynı sevkiyat kimliğiyle.
+3. Doğrulayıcı `total = stock + rezerv + yolda + teslim + lost` biçimine genişler (`cultureFirmProdIssue`; `total ≤ kapasite` sınırı kalkar).
+4. Şirket ruhsatı liman, geçiş ya da filo hakkı vermez; yükleme yetkisi ayrı imzadır.
+5. Donmuş depo (`st:3`) boşaltılırken o günkü sistem sahibinin izni gerekir; üretim yeniden açılmaz, mal el değiştirmez.
+6. "Teslim edilen: 0", "4B'de açılacak" ve ET2 metinleri kalkar; AI kabul hesabı depo dolumu yerine gerçek sevkiyatı kullanır.
+
+## 7. Doğrulama
 
 | Koşu | Durum | Sonuç |
 |---|---|---|
-| Hedefli Node | PASS | 60/0. #147/#148/#150 tarihsel kabul kökleri ve #151 şirket kayıt dönüşü. [Ham günlük](evidence/kultur-v3-kalite4a/node-hedefli.txt) |
-| Save8 ve RNG | PASS | Aynı kayıtla 100/500 sistem, kültür açık ve kapalı, şirket yok. Her biri 6 ay, toplam 24 aylık karşılaştırma ve 4 başlangıç. [100](evidence/kultur-v3-kalite4a/save-100.json) · [500](evidence/kultur-v3-kalite4a/save-500.json) |
-| İlk Chromium SP | PASS | Şirket 15, saha UI 27, 2A 10, 2B 12. [Şirket](evidence/kultur-v3-kalite4a/browser-kultur-v3-kalite3.txt) · [Saha UI](evidence/kultur-v3-kalite4a/browser-saha-ux-acil0.txt) · [2A](evidence/kultur-v3-kalite4a/browser-kultur-v3-kalite2a.txt) · [2B](evidence/kultur-v3-kalite4a/browser-kultur-v3-kalite2b.txt) |
-| Yerel Chromium MP ilk deneme | FAIL | KV0 sürüm bildirimi oturuma girişi engelledi, KV16 iş akışına geçilmedi. [İlk günlük](evidence/kultur-v3-kalite4a/browser-mp-kv16.txt) |
-| Tam Node, Chromium ek vakaları, aday performans | SÜRÜYOR | Bu taslakta sonuç sayısı verilmedi. |
+| Şirket üretimi motoru `kultur_v3_kalite4a_test.js` | PASS | 13/0: %20 / %30, tam / kısmi / son gün, savaş, ambargo, abluka, sabotaj, dolu depo, enerji yokluğu, 60 dönem korunum, yenileme, kapatma, süre dolumu, fetih, kendi sahası, yıkım, elenme, defter, geri alma, yeniden yükleme, bozuk kayıt, #151 okuyucusu, ayna gizliliği, saha dizini. [Günlük](evidence/kultur-v3-kalite4a/node/kultur_v3_kalite4a_test.txt) |
+| #151 şirket paketleri | PASS | Motor 16/0 (#150 kontrol kökü), MP 7/0 |
+| Tam Node | PASS, eski FAIL'ler aynı | 363 paket, **7.778 PASS, 104 eski FAIL**; #151 7.765 / 104. Yeni FAIL yok, fark yalnız yeni paket. [Karşılaştırma](evidence/kultur-v3-kalite4a/node/karsilastirma-151.txt) |
+| Save8 + RNG, #151 ile | PASS | Kültür kapalı ve özelliği kullanmayan dünyalar, 100 ve 500 sistem, yedi dünya: başlangıç dahil 25/25, 9/9, 25/25, 9/9, 37/37, 25/25, 7/7 aylık nokta bayt eşit. [Kanıt](evidence/kultur-v3-kalite4a/esitlik/) |
+| Şirketler ekranı, Chromium | PASS | 15/0; 800×360, 844×390, 740×320 gerçek dokunma: gerçek ay üretimi, dolma süresi, dolu depo, savaş askısı, yenileme, kapatma, donmuş depo, ev sahibi payı |
+| Yerel relay, host + iki misafir (KV16) | PASS | Misafir başvurur, öbürü imzalar, gerçek üretim ayı, yeni odada aynı stok, kapatma; yetkisiz / yinelenen / uydurma emir iz bırakmaz; üçüncü oyuncu şart ve depo görmez. Kültür MP paketinin tamamı 15/0 |
+| Chromium / MP regresyonu (25 koşu, sıralı) | PASS, eski FAIL'ler aynı | Sayılar ve FAIL adları #151 ile aynı: `95e2` 15, `mp72` 1, `mp73` 3 eski FAIL. [Özet](evidence/kultur-v3-kalite4a/tarayici/OZET.txt) |
+| Fiziksel Android, LAN / WAN, Render, özel oyuncu kayıtları | NOT RUN | |
 
-Üç yatay görünüm: [800×360](evidence/kultur-v3-kalite4a/800x360-uretim.png) · [844×390](evidence/kultur-v3-kalite4a/844x390-uretim.png) · [740×320](evidence/kultur-v3-kalite4a/740x320-uretim.png).
+**İlk FAIL'ler (gizlenmedi).** #152'nin KV16 koşusu kuruluşta sürüm bildirimine takılmıştı ([günlük](evidence/kultur-v3-kalite4a/ilk-mp-kv16-FAIL.txt)); bu ortamda aynı senaryo geçti. Şirket ekranı testinin ev sahibi adımı ilk koşuda üç boyutta da FAIL verdi: önceki adımdaki gerçek ay turunda AI mineralini harcadığından inşaat bedeline yetmiyordu (213 < 220), motor doğru davranıp işi bekletmişti; fikstür bedeli artık açıkça veriyor. Yeni motor testlerinden Ü10 gerçek bir kusur buldu (parçalanmış cisim, §0); Ü11'in beklentisi yanlıştı.
 
-Üretim eklenmeden yapılan sabit #150/#151 500 sistem ölçümünde bu depodaki 120. ay kaydıyla eski düzenek 200 yerine 128 kurulabilir kayıt buldu. İki ay örneğinde #151 için 128 kayıt ortanca yakın ölçüm +%7,2, 0 kayıt +%4,0 ve #150 kendi tekrarında +%3,4. Bu küçük koşu tam 200 veya +%5 kabulünü kanıtlamaz. [Ham eski düzenek](evidence/kultur-v3-kalite4a/perf-baseline-151.json)
+Ekran görüntülerinin bazılarında üretim ayı "2209.11" görünür: fikstür günü doğrudan ilerletip takvimi ilerletmez. Gerçek ay motorunda takvimle aynıdır (740×320 üretim görüntüsü).
 
-Tekrar için `node research/kultur-v3-kalite4a/ekonomi.cjs`, `node research/kultur-v3-kalite4a/dogrula.cjs compare /yol/k151 kayıt 6`, `node research/kultur-v3-kalite4a/dogrula.cjs bench /yol/k151 kayıt 1`. Yerel relay: `MP8_SCEN=KV MP8_KV_K3=1 MP8_ONLY='KV0|KV16' STARS_CHROMIUM_PATH=/usr/bin/chromium node tests/browser-mp8.cjs`.
+## 8. Maliyet
 
-## Açık
+Aynı süreçte #151 / #151 / aday, sırası her turda dönen kollar; her örnek aynı kayıttan başlar, bir ay ısınır. "Eşli fark" aynı turdaki iki #151 kolunun ortalamasına göredir; #151'in kendi tekrarı ±%1, p95'te +%7 / −%2 oynar. "Şirket" sayısı motora doğrudan yazılan sentetik kurulu tesistir. Araç `research/kultur-v3-kalite4a/perf.cjs`.
 
-4B fiziksel sevkiyat/tasfiye, banka, temerrüt, kamulaştırma, kapsamlı AI yatırım kararı sonraki paketler. Fiziksel Android, gerçek LAN/WAN, Render ve özel oyuncu kayıtları NOT RUN. Başarı değerlendirmesi yerel motor ve Chromium ile sınırlı.
+**100 sistem** (kol başına 36 ay, 2.124 günlük adım)
+
+| Kol | Ay ortanca / p95 / en uzun (ms) | Ay: eşli · p95 | Günlük adım ortanca / p95 (ms) | Adım: eşli · p95 | Kayıt | Misafir aynası |
+|---|---|---|---|---|---|---|
+| #151, 0 şirket | 1654 / 2349 / 2349 | −%0,5 · +%7,4 | 5,85 / 21,69 | +%0,5 · %0 | %0 | %0 |
+| #151 tekrar, 0 şirket | 1502 / 2169 / 2187 | −%0,9 · −%0,8 | 5,73 / 21,23 | −%0,6 · −%2,1 | %0 | %0 |
+| 4A, 0 şirket | 1502 / 2142 / 2221 | −%2,9 · −%2,1 | 5,75 / 21,86 | −%2,2 · +%0,8 | %0 | %0 |
+| #151, 200 şirket | 1428 / 2063 / 2122 | +%1,2 · −%5,7 | 5,97 / 20,14 | +%2,8 · −%7,2 | +%2 | +%2,5 |
+| 4A, 20 şirket | 1410 / 2040 / 2111 | −%1,6 · −%6,7 | 5,82 / 20,15 | +%2,2 · −%7,1 | +%0,9 | +%0,3 |
+| 4A, 100 şirket | 1560 / 2179 / 2222 | +%3 · −%0,4 | 6,09 / 20,66 | +%4,4 · −%4,8 | +%3,4 | +%2 |
+| 4A, 200 şirket | 1467 / 2088 / 2117 | +%3,7 · −%4,6 | 6,17 / 20,43 | +%6,3 · −%5,8 | +%6,6 | +%3,6 |
+
+**500 sistem** (kol başına 30 ay, 1.770 günlük adım)
+
+| Kol | Ay ortanca / p95 / en uzun (ms) | Ay: eşli · p95 | Günlük adım ortanca / p95 (ms) | Adım: eşli · p95 | Kayıt | Misafir aynası |
+|---|---|---|---|---|---|---|
+| #151, 0 şirket | 18435 / 21628 / 21961 | +%0,4 · +%2,1 | 29,2 / 66,02 | %0 · +%1,3 | %0 | %0 |
+| #151 tekrar, 0 şirket | 18438 / 21097 / 21187 | −%0,4 · −%0,4 | 29 / 64,02 | %0 · −%1,7 | %0 | %0 |
+| 4A, 0 şirket | 18830 / 19738 / 19753 | +%0,7 · −%6,8 | 29,46 / 64,98 | −%0,7 · −%0,3 | %0 | %0 |
+| #151, 192 şirket | 18650 / 19919 / 20303 | +%1,3 · −%6 | 29,46 / 65,63 | −%1,3 · +%0,7 | +%0,8 | +%2,1 |
+| 4A, 19 şirket | 18731 / 20785 / 20987 | +%0,6 · −%1,9 | 28,98 / 62,72 | −%0,5 · −%3,7 | +%0,3 | +%0,1 |
+| 4A, 192 şirket | 18567 / 21803 / 22971 | +%1,3 · +%2,9 | 29,98 / 71,47 | +%6,1 · +%9,7 | +%2,7 | +%3,1 |
+
+- **Olağan dünya hedefi tuttu** (p95 < +%5): 0 ve 20 şirketli bütün aday kollarında ay ve günlük adım p95'i #151'in üstüne en çok %0,8 çıkıyor.
+- **Yoğun kol (yaklaşık 200 şirket):** ay +%3,7 (100 sistem) ve +%1,3 (500 sistem). Günlük adım eşli +%6; 500 sistemde p95 +%9,7. Üretim ev sahiplerinin stokunu değiştirdiği için AI kararları ayrışır ve iki dünya artık aynı işi yapmaz. Yalnız şirket / kültür adımı yalıtıldığında ek yük yarım gün başına 0,11–0,15 ms'dir (500 sistemde adımın yaklaşık %0,4'ü).
+- **#151'deki +%6,7:** 30 örnekle yinelenince aynı yük (#151, 192 şirket) yalnız **+%1,3** çıktı; eski değer büyük ölçüde az örneğin gürültüsüydü. İşlev dökümünde (kol başına bir koşu) 200 şirketin kendi kodu 45 saniyede yaklaşık 45 ms tuttu; kalan artış büyüyen dünyayı kopyalayan işlem anlık görüntüsünde (`txCaptureGraph`, 2,68 → 2,90 s) ve çöp toplamada. Dar düzeltme olarak saha sorgusu günlük dizine alındı (`cultureFirmSites`; dizinin doğrudan taramayla aynı sonucu verdiği Ü13'te sınanır). 200 şirket en kötü durum denemesidir: AI şirket kurmadığından bugün doğal oyunda bu sayıya ulaşılmaz.
+
+## 9. Açık kalanlar
+
+- 4B fiziksel yükleme ve donmuş depo tasfiyesi (sırada), banka, temerrüt, kamulaştırma, AI şirket yatırımı.
+- Önceden açık: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Multiplayer sohbet askıda, sentezler en son.
+- Fiziksel Android, LAN/WAN, Render ve özel oyuncu kayıtları NOT RUN.
