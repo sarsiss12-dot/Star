@@ -1,6 +1,6 @@
 # KÜLTÜR-V3-KALİTE.4A · Şirket üretimi, ayni pay ve yerel depo
 
-Taban [PR #151](https://github.com/sarsiss12-dot/Star/pull/151) `ec06b8c9`, görev `4752cebc`. Kimlik değişmedi: 96h10p58m2sb1 / MP.8.9b57m2sb1, Save8 v8, protokol 1, MP5 yazıcı, MP4/5 okuyucu. Yayın, ZIP, birleştirme ve Render yok. Bitiş SHA'sı teslim mesajında.
+[Taslak PR #153](https://github.com/sarsiss12-dot/Star/pull/153). Taban [PR #151](https://github.com/sarsiss12-dot/Star/pull/151) `ec06b8c9`, görev `4752cebc`. Kimlik değişmedi: 96h10p58m2sb1 / MP.8.9b57m2sb1, Save8 v8, protokol 1, MP5 yazıcı, MP4/5 okuyucu. Yayın, ZIP, birleştirme ve Render yok. Bitiş SHA'sı teslim mesajında.
 
 **Karar: KISMEN.** Üretim, pay, gider ve yerel depo gerçek motorda çalışıyor; otomatik kabul tamam. Yatırımcının malı 4B'ye kadar evine gelmiyor, bu yüzden şirketin bugün yatırımcıya net getirisi yok. Fiziksel telefon, LAN/WAN ve Render NOT RUN.
 

@@ -4,7 +4,7 @@ Son güncelleme 2026-12-30. Depo `sarsiss12-dot/Star`.
 
 ## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.4A
 
-Taslak PR @@PR@@, #151 dalını (`codex/stars-kultur-v3-kalite3`) hedefliyor; yarım kalan #152'nin işini içerir ve tamamlar. Kurulu Şirket Madeni ayda 7 Mineral üretiyor, yatırımcı 2 Enerji ödüyor, ev sahibi imzalı %20 / %30 payını stoğuna alıyor, kalan mal 21 birimlik yerel depoda bekliyor. Kültür kapalı ve özelliği kullanmayan dünyalar #151 ile bayt eşit; üretim yapmış kayıt #151'de açılmaz (açık ret). Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; mal 4B'ye kadar yatırımcıya ulaşmıyor, sayılar geçici, saha açık. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 4B fiziksel yükleme ve donmuş depo tasfiyesi; multiplayer sohbet askıda.
+Taslak PR #153, #151 dalını (`codex/stars-kultur-v3-kalite3`) hedefliyor; yarım kalan #152'nin işini içerir ve tamamlar. Kurulu Şirket Madeni ayda 7 Mineral üretiyor, yatırımcı 2 Enerji ödüyor, ev sahibi imzalı %20 / %30 payını stoğuna alıyor, kalan mal 21 birimlik yerel depoda bekliyor. Kültür kapalı ve özelliği kullanmayan dünyalar #151 ile bayt eşit; üretim yapmış kayıt #151'de açılmaz (açık ret). Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; mal 4B'ye kadar yatırımcıya ulaşmıyor, sayılar geçici, saha açık. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 4B fiziksel yükleme ve donmuş depo tasfiyesi; multiplayer sohbet askıda.
 
 ## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.3
 

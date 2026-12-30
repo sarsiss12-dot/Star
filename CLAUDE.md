@@ -4,7 +4,7 @@ Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strat
 
 ## Son teslim — KÜLTÜR-V3-KALİTE.4A (sb1 kimliği, yayın yok; 30 Aralık 2026)
 
-- Ayrıntı ve 4B sözleşmesi (§6) `reports/codex/KULTUR-V3-KALITE4A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite4a-tamamlama`, taslak PR @@PR@@, #151 dalına; yarım kalan #152'nin commit'lerini içerir, o dal dokunulmadı.
+- Ayrıntı ve 4B sözleşmesi (§6) `reports/codex/KULTUR-V3-KALITE4A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite4a-tamamlama`, taslak PR [#153](https://github.com/sarsiss12-dot/Star/pull/153), #151 dalına; yarım kalan #152'nin commit'lerini içerir, o dal dokunulmadı.
 - `economy.js` "KALİTE.3 / 4A" bloğu: `CULTURE_FIRM_WORK` (7 Mineral, 2 Enerji, 21 depo; geçici), `cultureFirmWork` (yarım gün sayar, askıda saymaz), `cultureFirmSettle` (sayılan süreyi bir kez işler: ay kapanışı, yenileme öncesi, kapatma / süre dolumu; fetih ve saha yok oluşu düşürür). `w.prod.stock` 1/6.000 Mineral tam sayı; `w.k='maden4a'` kaydı #151'de açık ret. Donmuş depo `st:3` + stok, budanmaz.
 - `cultureFirmSites` günlük saha dizini: şirketi `cultureOpAdd` / `cultureFirmClose` dışında ekleyen ya da kapatan kod `cultureFirmInvalidate()` çağırmalı. Deftere kapsamlı yazım `EconomyLedger.sync(..., taraflar)`; önce açık kareyi kendi adıyla kapat.
 - Ayna: yatırımcı kendi `prod`'u + `mpFirmStatus`; ev sahibi yalnız `mpFirms[].receipt`. Yeni MP komutu yok.
