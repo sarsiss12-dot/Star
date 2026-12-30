@@ -31,7 +31,7 @@ Call log:
 [2m      - element is not visible[22m
 [2m    - retrying tap action[22m
 [2m      - waiting 100ms[22m
-[2m    13 × waiting for element to be visible, enabled and stable[22m
+[2m    12 × waiting for element to be visible, enabled and stable[22m
 [2m       - element is not visible[22m
 [2m     - retrying tap action[22m
 [2m       - waiting 500ms[22m

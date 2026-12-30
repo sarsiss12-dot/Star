@@ -4,7 +4,7 @@ Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strat
 
 ## Son teslim — KÜLTÜR-V3-KALİTE.4B (sb1 kimliği, yayın yok; 30 Aralık 2026)
 
-- Ayrıntı `reports/codex/KULTUR-V3-KALITE4B-SONUC.md` (§9 devir). Dal `codex/stars-kultur-v3-kalite4b`, taslak PR @@PR@@, #153 dalına.
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE4B-SONUC.md` (§9 devir). Dal `codex/stars-kultur-v3-kalite4b`, taslak PR [#154](https://github.com/sarsiss12-dot/Star/pull/154), #153 dalına.
 - `economy.js` "KÜLTÜR-V3-KALİTE.4B" bloğu: `w.sv` (`z` yükleme izni, `r` rezerv, `air`, `del`, `son`, `why/at`), `w.k='maden4b'`; değişmez `prod.total = stock + r.v + air + del + lost`. Tek yükleme kapısı `cultureFirmGate`, hak `cultureFirmRight`, günlük `cultureFirmShipTick` (deneme arası 10 gün). İzin tablosu `sirket_yukleme [c,h,m,a,y]`; emirler `sirket_sevkiyat / gonder / sevk_iptal / portal / hepsi`; yeni MP komutu yok.
 - Şirket konvoyu `Commerce.firmDispatch`: `firma:[şirket, sevk]`, `contract:0`, `e===to`. Konvoy listesini tarayan yeni kod `v.firma`'yı ayırmalı. Kayıt yüklemede `cultureFirmCargoIssue` konvoyla şirketi karşılaştırır; sevkiyatlı kayıt #153'te açık ret.
 - Şirket inşaat bedeli `CULTURE_FIRM.cost=.6` (geçici); iş bedelini okuyan kod `RemoteConstruction.cost(e,key,firm)` kullanır. Ekranda rota hesabı `aiWithPreservedPowerCache` içinde (yoksa Save8 önbelleği ısınır).

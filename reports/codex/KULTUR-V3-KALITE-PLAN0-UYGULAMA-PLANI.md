@@ -24,7 +24,7 @@
 | 3 | 2B · Bildirim, muhasebe ve yetki görünümleri | Uygulandı: [KÜLTÜR-V3-KALİTE.2B](KULTUR-V3-KALITE2B-SONUC.md) |
 | 4 | 3 · Yabancı sistemlerde şirket kurma (izin, saha ayırma, gerçek gemi) | Uygulandı: [KÜLTÜR-V3-KALİTE.3](KULTUR-V3-KALITE3-SONUC.md). Tek pilot tesis Şirket Madeni; üretim ve pay kapalı |
 | 4 | 4A · Şirket üretimi, ayni pay, işletme gideri ve yerel depo | Teknik uygulama tamam; KISMEN saha/gerçek teslim. [KALİTE.4A](KULTUR-V3-KALITE4A-SONUC.md), [#153](https://github.com/sarsiss12-dot/Star/pull/153) (#152 devamı) |
-| 4 | 4B · Yükleme izni, gerçek konvoyla teslim, otomatik sevkiyat, donmuş depo tasfiyesi | Teknik uygulama tamam; KISMEN (doğal oyun kârlılığı ve saha açık). [KALİTE.4B](KULTUR-V3-KALITE4B-SONUC.md), @@PR@@ |
+| 4 | 4B · Yükleme izni, gerçek konvoyla teslim, otomatik sevkiyat, donmuş depo tasfiyesi | Teknik uygulama tamam; KISMEN (doğal oyun kârlılığı ve saha açık). [KALİTE.4B](KULTUR-V3-KALITE4B-SONUC.md), [#154](https://github.com/sarsiss12-dot/Star/pull/154) |
 | **5 — Sırada** | **5 · Galaktik Banka ve teslimli kredi**, ardından 6 · temerrüt, teminat, kamulaştırma | Bekliyor, başlamadı. [4B devri](KULTUR-V3-KALITE4B-SONUC.md#9-sonraki-faza-devir) |
 | 6 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
 | 7 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |

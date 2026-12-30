@@ -1,6 +1,6 @@
 # KÜLTÜR-V3-KALİTE.4B · Şirket yükleme izni, gerçek konvoyla teslim, otomatik sevkiyat
 
-Taslak PR: @@PR@@. Taban [PR #153](https://github.com/sarsiss12-dot/Star/pull/153) `9d2488f4`, görev `48d841e5`. Kimlik değişmedi: 96h10p58m2sb1 / MP.8.9b57m2sb1, Save8 v8, protokol 1, MP5 yazıcı, MP4/5 okuyucu. Yayın, ZIP, birleştirme ve Render yok. Bitiş SHA'sı teslim mesajında.
+Taslak PR: [#154](https://github.com/sarsiss12-dot/Star/pull/154). Taban [PR #153](https://github.com/sarsiss12-dot/Star/pull/153) `9d2488f4`, görev `48d841e5`. Kimlik değişmedi: 96h10p58m2sb1 / MP.8.9b57m2sb1, Save8 v8, protokol 1, MP5 yazıcı, MP4/5 okuyucu. Yayın, ZIP, birleştirme ve Render yok. Bitiş SHA'sı teslim mesajında.
 
 **Karar: KISMEN.** Şirketin Minerali artık yatırımcının ana stoğuna gerçek konvoyla geliyor; donmuş depo da yasal izinle boşalıyor. Otomatik kabul tamam. Kârlılık kontrollü dünyada ölçüldü, doğal uzun oyunda ölçülmedi (AI şirket kurmuyor). Fiziksel telefon, LAN/WAN ve Render NOT RUN.
 
@@ -105,7 +105,7 @@ Gerçek ay motoru ve gerçek konvoyla, şirketli ve şirketsiz iki eş dünya. D
 | Save8 + RNG, #153 ile | PASS | Kültür kapalı ve özelliği kullanmayan yedi dünya, 100 ve 500 sistem: 25/25, 9/9, 25/25, 9/9, 37/37, 25/25, 7/7 aylık nokta bayt eşit. [Kanıt](evidence/kultur-v3-kalite4b/esitlik/) |
 | Sevkiyat ekranı, Chromium | PASS | 15/0; 800×360, 844×390, 740×320 gerçek dokunma: izin, gönderme, iptal, haritada izleme, varış, otomatik turlar, engel, çok tesis, donmuş depo tasfiyesi |
 | Yerel relay, host + iki misafir (KV17) | PASS | Misafir ister, öbürü reddeder sonra imzalar; yük yoldayken yeni oda; misafir kopukken varış tek; otomatik ikinci tur; hat engeli; yeni sahibin izniyle tasfiye; altı yetkisiz / uydurma emir iz bırakmaz |
-| Chromium / MP regresyonu (26 koşu, sıralı) | Yeni gerileme yok; 19 eski FAIL aynı, 3 FAIL test kaynaklı, düzeltildi | Eski: `95e2` 15, `mp72` 1, `mp73` 3 (adları aynı). İlk koşuda `rival-blocs0` 2 ve `UA-A2 · B aet` 1 FAIL verdi: aşağıda. Kültür MP paketinin tamamı 16/0; #150, 2A, 2B, şirket ekranları temiz. [Özet](evidence/kultur-v3-kalite4b/tarayici/OZET.txt) |
+| Chromium / MP regresyonu (26 koşu, sıralı) | PASS, eski FAIL'ler aynı | Eski: `95e2` 15, `mp72` 1, `mp73` 3 (adları aynı). Koşu son kodla baştan yapıldı. İlk turda `rival-blocs0` 2 ve `UA-A2 · B aet` 1 FAIL verdi: kökleri aşağıda. Kültür MP paketinin tamamı 16/0; #150, 2A, 2B, şirket ekranları temiz. [Özet](evidence/kultur-v3-kalite4b/tarayici/OZET.txt) |
 | Fiziksel Android, LAN / WAN, Render, özel oyuncu kayıtları | NOT RUN | |
 
 **Bu fazda bulunup düzeltilenler (ilk FAIL'ler gizlenmedi):**
@@ -123,8 +123,8 @@ Tam Node ilk koşuda iki yeni FAIL verdi, ikisi de test beklentisiydi: şirket k
 
 | Test | İlk durum | Kök | Sonra |
 |---|---|---|---|
-| `browser-rival-blocs0`, kurucu seçme ve ona bağlı davet adımı | Bu dal 4/4, #153 kökü 3/3 koşuda FAIL | Yeni oyundan 420 ms sonra açılan DANIŞMAN penceresi testin dokunduğu düğmeyi örtüyor | @@RIV@@ |
-| `MP8_SCEN=UA`, UA-A2 "B aet" | Aralıklı: bu dal 6/9, #153 kökü 2/8 koşuda FAIL | Test aynanın geldiğini ve günü denetliyordu; duraklatılmış oyunda gün değişmediği için misafir dünyası kurulmadan bakıyordu | 6/6 temiz; koşul açıkça bekleniyor, süre sınırı büyütülmedi |
+| `browser-rival-blocs0`, kurucu seçme ve ona bağlı davet adımı | Bu dal 4/4, #153 kökü 3/3 koşuda FAIL | Yeni oyundan 420 ms sonra açılan DANIŞMAN penceresi testin dokunduğu düğmeyi örtüyor | 9/0 temiz; pencerenin açılması bekleniyor |
+| `MP8_SCEN=UA`, UA-A2 "B aet" | Aralıklı: bu dal 6/9, #153 kökü 2/8 koşuda FAIL | Test aynanın geldiğini ve günü denetliyordu; duraklatılmış oyunda gün değişmediği için misafir dünyası kurulmadan bakıyordu | 6/6 ve tam koşuda 14/0 temiz; koşul açıkça bekleniyor, süre sınırı büyütülmedi |
 
 Eski testlerde üç beklenti özelliğe göre değişti: 2A kapsam listesine yeni tür eklendi; "Depoda bekliyor" metni yerine yeni sevkiyat satırı aranıyor; düşük izin ücretinin reddi artık limansız yatırımcıyla sınanıyor, limanlısı için kabul de sınanıyor.
 
@@ -162,7 +162,7 @@ Aynı süreçte #153 / #153 / 4B, sırası her turda dönen kollar; her örnek a
 | Aynı düzen | −%4,1 | +%2,1 | −%4,5 | −%6,9 | −%14,8 |
 | Kökler yer değiştirdi | −%6,1 | −%3,6 | −%6,5 | −%0,7 | +%7,2 |
 
-- **Olağan dünya hedefi tuttu** (p95 < +%5): 100 sistemde şirketsiz ay p95'i −%10,5, günlük adım p95'i −%43. 500 sistemin ilk ölçümü +%14,4 göstermişti; aynı kod ve bayt eşit dünya iki ek koşuda bunu yinelemedi (+%2,1 ve −%3,6). Aynı koşularda iki özdeş #153 kolu da p95'te birbirinden %10'a kadar ayrıldı: 500 sistemde tek ölçümün gürültüsü bu kadardır.
+- **Olağan dünya hedefi tuttu** (p95 < +%5): 100 sistemde şirketsiz ay p95'i −%10,5, günlük adım p95'i −%43. 500 sistemin ilk ölçümü +%14,4 göstermişti; aynı kod ve bayt eşit dünya iki ek koşuda bunu yinelemedi (+%2,1 ve −%3,6). Aynı koşularda iki özdeş kontrol kolu da p95'te birbirinden %13'e kadar ayrıldı: 500 sistemde tek ölçümün gürültüsü bu kadardır.
 - **İlk ölçümde bulunan gerçek darboğaz düzeltildi.** 100 sistemde 200 şirketle ay +%62,5, günlük adım p95'i altı katıydı. Neden rota araması değildi: ekonomi defteri, günlük baskın taramasında saldırı ihtimali olmayan her filo / konvoy çifti için bütün devletlerin stoğunu kopyalıyordu (iki ayda 44.628 kez). Koşul artık önce salt okunur `Commerce.raidable` ile sorulur; defter yalnız gerçek baskında çalışır. Konvoy adımı aynı dünyada 1.558 ms'den 146 ms'ye indi, şirketsiz dünyada da 300 ms'den 73 ms'ye. Yedi dünyada Save8 ve RNG yine bayt eşit; Y20 bunu kilitler.
 - **Yoğun kol (yaklaşık 200 şirket):** ay +%6,5 (100 sistem) ve +%3,3 (500 sistem). 500 sistemde günlük adımın p95'i 67 ms, kontrolün %34 üstünde: sentetik tesislerin çoğu aynı günlerde yükler ve her yük kendi yolunu arar. Bu deneme en kötü durumdur; AI şirket kurmadığı için bugün doğal oyunda ulaşılmaz. Faz 11 (AI yatırımı) öncesinde yeniden bakılmalı.
 - Her sefer iki kapı denetimi yapar (rezerv ve yükleme); bekleyen şirket 10 günde bir dener. 20 şirketli dünyada iki kayıtta da ay ve günlük adım p95 farkı +%5'in altındadır.

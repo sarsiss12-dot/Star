@@ -1,3 +1,32 @@
+SON KOD, 26 koşu (sırayla):
+sp-ux0 | GEÇEN: 27 KALAN: 0 | 0
+mp-SU | GEÇEN: 7 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+sp-ome | GEÇEN: 12 KALAN: 0 | 0
+sp-acil | GEÇEN: 27 KALAN: 0 | 0
+sp-rival | GEÇEN: 9 KALAN: 0 | 0
+sp-95e | BROWSER GEÇEN: 28 KALAN: 15 | 15
+mp-UA | GEÇEN: 14 KALAN: 0 | 0
+mp-CT | GEÇEN: 7 KALAN: 0 | 0
+mp-W | GEÇEN: 4 KALAN: 0 | 0
+mp72 | GEÇEN: 8 KALAN: 1 | 1
+mp73 | GEÇEN: 6 KALAN: 3 | 3
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-k2b | GEÇEN: 12 KALAN: 0 | 0
+sp-k2a | GEÇEN: 10 KALAN: 0 | 0
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+sp-ag3 | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+mp-KV | GEÇEN: 16 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0
+sp-setup1 | GEÇEN: 8 KALAN: 0 | 0
+sp-setup1on |  | 0
+sp-hud |  | 0
+sp-k3 | GEÇEN: 15 KALAN: 0 | 0
+sp-k4 | GEÇEN: 15 KALAN: 0 | 0
+
+İLK TUR (hız ve test düzeltmelerinden önce):
 sp-ux0 | GEÇEN: 27 KALAN: 0 | 0
 mp-SU | GEÇEN: 7 KALAN: 0 | 0
 sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
