@@ -12270,18 +12270,24 @@ UI.firmProductionHtml=function(e,w,panel){
   status=cultureMirror()?(e.mpFirmStatus?.[w.u]||''):cultureFirmStatus(e,w),fmt=cultureFirmText;
  const remaining=Math.max(0,cultureFirmCapacity()-(p?.stock||0)),
   deposit=cultureFirmYield(cut)*CULTURE_FIRM_WORK.month,
-  space=Math.floor(remaining/cultureFirmYield(cut)),
+  space=Math.floor(remaining/cultureFirmYield(cut)),full=Math.max(1,Math.ceil(space/CULTURE_FIRM_WORK.month)),
   estimate=(w.c?.min||0)*MARKET_BASE.min+(w.c?.ala||0)*MARKET_BASE.ala,
   margin=deposit/CULTURE_FIRM_WORK.scale*MARKET_BASE.min-up;
  return `<div class="mini firmIdle" data-firm-production="1">
   <b>${esc(status||'Üretime hazır')}</b> · Aylık en çok ${max} Mineral brüt, ${up} Enerji bakım.
   <br>Ayni pay %${cut} · ${fmt(max*CULTURE_FIRM_WORK.scale-deposit)} Mineral/ay · Depoya ${fmt(deposit)} Mineral/ay.
-  <br><b>Yerel depo ${fmt(p?.stock||0)} / ${CULTURE_FIRM_WORK.capacity} Mineral</b> · ${space?fmt(space*cultureFirmYield(cut))+' Mineral daha alır':'Dolu'}.
+  <br><b>Yerel depo ${fmt(p?.stock||0)} / ${CULTURE_FIRM_WORK.capacity} Mineral</b> · ${space?fmt(space*cultureFirmYield(cut))+' Mineral daha alır'+(status?'':', tam çalışırsa ~'+full+' ayda dolar'):'Dolu; yer açılana dek üretim ve bakım durur'}.
   ${last?`<br>Son makbuz ${esc(last.id)} · brüt ${fmt(last.gross)} · ev sahibi ${fmt(last.share)} · depo +${fmt(last.local)} Mineral · −${last.energy.toLocaleString('tr-TR',{maximumFractionDigits:3})} Enerji.`:''}
   <br>Teslim edilmiş yatırımcı geliri: 0 Mineral.
   ${panel?'':`<br>Sermaye: ${this.cultureCost(e,w.c||{})}.`}
   ${!panel&&margin>0&&estimate>0?`<br>4B sonrası varsayımsal başa baş ≥${Math.ceil(estimate/margin)} etkin ay. Borsa taban fiyatı, tam satış; izin Etkisi, taşıma ve risk hariç.`:''}
   <br>${esc(CULTURE_FIRM_IDLE)}${!panel&&p?'<br>Üretim verisi olan bu kayıt önceki sürümde açılmaz.':''}</div>`;
+};
+/* Birden çok tesiste son kapanan dönemin gerçekleşen toplamı; kaynaklar ayrı yazılır */
+UI.firmTotalsHtml=function(e,mine){
+ const built=mine.filter(w=>w.st===2);if(built.length<2)return '';
+ const period=Math.max(...built.map(w=>w.prod?.last?.period??-1)),l=built.map(w=>w.prod?.last).filter(r=>r?.period===period),sum=k=>l.reduce((n,r)=>n+r[k],0);
+ return `<div class="mini" data-firm-total="1">${built.length} kurulu tesis. ${l.length?`Son üretim dönemi, ${l.length} tesis: brüt ${cultureFirmText(sum('gross'))} · ev sahibi ${cultureFirmText(sum('share'))} · depolara +${cultureFirmText(sum('local'))} Mineral · bakım −${sum('energy').toLocaleString('tr-TR',{maximumFractionDigits:3})} Enerji.`:'Henüz üretim yok.'}</div>`;
 };
 UI.firmCardHtml=function(e,w,panel){
  const F=CULTURE_FIRM,ask=this.firmState().ask===w.u,task=RemoteConstruction.firmTask(e,w.u),row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`,own=G.sys[w.s].owner===e.id;
@@ -12351,7 +12357,7 @@ UI.firmHtml=function(){
  return `<div class="dpBox cultureBox firmBox"><div class="dpHd"><span>${CULTURE_FIRM.ico} ŞİRKETLER</span><button class="riX" data-a="closeDiplo" aria-label="Şirketler ekranını kapat">✕</button></div><div class="firmBody" id="firmScroll">
   <div class="mini firmIdle">Yabancı bir sistemde sahibinin izniyle tesis kur. ${esc(CULTURE_FIRM_IDLE)}</div>${s.msg?`<div class="cuWhy" role="status">${esc(s.msg)}</div>`:''}
   ${sec('GELEN BAŞVURULAR',asks.map(q=>`<div class="box firmCard" data-ask="${q.by}:${q.u}"><div class="bt"><span>${esc(G.emps[q.by]?.name||'?')}</span><b>${q.left} gün</b></div><div class="mini">${q.rev?'<b>Şartlar '+q.rev+'. kez değişti.</b> ':''}${esc(q.x)}</div><div class="cuActs"><button class="abtn pri" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:1${q.rev?':'+q.rev:''}">Kabul et</button><button class="abtn" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:0${q.rev?':'+q.rev:''}">Reddet</button></div></div>`))}
-  ${mine.length||old.some(w=>w.prod?.stock)?`<div class="mini">Yerel depolar: ${cultureFirmText(mine.reduce((n,w)=>n+(w.prod?.stock||0),0))} Mineral etkin, ${cultureFirmText(old.reduce((n,w)=>n+(w.prod?.stock||0),0))} Mineral donmuş.</div>`:''}
+  ${this.firmTotalsHtml(e,mine)}${mine.length||old.some(w=>w.prod?.stock)?`<div class="mini">Yerel depolar: ${cultureFirmText(mine.reduce((n,w)=>n+(w.prod?.stock||0),0))} Mineral etkin, ${cultureFirmText(old.reduce((n,w)=>n+(w.prod?.stock||0),0))} Mineral donmuş.</div>`:''}
   ${sec('ŞİRKETLERİM',mine.map(w=>this.firmCardHtml(e,w)),'Şirketin yok.')}${sec('BAŞVURULARIM',apply.map(w=>this.firmApplyHtml(e,w)))}
   <div class="ph">YENİ BAŞVURU</div>${this.firmFormHtml(e)}${sec('TOPRAĞIMDAKİ YABANCI ŞİRKETLER',land.map(r=>this.firmForeignHtml(r)))}${sec('ARŞİV',old.map(w=>this.firmCardHtml(e,w)))}</div></div>`;
 };

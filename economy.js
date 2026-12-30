@@ -7168,8 +7168,9 @@ const cultureFirmYield=cut=>cultureFirmUnit()*(100-cut)/100;
 const cultureFirmNumber=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:3});
 const cultureFirmText=n=>cultureFirmNumber.format(n/CULTURE_FIRM_WORK.scale);
 
-/* Son yarım günlük aralık, onu izleyen ay kapanışında bir defa değerlendirilir.
-   Kuruluş aralığı yazılmaz. Ruhsat/sahip değişince kapanmamış süre yeni imzaya taşınmaz. */
+/* Geçerli her yarım gün bir kez sayılır (kuruluş aralığı, askı, çatışma ve dolu depo sayılmaz); sayılan süre ay kapanışında, ya da ruhsat o an
+   yenilenir / dolar / kapatılırsa hemen, bir kez işlenir (cultureFirmSettle). Ay sonunda süren askı önceki geçerli günleri silmez.
+   Sistem el değiştirdiyse ya da saha yok olduysa eski ruhsatın işlenmemiş süresi düşer. */
 function cultureFirmWork(e,w,now,dt){
  const p=w.prod;
  if(now<=0||p&&p.tick>=now)return;
@@ -7189,13 +7190,12 @@ function cultureFirmWork(e,w,now,dt){
  if(p.period===period&&p.host===host&&p.license===license){p.tick=now;p.work+=work;return;}
  Object.assign(p,{tick:now,period,host,license,work});
 }
-function cultureFirmMonth(e,w){
- const p=w.prod,period=Math.floor(G.day/30)-1;
- if(w.st!==2||!p?.work||p.period!==period)return;
- const work=p.work;p.work=0;
- const sys=G.sys[w.s];
- if(w.left<=0||!cultureFirmPhysical(sys,w)||sys.cr>0||cultureOff(sys,CULTURE_FIRM.base)||
-    cultureFirmHalt(e,w)||p.host!==sys.owner||p.license!==(w.i??w.u))return;
+function cultureFirmMonth(e,w){if(w.prod?.period===Math.floor(G.day/30)-1)cultureFirmSettle(e,w);}
+function cultureFirmSettle(e,w){
+ const p=w.prod;
+ if(w.st!==2||!p?.work)return;
+ const work=p.work,period=p.period,sys=G.sys[w.s];p.work=0;
+ if(!cultureFirmPhysical(sys,w)||p.host!==sys.owner||p.license!==(w.i??w.u))return;
  const cut=cultureFirmCut(e,w),unit=cultureFirmYield(cut),E=CULTURE_FIRM_WORK.energy/CULTURE_FIRM_WORK.month;
  const ticks=Math.max(0,Math.min(work,Math.floor((cultureFirmCapacity()-p.stock)/unit),Math.floor(stockAvailable(e,'ene')/E)));
  if(!ticks)return;
@@ -7206,7 +7206,7 @@ function cultureFirmMonth(e,w){
  if(typeof EconomyLedger==='undefined'){apply();return;}
  const ledger=EconomyLedger,link={system:w.s,soz:[e.id,p.license,...(w.rev?[w.rev]:[])]};
  const parties=host?[e,host]:[e];
- ledger.sync(undefined,undefined,null,null,parties);
+ const up=ledger.stack.at(-1);ledger.sync(up?.label,up?.kind,up?.link,null,parties);   /* önceki farklar kendi işleminin adıyla */
  apply();
  ledger.sync('Şirket üretimi · '+id,'company',link,null,parties);
  ledger.event(e.id,{label:'Şirket deposuna üretim',kind:'company',changes:{},link,
@@ -7222,7 +7222,7 @@ function cultureFirmProdIssue(w,x){
     p.lost!==undefined&&(!x.int(p.lost)||p.lost<=0||p.lost>cultureFirmCapacity()||p.stock!==0||w.st!==3))return false;
  const r=p.last;
  if(r===undefined)return p.stock===0&&p.lost===undefined&&p.total===undefined;
- return !!r&&Object.keys(r).length===10&&x.int(r.period)&&r.period<=p.period&&r.period<Math.floor(x.tick/60)&&x.int(r.license)&&r.license>=w.u&&r.license<=(w.i??w.u)&&
+ return !!r&&Object.keys(r).length===10&&x.int(r.period)&&r.period<=p.period&&x.int(r.license)&&r.license>=w.u&&r.license<=(w.i??w.u)&&
   x.int(r.rev)&&r.rev<=CULTURE_REVS&&x.int(r.host)&&r.host<x.emps&&x.int(r.ticks)&&r.ticks>0&&r.ticks<=60&&
   r.id===[w.u,r.period,r.license,r.rev].join(':')&&
   r.gross===r.ticks*cultureFirmUnit()&&[0,20,30].some(cut=>r.local===r.ticks*cultureFirmYield(cut))&&
@@ -7266,7 +7266,11 @@ function cultureFirmAt(sid,b){
  return cultureFirmSites.sites.get(sid+':'+b)||null;
 }
 /* Olağan istasyon için uygun cisim kaldı mı (structPlacementIssue) */
-const cultureFirmFull=sys=>cultureOn()&&sys.planets.every((p,i)=>!STRUCTS[CULTURE_FIRM.base].on.includes(PLANETS[p.t].k)||!!cultureFirmAt(sys.id,i));
+/* Parçalanmış cisim boş saha sayılmaz: şirketin tuttuğu son sağlam sahaya ikinci tesis kurulamaz. Şirketsiz sistemde olağan kural aynen. */
+function cultureFirmFull(sys){
+ if(!cultureOn())return false;let firm=false,open=false;
+ sys.planets.forEach((p,i)=>{if(cultureFirmBodyKind(p)){if(cultureFirmAt(sys.id,i))firm=true;else open=true;}});return firm&&!open;
+}
 /* Saha boş mu: ne koloni / habitat, ne şirket; olağan istasyon kuruluysa ya da inşaattaysa sistemdeki uygun cisimlerden biri onundur */
 function cultureFirmBody(sys,b){
  const p=sys?.planets[b],K=CULTURE_FIRM.base;
@@ -7327,14 +7331,14 @@ cultureTable('sirket_izin',{terms:['m','r','y'],tx:'own',deny:true,panel:true,n:
  agree:cultureFirmWorth,
  sign(e,w){
   const f=w.c!==undefined&&cultureFirm(e,w.c),t={e:w.p[0],r:w.r,left:w.y*360,...(w.rev?{rev:w.rev}:{})};
-  if(f){if(f.prod)f.prod.work=0;Object.assign(f,t,{m:f.m+w.m,i:w.u});if(!w.rev)delete f.rev;delete f.h;return null;}
+  if(f){cultureFirmSettle(e,f);if(f.prod)f.prod.work=0;Object.assign(f,t,{m:f.m+w.m,i:w.u});if(!w.rev)delete f.rev;delete f.h;return null;}
   cultureOpAdd(e,{t:'sirket',u:w.u,s:w.s,b:w.b,k:CULTURE_FIRM.k,st:0,m:w.m,...t});return null;}});
 /* Kart sistemi açar; uzak insana mp-core'un cultureNote sarmalayıcısı bildirir */
 function cultureFirmNote(o,e,w,title,sub){ if(cultureAlive(o)&&cultureHuman(o))cultureNote(o,'sirket:'+e.id+':'+w.s+':'+w.u+':'+Math.floor(G.day),title,sub); }
 const cultureFirmBoth=(e,w,title,sub)=>{for(const o of new Set([e,G.emps[w.e]]))cultureFirmNote(o,e,w,title,o===e?sub:'Yatırımcı: '+e.name+'. '+sub);};
 /* Kapanış: hak düşer, ödenmiş ücret ve bedel geri gelmez (kayıp arşivde durur), saha boşalır */
 function cultureFirmClose(e,w,why){
- const was=w.st;cultureFirmInvalidate();if(w.prod)w.prod.work=0;if(why==='saha'||why==='elenme')cultureFirmLoss(e,w,why);w.st=3;w.w=why;w.d=Math.floor(G.day);w.left=CULTURE_FIRM.keep;delete w.h;delete w.tot;delete w.kal;
+ const was=w.st;cultureFirmInvalidate();if(why==='iptal'||why==='sure')cultureFirmSettle(e,w);if(w.prod)w.prod.work=0;if(why==='saha'||why==='elenme')cultureFirmLoss(e,w,why);w.st=3;w.w=why;w.d=Math.floor(G.day);w.left=CULTURE_FIRM.keep;delete w.h;delete w.tot;delete w.kal;
  RemoteConstruction.firmDrop(e,w.u,CULTURE_FIRM_END[why]);
  const old=cultureFirms(e,true).filter(x=>x.st===3&&!x.prod?.stock);for(const x of old.slice(0,Math.max(0,old.length-CULTURE_FIRM.archive)))cultureOpEnd(e,x);
  cultureFirmBoth(e,w,'Şirket kapandı: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_END[why]+'. '+(was===2?'Tesis söküldü; ':was===1?'Yarım inşaat bırakıldı; ':'')+'ödenen izin ücreti ve bedel geri gelmez.');

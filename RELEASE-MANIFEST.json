@@ -17,7 +17,7 @@
     "diplomacy.js": "421313207b8a06321e31c2389546e300d377ca93ad6ef68c8eabbfd9d4bb847b",
     "economic-ledger.js": "66fffff5e291fedb10e1329382605c300a15c862e024e8c464d566b89cd58217",
     "economy-ui.js": "732aa687e4ca0442bf30d5f78d0e8555dbd3cf0d60d9f60b1c2897cf6d6ed03c",
-    "economy.js": "19457479bc7da398786fb9fe8be5fadf32056b29d2f0e041cb20e203b8f9fdc1",
+    "economy.js": "6c34374fe49ceceb75be5388f2e700f0e74ef5d3b3932dea96b91ab76316343e",
     "inbox.js": "83fe2e6c7439a929fe4ee6fc4828502743c362f2046cf9f7c5e13c0e96f3fa00",
     "index.html": "1e62b934ffe9ebeb56c97d07007caac90cd16512e0f354f0c94e7c08cc1141e1",
     "main.js": "bc0df7b593426d40243ae6b5dd0a566711db8fc4da4aa6df05245cf2f3d58c91",
@@ -25,7 +25,7 @@
     "map.js": "37d723bb521c13d788a5043ee0da37644a964bfa5c24bddc0764d7a66f1f240a",
     "news.js": "3a142fea5f7b940090d4ca74a124584a2d519beeb25fb612dd5dca5e4f31cb03",
     "sw.js": "8da52d1b29c7947e11c0c427c2efa9a4c32876a73216fb06ac3a3e0097b2bc88",
-    "ui.js": "4f9501764f4e38678c07b73200c5762d17c5a4788863d85633c1cc678532828d"
+    "ui.js": "c5e97760ab38ad77eb5bb444b9c0d8ab048093f9746b464642481b0c7424f730"
   },
   "description": "Savunma kalkanı ve platformları, filo savunması, bakım, sınır sürekliliği ve aylık borsa kabul adayı."
 }
