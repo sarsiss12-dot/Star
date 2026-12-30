@@ -69,7 +69,20 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
    await page.evaluate(()=>{for(let i=0;i<5&&!document.getElementById('modal').classList.contains('hidden');i++)UI.closeModal();newFleet(N,G.p.home,[{c:'ins',h:1}],'Yabancı');cultureCommand(N,'sirket_kur',[cultureFirms(N)[0].u]);gun(260);UI.openFirms();});const c=await txt('.firmBox [data-foreign]');assert.match(c,/Kuruldu/);assert.match(c,/alınan ücret/);assert.equal(await page.locator('.firmBox [data-foreign] .abtn').count(),0);await page.evaluate(()=>document.querySelector('.firmBox [data-foreign]').scrollIntoView({block:'center'}));await shot('ev-sahibi');});
   await test(view+' Ş5 savaş askısı ve kapatma: neden yazılır; kapatma iki dokunuş ister, geri gelmeyen tutar gösterilir, arşive düşer; son seçenek ekranda; dokunma hatası, taşma ve sayfa hatası yok',async()=>{
    await page.evaluate(()=>{G.p.war[N.id]=N.war[G.p.id]=true;gun(1);UI.openFirms();});assert.match(await txt('.firmBox [data-firm]'),/Askıda/);await shot('aski');await page.evaluate(()=>{G.p.war[N.id]=N.war[G.p.id]=false;gun(1);UI.openFirms();});
-   await tap('.firmBox [data-firm] [data-a="firmAsk"]');assert.match(await txt('.firmBox [data-firm] .cuAsk'),/geri gelmez/);assert.equal(await page.evaluate(()=>cultureFirms(G.p).length),1);await tap('.firmBox [data-firm] [data-a="firmClose"]');assert.equal(await page.evaluate(()=>cultureFirms(G.p).length),0);assert.match(await txt('.firmBox'),/ARŞİV/);assert.match(await txt('.firmBox [data-st="3"]'),/60 Etki/);await page.evaluate(()=>document.getElementById('firmScroll').scrollTo(0,1e6));await shot('arsiv');
+   await page.evaluate(()=>{
+    const e=G.p,w=cultureFirms(e)[0],last=Math.ceil(G.day/30)*30+5*30;e.res.ene=100;
+    while(G.day<last){G.day+=.5;cultureTick(.5);if(G.day%30===0)cultureMonth();}
+    w.left=359;UI.openFirms();document.querySelector('[data-firm-production]').scrollIntoView({block:'center'});
+   });assert.match(await txt('[data-firm-production]'),/Yerel depo dolu/);await shot('dolu');
+   const filled=await page.evaluate(()=>cultureFirms(G.p)[0].prod.stock);assert.equal(filled,126000);
+   await tap('.firmBox [data-firm] [data-a="firmSite"]');await tap('[data-a="firmTerm"][data-x="m:40"]');
+   await tap('[data-a="firmTerm"][data-x="r:30"]');await tap('[data-a="firmSend"]');
+   assert.match(await txt('[data-apply]'),/%30/);
+   await page.evaluate(()=>{const q=cultureOps(G.p,'sirket_izin').at(-1);
+    if(!cultureCommand(N,'yanit',[G.p.id,q.u,1]).ok)throw Error('yenileme');
+    UI.openFirms();
+   });assert.match(await txt('.firmBox [data-firm]'),/Ayni üretim payı\s*%30/);
+   await tap('.firmBox [data-firm] [data-a="firmAsk"]');assert.match(await txt('.firmBox [data-firm] .cuAsk'),/geri gelmez/);assert.equal(await page.evaluate(()=>cultureFirms(G.p).length),1);await tap('.firmBox [data-firm] [data-a="firmClose"]');assert.equal(await page.evaluate(()=>cultureFirms(G.p).length),0);assert.match(await txt('.firmBox'),/ARŞİV/);assert.match(await txt('.firmBox [data-st="3"]'),/100 Etki/);assert.match(await txt('.firmBox [data-st="3"]'),/Donmuş yerel depo: 21 Mineral/);await page.evaluate(()=>document.getElementById('firmScroll').scrollTo(0,1e6));await shot('arsiv');
    assert.deepEqual(await fit('.firmBody button:not(.jobSite)'),[]);assert.deepEqual(await page.evaluate(()=>{const a=serialize(),r=RND_STATE;UI.act('closeDiplo');sis(Y);UI.openFirms();UI.act('closeDiplo');const n=document.querySelector('#firmScroll'),x=serialize()===a&&RND_STATE===r,y=deserialize(a);return [x,y,document.documentElement.scrollWidth<=innerWidth];}),[true,true,true]);assert.deepEqual(errors,[]);});
   await ctx.close();
  }}finally{await browser.close();srv.close();}
