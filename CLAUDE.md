@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — SAHA-UX-ACİL.0 (sb1 kimliği, yayın yok; 29 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-KALİTE.3 (sb1 kimliği, yayın yok; 29 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE3-SONUC.md`. Dal `codex/stars-kultur-v3-kalite3`, taslak [PR #151](https://github.com/sarsiss12-dot/Star/pull/151), #150 dalına.
+- `economy.js` "KÜLTÜR-V3-KALİTE.3" bloğu: başvuru `cultureTable('sirket_izin')` (`[s,b,m,r,y]`, `deny:true` = AI açıkça reddeder), imzalı şirket yatırımcının `CULTURE_JOBS.sirket` kaydı (`st` 0 izin / 1 inşaat / 2 kurulu / 3 arşiv, `h` askı, `m` ödenen ücret, `c` ödenen inşaat). `sys.built / owner` değişmez. Emirler `sirket_kur [u]`, `sirket_kapat [u]`; yeni MP komutu yok. Üretim 4A'da: payı `w.r`, tesis `w.k`'dan oku; `CULTURE_FIRM_IDLE` metni kalkmalı.
+- İnşaat `RemoteConstruction` görevinde isteğe bağlı `firm` (şirket no); şirket kapıları `cultureFirmBuildIssue / Cost / Start`. Bu yolda `structPlacementIssue / startStruct` çağrılmaz; görev alan sırası `restore()` ile aynı kalmalı (`auto, firm, eta`).
+- Ayna `mine.mpFirms` (ev sahibine şartlı, üçüncüye yalnız gördüğü tesis; başvuru ve iş gitmez). Ekran `UI.openFirms / firmSystemHtml`, harita simgesi `FirmMap`.
+- Test: `STARS_CONTROL_ROOT=<faca13a0> node tests/kultur_v3_kalite3_test.js` (16), `_mp_test.js` (7), `browser-kultur-v3-kalite3-sp.cjs` (15), `MP8_KV_K3=1 MP8_SCEN=KV` (KV16; `MP8_ONLY='KV0|KV1 |KV16'`). Araçlar `research/kultur-v3-kalite3/` (`ai-kabul`, `perf`), eşitlik `research/saha-ux-acil0/esit.cjs`. Sırada 4A şirket üretimi ve kârı; multiplayer sohbet askıda.
+
+## Önceki teslim — SAHA-UX-ACİL.0 (sb1 kimliği, yayın yok; 29 Aralık 2026)
 
 - Ayrıntı `reports/codex/SAHA-UX-ACIL0-SONUC.md`. Dal `codex/stars-saha-ux-acil0`, taslak [PR #150](https://github.com/sarsiss12-dot/Star/pull/150), #149 dalına.
 - Uzay yapısının tek ekranı `UI.autoBuildHtml` (`[data-catalog]`, kart `data-a="autoBuild" data-x="sistem:yapı"`, bilgi `sInfo` + `#structQuote`). `build2`, `ArchiveUI.build`, `#remoteConfirm` kalktı: yeni yapı / test bu düğmeyi kullanır. Sıra `G.construction.pool` (görev `fleet:-1`, yalnız insan, boşsa alan yok): `RemoteConstruction.jobs / pool / cancelJob / poolTick`; otomatik iş gemiden `release` ile sıraya döner. Komut `remoteAuto {queue:true}`, `remoteQuote / remoteCancel` `fleet:-1` kabul eder.

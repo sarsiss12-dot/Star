@@ -60,10 +60,11 @@ const EconomyUI={resource:'ene',filter:'selected',world:null,scroll:0,charts:new
   return h;
  },
  open(reset=false,automatic=false){
-  this.state();const old=$('economyScroll'),scroll=reset?0:old?.scrollTop??this.scroll;UI.globalCur='ekonomi';const nav=Object.entries(GLOBAL_PANES).map(([k,p])=>`<button class="gpTab ${k==='ekonomi'?'on':''}" data-a="globalPane" data-x="${k}">${p.ico} ${p.n}</button>`).join('');
+  this.state();const old=$('economyScroll'),scroll=reset?0:old?.scrollTop??this.scroll;UI.globalCur='ekonomi';const nav=Object.entries(GLOBAL_PANES).map(([k,p])=>`<button class="gpTab ${k==='ekonomi'?'on':''}" data-a="globalPane" data-x="${k}">${p.ico} ${p.n}</button>`).join('')+(cultureOn()?`<button class="gpTab" data-a="firmOpen">${CULTURE_FIRM.ico} ŞİRKETLER</button>`:'');
   UI.surfaceRender($('diploPane'),`<section class="dpBox economyBox"><header class="dpHd"><span>📊 EKONOMİ MERKEZİ</span><button class="riX" data-a="closeDiplo" aria-label="Ekonomiyi kapat">✕</button></header><nav class="gpTabs">${nav}</nav><div class="dpBody" id="economyScroll">${this.render()}</div></section>`,'economy',automatic);$('diploPane').classList.add('show');if(!automatic&&(!old||reset))$('economyScroll').scrollTop=scroll;this.scroll=scroll;this.lastDay=Math.floor(G.day);
  },
- boot(){if($('economyBtn'))return;const host=$('outEmp');if(host){const b=document.createElement('button');b.id='economyBtn';b.className='tool';b.dataset.a='globalPane';b.dataset.x='ekonomi';b.innerHTML='📊<span>Ekonomi</span>';host.appendChild(b);}},
+ boot(){if($('economyBtn'))return;const host=$('outEmp');if(host){const b=document.createElement('button');b.id='economyBtn';b.className='tool';b.dataset.a='globalPane';b.dataset.x='ekonomi';b.innerHTML='📊<span>Ekonomi</span>';host.appendChild(b);
+  const f=document.createElement('button');f.id='firmBtn';f.className='tool hidden';f.dataset.a='firmOpen';f.title='Şirketler: yabancı sistemde izinli tesis';f.innerHTML='⛏<span>Şirketler</span>';host.appendChild(f);}},   /* KÜLTÜR-V3-KALİTE.3 */
 };
 GLOBAL_PANES.ekonomi={ico:'📊',n:'EKONOMİ',fn:'p_ekonomi'};
 const economyBoot96=UI.boot;UI.boot=function(){const r=economyBoot96.apply(this,arguments);EconomyUI.boot();return r;};

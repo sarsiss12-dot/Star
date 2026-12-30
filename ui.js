@@ -11029,7 +11029,7 @@ function rivalSetupHtml(c){
    Panel rota HESAPLAMAZ (görev durumu + yapı listesi); rota / gemi seçimi yalnız dokunuşta RemoteConstruction.autoOrder'da.
    Boşta gemi yoksa iş bekleme sırasına girer. MP misafirinde düğme host'un remoteAuto komutuna iner (gemiyi host seçer). */
 UI.buildJobHtml=function(t,site=true){
-  const RC=RemoteConstruction,S=STRUCTS[t.key],f=t.fleet<0?null:G.fleets.find(f=>f.id===t.fleet),w=t.state==='building'&&G.sys[t.system].work?.find(w=>w.remoteTask===t.id);
+  const RC=RemoteConstruction,S=t.firm===undefined?STRUCTS[t.key]:{...STRUCTS[t.key],n:CULTURE_FIRM.n,ico:CULTURE_FIRM.ico},f=t.fleet<0?null:G.fleets.find(f=>f.id===t.fleet),w=t.state==='building'&&(t.firm===undefined?G.sys[t.system].work?.find(w=>w.remoteTask===t.id):{left:cultureFirm(G.p,t.firm)?.kal||0});
   return `<div class="box autoTask" data-task="${t.id}" data-state="${t.fleet<0?'pool':t.state}"><div class="bt"><span>${S.ico} ${esc(S.n)}</span><b>${esc(RC.labels[t.state]||t.state)}${w?' · '+Math.ceil(w.left/30)+' ay':''}</b></div>
     <div class="mini">${site?`<button class="jobSite" data-a="selsys" data-x="${t.system}">${esc(t.systemName)}</button> · `:''}${f?'Gemi: '+esc(f.name||'Filo '+f.id)+(t.state!=='building'&&t.eta>0?' · tahmini varış ~'+Math.round(t.eta)+' gün':''):'Gemi bekliyor'}</div>
     <div class="mini">${esc(t.why||'')}</div>${t.state!=='building'?`<div class="mini">Maliyet ${Object.entries(structCost(G.p,t.key)).map(([r,v])=>RES[r].ico+v).join(' ')} · ${S.ay} ay · inşaat başlarken bir kez</div>`:''}${t.state!=='building'?`<button class="abtn" data-a="remoteCancel" data-x="${t.fleet}:${t.id}">İPTAL ET</button>`:''}</div>`;
@@ -11037,15 +11037,15 @@ UI.buildJobHtml=function(t,site=true){
 UI.autoBuildHtml=function(e,s){
   if(!e||!s||typeof RemoteConstruction==='undefined')return '';
   const RC=RemoteConstruction,all=RC.jobs(e),mine=all.filter(t=>t.system===s.id),cost=c=>Object.entries(c).map(([r,v])=>`<span style="color:${(e.res[r]||0)>=v?RES[r].c:'#ff5f6d'}">${RES[r].ico}${v}</span>`).join(' ');
-  let h=mine.filter(t=>t.state!=='building').map(t=>this.buildJobHtml(t,false)).join('');
-  for(const t of RC.state().history.filter(t=>t.system===s.id&&t.empire===e.id&&G.day-t.finished<=90).slice(-2))h+=`<div class="mini">${esc(STRUCTS[t.key].n)} — ${esc(RC.labels[t.state]||t.state)}: ${esc(t.why||'')}</div>`;
+  let h=mine.filter(t=>t.state!=='building'&&t.firm===undefined).map(t=>this.buildJobHtml(t,false)).join('');
+  for(const t of RC.state().history.filter(t=>t.system===s.id&&t.empire===e.id&&G.day-t.finished<=90).slice(-2))h+=`<div class="mini">${esc(RC.name(t))} — ${esc(RC.labels[t.state]||t.state)}: ${esc(t.why||'')}</div>`;
   if(all.length){const wait=all.filter(t=>t.fleet<0).length,open=!!this._buildJobsOpen;
     h+=`<button class="abtn jobsTog" data-a="buildJobs" aria-expanded="${open}">${open?'▾':'▸'} Bütün inşaat işleri · ${all.length}${wait?' ('+wait+' sırada)':''}</button>`+(open?all.map(t=>this.buildJobHtml(t)).join(''):'');}
-  if(s.owner>=0&&s.owner!==e.id)return h+`<div class="mini">${esc(structPlacementIssue(e,s,'bilim_ist')||'')}</div>`;
+  if(s.owner>=0&&s.owner!==e.id)return h+`<div class="mini">${esc(structPlacementIssue(e,s,'bilim_ist')||'')}</div>`+this.firmSystemHtml(e,s);
   let claim;const at=()=>claim===undefined?claim=claimOf(s):claim,hide=this.hideLockedConstruction();let locked=0,cards='';
   for(const k of structKeys()){
     const S=STRUCTS[k];if(!G.cfg.strategic&&(S.deposit||S.material))continue;
-    const why=structPlacementIssue(e,s,k,at),job=k!=='notron_kale'&&mine.find(t=>t.key===k);
+    const why=structPlacementIssue(e,s,k,at),job=k!=='notron_kale'&&mine.find(t=>t.key===k&&t.firm===undefined);
     if(why&&!job){locked++;if(hide)continue;}
     const c=structCost(e,k),short=!why&&!job&&missingStock(e,c),note=job?RC.labels[job.state]:why||(short?RES[short].n+' yetersiz':'');
     cards+=`<div class="bWrap"><button class="bInfo" data-a="sInfo" data-x="${k}:${s.id}" aria-label="${esc(S.n)} bilgisi">i</button>
@@ -11056,7 +11056,7 @@ UI.autoBuildHtml=function(e,s){
   if(msg)h+=`<div class="mini warnTxt" role="alert">${esc(STRUCTS[msg.key]?.n||'')}: ${esc(msg.why)}</div>`;
   h+=cards?`<div class="spaceGrid" data-catalog="${s.id}">${cards}</div>`:'<div class="mini">Bu sistemde şu an kurulabilecek yapı yok.</div>';
   if(locked)h+=`<button class="abtn jobsTog" data-a="buildLocked">${hide?'Kilitli yapıları ve nedenlerini göster · '+locked:'Kilitli yapıları gizle'}</button>`;
-  return h;
+  return h+this.firmSystemHtml(e,s);
 };
 /* Aynı karta art arda dokunuş tek emirdir (Nötroniyum platformu birden çok kurulabildiği için motor kapısı yetmez) */
 UI.autoBuildRepeat=function(x){const now=Date.now(),p=this._autoTap;this._autoTap={x:String(x),at:now};return !!p&&p.x===String(x)&&now-p.at<900;};
@@ -12060,6 +12060,7 @@ UI.cultureOpsHtml=function(id){
   for(const op of Object.keys(CULTURE_OPS).filter(k=>CULTURE_OPS[k].node===id)){
     const O=CULTURE_OPS[op],groups=O.groups?O.groups(e):[['',[]]],pick=s.pick?.op===op?s.pick:{op,g:0,l:[]},g=groups[pick.g]||groups[0];
     h+=`<div class="cuOp" data-op="${op}"><b>${esc(O.n)}</b>${O.d?`<div class="mini">${esc(O.d)}</div>`:''}`;
+    if(O.panel){h+='<button class="abtn" data-a="firmOpen">Şirketler ekranını aç</button></div>';continue;}
     if(!g){h+=`<div class="cuWhy">${esc(O.none||'Uygun yer yok')}</div></div>`;continue;}
     if(groups.length>1)h+='<div class="cuPick">'+groups.slice(0,48).map(([n],i)=>`<button class="cuChip${g===groups[i]?' on':''}" data-a="cultureGroup" data-x="${op}:${i}" aria-pressed="${g===groups[i]}">${esc(n)}</button>`).join('')+'</div>';
     else if(g[0])h+=`<div class="mini">${esc(g[0])}</div>`;
@@ -12103,7 +12104,8 @@ UI.openCulture=function(node){
   this.surfaceRender($('diploPane'),this.cultureHtml(),'culture');$('diploPane').classList.add('show');
 };
 UI.cultureRender=function(automatic=false){
-  const pane=$('diploPane');if(!pane?.classList.contains('show')||pane._surfaceKey!=='culture')return;
+  const pane=$('diploPane');if(pane?._surfaceKey==='firm'){this.firmRender(automatic);return;}
+  if(!pane?.classList.contains('show')||pane._surfaceKey!=='culture')return;
   if(!cultureOn()){this.act('closeDiplo');return;}
   this.surfaceRender(pane,this.cultureHtml(),'culture',automatic);
 };
@@ -12116,7 +12118,7 @@ UI.cultureReady=function(){
 };
 /* Üst çubuk hücresi, araç düğmesi ve açık ekran; kültür kapalıysa yalnız düğme gizlenir */
 UI.cultureTopbar=function(){
-  $('cultureBtn')?.classList.toggle('hidden',!cultureOn());
+  $('cultureBtn')?.classList.toggle('hidden',!cultureOn());$('firmBtn')?.classList.toggle('hidden',!cultureOn());
   const n=this.cultureReady().length,b=$('cultureReady');
   if(b&&b.textContent!==String(n)){b.textContent=n;b.hidden=!n;b.title=n+' gelişme seçilebilir';}
   this.cultureRender(true);
@@ -12140,7 +12142,7 @@ UI.cultureSiteHtml=function(e,s,pl){
   if(typeof a!=='string'||!a.startsWith('culture'))return act0.apply(this,arguments);
   if(a==='cultureOpen'){this.openCulture(x);return;}
   if(!cultureOn())return;
-  if(a==='cultureEditOpen'){const w=cultureOwnTable(G.p,+x);if(w){this.closeModal();this.openCulture(CULTURE_JOBS[w.t].node);this.cultureState().edit=w.u;this.cultureRender();}return;}
+  if(a==='cultureEditOpen'){const w=cultureOwnTable(G.p,+x);if(w){this.closeModal();if(w.t==='sirket_izin')this.openFirms();else this.openCulture(CULTURE_JOBS[w.t].node);this.cultureState().edit=w.u;this.cultureRender();}return;}
   const s=this.cultureState(),done=(r,text)=>{if(!r.ok)say(r.why,'war');else if(!r.pending&&text)say(text,'sci');};
   if(a==='cultureModule'){done(cultureModuleLoad(G.p,G.fleets.find(f=>f.id===+x)),'Modül yüklendi');this.keepScroll=true;this.refresh(true);return;}
   if(a==='cultureSurvey'){const [sid,pi]=String(x).split(':').map(Number),sy=G.sys[sid];done(cultureSurvey(G.p,sy,sy?.planets[pi]),'Yörünge Etüdü başladı');this.keepScroll=true;this.refresh(true);return;}
@@ -12255,6 +12257,135 @@ UI.portalFleetHtml=function(f){
  };
 })();
 /* END KÜLTÜR-V3-BOYUTSAL.2 */
+
+/* ═══ KÜLTÜR-V3-KALİTE.3 — Şirketler ekranı, sistem panelindeki şirket kartı ve harita simgesi ═══
+   Karar motoru yok: cultureFirm* / cultureOpQuote / cultureCommand okunur. Taslak (_firm) yalnız yereldir. Teklif, revizyon ve yanıt KALİTE.2A/2B
+   sözleşme yoludur; inşaat işi RemoteConstruction'ın ortak işidir (gemiyi oyun seçer). */
+UI.firmState=function(){return this._firm||(this._firm={s:null,b:null,m:CULTURE_FIRM.fees[1],r:CULTURE_FIRM.cuts[0],y:CULTURE_FIRM.years[0],ask:null});};
+UI.firmTime=d=>d>=360?Math.floor(d/360)+' yıl'+(d%360>=30?' '+Math.floor(d%360/30)+' ay':''):d>=60?Math.floor(d/30)+' ay':Math.max(1,Math.ceil(d))+' gün';
+UI.firmLink=function(s,text){return `<button class="jobSite" data-a="firmShow" data-x="${s}">${esc(text)}</button>`;};
+/* Kendi şirketinin kartı: izin, iş / gemi, maliyet ve kapanış aynı yerde */
+UI.firmCardHtml=function(e,w,panel){
+ const F=CULTURE_FIRM,ask=this.firmState().ask===w.u,task=RemoteConstruction.firmTask(e,w.u),row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`,own=G.sys[w.s].owner===e.id;
+ let h=`<div class="box firmCard" data-firm="${w.u}" data-st="${w.st}"${w.h?` data-halt="${w.h}"`:''}><div class="bt"><span>${F.ico} ${esc(F.n)}</span><b>${esc(w.h?'Askıda':CULTURE_FIRM_STATES[w.st])}</b></div>
+  <div class="mini">${panel?esc(cultureFirmPlace(w.s,w.b)):this.firmLink(w.s,cultureFirmPlace(w.s,w.b))} · İzin: ${esc(G.emps[w.e]?.name||'?')}</div>`;
+ if(w.st===3)return h+`<div class="mini">${esc(CULTURE_FIRM_END[w.w])} · ${Math.max(0,Math.floor(G.day-w.d))} gün önce. Geri gelmeyen: izin ücreti ${w.m} Etki${w.c?', inşaat '+this.cultureCost(e,w.c):''}.</div></div>`;
+ if(w.h)h+=`<div class="cuWhy">${esc(CULTURE_FIRM_HALT[w.h])}</div>`;
+ h+=own?row('İzin','Kendi toprağın; süre işlemez'):row('Kalan izin',this.firmTime(w.left));
+ if(!panel)h+=row('Ödenen izin ücreti',RES.etk.ico+w.m)+row('Gelecekteki üretim payı','%'+w.r+' · henüz uygulanmıyor');
+ if(w.st===1)h+=`<div class="mini">İnşaat · ${Math.ceil(w.kal/30)} ay kaldı · ödenen ${this.cultureCost(e,w.c)}</div><div class="bar em"><i style="width:${(1-w.kal/w.tot)*100}%"></i></div>`;
+ if(w.st===2)h+=`<div class="mini firmIdle">${esc(CULTURE_FIRM_IDLE)}</div>`;
+ if(task&&task.state!=='building'){const f=task.fleet<0?null:G.fleets.find(f=>f.id===task.fleet);
+  h+=`<div class="mini" data-firm-task="${task.id}">${esc(RemoteConstruction.labels[task.state]||task.state)} · ${f?'Gemi: '+esc(f.name||'Filo '+f.id)+(task.eta>0?' · ~'+Math.round(task.eta)+' gün':''):'Gemi bekliyor'} · ${esc(task.why||'')}</div>`;}
+ h+='<div class="cuActs">';
+ if(w.st===0&&!task){const q=cultureOpQuote(e,'sirket_kur',[w.u]);
+  h+=`<button class="abtn ${q.ok?'pri':'dis'}" data-a="firmBuild" data-x="${w.u}" ${q.ok?'':'disabled'}>Kur · ${this.cultureCost(e,cultureFirmCost(e))} · ${Math.ceil(cultureFirmDays(e)/30)} ay</button>`;if(!q.ok&&!w.h)h+=`<div class="cuWhy">${esc(q.why)}</div>`;}
+ if(task&&task.state!=='building')h+=`<button class="abtn" data-a="remoteCancel" data-x="${task.fleet}:${task.id}">İnşaat işini iptal et</button>`;
+ if(!own&&cultureFirmNew(e,w)&&!cultureOps(e,'sirket_izin').some(x=>x.c===w.u))h+=`<button class="abtn" data-a="firmSite" data-x="${w.s}:${w.b}">İzni yenile</button>`;
+ if(!ask)h+=`<button class="abtn" data-a="firmAsk" data-x="${w.u}">Şirketi kapat</button>`;
+ h+='</div>';
+ if(ask)h+=`<div class="cuAsk"><div>Saha boşalır. ${w.st?'İzin ücreti ve inşaat bedeli':'İzin ücreti'} geri gelmez; tesis ev sahibine geçmez.</div><div class="cuActs"><button class="abtn pri" data-a="firmClose" data-x="${w.u}">Kapat</button><button class="abtn" data-a="firmAsk" data-x="">Vazgeç</button></div></div>`;
+ return h+'</div>';
+};
+/* Yabancı şirket satırı: ev sahibi izin şartlarını, üçüncü devlet yalnız gördüğü tesisi okur */
+UI.firmForeignHtml=function(r,panel){
+ const n=CULTURE_FIRM,host=r.m!==undefined;
+ return `<div class="box firmCard" data-foreign="${r.by}:${r.s}:${r.b}" data-st="${r.st}"><div class="bt"><span>${n.ico} ${esc(n.n)}</span><b>${esc(r.h?'Askıda':CULTURE_FIRM_STATES[r.st])}</b></div>
+  <div class="mini">Yatırımcı: ${esc(r.by<0?'Bilinmeyen devlet':G.emps[r.by]?.name||'?')} · ${panel?esc(cultureFirmPlace(r.s,r.b)):this.firmLink(r.s,cultureFirmPlace(r.s,r.b))}</div>
+  ${host?`<div class="mini">Kalan izin ${this.firmTime(r.end-G.day)} · alınan ücret ${RES.etk.ico}${r.m} · gelecekteki pay %${r.r} (henüz uygulanmıyor)</div>${r.h?`<div class="cuWhy">${esc(CULTURE_FIRM_HALT[r.h])}</div>`:''}`:''}</div>`;
+};
+UI.firmApplyHtml=function(e,w){
+ const s=this.cultureState(),on=s.edit===w.u;
+ return `<div class="box firmCard" data-apply="${w.u}"><div class="bt"><span>${esc(cultureFirmPlace(w.s,w.b))}</span><b>Yanıt bekliyor</b></div>
+  <div class="mini">${esc(G.emps[w.p[0]]?.name||'?')} · ${esc(cultureFirmTerms(w))} · ${Math.ceil(w.left)} gün${w.rev?' · '+w.rev+'. şart':''}</div><div class="mini">${w.m} Etki ayrıldı; ret, iptal ya da süre dolumunda döner.</div>
+  <div class="cuActs">${(w.rev||0)<CULTURE_REVS?`<button class="abtn" data-a="cultureEdit" data-x="${on?'':w.u}" aria-pressed="${on}">${on?'Vazgeç':'Şartı değiştir'}</button>`:''}<button class="abtn" data-a="cultureOp" data-x="geri_cek:${w.u}">Geri çek</button></div>${on?this.cultureEditHtml(e,w):''}</div>`;
+};
+/* Başkente yakın, bilinen ve şu an başvurulabilen sahalar; haritadan seçim sistem panelindedir */
+UI.firmSites=function(e){
+ const c=this._firmSites,k=Math.floor(G.day/5)+'|'+(e.culture?.ops?.length||0);if(c?.k===k&&c.w===G.emps)return c.l;
+ const H=G.sys[e.home],l=[];for(const s of G.sys)if(s.owner>=0&&s.owner!==e.id&&s.surv.includes(e.id)&&e.contact?.[s.owner])s.planets.forEach((p,b)=>{if(cultureFirmBodyKind(p)&&!cultureFirmDeal(e,s.id,b)&&!cultureOps(e,'sirket_izin').some(w=>w.s===s.id&&w.b===b))l.push([s.id,b,Math.hypot(s.x-H.x,s.y-H.y)]);});
+ this._firmSites={k,w:G.emps,l:l.sort((a,b)=>a[2]-b[2])};return this._firmSites.l;
+};
+/* Ücret iade edilmediği için ulaşılamayan saha başvurudan ÖNCE söylenir (salt okuma, bugünkü rota) */
+UI.firmReach=function(e,s){
+ const l=RemoteConstruction.builders(e),ok=l.slice(0,16).some(f=>{const at=f.mv?f.mv.to:f.sys;return at===s.id||!!RemoteConstruction.route(e,f,s,at);});
+ return ok?'':`<div class="cuWhy" data-firm-reach="1">${l.length?'İnşaat gemilerinin bu sisteme şu an güvenli ve ikmalli rotası yok':'İnşaat gemin yok'}: izin alsan da inşaat bekler, ücret geri gelmez.</div>`;
+};
+UI.firmFormHtml=function(e){
+ const f=this.firmState(),y=G.sys[f.s];if(!cultureHas(e,'ET2'))return `<div class="cuWhy" data-firm-lock="1">🔒 Gereken kültür: ${esc(CULTURE_BY_ID.get('ET2').n)}</div><button class="abtn" data-a="cultureOpen" data-x="ET2">Kültür ağacında göster</button>`;
+ const l=this.firmSites(e);
+ let h='<div class="mini">Haritada yabancı bir sisteme dokunup sistem panelinden ya da buradan saha seç.</div>';
+ if(l.length)h+='<div class="cuPick" id="firmSites">'+l.slice(0,8).map(([s,b])=>`<button class="cuChip${f.s===s&&f.b===b?' on':''}" data-a="firmSite" data-x="${s}:${b}" aria-pressed="${f.s===s&&f.b===b}">${esc(cultureFirmPlace(s,b))}<br><small>${esc(G.emps[G.sys[s].owner].name)}</small></button>`).join('')+'</div>'+(l.length>8?`<div class="mini">${l.length-8} saha daha var; haritadan seçebilirsin.</div>`:'');
+ else if(!y)h+='<div class="cuWhy">Bildiğin yabancı sistemlerde boş saha yok</div>';
+ if(!y||!y.planets[f.b])return h;
+ const args=[f.s,f.b,f.m,f.r,f.y],q=cultureOpQuote(e,'sirket_izin',args),o=G.emps[y.owner],row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`,
+  pick=(k,list,t)=>`<div class="cuPick">${list.map(v=>`<button class="cuChip${f[k]===v?' on':''}" data-a="firmTerm" data-x="${k}:${v}" aria-pressed="${f[k]===v}">${t(v)}</button>`).join('')}</div>`;
+ h+=`<div class="firmForm" data-site="${f.s}:${f.b}">${row('Saha',esc(cultureFirmPlace(f.s,f.b)))}${row('İzni verecek',esc(o&&y.owner!==e.id?o.name:'—'))}${row('Tesis',CULTURE_FIRM.ico+' '+esc(CULTURE_FIRM.n))}${row('Ürün',CULTURE_FIRM.prod+' · üretim henüz açık değil')}${row('İnşaat',this.cultureCost(e,cultureFirmCost(e))+' · '+Math.ceil(cultureFirmDays(e)/30)+' ay · başlarken bir kez')}
+  <div class="mini">İzin ücreti · imzada bir kez, iade edilmez</div>${pick('m',CULTURE_FIRM.fees,v=>RES.etk.ico+v+' Etki')}<div class="mini">Süre</div>${pick('y',CULTURE_FIRM.years,v=>v+' yıl')}<div class="mini">Gelecekteki üretim payı · bu aşamada uygulanmaz</div>${pick('r',CULTURE_FIRM.cuts,v=>'%'+v)}
+  <div class="mini">Yalnız bu saha için inşaat ve mülkiyet hakkıdır; geçiş ya da filo hakkı vermez. Değerler geçicidir.</div>
+  ${q.ok?this.firmReach(e,y):''}
+  <button class="abtn ${q.ok?'pri':'dis'}" data-a="firmSend" ${q.ok?'':'disabled'}>Başvuruyu gönder · ${RES.etk.ico}${f.m} ayrılır</button>${q.ok?'':`<div class="cuWhy">${esc(q.why)}</div>`}</div>`;
+ return h;
+};
+UI.firmHtml=function(){
+ const e=G.p,s=this.cultureState(),T=CULTURE_TABLES.sirket_izin.n,all=cultureFirms(e,true),mine=all.filter(w=>w.st<3),old=all.filter(w=>w.st===3).reverse(),apply=cultureOps(e,'sirket_izin'),
+  asks=cultureAsks(e).filter(q=>q.n===T),land=cultureFirmRows(e,()=>false).filter(r=>r.m!==undefined),sec=(t,l,none)=>l.length||none?`<div class="ph">${t}${l.length?' · '+l.length:''}</div>${l.join('')||`<div class="mini">${none}</div>`}`:'';
+ return `<div class="dpBox cultureBox firmBox"><div class="dpHd"><span>${CULTURE_FIRM.ico} ŞİRKETLER</span><button class="riX" data-a="closeDiplo" aria-label="Şirketler ekranını kapat">✕</button></div><div class="firmBody" id="firmScroll">
+  <div class="mini firmIdle">Yabancı bir sistemde sahibinin izniyle tesis kur. ${esc(CULTURE_FIRM_IDLE)}</div>${s.msg?`<div class="cuWhy" role="status">${esc(s.msg)}</div>`:''}
+  ${sec('GELEN BAŞVURULAR',asks.map(q=>`<div class="box firmCard" data-ask="${q.by}:${q.u}"><div class="bt"><span>${esc(G.emps[q.by]?.name||'?')}</span><b>${q.left} gün</b></div><div class="mini">${q.rev?'<b>Şartlar '+q.rev+'. kez değişti.</b> ':''}${esc(q.x)}</div><div class="cuActs"><button class="abtn pri" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:1${q.rev?':'+q.rev:''}">Kabul et</button><button class="abtn" data-a="cultureOp" data-x="yanit:${q.by}:${q.u}:0${q.rev?':'+q.rev:''}">Reddet</button></div></div>`))}
+  ${sec('ŞİRKETLERİM',mine.map(w=>this.firmCardHtml(e,w)),'Şirketin yok.')}${sec('BAŞVURULARIM',apply.map(w=>this.firmApplyHtml(e,w)))}
+  <div class="ph">YENİ BAŞVURU</div>${this.firmFormHtml(e)}${sec('TOPRAĞIMDAKİ YABANCI ŞİRKETLER',land.map(r=>this.firmForeignHtml(r)))}${sec('ARŞİV',old.map(w=>this.firmCardHtml(e,w)))}</div></div>`;
+};
+UI.openFirms=function(){
+ if(!cultureOn()){say('Kültür ve Medeniyet bu galakside kapalı','war');return;}
+ const s=this.cultureState();s.msg='';s.edit=null;this.firmState().ask=null;this.globalCur=null;
+ this.surfaceRender($('diploPane'),this.firmHtml(),'firm');$('diploPane').classList.add('show');
+};
+UI.firmRender=function(automatic=false){
+ const pane=$('diploPane');if(!pane?.classList.contains('show')||pane._surfaceKey!=='firm')return;
+ if(!cultureOn()){this.act('closeDiplo');return;}
+ this.surfaceRender(pane,this.firmHtml(),'firm',automatic);
+};
+/* Sistem paneli: yabancı sistemde sahalar ve izinli proje, kendi sisteminde yabancı tesisler; olağan yabancı inşaat kapısı değişmez */
+UI.firmSystemHtml=function(e,s){
+ if(!cultureOn())return '';
+ const sites=s.planets.map((p,b)=>b).filter(b=>cultureFirmBodyKind(s.planets[b])),mine=cultureFirms(e).filter(w=>w.s===s.id),rows=cultureFirmRows(e,id=>G.vis.has(id)).filter(r=>r.s===s.id),land=s.owner>=0&&s.owner!==e.id&&sites.length&&cultureKnows(e,s.owner);
+ let h=mine.map(w=>this.firmCardHtml(e,w,true)).join('')+rows.map(r=>this.firmForeignHtml(r,true)).join('');
+ if(land&&!cultureHas(e,'ET2'))h+=`<div class="mini" data-firm-lock="1">🔒 Şirket sahası var. Gereken kültür: ${esc(CULTURE_BY_ID.get('ET2').n)}</div>`;
+ else if(land)for(const b of sites){if(mine.some(w=>w.b===b)||rows.some(r=>r.b===b))continue;
+  const a=cultureOps(e,'sirket_izin').find(w=>w.s===s.id&&w.b===b),why=a?'':cultureFirmDeal(e,s.id,b);
+  h+=`<div class="box firmCard" data-site="${s.id}:${b}"><div class="bt"><span>${esc(s.planets[b].name||'Saha '+(b+1))}</span><b>${a?'Yanıt bekliyor · '+Math.ceil(a.left)+' gün':why?'Kapalı':'Boş saha'}</b></div>${why?`<div class="mini">${esc(why)}</div>`:`<button class="abtn" data-a="${a?'firmOpen':'firmSite'}" data-x="${a?'':s.id+':'+b}">${a?'Başvuruyu aç':'Şirket izni için başvur'}</button>`}</div>`;}
+ return h&&`<div class="firmSys" data-firms="${s.id}"><div class="ph">${CULTURE_FIRM.ico} ŞİRKETLER</div>${h}</div>`;
+};
+const FirmMap={at:0,rows:[],drawn:0,
+ list(){const n=Date.now();if(this.w!==G.emps||n-this.at>500){this.w=G.emps;this.at=n;this.rows=[...cultureFirms(G.p).filter(w=>w.st>0).map(w=>({s:w.s,st:w.st,by:G.p.id})),...cultureFirmRows(G.p,id=>G.vis.has(id)).filter(r=>r.st>0)];}return this.rows;},
+ draw(g){this.drawn=0;if(!cultureOn())return;const l=this.list();if(!l.length)return;const seen=new Set(),k=clamp(View.cam.z*2.4,.7,1.4);
+  g.save();g.lineWidth=1.8;
+  for(const r of l){if(seen.has(r.s))continue;seen.add(r.s);const p=View.w2s(G.sys[r.s].x,G.sys[r.s].y);if(p.x<-30||p.y<-30||p.x>View.vw+30||p.y>View.vh+30)continue;
+   const x=p.x-27*k,y=p.y+3*k,q=7.5*k;this.drawn++;   /* üstte arma etiketi, sağda portal, altta ad var */
+   g.strokeStyle=G.emps[r.by]?.col||'#9fb3cf';g.fillStyle='rgba(8,14,34,.92)';if(r.st===1)g.setLineDash([3,3]);
+   g.beginPath();g.moveTo(x-q,y+q);g.lineTo(x-q,y-q*.1);g.lineTo(x-q*.3,y-q*.75);g.lineTo(x-q*.3,y-q*.1);g.lineTo(x+q*.4,y-q*.75);g.lineTo(x+q*.4,y-q*.1);g.lineTo(x+q,y-q*.1);g.lineTo(x+q,y+q);g.closePath();g.fill();g.stroke();g.setLineDash([]);}
+  g.restore();}
+};
+(function(){
+ const draw0=View.draw,act0=UI.act,firm=['firmOpen','firmSite','firmTerm','firmSend','firmBuild','firmAsk','firmClose','firmShow'];
+ View.draw=function(t){const r=draw0.apply(this,arguments);if(this.g)FirmMap.draw(this.g);return r;};
+ UI.act=function(a,x){
+  if(a==='remoteCancel'){const r=act0.apply(this,arguments);this.firmRender();return r;}
+  if(!firm.includes(a))return act0.apply(this,arguments);
+  if(!cultureOn())return;
+  const f=this.firmState(),s=this.cultureState(),run=(op,args)=>{const r=cultureCommand(G.p,op,args);s.msg=r.ok?(r.pending?'Host onayı bekleniyor':''):r.why;if(!r.ok)say(r.why,'war');else if(!r.pending)say(r.text,'sci');this.firmRender();this.refresh(true);return r;};
+  if(a==='firmOpen')this.openFirms();
+  else if(a==='firmSite'){[f.s,f.b]=String(x).split(':').map(Number);if($('diploPane')._surfaceKey!=='firm'||!$('diploPane').classList.contains('show'))this.openFirms();else this.firmRender();$('diploPane').querySelector?.('.firmForm')?.scrollIntoView({block:'start'});}
+  else if(a==='firmTerm'){const [k,v]=String(x).split(':'),L={m:CULTURE_FIRM.fees,r:CULTURE_FIRM.cuts,y:CULTURE_FIRM.years}[k];if(L?.includes(+v))f[k]=+v;this.firmRender();}
+  else if(a==='firmSend'){const r=run('sirket_izin',[f.s,f.b,f.m,f.r,f.y]);if(r.ok){f.s=f.b=null;this.firmRender();}}
+  else if(a==='firmBuild')run('sirket_kur',[+x]);
+  else if(a==='firmAsk'){f.ask=x===''?null:+x;this.firmRender();this.refresh(true);}
+  else if(a==='firmClose'){f.ask=null;run('sirket_kapat',[+x]);}
+  else if(a==='firmShow'){const y=G.sys[+x];if(y){this.act('closeDiplo');View.selSys=y;View.panTo(y.x,y.y);this.tab('sistem');}}
+ };
+})();
+/* END KÜLTÜR-V3-KALİTE.3 */
 
 /* KÜLTÜR-V3-KALİTE.1A — Konsey kuruluş şartları ve Gelişmiş Diplomasi merkezi. Yeni karar motoru yok: satırlar councilGate, DiplomaticInbox,
    federasyon bekleyen işleri ve warJustifications'tan okunur; düğmeler var olan eylemlere gider. */
