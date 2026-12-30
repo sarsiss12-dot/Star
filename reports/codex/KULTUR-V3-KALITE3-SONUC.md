@@ -49,7 +49,7 @@ Taban [PR #150](https://github.com/sarsiss12-dot/Star/pull/150) @ `faca13a0` (g�
 | Tam Node, 362 paket | 7.765 | 104 | 104'ü de #150'de aynı vakalar; **yeni FAIL yok** |
 | Kültür kapalı eşitlik, 100 / 500 sistem | 66 | 0 | aylık nokta, iki kayıt + iki yeni dünya; Save8 ve RNG #150 ile bayt eşit |
 | Kültür açık, şirket yok, 100 / 500 sistem | 71 | 0 | aylık nokta, iki kayıt + bir yeni dünya; bayt eşit |
-| Etkilenen ekranların Chromium regresyonu | 174 | 0 | #150'nin üç saha düzeltmesi (27), 2A / 2B sözleşme ekranları (22), kültür, ticaret, portal, Konsey, olaylar, kurulum |
+| Etkilenen ekranların Chromium regresyonu | 173 | 0 | #150'nin üç saha düzeltmesi (27), 2A / 2B sözleşme ekranları (22), kültür, ticaret, portal, Konsey, olaylar, kurulum |
 | Yerel multiplayer `SU`, `UA`, `CT`, `W`, `KN`, `KV`, `E` | 57 | 0 | KV16 hariç |
 | `browser-95e2`, `browser-mp72`, `browser-mp73` | 42 | 19 | 19'u da #150'de aynı vakalarda FAIL |
 
