@@ -58,4 +58,9 @@ test('M6 · bildirim ve kapanış: uzak yatırımcı ve ev sahibi kurulumu birer
   h.run(`var LOG=[];{const f=cultureNote;cultureNote=function(e,k,t,s){LOG.push([e.id,t]);return f.apply(this,arguments);};}cultureCommand(B,'geri_cek',[basvuru()]);LOG=[];gun(260)`);assert.equal(h.run('firma().st'),2);const l=J(h,'LOG').filter(x=>/kuruldu/.test(x[1])).map(x=>x[0]).sort();assert.deepEqual(l,[1,3]);
   assert.equal(op('B','sirket_kapat',h.run('firma().u')),'ok');assert.equal(J(h,'mir(3)').emps[0].mpFirms,undefined);assert.equal(J(h,'mir(1)').emps[0].culture.ops[0].st,3);assert.match(guest(1).run('UI.firmHtml()'),/ARŞİV/);ret(()=>op('B','sirket_kapat',h.run('firma().u')),/Açık şirket yok/);
 });
+if(process.env.STARS_CONTROL_ROOT)test('M7 · eski (#150) istemci: ev sahibi ve üçüncü oyuncunun aynası açılır, önerinin numarasıyla ret emri geçerlidir; şirketi olan yatırımcının aynasını açıkça reddeder, sessizce şirketsiz dünya kurmaz',()=>{
+  const u=(h.run(`cultureCommand(B,'sirket_izin',[S3.id,X,40,20,5])`),h.run('basvuru()')),eski=i=>{const g=runtime({root:path.resolve(process.env.STARS_CONTROL_ROOT)});g.sb.S=h.run(`JSON.stringify(mir(${i}))`);const ok=g.run('deserialize(S)');return {ok,why:ok?null:J(g,'saveLoadReject()'),g};};
+  const c=eski(3),d=eski(2),b=eski(1);assert.equal(c.ok,true,JSON.stringify(c.why));assert.equal(d.ok,true);assert.equal(b.ok,false);assert.match(JSON.stringify(b.why),/culture/);
+  c.g.run('UI.openCulture()');assert.equal(op('C','yanit',1,u,0),'ok');assert.deepEqual(J(h,'cultureOps(B,"sirket_izin")'),[]);return b.why;
+});
 console.log('GEÇEN: '+pass+' KALAN: '+fail);process.exitCode=fail?1:0;

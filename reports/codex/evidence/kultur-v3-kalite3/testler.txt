@@ -1,0 +1,73 @@
+KÜLTÜR-V3-KALİTE.3 ham özetler
+
+== Tam Node (kontrol: #150 @ faca13a0, aynı koşucu)
+#150 360 7742 104
+aday 362 7765 104
+fark kultur_v3_kalite3_mp_test.js None (7, 0)
+fark kultur_v3_kalite3_test.js None (16, 0)
+
+== Hedefli Node
+✓ Ş1 · izin hakkı ödenmiş ET2 iledir; tedarik hakkı aynen durur; ret ve şart hataları iz bırakmaz; olağan yabancı inşaat kapısı kapalı kalır
+✓ Ş2 · insan ev sahibi: başvuru ücreti ayırır, imza bir kez öder; ret, geri çekme, süre ve şart değişimi bir kez iade eder; eski ve yinelenen yanıt geçmez; onaydan önce ne şirket ne iş vardır
+✓ Ş3 · aynı saha: iki yatırımcının açık başvurusunda ilk geçerli imza kazanır, ötekinin ücreti bir kez döner; imzalı saha yeni başvuruya, olağan istasyona ve habitata kapalıdır; olağan istasyon da son cismi şirkete kapatır
+✓ Ş4 · ortak sıra: tek gemi olağan işi ve şirket işini art arda yapar, iki gemi paralel gider; bedel yalnız inşaat başlarken bir kez; tesis yatırımcının, sistem ve olağan yapı kaydı ev sahibinin kalır
+✓ Ş5 · gemi kaybı, elle yönlendirme, kesilen rota ve yetmeyen kaynak: iş ödemesiz bekler, nedeni yazılır; başlamış tesis gemisiz de sürer ve ikinci kez ödenmez
+✓ Ş6 · izin geçiş vermez: silahlı filo yine giremez, geçiş ve liman izinleri değişmez; yalnız o saha ve o tesis kurulabilir
+✓ Ş7 · savaş ve ambargo izni askıya alır (inşaat durur, gemi serbest kalır), bitince kaldığı yerden bedelsiz sürer; her geçiş bir kez bildirilir
+✓ Ş8 · fetih şirketi devretmez: başlamamış izin düşer, kurulu tesis yatırımcıda askıda kalır; yeni egemenle yeniden imza açar, eski izin yeni egemende geçmez; yatırımcının kendi fethi izni gereksiz kılar
+✓ Ş9 · kapanış: süre dolumu, iptal (önce / inşaatta / kurulu), saha yıkımı, ev sahibi ve yatırımcı elenmesi; ücret ve başlamış bedel dönmez, iş ve gemi serbest kalır, saha yeniden açılır
+✓ Ş10 · üretim yok: kurulu tesis yatırımcı ve ev sahibinin gelirini, istasyon payını ve ay sonu stoklarını değiştirmez; olağan istasyon aynen üretir
+✓ Ş11 · AI ev sahibi kendi sınırıyla karar verir: düşük ücret ve kötü ilişki reddedilir (bir iade), yeterli ücret imzalanır; insan ev sahibi yerine AI yanıt vermez
+  ↳ {"eskiSurum":["emps[0].culture.ops.t","emps[0].culture.rc","emps[0].culture.rc"]}
+✓ Ş12 · kayıt: bekleyen, imzalı, sıradaki, yoldaki, inşaattaki, askıdaki, kurulu ve kapanmış durum yükle → kaydet ile bayt bayt aynı ve aynı sonuca ilerler; bozuk kayıt reddedilir; eski sürüm açıkça reddeder
+✓ Ş13 · görünürlük: ev sahibi izin şartlarını, üçüncü devlet yalnız gördüğü inşaatı / tesisi görür; başvuru, ücret, süre ve gemi işi sızmaz; imza kamu haberi olmaz
+✓ Ş14 · Ekonomi Defteri: ayrılan ücret, ödeme ve inşaat bedeli aynı sözleşme numarasını taşır; toplam gerçek stok farkına eşit
+✓ Ş15 · imza kapsamı: şirket izni yalnız iki tarafa, günlüğe ve ekonomi geçmişine yazar; hata olursa hiçbir iz kalmaz
+✓ Ş16 · başvuru formu ulaşılamayan sahayı ücretten önce söyler; ulaşılan sahada uyarı yok, form dünyaya yazmaz
+GEÇEN: 16 KALAN: 0
+✓ M1 · misafir yatırımcı başvurur, misafir ev sahibi önce reddeder sonra imzalar; ücret bir kez el değiştirir; yapım emrinde gemiyi host seçer, bedeli host öder {"not":"Şirket Madeni: gemi atandı"}
+✓ M2 · yetki ve tekrar: başkasının şirketi kapatılamaz / kurulamaz, yabancı iş iptal edilemez; uydurma ücret, saha ve aktör geçmez; aynı emir numarası ikinci kez uygulanmaz
+✓ M3 · gizlilik: ev sahibi şartları görür, üçüncü misafir yalnız gördüğü tesisi görür; iş, gemi, başvuru ve ücret sızmaz; gün geçişi satırı değiştirmez, askıya alınma yalnız devlet satırını gönderir {"farkBoyu":4219}
+✓ M4 · misafir ekranı: yatırımcı kendi şirketini ve işini, ev sahibi topraktaki tesisi, üçüncü yalnız tesisi okur; ekran dünyaya yazmaz; yerel komut simülasyon yürütmez
+✓ M5 · paket: süren inşaat, açık başvuru, iş ve gemi yeni host'ta aynı; orada tamamlanır, ikinci ödeme yoktur; sürüm / protokol alanları değişmez {"mpVersion":5}
+✓ M6 · bildirim ve kapanış: uzak yatırımcı ve ev sahibi kurulumu birer kez duyar; kapatınca saha boşalır, ev sahibinin aynasından kalkar, yatırımcıda arşiv kalır
+✓ M7 · eski (#150) istemci: ev sahibi ve üçüncü oyuncunun aynası açılır, önerinin numarasıyla ret emri geçerlidir; şirketi olan yatırımcının aynasını açıkça reddeder, sessizce şirketsiz dünya kurmaz {"stage":"envelope","code":"culture","path":"emps[0].culture.rc"}
+GEÇEN: 7 KALAN: 0
+
+== Chromium ve yerel MP (sırayla; ad | sonuç | FAIL)
+sp-ux0 | GEÇEN: 27 KALAN: 0 | 0
+mp-SU | GEÇEN: 7 KALAN: 0 | 0
+sp-cekirdek | GEÇEN: 14 KALAN: 0 | 0
+sp-k1a | GEÇEN: 10 KALAN: 0 | 0
+sp-ome | GEÇEN: 12 KALAN: 0 | 0
+sp-acil | GEÇEN: 27 KALAN: 0 | 0
+sp-rival | GEÇEN: 9 KALAN: 0 | 0
+sp-95e | BROWSER GEÇEN: 28 KALAN: 15 | 15
+mp-UA | GEÇEN: 14 KALAN: 0 | 0
+mp-CT | GEÇEN: 7 KALAN: 0 | 0
+mp-W | GEÇEN: 4 KALAN: 0 | 0
+mp72 | GEÇEN: 8 KALAN: 1 | 1
+mp73 | GEÇEN: 6 KALAN: 3 | 3
+sp-event | GEÇEN: 11 KALAN: 0 | 0
+sp-k2b | GEÇEN: 12 KALAN: 0 | 0
+sp-k2a | GEÇEN: 10 KALAN: 0 | 0
+mp-KN | GEÇEN: 5 KALAN: 0 | 0
+sp-ag3 | GEÇEN: 14 KALAN: 0 | 0
+sp-b3 | GEÇEN: 12 KALAN: 0 | 0
+mp-KV | GEÇEN: 15 KALAN: 0 | 0
+mp-E | GEÇEN: 6 KALAN: 0 | 0
+sp-setup1 | GEÇEN: 8 KALAN: 0 | 0
+sp-setup1on |  | 0
+sp-hud |  | 0
+sp-k3 | GEÇEN: 15 KALAN: 0 | 0
+sp-setup1on ve sp-hud özet satırı basmaz: 2 ve 5 PASS, 0 FAIL
+sp-95e 15, mp72 1, mp73 3 FAIL: #150 ile vaka adları aynı
+
+== Save8 / RNG eşitliği (#150 kökü; aylık nokta)
+{"kayit":"c100.save","ham":"25/25","net":"25/25","ilkFark":null,"kayipKart":0,"msAy":[1459.5,1442.5],"aiInsaat":308,"pool":false}
+{"kayit":"c500.save","ham":"9/9","net":"9/9","ilkFark":null,"kayipKart":0,"msAy":[19054.8,19145.8],"aiInsaat":541,"pool":false}
+{"kayit":"m100.save","ham":"25/25","net":"25/25","ilkFark":null,"kayipKart":0,"msAy":[621,630.3],"aiInsaat":97,"pool":false}
+{"kayit":"m500.save","ham":"9/9","net":"9/9","ilkFark":null,"kayipKart":0,"msAy":[3232.6,3530.3],"aiInsaat":239,"pool":false}
+{"kayit":"yeni:ulu:11:404:kultur","ham":"37/37","net":"37/37","ilkFark":null,"kayipKart":0,"msAy":[273.4,273.3],"aiInsaat":15,"pool":false}
+{"kayit":"yeni:ulu:11:22","ham":"25/25","net":"25/25","ilkFark":null,"kayipKart":0,"msAy":[291.5,289.7],"aiInsaat":12,"pool":false}
+{"kayit":"yeni:s500:16:23","ham":"7/7","net":"7/7","ilkFark":null,"kayipKart":0,"msAy":[316.4,326.1],"aiInsaat":11,"pool":false}
