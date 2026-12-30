@@ -1,0 +1,88 @@
+ay | depo | rezerv | yolda | teslim | kayıp | toplam | ana stok Mineral | olay
+1 | 33600 | 0 | 0 | 0 | 0 | 33600 | 50033.051 | 
+2 | 67200 | 0 | 0 | 0 | 0 | 67200 | 50065.037 | 
+3 | 100800 | 0 | 0 | 0 | 0 | 100800 | 50095.957 | 
+4 | 33600 | 0 | 0 | 100800 | 0 | 134400 | 50142.61 | 
+5 | 67200 | 0 | 0 | 100800 | 0 | 168000 | 50171.398 | 
+6 | 100800 | 0 | 0 | 100800 | 0 | 201600 | 50199.831 | rezerv ve iptal: depo 0 → 100800
+7 | 33600 | 0 | 0 | 201600 | 0 | 235200 | 50245.063 | 
+8 | 67200 | 0 | 0 | 201600 | 0 | 268800 | 50273.496 | 
+9 | 100800 | 0 | 0 | 201600 | 0 | 302400 | 50301.928 | 
+10 | 33600 | 0 | 0 | 302400 | 0 | 336000 | 50347.161 | 
+11 | 67200 | 0 | 0 | 302400 | 0 | 369600 | 50375.594 | 
+12 | 100800 | 0 | 0 | 302400 | 0 | 403200 | 50409.713 | 
+13 | 33600 | 0 | 0 | 403200 | 0 | 436800 | 50460.632 | 
+14 | 67200 | 0 | 0 | 403200 | 0 | 470400 | 50494.751 | 
+15 | 100800 | 0 | 0 | 403200 | 0 | 504000 | 50528.87 | 
+16 | 33600 | 0 | 0 | 403200 | 100800 | 537600 | 50562.989 | konvoy yok edildi
+17 | 67200 | 0 | 0 | 403200 | 100800 | 571200 | 50597.108 | 
+18 | 100800 | 0 | 0 | 403200 | 100800 | 604800 | 50631.227 | 
+19 | 33600 | 0 | 0 | 504000 | 100800 | 638400 | 50682.146 | 
+20 | 67200 | 0 | 0 | 504000 | 100800 | 672000 | 50716.265 | 
+21 | 100800 | 0 | 0 | 504000 | 100800 | 705600 | 50750.384 | 
+22 | 100800 | 0 | 0 | 504000 | 100800 | 705600 | 50784.503 | otomatik kapalı, şirket kapatıldı; depo donmuş
+23 | 100800 | 0 | 0 | 504000 | 100800 | 705600 | 50818.622 | 
+24 | 100800 | 0 | 0 | 504000 | 100800 | 705600 | 50852.741 | 
+25 | 100800 | 0 | 0 | 504000 | 100800 | 705600 | 50886.86 | 
+26 | 0 | 0 | 0 | 604800 | 100800 | 705600 | 50937.779 | tasfiye: izin sürüyor, otomatik açıldı
+27 | 0 | 0 | 0 | 604800 | 100800 | 705600 | 50971.899 | 
+28 | 0 | 0 | 0 | 604800 | 100800 | 705600 | 51006.018 | 
+29 | 0 | 0 | 0 | 604800 | 100800 | 705600 | 51040.137 | 
+30 | 0 | 0 | 0 | 604800 | 100800 | 705600 | 51074.256 | 
+
+Ekonomi Defteri (şirket olayları; gün · ad · ana stok farkı · not)
+390 · Şirket üretimi · 30720:12:30720:0 · {"ene":-2} · 
+390 · Şirket deposuna üretim · {} · Makbuz 30720:12:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+420 · Şirket üretimi · 30720:13:30720:0 · {"ene":-2} · 
+420 · Şirket deposuna üretim · {} · Makbuz 30720:13:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+450 · Şirket üretimi · 30720:14:30720:0 · {"ene":-2} · 
+450 · Şirket deposuna üretim · {} · Makbuz 30720:14:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+451 · Şirket deposundan konvoya yükleme · {} · Sevk 30720:1 · 16,8 Mineral · varış Orrnex
+468 · Şirket yükü ana stoğa girdi · {} · Sevk 30720:1 · +16,8 Mineral
+480 · Şirket üretimi · 30720:15:30720:0 · {"ene":-2} · 
+480 · Şirket deposuna üretim · {} · Makbuz 30720:15:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+510 · Şirket üretimi · 30720:16:30720:0 · {"ene":-2} · 
+510 · Şirket deposuna üretim · {} · Makbuz 30720:16:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+540 · Şirket üretimi · 30720:17:30720:0 · {"ene":-2} · 
+540 · Şirket deposuna üretim · {} · Makbuz 30720:17:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+541 · Şirket deposundan konvoya yükleme · {} · Sevk 30720:3 · 16,8 Mineral · varış Orrnex
+558 · Şirket yükü ana stoğa girdi · {} · Sevk 30720:3 · +16,8 Mineral
+570 · Şirket üretimi · 30720:18:30720:0 · {"ene":-2} · 
+570 · Şirket deposuna üretim · {} · Makbuz 30720:18:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+600 · Şirket üretimi · 30720:19:30720:0 · {"ene":-2} · 
+600 · Şirket deposuna üretim · {} · Makbuz 30720:19:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+630 · Şirket üretimi · 30720:20:30720:0 · {"ene":-2} · 
+630 · Şirket deposuna üretim · {} · Makbuz 30720:20:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+631 · Şirket deposundan konvoya yükleme · {} · Sevk 30720:4 · 16,8 Mineral · varış Orrnex
+648 · Şirket yükü ana stoğa girdi · {} · Sevk 30720:4 · +16,8 Mineral
+660 · Şirket üretimi · 30720:21:30720:0 · {"ene":-2} · 
+660 · Şirket deposuna üretim · {} · Makbuz 30720:21:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+690 · Şirket üretimi · 30720:22:30720:0 · {"ene":-2} · 
+690 · Şirket deposuna üretim · {} · Makbuz 30720:22:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+720 · Şirket üretimi · 30720:23:30720:0 · {"ene":-2} · 
+720 · Şirket deposuna üretim · {} · Makbuz 30720:23:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+721 · Şirket deposundan konvoya yükleme · {} · Sevk 30720:5 · 16,8 Mineral · varış Orrnex
+738 · Şirket yükü ana stoğa girdi · {} · Sevk 30720:5 · +16,8 Mineral
+750 · Şirket üretimi · 30720:24:30720:0 · {"ene":-2} · 
+750 · Şirket deposuna üretim · {} · Makbuz 30720:24:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+780 · Şirket üretimi · 30720:25:30720:0 · {"ene":-2} · 
+780 · Şirket deposuna üretim · {} · Makbuz 30720:25:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+810 · Şirket üretimi · 30720:26:30720:0 · {"ene":-2} · 
+810 · Şirket deposuna üretim · {} · Makbuz 30720:26:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+811 · Şirket deposundan konvoya yükleme · {} · Sevk 30720:6 · 16,8 Mineral · varış Orrnex
+840 · Şirket üretimi · 30720:27:30720:0 · {"ene":-2} · 
+840 · Şirket deposuna üretim · {} · Makbuz 30720:27:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+870 · Şirket üretimi · 30720:28:30720:0 · {"ene":-2} · 
+870 · Şirket deposuna üretim · {} · Makbuz 30720:28:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+900 · Şirket üretimi · 30720:29:30720:0 · {"ene":-2} · 
+900 · Şirket deposuna üretim · {} · Makbuz 30720:29:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+901 · Şirket deposundan konvoya yükleme · {} · Sevk 30720:7 · 16,8 Mineral · varış Orrnex
+918 · Şirket yükü ana stoğa girdi · {} · Sevk 30720:7 · +16,8 Mineral
+930 · Şirket üretimi · 30720:30:30720:0 · {"ene":-2} · 
+930 · Şirket deposuna üretim · {} · Makbuz 30720:30:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+960 · Şirket üretimi · 30720:31:30720:0 · {"ene":-2} · 
+960 · Şirket deposuna üretim · {} · Makbuz 30720:31:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+990 · Şirket üretimi · 30720:32:30720:0 · {"ene":-2} · 
+990 · Şirket deposuna üretim · {} · Makbuz 30720:32:30720:0 · brüt 7 Mineral · ev sahibi 1,4 · yerel depo +5,6 Mineral
+1111 · Şirket deposundan konvoya yükleme · {} · Sevk 30720:8 · 16,8 Mineral · varış Orrnex
+1128 · Şirket yükü ana stoğa girdi · {} · Sevk 30720:8 · +16,8 Mineral

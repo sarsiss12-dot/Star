@@ -106,4 +106,10 @@ test('Y18 · çok tesis: her biri ayrı sayaç ve kimlik; toplu aç / kapat; ekr
  const o=J(sevk(),`(()=>{const u2=kurulu(X2);yuk(U);yuk(u2);ay(8);const out={k:[kor(U),kor(u2)],id:new Set(G.commerce.convoys.filter(v=>v.firma).map(v=>v.firma.join(':'))).size===G.commerce.convoys.filter(v=>v.firma).length};must('sirket_hepsi',0);out.kapali=[sv(U).oto,sv(u2).oto];out.bos=op('sirket_hepsi',0).ok;must('sirket_hepsi',1);out.acik=[sv(U).oto,sv(u2).oto];const s=serialize(),r=RND_STATE,h=UI.firmHtml();CommerceUI.modal=x=>{out.konvoy=x;throw 1;};try{CommerceUI.open('convoys');}catch(x){if(x!==1)throw x;}out.temiz=serialize()===s&&RND_STATE===r;out.metin=h;out.et2=JSON.stringify(CULTURE_BY_ID.get('ET2'));return out;})()`);
  assert.equal(o.id,true);assert.deepEqual([o.kapali,o.bos,o.acik,o.temiz],[[0,0],false,[1,1],true]);assert.doesNotMatch(o.metin,/4B|teslim edilen: 0/);assert.match(o.konvoy,/Şirket yükü · sevk/);assert.match(o.metin,/Otomatik sevkiyat: açık/);assert.match(o.metin,/Tahmini net/);assert.match(o.metin,/2 \/ 2 tesiste otomatik/);assert.doesNotMatch(o.et2,/4B/);
 });
+test('Y19 · imza kapsamı (tx own): yükleme izni, rezervi bırakan yenileme ve donmuş depo izni yalnız taraflara, günlüğe ve ekonomi geçmişine yazar; RNG aynı',()=>{
+ const o=J(sevk(),`(()=>{const L=[],strip=()=>{const d=JSON.parse(serialize());delete d.log;delete d.economyHistory;for(const id of [0,1])d.emps[id]=0;return JSON.stringify(d);},T=CULTURE_TABLES.sirket_yukleme,sign=T.sign;
+  T.sign=(e,w)=>{const a=strip(),r=RND_STATE,why=sign(e,w);L.push(!why&&strip()===a&&RND_STATE===r);return why;};
+  yuk();el();must('sirket_gonder',U);fir(U).sv.z.end=G.day+100;const r=!!sv().r;yuk();const b=!sv().r;must('sirket_kapat',U);fir(U).sv.z.end=G.day;yuk();kor();return {L,r,b,st:fir(U).st};})()`);
+ assert.deepEqual(o,{L:[true,true,true],r:true,b:true,st:3});
+});
 S.end();

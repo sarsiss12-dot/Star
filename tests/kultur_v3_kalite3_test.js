@@ -75,7 +75,7 @@ test('Ş9 · kapanış: süre dolumu, iptal (önce / inşaatta / kurulu), saha y
 });
 test('Ş10 · üretim önizlemesi: kurulu şirket empireIncome ve structBonus’a girmez; olağan istasyon ayrı hesaplanır',()=>{
  const o=J(firma(),`(()=>{const gel=()=>JSON.stringify([E,A,C].map(o=>{recalcMods(o);const x=empireIncome(o);return x;})),yap=()=>JSON.stringify([E,A].map(o=>structBonus(o))),a=[gel(),yap()],u=kurulu();const b=[gel(),yap()];const out={gelir:a[0]===b[0],yapi:a[1]===b[1]};
-  S3.built={...(S3.built||{}),maden_ist:1};rebuildStructIndex?.();const c=JSON.stringify(structBonus(A));out.olagan=c!==JSON.stringify(JSON.parse(a[1])[1]);out.metin=UI.firmHtml().match(/Ana stoğa teslim edilen/g).length;return out;})()`);
+  S3.built={...(S3.built||{}),maden_ist:1};rebuildStructIndex?.();const c=JSON.stringify(structBonus(A));out.olagan=c!==JSON.stringify(JSON.parse(a[1])[1]);out.metin=UI.firmHtml().match(/Teslim · yolda · kayıp/g).length;return out;})()`);
  assert.deepEqual([o.gelir,o.yapi,o.olagan],[true,true,true]);assert.ok(o.metin>=1);
 });
 test('Ş11 · AI ev sahibi kendi sınırıyla karar verir: düşük ücret ve kötü ilişki reddedilir (bir iade), yeterli ücret imzalanır; insan ev sahibi yerine AI yanıt vermez',()=>{

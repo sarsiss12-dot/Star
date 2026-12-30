@@ -1,0 +1,28 @@
+✓ Y1 · izin: ücret imzada bir kez, ret ve şart değişikliği; yalnız bu şirkete ve bu limana; liman / transit / askerî hak doğmaz
+  ↳ {"gun":17.5,"mineral":21}
+✓ Y2 · üç ayrı işlem: rezerv ana stoğa dokunmaz, yükleme depodan bir kez düşer, varış ana stoğu bir kez artırır; defter gerçek stok farkına eşit
+✓ Y3 · çift basış tek rezerv; yüklemeden önce iptal bir kez geri koyar; yola çıkan mal geri çağrılamaz; başkasının rezervi iptal edilemez
+✓ Y4 · kısmi yük ve kesir: 7 / 30 günlük miktar ve dar hat; sığmayan kesir depoda kalır, 1/6.000 tam sayı korunur
+  ↳ {"sefer":7,"rotaArama":14}
+✓ Y5 · otomatik sevkiyat ayarla ve unut: parti dolunca kendi gider, üretim sürer; beklerken rota aranmaz; kapatınca yeni sefer yok, yoldaki sürer
+✓ Y6 · ortak kapasite: aynı hattın 30 günlük hacmi ve 256 konvoy sınırı normal ticaretle paylaşılır, iki yönde
+  ↳ {"izin":"bitti","savas":"savas","ambargo":"ambargo","saha":"saha","liman":"liman","baskin":"baskin","rota":"rota"}
+✓ Y7 · yükleme anında kapı: izin sonu, savaş, ambargo, çatışma, kapalı liman, baskın, kopuk hat → rezerv bir kez döner, neden yazılır, konvoy doğmaz; engel kalkınca kendi sürer
+  ↳ {"yagma":[100800,40320,60480,40320],"elDegisim":[100800,5,100800,0,0]}
+✓ Y8 · yolda: yağma tam sayı kayıp, hat kesilince bekleme ve 180 günde yok oluş, sınır savaşı sahibin değişmesi; kayıp toplamı bir kez, mal geri dönmez
+✓ Y9 · rota değişimi ve portal tercihi: hat açılınca bekleyen konvoy sürer; portal yalnız gerçek geçişte kullanılır
+✓ Y10 · yenileme ve fetih: dolmuş 30 günlük pay yenilemede sıfırlanmaz; yeni sahip eski izinle bağlı değil, yeni rıza ister; kendi toprağında izin gerekmez
+✓ Y11 · donmuş depo: üretim ve sözleşme açılmaz; yalnız o günkü sahibin izniyle boşalır; son mal ve yol bitmeden kayıt budanmaz; yeni şirket eski malı almaz
+✓ Y12 · yok oluş ve elenme: depo + rezerv bir kez kayıp; yoldaki mal ayrı; toplam korunur
+  ↳ {"k":[100800,0,0,1512000,0],"konvoy":3,"no":15,"son":15,"p":1612800}
+✓ Y13 · uzun oyun: konvoy geçmişi budansa da toplam, son makbuz ve korunum kalır; 48 ay
+✓ Y14 · kayıt: rezervde, yolda, kısmi ve donmuş durumda yükle → sürdür kesintisiz oyunla aynı; bozuk kayıt reddedilir
+  ↳ {"eskiSurum":{"stage":"envelope","code":"culture","path":"emps[0].culture.rc"}}
+✓ Y15 · sürüm: #153 kaydı (stoklu ve kayıplı şirket) yüklenir ve sevkiyata başlar; sevkiyat kaydını #153 sessizce değil açıkça reddeder; kullanılmamış kayıt aynı kalır
+  ↳ {"acik":[true,true,true],"kotu":false,"donmus":[false,true,true],"limansiz":[true,true,true],"insan":1,"ai":[0,true,0]}
+✓ Y16 · AI ev sahibi: düşük değer reddedilir, taşınabilir hat değeri artırır; savaş / kötü ilişki kapalı; önizleme dünyaya ve RNG’ye dokunmaz; insan yerine yanıt vermez
+  ↳ {"fark":171.39825000000565,"olay":171.39825000000565,"son":"Aylık tekrarlanan net üretim","ozet":{"l":0,"d":0},"f":0}
+✓ Y17 · defter özeti: şirket yükü ana stok gideri ya da sözleşme sevki sayılmaz; 12 ayda olay toplamı = gerçek stok farkı
+✓ Y18 · çok tesis: her biri ayrı sayaç ve kimlik; toplu aç / kapat; ekran metni 4B öncesi ifadeleri taşımaz, dünyaya yazmaz
+✓ Y19 · imza kapsamı (tx own): yükleme izni, rezervi bırakan yenileme ve donmuş depo izni yalnız taraflara, günlüğe ve ekonomi geçmişine yazar; RNG aynı
+GEÇEN: 19 KALAN: 0
