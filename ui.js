@@ -12318,9 +12318,9 @@ UI.firmShipForm=function(e,w,need){
  if(need){
   const a=['sirket_yukleme',w.u,t,f.lm,f.la,f.ly],q=cultureOpQuote(e,a[0],a.slice(1)),flow=cultureFirmYield(cultureFirmCut(e,w))*CULTURE_FIRM_WORK.month/CULTURE_FIRM_WORK.scale;
   h+=`<div class="mini">İzni verecek: ${esc(G.emps[G.sys[w.s].owner]?.name||'?')} · ücret imzada bir kez, iade edilmez</div>${pick('lm',N.fees,v=>RES.etk.ico+v+' Etki',f.lm)}<div class="mini">30 günde en çok${w.st===2?' · tesisin deposuna ayda '+cultureFirmText(flow*CULTURE_FIRM_WORK.scale)+' girer':''}</div>${pick('la',N.quotas,v=>v+' Mineral',f.la)}<div class="mini">Süre</div>${pick('ly',N.years,v=>v+' yıl',f.ly)}
-   <div class="mini">Yalnız bu şirketin kendi Minerali ve bu liman için geçerlidir; liman, geçiş ya da filo hakkı vermez. İmzadan sonra sevkiyat kendiliğinden başlar, buradan kapatılır.</div>
-   <button class="abtn ${q.ok?'pri':'dis'}" data-a="cultureOp" data-x="${a.join(':')}" ${q.ok?'':'disabled'}>İzin iste · ${RES.etk.ico}${f.lm} ayrılır</button>${q.ok?'':`<div class="cuWhy">${esc(q.why)}</div>`}`;
- }else{const q=cultureOpQuote(e,'sirket_sevkiyat',[w.u,t,1]);h+=`<button class="abtn ${q.ok?'pri':'dis'}" data-a="cultureOp" data-x="sirket_sevkiyat:${w.u}:${t}:1" ${q.ok?'':'disabled'}>Otomatik sevkiyatı başlat</button>${q.ok?'':`<div class="cuWhy">${esc(q.why)}</div>`}`;}
+   <div class="mini">Yalnız bu şirketin kendi Minerali ve bu liman için geçerlidir; liman, geçiş ya da filo hakkı vermez. ${w.sv?.oto===0?'Otomatik sevkiyat kapalı: imzadan sonra sen gönderir ya da otomatiği açarsın.':'İmzadan sonra sevkiyat kendiliğinden başlar, buradan kapatılır.'}</div>
+   <button style="width:100%;margin:8px 0 0" class="abtn ${q.ok?'pri':'dis'}" data-a="cultureOp" data-x="${a.join(':')}" ${q.ok?'':'disabled'}>İzin iste · ${RES.etk.ico}${f.lm} ayrılır</button>${q.ok?'':`<div class="cuWhy">${esc(q.why)}</div>`}`;
+ }else{const q=cultureOpQuote(e,'sirket_sevkiyat',[w.u,t,1]);h+=`<button style="width:100%;margin:8px 0 0" class="abtn ${q.ok?'pri':'dis'}" data-a="cultureOp" data-x="sirket_sevkiyat:${w.u}:${t}:1" ${q.ok?'':'disabled'}>Otomatik sevkiyatı başlat</button>${q.ok?'':`<div class="cuWhy">${esc(q.why)}</div>`}`;}
  return h+'</div>';
 };
 /* Dönem numarası (30 günlük ay) → oyun takvimi */
