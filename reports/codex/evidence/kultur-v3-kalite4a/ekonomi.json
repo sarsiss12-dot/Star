@@ -1,0 +1,574 @@
+{
+  "ai": [
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 5,
+      "r": 20,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 5,
+      "r": 20,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 5,
+      "r": 20,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 5,
+      "r": 30,
+      "m": 20,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 5,
+      "r": 30,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 5,
+      "r": 30,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 10,
+      "r": 20,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 10,
+      "r": 20,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 10,
+      "r": 20,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 10,
+      "r": 30,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 10,
+      "r": 30,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 20,
+      "y": 10,
+      "r": 30,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 5,
+      "r": 20,
+      "m": 20,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 5,
+      "r": 20,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 5,
+      "r": 20,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 5,
+      "r": 30,
+      "m": 20,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 5,
+      "r": 30,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 5,
+      "r": 30,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 10,
+      "r": 20,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 10,
+      "r": 20,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 10,
+      "r": 20,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 10,
+      "r": 30,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 10,
+      "r": 30,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": true,
+      "relation": 65,
+      "y": 10,
+      "r": 30,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 5,
+      "r": 20,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 5,
+      "r": 20,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 5,
+      "r": 20,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 5,
+      "r": 30,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 5,
+      "r": 30,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 5,
+      "r": 30,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 10,
+      "r": 20,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 10,
+      "r": 20,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 10,
+      "r": 20,
+      "m": 60,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 10,
+      "r": 30,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 10,
+      "r": 30,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 20,
+      "y": 10,
+      "r": 30,
+      "m": 60,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 5,
+      "r": 20,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 5,
+      "r": 20,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 5,
+      "r": 20,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 5,
+      "r": 30,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 5,
+      "r": 30,
+      "m": 40,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 5,
+      "r": 30,
+      "m": 60,
+      "accept": true
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 10,
+      "r": 20,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 10,
+      "r": 20,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 10,
+      "r": 20,
+      "m": 60,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 10,
+      "r": 30,
+      "m": 20,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 10,
+      "r": 30,
+      "m": 40,
+      "accept": false
+    },
+    {
+      "alternative": false,
+      "relation": 65,
+      "y": 10,
+      "r": 30,
+      "m": 60,
+      "accept": false
+    }
+  ],
+  "economy": [
+    {
+      "cut": 20,
+      "risk": false,
+      "capex": {
+        "min": 212,
+        "ala": 39,
+        "etk": 40
+      },
+      "points": [
+        {
+          "m": 12,
+          "gross": 26.24999999999909,
+          "host": 5.2499999999990905,
+          "local": 21,
+          "investorReceived": 0,
+          "maintenance": 7.5,
+          "ordinaryGross": 84
+        },
+        {
+          "m": 24,
+          "gross": 26.24999999999909,
+          "host": 5.2499999999990905,
+          "local": 21,
+          "investorReceived": 0,
+          "maintenance": 7.5,
+          "ordinaryGross": 168
+        },
+        {
+          "m": 60,
+          "gross": 26.24999999999909,
+          "host": 5.2499999999990905,
+          "local": 21,
+          "investorReceived": 0,
+          "maintenance": 7.5,
+          "ordinaryGross": 420
+        }
+      ],
+      "prices": {
+        "ene": 1,
+        "min": 1.4,
+        "ala": 3.2,
+        "yiy": 1.1,
+        "tuk": 2.2
+      },
+      "empires": 13
+    },
+    {
+      "cut": 20,
+      "risk": true,
+      "capex": {
+        "min": 212,
+        "ala": 39,
+        "etk": 40
+      },
+      "points": [
+        {
+          "m": 12,
+          "gross": 0,
+          "host": 0,
+          "local": 0,
+          "investorReceived": 0,
+          "maintenance": 0,
+          "ordinaryGross": 84
+        },
+        {
+          "m": 24,
+          "gross": 26.24999999999909,
+          "host": 5.2499999999990905,
+          "local": 21,
+          "investorReceived": 0,
+          "maintenance": 7.5,
+          "ordinaryGross": 168
+        },
+        {
+          "m": 60,
+          "gross": 26.24999999999909,
+          "host": 5.2499999999990905,
+          "local": 21,
+          "investorReceived": 0,
+          "maintenance": 7.5,
+          "ordinaryGross": 420
+        }
+      ],
+      "prices": {
+        "ene": 1,
+        "min": 1.4,
+        "ala": 3.2,
+        "yiy": 1.1,
+        "tuk": 2.2
+      },
+      "empires": 13
+    },
+    {
+      "cut": 30,
+      "risk": false,
+      "capex": {
+        "min": 212,
+        "ala": 39,
+        "etk": 40
+      },
+      "points": [
+        {
+          "m": 12,
+          "gross": 29.983333333335043,
+          "host": 8.99500000000171,
+          "local": 20.988333333333333,
+          "investorReceived": 0,
+          "maintenance": 8.566666666666606,
+          "ordinaryGross": 84
+        },
+        {
+          "m": 24,
+          "gross": 29.983333333335043,
+          "host": 8.99500000000171,
+          "local": 20.988333333333333,
+          "investorReceived": 0,
+          "maintenance": 8.566666666666606,
+          "ordinaryGross": 168
+        },
+        {
+          "m": 60,
+          "gross": 29.983333333335043,
+          "host": 8.99500000000171,
+          "local": 20.988333333333333,
+          "investorReceived": 0,
+          "maintenance": 8.566666666666606,
+          "ordinaryGross": 420
+        }
+      ],
+      "prices": {
+        "ene": 1,
+        "min": 1.4,
+        "ala": 3.2,
+        "yiy": 1.1,
+        "tuk": 2.2
+      },
+      "empires": 13
+    },
+    {
+      "cut": 30,
+      "risk": true,
+      "capex": {
+        "min": 212,
+        "ala": 39,
+        "etk": 40
+      },
+      "points": [
+        {
+          "m": 12,
+          "gross": 0,
+          "host": 0,
+          "local": 0,
+          "investorReceived": 0,
+          "maintenance": 0,
+          "ordinaryGross": 84
+        },
+        {
+          "m": 24,
+          "gross": 29.983333333335043,
+          "host": 8.99500000000171,
+          "local": 20.988333333333333,
+          "investorReceived": 0,
+          "maintenance": 8.566666666666606,
+          "ordinaryGross": 168
+        },
+        {
+          "m": 60,
+          "gross": 29.983333333335043,
+          "host": 8.99500000000171,
+          "local": 20.988333333333333,
+          "investorReceived": 0,
+          "maintenance": 8.566666666666606,
+          "ordinaryGross": 420
+        }
+      ],
+      "prices": {
+        "ene": 1,
+        "min": 1.4,
+        "ala": 3.2,
+        "yiy": 1.1,
+        "tuk": 2.2
+      },
+      "empires": 13
+    }
+  ]
+}

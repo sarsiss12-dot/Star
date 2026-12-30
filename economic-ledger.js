@@ -14,10 +14,10 @@ const EconomyLedger={
  /* PERF.1: observe'un "stok değişti mi" denetimi — stock(e) ile aynı değerler, ara nesne/dizi üretmeden */
  changedSince(before){for(const e of G.emps){const b=before[e.id],res=e.res;for(const k of this.keys)if(this.clean(res?.[k])!==b?.[k])return true;}return false;},
  flush(frame){if(!frame||frame.processed)return;frame.processed=true;const index=this.stack.indexOf(frame),parent=this.stack[index-1];this.flush(parent);this.sync(parent?.label,parent?.kind,parent?.link,frame.before);},
- sync(label='Açıklanamayan stok farkı',kind='unexplained',link=null,snapshot=null){
+ sync(label='Açıklanamayan stok farkı',kind='unexplained',link=null,snapshot=null,actors=G.emps){
   const s=this.state();if(!s||this.muted||this.atomic)return;
   if(!snapshot)this.flush(this.stack.at(-1));
-  for(const e of G.emps){let row=s.empires[e.id];const current=snapshot?.[e.id]||this.stock(e);if(!row){s.empires[e.id]=row={balance:{...current},opening:{...current},start:G.day,in:this.zero(),out:this.zero(),months:[],events:[],shortage:!!e.shortage,crisis:e.crisis||null};}const changes={};for(const k of this.keys){const d=current[k]-row.balance[k];if(Math.abs(d)>1e-10){changes[k]=d;if(d>0)row.in[k]+=d;else row.out[k]-=d;}row.balance[k]=current[k];}
+  for(const e of actors){let row=s.empires[e.id];const current=snapshot?.[e.id]||this.stock(e);if(!row){s.empires[e.id]=row={balance:{...current},opening:{...current},start:G.day,in:this.zero(),out:this.zero(),months:[],events:[],shortage:!!e.shortage,crisis:e.crisis||null};}const changes={};for(const k of this.keys){const d=current[k]-row.balance[k];if(Math.abs(d)>1e-10){changes[k]=d;if(d>0)row.in[k]+=d;else row.out[k]-=d;}row.balance[k]=current[k];}
    if(Object.keys(changes).length)this.event(e.id,{label,kind,changes,link,group:s.next});
   }
  },

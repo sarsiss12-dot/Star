@@ -1,0 +1,104 @@
+{
+  "input": "500-16-m120.save",
+  "sha": "7020892bd634e2fdd718986ebf9a7dc69d9912f8f06265c72da91706749cdf84",
+  "rows": [
+    {
+      "on": false,
+      "month": 0,
+      "sha": "9a8d0b82d6f4b8ef981e7cba35d9085e446ea90df70ad91deb2bb10cf803a77e",
+      "rng": -1238827119,
+      "bytes": 1757655
+    },
+    {
+      "on": false,
+      "month": 1,
+      "sha": "570cdc27f69fbc5c2d3707249b8196044ba0efbf77149fd887ac247a361896e7",
+      "rng": -1581262004,
+      "bytes": 1810941
+    },
+    {
+      "on": false,
+      "month": 2,
+      "sha": "9d139bb3857be9b03503495fcabf0931586f036c46eaf482c41b5576899afc77",
+      "rng": 1412152452,
+      "bytes": 1830131
+    },
+    {
+      "on": false,
+      "month": 3,
+      "sha": "d324bccc16c22dbf06e323e0e6bbb58feb39b41ea832b6e1084cc744b52999dc",
+      "rng": -1017613034,
+      "bytes": 1828065
+    },
+    {
+      "on": false,
+      "month": 4,
+      "sha": "99b51db94aa8e856c516a30999e7de3d368dbd12500f84a7b45228186601428e",
+      "rng": -664271052,
+      "bytes": 1818050
+    },
+    {
+      "on": false,
+      "month": 5,
+      "sha": "cf4cc9ecd943fcb8d9254e8965cfcd947e7d09c5db1b6b22c2e51b806266dfc2",
+      "rng": 1200930758,
+      "bytes": 1820435
+    },
+    {
+      "on": false,
+      "month": 6,
+      "sha": "ade9f872ae2aa43f832d6b444519461db14ea98edcf05028548203b2986e3aae",
+      "rng": 1554272740,
+      "bytes": 1830417
+    },
+    {
+      "on": true,
+      "month": 0,
+      "sha": "fa3e5ba9609848124bd957c678c832b135d49cc1bf3abfb35cdb9fa16c29291f",
+      "rng": -1238827119,
+      "bytes": 1757654
+    },
+    {
+      "on": true,
+      "month": 1,
+      "sha": "1aa0de878ba6d03d1ea9ad0509bee483a77411b1612f5b6daf561c75d1b65b29",
+      "rng": -1581262004,
+      "bytes": 1813685
+    },
+    {
+      "on": true,
+      "month": 2,
+      "sha": "9bacc6d13f01a80920361966f30488a0c2db9786de5008404ac780ee9661fb76",
+      "rng": 1412152452,
+      "bytes": 1833004
+    },
+    {
+      "on": true,
+      "month": 3,
+      "sha": "d49ffabd17d10cee651a4be5b7abee791b0431fc097c71a077a844b9e2a60cb1",
+      "rng": -1017613034,
+      "bytes": 1831028
+    },
+    {
+      "on": true,
+      "month": 4,
+      "sha": "b144d334c6b230057fe8113bd69087cbe23ffb493e15e8767b494433233d8c87",
+      "rng": -664271052,
+      "bytes": 1821152
+    },
+    {
+      "on": true,
+      "month": 5,
+      "sha": "32a1f7033992670eee701930ad7e9411b6d4b04c664f72d728579dfbb16de163",
+      "rng": 1200930758,
+      "bytes": 1823612
+    },
+    {
+      "on": true,
+      "month": 6,
+      "sha": "a0e0e229c9ff429a2f9fb8c9079581d63e7dd884cd1a1f9a4feaf5a1be0b1cf6",
+      "rng": 1554272740,
+      "bytes": 1833976
+    }
+  ]
+}
