@@ -357,7 +357,7 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   await wait(Hp(),()=>MP1Host.lastSave?.ok);await newRoom('KV16-üretim-yeni-oda');
   assert.equal(await H(Q),packed);
   await temiz(B);await B.evaluate(()=>UI.openFirms());
-  assert.match(await B.evaluate(()=>document.querySelector('[data-firm-production]')?.innerText||''),/5,6 \/ 21 Mineral/);
+  assert.match(await B.evaluate(()=>document.querySelector('.firmBox [data-firm-production]')?.innerText||''),/5,6 \/ 21 Mineral/);
 
   await tap(B,'.firmBox [data-a="firmAsk"]');await tap(B,'.firmBox [data-a="firmClose"]');await wait(Hp(),b=>cultureFirms(G.emps[b]).length===0,b);await settle('KV16-i');assert.equal(await C.evaluate(()=>MP6Stars.S.mirror.emps[0].mpFirms||null),null);await syncCheck('KV16');M.sirket={kotu};return kotu;
  });

@@ -72,8 +72,8 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
    await page.evaluate(()=>{
     const e=G.p,w=cultureFirms(e)[0],last=Math.ceil(G.day/30)*30+5*30;e.res.ene=100;
     while(G.day<last){G.day+=.5;cultureTick(.5);if(G.day%30===0)cultureMonth();}
-    w.left=359;UI.openFirms();document.querySelector('[data-firm-production]').scrollIntoView({block:'center'});
-   });assert.match(await txt('[data-firm-production]'),/Yerel depo dolu/);await shot('dolu');
+    w.left=359;UI.openFirms();document.querySelector('.firmBox [data-firm-production]').scrollIntoView({block:'center'});
+   });assert.match(await txt('.firmBox [data-firm-production]'),/Yerel depo dolu/);await shot('dolu');
    const filled=await page.evaluate(()=>cultureFirms(G.p)[0].prod.stock);assert.equal(filled,126000);
    await tap('.firmBox [data-firm] [data-a="firmSite"]');await tap('[data-a="firmTerm"][data-x="m:40"]');
    await tap('[data-a="firmTerm"][data-x="r:30"]');await tap('[data-a="firmSend"]');
