@@ -140,15 +140,16 @@ S.test('Ü8 · iki şirket ve olağan istasyon ayrı, süre sonunda stok donuyor
     S3.built={...(S3.built||{}),[K]:1};rebuildStructIndex();
     boundary();if(b.prod)b.prod.work=0;
     const mineral=A.res.min,energy=E.res.ene,normal=JSON.stringify(structBonus(A));
-    days4(30);const flow=[a.prod.stock,b.prod.stock,A.res.min-mineral,E.res.ene-energy];
+    days4(30);const total=UI.firmHtml().match(/data-firm-total="1">([^<]*)/)[1];const flow=[a.prod.stock,b.prod.stock,A.res.min-mineral,E.res.ene-energy];
     const same=normal===JSON.stringify(structBonus(A));
     a.left=.5;days4(1);const expired=[a.st,a.w,a.prod.stock];
     const last=b.prod.last.id;E.dead=true;days4(1);days4(1);
     const losses=EconomyLedger.view(E).events.filter(w=>w.label==='Şirket stoku kaybı').length;
-    return {flow,same,expired,last:b.prod.last.id===last,losses,
+    return {flow,total,same,expired,last:b.prod.last.id===last,losses,
       lost:[a.prod.lost,b.prod.lost],sites:[cultureFirmAt(3,X),cultureFirmAt(3,X2)]};
   })()`);
   assert.deepEqual(r.flow.slice(0,2),[33600,29400]);
+  assert.match(r.total,/^2 kurulu tesis\. .*2 tesis: brüt 14 · ev sahibi 3,5 · depolara \+10,5 Mineral · bakım −4 Enerji/);
   assert.ok(Math.abs(r.flow[2]-3.5)<1e-9);
   assert.equal(r.flow[3],-4);
   assert.deepEqual(r.expired,[3,'sure',33600]);

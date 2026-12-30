@@ -7158,6 +7158,7 @@ const CULTURE_FIRM_STATES=['İnşaat bekliyor','İnşaatta','Kuruldu','Arşiv'];
 const CULTURE_FIRM_HALT={el:'Sistem el değiştirdi: yeni sahibinden yeni izin gerekli',bos:'Sistemin sahibi yok: izin askıda',savas:'Savaş: izin askıda',ambargo:'Ambargo ya da ticaret yasağı: izin askıda'};
 const CULTURE_FIRM_END={iptal:'Yatırımcı kapattı',sure:'İzin süresi doldu',el:'Sistem el değiştirdi; inşaat başlamadan izin düştü',saha:'Saha yok oldu',taraf:'İzni veren devlet yok oldu',elenme:'Yatırımcı elendi'};
 const CULTURE_FIRM_IDLE='Depoda bekliyor — fiziksel sevkiyat 4B’de açılacak.';
+const CULTURE_FIRM_RUN='Ay sonunda ev sahibi imzalı Mineral payını ana stoğuna alır; kalan ürün tesisin kendi deposunda birikir.';
 const CULTURE_FIRM_WORK={scale:6000,month:60,energy:2,capacity:21,kind:'maden4a'};
 const cultureFirmPhysical=(sys,w)=>{const p=sys.planets[w.b];return cultureFirmBodyKind(p)&&!p.col&&!p.hab;};
 const cultureFirmGross=()=>STRUCTS[CULTURE_FIRM.base].g.min;
@@ -7322,7 +7323,7 @@ cultureTable('sirket_izin',{terms:['m','r','y'],tx:'own',deny:true,panel:true,n:
  rec(e,[s,b,m,r,y]){const f=cultureFirmMine(e,s,b);return {s,b,m,r,y,...(f?{c:f.u}:{})};},
  v:(w,x)=>w.p.length===1&&x.planet(w.s,w.b)&&CULTURE_FIRM.fees.includes(w.m)&&CULTURE_FIRM.cuts.includes(w.r)&&CULTURE_FIRM.years.includes(w.y)&&(w.c===undefined||x.int(w.c)),
  say:(e,w)=>cultureFirmSay(w),
- ask:(e,w)=>cultureFirmSay(w)+'. Sistem senin kalır, tesis '+e.name+' devletinin olur. Geçiş ya da filo hakkı vermez. '+CULTURE_FIRM_IDLE,
+ ask:(e,w)=>cultureFirmSay(w)+'. Sistem senin kalır, tesis '+e.name+' devletinin olur. Geçiş ya da filo hakkı vermez. '+CULTURE_FIRM_RUN,
  why:(e,[s,b,m,r,y])=>cultureFirmDeal(e,s,b)||(CULTURE_FIRM.fees.includes(m)&&CULTURE_FIRM.cuts.includes(r)&&CULTURE_FIRM.years.includes(y)?null:'Geçerli bir ücret, pay ve süre seç')||
   (cultureOps(e,'sirket_izin').some(w=>w.s===s&&w.b===b)?'Bu saha için başvurun açık; şartını değiştirebilirsin':null),
  host:(e,[s])=>Commerce.pairGate(e,G.emps[G.sys[s].owner],true),
@@ -7366,7 +7367,7 @@ CULTURE_JOBS.sirket={n:'Şirket',node:'ET2',
   if(w.st!==1||h||G.sys[w.s].cr>0)return;
   if((w.kal-=dt)>1e-9)return;
   w.st=2;delete w.tot;delete w.kal;RemoteConstruction.firmDone(e,w.u);
-  cultureFirmBoth(e,w,CULTURE_FIRM.n+' kuruldu: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_IDLE);}};
+  cultureFirmBoth(e,w,CULTURE_FIRM.n+' kuruldu: '+cultureFirmPlace(w.s,w.b),CULTURE_FIRM_RUN);}};
 /* İnşaat kapısı ve başlangıcı: RemoteConstruction 'firm' görevinde structPlacementIssue / startStruct yerine bunları çağırır */
 function cultureFirmBuildIssue(e,u){
  const w=cultureFirm(e,u);if(!w)return 'Şirket izni artık yok';if(w.st)return w.st===1?'İnşaat sürüyor':'Tesis zaten kuruldu';

@@ -18,7 +18,7 @@ test('Ş2 · insan ev sahibi: başvuru ücreti ayırır, imza bir kez öder; ret
  const o=J(firma(),`(()=>{const out={},t=et(),m=()=>[E.res.etk,A.res.etk],yan=(...a)=>cultureCommand(A,'yanit',a);let u=basvur();out.ayrik=[...m(),cultureFirms(E).length,RC.jobs(E).length];out.iki=same(()=>op('sirket_izin',3,X,20,20,5));
   out.metin=cultureAsks(A)[0].x;yan(0,u,0);out.ret=[...m(),cultureSlips(E).at(-1).s];u=basvur();must('geri_cek',u);out.geri=m();u=basvur();gun(61);out.sure=[...m(),cultureOps(E).length];
   u=basvur();must('revize',u,0,3,X,60,30,10);out.rev=m();out.eski=same(()=>yan(0,u,1));out.imza=yan(0,u,1,1).ok;out.son=m();out.tekrar=same(()=>yan(0,u,1,1));out.kayit=cultureFirms(E)[0];out.top=et()-t;out.kisa=cultureOps(A).length;out.kayitli=!!S3.built?.[K];round();return out;})()`);
- assert.deepEqual(o.ayrik,[460,500,0,0]);assert.match(o.iki,/başvurun açık/);assert.match(o.metin,/izin ücreti 40 Etki/);assert.match(o.metin,/ayni Mineral payı %20/);assert.match(o.metin,/Geçiş ya da filo hakkı vermez/);assert.match(o.metin,/Depoda bekliyor/);
+ assert.deepEqual(o.ayrik,[460,500,0,0]);assert.match(o.iki,/başvurun açık/);assert.match(o.metin,/izin ücreti 40 Etki/);assert.match(o.metin,/ayni Mineral payı %20/);assert.match(o.metin,/Geçiş ya da filo hakkı vermez/);assert.match(o.metin,/kendi deposunda birikir/);
  assert.deepEqual(o.ret,[500,500,'ret']);assert.deepEqual(o.geri,[500,500]);assert.deepEqual(o.sure,[500,500,0]);assert.deepEqual(o.rev,[440,500]);assert.match(o.eski,/Şartlar değişti/);assert.equal(o.imza,true);assert.deepEqual(o.son,[440,560]);assert.ok(o.tekrar);assert.equal(o.top,0);assert.equal(o.kisa,0);assert.equal(o.kayitli,false);
  const k=o.kayit;assert.deepEqual([k.e,k.s,k.k,k.st,k.m,k.r,k.left,k.rev],[1,3,'maden',0,60,30,3600,1]);
 });
