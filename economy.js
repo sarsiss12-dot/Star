@@ -7165,7 +7165,8 @@ const cultureFirmCapacity=()=>CULTURE_FIRM_WORK.capacity*CULTURE_FIRM_WORK.scale
 const cultureFirmUnit=()=>cultureFirmGross()*CULTURE_FIRM_WORK.scale/CULTURE_FIRM_WORK.month;
 const cultureFirmCut=(e,w)=>G.sys[w.s].owner===e.id?0:w.r;
 const cultureFirmYield=cut=>cultureFirmUnit()*(100-cut)/100;
-const cultureFirmText=n=>(n/CULTURE_FIRM_WORK.scale).toLocaleString('tr-TR',{maximumFractionDigits:3});
+const cultureFirmNumber=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:3});
+const cultureFirmText=n=>cultureFirmNumber.format(n/CULTURE_FIRM_WORK.scale);
 
 /* Son yarım günlük aralık, onu izleyen ay kapanışında bir defa değerlendirilir.
    Kuruluş aralığı yazılmaz. Ruhsat/sahip değişince kapanmamış süre yeni imzaya taşınmaz. */
@@ -7185,8 +7186,8 @@ function cultureFirmWork(e,w,now,dt){
  const work=now-Math.max(start,previous,p?.tick??start);
  if(work<=0)return;
  if(!p){w.k=CULTURE_FIRM_WORK.kind;w.prod={stock:0,tick:now,period,host,license,work};return;}
- const same=p.period===period&&p.host===host&&p.license===license;
- Object.assign(p,{tick:now,period,host,license,work:same?p.work+work:work});
+ if(p.period===period&&p.host===host&&p.license===license){p.tick=now;p.work+=work;return;}
+ Object.assign(p,{tick:now,period,host,license,work});
 }
 function cultureFirmMonth(e,w){
  const p=w.prod,period=Math.floor(G.day/30)-1;
