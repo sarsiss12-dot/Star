@@ -23,11 +23,19 @@
 | 3 | 2A · Teklif ve işlem altyapısı | Uygulandı: [KÜLTÜR-V3-KALİTE.2A](KULTUR-V3-KALITE2A-SONUC.md). Kültür puanı çarpanı da bu fazda eklendi |
 | 3 | 2B · Bildirim, muhasebe ve yetki görünümleri | Uygulandı: [KÜLTÜR-V3-KALİTE.2B](KULTUR-V3-KALITE2B-SONUC.md) |
 | 4 | 3 · Yabancı sistemlerde şirket kurma (izin, saha ayırma, gerçek gemi) | Uygulandı: [KÜLTÜR-V3-KALİTE.3](KULTUR-V3-KALITE3-SONUC.md). Tek pilot tesis Şirket Madeni; üretim ve pay kapalı |
-| 4 | 4A · Şirket üretimi, ayni pay, işletme gideri ve yerel depo | Uygulandı: [KALİTE.4A](KULTUR-V3-KALITE4A-SONUC.md) |
-| **4 — Sırada** | **4B · Gerçek yükleme, konvoy ve donmuş depo tasfiyesi** | [Devir sözleşmesi](KULTUR-V3-KALITE4A-SONUC.md#6-4b-devir-sözleşmesi). Daha sonra 5 banka ve 6 temerrüt |
+| 4 | 4A · Şirket üretimi, ayni pay, işletme gideri ve yerel depo | Teknik uygulama tamam; KISMEN saha/gerçek teslim. [KALİTE.4A](KULTUR-V3-KALITE4A-SONUC.md), [#153](https://github.com/sarsiss12-dot/Star/pull/153) (#152 devamı) |
+| **4 — Sırada** | **4B · Gerçek yükleme, konvoy, donmuş depo tasfiyesi ve şirket ekonomisi kabulü** | Bekliyor. [Devir sözleşmesi](KULTUR-V3-KALITE4A-SONUC.md#6-4b-devir-sözleşmesi). Gerçek net getiri ve teslim/korunum kabulünden sonra 5 banka, 6 temerrüt |
 | 5 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
 | 6 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
 | Son | 14 · Sentezler | Bekliyor |
+
+**30 Aralık 2026 inceleme notu:** kanonik #153 uygulama HEAD `ff6f919f8a721925202a25912c5fc517e14d5060`; #152'yi içerir, ayrı birleştirme yapılmamalı. 7.778 Node PASS / 104 önceki FAIL, yeni FAIL yok; yerel KV16 ve kültür MP 15/0, şirket Chromium 15/0, kapalı ve kullanılmayan dünyalar bayt eşit. Fiziksel cihaz/gerçek ağ/Render kabulü açık; yayın yok. İnceleme rapor ve depodaki ham kanıtlar üzerinden, bağımsız yeniden koşu değil.
+
+**4B kabul öncelikleri (yol planı, görev promptu değil):**
+- 4A'nın `prod.stock/total/last` sözleşmesine göre yük rezervi, fiziksel yükleme, yolda ürün, teslim ve kayıp korunumunu tek kimlikle tut; ayrı liman/yükleme rızası ve normal geçiş kapıları. Donmuş şirket stokları yeni üretim veya otomatik mülkiyet devri olmaksızın yasal çıkışla çözülür. Düzenli/otomatik sevkiyatla kullanıcının her depo dolumunu elle yönetmesi önlenmeli; mevcut konvoy otomasyonu ve rota güvenliği esas.
+- 7 Mineral/ay, 2 Enerji, %20/%30, 21 depo geçici. Bugün yatırımcı teslimi 0, ana stok geliri yok. Gider/taşıma/izin/risk hesaba katılmadan nominal 75/90 ay başa baş; 5 yıl bu taban fiyat senaryosunda yetmiyor. 4B'de gerçek teslimli 12/24/60 (gerekirse 120) ay kârlılık, yerli istasyon/ithalat ve farklı rota/izin/riski karşılaştır; değerlerin veya sözleşme süresinin dengesi kanıtla yeniden değerlendirilsin. Karşılıklı yarar ve harcanan kültür puanına değer rol; garantili kazanç değil. AI ev sahibinin değerlemesi gerçekleşebilir sevkiyat üzerinden; AI yatırım girişimi faz 11.
+- 0–20 şirket olağan ay/adım p95 hedefi geçti; yaklaşık 200 sentetik şirkette 500 sistem günlük p95 +%9,7. Ham `perf/ozet-500.json` şirketsiz misafir ayna p95 +%6,9 da gösteriyor; gürültü ve tekrar ile yeniden ayır. 4B yoğun konvoy ve ağ maliyeti ölçümü; faz 11'den önce doğal yoğunluk/performans kabulü. #151 eski +%6,7 yoğunluk bulgusu #153'ün 30 örneğinde +%1,3; yeni yoğun günlük adım açık riski ayrı.
+- Banka ve temerrüt öncesinde en az bir tam teslim/kayıp/iptal/kapanış, SP/yerel MP ve Save8 korunum döngüsü teknik kabulü. Fiziksel saha ayrıca açık tutulur. 4B henüz başlatılmadı.
 
 Sıraya bağlı olmayan açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması (faz 11), kültür yeteneklerinin ekonomik verimliliği (faz 13 öncesi ölçüm).
 
