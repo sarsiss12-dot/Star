@@ -44,7 +44,7 @@ function load(root) {
          e=states[(states.indexOf(host)+1+i%(states.length-1))%states.length];
         const p={...sys.planets[0],t:gas,name:'Denetim sahası',i:sys.planets.length};delete p.col;delete p.hab;delete p.shattered;delete p.owner;delete p.strategic;
         sys.planets.push(p);done(e,'ET2');e.contact[host.id]=host.contact[e.id]=true;
-        delete e.war[host.id];delete host.war[e.id];delete e.embargo[host.id];delete host.embargo[e.id];sys.cr=0;
+        delete e.war[host.id];delete host.war[e.id];if(e.embargo)delete e.embargo[host.id];if(host.embargo)delete host.embargo[e.id];sys.cr=0;
         e.res.ene=Math.max(1000,e.res.ene||0);
         cultureOpAdd(e,{t:'sirket',u:cultureNo(e),s:sys.id,b:p.i,k:CULTURE_FIRM.k,st:2,m:40,e:host.id,r:i%2?20:30,left:1800,c:{min:220,ala:40}});
       }

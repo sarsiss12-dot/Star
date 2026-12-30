@@ -7300,8 +7300,9 @@ function cultureFirmWorth(e,o,w){
  return aiWithPreservedPowerCache(()=>{const sys=G.sys[w.s],existing=w.c===undefined?null:cultureFirm(e,w.c),share=w.r/100;
   const validSite=sys?.owner===o.id&&cultureFirmBodyKind(sys.planets[w.b]);
   const chance=!validSite||sys.cr>0?0:(o.rel[e.id]||0)>=50 ? .8 : .5;
-  const space=(cultureFirmCapacity()-(existing?.prod?.stock||0))/CULTURE_FIRM_WORK.scale;
-  const works=existing?.st===2?0:cultureFirmDays(e)/30;
+  /* Ayrı depo ev sahibine kapalı. Yenilemede boş yer varsayılmaz; yeni tesiste katalog süresi kullanılır. */
+  const space=existing?.st===2?0:CULTURE_FIRM_WORK.capacity;
+  const works=existing?.st===2?0:STRUCTS[CULTURE_FIRM.base].ay;
   const months=Math.max(0,w.y*12-works)*chance;
   const gain=Math.min(cultureFirmGross()*months,space/(1-share))*share;
   const otherSite=validSite&&sys.planets.some((p,b)=>b!==w.b&&cultureFirmBodyKind(p)&&!p.col&&!cultureFirmAt(sys.id,b));
