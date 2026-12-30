@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.4A · Şirket Madeni gerçek Mineral üretimi, Enerji bakımı, sözleşmeli ev sahibi payı ve ayrı fiziksel depo. Sonraki faz 4B gerçek yükleme ve donmuş depo tasfiyesi.](reports/codex/KULTUR-V3-KALITE4A-SONUC.md)
+
+Sabit taban `ec06b8c9`, görev `4752cebc`. Çalışma dalı `codex/stars-kultur-v3-kalite4a`. Kanıtlar ve doğrulama dökümü sonuç raporunda. Bitiş SHA’sı teslim mesajında.
+
 [KÜLTÜR-V3-KALİTE.3 · Yabancı sistemde şirket pilotu: ev sahibinin imzasıyla saha izni, ayrılan ve bir kez ödenen Etki ücreti, ortak inşaat sırasıyla gerçek gemi, yatırımcının mülkü olan Şirket Madeni (üretim henüz kapalı): KISMEN](reports/codex/KULTUR-V3-KALITE3-SONUC.md) (taslak [PR #151](https://github.com/sarsiss12-dot/Star/pull/151), #150 dalına, yayın yok).
 
 Başlangıç HEAD `faca13a0` (görev `e8902787`); commit'ler: `e3ff67ae` (motor, ekran, MP, testler), `1a06aa85` (kanıtlar), ardından bu rapor. Node: 362 paket, 7.765 PASS, 104 eski FAIL, yeni FAIL yok. Fiziksel cihaz NOT RUN. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 4A şirket üretimi ve kârı. Bitiş SHA'sı teslim mesajında.

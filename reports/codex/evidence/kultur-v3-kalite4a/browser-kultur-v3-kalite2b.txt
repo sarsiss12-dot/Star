@@ -1,0 +1,13 @@
+✓ 800x360 E1 kart: tek öneri tek kart; KABUL payı bir kez ayırır, kart kalkar; şart değişince yeni kart gelir, eskisi yoktur; REDDET kapatır
+✓ 800x360 E2 Gelen Kutusu ayrıntısı: numara, süre, ayrılacak pay; okunurken değişen şart onaylanmaz; güncel onay ayrılan payı ve defter satırını gösterir
+✓ 800x360 E3 kendi önerin: kayıttan "Şartı değiştir" doğru sözleşmeyi açar, "Geri çek" kaydı kapatır ve iade defterde görünür
+✓ 800x360 E4 34 gelen öneri: Kültür ekranı onar açar, 34.sü yanıtlanır; kutu ve Diplomasi Merkezi hepsini sayar
+✓ 800x360 E5 Ekonomi Defteri: ayrılmış pay satırı, Sözleşme süzgeci ve numaralı bağlantı kayda götürür
+✓ 800x360 E6 ekran gezinmesi Save8 / RNG değiştirmez; yükleme sonrası kutu ve kart aynı; yatay taşma ve sayfa hatası yok
+✓ 844x390 E1 kart: tek öneri tek kart; KABUL payı bir kez ayırır, kart kalkar; şart değişince yeni kart gelir, eskisi yoktur; REDDET kapatır
+✓ 844x390 E2 Gelen Kutusu ayrıntısı: numara, süre, ayrılacak pay; okunurken değişen şart onaylanmaz; güncel onay ayrılan payı ve defter satırını gösterir
+✓ 844x390 E3 kendi önerin: kayıttan "Şartı değiştir" doğru sözleşmeyi açar, "Geri çek" kaydı kapatır ve iade defterde görünür
+✓ 844x390 E4 34 gelen öneri: Kültür ekranı onar açar, 34.sü yanıtlanır; kutu ve Diplomasi Merkezi hepsini sayar
+✓ 844x390 E5 Ekonomi Defteri: ayrılmış pay satırı, Sözleşme süzgeci ve numaralı bağlantı kayda götürür
+✓ 844x390 E6 ekran gezinmesi Save8 / RNG değiştirmez; yükleme sonrası kutu ve kart aynı; yatay taşma ve sayfa hatası yok
+GEÇEN: 12 KALAN: 0
