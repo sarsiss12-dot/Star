@@ -1,0 +1,28 @@
+✓ 800×360 N outMap: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"✧\nMateryal yatakları","eylem":"strategicMapToggle"}
+✓ 800×360 N outEmp: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"⛏\nŞirketler","eylem":"firmOpen"}
+✓ 800×360 N çeşitleri: yan panel kapalı, kültür kapalı, adres çubuğu açılıp yükseklik 56 piksel azalınca (menü açıkken) ve arayüz %80 / %125 ölçekte son seçenek erişilir {"panelKapalı:outMap":15,"panelKapalı:outEmp":15,"kültürKapalı:outMap":15,"kültürKapalı:outEmp":13,"ölçek80:outMap":15,"ölçek80:outEmp":15,"ölçek125:outMap":15,"ölçek125:outEmp":15}
+✓ 800×360 N gelecek: Şirketler ve Banka + uzun etiket eklenince de hepsi erişilir (geçici test düğmeleri) {"n":18}
+✓ 800×360 K kültür: seçilebilir gelişmeler kart üretmez; menü düğmesinde ve kültür ekranında tek sayaç; tamamlanan gelişme kartı çıkar {"sayaç":6}
+✓ 800×360 Y1 gemi yokken: sistemde tek katalog, bir dokunuş işi sıraya alır, ödeme yok; hızlı ikinci dokunuş ikinci iş doğurmaz
+✓ 800×360 Y2 gemi üretilince iş kendiliğinden atanır; başka sistemde ikinci iş sıraya girer; "Bütün inşaat işleri"nden iptal ve yeniden emir; ikisi ardışık biter, bedel birer kez {"a":0,"b":0,"kalan":0,"para":500,"bedel":500}
+✓ 800×360 Y3 bilgi (i) gerçek rota / bedel / neden; kilitli yapılar tek düğmeyle neden göstererek açılır; İNŞ filosunun FİLO sayfasında kopya katalog yok; yatay taşma yok {"açık":9,"hepsi":45}
+✓ 800×360 Z sayfa hatası yok
+✓ 844×390 N outMap: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"✧\nMateryal yatakları","eylem":"strategicMapToggle"}
+✓ 844×390 N outEmp: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"⛏\nŞirketler","eylem":"firmOpen"}
+✓ 844×390 N çeşitleri: yan panel kapalı, kültür kapalı, adres çubuğu açılıp yükseklik 56 piksel azalınca (menü açıkken) ve arayüz %80 / %125 ölçekte son seçenek erişilir {"panelKapalı:outMap":15,"panelKapalı:outEmp":15,"kültürKapalı:outMap":15,"kültürKapalı:outEmp":13,"ölçek80:outMap":15,"ölçek80:outEmp":15,"ölçek125:outMap":15,"ölçek125:outEmp":15}
+✓ 844×390 N gelecek: Şirketler ve Banka + uzun etiket eklenince de hepsi erişilir (geçici test düğmeleri) {"n":18}
+✓ 844×390 K kültür: seçilebilir gelişmeler kart üretmez; menü düğmesinde ve kültür ekranında tek sayaç; tamamlanan gelişme kartı çıkar {"sayaç":6}
+✓ 844×390 Y1 gemi yokken: sistemde tek katalog, bir dokunuş işi sıraya alır, ödeme yok; hızlı ikinci dokunuş ikinci iş doğurmaz
+✓ 844×390 Y2 gemi üretilince iş kendiliğinden atanır; başka sistemde ikinci iş sıraya girer; "Bütün inşaat işleri"nden iptal ve yeniden emir; ikisi ardışık biter, bedel birer kez {"a":0,"b":0,"kalan":0,"para":500,"bedel":500}
+✓ 844×390 Y3 bilgi (i) gerçek rota / bedel / neden; kilitli yapılar tek düğmeyle neden göstererek açılır; İNŞ filosunun FİLO sayfasında kopya katalog yok; yatay taşma yok {"açık":9,"hepsi":45}
+✓ 844×390 Z sayfa hatası yok
+✓ 740×320 N outMap: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"✧\nMateryal yatakları","eylem":"strategicMapToggle"}
+✓ 740×320 N outEmp: parmakla kaydırılıp son seçenek gerçek dokunuşla açılır; taşma / kesik etiket yok; aç-kapa {"seçenek":15,"kaydırma":true,"son":"⛏\nŞirketler","eylem":"firmOpen"}
+✓ 740×320 N çeşitleri: yan panel kapalı, kültür kapalı, adres çubuğu açılıp yükseklik 56 piksel azalınca (menü açıkken) ve arayüz %80 / %125 ölçekte son seçenek erişilir {"panelKapalı:outMap":15,"panelKapalı:outEmp":15,"kültürKapalı:outMap":15,"kültürKapalı:outEmp":13,"ölçek80:outMap":15,"ölçek80:outEmp":15,"ölçek125:outMap":15,"ölçek125:outEmp":15}
+✓ 740×320 N gelecek: Şirketler ve Banka + uzun etiket eklenince de hepsi erişilir (geçici test düğmeleri) {"n":18}
+✓ 740×320 K kültür: seçilebilir gelişmeler kart üretmez; menü düğmesinde ve kültür ekranında tek sayaç; tamamlanan gelişme kartı çıkar {"sayaç":6}
+✓ 740×320 Y1 gemi yokken: sistemde tek katalog, bir dokunuş işi sıraya alır, ödeme yok; hızlı ikinci dokunuş ikinci iş doğurmaz
+✓ 740×320 Y2 gemi üretilince iş kendiliğinden atanır; başka sistemde ikinci iş sıraya girer; "Bütün inşaat işleri"nden iptal ve yeniden emir; ikisi ardışık biter, bedel birer kez {"a":0,"b":0,"kalan":0,"para":500,"bedel":500}
+✓ 740×320 Y3 bilgi (i) gerçek rota / bedel / neden; kilitli yapılar tek düğmeyle neden göstererek açılır; İNŞ filosunun FİLO sayfasında kopya katalog yok; yatay taşma yok {"açık":9,"hepsi":45}
+✓ 740×320 Z sayfa hatası yok
+GEÇEN: 27 KALAN: 0

@@ -1,0 +1,18 @@
+✓ Ş1 · izin hakkı ödenmiş ET2 iledir; tedarik hakkı aynen durur; ret ve şart hataları iz bırakmaz; olağan yabancı inşaat kapısı kapalı kalır
+✓ Ş2 · insan ev sahibi: başvuru ücreti ayırır, imza bir kez öder; ret, geri çekme, süre ve şart değişimi bir kez iade eder; eski ve yinelenen yanıt geçmez; onaydan önce ne şirket ne iş vardır
+✓ Ş3 · aynı saha: iki yatırımcının açık başvurusunda ilk geçerli imza kazanır, ötekinin ücreti bir kez döner; imzalı saha yeni başvuruya, olağan istasyona ve habitata kapalıdır; olağan istasyon da son cismi şirkete kapatır
+✓ Ş4 · ortak sıra: tek gemi olağan işi ve şirket işini art arda yapar, iki gemi paralel gider; bedel yalnız inşaat başlarken bir kez; tesis yatırımcının, sistem ve olağan yapı kaydı ev sahibinin kalır
+✓ Ş5 · gemi kaybı, elle yönlendirme, kesilen rota ve yetmeyen kaynak: iş ödemesiz bekler, nedeni yazılır; başlamış tesis gemisiz de sürer ve ikinci kez ödenmez
+✓ Ş6 · izin geçiş vermez: silahlı filo yine giremez, geçiş ve liman izinleri değişmez; yalnız o saha ve o tesis kurulabilir
+✓ Ş7 · savaş ve ambargo izni askıya alır (inşaat durur, gemi serbest kalır), bitince kaldığı yerden bedelsiz sürer; her geçiş bir kez bildirilir
+✓ Ş8 · fetih şirketi devretmez: başlamamış izin düşer, kurulu tesis yatırımcıda askıda kalır; yeni egemenle yeniden imza açar, eski izin yeni egemende geçmez; yatırımcının kendi fethi izni gereksiz kılar
+✓ Ş9 · kapanış: süre dolumu, iptal (önce / inşaatta / kurulu), saha yıkımı, ev sahibi ve yatırımcı elenmesi; ücret ve başlamış bedel dönmez, iş ve gemi serbest kalır, saha yeniden açılır
+✓ Ş10 · üretim önizlemesi: kurulu şirket empireIncome ve structBonus’a girmez; olağan istasyon ayrı hesaplanır
+✓ Ş11 · AI ev sahibi kendi sınırıyla karar verir: düşük ücret ve kötü ilişki reddedilir (bir iade), yeterli ücret imzalanır; insan ev sahibi yerine AI yanıt vermez
+  ↳ {"eskiSurum":["emps[0].culture.ops.t","emps[0].culture.rc","emps[0].culture.rc"]}
+✓ Ş12 · kayıt: bekleyen, imzalı, sıradaki, yoldaki, inşaattaki, askıdaki, kurulu ve kapanmış durum yükle → kaydet ile bayt bayt aynı ve aynı sonuca ilerler; bozuk kayıt reddedilir; eski sürüm açıkça reddeder
+✓ Ş13 · görünürlük: ev sahibi izin şartlarını, üçüncü devlet yalnız gördüğü inşaatı / tesisi görür; başvuru, ücret, süre ve gemi işi sızmaz; imza kamu haberi olmaz
+✓ Ş14 · Ekonomi Defteri: ayrılan ücret, ödeme ve inşaat bedeli aynı sözleşme numarasını taşır; toplam gerçek stok farkına eşit
+✓ Ş15 · imza kapsamı: şirket izni yalnız iki tarafa, günlüğe ve ekonomi geçmişine yazar; hata olursa hiçbir iz kalmaz
+✓ Ş16 · başvuru formu ulaşılamayan sahayı ücretten önce söyler; ulaşılan sahada uyarı yok, form dünyaya yazmaz
+GEÇEN: 16 KALAN: 0

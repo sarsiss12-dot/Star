@@ -25,7 +25,7 @@ const RemoteConstruction = {
     if(t.state==='building')this.free(f,t.system);else if(f&&t.state==='travel'&&this.tasks(f)[0]===t)f.path=f.mv?[f.mv.to]:[];
     this.finish(f,t,state,why);
   },
-  firmDone(e,u){this.firmEnd(e,u,'done','Tesis kuruldu; işletme henüz açık değil');},
+  firmDone(e,u){this.firmEnd(e,u,'done','Tesis kuruldu; ay sonunda uygun çalışma süresi işlenir');},
   firmDrop(e,u,why){const t=this.firmTask(e,u);this.firmEnd(e,u,'cancelled',why+(t?.state==='building'?'; ödenen bedel geri gelmez':'; kaynak harcanmadı'));},
   firmPause(e,u,why){const t=this.firmTask(e,u);if(t?.state==='building')this.firmEnd(e,u,'cancelled',why+'; gemi serbest, ödenmiş inşaat izin açılınca kaldığı yerden sürer');},
   known(e,s){return s&&(e.id===0?pSeen(s):s.seen.includes(e.id));},

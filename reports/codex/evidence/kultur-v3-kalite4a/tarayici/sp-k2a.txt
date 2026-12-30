@@ -1,0 +1,11 @@
+✓ 800x360 C1 çarpan seçici yalnız kültür açıkken; varsayılan 1×; yedi seçenek ≥44 px ve taşmasız; kültür kapanınca ayar silinir
+✓ 800x360 C2 oyunda çeyrek puan kaybolmaz ve virgülle okunur; ekran çarpanı söyler; üst çubuk sığar [0.25,1.5,4.5]
+✓ 800x360 C3 öneri ekranı: gönder, şartı değiştir, geri çek gerçek dokunuşla; onay düşer, düğmeler ≥44 px ve taşmasız; sonuç makbuzda
+✓ 800x360 C4 gelen öneri: değişen şart uyarısı; değişmeden önce çizilmiş düğme yeni şartı onaylamaz; güncel düğme imzalar
+✓ 800x360 C5 kayıt gidiş-dönüşü aynı; ekran açıp kapatmak Save8 ve RNG değiştirmez; sayfa hatası yok
+✓ 844x390 C1 çarpan seçici yalnız kültür açıkken; varsayılan 1×; yedi seçenek ≥44 px ve taşmasız; kültür kapanınca ayar silinir
+✓ 844x390 C2 oyunda çeyrek puan kaybolmaz ve virgülle okunur; ekran çarpanı söyler; üst çubuk sığar [0.25,1.5,4.5]
+✓ 844x390 C3 öneri ekranı: gönder, şartı değiştir, geri çek gerçek dokunuşla; onay düşer, düğmeler ≥44 px ve taşmasız; sonuç makbuzda
+✓ 844x390 C4 gelen öneri: değişen şart uyarısı; değişmeden önce çizilmiş düğme yeni şartı onaylamaz; güncel düğme imzalar
+✓ 844x390 C5 kayıt gidiş-dönüşü aynı; ekran açıp kapatmak Save8 ve RNG değiştirmez; sayfa hatası yok
+GEÇEN: 10 KALAN: 0

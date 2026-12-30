@@ -338,7 +338,27 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   const ev=await C.evaluate(()=>{const m=MP6Stars.S.mirror,s=JSON.stringify(m);return [Object.keys(m.emps[0].mpFirms[0]).sort().join(),/"firm":/.test(s),m.emps.slice(1).some(e=>e.mpFirms||e.culture)];});assert.deepEqual(ev,['b,by,end,k,m,r,s,st,u',false,false]);await sis(Hp());const uc=await Hp().evaluate(()=>document.querySelector('.firmSys')?.innerText||'');assert.match(uc,/İnşaatta/);assert.doesNotMatch(uc,/ücret|Kalan izin/);
   await Hp().evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});await wait(Hp(),()=>MP1Host.lastSave?.ok);const Q='JSON.stringify([G.emps[b].culture,RemoteConstruction.jobs(G.emps[b]),G.fleets.filter(f=>f.e===b&&f.building!==undefined).map(f=>f.id)])',once=await H(Q);await newRoom('KV16-yeni-oda');assert.equal(await H(Q),once);
   await Hp().evaluate(b=>{for(let i=0;i<260;i++){G.day+=1;RemoteConstruction.tick();stepFleets(1);cultureTick(1);}MP1Host.host.publish();},b);assert.deepEqual(await H('[cultureFirms(G.emps[b])[0].st,G.emps[b].res.min,RemoteConstruction.jobs(G.emps[b]).length]'),[2,m0-w.c.min,0]);await settle('KV16-h');
-  await temiz(C);await C.evaluate(()=>UI.openFirms());await wait(C,()=>/Kuruldu/.test(document.querySelector('.firmBox [data-foreign]')?.innerText||''));assert.match(await C.evaluate(()=>document.querySelector('.firmBox [data-foreign]').innerText),/alınan ücret/);await shot(C,'kv16-ev-sahibi');await temiz(B);await B.evaluate(()=>UI.openFirms());assert.match(await B.evaluate(()=>document.querySelector('.firmBox [data-firm]').innerText),/İşletme henüz açık değil/);await shot(B,'kv16-kuruldu');
+  await temiz(C);await C.evaluate(()=>UI.openFirms());await wait(C,()=>/Kuruldu/.test(document.querySelector('.firmBox [data-foreign]')?.innerText||''));assert.match(await C.evaluate(()=>document.querySelector('.firmBox [data-foreign]').innerText),/alınan ücret/);await shot(C,'kv16-ev-sahibi');await temiz(B);await B.evaluate(()=>UI.openFirms());assert.match(await B.evaluate(()=>document.querySelector('.firmBox [data-firm]').innerText),/Depoda bekliyor/);await shot(B,'kv16-kuruldu');
+  const flow=await Hp().evaluate(b=>{
+   const e=G.emps[b],w=cultureFirms(e)[0],host=G.emps[w.e];e.res.ene=100;
+   const next=Math.ceil(G.day/30)*30+30;
+   while(G.day<next-30){G.day+=.5;cultureTick(.5);}
+   const begin=[e.res.min,e.res.ene,host.res.min];
+   while(G.day<next){G.day+=.5;cultureTick(.5);}
+   cultureMonth();MP1Host.host.publish();return [w.prod.stock,e.res.min-begin[0],e.res.ene-begin[1],host.res.min-begin[2]];
+  },b);
+  assert.deepEqual(flow.slice(0,3),[33600,0,-2]);assert.ok(Math.abs(flow[3]-1.4)<1e-8);
+  await settle('KV16-üretim');await syncCheck('KV16-üretim');
+  assert.equal(await B.evaluate(()=>MP6Stars.S.mirror.emps[0].culture.ops.find(w=>w.t==='sirket').prod.stock),33600);
+  assert.equal(await C.evaluate(()=>MP6Stars.S.mirror.emps[0].mpFirms[0].receipt.share),8400);
+  await shot(B,'kv16-üretim');
+  const packed=await H(Q);
+  await Hp().evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});
+  await wait(Hp(),()=>MP1Host.lastSave?.ok);await newRoom('KV16-üretim-yeni-oda');
+  assert.equal(await H(Q),packed);
+  await temiz(B);await B.evaluate(()=>UI.openFirms());
+  assert.match(await B.evaluate(()=>document.querySelector('.firmBox [data-firm-production]')?.innerText||''),/5,6 \/ 21 Mineral/);
+
   await tap(B,'.firmBox [data-a="firmAsk"]');await tap(B,'.firmBox [data-a="firmClose"]');await wait(Hp(),b=>cultureFirms(G.emps[b]).length===0,b);await settle('KV16-i');assert.equal(await C.evaluate(()=>MP6Stars.S.mirror.emps[0].mpFirms||null),null);await syncCheck('KV16');M.sirket={kotu};return kotu;
  });
 };
