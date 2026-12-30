@@ -1,0 +1,10 @@
+✓ Ü1 · %20/%30, 7 brüt, Enerji gideri, yerel depo ve tek dönem
+✓ Ü2 · yarım ay, savaş/ambargo/abluka ve son gün kesintisi; işlenmemiş süreye bedel yok
+  ↳ {"partial":[16800,21000,4200,16800,1],"empty":0,"again":[16800,21000,4200,16800,1],"log":[[1,50400,42000,8400,33600,2,1.3999999999996362,98],[12,126000,10500,2100,8400,0.5,4.549999999999272,93.5],[24,126000,10500,2100,8400,0.5,4.549999999999272,93.5],[60,126000,10500,2100,8400,0.5,4.549999999999272,93.5]],"cap":126000,"status":"Yerel depo dolu"}
+✓ Ü3 · enerji ve kapasite kısmi, 60 dönem boyunca tek pay ve depo korunumu
+✓ Ü4 · yenilemede eski makbuz değişmez, fetih sonrası yeni rıza ve kendi sahasında sıfır yabancı pay
+✓ Ü5 · donmuş depo budanmaz, yeni şirket stok almaz, gerçek yıkım bir kez kayıp yazar
+✓ Ü6 · etkin ve donmuş Save8, yarım dönem devamı, bozuk stok/makbuz ve eski okuyucu
+✓ Ü7 · MP ayna yatırımcının deposunu yalnız ona, ev sahibinin makbuz payını ona verir; üçüncüde alan yok
+✓ Ü8 · iki şirket ve olağan istasyon ayrı, süre sonunda stok donuyor, elenme kaybı bir kez yazılıyor
+GEÇEN: 8 KALAN: 0

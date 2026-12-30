@@ -5199,7 +5199,7 @@ function cultureActor(e){ return cultureOn()&&!!e&&!e.dead&&!e.wild&&!e.crisisSi
 function cultureView(e){ return e?.culture||CULTURE_EMPTY; }        // salt okunur; devlete alan yazmaz
 function cultureState(e){ return e.culture||(e.culture={v:1,k:0,in:0,out:0,rev:0,grow:0,done:[],jobs:[],told:[],own:{},sites:[],work:[]}); }
 function cultureHas(e,id){ return cultureOn()&&cultureView(e).done.includes(id); }
-function cultureTick0(){ return Math.floor(G.day*2+1e-9); }          // yarım gün
+function cultureTick0(day=G.day){ return Math.floor(day*2+1e-9); }    // yarım gün
 /* Ödenmiş (benimsenen / benimsenmiş) düğümlerden türetilen kalıcı seçimler */
 function culturePaths(e){
  const st=cultureView(e),trees=[],specs={};
@@ -7144,10 +7144,10 @@ CULTURE_OPS.bastir={n:'Sinyal Bastır',did:'Sinyal bastırılıyor',d:'20 gün b
  opts:e=>[...new Set(G.fleets.filter(f=>f.e===e.id&&f.sys>=0&&cultureSilentShip(f)).map(f=>f.sys))].slice(0,16).map(s=>[G.sys[s].name,[s]]),
  why:(e,[s,o,y])=>!cultureBuilt(e,s,'izleme_dizi')?'Çalışan İzleme Dizisi yok':!cultureAlive(G.emps[o])||!e.war?.[o]?'Savaştığın bir devlet seç':!G.sys[y]||!G.fleets.some(f=>f.e===e.id&&f.sys===y&&cultureSilentShip(f))?'Sızma Geminin bulunduğu bir sistem seç':cultureArrayBusy(e),
  run(e,[s,o,y]){cultureOpAdd(e,{t:'bastir',s,y,e:o,left:20});}};
-/* ═══ KÜLTÜR-V3-KALİTE.3 — yabancı sistemde şirket (pilot) ═══
+/* ═══ KÜLTÜR-V3-KALİTE.3 / 4A — yabancı sistemde şirket ═══
    Tek tesis tipi: Şirket Madeni. Saha = (sistem, gök cismi); cisim Madencilik İstasyonunun kurulabildiği asteroit kuşağı ya da gaz / buz devidir.
-   Şirket yatırımcının culture.ops listesinde 'sirket' kaydıdır, yalnız imzadan sonra doğar. sys.built, sistem sahibi, structBonus ve gelir ona
-   bakmaz: bu aşamada üretim, pay, vergi ya da kargo YOKTUR (4A).
+   Şirket yatırımcının culture.ops listesinde 'sirket' kaydıdır, yalnız imzadan sonra doğar. Olağan yapı ve gelirden ayrı muhasebeleştirilir.
+   prod yerel Mineral stoku, yarım günlük çalışma ve son üretim makbuzunu tutar. Yükleme ve teslim 4B kapsamındadır.
      u kuruluş sözleşmesinin numarası (değişmez), i son yenileme sözleşmesi, e izni veren devlet, s / b saha, k tesis tipi, rev imzalanan şart no,
      m ödenen toplam izin ücreti (Etki), r imzalı ayni üretim payı (%), left kalan gün, st 0 inşaat bekliyor · 1 inşaatta · 2 kuruldu · 3 arşiv,
      tot / kal inşaat günü, c ödenen inşaat bedeli, h askı nedeni; arşivde w kapanış nedeni, d günü, left arşivin kalan günü.
@@ -7172,6 +7172,8 @@ const cultureFirmText=n=>(n/CULTURE_FIRM_WORK.scale).toLocaleString('tr-TR',{max
 function cultureFirmWork(e,w,now,dt){
  const p=w.prod;
  if(now<=0||p&&p.tick>=now)return;
+ const previous=cultureTick0(G.day-dt);
+ if(previous>=now)return;
  const room=cultureFirmCapacity()-(p?.stock||0);
  const sys=G.sys[w.s],allowed=!w.h&&!sys.cr&&!cultureOff(sys,CULTURE_FIRM.base);
  if(!allowed||room<cultureFirmYield(cultureFirmCut(e,w))){
@@ -7180,7 +7182,7 @@ function cultureFirmWork(e,w,now,dt){
  }
  const period=Math.floor((now-1)/CULTURE_FIRM_WORK.month),host=G.sys[w.s].owner,license=w.i??w.u;
  const start=period*CULTURE_FIRM_WORK.month;
- const work=Math.min(now-Math.max(start,p?.tick??start),Math.round(dt*2));
+ const work=now-Math.max(start,previous,p?.tick??start);
  if(work<=0)return;
  if(!p){w.k=CULTURE_FIRM_WORK.kind;w.prod={stock:0,tick:now,period,host,license,work};return;}
  const same=p.period===period&&p.host===host&&p.license===license;

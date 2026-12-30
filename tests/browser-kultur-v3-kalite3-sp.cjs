@@ -54,13 +54,17 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
     const e=G.p,w=cultureFirms(e)[0];e.res.ene=100;
     const next=Math.ceil(G.day/30)*30+30;
     while(G.day<next-30){G.day+=.5;cultureTick(.5);}
-    const begin=[e.res.min,e.res.ene,N.res.min];
-    while(G.day<next){G.day+=.5;cultureTick(.5);}
-    cultureMonth();sis(Y);const a=[w.prod.stock,e.res.min-begin[0],e.res.ene-begin[1],N.res.min-begin[2]];
-    document.querySelector('[data-firm-production]').scrollIntoView({block:'center'});return a;
+    const mark=EconomyLedger.state().next;
+    while(G.day<next){G.day+=.125;cultureTick(.125);}
+    monthTick();sis(Y);
+    const entries=o=>EconomyLedger.view(o).events.filter(t=>t.id>=mark&&t.kind==='company');
+    const investor=entries(e).find(t=>t.changes.ene),host=entries(N).find(t=>t.changes.min);
+    document.querySelector('.firmSys [data-firm-production]').scrollIntoView({block:'center'});
+    return {stock:w.prod.stock,investor:investor?.changes,host:host?.changes};
    });
-   assert.deepEqual(flow.slice(0,3),[33600,0,-2]);assert.ok(Math.abs(flow[3]-1.4)<1e-8);
-   assert.match(await txt('[data-firm-production]'),/5,6 \/ 21 Mineral/);await shot('uretim');
+   assert.equal(flow.stock,33600);assert.equal(Object.hasOwn(flow.investor,'min'),false);
+   assert.ok(Math.abs(flow.investor.ene+2)<1e-8);assert.ok(Math.abs(flow.host.min-1.4)<1e-8);
+   assert.match(await txt('.firmSys [data-firm-production]'),/5,6 \/ 21 Mineral/);await shot('uretim');
    await page.evaluate(()=>{UI.act('closeDiplo');FirmMap.at=0;View.cam.z=Math.max(View.cam.z,.6);View.panTo(Y.x,Y.y);});await page.waitForTimeout(900);assert.ok(await page.evaluate(()=>FirmMap.drawn)>=1);await shot('harita');});
   await test(view+' Ş4 ev sahibi: yabancı yatırımcının başvurusu Gelen Kutusu ve Şirketler ekranında; ret bir kez iade eder, kabul ücreti bir kez getirir; topraktaki tesis yabancı mülkiyetle görünür, yönetim düğmesi yok',async()=>{
    const once=await page.evaluate(()=>{N.ai=false;go(N,'ET2');window.iste=(m)=>{const r=cultureCommand(N,'sirket_izin',[G.p.home,HB,m,20,5]);if(!r.ok)throw Error(r.why);DiplomaticInbox.sync();UI.openFirms();return cultureOps(N,'sirket_izin')[0].u;};const e=[G.p.res.etk,N.res.etk];iste(40);return e;});
@@ -69,12 +73,16 @@ async function test(name,fn){try{const r=await fn();pass++;console.log('✓ '+na
    await page.evaluate(()=>{for(let i=0;i<5&&!document.getElementById('modal').classList.contains('hidden');i++)UI.closeModal();newFleet(N,G.p.home,[{c:'ins',h:1}],'Yabancı');cultureCommand(N,'sirket_kur',[cultureFirms(N)[0].u]);gun(260);UI.openFirms();});const c=await txt('.firmBox [data-foreign]');assert.match(c,/Kuruldu/);assert.match(c,/alınan ücret/);assert.equal(await page.locator('.firmBox [data-foreign] .abtn').count(),0);await page.evaluate(()=>document.querySelector('.firmBox [data-foreign]').scrollIntoView({block:'center'}));await shot('ev-sahibi');});
   await test(view+' Ş5 savaş askısı ve kapatma: neden yazılır; kapatma iki dokunuş ister, geri gelmeyen tutar gösterilir, arşive düşer; son seçenek ekranda; dokunma hatası, taşma ve sayfa hatası yok',async()=>{
    await page.evaluate(()=>{G.p.war[N.id]=N.war[G.p.id]=true;gun(1);UI.openFirms();});assert.match(await txt('.firmBox [data-firm]'),/Askıda/);await shot('aski');await page.evaluate(()=>{G.p.war[N.id]=N.war[G.p.id]=false;gun(1);UI.openFirms();});
-   await page.evaluate(()=>{
+   const depot=await page.evaluate(()=>{
     const e=G.p,w=cultureFirms(e)[0],last=Math.ceil(G.day/30)*30+5*30;e.res.ene=100;
-    while(G.day<last){G.day+=.5;cultureTick(.5);if(G.day%30===0)cultureMonth();}
+    while(G.day<last){
+     const month=Math.floor(G.day/30);G.day+=.5;cultureTick(.5);
+     if(Math.floor(G.day/30)>month)cultureMonth();
+    }
     w.left=359;UI.openFirms();document.querySelector('.firmBox [data-firm-production]').scrollIntoView({block:'center'});
-   });assert.match(await txt('.firmBox [data-firm-production]'),/Yerel depo dolu/);await shot('dolu');
-   const filled=await page.evaluate(()=>cultureFirms(G.p)[0].prod.stock);assert.equal(filled,126000);
+    return {stock:w.prod.stock,status:cultureFirmStatus(e,w)};
+   });assert.deepEqual(depot,{stock:126000,status:'Yerel depo dolu'});
+   assert.match(await txt('.firmBox [data-firm-production]'),/Yerel depo dolu/);await shot('dolu');
    await tap('.firmBox [data-firm] [data-a="firmSite"]');await tap('[data-a="firmTerm"][data-x="m:40"]');
    await tap('[data-a="firmTerm"][data-x="r:30"]');await tap('[data-a="firmSend"]');
    assert.match(await txt('[data-apply]'),/%30/);

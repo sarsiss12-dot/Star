@@ -17,10 +17,11 @@ function works(cut=20) {
       return u;
     }
     var U=install(${cut});
-    function days4(n,close=true){
-      for(let i=0;i<n*2;i++){
-        G.day+=.5;cultureTick(.5);
-        if(close&&G.day%30===0)cultureMonth();
+    function days4(n,close=true,denominator=2){
+      for(let i=0;i<n*denominator;i++){
+        const month=Math.floor(G.day/30),dt=1/denominator;
+        G.day+=dt;cultureTick(dt);
+        if(close&&Math.floor(G.day/30)>month)cultureMonth();
       }
     }
     function boundary(){const n=Math.ceil(G.day/30)*30;days4(n-G.day,false);fir(U).prod.work=0;}
@@ -34,7 +35,7 @@ S.test('Ü1 · %20/%30, 7 brüt, Enerji gideri, yerel depo ve tek dönem',()=>{
   for(const cut of [20,30]){
     const h=works(cut);
     const r=J(h,`(()=>{boundary();const z=[E.res.min,A.res.min,E.res.ene,RND_STATE];EconomyLedger.sync();
-      days4(30);const a=result(),n=G.economyHistory.next;cultureMonth();
+      days4(30,true,${cut===20?16:2});const a=result(),n=G.economyHistory.next;cultureMonth();
       const out={flow:a,stock:[E.res.min-z[0],A.res.min-z[1],E.res.ene-z[2]],again:G.economyHistory.next===n,
        rng:RND_STATE===z[3],ledger:[E,A].map(o=>EconomyLedger.view(o).events.filter(x=>x.kind==='company').map(x=>x.changes))};
       const before=JSON.stringify([E.res,A.res,fir(U).prod]);empireIncome(E);UI.firmHtml();out.read=before===JSON.stringify([E.res,A.res,fir(U).prod]);return out;})()`);
@@ -102,10 +103,21 @@ S.test('Ü6 · etkin ve donmuş Save8, yarım dönem devamı, bozuk stok/makbuz 
     const root=path.resolve(process.env.STARS_CONTROL_ROOT),base=runtime({root});
     base.sb.T=h.run('serialize()');
     assert.equal(base.run('deserialize(T)'),false);
-    const legacy=firma();legacy.run('var U=kurulu();');
-    const d=JSON.parse(legacy.run('serialize()')); for(const e of d.emps)for(const w of e.culture?.ops||[])if(w.t==='sirket'){w.k='maden';delete w.prod;}
-    assert.equal(legacy.run('deserialize('+JSON.stringify(JSON.stringify(d))+')'),true);
-    assert.equal(legacy.run("cultureFirms(G.p)[0].prod"),undefined);
+    const legacy=require(path.join(root,'tests/helpers/kultur-v3-kalite3-fixture.js')).firma();
+    legacy.run('var U=kurulu()');
+    const updated=runtime();
+    const s=legacy.run('serialize()');updated.sb.S=base.sb.S=s;
+    assert.equal(base.run('deserialize(S)'),true);
+    assert.equal(updated.run('deserialize(S)'),true);
+    // Eski okuyucunun kendi yükleme normalizasyonu da kontrol kolunda çalışır.
+    assert.equal(updated.run('serialize()'),base.run('serialize()'));
+    assert.equal(updated.run('cultureFirms(G.p)[0].prod'),undefined);
+    const first=J(updated,`(()=>{const e=G.p,w=cultureFirms(e)[0],host=G.emps[w.e],start=host.res.min;
+     const next=Math.floor(G.day/30+1)*30;
+     while(G.day<next){G.day+=.5;cultureTick(.5);}
+     cultureMonth();return [w.prod.stock,host.res.min-start,w.prod.last.ticks];})()`);
+    assert.ok(first[0]>0&&first[0]<33600);
+    assert.ok(first[1]>0&&first[1]<1.4&&first[2]<60);
   }
 });
 
@@ -114,9 +126,35 @@ S.test('Ü7 · MP ayna yatırımcının deposunu yalnız ona, ev sahibinin makbu
   const r=J(h,`(()=>{boundary();days4(30);const m=i=>StarsMirror.build(i,{cosmeticSeed:1,log:[],news:[]});
    const B=m(1),C=m(2),A=m(0),own=A.emps[0].culture.ops.find(w=>w.u===U);
    const row=B.emps[0].mpFirms.find(w=>w.u===U);
-   return {owned:own.prod.stock,receipt:row.receipt,private:row.prod??null,
+   return {owned:own.prod.stock,id:own.prod.last.id,receipt:row.receipt,private:row.prod??null,
     other:C.emps[0].mpFirms?.some(x=>x.receipt||x.prod||x.m!==undefined)||false,
     issue:cultureEnvelopeIssue(B)};})()`);
-  assert.equal(r.owned,33600);assert.equal(r.receipt.share,8400);assert.equal(r.private,null);assert.equal(r.other,false);assert.equal(r.issue,null);
+  assert.equal(r.owned,33600);assert.equal(r.receipt.share,8400);assert.equal(r.receipt.id,r.id);assert.equal(r.private,null);assert.equal(r.other,false);assert.equal(r.issue,null);
+});
+
+S.test('Ü8 · iki şirket ve olağan istasyon ayrı, süre sonunda stok donuyor, elenme kaybı bir kez yazılıyor',()=>{
+  const h=works();
+  const r=J(h,`(()=>{
+    const v=install(30,X2),a=fir(U),b=fir(v);
+    S3.planets.push({...S3.planets[X],i:S3.planets.length});
+    S3.built={...(S3.built||{}),[K]:1};rebuildStructIndex();
+    boundary();if(b.prod)b.prod.work=0;
+    const mineral=A.res.min,energy=E.res.ene,normal=JSON.stringify(structBonus(A));
+    days4(30);const flow=[a.prod.stock,b.prod.stock,A.res.min-mineral,E.res.ene-energy];
+    const same=normal===JSON.stringify(structBonus(A));
+    a.left=.5;days4(1);const expired=[a.st,a.w,a.prod.stock];
+    const last=b.prod.last.id;E.dead=true;days4(1);days4(1);
+    const losses=EconomyLedger.view(E).events.filter(w=>w.label==='Şirket stoku kaybı').length;
+    return {flow,same,expired,last:b.prod.last.id===last,losses,
+      lost:[a.prod.lost,b.prod.lost],sites:[cultureFirmAt(3,X),cultureFirmAt(3,X2)]};
+  })()`);
+  assert.deepEqual(r.flow.slice(0,2),[33600,29400]);
+  assert.ok(Math.abs(r.flow[2]-3.5)<1e-9);
+  assert.equal(r.flow[3],-4);
+  assert.deepEqual(r.expired,[3,'sure',33600]);
+  assert.ok(r.same&&r.last);
+  assert.equal(r.losses,2);
+  assert.deepEqual(r.lost,[33600,29400]);
+  assert.deepEqual(r.sites,[null,null]);
 });
 S.end();
