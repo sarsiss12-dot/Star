@@ -1,0 +1,16 @@
+✓ 800x360 Ş1 menü: soldaki Şirketler düğmesi kaydırmalı listede, dokunulur ve ekranı açar; ET2 yokken neden yazılır, sistem panelinde de aynı kilit; olağan katalog yabancı sistemde kapalı
+✓ 800x360 Ş2 başvuru: sistem panelinden saha, şart seçimi, ayrılan ücret; AI düşük ücreti reddeder (tam iade), şart değişince yeterli ücreti imzalar; defterde numaralı satır
+✓ 800x360 Ş3 yapım: gemi yokken iş sıraya girer, iptal edilir; gemi kendiliğinden gider, bedel başlarken bir kez düşer; tesis tamamlanır, üretim yalnız ay kapanışında yazılır, haritada simge çizilir
+✓ 800x360 Ş4 ev sahibi: yabancı yatırımcının başvurusu Gelen Kutusu ve Şirketler ekranında; ret bir kez iade eder, kabul ücreti bir kez getirir; topraktaki tesis yabancı mülkiyetle görünür, yönetim düğmesi yok
+✓ 800x360 Ş5 savaş askısı ve kapatma: neden yazılır; kapatma iki dokunuş ister, geri gelmeyen tutar gösterilir, arşive düşer; son seçenek ekranda; dokunma hatası, taşma ve sayfa hatası yok
+✓ 844x390 Ş1 menü: soldaki Şirketler düğmesi kaydırmalı listede, dokunulur ve ekranı açar; ET2 yokken neden yazılır, sistem panelinde de aynı kilit; olağan katalog yabancı sistemde kapalı
+✓ 844x390 Ş2 başvuru: sistem panelinden saha, şart seçimi, ayrılan ücret; AI düşük ücreti reddeder (tam iade), şart değişince yeterli ücreti imzalar; defterde numaralı satır
+✓ 844x390 Ş3 yapım: gemi yokken iş sıraya girer, iptal edilir; gemi kendiliğinden gider, bedel başlarken bir kez düşer; tesis tamamlanır, üretim yalnız ay kapanışında yazılır, haritada simge çizilir
+✓ 844x390 Ş4 ev sahibi: yabancı yatırımcının başvurusu Gelen Kutusu ve Şirketler ekranında; ret bir kez iade eder, kabul ücreti bir kez getirir; topraktaki tesis yabancı mülkiyetle görünür, yönetim düğmesi yok
+✓ 844x390 Ş5 savaş askısı ve kapatma: neden yazılır; kapatma iki dokunuş ister, geri gelmeyen tutar gösterilir, arşive düşer; son seçenek ekranda; dokunma hatası, taşma ve sayfa hatası yok
+✓ 740x320 Ş1 menü: soldaki Şirketler düğmesi kaydırmalı listede, dokunulur ve ekranı açar; ET2 yokken neden yazılır, sistem panelinde de aynı kilit; olağan katalog yabancı sistemde kapalı
+✓ 740x320 Ş2 başvuru: sistem panelinden saha, şart seçimi, ayrılan ücret; AI düşük ücreti reddeder (tam iade), şart değişince yeterli ücreti imzalar; defterde numaralı satır
+✓ 740x320 Ş3 yapım: gemi yokken iş sıraya girer, iptal edilir; gemi kendiliğinden gider, bedel başlarken bir kez düşer; tesis tamamlanır, üretim yalnız ay kapanışında yazılır, haritada simge çizilir
+✓ 740x320 Ş4 ev sahibi: yabancı yatırımcının başvurusu Gelen Kutusu ve Şirketler ekranında; ret bir kez iade eder, kabul ücreti bir kez getirir; topraktaki tesis yabancı mülkiyetle görünür, yönetim düğmesi yok
+✓ 740x320 Ş5 savaş askısı ve kapatma: neden yazılır; kapatma iki dokunuş ister, geri gelmeyen tutar gösterilir, arşive düşer; son seçenek ekranda; dokunma hatası, taşma ve sayfa hatası yok
+GEÇEN: 15 KALAN: 0

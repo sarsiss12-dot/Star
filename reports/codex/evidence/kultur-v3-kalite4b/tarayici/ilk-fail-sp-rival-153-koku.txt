@@ -1,0 +1,48 @@
+PASS 390x844 Rakip Doktrinler: Az → 5–6 → sabit sayı → AI sayısını düşür → Doğal; klavye yok, sınırlar her dokunuşta geçerli
+PASS 390x844 seçim kurulum sonucuna yansır: 8 AI, 5–6 → oyunda militarist+kriminal+arındırıcı toplamı 5–6; 0,05× çarpan dokunarak seçilir
+PASS 800x360 Rakip Doktrinler: Az → 5–6 → sabit sayı → AI sayısını düşür → Doğal; klavye yok, sınırlar her dokunuşta geçerli
+PASS Büyük bölge armaları: KATMANLAR anahtarı; aynı kamerada kapalı/açık görüntü; arma kendi bölgesinin içinde, ⅔ genişlik; tercih cihazda saklanır
+PASS Büyük arma tercihi yeniden yüklemede geri gelir; %0 opaklık iki kipte de görünürlüğü kapatır
+FAIL Gerçek düğmelerle ittifaksız kuruluş: iki AI kurucu seç → KURULUŞ DAVETLERİNİ GÖNDER → SON KURULUŞ ONAYI; ittifaklar federasyonla birlikte
+locator.tap: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="fedFoundSelect"][data-x="1"]').first()[22m
+[2m    - locator resolved to <button data-x="1" class="abtn " aria-pressed="false" data-a="fedFoundSelect" data-fed-help="Kuruluş davetinin kurucu kadrosunu düzenler." aria-description="Kuruluş davetinin kurucu kadrosunu düzenler.">☐ Qiraror Ordusu</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="" id="modal">…</div> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="" id="modal">…</div> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <div class="" id="modal">…</div> intercepts pointer events[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+
+    at tap (/tmp/claude-0/s/356252736442/scratchpad/k4b/k153/tests/browser-rival-blocs0.cjs:58:84)
+    at async /tmp/claude-0/s/356252736442/scratchpad/k4b/k153/tests/browser-rival-blocs0.cjs:85:206
+    at async test (/tmp/claude-0/s/356252736442/scratchpad/k4b/k153/tests/browser-rival-blocs0.cjs:13:42)
+    at async run (/tmp/claude-0/s/356252736442/scratchpad/k4b/k153/tests/browser-rival-blocs0.cjs:80:7)
+FAIL Gerçek düğmelerle ittifaksız üye daveti: Diplomasi → Federasyonuma Davet Et → oy kartında EVET → AI kabul → üyelik + ittifaklar
+page.evaluate: TypeError: Cannot set properties of null (setting 'nextVote')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /tmp/claude-0/s/356252736442/scratchpad/k4b/k153/tests/browser-rival-blocs0.cjs:95:33
+    at test (/tmp/claude-0/s/356252736442/scratchpad/k4b/k153/tests/browser-rival-blocs0.cjs:13:48)
+    at run (/tmp/claude-0/s/356252736442/scratchpad/k4b/k153/tests/browser-rival-blocs0.cjs:94:13)
+PASS Koloni panelinden otomatik inşaat: gemi seçmeden yapı düğmesi → en erken varacak boş İNŞ atanır; panelde gemi / tahmini varış / maliyet
+PASS 500 sistem / 16 AI: büyük arma yerleşimi bir kez hesaplanır, kare başına çizim maliyeti ölçülür (kapalı / açık)
+GEÇEN: 7 KALAN: 2

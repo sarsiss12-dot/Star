@@ -406,7 +406,7 @@ function aiProtection(e,lord){
 function aiConstructionCommitment(e){
  const out={};if(typeof RemoteConstruction==='undefined'||!G.construction)return out;
  for(const tasks of Object.values(G.construction.queues))for(const t of tasks)
-  if(t.empire===e.id&&t.state!=='building')for(const [r,v]of Object.entries(structCost(e,t.key)))out[r]=(out[r]||0)+v;
+  if(t.empire===e.id&&t.state!=='building')for(const [r,v]of Object.entries(RemoteConstruction.cost(e,t.key,t.firm)))out[r]=(out[r]||0)+v;
  return out;
 }
 /* PERF.2 A: okuma-yalnız AI değerlendirme penceresi. Aşağıdaki işlevlerin en dış çağrısı süresince

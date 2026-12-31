@@ -6,7 +6,7 @@
 
 | Karar | Plandaki yeri |
 |---|---|
-| AI kültür seçimi erkene alındı | Faz 10, 1'in hemen ardına taşındı: **sıradaki faz** |
+| AI kültür seçimi erkene alındı | Faz 10, 1'in hemen ardına taşındı (uygulandı) |
 | Diplomasi, endüstri, inşaat ve istihbarat güçlendirilecek | 7A/7B, 3–6 ve 8A/8B, 9 |
 | İnşaatın her gelişmesi fiziksel yapı ya da yeni inşaat seçeneği açar | 8A/8B kabul koşulu: yalnız çarpan veren düğüm kabul edilmez |
 | Egzotik Bilim özel materyaller kapalıyken de oynanır | 8B'de iki tarif (özel materyal açık / kapalı); BE1–3 kapalı dünyada da işlevsel olmalı. Bugün kapalı dünyada 60/92, BE1–3 kilitli |
@@ -24,18 +24,27 @@
 | 3 | 2B · Bildirim, muhasebe ve yetki görünümleri | Uygulandı: [KÜLTÜR-V3-KALİTE.2B](KULTUR-V3-KALITE2B-SONUC.md) |
 | 4 | 3 · Yabancı sistemlerde şirket kurma (izin, saha ayırma, gerçek gemi) | Uygulandı: [KÜLTÜR-V3-KALİTE.3](KULTUR-V3-KALITE3-SONUC.md). Tek pilot tesis Şirket Madeni; üretim ve pay kapalı |
 | 4 | 4A · Şirket üretimi, ayni pay, işletme gideri ve yerel depo | Teknik uygulama tamam; KISMEN saha/gerçek teslim. [KALİTE.4A](KULTUR-V3-KALITE4A-SONUC.md), [#153](https://github.com/sarsiss12-dot/Star/pull/153) (#152 devamı) |
-| **4 — Sırada** | **4B · Gerçek yükleme, konvoy, donmuş depo tasfiyesi ve şirket ekonomisi kabulü** | Bekliyor. [Devir sözleşmesi](KULTUR-V3-KALITE4A-SONUC.md#6-4b-devir-sözleşmesi). Gerçek net getiri ve teslim/korunum kabulünden sonra 5 banka, 6 temerrüt |
-| 5 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
-| 6 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
+| 4 | 4B · Yükleme izni, gerçek konvoyla teslim, otomatik sevkiyat, donmuş depo tasfiyesi | Teknik uygulama tamam; KISMEN (doğal oyun kârlılığı ve saha açık). [KALİTE.4B](KULTUR-V3-KALITE4B-SONUC.md), [#154](https://github.com/sarsiss12-dot/Star/pull/154) |
+| **5 — Sırada** | **5 · Galaktik Banka ve teslimli kredi**, ardından 6 · temerrüt, teminat, kamulaştırma | Bekliyor, başlamadı. [4B devri](KULTUR-V3-KALITE4B-SONUC.md#9-sonraki-faza-devir) |
+| 6 | 7A/7B diplomasi, 8A/8B inşaat ve sanayi (Egzotik iki tarif), 9 istihbarat | Bekliyor |
+| 7 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
 | Son | 14 · Sentezler | Bekliyor |
 
-**30 Aralık 2026 inceleme notu:** kanonik #153 uygulama HEAD `ff6f919f8a721925202a25912c5fc517e14d5060`; #152'yi içerir, ayrı birleştirme yapılmamalı. 7.778 Node PASS / 104 önceki FAIL, yeni FAIL yok; yerel KV16 ve kültür MP 15/0, şirket Chromium 15/0, kapalı ve kullanılmayan dünyalar bayt eşit. Fiziksel cihaz/gerçek ağ/Render kabulü açık; yayın yok. İnceleme rapor ve depodaki ham kanıtlar üzerinden, bağımsız yeniden koşu değil.
+**30 Aralık 2026 tarihsel 4A inceleme notu:** #153 uygulama HEAD `ff6f919f8a721925202a25912c5fc517e14d5060`; #152'yi içerir, ayrı birleştirme yapılmamalı. 7.778 Node PASS / 104 önceki FAIL, yeni FAIL yok; yerel KV16 ve kültür MP 15/0, şirket Chromium 15/0, kapalı ve kullanılmayan dünyalar bayt eşit. Fiziksel cihaz/gerçek ağ/Render kabulü açık; yayın yok. İnceleme rapor ve depodaki ham kanıtlar üzerinden, bağımsız yeniden koşu değil.
 
-**4B kabul öncelikleri (yol planı, görev promptu değil):**
+**4B sonucu (30 Aralık 2026):** aşağıdaki öncelikler uygulandı. 5 yıllık %20 anlaşma güvenli kısa rotada 60 ayda +41,7 Enerji değeri (Etki sayılırsa +6,7) kazandırır; #153 bedeliyle −128,5'ti. Ölçüm kontrollü dünyadadır; AI şirket kurmadığı için doğal oyun kârlılığı faz 11 ve 13'e açık kalır.
+
+**31 Aralık 2026 inceleme ve güncel kabul kapısı:** [#154](https://github.com/sarsiss12-dot/Star/pull/154), `codex/stars-kultur-v3-kalite4b`, test edilen uygulama HEAD `970e66f00ea5511a576daf6411ed46bfab15bf55`. Teknik kabul KISMEN saha/denge: Node 7.804 PASS, 104 eski FAIL; Chromium 19 eski FAIL, 26 koşu, KV17 ve kültür MP 16/0. 7 kullanılmayan/kapalı dünyada Save8/RNG eşit. İnceleme ham günlüklerin okunmasıdır, bağımsız yeniden koşu değil. #153 kayıtlarını okur; sevkiyatlı #154 kaydı #153'te açılmaz, sevkiyat öncesi yedek gerekir. Fiziksel Android, LAN/WAN, Render ve özel kayıtlar NOT RUN. Kullanıcı bildirimine göre Render #153'te; bu incelemede dağıtım yapılmadı.
+
+- Faz 5 pilotu sırada kalır. Kredi ve geri ödeme için 2A/2B rıza, revizyon ve makbuz ile 4B fiziksel yük teslim yolu ortak kullanılmalı; yeni paralel konvoy motoru veya gereksiz günlük tarama eklenmemeli. Alacak ancak gerçek teslimle doğar; bankada gerçek harcanabilir kaynak, ayrı rezerv ve tek ödeme/teslim muhasebesi. Şirket depo teminatı değerlendirilirken yalnız serbest `prod.stock` adaydır; `w.sv.r` ve `air` hariç, yabancı depoyu ana stok veya doğrudan tahsil edilebilir nakit sayma; gerçek teminat/tasfiye faz 6. Bildirim ve kolay banka erişimi, farklı kaynaklarla geri ödeme, isteğe bağlı indirim ve vade uzatma korunur; 90 günlük temerrüt ve savaş gerekçesi faz 6'da.
+- 19 şirketli 500 sistemde günlük p95 +%1,3; 192 şirkette +%34,4 (66,91 ms), ay eşli +%3,3 ve ay p95 +%9,5. Şirketsiz ilk +%14,4 aylık p95 sonraki iki koşuda tekrarlanmadı (+%2,1/−%3,6). Faz 5'te ortak motorun şirket + kredi karma yükü ölçülür, olağan kapalı/kullanılmayan dünyada +%5 p95 hedefi korunur. Faz 11'de AI şirket yatırımı ve yoğun otomatik kredi açılmadan gerekli dar performans düzeltmesi ve stres tekrarı zorunlu: yükleme yığılması/rota aramalarını profille, gerekiyorsa deterministik zamanlama/ortak rota tekrar kullanımı ile azalt; gerçek teslim, hak ve miktar korunumu ile aynı yükte ölç. Ekonomiyi yapay olarak kapatarak kabul yok.
+- Doğal yatırım kârlılığı ve geçici şirket bedelleri faz 11/13'te 60/120 ay, yerli istasyon/ithalat ve farklı risk/ücret/rotalarla tekrar kabul edilecek. 5 yıllık kâr çok dar; şu an nihai fiyat/buff kararı yok.
+
+**4B kabul öncelikleri (4B başlamadan yazılan kayıt):**
 - 4A'nın `prod.stock/total/last` sözleşmesine göre yük rezervi, fiziksel yükleme, yolda ürün, teslim ve kayıp korunumunu tek kimlikle tut; ayrı liman/yükleme rızası ve normal geçiş kapıları. Donmuş şirket stokları yeni üretim veya otomatik mülkiyet devri olmaksızın yasal çıkışla çözülür. Düzenli/otomatik sevkiyatla kullanıcının her depo dolumunu elle yönetmesi önlenmeli; mevcut konvoy otomasyonu ve rota güvenliği esas.
 - 7 Mineral/ay, 2 Enerji, %20/%30, 21 depo geçici. Bugün yatırımcı teslimi 0, ana stok geliri yok. Gider/taşıma/izin/risk hesaba katılmadan nominal 75/90 ay başa baş; 5 yıl bu taban fiyat senaryosunda yetmiyor. 4B'de gerçek teslimli 12/24/60 (gerekirse 120) ay kârlılık, yerli istasyon/ithalat ve farklı rota/izin/riski karşılaştır; değerlerin veya sözleşme süresinin dengesi kanıtla yeniden değerlendirilsin. Karşılıklı yarar ve harcanan kültür puanına değer rol; garantili kazanç değil. AI ev sahibinin değerlemesi gerçekleşebilir sevkiyat üzerinden; AI yatırım girişimi faz 11.
 - 0–20 şirket olağan ay/adım p95 hedefi geçti; yaklaşık 200 sentetik şirkette 500 sistem günlük p95 +%9,7. Ham `perf/ozet-500.json` şirketsiz misafir ayna p95 +%6,9 da gösteriyor; gürültü ve tekrar ile yeniden ayır. 4B yoğun konvoy ve ağ maliyeti ölçümü; faz 11'den önce doğal yoğunluk/performans kabulü. #151 eski +%6,7 yoğunluk bulgusu #153'ün 30 örneğinde +%1,3; yeni yoğun günlük adım açık riski ayrı.
-- Banka ve temerrüt öncesinde en az bir tam teslim/kayıp/iptal/kapanış, SP/yerel MP ve Save8 korunum döngüsü teknik kabulü. Fiziksel saha ayrıca açık tutulur. 4B henüz başlatılmadı.
+- Banka ve temerrüt öncesinde en az bir tam teslim/kayıp/iptal/kapanış, SP/yerel MP ve Save8 korunum döngüsü teknik kabulü. Fiziksel saha ayrıca açık tutulur. Bu teknik döngü 4B'de geçti.
 
 Sıraya bağlı olmayan açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması (faz 11), kültür yeteneklerinin ekonomik verimliliği (faz 13 öncesi ölçüm).
 
@@ -45,8 +54,8 @@ flowchart TD
   B --> K[10 · AI doğal kültür seçimi ve ilerlemesi · bitti]
   K --> C[2 · Teklif, işlem ve yetki altyapısı · bitti]
   C --> D[3 · Yabancı sistemde şirket kurma · bitti]
-  D --> E[4 · Fiziksel şirket üretimi ve konvoy · 4B sırada]
-  C --> F[5 · Banka ve teslimli kredi]
+  D --> E[4 · Fiziksel şirket üretimi ve konvoy · bitti]
+  C --> F[5 · Banka ve teslimli kredi · sırada]
   E --> F
   F --> G[6 · 90 günlük temerrüt, teminat, savaş gerekçesi, sigorta]
   C --> H[7 · Diplomatik masalar, garanti ve yaptırım]

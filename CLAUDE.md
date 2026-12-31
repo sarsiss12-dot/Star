@@ -2,7 +2,16 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
-## Son teslim — KÜLTÜR-V3-KALİTE.4A (sb1 kimliği, yayın yok; 30 Aralık 2026)
+## Son teslim — KÜLTÜR-V3-KALİTE.4B (sb1 kimliği, yayın yok; 30 Aralık 2026)
+
+- Ayrıntı `reports/codex/KULTUR-V3-KALITE4B-SONUC.md` (§9 devir). Dal `codex/stars-kultur-v3-kalite4b`, taslak PR [#154](https://github.com/sarsiss12-dot/Star/pull/154), #153 dalına.
+- `economy.js` "KÜLTÜR-V3-KALİTE.4B" bloğu: `w.sv` (`z` yükleme izni, `r` rezerv, `air`, `del`, `son`, `why/at`), `w.k='maden4b'`; değişmez `prod.total = stock + r.v + air + del + lost`. Tek yükleme kapısı `cultureFirmGate`, hak `cultureFirmRight`, günlük `cultureFirmShipTick` (deneme arası 10 gün). İzin tablosu `sirket_yukleme [c,h,m,a,y]`; emirler `sirket_sevkiyat / gonder / sevk_iptal / portal / hepsi`; yeni MP komutu yok.
+- Şirket konvoyu `Commerce.firmDispatch`: `firma:[şirket, sevk]`, `contract:0`, `e===to`. Konvoy listesini tarayan yeni kod `v.firma`'yı ayırmalı. Kayıt yüklemede `cultureFirmCargoIssue` konvoyla şirketi karşılaştırır; sevkiyatlı kayıt #153'te açık ret.
+- Şirket inşaat bedeli `CULTURE_FIRM.cost=.6` (geçici); iş bedelini okuyan kod `RemoteConstruction.cost(e,key,firm)` kullanır. Ekranda rota hesabı `aiWithPreservedPowerCache` içinde (yoksa Save8 önbelleği ısınır).
+- `Commerce.attack` defter sarmalıdır (her çağrı bütün stokları kopyalar): çok kez çağıran tarama önce `Commerce.raidable(v,f)` sormalı.
+- Test: `STARS_CONTROL_ROOT=<9d2488f4> node tests/kultur_v3_kalite4b_test.js` (20), `_mp_test.js` (6), `browser-kultur-v3-kalite4b-sp.cjs` (5; `KV3_VIEW=800x360`), `MP8_KV_K4=1 MP8_SCEN=KV` (KV17; `MP8_ONLY='KV0|KV1 |KV17'`). Araçlar `research/kultur-v3-kalite4b/` (`ekonomi`, `muhasebe`, `ai-kabul`, `perf`). Sırada faz 5 Galaktik Banka; multiplayer sohbet askıda.
+
+## Önceki teslim — KÜLTÜR-V3-KALİTE.4A (sb1 kimliği, yayın yok; 30 Aralık 2026)
 
 - Ayrıntı ve 4B sözleşmesi (§6) `reports/codex/KULTUR-V3-KALITE4A-SONUC.md`. Dal `codex/stars-kultur-v3-kalite4a-tamamlama`, taslak PR [#153](https://github.com/sarsiss12-dot/Star/pull/153), #151 dalına; yarım kalan #152'nin commit'lerini içerir, o dal dokunulmadı.
 - `economy.js` "KALİTE.3 / 4A" bloğu: `CULTURE_FIRM_WORK` (7 Mineral, 2 Enerji, 21 depo; geçici), `cultureFirmWork` (yarım gün sayar, askıda saymaz), `cultureFirmSettle` (sayılan süreyi bir kez işler: ay kapanışı, yenileme öncesi, kapatma / süre dolumu; fetih ve saha yok oluşu düşürür). `w.prod.stock` 1/6.000 Mineral tam sayı; `w.k='maden4a'` kaydı #151'de açık ret. Donmuş depo `st:3` + stok, budanmaz.

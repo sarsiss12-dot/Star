@@ -1,0 +1,12 @@
+✓ T1 · numara hiç yinelenmez: aynı gün kapanan önerinin numarası yeni öneriye geçmez; eski onay yeni öneriyi imzalayamaz, sonucu söylenir
+✓ T2 · şart değişince bütün onaylar düşer: aynı numara, artan revizyon, uzamayan son gün, yeniden alınmayan bedel; eski revizyonlu yanıt iz bırakmaz; 12 sınırı
+✓ T3 · rezerv: imza anında ayrılır, imzada alıcıya bir kez geçer; ret, geri çekme, süre, elenme ve şart değişiminde sahibine bir kez döner; toplam Etki korunur
+✓ T4 · tümü ya da hiçbiri: imzanın her yerinde hata çıkarsa dünya, stoklar ve RNG öneri öncesi hâline döner, rezerv sahibine iner; mevcut türler dâhil
+✓ T4b · taraf kapsamlı işlem (tx own) yalnız taraflara, günlüğe ve ekonomi geçmişine yazar: kapsam dışında bayt farkı yok
+✓ T5 · imza anında yeniden doğrulama: koşulu bozulan öneri imzalanmaz; son imzada vazgeçen AI'nın onayı düşer, payı döner, öneri açık kalır
+✓ T6 · mükerrer: aynı kabul, ret ve geri çekme ikinci kez iş yapmaz; yabancı sonuç öğrenemez; defter kaydı ve imza haberi bir kez
+✓ T7 · kayıt: revizyon, rezerv ve makbuz gidiş-dönüşte aynı; bozuk alan ve tanınmayan tür açık gerekçeyle reddedilir, sessiz silinmez
+  ↳ {"bir":82,"ceyrek":20.5,"ekran":"380,5","bes":410}
+✓ T8 · çarpan: aylık gelir, büyüme ve olay ödülü birlikte çarpılır; kesir kaybolmaz; oyuncu ve AI eşit; bedel ve süre aynı
+✓ T9 · çarpan ayarı: 1× yazılmaz ve kayıt aynı; kültürsüz, listede olmayan ya da çeyrek dışı puan reddedilir; eski kayıt 1× sayılır
+GEÇEN: 10 KALAN: 0

@@ -2,7 +2,11 @@
 
 Son güncelleme 2026-12-30. Depo `sarsiss12-dot/Star`.
 
-## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.4A
+## Güncel geliştirme adayı — KÜLTÜR-V3-KALİTE.4B
+
+Taslak PR [#154](https://github.com/sarsiss12-dot/Star/pull/154), #153 dalını (`codex/stars-kultur-v3-kalite4a-tamamlama`) hedefliyor. Şirketin yerel deposundaki Mineral, sistem sahibinin ayrı yükleme izniyle olağan ticaret konvoyuna biniyor ve varınca yatırımcının ana stoğuna bir kez giriyor; sevkiyat bir kez kurulunca kendiliğinden sürüyor. Kapanan şirketin donmuş deposu o günkü sahibin izniyle boşalıyor. Güvenli kısa rotada 5 yıllık %20 anlaşma az farkla kazandırıyor, savaş ve kayıp zarara çeviriyor. Kültür kapalı ve özelliği kullanmayan dünyalar #153 ile bayt eşit; sevkiyat yapmış kayıt #153'te açılmaz (açık ret). Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti, doğal uzun oyun kârlılığı ve saha açık. Sırada faz 5 Galaktik Banka (başlamadı); multiplayer sohbet askıda. [Sonuç](reports/codex/KULTUR-V3-KALITE4B-SONUC.md).
+
+## Önceki geliştirme adayı — KÜLTÜR-V3-KALİTE.4A
 
 Taslak PR #153, #151 dalını (`codex/stars-kultur-v3-kalite3`) hedefliyor; yarım kalan #152'nin işini içerir ve tamamlar. Kurulu Şirket Madeni ayda 7 Mineral üretiyor, yatırımcı 2 Enerji ödüyor, ev sahibi imzalı %20 / %30 payını stoğuna alıyor, kalan mal 21 birimlik yerel depoda bekliyor. Kültür kapalı ve özelliği kullanmayan dünyalar #151 ile bayt eşit; üretim yapmış kayıt #151'de açılmaz (açık ret). Kimlik aynı, yayın yok. Sonuç KISMEN: teknik testler geçti; mal 4B'ye kadar yatırımcıya ulaşmıyor, sayılar geçici, saha açık. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 4B fiziksel yükleme ve donmuş depo tasfiyesi; multiplayer sohbet askıda.
 

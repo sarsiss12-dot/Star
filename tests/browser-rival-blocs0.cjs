@@ -82,6 +82,7 @@ async function run(){
           for(const e of G.emps){if(e.wild)continue;e.res.etk=5000;for(const o of G.emps)if(o!==e&&!o.wild){e.contact[o.id]=true;e.ally[o.id]=false;e.war[o.id]=false;e.rel[o.id]=80;}e.aiIntel={v:1,systems:Object.fromEntries(G.sys.map(s=>[s.id,{owner:s.owner,defense:sysDefense(s),day:G.day}]))};}
           G.feds=[];G.fedFounding=null;for(const e of G.emps){delete e._fedPoliticsAfter;e._fedLeaveUntil=0;}const ok=G.emps.filter(o=>o.ai&&!o.wild&&fedFoundCandidate(p,o).ok&&fedFoundAssessment(o,p,{type:'ticaret',ballot:'equal',members:[0,o.id]}).ok).map(o=>o.id).slice(0,2);UI.fedFoundType='ticaret';UI.fedBallotChoice='equal';UI.fedFoundSelected=[];return ok;});
         assert.equal(pick.length,2,JSON.stringify(pick));
+        await page.waitForSelector('#modal:not(.hidden) [data-a="advClose"]',{timeout:5000}).catch(()=>{});   /* DANIŞMAN yeni oyundan 420 ms sonra açılır: açılmadan dokunulursa düğmeyi örtüyordu */
         await clean(page);await page.evaluate(()=>UI.openFed());await tap('[data-a="fedFoundType"][data-x="ticaret"]');assert.equal(await page.evaluate(()=>UI.fedFoundType),'ticaret');for(const id of pick)await tap(`[data-a="fedFoundSelect"][data-x="${id}"]`);
         const txt=await page.evaluate(()=>document.body.innerText);assert.match(txt,/Kurulacak ittifaklar/);assert.match(txt,/ittifak kuruluşla birlikte kurulur/);
         await page.screenshot({path:path.join(out,'kurulus-ittifaksiz.png')});

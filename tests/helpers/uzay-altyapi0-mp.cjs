@@ -65,6 +65,8 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,cmd,l
    assert.equal(lock.disabled,true,'kilitliyken onay açık');assert.match(lock.text,/Gereken araştırma/);
    assert.match(lock.info,/Süre \d+ gün/);assert.match(lock.info,/Bedel \d+ Mineral/);assert.match(lock.info,/Bakım \d+ enerji/);
    await Hp().evaluate(([b,t])=>{G.emps[b].techs[t]=true;MP1Host.host.publish();},[ids[0],TECH[key]]);await settle('UA-A2-tek-'+key);
+   /* settle aynanın geldiğini ve günü denetler; duraklatılmış oyunda gün değişmez: misafir dünyasının o aynadan kurulduğu ayrıca beklenir */
+   await wait(B,t=>G.emps[0].techs[t]===true,TECH[key]);
    /* settle tüm pencereleri kapatır (ayna kurulur): araştırma gelince pencere gerçek dokunuşla yeniden açılır */
    const open=await openRemote(M.fx.f1,sys,st),ok=open.text;assert.equal(open.disabled,false);assert.match(ok,/atlama/);
    await shot(B,'ua-a2-onizleme-'+key);await closeAll(B);return {lock:lock.text.slice(0,160),info:lock.info,ok:ok.slice(0,200)};

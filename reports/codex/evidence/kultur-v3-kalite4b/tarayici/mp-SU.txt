@@ -1,0 +1,11 @@
+SYNC {"label":"m0","who":"B","e":1,"rev":[2,2],"mirrorEq":true,"revMs":343,"buildMs":386,"diff":[],"leak":[]}
+SYNC {"label":"m0","who":"C","e":2,"rev":[2,2],"mirrorEq":true,"revMs":429,"buildMs":496,"diff":[],"leak":[]}
+PERF {"label":"m0","month":0,"host":{"monthTick":{"n":0},"publish":{"n":3,"med":6.1,"p95":10.8,"max":10.8},"longtask":{"n":0},"heapMB":19,"dom":1432,"intervals":2,"timeouts":2,"offers":0,"notes":0,"inbox":0,"log":1,"news":0},"guests":{"B":{"build":{"n":2,"med":26,"p95":26,"max":26},"refresh":{"n":1,"med":5.9,"p95":5.9,"max":5.9},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":17,"dom":762,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":26,"joinErrors":0},"C":{"build":{"n":2,"med":35,"p95":35,"max":35},"refresh":{"n":1,"med":3.5,"p95":3.5,"max":3.5},"longtask":{"n":0},"builds":2,"deltas":1,"resyncs":0,"minGap":600,"heapMB":19,"dom":771,"intervals":3,"timeouts":1,"notes":0,"results":0,"packets":23,"joinErrors":0}}}
+PASS SU0 kurulum: üretim relay süreci + TLS vekili + oyuncu başına hat; MP.7 tasarım lobisi; 3 insan + 5 AI, orta, seed 22; misafir gerçek STARS arayüzünde
+PASS SU1 misafirin gemisi yokken Sistem panelinde tek katalog; gerçek dokunuş host'ta işi sıraya koyar, ödeme yok; hızlı ikinci dokunuş tek iş
+PASS SU2 gemiler çıkınca host sırayı işletir; B başka sistemde ikinci işi verir; iki gemi paralel, misafir durumları görür
+PASS SU3 gizlilik / yetki: C aynasında B işi yok; C, B'nin işini iptal edemez ve sistemine emir veremez; aynı emrin tekrarı ikinci iş açmaz
+PASS SU4 iptal gerçek dokunuşla; hat kopup dönünce iş listesi host ile aynı, yeniden verilen emir çalışır
+PASS SU5 host yürütür: iki yapı B adına bir kez kurulur, iki bedel birer kez; misafir tamamlandığını görür
+PASS SU6 kültür: puan gelince ne host'ta ne misafirde "seçilebilir" kartı; misafir menüsünde sayaç host kuralıyla aynı
+GEÇEN: 7 KALAN: 0

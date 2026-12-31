@@ -51,7 +51,7 @@ const EconomyLedger={
   }
   /* SAHA-MATERYAL-KABUL2: karma anlaşmada (anlık madde + kargo) ilk konvoy executeDeal'in atomik işlemi içinde yüklenir; defter bütün
      işlemi tek "diplomasi" olayı yazar. Yüklenen miktar bu yüzden gerçek konvoylardan da okunur, yoksa yük "gider" görünürdü. */
-  let shipped=0;for(const v of G.commerce?.convoys||[])if(v.e===e.id&&v.r===key&&v.started>cutoff)shipped+=v.loaded;
+  let shipped=0;for(const v of G.commerce?.convoys||[])if(v.e===e.id&&v.r===key&&v.started>cutoff&&!v.firma)shipped+=v.loaded;   /* şirket yükü ana stoktan çıkmaz */
   loaded=Math.max(loaded,shipped);consumed=Math.max(0,consumed-loaded);
   for(const c of G.commerce?.contracts||[]){
    if(c.once||Commerce.closed(c))continue;

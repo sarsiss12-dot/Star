@@ -1,0 +1,7 @@
+✓ N1 · misafir yatırımcı yükleme izni ister, misafir ev sahibi reddeder / imzalar; ücret bir kez; sevk rezerv kurar, ertesi gün host yükler {"z":{"u":90881,"rev":1,"e":3,"t":5,"a":21,"m":5,"d":355,"end":2155,"p":0,"n":100800},"t":5,"oto":1,"no":1,"air":100800}
+✓ N2 · başkasının sevki / izni yönetilemez; uydurma miktar, şirket, liman, aktör geçmez; bayat ve yinelenen emir ikinci kez işlemez
+✓ N3 · gizlilik: yatırımcı kendi deposunu, konvoyunu ve kapı kararını görür; ev sahibi yalnız izin şartını; üçüncü hiçbirini; fark uygulanınca ayna aynı {"farkYatirimci":6489,"farkEvSahibi":19}
+✓ N4 · misafir ekranı: yatırımcı sevkiyatı, ev sahibi izni okur; çizim dünyaya yazmaz, rota aramaz; yerel tik yük ve stok üretmez
+✓ N5 · yük yoldayken paket: yeni host aynı kayıtla sürer, mal bir kez varır; sürüm / protokol alanları aynı {"mpVersion":5}
+✓ N6 · kapatma ve donmuş depo: izin sahibinindir, tasfiye sürer; fetihten sonra yeni sahibin rızası gerekir; ev sahibi satırı izinle biter {"tasfiye":92960}
+GEÇEN: 6 KALAN: 0

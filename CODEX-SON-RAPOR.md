@@ -1,5 +1,9 @@
 # Son Codex raporu
 
+[KÜLTÜR-V3-KALİTE.4B · Şirketin Minerali ayrı yükleme izniyle, gerçek konvoyla ve kendiliğinden yatırımcının ana stoğuna gelir; donmuş depo yasal izinle boşalır; şirket inşaatı olağan istasyonun %60'ına indi: KISMEN](reports/codex/KULTUR-V3-KALITE4B-SONUC.md) (taslak PR [#154](https://github.com/sarsiss12-dot/Star/pull/154), #153 dalına, yayın yok).
+
+Taban `9d2488f4`, görev `48d841e5`. Node: 365 paket, 7.804 PASS, 104 eski FAIL, yeni FAIL yok. Fiziksel cihaz, LAN/WAN ve Render NOT RUN. Açık görevler: doğal oyunda şirket kârlılığı, Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada faz 5 Galaktik Banka (başlamadı). Bitiş SHA'sı teslim mesajında.
+
 [KÜLTÜR-V3-KALİTE.4A · Şirket Madeni gerçek Mineral üretir: 2 Enerji gider, ev sahibine imzalı %20 / %30 ayni pay, yatırımcının tesisinde 21 birimlik ayrı depo; yenileme ve kapanışta geçerli süre bir kez işlenir: KISMEN](reports/codex/KULTUR-V3-KALITE4A-SONUC.md) (taslak PR [#153](https://github.com/sarsiss12-dot/Star/pull/153), #151 dalına, yayın yok; yarım kalan #152'yi içerir ve tamamlar).
 
 Taban `ec06b8c9`, görev `4752cebc`. Node: 363 paket, 7.778 PASS, 104 eski FAIL, yeni FAIL yok. Fiziksel cihaz, LAN/WAN ve Render NOT RUN. Açık görevler: Borsa gündemi, AI portal gemisi kaynak planlaması, kültür yeteneklerinin ekonomik verimliliği. Sırada 4B fiziksel yükleme ve donmuş depo tasfiyesi. Bitiş SHA'sı teslim mesajında.

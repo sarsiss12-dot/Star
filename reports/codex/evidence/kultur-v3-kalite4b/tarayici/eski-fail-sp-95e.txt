@@ -1,0 +1,97 @@
+✗ trade accepts through actual nested DOM click once — page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:83)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✗ trade rejection actual click preserves resource balances — page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:83)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✓ sensor accepts through actual nested DOM click once
+✓ sensor rejection actual click preserves resource balances
+✓ legacySensor accepts through actual nested DOM click once
+✓ legacySensor rejection actual click preserves resource balances
+✓ alliance accepts through actual nested DOM click once
+✓ alliance rejection actual click preserves resource balances
+✓ peace accepts through actual nested DOM click once
+✓ peace rejection actual click preserves resource balances
+✓ invite accepts through actual nested DOM click once
+✓ invite rejection actual click preserves resource balances
+✓ fedvote accepts through actual nested DOM click once
+✓ fedvote rejection actual click preserves resource balances
+✓ vassal accepts through actual nested DOM click once
+✓ vassal rejection actual click preserves resource balances
+✗ counter click opens canonical draft and keeps original pending — page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:48)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✗ invalid stock disables accept and counter and explains reason — page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:68)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✗ stale close and replacement modal callbacks stay inert — page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:76)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✗ load another world invalidates old DOM and action closure — page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:48)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✗ expired offer and receipts persist without second payment — page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:48)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✓ tek katalogda gerçek tıklama bir kez emir verir, bedel sonra
+✓ eski uzaktan inşaat penceresi ve onay belirteci yok; yüklenen dünyada eski düğme emir üretmez
+✓ dates use news day and proposal born; remain frozen after save/load
+✓ 65 records pagination, filtering, detail return and mode state
+✗ pin and unread controls update and preserve selection — page.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="newsPin"]')[22m
+
+✓ 740x360 bounded dense list and fixed header with independent scroll
+✓ 360x740 bounded dense list and fixed header with independent scroll
+✓ 1280x720 bounded dense list and fixed header with independent scroll
+✓ unknown empire and location do not become navigable
+✗ known empire and location click reach identity and same map camera — page.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-a="newsLocation"]')[22m
+
+✓ supplemental topbar war access does not overlap resource strip
+✓ supplemental portrait archive remains clickable above rotation advice
+✓ supplemental read-all refreshes tab count and keeps list position
+✓ supplemental actual speed and war pause setting buttons work
+✗ supplemental askeri federation actual founding click with exactly 220 Influence — The expression evaluated to a falsy value:
+
+  assert.ok(pane.includes('Toplam müttefik')&&pane.includes('Gerekli asgari üye / AI ortak'))
+
+✗ supplemental bilimsel federation actual founding click with exactly 220 Influence — The expression evaluated to a falsy value:
+
+  assert.ok(pane.includes('Toplam müttefik')&&pane.includes('Gerekli asgari üye / AI ortak'))
+
+✗ supplemental ticaret federation actual founding click with exactly 220 Influence — The expression evaluated to a falsy value:
+
+  assert.ok(pane.includes('Toplam müttefik')&&pane.includes('Gerekli asgari üye / AI ortak'))
+
+✗ extended inbox 65 proposals list and detail return preserve page and scroll — Expected values to be strictly equal:
+
+0 !== 30
+
+✗ extended existing offer modal accepts through its already routed button — page.evaluate: TypeError: Cannot read properties of undefined (reading 'note')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:73)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+✓ touch swipe scrolls the archive without moving the header
+✓ archive scope clears on ordinary modal and other sizes stay unchanged
+✗ real service worker installs 96A shell and serves offline modules — The expression evaluated to a falsy value:
+
+  assert.ok(keys.includes('stars-v96d'))
+
+BROWSER GEÇEN: 28 KALAN: 15

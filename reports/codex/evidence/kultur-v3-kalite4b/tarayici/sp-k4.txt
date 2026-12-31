@@ -1,0 +1,16 @@
+✓ 800x360 G1 izin: kart eksik izni söyler; "Sevkiyat ayarla" limanı, süreyi ve hat hacmini ücretten önce yazar; izin istenir, Etki bir kez ayrılır, AI ev sahibi imzalar
+✓ 800x360 G2 elle gönderim: çift dokunuş tek rezerv, iptal mal geri koyar; yükleme ana stoğa dokunmaz; konvoy haritada ve ticaret ekranında; varış ana stoğu bir kez artırır {"gun":24,"mineral":15}
+✓ 800x360 G3 otomatik: tek dokunuşla açılır, ikinci ve üçüncü tur kendiliğinden; hat kapanınca neden yazılır, açılınca sürer; bildirim yağmuru yok {"tur":3}
+✓ 800x360 G4 çok tesis: özet kart, toplu otomatik düğmesi; sistem paneli aynı kapıyı kullanır; soldaki menü ve olağan katalog bozulmaz
+✓ 800x360 G5 donmuş depo: kapatınca mal sahada kalır, sistem el değiştirince yeni izin istenir; izin sonrası boşalır, kart arşivde teslimi yazar; ekran dünyaya yazmaz; taşma, örtülme ve sayfa hatası yok
+✓ 844x390 G1 izin: kart eksik izni söyler; "Sevkiyat ayarla" limanı, süreyi ve hat hacmini ücretten önce yazar; izin istenir, Etki bir kez ayrılır, AI ev sahibi imzalar
+✓ 844x390 G2 elle gönderim: çift dokunuş tek rezerv, iptal mal geri koyar; yükleme ana stoğa dokunmaz; konvoy haritada ve ticaret ekranında; varış ana stoğu bir kez artırır {"gun":24,"mineral":15}
+✓ 844x390 G3 otomatik: tek dokunuşla açılır, ikinci ve üçüncü tur kendiliğinden; hat kapanınca neden yazılır, açılınca sürer; bildirim yağmuru yok {"tur":3}
+✓ 844x390 G4 çok tesis: özet kart, toplu otomatik düğmesi; sistem paneli aynı kapıyı kullanır; soldaki menü ve olağan katalog bozulmaz
+✓ 844x390 G5 donmuş depo: kapatınca mal sahada kalır, sistem el değiştirince yeni izin istenir; izin sonrası boşalır, kart arşivde teslimi yazar; ekran dünyaya yazmaz; taşma, örtülme ve sayfa hatası yok
+✓ 740x320 G1 izin: kart eksik izni söyler; "Sevkiyat ayarla" limanı, süreyi ve hat hacmini ücretten önce yazar; izin istenir, Etki bir kez ayrılır, AI ev sahibi imzalar
+✓ 740x320 G2 elle gönderim: çift dokunuş tek rezerv, iptal mal geri koyar; yükleme ana stoğa dokunmaz; konvoy haritada ve ticaret ekranında; varış ana stoğu bir kez artırır {"gun":24,"mineral":15}
+✓ 740x320 G3 otomatik: tek dokunuşla açılır, ikinci ve üçüncü tur kendiliğinden; hat kapanınca neden yazılır, açılınca sürer; bildirim yağmuru yok {"tur":3}
+✓ 740x320 G4 çok tesis: özet kart, toplu otomatik düğmesi; sistem paneli aynı kapıyı kullanır; soldaki menü ve olağan katalog bozulmaz
+✓ 740x320 G5 donmuş depo: kapatınca mal sahada kalır, sistem el değiştirince yeni izin istenir; izin sonrası boşalır, kart arşivde teslimi yazar; ekran dünyaya yazmaz; taşma, örtülme ve sayfa hatası yok
+GEÇEN: 15 KALAN: 0
