@@ -6,7 +6,7 @@
 
 | Karar | Plandaki yeri |
 |---|---|
-| AI kültür seçimi erkene alındı | Faz 10, 1'in hemen ardına taşındı: **sıradaki faz** |
+| AI kültür seçimi erkene alındı | Faz 10, 1'in hemen ardına taşındı (uygulandı) |
 | Diplomasi, endüstri, inşaat ve istihbarat güçlendirilecek | 7A/7B, 3–6 ve 8A/8B, 9 |
 | İnşaatın her gelişmesi fiziksel yapı ya da yeni inşaat seçeneği açar | 8A/8B kabul koşulu: yalnız çarpan veren düğüm kabul edilmez |
 | Egzotik Bilim özel materyaller kapalıyken de oynanır | 8B'de iki tarif (özel materyal açık / kapalı); BE1–3 kapalı dünyada da işlevsel olmalı. Bugün kapalı dünyada 60/92, BE1–3 kilitli |
@@ -30,9 +30,15 @@
 | 7 | 11 dallara özel AI, 12A/12B, 13 | Bekliyor |
 | Son | 14 · Sentezler | Bekliyor |
 
-**30 Aralık 2026 inceleme notu:** kanonik #153 uygulama HEAD `ff6f919f8a721925202a25912c5fc517e14d5060`; #152'yi içerir, ayrı birleştirme yapılmamalı. 7.778 Node PASS / 104 önceki FAIL, yeni FAIL yok; yerel KV16 ve kültür MP 15/0, şirket Chromium 15/0, kapalı ve kullanılmayan dünyalar bayt eşit. Fiziksel cihaz/gerçek ağ/Render kabulü açık; yayın yok. İnceleme rapor ve depodaki ham kanıtlar üzerinden, bağımsız yeniden koşu değil.
+**30 Aralık 2026 tarihsel 4A inceleme notu:** #153 uygulama HEAD `ff6f919f8a721925202a25912c5fc517e14d5060`; #152'yi içerir, ayrı birleştirme yapılmamalı. 7.778 Node PASS / 104 önceki FAIL, yeni FAIL yok; yerel KV16 ve kültür MP 15/0, şirket Chromium 15/0, kapalı ve kullanılmayan dünyalar bayt eşit. Fiziksel cihaz/gerçek ağ/Render kabulü açık; yayın yok. İnceleme rapor ve depodaki ham kanıtlar üzerinden, bağımsız yeniden koşu değil.
 
 **4B sonucu (30 Aralık 2026):** aşağıdaki öncelikler uygulandı. 5 yıllık %20 anlaşma güvenli kısa rotada 60 ayda +41,7 Enerji değeri (Etki sayılırsa +6,7) kazandırır; #153 bedeliyle −128,5'ti. Ölçüm kontrollü dünyadadır; AI şirket kurmadığı için doğal oyun kârlılığı faz 11 ve 13'e açık kalır.
+
+**31 Aralık 2026 inceleme ve güncel kabul kapısı:** [#154](https://github.com/sarsiss12-dot/Star/pull/154), `codex/stars-kultur-v3-kalite4b`, test edilen uygulama HEAD `970e66f00ea5511a576daf6411ed46bfab15bf55`. Teknik kabul KISMEN saha/denge: Node 7.804 PASS, 104 eski FAIL; Chromium 19 eski FAIL, 26 koşu, KV17 ve kültür MP 16/0. 7 kullanılmayan/kapalı dünyada Save8/RNG eşit. İnceleme ham günlüklerin okunmasıdır, bağımsız yeniden koşu değil. #153 kayıtlarını okur; sevkiyatlı #154 kaydı #153'te açılmaz, sevkiyat öncesi yedek gerekir. Fiziksel Android, LAN/WAN, Render ve özel kayıtlar NOT RUN. Kullanıcı bildirimine göre Render #153'te; bu incelemede dağıtım yapılmadı.
+
+- Faz 5 pilotu sırada kalır. Kredi ve geri ödeme için 2A/2B rıza, revizyon ve makbuz ile 4B fiziksel yük teslim yolu ortak kullanılmalı; yeni paralel konvoy motoru veya gereksiz günlük tarama eklenmemeli. Alacak ancak gerçek teslimle doğar; bankada gerçek harcanabilir kaynak, ayrı rezerv ve tek ödeme/teslim muhasebesi. Şirket depo teminatı değerlendirilirken yalnız serbest `prod.stock` adaydır; `w.sv.r` ve `air` hariç, yabancı depoyu ana stok veya doğrudan tahsil edilebilir nakit sayma; gerçek teminat/tasfiye faz 6. Bildirim ve kolay banka erişimi, farklı kaynaklarla geri ödeme, isteğe bağlı indirim ve vade uzatma korunur; 90 günlük temerrüt ve savaş gerekçesi faz 6'da.
+- 19 şirketli 500 sistemde günlük p95 +%1,3; 192 şirkette +%34,4 (66,91 ms), ay eşli +%3,3 ve ay p95 +%9,5. Şirketsiz ilk +%14,4 aylık p95 sonraki iki koşuda tekrarlanmadı (+%2,1/−%3,6). Faz 5'te ortak motorun şirket + kredi karma yükü ölçülür, olağan kapalı/kullanılmayan dünyada +%5 p95 hedefi korunur. Faz 11'de AI şirket yatırımı ve yoğun otomatik kredi açılmadan gerekli dar performans düzeltmesi ve stres tekrarı zorunlu: yükleme yığılması/rota aramalarını profille, gerekiyorsa deterministik zamanlama/ortak rota tekrar kullanımı ile azalt; gerçek teslim, hak ve miktar korunumu ile aynı yükte ölç. Ekonomiyi yapay olarak kapatarak kabul yok.
+- Doğal yatırım kârlılığı ve geçici şirket bedelleri faz 11/13'te 60/120 ay, yerli istasyon/ithalat ve farklı risk/ücret/rotalarla tekrar kabul edilecek. 5 yıllık kâr çok dar; şu an nihai fiyat/buff kararı yok.
 
 **4B kabul öncelikleri (4B başlamadan yazılan kayıt):**
 - 4A'nın `prod.stock/total/last` sözleşmesine göre yük rezervi, fiziksel yükleme, yolda ürün, teslim ve kayıp korunumunu tek kimlikle tut; ayrı liman/yükleme rızası ve normal geçiş kapıları. Donmuş şirket stokları yeni üretim veya otomatik mülkiyet devri olmaksızın yasal çıkışla çözülür. Düzenli/otomatik sevkiyatla kullanıcının her depo dolumunu elle yönetmesi önlenmeli; mevcut konvoy otomasyonu ve rota güvenliği esas.
