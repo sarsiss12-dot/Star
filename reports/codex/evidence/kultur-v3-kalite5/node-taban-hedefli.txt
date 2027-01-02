@@ -1,0 +1,14 @@
+kultur_v3_kalite2a_test-base.txt
+GEÇEN: 10 KALAN: 0
+kultur_v3_kalite2b_test-base.txt
+GEÇEN: 9 KALAN: 0
+kultur_v3_kalite3_test-base.txt
+GEÇEN: 16 KALAN: 0
+kultur_v3_kalite4a_test-base.txt
+GEÇEN: 13 KALAN: 0
+kultur_v3_kalite4b_mp_test-base.txt
+GEÇEN: 6 KALAN: 0
+kultur_v3_kalite4b_test-base.txt
+GEÇEN: 20 KALAN: 0
+saha_ux_acil0_test-base.txt
+GEÇEN: 14 KALAN: 0

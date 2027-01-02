@@ -148,6 +148,22 @@ function build(meId,o={}){
    if(ships.length){mine.mpFirmShip=Object.fromEntries(ships.map(w=>{const q=cultureFirmShipState(me,w);return [w.u,[q.k,q.why,q.wait]];}));
     mine.mpFirmPorts=Object.fromEntries([...new Set(ships.map(w=>w.s))].map(s=>[s,cultureFirmPorts(me,s)]));}
   }
+  if(cultureOn()&&GalacticBank.owners().length){
+   const loanRow=l=>({...J(l),borrower:piN(l.borrower),sign:[piN(l.sign[0]),...l.sign.slice(1)],
+    ...(l.changes?{changes:l.changes.map(c=>({...c,sign:[piN(c.sign[0]),...c.sign.slice(1)]}))}:{})});
+   const own=bankState(me);
+   if(own){
+    const {seen,...account}=own;
+    mine.mpBank={...J(account),loans:own.loans.map(loanRow),why:GalacticBank.status(me,own)};
+    mine.culture.ops=mine.culture.ops.filter(w=>w.t!=='banka');if(!mine.culture.ops.length)delete mine.culture.ops;
+   }
+   for(const w of mine.culture?.ops||[])if(w.t==='banka_kredi'||w.t==='banka_duzenle')w.bank=piN(w.bank);
+   const rows=GalacticBank.directory(me),debt=GalacticBank.debts(me);
+   if(rows.length)mine.mpBanks=rows.map(r=>({...J(r),by:piN(r.by)}));
+   if(debt.length)mine.mpBankDebts=debt.map(r=>({by:piN(r.by),loan:loanRow(r.loan)}));
+   const offers=GalacticBank.incoming(me);
+   if(offers.length)mine.mpBankOffers=offers.map(r=>({...J(r),by:piN(r.by)}));
+  }
   /* KÜLTÜR-V3-KALİTE.2B: imzacısı olduğu sözleşmeler (öteki imzacıların kimliği / kararı girmez). Ağ sınırı: süresi en yakın SOZ_OPEN açık + en yeni
      SOZ_DONE kapanmış satır; kalanların sayısı mpSozN. Yanıt yetkisi host'ta öneri numarasıyla bulunur, bu listeye bağlı değildir. Her zaman son alan (fark ayrı gider). */
   if(typeof cultureOn==='function'&&cultureOn()){const l=cultureDeals(me),open=l.filter(r=>!r.s).sort((a,b)=>a.end-b.end||a.by-b.by||a.u-b.u),done=l.filter(r=>r.s).sort((a,b)=>b.d-a.d||a.by-b.by||a.u-b.u);
@@ -235,8 +251,8 @@ function build(meId,o={}){
   const commerce=Commerce.empty(),personal=G.commerce?.contracts.filter(c=>(c.a===meId||c.b===meId)&&c.legs.every(l=>known.has(l.source)&&known.has(l.target)))||[];
   const ids=new Set(personal.map(c=>c.id));
   for(const c of personal)commerce.contracts.push({...J(c),...(c.imt?{imt:[piN(c.imt[0]),c.imt[1]]}:{}),signature:'',a:piN(c.a),b:piN(c.b),legs:c.legs.map(l=>({...J(l),e:piN(l.e),to:piN(l.to)}))});
-  for(const v of G.commerce?.convoys||[])if(v.firma?v.e===meId:ids.has(v.contract)&&v.route.every(id=>known.has(id))){   /* şirket yükü yalnız sahibine; rotası sahibinin bildiği sistemlerdedir */
-    commerce.convoys.push({...J(v),e:piN(v.e),to:piN(v.to),attackers:[],history:[]});
+  for(const v of G.commerce?.convoys||[])if(v.firma?v.e===meId:(v.kredi?v.e===meId||v.to===meId:ids.has(v.contract))&&v.route.every(id=>known.has(id))){
+    commerce.convoys.push({...J(v),e:piN(v.e),to:piN(v.to),...(v.kredi?{kredi:[piN(v.kredi[0]),...v.kredi.slice(1)]}:{}),attackers:[],history:[]});
   }
   commerce.nextContract=Math.max(0,...ids)+1;
   commerce.nextConvoy=Math.max(0,...commerce.convoys.map(v=>v.id))+1;

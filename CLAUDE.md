@@ -2,6 +2,11 @@
 
 Tarayıcıda çalışan, harici bağımlılığı olmayan Türkçe 4X uzay strateji oyunu (PWA). Belgeler, commit'ler ve raporlar Türkçedir.
 
+## Galaktik Banka · KÜLTÜR-V3-KALİTE.5
+
+- [Sonuç, testler ve sonraki faza veri sözleşmesi](reports/codex/KULTUR-V3-KALITE5-SONUC.md). Taban #154, taslak #155.
+- Tesis ortak yapı kuyruğunda. Kanonik banka `culture.ops` içindeki `banka`, fiziksel konvoy bağı `kredi:[alacaklı, id, sefer]`. Ödeme backend kararı hostta, mevcut `cultureOp`. Vade sonu bilgi durumudur.
+
 ## Son teslim — KÜLTÜR-V3-KALİTE.4B (sb1 kimliği, yayın yok; 30 Aralık 2026)
 
 - Ayrıntı `reports/codex/KULTUR-V3-KALITE4B-SONUC.md` (§9 devir). Dal `codex/stars-kultur-v3-kalite4b`, taslak PR [#154](https://github.com/sarsiss12-dot/Star/pull/154), #153 dalına.

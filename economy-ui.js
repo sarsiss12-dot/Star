@@ -60,7 +60,7 @@ const EconomyUI={resource:'ene',filter:'selected',world:null,scroll:0,charts:new
   return h;
  },
  open(reset=false,automatic=false){
-  this.state();const old=$('economyScroll'),scroll=reset?0:old?.scrollTop??this.scroll;UI.globalCur='ekonomi';const nav=Object.entries(GLOBAL_PANES).map(([k,p])=>`<button class="gpTab ${k==='ekonomi'?'on':''}" data-a="globalPane" data-x="${k}">${p.ico} ${p.n}</button>`).join('')+(cultureOn()?`<button class="gpTab" data-a="firmOpen">${CULTURE_FIRM.ico} ŞİRKETLER</button>`:'');
+  this.state();const old=$('economyScroll'),scroll=reset?0:old?.scrollTop??this.scroll;UI.globalCur='ekonomi';const nav=Object.entries(GLOBAL_PANES).map(([k,p])=>`<button class="gpTab ${k==='ekonomi'?'on':''}" data-a="globalPane" data-x="${k}">${p.ico} ${p.n}</button>`).join('')+(cultureOn()?`<button class="gpTab" data-a="firmOpen">${CULTURE_FIRM.ico} ŞİRKETLER</button><button class="gpTab" data-a="bankOpen">🏦 BANKALAR / KREDİLER</button>`:'');
   UI.surfaceRender($('diploPane'),`<section class="dpBox economyBox"><header class="dpHd"><span>📊 EKONOMİ MERKEZİ</span><button class="riX" data-a="closeDiplo" aria-label="Ekonomiyi kapat">✕</button></header><nav class="gpTabs">${nav}</nav><div class="dpBody" id="economyScroll">${this.render()}</div></section>`,'economy',automatic);$('diploPane').classList.add('show');if(!automatic&&(!old||reset))$('economyScroll').scrollTop=scroll;this.scroll=scroll;this.lastDay=Math.floor(G.day);
  },
  boot(){if($('economyBtn'))return;const host=$('outEmp');if(host){const b=document.createElement('button');b.id='economyBtn';b.className='tool';b.dataset.a='globalPane';b.dataset.x='ekonomi';b.innerHTML='📊<span>Ekonomi</span>';host.appendChild(b);
@@ -176,3 +176,183 @@ const internalPlanet=ColonyUI.planet;ColonyUI.planet=function(e,s,p){return inte
    its private news record; showing a card never applies a political decision. */
 UI.internalCards=function(){if(this._internalCardBusy||!G.p||!G.news)return;const risk=internalRiskSummary(G.p),me=globalThis.MP1Join?.empireId,local=id=>Number.isInteger(me)?id===me?0:id===0?me:id:id;G.inbox=(G.inbox||[]).filter(n=>n.kind!=='internalrisk'||n.data?.type==='secession'&&G.sys[n.data.system]?.planets[n.data.planet]?.owner===G.p.id&&G.sys[n.data.system].planets[n.data.planet].col?.secede>0||n.data?.type==='schism'&&risk.schism.counter>0||n.data?.type==='vassal'&&(risk.subjects.some(v=>v.id===local(n.data.subject))||local(n.data.subject)===G.p.id&&risk.ownVassal?.anger>=50));const sig=G.news.records.length+':'+G.news.records.at(-1)?.key;if(this._internalWorld===G.emps&&this._internalSig===sig)return;this._internalWorld=G.emps;this._internalSig=sig;this._internalCardBusy=true;try{const latest=new Set();for(const r of G.news.records.slice().reverse()){if(!/^(internal-(secession|schism|vassal)|secession):/.test(r.key))continue;const normalized=r.key.replace(/^internal-/,''),group=normalized.split(':').slice(0,normalized.startsWith('secession:')?4:3).join(':');if(latest.has(group)){r.read=true;continue;}latest.add(group);if(r.read||this.fedResultSeen('internal:'+r.key))continue;r.read=true;this.notify({kind:'internalrisk',key:r.key,data:{type:normalized.split(':')[0],system:r.system?.id,planet:r.planet?.id,subject:+normalized.split(':')[2]},ico:'⚠',pause:false,title:r.title,sub:r.text});if(latest.size>=12)break;}}finally{this._internalCardBusy=false;}};
 const internalTick=UI.tick;UI.tick=function(){const r=internalTick.apply(this,arguments);this.internalCards();return r;};
+
+/* Galaktik Banka. Form taslağı yereldir; bütün emirler ortak cultureCommand kapısından geçer. */
+const BANK_TABS={directory:'Dizin',own:'Bankam',offers:'Başvurular',loans:'Krediler',archive:'Geçmiş'};
+const BANK_LABEL={reserve:'Anapara rezervde',principal:'Anapara yolda',partial:'Kısmi teslim · yeni rıza gerekli',returning:'Kısmi mal geri yolda',
+ active:'Etkin',paid:'Ödendi',forgiven:'Affedildi',cancelled:'İptal',lost:'Anapara kayboldu',returned:'Kısmi mal geri sevk edildi',eliminated:'Taraf elendi'};
+const BANK_VIEW_ACTIONS=['bankOpen','bankTab','bankDraft','bankPage','bankReview','bankSend','bankAction','bankSite'];
+const bankAction=(label,op,...args)=>`<button class="abtn" data-a="bankAction" data-x="${[op,...args].join(':')}">${esc(label)}</button>`;
+const bankField=(label,k,input)=>`<label class="bankField">${label}${input.replace(' data-bank ', ' data-bank="'+k+'" ')}</label>`;
+const bankNumber=(label,k,n,min=1,max=1000000)=>bankField(label,k,`<input data-bank type="number" min="${min}" max="${max}" step="1" value="${n}">`);
+const bankSelect=(label,k,items,value)=>bankField(label,k,`<select data-bank >${items.map(([v,t])=>`<option value="${esc(String(v))}" ${String(v)===String(value)?'selected':''}>${esc(String(t))}</option>`).join('')}</select>`);
+const bankGoods=()=>Commerce.cargoResources().map(r=>[r,RES[r].n]);
+const bankSend=(s,op)=>`<button class="abtn pri" data-a="bankSend" data-x="${op}">${esc(s)}</button>`;
+const bankCard=(title,body)=>`<article class="box bankCard"><div class="bt">${esc(title)}</div>${body}</article>`;
+const BankUI={
+ current:'directory',page:0,notice:'',draft:null,confirmation:null,day:-1,
+ own(e){
+  const b=bankSelf(e),why=b?.why??GalacticBank.status(e,b),goods=bankGoods();
+  if(!b){
+   if(!cultureHas(e,'ET3'))return bankCard('Galaktik Banka','<p>Kurmak için Ticaret Tahkimi (ET3) tamamlanmalı. Kredi istemek için banka gerekmez.</p><button class="abtn" data-a="cultureOpen" data-x="ET3">Ticaret Tahkimi</button>');
+   const sites=Commerce.terminals(e).filter(id=>G.sys[id].owner===e.id);
+   return bankCard('Galaktik Banka kur','<p>Kendi ticaret limanında ortak inşaat kuyruğunu kullan. Taban 280 Mineral, 60 Alaşım, 9 ay.</p>'+
+    (sites.map(id=>`<button class="abtn" data-a="bankSite" data-x="${id}">${esc(G.sys[id].name)} · Yapı kataloğu</button>`).join('')||'<p>Geçerli liman bulunamadı.</p>'));
+  }
+  const rows=Object.entries(b.cash).map(([r,n])=>`<span>${RES[r].n} <b>${bankFormat(n)}</b></span>`).join(' · ');
+  let out=bankCard(G.sys[b.s].name+' · '+(b.open&&!why?'Başvuru açık':'Başvuru kapalı'),`<p>${esc(why||'Tesis çalışıyor')} · ${b.loans.filter(bankLive).length} / ${BANK_LIMIT.live} canlı kredi</p>
+   <p>Serbest hazine · ${rows||'Boş'}</p><p>Tahsis ana stoktan düşer. Yalnız serbest bakiye çekilebilir.</p>
+   <div class="bankForm">${bankSelect('Mal','r',goods,'min')}${bankNumber('Tam birim','n',100)}${why?'':bankSend('Sermaye ayır','fund')}${bankSend('Hazineyi çek','pull')}</div>
+   ${!why?bankAction(b.open?'Başvuruyu kapat':'Başvuruyu aç','banka_acik',b.open?0:1):''}`);
+  if(why)return out;
+  const products=Object.entries(b.products);
+  out+=bankCard('Kredi ürünleri',products.map(([r,[min,max,rate,months,budget]])=>`<div class="bankRow">${RES[r].n} · ${min}–${max} · %${rate} · ${months} ay · bütçe ${budget}
+    ${bankAction('Ürünü kaldır','banka_urun',r,0,0,0,0,0)}</div>`).join('')+
+   `<div class="bankForm">${bankSelect('Mal','r',goods,'min')}${bankNumber('En az','min',1,1,100)}${bankNumber('En çok','max',30,1,100)}
+    ${bankSelect('Toplam faiz','rate',BANK_INTEREST.map(n=>[n,'%'+n]),10)}${bankSelect('En uzun vade','months',BANK_MONTHS.map(n=>[n,n+' ay']),12)}
+    ${bankNumber('Portföy bütçesi','budget',200)}${bankSend('Ürünü kaydet','product')}</div>`);
+  const contacts=cultureContacts(e).filter(o=>Commerce.knownTerminals(e,o).length);
+  if(contacts.length&&products.length)out+=bankCard('Özel kredi teklifi',contacts.map(o=>
+   `<button class="abtn" data-a="bankDraft" data-x="${o.id}:1:${products[0][0]}">${esc(o.name)}</button>`).join(''));
+  return out;
+ },
+ list(e){
+  const list=GalacticBank.directory(e);
+  return this.pages(list,b=>bankCard(G.emps[b.by].name+' · '+G.sys[b.s].name,Object.entries(b.products).map(([r,p])=>
+   `<div class="bankRow"><span>${RES[r].n} · ${p[0]}–${p[1]} · %${p[2]} · en çok ${p[3]} ay</span>
+    <button class="abtn" data-a="bankDraft" data-x="${b.by}:0:${r}">Başvuru hazırla</button></div>`).join('')),'Bilinen açık banka yok.');
+ },
+ pages(rows,render,empty){
+  if(!rows.length)return '<p>'+esc(empty)+'</p>';
+  const last=Math.ceil(rows.length/6)-1,page=clamp(this.page,0,last);
+  return rows.slice(page*6,page*6+6).map(render).join('')+(last?`<div class="cuActs">
+   <button class="abtn" data-a="bankPage" data-x="${page-1}" ${page===0?'disabled':''}>Önceki</button><b>${page+1} / ${last+1}</b>
+   <button class="abtn" data-a="bankPage" data-x="${page+1}" ${page===last?'disabled':''}>Sonraki</button></div>`:'');
+ },
+ form(e,d){
+  const o=G.emps[d.by],account=bankSelf(e),publicRow=GalacticBank.directory(e).find(b=>b.by===d.by);
+  const products=d.direction===1?account?.products:publicRow?.products,r=d.r,p=products?.[r];
+  const ports=d.direction===1?Commerce.knownTerminals(e,o):Commerce.terminals(e);
+  if(!o||!p||!ports.length)return bankCard('Kredi başvurusu','<p>Seçilen ürün, bilinen liman veya rota yok.</p>');
+  const planOptions=BANK_MONTHS.filter(n=>n<=p[3]).flatMap(n=>[[n,n+' ay · tek vade'],[100+n,n+' ay · 3 taksit']]);
+  return bankCard(d.edit?'Kredi şartlarını güncelle':d.counter?'Karşı teklif':o.name+' · '+RES[r].n,`<p>Anapara tam varışta kullanılabilir; kısmi varış için ayrı imza gerekir. Eski sürüme dönüş için banka öncesi kayıt sakla.</p>
+   <div class="bankForm">${bankNumber('Anapara · '+RES[r].n,'n',d.n??p[0],p[0],p[1])}
+   ${bankSelect('Ödeme malı','pay',bankGoods(),d.pay??r)}${bankSelect('Vade planı','plan',planOptions,d.plan??p[3])}
+   ${bankSelect('Sabit toplam faiz','rate',(d.direction===1?BANK_INTEREST:[p[2]]).map(n=>[n,'%'+n]),d.rate??p[2])}
+   ${bankSelect('Borçlu limanı','port',ports.map(id=>[id,G.sys[id].name]),d.port??ports[0])}
+   <button class="abtn pri" data-a="bankReview">Şartları incele</button></div>`);
+ },
+ offers(e){
+  const incoming=GalacticBank.incoming(e);
+  const own=cultureOps(e).filter(w=>w.t==='banka_kredi'||w.t==='banka_duzenle');
+  return this.pages([...incoming.map(r=>({incoming:r})),...own.map(w=>({own:w}))],x=>{
+   if(x.incoming){const r=x.incoming,rev=r.rev||0,p=r.direction===0?r:null;
+    return bankCard(r.direction===undefined?'Kredi şartları · '+G.emps[r.by]?.name:'Kredi başvurusu · '+G.emps[r.by]?.name,`<p>${esc(r.x)} · ${Math.max(0,Math.ceil(r.end-G.day))} gün</p>`+
+     bankAction('Kabul et','yanit',r.by,r.u,1,rev)+bankAction('Reddet','yanit',r.by,r.u,0,rev)+
+     (p?`<button class="abtn" data-a="bankDraft" data-x="${r.by}:1:${p.r}:counter:${r.u}:${rev}:${p.n}:${p.pay}:${p.rate}:${p.plan}:${p.port}">Karşı teklif</button>`:''));
+   }
+   const w=x.own,other=w.p[0];
+   return bankCard('Gönderildi · '+G.emps[other]?.name,'<p>'+esc(w.t==='banka_kredi'?bankBrief(w):w.mode===0?'Vade uzatma':'Kısmi yeniden imza')+'</p>'+
+    bankAction('Geri çek','geri_cek',w.u)+(w.t==='banka_kredi'?`<button class="abtn" data-a="bankDraft"
+    data-x="${other}:${w.direction}:${w.r}:edit:${w.u}:${w.rev||0}:${w.n}:${w.pay}:${w.rate}:${w.plan}:${w.port}">Şartları düzenle</button>`:''));
+  },'Açık kredi başvurusu yok.');
+ },
+ loans(e,archive=false){
+  const all=[...(bankSelf(e)?.loans||[]).map(loan=>({by:e.id,loan})),...GalacticBank.debts(e)]
+   .filter(({loan})=>bankLive(loan)!==archive).reverse();
+  return this.pages(all,({by,loan:l})=>{
+   const owner=by===e.id,other=owner?l.borrower:by,key=owner?'Alacak':'Borç',due=l.start!==undefined?GalacticBank.due(l,l.closed??G.day):null;
+   const currency=RES[l.pay].n,team=G.emps[other]?.name||'Devlet';
+   const status=l.status==='active'&&G.day>l.due?'Vade geçti · ceza uygulanmaz':BANK_LABEL[l.status];
+   const terms=l.initial===undefined?l:{...l,n:l.flows.principal.received,nominal:l.initial};
+   let lines=`<p>${esc(status)} · ${bankBrief(terms)}</p>`;
+   if(due)lines+=`<p>Kalan ${bankFormat(due.total)} ${currency} · anapara ${l.p} · hak edilmiş faiz ${due.interest} · vade günü ${l.due}</p>`+
+    (l.plan>=100?`<p>Üç taksit günleri ${[1,2,3].map(i=>l.start+Math.ceil((l.due-l.start)*i/3)).join(' · ')}. Son tutar gerçekleşen faiz ve teslimlere göre güncellenir.</p>`:'');
+   if(l.job)lines+=`<p>${l.job.n} ${RES[l.job.r].n} · ${l.job.ship?'Yüklendi / yolda':'Rezervde'} ${esc(l.job.why||'')}</p>`+
+    (l.job.ship?`<button class="abtn" data-a="commerceLocate" data-x="${l.job.ship}">Konvoyu izle</button>`:
+     (l.job.kind==='principal'?owner:!owner)?bankAction('Yüklenmemiş rezervi iptal et','banka_yuk_iptal',by,l.id,l.rev):'');
+   if(l.held)lines+=`<p>Harcanamaz kısmi teslim ${l.held} ${RES[l.r].n}</p>`+
+    (l.returnRequested?'İade rotası bekleniyor':bankAction('Bu miktar için yeni imza iste','banka_duzenle',other,by,l.id,l.rev,l.held,1)+
+     bankAction('Gerçek geri sevk iste','banka_iade',by,l.id,l.rev));
+   if(l.status==='active'&&!l.job){
+    const max=owner?due.total:Math.min(due.total,bankPacket(l.pay));
+    lines+=`<div class="bankForm" data-loan="${by}:${l.id}:${l.rev}">${bankNumber(owner?'İndirim tutarı':'Ödeme tutarı', 'n',max,1,max)}
+     ${bankSend(owner?'İndir / affet':'Fiziksel ödeme emri',owner?'forgive':'pay')}</div>`+
+     [3,6,12].map(n=>l.due+n*30-l.start<=1080?bankAction(n+' ay uzatma öner','banka_duzenle',other,by,l.id,l.rev,n,0):'').join('')+
+     (!owner?bankAction(l.autopay?'Otomatik ödemeyi kapat':'Otomatik taksit talimatı ver','banka_otomatik',by,l.id,l.rev,l.autopay?0:1):'');
+   }
+   const last=l.receipts.at(-1);
+   if(last)lines+=`<details><summary>Makbuzlar (${l.receipts.length})</summary>${l.receipts.slice().reverse().map(r=>
+    `<p>#${r.ship??r.seq} · ${bankFormat(r.done)}. gün · varan ${r.received} · kayıp ${r.lost} · iade ${r.back} ${RES[r.r].n} · ${esc(r.why)}</p>`).join('')}</details>`;
+   return bankCard(key+' #'+l.id+' · '+team,lines);
+  },archive?'Kapanmış kredi yok.':'Canlı kredi yok.');
+ },
+ render(automatic=false){
+  const e=G.p,pane=$('diploPane'),tabs=Object.entries(BANK_TABS).map(([k,v])=>
+   `<button class="gpTab ${k===this.current?'on':''}" data-a="bankTab" data-x="${k}">${v}</button>`).join('');
+  let h=this.draft?this.form(e,this.draft):this.current==='own'?this.own(e):this.current==='offers'?this.offers(e):
+   this.current==='loans'||this.current==='archive'?this.loans(e,this.current==='archive'):this.list(e);
+  if(this.confirmation)h=bankCard('Kredi şartları',`<p>${esc(this.confirmation.text)}</p><p>Rezerv ancak geçerli iki imzayla bağlanır. Kayıp teslimden önce borç doğurmaz.</p>
+   <button class="abtn pri" data-a="bankSend" data-x="confirm">Bu şartları gönder</button>`)+h;
+  UI.globalCur=null;UI.surfaceRender(pane,`<section class="dpBox economyBox bankBox"><header class="dpHd"><span>🏦 BANKALAR / KREDİLER</span>
+   <button class="riX" data-a="closeDiplo" aria-label="Bankayı kapat">✕</button></header><nav class="gpTabs">${tabs}</nav>
+   <div class="dpBody" id="bankScroll">${this.notice?'<p class="cuWhy" role="status">'+esc(this.notice)+'</p>':''}${h}</div></section>`,'bank',automatic);
+  pane.classList.add('show');this.day=Math.floor(G.day);
+ },
+ command(op,args){
+  const key=JSON.stringify([op,args]),now=performance.now();
+  if(this.last?.key===key&&now-this.last.at<700)return;
+  this.last={key,at:now};
+  const r=cultureCommand(G.p,op,args);
+  this.notice=r.note||r.why||r.text||(r.ok?'Emir iletildi':'Emir reddedildi');
+  if(r.ok){this.draft=null;this.confirmation=null;}
+  this.render();
+ },
+ act(action,x,el){
+  if(!cultureOn())return;
+  if(action==='bankOpen'||action==='bankTab'){this.current=Object.hasOwn(BANK_TABS,x)?x:'directory';this.page=0;this.notice='';this.draft=null;this.confirmation=null;this.render();return;}
+  if(action==='bankPage'){this.page=+x;this.render();return;}
+  if(action==='bankSite'){const s=G.sys[+x];UI.act('closeDiplo');View.selSys=s;View.panTo(s.x,s.y);UI.tab('sistem');return;}
+  if(action==='bankDraft'){
+   const [by,dir,r,mode,u,rev,n,pay,rate,plan,port]=x.split(':');
+   this.draft={by:+by,direction:+dir,r,...(mode?{[mode]:true,u:+u,rev:+rev,n:+n,pay,rate:+rate,plan:+plan,port:+port}:{})};
+   this.notice='';this.confirmation=null;this.render();return;
+  }
+  if(action==='bankAction'){
+   const [op,...args]=x.split(':');this.command(op,args.map(v=>/^\d+$/.test(v)?+v:v));return;
+  }
+  if(action==='bankSend'&&x==='confirm'&&this.confirmation){const {op,args}=this.confirmation;this.command(op,args);return;}
+  const form=el?.closest('.bankForm');
+  if(!form)return;
+  const get=k=>form.querySelector('[data-bank="'+k+'"]')?.value;
+  const n=+get('n'),r=get('r');
+  if(action==='bankReview'){
+   const d=this.draft;if(!d)return;
+   Object.assign(d,{n,pay:get('pay'),rate:+get('rate'),plan:+get('plan'),port:+get('port')});
+   const a=[d.by,d.direction,d.r,d.n,d.pay,d.rate,d.plan,d.port];
+   const op=d.edit?'banka_revize':d.counter?'banka_karsi':'banka_kredi';
+   const args=d.edit?[d.u,d.rev,...a.slice(2)]:d.counter?[d.by,d.u,d.rev,d.n,d.pay,d.rate,d.plan]:a;
+   if(!bankTerms(d)){this.notice='Şartları ve miktarı kontrol et';this.render();return;}
+   let description=bankBrief(d),gate='';
+   if(!cultureMirror()){
+    const q=cultureOpQuote(G.p,op,args);gate=q.why||'';
+    if(q.ok)description=GalacticBank.viewPlan(G.p,{...d,p:[d.by]});
+   }
+   this.notice=gate;if(!gate)this.confirmation={op,args,text:description};this.render();return;
+  }
+  if(x==='fund'||x==='pull')this.command('banka_kasa',[x==='fund'?0:1,r,n]);
+  else if(x==='product')this.command('banka_urun',[r,+get('min'),+get('max'),+get('rate'),+get('months'),+get('budget')]);
+  else if(form.dataset.loan){
+   const [by,id,rev]=form.dataset.loan.split(':').map(Number);
+   this.command(x==='pay'?'banka_ode':'banka_af',x==='pay'?[by,id,rev,n]:[id,rev,n]);
+  }
+ }
+};
+const bankAct=UI.act,bankTick=UI.tick;
+UI.act=function(a,x,el){if(BANK_VIEW_ACTIONS.includes(a))return BankUI.act(a,x,el);return bankAct.apply(this,arguments);};
+UI.tick=function(){
+ const value=bankTick.apply(this,arguments),pane=$('diploPane');
+ if(cultureOn()&&pane?._surfaceKey==='bank'&&pane.classList.contains('show')&&!BankUI.draft&&
+  !document.activeElement?.closest?.('.bankForm')&&(cultureMirror()||BankUI.day!==Math.floor(G.day)))BankUI.render(true);
+ return value;
+};

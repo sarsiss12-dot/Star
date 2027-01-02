@@ -6099,7 +6099,9 @@ Object.assign(STRUCTS,{
   perde_tesisi:{n:'Alan Perdesi Tesisi',ico:'◍',c:{min:380,ala:160},ay:9,on:['sys'],g:{ene:-14},culture:'BE3',
     d:'Perdeyi Dengele komutu için gerekir. Ayda 14 enerji.'},
   konf_salonu:{n:'Konferans Salonu',ico:'⚖',c:{min:360,ala:115},ay:10,on:['sys'],g:{ene:-10},culture:'DA2',
-    d:'Barış Konferansı çağırmak için gerekir. Ayda 10 enerji.'}
+    d:'Barış Konferansı çağırmak için gerekir. Ayda 10 enerji.'},
+  gal_banka:{n:'Galaktik Banka',ico:'🏦',c:{min:280,ala:60},ay:9,on:['sys'],culture:'ET3',
+    d:'Kendi ticaret limanında bir banka kurar. Ayrı sermaye ve rızalı, konvoyla teslim edilen mal kredileri.'}
 });
 /* Arayüz listeleri: kültür kapalı dünyada kültür yapısı hiç gösterilmez */
 function structKeys(){return Object.keys(STRUCTS).filter(k=>!STRUCTS[k].culture||G.cfg?.culture===true);}
@@ -6217,7 +6219,7 @@ function structCost(e, key){
 }
 function startStruct(e, sys, key, fleet){
   if (!structAllowed(e, sys, key)) return false;
-  if ((STRUCTS[key].tech||fleet) && (!fleet || !G.fleets.includes(fleet) || fleet.e!==e.id || fleet.sys!==sys.id || fleet.mv || fleet.combat || fleet.building!==undefined || !fleet.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)))return false;
+  if ((STRUCTS[key].tech||key==='gal_banka'||fleet) && (!fleet || !G.fleets.includes(fleet) || fleet.e!==e.id || fleet.sys!==sys.id || fleet.mv || fleet.combat || fleet.building!==undefined || !fleet.ships.some(sh=>sh.c==='ins'&&sh.busy===undefined)))return false;
   const c = cultureProjectCost(structCost(e, key), fleet);
   for (const r in c) if ((e.res[r]||0) < c[r]) return false;
   if (typeof missingStock === 'function' && missingStock(e, c)) return false;   /* ÖZEL-MATERYAL-EKONOMİSİ.0: imzalı sevkiyata ayrılmış özel materyal */
@@ -6353,7 +6355,7 @@ function structTick(dt){
         continue;
       }
       /* C16: yabancılaşan sisteme normal yapı da kurucu adına yazılmaz (özel materyal modeli). */
-      if(sys.owner>=0&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)){
+      if(sys.owner>=0&&sys.owner!==e.id||w.key==='gal_banka'&&sys.owner!==e.id||S.deposit&&!sys.planets.some(p=>p.strategic===S.deposit&&!p.shattered)){
         /* ÖZEL-MATERYAL-EKONOMİSİ.0 (8): yabancı toprağa / parçalanmış yatağa yapı yazılmaz; ödenen bedel iade edilmez, sahibi bilgilendirilir. */
         if (w.e === 0) say(S.n + ' tamamlanamadı — ' + sys.name + (sys.owner>=0&&sys.owner!==e.id?' artık yabancı toprak':' yatağı kalmadı') + '; ödenen bedel geri gelmez', 'war');
         continue;

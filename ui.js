@@ -12060,6 +12060,7 @@ UI.cultureOpsHtml=function(id){
   for(const op of Object.keys(CULTURE_OPS).filter(k=>CULTURE_OPS[k].node===id)){
     const O=CULTURE_OPS[op],groups=O.groups?O.groups(e):[['',[]]],pick=s.pick?.op===op?s.pick:{op,g:0,l:[]},g=groups[pick.g]||groups[0];
     h+=`<div class="cuOp" data-op="${op}"><b>${esc(O.n)}</b>${O.d?`<div class="mini">${esc(O.d)}</div>`:''}`;
+    if(O.ui==='bank'){h+='<button class="abtn" data-a="bankOpen" data-x="own">Bankalar / Krediler</button></div>';continue;}
     if(O.panel){h+='<button class="abtn" data-a="firmOpen">Şirketler ekranını aç</button></div>';continue;}
     if(!g){h+=`<div class="cuWhy">${esc(O.none||'Uygun yer yok')}</div></div>`;continue;}
     if(groups.length>1)h+='<div class="cuPick">'+groups.slice(0,48).map(([n],i)=>`<button class="cuChip${g===groups[i]?' on':''}" data-a="cultureGroup" data-x="${op}:${i}" aria-pressed="${g===groups[i]}">${esc(n)}</button>`).join('')+'</div>';

@@ -392,4 +392,50 @@ module.exports=async({test,pg,metrics,shot,wait,tap,settle,syncCheck,sleep,origi
   await tap(B,sel+'[data-a="firmShip"]');await tap(B,'.firmBox [data-a="cultureOp"][data-x^="sirket_yukleme:"]');await basvuru(1);await Hp().evaluate(()=>UI.openFirms());await wait(Hp(),()=>!!document.querySelector('.firmBox [data-ask]'));await tap(Hp(),'.firmBox [data-ask] [data-x$=":1"]');await basvuru(0);await shot(Hp(),'kv17-host-imza');
   t=0;while(await Hp().evaluate(()=>cultureFirmHeld(K4.w()))&&t++<60)await gun(3);assert.ok(t<60,'tasfiye');await kor('tasfiye');v=await sv();await settle('KV17-j');await syncCheck('KV17');await ac(B);await shot(B,'kv17-tasfiye');M.sevkiyat={kotu,yuk:yuk/6000,donmus:donmus/6000,toplam:v.del/6000,sefer:v.no};return M.sevkiyat;
  });
+ if(process.env.MP8_KV_K5==='1')await test('KV18 · banka: iki gerçek oyuncu imzalar; anapara ve çapraz ödeme iki ayrı odada bir kez varır, üçüncüye özel kredi gitmez',async()=>{
+  const fx=await Hp().evaluate(([b,c])=>{
+   const e=G.p,o=G.emps[b],z=G.emps[c],source=G.sys[e.home],target=G.sys[o.home];
+   function adopt(id){const n=CULTURE_BY_ID.get(id);for(const r of n.req)adopt(r);const s=cultureState(e);if(!s.done.includes(id)){s.done.push(id);s.in+=n.k;s.out+=n.k;}}
+   adopt('ET3');
+   for(const s of [source,target])for(const k of [e,o,z]){
+    for(const key of ['seen','surv'])if(!s[key].includes(k.id))s[key].push(k.id);
+   }
+   for(const a of [e,o,z])for(const b of [e,o,z])if(a!==b){a.contact[b.id]=true;ensureIntel(a)[b.id]=3;delete a.war[b.id];}
+   for(const [k,s] of [[e,source],[o,target]]){s.planets.find(p=>p.owner===k.id&&p.col).col.b.liman=3;
+    Object.assign(k.res,{min:5000,ene:5000,ala:5000});s.cr=0;}
+   if(!source.lanes.includes(target.id))source.lanes.push(target.id);
+   if(!target.lanes.includes(source.id))target.lanes.push(source.id);
+   target.x=source.x+40;target.y=source.y;
+   const f=newFleet(e,source.id,[{c:'ins',h:1}],'KV18 Usta');
+   if(!startStruct(e,source,BANK_KEY,f))throw Error('Banka inşa emri reddedildi');
+   G.day+=300;structTick(300);
+   for(const [k,a] of [['banka_kasa',[0,'min',100]],['banka_urun',['min',20,20,10,6,100]],['banka_acik',[1]]]){
+    const r=cultureCommand(e,k,a);if(!r.ok)throw Error(r.why);
+   }
+   G.autoSave=false;MP1Host.host.publish();return {source:source.id,target:target.id,initial:o.res.min};
+  },[b,c]);
+  const bank=(p,tab)=>p.evaluate(tab=>{for(let i=0;i<5&&!document.getElementById('modal').classList.contains('hidden');i++)UI.closeModal();UI.act('bankOpen',tab);},tab);
+  const gun=n=>Hp().evaluate(n=>{for(let i=0;i<n;i++){G.day++;Commerce.tick(1);cultureTick(1);}MP1Host.host.publish();},n);
+  const save=async label=>{await Hp().evaluate(async()=>{MP1Host.lastSave=null;await MP1Host.mp4.saveNow('manual');});await wait(Hp(),()=>MP1Host.lastSave?.ok);await newRoom(label);};
+  await settle('KV18-dizin');await bank(B,'directory');
+  await tap(B,'.bankBox [data-a="bankDraft"]');await B.locator('.bankBox [data-bank="pay"]').selectOption('ene');
+  await tap(B,'.bankBox [data-a="bankReview"]');await tap(B,'.bankBox [data-x="confirm"]');
+  const q=await wait(Hp(),b=>cultureOps(G.emps[b],'banka_kredi').length===1,b);
+  await bank(Hp(),'offers');await tap(Hp(),'.bankBox [data-x^="yanit:"][data-x$=":1:0"]');
+  await wait(Hp(),()=>GalacticBank.loan(0,1)?.status==='reserve');
+  assert.equal(await H('GalacticBank.loan(0,1).initial??0'),0);
+  assert.equal(await H('G.emps[b].res.min'),fx.initial);
+  await gun(1);await settle('KV18-yolda');assert.equal(await H('GalacticBank.loan(0,1).status'),'principal');
+  const illegal=await cmdx('C',{kind:'cultureOp',op:'banka_ode',args:[0,1,0,10]});assert.notEqual(illegal.status,'ok');
+  assert.deepEqual(await C.evaluate(()=>{const m=MP6Stars.S.mirror;return [!!m.emps[0].mpBank,!!m.emps[0].mpBankDebts,m.commerce.convoys.filter(v=>v.kredi).length];}),[false,false,0]);
+  await save('KV18-anapara');await gun(8);await settle('KV18-varis');
+  assert.deepEqual(await H('[GalacticBank.loan(0,1).status,GalacticBank.loan(0,1).p,G.emps[b].res.min]'),['active',28,fx.initial+20]);
+  await bank(B,'loans');await shot(B,'kv18-kredi');
+  await tap(B,'.bankBox [data-x="pay"]');await wait(Hp(),()=>GalacticBank.loan(0,1)?.job?.kind==='pay');
+  await gun(1);await save('KV18-odeme');await gun(8);await settle('KV18-odendi');
+  assert.deepEqual(await H('[GalacticBank.loan(0,1).status,bankState(G.p).cash.ene,GalacticBank.loan(0,1).receipts.length]'),['paid',28,2]);
+  await bank(Hp(),'archive');await shot(Hp(),'kv18-makbuz');
+  await syncCheck('KV18');return {loan:'20 Mineral',repayment:'28 Enerji',receipts:2,illegal:illegal.status};
+ });
+
 };
