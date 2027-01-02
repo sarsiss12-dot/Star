@@ -1,0 +1,17 @@
+  ↳ {"no":"Gereken kültür: Ticaret Tahkimi","pending":"Gereken kültür: Ticaret Tahkimi","cost":[270,58],"known":1,"hidden":0,"closed":0,"n":160,"b":160,"receipt":2}
+✓ B1 · ET3 tamamlanmadan banka yok; mevcut inşaat, tek tesis, ayrı sermaye, açık ve tanınan dizin
+  ↳ {"reserve":[180,"reserve",0,0],"onRoad":[true,20,0,0],"active":["active",20,20,180,true],"held":[20,15],"part":[15,185,5],"end":["paid",200,0,20],"issue":null}
+✓ B2 · imzadan sonra rezerv, yüklemeden önce alacak yok, gerçek varış, aynı mal erken ödeme ve kapanış
+  ↳ {"nominal":28,"half":{"at":480,"frac":7200,"earned":1,"interest":1,"total":29},"down":{"at":480,"frac":7200,"earned":1,"interest":0,"total":21},"revised":270,"late":{"at":570,"frac":0,"earned":3,"interest":2,"total":23},"later":{"at":570,"frac":0,"earned":3,"interest":2,"total":23},"war":false}
+✓ B3 · farklı malda sabit kur, vade uzatımı rızası, basit faiz ve erken indirim
+✓ B4 · bir hazine iki imzayı taşımaz; ret, bayat revizyon ve iptal ikinci kredi yaratmaz
+  ↳ {"partial":["partial",12,0,0],"activated":["active",0,12,12],"lost":[12,5,0],"af":"Güncel ve yolda ödemesi olmayan açık alacak gerekli"}
+✓ B5 · kısmi fiziksel teslim harcanamaz, yeniden imza gerçek miktarla borç açar; yoldaki ödeme affedilemez
+  ↳ [20,1,5020]
+✓ B6 · Save8 rezerv ve yolda çift makbuz üretmez; bozuk muhasebe ve eski okuyucu reddeder
+✓ B7 · tesis kapalıyken eski kredi gerçek geri ödeme alır; kapalı kültürde emir yok
+✓ B8 · 2A yazma kapsamı: iki banka imzası yalnız taraflara yazar, RNG ve üçüncü taraf aynı
+✓ B9 · kısmi teslimde gerçek geri konvoy, bekleyen teklif kaydı ve özel materyal kapısı
+✓ B10 · AI banka ve borçlu aynı kapıyı kullanır; küçük karşı teklif, ödeme ve yetersiz stok
+✓ B11 · misafir ayna: banka sahibi, borçlu ve üçüncü oyuncu; konvoy referansı ve kayıt açılır
+GEÇEN: 11 KALAN: 0

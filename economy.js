@@ -6299,18 +6299,18 @@ function culturePublic(e){
 function cultureTable(key,T){
  CULTURE_TABLES[key]=T;
  CULTURE_JOBS[key]={n:T.n,node:T.node,
-  v:(w,x)=>x.int(w.u)&&x.num(w.left,T.days)&&Array.isArray(w.p)&&w.p.length>0&&w.p.length<=(T.max||4)&&new Set(w.p).size===w.p.length&&w.p.every(x.emp)&&Array.isArray(w.q)&&w.q.length===w.p.length&&w.q.every(q=>q===0||q===1||q===2)&&(w.rev===undefined||T.terms&&x.int(w.rev)&&w.rev>0&&w.rev<=CULTURE_REVS)&&
-   (w.esc===undefined||!!T.pays&&Array.isArray(w.esc)&&w.esc.length===w.p.length+1&&w.esc.every((n,i)=>n===0||n&&typeof n==='object'&&(!i||w.q[i-1]===1)&&Object.keys(n).length>0&&Object.entries(n).every(([r,v])=>CULTURE_PAY.includes(r)&&x.num(v)&&v>0)))&&T.v(w,x),
+  v:(w,x,d,e)=>x.int(w.u)&&x.num(w.left,T.days)&&Array.isArray(w.p)&&w.p.length>0&&w.p.length<=(T.max||4)&&new Set(w.p).size===w.p.length&&w.p.every(x.emp)&&Array.isArray(w.q)&&w.q.length===w.p.length&&w.q.every(q=>q===0||q===1||q===2)&&(w.rev===undefined||T.terms&&x.int(w.rev)&&w.rev>0&&w.rev<=CULTURE_REVS)&&
+   (w.esc===undefined||!!T.pays&&Array.isArray(w.esc)&&w.esc.length===w.p.length+1&&w.esc.every((n,i)=>n===0||n&&typeof n==='object'&&(!i||w.q[i-1]===1)&&Object.keys(n).length>0&&Object.entries(n).every(([r,v])=>CULTURE_PAY.includes(r)&&x.num(v)&&v>0)))&&T.v(w,x,d,e),
   lost:(e,w)=>w.p.some(id=>!cultureAlive(G.emps[id]))?'Taraflardan biri yok oldu.':!T.solo&&w.q.includes(2)?cultureName(w.p[w.q.indexOf(2)])+' reddetti.':T.lost?.(e,w)||'',
   /* s verilmezse kapanış koşul bozulmasıdır */
   drop(e,w,s){cultureEscBack(e,w);if(T.back)cultureAs(e,w,()=>cultureGain(e,T.n+' iadesi',undefined,T.back));T.fail?.(e,w);cultureSlip(e,w,s||(!T.solo&&w.q.includes(2)?'ret':'bozuk'));},
   free(e,w){cultureEscBack(e,w);cultureSlip(e,w,'bozuk');},   /* teklif eden yok oldu */
   tick(e,w,dt){
-   if(Math.floor(G.day/10)!==Math.floor((G.day-dt)/10))w.p.forEach((id,i)=>{const o=G.emps[id];if(w.q[i]||cultureHuman(o)||cultureShort(e,w,id))return;const ok=T.agree(e,o,w);if(ok||T.deny)cultureAnswer(e,w,i,ok?1:0);});
+   if(Math.floor(G.day/10)!==Math.floor((G.day-dt)/10))w.p.forEach((id,i)=>{const o=G.emps[id];if(w.q[i]||cultureHuman(o)||cultureShort(e,w,id))return;const ok=T.agree(e,o,w);if(!ok&&T.counter?.(e,o,w))return;if(ok||T.deny)cultureAnswer(e,w,i,ok?1:0);});
    if(!e.culture?.ops?.includes(w))return;
    if((w.left-=dt)<=1e-9){cultureOpEnd(e,w);this.drop(e,w,'sure');cultureOpNote(e,w,T.n+' sona erdi',T.solo&&w.q.includes(1)?'Yanıt verenlerin kararı sürüyor.':'Süre doldu, imza tamamlanmadı.');}},
   text:cultureTableText};
- CULTURE_OPS[key]={n:T.n,did:T.n+' gönderildi',d:T.d,node:T.node,panel:T.panel,adds:true,multi:T.multi,go:T.go,cost:T.cost,none:T.none||'Uygun taraf yok',empty:T.empty,groups:T.groups,opts:T.opts,emp:T.emp,
+ CULTURE_OPS[key]={n:T.n,did:T.n+' gönderildi',d:T.d,node:T.node,panel:T.panel,...(T.ui?{ui:T.ui}:{}),adds:true,multi:T.multi,go:T.go,cost:T.cost,none:T.none||'Uygun taraf yok',empty:T.empty,groups:T.groups,opts:T.opts,emp:T.emp,
   why(e,a){return T.why(e,a)||(T.envoy&&envoysUsed(e)>=envoyCap(e)?'Boşta elçin yok':null)||(cultureOps(e,key).some(w=>w.p.join()===T.parties(e,a).join()&&JSON.stringify(T.rec(e,a))===JSON.stringify(cultureTableRec(w)))?'Aynı öneri bekliyor':null)||(T.pays?cultureTableShort(e,key,a):null);},
   host:(e,a)=>T.host?.(e,a)||null,
   run(e,a){const p=T.parties(e,a),w=cultureOpAdd(e,{t:key,u:cultureNo(e),p,q:p.map(()=>0),...T.rec(e,a),left:T.days});
@@ -7748,6 +7748,7 @@ const bankInt=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const bankCargo=(r,strategic=G.cfg.strategic)=>Commerce.resources.includes(r)||strategic===true&&STRATEGIC_IDS.includes(r);
 const bankPacket=r=>isStrategicResource(r)?12:100;
 const bankState=e=>e?.culture?.ops?.find(w=>w.t==='banka');
+const bankSelf=e=>cultureMirror()?e.mpBank:bankState(e);
 const bankBalance=(b,r)=>b.cash[r]||0;
 const bankCredit=(b,r,n)=>{const v=bankBalance(b,r)+n;if(v)b.cash[r]=v;else delete b.cash[r];};
 const BANK_LIVE=['reserve','principal','partial','returning','active'];
@@ -7826,7 +7827,7 @@ const GalacticBank={
   return this.owners().flatMap(o=>{
    const b=bankState(o);
    return o!==e&&cultureKnows(e,o.id)&&Commerce.identifiedPort(e,G.sys[b.s],o)&&b.open&&!this.status(o,b)?
-    [{by:o.id,s:b.s,products:b.products}]:[];
+    [{by:o.id,s:b.s,products:Object.fromEntries(Object.entries(b.products).map(([r,p])=>[r,p.slice(0,4)]))}]:[];
   });
  },
  daily(){
@@ -8026,7 +8027,10 @@ Object.assign(GalacticBank,{
   totals.sent+=j.n;totals.received+=received;totals.lost+=lost;totals.back+=back;
   l.receipts.push({seq:j.seq,kind:j.kind,r:j.r,n:j.n,requested:j.requested,
    ...(j.ship?{ship:j.ship,loaded:j.loaded,target:target??j.target}:{}),done:G.day,received,lost,back,why});
-  if(l.receipts.length>BANK_LIMIT.history)l.receipts.shift();
+  if(l.receipts.length>BANK_LIMIT.history){
+   const live=new Set(G.commerce?.convoys.map(v=>v.id));
+   l.receipts=l.receipts.filter((r,i,a)=>i>=a.length-BANK_LIMIT.history||live.has(r.ship));
+  }
  },
  cancel(lender,b,l,why){
   const j=l.job;
@@ -8085,7 +8089,7 @@ Object.assign(GalacticBank,{
    const due=this.due(l),interval=(l.due-l.start)/(l.plan>=100?3:1);
    const age=G.day-l.start,target=l.plan>=100?Math.ceil(l.initial/3)*Math.min(3,Math.floor(age/interval)):age>=interval?l.initial:0;
    const n=Math.min(due.total,bankPacket(l.pay),Math.max(0,target-l.paidPrincipal-l.reducedPrincipal)+due.interest);
-   if(target>l.paidPrincipal+l.reducedPrincipal&&n>0&&G.day>=(l.nextAuto??0)){
+   if((target>l.paidPrincipal+l.reducedPrincipal||G.day>=l.due)&&n>0&&G.day>=(l.nextAuto??0)){
     l.nextAuto=G.day+10;
     if(!this.paymentIssue(borrower,[lender.id,l.id,l.rev,n]))this.pay(borrower,[lender.id,l.id,l.rev,n]);
    }
@@ -8126,13 +8130,20 @@ const bankOfferWhy=(e,a)=>{
 };
 cultureTable('banka_kredi',{n:'Fiziksel Mal Kredisi',node:null,tx:'own',panel:true,ui:'bank',quiet:true,deny:true,cost:{},days:30,
  terms:['r','n','pay','rate','plan','port'],emp:i=>i===0,parties:(e,a)=>[a[0]],rec:bankOffer,why:bankOfferWhy,
- v:(w,x,d)=>w.p.length===1&&[0,1].includes(w.direction)&&x.sys(w.port)&&bankInt(w.bank,0,x.emps-1)&&bankCargo(w.r,d.cfg.strategic)&&
+ v:(w,x,d,e)=>w.p.length===1&&[0,1].includes(w.direction)&&x.sys(w.port)&&w.bank===(w.direction===1?e.id:w.p[0])&&bankCargo(w.r,d.cfg.strategic)&&
   bankCargo(w.pay,d.cfg.strategic)&&bankInt(w.n,1,bankPacket(w.r))&&BANK_INTEREST.includes(w.rate)&&
   BANK_MONTHS.includes(bankMaturity(w.plan))&&bankInt(w.plan,3,124),
  say:(e,w)=>GalacticBank.viewPlan(e,w),ask:(e,w)=>GalacticBank.viewPlan(e,w),
  lost(e,w){const [lender]=GalacticBank.parties(e,w),b=bankState(lender);
   return !b?.open||!b.products[w.r]||GalacticBank.status(lender,b)?'Banka başvuruya kapandı veya tesis askıda':null;},
  agree:(e,o,w)=>aiWithPreservedPowerCache(()=>GalacticBank.approve(e,o,w)),
+ counter(e,o,w){
+  if(w.direction!==0||(o.rel?.[e.id]||0)<20||w.rate<10)return false;
+  const b=bankState(o),product=b?.products[w.r];if(!product)return false;
+  const n=Math.min(w.n-1,Math.floor(w.n*.75),Math.floor(bankBalance(b,w.r)/1.5));if(n<product[0])return false;
+  const args=[e.id,w.u,w.rev||0,n,w.pay,w.rate,w.plan];
+  return cultureCommand(o,'banka_karsi',args).ok;
+ },
  sign:(e,w)=>GalacticBank.newLoan(e,w)});
 CULTURE_OPS.banka_ode={n:'Fiziksel kredi ödemesi',node:null,cost:{},emp:i=>i===0,
  why:(e,a)=>GalacticBank.paymentIssue(e,a),run:(e,a)=>GalacticBank.pay(e,a)};
@@ -8202,6 +8213,22 @@ CULTURE_OPS.banka_iade={n:'Kısmi krediyi geri sevk et',node:null,cost:{},emp:i=
  },
  run(e,[by,id]){GalacticBank.loan(by,id).returnRequested=true;}};
 
+function bankCounter(e,[other,u,rev,n,pay,rate,plan]){
+ const w=cultureAskOf(e,[other,u]);
+ return w?.t==='banka_kredi'&&w.direction===0&&(w.rev||0)===rev?[other,1,w.r,n,pay,rate,plan,w.port]:null;
+}
+CULTURE_OPS.banka_karsi={n:'Kredi karşı teklifi',node:'ET3',cost:{},emp:i=>i===0,
+ why(e,a){const args=bankCounter(e,a);return args?cultureOpQuote(e,'banka_kredi',args).why||null:'Güncel başvuru bulunamadı';},
+ run(e,a){const [other,u,rev]=a;const r=cultureCommand(e,'banka_kredi',bankCounter(e,a));
+  if(r.ok)cultureCommand(e,'yanit',[other,u,0,rev]);return r.why;}};
+function bankRevise(e,[u,rev,r,n,pay,rate,plan,port]){
+ const w=cultureOwnTable(e,u);
+ return w?.t==='banka_kredi'?[u,rev,w.p[0],w.direction,r,n,pay,rate,plan,port]:null;
+}
+CULTURE_OPS.banka_revize={n:'Kredi teklifini güncelle',node:null,cost:{},
+ why(e,a){const args=bankRevise(e,a);return args?cultureTerms(e,args,true).why:'Açık kredi teklifi bulunamadı';},
+ run(e,a){const r=cultureCommand(e,'revize',bankRevise(e,a));return r.why;}};
+
 const BANK_TERMINAL=['paid','forgiven','cancelled','lost','returned','eliminated'];
 const bankRole=(l,id,by)=>[by,l.borrower].includes(id);
 const bankKinds=['principal','pay','return'];
@@ -8222,7 +8249,7 @@ Object.assign(GalacticBank,{
     l.unclaimed!==undefined&&!bankInt(l.unclaimed,1,l.n)||
     l.autopay!==undefined&&![0,1].includes(l.autopay)||l.nextAuto!==undefined&&!x.num(l.nextAuto,d.day+10)||
     l.returnRequested!==undefined&&l.returnRequested!==true)return false;
-   if(!Array.isArray(l.receipts)||l.receipts.length>BANK_LIMIT.history||!l.flows||typeof l.flows!=='object'||
+   if(!Array.isArray(l.receipts)||l.receipts.length>BANK_LIMIT.history+Commerce.maxConvoys+Commerce.historyLimit||!l.flows||typeof l.flows!=='object'||
     Object.entries(l.flows).some(([k,v])=>!bankKinds.includes(k)||!subtotal(v))||
     l.receipts.some((t,i)=>!parcel(t,l)||i&&l.receipts[i-1].seq>=t.seq||!date(t.done)||t.done<t.requested||typeof t.why!=='string'||t.why.length>500||
      ![t.received,t.lost,t.back].every(x.int)||t.n!==t.received+t.lost+t.back||
@@ -8261,7 +8288,7 @@ Object.assign(GalacticBank,{
   for(const v of st.convoys)if(v.kredi){
    const [by,id,seq]=v.kredi,key=v.kredi.join(':');
    if(cargo.has(key))return true;cargo.set(key,v);
-   const l=this.loan(by,id)||G.p?.mpBankDebts?.find(x=>x.by===by&&x.loan.id===id)?.loan;
+   const l=this.loan(by,id)||(mirror?(by===G.p.id?G.p.mpBank?.loans.find(x=>x.id===id):G.p.mpBankDebts?.find(x=>x.by===by&&x.loan.id===id)?.loan):null);
    const record=l?.job?.seq===seq?l.job:l?.receipts.find(r=>r.seq===seq);
    if(!l||!record||record.ship!==v.id||record.r!==v.r||v.loaded!==record.n||
     v.e!==(record.kind==='principal'?by:l.borrower)||v.to!==(record.kind==='principal'?l.borrower:by)||

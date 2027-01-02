@@ -124,7 +124,7 @@ const VIEW=new Set(['dealSupport','dealSupportPick','coalPick','coalPickAll','co
   /* MP.6.4 — kalan filo / koloni işlemleri (motor işlevi MP komutuna iner) */
   'fleetRecovery','fleetRecoveryDo','reinf','shipmentMenu','shipmentApply','shipmentRetryAll','shipCancel','shipCancelAll','shipCancelConfirm','rallySysSet','rallySysClear','rallySysCancel','terraform','terra','habitat','ldrAssign','ldrHire',
   /* MP.7.1 — Ekonomi Merkezi görünüm eylemleri (runtime economy-ui.js UI.act sarmalayıcısında; kaynak seçimi, süzgeç, kendi sistemine / filosuna git) */
-  'ecoPick','ecoFilter','ecoSystem','ecoFleet',
+  'ecoPick','ecoFilter','ecoSystem','ecoFleet','bankOpen','bankTab','bankDraft','bankPage','bankReview','bankSend','bankAction','bankSite',
   /* MP.7.1 — salt gezinme: karşı teklif kartında "Düzenlemeye dön", eski diplomasi bağlantıları (ilişki / istihbarat sayfası) */
   'ctrBack','dTab',
   /* MP.7.2 — görünüm / pencere (yerel): elçi penceresi, filo bileşimi penceresi, ortak destek hazırlığı ve haritadan hedef seçimi,

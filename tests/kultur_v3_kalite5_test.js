@@ -104,4 +104,56 @@ S.test('B7 · tesis kapalıyken eski kredi gerçek geri ödeme alır; kapalı k�
  })()`);
  assert.equal(r.paid,'paid');assert.match(r.msg,/kapalı/);
 });
+
+S.test('B8 · 2A yazma kapsamı: iki banka imzası yalnız taraflara yazar, RNG ve üçüncü taraf aynı',()=>{
+ const r=J(banka(),`(()=>{
+  let w=iste(),rng=RND_STATE;
+  const project=()=>JSON.stringify([G.emps.filter(e=>e!==E&&e!==A),G.sys,G.fleets,G.commerce,G.construction]);
+  const check1=project();imza(w);const signed=check1===project()&&rng===RND_STATE;
+  travel();const l=loan();use(A,'banka_duzenle',0,0,1,0,3,0);w=cultureOps(A,'banka_duzenle').at(-1);
+  const check2=project();rng=RND_STATE;use(E,'yanit',A.id,w.u,1);
+  return {signed,revised:check2===project()&&rng===RND_STATE,rev:l.rev};
+ })()`);
+ assert.deepEqual(r,{signed:true,revised:true,rev:1});
+});
+S.test('B9 · kısmi teslimde gerçek geri konvoy, bekleyen teklif kaydı ve özel materyal kapısı',()=>{
+ const h=banka();
+ const r=J(h,`(()=>{
+  const w=iste();resave();imza(cultureOps(A,'banka_kredi').at(-1));freight(1);
+  const l=loan(),v=cargo(l);v.amount=12;v.lost=v.plundered=8;travel();
+  const a=A.res.min;use(A,'banka_iade',0,1,0);freight(1);const returning=l.status;travel();
+  const x=cultureCommand(E,'banka_kasa',[0,'qcr',1]);
+  return {returning,final:l.status,cash:bankState(E).cash.min,borrower:A.res.min-a,off:x.ok,env:cultureEnvelopeIssue(JSON.parse(serialize()))};
+ })()`);
+ assert.deepEqual(r,{returning:'returning',final:'returned',cash:192,borrower:0,off:false,env:null});
+});
+S.test('B10 · AI banka ve borçlu aynı kapıyı kullanır; küçük karşı teklif, ödeme ve yetersiz stok',()=>{
+ const h=banka();
+ const r=J(h,`(()=>{
+  use(E,'banka_kasa',1,'min',173);E.ai=true;G.p=C;iste();freight(11);
+  const counter=cultureOps(E,'banka_kredi').at(-1),first=[counter?.direction,counter?.n,cultureOps(A,'banka_kredi').length];
+  E.ai=false;G.p=E;A.res.min=0;A.res.ene=200;A.rel[0]=70;A.ai=true;
+  if(counter){use(E,'geri_cek',counter.u);}
+  use(E,'banka_kredi',A.id,1,'min',10,'ene',10,3,3);
+  freight(12);const l=loan();if(!l)return {first,error:'teklif kabul edilmedi'};
+  travel(l);A.res.ene=0;G.day=l.due;freight(1);const empty=[l.status,!!l.job];
+  A.res.ene=200;freight(11);travel(l);
+  return {first,empty,final:l.status,paid:l.flows.pay.received};
+ })()`);
+ assert.deepEqual(r.first,[1,15,0]);assert.deepEqual(r.empty,['active',false]);assert.equal(r.final,'paid');assert.equal(r.paid,16);
+});
+S.test('B11 · misafir ayna: banka sahibi, borçlu ve üçüncü oyuncu; konvoy referansı ve kayıt açılır',()=>{
+ const fs=require('node:fs'),h=banka();
+ h.run(fs.readFileSync(path.resolve(__dirname,'../research/mp6/mirror.js'),'utf8'));
+ h.run('imza(iste());freight(1)');
+ const r=J(h,`(()=>{
+  const m=i=>StarsMirror.build(i,{cosmeticSeed:1,log:[],news:[]});
+  const a=m(0),b=m(1),c=m(2);
+  return {a:a.emps[0].mpBank.cash.min,b:b.emps[0].mpBankDebts[0].loan.job.n,
+   c:[!!c.emps[0].mpBank,!!c.emps[0].mpBankDebts,c.commerce.convoys.some(v=>v.kredi),c.emps[0].mpBanks[0].products.min.length],
+   mirrors:[a,b,c]};
+ })()`);
+ assert.deepEqual([r.a,r.b,r.c],[180,20,[false,false,false,4]]);
+ for(const m of r.mirrors){const v=runtime();v.sb.M=JSON.stringify(m);v.run('var MP6Stars={S:{on:true,building:true}}');assert.equal(v.run('deserialize(M)'),true,JSON.stringify(v.run('saveLoadReject()')));}
+});
 S.end();
