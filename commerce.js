@@ -550,7 +550,7 @@ const Commerce={
    if(v.at!==v.target||v.route[v.step]!==v.target||!this.port(G.emps[v.to],v.target)||!v.firma&&this.pairGate(G.emps[v.e],G.emps[v.to],c?.once||!!v.kredi||!!v.imt||this.boardContractRight(c)))return false;
    const to=G.emps[v.to];if(!to||to.dead)return this.finish(v,'destroyed','Alıcı devlet yok oldu; kargo kaybedildi');
    const stock=to.res[v.r]??(isStrategicResource(v.r)?0:NaN);
-   if(v.kredi?!GalacticBank.canReceive(v,n):!Number.isFinite(stock)||stock+n>Number.MAX_SAFE_INTEGER){v.status='blocked';v.reason='Alıcı depo veya kredi kaydı sınırı';return false;}
+   if(v.kredi?!GalacticBank.canReceive(v,n):!Number.isFinite(stock)||stock+n>Number.MAX_SAFE_INTEGER){v.status='blocked';v.reason=v.kredi?'Kredi hesabı veya alıcı depo sınırı':'Alıcı depo sayı sınırı';return false;}
    if(!v.kredi)to.res[v.r]=stock+n;
    v.delivered+=n;this.add(v.e,'sent',v.r,n);this.add(v.to,'received',v.r,n);const s=this.stats(v.e);s.deliveries++;s.lastDay=G.day;
    if(c){c.delivered[v.r]=(c.delivered[v.r]||0)+n;c.lastDelivery=G.day;}

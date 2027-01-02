@@ -1,0 +1,415 @@
+[
+  {
+    "r": "min",
+    "pay": "min",
+    "rate": 5,
+    "n": 20,
+    "plan": 3,
+    "kind": "early",
+    "points": [
+      {
+        "m": 12,
+        "bank": {
+          "min": 200
+        },
+        "available": 5000,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 0,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 24,
+        "bank": {
+          "min": 200
+        },
+        "available": 5000,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 0,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 60,
+        "bank": {
+          "min": 200
+        },
+        "available": 5000,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 0,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      }
+    ]
+  },
+  {
+    "r": "min",
+    "pay": "ene",
+    "rate": 10,
+    "n": 20,
+    "plan": 106,
+    "kind": "schedule",
+    "points": [
+      {
+        "m": 12,
+        "bank": {
+          "min": 180,
+          "ene": 31
+        },
+        "available": 4969,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 31,
+          "received": 31,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 3,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 24,
+        "bank": {
+          "min": 180,
+          "ene": 31
+        },
+        "available": 4969,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 31,
+          "received": 31,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 3,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 60,
+        "bank": {
+          "min": 180,
+          "ene": 31
+        },
+        "available": 4969,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 31,
+          "received": 31,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 3,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      }
+    ]
+  },
+  {
+    "r": "min",
+    "pay": "ene",
+    "rate": 20,
+    "n": 20,
+    "plan": 12,
+    "kind": "late",
+    "points": [
+      {
+        "m": 12,
+        "bank": {
+          "min": 180
+        },
+        "available": 5000,
+        "status": "active",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 0,
+        "due": 33,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 24,
+        "bank": {
+          "min": 180,
+          "ene": 34
+        },
+        "available": 4966,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 34,
+          "received": 34,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 6,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 60,
+        "bank": {
+          "min": 180,
+          "ene": 34
+        },
+        "available": 4966,
+        "status": "paid",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "return": {
+          "sent": 34,
+          "received": 34,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 6,
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      }
+    ]
+  },
+  {
+    "r": "min",
+    "pay": "ene",
+    "rate": 20,
+    "n": 20,
+    "plan": 12,
+    "kind": "unpaid",
+    "points": [
+      {
+        "m": 12,
+        "bank": {
+          "min": 180
+        },
+        "available": 5000,
+        "status": "active",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 0,
+        "due": 33,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 24,
+        "bank": {
+          "min": 180
+        },
+        "available": 5000,
+        "status": "active",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 0,
+        "due": 34,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 60,
+        "bank": {
+          "min": 180
+        },
+        "available": 5000,
+        "status": "active",
+        "principal": {
+          "sent": 20,
+          "received": 20,
+          "lost": 0,
+          "back": 0
+        },
+        "earned": 0,
+        "due": 34,
+        "fuel": 0,
+        "tradeReceived": 20
+      }
+    ]
+  },
+  {
+    "r": "min",
+    "pay": "min",
+    "rate": 10,
+    "n": 20,
+    "plan": 6,
+    "kind": "lost",
+    "points": [
+      {
+        "m": 12,
+        "bank": {
+          "min": 180
+        },
+        "available": 5000,
+        "status": "lost",
+        "principal": {
+          "sent": 20,
+          "received": 0,
+          "lost": 20,
+          "back": 0
+        },
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 0
+      },
+      {
+        "m": 24,
+        "bank": {
+          "min": 180
+        },
+        "available": 5000,
+        "status": "lost",
+        "principal": {
+          "sent": 20,
+          "received": 0,
+          "lost": 20,
+          "back": 0
+        },
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 0
+      },
+      {
+        "m": 60,
+        "bank": {
+          "min": 180
+        },
+        "available": 5000,
+        "status": "lost",
+        "principal": {
+          "sent": 20,
+          "received": 0,
+          "lost": 20,
+          "back": 0
+        },
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 0
+      }
+    ]
+  },
+  {
+    "r": "min",
+    "pay": "min",
+    "rate": 10,
+    "n": 20,
+    "plan": 6,
+    "kind": "trade",
+    "points": [
+      {
+        "m": 12,
+        "bank": {
+          "min": 200
+        },
+        "available": 5000,
+        "status": "trade",
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 24,
+        "bank": {
+          "min": 200
+        },
+        "available": 5000,
+        "status": "trade",
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      },
+      {
+        "m": 60,
+        "bank": {
+          "min": 200
+        },
+        "available": 5000,
+        "status": "trade",
+        "due": 0,
+        "fuel": 0,
+        "tradeReceived": 20
+      }
+    ]
+  }
+]

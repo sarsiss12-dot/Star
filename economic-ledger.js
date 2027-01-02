@@ -187,7 +187,12 @@ const EconomyLedger={
   const load=deserialize;deserialize=function(...args){EconomyLedger.muted++;try{return load.apply(this,args);}finally{EconomyLedger.muted--;}};
   const tick=monthTick;monthTick=function(...args){const result=tick.apply(this,args);EconomyLedger.closeMonth();return result;};
   for(const [key,label,kind]of [['dispatch','Gerçek konvoy yükleme','cargoLoad'],['finish','Gerçek konvoy teslimatı','cargoDelivery'],['attack','Yağmacının aldığı gerçek kargo','cargoPlunder']]){
-   const old=Commerce[key];Commerce[key]=function(...args){const v=key==='dispatch'?null:args[0],before=v?{lost:v.lost||0,plundered:v.plundered||0}:null;const outer=EconomyLedger.freightDepth++===0;try{const result=EconomyLedger.observe(label,kind,()=>old.apply(this,args),v?{convoy:v.id,system:v.at}:null);if(outer)EconomyLedger.freightNote(before,v);return result;}finally{EconomyLedger.freightDepth--;}};
+   const old=Commerce[key];Commerce[key]=function(...args){const v=key==='dispatch'?null:args[0],before=v?{lost:v.lost||0,plundered:v.plundered||0}:null;const outer=EconomyLedger.freightDepth++===0;try{
+    const apply=()=>old.apply(this,args);
+    // Kredi varışında GalacticBank yalnız gerçek bakiyesi değişen tarafı kaydeder.
+    const result=key==='finish'&&v?.kredi?apply():EconomyLedger.observe(label,kind,apply,v?{convoy:v.id,system:v.at}:null);
+    if(outer)EconomyLedger.freightNote(before,v);return result;
+   }finally{EconomyLedger.freightDepth--;}};
   }
   // Catalog callbacks are otherwise anonymous resource writers.
   const catalog=(value,seen=new Set())=>{if(!value||typeof value!=='object'||seen.has(value))return;seen.add(value);for(const key of Object.keys(value)){if(key==='f'&&typeof value[key]==='function')wrap(value,key,'Olay / keşif kararı','event');else if(typeof value[key]==='object')catalog(value[key],seen);}};

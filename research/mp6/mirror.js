@@ -161,9 +161,8 @@ function build(meId,o={}){
    const rows=GalacticBank.directory(me),debt=GalacticBank.debts(me);
    if(rows.length)mine.mpBanks=rows.map(r=>({...J(r),by:piN(r.by)}));
    if(debt.length)mine.mpBankDebts=debt.map(r=>({by:piN(r.by),loan:loanRow(r.loan)}));
-   const applications=cultureContacts(me).flatMap(o=>cultureOps(o,'banka_kredi').filter(w=>w.p.includes(meId)).map(w=>
-    ({by:piN(o.id),u:w.u,direction:w.direction,r:w.r,n:w.n,pay:w.pay,rate:w.rate,plan:w.plan,port:w.port,rev:w.rev||0})));
-   if(applications.length)mine.mpBankApplications=applications;
+   const offers=GalacticBank.incoming(me);
+   if(offers.length)mine.mpBankOffers=offers.map(r=>({...J(r),by:piN(r.by)}));
   }
   /* KÜLTÜR-V3-KALİTE.2B: imzacısı olduğu sözleşmeler (öteki imzacıların kimliği / kararı girmez). Ağ sınırı: süresi en yakın SOZ_OPEN açık + en yeni
      SOZ_DONE kapanmış satır; kalanların sayısı mpSozN. Yanıt yetkisi host'ta öneri numarasıyla bulunur, bu listeye bağlı değildir. Her zaman son alan (fark ayrı gider). */

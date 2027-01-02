@@ -7742,7 +7742,7 @@ function culturePortalEnvelopeIssue(d,on){
 /* ═══ KÜLTÜR-V3-KALİTE.5 — Galaktik Banka ═══
    Tesis ortak inşa kuyruğundadır. Sermaye ve kredi alacağı devletin tek banka kaydında tutulur.
    Fiziksel yükün seyir ve kayıp sahibi Commerce'tır. Banka askerî ya da ticari geçiş yetkisi vermez. */
-const BANK_KEY='gal_banka', BANK_LIMIT={cash:1000000,live:24,archive:32,board:12,history:24};
+const BANK_KEY='gal_banka', BANK_LIMIT={cash:1000000,ledger:1000000000,live:24,archive:32,history:24};
 const BANK_MONTHS=[3,6,12,24], BANK_INTEREST=[0,5,10,15,20];
 const bankInt=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const bankCargo=(r,strategic=G.cfg.strategic)=>Commerce.resources.includes(r)||strategic===true&&STRATEGIC_IDS.includes(r);
@@ -7847,12 +7847,13 @@ const GalacticBank={
  },
  validAccount(b,x,d,e){
   return x.sys(b.s)&&bankInt(b.site,1,1000000)&&bankInt(b.next,1,2147483647)&&[0,1].includes(b.open)&&
-   b.cash&&typeof b.cash==='object'&&!Array.isArray(b.cash)&&Object.entries(b.cash).every(([r,v])=>bankCargo(r,d.cfg.strategic)&&bankInt(v,1,BANK_LIMIT.cash))&&
+   b.cash&&typeof b.cash==='object'&&!Array.isArray(b.cash)&&Object.entries(b.cash).every(([r,v])=>bankCargo(r,d.cfg.strategic)&&bankInt(v,1,BANK_LIMIT.ledger))&&
    b.products&&typeof b.products==='object'&&!Array.isArray(b.products)&&Object.entries(b.products).every(([r,p])=>bankCargo(r,d.cfg.strategic)&&
     Array.isArray(p)&&p.length===5&&bankInt(p[0],1,bankPacket(r))&&bankInt(p[1],p[0],bankPacket(r))&&BANK_INTEREST.includes(p[2])&&
     BANK_MONTHS.includes(p[3])&&bankInt(p[4],p[1],BANK_LIMIT.cash))&&
    Array.isArray(b.seen)&&new Set(b.seen).size===b.seen.length&&b.seen.every(x.emp)&&Array.isArray(b.loans)&&
-   b.loans.length<=BANK_LIMIT.live+BANK_LIMIT.archive&&(!b.loans.length||this.validLoans?.(b,x,d,e))&&
+   b.loans.length<=BANK_LIMIT.live+BANK_LIMIT.archive&&b.loans.filter(bankLive).length<=BANK_LIMIT.live&&
+   (!b.loans.length||this.validLoans?.(b,x,d,e))&&
    Array.isArray(b.log)&&b.log.length<=BANK_LIMIT.history&&b.log.every(n=>n&&x.num(n.day,d.day)&&typeof n.text==='string'&&n.text.length<=300);
  }
 };
@@ -7883,7 +7884,7 @@ const bankPrice=r=>MARKET_BASE[r]??(6/.38);
 const bankNominal=(r,n,pay)=>r===pay?n:Math.ceil(n*bankPrice(r)/bankPrice(pay)-1e-9);
 const bankFormat=n=>BANK_RECEIPT.format(n);
 const bankBrief=w=>{
- const p=bankNominal(w.r,w.n,w.pay);
+ const p=w.nominal??bankNominal(w.r,w.n,w.pay);
  return w.n+' '+RES[w.r].n+' · sabit karşılık '+p+' '+RES[w.pay].n+' · %'+w.rate+
   ' toplam basit faiz · en çok '+(p+Math.ceil(p*w.rate/100))+' '+RES[w.pay].n+' · '+bankMaturity(w.plan)+' ay · '+
   (w.plan>=100?'3 taksit':'tek vade');
@@ -8010,6 +8011,14 @@ Object.assign(GalacticBank,{
   if(cultureMirror())return e.mpBankDebts||CULTURE_NONE;
   return this.owners().flatMap(o=>bankState(o).loans.filter(l=>l.borrower===e.id).map(loan=>({by:o.id,loan})));
  },
+ incoming(e){
+  if(cultureMirror())return e.mpBankOffers||CULTURE_NONE;
+  return cultureContacts(e).flatMap(o=>cultureOps(o).flatMap(w=>{
+   if(!['banka_kredi','banka_duzenle'].includes(w.t)||w.p[0]!==e.id||w.q[0])return [];
+   const {direction,r,n,pay,rate,plan,port}=w;
+   return [{...cultureAskRow(o,w,e),end:G.day+w.left,...(w.t==='banka_kredi'?{direction,r,n,pay,rate,plan,port}:{})}];
+  }));
+ },
  paymentIssue(e,[by,id,rev,n]){
   const l=this.loan(by,id);
   if(!l||e.id!==l.borrower||l.status!=='active'||l.rev!==rev)return 'Bu açık borcu güncel şartlarla yalnız borçlu öder';
@@ -8098,8 +8107,8 @@ Object.assign(GalacticBank,{
  canReceive(v,n){
   const [lender,id,seq]=v.kredi,l=this.loan(lender,id),b=bankState(G.emps[lender]),j=l?.job;
   if(!j||j.ship!==v.id||j.seq!==seq)return false;
-  if(j.kind==='pay')return n<=this.due(l).total&&bankBalance(b,j.r)+n<=Number.MAX_SAFE_INTEGER;
-  if(j.kind==='return')return bankBalance(b,j.r)+n<=Number.MAX_SAFE_INTEGER;
+  if(j.kind==='pay')return n<=this.due(l).total&&bankBalance(b,j.r)+n<=BANK_LIMIT.ledger;
+  if(j.kind==='return')return bankBalance(b,j.r)+n<=BANK_LIMIT.ledger;
   return n<l.n||(G.emps[v.to].res[j.r]||0)+n<=Number.MAX_SAFE_INTEGER;
  },
  cargoEnd(v,n,status,why){
@@ -8117,6 +8126,10 @@ Object.assign(GalacticBank,{
    if(received)bankCredit(b,j.r,received);
    l.status='returned';l.closed=G.day;
   }
+  if(received&&j.kind!=='principal'&&typeof EconomyLedger!=='undefined')EconomyLedger.event(by,{
+   label:j.kind==='pay'?'Kredi ödemesi banka hazinesine ulaştı':'Kısmi kredi banka hazinesine döndü',kind:'bank',changes:{},
+   link:{convoy:v.id,system:v.target,soz:l.sign},note:bankFormat(received)+' '+RES[j.r].n+' · kredi #'+id
+  });
   this.record(l,j,{received,lost:v.lost,why,target:v.target});
   this.log(b,'Kredi '+id+' · '+(received?'Varış '+received:'Kayıp '+v.lost)+' '+RES[j.r].n);
   delete l.job;

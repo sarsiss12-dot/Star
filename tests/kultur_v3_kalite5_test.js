@@ -156,4 +156,49 @@ S.test('B11 · misafir ayna: banka sahibi, borçlu ve üçüncü oyuncu; konvoy 
  assert.deepEqual([r.a,r.b,r.c],[180,20,[false,false,false,4]]);
  for(const m of r.mirrors){const v=runtime();v.sb.M=JSON.stringify(m);v.run('var MP6Stars={S:{on:true,building:true}}');assert.equal(v.run('deserialize(M)'),true,JSON.stringify(v.run('saveLoadReject()')));}
 });
+
+S.test('B12 · açık özel materyal ve tam birim: gerçek stratejik anapara ve geri ödeme',()=>{
+ const h=banka();
+ const r=J(h,`(()=>{
+  G.cfg.strategic=true;E.res.qcr=30;A.res.qcr=0;
+  docs(E,'qcr',12,20);
+  const a=cultureCommand(A,'banka_kredi',[0,0,'qcr',13,'qcr',10,6,3]);
+  imza(iste(4,'qcr',6,'qcr'));travel();const l=loan();
+  const delivery=[A.res.qcr,l.p,bankState(E).cash.qcr];
+  use(A,'banka_ode',0,1,l.rev,4);travel();
+  return {tooBig:a.ok,delivery,end:[l.status,A.res.qcr,bankState(E).cash.qcr]};
+ })()`);
+ assert.deepEqual(r,{tooBig:false,delivery:[4,4,16],end:['paid',0,20]});
+ return r;
+});
+S.test('B13 · gerçek #154 4B sevkiyatlı kayıt aynı ayna ve RNG ile ilerler',()=>{
+ if(!process.env.STARS_CONTROL_ROOT)return;
+ const root=path.resolve(process.env.STARS_CONTROL_ROOT);
+ const {sevk}=require(path.join(root,'tests/helpers/kultur-v3-kalite4b-fixture'));
+ const prior=sevk();
+ prior.run("yuk();el();must('sirket_gonder',U);gec(1)");
+ assert.ok(prior.run('yol().length>0'));
+ const save=prior.run('serialize()');
+ const pair=[runtime({root}),runtime()];
+ for(const h of pair){h.sb.M=save;assert.equal(h.run('deserialize(M)'),true,JSON.stringify(h.run('saveLoadReject()')));}
+ for(let i=0;i<12;i++){
+  for(const h of pair)h.run('G.day++;Commerce.tick(1);cultureTick(1)');
+  const [a,b]=pair.map(h=>h.run('serialize()'));
+  if(a!==b)assert.equal(require('node:crypto').createHash('sha256').update(b).digest('hex'),require('node:crypto').createHash('sha256').update(a).digest('hex'));
+  assert.equal(pair[0].run('RND_STATE'),pair[1].run('RND_STATE'));
+ }
+ return {days:12};
+});
+S.test('B14 · ortak aktif konvoy sınırı, bekleme ve yüklemeden önce güvenli iade',()=>{
+ const r=J(banka(),`(()=>{
+  imza(iste());const b=bankState(E),l=loan();
+  const probe=Commerce.liveCount;Commerce.liveCount=()=>Commerce.maxConvoys;
+  freight(1);const waiting=[l.job.why,l.status,b.cash.min,!!l.job.ship];
+  Commerce.liveCount=probe;E.war[A.id]=true;A.war[E.id]=true;
+  freight(35);const end=[l.status,b.cash.min,l.flows.principal.back,l.p??0];
+  return {waiting,end};
+ })()`);
+ assert.match(r.waiting[0],/256/);assert.deepEqual(r.waiting.slice(1),['reserve',180,false]);
+ assert.deepEqual(r.end,['cancelled',200,20,0]);
+});
 S.end();

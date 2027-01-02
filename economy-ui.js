@@ -243,12 +243,11 @@ const BankUI={
    <button class="abtn pri" data-a="bankReview">Şartları incele</button></div>`);
  },
  offers(e){
-  const incoming=cultureAsks(e).filter(r=>['Fiziksel Mal Kredisi','Kredi Şartları'].includes(r.n));
+  const incoming=GalacticBank.incoming(e);
   const own=cultureOps(e).filter(w=>w.t==='banka_kredi'||w.t==='banka_duzenle');
-  const raw=cultureMirror()?e.mpBankApplications||[]:cultureContacts(e).flatMap(o=>cultureOps(o,'banka_kredi').filter(w=>w.p.includes(e.id)).map(w=>({...w,by:o.id})));
   return this.pages([...incoming.map(r=>({incoming:r})),...own.map(w=>({own:w}))],x=>{
-   if(x.incoming){const r=x.incoming,rev=r.rev||0,p=raw.find(w=>w.by===r.by&&w.u===r.u&&w.direction===0);
-    return bankCard(r.n+' · '+G.emps[r.by]?.name,`<p>${esc(r.x)} · ${r.left} gün</p>`+
+   if(x.incoming){const r=x.incoming,rev=r.rev||0,p=r.direction===0?r:null;
+    return bankCard(r.direction===undefined?'Kredi şartları · '+G.emps[r.by]?.name:'Kredi başvurusu · '+G.emps[r.by]?.name,`<p>${esc(r.x)} · ${Math.max(0,Math.ceil(r.end-G.day))} gün</p>`+
      bankAction('Kabul et','yanit',r.by,r.u,1,rev)+bankAction('Reddet','yanit',r.by,r.u,0,rev)+
      (p?`<button class="abtn" data-a="bankDraft" data-x="${r.by}:1:${p.r}:counter:${r.u}:${rev}:${p.n}:${p.pay}:${p.rate}:${p.plan}:${p.port}">Karşı teklif</button>`:''));
    }
@@ -265,7 +264,8 @@ const BankUI={
    const owner=by===e.id,other=owner?l.borrower:by,key=owner?'Alacak':'Borç',due=l.start!==undefined?GalacticBank.due(l,l.closed??G.day):null;
    const currency=RES[l.pay].n,team=G.emps[other]?.name||'Devlet';
    const status=l.status==='active'&&G.day>l.due?'Vade geçti · ceza uygulanmaz':BANK_LABEL[l.status];
-   let lines=`<p>${l.n} ${RES[l.r].n} · ${esc(status)} · ${bankBrief(l)}</p>`;
+   const terms=l.initial===undefined?l:{...l,n:l.flows.principal.received,nominal:l.initial};
+   let lines=`<p>${esc(status)} · ${bankBrief(terms)}</p>`;
    if(due)lines+=`<p>Kalan ${bankFormat(due.total)} ${currency} · anapara ${l.p} · hak edilmiş faiz ${due.interest} · vade günü ${l.due}</p>`+
     (l.plan>=100?`<p>Üç taksit günleri ${[1,2,3].map(i=>l.start+Math.ceil((l.due-l.start)*i/3)).join(' · ')}. Son tutar gerçekleşen faiz ve teslimlere göre güncellenir.</p>`:'');
    if(l.job)lines+=`<p>${l.job.n} ${RES[l.job.r].n} · ${l.job.ship?'Yüklendi / yolda':'Rezervde'} ${esc(l.job.why||'')}</p>`+
@@ -300,6 +300,9 @@ const BankUI={
   pane.classList.add('show');this.day=Math.floor(G.day);
  },
  command(op,args){
+  const key=JSON.stringify([op,args]),now=performance.now();
+  if(this.last?.key===key&&now-this.last.at<700)return;
+  this.last={key,at:now};
   const r=cultureCommand(G.p,op,args);
   this.notice=r.note||r.why||r.text||(r.ok?'Emir iletildi':'Emir reddedildi');
   if(r.ok){this.draft=null;this.confirmation=null;}

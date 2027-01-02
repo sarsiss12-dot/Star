@@ -14,4 +14,9 @@
 ✓ B9 · kısmi teslimde gerçek geri konvoy, bekleyen teklif kaydı ve özel materyal kapısı
 ✓ B10 · AI banka ve borçlu aynı kapıyı kullanır; küçük karşı teklif, ödeme ve yetersiz stok
 ✓ B11 · misafir ayna: banka sahibi, borçlu ve üçüncü oyuncu; konvoy referansı ve kayıt açılır
-GEÇEN: 11 KALAN: 0
+  ↳ {"tooBig":false,"delivery":[4,4,16],"end":["paid",0,20]}
+✓ B12 · açık özel materyal ve tam birim: gerçek stratejik anapara ve geri ödeme
+  ↳ {"days":12}
+✓ B13 · gerçek #154 4B sevkiyatlı kayıt aynı ayna ve RNG ile ilerler
+✓ B14 · ortak aktif konvoy sınırı, bekleme ve yüklemeden önce güvenli iade
+GEÇEN: 14 KALAN: 0
